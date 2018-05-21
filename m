@@ -1,39 +1,25 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox: Add enablePlasmaBrowserIntegration config option
-Date: Mon, 21 May 2018 21:02:20 +0000
-Message-ID: <40893.patch.84999e76e0d0@nixpkgs.nixlore.dev>
-In-Reply-To: <40893@nixpkgs.nixlore.dev>
-References: <40893@nixpkgs.nixlore.dev>
+Subject: Re: gnome-terminal: new windows doesn't inherit working directory of current terminal
+Date: Mon, 21 May 2018 21:10:32 +0000
+Message-ID: <40878.c390783937@nixpkgs.nixlore.dev>
+In-Reply-To: <40878@nixpkgs.nixlore.dev>
+References: <40878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40893/commits/84999e76e0d02412367a1faa30f73a310c48d5f9
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40878#issuecomment-390783937
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Would something like the following work?
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 5b2ede611d03..6067911b7165 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -7,7 +7,7 @@
- , trezor-bridge, bluejeans, djview4, adobe-reader
- , google_talk_plugin, fribid, gnome3/*.gnome-shell*/
- , esteidfirefoxplugin
--, browserpass, chrome-gnome-shell, uget-integrator
-+, browserpass, chrome-gnome-shell, uget-integrator, plasma-browser-integration
- , libudev
- , kerberos
- }:
-@@ -63,6 +63,7 @@ let
-           ++ lib.optional (cfg.enableBrowserpass or false) browserpass
-           ++ lib.optional (cfg.enableGnomeExtensions or false) chrome-gnome-shell
-           ++ lib.optional (cfg.enableUgetIntegrator or false) uget-integrator
-+          ++ lib.optional (cfg.enablePlasmaBrowserIntegration or false) plasma-browser-integration
-           ++ extraNativeMessagingHosts
-         );
-       libs = lib.optional ffmpegSupport ffmpeg
+```nix
+environment.etc = {
+  "profile.d/vte.sh" = {
+    source = "${pkgs.gnome3.vte}/etc/profile.d/vte.sh";
+  };
+};
+```
+
+This global solution is not very nice but I am not sure how to address it correctly.
