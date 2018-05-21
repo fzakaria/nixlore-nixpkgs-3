@@ -1,32 +1,42 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdesktop: enable on other platforms
-Date: Mon, 21 May 2018 12:46:39 +0000
-Message-ID: <40880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdesktop: enable on other platforms
+Date: Mon, 21 May 2018 12:46:40 +0000
+Message-ID: <40880.patch.bf22a10ccb58@nixpkgs.nixlore.dev>
+In-Reply-To: <40880@nixpkgs.nixlore.dev>
+References: <40880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40880/commits/bf22a10ccb58ab416c8795be041a0cfbb2dd5dde
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It works on armv7l-linux once the SSE2 assumption is patched out.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/telegram/tdesktop/generic.nix        | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40880
-base-commit: 7610c10143ad202a3024c0735fec145c48a7d108
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
+index 7581482504b7..732ea95dd07c 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
+@@ -90,6 +90,10 @@ mkDerivation rec {
+     sed -i Telegram/gyp/qt_rcc.gypi \
+       -e "s,/usr/bin/rcc,rcc,g"
+ 
++    # Build system assumes x86, but it works fine on non-x86 if we patch this one flag out
++    sed -i Telegram/ThirdParty/libtgvoip/libtgvoip.gyp \
++      -e "/-msse2/d"
++
+     gyp \
+       -Dbuild_defines=${GYP_DEFINES} \
+       -Gconfig=Release \
+@@ -133,7 +137,7 @@ mkDerivation rec {
+     description = "Telegram Desktop messaging app "
+       + (if stable then "(stable version)" else "(pre-release)");
+     license = licenses.gpl3;
+-    platforms = [ "x86_64-linux" "i686-linux" ];
++    platforms = platforms.linux;
+     homepage = https://desktop.telegram.org/;
+     maintainers = with maintainers; [ primeos abbradar garbas ];
+   };
