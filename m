@@ -1,17 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m32edit and x32edit: init at 3.2
-Date: Mon, 21 May 2018 08:48:27 +0000
-Message-ID: <40666.c390593000@nixpkgs.nixlore.dev>
-In-Reply-To: <40666@nixpkgs.nixlore.dev>
-References: <40666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krusader: 2.6.0 -> 2.7.0
+Date: Mon, 21 May 2018 08:55:14 +0000
+Message-ID: <40667.merged.1526892914@nixpkgs.nixlore.dev>
+In-Reply-To: <40667@nixpkgs.nixlore.dev>
+References: <40667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40666#issuecomment-390593000
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40667
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo like this?
-I also added X32-Edit.
-Is there a way to re-use the code of those 2 pkgs, since they're almost identical?
+Merged into master as 249c043d8d42eaf122ef3a2df9ac2a931e2c22f4.
