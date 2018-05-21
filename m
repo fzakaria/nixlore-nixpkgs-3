@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maven: 3.5.2 -> 3.5.3
-Date: Mon, 21 May 2018 04:17:30 +0000
-Message-ID: <40869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maven: 3.5.2 -> 3.5.3
+Date: Mon, 21 May 2018 04:17:31 +0000
+Message-ID: <40869.patch.5aa53cc9df9c@nixpkgs.nixlore.dev>
+In-Reply-To: <40869@nixpkgs.nixlore.dev>
+References: <40869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40869/commits/5aa53cc9df9c5c169ba78db4cd93e7c1a84262fe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,29 @@ These checks were done:
 - found 3.5.3 with grep in /nix/store/zvhkfnxmklx0bas9zmykbmzqphvi6c9p-apache-maven-3.5.3
 - directory tree listing: https://gist.github.com/9a7bcffed5e910bc831d8fa971bbcec6
 - du listing: https://gist.github.com/1285616d86145877047eff13f5c9dc6d
-
-
-meta.description for maven is: '"Build automation tool (used primarily for Java projects)"'.
-
-cc @cko for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40869
-base-commit: c9ce4b2f200d25bb1d46428a5f64ec188f778e7c
+ .../development/tools/build-managers/apache-maven/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
+index 79648c16f5e7..19ca5b9c0788 100644
+--- a/pkgs/development/tools/build-managers/apache-maven/default.nix
++++ b/pkgs/development/tools/build-managers/apache-maven/default.nix
+@@ -2,7 +2,7 @@
+ 
+ assert jdk != null;
+ 
+-let version = "3.5.2"; in
++let version = "3.5.3"; in
+ stdenv.mkDerivation rec {
+   name = "apache-maven-${version}";
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://apache/maven/maven-3/${version}/binaries/${name}-bin.tar.gz";
+-    sha256 = "1zza5kjf69hnx41gy3yhvsk1kz259nig5njcmzjbsr8a75p1yyvh";
++    sha256 = "0244mpziz4rw35x2cahsqlxpnygvi6qpll16g4kx87db7wvmcadm";
+   };
+ 
+   buildInputs = [ makeWrapper ];
