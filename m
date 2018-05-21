@@ -1,42 +1,31 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.25.0 -> 1.26.2
-Date: Sun, 20 May 2018 11:18:29 +0000
-Message-ID: <40356.c390473734@nixpkgs.nixlore.dev>
-In-Reply-To: <40356@nixpkgs.nixlore.dev>
-References: <40356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RFC] pythonPackages.libnl: init+bump at 3.4.0
+Date: Mon, 21 May 2018 10:14:08 +0000
+Message-ID: <40470.c390613218@nixpkgs.nixlore.dev>
+In-Reply-To: <40470@nixpkgs.nixlore.dev>
+References: <40470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40356#issuecomment-390473734
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40470#issuecomment-390613218
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exactly the same snippet but formatted:
-```Rust
-#![feature(stdsimd, mmx_target_feature)]
-#![cfg_attr(not(dox), no_std)]
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40470&attempt_id=68cacfe2-338d-430c-adee-1908136e0e1f)
 
-#[cfg(not(dox))]
-extern crate std as real_std;
+Attempted: libnl
 
-#[cfg(not(dox))]
-#[macro_use]
-extern crate stdsimd as std;
-
-#[cfg(target_arch = "x86")]    use std::arch::x86::*;
-#[cfg(target_arch = "x86_64")] use std::arch::x86_64::*;
-
-fn main() {
-    #[target_feature(enable = "mmx")]
-    unsafe fn foo() {
-        let all_bytes_zero = _mm_setzero_si64();
-        let all_bytes_one = _mm_set1_pi8(1);
-        let two_i32 = _mm_set_pi32(1, 2);
-    }
-
-    if is_x86_feature_detected!("mmx") {
-        unsafe { foo() }
-    }
-}
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/6g3i8xz29yl74y421wkv36ci87n329sm-libnl-3.4.0/lib
+patching script interpreter paths in /nix/store/6g3i8xz29yl74y421wkv36ci87n329sm-libnl-3.4.0
+checking for references to /build in /nix/store/6g3i8xz29yl74y421wkv36ci87n329sm-libnl-3.4.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/rm0hcspvs18qj8qf95q8i7xp09cnr3cp-libnl-3.4.0-man
+gzipping man pages under /nix/store/rm0hcspvs18qj8qf95q8i7xp09cnr3cp-libnl-3.4.0-man/share/man/
+strip is /nix/store/mgyvr3kil9qv0mywikpi0dbli061bpg4-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/rm0hcspvs18qj8qf95q8i7xp09cnr3cp-libnl-3.4.0-man
+checking for references to /build in /nix/store/rm0hcspvs18qj8qf95q8i7xp09cnr3cp-libnl-3.4.0-man...
+strip is /nix/store/mgyvr3kil9qv0mywikpi0dbli061bpg4-binutils-2.30/bin/strip
+/nix/store/6r6f9840sw1a0yh6r1c7f8bsn70zwsk5-libnl-3.4.0-bin
 ```
