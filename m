@@ -1,29 +1,69 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.earley_ocaml: init at 1.0.2
-Date: Mon, 21 May 2018 16:18:24 +0000
-Message-ID: <40884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.earley_ocaml: init at 1.0.2
+Date: Mon, 21 May 2018 16:18:25 +0000
+Message-ID: <40884.patch.19f768a97808@nixpkgs.nixlore.dev>
+In-Reply-To: <40884@nixpkgs.nixlore.dev>
+References: <40884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40884/commits/19f768a97808da4c8700ae24513ab557801be12c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/earley_ocaml/default.nix    | 30 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/earley_ocaml/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40884
-base-commit: d239113bb0a2b471ea72d8a8af2331ec87d72a93
+diff --git a/pkgs/development/ocaml-modules/earley_ocaml/default.nix b/pkgs/development/ocaml-modules/earley_ocaml/default.nix
+new file mode 100644
+index 000000000000..92a1eb1e5c8e
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/earley_ocaml/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchFromGitHub, which, ocaml, findlib, ocamlbuild, earley }:
++
++stdenv.mkDerivation rec {
++  version = "1.0.2";
++  name = "ocaml${ocaml.version}-earley_ocaml-${version}";
++  src = fetchFromGitHub {
++    owner = "rlepigre";
++    repo = "ocaml-earley-ocaml";
++    rev = "ocaml-earley-ocaml_${version}";
++    sha256 = "0f8kr49r2xfs7cbzps4r9i92ckhwssaiydam846jrky3z5djn2jc";
++  };
++
++  buildInputs = [ which ocaml findlib ocamlbuild ];
++
++  propagatedBuildInputs = [ earley ];
++
++  preBuild = "make";
++
++  createFindlibDestdir = true;
++
++  installFlags = [ "BINDIR=$(out)/bin" ];
++
++  meta = {
++    description = "Extensible OCaml parser to be used with Earley";
++    license = stdenv.lib.licenses.cecill-b;
++    maintainers = [ stdenv.lib.maintainers.vbgl ];
++    inherit (ocaml.meta) platforms;
++    inherit (src.meta) homepage;
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index e46888992f77..01a5b224d1e5 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -217,6 +217,8 @@ let
+ 
+     earley = callPackage ../development/ocaml-modules/earley { };
+ 
++    earley_ocaml = callPackage ../development/ocaml-modules/earley_ocaml { };
++
+     easy-format = callPackage ../development/ocaml-modules/easy-format { };
+ 
+     eliom = callPackage ../development/ocaml-modules/eliom { };
