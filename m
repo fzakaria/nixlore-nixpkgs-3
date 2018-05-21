@@ -1,15 +1,15 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerstat: 0.02.15 -> 0.02.16
-Date: Mon, 21 May 2018 08:58:12 +0000
-Message-ID: <40837.merged.1526893092@nixpkgs.nixlore.dev>
-In-Reply-To: <40837@nixpkgs.nixlore.dev>
-References: <40837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neofetch: 4.0.0 -> 4.0.2
+Date: Mon, 21 May 2018 08:58:44 +0000
+Message-ID: <40847.merged.1526893124@nixpkgs.nixlore.dev>
+In-Reply-To: <40847@nixpkgs.nixlore.dev>
+References: <40847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40847
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 415f5ee000e173cf4b037418f24efa9540e8b741.
+Merged into master as c57afb8ca2cee72174b63418781e4706189cec96.
