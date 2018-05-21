@@ -1,43 +1,31 @@
-From: "Frank Doepper" <github@woffs.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotcut: 18.03.06 -> 18.05.08
-Date: Mon, 21 May 2018 18:51:19 +0000
-Message-ID: <40887.patch.0d76d5e53b45@nixpkgs.nixlore.dev>
-In-Reply-To: <40887@nixpkgs.nixlore.dev>
-References: <40887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pypcap: 1.2.0 -> 1.2.2
+Date: Mon, 21 May 2018 18:54:32 +0000
+Message-ID: <40882.c390748408@nixpkgs.nixlore.dev>
+In-Reply-To: <40882@nixpkgs.nixlore.dev>
+References: <40882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40887/commits/0d76d5e53b450f2722c53f30387230afe50cde56
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40882#issuecomment-390748408
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/shotcut/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40882&attempt_id=5ac02aa0-5ec7-4c8d-bf1e-6ce86744edaa)
 
-diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-index 0a786312214a..6572164c797e 100644
---- a/pkgs/applications/video/shotcut/default.nix
-+++ b/pkgs/applications/video/shotcut/default.nix
-@@ -3,15 +3,18 @@
- , qtgraphicaleffects, libmlt
- , qmake, makeWrapper }:
- 
-+assert stdenv.lib.versionAtLeast libmlt.version "6.8.0";
-+assert stdenv.lib.versionAtLeast mlt.version "6.8.0";
-+
- stdenv.mkDerivation rec {
-   name = "shotcut-${version}";
--  version = "18.03.06";
-+  version = "18.05.08";
- 
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "shotcut";
-     rev = "v${version}";
--    sha256 = "1b8hfym89i1nmrx80y16z06zsff5qba7gpga8jydnw1lmcscdash";
-+    sha256 = "1qm1ycsx93qpw2vga25m3cr82vzqla1qqardjiln3iqfa0m93qsk";
-   };
- 
-   enableParallelBuilding = true;
+Attempted: python2.pkgs.pypcap, python3.pkgs.pypcap
+
+Partial log (click to expand)
+```
+writing manifest file 'pypcap.egg-info/SOURCES.txt'
+running build_ext
+copying build/lib.macosx-10.10-x86_64-2.7/pcap.so ->
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/yg6g0sfsgl4vbhvnc9b2q0rnhmzs2fj8-python2.7-pypcap-1.2.2
+/nix/store/sh0f6r3zmn64gp227ng8aiql6aixdq0c-python3.6-pypcap-1.2.2
+```
