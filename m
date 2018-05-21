@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirp: 20180512 -> 20180519
-Date: Mon, 21 May 2018 03:55:05 +0000
-Message-ID: <40866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirp: 20180512 -> 20180519
+Date: Mon, 21 May 2018 03:55:06 +0000
+Message-ID: <40866.patch.91884f652a18@nixpkgs.nixlore.dev>
+In-Reply-To: <40866@nixpkgs.nixlore.dev>
+References: <40866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40866/commits/91884f652a1854866357e7d71e82be822fa0cf92
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 20180519 with grep in /nix/store/s2g23ds5fsnl0bg7dyn9j5y3drvxs3ar-chirp-daily-20180519
 - directory tree listing: https://gist.github.com/a05ef55580a6032a5b40aabb92e6dfd7
 - du listing: https://gist.github.com/13517a738616514609c44b95f30fc5a1
-
-
-meta.description for chirp is: '"A free, open-source tool for programming your amateur radio"'.
-
-cc @the-kenny for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40866
-base-commit: c9ce4b2f200d25bb1d46428a5f64ec188f778e7c
+ pkgs/applications/misc/chirp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/chirp/default.nix b/pkgs/applications/misc/chirp/default.nix
+index 54f36663454e..90d7ecd082c8 100644
+--- a/pkgs/applications/misc/chirp/default.nix
++++ b/pkgs/applications/misc/chirp/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "chirp-daily-${version}";
+-  version = "20180512";
++  version = "20180519";
+ 
+   src = fetchurl {
+     url = "https://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${name}.tar.gz";
+-    sha256 = "111pijr0v36n3yg0p58mgvfxvz088axnxvgfhs8cblssi931mimm";
++    sha256 = "1sb4cw95lcj2cdfzzgnwjgmnpk2nqjys4am5qvj4pnh0x447sznv";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
