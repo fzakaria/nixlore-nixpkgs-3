@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krusader: 2.6.0 -> 2.7.0
-Date: Mon, 21 May 2018 08:55:14 +0000
-Message-ID: <40667.merged.1526892914@nixpkgs.nixlore.dev>
-In-Reply-To: <40667@nixpkgs.nixlore.dev>
-References: <40667@nixpkgs.nixlore.dev>
+Subject: Re: UIM doesn't build on nixos-unstable
+Date: Mon, 21 May 2018 10:27:26 +0000
+Message-ID: <40600.c390616169@nixpkgs.nixlore.dev>
+In-Reply-To: <40600@nixpkgs.nixlore.dev>
+References: <40600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40667
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40600#issuecomment-390616169
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 249c043d8d42eaf122ef3a2df9ac2a931e2c22f4.
+Confirm, fixed. Thanks!
