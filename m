@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 18.03.06 -> 18.05.08
-Date: Mon, 21 May 2018 22:10:32 +0000
-Message-ID: <40887.merged.1526940632@nixpkgs.nixlore.dev>
-In-Reply-To: <40887@nixpkgs.nixlore.dev>
-References: <40887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flatpak: add flatpak's XDG_DATA_DIRS to the environment
+Date: Mon, 21 May 2018 22:29:56 +0000
+Message-ID: <40881.c390802374@nixpkgs.nixlore.dev>
+In-Reply-To: <40881@nixpkgs.nixlore.dev>
+References: <40881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40887
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40881#issuecomment-390802374
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07723f14bb132f6d65c74b953bef39cd80457273.
+Can you refactor it to use ```environment.profiles``` instead?
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/environment.nix#L26
