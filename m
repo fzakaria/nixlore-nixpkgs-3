@@ -1,19 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: unpin from old lua 5.1
-Date: Mon, 21 May 2018 09:39:13 +0000
-Message-ID: <40749.c390605105@nixpkgs.nixlore.dev>
-In-Reply-To: <40749@nixpkgs.nixlore.dev>
-References: <40749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala: 0.36, 0.38 and 0.40 update point releases
+Date: Mon, 21 May 2018 09:41:09 +0000
+Message-ID: <40873.c390605577@nixpkgs.nixlore.dev>
+In-Reply-To: <40873@nixpkgs.nixlore.dev>
+References: <40873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40749#issuecomment-390605105
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40873#issuecomment-390605577
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @orivej for catching this. The cause seems to be that `vimNox` is built from a patched source tree for vim 7.3 from 2012 which was never updated and seems to require lua 5.1. 
-(the resulting package's name is  `vim_configurable-8.1.0001` but it actually contains vim 7.3.315).
-Unfortuately there's no newer version for the source at the listed URL. 
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40873&attempt_id=b6d9a373-cf3b-4619-96c9-f23360906a07)
 
-I'll pin `vimNox` to old lua for now but we should either update it or drop  from nixpkgs. And apparently no one has been interested in this package enough to update it since 2012...
+Attempted: vala
+
+Partial log (click to expand)
+```
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9/lib  /nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9/bin
+patching script interpreter paths in /nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9
+/nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9/bin/vala-gen-introspect-0.38: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9...
+shrinking RPATHs of ELF executables and libraries in /nix/store/z95p422v4apwwab7q8y5yn3sgwhi7n2r-vala-0.38.9-devdoc
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/z95p422v4apwwab7q8y5yn3sgwhi7n2r-vala-0.38.9-devdoc
+checking for references to /build in /nix/store/z95p422v4apwwab7q8y5yn3sgwhi7n2r-vala-0.38.9-devdoc...
+/nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9
+```
