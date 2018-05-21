@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krita: 4.0.2 -> 4.0.3
-Date: Mon, 21 May 2018 01:18:21 +0000
-Message-ID: <40854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: 4.0.2 -> 4.0.3
+Date: Mon, 21 May 2018 01:18:22 +0000
+Message-ID: <40854.patch.023f5a2fca2f@nixpkgs.nixlore.dev>
+In-Reply-To: <40854@nixpkgs.nixlore.dev>
+References: <40854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40854/commits/023f5a2fca2fef463682c15dfae1fa6fc7499f3c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 4.0.3 with grep in /nix/store/603q26b9pswma12ypz68l39jqyrxbvvy-krita-4.0.3
 - directory tree listing: https://gist.github.com/23ba1bbd1767e4a61fafcd9646d63898
 - du listing: https://gist.github.com/4eed85b1634be0fb42b59cdc55799267
-
-
-meta.description for krita is: '"A free and open source painting application"'.
-
-cc @abbradar for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40854
-base-commit: a48088769f1c5f68b11bbd3a21b4b18b3e3d2765
+ pkgs/applications/graphics/krita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index f86694ebc6cb..690253947a18 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -9,11 +9,11 @@
+ 
+ mkDerivation rec {
+   name = "krita-${version}";
+-  version = "4.0.2";
++  version = "4.0.3";
+ 
+   src = fetchurl {
+     url = "https://download.kde.org/stable/krita/${version}/${name}.tar.gz";
+-    sha256 = "136nia6z8l9czk3ls2c9dpk617cvfilfhx0s838g5nrqxh4kn0cf";
++    sha256 = "0zmn29dzqncc80pvy9ymgyzqw8x1ryq8b4x5mr4sz15iyj7xgspr";
+   };
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules ];
