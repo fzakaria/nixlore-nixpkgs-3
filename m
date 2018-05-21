@@ -1,69 +1,31 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-du: init at 0.1.1
-Date: Mon, 21 May 2018 21:29:35 +0000
-Message-ID: <40896.patch.87125d6d085a@nixpkgs.nixlore.dev>
-In-Reply-To: <40896@nixpkgs.nixlore.dev>
-References: <40896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partition-manager: 3.0.1 -> 3.3.1
+Date: Mon, 21 May 2018 21:29:48 +0000
+Message-ID: <40895.c390788837@nixpkgs.nixlore.dev>
+In-Reply-To: <40895@nixpkgs.nixlore.dev>
+References: <40895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40896/commits/87125d6d085aa5810e31f3bc6a35626818861f36
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40895#issuecomment-390788837
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/nix-du/default.nix     | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/package-management/nix-du/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40895&attempt_id=407ed8ef-c569-43a8-891f-65edd0915096)
 
-diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
-new file mode 100644
-index 000000000000..2e68666b7fa3
---- /dev/null
-+++ b/pkgs/tools/package-management/nix-du/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, rustPlatform, nix, boost, graphviz }:
-+rustPlatform.buildRustPackage rec {
-+  name = "nix-du-${version}";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "symphorien";
-+    repo = "nix-du";
-+    rev = "v${version}";
-+    sha256 = "0kxacn5qw21pp4zl6wr9wyb2mm2nlnp6mla3m5p9dm7vrm1fd1x9";
-+  };
-+  cargoSha256 = "04c48lzi7hny3nq4ffdpvsr4dxbi32faka163fp1yc9953zdw9az";
-+
-+  doCheck = !stdenv.isDarwin;
-+  checkInputs = [ graphviz ];
-+  nativeBuildInputs = [] ++ stdenv.lib.optionals doCheck checkInputs;
-+
-+  buildInputs = [
-+    boost
-+    nix
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A tool to determine which gc-roots take space in your nix store";
-+    homepage = https://github.com/symphorien/nix-du;
-+    license = licenses.lgpl3;
-+    maintainers = [ maintainers.symphorien ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b20cf36a05fb..f8b704d03913 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20729,6 +20729,8 @@ with pkgs;
-   nix-deploy = haskell.lib.justStaticExecutables haskellPackages.nix-deploy;
-   nix-diff = haskell.lib.justStaticExecutables haskellPackages.nix-diff;
- 
-+  nix-du = callPackage ../tools/package-management/nix-du { };
-+
-   nix-info = callPackage ../tools/nix/info { };
-   nix-info-tested = callPackage ../tools/nix/info { doCheck = true; };
- 
+Attempted: partition-manager
+
+Partial log (click to expand)
+```
+Wrapping program /nix/store/ip45a4mq6206c29pg94zlkixrnlyw44k-partitionmanager-3.3.1/bin/.partitionmanager-wrapped
+Wrapping program /nix/store/ip45a4mq6206c29pg94zlkixrnlyw44k-partitionmanager-3.3.1/bin/partitionmanager
+shrinking RPATHs of ELF executables and libraries in /nix/store/ip45a4mq6206c29pg94zlkixrnlyw44k-partitionmanager-3.3.1
+shrinking /nix/store/ip45a4mq6206c29pg94zlkixrnlyw44k-partitionmanager-3.3.1/bin/..partitionmanager-wrapped-wrapped
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ip45a4mq6206c29pg94zlkixrnlyw44k-partitionmanager-3.3.1/bin
+patching script interpreter paths in /nix/store/ip45a4mq6206c29pg94zlkixrnlyw44k-partitionmanager-3.3.1
+checking for references to /build in /nix/store/ip45a4mq6206c29pg94zlkixrnlyw44k-partitionmanager-3.3.1...
+postPatchMkspecs
+postPatchMkspecs
+```
