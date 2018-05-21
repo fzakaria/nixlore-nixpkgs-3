@@ -1,15 +1,32 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-dit: Fix darwin build
-Date: Mon, 21 May 2018 14:02:07 +0000
-Message-ID: <40802.c390662423@nixpkgs.nixlore.dev>
-In-Reply-To: <40802@nixpkgs.nixlore.dev>
-References: <40802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pypcap: 1.2.0 -> 1.2.2
+Date: Mon, 21 May 2018 14:16:10 +0000
+Message-ID: <40882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40802#issuecomment-390662423
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40882
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Is there some kind of policy on becoming a trusted ofborg user? Currently I don't have any special privileges in the NixOS realm and I don't know how I would prove my trustworthiness.
+###### Motivation for this change
+Update pypcap to current version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40882
+base-commit: 7796075209a3d0814d8dc1d15498fe6451cd2d44
