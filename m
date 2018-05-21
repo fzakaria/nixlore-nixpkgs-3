@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gqrx: 2.11.4 -> 2.11.5
-Date: Mon, 21 May 2018 02:25:18 +0000
-Message-ID: <40859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gqrx: 2.11.4 -> 2.11.5
+Date: Mon, 21 May 2018 02:25:19 +0000
+Message-ID: <40859.patch.02cabc3e1b55@nixpkgs.nixlore.dev>
+In-Reply-To: <40859@nixpkgs.nixlore.dev>
+References: <40859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40859/commits/02cabc3e1b55e6f5fa589942955a0d9d0f8ab335
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 2.11.5 with grep in /nix/store/cbn1yxw95q3ypja7bxzlm07z0zbfp9nc-gqrx-2.11.5
 - directory tree listing: https://gist.github.com/45186a693bdf1b1c7ae2be1c9457ddf8
 - du listing: https://gist.github.com/fe434d6ba0c5f72ef74629f65efea48f
-
-
-meta.description for gqrx is: '"Software defined radio (SDR) receiver"'.
-
-cc @bjornfor @the-kenny @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40859
-base-commit: 66002a0e07ac9a05bd2ae518310797819bba29fd
+ pkgs/applications/misc/gqrx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gqrx/default.nix b/pkgs/applications/misc/gqrx/default.nix
+index 5c449451e704..f7c7ca5472e0 100644
+--- a/pkgs/applications/misc/gqrx/default.nix
++++ b/pkgs/applications/misc/gqrx/default.nix
+@@ -8,13 +8,13 @@ assert pulseaudioSupport -> libpulseaudio != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "gqrx-${version}";
+-  version = "2.11.4";
++  version = "2.11.5";
+ 
+   src = fetchFromGitHub {
+     owner = "csete";
+     repo = "gqrx";
+     rev = "v${version}";
+-    sha256 = "0a5w9b3fi4f95j34cqsbzxks0d9hmrz4cznc8pi9b0pwvx13hqhm";
++    sha256 = "0q9i0dhd6blagxzk84pzqjq8n4ym3jc1mkkhygg8yncr4vq2saaf";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
