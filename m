@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-terminal: new windows doesn't inherit working directory of current terminal
-Date: Mon, 21 May 2018 15:31:28 +0000
-Message-ID: <40878.c390690022@nixpkgs.nixlore.dev>
-In-Reply-To: <40878@nixpkgs.nixlore.dev>
-References: <40878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: enable on other platforms
+Date: Mon, 21 May 2018 15:33:27 +0000
+Message-ID: <40880.c390690664@nixpkgs.nixlore.dev>
+In-Reply-To: <40880@nixpkgs.nixlore.dev>
+References: <40880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40878#issuecomment-390690022
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40880#issuecomment-390690664
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that supposed to be done for new windows? It works for me with new tabs, I think.
+This has been fixed in https://github.com/grishka/libtgvoip/commits/01f70942/libtgvoip.gyp and made its way into `telegram-unstable` (1.0.21), but not into `telegram-stable` (1.0.17).
