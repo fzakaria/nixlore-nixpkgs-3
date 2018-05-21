@@ -1,18 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udiskie: 1.7.3 -> 1.7.4
-Date: Mon, 21 May 2018 20:01:48 +0000
-Message-ID: <40830.c390765431@nixpkgs.nixlore.dev>
-In-Reply-To: <40830@nixpkgs.nixlore.dev>
-References: <40830@nixpkgs.nixlore.dev>
+Subject: Re: gnome-terminal: new windows doesn't inherit working directory of current terminal
+Date: Mon, 21 May 2018 20:02:05 +0000
+Message-ID: <40878.c390765513@nixpkgs.nixlore.dev>
+In-Reply-To: <40878@nixpkgs.nixlore.dev>
+References: <40878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40830#issuecomment-390765431
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40878#issuecomment-390765513
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything preventing us from removing the `pythonPackages.udiskie` alias, which was added for backward compatibility?
-It does not even work as expected: `python2Packages.udiskie` is the same as `python3Packages.udiskie`.
+It does after sourcing the vte.sh file so I assume it's intended. I'll check on an other system when I get the chance. 
 
-cc @FRidh
+I get the same behavior with new tabs (does not preserve $PWD when vte.sh is not sourced)
+
+Can you check the content of `$PROMPT_COMMAND` (bash) or `$precmd_functions` (zsh)?
