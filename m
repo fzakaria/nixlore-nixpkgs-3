@@ -1,22 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] networkmanager: enrich dispatcher PATH
-Date: Mon, 21 May 2018 10:00:41 +0000
-Message-ID: <39142.c390610188@nixpkgs.nixlore.dev>
-In-Reply-To: <39142@nixpkgs.nixlore.dev>
-References: <39142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
+Date: Mon, 21 May 2018 10:26:52 +0000
+Message-ID: <39482.rc189551583@nixpkgs.nixlore.dev>
+In-Reply-To: <39482.patch.e2f1a0575686@nixpkgs.nixlore.dev>
+References: <39482@nixpkgs.nixlore.dev> <39482.patch.e2f1a0575686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39142#issuecomment-390610188
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#discussion_r189551583
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39142&attempt_id=2cca2347-2e15-42e4-bbd8-7f5947133ddc)
+> diff --git a/nixos/modules/services/web-servers/meguca.nix b/nixos/modules/services/web-servers/meguca.nix
+> @@ -74,47 +80,56 @@ in
+> [...]
+> +${optionalString (cfg.sslCertificate != null) " -S ${cfg.sslCertificate}"}\
+> +${optionalString (cfg.listenAddress != null) " -a ${cfg.listenAddress}"}\
+> +${optionalString (cfg.cacheSize != null) " -c ${toString cfg.cacheSize}"}\
+> +${optionalString (cfg.compressTraffic) " -g"}\
+> +${optionalString (cfg.assumeReverseProxy) " -r"}\
+> +${optionalString (cfg.httpsOnly) " -s"} start
+> +rm -f /run/meguca/start
+> +EOF
 
-Attempted: networkmanager
+I think you accidentally dropped `ExecStart` from the service.
+You can also use the `script` property instead of writing your own shell script.
 
-Partial log (click to expand)
 ```
-/nix/store/w8fmkfjqj5bxff9av6iiw1xrg4sirq1y-network-manager-1.10.6
+script = ''
+  exec ${pkgs.meguca}/bin/meguca -d "$(cat ${cfg.postgresArgsFile})"\
+    ${optionalString (cfg.reverseProxy != null) " -R ${cfg.reverseProxy}"}\
+    ${optionalString (cfg.sslCertificate != null) " -S ${cfg.sslCertificate}"}\
+    ${optionalString (cfg.listenAddress != null) " -a ${cfg.listenAddress}"}\
+    ${optionalString (cfg.cacheSize != null) " -c ${toString cfg.cacheSize}"}\
+    ${optionalString (cfg.compressTraffic) " -g"}\
+    ${optionalString (cfg.assumeReverseProxy) " -r"}\
+    ${optionalString (cfg.httpsOnly) " -s"} start
+'';
 ```
+
+It works the same way `preStart` works.
