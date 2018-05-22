@@ -1,79 +1,75 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Bernard Fortz" <bernard.fortz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] celf: init at 2013-07-25 (#41141)
-Date: Tue, 22 May 2018 15:52:45 +0000
-Message-ID: <40925.patch.de897baceae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] minergate-cli: init at 8.2 (#41143)
+Date: Tue, 22 May 2018 15:52:46 +0000
+Message-ID: <40925.patch.9317c05cb388@nixpkgs.nixlore.dev>
 In-Reply-To: <40925@nixpkgs.nixlore.dev>
 References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/de897baceae1783e50bb47d7bdd3396b36c58cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/9317c05cb388190b1764e520722b7f526ff4cd5e
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/celf/default.nix            | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 ++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/science/logic/celf/default.nix
+ .../misc/minergate-cli/default.nix            | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/misc/minergate-cli/default.nix
 
-diff --git a/pkgs/applications/science/logic/celf/default.nix b/pkgs/applications/science/logic/celf/default.nix
+diff --git a/pkgs/applications/misc/minergate-cli/default.nix b/pkgs/applications/misc/minergate-cli/default.nix
 new file mode 100644
-index 000000000000..669cd46cd2ec
+index 000000000000..6aa7eea3d7e9
 --- /dev/null
-+++ b/pkgs/applications/science/logic/celf/default.nix
++++ b/pkgs/applications/misc/minergate-cli/default.nix
 @@ -0,0 +1,36 @@
-+{ stdenv, fetchFromGitHub, smlnj }:
++{ fetchurl, stdenv, dpkg, makeWrapper, openssl }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "celf";
-+  pversion = "2013-07-25";
-+  name = "${pname}-${pversion}";
-+
-+  src = fetchFromGitHub {
-+    owner  = "clf";
-+    repo   = pname;
-+    rev    = "d61d95900ab316468ae850fa34a2fe9488bc5b59";
-+    sha256 = "0slrwcxglp0sdbp6wr65cdkl5wcap2i0fqxbwqfi1q3cpb6ph6hq";
++  version = "8.2";
++  name = "minergate-cli-${version}";
++  src = fetchurl {
++    url = "https://minergate.com/download/ubuntu-cli";
++    sha256 = "393c5ba236f6f92c449496fcda9509f4bfd3887422df98ffa59b3072124a99d8";
 +  };
 +
-+  buildInputs = [ smlnj ];
++  nativeBuildInputs = [ dpkg makeWrapper ];
 +
-+  # (can also build with MLton)
-+  buildPhase = ''
-+    export SMLNJ_HOME=${smlnj}
-+    sml < main-export.sml
-+  '';
++  phases = [ "installPhase" ];
 +
 +  installPhase = ''
++    dpkg-deb -x $src $out
++    pgm=$out/opt/minergate-cli/minergate-cli
++
++    interpreter=${stdenv.glibc}/lib/ld-linux-x86-64.so.2
++    patchelf --set-interpreter "$interpreter" $pgm
++
++    wrapProgram $pgm --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ openssl stdenv.cc.cc ]} 
++
++    rm $out/usr/bin/minergate-cli
 +    mkdir -p $out/bin
-+    cp .heap* $out/bin/
-+    ./.mkexec ${smlnj}/bin/sml $out/bin celf
++    ln -s $pgm $out/bin
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Linear logic programming system";
-+    homepage = http://github.com/clf/celf;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ bcdarwin ];
-+    platforms = platforms.unix;
-+  };
++    description = "Minergate CPU/GPU console client mining software";
++    homepage = https://www.minergate.com/;
++    license = licenses.unfree;
++    maintainers = with maintainers; [ bfortz ];
++    platforms = [ "x86_64-linux" ];
++};
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a71a4c88726e..88df3cd265ae 100644
+index 88df3cd265ae..63906d3de3b8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20265,6 +20265,12 @@ with pkgs;
+@@ -3370,6 +3370,8 @@ with pkgs;
  
-   tptp = callPackage ../applications/science/logic/tptp {};
+   minergate = callPackage ../applications/misc/minergate { };
  
-+  celf = callPackage ../applications/science/logic/celf {
-+    smlnj = if stdenv.isDarwin
-+      then smlnjBootstrap
-+      else smlnj;
-+  };
++  minergate-cli = callPackage ../applications/misc/minergate-cli { };
 +
-   twelf = callPackage ../applications/science/logic/twelf {
-     smlnj = if stdenv.isDarwin
-       then smlnjBootstrap
+   minidlna = callPackage ../tools/networking/minidlna { };
+ 
+   minisign = callPackage ../tools/security/minisign { };
