@@ -1,32 +1,32 @@
 From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] aprutil: fix db dependency
-Date: Tue, 22 May 2018 01:19:55 +0000
-Message-ID: <40906.patch.2dc95abacc9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] heimdal: Fix db include
+Date: Tue, 22 May 2018 01:19:56 +0000
+Message-ID: <40906.patch.2daf38e5bbff@nixpkgs.nixlore.dev>
 In-Reply-To: <40906@nixpkgs.nixlore.dev>
 References: <40906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40906/commits/2dc95abacc9e65c78c1a8de58e01f557265b5792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40906/commits/2daf38e5bbff8773c001b4cd490314bfc691432d
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a regression introduced in 4b06383.
 ---
- pkgs/development/libraries/apr-util/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/kerberos/heimdal.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/apr-util/default.nix b/pkgs/development/libraries/apr-util/default.nix
-index 7e7864cef52c..250d7e54b096 100644
---- a/pkgs/development/libraries/apr-util/default.nix
-+++ b/pkgs/development/libraries/apr-util/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--with-apr=${apr.dev}" "--with-expat=${expat.dev}" ]
-     ++ optional (!stdenv.isCygwin) "--with-crypto"
-     ++ optional sslSupport "--with-openssl=${openssl.dev}"
--    ++ optional bdbSupport "--with-berkeley-db=${db}"
-+    ++ optional bdbSupport "--with-berkeley-db=${db.lib}"
-     ++ optional ldapSupport "--with-ldap=ldap"
-     ++ optionals stdenv.isCygwin
-       [ "--without-pgsql" "--without-sqlite2" "--without-sqlite3"
+diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
+index b72a00d242e9..2e3b69a6429f 100644
+--- a/pkgs/development/libraries/kerberos/heimdal.nix
++++ b/pkgs/development/libraries/kerberos/heimdal.nix
+@@ -39,7 +39,8 @@ stdenv.mkDerivation rec {
+     "--with-libedit=${libedit}"
+     "--with-openssl=${openssl.dev}"
+     "--without-x"
+-    "--with-berkeley-db=${db}"
++    "--with-berkeley-db"
++    "--with-berkeley-db-include=${db.out}/include"
+   ] ++ optionals (!libOnly) [
+     "--with-openldap=${openldap.dev}"
+   ] ++ optionals (!stdenv.isFreeBSD) [
