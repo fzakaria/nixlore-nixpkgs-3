@@ -1,34 +1,33 @@
-From: "sgraf812" <sgraf812@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flex does not install libfl.{a,so}
-Date: Tue, 22 May 2018 11:15:51 +0000
-Message-ID: <40918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd-timesyncd.service: use the correct server list
+Date: Tue, 22 May 2018 11:40:38 +0000
+Message-ID: <40919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40918
-X-GitHub-Login: sgraf812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40919
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Installing the `flex` package makes available the `flex` binary, but not the libraries that you are required to link with, e.g. `libfl.{a,so}`. 
+The module ignored its own server list. Fixes #34671.
 
-### Steps to reproduce
+###### Things done
 
-1. `$ echo "%%" > repro.l`
-1. `$ flex repro.l` 
-1. `$ cc lex.yy.c -lfl`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0-20-generic, Ubuntu, 18.04 LTS (Bionic Beaver)`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(sgraf): `"nixpkgs-18.09pre140702.c68996f147a"`
- - nixpkgs: `/afs/info.uni-karlsruhe.de/user/sgraf/.nix-defexpr/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40918
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40919
+base-commit: c29d2fde74d03178ed42655de6dee389f2b7d37f
