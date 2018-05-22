@@ -1,34 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postfix: 3.3.0 -> 3.3.1
-Date: Tue, 22 May 2018 09:18:59 +0000
-Message-ID: <40912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix: 3.3.0 -> 3.3.1
+Date: Tue, 22 May 2018 09:19:00 +0000
+Message-ID: <40912.patch.eb59ac192473@nixpkgs.nixlore.dev>
+In-Reply-To: <40912@nixpkgs.nixlore.dev>
+References: <40912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40912/commits/eb59ac19247333eff417c5e205ed79fb51dd59c2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Release notes: http://www.postfix.org/announcements/postfix-3.3.1.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/postfix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @rickynils
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40912
-base-commit: 57d591ec7f386453444f0b2e9765b336cea5f95d
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index a5168ebd4dfa..41dfebab7907 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -25,11 +25,11 @@ in stdenv.mkDerivation rec {
+ 
+   name = "postfix-${version}";
+ 
+-  version = "3.3.0";
++  version = "3.3.1";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${name}.tar.gz";
+-    sha256 = "0fggpbsc9jkrbaw9hy0zw9h32plmfvcv0x860pbih0g346byhhkr";
++    sha256 = "0fvymsklp32njsv0ngc1f45j01kcy61r5in99g5palibwkd19xal";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
