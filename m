@@ -1,64 +1,38 @@
-From: "Vincent Laporte" <vbgl@users.noreply.github.com>
+From: "David Izquierdo" <david@izquierdofernandez.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] ocamlPackages.opam-file-format: init at 2.0.0-rc2 (#41164)
-Date: Tue, 22 May 2018 15:52:55 +0000
-Message-ID: <40925.patch.5509528c2c16@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] tbb: update 2018_U1 -> 2018_U3 (#41134)
+Date: Tue, 22 May 2018 15:52:56 +0000
+Message-ID: <40925.patch.25be6fdb0e4b@nixpkgs.nixlore.dev>
 In-Reply-To: <40925@nixpkgs.nixlore.dev>
 References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/5509528c2c166c2b2d40b0191e06de7dd5ae8b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/25be6fdb0e4b1bf416a2c00f012710739d68400b
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opam-file-format/default.nix              | 25 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/opam-file-format/default.nix
+ pkgs/development/libraries/tbb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/opam-file-format/default.nix b/pkgs/development/ocaml-modules/opam-file-format/default.nix
-new file mode 100644
-index 000000000000..1dec7e36e1c9
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/opam-file-format/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, ocaml, findlib }:
-+
-+stdenv.mkDerivation rec {
-+  version = "2.0.0-rc2";
-+  name = "ocaml${ocaml.version}-opam-file-format-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "ocaml";
-+    repo = "opam-file-format";
-+    rev = "${version}";
-+    sha256 = "05g0pikmifmfkwyws5x82fglgsz3d317yfn6nrz7zmpn22cirvir";
-+  };
-+
-+  buildInputs = [ ocaml findlib ];
-+
-+  installFlags = [ "LIBDIR=$(OCAMLFIND_DESTDIR)" ];
-+
-+  meta = {
-+    description = "Parser and printer for the opam file syntax";
-+    license = stdenv.lib.licenses.lgpl21;
-+    maintainers = [ stdenv.lib.maintainers.vbgl ];
-+    inherit (src.meta) homepage;
-+    inherit (ocaml.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index c0961a6a5795..ef7e6f4c5888 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -519,6 +519,8 @@ let
+diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+index 182fbb35d499..59765adf7a87 100644
+--- a/pkgs/development/libraries/tbb/default.nix
++++ b/pkgs/development/libraries/tbb/default.nix
+@@ -2,13 +2,13 @@
  
-     omd = callPackage ../development/ocaml-modules/omd { };
+ with stdenv.lib; stdenv.mkDerivation rec {
+   name = "tbb-${version}";
+-  version = "2018_U1";
++  version = "2018_U3";
  
-+    opam-file-format = callPackage ../development/ocaml-modules/opam-file-format { };
-+
-     otfm = callPackage ../development/ocaml-modules/otfm { };
+   src = fetchFromGitHub {
+     owner = "01org";
+     repo = "tbb";
+     rev = version;
+-    sha256 = "1lygz07va6hsv2vlx9zwz5d2n81rxsdhmh0pqxgj8n1bvb1rp0qw";
++    sha256 = "137hb03ms93v4svjq038z6clfh41y8iq7wcif8n92xz2wzaap006";
+   };
  
-     otr = callPackage ../development/ocaml-modules/otr { };
+   makeFlags = concatStringsSep " " (
