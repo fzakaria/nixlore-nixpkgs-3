@@ -1,15 +1,16 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-tree: init at 0.18.0
-Date: Tue, 22 May 2018 19:07:56 +0000
-Message-ID: <40924.c391106397@nixpkgs.nixlore.dev>
+Date: Tue, 22 May 2018 19:22:37 +0000
+Message-ID: <40924.c391110633@nixpkgs.nixlore.dev>
 In-Reply-To: <40924@nixpkgs.nixlore.dev>
 References: <40924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40924#issuecomment-391106397
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40924#issuecomment-391110633
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji Did I do that correctly?
+LGTM but I'm not a Darwin user, so let's just try...
+@GrahamcOfBorg  build cargo-tree
