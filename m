@@ -1,30 +1,54 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] nvidia-texture-tools: support darwin
-Date: Tue, 22 May 2018 00:58:27 +0000
-Message-ID: <40904.patch.dadb35fdb3ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] freeciv: cleanup overrides
+Date: Tue, 22 May 2018 00:58:28 +0000
+Message-ID: <40904.patch.04bc0bd2b772@nixpkgs.nixlore.dev>
 In-Reply-To: <40904@nixpkgs.nixlore.dev>
 References: <40904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40904/commits/dadb35fdb3ac1e368e8728728b269851752f1fbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40904/commits/04bc0bd2b77283859e18897b5e0d9ffa179cfaa6
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is how we do overrides elsewhere. The "name" suffix makes things
+a little bit complicated IMO. Other input welcome.
 ---
- pkgs/development/libraries/nvidia-texture-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/freeciv/default.nix  | 5 +----
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/nvidia-texture-tools/default.nix b/pkgs/development/libraries/nvidia-texture-tools/default.nix
-index 034fbf34385f..77167361ff20 100644
---- a/pkgs/development/libraries/nvidia-texture-tools/default.nix
-+++ b/pkgs/development/libraries/nvidia-texture-tools/default.nix
-@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
-     description = "A set of cuda-enabled texture tools and compressors";
-     homepage = https://github.com/castano/nvidia-texture-tools;
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
+diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
+index b0bead7bbf9e..a1c1aa9b671d 100644
+--- a/pkgs/games/freeciv/default.nix
++++ b/pkgs/games/freeciv/default.nix
+@@ -8,14 +8,11 @@
+ let
+   inherit (stdenv.lib) optional optionals;
+ 
+-  sdlName = if sdlClient then "-sdl" else "";
+-  gtkName = if gtkClient then "-gtk" else "";
+-
+   name = "freeciv";
+   version = "2.5.11";
+ in
+ stdenv.mkDerivation {
+-  name = "${name}${sdlName}${gtkName}-${version}";
++  name = "${name}-${version}";
+   inherit version;
+ 
+   src = fetchurl {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4a530a5f453..2866c7cb4347 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19218,7 +19218,7 @@ with pkgs;
+ 
+   freeciv = callPackage ../games/freeciv { };
+ 
+-  freeciv_gtk = callPackage ../games/freeciv {
++  freeciv_gtk = freeciv.override {
+     gtkClient = true;
+     sdlClient = false;
    };
- }
