@@ -1,32 +1,37 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.udiskie: replace alias with abort
-Date: Tue, 22 May 2018 22:28:40 +0000
-Message-ID: <40942.patch.437ee38c18b4@nixpkgs.nixlore.dev>
-In-Reply-To: <40942@nixpkgs.nixlore.dev>
-References: <40942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nghttp2: 1.31.0 -> 1.32.0
+Date: Tue, 22 May 2018 22:29:04 +0000
+Message-ID: <40943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40942/commits/437ee38c18b44b87020443f97fe2b6e8ff7e54d5
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40943
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+1.31.1 has security fix for CVE-2018-1000168:
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 00daeacf7edf..fb6ab5f386da 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16352,8 +16352,7 @@ EOF
-     };
-   };
- 
--  # For backwards compatibility. Please use nixpkgs.udiskie instead.
--  udiskie = toPythonModule (pkgs.udiskie.override { pythonPackages = self; });
-+  udiskie = abort "pythonPackages.udiskie has been replaced by udiskie";
- 
-   # Should be bumped along with EFL!
-   pythonefl = buildPythonPackage rec {
+https://nghttp2.org/blog/2018/04/12/nghttp2-v1-31-1/
+
+Quickly following our update to 1.31.0,
+let's grab latest and in particular get
+the security fix in 1.31.1.
+
+I've only build-tested nghttp2 itself.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40943
+base-commit: b9bdd7d4a3ecf73065feedc79d5d7e00c1b52b3c
