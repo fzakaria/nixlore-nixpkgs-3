@@ -1,31 +1,33 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] invoice2data: init at 0.2.93
-Date: Tue, 22 May 2018 15:52:02 +0000
-Message-ID: <40925@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos: remove PKG_CONFIG_PATH and PERL5LIB environment variables
+Date: Tue, 22 May 2018 15:52:03 +0000
+Message-ID: <40925.patch.74442da768d4@nixpkgs.nixlore.dev>
+In-Reply-To: <40925@nixpkgs.nixlore.dev>
+References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/74442da768d4dc74f182b3623416a2bbeea32460
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+These make libraries installed in the system or even user profiles
+magically available.
 ---
+ nixos/modules/programs/environment.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40925
-base-commit: e02be162f92b84db96b50bc0bd8f55786d9132d3
+diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+index 401d152941a0..06ebb7bc729b 100644
+--- a/nixos/modules/programs/environment.nix
++++ b/nixos/modules/programs/environment.nix
+@@ -33,8 +33,6 @@ in
+     environment.profileRelativeEnvVars =
+       { PATH = [ "/bin" ];
+         INFOPATH = [ "/info" "/share/info" ];
+-        PKG_CONFIG_PATH = [ "/lib/pkgconfig" ];
+-        PERL5LIB = [ "/lib/perl5/site_perl" ];
+         KDEDIRS = [ "" ];
+         STRIGI_PLUGIN_PATH = [ "/lib/strigi/" ];
+         QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" ];
