@@ -1,17 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tree: init at 0.18.0
-Date: Tue, 22 May 2018 19:59:40 +0000
-Message-ID: <40924.c391121093@nixpkgs.nixlore.dev>
-In-Reply-To: <40924@nixpkgs.nixlore.dev>
-References: <40924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thefuck: 3.26 -> 3.27
+Date: Tue, 22 May 2018 20:01:56 +0000
+Message-ID: <40936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40924#issuecomment-391121093
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40936
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jD91mZM2 looks like you have been hacked - your fake previous post, which I am going to delete, links "full log" to a youtube URL.
+###### Motivation for this change
 
-![image](https://user-images.githubusercontent.com/36407913/40386815-123f501a-5e0b-11e8-8c1f-14024e716207.png)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40936
+base-commit: 14285a780627ff814c6f4dff773a1971845cd740
