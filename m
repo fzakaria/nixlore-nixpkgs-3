@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: 3.1.12 -> 3.2.0
-Date: Tue, 22 May 2018 16:21:47 +0000
-Message-ID: <40870.merged.1527006107@nixpkgs.nixlore.dev>
-In-Reply-To: <40870@nixpkgs.nixlore.dev>
-References: <40870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: 0.64.0 -> 0.65.0
+Date: Tue, 22 May 2018 16:22:43 +0000
+Message-ID: <40786.merged.1527006163@nixpkgs.nixlore.dev>
+In-Reply-To: <40786@nixpkgs.nixlore.dev>
+References: <40786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40786
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98f89e5f5c68ae0469fb825e90f69dbc3bd960e3.
+Merged into staging as a7ab884128e2b95a3532b3a361dd6b6077d58c03.
