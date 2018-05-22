@@ -1,15 +1,15 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs is broken on kernel 4.16
-Date: Tue, 22 May 2018 18:45:14 +0000
-Message-ID: <39225.c391099303@nixpkgs.nixlore.dev>
-In-Reply-To: <39225@nixpkgs.nixlore.dev>
-References: <39225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix: add a fromGit argument so it can be overridden
+Date: Tue, 22 May 2018 21:03:47 +0000
+Message-ID: <39093.c391140013@nixpkgs.nixlore.dev>
+In-Reply-To: <39093@nixpkgs.nixlore.dev>
+References: <39093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-391099303
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39093#issuecomment-391140013
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is anyone working on this? Or can we expect that ZFS support is now broken for further releases?
+Eval fixed (at least locally), that said nixUnstable is not commented out anymore, so this probably doesn't make much sense in this case.
