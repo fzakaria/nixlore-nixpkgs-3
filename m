@@ -1,69 +1,66 @@
-From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@univ-grenoble-alpes.fr>
+From: "nagatopain" <iuns@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] spectral-cube: init at 0.4.3
-Date: Tue, 22 May 2018 15:52:14 +0000
-Message-ID: <40925.patch.12a46601e9ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] invoice2data: init at 0.2.93
+Date: Tue, 22 May 2018 15:52:15 +0000
+Message-ID: <40925.patch.7e1adb3931c9@nixpkgs.nixlore.dev>
 In-Reply-To: <40925@nixpkgs.nixlore.dev>
 References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/12a46601e9ca199d41b039cf585a4b779820baff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/7e1adb3931c95069f1714c9ff8ada7418f606cca
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spectral-cube/default.nix  | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/spectral-cube/default.nix
+ pkgs/tools/text/invoice2data/default.nix | 27 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/text/invoice2data/default.nix
 
-diff --git a/pkgs/development/python-modules/spectral-cube/default.nix b/pkgs/development/python-modules/spectral-cube/default.nix
+diff --git a/pkgs/tools/text/invoice2data/default.nix b/pkgs/tools/text/invoice2data/default.nix
 new file mode 100644
-index 000000000000..3f54fefadf24
+index 000000000000..2d0b21e4eec2
 --- /dev/null
-+++ b/pkgs/development/python-modules/spectral-cube/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, astropy
-+, radio_beam
-+, pytest }:
++++ b/pkgs/tools/text/invoice2data/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, pythonPackages, xpdf, imagemagick, tesseract }:
 +
-+buildPythonPackage rec {
-+  pname = "spectral-cube";
-+  version = "0.4.3";
++pythonPackages.buildPythonPackage rec {
++  pname = "invoice2data";
++  version = "0.2.93";
 +
-+  doCheck = false; # the tests requires several pytest plugins that are not in nixpkgs
-+
-+  src = fetchPypi {
++  src = pythonPackages.fetchPypi {
 +    inherit pname version;
-+    sha256 = "057g3mzlg5cy4wg2hh3p6gssn93rs6i7pswzhldvcq4k8m8hsl3b";
++    sha256 = "1phz0a8jxg074k0im7shrrdfvdps7bn1fa4zwcf8q3sa2iig26l4";
 +  };
 +
-+  propagatedBuildInputs = [ astropy radio_beam pytest ];
++  makeWrapperArgs = ["--prefix" "PATH" ":" "${stdenv.lib.makeBinPath [ imagemagick xpdf tesseract ]}" ];
 +
-+  meta = {
-+    description = "Library for reading and analyzing astrophysical spectral data cubes";
-+    homepage = http://radio-astro-tools.github.io;
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ smaret ];
++  # pdfminer is an optional way to parse PDF files, but it has some issues at the moment. also, pdfminer.six will needed to be packaged too.
++  propagatedBuildInputs = with pythonPackages; [ unidecode dateparser pyyaml pillow chardet ];
++
++  # Tests fails even when ran manually on my ubuntu machine !!
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "Data extractor for PDF invoices";
++    homepage = https://github.com/invoice-x/invoice2data;
++    license = licenses.mit;
++    maintainers = with maintainers; [ psyanticy ];
 +  };
++
 +}
-+
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index deb3e35e0a28..b766697186c8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18171,6 +18171,8 @@ EOF
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c7d4ece62567..07bbf6b1ea0f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1318,6 +1318,8 @@ with pkgs;
  
-   radio_beam = callPackage ../development/python-modules/radio_beam { };
+   interlock = callPackage ../servers/interlock {};
  
-+  spectral-cube = callPackage ../development/python-modules/spectral-cube { };
++  invoice2data  = callPackage ../tools/text/invoice2data  { };
 +
- });
+   jbuilder = callPackage ../development/tools/ocaml/jbuilder { };
  
- in fix' (extends overrides packages)
+   kapacitor = callPackage ../servers/monitoring/kapacitor { };
