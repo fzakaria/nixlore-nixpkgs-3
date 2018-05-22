@@ -1,33 +1,40 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: Always apply Aarch64 patch
-Date: Tue, 22 May 2018 17:23:39 +0000
-Message-ID: <40930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: Always apply Aarch64 patch
+Date: Tue, 22 May 2018 17:23:40 +0000
+Message-ID: <40930.patch.afc439d57b38@nixpkgs.nixlore.dev>
+In-Reply-To: <40930@nixpkgs.nixlore.dev>
+References: <40930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40930/commits/afc439d57b3866cb499fe68b94f969079aba7963
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Otherwise various things which depend on `--enable-targets=all` lib{bfd,opcodes}...like LLVM.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Otherwise various things which depend on `--enable-targets=all`
+lib{bfd,opcodes}...like LLVM.
 ---
+ pkgs/development/tools/misc/binutils/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40930
-base-commit: a7ab884128e2b95a3532b3a361dd6b6077d58c03
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index ac055171658b..fb780734bd7a 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -64,13 +64,12 @@ stdenv.mkDerivation rec {
+ 
+     # https://sourceware.org/bugzilla/show_bug.cgi?id=22868
+     ./gold-symbol-visibility.patch
+-  ] ++ stdenv.lib.optional targetPlatform.isiOS ./support-ios.patch
+-    ++ stdenv.lib.optionals targetPlatform.isAarch64 [
++
+     # Version 2.30 introduced strict requirements on ELF relocations which cannot
+     # be satisfied on aarch64 platform. Add backported fix from bugzilla.
+     # https://sourceware.org/bugzilla/show_bug.cgi?id=22764
+     ./relax-R_AARCH64_ABS32-R_AARCH64_ABS16-absolute.patch
+-  ];
++  ] ++ stdenv.lib.optional targetPlatform.isiOS ./support-ios.patch;
+ 
+   outputs = [ "out" "info" "man" ];
+ 
