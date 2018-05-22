@@ -1,15 +1,27 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pijul: 0.8 -> 0.10
-Date: Tue, 22 May 2018 05:01:25 +0000
-Message-ID: <39317.c390863419@nixpkgs.nixlore.dev>
-In-Reply-To: <39317@nixpkgs.nixlore.dev>
-References: <39317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nix-prefetch-github
+Date: Tue, 22 May 2018 11:10:17 +0000
+Message-ID: <39214.rc189861743@nixpkgs.nixlore.dev>
+In-Reply-To: <39214.patch.aca3198c7008@nixpkgs.nixlore.dev>
+References: <39214@nixpkgs.nixlore.dev> <39214.patch.aca3198c7008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39317#issuecomment-390863419
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39214#discussion_r189861743
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I can tell, Pijul 0.10.1 has been on crates.io for quite some time. @P-E-Meunier any idea when/if it is going to be in downloads?
+> diff --git a/pkgs/development/python-modules/effect/default.nix b/pkgs/development/python-modules/effect/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  version = "0.11.0";
+> +  pname = "effect";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1q75w4magkqd8ggabhhzzxmxakpdnn0vdg7ygj89zdc9yl7561q6";
+> +  };
+> +  buildInputs = [
+
+`checkInputs`
