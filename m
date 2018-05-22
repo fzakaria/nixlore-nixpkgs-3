@@ -1,90 +1,56 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] clang_6: fix sanitizers under libstdc++
-Date: Tue, 22 May 2018 15:52:06 +0000
-Message-ID: <40925.patch.b0d0b1adfe91@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] teamspeak_client: fix startup
+Date: Tue, 22 May 2018 15:52:07 +0000
+Message-ID: <40925.patch.7ed15eed532a@nixpkgs.nixlore.dev>
 In-Reply-To: <40925@nixpkgs.nixlore.dev>
 References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/b0d0b1adfe917f2fadd49fc4931fbfb61f762c60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/7ed15eed532a7d9cf267882d5f935f1b34a04622
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+segfaults with qt5.10, downgrade to 5.9
+tries to load its homegrown libqxcb.so which does not find some libs,
+use nixpkgs libqxcb.so instead.
 ---
- pkgs/build-support/cc-wrapper/default.nix     |  4 ++--
- pkgs/development/compilers/llvm/6/default.nix | 13 +++++++++----
- pkgs/test/cc-wrapper/default.nix              |  2 --
- 3 files changed, 11 insertions(+), 8 deletions(-)
+ .../networking/instant-messengers/teamspeak/client.nix         | 3 ++-
+ pkgs/top-level/all-packages.nix                                | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index a0955088eb7b..7a18993d607f 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -9,7 +9,7 @@
- , stdenvNoCC, nativeTools, propagateDoc ? !nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
- , cc ? null, libc ? null, bintools, coreutils ? null, shell ? stdenvNoCC.shell
- , extraPackages ? [], extraBuildCommands ? ""
--, isGNU ? false, isClang ? cc.isClang or false, isCompilerRT ? false, gnugrep ? null
-+, isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
- , buildPackages ? {}
- }:
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+index ea2030e964b9..23d2e640b4f0 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+@@ -74,6 +74,7 @@ stdenv.mkDerivation rec {
+       rm *.so.* *.so
+       rm QtWebEngineProcess
+       rm qt.conf
++      rm -r platforms # contains libqxcb.so
  
-@@ -90,7 +90,7 @@ stdenv.mkDerivation {
-     # Binutils, and Apple's "cctools"; "bintools" as an attempt to find an
-     # unused middle-ground name that evokes both.
-     inherit bintools;
--    inherit libc nativeTools nativeLibc nativePrefix isGNU isClang isCompilerRT default_cxx_stdlib_compile;
-+    inherit libc nativeTools nativeLibc nativePrefix isGNU isClang default_cxx_stdlib_compile;
+       # Install files.
+       mkdir -p $out/lib/teamspeak
+@@ -91,7 +92,7 @@ stdenv.mkDerivation rec {
  
-     emacsBufferSetup = pkgs: ''
-       ; We should handle propagation here too
-diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
-index da5a97a9bbaa..17c743c04082 100644
---- a/pkgs/development/compilers/llvm/6/default.nix
-+++ b/pkgs/development/compilers/llvm/6/default.nix
-@@ -38,10 +38,16 @@ let
+       wrapProgram $out/bin/ts3client \
+         --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+-        --set QT_PLUGIN_PATH "$out/lib/teamspeak/platforms" \
++        --set QT_PLUGIN_PATH "${qtbase}/${qtbase.qtPluginPrefix}" \
+         --set NIX_REDIRECTS /usr/share/X11/xkb=${xkeyboard_config}/share/X11/xkb
+     '';
  
-     clang = if stdenv.cc.isGNU then tools.libstdcxxClang else tools.libcxxClang;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c19e956e7a76..61680ab0511d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18133,7 +18133,7 @@ with pkgs;
+     gconf = gnome2.GConf;
+   };
  
--    libstdcxxClang = wrapCCWith {
-+    libstdcxxClang = wrapCCWith rec {
-       cc = tools.clang-unwrapped;
--      extraPackages = [ libstdcxxHook ];
--      extraBuildCommands = stdenv.lib.optionalString stdenv.targetPlatform.isLinux ''
-+      extraPackages = [ libstdcxxHook targetLlvmLibraries.compiler-rt ];
-+      extraBuildCommands = ''
-+        rsrc="$out/resource-root"
-+        mkdir "$rsrc"
-+        ln -s "${cc}/lib/clang/${release_version}/include" "$rsrc"
-+        ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
-+        echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
-+      '' + stdenv.lib.optionalString stdenv.targetPlatform.isLinux ''
-         echo "--gcc-toolchain=${tools.clang-unwrapped.gcc}" >> $out/nix-support/cc-cflags
-       '';
-     };
-@@ -53,7 +59,6 @@ let
-         targetLlvmLibraries.libcxxabi
-         targetLlvmLibraries.compiler-rt
-       ];
--      isCompilerRT = true;
-       extraBuildCommands = ''
-         rsrc="$out/resource-root"
-         mkdir "$rsrc"
-diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
-index 06113e40561b..87d070f56162 100644
---- a/pkgs/test/cc-wrapper/default.nix
-+++ b/pkgs/test/cc-wrapper/default.nix
-@@ -38,11 +38,9 @@ stdenv.mkDerivation {
+-  teamspeak_client = libsForQt5.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
++  teamspeak_client = libsForQt59.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
+   teamspeak_server = callPackage ../applications/networking/instant-messengers/teamspeak/server.nix { };
  
-     NIX_LDFLAGS="-L$NIX_BUILD_TOP/foo/lib -rpath $NIX_BUILD_TOP/foo/lib" $CC -lfoo -o ldflags-check ${./ldflags-main.c}
-     ./ldflags-check
--  '' + stdenv.lib.optionalString (stdenv.cc.isCompilerRT or false) ''
- 
-     $CC -o sanitizers -fsanitize=address,undefined ${./sanitizers.c}
-     ./sanitizers
--  '' + ''
- 
-     touch $out
-   '';
+   uaskjuggler = callPackage ../applications/misc/taskjuggler { };
