@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.tlc: 20171206 -> 20180316
-Date: Tue, 22 May 2018 18:07:14 +0000
-Message-ID: <40927.c391087016@nixpkgs.nixlore.dev>
-In-Reply-To: <40927@nixpkgs.nixlore.dev>
-References: <40927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stdenv, binutils: Build cctools targeting macOS on Linux without pointless rebuilds
+Date: Tue, 22 May 2018 18:12:10 +0000
+Message-ID: <40933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40927#issuecomment-391087016
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40933
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40927&attempt_id=7483d681-6dcd-4948-9c68-3cd941d39fda)
+###### Motivation for this change
 
-Attempted: coqPackages.tlc
+Most things that used to be in here could get merged straight to master (yay!). What's left is these two ugly things. Contrary to the branch name, this does *not* give full linux->darwin cross, as that requires #36867, but it does allow doing:
+```
+nix-build --arg crossSystem '{ config = "x86_64-apple-darwin"; }' -A buildPackages.darwin.cctools
+```
+And not waiting far too long for pointless rebuilds.
 
-Partial log (click to expand)
-```
-mkdir -p /nix/store/5ga20va2kn01n534lbrxzl65w0aarbff-coq8.7-tlc-20180316/lib/coq/8.7/user-contrib/TLC
-install -m 644 *.v *.vo *.glob Makefile Makefile.coq /nix/store/5ga20va2kn01n534lbrxzl65w0aarbff-coq8.7-tlc-20180316/lib/coq/8.7/user-contrib/TLC
-make[1]: Leaving directory '/build/tlc-20180316/src'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5ga20va2kn01n534lbrxzl65w0aarbff-coq8.7-tlc-20180316
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5ga20va2kn01n534lbrxzl65w0aarbff-coq8.7-tlc-20180316/lib
-patching script interpreter paths in /nix/store/5ga20va2kn01n534lbrxzl65w0aarbff-coq8.7-tlc-20180316
-checking for references to /build in /nix/store/5ga20va2kn01n534lbrxzl65w0aarbff-coq8.7-tlc-20180316...
-/nix/store/5ga20va2kn01n534lbrxzl65w0aarbff-coq8.7-tlc-20180316
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @alexfmpe @ElvishJerricco
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40933
+base-commit: 63df0613d66529638c465dbaed2b00e7b6c927a2
