@@ -1,15 +1,34 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] db dependees: fix regression from introducing multiple outputs
-Date: Tue, 22 May 2018 09:13:08 +0000
-Message-ID: <40906.c390920132@nixpkgs.nixlore.dev>
-In-Reply-To: <40906@nixpkgs.nixlore.dev>
-References: <40906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix: 3.3.0 -> 3.3.1
+Date: Tue, 22 May 2018 09:18:59 +0000
+Message-ID: <40912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40906#issuecomment-390920132
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40912
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, how it's split looks very unconventional. I would have expected something like `["out" "dev"]` in place of the current one.
+###### Motivation for this change
+Release notes: http://www.postfix.org/announcements/postfix-3.3.1.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @rickynils
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40912
+base-commit: 57d591ec7f386453444f0b2e9765b336cea5f95d
