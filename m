@@ -1,31 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE will not automatically update it's start menu
-Date: Tue, 22 May 2018 10:14:34 +0000
-Message-ID: <40915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pynmea2: init at 1.12.0
+Date: Tue, 22 May 2018 10:15:49 +0000
+Message-ID: <40757.rc189848301@nixpkgs.nixlore.dev>
+In-Reply-To: <40757.rc189429794@nixpkgs.nixlore.dev>
+References: <40757@nixpkgs.nixlore.dev> <40757.rc189429794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40915
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40757#discussion_r189848301
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-KDE does not automatically run `kbuildsycoca5`, thus leading to broken links to software that NixOS is in fact correctly linking in `/run/current-system/sw/share/applications`
+> diff --git a/pkgs/development/python-modules/pynmea2/default.nix b/pkgs/development/python-modules/pynmea2/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  name = "${pname}-${version}";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "185wxn8gag9whxmysspbh8s7wn3sh1glgf508w2zzwi4lklryl7i";
+> +  };
+> +
+> +  # Tests are failing for Python 3 because the version is missing.
 
-### Steps to reproduce
-Install KDE Plasma 5.
-Use it for a little while.
-Notice sometimes stuff like the `steam` desktop file will not update, or after a `nixos-rebuild switch` the start menu will not display new packages, either until a logout, a restart, or running `kbuildsycoca5` in the terminal.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.41, NixOS, 18.03.132405.ee80654b526 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.1`
- - channels(root): `"nixos-18.03, nixos-unstable, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/40915
+We can try reenabling the tests once the appropriate `checkPhase` is set.
