@@ -1,25 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate using upstream desktop session files
-Date: Tue, 22 May 2018 21:35:22 +0000
-Message-ID: <39871.c391148621@nixpkgs.nixlore.dev>
-In-Reply-To: <39871@nixpkgs.nixlore.dev>
-References: <39871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llvm: factor out compiler-rt, fix libstdcxxStdenv sanitizer headers
+Date: Tue, 22 May 2018 22:00:02 +0000
+Message-ID: <39743.rc190066864@nixpkgs.nixlore.dev>
+In-Reply-To: <39743.rc189403013@nixpkgs.nixlore.dev>
+References: <39743@nixpkgs.nixlore.dev> <39743.rc189403013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39871#issuecomment-391148621
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39743#discussion_r190066864
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> GDM (@halfline) is open to merging our XDG_DATA_DIRS patch, not sure about others.
+> diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
+> @@ -51,13 +51,17 @@ let
+> [...]
+> -    # Clang expects to find sanitizer libraries in its own prefix
+> +    # Clang expects to find sanitizer libraries and headers in its own prefix
+>      postInstall = ''
+>        if [ -e ${llvm}/lib/LLVMgold.so ]; then
+>          ln -sv ${llvm}/lib/LLVMgold.so $out/lib
+>        fi
+>  
+> -      ln -sv ${llvm}/lib/clang/${release_version}/lib $out/lib/clang/${release_version}/
 
-Ah, that's good. 
-
-> Pulseaudio should be socket activated, dbus session is launched by gnome-session, I think.
-
-Right, that sounds reasonable. I'm guessing the same goes for all the desktop environments. Stand alone window managers would probably need some custom code, but that should be doable.
-
-> I still think the following procedure (i.e. skipping the waylandSession) is the way to go:
-
-It's absolutely a lot cleaner that's for sure so if we could make it work it's preferable. Seems like good plan.
+Eh, I'll just not worry about it for now.
