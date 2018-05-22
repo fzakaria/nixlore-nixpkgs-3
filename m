@@ -1,15 +1,34 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] db dependees: fix regression from introducing multiple outputs
-Date: Tue, 22 May 2018 09:23:30 +0000
-Message-ID: <40906.c390923331@nixpkgs.nixlore.dev>
-In-Reply-To: <40906@nixpkgs.nixlore.dev>
-References: <40906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.03] postfix: 3.2.5 -> 3.2.6
+Date: Tue, 22 May 2018 09:26:46 +0000
+Message-ID: <40913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40906#issuecomment-390923331
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40913
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I also felt it was odd to use `${db.out}/include`, instead of `${db.dev}/include`, I guess that the benefit from `[ "out" "lib" ]` compared to `[ "out" "dev" ]` is that runtime dependencies on the `db` shared objects don't include the db binaries in the closure. Honestly I don't know enough about split derivations to judge, and I'd love to know why it's not simply: `[ "lib" "dev" "bin" ]`. (How does `out` and `dev`, compare to the canonical `bin`, `include` and `lib` directories?)
+###### Motivation for this change
+Release notes: http://www.postfix.org/announcements/postfix-3.3.1.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @rickynils
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40913
+base-commit: 58f02f269f72d525f62912e0db254116ddc43ac6
