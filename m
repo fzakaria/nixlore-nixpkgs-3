@@ -1,22 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partition-manager: 3.0.1 -> 3.3.1
-Date: Tue, 22 May 2018 07:19:42 +0000
-Message-ID: <40895.c390888347@nixpkgs.nixlore.dev>
-In-Reply-To: <40895@nixpkgs.nixlore.dev>
-References: <40895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proverif: 1.97pl1 -> 2.00
+Date: Tue, 22 May 2018 07:31:59 +0000
+Message-ID: <40911.c390891400@nixpkgs.nixlore.dev>
+In-Reply-To: <40911@nixpkgs.nixlore.dev>
+References: <40911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40895#issuecomment-390888347
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40911#issuecomment-390891400
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> makeWrapper belongs in nativeBuildInputs.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40911&attempt_id=d5532ac9-d7b5-4b62-ab2d-58314f35eb22)
 
-thanks, missed that :+1: 
+Attempted: proverif
 
-> With this, the program is wrapped twice: once by wrapGAppsHook (why, it's a KDE app?) and once by makeWrapper. Looks quite ugly. Any chance you can make it work with only one wrapper?
-
-I'm admittedly not sure, that's been introduced in be7b7d908f82e8ab16c43ffd0e240addd6f4018a.
-I'll see what happens when removing `wrapGAppsHook`, but you're absolutely right, nested wrappers are quite ugly.
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0q1rndq2zrgys5mymd33q14lvq6dfaq7-proverif-2.00
+shrinking /nix/store/0q1rndq2zrgys5mymd33q14lvq6dfaq7-proverif-2.00/bin/proverif
+shrinking /nix/store/0q1rndq2zrgys5mymd33q14lvq6dfaq7-proverif-2.00/bin/proveriftotex
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0q1rndq2zrgys5mymd33q14lvq6dfaq7-proverif-2.00/bin
+patching script interpreter paths in /nix/store/0q1rndq2zrgys5mymd33q14lvq6dfaq7-proverif-2.00
+checking for references to /build in /nix/store/0q1rndq2zrgys5mymd33q14lvq6dfaq7-proverif-2.00...
+/nix/store/0q1rndq2zrgys5mymd33q14lvq6dfaq7-proverif-2.00
+```
