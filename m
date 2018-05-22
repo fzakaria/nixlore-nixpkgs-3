@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vala: 0.36, 0.38 and 0.40 update point releases
-Date: Tue, 22 May 2018 04:26:25 +0000
-Message-ID: <40873.c390858737@nixpkgs.nixlore.dev>
-In-Reply-To: <40873@nixpkgs.nixlore.dev>
-References: <40873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.iris: init at 3.1.0
+Date: Tue, 22 May 2018 05:18:34 +0000
+Message-ID: <40909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40873#issuecomment-390858737
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40909
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40873&attempt_id=336df27f-b69f-44a6-bf90-9c1e49f11d5c)
+###### Things done
 
-Attempted: vala
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9/lib  /nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9/bin
-patching script interpreter paths in /nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9
-/nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9/bin/vala-gen-introspect-0.38: interpreter directive changed from "/bin/sh" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9...
-shrinking RPATHs of ELF executables and libraries in /nix/store/z95p422v4apwwab7q8y5yn3sgwhi7n2r-vala-0.38.9-devdoc
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/z95p422v4apwwab7q8y5yn3sgwhi7n2r-vala-0.38.9-devdoc
-checking for references to /build in /nix/store/z95p422v4apwwab7q8y5yn3sgwhi7n2r-vala-0.38.9-devdoc...
-/nix/store/g7pxiadcw5saiwgd39apxxi5sma4kbl0-vala-0.38.9
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40909
+base-commit: c68996f147aaec24309b2f59387b2aaa7a0f49c8
