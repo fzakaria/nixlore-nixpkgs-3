@@ -1,15 +1,15 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add nix-prefetch-github
-Date: Tue, 22 May 2018 18:27:50 +0000
-Message-ID: <39214.c391093738@nixpkgs.nixlore.dev>
-In-Reply-To: <39214@nixpkgs.nixlore.dev>
-References: <39214@nixpkgs.nixlore.dev>
+Subject: Re: zfs is broken on kernel 4.16
+Date: Tue, 22 May 2018 18:45:14 +0000
+Message-ID: <39225.c391099303@nixpkgs.nixlore.dev>
+In-Reply-To: <39225@nixpkgs.nixlore.dev>
+References: <39225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39214#issuecomment-391093738
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-391099303
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda thx for the review
+Is anyone working on this? Or can we expect that ZFS support is now broken for further releases?
