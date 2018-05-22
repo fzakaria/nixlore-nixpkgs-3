@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] postfix: 3.2.5 -> 3.2.6
-Date: Tue, 22 May 2018 18:56:51 +0000
-Message-ID: <40913.merged.1527015411@nixpkgs.nixlore.dev>
-In-Reply-To: <40913@nixpkgs.nixlore.dev>
-References: <40913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: 2.6 -> 2.7
+Date: Tue, 22 May 2018 19:01:10 +0000
+Message-ID: <40935.c391104346@nixpkgs.nixlore.dev>
+In-Reply-To: <40935@nixpkgs.nixlore.dev>
+References: <40935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40913
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40935#issuecomment-391104346
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 077bb0876bff9db7977f06153e5e10688379cd47.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40935&attempt_id=46d7bd5e-5406-4208-b6d8-27fd37232dd9)
+
+Attempted: tmux
+
+Partial log (click to expand)
+```
+/nix/store/agpw5h0p8x7f0gsh8ahnb9aymvxdz6ws-tmux-2.7
+```
