@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: 2.0.1 -> 2.0.2
-Date: Tue, 22 May 2018 00:54:30 +0000
-Message-ID: <40652.c390829020@nixpkgs.nixlore.dev>
-In-Reply-To: <40652@nixpkgs.nixlore.dev>
-References: <40652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] ghc, haskell-infra: Improve cross-compilation
+Date: Tue, 22 May 2018 09:29:38 +0000
+Message-ID: <40642.c390925289@nixpkgs.nixlore.dev>
+In-Reply-To: <40642@nixpkgs.nixlore.dev>
+References: <40642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40652#issuecomment-390829020
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40642#issuecomment-390925289
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat ok for 18.03?
+It's not that easy, unfortunately, because the patch does not apply to current versions of `master`.
