@@ -1,30 +1,35 @@
 From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] librdf_rasqal: Enable darwin build
-Date: Tue, 22 May 2018 01:19:59 +0000
-Message-ID: <40906.patch.6f63b56e6702@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] librdf_redland: Fix db dependency
+Date: Tue, 22 May 2018 01:20:00 +0000
+Message-ID: <40906.patch.cb34e21055a3@nixpkgs.nixlore.dev>
 In-Reply-To: <40906@nixpkgs.nixlore.dev>
 References: <40906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40906/commits/6f63b56e670244af35e4646f0bf3dc8409b53c95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40906/commits/cb34e21055a37ae13d3d2ea8d00339fd0642fae1
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes a regression introduced in 4b06383.
 ---
- pkgs/development/libraries/librdf/rasqal.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/librdf/redland.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/librdf/rasqal.nix b/pkgs/development/libraries/librdf/rasqal.nix
-index ceff244670f3..07f560fe2724 100644
---- a/pkgs/development/libraries/librdf/rasqal.nix
-+++ b/pkgs/development/libraries/librdf/rasqal.nix
-@@ -21,6 +21,6 @@ stdenv.mkDerivation rec {
-     homepage = http://librdf.org/rasqal;
-     license = with stdenv.lib.licenses; [ lgpl21 asl20 ];
-     maintainers = with stdenv.lib.maintainers; [ marcweber ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-   };
- }
+diff --git a/pkgs/development/libraries/librdf/redland.nix b/pkgs/development/libraries/librdf/redland.nix
+index 402af5d6f583..0dd3657a2e93 100644
+--- a/pkgs/development/libraries/librdf/redland.nix
++++ b/pkgs/development/libraries/librdf/redland.nix
+@@ -28,7 +28,10 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags =
+     [ "--with-threads" ]
+-    ++ stdenv.lib.optional withBdb "--with-bdb=${db}";
++    ++ stdenv.lib.optionals withBdb [
++      "--with-bdb-include=${db.out}/include"
++      "--with-bdb-lib=${db.lib}/lib"
++    ];
+ 
+   # Fix broken DT_NEEDED in lib/redland/librdf_storage_sqlite.so.
+   NIX_CFLAGS_LINK = "-lraptor2";
