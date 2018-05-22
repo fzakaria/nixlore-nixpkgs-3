@@ -1,21 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove alias for udiskie
-Date: Tue, 22 May 2018 22:13:01 +0000
-Message-ID: <40941.c391157655@nixpkgs.nixlore.dev>
-In-Reply-To: <40941@nixpkgs.nixlore.dev>
-References: <40941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.udiskie: replace alias with abort
+Date: Tue, 22 May 2018 22:28:39 +0000
+Message-ID: <40942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40941#issuecomment-391157655
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40942
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about setting
-```
-udiskie = abort "pythonPackages.udiskie has been replaced by udiskie"
-```
-in `python-packages.nix`?
+Closes #40941. Fix suggested by @dotlambda.
 
-EDIT: Doesn't work as this breaks `nix-env -qa`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40942
+base-commit: b9bdd7d4a3ecf73065feedc79d5d7e00c1b52b3c
