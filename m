@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partition-manager: 3.0.1 -> 3.3.1
-Date: Tue, 22 May 2018 10:10:51 +0000
-Message-ID: <40895.merged.1526983851@nixpkgs.nixlore.dev>
-In-Reply-To: <40895@nixpkgs.nixlore.dev>
-References: <40895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pynmea2: init at 1.12.0
+Date: Tue, 22 May 2018 10:14:34 +0000
+Message-ID: <40757.c390938538@nixpkgs.nixlore.dev>
+In-Reply-To: <40757@nixpkgs.nixlore.dev>
+References: <40757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40895
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40757#issuecomment-390938538
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8a6d26f8f047a37170c3ce59b39f30be4da6aee.
+> Ran 0 tests in 0.000s
+
+You'll probably have to set
+```
+checkPhase = ''
+  py.test
+'';
+```
