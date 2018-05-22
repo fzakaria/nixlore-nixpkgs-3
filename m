@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: Always apply Aarch64 patch
-Date: Tue, 22 May 2018 17:39:45 +0000
-Message-ID: <40930.c391078171@nixpkgs.nixlore.dev>
-In-Reply-To: <40930@nixpkgs.nixlore.dev>
-References: <40930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] form: init at 4.2.0
+Date: Tue, 22 May 2018 17:40:21 +0000
+Message-ID: <40693.c391078350@nixpkgs.nixlore.dev>
+In-Reply-To: <40693@nixpkgs.nixlore.dev>
+References: <40693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40930#issuecomment-391078171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40693#issuecomment-391078350
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40930&attempt_id=b5b06873-e473-434b-b067-56fb5c54417e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40693&attempt_id=a3533e07-69d2-4737-8b19-93a5baee6819)
 
-Attempted: binutils
+Attempted: form
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/vnb8q2h7951gd551nm2vq2g6n8296g5b-bash-4.4-p19' from 'https://cache.nixos.org'...
-copying path '/nix/store/4rjykqway119py3g7wdih2ldkm99fpxd-expand-response-params' from 'https://cache.nixos.org'...
-copying path '/nix/store/346ra1dih2vvafsb995kmmjs35hmm86h-glibc-2.27-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/1q78lmf12naxbkdazc8prbjdw0a9xklq-zlib-1.2.11' from 'https://cache.nixos.org'...
-copying path '/nix/store/4r95xrxds4ybnjmi4f60286hck3vlyd7-acl-2.2.52' from 'https://cache.nixos.org'...
-copying path '/nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30' from 'https://cache.nixos.org'...
-copying path '/nix/store/nnkwjkcjqw94knaxpzwl7sysx72xab3z-coreutils-8.29' from 'https://cache.nixos.org'...
-copying path '/nix/store/1039mfsxv4a2yk3b4vbf1k1xpvm9nn38-glibc-2.27-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/k7444rv178lhj1ppadlsa3qbczs074zh-binutils-wrapper-2.30' from 'https://cache.nixos.org'...
-/nix/store/k7444rv178lhj1ppadlsa3qbczs074zh-binutils-wrapper-2.30
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/1dn5mlrblry3aq6x7nf9mynrlnxzlvya-form-4.2.0
+shrinking /nix/store/1dn5mlrblry3aq6x7nf9mynrlnxzlvya-form-4.2.0/bin/tform
+shrinking /nix/store/1dn5mlrblry3aq6x7nf9mynrlnxzlvya-form-4.2.0/bin/form
+gzipping man pages under /nix/store/1dn5mlrblry3aq6x7nf9mynrlnxzlvya-form-4.2.0/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1dn5mlrblry3aq6x7nf9mynrlnxzlvya-form-4.2.0/bin
+patching script interpreter paths in /nix/store/1dn5mlrblry3aq6x7nf9mynrlnxzlvya-form-4.2.0
+checking for references to /build in /nix/store/1dn5mlrblry3aq6x7nf9mynrlnxzlvya-form-4.2.0...
+/nix/store/1dn5mlrblry3aq6x7nf9mynrlnxzlvya-form-4.2.0
 ```
