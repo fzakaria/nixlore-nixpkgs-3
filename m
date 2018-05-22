@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] Freeciv: enable on darwin
-Date: Tue, 22 May 2018 01:17:38 +0000
-Message-ID: <40904.c390832378@nixpkgs.nixlore.dev>
+Date: Tue, 22 May 2018 01:18:07 +0000
+Message-ID: <40904.c390832449@nixpkgs.nixlore.dev>
 In-Reply-To: <40904@nixpkgs.nixlore.dev>
 References: <40904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40904#issuecomment-390832378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40904#issuecomment-390832449
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40904&attempt_id=c62a2568-2807-4fec-bc69-2fb2718b1107)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40904&attempt_id=27613728-2098-45b1-8904-23924a9c0b5c)
 
-Attempted: autojump, enet, freeciv, gtk2, nvidia-texture-tools, sfml, spidermonkey_38
-
-The following builds were skipped because they don't evaluate on x86_64-linux: wireguard-go
+Attempted: freeciv, gtk2
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11/lib/libfreeciv-srv.so.0.0.0
-shrinking /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11/bin/freeciv-server
-shrinking /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11/bin/freeciv-sdl
-shrinking /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11/bin/freeciv-manual
-shrinking /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11/bin/freeciv-mp-cli
-gzipping man pages under /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11/share/man/
-strip is /nix/store/mgyvr3kil9qv0mywikpi0dbli061bpg4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11/lib  /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11/bin
-patching script interpreter paths in /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11
-checking for references to /build in /nix/store/abym5ffw8k8npwdbyp5s1rrrzi28a31c-freeciv-2.5.11...
+clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [Makefile:1305: freeciv-sdl] Error 1
+make[3]: Leaving directory '/private/tmp/nix-build-freeciv-2.5.11.drv-0/freeciv-2.5.11/client'
+make[2]: *** [Makefile:1460: all-recursive] Error 1
+make[2]: Leaving directory '/private/tmp/nix-build-freeciv-2.5.11.drv-0/freeciv-2.5.11/client'
+make[1]: *** [Makefile:817: all-recursive] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-freeciv-2.5.11.drv-0/freeciv-2.5.11'
+make: *** [Makefile:721: all] Error 2
+builder for '/nix/store/8jmf3hfswcnsvgq8jc6l2mizvvpkb3v8-freeciv-2.5.11.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/8jmf3hfswcnsvgq8jc6l2mizvvpkb3v8-freeciv-2.5.11.drv' failed
 ```
