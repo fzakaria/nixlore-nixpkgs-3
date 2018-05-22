@@ -1,31 +1,31 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] libhttpseverywhere: update url
-Date: Tue, 22 May 2018 15:53:18 +0000
-Message-ID: <40925.patch.2790b30af83e@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] planner: update url
+Date: Tue, 22 May 2018 15:53:19 +0000
+Message-ID: <40925.patch.76e928d914ae@nixpkgs.nixlore.dev>
 In-Reply-To: <40925@nixpkgs.nixlore.dev>
 References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/2790b30af83e4203ead5786301be8119021556ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/76e928d914aee0a5a6eed9cc3c3c7354fe315faf
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libhttpseverywhere/default.nix | 2 +-
+ pkgs/applications/office/planner/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
-index 332dd8444eb4..91e8e2d50f19 100644
---- a/pkgs/development/libraries/libhttpseverywhere/default.nix
-+++ b/pkgs/development/libraries/libhttpseverywhere/default.nix
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/office/planner/default.nix b/pkgs/applications/office/planner/default.nix
+index b82531ea0348..358bfc380771 100644
+--- a/pkgs/applications/office/planner/default.nix
++++ b/pkgs/applications/office/planner/default.nix
+@@ -16,7 +16,7 @@ in stdenv.mkDerivation {
+   name = "planner-${version}";
  
-   meta = with stdenv.lib; {
-     description = "Library to use HTTPSEverywhere in desktop applications";
--    homepage = https://git.gnome.org/browse/libhttpseverywhere;
-+    homepage = https://gitlab.gnome.org/GNOME/libhttpseverywhere;
-     license = licenses.lgpl3;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ sternenseemann ] ++ gnome3.maintainers;
+   src = fetchgit {
+-    url = "https://git.gnome.org/browse/planner";
++    url = https://gitlab.gnome.org/GNOME/planner.git;
+     rev = "6a79647e5711b2b8d7435cacc3452e643d2f05e6";
+     sha256 = "18k40s0f665qclrzvkgyfqmvjk0nqdc8aj3m8n4ky85di4qbqlwd";
+   };
