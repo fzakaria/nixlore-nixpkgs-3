@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune-unstable: 2018-03-22 -> 2018-05-21, debug mode disabled
-Date: Tue, 22 May 2018 00:17:18 +0000
-Message-ID: <40889.c390823681@nixpkgs.nixlore.dev>
-In-Reply-To: <40889@nixpkgs.nixlore.dev>
-References: <40889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard: bump version and limit platforms
+Date: Tue, 22 May 2018 00:19:02 +0000
+Message-ID: <40902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40889#issuecomment-390823681
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40902
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  build kakoune
+This is not Linux or Windows software. The only platform this meant to be packaged for at the moment is Darwin. Do not package this for Linux. And obviously you didn't even test this on Windows since it doesn't build there.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40902
+base-commit: 5da85431fb1df4fb3ac36730b2591ccc9bdf5c21
