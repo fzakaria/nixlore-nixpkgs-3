@@ -1,42 +1,32 @@
-From: "Grigoriy Dmitriev" <gregorioslion@gmail.com>
+From: "Daniel Peebles" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] Kakoune version updated 2018-03-22 -> 2018-05-21, debug mode disabled
-Date: Tue, 22 May 2018 00:58:16 +0000
-Message-ID: <40904.patch.e4ed1d343eb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] Stop requiring the nixpkgs symlink in NixOS channel tarballs
+Date: Tue, 22 May 2018 00:58:17 +0000
+Message-ID: <40904.patch.0598652303a7@nixpkgs.nixlore.dev>
 In-Reply-To: <40904@nixpkgs.nixlore.dev>
 References: <40904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40904/commits/e4ed1d343eb569087d44857c70d1a13213390746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40904/commits/0598652303a72739e6798a2eb4c06ac5bc31a46f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Ideally I'd like the whole `nixos`/`nixpkgs` channel distinction to disappear, but this is a step along that path. After a while being in this state, we can stop creating the magic `nixpkgs -> .` symlink inside our `nixos` channel tarballs and simplify that whole mess a bit.
 ---
- pkgs/applications/editors/kakoune/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/nix-daemon.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
-index 868dfaf3d12a..8ef1e549906e 100644
---- a/pkgs/applications/editors/kakoune/default.nix
-+++ b/pkgs/applications/editors/kakoune/default.nix
-@@ -4,15 +4,16 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "kakoune-unstable-${version}";
--  version = "2018-03-22";
-+  version = "2018-05-21";
-   src = fetchFromGitHub {
-     repo = "kakoune";
-     owner = "mawww";
--    rev = "f8e297acef1be0657b779fea5256f606a6c6a3a3";
--    sha256 = "14xmw3lkwzppm9bns55nmyb1lfihzhdyisf6xjqlszdj4mcf94jl";
-+    rev = "878d2a4bdb674a5e7703a66e530520f48efba641";
-+    sha256 = "0pwy6ilsb62s1792gjyvhvq8shj60l8lx26b58zvpfb54an4s6rk";
-   };
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ ncurses asciidoc docbook_xsl libxslt ];
-+  makeFlags = [ "debug=no" ];
- 
-   postPatch = ''
-     export PREFIX=$out
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 277ae9e292ce..8b940d71ebee 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -340,7 +340,7 @@ in
+         default =
+           [
+             "$HOME/.nix-defexpr/channels"
+-            "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs"
++            "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
+             "nixos-config=/etc/nixos/configuration.nix"
+             "/nix/var/nix/profiles/per-user/root/channels"
+           ];
