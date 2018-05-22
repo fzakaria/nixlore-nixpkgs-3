@@ -1,30 +1,32 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] man-pagess: set low priority for man-pages package (#41121)
-Date: Tue, 22 May 2018 15:53:00 +0000
-Message-ID: <40925.patch.bf3e3f72877e@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] gdk-pixbuf: also patch binaries in dev output for darwin
+Date: Tue, 22 May 2018 15:53:01 +0000
+Message-ID: <40925.patch.11b799db8beb@nixpkgs.nixlore.dev>
 In-Reply-To: <40925@nixpkgs.nixlore.dev>
 References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/bf3e3f72877ecd9041834bfb9fde65af605245b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/11b799db8bebb617fa5332112ff4a06b01f62723
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if a package comes with its own man page, prefer it
 ---
- pkgs/data/documentation/man-pages/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/gdk-pixbuf/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/data/documentation/man-pages/default.nix b/pkgs/data/documentation/man-pages/default.nix
-index d050a15cb794..244e00ec70ac 100644
---- a/pkgs/data/documentation/man-pages/default.nix
-+++ b/pkgs/data/documentation/man-pages/default.nix
-@@ -22,5 +22,6 @@ stdenv.mkDerivation rec {
-     homepage = https://www.kernel.org/doc/man-pages/;
-     repositories.git = http://git.kernel.org/pub/scm/docs/man-pages/man-pages;
-     platforms = with platforms; unix;
-+    priority = 30; # if a package comes with its own man page, prefer it
-   };
- }
+diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+index f9acc721cc39..d2e3fe5e8ca7 100644
+--- a/pkgs/development/libraries/gdk-pixbuf/default.nix
++++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
+@@ -84,7 +84,8 @@ stdenv.mkDerivation rec {
+ 
+   # The fixDarwinDylibNames hook doesn't patch binaries.
+   preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
+-    install_name_tool -change "@rpath/libgdk_pixbuf-2.0.0.dylib" "$out/lib/libgdk_pixbuf-2.0.0.dylib" $out/bin/gdk-pixbuf-thumbnailer
++    install_name_tool -change "@rpath/libgdk_pixbuf-2.0.0.dylib" "$dev/lib/libgdk_pixbuf-2.0.0.dylib" $out/bin/gdk-pixbuf-thumbnailer
++    install_name_tool -change "@rpath/libgdk_pixbuf-2.0.0.dylib" "$out/lib/libgdk_pixbuf-2.0.0.dylib" $dev/bin/gdk-pixbuf-thumbnailer
+   '';
+ 
+   # The tests take an excessive amount of time (> 1.5 hours) and memory (> 6 GB).
