@@ -1,15 +1,15 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: bump version and limit platforms
-Date: Tue, 22 May 2018 00:51:47 +0000
-Message-ID: <40902.c390828643@nixpkgs.nixlore.dev>
-In-Reply-To: <40902@nixpkgs.nixlore.dev>
-References: <40902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autojump: rework
+Date: Tue, 22 May 2018 00:52:09 +0000
+Message-ID: <40725.merged.1526950329@nixpkgs.nixlore.dev>
+In-Reply-To: <40725@nixpkgs.nixlore.dev>
+References: <40725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40902#issuecomment-390828643
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40725
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, fixed the webpage.
+Merged into master as b72a8a41c3cace61194b143a8241f252cb37708a.
