@@ -1,39 +1,44 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv, binutils: Build cctools targeting macOS on Linux without pointless rebuilds
-Date: Tue, 22 May 2018 18:12:10 +0000
-Message-ID: <40933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: Avoid targetPlatform.isDarwin causing a mass rebuild
+Date: Tue, 22 May 2018 18:12:11 +0000
+Message-ID: <40933.patch.983e74ae4e90@nixpkgs.nixlore.dev>
+In-Reply-To: <40933@nixpkgs.nixlore.dev>
+References: <40933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40933/commits/983e74ae4e9092a302ba281357e33ae9f32a2024
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Most things that used to be in here could get merged straight to master (yay!). What's left is these two ugly things. Contrary to the branch name, this does *not* give full linux->darwin cross, as that requires #36867, but it does allow doing:
-```
-nix-build --arg crossSystem '{ config = "x86_64-apple-darwin"; }' -A buildPackages.darwin.cctools
-```
-And not waiting far too long for pointless rebuilds.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We want `buildPackages` to be almost the same as
+`buildPackages.buildPackges`, but that is only true if most packages
+don't care about the target platform. The commented code however made
+them all care about whether the target platform was Darwin.
 ---
+ pkgs/stdenv/generic/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-CC @alexfmpe @ElvishJerricco
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40933
-base-commit: 63df0613d66529638c465dbaed2b00e7b6c927a2
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index e9ae54811a21..2eac9e58daa6 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -90,9 +90,14 @@ let
+       '' + lib.optionalString hostPlatform.isDarwin ''
+         export NIX_DONT_SET_RPATH=1
+         export NIX_NO_SELF_RPATH=1
+-      '' + lib.optionalString targetPlatform.isDarwin ''
+-        export NIX_TARGET_DONT_SET_RPATH=1
+-      '';
++      ''
++      # TODO this should be uncommented, but it causes stupid mass rebuilds. I
++      # think the best solution would just be to fixup linux RPATHs so we don't
++      # need to set `-rpath` anywhere.
++      # + lib.optionalString targetPlatform.isDarwin ''
++      #   export NIX_TARGET_DONT_SET_RPATH=1
++      # ''
++      ;
+ 
+       inherit initialPath shell
+         defaultNativeBuildInputs defaultBuildInputs;
