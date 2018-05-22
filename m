@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tree: init at 0.18.0
-Date: Tue, 22 May 2018 19:36:23 +0000
-Message-ID: <40924.c391114536@nixpkgs.nixlore.dev>
-In-Reply-To: <40924@nixpkgs.nixlore.dev>
-References: <40924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: 2017 -> 2017-final
+Date: Tue, 22 May 2018 19:56:11 +0000
+Message-ID: <40826.rc190032596@nixpkgs.nixlore.dev>
+In-Reply-To: <40826.rc189472467@nixpkgs.nixlore.dev>
+References: <40826@nixpkgs.nixlore.dev> <40826.rc189472467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40924#issuecomment-391114536
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40826#discussion_r190032596
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40924&attempt_id=fa936f50-5933-4e23-8ad7-dbd9d90520e3)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+> @@ -309,6 +309,10 @@ xindy = stdenv.mkDerivation {
+>    name = "texlive-xindy.bin-${version}";
+>  
+>    inherit (common) src;
+> +
+> +  # If unset, xindy will try to mkdir /homeless-shelter
+> +  HOME = "/tmp/homeless-shelter";
 
-Attempted: cargo-tree
-
-Partial log (click to expand)
-```
-cp: -r not specified; omitting directory 'target/release/incremental'
-cp: -r not specified; omitting directory 'target/release/native'
-cp: -r not specified; omitting directory 'target/release/examples'
-cp: -r not specified; omitting directory 'target/release/deps'
-cp: -r not specified; omitting directory 'target/release/build'
-post-installation fixup
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jzxjmfy2ff23nhh02lw0mqlbs4hc99nl-cargo-tree-0.18.0/bin
-patching script interpreter paths in /nix/store/jzxjmfy2ff23nhh02lw0mqlbs4hc99nl-cargo-tree-0.18.0
-/nix/store/jzxjmfy2ff23nhh02lw0mqlbs4hc99nl-cargo-tree-0.18.0
-```
+Alternatively (although avoiding it might be better) can probably do something like setting `HOME=$(mktemp -d)` in preConfigure or something.
