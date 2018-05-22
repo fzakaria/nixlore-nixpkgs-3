@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.asyncssh: init at 1.13.0
-Date: Tue, 22 May 2018 10:20:29 +0000
-Message-ID: <40527.rc189849633@nixpkgs.nixlore.dev>
-In-Reply-To: <40527.patch.a58706374cad@nixpkgs.nixlore.dev>
-References: <40527@nixpkgs.nixlore.dev> <40527.patch.a58706374cad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pants: 1.5.0 -> 1.6.0
+Date: Tue, 22 May 2018 16:01:07 +0000
+Message-ID: <40403.c391046268@nixpkgs.nixlore.dev>
+In-Reply-To: <40403@nixpkgs.nixlore.dev>
+References: <40403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40527#discussion_r189849633
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40403#issuecomment-391046268
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, isPy34, isPy35, isPy36
-
-isPy34, isPy35, isPy36 are not used
+@backuitist I assume you're on Linux? Can you check the file it complains about (with ldd or objdump or similar) and see if there's anything weird about it? At some point I had our pants package pre-downloading the native engine stuff but took that out because it was a pain to maintain. Now that a bug has been fixed in the darwin rust support (thanks @matthewbauer!) I want to make the native engine a proper source build again.
