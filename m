@@ -1,86 +1,165 @@
-From: "Assassinkin" <iuns@outlook.fr>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] pythonPackages.pdfminer: replacing pdfminer with pdfminer_six
-Date: Tue, 22 May 2018 15:53:28 +0000
-Message-ID: <40925.patch.a3caa7bd05f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] linuxPackages.bcc: make it useable as a python library
+Date: Tue, 22 May 2018 15:53:29 +0000
+Message-ID: <40925.patch.c52dff6d8413@nixpkgs.nixlore.dev>
 In-Reply-To: <40925@nixpkgs.nixlore.dev>
 References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/a3caa7bd05f7a5070a02efa49eb7fd806b73b549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/c52dff6d841361071804fb66ed58ba1cf4d59aeb
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pdfminer_six/default.nix   | 10 ++------
- pkgs/top-level/python-packages.nix            | 24 +------------------
- 2 files changed, 3 insertions(+), 31 deletions(-)
+ pkgs/os-specific/linux/bcc/default.nix        | 48 +++++++++++++------
+ .../bcc/fix-deadlock-detector-import.patch    | 14 ++++++
+ pkgs/os-specific/linux/bcc/libbcc-path.patch  | 11 +++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 4 files changed, 62 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/bcc/fix-deadlock-detector-import.patch
+ create mode 100644 pkgs/os-specific/linux/bcc/libbcc-path.patch
 
-diff --git a/pkgs/development/python-modules/pdfminer_six/default.nix b/pkgs/development/python-modules/pdfminer_six/default.nix
-index 462c4d558567..71d439d4c201 100644
---- a/pkgs/development/python-modules/pdfminer_six/default.nix
-+++ b/pkgs/development/python-modules/pdfminer_six/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, six, pycryptodome, chardet, nose, pytest }:
-+{ stdenv, buildPythonPackage, python, fetchFromGitHub, six, pycryptodome, chardet, nose, pytest }:
+diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
+index 2e2c872fb187..4f0a423600f8 100644
+--- a/pkgs/os-specific/linux/bcc/default.nix
++++ b/pkgs/os-specific/linux/bcc/default.nix
+@@ -1,9 +1,9 @@
+ { stdenv, fetchFromGitHub, fetchpatch, makeWrapper, cmake, llvmPackages, kernel
+-, flex, bison, elfutils, python, pythonPackages, luajit, netperf, iperf, libelf
++, flex, bison, elfutils, python, luajit, netperf, iperf, libelf
+ , systemtap
+ }:
  
- buildPythonPackage rec {
-   pname = "pdfminer_six";
-@@ -15,13 +15,7 @@ buildPythonPackage rec {
-   
-   checkInputs = [ nose pytest ];
-   checkPhase = ''
--    # some crappy hack to ensure the test do not fail for python3
--    # for some reason importing from the folder tools fails :\
--    cp tools/dumppdf.py tests/
--    cp tools/pdf2txt.py tests/
--    sed -i '/from tools import dumppdf/c\    import dumppdf' tests/test_tools_dumppdf.py
--    sed -i '/import tools.pdf2txt as pdf2txt/c\import pdf2txt as pdf2txt' tests/test_tools_pdf2txt.py
--    pytest
-+    ${python.interpreter} -m pytest
+-stdenv.mkDerivation rec {
++python.pkgs.buildPythonApplication rec {
+   version = "0.5.0";
+   name = "bcc-${version}";
+ 
+@@ -14,9 +14,11 @@ stdenv.mkDerivation rec {
+     sha256 = "0bb3244xll5sqx0lvrchg71qy2zg0yj6r5h4v5fvrg1fjhaldys9";
+   };
+ 
++  format = "other";
++
+   buildInputs = [
+     llvmPackages.llvm llvmPackages.clang-unwrapped kernel
+-    elfutils python pythonPackages.netaddr luajit netperf iperf
++    elfutils luajit netperf iperf
+     systemtap.stapBuild
+   ];
+ 
+@@ -26,18 +28,31 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/iovisor/bcc/commit/bd7fa55bb39b8978dafd0b299e35616061e0a368.patch";
+       sha256 = "1sgxhsq174iihyk1x08py73q8fh78d7y3c90k5nh8vcw2pf1xbnf";
+     })
++
++    # This is needed until we fix
++    # https://github.com/NixOS/nixpkgs/issues/40427
++    ./fix-deadlock-detector-import.patch
+   ];
+ 
+   nativeBuildInputs = [ makeWrapper cmake flex bison ]
+     # libelf is incompatible with elfutils-libelf
+     ++ stdenv.lib.filter (x: x != libelf) kernel.moduleBuildDependencies;
+ 
+-  cmakeFlags =
+-    [ "-DBCC_KERNEL_MODULES_DIR=${kernel.dev}/lib/modules"
+-      "-DREVISION=${version}"
+-      "-DENABLE_USDT=ON"
+-      "-DENABLE_CPP_API=ON"
+-    ];
++  cmakeFlags = [
++    "-DBCC_KERNEL_MODULES_DIR=${kernel.dev}/lib/modules"
++    "-DREVISION=${version}"
++    "-DENABLE_USDT=ON"
++    "-DENABLE_CPP_API=ON"
++  ];
++
++  postPatch = ''
++    substituteAll ${./libbcc-path.patch} ./libbcc-path.patch
++    patch -p1 < libbcc-path.patch
++  '';
++
++  propagatedBuildInputs = [
++    python.pkgs.netaddr
++  ];
+ 
+   postInstall = ''
+     mkdir -p $out/bin $out/share
+@@ -47,12 +62,17 @@ stdenv.mkDerivation rec {
+ 
+     find $out/share/bcc/tools -type f -executable -print0 | \
+     while IFS= read -r -d ''$'\0' f; do
+-      pythonLibs="$out/lib/python2.7/site-packages:${pythonPackages.netaddr}/lib/${python.libPrefix}/site-packages"
+-      rm -f $out/bin/$(basename $f)
+-      makeWrapper $f $out/bin/$(basename $f) \
+-        --prefix LD_LIBRARY_PATH : $out/lib \
+-        --prefix PYTHONPATH : "$pythonLibs"
++      bin=$out/bin/$(basename $f)
++      if [ ! -e $bin ]; then
++        ln -s $f $bin
++      fi
+     done
++
++    sed -i -e "s!lib=.*!lib=$out/bin!" $out/bin/{java,ruby,node,python}gc
++  '';
++
++  postFixup = ''
++    wrapPythonProgramsIn "$out/share/bcc/tools" "$out $pythonPath"
    '';
  
    meta = with stdenv.lib; {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4d926cb22892..f02a44d925a8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -311,7 +311,7 @@ in {
+diff --git a/pkgs/os-specific/linux/bcc/fix-deadlock-detector-import.patch b/pkgs/os-specific/linux/bcc/fix-deadlock-detector-import.patch
+new file mode 100644
+index 000000000000..87ce618a0dd9
+--- /dev/null
++++ b/pkgs/os-specific/linux/bcc/fix-deadlock-detector-import.patch
+@@ -0,0 +1,14 @@
++--- source.org/tools/deadlock_detector.py	1980-01-02 00:00:00.000000000 +0000
+++++ source/tools/deadlock_detector.py	2018-05-29 13:57:11.807126673 +0100
++@@ -44,9 +44,8 @@
++ #
++ # 01-Feb-2017   Kenny Yu   Created this.
++ 
++-from __future__ import (
++-    absolute_import, division, unicode_literals, print_function
++-)
+++from __future__ import absolute_import, division, unicode_literals, print_function
+++
++ from bcc import BPF
++ from collections import defaultdict
++ import argparse
+diff --git a/pkgs/os-specific/linux/bcc/libbcc-path.patch b/pkgs/os-specific/linux/bcc/libbcc-path.patch
+new file mode 100644
+index 000000000000..187bb3aadd00
+--- /dev/null
++++ b/pkgs/os-specific/linux/bcc/libbcc-path.patch
+@@ -0,0 +1,11 @@
++--- source.org/src/python/bcc/libbcc.py	2018-05-13 08:35:06.850522883 +0100
+++++ source/src/python/bcc/libbcc.py	2018-05-13 08:36:24.602733151 +0100
++@@ -14,7 +14,7 @@
++ 
++ import ctypes as ct
++ 
++-lib = ct.CDLL("libbcc.so.0", use_errno=True)
+++lib = ct.CDLL("@out@/lib/libbcc.so.0", use_errno=True)
++ 
++ # keep in sync with bpf_common.h
++ lib.bpf_module_create_b.restype = ct.c_void_p
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0106586d03a..993707c0e419 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13548,7 +13548,9 @@ with pkgs;
  
-   outcome = callPackage ../development/python-modules/outcome {};
+     batman_adv = callPackage ../os-specific/linux/batman-adv {};
  
--  pdfminer_six = callPackage ../development/python-modules/pdfminer_six { };
-+  pdfminer = callPackage ../development/python-modules/pdfminer_six { };
+-    bcc = callPackage ../os-specific/linux/bcc { };
++    bcc = callPackage ../os-specific/linux/bcc {
++      python = python3;
++    };
  
-   plantuml = callPackage ../tools/misc/plantuml { };
- 
-@@ -3784,28 +3784,6 @@ in {
-     };
-   };
- 
--
--  pdfminer = buildPythonPackage rec {
--    version = "20140328";
--    name = "pdfminer-${version}";
--
--    disabled = ! isPy27;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pdfminer/pdfminer-${version}.tar.gz";
--      sha256 = "0qpjv4b776dwvpf5a7v19g41qsz97bv0qqsyvm7a31k50n9pn65s";
--    };
--
--    propagatedBuildInputs = with self; [  ];
--
--    meta = {
--      description = "Tool for extracting information from PDF documents";
--      homepage = http://euske.github.io/pdfminer/index.html;
--      license = licenses.mit;
--      maintainers = with maintainers; [ ];
--    };
--  };
--
-   peppercorn = buildPythonPackage rec {
-     name = "peppercorn-0.5";
+     bbswitch = callPackage ../os-specific/linux/bbswitch {};
  
