@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webmetro: init => unstable-20180426
-Date: Sun, 20 May 2018 21:27:35 +0000
-Message-ID: <39673.merged.1526851655@nixpkgs.nixlore.dev>
-In-Reply-To: <39673@nixpkgs.nixlore.dev>
-References: <39673@nixpkgs.nixlore.dev>
+Subject: Re: User environment not updating to system binaries/libraries (persistent)
+Date: Tue, 22 May 2018 10:28:44 +0000
+Message-ID: <39955.c390942247@nixpkgs.nixlore.dev>
+In-Reply-To: <39955@nixpkgs.nixlore.dev>
+References: <39955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39673
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39955#issuecomment-390942247
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc309f5c57ebfff399d0488aa19ef1b6ec1d7088.
+Go problems are fixed by deleting `~/.cache/go-build`
+Emscripten problems are fixed by deleting `~/.emscripten*`
+I wish I knew what was causing this issue, but I'll close for now.
