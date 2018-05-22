@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wireguard: fix up text, maintainer, and version
-Date: Tue, 22 May 2018 01:02:22 +0000
-Message-ID: <40903.c390830146@nixpkgs.nixlore.dev>
+Date: Tue, 22 May 2018 01:02:30 +0000
+Message-ID: <40903.c390830167@nixpkgs.nixlore.dev>
 In-Reply-To: <40903@nixpkgs.nixlore.dev>
 References: <40903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40903#issuecomment-390830146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40903#issuecomment-390830167
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40903&attempt_id=e6a7fe1e-9270-4963-ab0b-fd00121a90ea)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40903&attempt_id=e6a61438-4078-4bc7-96c9-9fdc824ec39f)
 
-Attempted: wireguard-tools
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: linuxPackages.wireguard
+Attempted: linuxPackages.wireguard, wireguard-tools
 
 Partial log (click to expand)
 ```
-while evaluating 'buildLinux' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:13818:16, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/linux-4.14.nix:5:1:
-while evaluating 'callPackageWith' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:113:35, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:13818:23:
-while evaluating 'makeOverridable' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:72:24, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:117:8:
-while evaluating anonymous function at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/generic.nix:1:1, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:74:12:
-assertion failed at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/generic.nix:45:1
-
-these paths will be fetched (0.04 MiB download, 0.11 MiB unpacked):
-  /nix/store/v9l0cd7j9bn18l1yxc19h4xsvxnjshic-wireguard-tools-0.0.20180519
-copying path '/nix/store/v9l0cd7j9bn18l1yxc19h4xsvxnjshic-wireguard-tools-0.0.20180519' from 'https://cache.nixos.org'...
-/nix/store/v9l0cd7j9bn18l1yxc19h4xsvxnjshic-wireguard-tools-0.0.20180519
+  INSTALL /build/source/src/wireguard.ko
+  DEPMOD  4.14.42
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/41ajfixvvssz9w3mb4bzk7bhcbxwm8hb-wireguard-0.0.20180519
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/41ajfixvvssz9w3mb4bzk7bhcbxwm8hb-wireguard-0.0.20180519/lib
+patching script interpreter paths in /nix/store/41ajfixvvssz9w3mb4bzk7bhcbxwm8hb-wireguard-0.0.20180519
+checking for references to /build in /nix/store/41ajfixvvssz9w3mb4bzk7bhcbxwm8hb-wireguard-0.0.20180519...
+/nix/store/41ajfixvvssz9w3mb4bzk7bhcbxwm8hb-wireguard-0.0.20180519
+/nix/store/c48vhaf6wqmra1g6sv4hv3i6vqlw7ll1-wireguard-tools-0.0.20180519
 ```
