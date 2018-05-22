@@ -1,23 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Remove uses of builtins.toPath.
-Date: Tue, 22 May 2018 20:48:21 +0000
-Message-ID: <40937.rc190047846@nixpkgs.nixlore.dev>
-In-Reply-To: <40937.patch.6da6accd303b@nixpkgs.nixlore.dev>
-References: <40937@nixpkgs.nixlore.dev> <40937.patch.6da6accd303b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: update to nodejs-8_x
+Date: Tue, 22 May 2018 20:49:14 +0000
+Message-ID: <40938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40937#discussion_r190047846
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40938
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -35,7 +35,7 @@ let
-> 
->    mkUniquePkgs = pkgs: fastUnique (a: b: a < b) # highlighting hack: >
->      # here we deal with those dummy packages needed for hyphenation filtering
-> -    (map (p: if lib.isDerivation p then builtins.toPath p else "") pkgs);
-> +    (map (p: if lib.isDerivation p then p.outPath else "") pkgs);
+See #40815. /cc @flokli, @Pneumaticat, @jtojnar
 
-@vcunat Can you validate that this is the right thing here?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40938
+base-commit: 74083c8cd71071739712213410a6733c98f0af33
