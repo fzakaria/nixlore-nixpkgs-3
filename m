@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.timeout-decorator: 0.3.2 -> 0.4.0
-Date: Tue, 22 May 2018 09:40:27 +0000
-Message-ID: <40914.merged.1526982027@nixpkgs.nixlore.dev>
-In-Reply-To: <40914@nixpkgs.nixlore.dev>
-References: <40914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.3.0 -> 3.3.1
+Date: Tue, 22 May 2018 10:03:47 +0000
+Message-ID: <40912.c390935640@nixpkgs.nixlore.dev>
+In-Reply-To: <40912@nixpkgs.nixlore.dev>
+References: <40912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40914
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40912#issuecomment-390935640
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05db1a11a9e58d699b32855ce04ebb0f8c26538d.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40912&attempt_id=855e8599-b489-41b2-bb98-2edf692c6011)
+
+Attempted: postfix
+
+Partial log (click to expand)
+```
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/libexec  /nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/bin  /nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/sbin
+patching script interpreter paths in /nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1
+/nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/libexec/postfix/postfix-tls-script: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/libexec/postfix/.post-install-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/libexec/postfix/.postfix-script-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/libexec/postfix/postfix-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+/nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/libexec/postfix/postmulti-script: interpreter directive changed from " /bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1...
+moving /nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/sbin/* to /nix/store/3v0zmsx5p3q1lh5fiywcxfclski1wpxs-postfix-3.3.1/bin
+```
