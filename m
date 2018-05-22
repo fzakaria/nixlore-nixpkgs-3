@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] thin-provisioning-tools: 0.7.5 -> 0.7.6, fix w/musl, enable parallel
-Date: Tue, 22 May 2018 16:15:41 +0000
-Message-ID: <40559.c391050988@nixpkgs.nixlore.dev>
-In-Reply-To: <40559@nixpkgs.nixlore.dev>
-References: <40559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ParsePlainConfig: init at 3.05
+Date: Tue, 22 May 2018 16:40:27 +0000
+Message-ID: <40624.c391059007@nixpkgs.nixlore.dev>
+In-Reply-To: <40624@nixpkgs.nixlore.dev>
+References: <40624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40559#issuecomment-391050988
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40624#issuecomment-391059007
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 aweseome, thank you very much!! (And thanks to upstream maintainers for accepting it! :grin:)
+@GrahamcOfBorg  build perlPackages.ParsePlainConfig
