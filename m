@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XDG_DATA_DIRS reinitalized to an incomplete value by zshenv
-Date: Sat, 19 May 2018 09:01:45 +0000
-Message-ID: <33219.reopened.1526720505@nixpkgs.nixlore.dev>
-In-Reply-To: <33219@nixpkgs.nixlore.dev>
-References: <33219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell docs: add info about hoogle's --local flag to section 9.5.2.3
+Date: Tue, 22 May 2018 09:53:40 +0000
+Message-ID: <33217.c390932747@nixpkgs.nixlore.dev>
+In-Reply-To: <33217@nixpkgs.nixlore.dev>
+References: <33217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33219
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33217#issuecomment-390932747
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+The patch was merged and is in a release so this PR is ready to be merged.
