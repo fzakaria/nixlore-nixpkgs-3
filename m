@@ -1,15 +1,15 @@
-From: "backuitist" <backuitist@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pants: 1.5.0 -> 1.6.0
-Date: Tue, 22 May 2018 18:01:54 +0000
-Message-ID: <40403.c391085369@nixpkgs.nixlore.dev>
-In-Reply-To: <40403@nixpkgs.nixlore.dev>
-References: <40403@nixpkgs.nixlore.dev>
+Subject: Re: meson could be bumped from 0.44.0 to 0.46.0
+Date: Tue, 22 May 2018 18:32:31 +0000
+Message-ID: <40422.c391095230@nixpkgs.nixlore.dev>
+In-Reply-To: <40422@nixpkgs.nixlore.dev>
+References: <40422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40403#issuecomment-391085369
-X-GitHub-Login: backuitist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40422#issuecomment-391095230
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I'm on Linux. That native_engine.so file is created in a (different) temporary directory for every call to pants and is deleted when the program returns.
+Updated in staging.
