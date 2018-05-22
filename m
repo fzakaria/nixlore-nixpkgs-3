@@ -1,38 +1,26 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thefuck: 3.26 -> 3.27
-Date: Tue, 22 May 2018 20:01:57 +0000
-Message-ID: <40936.patch.180eff1c4a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <40936@nixpkgs.nixlore.dev>
-References: <40936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [NOMERGE] llvm: fix cross-compilation, alternative approach
+Date: Tue, 22 May 2018 20:04:42 +0000
+Message-ID: <40711.c391122555@nixpkgs.nixlore.dev>
+In-Reply-To: <40711@nixpkgs.nixlore.dev>
+References: <40711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40936/commits/180eff1c4a9ed5e2b29ff8a3341836d27c493d1f
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40711#issuecomment-391122555
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/thefuck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It should be set because various cmake users will check for it, e.g https://github.com/alisw/clang/blob/master/CMakeLists.txt#L433 (and https://codesearch.debian.net/search?q=CMAKE_CROSSCOMPILING in general)
 
-diff --git a/pkgs/tools/misc/thefuck/default.nix b/pkgs/tools/misc/thefuck/default.nix
-index 7befd344a4d8..1ccfc528e8f6 100644
---- a/pkgs/tools/misc/thefuck/default.nix
-+++ b/pkgs/tools/misc/thefuck/default.nix
-@@ -5,13 +5,13 @@
- 
- buildPythonApplication rec {
-   pname = "thefuck";
--  version = "3.26";
-+  version = "3.27";
- 
-   src = fetchFromGitHub {
-     owner = "nvbn";
-     repo = "${pname}";
-     rev = version;
--    sha256 = "0iyihbp94z38xajy8yfbn3ky7irnam1zwyswg34cw4kkfgggrwhz";
-+    sha256 = "1lsg0g9lnpj2nidggm16b7jm4xzhg0dgy81crfzny62hah1zk0pj";
-   };
- 
-   propagatedBuildInputs = [ colorama decorator psutil pyte six ];
+Well we should probably be setting `CMAKE_SYSTEM` if not `CMAKE_CROSSCOMPILING`.
+Would be interesting to see how that goes when we try to cross-compiling projects that check for this.
+
+FWIW upstream cmake added documentation about it's limitations[1] which is why I'm reluctant to say we should clearly set it.  But maybe the right answer is to just set it since that seems right and look at the fallout and handle the cases where those limitations cause problems instead of ignoring it entirely O:).
+
+Alright, you've convinced me :).
+
+Regardless doing that is a big endeavor that may be worth handling separately.
+
+[1] https://gitlab.kitware.com/cmake/cmake/merge_requests/1672/diffs
