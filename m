@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.31.0 -> 1.32.0
-Date: Tue, 22 May 2018 22:41:54 +0000
-Message-ID: <40943.c391163640@nixpkgs.nixlore.dev>
-In-Reply-To: <40943@nixpkgs.nixlore.dev>
-References: <40943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.udiskie: replace alias by throw
+Date: Tue, 22 May 2018 22:54:09 +0000
+Message-ID: <40944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40943#issuecomment-391163640
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40944
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40943&attempt_id=23c77e67-c3df-44bd-ade8-ea7b5976ec3c)
+###### Motivation for this change
+closes #40941
 
-Attempted: nghttp2
+###### Things done
 
-Partial log (click to expand)
-```
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dijqnm93i711w20k41a735dvfxpxw3jz-nghttp2-1.32.0-dev/lib
-patching script interpreter paths in /nix/store/dijqnm93i711w20k41a735dvfxpxw3jz-nghttp2-1.32.0-dev
-checking for references to /build in /nix/store/dijqnm93i711w20k41a735dvfxpxw3jz-nghttp2-1.32.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hbbks12hhcv7v6lhc2wf9nbp3d9hg791-nghttp2-1.32.0-lib
-shrinking /nix/store/hbbks12hhcv7v6lhc2wf9nbp3d9hg791-nghttp2-1.32.0-lib/lib/libnghttp2.so.14.16.2
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hbbks12hhcv7v6lhc2wf9nbp3d9hg791-nghttp2-1.32.0-lib/lib
-patching script interpreter paths in /nix/store/hbbks12hhcv7v6lhc2wf9nbp3d9hg791-nghttp2-1.32.0-lib
-checking for references to /build in /nix/store/hbbks12hhcv7v6lhc2wf9nbp3d9hg791-nghttp2-1.32.0-lib...
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @yegortimoshenko
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40944
+base-commit: 3203c12bec21ca3b1e1a0b9a728374a385e399c0
