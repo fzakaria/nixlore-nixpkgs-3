@@ -1,15 +1,36 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Steell" <Steell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: 3.5.2 -> 3.5.3
-Date: Tue, 22 May 2018 02:52:41 +0000
-Message-ID: <40869.merged.1526957561@nixpkgs.nixlore.dev>
-In-Reply-To: <40869@nixpkgs.nixlore.dev>
-References: <40869@nixpkgs.nixlore.dev>
+Subject: Re: nix-env -qaP lists package that doesn't appear in <nixpkgs>
+Date: Tue, 22 May 2018 03:23:15 +0000
+Message-ID: <40865.c390850799@nixpkgs.nixlore.dev>
+In-Reply-To: <40865@nixpkgs.nixlore.dev>
+References: <40865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40869
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40865#issuecomment-390850799
+X-GitHub-Login: Steell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c68996f147aaec24309b2f59387b2aaa7a0f49c8.
+I'm not seeing `<nixpkgs-unstable>` as available.
+```
+$ nix repl
+nix-repl> <nixpkgs>
+/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs
+
+nix-repl> <nixos>
+/nix/var/nix/profiles/per-user/root/channels/nixos
+
+nix-repl> <nixos-unstable>
+/nix/var/nix/profiles/per-user/root/channels/nixos-unstable
+
+nix-repl> <nixpkgs-unstable>
+error: file 'nixpkgs-unstable' was not found in the Nix search path (add it using $NIX_PATH or -I), at (string):1:1
+
+$ nix-channel --list
+nixpkgs-unstable https://nixos.org/channels/nixpkgs-unstable
+
+$ sudo nix-channel --list
+nixos https://nixos.org/channels/nixos-18.03
+nixos-unstable https://nixos.org/channels/nixos-unstable
+```
