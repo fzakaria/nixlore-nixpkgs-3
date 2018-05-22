@@ -1,17 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: deal with multiple packages matching requirement
-Date: Tue, 22 May 2018 12:57:12 +0000
-Message-ID: <40921.r122154219@nixpkgs.nixlore.dev>
-In-Reply-To: <40921@nixpkgs.nixlore.dev>
-References: <40921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] db dependees: fix regression from introducing multiple outputs
+Date: Tue, 22 May 2018 13:04:17 +0000
+Message-ID: <40906.c390981997@nixpkgs.nixlore.dev>
+In-Reply-To: <40906@nixpkgs.nixlore.dev>
+References: <40906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40921#pullrequestreview-122154219
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40906#issuecomment-390981997
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: globin <globin@users.noreply.github.com>
+`outputs = [ "bin" "out" "dev" ];` seems to compile for me, I guess I'll switch to that.
