@@ -1,31 +1,36 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] linuxPackages.perf: disable format hardening, else tests will fail
-Date: Tue, 22 May 2018 15:53:06 +0000
-Message-ID: <40925.patch.edc59b47150b@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] perlPackages.GD: disable format hardening to fix some tests
+Date: Tue, 22 May 2018 15:53:07 +0000
+Message-ID: <40925.patch.430da809af2e@nixpkgs.nixlore.dev>
 In-Reply-To: <40925@nixpkgs.nixlore.dev>
 References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/edc59b47150bcf61fffe21ee16791ff34e6cb734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/430da809af2e3d5f5cc59f202f4b6e5c66d571f1
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+One test still fails :(
 ---
- pkgs/os-specific/linux/kernel/perf.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/perl-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
-index bbef2bd19aea..c58851bb03ec 100644
---- a/pkgs/os-specific/linux/kernel/perf.nix
-+++ b/pkgs/os-specific/linux/kernel/perf.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation {
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 41a3e7098620..b89b8403dd22 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6462,10 +6462,9 @@ let self = _self // overrides; _self = with self; {
+     patches = [ ../development/perl-modules/gd-options-passthrough-and-fontconfig.patch ];
  
-   makeFlags = ["prefix=$(out)" "WERROR=0"] ++ kernel.makeFlags;
+     # otherwise "cc1: error: -Wformat-security ignored without -Wformat [-Werror=format-security]"
+-    NIX_CFLAGS_COMPILE = [ "-Wno-error=format-security" ];
++    hardeningDisable = [ "format" ];
  
-+  hardeningDisable = [ "format" ];
-+
-   # perf refers both to newt and slang
-   nativeBuildInputs = [
-     asciidoc xmlto docbook_xsl docbook_xml_dtd_45 libxslt
+-    # tests fail
+-    doCheck = false;
++    doCheck = false; # fails 1 out of 13 tests
+ 
+     makeMakerFlags = "--lib_png_path=${pkgs.libpng.out} --lib_jpeg_path=${pkgs.libjpeg.out} --lib_zlib_path=${pkgs.zlib.out} --lib_ft_path=${pkgs.freetype.out} --lib_fontconfig_path=${pkgs.fontconfig.lib} --lib_xpm_path=${pkgs.xorg.libXpm.out}";
+   };
