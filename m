@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom: 1.27.0 -> 1.27.1, atom-beta: 1.24.0-beta3 -> 1.28.0-beta1
-Date: Tue, 22 May 2018 07:54:25 +0000
-Message-ID: <40886.c390897305@nixpkgs.nixlore.dev>
-In-Reply-To: <40886@nixpkgs.nixlore.dev>
-References: <40886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partition-manager: 3.0.1 -> 3.3.1
+Date: Tue, 22 May 2018 07:56:15 +0000
+Message-ID: <40895.c390897808@nixpkgs.nixlore.dev>
+In-Reply-To: <40895@nixpkgs.nixlore.dev>
+References: <40895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40886#issuecomment-390897305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40895#issuecomment-390897808
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40886&attempt_id=c70ca7ed-7d72-40b0-bb18-597c5f8a3151)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40895&attempt_id=b740683d-75d4-495c-8ee2-4e3124f13811)
 
-Attempted: atom, atom-beta
+Attempted: partition-manager
 
 Partial log (click to expand)
 ```
-/nix/store/6s4nhhgsrw97gr48673x80zywscxvqax-atom-beta-1.28.0-beta1/share/atom-beta/resources/app/apm/node_modules/open/vendor/xdg-open: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/6s4nhhgsrw97gr48673x80zywscxvqax-atom-beta-1.28.0-beta1/share/atom-beta/resources/app/apm/node_modules/ajv/scripts/prepare-tests: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-/nix/store/6s4nhhgsrw97gr48673x80zywscxvqax-atom-beta-1.28.0-beta1/share/atom-beta/resources/app/apm/node_modules/ajv/scripts/travis-gh-pages: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-/nix/store/6s4nhhgsrw97gr48673x80zywscxvqax-atom-beta-1.28.0-beta1/bin/.atom-beta-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/6s4nhhgsrw97gr48673x80zywscxvqax-atom-beta-1.28.0-beta1...
-cannot find section .dynamic
-file /nix/store/6s4nhhgsrw97gr48673x80zywscxvqax-atom-beta-1.28.0-beta1/share/atom-beta/atom had a PT_GNU_STACK program header, converted
-file /nix/store/6s4nhhgsrw97gr48673x80zywscxvqax-atom-beta-1.28.0-beta1/share/atom-beta/resources/app/apm/bin/node had a PT_GNU_STACK program header, converted
-/nix/store/ayvsqrca7zscxvcw2apl60l5zi4v38na-atom-1.27.1
-/nix/store/6s4nhhgsrw97gr48673x80zywscxvqax-atom-beta-1.28.0-beta1
+Wrapping program /nix/store/f11m2zxf1mw4krlil7s2ymj9kd4h8fkl-partitionmanager-3.3.1/bin/.partitionmanager-wrapped
+shrinking RPATHs of ELF executables and libraries in /nix/store/f11m2zxf1mw4krlil7s2ymj9kd4h8fkl-partitionmanager-3.3.1
+shrinking /nix/store/f11m2zxf1mw4krlil7s2ymj9kd4h8fkl-partitionmanager-3.3.1/bin/..partitionmanager-wrapped-wrapped
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f11m2zxf1mw4krlil7s2ymj9kd4h8fkl-partitionmanager-3.3.1/bin
+patching script interpreter paths in /nix/store/f11m2zxf1mw4krlil7s2ymj9kd4h8fkl-partitionmanager-3.3.1
+checking for references to /build in /nix/store/f11m2zxf1mw4krlil7s2ymj9kd4h8fkl-partitionmanager-3.3.1...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/f11m2zxf1mw4krlil7s2ymj9kd4h8fkl-partitionmanager-3.3.1
 ```
