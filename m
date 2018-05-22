@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wireguard: bump version and limit platforms
-Date: Tue, 22 May 2018 00:43:51 +0000
-Message-ID: <40902.c390827531@nixpkgs.nixlore.dev>
+Date: Tue, 22 May 2018 00:44:49 +0000
+Message-ID: <40902.c390827665@nixpkgs.nixlore.dev>
 In-Reply-To: <40902@nixpkgs.nixlore.dev>
 References: <40902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40902#issuecomment-390827531
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40902#issuecomment-390827665
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, there seems to be [some work going on for netbsd](https://github.com/NixOS/nixpkgs/tree/master/pkgs/os-specific/bsd/netbsd) by @matthewbauer  (but no idea if it runs or not).
-
-@zx2c4 do you want to add yourself as maintainer for `wireguard`, `wireguard-go` and `wireguard-tools`? In that way, you should get notified if PRs touch these, or if there are breakages on the hydra builds :-)
+I'm already a maintainer on the first and last of those, but not on wireguard-go; nobody even CCd me that it was being added. So sure, I'll send a PR and add myself.
