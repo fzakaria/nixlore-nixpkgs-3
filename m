@@ -1,31 +1,36 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: update to nodejs-8_x
-Date: Tue, 22 May 2018 20:49:15 +0000
-Message-ID: <40938.patch.0928b2a033b5@nixpkgs.nixlore.dev>
-In-Reply-To: <40938@nixpkgs.nixlore.dev>
-References: <40938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] compy package and module
+Date: Tue, 22 May 2018 20:52:58 +0000
+Message-ID: <40939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40938/commits/0928b2a033b596a05ecaa02d339b82f95e408799
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40939
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3199c5c2972..670729bb7e65 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3438,7 +3438,7 @@ with pkgs;
- 
-   nixnote2 = libsForQt5.callPackage ../applications/misc/nixnote2 { };
- 
--  nodejs = hiPrio nodejs-6_x;
-+  nodejs = hiPrio nodejs-8_x;
- 
-   nodejs-slim = nodejs-slim-6_x;
- 
+Compy is an HTTP/HTTPS forward proxy with content compression/transcoding capabilities.
+One use case is to reduce bandwidth usage when browsing on limited mobile broadband connection.
+
+https://github.com/barnacs/compy
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40939
+base-commit: 0450c7f5f3b197a27e3d75544ec062adc46ef47e
