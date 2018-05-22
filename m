@@ -1,46 +1,51 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] boogie: enable usage as a vim plugin
-Date: Tue, 22 May 2018 15:52:04 +0000
-Message-ID: <40925.patch.0bfa4e819590@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] sddm: add support for hidpi mode
+Date: Tue, 22 May 2018 15:52:05 +0000
+Message-ID: <40925.patch.b368a1103b8e@nixpkgs.nixlore.dev>
 In-Reply-To: <40925@nixpkgs.nixlore.dev>
 References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/0bfa4e8195900771aeb732ef23febb2fc99fe4dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925/commits/b368a1103b8e088d4a73c5953a610142afd65724
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/dotnet-packages.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../services/x11/display-managers/sddm.nix        | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index 43182b3f2aaa..e5be04182ca0 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -318,11 +318,23 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
-     postInstall = ''
-         mkdir -pv "$out/lib/dotnet/${baseName}"
-         ln -sv "${pkgs.z3}/bin/z3" "$out/lib/dotnet/${baseName}/z3.exe"
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index 2d4cb8aa20a5..df782e82ed15 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -65,6 +65,10 @@ let
+     XauthPath=${pkgs.xorg.xauth}/bin/xauth
+     DisplayCommand=${Xsetup}
+     DisplayStopCommand=${Xstop}
++    EnableHidpi=${if cfg.enableHidpi then "true" else "false"}
 +
-+        # so that this derivation can be used as a vim plugin to install syntax highlighting
-+        vimdir=$out/share/vim-plugins/boogie
-+        install -Dt $vimdir/syntax/ Util/vim/syntax/boogie.vim
-+        mkdir $vimdir/ftdetect
-+        echo 'au BufRead,BufNewFile *.bpl set filetype=boogie' > $vimdir/ftdetect/bpl.vim
-     '';
++    [Wayland]
++    EnableHidpi=${if cfg.enableHidpi then "true" else "false"}
  
-     meta = with stdenv.lib; {
-       description = "An intermediate verification language";
-       homepage = "https://github.com/boogie-org/boogie";
-+      longDescription = ''
-+        Boogie is an intermediate verification language (IVL), intended as a
-+        layer on which to build program verifiers for other languages.
+     ${optionalString cfg.autoLogin.enable ''
+     [Autologin]
+@@ -95,6 +99,17 @@ in
+         '';
+       };
+ 
++      enableHidpi = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable automatic HiDPI mode.
++          </para>
++          <para>
++          Versions up to 0.17 are broken so this only works from 0.18 onwards.
++        '';
++      };
 +
-+        This derivation may be used as a vim plugin to provide syntax highlighting.
-+      '';
-       license = licenses.mspl;
-       maintainers = [ maintainers.taktoa ];
-       platforms = with platforms; (linux ++ darwin);
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
