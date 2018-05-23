@@ -1,33 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: fixes extraCommands for mkRootLayer.
-Date: Wed, 23 May 2018 08:32:21 +0000
-Message-ID: <40947.c391265741@nixpkgs.nixlore.dev>
-In-Reply-To: <40947@nixpkgs.nixlore.dev>
-References: <40947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.imagelib: init at 20171028
+Date: Wed, 23 May 2018 08:33:27 +0000
+Message-ID: <40910.merged.1527064407@nixpkgs.nixlore.dev>
+In-Reply-To: <40910@nixpkgs.nixlore.dev>
+References: <40910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40947#issuecomment-391265741
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40910
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your investigation!
-
-I think your patch is not working since the `extraCommands` would not be present in the `mkRootLayer` build environment: the image is built because `extraCommands` are not evaluated :)
-This is why a `run-as-root` script is created in the `mkRootLayer` function. So you should also create such kind of script for the `extraCommands` attribute.
-
-Regarding the regression test, you could also reproduce with this expression (which is maybe more close to the issue since is not related to `buildImageWithNixDb`)
-```
-runAsRootExtraCommands = buildImage {
-    name = "runAsRootExtraCommands";
-    contents = [ pkgs.coreutils ];
-    runAsRoot = ''echo "(runAsRoot)" > runAsRoot'';
-    extraCommands = ''echo "extraCommand" > extraCommands'';
-  };
-```
-At run time, we could check these files exist:
-```
-docker run runasrootextracommands cat extraCommands
-docker run runasrootextracommands cat runAsRoot
-```
+Merged into master as cc2ac8a39ebad753d8da6adf4c0d3dd18ec7fa65.
