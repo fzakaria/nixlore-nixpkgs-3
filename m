@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-autosuggestions: 0.4.2 -> 0.4.3
-Date: Wed, 23 May 2018 01:39:41 +0000
-Message-ID: <40949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-autosuggestions: 0.4.2 -> 0.4.3
+Date: Wed, 23 May 2018 01:39:42 +0000
+Message-ID: <40949.patch.6fe032373aa0@nixpkgs.nixlore.dev>
+In-Reply-To: <40949@nixpkgs.nixlore.dev>
+References: <40949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40949/commits/6fe032373aa05f4ccf8c7a1edea762014e0bdbff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 0.4.3 with grep in /nix/store/dvwkp03wvr20n7yf3738hxsl9h1ab02i-zsh-autosuggestions-0.4.3
 - directory tree listing: https://gist.github.com/dd361ac28a6f251b013a1fafa71c394e
 - du listing: https://gist.github.com/cb334bbb9559eb43e36794d276a97db9
-
-
-meta.description for zsh-autosuggestions is: '"Fish shell autosuggestions for Zsh"'.
-
-cc @loskutov for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40949
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/shells/zsh/zsh-autosuggestions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-autosuggestions/default.nix b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
+index 906301110e96..02e25cfdde62 100644
+--- a/pkgs/shells/zsh/zsh-autosuggestions/default.nix
++++ b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zsh-autosuggestions-${version}";
+-  version = "0.4.2";
++  version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "zsh-users";
+     repo = "zsh-autosuggestions";
+     rev = "v${version}";
+-    sha256 = "1yvbhfaaqzhmjmwjh75i1p4mrqp3ksw74bp8lrll81c6zf8bmvig";
++    sha256 = "117m4jk3lgh98k699v00pg554qblpr4pbfvgs0qrgygfx1n1bpl4";
+   };
+ 
+   buildInputs = [ zsh ];
