@@ -1,24 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fplll: 5.2.0 -> 5.2.1, pythonPackages.fpylll: 0.3.0dev -> 0.4.0dev
-Date: Wed, 23 May 2018 16:42:57 +0000
-Message-ID: <40995.rc190320209@nixpkgs.nixlore.dev>
-In-Reply-To: <40995.rc190318850@nixpkgs.nixlore.dev>
-References: <40995@nixpkgs.nixlore.dev> <40995.rc190318850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] electrum and electron-cash: add support for btchip library
+Date: Wed, 23 May 2018 17:18:30 +0000
+Message-ID: <40816.c391429305@nixpkgs.nixlore.dev>
+In-Reply-To: <40816@nixpkgs.nixlore.dev>
+References: <40816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40995#discussion_r190320209
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40816#issuecomment-391429305
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fpylll/default.nix b/pkgs/development/python-modules/fpylll/default.nix
-> @@ -46,6 +46,11 @@ buildPythonPackage rec {
->      py.test
->    '';
->  
-> +  patches = [
-> +    # https://github.com/fplll/fpylll/issues/121
-> +    ./readme-encoding.patch
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40816&attempt_id=40b0b6b4-7caa-4cac-9ba0-c8d02196bee1)
 
-Yeah apparently the author is thinking about cutting a new release that includes that fix, so maybe its worth waiting for that (https://trac.sagemath.org/ticket/25404#comment:8).
+Attempted: pythonPackages.btchip
+
+Partial log (click to expand)
+```
+   char *__pyx_v_a_2d_char_ptr_array[10][20];
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+cvardef.cpp:1074:10: warning: variable ‘__pyx_v_a_2d_char_ptr_ptr_array’ set but not used [-Wunused-but-set-variable]
+   char **__pyx_v_a_2d_char_ptr_ptr_array[10][20];
+          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+==============================
+building of '/nix/store/xpg1zk3gwmlapnsvlmvw3p3zizs7c3ky-python2.7-Cython-0.28.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/mihrcbgm4prc9gw1xxkr4hh6jh6fhfc8-python2.7-hidapi-0.7.99.post21.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/aql3hc2rgsvxa8jhap5lmv0k0nsn98h3-python2.7-btchip-python-0.1.27.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/aql3hc2rgsvxa8jhap5lmv0k0nsn98h3-python2.7-btchip-python-0.1.27.drv' failed
+```
