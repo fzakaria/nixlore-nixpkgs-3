@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] criu: 3.8.1 -> 3.9
-Date: Wed, 23 May 2018 07:53:00 +0000
-Message-ID: <40975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] criu: 3.8.1 -> 3.9
+Date: Wed, 23 May 2018 07:53:01 +0000
+Message-ID: <40975.patch.802c7185f9cb@nixpkgs.nixlore.dev>
+In-Reply-To: <40975@nixpkgs.nixlore.dev>
+References: <40975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40975/commits/802c7185f9cbb4e0a9b324f1060e1a1558001205
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,12 +27,25 @@ These checks were done:
 - found 3.9 with grep in /nix/store/31grlhm7igrgi29fhmndki41a8f87cvs-criu-3.9
 - directory tree listing: https://gist.github.com/5db13cedfd351a5d1fd8ed3d70ccbac3
 - du listing: https://gist.github.com/3a064c8b51705c90c1093a81ab9495ee
-
-
-meta.description for criu is: '"Userspace checkpoint/restore for Linux"'.
-
-cc @thoughtpolice for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40975
-base-commit: 83baf1e977759e1b26db2100afb597f8bf55aa6f
+ pkgs/os-specific/linux/criu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
+index fc7a66dcf1b6..dba495d0dee5 100644
+--- a/pkgs/os-specific/linux/criu/default.nix
++++ b/pkgs/os-specific/linux/criu/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "criu-${version}";
+-  version = "3.8.1";
++  version = "3.9";
+ 
+   src = fetchurl {
+     url    = "http://download.openvz.org/criu/${name}.tar.bz2";
+-    sha256 = "0csyhsc5d6wkcjyvsp6h9x8zxn3zk574s84gfmy3gjagv3nwqd51";
++    sha256 = "0l71lmklr42pc2bj37pkp7y8va8bx42n9f6i4q4idsx4wrdd75fx";
+   };
+ 
+   enableParallelBuilding = true;
