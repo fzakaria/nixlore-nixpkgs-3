@@ -1,38 +1,47 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/22] lxqt-sudo: 0.12.0 -> 0.13.0
-Date: Wed, 23 May 2018 11:15:18 +0000
-Message-ID: <40982.patch.386c75105c2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/22] pcmanfm-qt: 0.12.0 -> 0.13.0
+Date: Wed, 23 May 2018 11:15:19 +0000
+Message-ID: <40982.patch.ef42aa1f9555@nixpkgs.nixlore.dev>
 In-Reply-To: <40982@nixpkgs.nixlore.dev>
 References: <40982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40982/commits/386c75105c2c15972d4808225333c0ac3c1d480a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40982/commits/ef42aa1f95551171e986c49638132ce16785f2f2
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/core/lxqt-sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/core/lxqt-sudo/default.nix b/pkgs/desktops/lxqt/core/lxqt-sudo/default.nix
-index 1eb4b116617a..4dddd7de09bc 100644
---- a/pkgs/desktops/lxqt/core/lxqt-sudo/default.nix
-+++ b/pkgs/desktops/lxqt/core/lxqt-sudo/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix b/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
+index 2df84361a41c..99dace0e42e6 100644
+--- a/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, lxqt, libfm, menu-cache, lxmenu-data }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, lxqt-build-tools, qt5, libfm-qt, menu-cache, lxmenu-data }:
+ 
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "lxqt-sudo";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "lxqt";
-     repo = pname;
-     rev = version;
--    sha256 = "0ql436yb51qwbnj5gbzvqi4rqx4zkmja5rdjs6yavb1x8ggn1jv6";
-+    sha256 = "1gpn3dhmzabx0jrqxq63549sah03kf6bmdc9d9kmg6hyr5xg3i1h";
-   };
- 
+@@ -15,15 +15,15 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [
+     cmake
+     pkgconfig
+-    lxqt.lxqt-build-tools
++    lxqt-build-tools
+   ];
+ 
+   buildInputs = [
+     qt5.qtbase
+     qt5.qttools
+     qt5.qtx11extras
+-    lxqt.libfm-qt
+-    libfm
++    libfm-qt
++    libfm-qt
+     menu-cache
+     lxmenu-data
+   ];
