@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbsd: 0.8.7 -> 0.9.1
-Date: Wed, 23 May 2018 06:35:45 +0000
-Message-ID: <40969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbsd: 0.8.7 -> 0.9.1
+Date: Wed, 23 May 2018 06:35:46 +0000
+Message-ID: <40969.patch.40fde3962efc@nixpkgs.nixlore.dev>
+In-Reply-To: <40969@nixpkgs.nixlore.dev>
+References: <40969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40969/commits/40fde3962efc2e9f6fde2297ad5a97b86ef0426b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 0.9.1 with grep in /nix/store/amj27qbpr0a9n36y9gyrx2dn8zy6rssx-libbsd-0.9.1
 - directory tree listing: https://gist.github.com/6f93438f41b96113bf3e47bedcb45d24
 - du listing: https://gist.github.com/0530b6aedc22a7edf2cdded9077376ab
-
-
-meta.description for libbsd is: '"Common functions found on BSD systems"'.
-
-cc @matthewbauer for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40969
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/development/libraries/libbsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
+index ff9412ceb580..94d34ca9078b 100644
+--- a/pkgs/development/libraries/libbsd/default.nix
++++ b/pkgs/development/libraries/libbsd/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libbsd-${version}";
+-  version = "0.8.7";
++  version = "0.9.1";
+ 
+   src = fetchurl {
+     url = "http://libbsd.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "0c9bl49zs0xdddcwj5dh0lay9sxi2m1yi74848g8p87mb87g2j7m";
++    sha256 = "1957w2wi7iqar978qlfsm220dwywnrh5m58nrnn9zmi74ds3bn2n";
+   };
+ 
+   # darwin changes configure.ac which means we need to regenerate
