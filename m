@@ -1,15 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.0.2 -> 2.1.1
-Date: Wed, 23 May 2018 15:51:51 +0000
-Message-ID: <40972.c391398825@nixpkgs.nixlore.dev>
-In-Reply-To: <40972@nixpkgs.nixlore.dev>
-References: <40972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqlite{,-analyzer}: use the same src
+Date: Wed, 23 May 2018 16:01:06 +0000
+Message-ID: <40945.c391402031@nixpkgs.nixlore.dev>
+In-Reply-To: <40945@nixpkgs.nixlore.dev>
+References: <40945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40972#issuecomment-391398825
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40945#issuecomment-391402031
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry @dtzWill, I didn't see your PR #40888!
+LGTM. Much cleaner now.
