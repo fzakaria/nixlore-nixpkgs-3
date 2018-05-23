@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fplll: 5.2.0 -> 5.2.1, pythonPackages.fpylll: 0.3.0dev -> 0.4.0dev
-Date: Wed, 23 May 2018 15:05:43 +0000
-Message-ID: <40995.c391381881@nixpkgs.nixlore.dev>
-In-Reply-To: <40995@nixpkgs.nixlore.dev>
-References: <40995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2: 2.5.0 -> 2.6.0
+Date: Wed, 23 May 2018 15:06:06 +0000
+Message-ID: <40977.c391382017@nixpkgs.nixlore.dev>
+In-Reply-To: <40977@nixpkgs.nixlore.dev>
+References: <40977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40995#issuecomment-391381881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40977#issuecomment-391382017
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40995&attempt_id=301e3d79-1962-407e-8c51-90f0c076927a)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40977&attempt_id=3c4524f8-b2da-4ef5-8ce2-035d028ed24f)
 
-Attempted: fplll
+Attempted: radare2
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1
-shrinking /nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1/bin/latsieve
-shrinking /nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1/bin/latticegen
-shrinking /nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1/bin/fplll
-shrinking /nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1/lib/libfplll.so.5.0.0
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1/lib  /nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1/bin
-patching script interpreter paths in /nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1
-checking for references to /build in /nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1...
-/nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1
+/nix/store/ssgcilp8ifjbfy9rgpkb7rw5aqkwk6ly-radare2-2.6.0
 ```
