@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qjackctl: 0.5.0 -> 0.5.1
-Date: Wed, 23 May 2018 03:01:56 +0000
-Message-ID: <40957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qjackctl: 0.5.0 -> 0.5.1
+Date: Wed, 23 May 2018 03:01:57 +0000
+Message-ID: <40957.patch.6b5dc5cda09d@nixpkgs.nixlore.dev>
+In-Reply-To: <40957@nixpkgs.nixlore.dev>
+References: <40957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40957/commits/6b5dc5cda09d00a33acf4f4abf5e0fbfb711d0e9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,28 @@ These checks were done:
 - found 0.5.1 with grep in /nix/store/8v1gipr8vnyf6kx68xlxrfkdk226r65q-qjackctl-0.5.1
 - directory tree listing: https://gist.github.com/b33811366209a2de394b82f4c7cec003
 - du listing: https://gist.github.com/5cef67561cc5293a1f1a78504bda18c1
-
-
-meta.description for qjackctl is: '"A Qt application to control the JACK sound server daemon"'.
-
-cc @cillianderoiste for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40957
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/applications/audio/qjackctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/qjackctl/default.nix b/pkgs/applications/audio/qjackctl/default.nix
+index 925078fb3a15..aabd73430100 100644
+--- a/pkgs/applications/audio/qjackctl/default.nix
++++ b/pkgs/applications/audio/qjackctl/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, pkgconfig, alsaLib, libjack2, dbus, qtbase, qttools, qtx11extras }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.5.0";
++  version = "0.5.1";
+   name = "qjackctl-${version}";
+ 
+   # some dependencies such as killall have to be installed additionally
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qjackctl/${name}.tar.gz";
+-    sha256 = "0lx81dfwanc10vrny1vzi0wx73ph82dlz99ffjzsigj3cqzz6x4s";
++    sha256 = "0jw1s4qh4qjxnysddjv3j2lchwlslj9p4iisv9i89d3m7pf1svs4";
+   };
+ 
+   buildInputs = [
