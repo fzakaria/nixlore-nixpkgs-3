@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: 0.8.997 -> 0.8.1014
-Date: Wed, 23 May 2018 06:00:34 +0000
-Message-ID: <40966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.8.997 -> 0.8.1014
+Date: Wed, 23 May 2018 06:00:35 +0000
+Message-ID: <40966.patch.63a24d2c7814@nixpkgs.nixlore.dev>
+In-Reply-To: <40966@nixpkgs.nixlore.dev>
+References: <40966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40966/commits/63a24d2c7814edb679b51bb20f987c165833e224
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 0.8.1014 with grep in /nix/store/wbmvjpsv9nkvgmxa1gycn2c6f6cbx60i-jackett-0.8.1014
 - directory tree listing: https://gist.github.com/9c12511f3c3405355ff8757dd51b9acd
 - du listing: https://gist.github.com/3e5688b0ab698810d090854a3ed4340a
-
-
-meta.description for jackett is: '"API Support for your favorite torrent trackers."'.
-
-cc @edwtjo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40966
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index ef4b82396937..5a87c423f4f7 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jackett-${version}";
+-  version = "0.8.997";
++  version = "0.8.1014";
+ 
+   src = fetchurl {
+     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
+-    sha256 = "0a0viv3aw33kvj9z2fmqacvk2prv8dbdnk85b3xa4knp8cvsva6w";
++    sha256 = "0pvm9q8dpavkgsv180mw4y6555iixjv5s7mnmai9xzjspjpf264k";
+   };
+ 
+   buildInputs = [ makeWrapper ];
