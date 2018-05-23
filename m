@@ -1,15 +1,18 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.0.2 -> 2.1.1
-Date: Wed, 23 May 2018 22:22:35 +0000
-Message-ID: <40972.c391515882@nixpkgs.nixlore.dev>
-In-Reply-To: <40972@nixpkgs.nixlore.dev>
-References: <40972@nixpkgs.nixlore.dev>
+Subject: Enable schedutil cpufreq governor in default kernel builds?
+Date: Wed, 23 May 2018 22:32:26 +0000
+Message-ID: <41003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40972#issuecomment-391515882
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41003
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries! :heart:
+Could we set CONFIG_CPU_FREQ_GOV_SCHEDUTIL=m in default kernel builds?
+
+Schedutil is a fairly new cpufreq governor which makes use of the cpu scheduler utilization data.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41003
