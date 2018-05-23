@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beegfs/module: Fix a typo in meta.conf generation
-Date: Wed, 23 May 2018 15:23:58 +0000
-Message-ID: <40979.merged.1527089038@nixpkgs.nixlore.dev>
-In-Reply-To: <40979@nixpkgs.nixlore.dev>
-References: <40979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2: 2.5.0 -> 2.6.0
+Date: Wed, 23 May 2018 15:24:20 +0000
+Message-ID: <40977.c391388856@nixpkgs.nixlore.dev>
+In-Reply-To: <40977@nixpkgs.nixlore.dev>
+References: <40977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40979
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40977#issuecomment-391388856
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96c81d2fdd69e5e43861c87b837a783f21ca8837.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40977&attempt_id=1be220fc-9b14-4453-a339-c6913d5aec2c)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: radare2
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
