@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvm: factor out compiler-rt, fix libstdcxxStdenv sanitizer headers
-Date: Wed, 23 May 2018 00:21:45 +0000
-Message-ID: <39743.c391181749@nixpkgs.nixlore.dev>
-In-Reply-To: <39743@nixpkgs.nixlore.dev>
-References: <39743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gams: init at 25.02
+Date: Wed, 23 May 2018 08:26:50 +0000
+Message-ID: <39603.merged.1527064010@nixpkgs.nixlore.dev>
+In-Reply-To: <39603@nixpkgs.nixlore.dev>
+References: <39603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39743#issuecomment-391181749
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39603
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW initial musl testing looks good! Woo! :+1:
+Merged into master as be4b3e89e5a7f7ac1bdb88404768764cdeacc270.
