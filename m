@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qsynth: 0.5.0 -> 0.5.1
-Date: Wed, 23 May 2018 02:41:47 +0000
-Message-ID: <40954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qsynth: 0.5.0 -> 0.5.1
+Date: Wed, 23 May 2018 02:41:48 +0000
+Message-ID: <40954.patch.bbbd9e251b61@nixpkgs.nixlore.dev>
+In-Reply-To: <40954@nixpkgs.nixlore.dev>
+References: <40954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40954/commits/bbbd9e251b61084e19ed43b94372aec5d7feb64c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,30 @@ These checks were done:
 - found 0.5.1 with grep in /nix/store/v9m2gbw7l68qb4m5milqc8d2wfrafx97-qsynth-0.5.1
 - directory tree listing: https://gist.github.com/f7434d80382444c8ae9ba52dd07e27a7
 - du listing: https://gist.github.com/1c209e5c3a841d8d8e1d3257c2dad992
-
-
-meta.description for qsynth is: '"Fluidsynth GUI"'.
-
-cc @cillianderoiste for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40954
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/applications/audio/qsynth/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/qsynth/default.nix b/pkgs/applications/audio/qsynth/default.nix
+index 71f41f87009e..f98547ed46f2 100644
+--- a/pkgs/applications/audio/qsynth/default.nix
++++ b/pkgs/applications/audio/qsynth/default.nix
+@@ -2,15 +2,15 @@
+ 
+ stdenv.mkDerivation  rec {
+   name = "qsynth-${version}";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qsynth/${name}.tar.gz";
+-    sha256 = "1sr6vrz8z9r99j9xcix86lgcqldragb2ajmq1bnhr58d99sda584";
++    sha256 = "0kpk1rnhbifbvm4xvw8i0d4ksk78pf505qvg08k89kqkg32494ap";
+   };
+ 
+   # cmake is looking for qsynth.desktop.in and fails if it doesn't find it
+-  # seems like a bug and can presumable go in the next version after 0.5.0
++  # seems like a bug and can presumable go in the next version after 0.5.1
+   postPatch = ''
+     mv src/qsynth.desktop src/qsynth.desktop.in
+   '';
