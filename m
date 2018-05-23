@@ -1,27 +1,35 @@
-From: "shmish111" <shmish111@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dd-agent doesn't allow many config options
-Date: Wed, 23 May 2018 10:38:03 +0000
-Message-ID: <40980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Slimserver: Fix media scanning & transcoding (backport)
+Date: Wed, 23 May 2018 10:40:48 +0000
+Message-ID: <40981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40980
-X-GitHub-Login: shmish111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40981
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I need my dd-agent config to have `non_local_traffic: yes` but https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/monitoring/dd-agent/dd-agent.nix#L8 only allows overriding of some specific options. Looks from history that there used to be an option to add lines but it has been removed. This means for one thing that I can't access dogstatsd from docker containers :-(
+Backport of #40778
 
-### Steps to reproduce
+Fixes some serious bugs in slimserver.
 
+###### Things done
 
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/40980
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40981
+base-commit: 9062afb7cb78721a9663b6f0fc7fcdfb606ae6c7
