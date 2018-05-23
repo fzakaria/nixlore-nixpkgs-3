@@ -1,35 +1,55 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] haskell-generic-builder: Add extra framework dirs
-Date: Wed, 23 May 2018 14:41:44 +0000
-Message-ID: <40996.patch.513cd3de0e05@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] haskell generic builder: `setupHaskellDepends` should be `nativeBuildInputs
+Date: Wed, 23 May 2018 14:41:45 +0000
+Message-ID: <40996.patch.e1b9419dec7f@nixpkgs.nixlore.dev>
 In-Reply-To: <40996@nixpkgs.nixlore.dev>
 References: <40996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40996/commits/513cd3de0e05fa25b08b4bf52e6389e406916190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40996/commits/e1b9419dec7fa09a4d08482ed8156b4bba90bd51
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just like with the other `--extra-*` flags, cc/ld-wrapper already handles
-this, but we need to make Cabal aware so that the haskell builds have
-the correct metadata.
+This is because they are just for Setup.hs, so they are just used at build time
+and completely isolated from the normal components' dependencies.
+
+This was previous implemented in 8a8f0408cd9b7fdda1095718107c800057658c44, but
+reverted in e69c7f56419589c0d3296e81f47032fa813cca4b because it broken
+setup-depends non-cross in haskell shell environments (custom Setup.hs in cross
+shell environments has never worked). This version adds a special native
+exception to avoid that breakage.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/generic-builder.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index f08130a3157a..80d3bec38e7d 100644
+index 80d3bec38e7d..0a668fd38ca7 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -248,6 +248,9 @@ stdenv.mkDerivation ({
-       if [ -d "$p/lib" ]; then
-         configureFlags+=" --extra-lib-dirs=$p/lib"
-       fi
-+      if [[ -d "$p/Library/Frameworks" ]]; then
-+        configureFlags+=" --extra-framework-dirs=$p/Library/Frameworks"
-+      fi
-     done
-   ''
-   # only use the links hack if we're actually building dylibs. otherwise, the
+@@ -169,18 +169,22 @@ let
+                         optionals doCheck testPkgconfigDepends ++ optionals doBenchmark benchmarkPkgconfigDepends;
+ 
+   nativeBuildInputs = [ ghc nativeGhc removeReferencesTo ] ++ optional (allPkgconfigDepends != []) pkgconfig ++
++                      setupHaskellDepends ++
+                       buildTools ++ libraryToolDepends ++ executableToolDepends;
+   propagatedBuildInputs = buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends;
+-  otherBuildInputs = setupHaskellDepends ++ extraLibraries ++ librarySystemDepends ++ executableSystemDepends ++
++  otherBuildInputs = extraLibraries ++ librarySystemDepends ++ executableSystemDepends ++
+                      allPkgconfigDepends ++
+                      optionals doCheck (testDepends ++ testHaskellDepends ++ testSystemDepends ++ testToolDepends) ++
+                      optionals doBenchmark (benchmarkDepends ++ benchmarkHaskellDepends ++ benchmarkSystemDepends ++ benchmarkToolDepends);
++
+   allBuildInputs = propagatedBuildInputs ++ otherBuildInputs;
+ 
+   haskellBuildInputs = stdenv.lib.filter isHaskellPkg allBuildInputs;
+   systemBuildInputs = stdenv.lib.filter isSystemPkg allBuildInputs;
+ 
+-  ghcEnv = ghc.withPackages (p: haskellBuildInputs);
++  # When not cross compiling, also include Setup.hs dependencies.
++  ghcEnv = ghc.withPackages (p:
++    haskellBuildInputs ++ stdenv.lib.optional (!isCross) setupHaskellDepends);
+ 
+   setupCommand = "./Setup";
+ 
