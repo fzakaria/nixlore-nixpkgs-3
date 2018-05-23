@@ -1,13 +1,13 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] llvm: factor out compiler-rt, fix libstdcxxStdenv sanitizer headers
-Date: Tue, 22 May 2018 23:59:26 +0000
-Message-ID: <39743.rc190089062@nixpkgs.nixlore.dev>
+Date: Wed, 23 May 2018 00:14:07 +0000
+Message-ID: <39743.rc190091328@nixpkgs.nixlore.dev>
 In-Reply-To: <39743.rc190070058@nixpkgs.nixlore.dev>
 References: <39743@nixpkgs.nixlore.dev> <39743.rc190070058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39743#discussion_r190089062
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39743#discussion_r190091328
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    # Clang expects to find sanitizer libraries and headers in its own prefix
 >      postInstall = ''
 
-I'll see if it's possible to get away with `-L` and `-isystem` for these. The approach taken here was based on the existing code and the expectations of the clang developers, but it isn't necessarily impossible to do otherwise. If it works out, how would I go about injecting them gracefully?
+Sounds good! If it's a big deal, we can look into it later--don't mean to push all of our LLVM-related TODO's onto your PR! :grin:
 
-e: Wait, now I think I get what @Ericson2314 was suggesting. Will experiment.
+But if you don't mind taking a look that'd be great! Thanks!
