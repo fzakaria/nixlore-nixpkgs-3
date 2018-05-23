@@ -1,33 +1,30 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetch-kde-qt: Store downloaded files directly in nix/store
-Date: Wed, 23 May 2018 13:10:51 +0000
-Message-ID: <40987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetch-kde-qt: Store downloaded files directly in nix/store
+Date: Wed, 23 May 2018 13:10:52 +0000
+Message-ID: <40987.patch.ed3e78102c95@nixpkgs.nixlore.dev>
+In-Reply-To: <40987@nixpkgs.nixlore.dev>
+References: <40987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40987/commits/ed3e78102c952e595b0e91c7049805ec6e909978
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Prevents redownloading files :)
-
-@ttuegel
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/fetch-kde-qt.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40987
-base-commit: c9d18a235c6297b99e750b85138cc9c06e27d458
+diff --git a/maintainers/scripts/fetch-kde-qt.sh b/maintainers/scripts/fetch-kde-qt.sh
+index 1357f87aaa5d..931a03339062 100755
+--- a/maintainers/scripts/fetch-kde-qt.sh
++++ b/maintainers/scripts/fetch-kde-qt.sh
+@@ -40,6 +40,7 @@ gawk -F , "{ print \$1 }" $csv | sort | uniq | while read name; do
+     filename=$(gawk -F , "/^$name,$latestVersion,/ { print \$4 }" $csv)
+     url="${src:2}"
+     sha256=$(nix-hash --type sha256 --base32 --flat "$src")
++    nix-store --add "$src" > /dev/null
+     cat >>"$SRCS" <<EOF
+   $name = {
+     version = "$latestVersion";
