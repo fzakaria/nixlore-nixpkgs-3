@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jgmenu: 0.8.2 -> 0.9
-Date: Wed, 23 May 2018 05:58:33 +0000
-Message-ID: <40965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jgmenu: 0.8.2 -> 0.9
+Date: Wed, 23 May 2018 05:58:34 +0000
+Message-ID: <40965.patch.a999e0ab2c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <40965@nixpkgs.nixlore.dev>
+References: <40965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40965/commits/a999e0ab2c1f88670063792438d32e3424efc7d3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 0.9 with grep in /nix/store/ka2zxzryv20bs8rxfwk8g8jdji6iq5vx-jgmenu-0.9
 - directory tree listing: https://gist.github.com/16eca43055545a3b99c07f19da8575e9
 - du listing: https://gist.github.com/3840e7d84d3f33c8feeb0235bfdcdd9b
-
-
-meta.description for jgmenu is: '"Small X11 menu intended to be used with openbox and tint2"'.
-
-cc @romildo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40965
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/applications/misc/jgmenu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/jgmenu/default.nix b/pkgs/applications/misc/jgmenu/default.nix
+index ffb898b265c2..78f90a4ffa6b 100644
+--- a/pkgs/applications/misc/jgmenu/default.nix
++++ b/pkgs/applications/misc/jgmenu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jgmenu-${version}";
+-  version = "0.8.2";
++  version = "0.9";
+ 
+   src = fetchFromGitHub {
+     owner = "johanmalm";
+     repo = "jgmenu";
+     rev = "v${version}";
+-    sha256 = "0nflj4fcpz7rcd1s0zlyi5ikxjykkmz3p5w4gzica1fdbyn2l7x3";
++    sha256 = "17xxz5qyz92sjppsvzjl2v012yb3s5p519cv8xf2hd41j7sh9ym1";
+   };
+ 
+   nativeBuildInputs = [
