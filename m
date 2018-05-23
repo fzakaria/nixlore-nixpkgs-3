@@ -1,117 +1,80 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] springlobby: minor changes
-Date: Tue, 22 May 2018 23:47:44 +0000
-Message-ID: <40946.patch.7d4af112640b@nixpkgs.nixlore.dev>
-In-Reply-To: <40946@nixpkgs.nixlore.dev>
-References: <40946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dockerTools: fixes extraCommands for mkRootLayer.
+Date: Wed, 23 May 2018 00:01:13 +0000
+Message-ID: <40947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40946/commits/7d4af112640bf2bd931e3a79ab26d218061e817c
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40947
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/spring/springlobby.nix | 75 ++++++++++++++++++++-----------
- 1 file changed, 48 insertions(+), 27 deletions(-)
+The extraCommands was, previously, simply put in the body of the script
+using nix expansion `${extraCommands}` (which looks exactly like bash
+expansion!).
 
-diff --git a/pkgs/games/spring/springlobby.nix b/pkgs/games/spring/springlobby.nix
-index 34db9492a726..91af84e69c15 100644
---- a/pkgs/games/spring/springlobby.nix
-+++ b/pkgs/games/spring/springlobby.nix
-@@ -1,46 +1,67 @@
- { stdenv, fetchurl, cmake, wxGTK30, openal, pkgconfig, curl, libtorrentRasterbar
- , libpng, libX11, gettext, bash, gawk, boost, libnotify, gtk2, doxygen
--, makeWrapper, glib, minizip, alure, pcre, jsoncpp, buildFHSUserEnv, SDL2, libGLU, curlFull }:
--let
--  version = "0.264";
-+, makeWrapper, glib, minizip, alure, pcre, jsoncpp, buildFHSUserEnv, SDL2
-+, libGLU, curlFull }:
- 
--  meta = with stdenv.lib; {
--    homepage = http://springlobby.info/;
--    repositories.git = git://github.com/springlobby/springlobby.git;
--    description = "Cross-platform lobby client for the Spring RTS project";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ phreedom qknight domenkozar ];
--    platforms = platforms.linux;
--  };
-+let
-   springlobby = stdenv.mkDerivation rec {
-     name = "springlobby-${version}";
--    inherit version;
--    inherit meta;
-+    version = "0.264";
- 
-     src = fetchurl {
-       url = "http://www.springlobby.info/tarballs/springlobby-${version}.tar.bz2";
-       sha256 = "5d3c98169a4c9106dd6f112823cfa0e44846cedca3920050151472bfb75561c4";
-     };
- 
--    nativeBuildInputs = [ pkgconfig ];
-+    nativeBuildInputs = [
-+      cmake
-+      doxygen
-+      makeWrapper
-+      pkgconfig
-+    ];
-+    
-     buildInputs = [
--      cmake wxGTK30 openal curl gettext libtorrentRasterbar pcre jsoncpp
--      boost libpng libX11 libnotify gtk2 doxygen makeWrapper glib minizip alure
-+      alure
-+      boost
-+      curl
-+      doxygen
-+      gettext
-+      glib
-+      gtk2
-+      jsoncpp
-+      libX11
-+      libnotify
-+      libpng
-+      libtorrentRasterbar
-+      minizip
-+      openal
-+      pcre
-+      wxGTK30
-     ];
- 
--    patches = [ ./revert_58b423e.patch ]; # Allows springLobby to continue using system installed spring until #707 is fixed
-+    patches = [
-+      # Allows springLobby to continue using system installed spring until
-+      # https://github.com/springlobby/springlobby/issues/707 is fixed:
-+      ./revert_58b423e.patch
-+    ];
- 
-     enableParallelBuilding = true;
- 
--    postInstall = ''
--      wrapProgram $out/bin/springlobby
--    '';
--
-+    postInstall = "wrapProgram $out/bin/springlobby";
-+    
-+    meta = with stdenv.lib; {
-+      description = "Cross-platform lobby client for the Spring RTS project";
-+      homepage = http://springlobby.info/;
-+      license = licenses.gpl2Plus;
-+      maintainers = with maintainers; [ phreedom qknight domenkozar ];
-+      platforms = platforms.linux;
-+    };
-   };
- in
--  buildFHSUserEnv {
--    name = "springlobby";
--    targetPkgs = pkgs: [ springlobby SDL2 libGLU openal curlFull ];
--    runScript = "springlobby";
--    inherit meta;
--  }
-+
-+buildFHSUserEnv {
-+  name = "springlobby";
-+  targetPkgs = _: [ curlFull libGLU openal SDL2 springlobby ];
-+  runScript = "springlobby";
-+  inherit (springlobby) meta;
-+}
+This causes issues like in #34779 where scripts will eventually create
+invalid bash.
+
+The solution used was to use `$extraCommands` the way `mkPureLayer`
+does, by using the variable from the environment instead of expanding
+it inside the script.
+
+ * * *
+
+Fixes #34779
+
+###### Motivation for this change
+
+See #34779, this fixes it.
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - 🆖 macOS
+   - ❌ other Linux distributions
+- ✔️ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ❌ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- 🆖 Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This was verified using this:
+
+`nix-build -I nixpkgs=/path/to/checkout/of/nixpkgs repro.nix`
+
+Using this `repro.nix`:
+```nix
+with import <nixpkgs> {};
+  dockerTools.buildImageWithNixDb {
+    name = "nix";
+    contents = [
+      coreutils
+      nix
+    ];
+    runAsRoot = ''
+      #!${pkgs.stdenv.shell}
+      echo "everything is working fine"
+    '';
+    config = {
+      Env = [ "NIX_PAGER=cat" ];
+    };
+  }
+```
+This is now verified in a nixos test
+```
+NIX_PATH=nixpkgs=/path/to/checkout/of/nixpkgs nix-build '<nixpkgs/nixos/tests/docker-tools.nix>'
+```
+Apply the test before the fix to verify the test tests for regression.
+
+---
+
+*cc @nlewo (who seemed to work on the docker tooling a bunch)*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40947
+base-commit: d96cc05a6008b5cd7e6cf97f347def7ca9cce0db
