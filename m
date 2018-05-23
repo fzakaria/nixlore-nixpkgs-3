@@ -1,23 +1,21 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes: 1.9.1 -> 1.10
-Date: Wed, 23 May 2018 13:32:39 +0000
-Message-ID: <38445.c391347810@nixpkgs.nixlore.dev>
+Date: Wed, 23 May 2018 14:49:26 +0000
+Message-ID: <38445.c391375755@nixpkgs.nixlore.dev>
 In-Reply-To: <38445@nixpkgs.nixlore.dev>
 References: <38445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38445#issuecomment-391347810
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38445#issuecomment-391375755
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@steveeJ and others. Have a look at my branch here: https://github.com/johanot/nixpkgs/tree/kube-1.10 .. I did the following:
+Ah, @johanot , you beat me! I too have a similar branch here https://github.com/azazel75/nixpkgs/tree/kube-1.10 . All the enabled tests pass.
 
-1. rebase with master
-2. updated to kubernetes v1.10.3
-3. updated dockerTools.pullImage statements to pull by digest as @srhb pointed out
-4. updated kube-dns and kube-dashboard revisions
-5. fixed (what seemed to be) the actual problem with the test cases. Various kube components were running out of memory while the tests were running. https://github.com/johanot/nixpkgs/commit/7a83df08365350838a291b6f91a481073ad6f942
+From what I can see, the differences between ou two branches are the follow:
 
-Can you verify that the test cases run clean for you after pulling my changes? If so, we can start squashing/cherry-picking. :)
+- You've set VMs memory to 2GB and I to 1.5GB 
+- I've updated not only the addons versions but also the difinition jsons as they are shipped in 1.10.3
+- I've kept the etcd update from @steveeJ patch
