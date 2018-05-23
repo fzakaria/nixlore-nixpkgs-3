@@ -1,19 +1,17 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] springlobby: 0.255 -> 0.264 with buildFHSUserEnv
-Date: Wed, 23 May 2018 09:23:53 +0000
-Message-ID: <40946.c391281467@nixpkgs.nixlore.dev>
-In-Reply-To: <40946@nixpkgs.nixlore.dev>
-References: <40946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ids: information when to use static uids/gids
+Date: Wed, 23 May 2018 09:24:52 +0000
+Message-ID: <40806.r122500464@nixpkgs.nixlore.dev>
+In-Reply-To: <40806@nixpkgs.nixlore.dev>
+References: <40806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40946#issuecomment-391281467
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40806#pullrequestreview-122500464
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the clumsy commit. I don't have much experience with nix yet.
+Approved.
 
-I would like to use this approach, since it allows to use multiple versions of the engine at the same time. Also at least in the past, I had problems with games running out of sync because it was compiled with a different compiler version.
-
-Fixing the packaged spring engine is definitely worth a try, too.
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
