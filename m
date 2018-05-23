@@ -1,10 +1,12 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dockerTools: fixes extraCommands for mkRootLayer.
-Date: Wed, 23 May 2018 00:01:13 +0000
-Message-ID: <40947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dockerTools: fixes extraCommands for mkRootLayer.
+Date: Wed, 23 May 2018 00:01:14 +0000
+Message-ID: <40947.patch.60737bd31985@nixpkgs.nixlore.dev>
+In-Reply-To: <40947@nixpkgs.nixlore.dev>
+References: <40947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40947/commits/60737bd31985116b7cce47f221e8568e66ab73e0
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,64 +19,36 @@ expansion!).
 This causes issues like in #34779 where scripts will eventually create
 invalid bash.
 
-The solution used was to use `$extraCommands` the way `mkPureLayer`
-does, by using the variable from the environment instead of expanding
-it inside the script.
+The solution is to use a script like `run-as-root`.
 
  * * *
 
 Fixes #34779
-
-###### Motivation for this change
-
-See #34779, this fixes it.
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - 🆖 macOS
-   - ❌ other Linux distributions
-- ✔️ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ❌ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- 🆖 Tested execution of all binary files (usually in `./result/bin/`)
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/docker/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-This was verified using this:
-
-`nix-build -I nixpkgs=/path/to/checkout/of/nixpkgs repro.nix`
-
-Using this `repro.nix`:
-```nix
-with import <nixpkgs> {};
-  dockerTools.buildImageWithNixDb {
-    name = "nix";
-    contents = [
-      coreutils
-      nix
-    ];
-    runAsRoot = ''
-      #!${pkgs.stdenv.shell}
-      echo "everything is working fine"
-    '';
-    config = {
-      Env = [ "NIX_PAGER=cat" ];
-    };
-  }
-```
-This is now verified in a nixos test
-```
-NIX_PATH=nixpkgs=/path/to/checkout/of/nixpkgs nix-build '<nixpkgs/nixos/tests/docker-tools.nix>'
-```
-Apply the test before the fix to verify the test tests for regression.
-
----
-
-*cc @nlewo (who seemed to work on the docker tooling a bunch)*
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40947
-base-commit: d96cc05a6008b5cd7e6cf97f347def7ca9cce0db
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 374b71d42a39..34af6ad65b9f 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -360,7 +360,9 @@ rec {
+     extraCommands ? ""
+   }:
+     # Generate an executable script from the `runAsRoot` text.
+-    let runAsRootScript = shellScript "run-as-root.sh" runAsRoot;
++    let
++      runAsRootScript = shellScript "run-as-root.sh" runAsRoot;
++      extraCommandsScript = shellScript "extra-commands.sh" extraCommands;
+     in runWithOverlay {
+       name = "docker-layer-${name}";
+ 
+@@ -398,7 +400,7 @@ rec {
+       '';
+ 
+       postUmount = ''
+-        (cd layer; eval "${extraCommands}")
++        (cd layer; ${extraCommandsScript})
+ 
+         echo "Packing layer..."
+         mkdir $out
