@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redshift: 1.11 -> 1.12
-Date: Wed, 23 May 2018 02:45:03 +0000
-Message-ID: <40955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redshift: 1.11 -> 1.12
+Date: Wed, 23 May 2018 02:45:04 +0000
+Message-ID: <40955.patch.5c76ea68b84b@nixpkgs.nixlore.dev>
+In-Reply-To: <40955@nixpkgs.nixlore.dev>
+References: <40955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40955/commits/5c76ea68b84bf8d97ec15e5d8d717143d7ec183f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,12 +29,27 @@ These checks were done:
 - found 1.12 with grep in /nix/store/vqswdrqvi3xal1glhvr6v9zsr5sr4jlx-redshift-1.12
 - directory tree listing: https://gist.github.com/c74af938c0883f174e37490cc75bdd47
 - du listing: https://gist.github.com/e9328410b87b5cff576fd12cc6120fb6
-
-
-meta.description for redshift is: '"Screen color temperature manager"'.
-
-cc @yegortimoshenko for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40955
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/applications/misc/redshift/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+index dc31da671e95..dcc8300550f4 100644
+--- a/pkgs/applications/misc/redshift/default.nix
++++ b/pkgs/applications/misc/redshift/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "redshift-${version}";
+-  version = "1.11";
++  version = "1.12";
+ 
+   src = fetchFromGitHub {
+     owner = "jonls";
+     repo = "redshift";
+     rev = "v${version}";
+-    sha256 = "0jfi4wqklqw2rm0r2xwalyzir88zkdvqj0z5id0l5v20vsrfiiyj";
++    sha256 = "12cb4gaqkybp4bkkns8pam378izr2mwhr2iy04wkprs2v92j7bz6";
+   };
+ 
+   patches = [
