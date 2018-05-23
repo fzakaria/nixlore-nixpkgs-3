@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pan: 0.144 -> 0.145
-Date: Wed, 23 May 2018 04:16:10 +0000
-Message-ID: <40963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pan: 0.144 -> 0.145
+Date: Wed, 23 May 2018 04:16:11 +0000
+Message-ID: <40963.patch.ea2a019f52f6@nixpkgs.nixlore.dev>
+In-Reply-To: <40963@nixpkgs.nixlore.dev>
+References: <40963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40963/commits/ea2a019f52f670d381a44f9a10469e1691f8ef33
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,28 @@ These checks were done:
 - found 0.145 with grep in /nix/store/myvdzpw4h622lqfbssrqq8iv0jlgmr3x-pan-0.145
 - directory tree listing: https://gist.github.com/71c7135618028b366312a29248169c8f
 - du listing: https://gist.github.com/ab2cc751a6e4bb701fc4e8d6836d398e
-
-
-meta.description for pan is: '"A GTK+-based Usenet newsreader good at both text and binaries"'.
-
-cc @edolstra for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40963
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/applications/networking/newsreaders/pan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/newsreaders/pan/default.nix b/pkgs/applications/networking/newsreaders/pan/default.nix
+index 1d913118433e..916bd36ba54c 100644
+--- a/pkgs/applications/networking/newsreaders/pan/default.nix
++++ b/pkgs/applications/networking/newsreaders/pan/default.nix
+@@ -7,14 +7,14 @@
+ 
+ assert spellChecking -> gtkspell3 != null;
+ 
+-let version = "0.144"; in
++let version = "0.145"; in
+ 
+ stdenv.mkDerivation {
+   name = "pan-${version}";
+ 
+   src = fetchurl {
+     url = "http://pan.rebelbase.com/download/releases/${version}/source/pan-${version}.tar.bz2";
+-    sha256 = "0l07y75z8jxhbmfv28slw81gjncs7i89x7fq44zif7xhq5vy7yli";
++    sha256 = "1b4wamv33hprghcjk903bpvnd233yxyrm18qnh13alc8h1553nk8";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
