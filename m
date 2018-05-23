@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radare2: 2.5.0 -> 2.6.0
-Date: Wed, 23 May 2018 09:45:34 +0000
-Message-ID: <40977.c391287946@nixpkgs.nixlore.dev>
-In-Reply-To: <40977@nixpkgs.nixlore.dev>
-References: <40977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqlite{,-analyzer}: use the same src
+Date: Wed, 23 May 2018 09:49:17 +0000
+Message-ID: <40945.r122510031@nixpkgs.nixlore.dev>
+In-Reply-To: <40945@nixpkgs.nixlore.dev>
+References: <40945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40977#issuecomment-391287946
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40945#pullrequestreview-122510031
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My build on staging is still going on.
+Approved.
+
+Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
