@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "gmarmstrong" <gmarmstrong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 7.6p1 -> 7.7p1
-Date: Wed, 23 May 2018 06:23:06 +0000
-Message-ID: <40967.c391233885@nixpkgs.nixlore.dev>
-In-Reply-To: <40967@nixpkgs.nixlore.dev>
-References: <40967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Remove "free and secure" from Discord description
+Date: Wed, 23 May 2018 06:33:14 +0000
+Message-ID: <40968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40967#issuecomment-391233885
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40968
+X-GitHub-Login: gmarmstrong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40967&attempt_id=741ec070-f5aa-405e-aa8d-09ee20499189)
+Changed Discord package description to remove "free and secure". We can't vouch for its security, but it's not "free" in the sense that most users would read this description. Haven't tested this locally since it's only changing a package description.
 
-Attempted: openssh
-
-Partial log (click to expand)
-```
-/nix/store/5lkrw9dnsgy62qm1ampvww1c5n1pdm4b-coreutils-8.29/bin/install -c -m 644 sftp-server.8.out /nix/store/n0kwlyfbnrn5axpxvlybyr67lmp7dcm6-openssh-7.7p1/share/man/man8/sftp-server.8
-/nix/store/5lkrw9dnsgy62qm1ampvww1c5n1pdm4b-coreutils-8.29/bin/install -c -m 644 ssh-keysign.8.out /nix/store/n0kwlyfbnrn5axpxvlybyr67lmp7dcm6-openssh-7.7p1/share/man/man8/ssh-keysign.8
-/nix/store/5lkrw9dnsgy62qm1ampvww1c5n1pdm4b-coreutils-8.29/bin/install -c -m 644 ssh-pkcs11-helper.8.out /nix/store/n0kwlyfbnrn5axpxvlybyr67lmp7dcm6-openssh-7.7p1/share/man/man8/ssh-pkcs11-helper.8
-/nix/store/5lkrw9dnsgy62qm1ampvww1c5n1pdm4b-coreutils-8.29/bin/mkdir -p /nix/store/n0kwlyfbnrn5axpxvlybyr67lmp7dcm6-openssh-7.7p1/etc/ssh
-post-installation fixup
-gzipping man pages under /nix/store/n0kwlyfbnrn5axpxvlybyr67lmp7dcm6-openssh-7.7p1/share/man/
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n0kwlyfbnrn5axpxvlybyr67lmp7dcm6-openssh-7.7p1/libexec  /nix/store/n0kwlyfbnrn5axpxvlybyr67lmp7dcm6-openssh-7.7p1/bin
-patching script interpreter paths in /nix/store/n0kwlyfbnrn5axpxvlybyr67lmp7dcm6-openssh-7.7p1
-/nix/store/n0kwlyfbnrn5axpxvlybyr67lmp7dcm6-openssh-7.7p1/bin/ssh-copy-id: interpreter directive changed from "/bin/sh" to "/nix/store/r8bx3qf1bpncb14i9gzma4vr089pc3pv-bash-4.4-p19/bin/sh"
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40968
+base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
