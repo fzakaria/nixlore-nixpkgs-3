@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-du: init at 0.1.1
-Date: Wed, 23 May 2018 08:20:55 +0000
-Message-ID: <40896.c391262525@nixpkgs.nixlore.dev>
-In-Reply-To: <40896@nixpkgs.nixlore.dev>
-References: <40896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tree: init at 0.18.0
+Date: Wed, 23 May 2018 08:23:19 +0000
+Message-ID: <40924.c391263158@nixpkgs.nixlore.dev>
+In-Reply-To: <40924@nixpkgs.nixlore.dev>
+References: <40924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40896#issuecomment-391262525
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40924#issuecomment-391263158
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. Too bad macOS does not allow to nest those like Linux does.
+@jD91mZM2 :sweat_smile: cool, you totally fooled me. Guess I've become a little sensitive after seeing too much fake stuff recently...
