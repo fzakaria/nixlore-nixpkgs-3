@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2018.04.23.00 -> 2018.05.21.00
-Date: Wed, 23 May 2018 07:18:38 +0000
-Message-ID: <40970.c391245761@nixpkgs.nixlore.dev>
-In-Reply-To: <40970@nixpkgs.nixlore.dev>
-References: <40970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: 7.6p1 -> 7.7p1
+Date: Wed, 23 May 2018 07:18:48 +0000
+Message-ID: <40967.c391245796@nixpkgs.nixlore.dev>
+In-Reply-To: <40967@nixpkgs.nixlore.dev>
+References: <40967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40970#issuecomment-391245761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40967#issuecomment-391245796
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40970&attempt_id=7a396e4e-ddae-41c3-bc74-ddee5d25db45)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40967&attempt_id=93ea7f67-5d8a-44b3-9e90-d46dd161197d)
 
-Attempted: folly
+Attempted: tests.nix-ssh-serve, tests.openssh, tests.initrd-network-ssh
+
+The following builds were skipped because they don't evaluate on aarch64-linux: tests.ssh-keys
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/1n1389p7aqmgw058nvjqhmn2hkn0ds5w-folly-2018.05.21.00
-shrinking /nix/store/1n1389p7aqmgw058nvjqhmn2hkn0ds5w-folly-2018.05.21.00/lib/libfolly.so.57.0.0
-shrinking /nix/store/1n1389p7aqmgw058nvjqhmn2hkn0ds5w-folly-2018.05.21.00/lib/libfollybenchmark.so.57.0.0
-shrinking /nix/store/1n1389p7aqmgw058nvjqhmn2hkn0ds5w-folly-2018.05.21.00/lib/libfollyinit.so.57.0.0
-shrinking /nix/store/1n1389p7aqmgw058nvjqhmn2hkn0ds5w-folly-2018.05.21.00/lib/libfollylogging.so.57.0.0
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1n1389p7aqmgw058nvjqhmn2hkn0ds5w-folly-2018.05.21.00/lib
-patching script interpreter paths in /nix/store/1n1389p7aqmgw058nvjqhmn2hkn0ds5w-folly-2018.05.21.00
-checking for references to /build in /nix/store/1n1389p7aqmgw058nvjqhmn2hkn0ds5w-folly-2018.05.21.00...
-/nix/store/1n1389p7aqmgw058nvjqhmn2hkn0ds5w-folly-2018.05.21.00
+test script finished in 33.87s
+cleaning up
+killing server (pid 627)
+killing client (pid 640)
+killing server_lazy (pid 653)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/208979whv5zyif19xlbq6hiv30jw2674-vm-test-run-nix-ssh-serve
+/nix/store/nz2zhjjhf4p4pxx77fh24vxlw5hwh9b4-vm-test-run-openssh
+/nix/store/aw0f66ljjs8yv66w4yvni88288k77654-vm-test-run-initrd-network-ssh
 ```
