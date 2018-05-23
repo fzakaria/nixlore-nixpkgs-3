@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.typing-extensions: init at 3.6.5
-Date: Wed, 23 May 2018 12:30:54 +0000
-Message-ID: <40983.rc190226849@nixpkgs.nixlore.dev>
-In-Reply-To: <40983.patch.7a91b25dd9ff@nixpkgs.nixlore.dev>
-References: <40983@nixpkgs.nixlore.dev> <40983.patch.7a91b25dd9ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqlite{,-analyzer}: use the same src
+Date: Wed, 23 May 2018 12:32:32 +0000
+Message-ID: <40945.rc190227293@nixpkgs.nixlore.dev>
+In-Reply-To: <40945.rc190081392@nixpkgs.nixlore.dev>
+References: <40945@nixpkgs.nixlore.dev> <40945.rc190081392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40983#discussion_r190226849
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40945#discussion_r190227293
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+> @@ -1,29 +1,40 @@
 > [...]
-> +  version = "3.6.5";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "09xxykw8mk30r0g33r2gy5qlqw3sqj5vkp6h7nh0flp59hxqw2hw";
-> +  };
-> +
-> +  buildInputs = [ typing ];
+> -  buildInputs = [ zlib ] ++ optionals interactive [ readline ncurses ];
+> +  nativeBuildInputs = [ tcl ];
+> +  buildInputs = [ zlib ]
+> +    ++ optionals interactive [ readline ncurses ];
+>  
+> -  configureFlags = [ "--enable-threadsafe" ] ++ optional interactive "--enable-readline";
+> +  configureFlags = [
+> +    "--disable-tcl"
 
-test dependency? build dependency, run-time dependency?
+Sounds like it could use a comment.
