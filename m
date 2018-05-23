@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "ghc, haskell infra: #40642 direct to master"
-Date: Wed, 23 May 2018 07:40:21 +0000
-Message-ID: <40973.merged.1527061221@nixpkgs.nixlore.dev>
-In-Reply-To: <40973@nixpkgs.nixlore.dev>
-References: <40973@nixpkgs.nixlore.dev>
+Subject: Re: Python: `No module named pkg_resources` in develop mode
+Date: Wed, 23 May 2018 07:41:44 +0000
+Message-ID: <40971.c391251668@nixpkgs.nixlore.dev>
+In-Reply-To: <40971@nixpkgs.nixlore.dev>
+References: <40971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40973
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40971#issuecomment-391251668
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83baf1e977759e1b26db2100afb597f8bf55aa6f.
+I've updated the previous issue with some details on the sudo aspect of the problem. Even with ` sudo -E` I get the error. As a workaround, I run `sudo nix-shell` and it seems ok.
