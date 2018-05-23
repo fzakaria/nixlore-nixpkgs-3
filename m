@@ -1,17 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: staruml: unable to load old files, broken devtools, locale warnings
-Date: Wed, 23 May 2018 13:16:44 +0000
-Message-ID: <40585.c391342657@nixpkgs.nixlore.dev>
-In-Reply-To: <40585@nixpkgs.nixlore.dev>
-References: <40585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: fix cross compiling for v4, v5, v6.
+Date: Wed, 23 May 2018 18:53:41 +0000
+Message-ID: <40604.c391458358@nixpkgs.nixlore.dev>
+In-Reply-To: <40604@nixpkgs.nixlore.dev>
+References: <40604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40585#issuecomment-391342657
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40604#issuecomment-391458358
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe it depended on an older version of glibc and so it was already in memory when libsystemd was loaded but ofc depending on a later glibc.
-
-I don't understand your thought process. What do you mean by it already being in memory? Any new executable you create from updating the dependencies of your derivation will have a unique store path, and shouldn't try to load any unreferenced libraries. The RPATH and LD_LIBRARY_PATH should be unrelated to other versions of the same application.
+@Ericson2314 started doing this in acc9843691c936bb807fb6c5c88e0b41782d6c29 it seems.
