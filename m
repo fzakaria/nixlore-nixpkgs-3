@@ -1,15 +1,17 @@
-From: "phile314" <phile314@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Slimserver: Fix media scanning & transcoding
-Date: Wed, 23 May 2018 10:41:57 +0000
-Message-ID: <40778.c391302715@nixpkgs.nixlore.dev>
-In-Reply-To: <40778@nixpkgs.nixlore.dev>
-References: <40778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.screengrab: 1.97 -> 1.98
+Date: Wed, 23 May 2018 10:59:57 +0000
+Message-ID: <40953.c391306810@nixpkgs.nixlore.dev>
+In-Reply-To: <40953@nixpkgs.nixlore.dev>
+References: <40953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40778#issuecomment-391302715
-X-GitHub-Login: phile314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40953#issuecomment-391306810
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review :-) Fixed commit messages and opened a separate PR for the backport.
+@r-ryantm I am going to submit a PR to update LXQt to the recently released 0.13.0 version, and that includes `lxqt.screengrab`.
+
+Therefore I suggest to not update the LXQt components individually this time.
