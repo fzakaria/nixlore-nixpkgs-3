@@ -1,15 +1,31 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gmsh fails to run due to missing shared library
-Date: Wed, 23 May 2018 12:48:28 +0000
-Message-ID: <40976.c391334019@nixpkgs.nixlore.dev>
-In-Reply-To: <40976@nixpkgs.nixlore.dev>
-References: <40976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pylibconfig2: 0.2.4 -> 0.2.5
+Date: Wed, 23 May 2018 13:00:16 +0000
+Message-ID: <40985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40976#issuecomment-391334019
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40985
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fast response. Maybe it's a good idea to add platforms field to the expression, as @GrahamcOfBorg fails to build for `aarch64` and `x86_64-darwin.
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40985
+base-commit: c9d18a235c6297b99e750b85138cc9c06e27d458
