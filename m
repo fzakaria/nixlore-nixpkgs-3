@@ -1,291 +1,265 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] treewide: Less {cc,bintools}-wrapper eta expansion
-Date: Wed, 23 May 2018 04:09:18 +0000
-Message-ID: <40961.patch.25e866a7fe36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] llvm: Starting to fix Clang wrapping and stdenv building for cross
+Date: Wed, 23 May 2018 04:09:19 +0000
+Message-ID: <40961.patch.acc9843691c9@nixpkgs.nixlore.dev>
 In-Reply-To: <40961@nixpkgs.nixlore.dev>
 References: <40961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40961/commits/25e866a7fe36045470e27a9b320703a35266d889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40961/commits/acc9843691c936bb807fb6c5c88e0b41782d6c29
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also makes the LLVM ones more correct
 ---
- .../compilers/llvm/3.7/default.nix            | 10 ++---
- .../compilers/llvm/3.8/default.nix            | 10 ++---
- .../compilers/llvm/3.9/default.nix            | 10 ++---
- pkgs/development/compilers/llvm/4/default.nix | 10 ++---
- pkgs/development/compilers/llvm/5/default.nix | 10 ++---
- pkgs/development/compilers/llvm/6/default.nix | 10 ++---
- pkgs/top-level/all-packages.nix               | 44 ++++++++++---------
- 7 files changed, 41 insertions(+), 63 deletions(-)
+ pkgs/development/compilers/llvm/3.7/default.nix |  6 ++++--
+ pkgs/development/compilers/llvm/3.8/default.nix | 10 +++++++---
+ pkgs/development/compilers/llvm/3.9/default.nix | 10 +++++++---
+ pkgs/development/compilers/llvm/4/default.nix   |  6 ++++--
+ pkgs/development/compilers/llvm/5/default.nix   |  6 ++++--
+ pkgs/development/compilers/llvm/6/default.nix   |  6 ++++--
+ pkgs/top-level/all-packages.nix                 | 12 ++++++++++++
+ 7 files changed, 42 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/3.7/default.nix b/pkgs/development/compilers/llvm/3.7/default.nix
-index 5cac04c044de..3003a773cc60 100644
+index 3003a773cc60..8f73645afc06 100644
 --- a/pkgs/development/compilers/llvm/3.7/default.nix
 +++ b/pkgs/development/compilers/llvm/3.7/default.nix
-@@ -1,5 +1,5 @@
+@@ -1,5 +1,7 @@
  { newScope, stdenv, libstdcxxHook, cmake, libxml2, python2, isl, fetchurl
--, overrideCC, wrapCC, ccWrapperFun, darwin
-+, overrideCC, wrapCCWith, darwin
+ , overrideCC, wrapCCWith, darwin
++, buildLlvmPackages # ourself, but from the previous stage, for cross
++, targetLlvmPackages # ourself, but from the next stage, for cross
  }:
  
  let
-@@ -27,17 +27,13 @@ let
+@@ -34,7 +36,7 @@ let
  
-     clang = if stdenv.cc.isGNU then self.libstdcxxClang else self.libcxxClang;
- 
--    libstdcxxClang = ccWrapperFun {
-+    libstdcxxClang = wrapCCWith {
+     libcxxClang = wrapCCWith {
        cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ libstdcxxHook ];
+-      extraPackages = [ self.libcxx self.libcxxabi ];
++      extraPackages = [ targetLlvmPackages.libcxx targetLlvmPackages.libcxxabi ];
      };
  
--    libcxxClang = ccWrapperFun {
-+    libcxxClang = wrapCCWith {
-       cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ self.libcxx self.libcxxabi ];
-     };
+     stdenv = stdenv.override (drv: {
+@@ -44,7 +46,7 @@ let
  
+     libcxxStdenv = stdenv.override (drv: {
+       allowedRequisites = null;
+-      cc = self.libcxxClang;
++      cc = buildLlvmPackages.libcxxClang;
+     });
+ 
+     lldb = callPackage ./lldb.nix {};
 diff --git a/pkgs/development/compilers/llvm/3.8/default.nix b/pkgs/development/compilers/llvm/3.8/default.nix
-index 9e37f93dbddc..6cb2c5676d05 100644
+index 6cb2c5676d05..a5f3b7759517 100644
 --- a/pkgs/development/compilers/llvm/3.8/default.nix
 +++ b/pkgs/development/compilers/llvm/3.8/default.nix
-@@ -1,4 +1,4 @@
--{ newScope, stdenv, libstdcxxHook, isl, fetchurl, overrideCC, wrapCC, ccWrapperFun, darwin }:
-+{ newScope, stdenv, libstdcxxHook, isl, fetchurl, overrideCC, wrapCCWith, darwin }:
+@@ -1,4 +1,8 @@
+-{ newScope, stdenv, libstdcxxHook, isl, fetchurl, overrideCC, wrapCCWith, darwin }:
++{ newScope, stdenv, libstdcxxHook, isl, fetchurl, overrideCC, wrapCCWith, darwin
++, buildLlvmPackages # ourself, but from the previous stage, for cross
++, targetLlvmPackages # ourself, but from the next stage, for cross
++}:
++
  let
    callPackage = newScope (self // { inherit stdenv isl version fetch; });
  
-@@ -26,17 +26,13 @@ let
+@@ -33,7 +37,7 @@ let
  
-     clang = if stdenv.cc.isGNU then self.libstdcxxClang else self.libcxxClang;
- 
--    libstdcxxClang = ccWrapperFun {
-+    libstdcxxClang = wrapCCWith {
+     libcxxClang = wrapCCWith {
        cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ libstdcxxHook ];
+-      extraPackages = [ self.libcxx self.libcxxabi ];
++      extraPackages = [ targetLlvmPackages.libcxx targetLlvmPackages.libcxxabi ];
      };
  
--    libcxxClang = ccWrapperFun {
-+    libcxxClang = wrapCCWith {
-       cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ self.libcxx self.libcxxabi ];
-     };
+     stdenv = stdenv.override (drv: {
+@@ -43,7 +47,7 @@ let
  
+     libcxxStdenv = stdenv.override (drv: {
+       allowedRequisites = null;
+-      cc = self.libcxxClang;
++      cc = buildLlvmPackages.libcxxClang;
+     });
+ 
+     lldb = callPackage ./lldb.nix {};
 diff --git a/pkgs/development/compilers/llvm/3.9/default.nix b/pkgs/development/compilers/llvm/3.9/default.nix
-index a675bcceb1c9..7d2ecd1a1563 100644
+index 7d2ecd1a1563..4b69996473d4 100644
 --- a/pkgs/development/compilers/llvm/3.9/default.nix
 +++ b/pkgs/development/compilers/llvm/3.9/default.nix
-@@ -1,4 +1,4 @@
--{ newScope, stdenv, libstdcxxHook, isl, fetchurl, overrideCC, wrapCC, ccWrapperFun, darwin }:
-+{ newScope, stdenv, libstdcxxHook, isl, fetchurl, overrideCC, wrapCCWith, darwin }:
+@@ -1,4 +1,8 @@
+-{ newScope, stdenv, libstdcxxHook, isl, fetchurl, overrideCC, wrapCCWith, darwin }:
++{ newScope, stdenv, libstdcxxHook, isl, fetchurl, overrideCC, wrapCCWith, darwin
++, buildLlvmPackages # ourself, but from the previous stage, for cross
++, targetLlvmPackages # ourself, but from the next stage, for cross
++}:
++
  let
    callPackage = newScope (self // { inherit stdenv isl version fetch; });
  
-@@ -26,17 +26,13 @@ let
+@@ -33,7 +37,7 @@ let
  
-     clang = if stdenv.cc.isGNU then self.libstdcxxClang else self.libcxxClang;
- 
--    libstdcxxClang = ccWrapperFun {
-+    libstdcxxClang = wrapCCWith {
+     libcxxClang = wrapCCWith {
        cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ libstdcxxHook ];
+-      extraPackages = [ self.libcxx self.libcxxabi ];
++      extraPackages = [ targetLlvmPackages.libcxx targetLlvmPackages.libcxxabi ];
      };
  
--    libcxxClang = ccWrapperFun {
-+    libcxxClang = wrapCCWith {
-       cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ self.libcxx self.libcxxabi ];
-     };
+     stdenv = stdenv.override (drv: {
+@@ -43,7 +47,7 @@ let
  
+     libcxxStdenv = stdenv.override (drv: {
+       allowedRequisites = null;
+-      cc = self.libcxxClang;
++      cc = buildLlvmPackages.libcxxClang;
+     });
+ 
+     lldb = callPackage ./lldb.nix {};
 diff --git a/pkgs/development/compilers/llvm/4/default.nix b/pkgs/development/compilers/llvm/4/default.nix
-index 562f9e3457dd..c92a1d84c0c5 100644
+index c92a1d84c0c5..594397bdbbc0 100644
 --- a/pkgs/development/compilers/llvm/4/default.nix
 +++ b/pkgs/development/compilers/llvm/4/default.nix
-@@ -1,5 +1,5 @@
+@@ -1,6 +1,8 @@
  { lowPrio, newScope, stdenv, targetPlatform, cmake, libstdcxxHook
--, libxml2, python2, isl, fetchurl, overrideCC, wrapCC, ccWrapperFun
-+, libxml2, python2, isl, fetchurl, overrideCC, wrapCCWith
+ , libxml2, python2, isl, fetchurl, overrideCC, wrapCCWith
  , darwin
++, buildLlvmPackages # ourself, but from the previous stage, for cross
++, targetLlvmPackages # ourself, but from the next stage, for cross
  }:
  
-@@ -40,17 +40,13 @@ let
+ let
+@@ -47,7 +49,7 @@ let
  
-     clang = if stdenv.cc.isGNU then self.libstdcxxClang else self.libcxxClang;
- 
--    libstdcxxClang = ccWrapperFun {
-+    libstdcxxClang = wrapCCWith {
+     libcxxClang = wrapCCWith {
        cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ libstdcxxHook ];
+-      extraPackages = [ self.libcxx self.libcxxabi ];
++      extraPackages = [ targetLlvmPackages.libcxx targetLlvmPackages.libcxxabi ];
      };
  
--    libcxxClang = ccWrapperFun {
-+    libcxxClang = wrapCCWith {
-       cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ self.libcxx self.libcxxabi ];
-     };
+     stdenv = stdenv.override (drv: {
+@@ -57,7 +59,7 @@ let
  
+     libcxxStdenv = stdenv.override (drv: {
+       allowedRequisites = null;
+-      cc = self.libcxxClang;
++      cc = buildLlvmPackages.libcxxClang;
+     });
+ 
+     lld = callPackage ./lld.nix {};
 diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
-index 13e1d2308f8c..63fb98316513 100644
+index 63fb98316513..1f7619f7a371 100644
 --- a/pkgs/development/compilers/llvm/5/default.nix
 +++ b/pkgs/development/compilers/llvm/5/default.nix
-@@ -1,5 +1,5 @@
+@@ -1,6 +1,8 @@
  { lowPrio, newScope, stdenv, targetPlatform, cmake, libstdcxxHook
--, libxml2, python2, isl, fetchurl, overrideCC, wrapCC, ccWrapperFun
-+, libxml2, python2, isl, fetchurl, overrideCC, wrapCCWith
+ , libxml2, python2, isl, fetchurl, overrideCC, wrapCCWith
  , darwin
++, buildLlvmPackages # ourself, but from the previous stage, for cross
++, targetLlvmPackages # ourself, but from the next stage, for cross
  }:
  
-@@ -40,17 +40,13 @@ let
+ let
+@@ -47,7 +49,7 @@ let
  
-     clang = if stdenv.cc.isGNU then self.libstdcxxClang else self.libcxxClang;
- 
--    libstdcxxClang = ccWrapperFun {
-+    libstdcxxClang = wrapCCWith {
+     libcxxClang = wrapCCWith {
        cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ libstdcxxHook ];
+-      extraPackages = [ self.libcxx self.libcxxabi ];
++      extraPackages = [ targetLlvmPackages.libcxx targetLlvmPackages.libcxxabi ];
      };
  
--    libcxxClang = ccWrapperFun {
-+    libcxxClang = wrapCCWith {
-       cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ self.libcxx self.libcxxabi ];
-     };
+     stdenv = stdenv.override (drv: {
+@@ -57,7 +59,7 @@ let
  
+     libcxxStdenv = stdenv.override (drv: {
+       allowedRequisites = null;
+-      cc = self.libcxxClang;
++      cc = buildLlvmPackages.libcxxClang;
+     });
+ 
+     lld = callPackage ./lld.nix {};
 diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
-index cfa9e9e15fcf..61fee1542e77 100644
+index 61fee1542e77..be26a38e32ec 100644
 --- a/pkgs/development/compilers/llvm/6/default.nix
 +++ b/pkgs/development/compilers/llvm/6/default.nix
-@@ -1,5 +1,5 @@
+@@ -1,6 +1,8 @@
  { lowPrio, newScope, stdenv, targetPlatform, cmake, libstdcxxHook
--, libxml2, python2, isl, fetchurl, overrideCC, wrapCC, ccWrapperFun
-+, libxml2, python2, isl, fetchurl, overrideCC, wrapCCWith
+ , libxml2, python2, isl, fetchurl, overrideCC, wrapCCWith
  , darwin
++, buildLlvmPackages # ourself, but from the previous stage, for cross
++, targetLlvmPackages # ourself, but from the next stage, for cross
  }:
  
-@@ -40,17 +40,13 @@ let
+ let
+@@ -47,7 +49,7 @@ let
  
-     clang = if stdenv.cc.isGNU then self.libstdcxxClang else self.libcxxClang;
- 
--    libstdcxxClang = ccWrapperFun {
-+    libstdcxxClang = wrapCCWith {
+     libcxxClang = wrapCCWith {
        cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ libstdcxxHook ];
+-      extraPackages = [ self.libcxx self.libcxxabi ];
++      extraPackages = [ targetLlvmPackages.libcxx targetLlvmPackages.libcxxabi ];
      };
  
--    libcxxClang = ccWrapperFun {
-+    libcxxClang = wrapCCWith {
-       cc = self.clang-unwrapped;
--      /* FIXME is this right? */
--      inherit (stdenv.cc) bintools libc nativeTools nativeLibc;
-       extraPackages = [ self.libcxx self.libcxxabi ];
-     };
+     stdenv = stdenv.override (drv: {
+@@ -57,7 +59,7 @@ let
  
+     libcxxStdenv = stdenv.override (drv: {
+       allowedRequisites = null;
+-      cc = self.libcxxClang;
++      cc = buildLlvmPackages.libcxxClang;
+     });
+ 
+     lld = callPackage ./lld.nix {};
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c0d48780d32..c6d02b487f45 100644
+index c6d02b487f45..fb3d0942e473 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6996,42 +6996,46 @@ with pkgs;
+@@ -6706,30 +6706,40 @@ with pkgs;
  
-   wla-dx = callPackage ../development/compilers/wla-dx { };
+   llvmPackages_37 = callPackage ../development/compilers/llvm/3.7 ({
+     inherit (stdenvAdapters) overrideCC;
++    buildLlvmPackages = buildPackages.llvmPackages_37;
++    targetLlvmPackages = targetPackages.llvmPackages_37;
+   } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+     stdenv = overrideCC stdenv gcc6;
+   });
  
--  wrapCCWith = { name ? "", cc, bintools, libc, extraBuildCommands ? "" }:
--      ccWrapperFun rec {
-+  wrapCCWith =
-+    { cc
-+    , # This should be the only bintools runtime dep with this sort of logic. The
-+      # Others should instead delegate to the next stage's choice with
-+      # `targetPackages.stdenv.cc.bintools`. This one is different just to
-+      # provide the default choice, avoiding infinite recursion.
-+      bintools ? if targetPlatform.isDarwin then darwin.binutils else binutils
-+    , libc ? bintools.libc
-+    , ...
-+    } @ extraArgs:
-+      callPackage ../build-support/cc-wrapper (let self = {
-     nativeTools = targetPlatform == hostPlatform && stdenv.cc.nativeTools or false;
-     nativeLibc = targetPlatform == hostPlatform && stdenv.cc.nativeLibc or false;
-     nativePrefix = stdenv.cc.nativePrefix or "";
--    noLibc = !nativeLibc && (libc == null);
-+    noLibc = !self.nativeLibc && (self.libc == null);
+   llvmPackages_38 = callPackage ../development/compilers/llvm/3.8 ({
+     inherit (stdenvAdapters) overrideCC;
++    buildLlvmPackages = buildPackages.llvmPackages_38;
++    targetLlvmPackages = targetPackages.llvmPackages_38;
+   } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+     stdenv = overrideCC stdenv gcc6;
+   });
  
-     isGNU = cc.isGNU or false;
-     isClang = cc.isClang or false;
+   llvmPackages_39 = callPackage ../development/compilers/llvm/3.9 ({
+     inherit (stdenvAdapters) overrideCC;
++    buildLlvmPackages = buildPackages.llvmPackages_39;
++    targetLlvmPackages = targetPackages.llvmPackages_39;
+   } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+     stdenv = overrideCC stdenv gcc6;
+   });
  
--    inherit name cc bintools libc extraBuildCommands;
--  };
--
--  ccWrapperFun = callPackage ../build-support/cc-wrapper;
--  bintoolsWrapperFun = callPackage ../build-support/bintools-wrapper;
-+    inherit cc bintools libc;
-+  } // extraArgs; in self);
+   llvmPackages_4 = callPackage ../development/compilers/llvm/4 ({
+     inherit (stdenvAdapters) overrideCC;
++    buildLlvmPackages = buildPackages.llvmPackages_4;
++    targetLlvmPackages = targetPackages.llvmPackages_4;
+   } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+     stdenv = overrideCC stdenv gcc6;
+   });
  
-   wrapCC = cc: wrapCCWith {
--    name = lib.optionalString (targetPlatform != hostPlatform) "gcc-cross-wrapper";
-     inherit cc;
--    # This should be the only bintools runtime dep with this sort of logic. The
--    # Others should instead delegate to the next stage's choice with
--    # `targetPackages.stdenv.cc.bintools`. This one is different just to
--    # provide the default choice, avoiding infinite recursion.
--    bintools = if targetPlatform.isDarwin then darwin.binutils else binutils;
--    libc = if targetPlatform != hostPlatform then libcCross else stdenv.cc.libc;
-   };
+   llvmPackages_5 = callPackage ../development/compilers/llvm/5 ({
+     inherit (stdenvAdapters) overrideCC;
++    buildLlvmPackages = buildPackages.llvmPackages_5;
++    targetLlvmPackages = targetPackages.llvmPackages_5;
+   } // stdenv.lib.optionalAttrs stdenv.isDarwin {
+     cmake = cmake.override {
+       isBootstrap = true;
+@@ -6743,6 +6753,8 @@ with pkgs;
  
--  wrapBintoolsWith = { bintools, libc, extraBuildCommands ? "" }: bintoolsWrapperFun {
-+  wrapBintoolsWith =
-+    { bintools
-+    , libc ? if targetPlatform != hostPlatform then libcCross else stdenv.cc.libc
-+    , ...
-+    } @ extraArgs:
-+      callPackage ../build-support/bintools-wrapper (let self = {
-     nativeTools = targetPlatform == hostPlatform && stdenv.cc.nativeTools or false;
-     nativeLibc = targetPlatform == hostPlatform && stdenv.cc.nativeLibc or false;
-     nativePrefix = stdenv.cc.nativePrefix or "";
- 
--    noLibc = (libc == null);
-+    noLibc = (self.libc == null);
- 
--    inherit bintools libc extraBuildCommands;
--  };
-+    inherit bintools libc;
-+  } // extraArgs; in self);
- 
-   # prolog
-   yap = callPackage ../development/compilers/yap { };
-@@ -7637,11 +7641,9 @@ with pkgs;
-     noSysDirs = (targetPlatform != buildPlatform) || noSysDirs;
-   };
-   binutils = wrapBintoolsWith {
--    libc = if targetPlatform != hostPlatform then libcCross else stdenv.cc.libc;
-     bintools = binutils-unwrapped;
-   };
-   binutils_nogold = lowPrio (wrapBintoolsWith {
--    libc = if targetPlatform != hostPlatform then libcCross else stdenv.cc.libc;
-     bintools = binutils-unwrapped.override {
-       gold = false;
-     };
+   llvmPackages_6 = callPackage ../development/compilers/llvm/6 ({
+     inherit (stdenvAdapters) overrideCC;
++    buildLlvmPackages = buildPackages.llvmPackages_6;
++    targetLlvmPackages = targetPackages.llvmPackages_6;
+   } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+     stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
+   });
