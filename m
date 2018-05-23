@@ -1,17 +1,31 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove "free and secure" from Discord description
-Date: Wed, 23 May 2018 07:09:15 +0000
-Message-ID: <40968.c391243657@nixpkgs.nixlore.dev>
-In-Reply-To: <40968@nixpkgs.nixlore.dev>
-References: <40968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2018.04.23.00 -> 2018.05.21.00
+Date: Wed, 23 May 2018 07:15:14 +0000
+Message-ID: <40970.c391245007@nixpkgs.nixlore.dev>
+In-Reply-To: <40970@nixpkgs.nixlore.dev>
+References: <40970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40968#issuecomment-391243657
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40970#issuecomment-391245007
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cross-platform bit _is_ true, why not change it to something like
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40970&attempt_id=e4230163-0660-4189-876c-8a8d5f105114)
 
-> All-in-one cross-platform voice and text chat for gamers
+The following builds were skipped because they don't evaluate on x86_64-darwin: folly
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
