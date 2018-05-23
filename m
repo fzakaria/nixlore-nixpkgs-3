@@ -1,31 +1,54 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.8.997 -> 0.8.1014
-Date: Wed, 23 May 2018 07:18:55 +0000
-Message-ID: <40966.c391245839@nixpkgs.nixlore.dev>
-In-Reply-To: <40966@nixpkgs.nixlore.dev>
-References: <40966@nixpkgs.nixlore.dev>
+Subject: Python: `No module named pkg_resources` in develop mode
+Date: Wed, 23 May 2018 07:21:14 +0000
+Message-ID: <40971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40966#issuecomment-391245839
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40971
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40966&attempt_id=ed66f301-6756-48ee-9433-c282ad919e46)
+## Issue description
 
-Attempted: jackett
+As I am trying to quickly iterate/debug a package (the systemwide python package install works fine but I want to run it in develop mode to debug its interactions with other components) I want to add to nixpkgs, I've written this shell.nix :
+```
+with import <nixpkgs> {};
 
-Partial log (click to expand)
+pythonPackages.buildPythonApplication {
+  name = "mininet";
+  version="alpha";
+
+  propagatedBuiltInputs = [ 
+    pythonPackages.setuptools 
+  ];
+  src = ./.;
+
+}
+
 ```
-  CC       libmonosgen_static_la-sgen-debug.lo
-  CC       libmonosgen_static_la-sgen-descriptor.lo
-  CC       libmonosgen_static_la-sgen-fin-weak-hash.lo
-  CC       libmonosgen_static_la-sgen-gc.lo
-  CC       libmonosgen_static_la-sgen-gchandles.lo
-  CC       libmonosgen_static_la-sgen-gray.lo
-  CC       libmonosgen_static_la-sgen-hash-table.lo
-building of '/nix/store/d0zz8i6m9vfmslflc8ng399sb0cs7vwa-mono-5.0.1.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/sdyx1a8n8n3v7c7lnnjca6fwpqzn6s67-jackett-0.8.1014.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/sdyx1a8n8n3v7c7lnnjca6fwpqzn6s67-jackett-0.8.1014.drv' failed
+Then I run `$ nix-shell` and starts the python application called `mn`. If I start it with just `mn`, it starts ok but doesn't have the right to communicate with the other components. If I start it with sudo it fails with
 ```
+sudo mn -v debug --switch ovsk
+Traceback (most recent call last):
+  File "/run/user/1000/tmp.pz8zG9r521/bin/mn", line 4, in <module>
+    __import__('pkg_resources').require('mininet===2.3.0d1')
+ImportError: No module named pkg_resources
+```
+I've seen that some packages tend to write
+```
+    postInstall = ''
+      echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
+      echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/mgmt/__init__.py
+    '';
+```
+not sure that would work in nix-shell ?
+
+@FRidh any idea as how to fix it or work around ? I need to make frequent changes to the python code so I insist on the develop mode `src=./.;`.
+
+## Technical details
+nixos-unstable
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40971
