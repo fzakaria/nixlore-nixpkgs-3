@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pan: 0.144 -> 0.145
-Date: Wed, 23 May 2018 04:36:02 +0000
-Message-ID: <40963.c391217582@nixpkgs.nixlore.dev>
-In-Reply-To: <40963@nixpkgs.nixlore.dev>
-References: <40963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qjackctl: 0.5.0 -> 0.5.1
+Date: Wed, 23 May 2018 04:36:40 +0000
+Message-ID: <40957.c391217674@nixpkgs.nixlore.dev>
+In-Reply-To: <40957@nixpkgs.nixlore.dev>
+References: <40957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40963#issuecomment-391217582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40957#issuecomment-391217674
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40963&attempt_id=36f9fb2a-a92a-4216-ba60-3547654ac196)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40957&attempt_id=a825f622-d8ef-4c22-a9f2-a825b14b20b4)
 
-Attempted: pan
+Attempted: qjackctl
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/pan-0.145/po'
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/h6lmicihmnpwy86j9ii48b09f6r2dxbd-pan-0.145
-shrinking /nix/store/h6lmicihmnpwy86j9ii48b09f6r2dxbd-pan-0.145/bin/.pan-wrapped
-gzipping man pages under /nix/store/h6lmicihmnpwy86j9ii48b09f6r2dxbd-pan-0.145/share/man/
+shrinking RPATHs of ELF executables and libraries in /nix/store/qjc9dylqnpy4w1v0q4qn6mgrbla0avbi-qjackctl-0.5.1
+shrinking /nix/store/qjc9dylqnpy4w1v0q4qn6mgrbla0avbi-qjackctl-0.5.1/bin/qjackctl
+gzipping man pages under /nix/store/qjc9dylqnpy4w1v0q4qn6mgrbla0avbi-qjackctl-0.5.1/share/man/
 strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h6lmicihmnpwy86j9ii48b09f6r2dxbd-pan-0.145/bin
-patching script interpreter paths in /nix/store/h6lmicihmnpwy86j9ii48b09f6r2dxbd-pan-0.145
-checking for references to /build in /nix/store/h6lmicihmnpwy86j9ii48b09f6r2dxbd-pan-0.145...
+stripping (with command strip and flags -S) in /nix/store/qjc9dylqnpy4w1v0q4qn6mgrbla0avbi-qjackctl-0.5.1/bin
+patching script interpreter paths in /nix/store/qjc9dylqnpy4w1v0q4qn6mgrbla0avbi-qjackctl-0.5.1
+checking for references to /build in /nix/store/qjc9dylqnpy4w1v0q4qn6mgrbla0avbi-qjackctl-0.5.1...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/qjc9dylqnpy4w1v0q4qn6mgrbla0avbi-qjackctl-0.5.1
 ```
