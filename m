@@ -1,27 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel: add darwin support
-Date: Wed, 23 May 2018 17:59:22 +0000
-Message-ID: <40990.rc190344359@nixpkgs.nixlore.dev>
-In-Reply-To: <40990.rc190248344@nixpkgs.nixlore.dev>
-References: <40990@nixpkgs.nixlore.dev> <40990.rc190248344@nixpkgs.nixlore.dev>
+Date: Wed, 23 May 2018 18:00:09 +0000
+Message-ID: <40990.rc190344634@nixpkgs.nixlore.dev>
+In-Reply-To: <40990.rc190250519@nixpkgs.nixlore.dev>
+References: <40990@nixpkgs.nixlore.dev> <40990.rc190250519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40990#discussion_r190344359
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40990#discussion_r190344634
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/darwin.patch b/pkgs/development/tools/build-managers/bazel/darwin.patch
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+> @@ -25,21 +27,52 @@ stdenv.mkDerivation rec {
 > [...]
-> + function get_realpath() {
-> +     local previous="$1"
-> +-    local next=$(readlink "${previous}")
-> ++    local next=$(readlink "${previous}" | sed -e 's/\n//g')
-> +     while [ -n "${next}" ]; do
-> +         previous="${next}"
-> +-        next=$(readlink "${previous}")
-> ++        next=$(readlink "${previous}" | sed -e 's/\n//g')
+> +    echo "build --copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --copt=\"/g')\"" >> .bazelrc
+> +    echo "build --host_copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt=\"/g')\"" >> .bazelrc
+> +    echo "build --linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt=\"-Wl,/g')\"" >> .bazelrc
+> +    echo "build --host_linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --host_linkopt=\"-Wl,/g')\"" >> .bazelrc
+> +    sed -i -e "348 a --copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --copt=\"/g')\" \\\\" scripts/bootstrap/compile.sh
+> +    sed -i -e "348 a --host_copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt=\"/g')\" \\\\" scripts/bootstrap/compile.sh
+> +    sed -i -e "348 a --linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt=\"-Wl,/g')\" \\\\" scripts/bootstrap/compile.sh
+> +    sed -i -e "348 a --host_linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --host_linkopt=\"-Wl,/g')\" \\\\" scripts/bootstrap/compile.sh
 
-Yeah, that sounds _very_ weird.
+We may need to open an issue with Bazel on this. Does this just affect builds of bazel itself or also projects building with bazel?
