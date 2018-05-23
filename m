@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.screengrab: 1.97 -> 1.98
-Date: Wed, 23 May 2018 02:32:28 +0000
-Message-ID: <40953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.screengrab: 1.97 -> 1.98
+Date: Wed, 23 May 2018 02:32:29 +0000
+Message-ID: <40953.patch.f24520952628@nixpkgs.nixlore.dev>
+In-Reply-To: <40953@nixpkgs.nixlore.dev>
+References: <40953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40953/commits/f24520952628d44a58753726db82155746bdae0e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 1.98 with grep in /nix/store/hgy3ncxwp7851g1g7m8kg640znbhrr3y-screengrab-1.98
 - directory tree listing: https://gist.github.com/6db94f3126e2883e05f5b53cf9e3af99
 - du listing: https://gist.github.com/a11eeed43fddba66cf93ac04adb0737c
-
-
-meta.description for lxqt.screengrab is: '"Crossplatform tool for fast making screenshots"'.
-
-cc @romildo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40953
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/desktops/lxqt/optional/screengrab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/optional/screengrab/default.nix b/pkgs/desktops/lxqt/optional/screengrab/default.nix
+index 3c4bebf39fd9..e4c4b49844a2 100644
+--- a/pkgs/desktops/lxqt/optional/screengrab/default.nix
++++ b/pkgs/desktops/lxqt/optional/screengrab/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "screengrab-${version}";
+-  version = "1.97";
++  version = "1.98";
+ 
+   src = fetchFromGitHub {
+     owner = "QtDesktop";
+     repo = "screengrab";
+     rev = version;
+-    sha256 = "0qhdxnv1pz745qgvdv5x7kyfx9dz9rrq0wxyfimppzxcszv4pl2z";
++    sha256 = "1y3r29220z6y457cajpad3pjnr883smbvh0kai8hc5hh4k4kxs6v";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
