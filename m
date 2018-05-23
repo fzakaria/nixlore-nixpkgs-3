@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] folly: 2018.04.23.00 -> 2018.05.21.00
-Date: Wed, 23 May 2018 06:59:23 +0000
-Message-ID: <40970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] folly: 2018.04.23.00 -> 2018.05.21.00
+Date: Wed, 23 May 2018 06:59:24 +0000
+Message-ID: <40970.patch.23dce527d82c@nixpkgs.nixlore.dev>
+In-Reply-To: <40970@nixpkgs.nixlore.dev>
+References: <40970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40970/commits/23dce527d82c83436f7ed8a6ac987d1dd097de4f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 2018.05.21.00 with grep in /nix/store/n4qdpjqixmlcly3al00c5a2ivp6lh74f-folly-2018.05.21.00
 - directory tree listing: https://gist.github.com/80adf61ca8bb6b1020e7b48cae590a9c
 - du listing: https://gist.github.com/dc5d5cb97ea76a087a50b733c659ebe5
-
-
-meta.description for folly is: '"An open-source C++ library developed and used at Facebook"'.
-
-cc @abbradar for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40970
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/development/libraries/folly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+index 17c6f75a59db..36da31e8908a 100644
+--- a/pkgs/development/libraries/folly/default.nix
++++ b/pkgs/development/libraries/folly/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "folly-${version}";
+-  version = "2018.04.23.00";
++  version = "2018.05.21.00";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "folly";
+     rev = "v${version}";
+-    sha256 = "0wfp4pxi71bi3bz3h5jxsvdd5wa8q6wqdgsx0jvyvaiiy7v884sv";
++    sha256 = "0x8qa0g0rj4bmy5cra7f0ch0srq34d8d04f1c59q93xd6ggkr52w";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook python pkgconfig ];
