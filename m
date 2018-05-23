@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdd: 1.1 -> 1.2
-Date: Wed, 23 May 2018 04:11:03 +0000
-Message-ID: <40962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdd: 1.1 -> 1.2
+Date: Wed, 23 May 2018 04:11:04 +0000
+Message-ID: <40962.patch.978f64d76036@nixpkgs.nixlore.dev>
+In-Reply-To: <40962@nixpkgs.nixlore.dev>
+References: <40962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40962/commits/978f64d760366c779b0f567b852bf608e698b3d1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 1.2 with grep in /nix/store/lz66lx9blbjyigwbqph1kakgs5yfrbld-pdd-1.2
 - directory tree listing: https://gist.github.com/6e768315d72cdf1b94712a309f2f31e8
 - du listing: https://gist.github.com/e6f91bfa7c9a1947b34596e2b745fb82
-
-
-meta.description for pdd is: '"Tiny date, time diff calculator"'.
-
-cc @infinisil for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40962
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/tools/misc/pdd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/pdd/default.nix b/pkgs/tools/misc/pdd/default.nix
+index d362bccb993e..c075312618b8 100644
+--- a/pkgs/tools/misc/pdd/default.nix
++++ b/pkgs/tools/misc/pdd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "pdd";
+-  version = "1.1";
++  version = "1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+     repo = "pdd";
+     rev = "v${version}";
+-    sha256 = "1nb64vdlym4najjyfxq1nprqcwgrwnqj1mml0fcg20hrgbjm4bf2";
++    sha256 = "09nyzzch4jlsjfx8axqyxh9d1sw8x4g3vg5fbxz7m16994fzz75i";
+   };
+ 
+   format = "other";
