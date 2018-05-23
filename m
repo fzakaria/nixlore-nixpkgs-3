@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radare2: 2.5.0 -> 2.6.0
-Date: Wed, 23 May 2018 11:07:52 +0000
-Message-ID: <40977.c391308587@nixpkgs.nixlore.dev>
-In-Reply-To: <40977@nixpkgs.nixlore.dev>
-References: <40977@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] lxqt: 0.12.0 -> 0.13.0
+Date: Wed, 23 May 2018 11:15:03 +0000
+Message-ID: <40982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40977#issuecomment-391308587
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40982
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40977&attempt_id=4b3749fd-89bd-4ae9-b077-1111374142c8)
+###### Motivation for this change
 
-Attempted: radare2
+Update [LXQt](https://lxqt.org/) to version [0.13.0](https://forum.lxqt.org/t/release-lxqt-0-13-0/301).
 
-Partial log (click to expand)
-```
-shrinking /nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0/lib/libr_socket.so.2.6.0
-shrinking /nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0/lib/libr_crypto.so.2.6.0
-shrinking /nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0/lib/libr_hash.so.2.6.0
-shrinking /nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0/lib/libr_util.so.2.6.0
-gzipping man pages under /nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0/share/man/
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0/lib  /nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0/bin
-patching script interpreter paths in /nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0
-checking for references to /build in /nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0...
-/nix/store/85asc3wj4s302nqhnrrjsapf5rmsk6ry-radare2-2.6.0
-```
+###### TODO
+- [x] Verify that the following change (from the release notes) works:
+> Upstream configuration defaults were moved to `/usr/share/lxqt`, and distribution’s overrides can be placed into `/etc/lxqt`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40982
+base-commit: bbe31da148bb7003f22412ce1e5348a1d2bccef3
