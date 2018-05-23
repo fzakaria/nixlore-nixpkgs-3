@@ -1,15 +1,15 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ids: information when to use static uids/gids
-Date: Wed, 23 May 2018 09:24:59 +0000
-Message-ID: <40806.merged.1527067499@nixpkgs.nixlore.dev>
-In-Reply-To: <40806@nixpkgs.nixlore.dev>
-References: <40806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsynth: 0.5.0 -> 0.5.1
+Date: Wed, 23 May 2018 09:25:33 +0000
+Message-ID: <40954.merged.1527067533@nixpkgs.nixlore.dev>
+In-Reply-To: <40954@nixpkgs.nixlore.dev>
+References: <40954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40954
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94b9ede5231f75b64b0469c6cd378486440ed32e.
+Merged into master as 9ce7d28ceac4d85c9c2b91d90dca42914bf11be3.
