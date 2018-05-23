@@ -1,33 +1,32 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "Justin Wood" <justin.k.wood@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir: 1.6.4 -> 1.6.5
-Date: Wed, 23 May 2018 15:29:05 +0000
-Message-ID: <40998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir: 1.6.4 -> 1.6.5
+Date: Wed, 23 May 2018 15:29:06 +0000
+Message-ID: <40998.patch.be7b42f49f8f@nixpkgs.nixlore.dev>
+In-Reply-To: <40998@nixpkgs.nixlore.dev>
+References: <40998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40998/commits/be7b42f49f8f8c4843b85f0205048c8427468ae3
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New Elixir version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/elixir/1.6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40998
-base-commit: b86aa55408e25f22c8b7f0f53ee5ae726d28afe7
+diff --git a/pkgs/development/interpreters/elixir/1.6.nix b/pkgs/development/interpreters/elixir/1.6.nix
+index 816bd92d5eed..fa631ebb3876 100644
+--- a/pkgs/development/interpreters/elixir/1.6.nix
++++ b/pkgs/development/interpreters/elixir/1.6.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation }:
+ 
+ mkDerivation rec {
+-  version = "1.6.4";
+-  sha256 = "0li2zb5ha7fdkjnzjbj3dxb9xls8xn6xr23fqwl7gp2697vcw3ws";
++  version = "1.6.5";
++  sha256 = "0il1fraz6c8qbqv4wrp16jqrkf3xglfa9f3sdm6q4vv8kjf3lxxb";
+   minimumOTPVersion = "18";
+ }
