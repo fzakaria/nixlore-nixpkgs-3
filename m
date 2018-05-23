@@ -1,17 +1,15 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] invoice2data: init at 0.2.93
-Date: Wed, 23 May 2018 23:02:59 +0000
-Message-ID: <40925.c391527527@nixpkgs.nixlore.dev>
-In-Reply-To: <40925@nixpkgs.nixlore.dev>
-References: <40925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pynmea2: init at 1.12.0
+Date: Wed, 23 May 2018 23:06:52 +0000
+Message-ID: <40757.c391528285@nixpkgs.nixlore.dev>
+In-Reply-To: <40757@nixpkgs.nixlore.dev>
+References: <40757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925#issuecomment-391527527
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40757#issuecomment-391528285
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli  Rebased the branch. 
-The module is using `pdfminer.six` instead of `pdfminer` which is available only for python27. And the package owner is commenting it ( `pdfminer.six`) in the requirements file.
-`pdfminer.six`  is not currently available in nixpkgs though.
+@GrahamcOfBorg build python2.pkgs.pynmea2 python3.pkgs.pynmea2
