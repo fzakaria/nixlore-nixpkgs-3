@@ -1,27 +1,26 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: add darwin support
-Date: Wed, 23 May 2018 16:37:24 +0000
-Message-ID: <40990.rc190318559@nixpkgs.nixlore.dev>
-In-Reply-To: <40990.rc190248344@nixpkgs.nixlore.dev>
-References: <40990@nixpkgs.nixlore.dev> <40990.rc190248344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fplll: 5.2.0 -> 5.2.1, pythonPackages.fpylll: 0.3.0dev -> 0.4.0dev
+Date: Wed, 23 May 2018 16:38:20 +0000
+Message-ID: <40995.rc190318850@nixpkgs.nixlore.dev>
+In-Reply-To: <40995.patch.fe40994c7e6c@nixpkgs.nixlore.dev>
+References: <40995@nixpkgs.nixlore.dev> <40995.patch.fe40994c7e6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40990#discussion_r190318559
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40995#discussion_r190318850
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/darwin.patch b/pkgs/development/tools/build-managers/bazel/darwin.patch
-> @@ -0,0 +1,44 @@
-> [...]
-> + function get_realpath() {
-> +     local previous="$1"
-> +-    local next=$(readlink "${previous}")
-> ++    local next=$(readlink "${previous}" | sed -e 's/\n//g')
-> +     while [ -n "${next}" ]; do
-> +         previous="${next}"
-> +-        next=$(readlink "${previous}")
-> ++        next=$(readlink "${previous}" | sed -e 's/\n//g')
+> diff --git a/pkgs/development/python-modules/fpylll/default.nix b/pkgs/development/python-modules/fpylll/default.nix
+> @@ -46,6 +46,11 @@ buildPythonPackage rec {
+>      py.test
+>    '';
+>  
+> +  patches = [
+> +    # https://github.com/fplll/fpylll/issues/121
+> +    ./readme-encoding.patch
 
-This is very weird. We are using coreutils' readlink for both Linux & macOS so I'm not sure why it is different.
+Upstream patched it 
+https://github.com/fplll/fpylll/commit/8ce149bec06d873b07fa650bd507cadf77d99a99
+They're fast :)
