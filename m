@@ -1,25 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Remove uses of builtins.toPath.
-Date: Wed, 23 May 2018 21:09:43 +0000
-Message-ID: <40937.rc190399937@nixpkgs.nixlore.dev>
-In-Reply-To: <40937.rc190366359@nixpkgs.nixlore.dev>
-References: <40937@nixpkgs.nixlore.dev> <40937.rc190366359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] invoice2data: init at 0.2.93
+Date: Wed, 23 May 2018 21:11:55 +0000
+Message-ID: <40925.c391497870@nixpkgs.nixlore.dev>
+In-Reply-To: <40925@nixpkgs.nixlore.dev>
+References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40937#discussion_r190399937
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925#issuecomment-391497870
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchdocker/default.nix b/pkgs/build-support/fetchdocker/default.nix
-> @@ -22,8 +22,8 @@ assert null == lib.findFirst (c: "/"==c) null (lib.stringToCharacters repository
->  assert null == lib.findFirst (c: "/"==c) null (lib.stringToCharacters imageName);
->  
->  let
-> -  # Abuse `builtins.toPath` to collapse possible double slashes
-> -  repoTag0 = builtins.toString (builtins.toPath "/${stripScheme registry}/${repository}/${imageName}");
-> +  # Abuse paths to collapse possible double slashes
-> +  repoTag0 = builtins.toString (/. + "/${stripScheme registry}/${repository}/${imageName}");
-
-No problem.
+upstream issue for the pdfminer input reader: https://github.com/invoice-x/invoice2data/issues/132
