@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stunnel: 5.44 -> 5.45
-Date: Wed, 23 May 2018 01:47:11 +0000
-Message-ID: <40950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stunnel: 5.44 -> 5.45
+Date: Wed, 23 May 2018 01:47:12 +0000
+Message-ID: <40950.patch.3f0a7b8aed31@nixpkgs.nixlore.dev>
+In-Reply-To: <40950@nixpkgs.nixlore.dev>
+References: <40950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40950/commits/3f0a7b8aed31b62214c979d797fc475d9284adff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 5.45 with grep in /nix/store/7s4vc01h5glyylky8hsjfbmyxdfr44wl-stunnel-5.45
 - directory tree listing: https://gist.github.com/4c607748a7a424c16abcadab39e0a7f7
 - du listing: https://gist.github.com/d4b428776b9214e913cb8a97f7698d65
-
-
-meta.description for stunnel is: '"Universal tls/ssl wrapper"'.
-
-cc @thoughtpolice for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40950
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/tools/networking/stunnel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/stunnel/default.nix b/pkgs/tools/networking/stunnel/default.nix
+index 0d328c02d371..4ae7f87c54d2 100644
+--- a/pkgs/tools/networking/stunnel/default.nix
++++ b/pkgs/tools/networking/stunnel/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "stunnel-${version}";
+-  version = "5.44";
++  version = "5.45";
+ 
+   src = fetchurl {
+     url    = "https://www.stunnel.org/downloads/${name}.tar.gz";
+-    sha256 = "990a325dbb47d77d88772dd02fbbd27d91b1fea3ece76c9ff4461eca93f12299";
++    sha256 = "1qrfb418skdcm7b3v30ixng1ng907f4rfv54zvgz8jwakf1l90jl";
+     # please use the contents of "https://www.stunnel.org/downloads/${name}.tar.gz.sha256",
+     # not the output of `nix-prefetch-url`
+   };
