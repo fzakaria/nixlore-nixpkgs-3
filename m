@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whois: 5.3.0 -> 5.3.1
-Date: Wed, 23 May 2018 01:08:03 +0000
-Message-ID: <40948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whois: 5.3.0 -> 5.3.1
+Date: Wed, 23 May 2018 01:08:04 +0000
+Message-ID: <40948.patch.50bb7de4686a@nixpkgs.nixlore.dev>
+In-Reply-To: <40948@nixpkgs.nixlore.dev>
+References: <40948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40948/commits/50bb7de4686ae16303e5c7ba112033f2b6e2b781
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,28 @@ These checks were done:
 - found 5.3.1 with grep in /nix/store/zw919iq17c3gjzl1fjqlc36n2r283mj6-whois-5.3.1
 - directory tree listing: https://gist.github.com/95d27f7a76376cb86fdd0edd75927295
 - du listing: https://gist.github.com/82d0c8264eb9f30e505961c027227041
-
-
-meta.description for whois is: '"Intelligent WHOIS client from Debian"'.
-
-cc @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40948
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/tools/networking/whois/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
+index 4a40c3200407..e644578b6642 100644
+--- a/pkgs/tools/networking/whois/default.nix
++++ b/pkgs/tools/networking/whois/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, perl, gettext, pkgconfig, libidn2, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.3.0";
++  version = "5.3.1";
+   name = "whois-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "rfc1036";
+     repo = "whois";
+     rev = "v${version}";
+-    sha256 = "01pfl1ap62hc27574sx1a4yaaf7hr2zkksspn5z97sgacl6h1rnf";
++    sha256 = "1xqvcsh70590bwmy37kwlwyl0rvnlqx987km3mnij93q4kvabg5n";
+   };
+ 
+   nativeBuildInputs = [ perl gettext pkgconfig ];
