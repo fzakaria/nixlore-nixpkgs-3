@@ -1,33 +1,65 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin stdenv: Properly compose overrides
-Date: Wed, 23 May 2018 14:01:38 +0000
-Message-ID: <40992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin stdenv: Properly compose overrides
+Date: Wed, 23 May 2018 14:01:39 +0000
+Message-ID: <40992.patch.f567a851a15d@nixpkgs.nixlore.dev>
+In-Reply-To: <40992@nixpkgs.nixlore.dev>
+References: <40992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40992/commits/f567a851a15d31be2ce95856b93a9f71adfae601
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-`super` usage was very suspect. CC @oxij this might help with one of the rebuilds you found.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`super` usage was very suspect.
 ---
+ pkgs/stdenv/darwin/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40992
-base-commit: 446cb32ea192a650c90e5e0e20e4862bae2761be
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 24dc30692fa5..951c96877f96 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -294,7 +294,7 @@ in rec {
+     extraPreHook = ''
+       export PATH_LOCALE=${pkgs.darwin.locale}/share/locale
+     '';
+-    overrides = self: super: (persistent self super) // {
++    overrides = lib.composeExtensions persistent (self: super: {
+       # Hack to make sure we don't link ncurses in bootstrap tools. The proper
+       # solution is to avoid passing -L/nix-store/...-bootstrap-tools/lib,
+       # quite a sledgehammer just to get the C runtime.
+@@ -303,7 +303,7 @@ in rec {
+            "--disable-curses"
+          ];
+       });
+-    };
++    });
+   };
+ 
+   stdenvDarwin = prevStage: let
+@@ -386,16 +386,15 @@ in rec {
+       dyld Libsystem CF cctools ICU libiconv locale
+     ]);
+ 
+-    overrides = self: super:
+-      let persistent' = persistent self super; in persistent' // {
+-        clang = cc;
+-        llvmPackages = persistent'.llvmPackages // { clang = cc; };
+-        inherit cc;
++    overrides = lib.composeExtensions persistent (self: super: {
++      clang = cc;
++      llvmPackages = super.llvmPackages // { clang = cc; };
++      inherit cc;
+ 
+-        darwin = super.darwin // {
+-          xnu = super.darwin.xnu.override { python = super.python.override { configd = null; }; };
+-        };
++      darwin = super.darwin // {
++        xnu = super.darwin.xnu.override { python = super.python.override { configd = null; }; };
+       };
++    });
+   };
+ 
+   stagesDarwin = [
