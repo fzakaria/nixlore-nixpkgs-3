@@ -1,70 +1,33 @@
-From: "Philipp Middendorf" <middendorf@plapadoo.de>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.typing-extensions: init at 3.6.5
-Date: Wed, 23 May 2018 11:28:40 +0000
-Message-ID: <40983.patch.7a91b25dd9ff@nixpkgs.nixlore.dev>
-In-Reply-To: <40983@nixpkgs.nixlore.dev>
-References: <40983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmsh: gfortran -> nativeBuildInputs (fix #40976)
+Date: Wed, 23 May 2018 11:29:32 +0000
+Message-ID: <40984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40983/commits/7a91b25dd9ffca5d8b4cb647c0a9bcf459294f13
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40984
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../typing-extensions/default.nix             | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/typing-extensions/default.nix
+###### Motivation for this change
+With gfortran in buildInputs, linking of gfortran failed in one case as shown in #40976
+I don't understand *why* this was the case when there's no specific cross building going on.
 
-diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
-new file mode 100644
-index 000000000000..de06ddbe2ce5
---- /dev/null
-+++ b/pkgs/development/python-modules/typing-extensions/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k, python, typing }:
-+let
-+  testDir = if isPy3k then "src_py3" else "src_py2";
-+
-+in buildPythonPackage rec {
-+  pname = "typing_extensions";
-+  version = "3.6.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "09xxykw8mk30r0g33r2gy5qlqw3sqj5vkp6h7nh0flp59hxqw2hw";
-+  };
-+
-+  checkInputs = lib.optional (pythonOlder "3.5") typing;
-+
-+  # Error for Python3.6: ImportError: cannot import name 'ann_module'
-+  # See https://github.com/python/typing/pull/280
-+  doCheck = pythonOlder "3.6";
-+
-+  checkPhase = ''
-+    cd ${testDir}
-+    ${python.interpreter} -m unittest discover
-+  '';
-+
-+  meta = with lib; {
-+    description = "Backported and Experimental Type Hints for Python 3.5+";
-+    homepage = https://github.com/python/typing;
-+    license = licenses.psfl;
-+    maintainers = with maintainers; [ pmiddend ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b695372fe96a..5caf7d0e2512 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12446,6 +12446,8 @@ in {
- 
-   typing = callPackage ../development/python-modules/typing { };
- 
-+  typing-extensions = callPackage ../development/python-modules/typing-extensions { };
-+
-   typeguard = callPackage ../development/python-modules/typeguard { };
- 
-   ruamel_yaml = buildPythonPackage rec {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/40984
+base-commit: a23cf3322392c953bc2090bfc2f9ea8d24de57b3
