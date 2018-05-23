@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pg_repack: 1.4.2 -> 1.4.3
-Date: Wed, 23 May 2018 04:07:02 +0000
-Message-ID: <40960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pg_repack: 1.4.2 -> 1.4.3
+Date: Wed, 23 May 2018 04:07:03 +0000
+Message-ID: <40960.patch.62f0d6464086@nixpkgs.nixlore.dev>
+In-Reply-To: <40960@nixpkgs.nixlore.dev>
+References: <40960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40960/commits/62f0d64640868591873054a257129d89446b123a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,29 @@ These checks were done:
 - found 1.4.3 with grep in /nix/store/08l7mgizcwhz3iiq7q53529mnj0z9apl-pg_repack-1.4.3
 - directory tree listing: https://gist.github.com/98848a9a560aa1d4de3e164197944d32
 - du listing: https://gist.github.com/cfef5141050a394c88b04b839ec17fdf
-
-
-meta.description for pg_repack is: '"Reorganize tables in PostgreSQL databases with minimal locks"'.
-
-cc @danbst for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40960
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/servers/sql/postgresql/pg_repack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/pg_repack/default.nix b/pkgs/servers/sql/postgresql/pg_repack/default.nix
+index 50c9c68bb5f7..1b7cd08b082b 100644
+--- a/pkgs/servers/sql/postgresql/pg_repack/default.nix
++++ b/pkgs/servers/sql/postgresql/pg_repack/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+     name = "pg_repack-${version}";
+-    version = "1.4.2";
++    version = "1.4.3";
+ 
+     buildInputs = [ postgresql openssl zlib readline ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+       owner  = "reorg";
+       repo   = "pg_repack";
+       rev    = "refs/tags/ver_${version}";
+-      sha256 = "1yv5x7dgiv1miazbngkrkdbc2zpwklj6nlligghjvv83bcl8969q";
++      sha256 = "1mmd22nfaxjwnbl3i95f3ivmjvfqwdflgaczlg3129dbpwg265xr";
+     };
+ 
+     installPhase = ''
