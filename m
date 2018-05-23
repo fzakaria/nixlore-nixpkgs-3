@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radare2: 2.5.0 -> 2.6.0
-Date: Wed, 23 May 2018 10:32:18 +0000
-Message-ID: <40977.c391300436@nixpkgs.nixlore.dev>
-In-Reply-To: <40977@nixpkgs.nixlore.dev>
-References: <40977@nixpkgs.nixlore.dev>
+Subject: dd-agent doesn't allow many config options
+Date: Wed, 23 May 2018 10:38:03 +0000
+Message-ID: <40980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40977#issuecomment-391300436
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40980
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40977&attempt_id=01de088a-ab50-4a97-bb0d-ae25c7d39151)
+## Issue description
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: radare2
+I need my dd-agent config to have `non_local_traffic: yes` but https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/monitoring/dd-agent/dd-agent.nix#L8 only allows overriding of some specific options. Looks from history that there used to be an option to add lines but it has been removed. This means for one thing that I can't access dogstatsd from docker containers :-(
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+### Steps to reproduce
 
 
-```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/40980
