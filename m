@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simplescreenrecorder: 0.3.10 -> 0.3.11
-Date: Wed, 23 May 2018 01:56:38 +0000
-Message-ID: <40951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simplescreenrecorder: 0.3.10 -> 0.3.11
+Date: Wed, 23 May 2018 01:56:39 +0000
+Message-ID: <40951.patch.dfd12da9d081@nixpkgs.nixlore.dev>
+In-Reply-To: <40951@nixpkgs.nixlore.dev>
+References: <40951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40951/commits/dfd12da9d0818a9fad96000b0e6f9fca36ca496a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 0.3.11 with grep in /nix/store/a8fww8kyx1kxkbr94mx0k3aml8p1iv9y-simplescreenrecorder-0.3.11
 - directory tree listing: https://gist.github.com/37e7c1c2b6ea1075aec16c5886d64421
 - du listing: https://gist.github.com/e083fc723fa4e92eac89902a7ae3fd56
-
-
-meta.description for simplescreenrecorder is: '"A screen recorder for Linux"'.
-
-cc @cillianderoiste for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/40951
-base-commit: 9530d717253575b471d8136eee42f721b0c21bdb
+ pkgs/applications/video/simplescreenrecorder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/simplescreenrecorder/default.nix b/pkgs/applications/video/simplescreenrecorder/default.nix
+index d1f6f8b6ad1b..b456d8ee9a66 100644
+--- a/pkgs/applications/video/simplescreenrecorder/default.nix
++++ b/pkgs/applications/video/simplescreenrecorder/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "simplescreenrecorder-${version}";
+-  version = "0.3.10";
++  version = "0.3.11";
+ 
+   src = fetchurl {
+     url = "https://github.com/MaartenBaert/ssr/archive/${version}.tar.gz";
+-    sha256 = "02rl9yyx3hlz9fqvgzv7ipmvx2qahj7ws5wx2m7zs3lssq3qag3g";
++    sha256 = "0l6irdadqpajvv0dj3ngs1231n559l0y1pykhs2h7526qm4w7xal";
+   };
+ 
+   cmakeFlags = [ "-DWITH_QT5=TRUE" ];
