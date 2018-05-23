@@ -1,37 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radare2: 2.5.0 -> 2.6.0
-Date: Wed, 23 May 2018 09:40:28 +0000
-Message-ID: <40977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radare2: add myself as maintainer
+Date: Wed, 23 May 2018 09:40:29 +0000
+Message-ID: <40977.patch.454edcd6c029@nixpkgs.nixlore.dev>
+In-Reply-To: <40977@nixpkgs.nixlore.dev>
+References: <40977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40977/commits/454edcd6c0296987e22662904cc9b1f9cb6a36dd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-staging, because a newer meson version was needed for radare2 that can be found there.
-The build sets now various version information from git that are embedded into the binary.
-To make updating easier I automated this process with a script.
-
-cc @makefu
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/radare2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/40977
-base-commit: 446cb32ea192a650c90e5e0e20e4862bae2761be
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index 5f7b389cc2b1..5ddb03d318f9 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     description = "unix-like reverse engineering framework and commandline tools";
+     homepage = http://radare.org/;
+     license = stdenv.lib.licenses.gpl2Plus;
+-    maintainers = with stdenv.lib.maintainers; [raskin makefu];
++    maintainers = with stdenv.lib.maintainers; [raskin makefu mic92];
+     platforms = with stdenv.lib.platforms; linux;
+     inherit version;
+   };
