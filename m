@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] girara: 0.2.9 -> 0.3.0
-Date: Thu, 24 May 2018 23:38:59 +0000
-Message-ID: <41063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] girara: 0.2.9 -> 0.3.0
+Date: Thu, 24 May 2018 23:39:00 +0000
+Message-ID: <41063.patch.584865541803@nixpkgs.nixlore.dev>
+In-Reply-To: <41063@nixpkgs.nixlore.dev>
+References: <41063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41063/commits/5848655418034343c074ef1d5c83d74578ed2713
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 0.3.0 with grep in /nix/store/sd2h3v53hxkijrlc7xahlrjpa80vrbb7-girara-0.3.0
 - directory tree listing: https://gist.github.com/9ae2cdb1a49b9bd9d21fae478768a961
 - du listing: https://gist.github.com/f505b0541763899d6ef06322b8258191
-
-
-meta.description for girara is: '"User interface library"'.
-
-cc @garbas for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41063
-base-commit: 696c6bed4e8e2d9fd9b956dea7e5d49531e9d13f
+ pkgs/applications/misc/girara/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
+index ab4159790de0..43a949ded372 100644
+--- a/pkgs/applications/misc/girara/default.nix
++++ b/pkgs/applications/misc/girara/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "girara-${version}";
+-  version = "0.2.9";
++  version = "0.3.0";
+ 
+   src = fetchurl {
+     url = "http://pwmt.org/projects/girara/download/${name}.tar.xz";
+-    sha256 = "0lkxrfna818wkkr2f6mdzf15y5z8xl1b9592ylmzjbqsqya3w7x8";
++    sha256 = "18j1gv8pi4cpndvnap88pcfacdz3lnw6pxmw7dvzm359y1gzllmp";
+   };
+ 
+   nativeBuildInputs = [ meson ninja pkgconfig gettext ];
