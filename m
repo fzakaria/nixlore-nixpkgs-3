@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openblas: 0.2.20 -> 0.3.0
-Date: Thu, 24 May 2018 20:51:10 +0000
-Message-ID: <41054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openblas: 0.2.20 -> 0.3.0
+Date: Thu, 24 May 2018 20:51:11 +0000
+Message-ID: <41054.patch.19b490646b77@nixpkgs.nixlore.dev>
+In-Reply-To: <41054@nixpkgs.nixlore.dev>
+References: <41054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41054/commits/19b490646b77226c1dcfa550ba21ede87dd04753
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 0.3.0 with grep in /nix/store/j7j1wf41ay6fz815kdyfqfd5bcipms8s-openblas-0.3.0
 - directory tree listing: https://gist.github.com/067c48cdaad8a5a15f41ea885def4480
 - du listing: https://gist.github.com/7f1b288d481d1efd8548fc92c978d90e
-
-
-meta.description for openblas is: '"Basic Linear Algebra Subprograms"'.
-
-cc @ttuegel for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41054
-base-commit: 11d26c797fb4010f5cae07848902e7fad8a9d3a9
+ pkgs/development/libraries/science/math/openblas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 5ac0bcd1d7d7..283b8fde80f4 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -77,13 +77,13 @@ let
+       then blas64_
+       else hasPrefix "x86_64" stdenv.system;
+ 
+-  version = "0.2.20";
++  version = "0.3.0";
+ in
+ stdenv.mkDerivation {
+   name = "openblas-${version}";
+   src = fetchurl {
+     url = "https://github.com/xianyi/OpenBLAS/archive/v${version}.tar.gz";
+-    sha256 = "157kpkbpwlr57dkmqiwr3qp9fglfidagv7l6fibrhln6v4aqpwsy";
++    sha256 = "18giv3lsh8cva01z4rhsx8jvgliknni0jp7vxkc69qxb14vm8lfg";
+     name = "openblas-${version}.tar.gz";
+   };
+ 
