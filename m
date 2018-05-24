@@ -1,35 +1,63 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [WIP] nixos: make several modules not run as root
-Date: Thu, 24 May 2018 10:05:21 +0000
-Message-ID: <41017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lighttpd: do not start as root
+Date: Thu, 24 May 2018 10:05:22 +0000
+Message-ID: <41017.patch.76cc9e67a776@nixpkgs.nixlore.dev>
+In-Reply-To: <41017@nixpkgs.nixlore.dev>
+References: <41017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41017/commits/76cc9e67a7765dac13aa4409d906f2c8d0db3461
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A number of services are currently run as root because they need to create various directories. We can have systemd do that for us so they can start as regular users.
-
-This isn't tested yet.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../modules/services/web-servers/lighttpd/default.nix  | 10 +++++++---
+ .../services/web-servers/lighttpd/inginious.nix        |  5 -----
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41017
-base-commit: d45e3e36f85ebf98f7e9bcb4105c44463a171655
+diff --git a/nixos/modules/services/web-servers/lighttpd/default.nix b/nixos/modules/services/web-servers/lighttpd/default.nix
+index d23e810dcc62..f82acec3e58a 100644
+--- a/nixos/modules/services/web-servers/lighttpd/default.nix
++++ b/nixos/modules/services/web-servers/lighttpd/default.nix
+@@ -74,8 +74,6 @@ let
+     pkgs.writeText "lighttpd.conf" ''
+       server.document-root = "${cfg.document-root}"
+       server.port = ${toString cfg.port}
+-      server.username = "lighttpd"
+-      server.groupname = "lighttpd"
+ 
+       # As for why all modules are loaded here, instead of having small
+       # server.modules += () entries in each sub-service extraConfig snippet,
+@@ -240,7 +238,13 @@ in
+       description = "Lighttpd Web Server";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      serviceConfig.ExecStart = "${pkgs.lighttpd}/sbin/lighttpd -D -f ${configFile}";
++      serviceConfig = {
++        RuntimeDirectory = "lighttpd";
++        User = "lighttpd";
++        Group = "lighttpd";
++        ExecStart = "${pkgs.lighttpd}/sbin/lighttpd -D -f ${configFile}";
++        AmbientCapabilities = if (cfg.port < 1024) then "cap_net_bind_service" else "";
++      };
+       # SIGINT => graceful shutdown
+       serviceConfig.KillSignal = "SIGINT";
+     };
+diff --git a/nixos/modules/services/web-servers/lighttpd/inginious.nix b/nixos/modules/services/web-servers/lighttpd/inginious.nix
+index 8c813d116a52..0d0ade1fd868 100644
+--- a/nixos/modules/services/web-servers/lighttpd/inginious.nix
++++ b/nixos/modules/services/web-servers/lighttpd/inginious.nix
+@@ -249,11 +249,6 @@ in
+           }
+         '';
+ 
+-        systemd.services.lighttpd.preStart = ''
+-          mkdir -p /run/lighttpd
+-          chown lighttpd.lighttpd /run/lighttpd
+-        '';
+-
+         systemd.services.lighttpd.wants = [ "mongodb.service" "docker.service" ];
+         systemd.services.lighttpd.after = [ "mongodb.service" "docker.service" ];
+       }
