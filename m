@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speedtest-cli: 2.0.0 -> 2.0.1
-Date: Thu, 24 May 2018 17:40:28 +0000
-Message-ID: <41041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speedtest-cli: 2.0.0 -> 2.0.1
+Date: Thu, 24 May 2018 17:40:29 +0000
+Message-ID: <41041.patch.4f2d48313fac@nixpkgs.nixlore.dev>
+In-Reply-To: <41041@nixpkgs.nixlore.dev>
+References: <41041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41041/commits/4f2d48313fac6b71b98e1bf59c971b73fe00f492
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +28,27 @@ These checks were done:
 - found 2.0.1 with grep in /nix/store/rhi9py7nac05v8qsvwjaszp15l5db3p6-speedtest-cli-2.0.1
 - directory tree listing: https://gist.github.com/8474ab8a0bcd232ed8b3f5f9bff112ee
 - du listing: https://gist.github.com/f130f280bd23afc5797bf84f764288c4
-
-
-meta.description for speedtest-cli is: '"Command line interface for testing internet bandwidth using speedtest.net"'.
-
-cc @domenkozar @ndowens for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41041
-base-commit: 3cfc90e96b5a457b83f7ab551f59f0b79c015410
+ pkgs/tools/networking/speedtest-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/speedtest-cli/default.nix b/pkgs/tools/networking/speedtest-cli/default.nix
+index ad3c3a806b33..ff0441c40787 100644
+--- a/pkgs/tools/networking/speedtest-cli/default.nix
++++ b/pkgs/tools/networking/speedtest-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   name = "speedtest-cli-${version}";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sivel";
+     repo = "speedtest-cli";
+     rev = "v${version}";
+-    sha256 = "06fini7bqf5paphp8dpck1zpmb33cdxlf4hg6xg2g9k4bdm2k26d";
++    sha256 = "0d3av50qm7bahsdg0k7hp04r9ripsafn95yqcgsy5h5y9yj4rsvf";
+   };
+ 
+   meta = with stdenv.lib; {
