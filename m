@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skopeo: 0.1.29 -> 0.1.30
-Date: Thu, 24 May 2018 09:55:50 +0000
-Message-ID: <41014.c391657900@nixpkgs.nixlore.dev>
-In-Reply-To: <41014@nixpkgs.nixlore.dev>
-References: <41014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add missing gohai derivation and fix dd-agent service unit
+Date: Thu, 24 May 2018 09:57:44 +0000
+Message-ID: <41015.c391658447@nixpkgs.nixlore.dev>
+In-Reply-To: <41015@nixpkgs.nixlore.dev>
+References: <41015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41014#issuecomment-391657900
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41015#issuecomment-391658447
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41014&attempt_id=7f559e16-b81a-4303-ad24-5b83035729e1)
+@Mic92 If we're talking backports, there's technically a second issue with the dd-agent at the moment. The version of `iostat` in NixOS has a slightly different output than what it expects (which is fixed in newer versions of the agent). This causes runtime errors, too, but a different kind :)
 
-Attempted: skopeo
+I'll take a look at bumping the agent version but from a cursory glance it seems to be more involved than simply upping the version and updating the source. Should probably also file an issue for it ...
 
-Partial log (click to expand)
-```
-/nix/store/w6qrkjl4b7ylrm73l6qlwf8wrrg3k8gv-skopeo-0.1.30/share/go/src/github.com/projectatomic/skopeo/hack/libdm_tag.sh: interpreter directive changed from "/bin/bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
-/nix/store/w6qrkjl4b7ylrm73l6qlwf8wrrg3k8gv-skopeo-0.1.30/share/go/src/github.com/projectatomic/skopeo/hack/make.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
-/nix/store/w6qrkjl4b7ylrm73l6qlwf8wrrg3k8gv-skopeo-0.1.30/share/go/src/github.com/projectatomic/skopeo/hack/make/test-integration: interpreter directive changed from "/bin/bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
-/nix/store/w6qrkjl4b7ylrm73l6qlwf8wrrg3k8gv-skopeo-0.1.30/share/go/src/github.com/projectatomic/skopeo/hack/make/validate-git-marks: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
-/nix/store/w6qrkjl4b7ylrm73l6qlwf8wrrg3k8gv-skopeo-0.1.30/share/go/src/github.com/projectatomic/skopeo/hack/make/validate-gofmt: interpreter directive changed from "/bin/bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
-/nix/store/w6qrkjl4b7ylrm73l6qlwf8wrrg3k8gv-skopeo-0.1.30/share/go/src/github.com/projectatomic/skopeo/hack/make/validate-lint: interpreter directive changed from "/bin/bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
-/nix/store/w6qrkjl4b7ylrm73l6qlwf8wrrg3k8gv-skopeo-0.1.30/share/go/src/github.com/projectatomic/skopeo/hack/make/validate-vet: interpreter directive changed from "/bin/bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
-/nix/store/w6qrkjl4b7ylrm73l6qlwf8wrrg3k8gv-skopeo-0.1.30/share/go/src/github.com/projectatomic/skopeo/hack/travis_osx.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/l4w7xwjy2nmk31fl5kgyy7gg8z7l9n8z-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/w6qrkjl4b7ylrm73l6qlwf8wrrg3k8gv-skopeo-0.1.30...
-/nix/store/y09albhvia0bgg5xddhdsmfvm3x42xmy-skopeo-0.1.30-bin
-```
+----
+
+edit: issue already exists, #40103
