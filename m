@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riemann: 0.3.0 -> 0.3.1
-Date: Thu, 24 May 2018 18:36:51 +0000
-Message-ID: <41044.c391816971@nixpkgs.nixlore.dev>
-In-Reply-To: <41044@nixpkgs.nixlore.dev>
-References: <41044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: Apply patches from 2.30 branch
+Date: Thu, 24 May 2018 18:47:41 +0000
+Message-ID: <41042.c391820131@nixpkgs.nixlore.dev>
+In-Reply-To: <41042@nixpkgs.nixlore.dev>
+References: <41042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41044#issuecomment-391816971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41042#issuecomment-391820131
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41044&attempt_id=8ff6edd3-995a-439f-8e97-d38fa8f6071c)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41042&attempt_id=6c6afc1e-f77c-4524-9433-f4e566d56562)
 
-Attempted: riemann
+Attempted: binutils
 
 Partial log (click to expand)
 ```
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   610    0   610    0     0   2850      0 --:--:-- --:--:-- --:--:--  2850
-100 79.9M  100 79.9M    0     0  10.6M      0  0:00:07  0:00:07 --:--:-- 14.0M
-building '/nix/store/m1l3wim7k34q7rdqbvxy6whszwjzrzih-riemann-0.3.1.drv'...
-unpacking sources
-unpacking source archive /nix/store/g6nazzvg1rs5an6y3sviwrf8xfkcafg7-riemann-0.3.1.tar.bz2
-source root is riemann-0.3.1
-setting SOURCE_DATE_EPOCH to timestamp 1527095886 of file riemann-0.3.1/lib/riemann.jar
-installing
-/nix/store/m0n2j2rpimm2cfya2rmkiwlhaggmxy7p-riemann-0.3.1
+cannot build derivation '/nix/store/b8i5pfq6x7p84sh06d6p6a89ysajqql5-attr-2.4.47.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/lw7f8xp04aanpm72smrn6y3h22k5q6q4-bash-4.4-p19.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/jwjj34vabcmflg251zi7q406zixw1b04-binutils-2.30.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/cfnpxjslikdrgah4iq0fljgkm42c843d-pcre-8.41.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7a199p4pq6pig90l6wbp1igjsy1ndlph-xz-5.2.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/sfc6idxsy7lqx99qy5ia5sda002wr51i-acl-2.2.52.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/n24qh0i7dg58fkdfy44kqima70j0in67-gnugrep-3.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/0da9d3vbxnm0hxvr5slncl08jbz15vd4-coreutils-8.29.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/il0724pq5sy9hdyp99i5r46i1h0zrdqa-binutils-wrapper-2.30.drv': 4 dependencies couldn't be built
+error: build of '/nix/store/il0724pq5sy9hdyp99i5r46i1h0zrdqa-binutils-wrapper-2.30.drv' failed
 ```
