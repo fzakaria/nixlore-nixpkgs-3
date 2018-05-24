@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt.libqtxdg: 3.1.0 -> 3.2.0
-Date: Thu, 24 May 2018 22:20:03 +0000
-Message-ID: <41059.c391883803@nixpkgs.nixlore.dev>
-In-Reply-To: <41059@nixpkgs.nixlore.dev>
-References: <41059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python.pkgs.python-language-server: init at 0.18.0
+Date: Thu, 24 May 2018 23:32:07 +0000
+Message-ID: <41061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41059#issuecomment-391883803
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41061
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41059&attempt_id=d5ea4568-a647-4799-9470-2cfaf093b9c6)
+###### Motivation for this change
 
-Attempted: lxqt.libqtxdg
+I use the following snippet for the plugins (put it into `environment.systemPackages` for example).
+```nix
+(python3.withPackages(ps: [ps.pyls-mypy ps.pyls-isort ])) 
+```
+and the following snippets in neovim:
+```vim
+let g:LanguageClient_serverCommands = {
+     \ 'python': ['pyls']
+     \ }
+```
+which is provided by the LanguageClient-neovim as shown in my dotfiles: https://github.com/Mic92/dotfiles/blob/master/nixpkgs-config/config.nix#L26
 
-Partial log (click to expand)
-```
-shrinking /nix/store/n0arpjdis908w6g375wblar9q9c8s4i7-libqtxdg-3.2.0/lib/libQt5Xdg.so.3.2.0
-shrinking /nix/store/n0arpjdis908w6g375wblar9q9c8s4i7-libqtxdg-3.2.0/lib/qt-5.10/plugins/libQt5XdgIconPlugin.so
-shrinking /nix/store/n0arpjdis908w6g375wblar9q9c8s4i7-libqtxdg-3.2.0/lib/libQt5XdgIconLoader.so.3.2.0
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n0arpjdis908w6g375wblar9q9c8s4i7-libqtxdg-3.2.0/lib
-patching script interpreter paths in /nix/store/n0arpjdis908w6g375wblar9q9c8s4i7-libqtxdg-3.2.0
-checking for references to /build in /nix/store/n0arpjdis908w6g375wblar9q9c8s4i7-libqtxdg-3.2.0...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/n0arpjdis908w6g375wblar9q9c8s4i7-libqtxdg-3.2.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41061
+base-commit: 0ea8a4b6680ff1089fa72629c06eea36b5860a55
