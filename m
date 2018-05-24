@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.libqtxdg: 3.1.0 -> 3.2.0
-Date: Thu, 24 May 2018 22:06:53 +0000
-Message-ID: <41059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.libqtxdg: 3.1.0 -> 3.2.0
+Date: Thu, 24 May 2018 22:06:54 +0000
+Message-ID: <41059.patch.954417fbb6ad@nixpkgs.nixlore.dev>
+In-Reply-To: <41059@nixpkgs.nixlore.dev>
+References: <41059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41059/commits/954417fbb6ad5e8f3f8d30d39834d11b59dc5f70
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 3.2.0 with grep in /nix/store/957sp40djp45jh9nawqm07g19hna2i6k-libqtxdg-3.2.0
 - directory tree listing: https://gist.github.com/ea065921af35646fe231709c58cc521d
 - du listing: https://gist.github.com/d39e768daee4ecd1d851a380f524f777
-
-
-meta.description for lxqt.libqtxdg is: '"Qt implementation of freedesktop.org xdg specs"'.
-
-cc @romildo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41059
-base-commit: c04d3ae0b2e074bffe952270bd6b6f99348d461b
+ pkgs/desktops/lxqt/base/libqtxdg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/base/libqtxdg/default.nix b/pkgs/desktops/lxqt/base/libqtxdg/default.nix
+index 7938e4fd9a17..1b71183928e2 100644
+--- a/pkgs/desktops/lxqt/base/libqtxdg/default.nix
++++ b/pkgs/desktops/lxqt/base/libqtxdg/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libqtxdg-${version}";
+-  version = "3.1.0";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = "libqtxdg";
+     rev = version;
+-    sha256 = "03kdrx5sgrl93yband87n30i0k2mv6dknwdw2adz45j5z9rhd3z6";
++    sha256 = "0lkmwnqk314mlr811rdb96p6i7zg67slxdvd4cdkiwakgbzzaa4m";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
