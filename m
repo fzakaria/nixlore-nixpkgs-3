@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdns-recursor: 4.1.2 -> 4.1.3
-Date: Thu, 24 May 2018 19:55:25 +0000
-Message-ID: <41049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdns-recursor: 4.1.2 -> 4.1.3
+Date: Thu, 24 May 2018 19:55:26 +0000
+Message-ID: <41049.patch.b8d128057abd@nixpkgs.nixlore.dev>
+In-Reply-To: <41049@nixpkgs.nixlore.dev>
+References: <41049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41049/commits/b8d128057abdd5097745e51aef3926513bb7c041
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 4.1.3 with grep in /nix/store/8ifncdfxzi2s8cnhx7a2hj74h4mqq1vi-pdns-recursor-4.1.3
 - directory tree listing: https://gist.github.com/5eac7110d507381d1bcb747d44e175ba
 - du listing: https://gist.github.com/4805d9a92ed57016e729c49cf2de1e3c
-
-
-meta.description for pdns-recursor is: '"A recursive DNS server"'.
-
-cc @rnhmjoj for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41049
-base-commit: 736d6e3b790de795bb24546b6a4423b7cb9eaf67
+ pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
+index 76f1bd91e33d..286447352fc0 100644
+--- a/pkgs/servers/dns/pdns-recursor/default.nix
++++ b/pkgs/servers/dns/pdns-recursor/default.nix
+@@ -8,11 +8,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "pdns-recursor-${version}";
+-  version = "4.1.2";
++  version = "4.1.3";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
+-    sha256 = "0xpd8k7ahwrwabz05zbjmg54dmd4hm5hkbfn8m1ws6y4f7qm4inv";
++    sha256 = "12x8gm6771wh2xaqad3p5y08p5pimp6k9h830s0487mwg9glacy1";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
