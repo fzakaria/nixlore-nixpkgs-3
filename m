@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smplayer: 18.4.0 -> 18.5.0
-Date: Thu, 24 May 2018 17:38:01 +0000
-Message-ID: <41040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smplayer: 18.4.0 -> 18.5.0
+Date: Thu, 24 May 2018 17:38:02 +0000
+Message-ID: <41040.patch.d2c87e29fa94@nixpkgs.nixlore.dev>
+In-Reply-To: <41040@nixpkgs.nixlore.dev>
+References: <41040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41040/commits/d2c87e29fa94840c2617547cb488688083ff184e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +26,25 @@ These checks were done:
 - found 18.5.0 with grep in /nix/store/mll3p02g4sfglbg8d7z54y748z16rhwr-smplayer-18.5.0
 - directory tree listing: https://gist.github.com/68e3b40c30899a9dbba0225f52760bda
 - du listing: https://gist.github.com/e7152199c8f96f4ba4fdcc614d54f3d8
-
-
-meta.description for smplayer is: '"A complete front-end for MPlayer"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41040
-base-commit: 3cfc90e96b5a457b83f7ab551f59f0b79c015410
+ pkgs/applications/video/smplayer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
+index 49444e350de4..75dbb06235b9 100644
+--- a/pkgs/applications/video/smplayer/default.nix
++++ b/pkgs/applications/video/smplayer/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, qmake, qtscript }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "smplayer-18.4.0";
++  name = "smplayer-18.5.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/smplayer/${name}.tar.bz2";
+-    sha256 = "0q2fbg41djyxsy6jinlnidpcqxvs9bi91ga3fwlgnfh6kxsw2ldd";
++    sha256 = "0fxd8zmp5dyk7y9yymjhj2i5218nfvfqb4830pgzzjqz1zdax8rn";
+   };
+ 
+   buildInputs = [ qtscript ];
