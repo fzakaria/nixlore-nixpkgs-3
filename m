@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KDE will not automatically update it's start menu
-Date: Thu, 24 May 2018 12:27:40 +0000
-Message-ID: <40915.closed.1527164860@nixpkgs.nixlore.dev>
+Date: Thu, 24 May 2018 12:27:43 +0000
+Message-ID: <40915.reopened.1527164863@nixpkgs.nixlore.dev>
 In-Reply-To: <40915@nixpkgs.nixlore.dev>
 References: <40915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
