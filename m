@@ -1,33 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Add versions to packages missing it
-Date: Thu, 24 May 2018 08:19:08 +0000
-Message-ID: <41009.c391630144@nixpkgs.nixlore.dev>
+Date: Thu, 24 May 2018 08:24:33 +0000
+Message-ID: <41009.c391631629@nixpkgs.nixlore.dev>
 In-Reply-To: <41009@nixpkgs.nixlore.dev>
 References: <41009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#issuecomment-391630144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#issuecomment-391631629
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41009&attempt_id=82848d12-3a3c-470a-a3c7-1d8461249b42)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41009&attempt_id=a97164cd-c52c-4491-be6c-3ec81e683d23)
 
-Attempted: okteta
+Attempted: okteta, simgrid
 
-The following builds were skipped because they don't evaluate on x86_64-linux: renoise
+The following builds were skipped because they don't evaluate on x86_64-linux: atlassian-cli, renoise
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/x566ksywp0rwsffk9r379i68r7vry1ql-okteta-17.12.3/lib/libkasten3okteta1gui.so.0.3.1
-shrinking /nix/store/x566ksywp0rwsffk9r379i68r7vry1ql-okteta-17.12.3/lib/qt-5.10/plugins/oktetapart.so
-shrinking /nix/store/x566ksywp0rwsffk9r379i68r7vry1ql-okteta-17.12.3/lib/qt-5.10/plugins/designer/oktetawidgets.so
+shrinking /nix/store/35kmyvj69pqgiw2lm2bngw4v8x6vmalb-simgrid-3.17/bin/graphicator
+shrinking /nix/store/35kmyvj69pqgiw2lm2bngw4v8x6vmalb-simgrid-3.17/bin/smpimain
+shrinking /nix/store/35kmyvj69pqgiw2lm2bngw4v8x6vmalb-simgrid-3.17/lib/libsimgrid.so.3.17
+gzipping man pages under /nix/store/35kmyvj69pqgiw2lm2bngw4v8x6vmalb-simgrid-3.17/share/man/
 strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x566ksywp0rwsffk9r379i68r7vry1ql-okteta-17.12.3/lib  /nix/store/x566ksywp0rwsffk9r379i68r7vry1ql-okteta-17.12.3/bin
-patching script interpreter paths in /nix/store/x566ksywp0rwsffk9r379i68r7vry1ql-okteta-17.12.3
-/nix/store/x566ksywp0rwsffk9r379i68r7vry1ql-okteta-17.12.3/bin/struct2osd: interpreter directive changed from "/bin/sh" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/x566ksywp0rwsffk9r379i68r7vry1ql-okteta-17.12.3...
-postPatchMkspecs
-postPatchMkspecs
+stripping (with command strip and flags -S) in /nix/store/35kmyvj69pqgiw2lm2bngw4v8x6vmalb-simgrid-3.17/lib  /nix/store/35kmyvj69pqgiw2lm2bngw4v8x6vmalb-simgrid-3.17/bin
+patching script interpreter paths in /nix/store/35kmyvj69pqgiw2lm2bngw4v8x6vmalb-simgrid-3.17
+checking for references to /build in /nix/store/35kmyvj69pqgiw2lm2bngw4v8x6vmalb-simgrid-3.17...
+/nix/store/x566ksywp0rwsffk9r379i68r7vry1ql-okteta-17.12.3
+/nix/store/35kmyvj69pqgiw2lm2bngw4v8x6vmalb-simgrid-3.17
 ```
