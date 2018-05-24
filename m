@@ -1,15 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add missing gohai derivation and fix dd-agent service unit
-Date: Thu, 24 May 2018 14:20:45 +0000
-Message-ID: <41015.c391732739@nixpkgs.nixlore.dev>
-In-Reply-To: <41015@nixpkgs.nixlore.dev>
-References: <41015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fplll: 5.2.0 -> 5.2.1, pythonPackages.fpylll: 0.3.0dev -> 0.4.0dev
+Date: Thu, 24 May 2018 14:22:17 +0000
+Message-ID: <40995.c391733256@nixpkgs.nixlore.dev>
+In-Reply-To: <40995@nixpkgs.nixlore.dev>
+References: <40995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41015#issuecomment-391732739
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40995#issuecomment-391733256
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this also be merged into 18.03 (since the module in stable is broken in various ways anyway)?
+Failure is still unrelated.
