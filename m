@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fplll: 5.2.0 -> 5.2.1, pythonPackages.fpylll: 0.3.0dev -> 0.4.0dev
-Date: Thu, 24 May 2018 13:28:59 +0000
-Message-ID: <40995.c391714750@nixpkgs.nixlore.dev>
-In-Reply-To: <40995@nixpkgs.nixlore.dev>
-References: <40995@nixpkgs.nixlore.dev>
+Subject: Re: nm-applet failed to show notification
+Date: Thu, 24 May 2018 13:29:37 +0000
+Message-ID: <40926.c391714982@nixpkgs.nixlore.dev>
+In-Reply-To: <40926@nixpkgs.nixlore.dev>
+References: <40926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40995#issuecomment-391714750
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40926#issuecomment-391714982
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40995&attempt_id=68d0f581-b985-47cb-914f-2ee6a57eadb3)
-
-Attempted: fplll
-
-Partial log (click to expand)
-```
-/nix/store/6dax7pf10na7mr4syy8v0dbwsaiixzcy-fplll-5.2.1
-```
+Thanks @jtojnar! This was the issue indeed.
