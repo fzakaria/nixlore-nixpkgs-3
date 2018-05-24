@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] QmidiNet: 0.5.0 -> 0.5.1
-Date: Thu, 24 May 2018 19:01:16 +0000
-Message-ID: <41045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] QmidiNet: 0.5.0 -> 0.5.1
+Date: Thu, 24 May 2018 19:01:17 +0000
+Message-ID: <41045.patch.5e644d7deaa7@nixpkgs.nixlore.dev>
+In-Reply-To: <41045@nixpkgs.nixlore.dev>
+References: <41045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41045/commits/5e644d7deaa74ad5ee9e68be0b5afda7b4de60fd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,26 @@ These checks were done:
 - found 0.5.1 with grep in /nix/store/35mfmy2vrhd1535lbpfdz00mfpcc3rpi-qmidinet-0.5.1
 - directory tree listing: https://gist.github.com/899bb536df375d3d1430d5c4883c0429
 - du listing: https://gist.github.com/9492519fd9c0cb3b24bfda691ddb03ba
-
-
-meta.description for QmidiNet is: '"A MIDI network gateway application that sends and receives MIDI data (ALSA Sequencer and/or JACK MIDI) over the network"'.
-
-cc @magnetophon for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41045
-base-commit: a2d2a6eaa99e525b587906fdef76a6b33514def9
+ pkgs/applications/audio/qmidinet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/qmidinet/default.nix b/pkgs/applications/audio/qmidinet/default.nix
+index 831a30bc4fe2..6431a50ddd9a 100644
+--- a/pkgs/applications/audio/qmidinet/default.nix
++++ b/pkgs/applications/audio/qmidinet/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pkgconfig, qt5, alsaLib, libjack2 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.5.0";
++  version = "0.5.1";
+   name = "qmidinet-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qmidinet/${name}.tar.gz";
+-    sha256 = "0nxbvjgx11ljy1nxqknyq7pla55ky2ybi1jbisvq2cqxa34jsxf6";
++    sha256 = "1cvz8y63vdqfpxh7lq5qadqjcyhahbyq0py0qz6xrmpk5sxvy7ml";
+   };
+ 
+   hardeningDisable = [ "format" ];
