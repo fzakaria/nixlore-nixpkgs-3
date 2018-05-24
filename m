@@ -1,63 +1,77 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nheko: 0.4.0 -> 0.4.1
-Date: Thu, 24 May 2018 15:42:01 +0000
-Message-ID: <41030.patch.291808359b35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nheko: make darwin build fail later
+Date: Thu, 24 May 2018 15:42:02 +0000
+Message-ID: <41030.patch.0e84af17727a@nixpkgs.nixlore.dev>
 In-Reply-To: <41030@nixpkgs.nixlore.dev>
 References: <41030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41030/commits/291808359b354ee6931e7cf8cb1eaa295458e0d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41030/commits/0e84af17727a8355920057e81cb12bf3f6ee7a2e
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/nheko/default.nix       | 8 ++++----
- .../instant-messengers/nheko/external-deps.patch          | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ .../instant-messengers/nheko/default.nix      | 23 +++++++++++++++++--
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 22 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index 688ac6d10d6f..4d002a4a7531 100644
+index 4d002a4a7531..d3c0a6f8eca2 100644
 --- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -17,8 +17,8 @@ let
-     src = fetchFromGitHub {
-       owner = "mujx";
-       repo = "matrix-structs";
--      rev = "690080daa3bc1984297c4d7103cde9ea07e2e0b7";
--      sha256 = "0l6mncpdbjmrzp5a3q1jv0sxf7bwl5ljslrcjca1j2bjjbqb61bz";
-+      rev = "5e57c2385a79b6629d1998fec4a7c0baee23555e";
-+      sha256 = "112b7gnvr04g1ak7fnc7ch7w2n825j4qkw0jb49xx06ag93nb6m6";
-     };
+@@ -1,4 +1,7 @@
+-{ stdenv, fetchFromGitHub, fetchurl, cmake, doxygen, lmdb, qt5 }:
++{
++  lib, stdenv, fetchFromGitHub, fetchurl,
++  cmake, doxygen, lmdb, qt5, qtmacextras
++}:
  
-     postUnpack = ''
-@@ -47,13 +47,13 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "nheko-${version}";
--  version = "0.4.0";
-+  version = "0.4.1";
+ let
+   json_hpp = fetchurl {
+@@ -60,6 +63,22 @@ stdenv.mkDerivation rec {
+   # a dependency is updated, so that the fetches up there can be updated too
+   patches = [ ./external-deps.patch ];
  
-   src = fetchFromGitHub {
-     owner = "mujx";
-     repo = "nheko";
-     rev = "v${version}";
--    sha256 = "1yg6bk193mqj99x3sy0f20x3ggpl0ahrp36w6hhx7pyw5qm17342";
-+    sha256 = "14667a3d4y63wxcs2y49kly48k9nis365zzdk8yp6dn8fn5frqdx";
-   };
++  # If, on Darwin, you encounter the error
++  #   error: must specify at least one argument for '...' parameter of variadic
++  #   macro [-Werror,-Wgnu-zero-variadic-macro-arguments]
++  # Then adding this parameter is likely the fix you want.
++  #
++  # However, it looks like either cmake doesn't honor this CFLAGS variable, or
++  # darwin's compiler doesn't have the same syntax as gcc for turning off
++  # -Werror selectively.
++  #
++  # Anyway, this is something that will have to be debugged with access to a
++  # darwin-based OS. Sorry about that!
++  #
++  #preConfigure = lib.optionalString stdenv.isDarwin ''
++  #  export CFLAGS=-Wno-error=gnu-zero-variadic-macro-arguments
++  #'';
++
+   cmakeFlags = [
+     "-DMATRIX_STRUCTS_LIBRARY=${matrix-structs}/lib/static/libmatrix_structs.a"
+     "-DMATRIX_STRUCTS_INCLUDE_DIR=${matrix-structs}/include/matrix_structs"
+@@ -71,7 +90,7 @@ stdenv.mkDerivation rec {
  
-   # This patch is likely not strictly speaking needed, but will help detect when
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/external-deps.patch b/pkgs/applications/networking/instant-messengers/nheko/external-deps.patch
-index a3425a780454..fa388edfb75a 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/external-deps.patch
-+++ b/pkgs/applications/networking/instant-messengers/nheko/external-deps.patch
-@@ -54,7 +54,7 @@ index cef00f6..e69de29 100644
- -  MatrixStructs
- -
- -  GIT_REPOSITORY https://github.com/mujx/matrix-structs
---  GIT_TAG 690080daa3bc1984297c4d7103cde9ea07e2e0b7
-+-  GIT_TAG 5e57c2385a79b6629d1998fec4a7c0baee23555e
- -
- -  BUILD_IN_SOURCE 1
- -  SOURCE_DIR ${MATRIX_STRUCTS_ROOT}
+   buildInputs = [
+     lmdb lmdbxx matrix-structs qt5.qtbase qt5.qtmultimedia qt5.qttools tweeny
+-  ];
++  ] ++ lib.optional stdenv.isDarwin qtmacextras;
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c19e956e7a76..4287bf5afeef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17247,7 +17247,7 @@ with pkgs;
+ 
+   nedit = callPackage ../applications/editors/nedit { };
+ 
+-  nheko = callPackage ../applications/networking/instant-messengers/nheko { };
++  nheko = libsForQt5.callPackage ../applications/networking/instant-messengers/nheko { };
+ 
+   nomacs = libsForQt5.callPackage ../applications/graphics/nomacs { };
+ 
