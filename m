@@ -1,33 +1,31 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [k8] fix: connect the --bind-address arg to the cfg.apiserver.address option
-Date: Thu, 24 May 2018 10:07:59 +0000
-Message-ID: <41018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix: connect the --bind-address arg to the cfg.apiserver.address option
+Date: Thu, 24 May 2018 10:08:00 +0000
+Message-ID: <41018.patch.e3abb43b6384@nixpkgs.nixlore.dev>
+In-Reply-To: <41018@nixpkgs.nixlore.dev>
+References: <41018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41018/commits/e3abb43b6384aef0567086bab4d634682f1b4d01
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-K8 API server always binds to 0.0.0.0 and the cfg.apiserver.address option isn't used
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/cluster/kubernetes/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41018
-base-commit: d45e3e36f85ebf98f7e9bcb4105c44463a171655
+diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+index aeb0a0d2432d..0a90afe0bcf0 100644
+--- a/nixos/modules/services/cluster/kubernetes/default.nix
++++ b/nixos/modules/services/cluster/kubernetes/default.nix
+@@ -867,7 +867,7 @@ in {
+             ${optionalString (cfg.etcd.keyFile != null)
+               "--etcd-keyfile=${cfg.etcd.keyFile}"} \
+             --insecure-port=${toString cfg.apiserver.port} \
+-            --bind-address=0.0.0.0 \
++            --bind-address=${toString cfg.apiserver.address} \
+             ${optionalString (cfg.apiserver.advertiseAddress != null)
+               "--advertise-address=${cfg.apiserver.advertiseAddress}"} \
+             --allow-privileged=${boolToString cfg.apiserver.allowPrivileged}\
