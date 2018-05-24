@@ -1,27 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Add versions to packages missing it
-Date: Thu, 24 May 2018 08:08:23 +0000
-Message-ID: <41009.rc190497714@nixpkgs.nixlore.dev>
-In-Reply-To: <41009.r122873265@nixpkgs.nixlore.dev>
-References: <41009@nixpkgs.nixlore.dev> <41009.r122873265@nixpkgs.nixlore.dev>
+Date: Thu, 24 May 2018 08:11:45 +0000
+Message-ID: <41009.c391628082@nixpkgs.nixlore.dev>
+In-Reply-To: <41009@nixpkgs.nixlore.dev>
+References: <41009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#discussion_r190497714
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#issuecomment-391628082
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cask/default.nix b/pkgs/development/tools/build-managers/cask/default.nix
-> @@ -1,10 +1,10 @@
-> [...]
-> +{ emacsPackagesNg, writeScriptBin, lib }:
->  let
->  
->    emacs = emacsPackagesNg.emacsWithPackages (epkgs: [ epkgs.cask-package-toolset ]);
->    cpt = emacsPackagesNg.cask-package-toolset;
->  
-> -in writeScriptBin "cask" ''
-> +in writeScriptBin "cask-${lib.getVersion emacs}" ''
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41009&attempt_id=391f6d17-e835-4d81-9ed7-f974b224d67b)
 
-This would rename the script.
+The following builds were skipped because they don't evaluate on x86_64-darwin: okteta, renoise
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
