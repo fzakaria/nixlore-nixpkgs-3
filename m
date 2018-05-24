@@ -1,27 +1,22 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: add darwin support
-Date: Thu, 24 May 2018 03:29:57 +0000
-Message-ID: <40990.rc190457425@nixpkgs.nixlore.dev>
-In-Reply-To: <40990.rc190249879@nixpkgs.nixlore.dev>
-References: <40990@nixpkgs.nixlore.dev> <40990.rc190249879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dmd,dtools,dub: 2.079.0 -> 2.079.1
+Date: Thu, 24 May 2018 03:34:34 +0000
+Message-ID: <41008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40990#discussion_r190457425
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41008
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -25,21 +27,52 @@ stdenv.mkDerivation rec {
-> [...]
-> +      execve("${bash}/bin/bash", argv, environ);
-> +      return 0;
-> +    }
->    '';
-> 
-> -  postPatch = ''
-> +  postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    export NIX_LDFLAGS="$NIX_LDFLAGS -F${CoreFoundation}/Library/Frameworks -F${CoreServices}/Library/Frameworks -F${Foundation}/Library/Frameworks"
+dmd,dtools,dub: 2.079.0 -> 2.079.1 and wrap ldc2 binary with $CC
 
-I need to specify it in the `postPatch` so I can use the updated flags to patch the build commands.
+(cherry picked from commit 4aa04d185cff21f3c6ea3e75256835daa621d1e3)
+
+Reason: This bumps the version to a newer release and fixes package
+issues which are important for release too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41008
+base-commit: f869c8aeb34537b5ebbe500d5069e49db92edca0
