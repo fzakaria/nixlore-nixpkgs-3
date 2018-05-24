@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plugin specification for postgres service
-Date: Sat, 12 May 2018 15:10:07 +0000
-Message-ID: <21042.closed.1526137807@nixpkgs.nixlore.dev>
-In-Reply-To: <21042@nixpkgs.nixlore.dev>
-References: <21042@nixpkgs.nixlore.dev>
+Subject: Re: Application launcher menu is not updated
+Date: Thu, 24 May 2018 12:27:30 +0000
+Message-ID: <20776.c391695594@nixpkgs.nixlore.dev>
+In-Reply-To: <20776@nixpkgs.nixlore.dev>
+References: <20776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21042
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-391695594
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+A hook for executing `kbuildsycoca5` when upgrading your system would be nice.
