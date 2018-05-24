@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] busybox: 1.28.3 -> 1.28.4, fix fsck exit code
-Date: Thu, 24 May 2018 14:17:39 +0000
-Message-ID: <41024.c391731698@nixpkgs.nixlore.dev>
-In-Reply-To: <41024@nixpkgs.nixlore.dev>
-References: <41024@nixpkgs.nixlore.dev>
+Subject: Provide XFCE module for xfce-keyboard-shortcuts.xml
+Date: Thu, 24 May 2018 14:18:07 +0000
+Message-ID: <41025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41024#issuecomment-391731698
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41025
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41024&attempt_id=ae2d48ba-e966-4c75-9a50-66dd08f1f92c)
+## Issue description
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: busybox
+Package `xfce` does not provide a module for the customization of keyboard shortcuts. 
 
-Partial log (click to expand)
+Motivation: Keyboard shortcuts are exactly the sort of thing one might want to persist between machines, so reifying them in a Nix configuration file seems like the right thing to do.
+
+## Technical details
+
+On my machine there is a `xfce4-keyboard-shortcuts.xml` file at this location:
+```
+/nix/store/pd6g8yr5jal7f4m3v4ln8hddr75jkmqi-system-path/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+Presumably there could be NixOS module that creates `/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`. However XFCE might not pick it up yet from there. It might need different configure flags to look i.e. `--sysconfdir=/etc` to look into `/etc`.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+There is some discussion happening at [this StackExchange question](https://unix.stackexchange.com/questions/445035/can-xfce-shortcuts-be-specified-in-a-configuration-nix-file). I have lifted parts of this ticket from comments by users @Mic92 ( :wave: ) and @emmanuelrosa ( :wave: ).
 
+I am eager to help provide this module, but I will need a bit of mentorship since I am completely new to Nix and NixOS.
 
-```
+Please advise. Thank you!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41025
