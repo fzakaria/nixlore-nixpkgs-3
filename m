@@ -1,26 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/slurm: fix default module parameters, update documenation
-Date: Thu, 24 May 2018 14:25:50 +0000
-Message-ID: <41016.rc190606522@nixpkgs.nixlore.dev>
-In-Reply-To: <41016.patch.fb7428c50613@nixpkgs.nixlore.dev>
-References: <41016@nixpkgs.nixlore.dev> <41016.patch.fb7428c50613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fplll: 5.2.0 -> 5.2.1, pythonPackages.fpylll: 0.3.0dev -> 0.4.0dev
+Date: Thu, 24 May 2018 14:27:13 +0000
+Message-ID: <40995.r123018568@nixpkgs.nixlore.dev>
+In-Reply-To: <40995@nixpkgs.nixlore.dev>
+References: <40995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41016#discussion_r190606522
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40995#pullrequestreview-123018568
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-> @@ -150,6 +169,8 @@ in
->  
->      environment.systemPackages = [ wrappedSlurm ];
->  
-> +    services.munge.enable = true;
+Changes requested.
 
-Should it be possible to use `slurm` without `munge` ? If yes, please change the value to `mkDefault true` so users can easily override it in their config.
-
-> However, you need to provide a key file to the munge module to make it work.
-
-Can this change break existing configs that use `slurm` without  `munge` ? If yes, that should be documented in the release notes.
+Please split the commit into two seperate ones and add a `pythonPackages.` prefix to the appropriate one.
