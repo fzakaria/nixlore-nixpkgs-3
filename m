@@ -1,15 +1,23 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn: 1.6.0 -> 1.7.0
-Date: Thu, 24 May 2018 07:48:18 +0000
-Message-ID: <41011.merged.1527148098@nixpkgs.nixlore.dev>
-In-Reply-To: <41011@nixpkgs.nixlore.dev>
-References: <41011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add versions to packages missing it
+Date: Thu, 24 May 2018 07:49:04 +0000
+Message-ID: <41009.rc190493004@nixpkgs.nixlore.dev>
+In-Reply-To: <41009.r122873265@nixpkgs.nixlore.dev>
+References: <41009@nixpkgs.nixlore.dev> <41009.r122873265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#discussion_r190493004
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c39035cad1bbcc7cf2a735ce8b81f74957fdab5.
+> diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+> @@ -117,7 +117,7 @@ in if configure == null then weechat else
+>          ln -s $plugin $out/plugins
+>        done
+>      '';
+> -  in (writeScriptBin "weechat" ''
+> +  in (writeScriptBin "weechat-${stdenv.lib.getVersion weechat}" ''
+
+This would change script's name.
