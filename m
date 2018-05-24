@@ -1,43 +1,44 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python.pkgs.python-language-server: init at 0.18.0
-Date: Thu, 24 May 2018 23:32:07 +0000
-Message-ID: <41061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python.pkgs.parso: 0.1.1 -> 0.2.0
+Date: Thu, 24 May 2018 23:32:08 +0000
+Message-ID: <41061.patch.53d7fe773aee@nixpkgs.nixlore.dev>
+In-Reply-To: <41061@nixpkgs.nixlore.dev>
+References: <41061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41061/commits/53d7fe773aeedd4e4ba03ae6d124459fe9e22ba9
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I use the following snippet for the plugins (put it into `environment.systemPackages` for example).
-```nix
-(python3.withPackages(ps: [ps.pyls-mypy ps.pyls-isort ])) 
-```
-and the following snippets in neovim:
-```vim
-let g:LanguageClient_serverCommands = {
-     \ 'python': ['pyls']
-     \ }
-```
-which is provided by the LanguageClient-neovim as shown in my dotfiles: https://github.com/Mic92/dotfiles/blob/master/nixpkgs-config/config.nix#L26
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/parso/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41061
-base-commit: 0ea8a4b6680ff1089fa72629c06eea36b5860a55
+diff --git a/pkgs/development/python-modules/parso/default.nix b/pkgs/development/python-modules/parso/default.nix
+index 17e3f9fcf3e5..f47a2acf200c 100644
+--- a/pkgs/development/python-modules/parso/default.nix
++++ b/pkgs/development/python-modules/parso/default.nix
+@@ -6,12 +6,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "parso";
+-  version = "0.1.1";
++  version = "0.2.0";
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5815f3fe254e5665f3c5d6f54f086c2502035cb631a91341591b5a564203cffb";
++    sha256 = "0lamywk6dm5xshlkdvxxf5j6fa2k2zpi7xagf0bwidaay3vnpgb2";
+   };
+ 
+   checkInputs = [ pytest ];
+@@ -22,4 +22,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+   };
+ 
+-}
+\ No newline at end of file
++}
