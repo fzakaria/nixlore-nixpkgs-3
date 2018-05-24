@@ -1,15 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zziplib: 0.13.68 -> 0.13.69
-Date: Thu, 24 May 2018 06:09:09 +0000
-Message-ID: <41004.merged.1527142149@nixpkgs.nixlore.dev>
-In-Reply-To: <41004@nixpkgs.nixlore.dev>
-References: <41004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.clustershell: init at 1.8
+Date: Thu, 24 May 2018 06:11:20 +0000
+Message-ID: <40959.c391600070@nixpkgs.nixlore.dev>
+In-Reply-To: <40959@nixpkgs.nixlore.dev>
+References: <40959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41004
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40959#issuecomment-391600070
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 87e30d3ed76f3f40546d0ccfe2ee11d98ac3cc49.
+Thanks for the feedback! 
+@FRidh the package has about 900 unit tests and a significant number of them tries to open network connections (https://github.com/cea-hpc/clustershell/blob/master/README.md#test-suite). I will try to figure out which tests to disable.
