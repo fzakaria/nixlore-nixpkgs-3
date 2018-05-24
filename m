@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powerdns: 4.1.2 -> 4.1.3
-Date: Thu, 24 May 2018 19:51:19 +0000
-Message-ID: <41046.c391837922@nixpkgs.nixlore.dev>
+Date: Thu, 24 May 2018 19:52:05 +0000
+Message-ID: <41046.c391838129@nixpkgs.nixlore.dev>
 In-Reply-To: <41046@nixpkgs.nixlore.dev>
 References: <41046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41046#issuecomment-391837922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41046#issuecomment-391838129
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41046&attempt_id=b939fac2-dde5-409b-ac50-a164d71302e3)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41046&attempt_id=62330ee3-fd01-442f-b0e2-6f3acc40ffcc)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: powerdns
+The following builds were skipped because they don't evaluate on x86_64-darwin: powerdns
 
 Partial log (click to expand)
 ```
