@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfgrep: 2.1.0 -> 2.1.1
-Date: Thu, 24 May 2018 19:46:21 +0000
-Message-ID: <41048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfgrep: 2.1.0 -> 2.1.1
+Date: Thu, 24 May 2018 19:46:22 +0000
+Message-ID: <41048.patch.cea493b99256@nixpkgs.nixlore.dev>
+In-Reply-To: <41048@nixpkgs.nixlore.dev>
+References: <41048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41048/commits/cea493b99256c57f5657327ea2e2bd1eb18c3781
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 2.1.1 with grep in /nix/store/x24n7dayjdzkr7spig1qvhq9vadgswyh-pdfgrep-2.1.1
 - directory tree listing: https://gist.github.com/f441dd82cfb9701f3e9ae1fc9653b4f0
 - du listing: https://gist.github.com/23df51a35a4e7e35c11787490219aea1
-
-
-meta.description for pdfgrep is: '"Commandline utility to search text in PDF files"'.
-
-cc @qknight @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41048
-base-commit: 2e98e0c0032f4fb6630b76833309f108688f5955
+ pkgs/tools/typesetting/pdfgrep/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/pdfgrep/default.nix b/pkgs/tools/typesetting/pdfgrep/default.nix
+index 3509eb569b1c..59da3c1ccda2 100644
+--- a/pkgs/tools/typesetting/pdfgrep/default.nix
++++ b/pkgs/tools/typesetting/pdfgrep/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pdfgrep-${version}";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   src = fetchurl {
+     url = "https://pdfgrep.org/download/${name}.tar.gz";
+-    sha256 = "13al23c2wlpsha6c1z1h6gh5lxzphsnzpd7b78qj16rq2r46phf9";
++    sha256 = "02qcl5kmr5qzjfc99qpbpfb1890bxlrq3r208gnding51zrmb09c";
+   };
+ 
+   postPatch = ''
