@@ -1,19 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant fails to load when component doesn't have dependencies
-Date: Thu, 24 May 2018 16:08:46 +0000
-Message-ID: <41028.c391771239@nixpkgs.nixlore.dev>
-In-Reply-To: <41028@nixpkgs.nixlore.dev>
-References: <41028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmailieer: 0.6 -> 0.8
+Date: Thu, 24 May 2018 16:12:01 +0000
+Message-ID: <40997.c391772315@nixpkgs.nixlore.dev>
+In-Reply-To: <40997@nixpkgs.nixlore.dev>
+References: <40997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41028#issuecomment-391771239
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40997#issuecomment-391772315
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we have three options (ordered by difficulty of implementation):
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40997&attempt_id=74d3c85f-cb23-40bb-bb42-c6f867dfecc1)
 
-1. Leave it as is and maybe add some bit of documentation on which modules can/should be added to `extraComponents`.
-2. As described above, ignore modules that are in `extraComponents` but not in `availableComponents`, i.e. that don't occur in `requirements_all.txt`. Maybe print a warning that the module name might be misspelled.
-3. Store a list of *all* Home Assistant components, not just those in `requirements_all.txt`, and allow any of these components to be in `extraComponents`. Abort with an error if a member of `extraComponents` is not in the list of all components. If it is done this way, some people might be confused as to which components to add to `extraComponents` (e.g. `matrix` and not `notify.matrix` because only the former has dependencies).
+Attempted: gmailieer
+
+Partial log (click to expand)
+```
+writing top-level names to gmailieer.egg-info/top_level.txt
+reading manifest file 'gmailieer.egg-info/SOURCES.txt'
+writing manifest file 'gmailieer.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/jmhssa1fjkywbxb8f81s0b6z6h49dw08-gmailieer
+```
