@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] coreutils: fix tests failing on f2fs
-Date: Thu, 24 May 2018 19:57:26 +0000
-Message-ID: <40719.c391839614@nixpkgs.nixlore.dev>
-In-Reply-To: <40719@nixpkgs.nixlore.dev>
-References: <40719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfgrep: 2.1.0 -> 2.1.1
+Date: Thu, 24 May 2018 19:58:11 +0000
+Message-ID: <41048.c391839850@nixpkgs.nixlore.dev>
+In-Reply-To: <41048@nixpkgs.nixlore.dev>
+References: <41048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40719#issuecomment-391839614
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41048#issuecomment-391839850
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That can happen when a rebase is done incorrectly. I suggest you close this and open a new PR to clean it up.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41048&attempt_id=67d8a503-c30e-4ff3-b1cd-89acfa55a78b)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: pdfgrep
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
