@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos mysql: make start-up more robust
-Date: Thu, 24 May 2018 15:12:07 +0000
-Message-ID: <41010.c391751157@nixpkgs.nixlore.dev>
-In-Reply-To: <41010@nixpkgs.nixlore.dev>
-References: <41010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/slurm: fix default module parameters, update documenation
+Date: Thu, 24 May 2018 15:12:20 +0000
+Message-ID: <41016.c391751241@nixpkgs.nixlore.dev>
+In-Reply-To: <41016@nixpkgs.nixlore.dev>
+References: <41016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41010#issuecomment-391751157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41016#issuecomment-391751241
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41010&attempt_id=d745c637-3eab-4cfd-8ffd-bc2553392f2c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41016&attempt_id=c0e611cf-b580-48bf-83ed-5cbd156abdc8)
 
-Attempted: tests.mysql
+Attempted: tests.slurm
 
 Partial log (click to expand)
 ```
-master: exit status 1
-syncing
-master: running command: sync
-master: exit status 0
-test script finished in 24.79s
+3 out of 3 tests succeeded
+test script finished in 25.76s
 cleaning up
-killing master (pid 627)
+killing node1 (pid 627)
+killing control (pid 640)
+killing node2 (pid 653)
+killing node3 (pid 666)
 vde_switch: EOF on stdin, cleaning up and exiting
 vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/xgwjl0jg1yyyz1ypfjv3nslx1y1xnyxh-vm-test-run-mysql
+/nix/store/1clxvvhfhyb0nml3v5y72wixrxxsjwmr-vm-test-run-slurm
 ```
