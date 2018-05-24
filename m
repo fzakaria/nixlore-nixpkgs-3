@@ -1,15 +1,30 @@
-From: "phile314-fh" <phile314-fh@users.noreply.github.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/jupyter: init service
-Date: Wed, 23 May 2018 05:58:03 +0000
-Message-ID: <33673.c391229476@nixpkgs.nixlore.dev>
+Date: Thu, 24 May 2018 17:48:20 +0000
+Message-ID: <33673.c391802103@nixpkgs.nixlore.dev>
 In-Reply-To: <33673@nixpkgs.nixlore.dev>
 References: <33673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673#issuecomment-391229476
-X-GitHub-Login: phile314-fh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33673#issuecomment-391802103
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have set ``notebookDir`` to ``/var/www/jupyter`` and it works fine for me. I don't remember though if I created the notebookDir by hand and set the permissions accordingly or if the jupyter service did it automatically.
+@phile314-fh  - looks like you did it manually. With @cleverca22's help I managed to resolve this by adding:
+
+        serviceConfig.PermissionsStartOnly = true
+
+and
+        
+        preStart = ''
+          if [ ! -d ${cfg.notebookDir} ]; then
+            mkdir -p ${cfg.notebookDir}
+          fi
+          chown ${cfg.user}:${cfg.group} ${cfg.notebookDir}
+        '';
+
+to `systemd.services.jupyter`.
+
+@aborsu  - its probably easiest if you add it yourself to the PR?
