@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] googler: 3.5 -> 3.6
-Date: Thu, 24 May 2018 23:42:10 +0000
-Message-ID: <41064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] googler: 3.5 -> 3.6
+Date: Thu, 24 May 2018 23:42:11 +0000
+Message-ID: <41064.patch.88b6bdae5b93@nixpkgs.nixlore.dev>
+In-Reply-To: <41064@nixpkgs.nixlore.dev>
+References: <41064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41064/commits/88b6bdae5b93a0e350cad2f549b11ff757bf28e6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,28 @@ These checks were done:
 - found 3.6 with grep in /nix/store/j4h3gxrjzx798n8qrpk6l4v2a2k3awvm-googler-3.6
 - directory tree listing: https://gist.github.com/bf1d55519dae4406e4f5bdbd78c44644
 - du listing: https://gist.github.com/805653ac2fcc2c1c10d65d1e5298620e
-
-
-meta.description for googler is: '"Google Search, Google Site Search, Google News from the terminal"'.
-
-cc @k0ral for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41064
-base-commit: 696c6bed4e8e2d9fd9b956dea7e5d49531e9d13f
+ pkgs/applications/misc/googler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/googler/default.nix b/pkgs/applications/misc/googler/default.nix
+index 3b8b08c1b660..ca6ccdcdb2ae 100644
+--- a/pkgs/applications/misc/googler/default.nix
++++ b/pkgs/applications/misc/googler/default.nix
+@@ -1,14 +1,14 @@
+ {stdenv, fetchFromGitHub, python}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.5";
++  version = "3.6";
+   name = "googler-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+     repo = "googler";
+     rev = "v${version}";
+-    sha256 = "0z5cngg1kr3b484zddqlg9yn7crbmnd78pdb8vzd32mkp3fahcxa";
++    sha256 = "1j1755b9mfmkqkgjrlsi4wr82352pqc9rfyalammqn6qrm3v3lb6";
+   };
+ 
+   propagatedBuildInputs = [ python ];
