@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powerdns: 4.1.2 -> 4.1.3
-Date: Thu, 24 May 2018 19:39:02 +0000
-Message-ID: <41046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powerdns: 4.1.2 -> 4.1.3
+Date: Thu, 24 May 2018 19:39:03 +0000
+Message-ID: <41046.patch.33e960b872de@nixpkgs.nixlore.dev>
+In-Reply-To: <41046@nixpkgs.nixlore.dev>
+References: <41046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41046/commits/33e960b872de41722093c78f0a4e2515b2ad38ef
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -45,12 +47,25 @@ These checks were done:
 - found 4.1.3 with grep in /nix/store/yacb209ny3gi3p0bg2n4hamp39b9dqxi-powerdns-4.1.3
 - directory tree listing: https://gist.github.com/4e2a99ca3fe4bbb630b7cbd39e96db37
 - du listing: https://gist.github.com/9722c4085ca5ddbe661816db86a84a6f
-
-
-meta.description for powerdns is: '"Authoritative DNS server"'.
-
-cc @mic92 for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41046
-base-commit: 2e98e0c0032f4fb6630b76833309f108688f5955
+ pkgs/servers/dns/powerdns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
+index 0ef24a97f888..20c9eecb0d5f 100644
+--- a/pkgs/servers/dns/powerdns/default.nix
++++ b/pkgs/servers/dns/powerdns/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "powerdns-${version}";
+-  version = "4.1.2";
++  version = "4.1.3";
+ 
+   src = fetchurl {
+     url = "http://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
+-    sha256 = "15anf9x4h3acf7rhvaim4595v2hrz7mn4va9qv18bfnif40vxn46";
++    sha256 = "1bh1qdgw415ax542123b6isri1jh4mbf2i9i1yffkfk0xmyv79cs";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
