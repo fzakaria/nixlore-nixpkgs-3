@@ -1,63 +1,86 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lighttpd: do not start as root
-Date: Thu, 24 May 2018 10:05:22 +0000
-Message-ID: <41017.patch.76cc9e67a776@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] graphite: make systemd create /run directory for us
+Date: Thu, 24 May 2018 10:05:23 +0000
+Message-ID: <41017.patch.96491342b581@nixpkgs.nixlore.dev>
 In-Reply-To: <41017@nixpkgs.nixlore.dev>
 References: <41017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41017/commits/76cc9e67a7765dac13aa4409d906f2c8d0db3461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41017/commits/96491342b58146bcf3c17bd6fc0cee8473b39b49
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-servers/lighttpd/default.nix  | 10 +++++++---
- .../services/web-servers/lighttpd/inginious.nix        |  5 -----
- 2 files changed, 7 insertions(+), 8 deletions(-)
+ .../modules/services/monitoring/graphite.nix  | 20 ++++++-------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/lighttpd/default.nix b/nixos/modules/services/web-servers/lighttpd/default.nix
-index d23e810dcc62..f82acec3e58a 100644
---- a/nixos/modules/services/web-servers/lighttpd/default.nix
-+++ b/nixos/modules/services/web-servers/lighttpd/default.nix
-@@ -74,8 +74,6 @@ let
-     pkgs.writeText "lighttpd.conf" ''
-       server.document-root = "${cfg.document-root}"
-       server.port = ${toString cfg.port}
--      server.username = "lighttpd"
--      server.groupname = "lighttpd"
+diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
+index 4b1ad34b3a4e..8a86961b0abf 100644
+--- a/nixos/modules/services/monitoring/graphite.nix
++++ b/nixos/modules/services/monitoring/graphite.nix
+@@ -57,12 +57,6 @@ let
+     --nodaemon --syslog --prefix=${name} --pidfile /run/${name}/${name}.pid ${name}
+   '';
  
-       # As for why all modules are loaded here, instead of having small
-       # server.modules += () entries in each sub-service extraConfig snippet,
-@@ -240,7 +238,13 @@ in
-       description = "Lighttpd Web Server";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      serviceConfig.ExecStart = "${pkgs.lighttpd}/sbin/lighttpd -D -f ${configFile}";
-+      serviceConfig = {
-+        RuntimeDirectory = "lighttpd";
-+        User = "lighttpd";
-+        Group = "lighttpd";
-+        ExecStart = "${pkgs.lighttpd}/sbin/lighttpd -D -f ${configFile}";
-+        AmbientCapabilities = if (cfg.port < 1024) then "cap_net_bind_service" else "";
-+      };
-       # SIGINT => graceful shutdown
-       serviceConfig.KillSignal = "SIGINT";
-     };
-diff --git a/nixos/modules/services/web-servers/lighttpd/inginious.nix b/nixos/modules/services/web-servers/lighttpd/inginious.nix
-index 8c813d116a52..0d0ade1fd868 100644
---- a/nixos/modules/services/web-servers/lighttpd/inginious.nix
-+++ b/nixos/modules/services/web-servers/lighttpd/inginious.nix
-@@ -249,11 +249,6 @@ in
-           }
-         '';
- 
--        systemd.services.lighttpd.preStart = ''
--          mkdir -p /run/lighttpd
--          chown lighttpd.lighttpd /run/lighttpd
--        '';
+-  mkPidFileDir = name: ''
+-    mkdir -p /run/${name}
+-    chmod 0700 /run/${name}
+-    chown -R graphite:graphite /run/${name}
+-  '';
 -
-         systemd.services.lighttpd.wants = [ "mongodb.service" "docker.service" ];
-         systemd.services.lighttpd.after = [ "mongodb.service" "docker.service" ];
-       }
+   carbonEnv = {
+     PYTHONPATH = let
+       cenv = pkgs.python.buildEnv.override {
+@@ -412,18 +406,16 @@ in {
+         after = [ "network.target" ];
+         environment = carbonEnv;
+         serviceConfig = {
++          RuntimeDirectory = name;
+           ExecStart = "${pkgs.pythonPackages.twisted}/bin/twistd ${carbonOpts name}";
+           User = "graphite";
+           Group = "graphite";
+           PermissionsStartOnly = true;
+           PIDFile="/run/${name}/${name}.pid";
+         };
+-        preStart = mkPidFileDir name + ''
+-
+-          mkdir -p ${cfg.dataDir}/whisper
+-          chmod 0700 ${cfg.dataDir}/whisper
+-          chown graphite:graphite ${cfg.dataDir}
+-          chown graphite:graphite ${cfg.dataDir}/whisper
++        preStart = ''
++          install -dm0700 -o graphite -g graphite ${cfg.dataDir}
++          install -dm0700 -o graphite -g graphite ${cfg.dataDir}/whisper
+         '';
+       };
+     })
+@@ -436,12 +428,12 @@ in {
+         after = [ "network.target" ];
+         environment = carbonEnv;
+         serviceConfig = {
++          RuntimeDirectory = name;
+           ExecStart = "${pkgs.pythonPackages.twisted}/bin/twistd ${carbonOpts name}";
+           User = "graphite";
+           Group = "graphite";
+           PIDFile="/run/${name}/${name}.pid";
+         };
+-        preStart = mkPidFileDir name;
+       };
+     })
+ 
+@@ -452,12 +444,12 @@ in {
+         after = [ "network.target" ];
+         environment = carbonEnv;
+         serviceConfig = {
++          RuntimeDirectory = name;
+           ExecStart = "${pkgs.pythonPackages.twisted}/bin/twistd ${carbonOpts name}";
+           User = "graphite";
+           Group = "graphite";
+           PIDFile="/run/${name}/${name}.pid";
+         };
+-        preStart = mkPidFileDir name;
+       };
+     })
+ 
