@@ -1,26 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package name normalization
-Date: Thu, 24 May 2018 03:29:11 +0000
-Message-ID: <41007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: add darwin support
+Date: Thu, 24 May 2018 03:29:57 +0000
+Message-ID: <40990.rc190457425@nixpkgs.nixlore.dev>
+In-Reply-To: <40990.rc190249879@nixpkgs.nixlore.dev>
+References: <40990@nixpkgs.nixlore.dev> <40990.rc190249879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41007
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40990#discussion_r190457425
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I don't think there's an issue for this, so wanted to open this. Just some things to make package naming more consistent.
+> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+> @@ -25,21 +27,52 @@ stdenv.mkDerivation rec {
+> [...]
+> +      execve("${bash}/bin/bash", argv, environ);
+> +      return 0;
+> +    }
+>    '';
+> 
+> -  postPatch = ''
+> +  postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    export NIX_LDFLAGS="$NIX_LDFLAGS -F${CoreFoundation}/Library/Frameworks -F${CoreServices}/Library/Frameworks -F${Foundation}/Library/Frameworks"
 
-- [ ] All packages have a version
-- [ ] Packages versions of dates unified (YYYY.MM.DD vs. YYYYMMDD vs. YYYY-MM-DD)
-- [ ] Remove commit hash versions, replace with either "pre" style or dates
-- [ ] Use "pre" suffix where appropriate over dates & commits
-- [ ] Get rid of ```-git``` suffix wherever possible
-- [ ] Remove other "flavor" suffixes wherever possible (```-sdl```, ```-gtk```, ```-qt```, ```-cli```) - needs community feedback
-
-Some of these need community feedback on which is the "correct" way to do things. Unofficial releases are always hard to get right but I think we can settle on a standardized date scheming, hopefully in a way that preserves the ```nix-env -u``` behavior.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41007
+I need to specify it in the `postPatch` so I can use the updated flags to patch the build commands.
