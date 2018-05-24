@@ -1,32 +1,51 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] apcupsd: make systemd create /run directory for us
-Date: Thu, 24 May 2018 10:05:24 +0000
-Message-ID: <41017.patch.7736ce462bec@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gitlab: make systemd create /run directory for us
+Date: Thu, 24 May 2018 10:05:25 +0000
+Message-ID: <41017.patch.d4654819bb86@nixpkgs.nixlore.dev>
 In-Reply-To: <41017@nixpkgs.nixlore.dev>
 References: <41017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41017/commits/7736ce462bec1f8f512bb4169977fa9ee2618362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41017/commits/d4654819bb86ba3b2a9df15aca9c94ca6d3edda2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/apcupsd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/misc/gitlab.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/apcupsd.nix b/nixos/modules/services/monitoring/apcupsd.nix
-index 839116de6265..fbccdf3b67b2 100644
---- a/nixos/modules/services/monitoring/apcupsd.nix
-+++ b/nixos/modules/services/monitoring/apcupsd.nix
-@@ -150,8 +150,8 @@ in
-     systemd.services.apcupsd = {
-       description = "APC UPS Daemon";
-       wantedBy = [ "multi-user.target" ];
--      preStart = "mkdir -p /run/apcupsd/";
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index be13fed860bd..d630075c6d3d 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -511,12 +511,7 @@ in {
+         openssh
+         gitlab-workhorse
+       ];
+-      preStart = ''
+-        mkdir -p /run/gitlab
+-        chown ${cfg.user}:${cfg.group} /run/gitlab
+-      '';
        serviceConfig = {
-+        RuntimeDirectory = "apcupsd";
-         ExecStart = "${pkgs.apcupsd}/bin/apcupsd -b -f ${configFile} -d1";
-         # TODO: When apcupsd has initiated a shutdown, systemd always ends up
-         # waiting for it to stop ("A stop job is running for UPS daemon"). This
+-        PermissionsStartOnly = true; # preStart must be run as root
+         Type = "simple";
+         User = cfg.user;
+         Group = cfg.group;
+@@ -568,7 +563,6 @@ in {
+         # The uploads directory is hardcoded somewhere deep in rails. It is
+         # symlinked in the gitlab package to /run/gitlab/uploads to make it
+         # configurable
+-        mkdir -p /run/gitlab
+         mkdir -p ${cfg.statePath}/{log,uploads}
+         ln -sf ${cfg.statePath}/log /run/gitlab/log
+         ln -sf ${cfg.statePath}/uploads /run/gitlab/uploads
+@@ -645,6 +639,7 @@ in {
+       '';
+ 
+       serviceConfig = {
++        RuntimeDirectory = "gitlab";
+         PermissionsStartOnly = true; # preStart must be run as root
+         Type = "simple";
+         User = cfg.user;
