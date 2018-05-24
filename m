@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] riemann: 0.3.0 -> 0.3.1
-Date: Thu, 24 May 2018 18:24:40 +0000
-Message-ID: <41044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] riemann: 0.3.0 -> 0.3.1
+Date: Thu, 24 May 2018 18:24:41 +0000
+Message-ID: <41044.patch.e6d2bc5553cd@nixpkgs.nixlore.dev>
+In-Reply-To: <41044@nixpkgs.nixlore.dev>
+References: <41044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41044/commits/e6d2bc5553cd7f6be89fdabd4da2625a14e4fd24
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 0.3.1 with grep in /nix/store/j7fjbp411mwd42cp5wynqvk1wr3vcxxi-riemann-0.3.1
 - directory tree listing: https://gist.github.com/ed9907cdc302813f2c87257f6a26628e
 - du listing: https://gist.github.com/b50c1c815b3cd6102e0ec8d21b9f1365
-
-
-meta.description for riemann is: '"A network monitoring system"'.
-
-cc @rickynils for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41044
-base-commit: 3cfc90e96b5a457b83f7ab551f59f0b79c015410
+ pkgs/servers/monitoring/riemann/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/riemann/default.nix b/pkgs/servers/monitoring/riemann/default.nix
+index b930c1ab1f61..6eb4a3dfe9af 100644
+--- a/pkgs/servers/monitoring/riemann/default.nix
++++ b/pkgs/servers/monitoring/riemann/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "riemann-${version}";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/riemann/riemann/releases/download/${version}/${name}.tar.bz2";
+-    sha256 = "151zd8nkhigphdx6g9jhmza6963qvlnki013j1g7lyqaz43qyk1c";
++    sha256 = "0lc3qmwb33jjw2g64j8inqpr7krjmpjwfdmypdssvjy84acpkyal";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
