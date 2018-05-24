@@ -1,77 +1,33 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skopeo: 0.1.29 -> 0.1.30
-Date: Thu, 24 May 2018 08:50:30 +0000
-Message-ID: <41014.patch.c6ae6f94e137@nixpkgs.nixlore.dev>
-In-Reply-To: <41014@nixpkgs.nixlore.dev>
-References: <41014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add versions to packages missing it
+Date: Thu, 24 May 2018 08:51:38 +0000
+Message-ID: <41009.c391639437@nixpkgs.nixlore.dev>
+In-Reply-To: <41009@nixpkgs.nixlore.dev>
+References: <41009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41014/commits/c6ae6f94e137e94f8a7b37df01127b4456fd43bf
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#issuecomment-391639437
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skopeo used by our docker tools was patched to work in the build
-sandbox (it used /var/tmp which is not available in the sandbox).
-Since this temporary directory can now be set at build time, we remove
-the patch from our docker tools.
----
- pkgs/build-support/docker/default.nix     | 10 +---------
- pkgs/development/tools/skopeo/default.nix | 10 +++++++---
- 2 files changed, 8 insertions(+), 12 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41009&attempt_id=d556823b-41fc-4666-b1c0-7f9cd78aac25)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 374b71d42a39..0aded149dd2d 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -52,15 +52,7 @@ rec {
-       outputHashAlgo = "sha256";
-       outputHash = sha256;
- 
--      # One of the dependencies of Skopeo uses a hardcoded /var/tmp for storing
--      # big image files, which is not available in sandboxed builds.
--      nativeBuildInputs = lib.singleton (pkgs.skopeo.overrideAttrs (drv: {
--        postPatch = (drv.postPatch or "") + ''
--          sed -i -e 's!/var/tmp!/tmp!g' \
--            vendor/github.com/containers/image/storage/storage_image.go \
--            vendor/github.com/containers/image/internal/tmpdir/tmpdir.go
--        '';
--      }));
-+      nativeBuildInputs = lib.singleton (pkgs.skopeo);
-       SSL_CERT_FILE = "${pkgs.cacert.out}/etc/ssl/certs/ca-bundle.crt";
- 
-       sourceURL = "docker://${imageName}@${imageDigest}";
-diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index bb99e887ac6f..0535a11e0ceb 100644
---- a/pkgs/development/tools/skopeo/default.nix
-+++ b/pkgs/development/tools/skopeo/default.nix
-@@ -5,13 +5,13 @@
- with stdenv.lib;
- 
- let
--  version = "0.1.29";
-+  version = "0.1.30";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "projectatomic";
-     repo = "skopeo";
--    sha256 = "1lhzbyj2mm25x12s7g2jx4v8w19izjwlgx4lml13r5yy1spn65k2";
-+    sha256 = "10lpiiki7mlhrp4bid40wys3lch7fars1whxsa5gy0frfgp89ghn";
-   };
- 
-   defaultPolicyFile = runCommand "skopeo-default-policy.json" {} "cp ${src}/default-policy.json $out";
-@@ -30,7 +30,11 @@ buildGoPackage rec {
-   nativeBuildInputs = [ pkgconfig (lib.getBin go-md2man) ];
-   buildInputs = [ gpgme libgpgerror devicemapper btrfs-progs ostree libselinux ];
- 
--  buildFlagsArray = "-ldflags= -X github.com/projectatomic/skopeo/vendor/github.com/containers/image/signature.systemDefaultPolicyPath=${defaultPolicyFile}";
-+  buildFlagsArray = ''
-+    -ldflags=
-+    -X github.com/projectatomic/skopeo/vendor/github.com/containers/image/signature.systemDefaultPolicyPath=${defaultPolicyFile}
-+    -X github.com/projectatomic/skopeo/vendor/github.com/containers/image/internal/tmpdir.unixTempDirForBigFiles=/tmp
-+  '';
- 
-   preBuild = ''
-     export CGO_CFLAGS="-I${getDev gpgme}/include -I${getDev libgpgerror}/include -I${getDev devicemapper}/include -I${getDev btrfs-progs}/include"
+Attempted: okteta
+
+The following builds were skipped because they don't evaluate on aarch64-linux: atlassian-cli, renoise, simgrid, yuicompressor
+
+Partial log (click to expand)
+```
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+these derivations will be built:
+  /nix/store/xlzbdbska6j2kv4s6wpvms0qgd5z84sd-okteta-17.12.3.drv
+waiting for locks or build slots...
+/nix/store/maf8w4gddbcaq4qmx415x58ssf0s0h39-okteta-17.12.3
+```
