@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] girara: 0.2.9 -> 0.3.0
-Date: Thu, 24 May 2018 23:51:13 +0000
-Message-ID: <41063.c391900071@nixpkgs.nixlore.dev>
-In-Reply-To: <41063@nixpkgs.nixlore.dev>
-References: <41063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] googler: 3.5 -> 3.6
+Date: Thu, 24 May 2018 23:54:52 +0000
+Message-ID: <41064.c391900619@nixpkgs.nixlore.dev>
+In-Reply-To: <41064@nixpkgs.nixlore.dev>
+References: <41064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41063#issuecomment-391900071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41064#issuecomment-391900619
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41063&attempt_id=dfd2a0e9-16ae-4a8c-b70f-74671422fa47)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41064&attempt_id=ce58bfa1-cb53-44c4-b131-328301782efc)
 
-Attempted: girara
+Attempted: googler
 
 Partial log (click to expand)
 ```
-Running custom install script '/nix/store/qdcj04rnk8kb34zjrfzg8gfgl6svfcr8-python3-3.6.5/bin/python3.6m /nix/store/1kqfl6l9ny2fa452k3h2pqh1hjccz9i5-meson-0.45.1/bin/meson --internal gettext install --subdir=po --localedir=share/locale --pkgname=libgirara-gtk3-3'
-glibPreFixupPhase
+rm -f googler.1.gz
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0
-shrinking /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0/lib/libgirara-gtk3.so.3.1
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0/lib
-patching script interpreter paths in /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0
-checking for references to /build in /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0...
-/nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/j4h3gxrjzx798n8qrpk6l4v2a2k3awvm-googler-3.6
+gzipping man pages under /nix/store/j4h3gxrjzx798n8qrpk6l4v2a2k3awvm-googler-3.6/share/man/
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/j4h3gxrjzx798n8qrpk6l4v2a2k3awvm-googler-3.6/bin
+patching script interpreter paths in /nix/store/j4h3gxrjzx798n8qrpk6l4v2a2k3awvm-googler-3.6
+/nix/store/j4h3gxrjzx798n8qrpk6l4v2a2k3awvm-googler-3.6/bin/googler: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/96wn2gz3mwi71gwcrvpfg39bsymd7gqx-python3-3.6.5/bin/python3"
+checking for references to /build in /nix/store/j4h3gxrjzx798n8qrpk6l4v2a2k3awvm-googler-3.6...
+/nix/store/j4h3gxrjzx798n8qrpk6l4v2a2k3awvm-googler-3.6
 ```
