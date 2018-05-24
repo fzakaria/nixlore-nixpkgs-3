@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glm: 0.9.8.5 -> 0.9.9.0
-Date: Thu, 24 May 2018 23:38:14 +0000
-Message-ID: <41062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glm: 0.9.8.5 -> 0.9.9.0
+Date: Thu, 24 May 2018 23:38:15 +0000
+Message-ID: <41062.patch.9441bb82741d@nixpkgs.nixlore.dev>
+In-Reply-To: <41062@nixpkgs.nixlore.dev>
+References: <41062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41062/commits/9441bb82741d7fe4468b328ee88dc7e5116328f1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,26 @@ These checks were done:
 - found 0.9.9.0 with grep in /nix/store/frcfaj5pdxfg0i4whh6pqmflm7r2f3s1-glm-0.9.9.0
 - directory tree listing: https://gist.github.com/9c9034f44e5cc33002745dc80a9e6b7d
 - du listing: https://gist.github.com/b3278718b716cb60e5c6fc62b6d7ea45
-
-
-meta.description for glm is: '"OpenGL Mathematics library for C++"'.
-
-cc @fuuzetsu for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41062
-base-commit: 696c6bed4e8e2d9fd9b956dea7e5d49531e9d13f
+ pkgs/development/libraries/glm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glm/default.nix b/pkgs/development/libraries/glm/default.nix
+index 319a0359c581..0e0c0b784929 100644
+--- a/pkgs/development/libraries/glm/default.nix
++++ b/pkgs/development/libraries/glm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, fetchzip, cmake }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.9.8.5";
++  version = "0.9.9.0";
+   name = "glm-${version}";
+ 
+   src = fetchzip {
+     url = "https://github.com/g-truc/glm/releases/download/${version}/${name}.zip";
+-    sha256 = "0dkfj4hin3am9fxgcvwr5gj0h9y52x7wa03lfwb3q0bvaj1rsly2";
++    sha256 = "0ycpr2l3mg12lyjh74wg82s4qk283cc7dr9csih007hd8hg5gjs0";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
