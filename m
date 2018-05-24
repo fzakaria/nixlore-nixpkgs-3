@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prefix haskell package name with "haskell-"
-Date: Thu, 24 May 2018 18:51:12 +0000
-Message-ID: <41029.c391821189@nixpkgs.nixlore.dev>
-In-Reply-To: <41029@nixpkgs.nixlore.dev>
-References: <41029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nheko: 0.4.0 -> 0.4.1
+Date: Thu, 24 May 2018 18:51:29 +0000
+Message-ID: <41030.c391821265@nixpkgs.nixlore.dev>
+In-Reply-To: <41030@nixpkgs.nixlore.dev>
+References: <41030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41029#issuecomment-391821189
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41030#issuecomment-391821265
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should also be part of a discussion on standardization among the sub package sets.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41030&attempt_id=e329ea04-681e-4560-bf9b-096191767d9d)
+
+Attempted: nheko
+
+Partial log (click to expand)
+```
+/nix/store/hav02kkzljx1qw03jr2rlqw7cbj5n6gw-nheko-0.4.1
+```
