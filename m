@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-addons: fix dashboard & dns with proper imageDigest
-Date: Thu, 24 May 2018 20:46:59 +0000
-Message-ID: <41050.c391854174@nixpkgs.nixlore.dev>
-In-Reply-To: <41050@nixpkgs.nixlore.dev>
-References: <41050@nixpkgs.nixlore.dev>
+Subject: Re: Prefix haskell package name with "haskell-"
+Date: Thu, 24 May 2018 20:49:41 +0000
+Message-ID: <41029.c391855449@nixpkgs.nixlore.dev>
+In-Reply-To: <41029@nixpkgs.nixlore.dev>
+References: <41029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41050#issuecomment-391854174
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41029#issuecomment-391855449
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing to be sorry about, appreciate the effort! :smile:
+In case of Python we have a prefix that describes what interpreter it is for, both implementation and language version.
