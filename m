@@ -1,23 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Add versions to packages missing it
-Date: Thu, 24 May 2018 07:49:04 +0000
-Message-ID: <41009.rc190493004@nixpkgs.nixlore.dev>
-In-Reply-To: <41009.r122873265@nixpkgs.nixlore.dev>
-References: <41009@nixpkgs.nixlore.dev> <41009.r122873265@nixpkgs.nixlore.dev>
+Date: Thu, 24 May 2018 07:50:13 +0000
+Message-ID: <41009.c391622374@nixpkgs.nixlore.dev>
+In-Reply-To: <41009@nixpkgs.nixlore.dev>
+References: <41009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#discussion_r190493004
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#issuecomment-391622374
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-> @@ -117,7 +117,7 @@ in if configure == null then weechat else
->          ln -s $plugin $out/plugins
->        done
->      '';
-> -  in (writeScriptBin "weechat" ''
-> +  in (writeScriptBin "weechat-${stdenv.lib.getVersion weechat}" ''
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41009&attempt_id=ca656f95-6575-4629-ae06-0195d65b7cb7)
 
-This would change script's name.
+The following builds were skipped because they don't evaluate on x86_64-darwin: renoise
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
