@@ -1,10 +1,12 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos mysql: make start-up more robust
-Date: Thu, 24 May 2018 05:47:36 +0000
-Message-ID: <41010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos mysql: make start-up more robust
+Date: Thu, 24 May 2018 05:47:37 +0000
+Message-ID: <41010.patch.657bd2a3a06e@nixpkgs.nixlore.dev>
+In-Reply-To: <41010@nixpkgs.nixlore.dev>
+References: <41010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41010/commits/657bd2a3a06ea7b9ac570e31c698d507f7cab503
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,70 @@ socket to appear.
 
 2) Do not manually create the directory under /run as we can get systemd to do
 that for us. This opens up the possibility later for not having to launch as root.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/mysql.nix | 22 ++++++++++++----------
+ nixos/tests/mysql.nix                      |  1 -
+ 2 files changed, 12 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41010
-base-commit: 828d932fefbbe89850948ba54fb14b903eb0b32e
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 66c9330c3550..15b9c788e872 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -231,8 +231,10 @@ in
+ 
+     environment.systemPackages = [mysql];
+ 
+-    systemd.services.mysql =
+-      { description = "MySQL Server";
++    systemd.services.mysql = let
++      hasNotify = (cfg.package == pkgs.mariadb);
++    in {
++        description = "MySQL Server";
+ 
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
+@@ -256,17 +258,16 @@ in
+ 
+             mkdir -m 0755 -p ${cfg.pidDir}
+             chown -R ${cfg.user} ${cfg.pidDir}
+-
+-            # Make the socket directory
+-            mkdir -p /run/mysqld
+-            chmod 0755 /run/mysqld
+-            chown -R ${cfg.user} /run/mysqld
+           '';
+ 
+-        serviceConfig.ExecStart = "${mysql}/bin/mysqld --defaults-extra-file=${myCnf} ${mysqldOptions}";
++        serviceConfig = {
++          Type = if hasNotify then "notify" else "simple";
++          RuntimeDirectory = "mysqld";
++          ExecStart = "${mysql}/bin/mysqld --defaults-extra-file=${myCnf} ${mysqldOptions}";
++        };
+ 
+-        postStart =
+-          ''
++        postStart = ''
++          ${lib.optionalString (!hasNotify) ''
+             # Wait until the MySQL server is available for use
+             count=0
+             while [ ! -e /run/mysqld/mysqld.sock ]
+@@ -281,6 +282,7 @@ in
+                 count=$((count++))
+                 sleep 1
+             done
++          ''}
+ 
+             if [ -f /tmp/mysql_init ]
+             then
+diff --git a/nixos/tests/mysql.nix b/nixos/tests/mysql.nix
+index baaebf9f10db..c18fee6c7495 100644
+--- a/nixos/tests/mysql.nix
++++ b/nixos/tests/mysql.nix
+@@ -19,7 +19,6 @@ import ./make-test.nix ({ pkgs, ...} : {
+     startAll;
+ 
+     $master->waitForUnit("mysql");
+-    $master->sleep(10); # Hopefully this is long enough!!
+     $master->succeed("echo 'use testdb; select * from tests' | mysql -u root -N | grep 4");
+   '';
+ })
