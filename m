@@ -1,24 +1,21 @@
-From: "mcs0042" <mcs0042@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Completely freezes when shutting down / rebooting / logging out
-Date: Thu, 24 May 2018 01:44:51 +0000
-Message-ID: <40388.c391560750@nixpkgs.nixlore.dev>
-In-Reply-To: <40388@nixpkgs.nixlore.dev>
-References: <40388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] DataDog Agent v6
+Date: Thu, 24 May 2018 09:26:21 +0000
+Message-ID: <40399.c391649481@nixpkgs.nixlore.dev>
+In-Reply-To: <40399@nixpkgs.nixlore.dev>
+References: <40399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40388#issuecomment-391560750
-X-GitHub-Login: mcs0042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-391649481
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried installing NixOS yesterday (using 18.03, the version from [nixos.org](https://nixos.org/nixos/download.html)) and I'm running into a similar issue, even when using the default configuration.nix with a few lines uncommented. As above, when I try to shutdown, log out, or reboot, everything freezes and I'm forced to do a hard shutdown. When I start back up, my fan often (but not always) goes into super-high-speed mode. Furthermore, when starting back up, I usually end up in a tty rather than on the login screen, even though I have KDE enabled, but I think this might be a consequence of the hard shutdown.
+I haven't tested this on an actual machine yet, but from a superficial look I think this is missing the inclusion of the [core integrations](https://github.com/DataDog/integrations-core). The agent's go rewrite only covers some of the core functionality, most checks are still run via Python.
 
-More specifically,
-- I'm using NixOS version 18.03.132405.ee80654b526-x86_64
-- I'm using an Intel i7-7700HQ and NVIDIA GTX 1060
-- I'm dual-booting with Windows 10
-- Previously, I ran Manjaro. I don't think I ever had a problem with freezing during shutdown or the fan problem on boot, but I do remember that my fan went into super-high-mode a couple of times after suspending. Unfortunately, I'm not certain what version of Linux I was using (beyond the fact that it was version 4.x, but I'm not sure how much that helps)
-- After the fan problem showed up on Nix, there were a couple of times where I boot to Windows or installation media and the fan problem showed up there (to be clear, I've never had the fan problem on Windows; the installation media was made less than a day ago, so I can't really draw any conclusions about that case)
+If you look at the derivation output of the V5 `dd-agent` you'll notice that the files from the integrations repository are included there. Without them the V6 agent will be able to collect basic metrics, but fail on configurations that require the integrations to be present.
 
-Please let me know if there's any other information I can provide!
+Datadog's upstream packages (for Debian & co) include these in the agent package and they also note that they're included in the documentation.
+
+I've previously read through the upstream build process that they use to create the deb & RPM packages and it's ... complicated, to say the least. I'm not really familiar with the [Python ecosystem](https://xkcd.com/1987/) but if someone wants to take a look at this together, please ping me :)
