@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd,dtools,dub: 2.079.0 -> 2.079.1
-Date: Thu, 24 May 2018 06:45:31 +0000
-Message-ID: <41008.c391607043@nixpkgs.nixlore.dev>
-In-Reply-To: <41008@nixpkgs.nixlore.dev>
-References: <41008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-du: 0.1.1 -> 0.1.2
+Date: Thu, 24 May 2018 06:46:04 +0000
+Message-ID: <41002.c391607159@nixpkgs.nixlore.dev>
+In-Reply-To: <41002@nixpkgs.nixlore.dev>
+References: <41002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41008#issuecomment-391607043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41002#issuecomment-391607159
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41008&attempt_id=1fde7ebb-8563-4cc5-83ab-7dce89e30436)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41002&attempt_id=4323faf2-9c3d-4d6a-b9c2-772983e2ad6e)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: dmd, dub, dtools
+Attempted: nix-du
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+cp: -r not specified; omitting directory 'target/release/native'
+cp: -r not specified; omitting directory 'target/release/examples'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/i3fj9yg8cadkc7dxr3qljcwjkl6643qp-nix-du-0.1.2
+shrinking /nix/store/i3fj9yg8cadkc7dxr3qljcwjkl6643qp-nix-du-0.1.2/bin/nix-du
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i3fj9yg8cadkc7dxr3qljcwjkl6643qp-nix-du-0.1.2/bin
+patching script interpreter paths in /nix/store/i3fj9yg8cadkc7dxr3qljcwjkl6643qp-nix-du-0.1.2
+checking for references to /build in /nix/store/i3fj9yg8cadkc7dxr3qljcwjkl6643qp-nix-du-0.1.2...
+/nix/store/i3fj9yg8cadkc7dxr3qljcwjkl6643qp-nix-du-0.1.2
 ```
