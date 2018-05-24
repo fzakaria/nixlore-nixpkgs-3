@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glm: 0.9.8.5 -> 0.9.9.0
-Date: Thu, 24 May 2018 23:51:05 +0000
-Message-ID: <41062.c391900046@nixpkgs.nixlore.dev>
-In-Reply-To: <41062@nixpkgs.nixlore.dev>
-References: <41062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] girara: 0.2.9 -> 0.3.0
+Date: Thu, 24 May 2018 23:51:13 +0000
+Message-ID: <41063.c391900071@nixpkgs.nixlore.dev>
+In-Reply-To: <41063@nixpkgs.nixlore.dev>
+References: <41063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41062#issuecomment-391900046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41063#issuecomment-391900071
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41062&attempt_id=673d1a7a-9d82-4a83-8299-9a8036748019)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41063&attempt_id=dfd2a0e9-16ae-4a8c-b70f-74671422fa47)
 
-Attempted: glm
+Attempted: girara
 
 Partial log (click to expand)
 ```
-                               ^
-<command line>:2:9: note: previous definition is here
-#define GLM_COMPILER 0
-        ^
-1 error generated.
-make[2]: *** [glm/CMakeFiles/glm_dummy.dir/build.make:87: glm/CMakeFiles/glm_dummy.dir/detail/glm.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:118: glm/CMakeFiles/glm_dummy.dir/all] Error 2
-make: *** [Makefile:141: all] Error 2
-builder for '/nix/store/37apf62w6xlfq4dyj6y8vlzlgq9h8d8l-glm-0.9.9.0.drv' failed with exit code 2
-error: build of '/nix/store/37apf62w6xlfq4dyj6y8vlzlgq9h8d8l-glm-0.9.9.0.drv' failed
+Running custom install script '/nix/store/qdcj04rnk8kb34zjrfzg8gfgl6svfcr8-python3-3.6.5/bin/python3.6m /nix/store/1kqfl6l9ny2fa452k3h2pqh1hjccz9i5-meson-0.45.1/bin/meson --internal gettext install --subdir=po --localedir=share/locale --pkgname=libgirara-gtk3-3'
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0
+shrinking /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0/lib/libgirara-gtk3.so.3.1
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0/lib
+patching script interpreter paths in /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0
+checking for references to /build in /nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0...
+/nix/store/sx5cnrfsxx4sw3wdisdxrxqpz26wpi32-girara-0.3.0
 ```
