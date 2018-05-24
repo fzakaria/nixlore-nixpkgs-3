@@ -1,59 +1,101 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] yuicompressor: normalize
-Date: Thu, 24 May 2018 04:42:10 +0000
-Message-ID: <41009.patch.d886a1e630d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] treewide: add more versions to package names
+Date: Thu, 24 May 2018 04:42:11 +0000
+Message-ID: <41009.patch.73b11060fc07@nixpkgs.nixlore.dev>
 In-Reply-To: <41009@nixpkgs.nixlore.dev>
 References: <41009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009/commits/d886a1e630d7e14c971b758a4b0472802aea5441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009/commits/73b11060fc0725fbafac8a8393bc0098f284ef33
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/yuicompressor/default.nix           | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/data/fonts/liberationsansnarrow/default.nix        | 2 +-
+ pkgs/data/fonts/mph-2b-damase/default.nix               | 2 +-
+ pkgs/games/quake2/yquake2/wrapper.nix                   | 2 +-
+ pkgs/os-specific/linux/systemd/cryptsetup-generator.nix | 2 +-
+ pkgs/tools/security/nitrokey-app/default.nix            | 2 +-
+ pkgs/tools/security/nitrokey-app/udev-rules.nix         | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/yuicompressor/default.nix b/pkgs/development/tools/yuicompressor/default.nix
-index 1cf381beb617..44edf443c110 100644
---- a/pkgs/development/tools/yuicompressor/default.nix
-+++ b/pkgs/development/tools/yuicompressor/default.nix
-@@ -3,20 +3,14 @@
+diff --git a/pkgs/data/fonts/liberationsansnarrow/default.nix b/pkgs/data/fonts/liberationsansnarrow/default.nix
+index 6a5e81cd3c75..0027d44d9db5 100644
+--- a/pkgs/data/fonts/liberationsansnarrow/default.nix
++++ b/pkgs/data/fonts/liberationsansnarrow/default.nix
+@@ -3,7 +3,7 @@
  stdenv.mkDerivation rec {
-   name = "yuicompressor-${version}";
-   version = "2.4.8";
-+  
+   pname = "liberationsansnarrow";
+   version = "1.07.3";
+-  name = "${pname}";
++  name = "${pname}-${version}";
+ 
    src = fetchurl {
-     url = "http://github.com/yui/yuicompressor/releases/download/v${version}/${name}.jar";
-     sha256 = "1qjxlak9hbl9zd3dl5ks0w4zx5z64wjsbk7ic73r1r45fasisdrh";
+     url = "https://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-${version}.tar.gz";
+diff --git a/pkgs/data/fonts/mph-2b-damase/default.nix b/pkgs/data/fonts/mph-2b-damase/default.nix
+index 5729561c5809..692ad63574f4 100644
+--- a/pkgs/data/fonts/mph-2b-damase/default.nix
++++ b/pkgs/data/fonts/mph-2b-damase/default.nix
+@@ -1,7 +1,7 @@
+ {stdenv, fetchzip}:
+ 
+ fetchzip {
+-  name = "MPH-2B-Damase";
++  name = "MPH-2B-Damase-2";
+ 
+   url = http://www.wazu.jp/downloads/damase_v.2.zip;
+ 
+diff --git a/pkgs/games/quake2/yquake2/wrapper.nix b/pkgs/games/quake2/yquake2/wrapper.nix
+index 8cd1044456ac..9ab086f96a21 100644
+--- a/pkgs/games/quake2/yquake2/wrapper.nix
++++ b/pkgs/games/quake2/yquake2/wrapper.nix
+@@ -12,7 +12,7 @@ let
    };
  
--  buildInputs = [makeWrapper jre];
--
--  meta = {
--    description = "A JavaScript and CSS minifier";
--    maintainers = [ stdenv.lib.maintainers.jwiegley ];
--    platforms = stdenv.lib.platforms.all;
--    homepage = http://yui.github.io/yuicompressor/;
--    license = stdenv.lib.licenses.bsd3;
--  };
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ jre ];
+ in stdenv.mkDerivation {
+-  inherit name;
++  name = "${name}-${stdenv.lib.getVersion yquake2}";
  
-   buildCommand = ''
-     mkdir -p $out/{bin,lib}
-@@ -24,4 +18,12 @@ stdenv.mkDerivation rec {
-     makeWrapper ${jre}/bin/java $out/bin/yuicompressor --add-flags \
-      "-cp $out/lib/yuicompressor.jar com.yahoo.platform.yui.compressor.YUICompressor"
-   '';
-+  
-+  meta = with stdenv.lib; {
-+    description = "A JavaScript and CSS minifier";
-+    homepage = http://yui.github.io/yuicompressor/;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ jwiegley ];
-+    platforms = platforms.all;
-+  };
- }
+   nativeBuildInputs = [ makeWrapper ];
+ 
+diff --git a/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix b/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
+index c89a8ff91479..720e3fbbc9fb 100644
+--- a/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
++++ b/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.lib.overrideDerivation systemd (p: {
+   version = p.version;
+-  name = "systemd-cryptsetup-generator";
++  name = "systemd-cryptsetup-generator-${p.version}";
+ 
+   nativeBuildInputs = p.nativeBuildInputs ++ [ cryptsetup ];
+   outputs = [ "out" ];
+diff --git a/pkgs/tools/security/nitrokey-app/default.nix b/pkgs/tools/security/nitrokey-app/default.nix
+index 1aced2cd427d..1396e9b94c9a 100644
+--- a/pkgs/tools/security/nitrokey-app/default.nix
++++ b/pkgs/tools/security/nitrokey-app/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, bash-completion, cmake, fetchgit, hidapi, libusb1, pkgconfig, qt5 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "nitrokey-app";
++  name = "nitrokey-app-${version}";
+   version = "1.2";
+ 
+   # We use fetchgit instead of fetchFromGitHub because of necessary git submodules
+diff --git a/pkgs/tools/security/nitrokey-app/udev-rules.nix b/pkgs/tools/security/nitrokey-app/udev-rules.nix
+index 99947a0eefef..33d2dd1c8fa7 100644
+--- a/pkgs/tools/security/nitrokey-app/udev-rules.nix
++++ b/pkgs/tools/security/nitrokey-app/udev-rules.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ stdenv.mkDerivation {
+-  name = "nitrokey-udev-rules";
++  name = "nitrokey-udev-rules-${stdenv.lib.getVersion nitrokey-app}";
+ 
+   inherit (nitrokey-app) src;
+ 
