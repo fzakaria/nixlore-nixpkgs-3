@@ -1,19 +1,21 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] invoice2data: init at 0.2.93
-Date: Thu, 24 May 2018 00:58:37 +0000
-Message-ID: <40925.c391553576@nixpkgs.nixlore.dev>
-In-Reply-To: <40925@nixpkgs.nixlore.dev>
-References: <40925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: fixes extraCommands for mkRootLayer.
+Date: Thu, 24 May 2018 01:13:19 +0000
+Message-ID: <40947.c391555960@nixpkgs.nixlore.dev>
+In-Reply-To: <40947@nixpkgs.nixlore.dev>
+References: <40947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925#issuecomment-391553576
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40947#issuecomment-391555960
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the maintainer of the package replyed on  invoice-x/invoice2data#132 : 
-> It doesn't work very well and is only optional. So it's not in the requirements.
+Oh wow, thanks for the tip on how to write a more proper test. I'm not used to docker, so I didn't know what and how to test. It's an elegant and simple way to check if the commands ran.
 
-I think we can either put this PR on hold till  `pdfminer.six`  get  packaged or we can proceed without it as it is optional and it doesn't work well per the owner comment.
-cc @flokli
+I'm not sure whether the `unshare` bit from `runAsRoot` is needed. I think it would not since the previous embedding didn't do anything like it.
+
+I have, once again, checked the new test with and without the change. It does fail before my new fix, and does pass after the new fix. I tested it also with the old fix, and it failed, so you were right!
+
+The PR has been updated accordingly.
