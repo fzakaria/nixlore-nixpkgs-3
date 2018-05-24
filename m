@@ -1,35 +1,31 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Provide XFCE module for xfce-keyboard-shortcuts.xml
-Date: Thu, 24 May 2018 14:18:07 +0000
-Message-ID: <41025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] busybox: 1.28.3 -> 1.28.4, fix fsck exit code
+Date: Thu, 24 May 2018 14:18:23 +0000
+Message-ID: <41024.c391731935@nixpkgs.nixlore.dev>
+In-Reply-To: <41024@nixpkgs.nixlore.dev>
+References: <41024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41025
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41024#issuecomment-391731935
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41024&attempt_id=da40434e-cf4a-44b0-aef1-36446120e0a8)
 
-Package `xfce` does not provide a module for the customization of keyboard shortcuts. 
+Attempted: busybox
 
-Motivation: Keyboard shortcuts are exactly the sort of thing one might want to persist between machines, so reifying them in a Nix configuration file seems like the right thing to do.
-
-## Technical details
-
-On my machine there is a `xfce4-keyboard-shortcuts.xml` file at this location:
+Partial log (click to expand)
 ```
-/nix/store/pd6g8yr5jal7f4m3v4ln8hddr75jkmqi-system-path/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+--------------------------------------------------
+
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zdysm9d6psncg59hibn6g1giydfnifam-busybox-1.28.4
+shrinking /nix/store/zdysm9d6psncg59hibn6g1giydfnifam-busybox-1.28.4/bin/busybox
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zdysm9d6psncg59hibn6g1giydfnifam-busybox-1.28.4/bin  /nix/store/zdysm9d6psncg59hibn6g1giydfnifam-busybox-1.28.4/sbin
+patching script interpreter paths in /nix/store/zdysm9d6psncg59hibn6g1giydfnifam-busybox-1.28.4
+checking for references to /build in /nix/store/zdysm9d6psncg59hibn6g1giydfnifam-busybox-1.28.4...
+moving /nix/store/zdysm9d6psncg59hibn6g1giydfnifam-busybox-1.28.4/sbin/* to /nix/store/zdysm9d6psncg59hibn6g1giydfnifam-busybox-1.28.4/bin
 ```
-
-Presumably there could be NixOS module that creates `/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`. However XFCE might not pick it up yet from there. It might need different configure flags to look i.e. `--sysconfdir=/etc` to look into `/etc`.
-
-There is some discussion happening at [this StackExchange question](https://unix.stackexchange.com/questions/445035/can-xfce-shortcuts-be-specified-in-a-configuration-nix-file). I have lifted parts of this ticket from comments by users @Mic92 ( :wave: ) and @emmanuelrosa ( :wave: ).
-
-I am eager to help provide this module, but I will need a bit of mentorship since I am completely new to Nix and NixOS.
-
-Please advise. Thank you!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41025
