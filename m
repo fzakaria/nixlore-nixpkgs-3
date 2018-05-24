@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-cli: 2.0.0 -> 2.0.1
-Date: Thu, 24 May 2018 17:54:53 +0000
-Message-ID: <41041.c391804122@nixpkgs.nixlore.dev>
-In-Reply-To: <41041@nixpkgs.nixlore.dev>
-References: <41041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nheko: 0.4.0 -> 0.4.1
+Date: Thu, 24 May 2018 17:55:48 +0000
+Message-ID: <41030.c391804422@nixpkgs.nixlore.dev>
+In-Reply-To: <41030@nixpkgs.nixlore.dev>
+References: <41030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41041#issuecomment-391804122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41030#issuecomment-391804422
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41041&attempt_id=969d1f20-fb3e-4e65-892e-b10c5e2261de)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41030&attempt_id=479167fe-8aba-4d3d-8dff-99d4d2f29e34)
 
-Attempted: speedtest-cli
+Attempted: nheko
 
 Partial log (click to expand)
 ```
-reading manifest file 'speedtest_cli.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'speedtest_cli.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/rhi9py7nac05v8qsvwjaszp15l5db3p6-speedtest-cli-2.0.1
+/nix/store/y591vfh4j410kgllrxph2yw4lvhl0kii-nheko-0.4.1
 ```
