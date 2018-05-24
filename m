@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dd-agent: fix compatibility issue with iostat
-Date: Thu, 24 May 2018 21:16:34 +0000
-Message-ID: <41035.rc190733470@nixpkgs.nixlore.dev>
-In-Reply-To: <41035.patch.e3903be9c35e@nixpkgs.nixlore.dev>
-References: <41035@nixpkgs.nixlore.dev> <41035.patch.e3903be9c35e@nixpkgs.nixlore.dev>
+Date: Thu, 24 May 2018 21:21:15 +0000
+Message-ID: <41035.rc190734613@nixpkgs.nixlore.dev>
+In-Reply-To: <41035.rc190733470@nixpkgs.nixlore.dev>
+References: <41035@nixpkgs.nixlore.dev> <41035.rc190733470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41035#discussion_r190733470
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41035#discussion_r190734613
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = [ ./40103-iostat-fix.patch ];
 
-Can you use fetchpatch of this commit instead? https://github.com/DataDog/dd-agent/commit/bfc3057fa68b2d6bbc223780c3933e893a6ba38f
+I'll test that
