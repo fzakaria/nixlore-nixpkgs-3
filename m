@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfgrep: 2.1.0 -> 2.1.1
-Date: Thu, 24 May 2018 19:58:11 +0000
-Message-ID: <41048.c391839850@nixpkgs.nixlore.dev>
+Date: Thu, 24 May 2018 20:00:31 +0000
+Message-ID: <41048.c391840567@nixpkgs.nixlore.dev>
 In-Reply-To: <41048@nixpkgs.nixlore.dev>
 References: <41048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41048#issuecomment-391839850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41048#issuecomment-391840567
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41048&attempt_id=67d8a503-c30e-4ff3-b1cd-89acfa55a78b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41048&attempt_id=38e1efa6-06af-408a-bd87-8c420a90d810)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: pdfgrep
+Attempted: pdfgrep
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/w4aq1w605mxamd6xg4y2pzqv2clbsxw4-pdfgrep-2.1.1
+shrinking /nix/store/w4aq1w605mxamd6xg4y2pzqv2clbsxw4-pdfgrep-2.1.1/bin/pdfgrep
+gzipping man pages under /nix/store/w4aq1w605mxamd6xg4y2pzqv2clbsxw4-pdfgrep-2.1.1/share/man/
+strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w4aq1w605mxamd6xg4y2pzqv2clbsxw4-pdfgrep-2.1.1/bin
+patching script interpreter paths in /nix/store/w4aq1w605mxamd6xg4y2pzqv2clbsxw4-pdfgrep-2.1.1
+checking for references to /build in /nix/store/w4aq1w605mxamd6xg4y2pzqv2clbsxw4-pdfgrep-2.1.1...
+/nix/store/w4aq1w605mxamd6xg4y2pzqv2clbsxw4-pdfgrep-2.1.1
 ```
