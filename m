@@ -1,47 +1,76 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] slurm/module: add ProcTrackType option to unbreak default setup
-Date: Thu, 24 May 2018 09:26:34 +0000
-Message-ID: <41016.patch.2a14e898bcf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/slurm: enable munge by default, added note to slurm description
+Date: Thu, 24 May 2018 09:26:35 +0000
+Message-ID: <41016.patch.fb7428c50613@nixpkgs.nixlore.dev>
 In-Reply-To: <41016@nixpkgs.nixlore.dev>
 References: <41016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41016/commits/2a14e898bcf5ed9e6647f3b60c0444adba18a9ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41016/commits/fb7428c50613a0f9e0d8ebc714abebee4e5d5cd2
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/computing/slurm/slurm.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ nixos/modules/services/computing/slurm/slurm.nix | 16 +++++++++++++---
+ nixos/tests/slurm.nix                            |  2 --
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-index 45d34f5b76f5..314cc3f61ecc 100644
+index 314cc3f61ecc..25df5030162c 100644
 --- a/nixos/modules/services/computing/slurm/slurm.nix
 +++ b/nixos/modules/services/computing/slurm/slurm.nix
-@@ -13,6 +13,7 @@ let
-       ${optionalString (cfg.nodeName != null) ''nodeName=${cfg.nodeName}''}
-       ${optionalString (cfg.partitionName != null) ''partitionName=${cfg.partitionName}''}
-       PlugStackConfig=${plugStackConfig}
-+      ProctrackType=${cfg.procTrackType}
-       ${cfg.extraConfig}
-     '';
+@@ -32,12 +32,20 @@ in
+     services.slurm = {
  
-@@ -103,6 +104,16 @@ in
-         '';
+       server = {
+-        enable = mkEnableOption "slurm control daemon";
+-
++        enable = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            Wether to enable the slurm control daemon.
++            Note that the standard authentication method is "munge".
++            The "munge" service needs to be provided with a password file in order for
++            slurm to work properly (see <literal>services.munge.password<literal>).
++          '';
++        };
        };
  
-+      procTrackType = mkOption {
-+        type = types.string;
-+        default = "proctrack/linuxproc";
-+        description = ''
-+          Plugin to be used for process tracking on a job step basis.
-+          The slurmd daemon uses this mechanism to identify all processes
-+          which are children of processes it spawns for a user job step.
-+        '';
-+      };
+       client = {
+-        enable = mkEnableOption "slurm rlient daemon";
++        enable = mkEnableOption "slurm client daemon";
+ 
+       };
+ 
+@@ -161,6 +169,8 @@ in
+ 
+     environment.systemPackages = [ wrappedSlurm ];
+ 
++    services.munge.enable = mkDefault true;
 +
-       extraConfig = mkOption {
-         default = "";
-         type = types.lines;
+     systemd.services.slurmd = mkIf (cfg.client.enable) {
+       path = with pkgs; [ wrappedSlurm coreutils ]
+         ++ lib.optional cfg.enableSrunX11 slurm-spank-x11;
+diff --git a/nixos/tests/slurm.nix b/nixos/tests/slurm.nix
+index 0dd00dfb04c2..dc4f62af5640 100644
+--- a/nixos/tests/slurm.nix
++++ b/nixos/tests/slurm.nix
+@@ -20,7 +20,6 @@ in {
+         # TODO slrumd port and slurmctld port should be configurations and
+         # automatically allowed by the  firewall.
+         networking.firewall.enable = false;
+-        services.munge.enable = true;
+         services.slurm = slurmconfig;
+       };
+     in {
+@@ -28,7 +27,6 @@ in {
+       { config, pkgs, ...}:
+       {
+         networking.firewall.enable = false;
+-        services.munge.enable = true;
+         services.slurm = {
+           server.enable = true;
+         } // slurmconfig;
