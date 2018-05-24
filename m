@@ -1,15 +1,29 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] s-tar: init at 1.5.3
-Date: Thu, 24 May 2018 06:14:31 +0000
-Message-ID: <40771.c391600659@nixpkgs.nixlore.dev>
-In-Reply-To: <40771@nixpkgs.nixlore.dev>
-References: <40771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 1.6.0 -> 1.7.0
+Date: Thu, 24 May 2018 06:26:05 +0000
+Message-ID: <41011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40771#issuecomment-391600659
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41011
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmh, that's an interesting problem. Both the executable and the software itself is named `star` (or `Star`). The reason it's called `s-tar` in the path on sourceforge is unclear to me, however the meta attribute of name also is `star`. If slightly changing the second ones name is the way to go on a duplicate name, then `s-tar` look like a decent choice to me too.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41011
+base-commit: 40e76194f8f5dc9bcb5ebd4a3f10ef31c14a9043
