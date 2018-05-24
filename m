@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fplll: 5.2.0 -> 5.2.1, pythonPackages.fpylll: 0.3.0dev -> 0.4.0dev
-Date: Thu, 24 May 2018 13:32:41 +0000
-Message-ID: <40995.c391715975@nixpkgs.nixlore.dev>
+Date: Thu, 24 May 2018 13:32:59 +0000
+Message-ID: <40995.c391716076@nixpkgs.nixlore.dev>
 In-Reply-To: <40995@nixpkgs.nixlore.dev>
 References: <40995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40995#issuecomment-391715975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40995#issuecomment-391716076
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40995&attempt_id=c493a8eb-5d1f-4bc2-bf20-23201559a271)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40995&attempt_id=ced558e8-6689-4e86-b9f0-55ce34a59b29)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: fplll
+Attempted: fplll
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/ss672gnmaa8w0zzqjhjbk1qdijhd0bkv-fplll-5.2.1
 ```
