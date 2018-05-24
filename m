@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thpham" <thpham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.1.2 -> 4.1.3
-Date: Thu, 24 May 2018 20:13:20 +0000
-Message-ID: <41049.c391844438@nixpkgs.nixlore.dev>
-In-Reply-To: <41049@nixpkgs.nixlore.dev>
-References: <41049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-addons: fix dashboard & dns with proper imageDigest
+Date: Thu, 24 May 2018 20:13:38 +0000
+Message-ID: <41050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41049#issuecomment-391844438
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41050
+X-GitHub-Login: thpham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41049&attempt_id=40eb54d4-1032-4efe-8dcb-a4ac58a8118c)
+###### Motivation for this change
 
-Attempted: pdns-recursor
+when trying to provision my k8s cluster from nix-channel unstable, I got the following error.
+```
+error: anonymous function at /home/xxx/github/nixos/nixpkgs/pkgs/build-support/docker/default.nix:38:5 called without required argument 'imageDigest', at /home/xxx/github/nixos/nixpkgs/nixos/modules/services/cluster/kubernetes/dns.nix:8:22
+```
+It seem the `imageDigest` is now required. I download all the docker images affected and tested their digest with `skopeo`
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3
-shrinking /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3/sbin/pdns_recursor
-shrinking /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3/bin/rec_control
-gzipping man pages under /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3/share/man/
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3/bin  /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3/sbin
-patching script interpreter paths in /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3
-checking for references to /build in /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3...
-moving /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3/sbin/* to /nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3/bin
-/nix/store/0slzpylrkwl2i285nwbwqx0c5w8s8c91-pdns-recursor-4.1.3
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41050
+base-commit: 736d6e3b790de795bb24546b6a4423b7cb9eaf67
