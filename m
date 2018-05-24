@@ -1,24 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidndk: Fixes missing libraries for prebuilt clang
-Date: Thu, 24 May 2018 20:40:42 +0000
-Message-ID: <41020.rc190723893@nixpkgs.nixlore.dev>
-In-Reply-To: <41020.rc190599380@nixpkgs.nixlore.dev>
-References: <41020@nixpkgs.nixlore.dev> <41020.rc190599380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd,dtools,dub: 2.079.0 -> 2.079.1
+Date: Thu, 24 May 2018 20:41:00 +0000
+Message-ID: <41008.merged.1527194460@nixpkgs.nixlore.dev>
+In-Reply-To: <41008@nixpkgs.nixlore.dev>
+References: <41008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41020#discussion_r190723893
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41008
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/androidndk.nix b/pkgs/development/mobile/androidenv/androidndk.nix
-> @@ -33,9 +33,14 @@ stdenv.mkDerivation rec {
->    in ''
->      set -x
->      mkdir -pv $out/libexec
-> +    mkdir -pv $out/lib64
-> +    ln -s ${ncurses.out}/lib/libncursesw.so.6 $out/lib64/libtinfo.so.5
-> +    ln -s ${ncurses.out}/lib/libncurses.so.6 $out/lib64/libncurses.so.5
-
-Ahh, did not know that! I found that in other packages, maybe we should fix them too.
+Merged into release-18.03 as 849e261a1d9b6456acd7407b945086f502feaa30.
