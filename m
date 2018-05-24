@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant fails to load when component doesn't have dependencies
-Date: Thu, 24 May 2018 15:38:06 +0000
-Message-ID: <41028.c391760586@nixpkgs.nixlore.dev>
-In-Reply-To: <41028@nixpkgs.nixlore.dev>
-References: <41028@nixpkgs.nixlore.dev>
+Subject: Re: Kate fails to start unless QT_QPA_PLATFORM_PLUGIN_PATH is set
+Date: Thu, 24 May 2018 15:39:09 +0000
+Message-ID: <41026.c391760985@nixpkgs.nixlore.dev>
+In-Reply-To: <41026@nixpkgs.nixlore.dev>
+References: <41026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41028#issuecomment-391760586
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41026#issuecomment-391760985
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you setting `extraComponents` by hand? The module should only add available ones.
-We could avoid this problem by filtering `extraComponents` to only include the ones that are also in `availableComponents`. However, we should print a warning that the user has added an unavailable component.
-EDIT: "Unavailable" is probably not the best description. There is either no component of that name or it isn't listed in `requirements_all.txt`.
+Huh.
+
+Did you run `nix-shell` with `--pure` to check that there isn't some other variable that makes it work? How is e.g. your `LD_LIBRARY_PATH`?
