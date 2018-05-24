@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.lxqt-build-tools: 0.4.0 -> 0.5.0
-Date: Thu, 24 May 2018 21:44:01 +0000
-Message-ID: <41058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.lxqt-build-tools: 0.4.0 -> 0.5.0
+Date: Thu, 24 May 2018 21:44:02 +0000
+Message-ID: <41058.patch.d6333f365f3f@nixpkgs.nixlore.dev>
+In-Reply-To: <41058@nixpkgs.nixlore.dev>
+References: <41058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41058/commits/d6333f365f3f9d79ab231fd9ea1271ac57856688
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 0.5.0 with grep in /nix/store/hczwyi1zv6026rc8a5yni10ap0zaprpx-lxqt-build-tools-0.5.0
 - directory tree listing: https://gist.github.com/c4ff14ddc5b4c76ad54b924c1d52e6c9
 - du listing: https://gist.github.com/7de3a36afed2674addff9826232676a6
-
-
-meta.description for lxqt.lxqt-build-tools is: '"Various packaging tools and scripts for LXQt applications"'.
-
-cc @romildo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41058
-base-commit: 8d1eddea16a4f3d22b6f3c07c78a0960defa244d
+ pkgs/desktops/lxqt/base/lxqt-build-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/base/lxqt-build-tools/default.nix b/pkgs/desktops/lxqt/base/lxqt-build-tools/default.nix
+index 8d369f464335..0f8a7a94de49 100644
+--- a/pkgs/desktops/lxqt/base/lxqt-build-tools/default.nix
++++ b/pkgs/desktops/lxqt/base/lxqt-build-tools/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lxqt-build-tools-${version}";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = "lxqt-build-tools";
+     rev = version;
+-    sha256 = "0i3pzgyd80n73dnqs8f6axinaji7biflgqsi33baxn4r1hy58ym1";
++    sha256 = "0dcwzrijmn4sgivmy2zwz3xa4y69pwhranyw0m90g0pp55di2psz";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig pcre qt5.qtbase ];
