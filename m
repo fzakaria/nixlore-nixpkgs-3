@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: 0.2.20 -> 0.3.0
-Date: Thu, 24 May 2018 21:13:21 +0000
-Message-ID: <41054.c391864468@nixpkgs.nixlore.dev>
-In-Reply-To: <41054@nixpkgs.nixlore.dev>
-References: <41054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dd-agent: fix compatibility issue with iostat
+Date: Thu, 24 May 2018 21:16:34 +0000
+Message-ID: <41035.rc190733470@nixpkgs.nixlore.dev>
+In-Reply-To: <41035.patch.e3903be9c35e@nixpkgs.nixlore.dev>
+References: <41035@nixpkgs.nixlore.dev> <41035.patch.e3903be9c35e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41054#issuecomment-391864468
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41035#discussion_r190733470
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41054&attempt_id=869f46b9-6d82-496d-b2d0-d8e97bc63cde)
+> diff --git a/pkgs/tools/networking/dd-agent/default.nix b/pkgs/tools/networking/dd-agent/default.nix
+> @@ -38,6 +38,8 @@ in stdenv.mkDerivation rec {
+>      sha256 = "1iqxvgpsqibqw3vk79158l2pnb6y4pjhjp2d6724lm5rpz4825lx";
+>    };
+>  
+> +  patches = [ ./40103-iostat-fix.patch ];
 
-Attempted: openblas
-
-Partial log (click to expand)
-```
-Generating OpenBLASConfigVersion.cmake in /nix/store/j7j1wf41ay6fz815kdyfqfd5bcipms8s-openblas-0.3.0/lib/cmake/openblas
-Install OK!
-make[1]: Leaving directory '/build/OpenBLAS-0.3.0'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/j7j1wf41ay6fz815kdyfqfd5bcipms8s-openblas-0.3.0
-shrinking /nix/store/j7j1wf41ay6fz815kdyfqfd5bcipms8s-openblas-0.3.0/lib/libopenblasp-r0.3.0.dev.so
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j7j1wf41ay6fz815kdyfqfd5bcipms8s-openblas-0.3.0/lib  /nix/store/j7j1wf41ay6fz815kdyfqfd5bcipms8s-openblas-0.3.0/bin
-patching script interpreter paths in /nix/store/j7j1wf41ay6fz815kdyfqfd5bcipms8s-openblas-0.3.0
-checking for references to /build in /nix/store/j7j1wf41ay6fz815kdyfqfd5bcipms8s-openblas-0.3.0...
-```
+Can you use fetchpatch of this commit instead? https://github.com/DataDog/dd-agent/commit/bfc3057fa68b2d6bbc223780c3933e893a6ba38f
