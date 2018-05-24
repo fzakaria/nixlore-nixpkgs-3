@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing python3.6-PyQt-5.8.1 fails on Darwin
-Date: Fri, 18 May 2018 21:46:54 +0000
-Message-ID: <27268.closed.1526680014@nixpkgs.nixlore.dev>
-In-Reply-To: <27268@nixpkgs.nixlore.dev>
-References: <27268@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell -p qt5.qtbase drops files into my current directory
+Date: Thu, 24 May 2018 10:26:01 +0000
+Message-ID: <27174.c391665722@nixpkgs.nixlore.dev>
+In-Reply-To: <27174@nixpkgs.nixlore.dev>
+References: <27174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27268
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27174#issuecomment-391665722
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Are there any plans to get these fixes/workarounds into a release?
