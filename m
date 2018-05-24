@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanomsg: 1.1.2 -> 1.1.3
-Date: Thu, 24 May 2018 21:41:24 +0000
-Message-ID: <41056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanomsg: 1.1.2 -> 1.1.3
+Date: Thu, 24 May 2018 21:41:25 +0000
+Message-ID: <41056.patch.10c973ef80b1@nixpkgs.nixlore.dev>
+In-Reply-To: <41056@nixpkgs.nixlore.dev>
+References: <41056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41056/commits/10c973ef80b182d2ebc1e64cc6bf55ec9c8020f0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,28 @@ These checks were done:
 - found 1.1.3 with grep in /nix/store/ixs53g4hgmjsapmv98rhp13dxnia80v7-nanomsg-1.1.3
 - directory tree listing: https://gist.github.com/cdb8b58cd0b2200dc629e5ed3c05af8b
 - du listing: https://gist.github.com/76b99cc11ac487811d0eeff14406bfce
-
-
-meta.description for nanomsg is: '"Socket library that provides several common communication patterns"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41056
-base-commit: 8d1eddea16a4f3d22b6f3c07c78a0960defa244d
+ pkgs/development/libraries/nanomsg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nanomsg/default.nix b/pkgs/development/libraries/nanomsg/default.nix
+index 99c9c5f16001..4950624a0b66 100644
+--- a/pkgs/development/libraries/nanomsg/default.nix
++++ b/pkgs/development/libraries/nanomsg/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, cmake, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.1.2";
++  version = "1.1.3";
+   name = "nanomsg-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "nanomsg";
+     repo = "nanomsg";
+     rev = version;
+-    sha256 = "1zvs91afsg61azfv5fldv84gnhf76w3yndkdvpvaprlacxbxdvf5";
++    sha256 = "0mckz63rm0hpnln7mkg79bwiybydzbxyzyb39y2m1bjj8xwxkp2m";
+   };
+ 
+   buildInputs = [ cmake ];
