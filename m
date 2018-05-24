@@ -1,15 +1,15 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is it possible to revive rpm-14.3 alongside rpm-14.4
-Date: Thu, 24 May 2018 11:50:45 +0000
-Message-ID: <40683.closed.1527162645@nixpkgs.nixlore.dev>
-In-Reply-To: <40683@nixpkgs.nixlore.dev>
-References: <40683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: make extraArgs a shell variable
+Date: Thu, 24 May 2018 11:53:26 +0000
+Message-ID: <41013.merged.1527162806@nixpkgs.nixlore.dev>
+In-Reply-To: <41013@nixpkgs.nixlore.dev>
+References: <41013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40683
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41013
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 3c0daa19e2d61d167325cbf558c15931bfd531b2.
