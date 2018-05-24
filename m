@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.typing-extensions: init at 3.6.5
-Date: Thu, 24 May 2018 11:11:46 +0000
-Message-ID: <40983.c391676660@nixpkgs.nixlore.dev>
-In-Reply-To: <40983@nixpkgs.nixlore.dev>
-References: <40983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd,dtools,dub: 2.079.0 -> 2.079.1
+Date: Thu, 24 May 2018 11:26:16 +0000
+Message-ID: <41008.c391680180@nixpkgs.nixlore.dev>
+In-Reply-To: <41008@nixpkgs.nixlore.dev>
+References: <41008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40983#issuecomment-391676660
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41008#issuecomment-391680180
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40983&attempt_id=6de7b66d-41c9-49c3-8391-5e3e49a497fd)
-
-Attempted: python2.pkgs.typing-extensions, python3.pkgs.typing-extensions
-
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/hmzjjcva26fmzs7msd3as333mmm2qr05-python3.6-typing_extensions-3.6.5
-checking for references to /build in /nix/store/hmzjjcva26fmzs7msd3as333mmm2qr05-python3.6-typing_extensions-3.6.5...
-running install tests
-...................................................
-----------------------------------------------------------------------
-Ran 51 tests in 0.296s
-
-OK
-/nix/store/mb71s0pzpvl6p1kxf6dgysin0hzyplms-python2.7-typing_extensions-3.6.5
-/nix/store/hmzjjcva26fmzs7msd3as333mmm2qr05-python3.6-typing_extensions-3.6.5
-```
+Please try to fix the Darwin build, it succeeded on Hydra until a day ago.
