@@ -1,43 +1,26 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: home-assistant fails to load when component doesn't have dependencies
-Date: Thu, 24 May 2018 15:32:43 +0000
-Message-ID: <41028@nixpkgs.nixlore.dev>
+Subject: Re: Kate fails to start unless QT_QPA_PLATFORM_PLUGIN_PATH is set
+Date: Thu, 24 May 2018 15:35:58 +0000
+Message-ID: <41026.c391759850@nixpkgs.nixlore.dev>
+In-Reply-To: <41026@nixpkgs.nixlore.dev>
+References: <41026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41026#issuecomment-391759850
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Before HA 0.69, the upstream requirements file listed ```notify.matrix``` however since 0.69 that is no longer the case. As a consequence when trying to add a matrix notifier, things will fail with:
+Works here without:
 
 ```
-error: attribute 'notify.matrix' missing, at /home/peter/src/active/nixpkgs_unstable/pkgs/servers/home-assistant/default.nix:69:28
+peter@dolores:~ $ echo $QT_QPA_PLATFORM_PLUGIN_PATH
+
+peter@dolores:~ $ file $(which kate)
+/run/current-system/sw/bin/kate: symbolic link to /nix/store/pm35jrp2nagsj0cw88svj8k9pn94jmi4-kate-18.04.1/bin/kate
+peter@dolores:~ $ file /nix/store/pm35jrp2nagsj0cw88svj8k9pn94jmi4-kate-18.04.1/bin/kate                                                                                                                    ~
+/nix/store/pm35jrp2nagsj0cw88svj8k9pn94jmi4-kate-18.04.1/bin/kate: ELF 64-bit LSB executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, not stripped
 ```
 
-Adding in a dummy like this in ```component-packages.nix``` makes things work again:
-
-```
-    "notify.matrix" = ps: with ps; [  ];
-```
-
-Cc: @dotlambda 
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.16.9, NixOS, 18.09.git.3864e6e9515M (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `""`
- - channels(peter): `""`
- - nixpkgs: `/home/peter/src/active/nixpkgs_unstable`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41028
+And kate then launches as normal.
