@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmrig-proxy: 2.5.2 -> 2.6.2
-Date: Thu, 24 May 2018 16:14:49 +0000
-Message-ID: <41032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmrig-proxy: 2.5.2 -> 2.6.2
+Date: Thu, 24 May 2018 16:14:50 +0000
+Message-ID: <41032.patch.caeacc86b7e1@nixpkgs.nixlore.dev>
+In-Reply-To: <41032@nixpkgs.nixlore.dev>
+References: <41032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41032/commits/caeacc86b7e16b358028effdd8755675e60c49f5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 2.6.2 with grep in /nix/store/q9nnn2j5k9kmfayiairp8l3mjdcz228k-xmrig-proxy-2.6.2
 - directory tree listing: https://gist.github.com/9498722348ccc1f87735df50817a78ac
 - du listing: https://gist.github.com/c7381fd089088b8620cf7e6675c96a83
-
-
-meta.description for xmrig-proxy is: '"Monero (XMR) Stratum protocol proxy"'.
-
-cc @aij for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41032
-base-commit: a54c1c25c5bc7a045f42d44d394e7b3557e8ea26
+ pkgs/applications/misc/xmrig/proxy.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmrig/proxy.nix b/pkgs/applications/misc/xmrig/proxy.nix
+index 248f629f2e91..4e1e505e035e 100644
+--- a/pkgs/applications/misc/xmrig/proxy.nix
++++ b/pkgs/applications/misc/xmrig/proxy.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xmrig-proxy-${version}";
+-  version = "2.5.2";
++  version = "2.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "xmrig";
+     repo = "xmrig-proxy";
+     rev = "v${version}";
+-    sha256 = "1x10mrr58lc207zppzkjnhwah83kpxrqpa3idv01lyasv8mfkxzc";
++    sha256 = "1yfbdgyd37r5vb2g8jz4i92hxang3hbiig5y4507v9hr75jvfivh";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
