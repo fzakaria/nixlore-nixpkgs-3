@@ -1,33 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell generic-builder: Limit usage of --extra-framework-dirs on Darwin for compat
-Date: Fri, 25 May 2018 18:25:09 +0000
-Message-ID: <41084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell generic-builder: Limit usage of --extra-framework-dirs for compat
+Date: Fri, 25 May 2018 18:25:10 +0000
+Message-ID: <41084.patch.2e70a75b12eb@nixpkgs.nixlore.dev>
+In-Reply-To: <41084@nixpkgs.nixlore.dev>
+References: <41084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41084/commits/2e70a75b12eb6a092557852a22ab3cb05cfa4006
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I have no idea why this appears  to be  a Darwin only thing. It would be nice to investigate that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41084
-base-commit: ce0180dfd56cc00223daa5ad99d4b5611f09c542
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 8d9b596276c3..1a39fa6b2338 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -212,6 +212,9 @@ let
+     if [ -d "$p/lib" ]; then
+       configureFlags+=" --extra-lib-dirs=$p/lib"
+     fi
++  ''
++  # It is not clear why --extra-framework-dirs does work fine on Linux
++  + optionalString (!buildPlatform.isDarwin || versionAtLeast nativeGhc.version "8.0") ''
+     if [[ -d "$p/Library/Frameworks" ]]; then
+       configureFlags+=" --extra-framework-dirs=$p/Library/Frameworks"
+     fi
