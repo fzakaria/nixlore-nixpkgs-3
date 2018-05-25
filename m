@@ -1,17 +1,23 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.28.1 -> 0.30.0
-Date: Fri, 25 May 2018 08:21:42 +0000
-Message-ID: <41036.c391979441@nixpkgs.nixlore.dev>
-In-Reply-To: <41036@nixpkgs.nixlore.dev>
-References: <41036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add versions to packages missing it
+Date: Fri, 25 May 2018 08:46:27 +0000
+Message-ID: <41009.rc190828776@nixpkgs.nixlore.dev>
+In-Reply-To: <41009.rc190489125@nixpkgs.nixlore.dev>
+References: <41009@nixpkgs.nixlore.dev> <41009.rc190489125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41036#issuecomment-391979441
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#discussion_r190828776
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pstn I found no breaking changes from current stable 0.28.1 to 0.29.1 and 0.30.0, so I don't think technical issues would block this.
+> diff --git a/pkgs/applications/altcoins/mist.nix b/pkgs/applications/altcoins/mist.nix
+> @@ -56,7 +56,7 @@ let
+>    };
+>  in
+>  buildFHSUserEnv {
+> -  name = "mist";
+> +  inherit name;
 
-Did not request backporting as at least I do not provide accounts on my synapse server to other people, and I actually just use the package from unstable.
+Yes we should do a suffix here. Something like "mist-wrapper"?
