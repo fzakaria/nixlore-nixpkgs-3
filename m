@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcm2ps: 8.13.21 -> 8.13.22
-Date: Fri, 25 May 2018 01:57:36 +0000
-Message-ID: <41066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcm2ps: 8.13.21 -> 8.13.22
+Date: Fri, 25 May 2018 01:57:37 +0000
+Message-ID: <41066.patch.607f3fb49a26@nixpkgs.nixlore.dev>
+In-Reply-To: <41066@nixpkgs.nixlore.dev>
+References: <41066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41066/commits/607f3fb49a26b0cb02f952a28355a0d017f3622f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 8.13.22 with grep in /nix/store/p5sx9sz4nxcijlz57dmys7gxhwqglmhg-abcm2ps-8.13.22
 - directory tree listing: https://gist.github.com/5a223ca34ee0df856ba6919ac9a3f929
 - du listing: https://gist.github.com/8a98226e349bfc9d005c36768be801c8
-
-
-meta.description for abcm2ps is: '"abcm2ps is a command line program which converts ABC to music sheet in PostScript or SVG format"'.
-
-cc @dotlambda for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41066
-base-commit: 696c6bed4e8e2d9fd9b956dea7e5d49531e9d13f
+ pkgs/tools/audio/abcm2ps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/abcm2ps/default.nix b/pkgs/tools/audio/abcm2ps/default.nix
+index 6d782fdba35c..e9eec597384c 100644
+--- a/pkgs/tools/audio/abcm2ps/default.nix
++++ b/pkgs/tools/audio/abcm2ps/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "abcm2ps-${version}";
+-  version = "8.13.21";
++  version = "8.13.22";
+ 
+   src = fetchFromGitHub {
+     owner = "leesavide";
+     repo = "abcm2ps";
+     rev = "v${version}";
+-    sha256 = "03r98xdw2vdwsi726i0zb7p0ljp3fpzjl1nhzfwz57m3zmqvz6r1";
++    sha256 = "0csfg7aj9zg369q3c3bg18f24lk1j0356a90zlbrz7y5p668g3pv";
+   };
+ 
+   prePatch = ''
