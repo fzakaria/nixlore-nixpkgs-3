@@ -1,19 +1,49 @@
-From: "jakubfijalkowski" <jakubfijalkowski@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `haskellPackages.hlibsass` is unusable
-Date: Fri, 25 May 2018 07:17:46 +0000
-Message-ID: <38253.c391964471@nixpkgs.nixlore.dev>
+Date: Fri, 25 May 2018 08:56:35 +0000
+Message-ID: <38253.c391988277@nixpkgs.nixlore.dev>
 In-Reply-To: <38253@nixpkgs.nixlore.dev>
 References: <38253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38253#issuecomment-391964471
-X-GitHub-Login: jakubfijalkowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38253#issuecomment-391988277
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is with version combination. Unfortuanately, hLibsass version must strictly follow libsass version. Version 0.1.6.1 won't work with LibSass 3.5.x, you need to ugrade to hLibSass 0.1.7.0 or downgrade LibSass to 3.4.3 (as you have done).
+Right, the last time upstream hlibsass was lagging behind. This time, upstream is already fixed but since we base our Haskell packages on LTS Haskell, the update did not come here yet.
 
-I've answered the issue on my repo with a [more detailed story](https://github.com/jakubfijalkowski/hlibsass/issues/9#issuecomment-391963092). Also, in the [hLibsass README](https://github.com/jakubfijalkowski/hlibsass#hlibsass-and-libsass-version), there's a compatibility list.
+The proper temporary solution would be creating a downgraded copy of the `libsass` package, `libsass_0_4_3`, and then adding the following to `pkgs/development/haskell-modules/configuration-common.nix`:
 
-I don't know Nix nor NixOs (unfortunately) but I will try to assist with the fix.
+```nix
+  hlibsass = super.hlibsass.override {
+    libsass = pkgs.libsass_0_4_3;
+  };
+```
+
+Or inline:
+
+```nix
+  # hlibsass 0.1.6 requires libsass 3.4
+  hlibsass = dontCheck (super.hlibsass.override {
+    libsass = pkgs.libsass.overrideAttrs (attrs: rec {
+      name = "libsass-${version}";
+      version = "3.4.9";
+      src = pkgs.fetchurl {
+        url = "https://github.com/sass/libsass/archive/${version}.tar.gz";
+        sha256 = "0f4mj91zzdzah7fxkdg3dnrimk9ip7czl4g26f32zgifz1nrqgjs";
+      };
+      patchPhase = ''
+        export LIBSASS_VERSION=${version}
+      '';
+    });
+  });
+
+```
+
+----
+
+Interestingly, we also have `hlibsass_0_1_7_0` package but it is not listed in `pkgs/development/haskell-modules/configuration-hackage2nix.yaml`, no idea where that comes from. cc @peti
+
+Even weirder, `haskellPackages.hlibsass` builds for me now, even though it is still 3.5.4 and 0.1.6.1.
