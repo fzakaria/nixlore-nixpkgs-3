@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arangodb: 3.3.8 -> 3.3.9
-Date: Fri, 25 May 2018 03:12:49 +0000
-Message-ID: <41070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arangodb: 3.3.8 -> 3.3.9
+Date: Fri, 25 May 2018 03:12:50 +0000
+Message-ID: <41070.patch.68be3ad34991@nixpkgs.nixlore.dev>
+In-Reply-To: <41070@nixpkgs.nixlore.dev>
+References: <41070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41070/commits/68be3ad34991f4539f826cff385ab301464ad612
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,12 +36,28 @@ These checks were done:
 - found 3.3.9 with grep in /nix/store/qkm6rnrq9rkgcgm2yi7ihmmrg7zl1clg-arangodb-3.3.9
 - directory tree listing: https://gist.github.com/96b6a91c373183de511e8a58e77045c0
 - du listing: https://gist.github.com/58d43e913a2d38280efe4ba36494fddb
-
-
-meta.description for arangodb is: '"A native multi-model database with flexible data models for documents, graphs, and key-values"'.
-
-cc @flosse for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41070
-base-commit: 696c6bed4e8e2d9fd9b956dea7e5d49531e9d13f
+ pkgs/servers/nosql/arangodb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
+index b1003687a04d..5d1723274cb4 100644
+--- a/pkgs/servers/nosql/arangodb/default.nix
++++ b/pkgs/servers/nosql/arangodb/default.nix
+@@ -3,14 +3,14 @@
+ 
+ let
+ in stdenv.mkDerivation rec {
+-  version = "3.3.8";
++  version = "3.3.9";
+   name    = "arangodb-${version}";
+ 
+   src = fetchFromGitHub {
+     repo = "arangodb";
+     owner = "arangodb";
+     rev = "v${version}";
+-    sha256 = "07qz5fv4w00hs31hmx099vlzlv0x5i10b5i4h8r0bkprih8k3vg3";
++    sha256 = "1zr9byxlqd7s3rnmvdgv85mmk5xxjz0va1pj2gn6y28k569prcbs";
+   };
+ 
+   buildInputs = [
