@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetch-kde-qt: Store downloaded files directly in nix/store
-Date: Fri, 25 May 2018 17:00:27 +0000
-Message-ID: <40987.c392119854@nixpkgs.nixlore.dev>
-In-Reply-To: <40987@nixpkgs.nixlore.dev>
-References: <40987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.2.20 -> 0.3.0
+Date: Fri, 25 May 2018 17:48:47 +0000
+Message-ID: <41054.c392132471@nixpkgs.nixlore.dev>
+In-Reply-To: <41054@nixpkgs.nixlore.dev>
+References: <41054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40987#issuecomment-392119854
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41054#issuecomment-392132471
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any idea why an url is generated in the first run, that does not work? Maybe we can fix it that way.
-
-`wget` needs the full URL, but `fetchurl` takes the trailing part of the URL and appends it to `mirror://kde/`. If `wget` understood the `mirror://` syntax, it would not be a problem; we could use exactly the same URLs for both. We cannot use `curl` like `fetchurl` does because it does not know how to recursively download directories (AFAIK).
+Before merging we should also test packages like numpy and octave.
