@@ -1,15 +1,31 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.supervisor: 3.1.4 -> 3.3.4
-Date: Fri, 25 May 2018 20:38:06 +0000
-Message-ID: <41085.c392177330@nixpkgs.nixlore.dev>
-In-Reply-To: <41085@nixpkgs.nixlore.dev>
-References: <41085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.pyezminc: init at 1.2
+Date: Fri, 25 May 2018 20:38:37 +0000
+Message-ID: <41086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41085#issuecomment-392177330
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41086
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this is going to have the same problem of python env var leaks to sub-processes right @FRidh ?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41086
+base-commit: ae995625d8eeb43848c32063f65aed542f7e839f
