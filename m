@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Exec line in org.kde.systemmonitor.desktop
-Date: Fri, 25 May 2018 21:20:14 +0000
-Message-ID: <41083.c392190192@nixpkgs.nixlore.dev>
-In-Reply-To: <41083@nixpkgs.nixlore.dev>
-References: <41083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.pyezminc: init at 1.2
+Date: Fri, 25 May 2018 21:20:36 +0000
+Message-ID: <41086.rc191012031@nixpkgs.nixlore.dev>
+In-Reply-To: <41086.patch.a6a38c7118a3@nixpkgs.nixlore.dev>
+References: <41086@nixpkgs.nixlore.dev> <41086.patch.a6a38c7118a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41083#issuecomment-392190192
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41086#discussion_r191012031
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/40916
+> diff --git a/pkgs/development/python-modules/pyezminc/default.nix b/pkgs/development/python-modules/pyezminc/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  netcdf, hdf5, libminc, ezminc,
+> +  cython, numpy, scipy
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyezminc";
+> +  version = "1.2";
+> +  name = "${pname}-${version}";
+
+drop this line
