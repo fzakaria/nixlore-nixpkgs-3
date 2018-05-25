@@ -1,17 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel 0.13
-Date: Thu, 24 May 2018 19:54:49 +0000
-Message-ID: <40525.c391838898@nixpkgs.nixlore.dev>
-In-Reply-To: <40525@nixpkgs.nixlore.dev>
-References: <40525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linux: enable support for iGVT-g VGPU
+Date: Fri, 25 May 2018 18:23:11 +0000
+Message-ID: <40242.rc190974238@nixpkgs.nixlore.dev>
+In-Reply-To: <40242.patch.a3e239ac6233@nixpkgs.nixlore.dev>
+References: <40242@nixpkgs.nixlore.dev> <40242.patch.a3e239ac6233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525#issuecomment-391838898
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40242#discussion_r190974238
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mboes this cannot be merged yet because the `tensorflow` update (#40689) doesn't build. 
-We can merge this if we keep the old version as `bazel_0_12` and pin `tensorflow` to it. 
-Or we can let this wait until #40689 is fixed. What do you prefer?
+> diff --git a/nixos/modules/virtualisation/kvmgt.nix b/nixos/modules/virtualisation/kvmgt.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +let
+> +  cfg = config.virtualisation.kvmgt;
+> +  kernelPackages = config.boot.kernelPackages;
+> +  vgpuOptions = {
+> +    uuid = mkOption {
+> +      type = types.string;
+> +      description = "UUID of VGPU device.";
+
+Probably add some info where to get this UUID, even if it can be randomly generated.
