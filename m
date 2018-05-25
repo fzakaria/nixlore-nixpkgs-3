@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.supervisor: 3.1.4 -> 3.3.4
-Date: Fri, 25 May 2018 21:20:04 +0000
-Message-ID: <41085.r123515152@nixpkgs.nixlore.dev>
-In-Reply-To: <41085@nixpkgs.nixlore.dev>
-References: <41085@nixpkgs.nixlore.dev>
+Subject: Re: Missing Exec line in org.kde.systemmonitor.desktop
+Date: Fri, 25 May 2018 21:20:14 +0000
+Message-ID: <41083.c392190192@nixpkgs.nixlore.dev>
+In-Reply-To: <41083@nixpkgs.nixlore.dev>
+References: <41083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41085#pullrequestreview-123515152
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41083#issuecomment-392190192
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/40916
