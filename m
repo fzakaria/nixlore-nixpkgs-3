@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell: build Setup.hs with a separate pkgdb
-Date: Thu, 24 May 2018 17:57:22 +0000
-Message-ID: <39735.c391804895@nixpkgs.nixlore.dev>
-In-Reply-To: <39735@nixpkgs.nixlore.dev>
-References: <39735@nixpkgs.nixlore.dev>
+Subject: Re: datadog 5: dd-agent.service misses gohai dependency
+Date: Fri, 25 May 2018 13:03:06 +0000
+Message-ID: <39810.c392051119@nixpkgs.nixlore.dev>
+In-Reply-To: <39810@nixpkgs.nixlore.dev>
+References: <39810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39735#issuecomment-391804895
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39810#issuecomment-392051119
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/40642 (reverted and now #40996) will fix. But I still like this more so hope we can do both. I view the generic-builder parts of the that PR as an incremental step towards this :).
+The fix is now in 18.03 :)
