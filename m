@@ -1,15 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=E2=80=8B?=
-Date: Fri, 25 May 2018 09:54:57 +0000
-Message-ID: <40827.closed.1527242097@nixpkgs.nixlore.dev>
-In-Reply-To: <40827@nixpkgs.nixlore.dev>
-References: <40827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add versions to packages missing it
+Date: Fri, 25 May 2018 10:03:28 +0000
+Message-ID: <41009.rc190848179@nixpkgs.nixlore.dev>
+In-Reply-To: <41009@nixpkgs.nixlore.dev>
+References: <41009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40827
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#discussion_r190848179
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/r-modules/wrapper.nix b/pkgs/development/r-modules/wrapper.nix
+> @@ -1,7 +1,7 @@
+>  { stdenv, R, makeWrapper, recommendedPackages, packages }:
+>  
+> -stdenv.mkDerivation {
+> -  name = R.name + "-wrapper";
+> +stdenv.lib.appendToName "wrapper" (stdenv.mkDerivation {
+
+Why is this version better than what we have now? They seem to give the same result.
