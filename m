@@ -1,13 +1,13 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] kubernetes: 1.9.7 -> 1.10.3
-Date: Fri, 25 May 2018 09:45:58 +0000
-Message-ID: <41073.rc190844097@nixpkgs.nixlore.dev>
+Date: Fri, 25 May 2018 09:48:02 +0000
+Message-ID: <41073.rc190844617@nixpkgs.nixlore.dev>
 In-Reply-To: <41073.rc190839091@nixpkgs.nixlore.dev>
 References: <41073@nixpkgs.nixlore.dev> <41073.rc190839091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41073#discussion_r190844097
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41073#discussion_r190844617
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  # go > 1.10 should be fixed by https://github.com/kubernetes/kubernetes/pull/60373
 > +  # go > 1.10 should be fixed by https://github.com/kubernetes/kubernetes/pull/60597
 
-According to https://github.com/kubernetes/community/blob/master/contributors/devel/development.md, minimum Golang version required for 1.10 is v1.9.1. And the official version states in External Dependencies for kubernetes 1.10 is v1.9.3: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.10.md
+Let's link to the External Dependencies instead then.
