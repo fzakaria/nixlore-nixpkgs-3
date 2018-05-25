@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcm2ps: 8.13.21 -> 8.13.22
-Date: Fri, 25 May 2018 08:57:02 +0000
-Message-ID: <41066.merged.1527238622@nixpkgs.nixlore.dev>
-In-Reply-To: <41066@nixpkgs.nixlore.dev>
-References: <41066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] girara: 0.2.9 -> 0.3.0
+Date: Fri, 25 May 2018 09:00:57 +0000
+Message-ID: <41063.c391989454@nixpkgs.nixlore.dev>
+In-Reply-To: <41063@nixpkgs.nixlore.dev>
+References: <41063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41066
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41063#issuecomment-391989454
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ea8a4b6680ff1089fa72629c06eea36b5860a55.
+https://pwmt.org/projects/girara/changelog/0.3.0
