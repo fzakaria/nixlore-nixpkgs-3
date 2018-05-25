@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: 0.4.1 -> 0.4.2
-Date: Fri, 25 May 2018 10:58:26 +0000
-Message-ID: <41077.c392018004@nixpkgs.nixlore.dev>
-In-Reply-To: <41077@nixpkgs.nixlore.dev>
-References: <41077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.libqtxdg: 3.1.0 -> 3.2.0
+Date: Fri, 25 May 2018 10:59:01 +0000
+Message-ID: <41059.c392018127@nixpkgs.nixlore.dev>
+In-Reply-To: <41059@nixpkgs.nixlore.dev>
+References: <41059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41077#issuecomment-392018004
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41059#issuecomment-392018127
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41077&attempt_id=b60ca22d-0fa4-46aa-a965-176c5e621a8b)
-
-Attempted: nheko
-
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ahqlszbla5dyrysx0gd7ymxv1pfhgv10-nheko-0.4.2
-shrinking /nix/store/ahqlszbla5dyrysx0gd7ymxv1pfhgv10-nheko-0.4.2/bin/nheko
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ahqlszbla5dyrysx0gd7ymxv1pfhgv10-nheko-0.4.2/bin
-patching script interpreter paths in /nix/store/ahqlszbla5dyrysx0gd7ymxv1pfhgv10-nheko-0.4.2
-checking for references to /build in /nix/store/ahqlszbla5dyrysx0gd7ymxv1pfhgv10-nheko-0.4.2...
-postPatchMkspecs
-/nix/store/ahqlszbla5dyrysx0gd7ymxv1pfhgv10-nheko-0.4.2
-```
+There are already two PRs to update LXQt to version 0.13.0: https://github.com/NixOS/nixpkgs/pull/40982 and https://github.com/NixOS/nixpkgs/pull/40899.
