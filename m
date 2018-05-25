@@ -1,33 +1,49 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopass: 1.6.11 -> 1.7.1
-Date: Fri, 25 May 2018 12:48:22 +0000
-Message-ID: <41078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopass: 1.6.11 -> 1.7.1
+Date: Fri, 25 May 2018 12:48:23 +0000
+Message-ID: <41078.patch.8fb1a545f649@nixpkgs.nixlore.dev>
+In-Reply-To: <41078@nixpkgs.nixlore.dev>
+References: <41078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41078/commits/8fb1a545f64904992160aa6daad78bfdb3d6c5bc
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[1.7.0 / 2018-05-22](https://github.com/justwatchcom/gopass/blob/master/CHANGELOG.md#170--2018-05-22)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/gopass/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-cc @andir
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41078
-base-commit: 6f193b4f903d00e05815504c9590fa2f6897b615
+diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
+index 1bbd4169f2eb..fe7d50602628 100644
+--- a/pkgs/tools/security/gopass/default.nix
++++ b/pkgs/tools/security/gopass/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, buildGoPackage, fetchFromGitHub, git, gnupg, xclip, makeWrapper }:
+ 
+ buildGoPackage rec {
+-  version = "1.6.11";
++  version = "1.7.1";
+   name = "gopass-${version}";
+ 
+   goPackagePath = "github.com/justwatchcom/gopass";
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "justwatchcom";
+     repo = "gopass";
+     rev = "v${version}";
+-    sha256 = "12pih414232bsdj1qqc04vck2p9254wjy044n5kbbdqbmfgap7sj";
++    sha256 = "01cif6a2xa3c8nki0pas9mywdxs8d9niv8z13mii5hcfqvm0s7aw";
+   };
+ 
+   wrapperPath = with stdenv.lib; makeBinPath ([
+@@ -38,7 +38,7 @@ buildGoPackage rec {
+ 
+   meta = with stdenv.lib; {
+     description     = "The slightly more awesome Standard Unix Password Manager for Teams. Written in Go.";
+-    homepage        = https://github.com/justwatchcom/gopass;
++    homepage        = https://www.justwatch.com/gopass/;
+     license         = licenses.mit;
+     maintainers     = with maintainers; [ andir ];
+     platforms       = platforms.unix;
