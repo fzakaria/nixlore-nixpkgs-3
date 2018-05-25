@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3: 4.6.0 -> 4.7.1
-Date: Fri, 25 May 2018 02:31:01 +0000
-Message-ID: <41068.c391922992@nixpkgs.nixlore.dev>
-In-Reply-To: <41068@nixpkgs.nixlore.dev>
-References: <41068@nixpkgs.nixlore.dev>
+Subject: Haskell's lib/links causes conflicts on Darwin
+Date: Fri, 25 May 2018 02:51:36 +0000
+Message-ID: <41069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41068#issuecomment-391922992
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41069
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41068&attempt_id=00f3dfd3-1142-4e8a-8de2-d904c0e6405e)
+## Issue description
 
-Attempted: z3
+I told my coworker they might want to use `haskellPackages.pointfree` and `haskellPackages.ghcid`.
+```
+installing 'pointfree-1.1.1.3'
+installing 'ghcid-0.6.10'
+building '/nix/store/6w4ka8hvpa2bizmgkcj90zsa6g5c19kg-user-environment.drv'...
+error: packages '/nix/store/vhd71bm9z197sbhkykqjqg157kzgyzzg-pointfree-1.1.1.3/lib/links/libHStext-1.2.3.0-GmbS1eycnDHLhZQQeWF5x-ghc8.2.2.dylib' 
+and '/nix/store/bx3r5mkdpd41ych837vn2aba01gichg5-ghcid-0.6.10/lib/links/libHStext-1.2.3.0-GmbS1eycnDHLhZQQeWF5x-ghc8.2.2.dylib' 
+have the same priority 5; use 'nix-env --set-flag priority NUMBER INSTALLED_PKGNAME'
+to change the priority of one of the conflicting packages (0 being the highest priority)
+```
+### Steps to reproduce
+```
+$ nix-env -f '<nixpkgs>' -iA haskellPackages.pointfree haskellPackages.ghcid
+```
+## Technical details
 
-Partial log (click to expand)
-```
-Z3Py was installed at /nix/store/52wf44pvqi6x2ws1wcrlzjmr8sjm0na7-z3-4.7.1/lib/python2.7/site-packages, make sure this directory is in your PYTHONPATH environment variable. @echo Z3 was successfully installed.
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/52wf44pvqi6x2ws1wcrlzjmr8sjm0na7-z3-4.7.1
-shrinking /nix/store/52wf44pvqi6x2ws1wcrlzjmr8sjm0na7-z3-4.7.1/bin/z3
-shrinking /nix/store/52wf44pvqi6x2ws1wcrlzjmr8sjm0na7-z3-4.7.1/lib/libz3.so
-strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/52wf44pvqi6x2ws1wcrlzjmr8sjm0na7-z3-4.7.1/lib  /nix/store/52wf44pvqi6x2ws1wcrlzjmr8sjm0na7-z3-4.7.1/bin
-patching script interpreter paths in /nix/store/52wf44pvqi6x2ws1wcrlzjmr8sjm0na7-z3-4.7.1
-checking for references to /build in /nix/store/52wf44pvqi6x2ws1wcrlzjmr8sjm0na7-z3-4.7.1...
-/nix/store/52wf44pvqi6x2ws1wcrlzjmr8sjm0na7-z3-4.7.1
-```
+Mac OS X 10.13.3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41069
