@@ -2,14 +2,14 @@ From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes: 1.9.1 -> 1.10
 Date: Fri, 25 May 2018 09:41:26 +0000
-Message-ID: <38445.c392000013@nixpkgs.nixlore.dev>
+Message-ID: <38445.closed.1527241286@nixpkgs.nixlore.dev>
 In-Reply-To: <38445@nixpkgs.nixlore.dev>
 References: <38445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38445#issuecomment-392000013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38445
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing this in favour of #41073. Thanks for the effort everyone!
+Closed without merging.
