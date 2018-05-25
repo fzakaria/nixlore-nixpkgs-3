@@ -1,15 +1,15 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kate fails to start unless QT_QPA_PLATFORM_PLUGIN_PATH is set
-Date: Fri, 25 May 2018 14:28:58 +0000
-Message-ID: <41026.c392075678@nixpkgs.nixlore.dev>
-In-Reply-To: <41026@nixpkgs.nixlore.dev>
-References: <41026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.2.20 -> 0.3.0
+Date: Fri, 25 May 2018 14:30:16 +0000
+Message-ID: <41054.c392076074@nixpkgs.nixlore.dev>
+In-Reply-To: <41054@nixpkgs.nixlore.dev>
+References: <41054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41026#issuecomment-392075678
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41054#issuecomment-392076074
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The my Qt vs system Qt issue sounds like a tough nut to crack.
+`staging` is currently mass-rebuilding due to `cmake` and `qt510`, so I would like to wait to merge this until that is done.
