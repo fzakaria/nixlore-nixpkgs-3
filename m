@@ -1,17 +1,43 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test suite of Hasktags fails with GHC 8.4.2 and so I can't install it
-Date: Fri, 25 May 2018 14:53:03 +0000
-Message-ID: <41079.c392083291@nixpkgs.nixlore.dev>
-In-Reply-To: <41079@nixpkgs.nixlore.dev>
-References: <41079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] home-assistant: include requirements of dependencies
+Date: Fri, 25 May 2018 15:21:55 +0000
+Message-ID: <41080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41079#issuecomment-392083291
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41080
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be a known issue, maybe we should disable running tests for this package?
+###### Motivation for this change
+closes #41028
 
-https://github.com/MarcWeber/hasktags/issues/52
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Things left to do
+- [x] deal with URL requirements (copy code from old script)
+- [ ] check how this impacts evaluation time
+- [ ] find a way to only include real components (e.g., `zwave.workaround` should not be included)
+- [ ] posibly remove some packages from `propagatedBuildInputs`
+- [x] update description at the top of `parse-requirements.py`
+
+Help is very welcome!
+
+---
+
+cc @peterhoeg @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41080
+base-commit: ce0180dfd56cc00223daa5ad99d4b5611f09c542
