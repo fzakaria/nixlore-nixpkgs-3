@@ -1,15 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE will not automatically update it's start menu
-Date: Fri, 25 May 2018 21:06:00 +0000
-Message-ID: <40915.c392187240@nixpkgs.nixlore.dev>
-In-Reply-To: <40915@nixpkgs.nixlore.dev>
-References: <40915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add versions to packages missing it
+Date: Fri, 25 May 2018 21:19:19 +0000
+Message-ID: <41009.c392190012@nixpkgs.nixlore.dev>
+In-Reply-To: <41009@nixpkgs.nixlore.dev>
+References: <41009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40915#issuecomment-392187240
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#issuecomment-392190012
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The activation script mechanism could be used, right?
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41009&attempt_id=51f528f2-f7b7-4822-9ec2-f7de2a8b84f7)
+
+Attempted: gimp, yuicompressor
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: atlassian-cli, okteta, renoise, simgrid
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/nsrk5ynx44f01yhz7rlllfd162nxxb0l-vala-0.40.6.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/8npwlr5g8q1z28rivzngxnccrhd6yfpn-gexiv2-0.10.8.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/khs6l2xiw6yb9grwrdpsay2ikza8498r-gtk-doc-1.28.drv': 15 dependencies couldn't be built
+cannot build derivation '/nix/store/j0580ahlnfaqfl9vyw5f2dlsxf5v8hv6-librsvg-2.42.2.drv': 17 dependencies couldn't be built
+cannot build derivation '/nix/store/qh8486avh5pig2fi6624nadc1sapmrsc-gegl-0.4.2.drv': 20 dependencies couldn't be built
+cannot build derivation '/nix/store/w2ddh334ff33g0sxhgcd2237l7yzr1n0-gtk-mac-integration-2.0.8.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/1i6ilzjqfk5b4b8phfrw49b7xcc584s3-imagemagick-6.9.9-34.drv': 21 dependencies couldn't be built
+cannot build derivation '/nix/store/ahmqva3jpykm8f0d9s5iqi9lh38723wl-libwmf-0.2.8.4.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/gz1h8ipflq8x6bvlcap86f5y3wb0j8df-gimp-2.10.2.drv': 45 dependencies couldn't be built
+error: build of '/nix/store/1ciih3283kdy5kk039s8kf6p7ggprrsy-yuicompressor-2.4.8.drv', '/nix/store/gz1h8ipflq8x6bvlcap86f5y3wb0j8df-gimp-2.10.2.drv' failed
+```
