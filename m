@@ -1,49 +1,31 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopass: 1.6.11 -> 1.7.1
-Date: Fri, 25 May 2018 12:48:23 +0000
-Message-ID: <41078.patch.8fb1a545f649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: 1.6.11 -> 1.7.1
+Date: Fri, 25 May 2018 13:01:09 +0000
+Message-ID: <41078.c392050637@nixpkgs.nixlore.dev>
 In-Reply-To: <41078@nixpkgs.nixlore.dev>
 References: <41078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41078/commits/8fb1a545f64904992160aa6daad78bfdb3d6c5bc
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41078#issuecomment-392050637
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gopass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41078&attempt_id=9eb16ec5-4d0d-494e-ad0b-9ae6eacf752e)
 
-diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
-index 1bbd4169f2eb..fe7d50602628 100644
---- a/pkgs/tools/security/gopass/default.nix
-+++ b/pkgs/tools/security/gopass/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, buildGoPackage, fetchFromGitHub, git, gnupg, xclip, makeWrapper }:
- 
- buildGoPackage rec {
--  version = "1.6.11";
-+  version = "1.7.1";
-   name = "gopass-${version}";
- 
-   goPackagePath = "github.com/justwatchcom/gopass";
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     owner = "justwatchcom";
-     repo = "gopass";
-     rev = "v${version}";
--    sha256 = "12pih414232bsdj1qqc04vck2p9254wjy044n5kbbdqbmfgap7sj";
-+    sha256 = "01cif6a2xa3c8nki0pas9mywdxs8d9niv8z13mii5hcfqvm0s7aw";
-   };
- 
-   wrapperPath = with stdenv.lib; makeBinPath ([
-@@ -38,7 +38,7 @@ buildGoPackage rec {
- 
-   meta = with stdenv.lib; {
-     description     = "The slightly more awesome Standard Unix Password Manager for Teams. Written in Go.";
--    homepage        = https://github.com/justwatchcom/gopass;
-+    homepage        = https://www.justwatch.com/gopass/;
-     license         = licenses.mit;
-     maintainers     = with maintainers; [ andir ];
-     platforms       = platforms.unix;
+Attempted: gopass
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/j6hzj0yx02vz88s7248sxxqb9xja5k8v-gopass-1.7.1-bin/bin
+patching script interpreter paths in /nix/store/j6hzj0yx02vz88s7248sxxqb9xja5k8v-gopass-1.7.1-bin
+checking for references to /build in /nix/store/j6hzj0yx02vz88s7248sxxqb9xja5k8v-gopass-1.7.1-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/rcp2b4rvxijk0shfh6bgakmy46yrvmb3-gopass-1.7.1
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/rcp2b4rvxijk0shfh6bgakmy46yrvmb3-gopass-1.7.1
+/nix/store/rcp2b4rvxijk0shfh6bgakmy46yrvmb3-gopass-1.7.1/share/go/src/github.com/justwatchcom/gopass/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+/nix/store/rcp2b4rvxijk0shfh6bgakmy46yrvmb3-gopass-1.7.1/share/go/src/github.com/justwatchcom/gopass/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xn5gv3lpfy91yvfy9b0i7klfcxh9xskz-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/rcp2b4rvxijk0shfh6bgakmy46yrvmb3-gopass-1.7.1...
+/nix/store/j6hzj0yx02vz88s7248sxxqb9xja5k8v-gopass-1.7.1-bin
+```
