@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] busybox: 1.28.3 -> 1.28.4
-Date: Fri, 25 May 2018 02:05:41 +0000
-Message-ID: <41067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] busybox: 1.28.3 -> 1.28.4
+Date: Fri, 25 May 2018 02:05:42 +0000
+Message-ID: <41067.patch.b51821158227@nixpkgs.nixlore.dev>
+In-Reply-To: <41067@nixpkgs.nixlore.dev>
+References: <41067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41067/commits/b51821158227af1add019bad942df16c0203a78f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,12 +20,28 @@ These checks were done:
 
 - built on NixOS
 - busybox result is not automatically checked, because some binaries kill the shell
-
-
-meta.description for busybox is: '"Tiny versions of common UNIX utilities in a single small executable"'.
-
-cc @viric for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41067
-base-commit: 696c6bed4e8e2d9fd9b956dea7e5d49531e9d13f
+ pkgs/os-specific/linux/busybox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index b844bf72d82a..5a3b75c72121 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -33,14 +33,14 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  name = "busybox-1.28.3";
++  name = "busybox-1.28.4";
+ 
+   # Note to whoever is updating busybox: please verify that:
+   # nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
+   # still builds after the update.
+   src = fetchurl {
+     url = "http://busybox.net/downloads/${name}.tar.bz2";
+-    sha256 = "0via6faqj9xcyi8r39r4n0wxlk8r2292yk0slzwrdri37w1j43dd";
++    sha256 = "0smfn8hlds6nx8war62kyaykg3n7mxbjjfcpsgz84znwk4v4mhg3";
+   };
+ 
+   hardeningDisable = [ "format" ] ++ lib.optionals enableStatic [ "fortify" ];
