@@ -1,38 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nheko: 0.4.1 -> 0.4.2
-Date: Fri, 25 May 2018 10:44:59 +0000
-Message-ID: <41077.patch.afb0493eb68f@nixpkgs.nixlore.dev>
-In-Reply-To: <41077@nixpkgs.nixlore.dev>
-References: <41077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.9.1 -> 0.10.1
+Date: Fri, 25 May 2018 10:48:32 +0000
+Message-ID: <41076.c392015967@nixpkgs.nixlore.dev>
+In-Reply-To: <41076@nixpkgs.nixlore.dev>
+References: <41076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41077/commits/afb0493eb68f87e7f4067264f87e270c4d3eed96
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41076#issuecomment-392015967
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/nheko/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41076&attempt_id=cae257a1-29c8-4dd5-b046-a934bd8853cb)
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index d3c0a6f8eca2..707e78459efe 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -50,13 +50,13 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "nheko-${version}";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "mujx";
-     repo = "nheko";
-     rev = "v${version}";
--    sha256 = "14667a3d4y63wxcs2y49kly48k9nis365zzdk8yp6dn8fn5frqdx";
-+    sha256 = "1z9dbvcgwafxr131a8447qkx97x8l93k32xa8xvajgvjlimqphqk";
-   };
- 
-   # This patch is likely not strictly speaking needed, but will help detect when
+Attempted: kitty
+
+Partial log (click to expand)
+```
+shrinking /nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1/lib/kitty/kittens/unicode_input/unicode_names.so
+shrinking /nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1/lib/kitty/kittens/diff/diff_speedup.so
+shrinking /nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1/lib/kitty/kitty/fast_data_types.so
+shrinking /nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1/lib/kitty/kitty/glfw-x11.so
+strip is /nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1/lib  /nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1/bin
+patching script interpreter paths in /nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1
+/nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1/lib/kitty/kitty/launcher/kitty: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/96wn2gz3mwi71gwcrvpfg39bsymd7gqx-python3-3.6.5/bin/python3"
+checking for references to /build in /nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1...
+/nix/store/1faq6qa9kvf08imyy3wrm3zii0yybrpq-kitty-0.10.1
+```
