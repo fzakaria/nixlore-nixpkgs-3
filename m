@@ -1,31 +1,33 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing Exec line in org.kde.systemmonitor.desktop
-Date: Fri, 25 May 2018 17:08:06 +0000
-Message-ID: <41083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell generic-builder: Limit usage of --extra-framework-dirs on Darwin for compat
+Date: Fri, 25 May 2018 18:25:09 +0000
+Message-ID: <41084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41083
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41084
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`kbuildsycoca5` as user `coretemp` returns:
-```
-kbuildsycoca5 running...
-kf5.kservice.services: The desktop entry file "/run/current-system/sw/share/applications/org.kde.systemmonitor.desktop" has Type= "Application" but no Exec line
-```
+###### Motivation for this change
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.41, NixOS, 18.03.git.33682d9 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixos-17.09.2182.7f6f0c49f0"`
- - channels(coretemp): `"nixos-18.03.132192.ce0d9d638de"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+I have no idea why this appears  to be  a Darwin only thing. It would be nice to investigate that.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41083
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41084
+base-commit: ce0180dfd56cc00223daa5ad99d4b5611f09c542
