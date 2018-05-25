@@ -1,15 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kate fails to start unless QT_QPA_PLATFORM_PLUGIN_PATH is set
-Date: Fri, 25 May 2018 10:22:04 +0000
-Message-ID: <41026.closed.1527243724@nixpkgs.nixlore.dev>
-In-Reply-To: <41026@nixpkgs.nixlore.dev>
-References: <41026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add versions to packages missing it
+Date: Fri, 25 May 2018 10:23:11 +0000
+Message-ID: <41009.rc190852435@nixpkgs.nixlore.dev>
+In-Reply-To: <41009.rc190848179@nixpkgs.nixlore.dev>
+References: <41009@nixpkgs.nixlore.dev> <41009.rc190848179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41026
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41009#discussion_r190852435
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/r-modules/wrapper.nix b/pkgs/development/r-modules/wrapper.nix
+> @@ -1,7 +1,7 @@
+>  { stdenv, R, makeWrapper, recommendedPackages, packages }:
+>  
+> -stdenv.mkDerivation {
+> -  name = R.name + "-wrapper";
+> +stdenv.lib.appendToName "wrapper" (stdenv.mkDerivation {
+
+I agree, if they are functionally equivalent I like the old version more given that it avoids one level of parenthesis nesting.
