@@ -1,15 +1,25 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-cabal-hashes: update Hackage snapshot to latest version
-Date: Fri, 25 May 2018 16:03:55 +0000
-Message-ID: <41060.c392104909@nixpkgs.nixlore.dev>
-In-Reply-To: <41060@nixpkgs.nixlore.dev>
-References: <41060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvm 6: Master version of #39743
+Date: Fri, 25 May 2018 16:08:17 +0000
+Message-ID: <41081.c392106022@nixpkgs.nixlore.dev>
+In-Reply-To: <41081@nixpkgs.nixlore.dev>
+References: <41081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41060#issuecomment-392104909
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41081#issuecomment-392106022
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41081&attempt_id=24cac045-7854-4315-8db6-1c4390257712)
+
+Attempted: tests.cc-wrapper
+
+Partial log (click to expand)
+```
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/zkzc4m5v27j7da2bfa6ivj47838vjxz4-cc-wrapper-test
+copying path '/nix/store/zkzc4m5v27j7da2bfa6ivj47838vjxz4-cc-wrapper-test' from 'https://cache.nixos.org'...
+/nix/store/zkzc4m5v27j7da2bfa6ivj47838vjxz4-cc-wrapper-test
+```
