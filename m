@@ -1,33 +1,38 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nheko: 0.4.1 -> 0.4.2
-Date: Fri, 25 May 2018 10:44:58 +0000
-Message-ID: <41077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nheko: 0.4.1 -> 0.4.2
+Date: Fri, 25 May 2018 10:44:59 +0000
+Message-ID: <41077.patch.afb0493eb68f@nixpkgs.nixlore.dev>
+In-Reply-To: <41077@nixpkgs.nixlore.dev>
+References: <41077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41077/commits/afb0493eb68f87e7f4067264f87e270c4d3eed96
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Maybe I should have waited a bit before pushing the update to 0.4.1 yesterday… that's a bugfix release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/nheko/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41077
-base-commit: dccd2e9a9b58311b6c74189eb295cec035ceae98
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index d3c0a6f8eca2..707e78459efe 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -50,13 +50,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "nheko-${version}";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mujx";
+     repo = "nheko";
+     rev = "v${version}";
+-    sha256 = "14667a3d4y63wxcs2y49kly48k9nis365zzdk8yp6dn8fn5frqdx";
++    sha256 = "1z9dbvcgwafxr131a8447qkx97x8l93k32xa8xvajgvjlimqphqk";
+   };
+ 
+   # This patch is likely not strictly speaking needed, but will help detect when
