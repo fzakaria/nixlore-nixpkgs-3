@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python.pkgs.python-language-server: init at 0.18.0
-Date: Fri, 25 May 2018 08:26:07 +0000
-Message-ID: <41061.c391980503@nixpkgs.nixlore.dev>
+Date: Fri, 25 May 2018 08:30:14 +0000
+Message-ID: <41061.c391981529@nixpkgs.nixlore.dev>
 In-Reply-To: <41061@nixpkgs.nixlore.dev>
 References: <41061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41061#issuecomment-391980503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41061#issuecomment-391981529
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I did not check, what we got before.
+Turns out both packages are empty at the moment.
