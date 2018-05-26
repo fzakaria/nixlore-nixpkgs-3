@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanomsg: 1.1.2 -> 1.1.3
-Date: Sat, 26 May 2018 15:07:26 +0000
-Message-ID: <41056.merged.1527347246@nixpkgs.nixlore.dev>
-In-Reply-To: <41056@nixpkgs.nixlore.dev>
-References: <41056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solargraph: init at 0.21.1
+Date: Sat, 26 May 2018 15:30:18 +0000
+Message-ID: <41089.merged.1527348618@nixpkgs.nixlore.dev>
+In-Reply-To: <41089@nixpkgs.nixlore.dev>
+References: <41089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41056
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41089
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6677c401034f6d72ca3a59f38289656abeefbca.
+Merged into master as 59c09a52f2793bc31a68742082d8a89ca4795a8f.
