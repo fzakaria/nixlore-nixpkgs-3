@@ -1,44 +1,41 @@
 From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] konversation: Fixes build with Qt 5.11
-Date: Sat, 26 May 2018 07:16:24 +0000
-Message-ID: <41095.patch.a95a38ff3bcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] phonon: 4.9.1 -> 4.10.1
+Date: Sat, 26 May 2018 07:16:25 +0000
+Message-ID: <41095.patch.5fe81d07ba0b@nixpkgs.nixlore.dev>
 In-Reply-To: <41095@nixpkgs.nixlore.dev>
 References: <41095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41095/commits/a95a38ff3bcce815d2651ca51860dd9a020faf1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41095/commits/5fe81d07ba0b03789eb81fe7d4d3019e7ee122ba
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This update fixes also the compilation with Qt 5.11.
 ---
- pkgs/applications/networking/irc/konversation/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/libraries/phonon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/konversation/default.nix b/pkgs/applications/networking/irc/konversation/default.nix
-index 96218ef87b5f..c41b6116b29d 100644
---- a/pkgs/applications/networking/irc/konversation/default.nix
-+++ b/pkgs/applications/networking/irc/konversation/default.nix
-@@ -1,6 +1,7 @@
- { mkDerivation
- , lib
- , fetchurl
-+, fetchpatch
- , extra-cmake-modules
- , kdoctools
- , kbookmarks
-@@ -69,6 +70,13 @@ in mkDerivation rec {
-     kdoctools
-   ];
+diff --git a/pkgs/development/libraries/phonon/default.nix b/pkgs/development/libraries/phonon/default.nix
+index 8e1ee8196c30..82574864ec43 100644
+--- a/pkgs/development/libraries/phonon/default.nix
++++ b/pkgs/development/libraries/phonon/default.nix
+@@ -6,7 +6,7 @@
+ with lib;
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://cgit.kde.org/konversation.git/patch/?id=20018b3d0798421c9cb8a9d983e5a5b34bd88e8d";
-+      sha256 = "0y5m5zimfhc0d1xnkzs05c8ig11lhwdn04fk76vi7966hx8wggnn";
-+    })
-+  ];
-+
-   meta = {
-     description = "Integrated IRC client for KDE";
-     license = with lib.licenses; [ gpl2 ];
+ let
+-  v = "4.9.1";
++  v = "4.10.1";
+ 
+   soname = if withQt5 then "phonon4qt5" else "phonon";
+   buildsystemdir = "share/cmake/${soname}";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://kde/stable/phonon/${v}/phonon-${v}.tar.xz";
+-    sha256 = "177647r2jqfm32hqcz2nqfqv6v48hn5ab2vc31svba2wz23fkgk7";
++    sha256 = "1dwdw0hm6685psrp7v9frhkhqvsxrbdnm3gw794j5z7g3brqvag5";
+   };
+ 
+   buildInputs =
