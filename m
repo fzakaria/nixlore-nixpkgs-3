@@ -1,64 +1,47 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] ghc 8.4.2, head: Drop `libiconv` on windows.
-Date: Sat, 26 May 2018 00:22:45 +0000
-Message-ID: <41088.patch.fe1eec9e24ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] nixos/ipfs: Improve behavior of localDiscovery option
+Date: Sat, 26 May 2018 00:22:46 +0000
+Message-ID: <41088.patch.2009c76a6654@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/fe1eec9e24ba24f468649c14529be9d7a7c720d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/2009c76a665435f706a27768d8dba69736ae1282
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs#37012 and  nixpkgs#37707 introduces the setup-hooks for libiconv, which inject `-liconv` into the `NIX_LDFLAGS`. This breaks horribly on windows where the linker end up having no idea how to linke `-liconv`. The configure.ac file specifically ignores libiconv on windows.
+It is no longer required to change the config your ipfs repo manually if you change
+localDiscovery option in nixos configuration after ipfs repository initialization.
 ---
- pkgs/development/compilers/ghc/8.4.2.nix | 4 ++--
- pkgs/development/compilers/ghc/head.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/network-filesystems/ipfs.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.4.2.nix b/pkgs/development/compilers/ghc/8.4.2.nix
-index 18b229f95cc4..0eaf64cad812 100644
---- a/pkgs/development/compilers/ghc/8.4.2.nix
-+++ b/pkgs/development/compilers/ghc/8.4.2.nix
-@@ -65,7 +65,7 @@ let
-   # Splicer will pull out correct variations
-   libDeps = platform: stdenv.lib.optional enableTerminfo [ ncurses ]
-     ++ stdenv.lib.optional (!enableIntegerSimple) gmp
--    ++ stdenv.lib.optional (platform.libc != "glibc") libiconv;
-+    ++ stdenv.lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv;
+diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+index b5903d113c57..ab6d3a3d2fa4 100644
+--- a/nixos/modules/services/network-filesystems/ipfs.nix
++++ b/nixos/modules/services/network-filesystems/ipfs.nix
+@@ -189,9 +189,7 @@ in {
+       localDiscovery = mkOption {
+         type = types.bool;
+         description = ''Whether to enable local discovery for the ipfs daemon.
+-          This will prevent ipfs to scan ports on your local network. Some hosting services will ban you if you do.
+-
+-          This option only has an effect before you initialized ipfs your machine.
++          This will allow ipfs to scan ports on your local network. Some hosting services will ban you if you do this.
+         '';
+         default = true;
+       };
+@@ -244,6 +242,11 @@ in {
+         if [[ ! -f ${cfg.dataDir}/config ]]; then
+           ipfs init ${optionalString cfg.emptyRepo "-e"} \
+             ${optionalString (! cfg.localDiscovery) "--profile=server"}
++        else
++          ${if cfg.localDiscovery
++            then "ipfs config profile apply local-discovery"
++            else "ipfs config profile apply server"
++          }
+         fi
+       '';
  
-   toolsForTarget =
-     if hostPlatform == buildPlatform then
-@@ -134,7 +134,7 @@ stdenv.mkDerivation rec {
-     "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
-   ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && ! enableIntegerSimple) [
-     "--with-gmp-includes=${gmp.dev}/include" "--with-gmp-libraries=${gmp.out}/lib"
--  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc") [
-+  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
-     "--with-iconv-includes=${libiconv}/include" "--with-iconv-libraries=${libiconv}/lib"
-   ] ++ stdenv.lib.optionals (targetPlatform != hostPlatform) [
-     "--enable-bootstrap-with-devel-snapshot"
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 7e4b26cda25e..88cfcf725792 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -66,7 +66,7 @@ let
-   # Splicer will pull out correct variations
-   libDeps = platform: stdenv.lib.optional enableTerminfo [ ncurses ]
-     ++ stdenv.lib.optional (!enableIntegerSimple) gmp
--    ++ stdenv.lib.optional (platform.libc != "glibc") libiconv;
-+    ++ stdenv.lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv;
- 
-   toolsForTarget =
-     if hostPlatform == buildPlatform then
-@@ -132,7 +132,7 @@ stdenv.mkDerivation rec {
-     "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
-   ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && ! enableIntegerSimple) [
-     "--with-gmp-includes=${gmp.dev}/include" "--with-gmp-libraries=${gmp.out}/lib"
--  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc") [
-+  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
-     "--with-iconv-includes=${libiconv}/include" "--with-iconv-libraries=${libiconv}/lib"
-   ] ++ stdenv.lib.optionals (targetPlatform != hostPlatform) [
-     "--enable-bootstrap-with-devel-snapshot"
