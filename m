@@ -1,62 +1,31 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] haskell infra: Adds buildFlags logic
-Date: Sat, 26 May 2018 00:22:39 +0000
-Message-ID: <41088.patch.87afa66a63ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] used stdenv.targetPlatform.isDarwin and not stdenv.isDarwin.
+Date: Sat, 26 May 2018 00:22:40 +0000
+Message-ID: <41088.patch.63e5b3ce716c@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/87afa66a63eff046b5da7605909bae956b26e585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/63e5b3ce716c9d10f024cc4aafca82146d76258e
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 5 ++++-
- pkgs/development/haskell-modules/lib.nix             | 2 ++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index ef4cccdd820e..8d9b596276c3 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -19,6 +19,7 @@ in
- , buildTarget ? ""
- , buildTools ? [], libraryToolDepends ? [], executableToolDepends ? [], testToolDepends ? [], benchmarkToolDepends ? []
- , configureFlags ? []
-+, buildFlags ? []
- , description ? ""
- , doCheck ? !isCross && stdenv.lib.versionOlder "7.4" ghc.version
- , doBenchmark ? false
-@@ -130,6 +131,8 @@ let
-   crossCabalFlagsString =
-     stdenv.lib.optionalString isCross (" " + stdenv.lib.concatStringsSep " " crossCabalFlags);
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 469b249010fa..2f1eb1ad97a8 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -128,7 +128,7 @@ self: super: builtins.intersectAttrs super {
  
-+  buildFlagsString = optionalString (buildFlags != []) (" " + concatStringsSep " " buildFlags);
-+
-   defaultConfigureFlags = [
-     "--verbose" "--prefix=$out" "--libdir=\\$prefix/lib/\\$compiler" "--libsubdir=\\$pkgid"
-     (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghc.name}")
-@@ -345,7 +348,7 @@ stdenv.mkDerivation ({
- 
-   buildPhase = ''
-     runHook preBuild
--    ${setupCommand} build ${buildTarget}${crossCabalFlagsString}
-+    ${setupCommand} build ${buildTarget}${crossCabalFlagsString}${buildFlagsString}
-     runHook postBuild
-   '';
- 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index 55e45bd6559d..fb1302f60ea5 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -131,6 +131,8 @@ rec {
-    */
-   appendConfigureFlag = drv: x: overrideCabal drv (drv: { configureFlags = (drv.configureFlags or []) ++ [x]; });
- 
-+  appendBuildFlag = drv: x: overrideCabal drv (drv: { buildFlags = (drv.buildFlags or []) ++ [x]; });
-+  appendBuildFlags = drv: xs: overrideCabal drv (drv: { buildFlags = (drv.buildFlags or []) ++ xs; });
-   /* removeConfigureFlag drv x is a Haskell package like drv, but with
-      all cabal configure arguments that are equal to x removed.
- 
+   # Prevents needing to add security_tool as a build tool to all of x509-system's
+   # dependencies.
+-  x509-system = if pkgs.stdenv.isDarwin && !pkgs.stdenv.cc.nativeLibc
++  x509-system = if pkgs.stdenv.targetPlatform.isDarwin && !pkgs.stdenv.cc.nativeLibc
+     then let inherit (pkgs.darwin) security_tool;
+       in pkgs.lib.overrideDerivation (addBuildDepend super.x509-system security_tool) (drv: {
+         postPatch = (drv.postPatch or "") + ''
