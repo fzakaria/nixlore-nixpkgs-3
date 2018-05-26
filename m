@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcouchbase: 2.8.7 -> 2.9.0
-Date: Sat, 26 May 2018 20:38:20 +0000
-Message-ID: <41113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcouchbase: 2.8.7 -> 2.9.0
+Date: Sat, 26 May 2018 20:38:21 +0000
+Message-ID: <41113.patch.2f908fa9694c@nixpkgs.nixlore.dev>
+In-Reply-To: <41113@nixpkgs.nixlore.dev>
+References: <41113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41113/commits/2f908fa9694cabcf17103a237eb9a2d92b56f29f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -57,10 +59,27 @@ These checks were done:
 - found 2.9.0 with grep in /nix/store/zj8j91qlmkqy5bzhzgmmhjzynxxl5isd-libcouchbase-2.9.0
 - directory tree listing: https://gist.github.com/615a7ba10ca91c94d08d74c5a200cef6
 - du listing: https://gist.github.com/9991135c2e307e906da31f66df3aa79c
-
-
-meta.description for libcouchbase is: '"C client library for Couchbase"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41113
-base-commit: d56aaa1bc452273fa5e80770a5e9b894b511eeae
+ pkgs/development/libraries/libcouchbase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcouchbase/default.nix b/pkgs/development/libraries/libcouchbase/default.nix
+index d6447e449cfb..bf72ec767258 100644
+--- a/pkgs/development/libraries/libcouchbase/default.nix
++++ b/pkgs/development/libraries/libcouchbase/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libcouchbase-${version}";
+-  version = "2.8.7";
++  version = "2.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "couchbase";
+     repo = "libcouchbase";
+     rev = version;
+-    sha256 = "1hx66dlbb3sc3xaj6nsav4rp7qghl9zyv796kxj1sammw9wp98b1";
++    sha256 = "12s2iw4akil3hlvsccns7qw2c90yw5h67zj3wq03q938w8xcw0d0";
+   };
+ 
+   cmakeFlags = "-DLCB_NO_MOCK=ON";
