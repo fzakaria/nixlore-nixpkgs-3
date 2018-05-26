@@ -1,73 +1,67 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nixos/borgbackup: make extraArgs a shell variable
-Date: Sat, 26 May 2018 00:23:26 +0000
-Message-ID: <41088.patch.3c0daa19e2d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] kubernetes: fix 404 links to documentation
+Date: Sat, 26 May 2018 00:23:27 +0000
+Message-ID: <41088.patch.e22d072c641b@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/3c0daa19e2d61d167325cbf558c15931bfd531b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/e22d072c641bdd4f615932b8afb06aed518867d5
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in line with the other extra*Args variables
 ---
- nixos/modules/services/backup/borgbackup.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ nixos/modules/services/cluster/kubernetes/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 1e019827dfea..0c3fc9af6f88 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -35,26 +35,26 @@ let
-     ${cfg.preHook}
-   '' + optionalString cfg.doInit ''
-     # Run borg init if the repo doesn't exist yet
--    if ! borg list ${cfg.extraArgs} > /dev/null; then
--      borg init ${cfg.extraArgs} \
-+    if ! borg list $extraArgs > /dev/null; then
-+      borg init $extraArgs \
-         --encryption ${cfg.encryption.mode} \
-         $extraInitArgs
-       ${cfg.postInit}
-     fi
-   '' + ''
--    borg create ${cfg.extraArgs} \
-+    borg create $extraArgs \
-       --compression ${cfg.compression} \
-       --exclude-from ${mkExcludeFile cfg} \
-       $extraCreateArgs \
-       "::$archiveName$archiveSuffix" \
-       ${escapeShellArgs cfg.paths}
-   '' + optionalString cfg.appendFailedSuffix ''
--    borg rename ${cfg.extraArgs} \
-+    borg rename $extraArgs \
-       "::$archiveName$archiveSuffix" "$archiveName"
-   '' + ''
-     ${cfg.postCreate}
-   '' + optionalString (cfg.prune.keep != { }) ''
--    borg prune ${cfg.extraArgs} \
-+    borg prune $extraArgs \
-       ${mkKeepArgs cfg} \
-       --prefix ${escapeShellArg cfg.prune.prefix} \
-       $extraPruneArgs
-@@ -93,7 +93,7 @@ let
-       };
-       environment = {
-         BORG_REPO = cfg.repo;
--        inherit (cfg) extraInitArgs extraCreateArgs extraPruneArgs;
-+        inherit (cfg) extraArgs extraInitArgs extraCreateArgs extraPruneArgs;
-       } // (mkPassEnv cfg) // cfg.environment;
-       inherit (cfg) startAt;
-     };
-@@ -463,7 +463,7 @@ in {
-               service has. Handle with care.
-             '';
-             default = "";
--            example = "--remote-path=borg1";
-+            example = "--remote-path=/path/to/borg";
-           };
- 
-           extraInitArgs = mkOption {
+diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+index aeb0a0d2432d..d0309ebd5b8a 100644
+--- a/nixos/modules/services/cluster/kubernetes/default.nix
++++ b/nixos/modules/services/cluster/kubernetes/default.nix
+@@ -279,7 +279,7 @@ in {
+       tokenAuthFile = mkOption {
+         description = ''
+           Kubernetes apiserver token authentication file. See
+-          <link xlink:href="https://kubernetes.io/docs/admin/authentication.html"/>
++          <link xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/authentication"/>
+         '';
+         default = null;
+         type = types.nullOr types.path;
+@@ -288,7 +288,7 @@ in {
+       basicAuthFile = mkOption {
+         description = ''
+           Kubernetes apiserver basic authentication file. See
+-          <link xlink:href="https://kubernetes.io/docs/admin/authentication.html"/>
++          <link xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/authentication"/>
+         '';
+         default = pkgs.writeText "users" ''
+           kubernetes,admin,0
+@@ -299,7 +299,7 @@ in {
+       authorizationMode = mkOption {
+         description = ''
+           Kubernetes apiserver authorization mode (AlwaysAllow/AlwaysDeny/ABAC/RBAC). See
+-          <link xlink:href="https://kubernetes.io/docs/admin/authorization.html"/>
++          <link xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/authorization/"/>
+         '';
+         default = ["RBAC" "Node"];
+         type = types.listOf (types.enum ["AlwaysAllow" "AlwaysDeny" "ABAC" "RBAC" "Node"]);
+@@ -308,7 +308,7 @@ in {
+       authorizationPolicy = mkOption {
+         description = ''
+           Kubernetes apiserver authorization policy file. See
+-          <link xlink:href="https://kubernetes.io/docs/admin/authorization.html"/>
++          <link xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/authorization/"/>
+         '';
+         default = [];
+         type = types.listOf types.attrs;
+@@ -332,7 +332,7 @@ in {
+       runtimeConfig = mkOption {
+         description = ''
+           Api runtime configuration. See
+-          <link xlink:href="https://kubernetes.io/docs/admin/cluster-management.html"/>
++          <link xlink:href="https://kubernetes.io/docs/tasks/administer-cluster/cluster-management/"/>
+         '';
+         default = "authentication.k8s.io/v1beta1=true";
+         example = "api/all=false,api/v1=true";
