@@ -1,67 +1,77 @@
-From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] kubernetes: fix 404 links to documentation
-Date: Sat, 26 May 2018 00:23:27 +0000
-Message-ID: <41088.patch.e22d072c641b@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] skopeo: 0.1.29 -> 0.1.30
+Date: Sat, 26 May 2018 00:23:28 +0000
+Message-ID: <41088.patch.8f71ce7e80ca@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/e22d072c641bdd4f615932b8afb06aed518867d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/8f71ce7e80caad32bfd4e85fb67c4e9fbca5a82d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Skopeo used by our docker tools was patched to work in the build
+sandbox (it used /var/tmp which is not available in the sandbox).
+Since this temporary directory can now be set at build time, we remove
+the patch from our docker tools.
 ---
- nixos/modules/services/cluster/kubernetes/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/build-support/docker/default.nix     | 10 +---------
+ pkgs/development/tools/skopeo/default.nix | 10 +++++++---
+ 2 files changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-index aeb0a0d2432d..d0309ebd5b8a 100644
---- a/nixos/modules/services/cluster/kubernetes/default.nix
-+++ b/nixos/modules/services/cluster/kubernetes/default.nix
-@@ -279,7 +279,7 @@ in {
-       tokenAuthFile = mkOption {
-         description = ''
-           Kubernetes apiserver token authentication file. See
--          <link xlink:href="https://kubernetes.io/docs/admin/authentication.html"/>
-+          <link xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/authentication"/>
-         '';
-         default = null;
-         type = types.nullOr types.path;
-@@ -288,7 +288,7 @@ in {
-       basicAuthFile = mkOption {
-         description = ''
-           Kubernetes apiserver basic authentication file. See
--          <link xlink:href="https://kubernetes.io/docs/admin/authentication.html"/>
-+          <link xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/authentication"/>
-         '';
-         default = pkgs.writeText "users" ''
-           kubernetes,admin,0
-@@ -299,7 +299,7 @@ in {
-       authorizationMode = mkOption {
-         description = ''
-           Kubernetes apiserver authorization mode (AlwaysAllow/AlwaysDeny/ABAC/RBAC). See
--          <link xlink:href="https://kubernetes.io/docs/admin/authorization.html"/>
-+          <link xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/authorization/"/>
-         '';
-         default = ["RBAC" "Node"];
-         type = types.listOf (types.enum ["AlwaysAllow" "AlwaysDeny" "ABAC" "RBAC" "Node"]);
-@@ -308,7 +308,7 @@ in {
-       authorizationPolicy = mkOption {
-         description = ''
-           Kubernetes apiserver authorization policy file. See
--          <link xlink:href="https://kubernetes.io/docs/admin/authorization.html"/>
-+          <link xlink:href="https://kubernetes.io/docs/reference/access-authn-authz/authorization/"/>
-         '';
-         default = [];
-         type = types.listOf types.attrs;
-@@ -332,7 +332,7 @@ in {
-       runtimeConfig = mkOption {
-         description = ''
-           Api runtime configuration. See
--          <link xlink:href="https://kubernetes.io/docs/admin/cluster-management.html"/>
-+          <link xlink:href="https://kubernetes.io/docs/tasks/administer-cluster/cluster-management/"/>
-         '';
-         default = "authentication.k8s.io/v1beta1=true";
-         example = "api/all=false,api/v1=true";
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 374b71d42a39..0aded149dd2d 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -52,15 +52,7 @@ rec {
+       outputHashAlgo = "sha256";
+       outputHash = sha256;
+ 
+-      # One of the dependencies of Skopeo uses a hardcoded /var/tmp for storing
+-      # big image files, which is not available in sandboxed builds.
+-      nativeBuildInputs = lib.singleton (pkgs.skopeo.overrideAttrs (drv: {
+-        postPatch = (drv.postPatch or "") + ''
+-          sed -i -e 's!/var/tmp!/tmp!g' \
+-            vendor/github.com/containers/image/storage/storage_image.go \
+-            vendor/github.com/containers/image/internal/tmpdir/tmpdir.go
+-        '';
+-      }));
++      nativeBuildInputs = lib.singleton (pkgs.skopeo);
+       SSL_CERT_FILE = "${pkgs.cacert.out}/etc/ssl/certs/ca-bundle.crt";
+ 
+       sourceURL = "docker://${imageName}@${imageDigest}";
+diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+index bb99e887ac6f..0535a11e0ceb 100644
+--- a/pkgs/development/tools/skopeo/default.nix
++++ b/pkgs/development/tools/skopeo/default.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ 
+ let
+-  version = "0.1.29";
++  version = "0.1.30";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "projectatomic";
+     repo = "skopeo";
+-    sha256 = "1lhzbyj2mm25x12s7g2jx4v8w19izjwlgx4lml13r5yy1spn65k2";
++    sha256 = "10lpiiki7mlhrp4bid40wys3lch7fars1whxsa5gy0frfgp89ghn";
+   };
+ 
+   defaultPolicyFile = runCommand "skopeo-default-policy.json" {} "cp ${src}/default-policy.json $out";
+@@ -30,7 +30,11 @@ buildGoPackage rec {
+   nativeBuildInputs = [ pkgconfig (lib.getBin go-md2man) ];
+   buildInputs = [ gpgme libgpgerror devicemapper btrfs-progs ostree libselinux ];
+ 
+-  buildFlagsArray = "-ldflags= -X github.com/projectatomic/skopeo/vendor/github.com/containers/image/signature.systemDefaultPolicyPath=${defaultPolicyFile}";
++  buildFlagsArray = ''
++    -ldflags=
++    -X github.com/projectatomic/skopeo/vendor/github.com/containers/image/signature.systemDefaultPolicyPath=${defaultPolicyFile}
++    -X github.com/projectatomic/skopeo/vendor/github.com/containers/image/internal/tmpdir.unixTempDirForBigFiles=/tmp
++  '';
+ 
+   preBuild = ''
+     export CGO_CFLAGS="-I${getDev gpgme}/include -I${getDev libgpgerror}/include -I${getDev devicemapper}/include -I${getDev btrfs-progs}/include"
