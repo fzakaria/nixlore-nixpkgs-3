@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: 7.2.5 -> 7.2.6
-Date: Sat, 26 May 2018 17:55:31 +0000
-Message-ID: <41105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: 7.2.5 -> 7.2.6
+Date: Sat, 26 May 2018 17:55:32 +0000
+Message-ID: <41105.patch.381bf4d61059@nixpkgs.nixlore.dev>
+In-Reply-To: <41105@nixpkgs.nixlore.dev>
+References: <41105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41105/commits/381bf4d61059dbd83af0957fd11634ce5752ebe5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,12 +33,21 @@ These checks were done:
 - found 7.2.6 with grep in /nix/store/25l2hz7njpg9glpmslcadkgqwai5f77s-php-7.2.6
 - directory tree listing: https://gist.github.com/409d2cfaa7e805714825281fbaba0d0f
 - du listing: https://gist.github.com/7fbd8e3d56524f70b3dfb94c045fccd2
-
-
-meta.description for php is: '"An HTML-embedded scripting language"'.
-
-cc @globin @etu for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41105
-base-commit: ae995625d8eeb43848c32063f65aed542f7e839f
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 94e1e5f1b692..0e161b0e3f71 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -353,7 +353,7 @@ in {
+   };
+ 
+   php72 = generic {
+-    version = "7.2.5";
+-    sha256 = "0cb0g64mzkir81js27vjwqr8vh043f62ynqvds5n4ygsivx0x0pk";
++    version = "7.2.6";
++    sha256 = "1hzj1z6v1ij4f4zjl1giix9qinf20wyn9gf8s29x5fc0va53wpdf";
+   };
+ }
