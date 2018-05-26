@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] riot-web: 0.15.3 -> 0.15.4
-Date: Sat, 26 May 2018 16:13:36 +0000
-Message-ID: <41101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] riot-web: 0.15.3 -> 0.15.4
+Date: Sat, 26 May 2018 16:13:37 +0000
+Message-ID: <41101.patch.a31a736b9609@nixpkgs.nixlore.dev>
+In-Reply-To: <41101@nixpkgs.nixlore.dev>
+References: <41101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41101/commits/a31a736b96090a926e71df725707375b214013a1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 0.15.4 with grep in /nix/store/svsdm27wq2iipppfk9nz8k1n4q6ir9i3-riot-web-0.15.4
 - directory tree listing: https://gist.github.com/62108c4884b3db3cad6d53a752a6c775
 - du listing: https://gist.github.com/36270da19f3c0390457a50f0c6ecb518
-
-
-meta.description for riot-web is: '"A glossy Matrix collaboration client for the web"'.
-
-cc @bachp for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41101
-base-commit: 59c09a52f2793bc31a68742082d8a89ca4795a8f
+ .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index 512c31e3d041..822080df10b9 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -3,11 +3,11 @@
+ let configFile = writeText "riot-config.json" conf; in
+ stdenv.mkDerivation rec {
+   name= "riot-web-${version}";
+-  version = "0.15.3";
++  version = "0.15.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "0vh2zjg0vaczh5mfyykb2kk9d8mi07dkr8zy60bpqf0y1lfamv0a";
++    sha256 = "1c0b9717xmzvzzxj006hqxafvcpvnnrsifxjnbxxla58jmnwr9v5";
+   };
+ 
+   installPhase = ''
