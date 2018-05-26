@@ -1,17 +1,15 @@
-From: "johnae" <johnae@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: staruml: unable to load old files, broken devtools, locale warnings
-Date: Sat, 26 May 2018 16:46:16 +0000
-Message-ID: <40585.c392273353@nixpkgs.nixlore.dev>
+Date: Sat, 26 May 2018 17:32:05 +0000
+Message-ID: <40585.c392276194@nixpkgs.nixlore.dev>
 In-Reply-To: <40585@nixpkgs.nixlore.dev>
 References: <40585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40585#issuecomment-392273353
-X-GitHub-Login: johnae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40585#issuecomment-392276194
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@steveeJ Yeah as I mentioned earlier it's my own application, I guess you could see it as a pretty straightforward C application that embeds Luajit which includes an ffi implementation through which I dynamically load libsystemd. It does not fork multiple processes (unless actually using the fork syscall ofc).
-
-Update: looking back I realize it may not have been very obvious that it is in fact a program I wrote myself (for which I built a custom nix package).
+@johnae with multiple processes I mean that if you run the same application you usually get two processes.
