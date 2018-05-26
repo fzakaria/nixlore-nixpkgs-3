@@ -1,31 +1,36 @@
-From: "Matthew Justin Bauer" <mjbauer95@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] kodi.plugins: fix homepage typo
-Date: Sat, 26 May 2018 00:22:52 +0000
-Message-ID: <41088.patch.7d40f48c8673@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] linux: 4.9.101 -> 4.9.102
+Date: Sat, 26 May 2018 00:22:53 +0000
+Message-ID: <41088.patch.6d31c68e1995@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/7d40f48c867339aa95ef89c8718250e20c3c6715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/6d31c68e1995c62c1c4ea46214ca45e8361c423d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/plugins.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
-index f263182c6fc1..4d6b18854549 100644
---- a/pkgs/applications/video/kodi/plugins.nix
-+++ b/pkgs/applications/video/kodi/plugins.nix
-@@ -353,7 +353,7 @@ rec {
-     };
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 15a8d63651d5..e550f4d44f8f 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
  
-     meta = with stdenv.lib; {
--      homepage = https://github.com/omsc/skin.osmc;
-+      homepage = https://github.com/osmc/skin.osmc;
-       description = "The default skin for OSMC";
-       platforms = platforms.all;
-       maintainers = with maintainers; [ worldofpeace ];
+ buildLinux (args // rec {
+-  version = "4.9.101";
++  version = "4.9.102";
+   extraMeta.branch = "4.9";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "005awyjylyp7di8cy269923j7wsvv74s42k7955fq0790wmx15dg";
++    sha256 = "1icx253l8s158d1ccn594ddkqdxch8jr0w6kbj00jn1dlmms6mfi";
+   };
+ } // (args.argsOverride or {}))
