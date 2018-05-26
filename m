@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] memcached: 1.5.7 -> 1.5.8
-Date: Sat, 26 May 2018 20:17:04 +0000
-Message-ID: <41110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memcached: 1.5.7 -> 1.5.8
+Date: Sat, 26 May 2018 20:17:05 +0000
+Message-ID: <41110.patch.171028fa4826@nixpkgs.nixlore.dev>
+In-Reply-To: <41110@nixpkgs.nixlore.dev>
+References: <41110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41110/commits/171028fa4826ac6fee247b7080b2e638bb7d28e7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,26 @@ These checks were done:
 - found 1.5.8 with grep in /nix/store/jfhla2f3268dkbi1frd8g1d46cj6f1xm-memcached-1.5.8
 - directory tree listing: https://gist.github.com/69a417ed0d192d2c714645a464ec2ba5
 - du listing: https://gist.github.com/94f5ac6323482d6fb77b7fe42d8814a9
-
-
-meta.description for memcached is: '"A distributed memory object caching system"'.
-
-cc @coreyoconnor for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41110
-base-commit: 44c428ff80ab2c1cb47ee8aa2ad0ed7332605197
+ pkgs/servers/memcached/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
+index e326aff0d7ee..8a4159a55213 100644
+--- a/pkgs/servers/memcached/default.nix
++++ b/pkgs/servers/memcached/default.nix
+@@ -1,12 +1,12 @@
+ {stdenv, fetchurl, cyrus_sasl, libevent}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.5.7";
++  version = "1.5.8";
+   name = "memcached-${version}";
+ 
+   src = fetchurl {
+     url = "http://memcached.org/files/${name}.tar.gz";
+-    sha256 = "0ijfiy1w4hk3j8hhra6kablq8kjabvcdvsl8cwd4drvszjl0ddsv";
++    sha256 = "1ppnhsqv9047vm0rrmqla56y972f8qqjdb780iz6v922jjcc723k";
+   };
+ 
+   buildInputs = [cyrus_sasl libevent];
