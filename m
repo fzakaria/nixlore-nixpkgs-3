@@ -1,25 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_tex-gyre:_~2.003_=E2=86=92_2.501?=
-Date: Sat, 26 May 2018 13:35:21 +0000
-Message-ID: <41037.c392261938@nixpkgs.nixlore.dev>
+Date: Sat, 26 May 2018 13:35:33 +0000
+Message-ID: <41037.c392261945@nixpkgs.nixlore.dev>
 In-Reply-To: <41037@nixpkgs.nixlore.dev>
 References: <41037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41037#issuecomment-392261938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41037#issuecomment-392261945
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41037&attempt_id=67b1c558-aeb3-415e-9734-96c7d9f2d354)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41037&attempt_id=b397bf0b-979a-42d5-b270-5856e67bc9fe)
 
 Attempted: tex-gyre
 
 Partial log (click to expand)
 ```
-strip is /nix/store/kdff2gim6417493yha769kh00n63lnrw-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/nf4rxrrw8cpqiq9zav5c7i0lqhz6nhxh-tex-gyre-heros-2.004
+patching script interpreter paths in /nix/store/idhs23hgs8qqm5fghqsmh0lyq2hw66s7-tex-gyre-termes-2.004
+checking for references to /build in /nix/store/idhs23hgs8qqm5fghqsmh0lyq2hw66s7-tex-gyre-termes-2.004...
 /nix/store/cby07qb9vqhr9qmanrd60sm3dca8ggzl-tex-gyre-adventor-2_501
 /nix/store/r3b071xv6bqfxai29mwqw67qqswhb4mv-tex-gyre-bonum-2.004
 /nix/store/00g7zxnm0a7kqy2grsy0ra3af0c2f4da-tex-gyre-chorus-2.003
