@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] insomnia: 5.16.2 -> 5.16.6
-Date: Sat, 26 May 2018 21:44:12 +0000
-Message-ID: <41117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insomnia: 5.16.2 -> 5.16.6
+Date: Sat, 26 May 2018 21:44:13 +0000
+Message-ID: <41117.patch.5ba34b84e5b5@nixpkgs.nixlore.dev>
+In-Reply-To: <41117@nixpkgs.nixlore.dev>
+References: <41117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41117/commits/5ba34b84e5b5fcb7ae0023341e1d1df8b6f3e07f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 5.16.6 with grep in /nix/store/98c4q9sy1qvxivk5f5svimhm4q6il3d9-insomnia-5.16.6
 - directory tree listing: https://gist.github.com/b7175aec2a35af15cb56818c93443ad6
 - du listing: https://gist.github.com/f6cf98c261dda8a0b0415186ee6963a9
-
-
-meta.description for insomnia is: '"The most intuitive cross-platform REST API Client"'.
-
-cc @markus1189 for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41117
-base-commit: 2351ad0ff9f1b3964b4f2465c54c59ba8a49a604
+ pkgs/development/web/insomnia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
+index 6d1eb0dbe3eb..fbf76842c20e 100644
+--- a/pkgs/development/web/insomnia/default.nix
++++ b/pkgs/development/web/insomnia/default.nix
+@@ -15,11 +15,11 @@ let
+   runtimeLibs = lib.makeLibraryPath [ libudev0-shim glibc curl openssl nghttp2 ];
+ in stdenv.mkDerivation rec {
+   name = "insomnia-${version}";
+-  version = "5.16.2";
++  version = "5.16.6";
+ 
+   src = fetchurl {
+     url = "https://github.com/getinsomnia/insomnia/releases/download/v${version}/insomnia_${version}_amd64.deb";
+-    sha256 = "1sjcbi45n10lf69a48447lfbxxjib7v2isshaykz43qqasqqrd18";
++    sha256 = "1acad6gjrldd87nnv2hw558lzwy4c4ijh9jwjxnhz61jmdqvbmxw";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper dpkg ];
