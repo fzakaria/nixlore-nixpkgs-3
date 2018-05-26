@@ -1,114 +1,36 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] nixos/borgbackup: let borg write to disk and see /tmp, add extraArgs
-Date: Sat, 26 May 2018 00:23:06 +0000
-Message-ID: <41088.patch.1433ec60afd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] atlassian-jira: 7.9.0 -> 7.9.2
+Date: Sat, 26 May 2018 00:23:07 +0000
+Message-ID: <41088.patch.abf36cfaed57@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/1433ec60afd44fa4daa0805e0d9f689997392848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/abf36cfaed57111ff9b5fe997c468c90e8fb31f7
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/borgbackup.nix | 48 +++++++++++++++++---
- 1 file changed, 42 insertions(+), 6 deletions(-)
+ pkgs/servers/atlassian/jira.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 1b730e0c2b76..1e019827dfea 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -35,25 +35,26 @@ let
-     ${cfg.preHook}
-   '' + optionalString cfg.doInit ''
-     # Run borg init if the repo doesn't exist yet
--    if ! borg list > /dev/null; then
--      borg init \
-+    if ! borg list ${cfg.extraArgs} > /dev/null; then
-+      borg init ${cfg.extraArgs} \
-         --encryption ${cfg.encryption.mode} \
-         $extraInitArgs
-       ${cfg.postInit}
-     fi
-   '' + ''
--    borg create \
-+    borg create ${cfg.extraArgs} \
-       --compression ${cfg.compression} \
-       --exclude-from ${mkExcludeFile cfg} \
-       $extraCreateArgs \
-       "::$archiveName$archiveSuffix" \
-       ${escapeShellArgs cfg.paths}
-   '' + optionalString cfg.appendFailedSuffix ''
--    borg rename "::$archiveName$archiveSuffix" "$archiveName"
-+    borg rename ${cfg.extraArgs} \
-+      "::$archiveName$archiveSuffix" "$archiveName"
-   '' + ''
-     ${cfg.postCreate}
-   '' + optionalString (cfg.prune.keep != { }) ''
--    borg prune \
-+    borg prune ${cfg.extraArgs} \
-       ${mkKeepArgs cfg} \
-       --prefix ${escapeShellArg cfg.prune.prefix} \
-       $extraPruneArgs
-@@ -85,9 +86,10 @@ let
-         ProtectSystem = "strict";
-         ReadWritePaths =
-           [ "${userHome}/.config/borg" "${userHome}/.cache/borg" ]
-+          ++ cfg.readWritePaths
-           # Borg needs write access to repo if it is not remote
-           ++ optional (isLocalPath cfg.repo) cfg.repo;
--        PrivateTmp = true;
-+        PrivateTmp = cfg.privateTmp;
-       };
-       environment = {
-         BORG_REPO = cfg.repo;
-@@ -318,6 +320,30 @@ in {
-             ];
-           };
+diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
+index fd34c1f43859..01eb808c1082 100644
+--- a/pkgs/servers/atlassian/jira.nix
++++ b/pkgs/servers/atlassian/jira.nix
+@@ -5,11 +5,11 @@
  
-+          readWritePaths = mkOption {
-+            type = with types; listOf path;
-+            description = ''
-+              By default, borg cannot write anywhere on the system but
-+              <literal>$HOME/.config/borg</literal> and <literal>$HOME/.cache/borg</literal>.
-+              If, for example, your preHook script needs to dump files
-+              somewhere, put those directories here.
-+            '';
-+            default = [ ];
-+            example = [
-+              "/var/backup/mysqldump"
-+            ];
-+          };
-+
-+          privateTmp = mkOption {
-+            type = types.bool;
-+            description = ''
-+              Set the <literal>PrivateTmp</literal> option for
-+              the systemd-service. Set to false if you need sockets
-+              or other files from global /tmp.
-+            '';
-+            default = true;
-+          };
-+
-           doInit = mkOption {
-             type = types.bool;
-             description = ''
-@@ -430,6 +456,16 @@ in {
-             default = "";
-           };
+ stdenv.mkDerivation rec {
+   name = "atlassian-jira-${version}";
+-  version = "7.9.0";
++  version = "7.9.2";
  
-+          extraArgs = mkOption {
-+            type = types.str;
-+            description = ''
-+              Additional arguments for all <command>borg</command> calls the
-+              service has. Handle with care.
-+            '';
-+            default = "";
-+            example = "--remote-path=borg1";
-+          };
-+
-           extraInitArgs = mkOption {
-             type = types.str;
-             description = ''
+   src = fetchurl {
+     url = "https://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
+-    sha256 = "1xj04a78dhjzb2ms875lfg5s3qc8rw31fws92yhmbs0k1866g33b";
++    sha256 = "05976h6033v2w7d05qnigxmsrm33bg7gmgyzpvis8910fkxrhvhh";
+   };
+ 
+   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
