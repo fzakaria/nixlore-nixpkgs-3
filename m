@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nvidia-texture-tools: 2.1.0 -> 2.1.1
-Date: Sat, 26 May 2018 19:03:51 +0000
-Message-ID: <41109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nvidia-texture-tools: 2.1.0 -> 2.1.1
+Date: Sat, 26 May 2018 19:03:52 +0000
+Message-ID: <41109.patch.0d8e59fccb37@nixpkgs.nixlore.dev>
+In-Reply-To: <41109@nixpkgs.nixlore.dev>
+References: <41109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41109/commits/0d8e59fccb37e55f2c976e67028d5dd1b8696927
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,10 +32,27 @@ These checks were done:
 - found 2.1.1 with grep in /nix/store/r52jqx1ihfahq71xbj1v0baxcv1jicx3-nvidia-texture-tools-2.1.1
 - directory tree listing: https://gist.github.com/dc72c07224ef48de4b34b346533c9034
 - du listing: https://gist.github.com/ca0bd55e04e71a835159052c4bcb2a85
-
-
-meta.description for nvidia-texture-tools is: '"A set of cuda-enabled texture tools and compressors"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41109
-base-commit: a2f50c02cc7a9da6e72bdd77ca6e6796f3cc86ca
+ pkgs/development/libraries/nvidia-texture-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nvidia-texture-tools/default.nix b/pkgs/development/libraries/nvidia-texture-tools/default.nix
+index 77167361ff20..d36014d45510 100644
+--- a/pkgs/development/libraries/nvidia-texture-tools/default.nix
++++ b/pkgs/development/libraries/nvidia-texture-tools/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "nvidia-texture-tools-${version}";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "castano";
+     repo = "nvidia-texture-tools";
+     rev = version;
+-    sha256 = "0p8ja0k323nkgm07z0qlslg6743vimy9rf3wad2968az0vwzjjyx";
++    sha256 = "19b54w8y1x79q1hn2vdms5ckc4lzkzalqi2vifa3a3j7dn446vzn";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
