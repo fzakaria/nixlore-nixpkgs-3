@@ -1,15 +1,25 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "voobscout" <voobscout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn2nix: successfully build packages with "@" and "/" in their name
-Date: Sat, 26 May 2018 03:28:00 +0000
-Message-ID: <41001.c392232702@nixpkgs.nixlore.dev>
-In-Reply-To: <41001@nixpkgs.nixlore.dev>
-References: <41001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] coreutils: fix tests failing on f2fs
+Date: Sat, 26 May 2018 04:53:45 +0000
+Message-ID: <40719.c392236663@nixpkgs.nixlore.dev>
+In-Reply-To: <40719@nixpkgs.nixlore.dev>
+References: <40719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41001#issuecomment-392232702
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40719#issuecomment-392236663
+X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume this is better handled by moretea/yarn2nix@44e16c6e9ea9f5fc28c73ae388342520d95f1529?
+@xeji just to be clear, what's the correct way of rebasing?
+
+After forking, I did
+```bash
+git clone git@github.com:voobscout/nixpkgs.git
+cd nixpkgs
+git remote add upstream https://github.com/NixOS/nixpkgs.git
+git fetch upstream
+git rebase upstream/master
+```
+Added my changes and committed. What went wrong?
