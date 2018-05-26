@@ -1,67 +1,91 @@
-From: "Timo Kaufmann" <eisfreak7@gmail.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] fplll: 5.2.0 -> 5.2.1, pythonPackages.fpylll: 0.3.0dev -> 0.4.0dev (#40995)
-Date: Sat, 26 May 2018 00:23:30 +0000
-Message-ID: <41088.patch.c8987a72e4f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python.pkgs.openid: init at 2.2.5/3.1.0
+Date: Sat, 26 May 2018 00:23:31 +0000
+Message-ID: <41088.patch.2e41891e6d59@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/c8987a72e4f346917f197443512c3810ecb9a8a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/2e41891e6d595b9acf484d7d349b17a7b35b6923
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fplll/default.nix       |  4 ++--
- pkgs/development/python-modules/fpylll/default.nix | 12 +++++++-----
- 2 files changed, 9 insertions(+), 7 deletions(-)
+ .../python-modules/python-openid/default.nix  | 20 +++++++++++++++++
+ .../python-modules/python3-openid/default.nix | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 3 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-openid/default.nix
+ create mode 100644 pkgs/development/python-modules/python3-openid/default.nix
 
-diff --git a/pkgs/development/libraries/fplll/default.nix b/pkgs/development/libraries/fplll/default.nix
-index 2dd757bf8216..063217a45047 100644
---- a/pkgs/development/libraries/fplll/default.nix
-+++ b/pkgs/development/libraries/fplll/default.nix
-@@ -4,12 +4,12 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "fplll";
--  version = "5.2.0";
-+  version = "5.2.1";
-   src = fetchFromGitHub {
-     owner = "${pname}";
-     repo = "${pname}";
-     rev = "${version}";
--    sha256 = "0931i4q49lzlifsg9zd8a2yzj626i1s2bqhkfxvcxv94c38s0nh1";
-+    sha256 = "015qmrd7nfaysbv1hbwiprz9g6hnww1y1z1xw8f43ysb7k1b5nbg";
-   };
-   nativeBuildInputs = [autoconf automake libtool gettext autoreconfHook];
-   buildInputs = [gmp mpfr];
-diff --git a/pkgs/development/python-modules/fpylll/default.nix b/pkgs/development/python-modules/fpylll/default.nix
-index 6ce069b31910..a27e9494911c 100644
---- a/pkgs/development/python-modules/fpylll/default.nix
-+++ b/pkgs/development/python-modules/fpylll/default.nix
-@@ -1,5 +1,5 @@
- { lib
--, fetchPypi
-+, fetchFromGitHub
- , buildPythonPackage
- , pkgconfig
- , gmp
-@@ -14,11 +14,13 @@
+diff --git a/pkgs/development/python-modules/python-openid/default.nix b/pkgs/development/python-modules/python-openid/default.nix
+new file mode 100644
+index 000000000000..f25a89c65d44
+--- /dev/null
++++ b/pkgs/development/python-modules/python-openid/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "python-openid";
++  name = "${pname}-${version}";
++  version = "2.2.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1vvhxlghjan01snfdc4k7ykd80vkyjgizwgg9bncnin8rqz1ricj";
++  };
++
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "OpenID support for modern servers and consumers";
++    homepage = http://github.com/openid/python-openid;
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/development/python-modules/python3-openid/default.nix b/pkgs/development/python-modules/python3-openid/default.nix
+new file mode 100644
+index 000000000000..2365918c7e48
+--- /dev/null
++++ b/pkgs/development/python-modules/python3-openid/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, buildPythonPackage, fetchPypi, defusedxml }:
++
++buildPythonPackage rec {
++  pname = "python3-openid";
++  name = "${pname}-${version}";
++  version = "3.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "00l5hrjh19740w00b3fnsqldnla41wbr2rics09dl4kyd1fkd3b2";
++  };
++
++  propagatedBuildInputs = [ defusedxml ];
++
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "OpenID support for modern servers and consumers";
++    homepage = http://github.com/necaris/python3-openid;
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6f595f27bffd..955831627a1f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -408,6 +408,10 @@ in {
  
- buildPythonPackage rec {
-   pname = "fpylll";
--  version = "0.3.0dev";
-+  version = "0.4.1dev";
+   pytest-tornado = callPackage ../development/python-modules/pytest-tornado { };
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0bjkh02fnxsrxwjzai8ij12zl2wq319z8y25sn9pvvzla5izgnp9";
-+  src = fetchFromGitHub {
-+    owner = "fplll";
-+    repo = "fpylll";
-+    rev = version;
-+    sha256 = "01x2sqdv0sbjj4g4waj0hj4rcn4bq7h17442xaqwbznym9azmn9w";
-   };
++  python-openid = callPackage (if isPy3k
++    then ../development/python-modules/python3-openid
++    else ../development/python-modules/python-openid) { };
++
+   python-sql = callPackage ../development/python-modules/python-sql { };
  
-   buildInputs = [
+   python-stdnum = callPackage ../development/python-modules/python-stdnum { };
