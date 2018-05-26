@@ -1,33 +1,30 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "Michishige Kaito" <me@mkaito.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oauth2_proxy: Handle attributes being derivations
-Date: Sat, 26 May 2018 11:07:15 +0000
-Message-ID: <41098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Handle attributes being derivations
+Date: Sat, 26 May 2018 11:07:16 +0000
+Message-ID: <41098.patch.170223fe642b@nixpkgs.nixlore.dev>
+In-Reply-To: <41098@nixpkgs.nixlore.dev>
+References: <41098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41098/commits/170223fe642bba1b36181d2120ba0095c70de6eb
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Any attribute being a derivation would cause infinite recursion
-
-###### Things done
-Handle derivations separately from sets when mapping the config to CLI arguments.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/security/oauth2_proxy.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41098
-base-commit: 66aed8fd3825fa3176d29e62d7d1bb7d4429858f
+diff --git a/nixos/modules/services/security/oauth2_proxy.nix b/nixos/modules/services/security/oauth2_proxy.nix
+index 433d97c2a7d7..96d78630e6d1 100644
+--- a/nixos/modules/services/security/oauth2_proxy.nix
++++ b/nixos/modules/services/security/oauth2_proxy.nix
+@@ -72,6 +72,7 @@ let
+ 
+   mapConfig = key: attr:
+   if (!isNull attr && attr != []) then (
++    if isDerivation attr then mapConfig key (toString attr) else
+     if (builtins.typeOf attr) == "set" then concatStringsSep " "
+       (mapAttrsToList (name: value: mapConfig (key + "-" + name) value) attr) else
+     if (builtins.typeOf attr) == "list" then concatMapStringsSep " " (mapConfig key) attr else
