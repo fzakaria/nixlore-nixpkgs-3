@@ -1,25 +1,31 @@
-From: "jcrben" <jcrben@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aescrypt: fix darwin build
-Date: Sat, 26 May 2018 20:33:24 +0000
-Message-ID: <41111.rc191057977@nixpkgs.nixlore.dev>
-In-Reply-To: <41111.rc191057831@nixpkgs.nixlore.dev>
-References: <41111@nixpkgs.nixlore.dev> <41111.rc191057831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcelog: 157 -> 158
+Date: Sat, 26 May 2018 20:33:49 +0000
+Message-ID: <41112.c392286500@nixpkgs.nixlore.dev>
+In-Reply-To: <41112@nixpkgs.nixlore.dev>
+References: <41112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41111#discussion_r191057977
-X-GitHub-Login: jcrben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41112#issuecomment-392286500
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/aescrypt/default.nix b/pkgs/tools/misc/aescrypt/default.nix
-> @@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
->      sha256 = "1a1rs7xmbxh355qg3v02rln3gshvy3j6wkx4g9ir72l22mp6zkc7";
->    };
->  
-> +  makeFlags = [ "CC=cc" ];
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41112&attempt_id=b44d94c2-5b19-4037-a510-c2d0cc4846d7)
 
-Looks like my patch isn't actually applying properly. I wonder why? The log from `nix-build` suggests that it's patching, which I'm running with `nix-build -E 'with (import <nixpkgs> {}); callPackage ~/code/open-source/nix-group/nixpkgs/pkgs/tools/misc/aescrypt/default.nix {}'`.
-![image](https://user-images.githubusercontent.com/5614134/40579943-4948b638-60e9-11e8-931d-5fec0c988960.png)
+The following builds were skipped because they don't evaluate on x86_64-darwin: mcelog
 
-I'll try loading it in nix-shell I suppose...
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
