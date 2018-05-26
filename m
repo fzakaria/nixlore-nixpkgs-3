@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcelog: 157 -> 158
-Date: Sat, 26 May 2018 20:21:55 +0000
-Message-ID: <41112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcelog: 157 -> 158
+Date: Sat, 26 May 2018 20:21:56 +0000
+Message-ID: <41112.patch.66d88a2d2652@nixpkgs.nixlore.dev>
+In-Reply-To: <41112@nixpkgs.nixlore.dev>
+References: <41112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41112/commits/66d88a2d265280dadd2b155c59dde8baf5e11cdb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,27 @@ These checks were done:
 - found 158 with grep in /nix/store/1fqizqnwbm6d0m3bfhf07ifi974lf462-mcelog-158
 - directory tree listing: https://gist.github.com/9d64a5e08433a1d54e003d1331d5dcb4
 - du listing: https://gist.github.com/58a6326ee54553f647aebedff6e4e46d
-
-
-meta.description for mcelog is: '"Log x86 machine checks: memory, IO, and CPU hardware errors"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41112
-base-commit: 44c428ff80ab2c1cb47ee8aa2ad0ed7332605197
+ pkgs/os-specific/linux/mcelog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/mcelog/default.nix b/pkgs/os-specific/linux/mcelog/default.nix
+index 4ebc1c00f7af..18e90f85b448 100644
+--- a/pkgs/os-specific/linux/mcelog/default.nix
++++ b/pkgs/os-specific/linux/mcelog/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mcelog-${version}";
+-  version = "157";
++  version = "158";
+ 
+   src = fetchFromGitHub {
+     owner  = "andikleen";
+     repo   = "mcelog";
+     rev    = "v${version}";
+-    sha256 = "1965axyfizv2jg412a4wrrghgswwvvgymk7mbwaraw3xl9p21wgv";
++    sha256 = "0hiyj626fv4awzqgf4wnxjkr68cfcllqpibw0ncnpkvk9rn96rqp";
+   };
+ 
+   postPatch = ''
