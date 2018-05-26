@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jruby: 9.1.17.0 -> 9.2.0.0
-Date: Sat, 26 May 2018 21:16:10 +0000
-Message-ID: <41115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jruby: 9.1.17.0 -> 9.2.0.0
+Date: Sat, 26 May 2018 21:16:11 +0000
+Message-ID: <41115.patch.d0fc93f324d0@nixpkgs.nixlore.dev>
+In-Reply-To: <41115@nixpkgs.nixlore.dev>
+References: <41115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41115/commits/d0fc93f324d05095c1a3681b862a7d353894e6ca
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,10 +40,25 @@ These checks were done:
 - found 9.2.0.0 with grep in /nix/store/mxi03kwk4c23xpfjpqv1ggfkyf50wjkn-jruby-9.2.0.0
 - directory tree listing: https://gist.github.com/4fecc39e96054dd41278b1d505cdb498
 - du listing: https://gist.github.com/6382ad0545e74f9ff62a410b61801232
-
-
-meta.description for jruby is: '"Ruby interpreter written in Java"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41115
-base-commit: d56aaa1bc452273fa5e80770a5e9b894b511eeae
+ pkgs/development/interpreters/jruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
+index 050d5accd2cb..c67fae936ce7 100644
+--- a/pkgs/development/interpreters/jruby/default.nix
++++ b/pkgs/development/interpreters/jruby/default.nix
+@@ -6,11 +6,11 @@ rubyVersion = callPackage ../ruby/ruby-version.nix {} "2" "3" "3" "";
+ jruby = stdenv.mkDerivation rec {
+   name = "jruby-${version}";
+ 
+-  version = "9.1.17.0";
++  version = "9.2.0.0";
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/jruby.org/downloads/${version}/jruby-bin-${version}.tar.gz";
+-    sha256 = "1mfzs3mcpx8gmzidilzhpsxhgbblsflq35ww199m46pgiyzzf8ka";
++    sha256 = "1106s1vmcm36gm3vrl1sjrrr2wj6splgik1zrfb7c2y9bzm8swa2";
+   };
+ 
+   buildInputs = [ makeWrapper ];
