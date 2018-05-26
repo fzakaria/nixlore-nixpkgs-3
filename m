@@ -1,54 +1,62 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nixos/grub: Implements use of file format for splashImage.
-Date: Sat, 26 May 2018 00:22:27 +0000
-Message-ID: <41088.patch.0ccfe14e2577@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] xbmcPlugins.osmc-skin: init at 17.0.4
+Date: Sat, 26 May 2018 00:22:28 +0000
+Message-ID: <41088.patch.1edc7ae63917@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/0ccfe14e25771d83460305ee09d99cb449eea15a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/1edc7ae63917ee28de05a0ec43ae550652e2af93
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GRUB 2.0 supports png, jpeg and tga. This will use the image's suffix to
-load the right module.
-
-As jpeg module is named jpeg, jpg is renamed jpeg.
-
-If the user uses wrong image suffix for an image, it wouldn't work anyway.
-
-This will leave up to two additional left-over files in /boot/ if user switches
-through all the supported file formats. The module already left the png
-image if the user disabled the splash image.
 ---
- .../system/boot/loader/grub/install-grub.pl        | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/applications/video/kodi/plugins.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  1 +
+ 2 files changed, 23 insertions(+)
 
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index 8bd203106f55..1aa14729a75c 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -299,12 +299,16 @@ else {
-         copy $font, "$bootPath/converted-font.pf2" or die "cannot copy $font to $bootPath\n";
-     }
-     if ($splashImage) {
--        # FIXME: GRUB 1.97 doesn't resize the background image if it
--        # doesn't match the video resolution.
--        copy $splashImage, "$bootPath/background.png" or die "cannot copy $splashImage to $bootPath\n";
-+        # Keeps the image's extension.
-+        my ($filename, $dirs, $suffix) = fileparse($splashImage, qr"\..[^.]*$");
-+        # The module for jpg is jpeg.
-+        if ($suffix eq ".jpg") {
-+            $suffix = ".jpeg";
-+        }
-+        copy $splashImage, "$bootPath/background$suffix" or die "cannot copy $splashImage to $bootPath\n";
-         $conf .= "
--            insmod png
--            if background_image " . $grubBoot->path . "/background.png; then
-+            insmod " . substr($suffix, 1) . "
-+            if background_image " . $grubBoot->path . "/background$suffix; then
-               set color_normal=white/black
-               set color_highlight=black/white
-             else
+diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
+index 01e134afee6f..f263182c6fc1 100644
+--- a/pkgs/applications/video/kodi/plugins.nix
++++ b/pkgs/applications/video/kodi/plugins.nix
+@@ -338,4 +338,26 @@ rec {
+ 
+     extraBuildInputs = [ zlib ];
+   };
++
++  osmc-skin = mkKodiPlugin rec {
++
++    plugin = "osmc-skin";
++    namespace = "skin.osmc";
++    version = "17.0.4";
++
++    src = fetchFromGitHub {
++      owner = "osmc";
++      repo = namespace;
++      rev = "a9268937f49286bab9fb49de430b8aafd7a60a9e";
++      sha256 = "1b3fm02annsq58pcfc985glrmh21rmqksdj3q8wn6gyza06jdf3v";
++    };
++
++    meta = with stdenv.lib; {
++      homepage = https://github.com/omsc/skin.osmc;
++      description = "The default skin for OSMC";
++      platforms = platforms.all;
++      maintainers = with maintainers; [ worldofpeace ];
++      license = licenses.cc-by-nc-sa-30;
++    };
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e269cbb956ac..ff810774b27b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18620,6 +18620,7 @@ with pkgs;
+       ++ optionals (config.kodi.enableHyperLauncher or false)
+            (with hyper-launcher; [ plugin service pdfreader ])
+       ++ optional (config.kodi.enableJoystick or false) joystick
++      ++ optional (config.kodi.enableOSMCskin or false) osmc-skin
+       ++ optional (config.kodi.enableSVTPlay or false) svtplay
+       ++ optional (config.kodi.enableSteamController or false) steam-controller
+       ++ optional (config.kodi.enableSteamLauncher or false) steam-launcher
