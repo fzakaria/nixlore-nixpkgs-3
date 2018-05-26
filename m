@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Crystal: 0.24.1 -> 0.24.2
-Date: Sat, 26 May 2018 20:25:55 +0000
-Message-ID: <41102.c392286099@nixpkgs.nixlore.dev>
-In-Reply-To: <41102@nixpkgs.nixlore.dev>
-References: <41102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aescrypt: fix darwin build
+Date: Sat, 26 May 2018 20:26:14 +0000
+Message-ID: <41111.rc191057852@nixpkgs.nixlore.dev>
+In-Reply-To: <41111.patch.03872eb10782@nixpkgs.nixlore.dev>
+References: <41111@nixpkgs.nixlore.dev> <41111.patch.03872eb10782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41102#issuecomment-392286099
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41111#discussion_r191057852
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41102&attempt_id=ff7ebae2-8bcc-4f29-8593-f293f5ba3697)
+> diff --git a/pkgs/tools/misc/aescrypt/default.nix b/pkgs/tools/misc/aescrypt/default.nix
+> @@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "1a1rs7xmbxh355qg3v02rln3gshvy3j6wkx4g9ir72l22mp6zkc7";
+>    };
+>  
+> +  makeFlags = [ "CC=cc" ];
+> +
+> +  patches = [ ./support-darwin.patch ];
+> +
+> +  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-liconv";
 
-The following builds were skipped because they don't evaluate on aarch64-linux: crystal
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@matthewbauer Any idea why just adding `libiconv` isn't enough, shouldn't that just work now?
