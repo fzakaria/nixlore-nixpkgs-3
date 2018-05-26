@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tint2: 16.2 -> 16.4
-Date: Sat, 26 May 2018 10:04:56 +0000
-Message-ID: <41097.c392251240@nixpkgs.nixlore.dev>
-In-Reply-To: <41097@nixpkgs.nixlore.dev>
-References: <41097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oauth2_proxy: Handle attributes being derivations
+Date: Sat, 26 May 2018 11:07:15 +0000
+Message-ID: <41098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41097#issuecomment-392251240
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41098
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41097&attempt_id=a7c8ac45-e14c-48e9-a2e6-46d4e8b78d90)
+###### Motivation for this change
+Any attribute being a derivation would cause infinite recursion
 
-Attempted: tint2
+###### Things done
+Handle derivations separately from sets when mapping the config to CLI arguments.
 
-Partial log (click to expand)
-```
-Wrapping program /nix/store/mn20h2f8akhj5zg6ij6ylqcja03f1d47-tint2-16.4/bin/tint2
-shrinking RPATHs of ELF executables and libraries in /nix/store/mn20h2f8akhj5zg6ij6ylqcja03f1d47-tint2-16.4
-shrinking /nix/store/mn20h2f8akhj5zg6ij6ylqcja03f1d47-tint2-16.4/bin/.tint2-wrapped
-shrinking /nix/store/mn20h2f8akhj5zg6ij6ylqcja03f1d47-tint2-16.4/bin/.tint2conf-wrapped
-gzipping man pages under /nix/store/mn20h2f8akhj5zg6ij6ylqcja03f1d47-tint2-16.4/share/man/
-strip is /nix/store/jk6j4lh9v5mvjdbdc35sj0zffhhf6s56-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mn20h2f8akhj5zg6ij6ylqcja03f1d47-tint2-16.4/bin
-patching script interpreter paths in /nix/store/mn20h2f8akhj5zg6ij6ylqcja03f1d47-tint2-16.4
-checking for references to /build in /nix/store/mn20h2f8akhj5zg6ij6ylqcja03f1d47-tint2-16.4...
-/nix/store/mn20h2f8akhj5zg6ij6ylqcja03f1d47-tint2-16.4
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41098
+base-commit: 66aed8fd3825fa3176d29e62d7d1bb7d4429858f
