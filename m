@@ -1,65 +1,49 @@
 From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nixos/kubernetes: Update kube-dns and kube-dashbashboard docker image derivations to new pullImage function signature
-Date: Sat, 26 May 2018 00:22:29 +0000
-Message-ID: <41088.patch.b4b3892bd11d@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] nixos/ipfs: Add option to disable local port scanning for ipfs daemon
+Date: Sat, 26 May 2018 00:22:30 +0000
+Message-ID: <41088.patch.1bf798b8cb1d@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/b4b3892bd11d81d4bd17f21b9a5153f30a774f56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/1bf798b8cb1da83ebedf408115590d3d002e3609
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/cluster/kubernetes/dashboard.nix | 3 ++-
- nixos/modules/services/cluster/kubernetes/dns.nix       | 9 ++++++---
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ nixos/modules/services/network-filesystems/ipfs.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/cluster/kubernetes/dashboard.nix b/nixos/modules/services/cluster/kubernetes/dashboard.nix
-index e331889b9dd5..41655895c00d 100644
---- a/nixos/modules/services/cluster/kubernetes/dashboard.nix
-+++ b/nixos/modules/services/cluster/kubernetes/dashboard.nix
-@@ -10,8 +10,9 @@ let
+diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+index e2122ddb8ede..b5903d113c57 100644
+--- a/nixos/modules/services/network-filesystems/ipfs.nix
++++ b/nixos/modules/services/network-filesystems/ipfs.nix
+@@ -186,6 +186,16 @@ in {
+         default = [];
+       };
  
-   image = pkgs.dockerTools.pullImage {
-     imageName = name;
--    imageTag = version;
-+    finalImageTag = version;
-     sha256 = "11h0fz3wxp0f10fsyqaxjm7l2qg7xws50dv5iwlck5gb1fjmajad";
-+    imageDigest = "sha256:e7984d10351601080bbc146635d51f0cfbea31ca6f0df323cf7a58cf2f6a68df";
-   };
- in {
-   options.services.kubernetes.addons.dashboard = {
-diff --git a/nixos/modules/services/cluster/kubernetes/dns.nix b/nixos/modules/services/cluster/kubernetes/dns.nix
-index 226fdadffd1a..939f58fc41b7 100644
---- a/nixos/modules/services/cluster/kubernetes/dns.nix
-+++ b/nixos/modules/services/cluster/kubernetes/dns.nix
-@@ -7,20 +7,23 @@ let
++      localDiscovery = mkOption {
++        type = types.bool;
++        description = ''Whether to enable local discovery for the ipfs daemon.
++          This will prevent ipfs to scan ports on your local network. Some hosting services will ban you if you do.
++
++          This option only has an effect before you initialized ipfs your machine.
++        '';
++        default = true;
++      };
++
+       serviceFdlimit = mkOption {
+         type = types.nullOr types.int;
+         default = null;
+@@ -232,7 +242,8 @@ in {
+       '';
+       script = ''
+         if [[ ! -f ${cfg.dataDir}/config ]]; then
+-          ipfs init ${optionalString cfg.emptyRepo "-e"}
++          ipfs init ${optionalString cfg.emptyRepo "-e"} \
++            ${optionalString (! cfg.localDiscovery) "--profile=server"}
+         fi
+       '';
  
-   k8s-dns-kube-dns = pkgs.dockerTools.pullImage {
-     imageName = "gcr.io/google_containers/k8s-dns-kube-dns-amd64";
--    imageTag = version;
-+    finalImageTag = version;
-     sha256 = "0q97xfqrigrfjl2a9cxl5in619py0zv44gch09jm8gqjkxl80imp";
-+    imageDigest = "sha256:40790881bbe9ef4ae4ff7fe8b892498eecb7fe6dcc22661402f271e03f7de344";
-   };
- 
-   k8s-dns-dnsmasq-nanny = pkgs.dockerTools.pullImage {
-     imageName = "gcr.io/google_containers/k8s-dns-dnsmasq-nanny-amd64";
--    imageTag = version;
-+    finalImageTag = version;
-     sha256 = "051w5ca4qb88mwva4hbnh9xzlsvv7k1mbk3wz50lmig2mqrqqx6c";
-+    imageDigest = "sha256:aeeb994acbc505eabc7415187cd9edb38cbb5364dc1c2fc748154576464b3dc2";
-   };
- 
-   k8s-dns-sidecar = pkgs.dockerTools.pullImage {
-     imageName = "gcr.io/google_containers/k8s-dns-sidecar-amd64";
--    imageTag = version;
-+    finalImageTag = version;
-     sha256 = "1z0d129bcm8i2cqq36x5jhnrv9hirj8c6kjrmdav8vgf7py78vsm";
-+    imageDigest = "sha256:97074c951046e37d3cbb98b82ae85ed15704a290cce66a8314e7f846404edde9";
-   };
- 
-   cfg = config.services.kubernetes.addons.dns;
