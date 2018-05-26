@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazarus: 1.8.2 -> 1.8.4
-Date: Sat, 26 May 2018 21:07:05 +0000
-Message-ID: <41114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazarus: 1.8.2 -> 1.8.4
+Date: Sat, 26 May 2018 21:07:06 +0000
+Message-ID: <41114.patch.9275896d7d3a@nixpkgs.nixlore.dev>
+In-Reply-To: <41114@nixpkgs.nixlore.dev>
+References: <41114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41114/commits/9275896d7d3ac4f4c4ae189cae6a2bd10cdacae2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,12 +31,24 @@ These checks were done:
 - found 1.8.4 with grep in /nix/store/4z8g46k0hjnys0cpbx5r41z55fb77495-lazarus-1.8.4
 - directory tree listing: https://gist.github.com/5e07a7e98c27e3576c3b8ca055b8df48
 - du listing: https://gist.github.com/001bda09b55e3f3c8178f9ffd4b3ee95
-
-
-meta.description for lazarus is: '"Lazarus graphical IDE for FreePascal language"'.
-
-cc @7c6f434c for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41114
-base-commit: d56aaa1bc452273fa5e80770a5e9b894b511eeae
+ pkgs/development/compilers/fpc/lazarus.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
+index 0793a9d7ed0b..b8d93d944f11 100644
+--- a/pkgs/development/compilers/fpc/lazarus.nix
++++ b/pkgs/development/compilers/fpc/lazarus.nix
+@@ -8,10 +8,10 @@ stdenv, fetchurl
+ let
+   s =
+   rec {
+-    version = "1.8.2";
++    version = "1.8.4";
+     versionSuffix = "";
+     url = "mirror://sourceforge/lazarus/Lazarus%20Zip%20_%20GZip/Lazarus%20${version}/lazarus-${version}${versionSuffix}.tar.gz";
+-    sha256 = "06ajdnyba3v3d37mjq1yim96hsmbx1w5n695m5zlhjbydgw62a15";
++    sha256 = "1s8hdip973fc1lynklddl0mvg2jd2lzkfk8hzb8jlchs6jn0362s";
+     name = "lazarus-${version}";
+   };
+   buildInputs = [
