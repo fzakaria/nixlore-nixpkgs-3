@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick7: 7.0.7-32 -> 7.0.7-35
-Date: Sat, 26 May 2018 21:26:29 +0000
-Message-ID: <41116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick7: 7.0.7-32 -> 7.0.7-35
+Date: Sat, 26 May 2018 21:26:30 +0000
+Message-ID: <41116.patch.8cd4015b69a1@nixpkgs.nixlore.dev>
+In-Reply-To: <41116@nixpkgs.nixlore.dev>
+References: <41116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41116/commits/8cd4015b69a13dacd9cab21ee5d6f20fe4032078
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,12 +37,22 @@ These checks were done:
 - found 7.0.7-35 with grep in /nix/store/7wx9r73c0r0d9cccqjn5rfy1i9fkazx7-imagemagick-7.0.7-35
 - directory tree listing: https://gist.github.com/416a1bac07dc41a682c21f3ef7014908
 - du listing: https://gist.github.com/e9a89e0789ef0f799410b18f783e01fc
-
-
-meta.description for imagemagick7 is: '"A software suite to create, edit, compose, or convert bitmap images"'.
-
-cc @the-kenny @wkennington for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41116
-base-commit: 2351ad0ff9f1b3964b4f2465c54c59ba8a49a604
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index 1a9bb44cabb6..9e97a1d755aa 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -14,8 +14,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
+ 
+   cfg = {
+-    version = "7.0.7-32";
+-    sha256 = "1i3rvq0f4lq1las4g12ipfs6h5vyngwh5fllvynpci2lh32gd48j";
++    version = "7.0.7-35";
++    sha256 = "1gn4frzxa1v712pcwwkmi0m2a6gbrg2564dbxxr7130zc66licpz";
+     patches = [];
+   };
+ in
