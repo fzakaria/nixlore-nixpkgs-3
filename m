@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picard-tools: 2.18.4 -> 2.18.5
-Date: Sat, 26 May 2018 17:42:43 +0000
-Message-ID: <41104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picard-tools: 2.18.4 -> 2.18.5
+Date: Sat, 26 May 2018 17:42:44 +0000
+Message-ID: <41104.patch.e33eacbc1db8@nixpkgs.nixlore.dev>
+In-Reply-To: <41104@nixpkgs.nixlore.dev>
+References: <41104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41104/commits/e33eacbc1db8d864b70d8b4b5e9d6463999285d9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 2.18.5 with grep in /nix/store/y7q0bsph0zldfjkz4ci3f41ba5va810w-picard-tools-2.18.5
 - directory tree listing: https://gist.github.com/1938ad634fa882d94e8d28fd1625547c
 - du listing: https://gist.github.com/4b51e89646327900f6ef6f2242f5d0bd
-
-
-meta.description for picard-tools is: '"Tools for high-throughput sequencing (HTS) data and formats such as SAM/BAM/CRAM and VCF."'.
-
-cc @jbedo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41104
-base-commit: ae995625d8eeb43848c32063f65aed542f7e839f
+ pkgs/applications/science/biology/picard-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/picard-tools/default.nix b/pkgs/applications/science/biology/picard-tools/default.nix
+index e215b6f3862e..555542b76318 100644
+--- a/pkgs/applications/science/biology/picard-tools/default.nix
++++ b/pkgs/applications/science/biology/picard-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "picard-tools-${version}";
+-  version = "2.18.4";
++  version = "2.18.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/broadinstitute/picard/releases/download/${version}/picard.jar";
+-    sha256 = "0qwalb49g8s6dswhhk12ny33xzzj38xa2rj6p6ar0hrwh7aijlqc";
++    sha256 = "1lk1qnwc2gwjh8js3rx4qayan5157an6yzxnhija6kqgrxv58f11";
+   };
+ 
+   buildInputs = [ jre makeWrapper ];
