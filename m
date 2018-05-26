@@ -1,38 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tint2: 16.2 -> 16.4
-Date: Sat, 26 May 2018 09:51:45 +0000
-Message-ID: <41097.patch.48e75b4ddb43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tint2: 16.2 -> 16.4
+Date: Sat, 26 May 2018 10:03:43 +0000
+Message-ID: <41097.c392251191@nixpkgs.nixlore.dev>
 In-Reply-To: <41097@nixpkgs.nixlore.dev>
 References: <41097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41097/commits/48e75b4ddb4318b0464c3eabc4bc172903442d1e
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41097#issuecomment-392251191
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tint2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41097&attempt_id=5d366dec-6e21-4192-a48b-ba81776adbad)
 
-diff --git a/pkgs/applications/misc/tint2/default.nix b/pkgs/applications/misc/tint2/default.nix
-index 838e26463cd0..31ccdb3c7f53 100644
---- a/pkgs/applications/misc/tint2/default.nix
-+++ b/pkgs/applications/misc/tint2/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "tint2-${version}";
--  version = "16.2";
-+  version = "16.4";
- 
-   src = fetchFromGitLab {
-     owner = "o9000";
-     repo = "tint2";
-     rev = version;
--    sha256 = "1fp9kamb09qbply8jn0gqwgnv9xdds81jzpl0lkziz8dydyis4wm";
-+    sha256 = "1h9l45zimai2hqfcf2y98g4i03imhmvm3mlsld9x99i650kxr5jm";
-   };
- 
-   enableParallelBuilding = true;
+The following builds were skipped because they don't evaluate on x86_64-darwin: tint2
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
