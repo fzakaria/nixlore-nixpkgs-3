@@ -1,60 +1,33 @@
-From: "Alvar" <geistesk@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] pythonPackages.pynmea2: init at 1.12.0 (#40757)
-Date: Sat, 26 May 2018 00:22:56 +0000
-Message-ID: <41088.patch.b656e03aae96@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] zziplib: gdraheim/zziplib#27 is not an issue anymore
+Date: Sat, 26 May 2018 00:22:57 +0000
+Message-ID: <41088.patch.16728fa4ee8d@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/b656e03aae96dc135296a2336ea3bc056e212762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/16728fa4ee8ded39da1ae2d2437396e406f0cd0e
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fix included in 0.13.69, which was bumped in
+3f36f6095fef0b83b9e8f5fc9d0b8ad42dfccaa6.
 ---
- .../python-modules/pynmea2/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/pynmea2/default.nix
+ pkgs/development/libraries/zziplib/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynmea2/default.nix b/pkgs/development/python-modules/pynmea2/default.nix
-new file mode 100644
-index 000000000000..c217e8406e12
---- /dev/null
-+++ b/pkgs/development/python-modules/pynmea2/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "pynmea2";
-+  version = "1.12.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "185wxn8gag9whxmysspbh8s7wn3sh1glgf508w2zzwi4lklryl7i";
-+  };
-+
-+  checkInputs = [ pytest ];
-+  checkPhase = "pytest";
-+
-+  meta = {
-+    homepage = https://github.com/Knio/pynmea2;
-+    description = "Python library for the NMEA 0183 protcol";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ geistesk ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9349cc3711ae..6f595f27bffd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11262,6 +11262,8 @@ in {
-     inherit (pkgs) fetchurl systemd;
-   };
+diff --git a/pkgs/development/libraries/zziplib/default.nix b/pkgs/development/libraries/zziplib/default.nix
+index b59cb47eae57..6aede4e9653f 100644
+--- a/pkgs/development/libraries/zziplib/default.nix
++++ b/pkgs/development/libraries/zziplib/default.nix
+@@ -13,8 +13,6 @@ stdenv.mkDerivation rec {
+     sed -i -e s,--export-dynamic,, configure
+   '';
  
-+  pynmea2 = callPackage ../development/python-modules/pynmea2 {};
-+
-   pynzb = buildPythonPackage (rec {
-     name = "pynzb-0.1.0";
+-  # TODO: still an issue: https://github.com/gdraheim/zziplib/issues/27
+-
+   buildInputs = [ docbook_xml_dtd_412 perl python2 zip xmlto zlib ];
  
+   # tests are broken (https://github.com/gdraheim/zziplib/issues/20),
