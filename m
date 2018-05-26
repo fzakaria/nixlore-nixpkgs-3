@@ -1,91 +1,71 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python.pkgs.openid: init at 2.2.5/3.1.0
-Date: Sat, 26 May 2018 00:23:31 +0000
-Message-ID: <41088.patch.2e41891e6d59@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python.pkgs.django-allauth: init at 0.36.0
+Date: Sat, 26 May 2018 00:23:32 +0000
+Message-ID: <41088.patch.6b29b2c3aa74@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/2e41891e6d595b9acf484d7d349b17a7b35b6923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/6b29b2c3aa7408129147aee7040daf74435476e2
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-openid/default.nix  | 20 +++++++++++++++++
- .../python-modules/python3-openid/default.nix | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++++
- 3 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-openid/default.nix
- create mode 100644 pkgs/development/python-modules/python3-openid/default.nix
+ .../python-modules/django-allauth/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-allauth/default.nix
 
-diff --git a/pkgs/development/python-modules/python-openid/default.nix b/pkgs/development/python-modules/python-openid/default.nix
+diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
 new file mode 100644
-index 000000000000..f25a89c65d44
+index 000000000000..a1968550afcc
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-openid/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/django-allauth/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, requests, requests_oauthlib
++, django, python-openid, mock, coverage }:
 +
 +buildPythonPackage rec {
-+  pname = "python-openid";
++  pname = "django-allauth";
 +  name = "${pname}-${version}";
-+  version = "2.2.5";
++  version = "0.36.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1vvhxlghjan01snfdc4k7ykd80vkyjgizwgg9bncnin8rqz1ricj";
++  # no tests on PyPI
++  src = fetchFromGitHub {
++    owner = "pennersr";
++    repo = pname;
++    rev = version;
++    sha256 = "1c863cmd521j6cwpyd50jxz5y62fdschrhm15jfqihicyr9imjan";
 +  };
++
++  propagatedBuildInputs = [ requests requests_oauthlib django python-openid ];
++
++  checkInputs = [ coverage mock ];
 +
 +  doCheck = false;
++  checkPhase = ''
++    cd $NIX_BUILD_TOP/$sourceRoot
++    coverage run manage.py test allauth
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "OpenID support for modern servers and consumers";
-+    homepage = http://github.com/openid/python-openid;
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/development/python-modules/python3-openid/default.nix b/pkgs/development/python-modules/python3-openid/default.nix
-new file mode 100644
-index 000000000000..2365918c7e48
---- /dev/null
-+++ b/pkgs/development/python-modules/python3-openid/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi, defusedxml }:
-+
-+buildPythonPackage rec {
-+  pname = "python3-openid";
-+  name = "${pname}-${version}";
-+  version = "3.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "00l5hrjh19740w00b3fnsqldnla41wbr2rics09dl4kyd1fkd3b2";
-+  };
-+
-+  propagatedBuildInputs = [ defusedxml ];
-+
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "OpenID support for modern servers and consumers";
-+    homepage = http://github.com/necaris/python3-openid;
-+    license = licenses.asl20;
++    description = "Integrated set of Django applications addressing authentication, registration, account management as well as 3rd party (social) account authentication";
++    homepage = https://www.intenct.nl/projects/django-allauth;
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f595f27bffd..955831627a1f 100644
+index 955831627a1f..9fbb6a85ce7c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -408,6 +408,10 @@ in {
+@@ -4713,6 +4713,8 @@ in {
+     };
+   };
  
-   pytest-tornado = callPackage ../development/python-modules/pytest-tornado { };
- 
-+  python-openid = callPackage (if isPy3k
-+    then ../development/python-modules/python3-openid
-+    else ../development/python-modules/python-openid) { };
++  django-allauth = callPackage ../development/python-modules/django-allauth { };
 +
-   python-sql = callPackage ../development/python-modules/python-sql { };
+   django_appconf = callPackage ../development/python-modules/django_appconf { };
  
-   python-stdnum = callPackage ../development/python-modules/python-stdnum { };
+   django_colorful = buildPythonPackage rec {
