@@ -1,30 +1,31 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nvidia-texture-tools: disabling aarch64
-Date: Sat, 26 May 2018 19:03:56 +0000
-Message-ID: <41109.patch.b4867e59ed9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nvidia-texture-tools: 2.1.0 -> 2.1.1
+Date: Sat, 26 May 2018 19:16:23 +0000
+Message-ID: <41109.c392282571@nixpkgs.nixlore.dev>
 In-Reply-To: <41109@nixpkgs.nixlore.dev>
 References: <41109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41109/commits/b4867e59ed9c411b0f4e454ce6929d6dc8e033b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41109#issuecomment-392282571
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nvidia-texture-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41109&attempt_id=3c15ec7b-8070-481e-bde4-523d29e875d8)
 
-diff --git a/pkgs/development/libraries/nvidia-texture-tools/default.nix b/pkgs/development/libraries/nvidia-texture-tools/default.nix
-index 565e05303634..99c6995495ad 100644
---- a/pkgs/development/libraries/nvidia-texture-tools/default.nix
-+++ b/pkgs/development/libraries/nvidia-texture-tools/default.nix
-@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
-     description = "A set of cuda-enabled texture tools and compressors";
-     homepage = https://github.com/castano/nvidia-texture-tools;
-     license = licenses.mit;
--    platforms = platforms.unix;
-+    platforms = [ "x86_64-linux" ];
-   };
- }
+Attempted: nvidia-texture-tools
+
+Partial log (click to expand)
+```
+[ 36%] Built target squish
+[ 37%] Linking CXX static library librg_etc1.a
+[ 37%] Built target rg_etc1
+[ 38%] Linking CXX static library libEtcLib.a
+[ 38%] Built target EtcLib
+[ 39%] Linking CXX static library libbutteraugli.a
+[ 39%] Built target butteraugli
+make: *** [Makefile:163: all] Error 2
+builder for '/nix/store/gdi7r1pilm5cg0b5q52k11c8ga6yxjxj-nvidia-texture-tools-2.1.1.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/gdi7r1pilm5cg0b5q52k11c8ga6yxjxj-nvidia-texture-tools-2.1.1.drv' failed
+```
