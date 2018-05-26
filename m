@@ -1,31 +1,48 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] GHCJS darwin fixes
-Date: Sat, 26 May 2018 23:36:59 +0000
-Message-ID: <41120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] GHCJS darwin fixes
+Date: Sat, 26 May 2018 23:37:00 +0000
+Message-ID: <41120.patch.9869cfa4f840@nixpkgs.nixlore.dev>
+In-Reply-To: <41120@nixpkgs.nixlore.dev>
+References: <41120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41120/commits/9869cfa4f8401de5154dcabddc63ae36c3a096ab
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghcjs-ng/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41120
-base-commit: 5509528c2c166c2b2d40b0191e06de7dd5ae8b49
+diff --git a/pkgs/development/compilers/ghcjs-ng/default.nix b/pkgs/development/compilers/ghcjs-ng/default.nix
+index 035687a64f3a..2c20c04929d3 100644
+--- a/pkgs/development/compilers/ghcjs-ng/default.nix
++++ b/pkgs/development/compilers/ghcjs-ng/default.nix
+@@ -14,6 +14,7 @@
+ , xorg
+ , gmp
+ , pkgconfig
++, gcc
+ , lib
+ , ghcjsDepOverrides ? (_:_:{})
+ }:
+@@ -49,7 +50,7 @@ let
+   libexec =
+     if builtins.compareVersions bootGhcjs.version "8.3" <= 0
+       then "${bootGhcjs}/bin"
+-      else "${bootGhcjs}/libexec/${stdenv.system}-${passthru.bootPkgs.ghc.name}/${bootGhcjs.name}";
++      else "${bootGhcjs}/libexec/${builtins.replaceStrings ["darwin"] ["osx"] stdenv.system}-${passthru.bootPkgs.ghc.name}/${bootGhcjs.name}";
+ 
+ in stdenv.mkDerivation {
+     name = "ghcjs";
+@@ -63,6 +64,8 @@ in stdenv.mkDerivation {
+       xorg.lndir
+       gmp
+       pkgconfig
++    ] ++ lib.optionals stdenv.isDarwin [
++      gcc # https://github.com/ghcjs/ghcjs/issues/663
+     ];
+     phases = ["unpackPhase" "buildPhase"];
+     buildPhase = ''
