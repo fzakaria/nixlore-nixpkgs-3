@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ponyc: 0.21.3 -> 0.22.1
-Date: Sat, 26 May 2018 18:15:52 +0000
-Message-ID: <41107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ponyc: 0.21.3 -> 0.22.1
+Date: Sat, 26 May 2018 18:15:53 +0000
+Message-ID: <41107.patch.36d9eca48f61@nixpkgs.nixlore.dev>
+In-Reply-To: <41107@nixpkgs.nixlore.dev>
+References: <41107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41107/commits/36d9eca48f613100fad750e65836e9436ab332e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 0.22.1 with grep in /nix/store/jyclkpbxwr4sbva5gichjn0vrjhx89hv-ponyc-0.22.1
 - directory tree listing: https://gist.github.com/3133df8b9bfab248dece083a8888081f
 - du listing: https://gist.github.com/bc1281eb057fc26692a1bca0fba97c2b
-
-
-meta.description for ponyc is: '"Pony is an Object-oriented, actor-model, capabilities-secure, high performance programming language"'.
-
-cc @doublec @kamilchm @patternspandemic for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41107
-base-commit: ae995625d8eeb43848c32063f65aed542f7e839f
+ pkgs/development/compilers/ponyc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+index 28f12b8ba370..3780e8d9b9ca 100644
+--- a/pkgs/development/compilers/ponyc/default.nix
++++ b/pkgs/development/compilers/ponyc/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation ( rec {
+   name = "ponyc-${version}";
+-  version = "0.21.3";
++  version = "0.22.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ponylang";
+     repo = "ponyc";
+     rev = version;
+-    sha256 = "0cdp6wbpirl3jnlqkm0hbxyz67v00nwhi4hvk4sq2g74f36j2bnm";
++    sha256 = "12svs4bjqhd8cc4ir3c2n1fwg4n5zyh82p9lgnh0jmgjq2c64n26";
+   };
+ 
+   buildInputs = [ llvm makeWrapper which ];
