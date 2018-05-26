@@ -1,86 +1,42 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nixos mysql: make start-up more robust (#41010)
-Date: Sat, 26 May 2018 00:23:34 +0000
-Message-ID: <41088.patch.5b468ea6b1d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] lib: Fix `nix-env -qaP -f . --xml --meta`
+Date: Sat, 26 May 2018 00:23:35 +0000
+Message-ID: <41088.patch.d437f2c365a1@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/5b468ea6b1d8d243847a05bdf5603e8abdfd7b4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/d437f2c365a12fb3894eb87f52decf53c745f475
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1) Change start-type to ```notify``` when running MariaDB so that we don't have to busy-wait for the
-socket to appear.
-
-2) Do not manually create the directory under /run as we can get systemd to do
-that for us. This opens up the possibility later for not having to launch as root.
+The function value cannot be serialized so nix-env was mad. Turns out we can
+just remove it like we do in `lib/systems/inspect.nix`.
 ---
- nixos/modules/services/databases/mysql.nix | 22 ++++++++++++----------
- nixos/tests/mysql.nix                      |  1 -
- 2 files changed, 12 insertions(+), 11 deletions(-)
+ lib/systems/for-meta.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 66c9330c3550..15b9c788e872 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -231,8 +231,10 @@ in
+diff --git a/lib/systems/for-meta.nix b/lib/systems/for-meta.nix
+index 9e85cea3ad11..88cb0101410b 100644
+--- a/lib/systems/for-meta.nix
++++ b/lib/systems/for-meta.nix
+@@ -3,6 +3,8 @@ let
+   inherit (lib.systems) parse;
+   inherit (lib.systems.inspect) patterns;
  
-     environment.systemPackages = [mysql];
- 
--    systemd.services.mysql =
--      { description = "MySQL Server";
-+    systemd.services.mysql = let
-+      hasNotify = (cfg.package == pkgs.mariadb);
-+    in {
-+        description = "MySQL Server";
- 
-         after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
-@@ -256,17 +258,16 @@ in
- 
-             mkdir -m 0755 -p ${cfg.pidDir}
-             chown -R ${cfg.user} ${cfg.pidDir}
--
--            # Make the socket directory
--            mkdir -p /run/mysqld
--            chmod 0755 /run/mysqld
--            chown -R ${cfg.user} /run/mysqld
-           '';
- 
--        serviceConfig.ExecStart = "${mysql}/bin/mysqld --defaults-extra-file=${myCnf} ${mysqldOptions}";
-+        serviceConfig = {
-+          Type = if hasNotify then "notify" else "simple";
-+          RuntimeDirectory = "mysqld";
-+          ExecStart = "${mysql}/bin/mysqld --defaults-extra-file=${myCnf} ${mysqldOptions}";
-+        };
- 
--        postStart =
--          ''
-+        postStart = ''
-+          ${lib.optionalString (!hasNotify) ''
-             # Wait until the MySQL server is available for use
-             count=0
-             while [ ! -e /run/mysqld/mysqld.sock ]
-@@ -281,6 +282,7 @@ in
-                 count=$((count++))
-                 sleep 1
-             done
-+          ''}
- 
-             if [ -f /tmp/mysql_init ]
-             then
-diff --git a/nixos/tests/mysql.nix b/nixos/tests/mysql.nix
-index baaebf9f10db..c18fee6c7495 100644
---- a/nixos/tests/mysql.nix
-+++ b/nixos/tests/mysql.nix
-@@ -19,7 +19,6 @@ import ./make-test.nix ({ pkgs, ...} : {
-     startAll;
- 
-     $master->waitForUnit("mysql");
--    $master->sleep(10); # Hopefully this is long enough!!
-     $master->succeed("echo 'use testdb; select * from tests' | mysql -u root -N | grep 4");
-   '';
- })
++  abis = lib.mapAttrs (_: abi: builtins.removeAttrs abi [ "assertions" ]) parse.abis;
++
+ in rec {
+   all     = [ {} ]; # `{}` matches anything
+   none    = [];
+@@ -19,7 +21,7 @@ in rec {
+   darwin  = [ patterns.isDarwin ];
+   freebsd = [ patterns.isFreeBSD ];
+   # Should be better, but MinGW is unclear, and HURD is bit-rotted.
+-  gnu     = [ { kernel = parse.kernels.linux; abi = parse.abis.gnu; } ];
++  gnu     = [ { kernel = parse.kernels.linux; abi = abis.gnu; } ];
+   illumos = [ patterns.isSunOS ];
+   linux   = [ patterns.isLinux ];
+   netbsd  = [ patterns.isNetBSD ];
