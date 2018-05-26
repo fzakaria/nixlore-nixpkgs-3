@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: All stdenvs should have a generic libc attribute
-Date: Tue, 20 Feb 2018 16:04:22 +0000
-Message-ID: <6221.closed.1519142662@nixpkgs.nixlore.dev>
-In-Reply-To: <6221@nixpkgs.nixlore.dev>
-References: <6221@nixpkgs.nixlore.dev>
+Subject: Re: Vagrant salt provisioner is broken
+Date: Sat, 26 May 2018 13:06:15 +0000
+Message-ID: <6374.c392260209@nixpkgs.nixlore.dev>
+In-Reply-To: <6374@nixpkgs.nixlore.dev>
+References: <6374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6221
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6374#issuecomment-392260209
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@rbvermaa this is happening again
