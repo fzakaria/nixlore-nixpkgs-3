@@ -1,48 +1,38 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] GHCJS darwin fixes
-Date: Sat, 26 May 2018 23:37:00 +0000
-Message-ID: <41120.patch.9869cfa4f840@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Fix ghcjs 80 and 710 packages
+Date: Sat, 26 May 2018 23:37:01 +0000
+Message-ID: <41120.patch.323c3ade3e25@nixpkgs.nixlore.dev>
 In-Reply-To: <41120@nixpkgs.nixlore.dev>
 References: <41120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41120/commits/9869cfa4f8401de5154dcabddc63ae36c3a096ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41120/commits/323c3ade3e258ca40407d4777177eddde7e397a0
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghcjs-ng/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/top-level/haskell-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghcjs-ng/default.nix b/pkgs/development/compilers/ghcjs-ng/default.nix
-index 035687a64f3a..2c20c04929d3 100644
---- a/pkgs/development/compilers/ghcjs-ng/default.nix
-+++ b/pkgs/development/compilers/ghcjs-ng/default.nix
-@@ -14,6 +14,7 @@
- , xorg
- , gmp
- , pkgconfig
-+, gcc
- , lib
- , ghcjsDepOverrides ? (_:_:{})
- }:
-@@ -49,7 +50,7 @@ let
-   libexec =
-     if builtins.compareVersions bootGhcjs.version "8.3" <= 0
-       then "${bootGhcjs}/bin"
--      else "${bootGhcjs}/libexec/${stdenv.system}-${passthru.bootPkgs.ghc.name}/${bootGhcjs.name}";
-+      else "${bootGhcjs}/libexec/${builtins.replaceStrings ["darwin"] ["osx"] stdenv.system}-${passthru.bootPkgs.ghc.name}/${bootGhcjs.name}";
- 
- in stdenv.mkDerivation {
-     name = "ghcjs";
-@@ -63,6 +64,8 @@ in stdenv.mkDerivation {
-       xorg.lndir
-       gmp
-       pkgconfig
-+    ] ++ lib.optionals stdenv.isDarwin [
-+      gcc # https://github.com/ghcjs/ghcjs/issues/663
-     ];
-     phases = ["unpackPhase" "buildPhase"];
-     buildPhase = ''
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 2e6bd5ebb853..fab88ab180b5 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -159,13 +159,13 @@ in rec {
+     ghcjs = packages.ghcjs82;
+     ghcjs710 = callPackage ../development/haskell-modules rec {
+       buildHaskellPackages = ghc.bootPkgs;
+-      ghc = bh.compiler.ghcjs;
++      ghc = bh.compiler.ghcjs710;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-7.10.x.nix { };
+       packageSetConfig = callPackage ../development/haskell-modules/configuration-ghcjs.nix { };
+     };
+     ghcjs80 = callPackage ../development/haskell-modules rec {
+       buildHaskellPackages = ghc.bootPkgs;
+-      ghc = bh.compiler.ghcjsHEAD;
++      ghc = bh.compiler.ghcjs80;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.0.x.nix { };
+       packageSetConfig = callPackage ../development/haskell-modules/configuration-ghcjs.nix { };
+     };
