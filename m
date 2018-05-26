@@ -1,42 +1,114 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Simon Lackerbauer" <simon@lackerbauer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] oxidized: temperature patch for x-series
-Date: Sat, 26 May 2018 00:23:05 +0000
-Message-ID: <41088.patch.400484008c4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] nixos/borgbackup: let borg write to disk and see /tmp, add extraArgs
+Date: Sat, 26 May 2018 00:23:06 +0000
+Message-ID: <41088.patch.1433ec60afd4@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/400484008c4e95eac3244d7fb8fb24f25be14df9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/1433ec60afd44fa4daa0805e0d9f689997392848
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/oxidized/temporary-x-series.patch | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ nixos/modules/services/backup/borgbackup.nix | 48 +++++++++++++++++---
+ 1 file changed, 42 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/admin/oxidized/temporary-x-series.patch b/pkgs/tools/admin/oxidized/temporary-x-series.patch
-index ef6234dc40b9..bf7ee992db18 100644
---- a/pkgs/tools/admin/oxidized/temporary-x-series.patch
-+++ b/pkgs/tools/admin/oxidized/temporary-x-series.patch
-@@ -1,5 +1,5 @@
- diff --git a/lib/oxidized/model/powerconnect.rb b/lib/oxidized/model/powerconnect.rb
--index f602a36..3f3a0f9 100644
-+index f602a36..3bac2d1 100644
- --- a/lib/oxidized/model/powerconnect.rb
- +++ b/lib/oxidized/model/powerconnect.rb
- @@ -4,7 +4,7 @@ class PowerConnect < Oxidized::Model
-@@ -11,3 +11,12 @@ index f602a36..3f3a0f9 100644
-       send ' '
-       data.sub re, ''
-    end
-+@@ -60,7 +60,7 @@ class PowerConnect < Oxidized::Model
-+     skip_blocks = 0
-+     cfg.each_line do |line|
-+       # If this is a stackable switch we should skip this block of information
-+-      if (line.match /Up\sTime|Temperature|Power Suppl(ies|y)|Fans/i and @stackable == true)
-++      if (line.match /Up\sTime|Temperature|Power Suppl(ies|y)|Fans/i)
-+         skip_blocks = 1
-+         # Some switches have another empty line. This is identified by this line having a colon
-+         skip_blocks = 2 if line.match /:/
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index 1b730e0c2b76..1e019827dfea 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -35,25 +35,26 @@ let
+     ${cfg.preHook}
+   '' + optionalString cfg.doInit ''
+     # Run borg init if the repo doesn't exist yet
+-    if ! borg list > /dev/null; then
+-      borg init \
++    if ! borg list ${cfg.extraArgs} > /dev/null; then
++      borg init ${cfg.extraArgs} \
+         --encryption ${cfg.encryption.mode} \
+         $extraInitArgs
+       ${cfg.postInit}
+     fi
+   '' + ''
+-    borg create \
++    borg create ${cfg.extraArgs} \
+       --compression ${cfg.compression} \
+       --exclude-from ${mkExcludeFile cfg} \
+       $extraCreateArgs \
+       "::$archiveName$archiveSuffix" \
+       ${escapeShellArgs cfg.paths}
+   '' + optionalString cfg.appendFailedSuffix ''
+-    borg rename "::$archiveName$archiveSuffix" "$archiveName"
++    borg rename ${cfg.extraArgs} \
++      "::$archiveName$archiveSuffix" "$archiveName"
+   '' + ''
+     ${cfg.postCreate}
+   '' + optionalString (cfg.prune.keep != { }) ''
+-    borg prune \
++    borg prune ${cfg.extraArgs} \
+       ${mkKeepArgs cfg} \
+       --prefix ${escapeShellArg cfg.prune.prefix} \
+       $extraPruneArgs
+@@ -85,9 +86,10 @@ let
+         ProtectSystem = "strict";
+         ReadWritePaths =
+           [ "${userHome}/.config/borg" "${userHome}/.cache/borg" ]
++          ++ cfg.readWritePaths
+           # Borg needs write access to repo if it is not remote
+           ++ optional (isLocalPath cfg.repo) cfg.repo;
+-        PrivateTmp = true;
++        PrivateTmp = cfg.privateTmp;
+       };
+       environment = {
+         BORG_REPO = cfg.repo;
+@@ -318,6 +320,30 @@ in {
+             ];
+           };
+ 
++          readWritePaths = mkOption {
++            type = with types; listOf path;
++            description = ''
++              By default, borg cannot write anywhere on the system but
++              <literal>$HOME/.config/borg</literal> and <literal>$HOME/.cache/borg</literal>.
++              If, for example, your preHook script needs to dump files
++              somewhere, put those directories here.
++            '';
++            default = [ ];
++            example = [
++              "/var/backup/mysqldump"
++            ];
++          };
++
++          privateTmp = mkOption {
++            type = types.bool;
++            description = ''
++              Set the <literal>PrivateTmp</literal> option for
++              the systemd-service. Set to false if you need sockets
++              or other files from global /tmp.
++            '';
++            default = true;
++          };
++
+           doInit = mkOption {
+             type = types.bool;
+             description = ''
+@@ -430,6 +456,16 @@ in {
+             default = "";
+           };
+ 
++          extraArgs = mkOption {
++            type = types.str;
++            description = ''
++              Additional arguments for all <command>borg</command> calls the
++              service has. Handle with care.
++            '';
++            default = "";
++            example = "--remote-path=borg1";
++          };
++
+           extraInitArgs = mkOption {
+             type = types.str;
+             description = ''
