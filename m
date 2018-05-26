@@ -1,42 +1,31 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] efivar: Split into multiple outputs
-Date: Sat, 26 May 2018 00:24:02 +0000
-Message-ID: <41088.patch.0541762f069a@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] ntfs-3g: Split into multiple outputs
+Date: Sat, 26 May 2018 00:24:03 +0000
+Message-ID: <41088.patch.402ab2134f73@nixpkgs.nixlore.dev>
 In-Reply-To: <41088@nixpkgs.nixlore.dev>
 References: <41088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/0541762f069a994befed6df06958326135f9af3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41088/commits/402ab2134f732ee25b2cd747cbe824ca8f38c20d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/efivar/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/filesystems/ntfs-3g/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/system/efivar/default.nix b/pkgs/tools/system/efivar/default.nix
-index 458820440947..6c0bcb406218 100644
---- a/pkgs/tools/system/efivar/default.nix
-+++ b/pkgs/tools/system/efivar/default.nix
-@@ -4,6 +4,8 @@ stdenv.mkDerivation rec {
-   name = "efivar-${version}";
-   version = "35";
+diff --git a/pkgs/tools/filesystems/ntfs-3g/default.nix b/pkgs/tools/filesystems/ntfs-3g/default.nix
+index 4bcef5a83f04..7ee54a63fbb8 100644
+--- a/pkgs/tools/filesystems/ntfs-3g/default.nix
++++ b/pkgs/tools/filesystems/ntfs-3g/default.nix
+@@ -6,6 +6,8 @@ stdenv.mkDerivation rec {
+   version = "2017.3.23";
+   name = "${pname}-${version}";
  
-+  outputs = [ "bin" "out" "dev" "man" ];
++  outputs = [ "out" "dev" "man" "doc" ];
 +
-   src = fetchFromGitHub {
-     owner = "rhinstaller";
-     repo = "efivar";
-@@ -17,6 +19,10 @@ stdenv.mkDerivation rec {
-   makeFlags = [
-     "prefix=$(out)"
-     "libdir=$(out)/lib"
-+    "bindir=$(bin)/bin"
-+    "mandir=$(man)/share/man"
-+    "includedir=$(dev)/include"
-+    "PCDIR=$(dev)/lib/pkgconfig"
-   ];
+   buildInputs = [ libuuid ] ++ stdenv.lib.optionals crypto [ gnutls libgcrypt ];
+   nativeBuildInputs = stdenv.lib.optional crypto pkgconfig;
  
-   meta = with stdenv.lib; {
