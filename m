@@ -1,59 +1,64 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python.pkgs.rubymarshal: init at 1.0.3
-Date: Sat, 26 May 2018 21:55:52 +0000
-Message-ID: <41118.patch.0163b98641be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3.pkgs.libversion: init at 1.0.0
+Date: Sat, 26 May 2018 21:55:53 +0000
+Message-ID: <41118.patch.05ea75f5c044@nixpkgs.nixlore.dev>
 In-Reply-To: <41118@nixpkgs.nixlore.dev>
 References: <41118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41118/commits/0163b98641be7a143a0d794c9f44fe1a11250fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41118/commits/05ea75f5c044be8c91e192b81ef20b3b8b8dda57
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rubymarshal/default.nix    | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/rubymarshal/default.nix
+ .../python-modules/libversion/default.nix     | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libversion/default.nix
 
-diff --git a/pkgs/development/python-modules/rubymarshal/default.nix b/pkgs/development/python-modules/rubymarshal/default.nix
+diff --git a/pkgs/development/python-modules/libversion/default.nix b/pkgs/development/python-modules/libversion/default.nix
 new file mode 100644
-index 000000000000..7184795639c4
+index 000000000000..cf0a1a865a19
 --- /dev/null
-+++ b/pkgs/development/python-modules/rubymarshal/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, python, hypothesis }:
++++ b/pkgs/development/python-modules/libversion/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, python, pkgconfig, libversion, pythonOlder }:
 +
 +buildPythonPackage rec {
-+  pname = "rubymarshal";
-+  version = "1.0.3";
++  pname = "libversion";
++  version = "1.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "131lbc18s3rlmby2dpbvi4msz13gqw6xvx067mh4zcx9npygn9r2";
++    sha256 = "18hhn7b7458lybs8z8ckh0idm7a2g4c4b5v2p9rr0lb618rchvds";
 +  };
 +
-+  propagatedBuildInputs = [ hypothesis ];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ libversion ];
++
++  disabled = pythonOlder "3.6";
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/d9pouces/RubyMarshal/;
-+    description = "Read and write Ruby-marshalled data";
-+    license = licenses.wtfpl;
++    homepage = https://github.com/repology/py-libversion;
++    description = "Python bindings for libversion, which provides fast, powerful and correct generic version string comparison algorithm";
++    license = licenses.mit;
 +    maintainers = [ maintainers.ryantm ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fdd0b3564669..fe167d56c111 100644
+index fe167d56c111..4a1ec911dbd4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18195,6 +18195,8 @@ EOF
-   pysdl2 = callPackage ../development/python-modules/pysdl2 { };
+@@ -16254,6 +16254,10 @@ EOF
+     };
+   };
  
-   pyogg = callPackage ../development/python-modules/pyogg { };
++  libversion = callPackage ../development/python-modules/libversion {
++    inherit (pkgs) libversion;
++  };
 +
-+  rubymarshal = callPackage ../development/python-modules/rubymarshal { };
- });
- 
- in fix' (extends overrides packages)
+   libvirt = callPackage ../development/python-modules/libvirt {
+     inherit (pkgs) libvirt;
+   };
