@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] errbot: 5.1.3 -> 5.2.0
-Date: Sat, 26 May 2018 23:21:56 +0000
-Message-ID: <41119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] errbot: 5.1.3 -> 5.2.0
+Date: Sat, 26 May 2018 23:21:57 +0000
+Message-ID: <41119.patch.b2aef187a912@nixpkgs.nixlore.dev>
+In-Reply-To: <41119@nixpkgs.nixlore.dev>
+References: <41119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41119/commits/b2aef187a9126b08a7412def833cbadb61d2f565
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 5.2.0 with grep in /nix/store/gfvsdshvr4135r231wzcl2n5if66r0ws-errbot-5.2.0
 - directory tree listing: https://gist.github.com/92be0fef2042d15212f373d23ed09bcf
 - du listing: https://gist.github.com/5ca847bd9354551d6e66ba1abc16d23f
-
-
-meta.description for errbot is: '"Chatbot designed to be simple to extend with plugins written in Python"'.
-
-cc @fpletz @globin for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41119
-base-commit: 4605fef14b712f5e0eac53a6fbadbca7cad6671e
+ pkgs/applications/networking/errbot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/errbot/default.nix b/pkgs/applications/networking/errbot/default.nix
+index feb6a0ab1265..f89b8206dbe6 100644
+--- a/pkgs/applications/networking/errbot/default.nix
++++ b/pkgs/applications/networking/errbot/default.nix
+@@ -2,11 +2,11 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   name = "errbot-${version}";
+-  version = "5.1.3";
++  version = "5.2.0";
+ 
+   src = fetchurl {
+     url = "mirror://pypi/e/errbot/${name}.tar.gz";
+-    sha256 = "0nkfq6fx87g7kvxrb5lp8gkb75658cmyffnacpy8jq3a16py3jrr";
++    sha256 = "0q5fg113s3gnym38d4y5mlnxw6vrm388zw5mlapf7b2zgx34r053";
+   };
+ 
+   disabled = !pythonPackages.isPy3k;
