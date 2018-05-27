@@ -1,36 +1,35 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python: s3fs: 0.1.4 -> 0.1.5
-Date: Sun, 27 May 2018 14:52:57 +0000
-Message-ID: <41138.patch.f1cb0e57d9e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python: Sphinx: 1.7.2 -> 1.7.4
+Date: Sun, 27 May 2018 14:52:58 +0000
+Message-ID: <41138.patch.ea6e06a2d65f@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/f1cb0e57d9e9b00f72cc4c7311035edf72fd2c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/ea6e06a2d65f5a312aada0a3cb9e78c18fb6a371
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/s3fs/default.nix | 4 ++--
+ pkgs/development/python-modules/sphinx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index 956a96f14046..c605d43888c1 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
-@@ -2,11 +2,11 @@
- 
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index a87362dfc3c0..3ccccdbf77d8 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -27,10 +27,10 @@
  buildPythonPackage rec {
-   pname = "s3fs";
--  version = "0.1.4";
-+  version = "0.1.5";
- 
+   name = "${pname}-${version}";
+   pname = "Sphinx";
+-  version = "1.7.2";
++  version = "1.7.4";
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f19b2e81cfcf6f2849fa8195c366c6e81d2378400bab0611f461c4e55d4f6bed";
-+    sha256 = "4fbab74d72ceeb1a6f249165bde7b1d1c4dd758390339f52c84f0832bc5117a7";
+-    sha256 = "5a1c9a0fec678c24b9a2f5afba240c04668edb7f45c67ce2ed008996b3f21ae2";
++    sha256 = "e9b1a75a3eae05dded19c80eb17325be675e0698975baae976df603b6ed1eb10";
    };
+   LC_ALL = "en_US.UTF-8";
  
-   buildInputs = [ docutils ];
