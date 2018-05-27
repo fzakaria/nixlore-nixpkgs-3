@@ -1,40 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python: bayespy: 0.5.14 -> 0.5.17
-Date: Sun, 27 May 2018 14:52:12 +0000
-Message-ID: <41138.patch.a7ec7402f15c@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python: zc.buildout: 2.11.2 -> 2.11.3
+Date: Sun, 27 May 2018 14:52:13 +0000
+Message-ID: <41138.patch.e80b4912885e@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/a7ec7402f15c10ed54f7bfb7d368e3a80f699d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/e80b4912885ed5f14eb44857ab52de50eb69b6f8
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bayespy/default.nix | 4 ++--
+ pkgs/development/python-modules/buildout-nix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bayespy/default.nix b/pkgs/development/python-modules/bayespy/default.nix
-index dcc1a45b1cf0..83bb10631958 100644
---- a/pkgs/development/python-modules/bayespy/default.nix
-+++ b/pkgs/development/python-modules/bayespy/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/buildout-nix/default.nix b/pkgs/development/python-modules/buildout-nix/default.nix
+index cb54f588f9d2..95b0f8dddc55 100644
+--- a/pkgs/development/python-modules/buildout-nix/default.nix
++++ b/pkgs/development/python-modules/buildout-nix/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "bayespy";
--  version = "0.5.14";
-+  version = "0.5.17";
-   name = "${pname}-${version}";
+   pname = "zc.buildout";
+-  version = "2.11.2";
++  version = "2.11.3";
+   name = "${pname}-nix-${version}";
  
-   # Python 2 not supported and not some old Python 3 because MPL doesn't support
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "129bac6a1c494eedabdd04abf14aac35db176d25db44e27f755c758a18adf03c";
-+    sha256 = "2e04cd9873eea6891ea8dfd5fc6d718727ea7cc416bc2ced50e00a741386925f";
+   src = fetchurl {
+     url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "e304f3604a4235e896e94ea79230cfb9c0bc54569f04d5c6c4b49cc9dc4fdbf6";
++    sha256 = "f7fde2cde7b937f67e52a3e94b76f9294b73c1e9bb698430e96778f3f735544c";
    };
  
-   checkInputs = [ pytest glibcLocales ];
+   patches = [ ./nix.patch ];
