@@ -1,15 +1,24 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-web: 0.15.3 -> 0.15.4
-Date: Sun, 27 May 2018 02:51:47 +0000
-Message-ID: <41101.merged.1527389507@nixpkgs.nixlore.dev>
-In-Reply-To: <41101@nixpkgs.nixlore.dev>
-References: <41101@nixpkgs.nixlore.dev>
+Subject: Re: vim_configurable fails to start due to Ruby relocation error
+Date: Sun, 27 May 2018 03:00:02 +0000
+Message-ID: <41126.c392301695@nixpkgs.nixlore.dev>
+In-Reply-To: <41126@nixpkgs.nixlore.dev>
+References: <41126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41101
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41126#issuecomment-392301695
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1ed0b04817828141ee6ffc8ee66800fd19fc777.
+Strangely, this doesn't seem to be an issue on another laptop I'm using:
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.42, NixOS, 18.03.132507.5f2da7f837e (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(vaibhavsagar): `""`
+ - channels(root): `"nixos-18.03.132507.5f2da7f837e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
