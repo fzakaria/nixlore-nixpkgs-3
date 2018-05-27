@@ -1,33 +1,56 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teamspeak_client: fix startup
-Date: Sun, 27 May 2018 13:33:37 +0000
-Message-ID: <41137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamspeak_client: fix startup
+Date: Sun, 27 May 2018 13:33:38 +0000
+Message-ID: <41137.patch.7ed15eed532a@nixpkgs.nixlore.dev>
+In-Reply-To: <41137@nixpkgs.nixlore.dev>
+References: <41137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41137/commits/7ed15eed532a7d9cf267882d5f935f1b34a04622
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/33274
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`) (opens a window, didn't test further)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+segfaults with qt5.10, downgrade to 5.9
+tries to load its homegrown libqxcb.so which does not find some libs,
+use nixpkgs libqxcb.so instead.
 ---
+ .../networking/instant-messengers/teamspeak/client.nix         | 3 ++-
+ pkgs/top-level/all-packages.nix                                | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41137
-base-commit: d90eea8cff60490249a614813a76ddd8afa517f8
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+index ea2030e964b9..23d2e640b4f0 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+@@ -74,6 +74,7 @@ stdenv.mkDerivation rec {
+       rm *.so.* *.so
+       rm QtWebEngineProcess
+       rm qt.conf
++      rm -r platforms # contains libqxcb.so
+ 
+       # Install files.
+       mkdir -p $out/lib/teamspeak
+@@ -91,7 +92,7 @@ stdenv.mkDerivation rec {
+ 
+       wrapProgram $out/bin/ts3client \
+         --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+-        --set QT_PLUGIN_PATH "$out/lib/teamspeak/platforms" \
++        --set QT_PLUGIN_PATH "${qtbase}/${qtbase.qtPluginPrefix}" \
+         --set NIX_REDIRECTS /usr/share/X11/xkb=${xkeyboard_config}/share/X11/xkb
+     '';
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c19e956e7a76..61680ab0511d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18133,7 +18133,7 @@ with pkgs;
+     gconf = gnome2.GConf;
+   };
+ 
+-  teamspeak_client = libsForQt5.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
++  teamspeak_client = libsForQt59.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
+   teamspeak_server = callPackage ../applications/networking/instant-messengers/teamspeak/server.nix { };
+ 
+   uaskjuggler = callPackage ../applications/misc/taskjuggler { };
