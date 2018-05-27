@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.9.1 -> 1.10
-Date: Fri, 25 May 2018 09:41:26 +0000
-Message-ID: <38445.closed.1527241286@nixpkgs.nixlore.dev>
-In-Reply-To: <38445@nixpkgs.nixlore.dev>
-References: <38445@nixpkgs.nixlore.dev>
+Subject: Re: owncloud-client and nextcloud-client prompt for password despite that the keyring is unlocked
+Date: Sun, 27 May 2018 06:19:08 +0000
+Message-ID: <38266.c392308026@nixpkgs.nixlore.dev>
+In-Reply-To: <38266@nixpkgs.nixlore.dev>
+References: <38266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38445
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38266#issuecomment-392308026
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@alexeymuranov do you have `security.pam.services.gdm.enableGnomeKeyring = true;`?
