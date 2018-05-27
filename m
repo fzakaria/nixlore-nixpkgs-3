@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.keyrings-alt: 2.3 -> 3.1
-Date: Sun, 27 May 2018 17:32:14 +0000
-Message-ID: <41140.c392349528@nixpkgs.nixlore.dev>
-In-Reply-To: <41140@nixpkgs.nixlore.dev>
-References: <41140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php71: 7.1.17 -> 7.1.18
+Date: Sun, 27 May 2018 17:33:26 +0000
+Message-ID: <41145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41140#issuecomment-392349528
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41145
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41140&attempt_id=ace79e5e-03c6-4b89-84b2-e0f2c79067c0)
+###### Motivation for this change
+Changelog: http://www.php.net/ChangeLog-7.php#7.1.18
 
-Attempted: python2.pkgs.keyrings-alt, python3.pkgs.keyrings-alt
+It doesn't seem to be any security related changes this time. So I don't see much need for backporting. Backporting is common with the PHP packages. But this time it doesn't seem to be required :smile:
 
-Partial log (click to expand)
-```
+###### Things done
 
-==================== 49 passed, 164 skipped in 8.90 seconds ====================
-tests/test_keyczar.py ......                                             [ 63%]
-tests/test_multi.py .....                                                [ 66%]
-tests/test_pyfs.py .ssssssssssssssssssssssssssssssssssssssssssssssssssss [ 91%]
-sssssssssssssssssss                                                      [100%]
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-==================== 49 passed, 164 skipped in 9.93 seconds ====================
-/nix/store/kb5p4jpgg1hnmgrxbxdyy1n4d2i829ql-python2.7-keyrings.alt-3.1
-/nix/store/r8f7x778scpid4hgr5by0sagxiabrr4x-python3.6-keyrings.alt-3.1
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41145
+base-commit: fc1b5ecc9248cc133b590565ad1bf2fdbac60ed2
