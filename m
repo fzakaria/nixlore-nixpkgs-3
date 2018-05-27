@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging stabilization
-Date: Sun, 27 May 2018 22:22:17 +0000
-Message-ID: <41138.c392381424@nixpkgs.nixlore.dev>
+Date: Sun, 27 May 2018 22:49:29 +0000
+Message-ID: <41138.c392382706@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138#issuecomment-392381424
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138#issuecomment-392382706
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can safely disable `test_inherit_env` as well.
+FYI. There's some discussion going on in #nixos-dev
