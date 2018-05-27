@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python: google-api-python-client: 1.6.6 -> 1.6.7
-Date: Sun, 27 May 2018 14:52:27 +0000
-Message-ID: <41138.patch.7450cccaa799@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python: google-api-core: 1.1.0 -> 1.1.2
+Date: Sun, 27 May 2018 14:52:28 +0000
+Message-ID: <41138.patch.228900dc85b8@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/7450cccaa799ab77f156ab6d2316734da12f1683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/228900dc85b8a4dfeee7acfd42856bd7eaa340ba
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-api-python-client/default.nix       | 4 ++--
+ pkgs/development/python-modules/google_api_core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
-index d4de33b5a837..74fe88be4475 100644
---- a/pkgs/development/python-modules/google-api-python-client/default.nix
-+++ b/pkgs/development/python-modules/google-api-python-client/default.nix
+diff --git a/pkgs/development/python-modules/google_api_core/default.nix b/pkgs/development/python-modules/google_api_core/default.nix
+index baf590f99572..9e1a0c308047 100644
+--- a/pkgs/development/python-modules/google_api_core/default.nix
++++ b/pkgs/development/python-modules/google_api_core/default.nix
 @@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "google-api-python-client";
--  version = "1.6.6";
-+  version = "1.6.7";
+   pname = "google-api-core";
+-  version = "1.1.0";
++  version = "1.1.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ec72991f95201996a4edcea44a079cae0292798086beaadb054d91921632fe1b";
-+    sha256 = "05583a386e323f428552419253765314a4b29828c3cee15be735f9ebfa5aebf2";
+-    sha256 = "b4f103de6bd38ab346f7d17236f6098a51ebdff733ff69956a0f1e29cb35f10b";
++    sha256 = "2000963305e95410a66e6ef6cfcc9f4627a4a95cb1c10abc98268814f2a6cd80";
    };
  
-   # No tests included in archive
+   propagatedBuildInputs = [
