@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.keyrings-alt: 2.3 -> 3.1
-Date: Sun, 27 May 2018 16:55:48 +0000
-Message-ID: <41140.c392347112@nixpkgs.nixlore.dev>
-In-Reply-To: <41140@nixpkgs.nixlore.dev>
-References: <41140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] celf: init at 2013-07-25
+Date: Sun, 27 May 2018 16:57:55 +0000
+Message-ID: <41141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41140#issuecomment-392347112
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41141
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41140&attempt_id=f37cb9d5-745f-459c-ad7d-ecb3a8d6ab9b)
+###### Motivation for this change
 
-Attempted: python2.pkgs.keyrings-alt, python3.pkgs.keyrings-alt
+###### Things done
 
-Partial log (click to expand)
-```
-Successfully installed keyrings.alt-3.1
-/build/keyrings.alt-3.1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rfisky0cv94nr6g18jkf7q690gjkhix3-python3.6-keyrings.alt-3.1
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rfisky0cv94nr6g18jkf7q690gjkhix3-python3.6-keyrings.alt-3.1/lib
-patching script interpreter paths in /nix/store/rfisky0cv94nr6g18jkf7q690gjkhix3-python3.6-keyrings.alt-3.1
-checking for references to /build in /nix/store/rfisky0cv94nr6g18jkf7q690gjkhix3-python3.6-keyrings.alt-3.1...
-/nix/store/r2ifdafag05c3qym4dhq6pi3f2jl9nbd-python2.7-keyrings.alt-3.1
-/nix/store/rfisky0cv94nr6g18jkf7q690gjkhix3-python3.6-keyrings.alt-3.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41141
+base-commit: 5427a1a3831ac7f6a08a2c7c73406af3dbfa49f3
