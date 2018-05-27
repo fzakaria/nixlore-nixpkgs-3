@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python: confluent-kafka: 0.11.0 -> 0.11.4
-Date: Sun, 27 May 2018 14:52:17 +0000
-Message-ID: <41138.patch.282aee8799e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python: dask: 0.17.2 -> 0.17.4
+Date: Sun, 27 May 2018 14:52:18 +0000
+Message-ID: <41138.patch.3ffc398d20e0@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/282aee8799e28e07db8eec4b23d618e47085bd06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/3ffc398d20e07f87e4e84222b5b028691e4249c1
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/confluent-kafka/default.nix | 4 ++--
+ pkgs/development/python-modules/dask/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/confluent-kafka/default.nix b/pkgs/development/python-modules/confluent-kafka/default.nix
-index c8cbfe9d9be1..c8ef038ec504 100644
---- a/pkgs/development/python-modules/confluent-kafka/default.nix
-+++ b/pkgs/development/python-modules/confluent-kafka/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 5527e4617e7c..9bbf1da7a65e 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -12,12 +12,12 @@
  
  buildPythonPackage rec {
+   pname = "dask";
+-  version = "0.17.2";
++  version = "0.17.4";
    name = "${pname}-${version}";
--  version = "0.11.0";
-+  version = "0.11.4";
-   pname = "confluent-kafka";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4c34bfe8f823ee3777d93820ec6578365d2bde3cd1302cbd0e44c86b68643667";
-+    sha256 = "8cf480199685127c9692b0bf1e15eac82e71ae34b7967a016ab31a318741abb1";
+-    sha256 = "27e470b8cfdd0516189e641b1213fceec0ddc4f37ead1fbce733d3381134fccd";
++    sha256 = "c111475a3d1f8cba41c8094e1fb1831c65015390dcef0308042a11a9606a2f6d";
    };
  
-   buildInputs = [ rdkafka requests ] ++ (if isPy3k then [ avro3k ] else [ avro ]) ;
+   checkInputs = [ pytest ];
