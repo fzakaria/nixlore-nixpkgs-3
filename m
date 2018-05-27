@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adapta-gtk-theme: 3.93.1.16 -> 3.93.1.18
-Date: Sun, 27 May 2018 00:41:47 +0000
-Message-ID: <41124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adapta-gtk-theme: 3.93.1.16 -> 3.93.1.18
+Date: Sun, 27 May 2018 00:41:48 +0000
+Message-ID: <41124.patch.e7beaa4f19df@nixpkgs.nixlore.dev>
+In-Reply-To: <41124@nixpkgs.nixlore.dev>
+References: <41124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41124/commits/e7beaa4f19df9e9a711dbc795255063b5fe4cc14
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,12 +24,27 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/60eadc1cf0cabf6d0def6a21d1d21c5d
 - du listing: https://gist.github.com/afad29a6d76aa88ae6df876a0d28f599
-
-
-meta.description for adapta-gtk-theme is: '"An adaptive Gtk+ theme based on Material Design Guidelines"'.
-
-cc @romildo for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41124
-base-commit: 4605fef14b712f5e0eac53a6fbadbca7cad6671e
+ pkgs/misc/themes/adapta/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
+index d696a43b3bcc..372efec785d3 100644
+--- a/pkgs/misc/themes/adapta/default.nix
++++ b/pkgs/misc/themes/adapta/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "adapta-gtk-theme-${version}";
+-  version = "3.93.1.16";
++  version = "3.93.1.18";
+ 
+   src = fetchFromGitHub {
+     owner = "adapta-project";
+     repo = "adapta-gtk-theme";
+     rev = version;
+-    sha256 = "11jjzhqvx74iq12682ymsnms99izwl5hys1anb9l0fl6jy0dh2xx";
++    sha256 = "1jaayfj2h0miaalmgk0i26py4b6750iq3kis2jnm54g2gxyw3ipw";
+   };
+ 
+   preferLocalBuild = true;
