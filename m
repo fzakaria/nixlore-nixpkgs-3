@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python: cmarkgfm: 0.4.0 -> 0.4.2
-Date: Sun, 27 May 2018 14:52:15 +0000
-Message-ID: <41138.patch.e2d1c747fa9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python: colorlog: 3.1.2 -> 3.1.4
+Date: Sun, 27 May 2018 14:52:16 +0000
+Message-ID: <41138.patch.216e90c6ff48@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/e2d1c747fa9a70cdc0390c264722e68633fcf985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/216e90c6ff487a9733eb3c234cc8e685bde9d512
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cmarkgfm/default.nix | 4 ++--
+ pkgs/development/python-modules/colorlog/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cmarkgfm/default.nix b/pkgs/development/python-modules/cmarkgfm/default.nix
-index 5867c33642f5..b2f58887ffb5 100644
---- a/pkgs/development/python-modules/cmarkgfm/default.nix
-+++ b/pkgs/development/python-modules/cmarkgfm/default.nix
+diff --git a/pkgs/development/python-modules/colorlog/default.nix b/pkgs/development/python-modules/colorlog/default.nix
+index e737b8848975..3045e61db607 100644
+--- a/pkgs/development/python-modules/colorlog/default.nix
++++ b/pkgs/development/python-modules/colorlog/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "cmarkgfm";
--  version = "0.4.0";
-+  version = "0.4.2";
+   pname = "colorlog";
+-  version = "3.1.2";
++  version = "3.1.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "977d7061779c7ebc5cbe7af71adb795ced96058552fe5f6b646d95b5055959be";
-+    sha256 = "f20900f16377f2109783ae9348d34bc80530808439591c3d3df73d5c7ef1a00c";
+-    sha256 = "0i21sd6pggr2gqza41vyq2rqyb552wf5iwl4bc16i7kqislbd53z";
++    sha256 = "418db638c9577f37f0fae4914074f395847a728158a011be2a193ac491b9779d";
    };
  
-   propagatedBuildInputs = [ cffi ];
+   checkInputs = [ pytest ];
