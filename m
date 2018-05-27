@@ -1,15 +1,32 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.12.1-P2 -> 9.13.0
-Date: Sun, 27 May 2018 08:38:37 +0000
-Message-ID: <41123.merged.1527410317@nixpkgs.nixlore.dev>
-In-Reply-To: <41123@nixpkgs.nixlore.dev>
-References: <41123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avocode: 2.26.1 -> 2.26.4
+Date: Sun, 27 May 2018 08:45:45 +0000
+Message-ID: <41131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41123
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41131
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75d440c9a3a9939b536f1e83e5c7e1ada87354b2.
+###### Motivation for this change
+Upgrade avocode
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41131
+base-commit: 75d440c9a3a9939b536f1e83e5c7e1ada87354b2
