@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.keyring: 12.0.2 -> 12.2.1
-Date: Sun, 27 May 2018 18:05:03 +0000
-Message-ID: <41142.c392351527@nixpkgs.nixlore.dev>
-In-Reply-To: <41142@nixpkgs.nixlore.dev>
-References: <41142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.keyrings-alt: 2.3 -> 3.1
+Date: Sun, 27 May 2018 18:06:37 +0000
+Message-ID: <41140.c392351621@nixpkgs.nixlore.dev>
+In-Reply-To: <41140@nixpkgs.nixlore.dev>
+References: <41140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41142#issuecomment-392351527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41140#issuecomment-392351621
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41142&attempt_id=9c103fd0-1e48-46d5-8e48-dfbe96b562be)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41140&attempt_id=16f0ccdd-aebf-405c-b480-f0dc0ae4e6ba)
 
-Attempted: python2.pkgs.keyring, python3.pkgs.keyring
+Attempted: python2.pkgs.keyrings-alt, python3.pkgs.keyrings-alt
 
 Partial log (click to expand)
 ```
-keyring/tests/backends/test_kwallet.py .ssssssssssssssssss               [ 89%]
-keyring/util/__init__.py ..                                              [ 91%]
-keyring/util/escape.py .                                                 [ 93%]
-keyring/util/platform_.py .                                              [ 94%]
-keyring/util/properties.py ...                                           [ 97%]
-tests/test_packaging.py ..                                               [100%]
+tests/test_pyfs.py .ssssssssssssssssssssssssssssssssssssssssssssssssssss [ 91%]
+sssssssssssssssssss                                                      [100%]
 
-==================== 41 passed, 46 skipped in 88.09 seconds ====================
-/nix/store/8qmhh4glkclc5bz7a4zc6dg9vp3v3x58-python2.7-keyring-12.2.1
-/nix/store/ay6by9y2nis1x8v2jc6bjz80a95sxqn5-python3.6-keyring-12.2.1
+=================== 49 passed, 164 skipped in 68.16 seconds ====================
+tests/test_pyfs.py .ssssssssssssssssssssssssssssssssssssssssssssssssssss [ 91%]
+sssssssssssssssssss                                                      [100%]
+
+=================== 49 passed, 164 skipped in 81.12 seconds ====================
+/nix/store/7mx8mg053dkkxg1664gk2i8j2575vv3r-python2.7-keyrings.alt-3.1
+/nix/store/x5si2dy2r2f11227z166j8qlyjlxpy4i-python3.6-keyrings.alt-3.1
 ```
