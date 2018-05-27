@@ -1,31 +1,47 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] firefox-esr: make 60.x as the default
-Date: Sun, 27 May 2018 14:53:39 +0000
-Message-ID: <41138.patch.c0e48427c68c@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] nss: removed aarch64 patch
+Date: Sun, 27 May 2018 14:53:40 +0000
+Message-ID: <41138.patch.4320c1151d98@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/c0e48427c68c7e4128f3da2f8cf49ff32bc379b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/4320c1151d985dd2ed0fdf6d4cdb4ead91503144
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With the update to 3.36 the patch introduced with e96473b is no longer
+required.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/nss/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f51ac0aa3557..0d337c92efd1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15744,7 +15744,7 @@ with pkgs;
-   firefox = wrapFirefox firefox-unwrapped { };
-   firefox-esr-52 = wrapFirefox firefox-esr-52-unwrapped { };
-   firefox-esr-60 = wrapFirefox firefox-esr-60-unwrapped { };
--  firefox-esr = firefox-esr-52;
-+  firefox-esr = firefox-esr-60;
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 840b349035b1..29d6e9a5670a 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -1,13 +1,6 @@
+ { stdenv, fetchurl, nspr, perl, zlib, sqlite, fixDarwinDylibNames }:
  
-   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
-     channel = "release";
+ let
+-
+-  # Fix aarch64 build, shouldn't be needed after 3.35
+-  aarch64Patch = fetchurl {
+-    url = https://hg.mozilla.org/projects/nss/raw-rev/74e679158d1b;
+-    sha256 = "1lhs4h32mb2al3z461yylk227nid769di1pdjr7p0kqm2z1qm3jq";
+-  };
+-
+   nssPEM = fetchurl {
+     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+@@ -29,8 +22,6 @@ in stdenv.mkDerivation rec {
+ 
+   prePatch = ''
+     xz -d < ${nssPEM} | patch -p1
+-  '' + stdenv.lib.optionalString stdenv.isAarch64 ''
+-      (cd nss && patch -p1 < ${aarch64Patch})
+   '';
+ 
+   patches =
