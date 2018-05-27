@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: 3.23.0 -> 3.24.1
-Date: Sun, 27 May 2018 00:25:04 +0000
-Message-ID: <41122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: 3.23.0 -> 3.24.1
+Date: Sun, 27 May 2018 00:25:05 +0000
+Message-ID: <41122.patch.681826c07b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <41122@nixpkgs.nixlore.dev>
+References: <41122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41122/commits/681826c07b5efb6fa9ad71f64a22f291cdaffa92
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -106,12 +108,26 @@ These checks were done:
 - found 3.24.1 with grep in /nix/store/3683in7idrj8nn6fpnhg0jppp9s0w1x7-calibre-3.24.1
 - directory tree listing: https://gist.github.com/a9dce8c8de61ed296eb9518301e3f630
 - du listing: https://gist.github.com/7cd13b5c8a3bb9ebd6e52f9628f6646a
-
-
-meta.description for calibre is: '"Comprehensive e-book software"'.
-
-cc @viric @domenkozar @pSub @AndersonTorres for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41122
-base-commit: 4605fef14b712f5e0eac53a6fbadbca7cad6671e
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 3c1f426fb1b6..68f95195b6e7 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -5,12 +5,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.23.0";
++  version = "3.24.1";
+   name = "calibre-${version}";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${name}.tar.xz";
+-    sha256 = "0ds3i3dhkgpwa3c1lcq4zjmiaza8k9and0lbqqw4i6jrnpk691f9";
++    sha256 = "1hgjnw8ynvpcfry4vanz5f54sjq55pqidvyy47lz59cz0s8lx50b";
+   };
+ 
+   patches = [
