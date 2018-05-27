@@ -1,15 +1,22 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs is broken on kernel 4.16
-Date: Sat, 26 May 2018 02:21:56 +0000
-Message-ID: <39225.c392228809@nixpkgs.nixlore.dev>
-In-Reply-To: <39225@nixpkgs.nixlore.dev>
-References: <39225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harfbuzz: add CoreText support for darwin
+Date: Sun, 27 May 2018 12:38:59 +0000
+Message-ID: <39502.c392328144@nixpkgs.nixlore.dev>
+In-Reply-To: <39502@nixpkgs.nixlore.dev>
+References: <39502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-392228809
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39502#issuecomment-392328144
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As expected, ZoL 0.7.9 is still broken.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39502&attempt_id=a4520044-f9c5-4711-8a61-0969d10ed4ab)
+
+Attempted: harfbuzz
+
+Partial log (click to expand)
+```
+/nix/store/cj4hi7kn1gz5c0j4r13770yfmrq1ddwa-harfbuzz-1.7.6
+```
