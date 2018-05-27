@@ -1,28 +1,32 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs.xorg should use newScope
-Date: Sun, 27 May 2018 22:11:12 +0000
-Message-ID: <41154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wire-desktop: gnome2 cleanup
+Date: Sun, 27 May 2018 22:46:22 +0000
+Message-ID: <41155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41154
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41155
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-it is basically imposible to override things like `pkgs.xorg.libX11` because things like `xorg.libXrandr` refer to it within a `rec {` set
+###### Motivation for this change
+Removed/updated gnome2 references (Part of #39976)
 
-if it was redone like this:
-```
-let
-  packages = self: {
-    libX11 = self.callPackage .... {};
-    libXrandr = self.callPackage ... {};
-  };
-in pkgs.lib.makeScope pkgs.newScope packages
-```
-then you can more easily refer to other packages within that set, and it can also support `xorg = pkgs.xorg.overrideScope` to insert overrides into it
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41154
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41155
+base-commit: a797bd6bdab7f7f9b9c1ec7efbd7264d1d7aa24c
