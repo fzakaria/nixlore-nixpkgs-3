@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bind: 9.12.1-P2 -> 9.13.0
-Date: Sun, 27 May 2018 00:32:01 +0000
-Message-ID: <41123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bind: 9.12.1-P2 -> 9.13.0
+Date: Sun, 27 May 2018 00:32:02 +0000
+Message-ID: <41123.patch.7625a63be1be@nixpkgs.nixlore.dev>
+In-Reply-To: <41123@nixpkgs.nixlore.dev>
+References: <41123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41123/commits/7625a63be1be9df0edf09a5477b81042ac12ccad
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -45,12 +47,28 @@ These checks were done:
 - found 9.13.0 with grep in /nix/store/r1cixvndwyqb19jgmb29aa419m50k3gw-bind-9.13.0
 - directory tree listing: https://gist.github.com/cce8ccd35ba6a74194713faac99c7162
 - du listing: https://gist.github.com/4b634498f39d00b79aa3eef40c70008a
-
-
-meta.description for bind is: '"Domain name server"'.
-
-cc @viric @peti for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41123
-base-commit: 4605fef14b712f5e0eac53a6fbadbca7cad6671e
+ pkgs/servers/dns/bind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index d266f534d669..e384be1ef44b 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -6,14 +6,14 @@
+ assert enableSeccomp -> libseccomp != null;
+ assert enablePython -> python3 != null;
+ 
+-let version = "9.12.1-P2"; in
++let version = "9.13.0"; in
+ 
+ stdenv.mkDerivation rec {
+   name = "bind-${version}";
+ 
+   src = fetchurl {
+     url = "http://ftp.isc.org/isc/bind9/${version}/${name}.tar.gz";
+-    sha256 = "0a9dvyg1dk7vpqn9gz7p5jas3bz7z22bjd66b98g1qk16i2w7rqd";
++    sha256 = "1z2gyfps30skhhby1vlyxa7cbpla10b89z51dd4djdbiih49ki6a";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
