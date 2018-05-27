@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python: Fiona: 1.7.11.post1 -> 1.7.11.post2
-Date: Sun, 27 May 2018 14:52:24 +0000
-Message-ID: <41138.patch.60f26a166f84@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python: Flask-Cors: 3.0.3 -> 3.0.4
+Date: Sun, 27 May 2018 14:52:25 +0000
+Message-ID: <41138.patch.07cec56a0437@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/60f26a166f847959885ead7d03bc9ec006705e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/07cec56a0437057ada98e31ce493d5c6289c6343
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fiona/default.nix | 4 ++--
+ pkgs/development/python-modules/flask-cors/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
-index bd249dea5d24..7e9e2e1da64c 100644
---- a/pkgs/development/python-modules/fiona/default.nix
-+++ b/pkgs/development/python-modules/fiona/default.nix
-@@ -5,12 +5,12 @@
- 
+diff --git a/pkgs/development/python-modules/flask-cors/default.nix b/pkgs/development/python-modules/flask-cors/default.nix
+index acd9430316b4..491ee22b0212 100644
+--- a/pkgs/development/python-modules/flask-cors/default.nix
++++ b/pkgs/development/python-modules/flask-cors/default.nix
+@@ -4,11 +4,11 @@
  buildPythonPackage rec {
-   pname = "Fiona";
--  version = "1.7.11.post1";
-+  version = "1.7.11.post2";
    name = "${pname}-${version}";
+   pname = "Flask-Cors";
+-  version = "3.0.3";
++  version = "3.0.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "35df044fa805e6b420450f5d4281fc0edf96e1da0545c31032045cd3cfad3abf";
-+    sha256 = "5804c6f5f7e02cf1f95ca404c22653dd47d64e4496a0ba7af5a2d6b2051b872a";
+-    sha256 = "62ebc5ad80dc21ca0ea9f57466c2c74e24a62274af890b391790c260eb7b754b";
++    sha256 = "bec996f0603a0693c0ea63c8126e5f8e966bb679cf82e6104b254e9c7f3a7d08";
    };
  
-   buildInputs = [
+   buildInputs = [ nose ];
