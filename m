@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python: testfixtures: 6.0.0 -> 6.0.2
-Date: Sun, 27 May 2018 14:53:02 +0000
-Message-ID: <41138.patch.588a305714ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python: textacy: 0.6.0 -> 0.6.1
+Date: Sun, 27 May 2018 14:53:03 +0000
+Message-ID: <41138.patch.081a805d1591@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/588a305714ec3620094284df4409f3baccc74621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/081a805d1591c962fe272d947e7072c4c25848e5
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/testfixtures/default.nix | 4 ++--
+ pkgs/development/python-modules/textacy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
-index 55631f291c74..2b9ef2e24a16 100644
---- a/pkgs/development/python-modules/testfixtures/default.nix
-+++ b/pkgs/development/python-modules/testfixtures/default.nix
-@@ -3,11 +3,11 @@
- 
+diff --git a/pkgs/development/python-modules/textacy/default.nix b/pkgs/development/python-modules/textacy/default.nix
+index 47b8b04c4f6a..4ffe8ec735c6 100644
+--- a/pkgs/development/python-modules/textacy/default.nix
++++ b/pkgs/development/python-modules/textacy/default.nix
+@@ -25,11 +25,11 @@
  buildPythonPackage rec {
-   pname = "testfixtures";
--  version = "6.0.0";
-+  version = "6.0.2";
+   name = "${pname}-${version}";
+   pname = "textacy";
+-  version = "0.6.0";
++  version = "0.6.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f6c4cf24d043f9d8e9a9337371ec1d2f6638a0032504bd67dbd724224fd64969";
-+    sha256 = "f8827cfc91e5cc9ac669727fdd48a85880f391b935a0a212b5cedb807879feec";
+-    sha256 = "70ebd8f6536c1536132c997988a4f27731a2db5a7ca7bab29fb33746b444959f";
++    sha256 = "32ffb796f2abf0577af480d482608cca2baf85d366a4e2981ffd3e632ebeb76c";
    };
  
-   checkInputs = [ mock manuel pytest sybil zope_component ];
+   disabled = isPy27; # 2.7 requires backports.csv
