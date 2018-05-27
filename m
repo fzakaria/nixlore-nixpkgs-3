@@ -1,36 +1,35 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] firefox: 59.0.2 -> 59.0.3
-Date: Sun, 27 May 2018 14:53:33 +0000
-Message-ID: <41138.patch.459312c4239a@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] firefox-esr: 52.7.3esr -> 52.7.4esr
+Date: Sun, 27 May 2018 14:53:34 +0000
+Message-ID: <41138.patch.ae85f48652de@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/459312c4239a439d9f0924f4713c33a12be1f4f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/ae85f48652de786f5401f169b564456e979acf30
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 07495e7d4707..e0b00985de96 100644
+index e0b00985de96..651bfb7bae19 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -18,10 +18,10 @@ rec {
+@@ -41,10 +41,10 @@ rec {
  
-   firefox = common rec {
-     pname = "firefox";
--    version = "59.0.2";
-+    version = "59.0.3";
+   firefox-esr = common rec {
+     pname = "firefox-esr";
+-    version = "52.7.3esr";
++    version = "52.7.4esr";
      src = fetchurl {
--      url = "https://hg.mozilla.org/releases/mozilla-release/archive/239e434d6d2b8e1e2b697c3416d1e96d48fe98e5.tar.bz2";
--      sha512 = "3kfh224sfc9ig4733frnskcs49xzjkrs00lxllsvx1imm6f4sf117mqlvc7bhgrn8ldiqn6vaa5g6gd9b7awkk1g975bbzk9namb3yv";
-+      url = "https://hg.mozilla.org/releases/mozilla-release/archive/6b51784853e47e091d213d421a19cb623af718f0.tar.bz2";
-+      sha512 = "2dh2hp307iz90969i8r96hdmd0d2v2d5zjp0n3klsn789sd6b3jdznb4mc5ghpm2rpcl48rqakw6apvmhidcahc1zbc1fq6j6a86jqp";
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "31y3qrslg61724vmly6gr1lqcrqgpkh3zsl8riax45gizfcp3qbgkvmd5wwfn9fiwjqi6ww3i08j51wxrfxcxznv7c6qzsvzzc30mgw";
++      sha512 = "971ac97a749e5d322fec95ca1e86af5b633deab37d2d8fb49ab129c7ba20753a802c620315bc5b92a0a7ab7afe00e71aca04b3238670c4732d8e6816c645f53a";
      };
  
-     patches = nixpkgsPatches ++ [
+     patches = nixpkgsPatches;
