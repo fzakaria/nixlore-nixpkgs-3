@@ -1,34 +1,52 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "Herman Fries" <baracoder@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spring: Fixed compiling and version bump
-Date: Sun, 27 May 2018 21:01:13 +0000
-Message-ID: <41153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spring: Fix stdlib.h: No such file or directory
+Date: Sun, 27 May 2018 21:01:14 +0000
+Message-ID: <41153.patch.29950fe57b92@nixpkgs.nixlore.dev>
+In-Reply-To: <41153@nixpkgs.nixlore.dev>
+References: <41153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41153/commits/29950fe57b92fc53a7682e58a352a2dce7d6321b
 X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+include_next fatal error: stdlib.h: No such file or directory
+The fix is the same as here and works:
+https://github.com/NixOS/nixpkgs/pull/28748
 
-#39689 spring does not compile, can't build springlobby.
-The fix is the same as here: https://github.com/NixOS/nixpkgs/pull/28748
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` <- used `pr 41153` instead
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It seams to have to do with header paths.
 ---
+ pkgs/games/spring/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41153
-base-commit: f0d6411c22d91723fef3f935adf35c7884a4dc76
+diff --git a/pkgs/games/spring/default.nix b/pkgs/games/spring/default.nix
+index 3bb69359f162..610998b34347 100644
+--- a/pkgs/games/spring/default.nix
++++ b/pkgs/games/spring/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, cmake, lzma, boost, libdevil, zlib, p7zip
+ , openal, libvorbis, glew, freetype, xorg, SDL2, libGLU_combined, binutils
+ , asciidoc, libxslt, docbook_xsl, docbook_xsl_ns, curl, makeWrapper
+-, jdk ? null, python ? null, systemd, libunwind, glibc, which, minizip
++, jdk ? null, python ? null, systemd, libunwind, which, minizip
+ , withAI ? true # support for AI Interfaces and Skirmish AIs
+ }:
+ 
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ cmake lzma boost libdevil zlib p7zip openal libvorbis freetype SDL2
+     xorg.libX11 xorg.libXcursor libGLU_combined glew asciidoc libxslt docbook_xsl curl makeWrapper
+-    docbook_xsl_ns systemd libunwind glibc.dev glibc.static which minizip ]
++    docbook_xsl_ns systemd libunwind which minizip ]
+     ++ stdenv.lib.optional withAI jdk
+     ++ stdenv.lib.optional withAI python;
+ 
+@@ -50,6 +50,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = [ maintainers.phreedom maintainers.qknight maintainers.domenkozar ];
+     platforms = platforms.linux;
+-    broken = true;
+   };
+ }
