@@ -1,24 +1,15 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim_configurable fails to start due to Ruby relocation error
-Date: Sun, 27 May 2018 03:00:02 +0000
-Message-ID: <41126.c392301695@nixpkgs.nixlore.dev>
-In-Reply-To: <41126@nixpkgs.nixlore.dev>
-References: <41126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: 5.16.2 -> 5.16.6
+Date: Sun, 27 May 2018 03:48:06 +0000
+Message-ID: <41117.merged.1527392886@nixpkgs.nixlore.dev>
+In-Reply-To: <41117@nixpkgs.nixlore.dev>
+References: <41117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41126#issuecomment-392301695
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41117
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strangely, this doesn't seem to be an issue on another laptop I'm using:
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.42, NixOS, 18.03.132507.5f2da7f837e (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.2`
- - channels(vaibhavsagar): `""`
- - channels(root): `"nixos-18.03.132507.5f2da7f837e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+Merged into master as 8e426877b5c1ee90741de4683d36b81e47ef0be3.
