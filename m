@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Exec line in org.kde.systemmonitor.desktop
-Date: Sun, 27 May 2018 17:36:31 +0000
-Message-ID: <41083.closed.1527442591@nixpkgs.nixlore.dev>
-In-Reply-To: <41083@nixpkgs.nixlore.dev>
-References: <41083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.keyrings-alt: 2.3 -> 3.1
+Date: Sun, 27 May 2018 17:37:47 +0000
+Message-ID: <41140.merged.1527442667@nixpkgs.nixlore.dev>
+In-Reply-To: <41140@nixpkgs.nixlore.dev>
+References: <41140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41083
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41140
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 873bb9a5b1b9608dc980eddfdf2554c1c27a072f.
