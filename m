@@ -1,37 +1,32 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wire-desktop: use toplevel gtk2
-Date: Sun, 27 May 2018 22:46:24 +0000
-Message-ID: <41155.patch.deabcd9186d8@nixpkgs.nixlore.dev>
-In-Reply-To: <41155@nixpkgs.nixlore.dev>
-References: <41155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: gnome2 cleanup
+Date: Sun, 27 May 2018 22:56:57 +0000
+Message-ID: <41156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41155/commits/deabcd9186d85c064abe07c43cf3a0afc3f923a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41156
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Removed/updated gnome2 references (Part of #39976)
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index c42add3708b7..87dddff4bd05 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, dpkg, makeDesktopItem, gnome3, atk, cairo, pango, gdk_pixbuf, glib
-+{ stdenv, lib, fetchurl, dpkg, makeDesktopItem, gnome3, gtk2, atk, cairo, pango, gdk_pixbuf, glib
- , freetype, fontconfig, dbus, libnotify, libX11, xorg, libXi, libXcursor, libXdamage
- , libXrandr, libXcomposite, libXext, libXfixes, libXrender, libXtst, libXScrnSaver
- , nss, nspr, alsaLib, cups, expat, udev, xdg_utils, hunspell
-@@ -16,7 +16,7 @@ let
-     gdk_pixbuf
-     glib
-     gnome3.gconf
--    gnome3.gtk2
-+    gtk2
-     pango
-     hunspell
-     libnotify
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41156
+base-commit: a797bd6bdab7f7f9b9c1ec7efbd7264d1d7aa24c
