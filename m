@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python: llfuse: 1.3.3 -> 1.3.4
-Date: Sun, 27 May 2018 14:52:35 +0000
-Message-ID: <41138.patch.29490c802962@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python: marisa-trie: 0.7.4 -> 0.7.5
+Date: Sun, 27 May 2018 14:52:36 +0000
+Message-ID: <41138.patch.d7898e1a7fe9@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/29490c8029625df70b448752216cc12be63ddc81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/d7898e1a7fe95e06671d5df87852807184daf5e9
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llfuse/default.nix | 4 ++--
+ pkgs/development/python-modules/marisa-trie/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llfuse/default.nix b/pkgs/development/python-modules/llfuse/default.nix
-index f53ff3cbebaa..7eac54d84d87 100644
---- a/pkgs/development/python-modules/llfuse/default.nix
-+++ b/pkgs/development/python-modules/llfuse/default.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/development/python-modules/marisa-trie/default.nix b/pkgs/development/python-modules/marisa-trie/default.nix
+index ad9f6d6f2457..71be4f5726d1 100644
+--- a/pkgs/development/python-modules/marisa-trie/default.nix
++++ b/pkgs/development/python-modules/marisa-trie/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "llfuse";
--  version = "1.3.3";
-+  version = "1.3.4";
-   name = pname + "-" + version;
+   pname = "marisa-trie";
+-  version = "0.7.4";
++  version = "0.7.5";
  
-   src = fetchurl {
-     url = "mirror://pypi/l/llfuse/${name}.tar.bz2";
--    sha256 = "e514fa390d143530c7395f640c6b527f4f80b03f90995c7b38ff0b2f86e11ce7";
-+    sha256 = "50396c5f3c49c3145e696e5b62df4fcca8b66634788020fba7b6932a858c78c2";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1n4pxnaranbh3x2fcqxwh8j1z2918vy7i4q1z4jn75m9rkm5h8ia";
++    sha256 = "c73bc25d868e8c4ea7aa7f1e19892db07bba2463351269b05340ccfa06eb2baf";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   postPatch = ''
