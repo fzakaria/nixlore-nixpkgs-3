@@ -1,21 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setuptools-scm was unable to detect version
-Date: Sun, 27 May 2018 13:06:29 +0000
-Message-ID: <41136.c392329728@nixpkgs.nixlore.dev>
-In-Reply-To: <41136@nixpkgs.nixlore.dev>
-References: <41136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add dependencies of repology
+Date: Sun, 27 May 2018 13:31:06 +0000
+Message-ID: <41118.rc191076712@nixpkgs.nixlore.dev>
+In-Reply-To: <41118.patch.0163b98641be@nixpkgs.nixlore.dev>
+References: <41118@nixpkgs.nixlore.dev> <41118.patch.0163b98641be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41136#issuecomment-392329728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41118#discussion_r191076712
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The version 2.1.0 is out https://github.com/pypa/setuptools_scm while nixpkgs contains 1.17.0. Any reason not to bump it ?
+> diff --git a/pkgs/development/python-modules/rubymarshal/default.nix b/pkgs/development/python-modules/rubymarshal/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  version = "1.0.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "131lbc18s3rlmby2dpbvi4msz13gqw6xvx067mh4zcx9npygn9r2";
+> +  };
+> +
+> +  buildInputs = [ hypothesis ];
 
-The bump will be hopefully be included in the next (automatic) update of the python package set. However, such an update only makes sense as soon the staging branch is merged into master.
-
-> I tried replacing the url with the one given to no avail (with fetchgit and builtins.fetchGit)
-
-You'll probably have to use `fetchgit` with `leaveDotGit = true`. But I'm wondering why you don't simply stick with `fetchPypi`.
+`propagatedBuildInputs`
