@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python: moto: 1.3.1 -> 1.3.3
-Date: Sun, 27 May 2018 14:52:38 +0000
-Message-ID: <41138.patch.0144105da273@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python: nipype: 1.0.2 -> 1.0.3
+Date: Sun, 27 May 2018 14:52:39 +0000
+Message-ID: <41138.patch.82333e0e230a@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/0144105da2732a575a2511087e001dbbc95428f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/82333e0e230a858dfeb0fc46c4995d1ad4ed4790
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/moto/default.nix | 4 ++--
+ pkgs/development/python-modules/nipype/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-index 222e54c871a0..a0269e92d086 100644
---- a/pkgs/development/python-modules/moto/default.nix
-+++ b/pkgs/development/python-modules/moto/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index 39fc0995b43d..372eeeec94a2 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -33,11 +33,11 @@ assert !isPy3k -> configparser != null;
  
  buildPythonPackage rec {
-   pname = "moto";
--  version = "1.3.1";
-+  version = "1.3.3";
+   pname = "nipype";
+-  version = "1.0.2";
++  version = "1.0.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e6b25a32b61ba97bbc2236960ad6865ab111962a927de720c907475adff4499b";
-+    sha256 = "45d14aca2b06b0083d5e82cfd770ebca0ba77b5070aec6928670240939a78681";
+-    sha256 = "1ed65f3e97fd0f82c418ad48af2107050e86d9e39eea4d22381ad7df932bf1ec";
++    sha256 = "17850c2a34f10f93d12c994101ce86b5a0b7e939e5b854e9f9920c9513cc8e76";
    };
  
-   postPatch = ''
+   # see https://github.com/nipy/nipype/issues/2240
