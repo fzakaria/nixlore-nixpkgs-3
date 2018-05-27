@@ -1,22 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harfbuzz: add CoreText support for darwin
-Date: Sun, 27 May 2018 12:39:01 +0000
-Message-ID: <39502.c392328146@nixpkgs.nixlore.dev>
-In-Reply-To: <39502@nixpkgs.nixlore.dev>
-References: <39502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] meguca: init at 2018-05-17
+Date: Sun, 27 May 2018 22:06:25 +0000
+Message-ID: <39482.rc191089201@nixpkgs.nixlore.dev>
+In-Reply-To: <39482.patch.e2f1a0575686@nixpkgs.nixlore.dev>
+References: <39482@nixpkgs.nixlore.dev> <39482.patch.e2f1a0575686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39502#issuecomment-392328146
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39482#discussion_r191089201
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39502&attempt_id=fac7c839-ab26-4589-95bc-96f7b5e0702f)
+> diff --git a/nixos/modules/services/web-servers/meguca.nix b/nixos/modules/services/web-servers/meguca.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +        ${pkgs.sudo}/bin/sudo -u ${postgres.superUser} ${postgres.package}/bin/createdb \
+> +          -T template0 -E UTF8 -O meguca meguca || true
+> +      '';
+> +
+> +    script = ''
+> +      cd ${cfg.baseDir}
+> +
+> +      ${pkgs.meguca}/bin/meguca -d "$(cat ${cfg.postgresArgsFile})"\
 
-Attempted: harfbuzz
+Too bad the password is not cleared in meguca and visible to any other process such as top:
 
-Partial log (click to expand)
-```
-/nix/store/z2n0m84h03mw56vvc3iv83qhvqvk2hrb-harfbuzz-1.7.6
-```
+/nix/store/7l3naj8wdpg9akp8bjps4nwl863nb216-meguca-unstable-2018-05-26-bin/bin/meguca -d user=meguca password=meguca dbname=meguca sslmode=disable start
+
+This is an upstream issue however and should not be fixed in this pull request.
