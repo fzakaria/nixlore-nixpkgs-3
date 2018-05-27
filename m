@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python: pytest: 3.5.0 -> 3.5.1
-Date: Sun, 27 May 2018 14:52:53 +0000
-Message-ID: <41138.patch.2c3e3b8af114@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python: QtPy: 1.4.0 -> 1.4.2
+Date: Sun, 27 May 2018 14:52:54 +0000
+Message-ID: <41138.patch.ce1d9f768ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/2c3e3b8af1141febc70e36056d8f755c16ce7ee8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/ce1d9f768ae2eec41ba890ac254f434de2461a4c
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest/default.nix | 4 ++--
+ pkgs/development/python-modules/qtpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index 457826f26cbc..8e6b73b9c5e1 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -2,7 +2,7 @@
- , setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k, more-itertools
- }:
- buildPythonPackage rec {
--  version = "3.5.0";
-+  version = "3.5.1";
-   pname = "pytest";
+diff --git a/pkgs/development/python-modules/qtpy/default.nix b/pkgs/development/python-modules/qtpy/default.nix
+index d1aa4f096fe6..e433d922e10f 100644
+--- a/pkgs/development/python-modules/qtpy/default.nix
++++ b/pkgs/development/python-modules/qtpy/default.nix
+@@ -2,11 +2,11 @@
  
-   preCheck = ''
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "QtPy";
+-  version = "1.4.0";
++  version = "1.4.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fae491d1874f199537fd5872b5e1f0e74a009b979df9d53d1553fd03da1703e1";
-+    sha256 = "54713b26c97538db6ff0703a12b19aeaeb60b5e599de542e7fca0ec83b9038e8";
+-    sha256 = "8e78e7ce28015c1041be68b90f43048c9815e8c89d3362f8073feecdc70eafba";
++    sha256 = "1d1a4343540433a203280f162d43226e4c87489155fe4a9a6f1923ba11362bf9";
    };
  
-   checkInputs = [ hypothesis ];
+   # no concrete propagatedBuildInputs as multiple backends are supposed
