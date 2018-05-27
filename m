@@ -1,41 +1,32 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim_configurable fails to start due to Ruby relocation error
-Date: Sun, 27 May 2018 01:43:13 +0000
-Message-ID: <41126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Transporter: init at 1.3.3
+Date: Sun, 27 May 2018 02:28:53 +0000
+Message-ID: <41127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41126
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41127
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Bring a magic-wormhole gtk client to the people.
 
-```bash
-$ vim
-vim: relocation error: /nix/store/x932mdkafx2c4dzqznj7cwa6974lywr0-ruby-2.4.4/lib/libruby.so.2.4: symbol rb_obj_is_proc, version  not defined in file  with link time reference
-```
+###### Things done
 
-### Steps to reproduce
-
-```bash
-$ nix-shell -p vim_configurable
-$ vim
-```
-
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.38, NixOS, 18.03.132507.5f2da7f837e (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(vaibhavsagar): `"nixpkgs-18.03.131807.489a14add9a"`
- - channels(root): `"nixos-18.03.132507.5f2da7f837e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41126
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41127
+base-commit: 4605fef14b712f5e0eac53a6fbadbca7cad6671e
