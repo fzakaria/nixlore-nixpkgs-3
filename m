@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python: hdbscan: 0.8.12 -> 0.8.13
-Date: Sun, 27 May 2018 14:52:29 +0000
-Message-ID: <41138.patch.8fbbd261d80f@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python: ipywidgets: 7.2.0 -> 7.2.1
+Date: Sun, 27 May 2018 14:52:30 +0000
+Message-ID: <41138.patch.4dd0f741a20e@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/8fbbd261d80f78e2678dd2c628add332f37b9f79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/4dd0f741a20ea770a2edd954973aef187e4e6d68
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hdbscan/default.nix | 4 ++--
+ pkgs/development/python-modules/ipywidgets/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
-index 3d57ff371666..e75b04e97923 100644
---- a/pkgs/development/python-modules/hdbscan/default.nix
-+++ b/pkgs/development/python-modules/hdbscan/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
+index af7ebfb1c432..67d7d551522d 100644
+--- a/pkgs/development/python-modules/ipywidgets/default.nix
++++ b/pkgs/development/python-modules/ipywidgets/default.nix
+@@ -14,12 +14,12 @@
  
  buildPythonPackage rec {
-   pname = "hdbscan";
--  version = "0.8.12";
-+  version = "0.8.13";
+   pname = "ipywidgets";
+-  version = "7.2.0";
++  version = "7.2.1";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0yxi34frg2jwyvjl942qy4gq5pbx8dq4pf4p28d1xah8njchfqir";
-+    sha256 = "31874db29375816688b5541287a051c9bd768f2499ccf1f6a4d88d266530e2a6";
+-    sha256 = "f23aac2447f593dbdc89a86833a2d59666ed44af42b23c267de380c324599507";
++    sha256 = "ab9869cda5af7ba449d8f707b29b7e97a7db97d6366805d6b733338f51096f54";
    };
  
-   checkInputs = [ nose ];
+   # Tests are not distributed
