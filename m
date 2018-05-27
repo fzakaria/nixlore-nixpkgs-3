@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.keyring: 12.0.2 -> 12.2.1
-Date: Sun, 27 May 2018 17:05:17 +0000
-Message-ID: <41142.c392347787@nixpkgs.nixlore.dev>
-In-Reply-To: <41142@nixpkgs.nixlore.dev>
-References: <41142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warn differently about collisions of identical paths
+Date: Sun, 27 May 2018 17:16:14 +0000
+Message-ID: <41144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41142#issuecomment-392347787
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41144
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41142&attempt_id=ad6a413c-cc30-4310-bb6a-06d8c178d14a)
+###### Motivation for this change
 
-Attempted: python2.pkgs.keyring, python3.pkgs.keyring
+As discussed at https://discourse.nixos.org/t/collisions-between-identical-files/278.
 
-Partial log (click to expand)
-```
-keyring/tests/backends/test_kwallet.py .ssssssssssssssssss               [ 89%]
-keyring/util/__init__.py ..                                              [ 91%]
-keyring/util/escape.py .                                                 [ 93%]
-keyring/util/platform_.py .                                              [ 94%]
-keyring/util/properties.py ...                                           [ 97%]
-tests/test_packaging.py ..                                               [100%]
+###### Things done
 
-==================== 41 passed, 46 skipped in 12.48 seconds ====================
-/nix/store/k7kx01fhzmwdx6r48m6y77pkxw2a17zh-python2.7-keyring-12.2.1
-/nix/store/c4wg3qkqlyffaiwzm7xdgkw75yf1ycr4-python3.6-keyring-12.2.1
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41144
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
