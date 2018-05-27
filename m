@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python: google-api-core: 1.1.0 -> 1.1.2
-Date: Sun, 27 May 2018 14:52:28 +0000
-Message-ID: <41138.patch.228900dc85b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python: hdbscan: 0.8.12 -> 0.8.13
+Date: Sun, 27 May 2018 14:52:29 +0000
+Message-ID: <41138.patch.8fbbd261d80f@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/228900dc85b8a4dfeee7acfd42856bd7eaa340ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/8fbbd261d80f78e2678dd2c628add332f37b9f79
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google_api_core/default.nix | 4 ++--
+ pkgs/development/python-modules/hdbscan/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_api_core/default.nix b/pkgs/development/python-modules/google_api_core/default.nix
-index baf590f99572..9e1a0c308047 100644
---- a/pkgs/development/python-modules/google_api_core/default.nix
-+++ b/pkgs/development/python-modules/google_api_core/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
+index 3d57ff371666..e75b04e97923 100644
+--- a/pkgs/development/python-modules/hdbscan/default.nix
++++ b/pkgs/development/python-modules/hdbscan/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "google-api-core";
--  version = "1.1.0";
-+  version = "1.1.2";
+   pname = "hdbscan";
+-  version = "0.8.12";
++  version = "0.8.13";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b4f103de6bd38ab346f7d17236f6098a51ebdff733ff69956a0f1e29cb35f10b";
-+    sha256 = "2000963305e95410a66e6ef6cfcc9f4627a4a95cb1c10abc98268814f2a6cd80";
+-    sha256 = "0yxi34frg2jwyvjl942qy4gq5pbx8dq4pf4p28d1xah8njchfqir";
++    sha256 = "31874db29375816688b5541287a051c9bd768f2499ccf1f6a4d88d266530e2a6";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ nose ];
