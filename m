@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python: zc.buildout: 2.2.1 -> 2.2.5
-Date: Sun, 27 May 2018 14:52:14 +0000
-Message-ID: <41138.patch.06bab760f332@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python: cmarkgfm: 0.4.0 -> 0.4.2
+Date: Sun, 27 May 2018 14:52:15 +0000
+Message-ID: <41138.patch.e2d1c747fa9a@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/06bab760f332bf759ac602ca37da1b0ae23d761c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/e2d1c747fa9a70cdc0390c264722e68633fcf985
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/buildout/default.nix | 4 ++--
+ pkgs/development/python-modules/cmarkgfm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/buildout/default.nix b/pkgs/development/python-modules/buildout/default.nix
-index 080fd2f2a790..9efc53ebe6da 100644
---- a/pkgs/development/python-modules/buildout/default.nix
-+++ b/pkgs/development/python-modules/buildout/default.nix
+diff --git a/pkgs/development/python-modules/cmarkgfm/default.nix b/pkgs/development/python-modules/cmarkgfm/default.nix
+index 5867c33642f5..b2f58887ffb5 100644
+--- a/pkgs/development/python-modules/cmarkgfm/default.nix
++++ b/pkgs/development/python-modules/cmarkgfm/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "zc.buildout";
--  version = "2.2.1";
-+  version = "2.2.5";
+   pname = "cmarkgfm";
+-  version = "0.4.0";
++  version = "0.4.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1xafi6ndlm964qj7pnmzmvhp719c8pgs7r7wkr508v3cq2jjw4m6";
-+    sha256 = "fb08f24f9e51e647e29d714f6e9ad51a4ea28673dddeed831315617bb5a805d0";
+-    sha256 = "977d7061779c7ebc5cbe7af71adb795ced96058552fe5f6b646d95b5055959be";
++    sha256 = "f20900f16377f2109783ae9348d34bc80530808439591c3d3df73d5c7ef1a00c";
    };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = [ cffi ];
