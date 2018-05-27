@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python: dask: 0.17.2 -> 0.17.4
-Date: Sun, 27 May 2018 14:52:18 +0000
-Message-ID: <41138.patch.3ffc398d20e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python: devpi-common: 3.2.1 -> 3.2.3
+Date: Sun, 27 May 2018 14:52:19 +0000
+Message-ID: <41138.patch.0aaa1fac54af@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/3ffc398d20e07f87e4e84222b5b028691e4249c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/0aaa1fac54af98435fd9522182759197b77e3809
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 4 ++--
+ pkgs/development/python-modules/devpi-common/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 5527e4617e7c..9bbf1da7a65e 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
+index c43d34a9b555..bf2808745ecd 100644
+--- a/pkgs/development/python-modules/devpi-common/default.nix
++++ b/pkgs/development/python-modules/devpi-common/default.nix
+@@ -2,12 +2,12 @@
  
- buildPythonPackage rec {
-   pname = "dask";
--  version = "0.17.2";
-+  version = "0.17.4";
+ with pythonPackages;buildPythonPackage rec {
+   pname = "devpi-common";
+-  version = "3.2.1";
++  version = "3.2.3";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "27e470b8cfdd0516189e641b1213fceec0ddc4f37ead1fbce733d3381134fccd";
-+    sha256 = "c111475a3d1f8cba41c8094e1fb1831c65015390dcef0308042a11a9606a2f6d";
+-    sha256 = "e9afa277a9b227d92335c49fab40be2e9bb112c0f4dda84906c14addb1ded2f7";
++    sha256 = "d2ecae3a92b2da62ecc6586d1c40d265e61bce70d7f1be2327e8b98598ba2687";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ requests py ];
