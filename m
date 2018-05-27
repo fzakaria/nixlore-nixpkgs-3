@@ -1,36 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python: QtPy: 1.4.0 -> 1.4.2
-Date: Sun, 27 May 2018 14:52:54 +0000
-Message-ID: <41138.patch.ce1d9f768ae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python: robotframework: 3.0.3 -> 3.0.4
+Date: Sun, 27 May 2018 14:52:55 +0000
+Message-ID: <41138.patch.d3e682ef0f9a@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/ce1d9f768ae2eec41ba890ac254f434de2461a4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/d3e682ef0f9a09d5b396507d1abc3306bace19ca
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtpy/default.nix | 4 ++--
+ pkgs/development/python-modules/robotframework/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtpy/default.nix b/pkgs/development/python-modules/qtpy/default.nix
-index d1aa4f096fe6..e433d922e10f 100644
---- a/pkgs/development/python-modules/qtpy/default.nix
-+++ b/pkgs/development/python-modules/qtpy/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
+index be3316cf697e..f07d0208167c 100644
+--- a/pkgs/development/python-modules/robotframework/default.nix
++++ b/pkgs/development/python-modules/robotframework/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, buildPythonPackage, isPy3k }:
  
  buildPythonPackage rec {
-   pname = "QtPy";
--  version = "1.4.0";
-+  version = "1.4.2";
+-  version = "3.0.3";
++  version = "3.0.4";
+   pname = "robotframework";
+   disabled = isPy3k;
+   name = pname + "-" + version;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8e78e7ce28015c1041be68b90f43048c9815e8c89d3362f8073feecdc70eafba";
-+    sha256 = "1d1a4343540433a203280f162d43226e4c87489155fe4a9a6f1923ba11362bf9";
+   src = fetchurl {
+     url = "mirror://pypi/r/robotframework/${name}.tar.gz";
+-    sha256 = "a5ffe9283c9247c3a1e81228fcc009819d8f94b48768170268a3e6274a998bca";
++    sha256 = "ab94257cbd848dfca7148e092d233a12853cc7e840ce8231af9cbb5e7f51aa47";
    };
  
-   # no concrete propagatedBuildInputs as multiple backends are supposed
+   meta = with stdenv.lib; {
