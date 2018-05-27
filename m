@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python: colorlog: 3.1.2 -> 3.1.4
-Date: Sun, 27 May 2018 14:52:16 +0000
-Message-ID: <41138.patch.216e90c6ff48@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python: confluent-kafka: 0.11.0 -> 0.11.4
+Date: Sun, 27 May 2018 14:52:17 +0000
+Message-ID: <41138.patch.282aee8799e2@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/216e90c6ff487a9733eb3c234cc8e685bde9d512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/282aee8799e28e07db8eec4b23d618e47085bd06
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/colorlog/default.nix | 4 ++--
+ pkgs/development/python-modules/confluent-kafka/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/colorlog/default.nix b/pkgs/development/python-modules/colorlog/default.nix
-index e737b8848975..3045e61db607 100644
---- a/pkgs/development/python-modules/colorlog/default.nix
-+++ b/pkgs/development/python-modules/colorlog/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/confluent-kafka/default.nix b/pkgs/development/python-modules/confluent-kafka/default.nix
+index c8cbfe9d9be1..c8ef038ec504 100644
+--- a/pkgs/development/python-modules/confluent-kafka/default.nix
++++ b/pkgs/development/python-modules/confluent-kafka/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "colorlog";
--  version = "3.1.2";
-+  version = "3.1.4";
+   name = "${pname}-${version}";
+-  version = "0.11.0";
++  version = "0.11.4";
+   pname = "confluent-kafka";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0i21sd6pggr2gqza41vyq2rqyb552wf5iwl4bc16i7kqislbd53z";
-+    sha256 = "418db638c9577f37f0fae4914074f395847a728158a011be2a193ac491b9779d";
+-    sha256 = "4c34bfe8f823ee3777d93820ec6578365d2bde3cd1302cbd0e44c86b68643667";
++    sha256 = "8cf480199685127c9692b0bf1e15eac82e71ae34b7967a016ab31a318741abb1";
    };
  
-   checkInputs = [ pytest ];
+   buildInputs = [ rdkafka requests ] ++ (if isPy3k then [ avro3k ] else [ avro ]) ;
