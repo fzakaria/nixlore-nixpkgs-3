@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python: Faker: 0.8.12 -> 0.8.13
-Date: Sun, 27 May 2018 14:52:22 +0000
-Message-ID: <41138.patch.6c60f396fa13@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python: fastimport: 0.9.6 -> 0.9.8
+Date: Sun, 27 May 2018 14:52:23 +0000
+Message-ID: <41138.patch.ecd18e40b4d7@nixpkgs.nixlore.dev>
 In-Reply-To: <41138@nixpkgs.nixlore.dev>
 References: <41138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/6c60f396fa13cae058fc90b1e7baeb512077b3c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41138/commits/ecd18e40b4d799fae65fdd5c1e1fc7bfea3a055c
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/faker/default.nix | 4 ++--
+ pkgs/development/python-modules/fastimport/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
-index 7a7d24d070cb..9fd37f86f740 100644
---- a/pkgs/development/python-modules/faker/default.nix
-+++ b/pkgs/development/python-modules/faker/default.nix
-@@ -8,11 +8,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
+diff --git a/pkgs/development/python-modules/fastimport/default.nix b/pkgs/development/python-modules/fastimport/default.nix
+index 44f7bcdab068..02c1ea60e611 100644
+--- a/pkgs/development/python-modules/fastimport/default.nix
++++ b/pkgs/development/python-modules/fastimport/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "Faker";
--  version = "0.8.12";
-+  version = "0.8.13";
+   pname = "fastimport";
+-  version = "0.9.6";
++  version = "0.9.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9cc12b821f32ff45f6edfdc1ab7be3893b60b1224e952d68322a57e5b26a4a15";
-+    sha256 = "48fed4b4a191e2b42ad20c14115f1c6d36d338b80192075d7573f0f42d7fb321";
+-    sha256 = "1aqjsin4rmqm7ln4j0p73fzxifws6c6ikgyhav7r137m2ixsxl43";
++    sha256 = "b2f2e8eb97000256e1aab83d2a0a053fc7b93c3aa4f7e9b971a5703dfc5963b9";
    };
  
-   checkInputs = [
+   checkPhase = ''
