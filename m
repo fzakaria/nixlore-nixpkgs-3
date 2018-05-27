@@ -1,32 +1,41 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: gnome2 cleanup
-Date: Sun, 27 May 2018 22:56:57 +0000
-Message-ID: <41156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: gnome2 cleanup
+Date: Sun, 27 May 2018 22:56:58 +0000
+Message-ID: <41156.patch.03bcc315a8a6@nixpkgs.nixlore.dev>
+In-Reply-To: <41156@nixpkgs.nixlore.dev>
+References: <41156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41156/commits/03bcc315a8a633d24c11b63a5c70ed96c6bc04fd
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Removed/updated gnome2 references (Part of #39976)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41156
-base-commit: a797bd6bdab7f7f9b9c1ec7efbd7264d1d7aa24c
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index ca13a8811763..8258fa315dbc 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, dpkg, gnome2, atk, cairo, gdk_pixbuf, glib, freetype,
++{ stdenv, lib, fetchurl, dpkg, gnome3, atk, cairo, pango, gdk_pixbuf, glib, freetype,
+ fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr,
+ libXcomposite, libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss,
+ nspr, alsaLib, cups, expat, udev
+@@ -15,9 +15,9 @@ let
+     freetype
+     gdk_pixbuf
+     glib
+-    gnome2.GConf
+-    gnome2.gtk
+-    gnome2.pango
++    gnome3.gconf
++    gnome3.gtk2
++    pango
+     libX11
+     libXScrnSaver
+     libXcomposite
