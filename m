@@ -1,23 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python.pkgs.bokeh: fix name format
-Date: Sun, 27 May 2018 12:57:29 +0000
-Message-ID: <41135.rc191075821@nixpkgs.nixlore.dev>
-In-Reply-To: <41135.rc191075761@nixpkgs.nixlore.dev>
-References: <41135@nixpkgs.nixlore.dev> <41135.rc191075761@nixpkgs.nixlore.dev>
+Date: Sun, 27 May 2018 13:02:46 +0000
+Message-ID: <41135.merged.1527426166@nixpkgs.nixlore.dev>
+In-Reply-To: <41135@nixpkgs.nixlore.dev>
+References: <41135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41135#discussion_r191075821
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41135
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
-> @@ -33,7 +33,7 @@
->  
->  buildPythonPackage rec {
->    pname = "bokeh";
-> -  name = "${pname}${version}";
-> +  name = "${pname}-${version}";
-
-done.
+Merged into master as d90eea8cff60490249a614813a76ddd8afa517f8.
