@@ -1,15 +1,21 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Imperative containers broken on 18.03/nixos-unstable
-Date: Sun, 27 May 2018 12:30:39 +0000
-Message-ID: <40355.c392327646@nixpkgs.nixlore.dev>
-In-Reply-To: <40355@nixpkgs.nixlore.dev>
-References: <40355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] DataDog Agent v6
+Date: Sun, 27 May 2018 14:29:49 +0000
+Message-ID: <40399.c392335091@nixpkgs.nixlore.dev>
+In-Reply-To: <40399@nixpkgs.nixlore.dev>
+References: <40399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40355#issuecomment-392327646
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-392335091
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not very familiar with the `nix` source code, and why not throwing on EROFS was not an issue in the past.  But I have a feeling this is a `nix` bug and should be filed in that repository as well.
+Thanks @tazjin - I have added the python core integrations.
+
+I have also decided to not make the dd-agent module work with both v5 and v6.
+Instead, dd-agent will be for v5 and a new module datadog-agent will be for v6.
+This allows us to make the configuration more extendable but not break the old dd-agent module API.
+
+I have kept the v5 dd-agent temp files fix which @Mic92 pointed out.
