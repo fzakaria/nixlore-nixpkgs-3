@@ -1,13 +1,13 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add dependencies of repology
-Date: Sun, 27 May 2018 15:51:34 +0000
-Message-ID: <41118.rc191080771@nixpkgs.nixlore.dev>
+Date: Sun, 27 May 2018 15:52:18 +0000
+Message-ID: <41118.rc191080792@nixpkgs.nixlore.dev>
 In-Reply-To: <41118.rc191080688@nixpkgs.nixlore.dev>
 References: <41118@nixpkgs.nixlore.dev> <41118.rc191080688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41118#discussion_r191080771
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41118#discussion_r191080792
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = true;
 
-Oh, okay! For `libversion` it says: `make: *** No rule to make target 'check'.  Stop.`
+`checkTarget = "test"`
