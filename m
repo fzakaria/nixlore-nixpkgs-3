@@ -1,73 +1,33 @@
-From: "wucke13" <wucke13@gmail.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elmer: init at version 8.3 Having a FEM tool could be handy.
-Date: Mon, 28 May 2018 11:14:12 +0000
-Message-ID: <41171.patch.ab0432587761@nixpkgs.nixlore.dev>
-In-Reply-To: <41171@nixpkgs.nixlore.dev>
-References: <41171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 10.0.0 -> 10.3.0
+Date: Mon, 28 May 2018 11:16:24 +0000
+Message-ID: <41172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41171/commits/ab043258776188ae8ed679e5b823ead4e2276a44
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41172
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/physics/elmer/default.nix         | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/science/physics/elmer/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/physics/elmer/default.nix b/pkgs/applications/science/physics/elmer/default.nix
-new file mode 100644
-index 000000000000..75c051472c94
---- /dev/null
-+++ b/pkgs/applications/science/physics/elmer/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchFromGitHub, cmake, gfortran, openmpi, blas, liblapack, qt4}:
-+
-+stdenv.mkDerivation rec {
-+  name = "elmer-${version}";
-+  version = "8.3";
-+  src = fetchFromGitHub {
-+    owner = "elmercsc";
-+    repo = "elmerfem";
-+    rev = "release-${version}";
-+    sha256 = "0lkzalag41f3rrd0p4ym14arng4phc7x9zbhgd3qmhfbc93a7bq7";
-+  };
-+
-+  buildInputs = [ cmake gfortran openmpi blas liblapack qt4 ];
-+  configurePhase = ''
-+    mkdir build
-+    cd build
-+    cmake -DWITH_ELMERGUI:BOOL=TRUE \
-+          -DWITH_MPI:BOOL=TRUE \
-+          -DCMAKE_INSTALL_PREFIX=$out ../
-+  '';
-+  hardeningDisable = [ "format" ];
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    description = "An open source multiphysical simulation software";
-+    longDescription = ''
-+      Elmer includes physical models of fluid dynamics, structural mechanics, electromagnetics, heat transfer and acoustics, for example.
-+      These are described by partial differential equations which Elmer solves by the Finite Element Method (FEM).
-+    '';
-+    homepage = http://www.elmerfem.org/;
-+    license = stdenv.lib.licenses.gpl2;
-+    maintainers = [ stdenv.lib.maintainers.wucke13 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 972052dab5e2..d0986dc1c92b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20093,6 +20093,8 @@ with pkgs;
- 
-   ### PHYSICS
- 
-+  elmer = callPackage ../applications/science/physics/elmer { };
-+
-   sacrifice = callPackage ../applications/science/physics/sacrifice {};
- 
-   sherpa = callPackage ../applications/science/physics/sherpa {};
+[Release Notes](https://nodejs.org/en/blog/release/v10.3.0/)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41172
+base-commit: e25e9d619115cfa9bf1529d21ac9a64d17db7cd7
