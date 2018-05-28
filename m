@@ -1,33 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix derivation names
-Date: Mon, 28 May 2018 04:44:45 +0000
-Message-ID: <41162.c392417771@nixpkgs.nixlore.dev>
-In-Reply-To: <41162@nixpkgs.nixlore.dev>
-References: <41162@nixpkgs.nixlore.dev>
+Subject: python3Packages.tensorflow is broken.
+Date: Mon, 28 May 2018 05:20:47 +0000
+Message-ID: <41163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41162#issuecomment-392417771
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41163
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41162&attempt_id=6045c73b-37e3-4f9c-8378-2e078a0df8d4)
+## Issue description
+` nix-shell -p python3Packages.tensorflow` failed with errors
 
-Attempted: coyim, salut_a_toi, weechat, gwyddion, ripser
+example: 
+~~~~
+ERROR: /tmp/nix-build-tensorflow-build-1.5.0.drv-0/output/external/jpeg/BUILD:122:12: Illegal ambiguous match on configurable attribute "deps" in @jpeg//:jpeg:                                       
+@jpeg//:k8                                                                                                                                                                                            
+@jpeg//:armeabi-v7a
+Multiple matches are not allowed unless one is unambiguously more specialized.
+~~~~
 
-The following builds were skipped because they don't evaluate on aarch64-linux: uzbl
+### Steps to reproduce
 
-Partial log (click to expand)
-```
-symbolically linking /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/lib/python2.7/site-packages/sat/sat.sh -> /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/bin/sat
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/lib  /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/bin
-patching script interpreter paths in /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1
-/nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/lib/python2.7/site-packages/sat/sat.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vnb8q2h7951gd551nm2vq2g6n8296g5b-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1...
-[31;1merror:[0m build of '/nix/store/qjwnap1zahjqx7zwnyw0w1s6p97kv2di-coyim-0.3.7_1.drv' failed
-```
+~~~~
+$ nix-shell -I nixpkgs="https://github.com/NixOS/nixpkgs/archive/master.tar.gz" -p python3Packages.tensorflow 2>&1 | tee log.txt
+~~~~
+
+[log.txt](https://github.com/NixOS/nixpkgs/files/2043658/log.txt)
+
+## Technical details
+
+ - system: `"x86_64-linux"`                                                                                                                                                                           
+ - host os: `Linux 4.14.41, NixOS, 18.09pre-git (Jellyfish)`                                                                                                                                          
+ - multi-user?: `yes`                                                                                                                                                                                 
+ - sandbox: `no`                                                                                                                                                                                      
+ - version: `nix-env (Nix) 2.0.2`                                                                                                                                                                     
+ - channels(root): `"nixos-18.09pre139651.6db7f92cc2a"`                                                                                                                                               
+ - channels(wizzup): `""`                                                                                                                                                                             
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41163
