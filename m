@@ -1,71 +1,104 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] qemu_test: Use NIX_BUILD_CORES in video encoding
-Date: Mon, 28 May 2018 07:07:44 +0000
-Message-ID: <41165.patch.725d2b08925c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] qemu_test: Move video encoder into own derivation
+Date: Mon, 28 May 2018 07:07:45 +0000
+Message-ID: <41165.patch.7566b3ea70de@nixpkgs.nixlore.dev>
 In-Reply-To: <41165@nixpkgs.nixlore.dev>
 References: <41165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165/commits/725d2b08925c947ad1ea2b030d8436207599b3cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165/commits/7566b3ea70de7f7ddd0424b9bf1932e78eba073f
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building with Nix there is a NIX_BUILD_CORES environment variable
-set to either the default, which should be equal to av_cpu_count() or a
-user-set value, so let's respect that.
+If we only want to run tests without actually encoding the videos, it
+doesn't really make sense to pull in the FFmpeg dependency.
 
-If the value is 0 or unset (not inside a Nix build), we use
-av_cpu_count() instead.
+When debugging tests we can still either use the encoder manually or
+simply append the .videos attribute in order to get the encoded videos
+(which then of course will pull in the FFmpeg dependency).
 
 Signed-off-by: aszlig <aszlig@nix.build>
 ---
- .../virtualization/qemu/encode-video.c        | 27 ++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ nixos/lib/testing/video.nix                   |  2 +-
+ .../virtualization/qemu/default.nix           | 25 +++++++++----------
+ .../virtualization/qemu/nixos-test-ui.c       |  2 +-
+ 3 files changed, 14 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/encode-video.c b/pkgs/applications/virtualization/qemu/encode-video.c
-index ce6bf71761d6..9131958165f7 100644
---- a/pkgs/applications/virtualization/qemu/encode-video.c
-+++ b/pkgs/applications/virtualization/qemu/encode-video.c
-@@ -538,6 +538,31 @@ static bool skip_header(int fd)
-     return false;
- }
+diff --git a/nixos/lib/testing/video.nix b/nixos/lib/testing/video.nix
+index 09caae3f89cc..07a019ae11d9 100644
+--- a/nixos/lib/testing/video.nix
++++ b/nixos/lib/testing/video.nix
+@@ -3,7 +3,7 @@
+ {
+   passthru.videos = pkgs.runCommand "vm-test-run-${config.name}-videos" {
+     src = config.test;
+-    nativeBuildInputs = [ pkgs.qemu_test ];
++    nativeBuildInputs = [ pkgs.qemu_test.tools ];
+   } ''
+     mkdir -p "$out/nix-support"
+     if [ -e "$src/nix-support/hydra-build-products" ]; then
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 41e3ab8e2c34..5f23aac0b055 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -42,16 +42,6 @@
+ let
+   hexagonSupport = hostCpuTargets == null || lib.elem "hexagon" hostCpuTargets;
  
-+static int get_thread_count(void)
-+{
-+    int threadcount;
-+    char *tmp;
-+
-+    /* Use the value from NIX_BUILD_CORES and fall back to av_cpu_count() if
-+     * it's either unset (when not within a Nix build process) or it's 0.
-+     */
-+    if ((tmp = getenv("NIX_BUILD_CORES")) == NULL)
-+        threadcount = av_cpu_count();
-+    else if ((threadcount = atoi(tmp)) == 0)
-+        threadcount = av_cpu_count();
-+
-+    /* Use a maximum of 16 threads, otherwise libvpx bails out with a warning
-+     * like this:
-+     *
-+     *   Application has requested 48 threads. Using a thread count greater
-+     *   than 16 is not recommended.
-+     */
-+    if (threadcount > 16)
-+        threadcount = 16;
-+
-+    return threadcount;
-+}
-+
- /* Small helper macro to ensure that error handling doesn't clutter up
-  * readability.
-  */
-@@ -628,7 +653,7 @@ int main(int argc, char **argv)
-     context->codec_id = fcontext->oformat->video_codec;
-     context->time_base = (AVRational){1, 1000};
+-  videoEncoder = runCommandCC "nixos-test-encode-video" {
+-    nativeBuildInputs = [ pkg-config ];
+-    buildInputs = [ ffmpeg_4 zlib ];
+-    pkgconfigLibs = [
+-      "libavformat" "libavcodec" "libavutil" "libswscale" "zlib"
+-    ];
+-  } ''
+-    $CC -Wall $(pkg-config $pkgconfigLibs --libs --cflags) \
+-      ${./encode-video.c} -o "$out"
+-  '';
+ in
  
--    DICT_SET_INT(threads, av_cpu_count());
-+    DICT_SET_INT(threads, get_thread_count());
+ stdenv.mkDerivation (finalAttrs: {
+@@ -257,9 +247,6 @@ stdenv.mkDerivation (finalAttrs: {
+   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
+   postInstall = ''
+     ln -s $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} $out/bin/qemu-kvm
+-  '' + lib.optionalString nixosTestRunner ''
+-    install -vD ${lib.escapeShellArg videoEncoder} \
+-      "$out/bin/nixos-test-encode-video"
+   '';
  
-     switch (context->codec_id) {
-         case AV_CODEC_ID_VP8:
+   passthru = {
+@@ -273,6 +260,18 @@ stdenv.mkDerivation (finalAttrs: {
+       rev-prefix = "v";
+       ignoredVersions = "(alpha|beta|rc).*";
+     };
++  } // lib.optionalAttrs nixosTestRunner {
++    tools = runCommandCC "nixos-test-tools" {
++      nativeBuildInputs = [ pkg-config ];
++      buildInputs = [ ffmpeg_4 zlib ];
++      pkgconfigLibs = [
++        "libavformat" "libavcodec" "libavutil" "libswscale" "zlib"
++      ];
++    } ''
++      mkdir -p "$out/bin"
++      $CC -Wall $(pkg-config $pkgconfigLibs --libs --cflags) \
++        ${./encode-video.c} -o "$out/bin/nixos-test-encode-video"
++    '';
+   };
+ 
+   # Builds in ~3h with 2 cores, and ~20m with a big-parallel builder.
+diff --git a/pkgs/applications/virtualization/qemu/nixos-test-ui.c b/pkgs/applications/virtualization/qemu/nixos-test-ui.c
+index f6a44ee535e6..66ea21af4a2a 100644
+--- a/pkgs/applications/virtualization/qemu/nixos-test-ui.c
++++ b/pkgs/applications/virtualization/qemu/nixos-test-ui.c
+@@ -170,7 +170,7 @@ static void nixos_test_cleanup(void)
+     "#\n" \
+     "# In order to get this into a format that's actually watchable,\n" \
+     "# please use the 'nixos-test-encode-video' binary from the\n" \
+-    "# 'qemu_test' package to encode it into another video format.\n" \
++    "# 'qemu_test.tools' package to encode it into another video format.\n" \
+     "#\n"
+ #define HEADER_SIZE sizeof(HEADER) - 1
+ 
