@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: include requirements of dependencies
-Date: Mon, 28 May 2018 06:38:43 +0000
-Message-ID: <41080.merged.1527489523@nixpkgs.nixlore.dev>
-In-Reply-To: <41080@nixpkgs.nixlore.dev>
-References: <41080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] qt5: 5.10 -> 5.11
+Date: Mon, 28 May 2018 08:07:45 +0000
+Message-ID: <41095.c392452935@nixpkgs.nixlore.dev>
+In-Reply-To: <41095@nixpkgs.nixlore.dev>
+References: <41095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41080
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41095#issuecomment-392452935
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b94e1f1fbfb5fe00503b7a9b0e5b1f56b9388b08.
+@LnL7 I updated the darwin patch as well, so it would be nice if you could test it.
