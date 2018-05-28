@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] googler: 3.5 -> 3.6
-Date: Mon, 28 May 2018 12:49:26 +0000
-Message-ID: <41064.merged.1527511766@nixpkgs.nixlore.dev>
-In-Reply-To: <41064@nixpkgs.nixlore.dev>
-References: <41064@nixpkgs.nixlore.dev>
+Subject: Re: Test suite of Hasktags fails with GHC 8.4.2 and so I can't install it
+Date: Mon, 28 May 2018 13:45:10 +0000
+Message-ID: <41079.c392530941@nixpkgs.nixlore.dev>
+In-Reply-To: <41079@nixpkgs.nixlore.dev>
+References: <41079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41064
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41079#issuecomment-392530941
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d1a81a4496c53503e3bf8541c14a3aff142fa41.
+I'd like upstream to release a fix -- either by fixing the issue or by disabling that particular failing test. If that doesn't work out for some reason, then we should probably disable the test suite altogether, yes.
