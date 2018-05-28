@@ -1,33 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: fix derivation names
-Date: Mon, 28 May 2018 04:28:27 +0000
-Message-ID: <41162.c392415911@nixpkgs.nixlore.dev>
+Date: Mon, 28 May 2018 04:44:45 +0000
+Message-ID: <41162.c392417771@nixpkgs.nixlore.dev>
 In-Reply-To: <41162@nixpkgs.nixlore.dev>
 References: <41162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41162#issuecomment-392415911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41162#issuecomment-392417771
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41162&attempt_id=3fa8d952-826b-4743-ab11-19142b315003)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41162&attempt_id=6045c73b-37e3-4f9c-8378-2e078a0df8d4)
 
-Attempted: altcoins.mist, infamousPlugins, manuskript, neovim-remote
+Attempted: coyim, salut_a_toi, weechat, gwyddion, ripser
 
-The following builds were skipped because they don't evaluate on x86_64-linux: swh-lv2
+The following builds were skipped because they don't evaluate on aarch64-linux: uzbl
 
 Partial log (click to expand)
 ```
-[9334/17795] CXX obj/v8/v8_builtins_generators/keyed-store-generic.o
-[9335/17795] CXX obj/v8/v8_builtins_generators/setup-interpreter-internal.o
-[9336/17795] CXX obj/v8/v8_builtins_generators/interpreter-intrinsics-generator.o
-[9337/17795] STAMP obj/v8/v8_builtins_setup.inputdeps.stamp
-[9338/17795] CXX obj/v8/v8_builtins_generators/interpreter-assembler.o
-[9339/17795] CXX obj/v8/v8_builtins_generators/interpreter-generator.o
-building of '/nix/store/ydniya358jhjz76fzh6wbamsa0gqvpkh-qtwebengine-5.10.1.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/qca1rqcbjpjxyyii62f6c0p2jksl8d9x-python3.6-PyQt-5.10.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/02bi1fjik8aqwzx0adgaavkdcy1c57hk-manuskript-0.3.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/02bi1fjik8aqwzx0adgaavkdcy1c57hk-manuskript-0.3.0.drv' failed
+symbolically linking /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/lib/python2.7/site-packages/sat/sat.sh -> /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/bin/sat
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1
+strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/lib  /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/bin
+patching script interpreter paths in /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1
+/nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1/lib/python2.7/site-packages/sat/sat.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vnb8q2h7951gd551nm2vq2g6n8296g5b-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/brf1ldbp9glzbdg1azvfpsb0kq17nrrm-salut-a-toi-0.6.1...
+[31;1merror:[0m build of '/nix/store/qjwnap1zahjqx7zwnyw0w1s6p97kv2di-coyim-0.3.7_1.drv' failed
 ```
