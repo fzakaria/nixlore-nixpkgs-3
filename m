@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers/scripts/update-python-libraries: support fetchFromGitHub
-Date: Mon, 28 May 2018 08:07:11 +0000
-Message-ID: <41149.rc191138922@nixpkgs.nixlore.dev>
+Date: Mon, 28 May 2018 08:08:27 +0000
+Message-ID: <41149.rc191139197@nixpkgs.nixlore.dev>
 In-Reply-To: <41149.rc191124238@nixpkgs.nixlore.dev>
 References: <41149@nixpkgs.nixlore.dev> <41149.rc191124238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41149#discussion_r191138922
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41149#discussion_r191139197
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            version = tag
 > +        sha256 = nix_prefetch_github(owner=owner, repo=repo, rev=tag)['sha256']
 
-When `fetchFromGitHub` picks an archive, it uses `fetchzip` and for that `nix-prefetch-url --unpack` can be used to determine the hash.
+I can use that if you prefer.
