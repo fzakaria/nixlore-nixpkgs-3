@@ -1,31 +1,22 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] use https for default Hackage homepage
-Date: Mon, 28 May 2018 19:49:49 +0000
-Message-ID: <41185.patch.e8c5d867a140@nixpkgs.nixlore.dev>
-In-Reply-To: <41185@nixpkgs.nixlore.dev>
-References: <41185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 2.4.6 -> 2.4.7
+Date: Mon, 28 May 2018 19:56:35 +0000
+Message-ID: <41175.c392594610@nixpkgs.nixlore.dev>
+In-Reply-To: <41175@nixpkgs.nixlore.dev>
+References: <41175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41185/commits/e8c5d867a1403a7cbaee94d96644db0ac5c4ec57
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41175#issuecomment-392594610
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41175&attempt_id=510e2977-105a-4e18-95f3-72585914299e)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 349f19c96808..a1b92595c78d 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -35,7 +35,7 @@ in
- , enableStaticLibraries ? !hostPlatform.isWindows
- , enableHsc2hsViaAsm ? hostPlatform.isWindows && stdenv.lib.versionAtLeast ghc.version "8.4"
- , extraLibraries ? [], librarySystemDepends ? [], executableSystemDepends ? []
--, homepage ? "http://hackage.haskell.org/package/${pname}"
-+, homepage ? "https://hackage.haskell.org/package/${pname}"
- , platforms ? with stdenv.lib.platforms; unix ++ windows # GHC can cross-compile
- , hydraPlatforms ? null
- , hyperlinkSource ? true
+Attempted: wireshark
+
+Partial log (click to expand)
+```
+/nix/store/6ikfay7j2gd99wqgvz3rclj2qv85kqw3-wireshark-qt-2.4.7
+```
