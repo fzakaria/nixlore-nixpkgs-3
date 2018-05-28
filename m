@@ -1,44 +1,29 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.tensorflow is broken.
-Date: Mon, 28 May 2018 05:20:47 +0000
-Message-ID: <41163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.opam-file-format: init at 2.0.0-rc2
+Date: Mon, 28 May 2018 05:31:48 +0000
+Message-ID: <41164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41163
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41164
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-` nix-shell -p python3Packages.tensorflow` failed with errors
+###### Things done
 
-example: 
-~~~~
-ERROR: /tmp/nix-build-tensorflow-build-1.5.0.drv-0/output/external/jpeg/BUILD:122:12: Illegal ambiguous match on configurable attribute "deps" in @jpeg//:jpeg:                                       
-@jpeg//:k8                                                                                                                                                                                            
-@jpeg//:armeabi-v7a
-Multiple matches are not allowed unless one is unambiguously more specialized.
-~~~~
-
-### Steps to reproduce
-
-~~~~
-$ nix-shell -I nixpkgs="https://github.com/NixOS/nixpkgs/archive/master.tar.gz" -p python3Packages.tensorflow 2>&1 | tee log.txt
-~~~~
-
-[log.txt](https://github.com/NixOS/nixpkgs/files/2043658/log.txt)
-
-## Technical details
-
- - system: `"x86_64-linux"`                                                                                                                                                                           
- - host os: `Linux 4.14.41, NixOS, 18.09pre-git (Jellyfish)`                                                                                                                                          
- - multi-user?: `yes`                                                                                                                                                                                 
- - sandbox: `no`                                                                                                                                                                                      
- - version: `nix-env (Nix) 2.0.2`                                                                                                                                                                     
- - channels(root): `"nixos-18.09pre139651.6db7f92cc2a"`                                                                                                                                               
- - channels(wizzup): `""`                                                                                                                                                                             
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41163
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41164
+base-commit: 9f6af81c3e6f783aa7b6a4f88998893fb6e78fc9
