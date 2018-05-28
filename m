@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "cyraxjoe" <cyraxjoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] invoice2data: init at 0.2.93
-Date: Mon, 28 May 2018 21:49:52 +0000
-Message-ID: <40925.c392608197@nixpkgs.nixlore.dev>
-In-Reply-To: <40925@nixpkgs.nixlore.dev>
-References: <40925@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox: libgcc_s.so.1 must be installed for pthread_cancel to work.
+Date: Mon, 28 May 2018 22:45:28 +0000
+Message-ID: <41034.c392613190@nixpkgs.nixlore.dev>
+In-Reply-To: <41034@nixpkgs.nixlore.dev>
+References: <41034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925#issuecomment-392608197
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41034#issuecomment-392613190
+X-GitHub-Login: cyraxjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40925&attempt_id=4267911d-e641-44dd-a5ad-0217eb79e913)
-
-Attempted: invoice2data
-
-Partial log (click to expand)
-```
-   Compiling backtrace v0.3.5
-   Compiling proc_macro v0.0.0 (file:///build/rustc-1.25.0-src/src/libproc_macro)
-   Compiling rustc_const_math v0.0.0 (file:///build/rustc-1.25.0-src/src/librustc_const_math)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.25.0-src/src/libsyntax_ext)
-building of '/nix/store/04rc3rxknhf3gpxs0f4l37b6l7hh9kxi-rustc-1.25.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/jpc25qranb2dz8vxwf1n6dg594ssi8yc-cargo-0.26.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/b46kvcjs5n1c0wyb7f8f6kyfwlhcdi6j-librsvg-2.42.4.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/63by5ldqx8xk9ppl5jcvfxdqvyh9m255-imagemagick-6.9.9-34.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/206apqrna84whz24cljxi5fxyaa6f9mj-python2.7-invoice2data-0.2.93.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/206apqrna84whz24cljxi5fxyaa6f9mj-python2.7-invoice2data-0.2.93.drv' failed
-```
+@mnacamura do you have any `/lib`, `/lib32` or `/lib64` in your filesystem? The latest re-implementation of the `buildFHSEnv` function will try to bind those directories into the dropbox chroot environment causing problems of either missing shared libraries or missing the elf interpreter (`ld-linux`). You shouldn’t have them on the standard nixos installation, but if for some reason you do have one, you need to get rid of them.
