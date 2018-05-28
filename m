@@ -1,49 +1,15 @@
-From: "pandaman64" <pandaman64@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonPackages.cairocffi is broken
-Date: Mon, 28 May 2018 17:11:02 +0000
-Message-ID: <41183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: gnome2 cleanup
+Date: Mon, 28 May 2018 17:25:23 +0000
+Message-ID: <41167.c392574437@nixpkgs.nixlore.dev>
+In-Reply-To: <41167@nixpkgs.nixlore.dev>
+References: <41167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41183
-X-GitHub-Login: pandaman64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41167#issuecomment-392574437
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-A test of `cairocffi` fails due to a segmentation fault, causing building cairocffi impossible.
-
-
-### Steps to reproduce
-Clone the latest upstream. Then,
-```
-$ nix-build -A pythonPackages.cairocffi
-```
-or
-```
-$ nix-build -A python3Packages.cairocffi
-```
-
-## Technical details
-Logs:
-(python2) https://pastebin.com/BEig2Li2
-(python3) https://pastebin.com/mseEACEj
-
-Both of them fails at the same line.
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
-$ nix-shell -p nix-info --run 'nix-info -m'
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.29, NixOS, 18.09pre133640.ea145b68a01 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(pan): `"nixpkgs-18.09pre133932.ee28e35ba37"`
- - channels(root): `"nixos-18.09pre133640.ea145b68a01"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41183
+@jtojnar Lol, I realized that before it was too late. The pr would have been like: 'tree-wide: gnome2 cleanup' correct? I suppose I will leave the current open pr's as is or should I transubstantiate?
