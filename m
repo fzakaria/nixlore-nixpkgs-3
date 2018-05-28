@@ -1,39 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] discord: use top-level gtk2
-Date: Mon, 28 May 2018 11:43:17 +0000
-Message-ID: <41174.patch.881cb2613986@nixpkgs.nixlore.dev>
-In-Reply-To: <41174@nixpkgs.nixlore.dev>
-References: <41174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: 2.4.6 -> 2.4.7
+Date: Mon, 28 May 2018 11:48:39 +0000
+Message-ID: <41175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41174/commits/881cb2613986feee096fcabfc4d99ba686d3a4ce
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41175
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 5c8a3f009a0c..ae0951ba99a1 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, makeDesktopItem, makeWrapper
- , alsaLib, atk, cairo, cups, dbus, expat, fontconfig, freetype, gdk_pixbuf
--, glib, gnome3, libnotify, libX11, libXcomposite, libXcursor, libXdamage
-+, glib, gnome3, gtk2, libnotify, libX11, libXcomposite, libXcursor, libXdamage
- , libXext, libXfixes, libXi, libXrandr, libXrender, libXtst, nspr, nss, libxcb
- , pango, systemd, libXScrnSaver, libcxx, libpulseaudio }:
- 
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     libPath = stdenv.lib.makeLibraryPath [
-         libcxx systemd libpulseaudio
-         stdenv.cc.cc alsaLib atk cairo cups dbus expat fontconfig freetype
--        gdk_pixbuf glib gnome3.gconf gnome3.gtk2 libnotify libX11 libXcomposite
-+        gdk_pixbuf glib gnome3.gconf gtk2 libnotify libX11 libXcomposite
-         libXcursor libXdamage libXext libXfixes libXi libXrandr libXrender
-         libXtst nspr nss libxcb pango systemd libXScrnSaver
-      ];
+This is a bugfix release. See https://www.wireshark.org/docs/relnotes/wireshark-2.4.7.html for
+release information.
+
+Once merged, I’ll port it to 18.03.
+
+I’ll work shortly into updating master to the 2.6 branch.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41175
+base-commit: de897baceae1783e50bb47d7bdd3396b36c58cdd
