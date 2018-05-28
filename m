@@ -1,33 +1,41 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver: 5.0.5 -> 5.0.6 (18.03)
-Date: Mon, 28 May 2018 00:16:58 +0000
-Message-ID: <41159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver: 5.0.5 -> 5.0.6
+Date: Mon, 28 May 2018 00:16:59 +0000
+Message-ID: <41159.patch.d3f070fa9957@nixpkgs.nixlore.dev>
+In-Reply-To: <41159@nixpkgs.nixlore.dev>
+References: <41159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41159/commits/d3f070fa995756ef5fdf866324f86cfa0472a5d3
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
- * [Updates dbeaver 5.0.6](https://dbeaver.io/2018/05/27/dbeaver-5-0-6/).
-
-This cherry-picks #41158
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 7b744c928767b4c3348fa0542f6918fef2162dc8)
 ---
+ pkgs/applications/misc/dbeaver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41159
-base-commit: 30ff9ca195823b7f0279b550b7e506e19f57c64d
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index 23b98200d142..b7acd297d3ee 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "dbeaver-ce-${version}";
+-  version = "5.0.5";
++  version = "5.0.6";
+ 
+   desktopItem = makeDesktopItem {
+     name = "dbeaver";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
+-    sha256 = "1rcskrv8d3rjcfcn1sxzcaxnvmzgdsbjc9m11li8i4rln712ysza";
++    sha256 = "12crrazlfzvr1c6y33z7v4z7ip9pjbzki8cw15v5d2irkpa710ky";
+   };
+ 
+   installPhase = ''
