@@ -1,33 +1,44 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typora: gnome2 cleanup
-Date: Mon, 28 May 2018 10:54:17 +0000
-Message-ID: <41167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typora: gnome2 cleanup
+Date: Mon, 28 May 2018 10:54:18 +0000
+Message-ID: <41167.patch.2dd9b228bd98@nixpkgs.nixlore.dev>
+In-Reply-To: <41167@nixpkgs.nixlore.dev>
+References: <41167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41167/commits/2dd9b228bd98f771af42678e9e6b4f05e95d1274
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Removed/updated gnome2 references (Part of #39976).
-Also git indoctrination stayed me from doing this in #41125
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/typora/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41167
-base-commit: e1b501a7f66f5b9ead02db1240da27fc2bb5c6f6
+diff --git a/pkgs/applications/editors/typora/default.nix b/pkgs/applications/editors/typora/default.nix
+index 3513888f74fb..efde7242793d 100644
+--- a/pkgs/applications/editors/typora/default.nix
++++ b/pkgs/applications/editors/typora/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchurl, dpkg, lib, glib, dbus, makeWrapper, gnome2, gnome3, gtk3, atk, cairo
+-, freetype, fontconfig, nspr, nss, xorg, alsaLib, cups, expat, udev, wrapGAppsHook }:
++{ stdenv, fetchurl, dpkg, lib, glib, dbus, makeWrapper, gnome3, gtk3, atk, cairo, pango
++, gdk_pixbuf, freetype, fontconfig, nspr, nss, xorg, alsaLib, cups, expat, udev, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   name = "typora-${version}";
+@@ -20,10 +20,9 @@ stdenv.mkDerivation rec {
+ 
+     rpath = stdenv.lib.makeLibraryPath [
+       alsaLib
+-      gnome2.GConf
+-      gnome2.gtk
+-      gnome2.gdk_pixbuf
+-      gnome2.pango
++      gnome3.gconf
++      gdk_pixbuf
++      pango
+       gnome3.defaultIconTheme
+       expat
+       gtk3
