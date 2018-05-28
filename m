@@ -1,41 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] messenger-for-desktop: use toplevel gtk2 and gdk_pixbuf
-Date: Mon, 28 May 2018 00:32:10 +0000
-Message-ID: <41160.patch.6dc5c2e95e57@nixpkgs.nixlore.dev>
-In-Reply-To: <41160@nixpkgs.nixlore.dev>
-References: <41160@nixpkgs.nixlore.dev>
+Subject: cmake.x86_64-darwin broken, now requires ApplicationServices
+Date: Mon, 28 May 2018 00:34:31 +0000
+Message-ID: <41161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41160/commits/6dc5c2e95e577d2ec857c9be6d3f861d2fe4beae
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41161
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/messenger-for-desktop/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/instant-messengers/messenger-for-desktop/default.nix b/pkgs/applications/networking/instant-messengers/messenger-for-desktop/default.nix
-index c04a18108ba0..5713b618b8d3 100644
---- a/pkgs/applications/networking/instant-messengers/messenger-for-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/messenger-for-desktop/default.nix
-@@ -1,6 +1,6 @@
- {
-   stdenv, fetchurl, dpkg, alsaLib, atk, cairo, pango, cups, curl, dbus, expat,
--  fontconfig, freetype, glib, gnome3, libnotify, nspr, nss, systemd, xorg
-+  fontconfig, freetype, glib, gnome3, gtk2, gdk_pixbuf, libnotify, nspr, nss, systemd, xorg
- }:
- 
- with stdenv.lib;
-@@ -21,8 +21,8 @@ let
-     freetype
-     glib
-     gnome3.gconf
--    gnome3.gdk_pixbuf
--    gnome3.gtk2
-+    gdk_pixbuf
-+    gtk2
-     pango
-     libnotify
-     nspr
+After  https://gitlab.kitware.com/cmake/cmake/commit/5de37a4a6474fa569e2ac28d5e9c164b6e7d2f46, CMake needs to be built with ApplicationServices. At one time we did this but it was decided to avoid putting a proprietary dependency in such a core package. Should we file an issue with CMake?
+
+https://hydra.nixos.org/build/74954644/nixlog/1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41161
