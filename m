@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spl, zfs: 0.7.8 -> 0.7.9, unstable to latest
-Date: Mon, 28 May 2018 20:05:06 +0000
-Message-ID: <41093.merged.1527537906@nixpkgs.nixlore.dev>
-In-Reply-To: <41093@nixpkgs.nixlore.dev>
-References: <41093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freecad: 0.16.6712 -> 0.17
+Date: Mon, 28 May 2018 20:08:40 +0000
+Message-ID: <41139.c392596148@nixpkgs.nixlore.dev>
+In-Reply-To: <41139@nixpkgs.nixlore.dev>
+References: <41139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41093
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41139#issuecomment-392596148
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5a088bf2b1b03081d64c5a2949e79d8f50e357f.
+I have packaged the MED file lib. I'm not certain though if the category is correct, esp. as there are some user space utils installed with it.
+
+Things that still need to be done:
+
+- [x] Don't install the test files to bin for lib med file
+- [x] Run those tests if possible
+- [x] Exposed used MPI implementation
+- [ ] optional: expose med file optional dependencies (mpi, python, fortran)
