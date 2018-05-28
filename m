@@ -1,33 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgdiplus: fix build
-Date: Mon, 28 May 2018 20:57:36 +0000
-Message-ID: <41187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgdiplus: fix build
+Date: Mon, 28 May 2018 20:57:37 +0000
+Message-ID: <41187.patch.98a4fbf85744@nixpkgs.nixlore.dev>
+In-Reply-To: <41187@nixpkgs.nixlore.dev>
+References: <41187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41187/commits/98a4fbf85744e7b6cbe8083c8ebee239b65c7b64
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`libgdiplus` was broken after b22cc53db147cdbfe84ffbc344143bf1e8c1e515
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+was broken after b22cc53db147cdbfe84ffbc344143bf1e8c1e515
 ---
+ pkgs/development/libraries/libgdiplus/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41187
-base-commit: 29f75982a675d8395777150a281648d9d53b5704
+diff --git a/pkgs/development/libraries/libgdiplus/default.nix b/pkgs/development/libraries/libgdiplus/default.nix
+index d3a21ee7fa29..79f49c629b86 100644
+--- a/pkgs/development/libraries/libgdiplus/default.nix
++++ b/pkgs/development/libraries/libgdiplus/default.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+ 
+   patchFlags = "-p0";
+ 
++  hardeningDisable = [ "format" ];
++
+   buildInputs =
+     [ pkgconfig glib cairo fontconfig libtiff giflib
+       libjpeg libpng libXrender libexif
