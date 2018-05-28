@@ -1,17 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminus: gnome2 cleanup
-Date: Mon, 28 May 2018 17:34:22 +0000
-Message-ID: <41173.c392575630@nixpkgs.nixlore.dev>
-In-Reply-To: <41173@nixpkgs.nixlore.dev>
-References: <41173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: gnome2 cleanup
+Date: Mon, 28 May 2018 17:36:18 +0000
+Message-ID: <41174.rc191250712@nixpkgs.nixlore.dev>
+In-Reply-To: <41174.rc191239721@nixpkgs.nixlore.dev>
+References: <41174@nixpkgs.nixlore.dev> <41174.rc191239721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41173#issuecomment-392575630
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41174#discussion_r191250712
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we could really use mkElectronDerivation function to stop repeating ourselves.
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+> @@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+>      libPath = stdenv.lib.makeLibraryPath [
+>          libcxx systemd libpulseaudio
+>          stdenv.cc.cc alsaLib atk cairo cups dbus expat fontconfig freetype
+> -        gdk_pixbuf glib gnome2.GConf gtk2 libnotify libX11 libXcomposite
+> +        gdk_pixbuf glib gnome3.gconf gnome3.gtk2 libnotify libX11 libXcomposite
 
-Ahh music too my ears. They are way too many expressions that look just like this one.
+Just `gtk2`, just like `gtk3`.
