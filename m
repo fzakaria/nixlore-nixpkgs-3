@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/scripts/update-python-libraries: support fetchFromGitHub
-Date: Mon, 28 May 2018 08:30:49 +0000
-Message-ID: <41149.rc191144399@nixpkgs.nixlore.dev>
-In-Reply-To: <41149.rc191124238@nixpkgs.nixlore.dev>
-References: <41149@nixpkgs.nixlore.dev> <41149.rc191124238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 5.0.5 -> 5.0.6
+Date: Mon, 28 May 2018 08:45:26 +0000
+Message-ID: <41158.merged.1527497126@nixpkgs.nixlore.dev>
+In-Reply-To: <41158@nixpkgs.nixlore.dev>
+References: <41158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41149#discussion_r191144399
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41158
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
-> @@ -169,7 +182,24 @@ def _get_latest_version_pypi(package, extension, current_version, target):
-> [...]
-> +        release = github.get_user(owner).get_repo(repo).get_latest_release()
-> +        tag = release.tag_name
-> +        # TODO: more fine-grained parsing, possibly using the info from the 'rev' attribute
-> +        if tag[0] == 'v':
-> +            version = tag[1:]
-> +        else:
-> +            version = tag
-> +        sha256 = nix_prefetch_github(owner=owner, repo=repo, rev=tag)['sha256']
-
-No need for that. I was just hoping we could use the API instead of having to perform a download :)
+Merged into master as 9f447261c4906be94be8b1171f4cffe4993abfa5.
