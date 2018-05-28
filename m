@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] s-tar: init at 1.5.3
-Date: Mon, 28 May 2018 09:56:36 +0000
-Message-ID: <40771.merged.1527501396@nixpkgs.nixlore.dev>
-In-Reply-To: <40771@nixpkgs.nixlore.dev>
-References: <40771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] invoice2data: init at 0.2.93
+Date: Mon, 28 May 2018 11:39:15 +0000
+Message-ID: <40925.c392504000@nixpkgs.nixlore.dev>
+In-Reply-To: <40925@nixpkgs.nixlore.dev>
+References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40771
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925#issuecomment-392504000
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 347cc5015c57b3002b07ba7b568d37433e0636a8.
+@FRidh Not really sure if it is used as a lib or an application, but according to the [use case of the package](http://193.40.244.77/idu0080/wp-content/uploads/2016/03/UBL%20ODOO%20connect%202016.pdf) i would say it is more used as an app. 
+Thanks for the review.
