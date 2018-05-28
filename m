@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.network.enable: udhcpc does only three retries, logic finicky
-Date: Mon, 28 May 2018 08:14:55 +0000
-Message-ID: <41012.c392454724@nixpkgs.nixlore.dev>
-In-Reply-To: <41012@nixpkgs.nixlore.dev>
-References: <41012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] s-tar: init at 1.5.3
+Date: Mon, 28 May 2018 09:52:24 +0000
+Message-ID: <40771.c392479365@nixpkgs.nixlore.dev>
+In-Reply-To: <40771@nixpkgs.nixlore.dev>
+References: <40771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41012#issuecomment-392454724
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40771#issuecomment-392479365
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wanted to halt boot until a passphrase was provided over SSH
-
-That’s exactly my use-case as well, and I assume it’s a common one. Setting it to infinite retries by defaul sounds like a good idea then?
+@GrahamcOfBorg  build s-tar
