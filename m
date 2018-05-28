@@ -1,15 +1,18 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.93.1.16 -> 3.93.1.18
-Date: Mon, 28 May 2018 18:11:21 +0000
-Message-ID: <41124.merged.1527531081@nixpkgs.nixlore.dev>
-In-Reply-To: <41124@nixpkgs.nixlore.dev>
-References: <41124@nixpkgs.nixlore.dev>
+Subject: Re: Linking frameworks on macOS fails in sandboxed mode
+Date: Mon, 28 May 2018 18:13:58 +0000
+Message-ID: <41099.c392581183@nixpkgs.nixlore.dev>
+In-Reply-To: <41099@nixpkgs.nixlore.dev>
+References: <41099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41124
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41099#issuecomment-392581183
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85016ec3d15648f6468dda1ee872dbc828d44f1f.
+@LnL7 Why does dmd 2.079.0 build on hydra currently then?
+AFAIK hydra always builds with sandboxing enabled so it shouldn't build there too.
+See https://hydra.nixos.org/build/74739400 for example.
+Is it a problem with the versions used on the system? To me it seems machine specific for now.
