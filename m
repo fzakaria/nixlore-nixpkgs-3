@@ -1,22 +1,20 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mount option x-systemd.makefs fails due to hardcoded path
-Date: Mon, 28 May 2018 15:36:05 +0000
-Message-ID: <41180@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_emacs:_25.3_=E2=86=92_26.1?=
+Date: Mon, 28 May 2018 15:37:00 +0000
+Message-ID: <41181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41180
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41181
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-/nix/store/gnz7xgrh04jarccmc2in0panz7c6lxya-systemd-237/lib/systemd/systemd-makefs
+###### Motivation for this change
+New Emacs release!
 
-systemd-makefs[13822]: /sbin/mkfs.ext4 is not executable: No such file or directory
-```
-There is probably the same issue with x-systemd.growfs
+Note: Macport still needs to be updated. Waiting on mituharu for release.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41180
+GitHub: https://github.com/NixOS/nixpkgs/pull/41181
+base-commit: 9424d155612c2a4452ca55ada6dad9a668326e93
