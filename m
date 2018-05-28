@@ -1,31 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pandaman64" <pandaman64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_emacs:_25.3_=E2=86=92_26.1?=
-Date: Mon, 28 May 2018 16:55:48 +0000
-Message-ID: <41181.c392570135@nixpkgs.nixlore.dev>
-In-Reply-To: <41181@nixpkgs.nixlore.dev>
-References: <41181@nixpkgs.nixlore.dev>
+Subject: pythonPackages.cairocffi is broken
+Date: Mon, 28 May 2018 17:11:02 +0000
+Message-ID: <41183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41181#issuecomment-392570135
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41183
+X-GitHub-Login: pandaman64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41181&attempt_id=7e1bf0b1-cee8-4a3b-8a54-274e85f1dfde)
+## Issue description
+A test of `cairocffi` fails due to a segmentation fault, causing building cairocffi impossible.
 
-Attempted: emacs
 
-Partial log (click to expand)
+### Steps to reproduce
+Clone the latest upstream. Then,
 ```
-test [run-pass] run-pass/deriving-via-extension-hash-struct.rs ... ok
-test [run-pass] run-pass/deriving-show.rs ... ok
-test [run-pass] run-pass/deriving-via-extension-struct-empty.rs ... ok
-test [run-pass] run-pass/deriving-show-2.rs ... ok
-building of '/nix/store/iwv52k8g0r4brn2dpc10zhz7y40q245s-rustc-1.25.0.drv' timed out after 4000 seconds
-cannot build derivation '/nix/store/m1w2n07q9js00hbxw8r9g96v9r6pfrfs-cargo-0.26.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/hs4ykgrrnkbdixyli7q9z5m5j7yxy7xa-librsvg-2.42.4.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/07081isg4q5km0abr0kmy1f98y6xidgc-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/nij5pfvpz4k8jl6mmlavjg6dgh6bql2m-emacs-26.1.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/nij5pfvpz4k8jl6mmlavjg6dgh6bql2m-emacs-26.1.drv' failed
+$ nix-build -A pythonPackages.cairocffi
 ```
+or
+```
+$ nix-build -A python3Packages.cairocffi
+```
+
+## Technical details
+Logs:
+(python2) https://pastebin.com/BEig2Li2
+(python3) https://pastebin.com/mseEACEj
+
+Both of them fails at the same line.
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+$ nix-shell -p nix-info --run 'nix-info -m'
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.29, NixOS, 18.09pre133640.ea145b68a01 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(pan): `"nixpkgs-18.09pre133932.ee28e35ba37"`
+ - channels(root): `"nixos-18.09pre133640.ea145b68a01"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41183
