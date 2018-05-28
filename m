@@ -1,488 +1,759 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] qemu_test: Add NixOS test UI module
-Date: Mon, 28 May 2018 07:07:37 +0000
-Message-ID: <41165.patch.946b783ac21c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] qemu_test: Add video encoder
+Date: Mon, 28 May 2018 07:07:38 +0000
+Message-ID: <41165.patch.c899b06ac5fd@nixpkgs.nixlore.dev>
 In-Reply-To: <41165@nixpkgs.nixlore.dev>
 References: <41165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165/commits/946b783ac21c4b6eb1999eeec9a21fb498613ac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165/commits/c899b06ac5fdc6d95fbdbbfa9d026634a8896d5f
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now this is a module that encodes every frame delta from QEMU to
-an intermediate format so that we can use FFmpeg to encode it into a
-proper video.
+This tool converts the intermediate format that we now get from QEMU
+when running with --nixos-test outfile into any video format that can be
+played by most video players, particularly web browsers when watching
+the videos on Hydra.
 
-In the end, the goal is to have videos of the graphical machine output
-for the NixOS tests, which is especially useful in tests involving X
-where we're basically blind when we run into a race condition or a
-loaded Hydra node causes the test to fail.
+The video format to be used is determined by the output file name, so
+it's easy to change it to a different format rather than WebM (which is
+the format this was designed for) by simply changing the file name.
 
-The reason why I picked the approach to use an intermediate format and
-encode it properly later is based on my benchmarks of some seemingly
-simple approaches I tried before.
-
-First of all I tried to search the web for solutions that already
-existed and found a few, but they weren't really suitable:
-
-  * Use the screendump QMP command to collect frames from the VM, which
-    works to some degree but it misses frames.
-  * Enable SPICE[1] and capture video from the server, which I actually
-    tried to implement before the next option. However, existing
-    solutions for capturing video off a SPICE server are rare and when
-    testing with my own PoC implementation, I got frame drops as well
-    and I didn't manage to capture early boot.
-  * Try a patch[2] from the QEMU development mailing list, which adds a
-    HMP command to capture and encode it directly to a video. This was
-    the slowest option of all and it even lead to test failures because
-    we got a timeout during VM startup.
-  * Similar results to SPICE I had when capturing video using VNC and
-    VncProxy[3].
-
-So I dug through the QEMU code base and found out that UI modules get
-frame deltas from Pixman, which is perfect for us, because we're not
-losing frames and it also allows direct access to pixel data. It also is
-fast and I couldn't even properly benchmark the overhead properly as
-tests usually tend to vary in speed for a few seconds.
-
-Before actually writing our own intermediate format, I tried to use an
-existing format that would be suitable for us. The requirements for this
-format would be to support different frame sizes and variable
-framerates, plus it needs to be very fast to encode.
-
-While asking in the #ffmpeg channel on freenode, the best format for
-these requirements would be using the NUT[4] format (thanks to "furq"
-for the suggestion). However while reading the format specification I
-came to the realisation that our requirements are so simple that even
-NUT is complicated in comparison, which is why I written our own format.
-
-The specification is as follows:
-
-  The first byte (the opcode) is either an 'S' (0x53, for "switch") or
-  an 'U' (0x55, for "update") and determines the format of the following
-  data.
-
-  A "switch" is a surface change, like eg. a resize of the display and
-  the data following the opcode are the dimensions (width and height,
-  both are unsigned 32 bit integers), format (unsigned 8 bit integer)
-  and bytes per pixel (unsigned 8 bit integer, currently either 2 or 4)
-  of the surface.
-
-  An "update" is a portion of the region that has changed since the last
-  update and it's followed by X, Y, width and height (all 32 bit
-  unsigned integers) coordinates of the updated region, the absolute
-  time (64 bit unsigned integer) and the raw frame data afterwards. Note
-  that we don't provide a length here, because we can infer that from
-  the bytes per pixel of the last "switch" packet and the coordinates.
-
-  All of the data is in the native endian format of the host processor
-  architecture, which is not a problem, because encoding of the final
-  video will take place on the same processor architecture.
-
-All of the data is also gzip compressed, so that we don't accumulate
-gigabytes of frame data during test runs.
-
-I also moved the qemu_test expression out of the default.nix of the main
-qemu expression, so that when we improve this we don't accidentally
-break stuff for users of the normal QEMU.
-
-[1]: https://www.spice-space.org/
-[2]: https://lists.gnu.org/archive/html/qemu-devel/2017-05/msg00865.html
-[3]: https://github.com/amitbet/vncproxy
-[4]: https://ffmpeg.org/~michael/nut.txt
+I also have to give credit to "kepstin" from the #ffmpeg channel on
+freenode for helping with the rescaling of the presentation timestamp.
 
 Signed-off-by: aszlig <aszlig@nix.build>
 ---
- .../virtualization/qemu/default.nix           |   7 +-
- .../virtualization/qemu/nixos-test-ui.c       | 241 ++++++++++++++++++
- .../virtualization/qemu/nixos-test-ui.patch   | 107 ++++++++
- 3 files changed, 354 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/virtualization/qemu/nixos-test-ui.c
- create mode 100644 pkgs/applications/virtualization/qemu/nixos-test-ui.patch
+ .../virtualization/qemu/default.nix           |  18 +-
+ .../virtualization/qemu/encode-video.c        | 678 ++++++++++++++++++
+ 2 files changed, 694 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/virtualization/qemu/encode-video.c
 
 diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 719b62f93008..20c45ae9d832 100644
+index 20c45ae9d832..41e3ab8e2c34 100644
 --- a/pkgs/applications/virtualization/qemu/default.nix
 +++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -128,12 +128,17 @@ stdenv.mkDerivation (finalAttrs: {
-       revert = true;
-     })
-   ]
--  ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch;
-+  ++ lib.optionals nixosTestRunner [
-+    ./force-uid0-on-9p.patch
-+    ./nixos-test-ui.patch
-+  ];
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, fetchpatch, python3Packages, zlib, pkg-config, glib, buildPackages
+-, pixman, vde2, alsa-lib, texinfo, flex
++, pixman, vde2, alsa-lib, texinfo, flex, runCommandCC
+ , bison, lzo, snappy, libaio, libtasn1, gnutls, nettle, curl, ninja, meson, sigtool
+-, makeWrapper, removeReferencesTo
++, makeWrapper, removeReferencesTo, ffmpeg_4
+ , attr, libcap, libcap_ng, socat, libslirp
+ , CoreServices, Cocoa, Hypervisor, rez, setfile, vmnet
+ , guestAgentSupport ? with stdenv.hostPlatform; isLinux || isNetBSD || isOpenBSD || isSunOS || isWindows
+@@ -41,6 +41,17 @@
  
-   postPatch = ''
-     # Otherwise tries to ensure /var/run exists.
-     sed -i "/install_emptydir(get_option('localstatedir') \/ 'run')/d" \
-         qga/meson.build
+ let
+   hexagonSupport = hostCpuTargets == null || lib.elem "hexagon" hostCpuTargets;
++
++  videoEncoder = runCommandCC "nixos-test-encode-video" {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [ ffmpeg_4 zlib ];
++    pkgconfigLibs = [
++      "libavformat" "libavcodec" "libavutil" "libswscale" "zlib"
++    ];
++  } ''
++    $CC -Wall $(pkg-config $pkgconfigLibs --libs --cflags) \
++      ${./encode-video.c} -o "$out"
++  '';
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -246,6 +257,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
+   postInstall = ''
+     ln -s $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} $out/bin/qemu-kvm
 +  '' + lib.optionalString nixosTestRunner ''
-+    cat ${./nixos-test-ui.c} > ui/nixos-test.c
++    install -vD ${lib.escapeShellArg videoEncoder} \
++      "$out/bin/nixos-test-encode-video"
    '';
  
-   preConfigure = ''
-diff --git a/pkgs/applications/virtualization/qemu/nixos-test-ui.c b/pkgs/applications/virtualization/qemu/nixos-test-ui.c
+   passthru = {
+diff --git a/pkgs/applications/virtualization/qemu/encode-video.c b/pkgs/applications/virtualization/qemu/encode-video.c
 new file mode 100644
-index 000000000000..841f64a5c01b
+index 000000000000..9b0d46d6fea6
 --- /dev/null
-+++ b/pkgs/applications/virtualization/qemu/nixos-test-ui.c
-@@ -0,0 +1,241 @@
-+#include "qemu/osdep.h"
-+#include "qemu/help-texts.h"
-+#include "qemu/timer.h"
-+#include "ui/console.h"
++++ b/pkgs/applications/virtualization/qemu/encode-video.c
+@@ -0,0 +1,678 @@
++#include <fcntl.h>
++#include <stdbool.h>
++#include <byteswap.h>
++
++#include <libavformat/avformat.h>
++#include <libswscale/swscale.h>
 +
 +#include <zlib.h>
 +
-+static DisplayChangeListener *dcl;
-+static gzFile output_video;
++struct bound_info {
++    uint32_t width;
++    uint32_t height;
++    uint64_t start_time;
++    size_t frames;
++};
 +
-+/* These values are directly used in our intermediate format so that they can
-+ * later be mapped back in avutil. The constants here are just so that we have
-+ * the same naming conventions as avutil.
-+ *
-+ * Note also, that this is used in an uint8_t so be careful to not overflow and
-+ * also make sure that in case it is a packed pixel format it needs to be big
-+ * endian. The necessary conversion for little endian systems is done when we
-+ * encode it into a more common video format.
++struct packet_switch {
++    uint32_t width;
++    uint32_t height;
++    enum AVPixelFormat format;
++    uint8_t bpp;
++};
++
++struct packet_update {
++    uint32_t x;
++    uint32_t y;
++    uint32_t w;
++    uint32_t h;
++    uint64_t timestamp;
++    size_t datalen;
++};
++
++/* Use AVIO to open the file if the URL is pointing to a file instead of for
++ * example streaming it over network.
 + */
-+#define AV_PIX_FMT_RGB555BE 1
-+#define AV_PIX_FMT_RGB565BE 2
-+#define AV_PIX_FMT_0RGB     3
-+#define AV_PIX_FMT_RGB0     4
-+#define AV_PIX_FMT_BGR0     5
-+
-+static bool write_packet(void *buf, size_t len)
++static bool maybe_open_avio(AVFormatContext *context, const char *uri)
 +{
-+    int i, written;
++    int ret;
 +
-+    for (i = 0; i < len; i += written) {
-+        written = gzwrite(output_video, buf + i, len - i);
-+        if (written <= 0) {
-+            fputs("Error writing compressed video packet.\n", stderr);
-+            return false;
-+        }
++    if (context->oformat->flags & AVFMT_NOFILE)
++        return true;
++
++    if ((ret = avio_open(&context->pb, uri, AVIO_FLAG_WRITE)) < 0) {
++        fprintf(stderr, "Unable to open '%s': %s\n", uri, av_err2str(ret));
++        return false;
 +    }
 +
 +    return true;
 +}
 +
-+static void nixos_test_update(DisplayChangeListener *dcl,
-+                              int x, int y, int w, int h)
++/* Close AVIO if the passed URL is a file. */
++static void maybe_close_avio(AVFormatContext *context)
 +{
-+    DisplaySurface *surf = qemu_console_surface(dcl->con);
-+    uint32_t x32 = x, y32 = y, w32 = w, h32 = h;
-+    uint64_t timestamp;
-+    size_t offset, datalen;
-+    void *buf, *bufp, *sdata;
-+
-+    if (surf == NULL)
++    if (context->oformat->flags & AVFMT_NOFILE)
 +        return;
 +
-+    timestamp = qemu_clock_get_ns(QEMU_CLOCK_REALTIME);
-+    offset = surface_bytes_per_pixel(surf) * x + surface_stride(surf) * y;
-+    datalen = surface_bytes_per_pixel(surf) * w * h;
-+
-+    /* Bitstring: <<Op:8, X:32, Y:32, W:32, H:32, Time:64, Data/binary>>
-+     * Length:    1 + 4 + 4 + 4 + 4 + 8 + DataLen = 25 + DataLen
-+     */
-+    buf = g_malloc(25 + datalen);
-+    *(char*)buf = 'U';
-+    memcpy(buf + 1,  &x32,       4);
-+    memcpy(buf + 5,  &y32,       4);
-+    memcpy(buf + 9,  &w32,       4);
-+    memcpy(buf + 13, &h32,       4);
-+    memcpy(buf + 17, &timestamp, 8);
-+
-+    bufp = buf + 25;
-+    sdata = surface_data(surf) + offset;
-+
-+    /* Extract only the data of the rectangle but also taking stride into
-+     * account, so we don't need to handle padding while encoding this
-+     * intermediate format into a common video format.
-+     */
-+    while (h-- > 0) {
-+        memcpy(bufp, sdata, w * surface_bytes_per_pixel(surf));
-+        sdata += surface_stride(surf);
-+        bufp += w * surface_bytes_per_pixel(surf);
-+    }
-+
-+    if (!write_packet(buf, 25 + datalen)) {
-+        g_free(buf);
-+        exit(1);
-+    }
-+    g_free(buf);
++    avio_closep(&context->pb);
 +}
 +
-+static void nixos_test_switch(DisplayChangeListener *dcl,
-+                              DisplaySurface *new_surface)
++/* Read bytes from the input stream with the given length and allocate a buffer
++ * large enough.
++ */
++static void *alloc_read(gzFile ifile, size_t len)
 +{
 +    void *buf;
-+    uint32_t width, height;
-+    uint8_t format, bpp;
++    int i, readlen;
 +
-+    if (new_surface == NULL)
-+        return;
-+
-+    width = surface_width(new_surface);
-+    height = surface_height(new_surface);
-+    bpp = surface_bytes_per_pixel(new_surface);
-+
-+    switch (new_surface->format) {
-+        case PIXMAN_x1r5g5b5: format = AV_PIX_FMT_RGB555BE; break;
-+        case PIXMAN_r5g6b5:   format = AV_PIX_FMT_RGB565BE; break;
-+        case PIXMAN_x8r8g8b8: format = AV_PIX_FMT_0RGB;     break;
-+        case PIXMAN_r8g8b8x8: format = AV_PIX_FMT_RGB0;     break;
-+        case PIXMAN_b8g8r8x8: format = AV_PIX_FMT_BGR0;     break;
-+        default: return;
++    if ((buf = malloc(len)) == NULL) {
++        fprintf(stderr, "Unable to allocate buffer for "
++                "intermediate video packet: %s\n", strerror(errno));
++        return NULL;
 +    }
 +
-+    /* Bitstring: <<Op:8, Width:32, Height:32, Format:8, BPP:8>>
-+     * Length:    1 + 4 + 4 + 1 + 1 = 11
-+     */
-+    buf = g_malloc(11);
-+    *(char*)buf = 'S';
-+    memcpy(buf + 1,  &width,  4);
-+    memcpy(buf + 5,  &height, 4);
-+    memcpy(buf + 9,  &format, 1);
-+    memcpy(buf + 10, &bpp,    1);
-+
-+    if (!write_packet(buf, 11)) {
-+        g_free(buf);
-+        exit(1);
++    for (i = 0; i < len; i += readlen) {
++        readlen = gzread(ifile, buf + i, len - i);
++        if (readlen <= 0) {
++            fprintf(stderr, "Unable to read intermediate video packet with "
++                    "size %zu\n", len - i);
++            free(buf);
++            return NULL;
++        }
 +    }
-+    g_free(buf);
 +
-+    /* We have a new surface (or a resize), so we need to send an update for
-+     * the whole new surface size to make sure we don't get artifacts from the
-+     * old surface. */
-+    nixos_test_update(dcl, 0, 0, surface_width(new_surface),
-+                      surface_height(new_surface));
++    return buf;
 +}
 +
-+static void nixos_test_refresh(DisplayChangeListener *dcl)
++/* The packed pixel format from QEMU (and thus Pixman) is using 2 or 4 byte
++ * sequences which are in native host byte order. FFmpeg on the other hand
++ * expects 8-bit sequences, so we need to convert it to big endian as all of
++ * the pixel formats we've choosen for FFmpeg are big endian (either explicitly
++ * or implicitly).
++ */
++static bool convert_endian(void *data, size_t len, uint8_t bpp)
 +{
-+    graphic_hw_update(dcl->con);
-+}
++    const uint16_t endian_test = 1;
 +
-+static bool nixos_test_check_format(DisplayChangeListener *dcl,
-+                                    pixman_format_code_t format)
-+{
-+    switch (format) {
-+        case PIXMAN_x1r5g5b5:
-+        case PIXMAN_r5g6b5:
-+        case PIXMAN_x8r8g8b8:
-+        case PIXMAN_r8g8b8x8:
-+        case PIXMAN_b8g8r8x8:
-+            return true;
++    if (*(uint8_t*)&endian_test == 0)
++        return true;
++
++    switch (bpp) {
++        case 2:
++            for (int i = 0; i < len; ++i, data += bpp)
++                *(uint16_t*)data = bswap_16(*(uint16_t*)data);
++            break;
++        case 4:
++            for (int i = 0; i < len; ++i, data += bpp)
++                *(uint32_t*)data = bswap_32(*(uint32_t*)data);
++            break;
 +        default:
++            fprintf(stderr, "Unable to handle pixel byte size of %d.\n", bpp);
 +            return false;
 +    }
++    return true;
 +}
 +
-+static const DisplayChangeListenerOps dcl_ops = {
-+    .dpy_name             = "nixos-test",
-+    .dpy_gfx_update       = nixos_test_update,
-+    .dpy_gfx_switch       = nixos_test_switch,
-+    .dpy_gfx_check_format = nixos_test_check_format,
-+    .dpy_refresh          = nixos_test_refresh,
-+};
-+
-+static void nixos_test_cleanup(void)
++static AVFrame *alloc_frame(enum AVPixelFormat pix_fmt, uint32_t width,
++                            uint32_t height)
 +{
-+    gzclose_w(output_video);
++    AVFrame *frame;
++
++    if ((frame = av_frame_alloc()) == NULL)
++        return NULL;
++
++    frame->format = pix_fmt;
++    frame->width  = width;
++    frame->height = height;
++
++    if (av_frame_get_buffer(frame, 0) < 0) {
++        fprintf(stderr, "Could not allocate frame data.\n");
++        return NULL;
++    }
++
++    return frame;
 +}
 +
-+#define HEADER \
-+    "# This file contains raw frame data in an internal format used by\n" \
-+    "# the 'nixos-test' QEMU UI module optimized for low overhead.\n" \
-+    "#\n" \
-+    "# In order to get this into a format that's actually watchable,\n" \
-+    "# please use the 'nixos-test-encode-video' binary from the\n" \
-+    "# 'qemu_test' package to encode it into another video format.\n" \
-+    "#\n"
-+
-+static void nixos_test_display_init(DisplayState *ds, DisplayOptions *o)
++/* Parse a switch packet (indicated by an 'S' byte).
++ *
++ * The format is (numbers after colons are bit sizes):
++ *
++ * <<Width:32, Height:32, Format:8, BPP:8>>
++ */
++static struct packet_switch *parse_switch(gzFile ifile)
 +{
-+    int outfd;
-+    QemuConsole *con;
++    void *buf;
++    struct packet_switch *out;
++    uint8_t tmp_format;
 +
-+    outfd = qemu_open_old(
-+        o->capture_file,
-+        O_WRONLY | O_CREAT | O_APPEND | O_BINARY,
-+        0666
-+    );
++    if ((buf = alloc_read(ifile, 10)) == NULL)
++        return NULL;
 +
-+    if (outfd < 0) {
-+        fprintf(stderr, "Failed to open file '%s' for video capture: %s\n",
-+                o->capture_file, strerror(errno));
-+        exit(1);
++    if ((out = malloc(sizeof(struct packet_switch))) == NULL) {
++        fprintf(stderr, "Unable to allocate packet_switch: %s\n",
++                strerror(errno));
++        free(buf);
++        return NULL;
 +    }
 +
-+    /* When at the beginning of the file, let's write a short description about
-+     * the file in question so that people stumbling over it know what to do
-+     * with it.
-+     */
-+    if (lseek(outfd, 0, SEEK_END) == 0) {
-+        if (qemu_write_full(outfd, HEADER, sizeof(HEADER) -1) != sizeof HEADER)
-+            fprintf(stderr, "Unable to write video file header to '%s'.\n",
-+                    o->capture_file);
++    memcpy(&out->width,  buf,     4);
++    memcpy(&out->height, buf + 4, 4);
++    memcpy(&tmp_format,  buf + 8, 1);
++    memcpy(&out->bpp,    buf + 9, 1);
++
++    free(buf);
++
++    switch (tmp_format) {
++        case 1: out->format = AV_PIX_FMT_RGB555BE; break;
++        case 2: out->format = AV_PIX_FMT_RGB565BE; break;
++        case 3: out->format = AV_PIX_FMT_0RGB;     break;
++        case 4: out->format = AV_PIX_FMT_RGB0;     break;
++        case 5: out->format = AV_PIX_FMT_BGR0;     break;
++        default:
++            fprintf(stderr, "Unknown pixel format %d in switch directive.\n",
++                    tmp_format);
++            free(out);
++            return NULL;
 +    }
 +
-+    /* We're using gzip here because we have a lot of repetition in frame data
-+     * and a test run without compressing the intermediate format can easily
-+     * grow to a few gigabytes, which will also cause slowdowns on slow disks.
-+     */
-+    if ((output_video = gzdopen(outfd, "ab1")) == NULL) {
-+        fprintf(stderr, "Unable to associate gzip stream with '%s'.\n",
-+                o->capture_file);
-+        qemu_close(outfd);
-+        exit(1);
-+    }
-+
-+    con = qemu_console_lookup_by_index(0);
-+    if (!con) {
-+        fputs("Unable to look up console 0.\n", stderr);
-+        exit(1);
-+    }
-+
-+    dcl = g_new0(DisplayChangeListener, 1);
-+    dcl->ops = &dcl_ops;
-+    dcl->con = con;
-+    register_displaychangelistener(dcl);
-+
-+    fprintf(stderr, "Capturing intermediate video stream to '%s'.\n",
-+            o->capture_file);
-+
-+    atexit(nixos_test_cleanup);
++    return out;
 +}
 +
-+static QemuDisplay qemu_display_nixos_test = {
-+    .type       = DISPLAY_TYPE_NIXOS_TEST,
-+    .init       = nixos_test_display_init,
-+};
-+
-+static void register_nixos_test(void)
++/* Parse an update packet (indicated by an 'U' byte).
++ *
++ * The format is (numbers after colons are bit sizes):
++ *
++ * <<Op:8, X:32, Y:32, W:32, H:32, Time:64>>
++ *
++ * The actual data length is determined by the given bytes per pixel
++ * and the width and height of the update packet, which is also saved
++ * into the returned struct.
++ */
++static struct packet_update *parse_update(gzFile ifile, uint8_t bpp)
 +{
-+    qemu_display_register(&qemu_display_nixos_test);
++    void *buf;
++    struct packet_update *out;
++
++    if ((buf = alloc_read(ifile, 24)) == NULL)
++        return NULL;
++
++    if ((out = malloc(sizeof(struct packet_update))) == NULL) {
++        fprintf(stderr, "Unable to allocate packet_update: %s\n",
++                strerror(errno));
++        free(buf);
++        return NULL;
++    }
++
++    memcpy(&out->x,         buf,      4);
++    memcpy(&out->y,         buf + 4,  4);
++    memcpy(&out->w,         buf + 8,  4);
++    memcpy(&out->h,         buf + 12, 4);
++    memcpy(&out->timestamp, buf + 16, 8);
++
++    free(buf);
++
++    out->datalen = out->w * bpp * out->h;
++
++    return out;
 +}
 +
-+type_init(register_nixos_test);
-diff --git a/pkgs/applications/virtualization/qemu/nixos-test-ui.patch b/pkgs/applications/virtualization/qemu/nixos-test-ui.patch
-new file mode 100644
-index 000000000000..f7ef9f144dba
---- /dev/null
-+++ b/pkgs/applications/virtualization/qemu/nixos-test-ui.patch
-@@ -0,0 +1,107 @@
-+diff --git a/qapi/ui.json b/qapi/ui.json
-+index 006616aa77..e83487caee 100644
-+--- a/qapi/ui.json
-++++ b/qapi/ui.json
-+@@ -1488,7 +1488,8 @@
-+     { 'name': 'curses', 'if': 'CONFIG_CURSES' },
-+     { 'name': 'cocoa', 'if': 'CONFIG_COCOA' },
-+     { 'name': 'spice-app', 'if': 'CONFIG_SPICE' },
-+-    { 'name': 'dbus', 'if': 'CONFIG_DBUS_DISPLAY' }
-++    { 'name': 'dbus', 'if': 'CONFIG_DBUS_DISPLAY' },
-++    { 'name': 'nixos-test' }
-+   ]
-+ }
-+ 
-+@@ -1515,6 +1516,7 @@
-+ { 'union'   : 'DisplayOptions',
-+   'base'    : { 'type'           : 'DisplayType',
-+                 '*full-screen'   : 'bool',
-++                '*capture-file'  : 'str',
-+                 '*window-close'  : 'bool',
-+                 '*show-cursor'   : 'bool',
-+                 '*gl'            : 'DisplayGLMode' },
-+diff --git a/qemu-options.hx b/qemu-options.hx
-+index 56efe3d153..9f86166cbc 100644
-+--- a/qemu-options.hx
-++++ b/qemu-options.hx
-+@@ -2073,6 +2073,7 @@ DEF("display", HAS_ARG, QEMU_OPTION_display,
-+ #if defined(CONFIG_COCOA)
-+     "-display cocoa[,show-cursor=on|off][,left-command-key=on|off]\n"
-+ #endif
-++    "-display nixos-test=<filename>\n"
-+     "-display none\n"
-+     "                select display backend type\n"
-+     "                The default display is equivalent to\n                "
-+@@ -2093,6 +2094,10 @@ SRST
-+     Select type of display to use. Use ``-display help`` to list the available
-+     display types. Valid values for type are
-+ 
-++    ``nixos-test``
-++        Write raw video frames into the given filename instead of displaying
-++        anything.
-++
-+     ``spice-app[,gl=on|off]``
-+         Start QEMU as a Spice server and launch the default Spice client
-+         application. The Spice server will redirect the serial consoles
-+@@ -2580,6 +2585,15 @@ SRST
-+         control requests.
-+ ERST
-+ 
-++DEF("nixos-test", HAS_ARG, QEMU_OPTION_nixos_test,
-++    "-nixos-test <filename>  shorthand for -display nixos-test=<filename>\n",
-++    QEMU_ARCH_ALL)
-++SRST
-++``-nixos-test filename``
-++    Instead of displaying anything, capture all the output as raw video frames
-++    into the file name given by ``filename``.
-++ERST
-++
-+ ARCHHEADING(, QEMU_ARCH_I386)
-+ 
-+ ARCHHEADING(i386 target only:, QEMU_ARCH_I386)
-+diff --git a/softmmu/vl.c b/softmmu/vl.c
-+index 3db4fd2680..253f1e5c96 100644
-+--- a/softmmu/vl.c
-++++ b/softmmu/vl.c
-+@@ -1105,6 +1105,15 @@ static void parse_display(const char *p)
-+             error_report("VNC requires a display argument vnc=<display>");
-+             exit(1);
-+         }
-++    } else if (strstart(p, "nixos-test", &opts)) {
-++        dpy.type = DISPLAY_TYPE_NIXOS_TEST;
-++        if (*opts == '=') {
-++            dpy.capture_file = opts + 1;
-++        } else {
-++            error_report("the nixos-test option requires a filename argument"
-++                         " nixos-test=<filename>");
-++            exit(1);
-++        }
-+     } else {
-+         parse_display_qapi(p);
-+     }
-+@@ -3226,6 +3235,10 @@ void qemu_init(int argc, char **argv)
-+                 dpy.has_full_screen = true;
-+                 dpy.full_screen = true;
-+                 break;
-++            case QEMU_OPTION_nixos_test:
-++                dpy.type = DISPLAY_TYPE_NIXOS_TEST;
-++                dpy.capture_file = optarg;
-++                break;
-+             case QEMU_OPTION_pidfile:
-+                 pid_file = optarg;
-+                 break;
-+diff --git a/ui/meson.build b/ui/meson.build
-+index d81609fb0e..3157393190 100644
-+--- a/ui/meson.build
-++++ b/ui/meson.build
-+@@ -50,6 +50,10 @@ system_ss.add(when: vnc, if_false: files('vnc-stubs.c'))
-+ 
-+ ui_modules = {}
-+ 
-++nixos_test_ss = ss.source_set()
-++nixos_test_ss.add(files('nixos-test.c'))
-++ui_modules += {'nixos-test': nixos_test_ss}
-++
-+ if curses.found()
-+   curses_ss = ss.source_set()
-+   curses_ss.add(when: [curses, iconv], if_true: [files('curses.c'), pixman])
++/* Get the boundaries of the video by seeking through all of the frames.
++ *
++ * This is to get the maximum width and height, so we can scale every frame to
++ * these dimensions. It also returns the amount of frames so we can show the
++ * progress.
++ */
++static struct bound_info *get_bounds(gzFile ifile)
++{
++    struct bound_info *out;
++    uint32_t width = 0, height = 0;
++    uint64_t start_time = 0;
++    uint8_t bpp = 0;
++    size_t frames = 0;
++    char opcode;
++
++    struct packet_switch *sw = NULL;
++    struct packet_update *up;
++
++    while (!gzeof(ifile)) {
++        opcode = gzgetc(ifile);
++        switch (opcode) {
++            case 'S':
++                if ((sw = parse_switch(ifile)) == NULL)
++                    return NULL;
++                bpp = sw->bpp;
++                if (sw->width > width)
++                    width = sw->width;
++                if (sw->height > height)
++                    height = sw->height;
++                free(sw);
++                break;
++            case 'U':
++                if ((up = parse_update(ifile, bpp)) == NULL)
++                    return NULL;
++                if (start_time == 0)
++                    start_time = up->timestamp;
++                if (gzseek(ifile, up->datalen, SEEK_CUR) == -1) {
++                    fputs("Unable to skip framedata\n", stderr);
++                    free(up);
++                    return NULL;
++                }
++                free(up);
++                frames++;
++                break;
++            case -1:
++                if (gzeof(ifile))
++                    break;
++            default:
++                fprintf(stderr, "Unknown opcode 0x%02x when parsing "
++                        "intermediate format.\n", opcode);
++                return NULL;
++        }
++    }
++
++    if (width == 0 || height == 0) {
++        fprintf(stderr, "Couldn't get size after processing %zu frames.\n",
++                frames);
++        return NULL;
++    }
++
++    if ((out = malloc(sizeof(struct bound_info))) == NULL) {
++        fprintf(stderr, "Unable to allocate bound_info: %s\n",
++                strerror(errno));
++        return NULL;
++    }
++
++    out->width = width;
++    out->height = height;
++    out->start_time = start_time;
++    out->frames = frames;
++
++    gzrewind(ifile);
++    return out;
++}
++
++/* Encodes a single frame by also handling dropping of frames that have the
++ * same presentation time stamp in the target format.
++ *
++ * So while we have nanoseconds in our input format, the output format might
++ * not support such a precision, so when we round down nanoseconds to a format
++ * with less precision, duplicates could occur.
++ *
++ * When dropping frames, we only drop the initial duplicates because we
++ * otherwise would end up with an inconsistent frame.
++ *
++ * To illustrate this with an example:
++ *
++ * Update 1: X 0, Y 0, W 1, H 1
++ * Update 2: X 1, Y 1, W 1, H 1
++ * Update 3: X 2, Y 2, W 1, H 1
++ *
++ * If we drop subsequent duplicate frames, the frame that is going to be
++ * encoded would be update 1, which would include only the least complete
++ * information about the frame. So we do updates 1-3 and encode the result of
++ * all the updates into a single frame.
++ */
++static bool encode_frame(AVCodecContext *context, AVFormatContext *fcontext,
++                         AVStream *stream, AVFrame *frame, AVPacket *packet)
++{
++    int ret;
++    int64_t new_pts;
++    static int64_t last_pts = 0;
++
++    new_pts = av_rescale_q(frame->pts, context->time_base, stream->time_base);
++
++    if (last_pts >= new_pts)
++        return true;
++
++    last_pts = new_pts;
++
++    ret = avcodec_send_frame(context, frame);
++
++    if (ret == AVERROR(EAGAIN)) {
++        ret = avcodec_receive_packet(context, packet);
++        if (ret == AVERROR_EOF)
++            return true;
++        else if (ret < 0) {
++            fprintf(stderr, "Error encoding frame: %s\n",
++                    av_err2str(ret));
++            return false;
++        }
++
++        av_packet_rescale_ts(packet, context->time_base, stream->time_base);
++        av_interleaved_write_frame(fcontext, packet);
++        av_packet_unref(packet);
++
++        return encode_frame(context, fcontext, stream, frame, packet);
++    }
++
++    return true;
++}
++
++static bool encode_frames(gzFile ifile, AVCodecContext *context,
++                          AVFormatContext *fcontext, AVStream *stream,
++                          AVFrame *oframe, uint64_t start_time, size_t frames)
++{
++    bool status = true;
++    char opcode;
++    size_t offset;
++    void *data;
++    size_t frameno = 0;
++
++    struct packet_switch *sw = NULL;
++    struct packet_update *up;
++
++    struct SwsContext *swcontext = NULL;
++    AVFrame *frame;
++    AVPacket *packet;
++
++    packet = av_packet_alloc();
++
++    while (!gzeof(ifile)) {
++        opcode = gzgetc(ifile);
++        switch (opcode) {
++            case 'S':
++                if (sw != NULL) {
++                    sws_freeContext(swcontext);
++                    av_frame_free(&frame);
++                    free(sw);
++                }
++
++                if ((sw = parse_switch(ifile)) == NULL)
++                    goto out_err;
++
++                /* We need to reinitialise this for *every* switch packet, not
++                 * only for surfaces that have the target video size, because
++                 * this also handles pixel format conversions.
++                 */
++                swcontext = sws_getContext(sw->width, sw->height, sw->format,
++                                           context->width, context->height,
++                                           context->pix_fmt, SWS_BICUBIC,
++                                           NULL, NULL, NULL);
++                if (swcontext == NULL) {
++                    fputs("Couldn't initialize conversion context!\n", stderr);
++                    goto out_err;
++                }
++
++                frame = alloc_frame(sw->format, sw->width, sw->height);
++                av_frame_make_writable(frame);
++                memset(frame->data[0], 0, sw->height * sw->width * sw->bpp);
++
++                break;
++            case 'U':
++                if (sw == NULL)
++                    continue;
++
++                if ((up = parse_update(ifile, sw->bpp)) == NULL)
++                    goto out_err;
++
++                if ((data = alloc_read(ifile, up->datalen)) == NULL) {
++                    free(up);
++                    goto out_err;
++                }
++
++                if (!convert_endian(data, up->w * up->h, sw->bpp)) {
++                    free(up);
++                    free(data);
++                    goto out_err;
++                }
++
++                av_frame_make_writable(frame);
++                offset = up->x * sw->bpp + up->y * sw->width * sw->bpp;
++                memcpy(frame->data[0] + offset, data, up->datalen);
++
++                /* We need to convert the presentation time stamp to
++                 * milliseconds because a lot of formats can't handle such a
++                 * precision.
++                 */
++                oframe->pts = (up->timestamp - start_time) / 1000000;
++
++                free(up);
++                free(data);
++
++                sws_scale(swcontext, (const uint8_t * const *)frame->data,
++                          frame->linesize, 0, sw->height, oframe->data,
++                          oframe->linesize);
++
++                fprintf(stderr, "\rEncoding frame %zu of %zu... ", ++frameno,
++                        frames);
++                fflush(stderr);
++
++                if (!encode_frame(context, fcontext, stream, oframe, packet))
++                    goto out_err;
++
++                break;
++            case -1:
++                if (gzeof(ifile))
++                    break;
++            default:
++                fprintf(stderr, "Unknown opcode 0x%02x when parsing "
++                        "intermediate format.\n", opcode);
++                goto out_err;
++        }
++    }
++
++    goto out;
++
++out_err:
++    status = false;
++
++out:
++    fprintf(stderr, "\rEncoded %zu frames out of %zu.\n", frameno, frames);
++
++    if (sw != NULL) {
++        sws_freeContext(swcontext);
++        av_frame_free(&frame);
++        free(sw);
++    }
++
++    av_packet_free(&packet);
++
++    return status;
++}
++
++/* Skip the header, which contains a description about how to encode the video
++ * format.
++ *
++ * The header is using a typical comment-style format that uses lines that
++ * start with '#' and are delimited by '\n'. So all we need to do here is to
++ * skip everything until we get the first '\n' not followed by '#'.
++ *
++ * If the actual video format would contain a # at the start, we would be in
++ * trouble, but it's not the case for gzip because it always starts with the
++ * identifier 0x1F8B.
++ */
++static bool skip_header(int fd)
++{
++    ssize_t ret;
++    char prev, cur;
++
++    for (prev = '\0'; (ret = read(fd, &cur, 1)) == 1; prev = cur) {
++        if (prev == '\n' && cur != '#') {
++            lseek(fd, -1, SEEK_CUR);
++            return true;
++        }
++    }
++
++    if (ret == 0)
++        fputs("End of file while trying to skip header.\n", stderr);
++    else if (ret == -1)
++        fprintf(stderr, "Unable to read while skipping header: %s\n",
++                strerror(errno));
++    else
++        fputs("Unable to find the end of the header.\n", stderr);
++
++    return false;
++}
++
++/* Small helper macro to ensure that error handling doesn't clutter up
++ * readability.
++ */
++#define DICT_SET_INT(key, value) \
++    if ((ret = av_dict_set_int(&opt, #key, value, 0)) < 0) { \
++        fprintf(stderr, "Error setting '" #key "' to '" #value "': %s\n", \
++                av_err2str(ret)); \
++        goto out_err; \
++    }
++
++int main(int argc, char **argv)
++{
++    gzFile ifile;
++    int ret, ecode = EXIT_SUCCESS, tmpfd;
++    struct bound_info *bounds;
++    uint64_t start_time;
++    size_t frames;
++
++    const AVCodec *codec;
++    AVFormatContext *fcontext = NULL;
++    AVCodecContext *context = NULL;
++    AVStream *stream;
++    AVFrame *oframe = NULL;
++    AVDictionary *opt = NULL;
++
++    if (argc != 3) {
++        fprintf(stderr, "Usage: %s <intermediate_format_file> <output_file>\n",
++                argv[0]);
++        return EXIT_FAILURE;
++    }
++
++    if ((tmpfd = open(argv[1], O_RDONLY)) == -1) {
++        fprintf(stderr, "Unable to open input file '%s'.\n", argv[1]);
++        return EXIT_FAILURE;
++    }
++
++    if (!skip_header(tmpfd))
++        return EXIT_FAILURE;
++
++    if ((ifile = gzdopen(tmpfd, "rb")) == NULL) {
++        fprintf(stderr, "Unable to open compressed input file '%s'.\n",
++                argv[1]);
++        return EXIT_FAILURE;
++    }
++
++    av_register_all();
++    av_dict_copy(&opt, NULL, 0);
++
++    if (avformat_alloc_output_context2(&fcontext, NULL, NULL, argv[2]) < 0) {
++        fprintf(stderr, "Couldn't deduce format for output file '%s'.\n",
++                argv[2]);
++        goto out_err;
++    }
++
++    if (fcontext->oformat->video_codec == AV_CODEC_ID_NONE) {
++        fprintf(stderr, "Unable to determine video codec for '%s'.\n",
++                argv[2]);
++        goto out_err;
++    }
++
++    codec = avcodec_find_encoder(fcontext->oformat->video_codec);
++    if (codec == NULL) {
++        fprintf(stderr, "Could not find video encoder for '%s'.\n",
++                avcodec_get_name(fcontext->oformat->video_codec));
++        goto out_err;
++    }
++
++    if ((stream = avformat_new_stream(fcontext, NULL)) == NULL) {
++        fputs("Unable to allocate stream.\n", stderr);
++        goto out_err;
++    }
++
++    if ((context = avcodec_alloc_context3(codec)) == NULL) {
++        fputs("Unable to allocate context for video codec.\n", stderr);
++        goto out_err;
++    }
++
++    if ((bounds = get_bounds(ifile)) == NULL)
++        goto out_err;
++
++    context->width = bounds->width;
++    context->height = bounds->height;
++    start_time = bounds->start_time;
++    frames = bounds->frames;
++
++    free(bounds);
++
++    context->codec_id = fcontext->oformat->video_codec;
++    context->time_base = (AVRational){1, 1000};
++
++    DICT_SET_INT(threads, av_cpu_count());
++
++    switch (context->codec_id) {
++        case AV_CODEC_ID_VP8:
++        case AV_CODEC_ID_VP9:
++            /* Encode VP8 and VP9 in constant quality (CQ) mode, so we need to
++             * explicitly set the bit rate to 0.
++             */
++            context->bit_rate = 0;
++            DICT_SET_INT(crf, 30);
++            break;
++        default:
++            context->flags |= AV_CODEC_FLAG_QSCALE;
++            context->global_quality = 1 * FF_QP2LAMBDA;
++            break;
++    }
++
++    if (codec->pix_fmts == NULL) {
++        fprintf(stderr, "Unable to determine pixel format for codec '%s'.\n",
++                avcodec_get_name(fcontext->oformat->video_codec));
++        goto out_err;
++    }
++
++    /* Pick the first supported pixel format of the current codec. */
++    context->pix_fmt = codec->pix_fmts[0];
++
++    if (avcodec_open2(context, codec, &opt) != 0) {
++        fprintf(stderr, "Unable to open context with codec '%s'.\n",
++                avcodec_get_name(fcontext->oformat->video_codec));
++        goto out_err;
++    }
++
++    if (avcodec_parameters_from_context(stream->codecpar, context) < 0) {
++        fputs("Unable to copy stream parameters.\n", stderr);
++        goto out_err;
++    }
++
++    av_dump_format(fcontext, 0, argv[2], 1);
++
++    oframe = alloc_frame(context->pix_fmt, context->width, context->height);
++    if (oframe == NULL)
++        goto out_err;
++
++    if (!maybe_open_avio(fcontext, argv[2]))
++        goto out_err;
++
++    if ((ret = avformat_write_header(fcontext, &opt)) < 0) {
++        fprintf(stderr, "Unable to write stream header to '%s': %s\n",
++                argv[2], av_err2str(ret));
++        goto out_err;
++    }
++
++    if (!encode_frames(ifile, context, fcontext, stream, oframe, start_time,
++                       frames))
++        goto out_err;
++
++    if ((ret = av_write_trailer(fcontext)) < 0) {
++        fprintf(stderr, "Unable to write stream trailer to '%s': %s\n",
++                argv[2], av_err2str(ret));
++        goto out_err;
++    }
++
++    goto out;
++
++out_err:
++    ecode = EXIT_FAILURE;
++
++out:
++    if (oframe != NULL)
++        av_frame_free(&oframe);
++    if (context != NULL)
++        avcodec_free_context(&context);
++    if (fcontext != NULL) {
++        if (fcontext->pb != NULL)
++            maybe_close_avio(fcontext);
++        avformat_free_context(fcontext);
++    }
++    gzclose_r(ifile);
++    av_dict_free(&opt);
++
++    return ecode;
++}
