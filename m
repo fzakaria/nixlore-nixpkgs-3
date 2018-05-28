@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] invoice2data: init at 0.2.93
-Date: Mon, 28 May 2018 15:56:08 +0000
-Message-ID: <40925.c392560620@nixpkgs.nixlore.dev>
-In-Reply-To: <40925@nixpkgs.nixlore.dev>
-References: <40925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [k8] fix: connect the --bind-address arg to the cfg.apiserver.address option
+Date: Mon, 28 May 2018 16:07:07 +0000
+Message-ID: <41018.merged.1527523627@nixpkgs.nixlore.dev>
+In-Reply-To: <41018@nixpkgs.nixlore.dev>
+References: <41018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925#issuecomment-392560620
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41018
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build invoice2data
+Merged into master as f607f01b708aae314914b180f9207af37d28710f.
