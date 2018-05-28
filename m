@@ -1,40 +1,39 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@uclouvain.be>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dotnetPackages.Boogie: 2017-01-03 -> 2018-05-28
-Date: Mon, 28 May 2018 11:12:36 +0000
-Message-ID: <41169.patch.c8cb9a92d4fc@nixpkgs.nixlore.dev>
-In-Reply-To: <41169@nixpkgs.nixlore.dev>
-References: <41169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hyper: gnome2 cleanup
+Date: Mon, 28 May 2018 11:13:09 +0000
+Message-ID: <41170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41169/commits/c8cb9a92d4fc1cd708b32278fcaa2074433ddf33
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41170
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/dotnet-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Removed/updated gnome2 references (Part of #39976).
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index ed34f7984184..37d468997cfd 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -299,14 +299,14 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
- 
-   Boogie = buildDotnetPackage rec {
-     baseName = "Boogie";
--    version = "2017-01-03";
-+    version = "2018-05-28";
-     name = "${baseName}-unstable-${version}";
- 
-     src = fetchFromGitHub {
-       owner = "boogie-org";
-       repo = "boogie";
--      rev = "5e42f0dd2891b2b85a9198052e55592a2943b7ef";
--      sha256 = "1mjnf96hbn9abgzyvmrfxlhnm213290xb9wca7rnnl12i4fa4ahl";
-+      rev = "fc97aac639505f46cda7904dae95c9557716d037";
-+      sha256 = "1hjksc5sapw1shxjwg0swja5afman8i15wnv5b6rzkqd4mg8y6nz";
-     };
- 
-     # emulate `nuget restore Source/Boogie.sln`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+###### Notes
+There was this in the all-packages.nix
+```nix
+hyperterm = self.hyper;
+```
+Seemed uneeded to me so I removed it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41170
+base-commit: e1b501a7f66f5b9ead02db1240da27fc2bb5c6f6
