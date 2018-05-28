@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_emacs:_25.3_=E2=86=92_26.1?=
-Date: Mon, 28 May 2018 17:53:47 +0000
-Message-ID: <41181.merged.1527530027@nixpkgs.nixlore.dev>
-In-Reply-To: <41181@nixpkgs.nixlore.dev>
-References: <41181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix derivation names
+Date: Mon, 28 May 2018 17:58:17 +0000
+Message-ID: <41162.merged.1527530297@nixpkgs.nixlore.dev>
+In-Reply-To: <41162@nixpkgs.nixlore.dev>
+References: <41162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41162
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62b89d768f38d784755d82de6ce6814b3b4ae374.
+Merged into master as 6cc070df8ab0fa31d9ecfe32f386f5a784db7214.
