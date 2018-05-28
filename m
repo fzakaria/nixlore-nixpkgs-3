@@ -1,15 +1,15 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "pandaman64" <pandaman64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Sun, 27 May 2018 15:16:00 +0000
-Message-ID: <40399.c392338621@nixpkgs.nixlore.dev>
-In-Reply-To: <40399@nixpkgs.nixlore.dev>
-References: <40399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qiskit: init at 0.4.15
+Date: Mon, 28 May 2018 06:07:58 +0000
+Message-ID: <40395.c392428500@nixpkgs.nixlore.dev>
+In-Reply-To: <40395@nixpkgs.nixlore.dev>
+References: <40395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-392338621
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40395#issuecomment-392428500
+X-GitHub-Login: pandaman64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl Awesome work, I'll try it in one of our environments with a bunch of custom integration configs and report back. Probably won't get around to it before Tuesday though.
+@FRidh Could you review this PR again?
