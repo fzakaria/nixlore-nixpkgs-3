@@ -1,37 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Python: interpreter changes and package updates
-Date: Mon, 28 May 2018 12:18:07 +0000
-Message-ID: <41177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Python: interpreter changes and package updates
+Date: Mon, 28 May 2018 12:30:51 +0000
+Message-ID: <41177.c392514670@nixpkgs.nixlore.dev>
+In-Reply-To: <41177@nixpkgs.nixlore.dev>
+References: <41177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41177
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41177#issuecomment-392514670
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41177&attempt_id=21334f62-e6e9-40e6-b783-b95007caf9d9)
 
-- [x] Includes https://github.com/NixOS/nixpkgs/pull/39555
-- [x] Patch level updates.
-- [x] bootstrapped-pip updates
+Attempted: python
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
-https://hydra.nixos.org/jobset/nixpkgs/python-unstable
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41177
-base-commit: ccd8ac22869b7db8317a480314b13557b89c4ed9
+Partial log (click to expand)
+```
+/nix/store/3zc1jxxz3xg93bvsp0gapm9pib9s054l-python-2.7.15
+```
