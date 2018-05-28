@@ -1,32 +1,31 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgdiplus: fix build
-Date: Mon, 28 May 2018 20:57:37 +0000
-Message-ID: <41187.patch.98a4fbf85744@nixpkgs.nixlore.dev>
-In-Reply-To: <41187@nixpkgs.nixlore.dev>
-References: <41187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 2.4.6 -> 2.4.7
+Date: Mon, 28 May 2018 21:05:53 +0000
+Message-ID: <41175.c392603355@nixpkgs.nixlore.dev>
+In-Reply-To: <41175@nixpkgs.nixlore.dev>
+References: <41175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41187/commits/98a4fbf85744e7b6cbe8083c8ebee239b65c7b64
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41175#issuecomment-392603355
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was broken after b22cc53db147cdbfe84ffbc344143bf1e8c1e515
----
- pkgs/development/libraries/libgdiplus/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41175&attempt_id=3595fea8-aa47-4635-b3ed-cfd655ba9d3e)
 
-diff --git a/pkgs/development/libraries/libgdiplus/default.nix b/pkgs/development/libraries/libgdiplus/default.nix
-index d3a21ee7fa29..79f49c629b86 100644
---- a/pkgs/development/libraries/libgdiplus/default.nix
-+++ b/pkgs/development/libraries/libgdiplus/default.nix
-@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
- 
-   patchFlags = "-p0";
- 
-+  hardeningDisable = [ "format" ];
-+
-   buildInputs =
-     [ pkgconfig glib cairo fontconfig libtiff giflib
-       libjpeg libpng libXrender libexif
+Attempted: wireshark
+
+Partial log (click to expand)
+```
+shrinking /nix/store/6fa014gskgpqps9cngjknkw8zzx4x0dq-wireshark-qt-2.4.7/lib/libwiretap.so.7.0.7
+shrinking /nix/store/6fa014gskgpqps9cngjknkw8zzx4x0dq-wireshark-qt-2.4.7/lib/libwireshark.so.10.1.7
+shrinking /nix/store/6fa014gskgpqps9cngjknkw8zzx4x0dq-wireshark-qt-2.4.7/lib/libwscodecs.so.1.1.0
+gzipping man pages under /nix/store/6fa014gskgpqps9cngjknkw8zzx4x0dq-wireshark-qt-2.4.7/share/man/
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6fa014gskgpqps9cngjknkw8zzx4x0dq-wireshark-qt-2.4.7/lib  /nix/store/6fa014gskgpqps9cngjknkw8zzx4x0dq-wireshark-qt-2.4.7/bin
+patching script interpreter paths in /nix/store/6fa014gskgpqps9cngjknkw8zzx4x0dq-wireshark-qt-2.4.7
+checking for references to /build in /nix/store/6fa014gskgpqps9cngjknkw8zzx4x0dq-wireshark-qt-2.4.7...
+postPatchMkspecs
+/nix/store/6fa014gskgpqps9cngjknkw8zzx4x0dq-wireshark-qt-2.4.7
+```
