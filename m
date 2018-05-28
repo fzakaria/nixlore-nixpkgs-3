@@ -1,15 +1,23 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typora: gnome2 cleanup
-Date: Mon, 28 May 2018 17:25:23 +0000
-Message-ID: <41167.c392574437@nixpkgs.nixlore.dev>
-In-Reply-To: <41167@nixpkgs.nixlore.dev>
-References: <41167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: gnome2 cleanup
+Date: Mon, 28 May 2018 17:27:25 +0000
+Message-ID: <41174.rc191249689@nixpkgs.nixlore.dev>
+In-Reply-To: <41174.rc191239721@nixpkgs.nixlore.dev>
+References: <41174@nixpkgs.nixlore.dev> <41174.rc191239721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41167#issuecomment-392574437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41174#discussion_r191249689
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Lol, I realized that before it was too late. The pr would have been like: 'tree-wide: gnome2 cleanup' correct? I suppose I will leave the current open pr's as is or should I transubstantiate?
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+> @@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+>      libPath = stdenv.lib.makeLibraryPath [
+>          libcxx systemd libpulseaudio
+>          stdenv.cc.cc alsaLib atk cairo cups dbus expat fontconfig freetype
+> -        gdk_pixbuf glib gnome2.GConf gtk2 libnotify libX11 libXcomposite
+> +        gdk_pixbuf glib gnome3.gconf gnome3.gtk2 libnotify libX11 libXcomposite
+
+@jtojnar  What path would be correct for gtk2?
