@@ -1,39 +1,56 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hyper: gnome2 cleanup
-Date: Mon, 28 May 2018 11:13:09 +0000
-Message-ID: <41170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hyper: gnome2 cleanup
+Date: Mon, 28 May 2018 11:13:10 +0000
+Message-ID: <41170.patch.74280e093fb6@nixpkgs.nixlore.dev>
+In-Reply-To: <41170@nixpkgs.nixlore.dev>
+References: <41170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41170/commits/74280e093fb6d3f6f45f86cbff285c456200fd6d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Removed/updated gnome2 references (Part of #39976).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/hyper/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix          | 3 +--
+ 2 files changed, 5 insertions(+), 6 deletions(-)
 
-###### Notes
-There was this in the all-packages.nix
-```nix
-hyperterm = self.hyper;
-```
-Seemed uneeded to me so I removed it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41170
-base-commit: e1b501a7f66f5b9ead02db1240da27fc2bb5c6f6
+diff --git a/pkgs/applications/misc/hyper/default.nix b/pkgs/applications/misc/hyper/default.nix
+index 75d18c7a774d..b261317b5070 100644
+--- a/pkgs/applications/misc/hyper/default.nix
++++ b/pkgs/applications/misc/hyper/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, lib, fetchurl, dpkg, gtk2, atk, glib, pango, gdk_pixbuf, cairo
++{ stdenv, lib, fetchurl, dpkg, atk, glib, pango, gdk_pixbuf, gnome3, cairo
+ , freetype, fontconfig, dbus, libXi, libXcursor, libXdamage, libXrandr
+ , libXcomposite, libXext, libXfixes, libXrender, libX11, libXtst, libXScrnSaver
+ , libxcb
+-, GConf, nss, nspr, alsaLib, cups, expat, libudev, libpulseaudio }:
++, nss, nspr, alsaLib, cups, expat, libudev, libpulseaudio }:
+ 
+ let
+   libPath = stdenv.lib.makeLibraryPath [
+-    stdenv.cc.cc gtk2 atk glib pango gdk_pixbuf cairo freetype fontconfig dbus
++    stdenv.cc.cc gnome3.gtk2 gnome3.gconf atk glib pango gdk_pixbuf cairo freetype fontconfig dbus
+     libXi libXcursor libXdamage libXrandr libXcomposite libXext libXfixes libxcb
+-    libXrender libX11 libXtst libXScrnSaver GConf nss nspr alsaLib cups expat libudev libpulseaudio
++    libXrender libX11 libXtst libXScrnSaver nss nspr alsaLib cups expat libudev libpulseaudio
+   ];
+ in
+ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 889d2040dc09..d447035c8abe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16321,8 +16321,7 @@ with pkgs;
+ 
+   hydrogen = callPackage ../applications/audio/hydrogen { };
+ 
+-  hyper = callPackage ../applications/misc/hyper { inherit (gnome2) GConf; };
+-  hyperterm = self.hyper;
++  hyper = callPackage ../applications/misc/hyper { };
+ 
+   hyper-haskell-server-with-packages = callPackage ../development/tools/haskell/hyper-haskell/server.nix {
+     inherit (haskellPackages) ghcWithPackages;
