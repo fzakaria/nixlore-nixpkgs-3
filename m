@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_emacs:_25.3_=E2=86=92_26.1?=
-Date: Mon, 28 May 2018 18:02:35 +0000
-Message-ID: <41181.c392579603@nixpkgs.nixlore.dev>
-In-Reply-To: <41181@nixpkgs.nixlore.dev>
-References: <41181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noto-fonts: separate package for unusual weights
+Date: Mon, 28 May 2018 18:16:28 +0000
+Message-ID: <41184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41181#issuecomment-392579603
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41184
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41181&attempt_id=c448d8ca-56c8-4080-bd77-54220a804f26)
+### Motivation
 
-Attempted: emacs
+Noto provides a large number of unusual font weights so that the complete
+package of fonts is more than 300 MB in size. Most of these weights are moved
+into noto-fonts-extra; noto-fonts retains the ordinary weights and styles.
 
-Partial log (click to expand)
-```
-test [run-fail] run-fail/bug-811.rs ... ok
-test [run-fail] run-fail/bug-2470-bounds-check-overflow.rs ... ok
-test [run-fail] run-fail/call-fn-never-arg.rs ... ok
-test [run-fail] run-fail/borrowck-local-borrow.rs ... ok
-building of '/nix/store/iwv52k8g0r4brn2dpc10zhz7y40q245s-rustc-1.25.0.drv' timed out after 4000 seconds
-cannot build derivation '/nix/store/m1w2n07q9js00hbxw8r9g96v9r6pfrfs-cargo-0.26.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/hs4ykgrrnkbdixyli7q9z5m5j7yxy7xa-librsvg-2.42.4.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/07081isg4q5km0abr0kmy1f98y6xidgc-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/nij5pfvpz4k8jl6mmlavjg6dgh6bql2m-emacs-26.1.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/nij5pfvpz4k8jl6mmlavjg6dgh6bql2m-emacs-26.1.drv' failed
-```
+See also: #31543
+
+### Testing
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41184
+base-commit: 85016ec3d15648f6468dda1ee872dbc828d44f1f
