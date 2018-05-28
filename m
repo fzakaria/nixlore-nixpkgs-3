@@ -1,17 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glm: 0.9.8.5 -> 0.9.9.0
-Date: Mon, 28 May 2018 21:52:16 +0000
-Message-ID: <41062.r123814315@nixpkgs.nixlore.dev>
-In-Reply-To: <41062@nixpkgs.nixlore.dev>
-References: <41062@nixpkgs.nixlore.dev>
+Subject: Re: Linking frameworks on macOS fails in sandboxed mode
+Date: Mon, 28 May 2018 22:15:19 +0000
+Message-ID: <41099.c392610773@nixpkgs.nixlore.dev>
+In-Reply-To: <41099@nixpkgs.nixlore.dev>
+References: <41099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41062#pullrequestreview-123814315
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41099#issuecomment-392610773
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+We need multiple users for build separation, otherwise running multiple builds at the same time would be a security issue. Using `/tmp` is fine, just requires using unique names are used to avoid possible conflicts.
 
-Fix Darwin build - succeeded for previous version.
+Yes, this is a valid issue and thinking about this again gave me an idea for a possible solution.
