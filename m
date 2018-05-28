@@ -1,38 +1,48 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/release: Switch tests to use encoded videos
-Date: Mon, 28 May 2018 07:07:40 +0000
-Message-ID: <41165.patch.b9de47d88a0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] qemu_test: Fix errmsg while writing video header
+Date: Mon, 28 May 2018 07:07:41 +0000
+Message-ID: <41165.patch.c27d3168d6ef@nixpkgs.nixlore.dev>
 In-Reply-To: <41165@nixpkgs.nixlore.dev>
 References: <41165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165/commits/b9de47d88a0d5797f5bff36bd06fafd2cef7790a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165/commits/c27d3168d6ef98957e7e7c0a827728a567e80f65
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is mainly for Hydra so that the videos show up in the build
-products. Encoding this to WebM takes a while especially for long test
-runs, but it also helps debugging tests without the need to manually run
-the encoding process on the actual output path of the test runner's
-videos.
+When writing with header_size - 1 we shouldn't check whether header_size
+has been written. I also added an exit(1) to make sure this is fatal,
+because otherwise things such as the issue here go completely unnoticed.
 
 Signed-off-by: aszlig <aszlig@nix.build>
 ---
- nixos/release.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/virtualization/qemu/nixos-test-ui.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index abaa7ef9a711..df1b5bfd6664 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -23,7 +23,7 @@ let
-       inherit system;
-       pkgs = import ./.. { inherit system; };
-       callTest = config: {
--        ${system} = hydraJob config.test;
-+        ${system} = hydraJob config.test.videos;
-       };
-     } // {
-       # for typechecking of the scripts and evaluation of
+diff --git a/pkgs/applications/virtualization/qemu/nixos-test-ui.c b/pkgs/applications/virtualization/qemu/nixos-test-ui.c
+index 841f64a5c01b..f6a44ee535e6 100644
+--- a/pkgs/applications/virtualization/qemu/nixos-test-ui.c
++++ b/pkgs/applications/virtualization/qemu/nixos-test-ui.c
+@@ -172,6 +172,7 @@ static void nixos_test_cleanup(void)
+     "# please use the 'nixos-test-encode-video' binary from the\n" \
+     "# 'qemu_test' package to encode it into another video format.\n" \
+     "#\n"
++#define HEADER_SIZE sizeof(HEADER) - 1
+ 
+ static void nixos_test_display_init(DisplayState *ds, DisplayOptions *o)
+ {
+@@ -195,9 +196,11 @@ static void nixos_test_display_init(DisplayState *ds, DisplayOptions *o)
+      * with it.
+      */
+     if (lseek(outfd, 0, SEEK_END) == 0) {
+-        if (qemu_write_full(outfd, HEADER, sizeof(HEADER) -1) != sizeof HEADER)
++        if (qemu_write_full(outfd, HEADER, HEADER_SIZE) != HEADER_SIZE) {
+             fprintf(stderr, "Unable to write video file header to '%s'.\n",
+                     o->capture_file);
++            exit(1);
++        }
+     }
+ 
+     /* We're using gzip here because we have a lot of repetition in frame data
