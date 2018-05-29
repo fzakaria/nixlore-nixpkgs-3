@@ -1,20 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Bazel buildtools
-Date: Tue, 29 May 2018 19:14:32 +0000
-Message-ID: <41194.c392906590@nixpkgs.nixlore.dev>
-In-Reply-To: <41194@nixpkgs.nixlore.dev>
-References: <41194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: 10.0.0 -> 10.3.0
+Date: Tue, 29 May 2018 19:15:44 +0000
+Message-ID: <41172.c392907034@nixpkgs.nixlore.dev>
+In-Reply-To: <41172@nixpkgs.nixlore.dev>
+References: <41172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41194#issuecomment-392906590
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41172#issuecomment-392907034
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also make one commit per package:
-```
-buildifier: init at <version>
-buildozer: init at <version>
-...
-```
+@lo1tuma would you mind updating it to [node v10.3.0](https://nodejs.org/en/blog/release/v10.3.0/)
