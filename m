@@ -1,25 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 1.5.2 -> 1.6.2
-Date: Tue, 29 May 2018 16:12:46 +0000
-Message-ID: <41208.c392836361@nixpkgs.nixlore.dev>
-In-Reply-To: <41208@nixpkgs.nixlore.dev>
-References: <41208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlite: do not contaminate dependent libtool-based projects with sqlite dependencies
+Date: Tue, 29 May 2018 16:20:35 +0000
+Message-ID: <41211.c392838960@nixpkgs.nixlore.dev>
+In-Reply-To: <41211@nixpkgs.nixlore.dev>
+References: <41211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41208#issuecomment-392836361
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41211#issuecomment-392838960
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since `1.6.0`, Træfik normally ships a webui (https://github.com/containous/traefik/pull/2226) at http://localhost:8080/dashboard/, displaying current configuration, status and latest errors (if enabled).
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41211&attempt_id=783809d9-eacb-4c37-b5bd-deeacf6d0f5a)
 
-The upstream build process seems to include spinning up a docker container, basically compiling files in `webui` using `ng build --prod --no-delete-output-path --output-path ../static/` (from inside `webui` folder), which is then baked into the binary using `go-bindata`.
+Attempted: sqlite
 
-Our build process leaves the `static` folder empty, so the dashboard would return a 404.
-We should at least document that, but it would be even better if we shipped the dashboard too, as it's really nice :-)
-
-I tried packaging ng and the `webui` subproject using [`yarn2nix`](https://github.com/Profpatsch/yarn2nix/), while trying to bump this package at an earlier attempt, but wasn't that successful.
-I got all dependencies properly nixified, but had problems with building the `ng` binary itself.
-
-Maybe you can take a look, too?
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/4b0w599fcdckb4z1gxdm3myrbj64gr2h-hook.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/2csimkv5zxcw7ml2ibdfy7xxiz3iqrix-ICU-osx-10.10.5.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/0carlg1mxy8hpzb5fndn5b3xk4lpmf7r-cctools-binutils-darwin.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/inhzm6bg71kvxw6qh3myc0izwqlnavn2-gnutar-1.30.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/fk42yd4ya958lizr397cdg0s6r5bs6h8-CF-osx-10.10.5.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/zzg32lq1875glx8v4n504c9vgap3lnf4-cctools-binutils-darwin-wrapper.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/xif36r5y592vi1mjjscrzcqq569aamz4-clang-wrapper-5.0.2.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/p4rr4h4l44rdvcqbyyc82gh8h71a4clf-stdenv-darwin.drv': 35 dependencies couldn't be built
+cannot build derivation '/nix/store/348r20mqxhx32l39dw1qhdsbazay6yzh-sqlite-3.23.1.drv': 3 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/348r20mqxhx32l39dw1qhdsbazay6yzh-sqlite-3.23.1.drv' failed
+```
