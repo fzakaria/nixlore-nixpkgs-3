@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sqlite: do not contaminate dependent libtool-based projects with sqlite dependencies
-Date: Tue, 29 May 2018 15:14:18 +0000
-Message-ID: <41211.c392814695@nixpkgs.nixlore.dev>
+Date: Tue, 29 May 2018 15:15:56 +0000
+Message-ID: <41211.c392815292@nixpkgs.nixlore.dev>
 In-Reply-To: <41211@nixpkgs.nixlore.dev>
 References: <41211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41211#issuecomment-392814695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41211#issuecomment-392815292
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41211&attempt_id=0697d0c8-4b02-4e47-b2a2-72f65e8846ad)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41211&attempt_id=db5abeae-d1b4-4f1a-af24-343cf6614ed3)
 
 Attempted: sqlite
 
