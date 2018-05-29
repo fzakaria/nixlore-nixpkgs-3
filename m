@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mysql55: 5.5.58 -> 5.5.60; mysql57: 5.7.20 -> 5.7.22
-Date: Tue, 29 May 2018 12:42:44 +0000
-Message-ID: <41206.c392761925@nixpkgs.nixlore.dev>
-In-Reply-To: <41206@nixpkgs.nixlore.dev>
-References: <41206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 1.5.2 -> 1.6.2
+Date: Tue, 29 May 2018 12:44:30 +0000
+Message-ID: <41208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41206#issuecomment-392761925
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41208
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41206&attempt_id=8defef4d-3ebe-4206-afcb-c17e7c8e34b5)
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-Attempted: mysql55, mysql57, libmysqlconnectorcpp
+###### Motivation for this change
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9/include/mysql_driver.h
--- Installing: /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9/include/mysql_error.h
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9
-shrinking /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9/lib/libmysqlcppconn.so.7.1.1.9
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9/lib
-patching script interpreter paths in /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9
-checking for references to /build in /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9...
-[31;1merror:[0m build of '/nix/store/2qrw4hbs8790g0m0vnvvybf49c7sjg4i-mysql-5.5.60.drv' failed
-```
+Bump version to 1.6.2.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41208
+base-commit: 510efa72488827937fb59763dae8e86735850679
