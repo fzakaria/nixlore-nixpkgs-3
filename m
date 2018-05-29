@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add video recording to NixOS VM tests
-Date: Tue, 29 May 2018 06:07:52 +0000
-Message-ID: <41165.c392662635@nixpkgs.nixlore.dev>
-In-Reply-To: <41165@nixpkgs.nixlore.dev>
-References: <41165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Bazel buildtools
+Date: Tue, 29 May 2018 06:08:09 +0000
+Message-ID: <41194.c392662680@nixpkgs.nixlore.dev>
+In-Reply-To: <41194@nixpkgs.nixlore.dev>
+References: <41194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165#issuecomment-392662635
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41194#issuecomment-392662680
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41165&attempt_id=95b7927f-8144-4863-929a-1c774fb164f0)
-
-Attempted: qemu_test
-
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/lmr1pg50ls8h80xfqvlnngpj4jir9b1n-qemu-for-nixos-tests-2.12.0
-checking for references to /build in /nix/store/lmr1pg50ls8h80xfqvlnngpj4jir9b1n-qemu-for-nixos-tests-2.12.0...
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-/nix/store/lmr1pg50ls8h80xfqvlnngpj4jir9b1n-qemu-for-nixos-tests-2.12.0
-```
+Sorry, I had rebased it onto `channels/nixpkgs-18.03-darwin` so I could build it from cache, and it added a bunch of reviewers, and I can't remove them.
