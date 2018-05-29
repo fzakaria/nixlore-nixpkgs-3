@@ -1,33 +1,39 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.gapi_ocaml: minor cleaning
-Date: Tue, 29 May 2018 08:34:00 +0000
-Message-ID: <41197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.gapi-ocaml: clean installPhase
+Date: Tue, 29 May 2018 08:34:01 +0000
+Message-ID: <41197.patch.0f51d1fa59c7@nixpkgs.nixlore.dev>
+In-Reply-To: <41197@nixpkgs.nixlore.dev>
+References: <41197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41197/commits/0f51d1fa59c7844990765f6ce36ac7f3df5163a2
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove redundancies.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/gapi-ocaml/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41197
-base-commit: 8baaa433b6775f480fcd25e36dc8b00ed03e0757
+diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+index a7c32a069fc8..9c7be26503f5 100644
+--- a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
++++ b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, ocaml, findlib, jbuilder, opam, ocurl, cryptokit, ocaml_extlib, yojson, ocamlnet, xmlm }:
++{ stdenv, fetchFromGitHub, ocaml, findlib, jbuilder, ocurl, cryptokit, ocaml_extlib, yojson, ocamlnet, xmlm }:
+ 
+ if !stdenv.lib.versionAtLeast ocaml.version "4.02"
+ then throw "gapi-ocaml is not available for OCaml ${ocaml.version}"
+@@ -16,9 +16,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ ocaml jbuilder findlib ];
+   propagatedBuildInputs = [ ocurl cryptokit ocaml_extlib yojson ocamlnet xmlm ];
+ 
+-  installPhase = "${opam}/bin/opam-installer -i --prefix=$out --libdir=$OCAMLFIND_DESTDIR";
+-
+-  createFindlibDestdir = true;
++  inherit (jbuilder) installPhase;
+ 
+   meta = {
+     description = "OCaml client for google services";
