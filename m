@@ -1,15 +1,33 @@
-From: "pandaman64" <pandaman64@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.cairocffi is broken
-Date: Tue, 29 May 2018 02:45:39 +0000
-Message-ID: <41183.c392637839@nixpkgs.nixlore.dev>
-In-Reply-To: <41183@nixpkgs.nixlore.dev>
-References: <41183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn2nix: add yarnPostBuild hook
+Date: Tue, 29 May 2018 02:49:14 +0000
+Message-ID: <41191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41183#issuecomment-392637839
-X-GitHub-Login: pandaman64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41191
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to `git bisect`, b9219912de7ea94e7d420f3846d56a79f67be373 introduced this bug.
+###### Motivation for this change
+
+My use case is a monorepo including many interdependent node packages, many of which are mirrored to open source repositories.  With this change, I can let each public `package.json` file refer to published versions of dependencies, but override those in our internal builds with links to other nix packages.
+
+###### Things done
+
+- ~[ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)~
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- ~[ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
+- ~[ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~
+- ~[ ] Tested execution of all binary files (usually in `./result/bin/`)~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41191
+base-commit: 11b799db8bebb617fa5332112ff4a06b01f62723
