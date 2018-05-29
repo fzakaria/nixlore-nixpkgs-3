@@ -1,43 +1,55 @@
-From: "AdrianVovk" <AdrianVovk@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tilix package is broken
-Date: Mon, 28 May 2018 22:22:50 +0000
-Message-ID: <41188@nixpkgs.nixlore.dev>
+Subject: Visual Studio Code Live Share does not function (missing libstdc++)
+Date: Tue, 29 May 2018 01:52:55 +0000
+Message-ID: <41189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41188
-X-GitHub-Login: AdrianVovk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41189
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-Tilix will not install. Here is the related portion of the log:
+
+Visual Studio Code downloads a prebuilt exe to `.vscode` and tries to run it, but it errors with:
+
 ```
-/nix/store/xd5kisdfid5a3sbdy0w5kr5wxczijjvm-dmd-2.079.1/bin/dmd -L-lvted-3 -L-L/nix/store/7yv8n38wnigim4za8xa3a22q7zqrnzy8-gtkd-3.6.5/lib// -L-lgtkd-3 -L-ldl -L-L/nix/store/m6y2ffn4s45xg5ajq0b703alppyib9xq-libX11-1.6.5/lib -L-lX11 tilix.o -oftilix
-/nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/ld: /nix/store/7yv8n38wnigim4za8xa3a22q7zqrnzy8-gtkd-3.6.5/lib///libvted-3.a(vtetypes.o): no group info for section '.text._D4vtec8vtetypes17VteCharAttributes9underlineMFNaNbNdNiNfkZv'
-/nix/store/j75dgadrff2d1fyc4fczmcgqkid2imdx-binutils-2.30/bin/ld: /nix/store/7yv8n38wnigim4za8xa3a22q7zqrnzy8-gtkd-3.6.5/lib///libvted-3.a(vtetypes.o): no group info for section '.text._D4vtec8vtetypes17VteCharAttributes9underlineMFNaNbNdNiNfkZv'
-/nix/store/7yv8n38wnigim4za8xa3a22q7zqrnzy8-gtkd-3.6.5/lib///libvted-3.a: error adding symbols: Archive has no index; run ranlib to add one
-collect2: error: ld returned 1 exit status
-Error: linker exited with status 1
-make[1]: *** [Makefile:1040: tilix] Error 1
-make[1]: Leaving directory '/tmp/nix-build-tilix-1.7.1.drv-0/source'
-make: *** [Makefile:606: all-recursive] Error 1
-builder for '/nix/store/0v713vjbxcnz09bw7mp42rpf5hr7ny8k-tilix-1.7.1.drv' failed with exit code 2
+[Client.Agent E] Agent failed with error: Error: spawn /home/kevin/.vscode/extensions/ms-vsliveshare.vsliveshare-0.3.198/dotnet_modules/vsls-agent ENOENT
 ```
-I'll probably just downgrade to 18.03 at this point.
+
+ldd output:
+
+```
+ldd vsls-agent
+        linux-vdso.so.1 (0x00007ffd9dda6000)
+        libdl.so.2 => /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libdl.so.2 (0x00007f335c233000)
+        libpthread.so.0 => /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libpthread.so.0 (0x00007f335c014000)
+        libstdc++.so.6 => not found
+        libm.so.6 => /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libm.so.6 (0x00007f335bc7f000)
+        libgcc_s.so.1 => /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libgcc_s.so.1 (0x00007f335ba69000)
+        libc.so.6 => /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libc.so.6 (0x00007f335b6b5000)
+        /lib64/ld-linux-x86-64.so.2 => /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib64/ld-linux-x86-64.so.2 (0x00007f335c437000)
+```
 
 ### Steps to reproduce
-Try to install tilix on nixos-unstable
+
+Install visual studio code and add the Live Share extension. Wait for it to download and error out.
 
 ## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
  - system: `"x86_64-linux"`
- - host os: `Linux 4.14.42, NixOS, 18.09pre140682.5da85431fb1 (Jellyfish)`
+ - host os: `Linux 4.16.11, NixOS, 18.09.git.c8c4053 (Jellyfish)`
  - multi-user?: `yes`
- - sandbox: `no`
+ - sandbox: `yes`
  - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixos-18.09pre140920.5b468ea6b1d"`
- - channels(adrian): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41188
+GitHub: https://github.com/NixOS/nixpkgs/issues/41189
