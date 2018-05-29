@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mysql55: 5.5.58 -> 5.5.60; mysql57: 5.7.20 -> 5.7.22
-Date: Tue, 29 May 2018 12:40:59 +0000
-Message-ID: <41206.c392761461@nixpkgs.nixlore.dev>
-In-Reply-To: <41206@nixpkgs.nixlore.dev>
-References: <41206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.pdfminer: replacing pdfminer with pdfminer_six
+Date: Tue, 29 May 2018 12:42:25 +0000
+Message-ID: <41207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41206#issuecomment-392761461
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41207
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41206&attempt_id=217f3b04-8f58-4187-8ab2-976ec2f63309)
+###### Motivation for this change
 
-Attempted: mysql55, mysql57, libmysqlconnectorcpp
+PDFMiner.six is a fork of PDFMiner using six for Python 2+3 compatibility. I think it safe to remove the old pdfminer and only keep pdfminer.six (tested building weboob which as far as i know the only package that depends on pdfminer using the new pdfminer_six and it was successful)
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9yp6chfvy3xx6b5aw3q0hgz2zifizx7q-libmysqlconnectorcpp-1.1.9
-shrinking /nix/store/9yp6chfvy3xx6b5aw3q0hgz2zifizx7q-libmysqlconnectorcpp-1.1.9/lib/libmysqlcppconn.so.7.1.1.9
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9yp6chfvy3xx6b5aw3q0hgz2zifizx7q-libmysqlconnectorcpp-1.1.9/lib
-patching script interpreter paths in /nix/store/9yp6chfvy3xx6b5aw3q0hgz2zifizx7q-libmysqlconnectorcpp-1.1.9
-checking for references to /build in /nix/store/9yp6chfvy3xx6b5aw3q0hgz2zifizx7q-libmysqlconnectorcpp-1.1.9...
-/nix/store/d72fzgp75malq2lb137hbfs42d7hhi0m-mysql-5.5.60
-/nix/store/w4l9xrsdgqjl2qs8vq9wvk9l9qlly09h-mysql-5.7.22
-/nix/store/9yp6chfvy3xx6b5aw3q0hgz2zifizx7q-libmysqlconnectorcpp-1.1.9
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41207
+base-commit: 510efa72488827937fb59763dae8e86735850679
