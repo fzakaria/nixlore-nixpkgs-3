@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoshimi: 1.5.7 -> 1.5.8
-Date: Tue, 29 May 2018 19:32:41 +0000
-Message-ID: <41221.c392913639@nixpkgs.nixlore.dev>
-In-Reply-To: <41221@nixpkgs.nixlore.dev>
-References: <41221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyper: gnome2 cleanup
+Date: Tue, 29 May 2018 19:32:54 +0000
+Message-ID: <41170.c392913739@nixpkgs.nixlore.dev>
+In-Reply-To: <41170@nixpkgs.nixlore.dev>
+References: <41170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41221#issuecomment-392913639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41170#issuecomment-392913739
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41221&attempt_id=483c253f-e2df-46df-bda0-c3ba640a5f79)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41170&attempt_id=6b94d5ee-4159-477c-8379-81184b735ac4)
 
-Attempted: yoshimi
+Attempted: hyper
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
+building
+no Makefile, doing nothing
+installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/v15a8y13x8wjphs4c74p5hfiar7i4pxy-yoshimi-1.5.8
-shrinking /nix/store/v15a8y13x8wjphs4c74p5hfiar7i4pxy-yoshimi-1.5.8/lib/lv2/yoshimi.lv2/yoshimi_lv2.so
-shrinking /nix/store/v15a8y13x8wjphs4c74p5hfiar7i4pxy-yoshimi-1.5.8/bin/yoshimi
-gzipping man pages under /nix/store/v15a8y13x8wjphs4c74p5hfiar7i4pxy-yoshimi-1.5.8/share/man/
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v15a8y13x8wjphs4c74p5hfiar7i4pxy-yoshimi-1.5.8/lib  /nix/store/v15a8y13x8wjphs4c74p5hfiar7i4pxy-yoshimi-1.5.8/bin
-patching script interpreter paths in /nix/store/v15a8y13x8wjphs4c74p5hfiar7i4pxy-yoshimi-1.5.8
-checking for references to /build in /nix/store/v15a8y13x8wjphs4c74p5hfiar7i4pxy-yoshimi-1.5.8...
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a4svrpwwsb6d84j77pqvmzfsrprklp2w-hyper-2.0.0/bin
+patching script interpreter paths in /nix/store/a4svrpwwsb6d84j77pqvmzfsrprklp2w-hyper-2.0.0
+/nix/store/a4svrpwwsb6d84j77pqvmzfsrprklp2w-hyper-2.0.0/opt/Hyper/resources/bin/hyper: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/m47apl3hq3i52fzy2cz24378p0xn4lyx-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/a4svrpwwsb6d84j77pqvmzfsrprklp2w-hyper-2.0.0...
+/nix/store/a4svrpwwsb6d84j77pqvmzfsrprklp2w-hyper-2.0.0
 ```
