@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pdfminer: replacing pdfminer with pdfminer_six
-Date: Tue, 29 May 2018 15:51:57 +0000
-Message-ID: <41207.c392829108@nixpkgs.nixlore.dev>
-In-Reply-To: <41207@nixpkgs.nixlore.dev>
-References: <41207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 1.5.2 -> 1.6.2
+Date: Tue, 29 May 2018 16:12:46 +0000
+Message-ID: <41208.c392836361@nixpkgs.nixlore.dev>
+In-Reply-To: <41208@nixpkgs.nixlore.dev>
+References: <41208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41207#issuecomment-392829108
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41208#issuecomment-392836361
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41207&attempt_id=84508333-979c-41de-b18c-22276a72dcdc)
+Since `1.6.0`, Træfik normally ships a webui (https://github.com/containous/traefik/pull/2226) at http://localhost:8080/dashboard/, displaying current configuration, status and latest errors (if enabled).
 
-Attempted: python2.pkgs.pdfminer, python3.pkgs.pdfminer
+The upstream build process seems to include spinning up a docker container, basically compiling files in `webui` using `ng build --prod --no-delete-output-path --output-path ../static/` (from inside `webui` folder), which is then baked into the binary using `go-bindata`.
 
-Partial log (click to expand)
-```
+Our build process leaves the `static` folder empty, so the dashboard would return a 404.
+We should at least document that, but it would be even better if we shipped the dashboard too, as it's really nice :-)
 
-tests/test_pdfminer_ccitt.py ................                            [ 42%]
-tests/test_pdfminer_crypto.py ......                                     [ 57%]
-tests/test_pdfminer_psparser.py ..                                       [ 63%]
-tests/test_tools_dumppdf.py ......                                       [ 78%]
-tests/test_tools_pdf2txt.py ........                                     [100%]
+I tried packaging ng and the `webui` subproject using [`yarn2nix`](https://github.com/Profpatsch/yarn2nix/), while trying to bump this package at an earlier attempt, but wasn't that successful.
+I got all dependencies properly nixified, but had problems with building the `ng` binary itself.
 
-========================== 38 passed in 24.38 seconds ==========================
-/nix/store/dyh0bi12l3jzjncd1yqp52qxsv6czggw-python2.7-pdfminer_six-20170720
-/nix/store/bzcj183f22vqmw4yyv55sq6dz9f6nvlq-python3.6-pdfminer_six-20170720
-```
+Maybe you can take a look, too?
