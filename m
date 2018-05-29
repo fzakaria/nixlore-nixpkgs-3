@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wsjtx: 1.8.0 -> 1.9.0
-Date: Tue, 29 May 2018 23:19:40 +0000
-Message-ID: <41230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wsjtx: 1.8.0 -> 1.9.0
+Date: Tue, 29 May 2018 23:19:41 +0000
+Message-ID: <41230.patch.b7ab769d65d4@nixpkgs.nixlore.dev>
+In-Reply-To: <41230@nixpkgs.nixlore.dev>
+References: <41230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41230/commits/b7ab769d65d416ae4870e0c8bb2babfbc7013297
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -40,12 +42,26 @@ These checks were done:
 - found 1.9.0 with grep in /nix/store/l4y2p3rynqjnvx6y4n4ir9zgm2p8bhym-wsjtx-1.9.0
 - directory tree listing: https://gist.github.com/17cbff922de89906d061835dbd464639
 - du listing: https://gist.github.com/3751165113207ba96fed9df78188a6e3
-
-
-meta.description for wsjtx is: '"Weak-signal digital communication modes for amateur radio"'.
-
-cc @lasandell for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41230
-base-commit: 7cadf50be205b664fca0a4a378334095a678df42
+ pkgs/applications/misc/wsjtx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/wsjtx/default.nix b/pkgs/applications/misc/wsjtx/default.nix
+index 8a23134e3ed0..311983e8f527 100644
+--- a/pkgs/applications/misc/wsjtx/default.nix
++++ b/pkgs/applications/misc/wsjtx/default.nix
+@@ -4,12 +4,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "wsjtx-${version}";
+-  version = "1.8.0";
++  version = "1.9.0";
+ 
+   # This is a composite source tarball containing both wsjtx and a hamlib fork
+   src = fetchurl {
+     url = "http://physics.princeton.edu/pulsar/K1JT/wsjtx-${version}.tgz";
+-    sha256 = "21603ad4d5f43cd9c79a6e8cf468bde88c554654012b2c6c1ef9144cfbf668ce";
++    sha256 = "1qxwiylnykh37kw780hh9xfphzbj8ndpfqz4xazld16v3qx2g0jc";
+   };
+ 
+   # Hamlib builds with autotools, wsjtx builds with cmake
