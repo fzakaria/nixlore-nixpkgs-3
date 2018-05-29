@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.svn-all-fast-export: 1.0.11 -> 1.0.12
-Date: Tue, 29 May 2018 17:16:10 +0000
-Message-ID: <41213.c392861334@nixpkgs.nixlore.dev>
-In-Reply-To: <41213@nixpkgs.nixlore.dev>
-References: <41213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adapta-kde-theme: init at 20180512
+Date: Tue, 29 May 2018 17:47:12 +0000
+Message-ID: <41217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41213#issuecomment-392861334
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41217
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41213&attempt_id=1a92fdfd-ae60-4452-b239-2057a4b649a4)
+###### Things done
 
-Attempted: gitAndTools.svn-all-fast-export
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-/nix/store/9rpn5vq7miv1hp3wzs4xz92nlrwlskf9-qtbase-5.10.1-dev/bin/qmake -install qinstall ../svn-all-fast-export.app /nix/store/9g36q8a8agb827m1vniz8clhansdb6jb-svn-all-fast-export-1.0.12/bin/svn-all-fast-export.app
-strip /nix/store/9g36q8a8agb827m1vniz8clhansdb6jb-svn-all-fast-export-1.0.12/bin/svn-all-fast-export.app/Contents/MacOS/svn-all-fast-export
-make[1]: Leaving directory '/private/tmp/nix-build-svn-all-fast-export-1.0.12.drv-0/source/src'
-post-installation fixup
-strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9g36q8a8agb827m1vniz8clhansdb6jb-svn-all-fast-export-1.0.12/bin
-patching script interpreter paths in /nix/store/9g36q8a8agb827m1vniz8clhansdb6jb-svn-all-fast-export-1.0.12
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/9g36q8a8agb827m1vniz8clhansdb6jb-svn-all-fast-export-1.0.12
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41217
+base-commit: 51af2c330b2222f51383ecf11e89b8ec7571455e
