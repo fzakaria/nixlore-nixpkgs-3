@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Bazel buildtools
-Date: Tue, 29 May 2018 19:13:32 +0000
-Message-ID: <41194.r124132498@nixpkgs.nixlore.dev>
-In-Reply-To: <41194@nixpkgs.nixlore.dev>
-References: <41194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Fix platforms issues with `nix-env -qaP -f . --xml --meta`
+Date: Tue, 29 May 2018 19:13:43 +0000
+Message-ID: <41216.c392906257@nixpkgs.nixlore.dev>
+In-Reply-To: <41216@nixpkgs.nixlore.dev>
+References: <41216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41194#pullrequestreview-124132498
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41216#issuecomment-392906257
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rest is fine. I tested the package
+I still get an evaluation error at 094753cb10d:
+
+~~~
+$ nix-env -qaP --xml --meta >/dev/null
+derivation 's-tar-1.5.3' has invalid meta attribute 'override'
+derivation 's-tar-1.5.3' has invalid meta attribute 'overrideDerivation'
+~~~
+
+Is this related?
