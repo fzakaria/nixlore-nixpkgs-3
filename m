@@ -1,37 +1,36 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "tilpner" <till@hoeppner.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] racket: use proper uname, allow for unix sockets
-Date: Tue, 29 May 2018 18:10:17 +0000
-Message-ID: <41219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] racket: use proper uname, allow for unix sockets
+Date: Tue, 29 May 2018 18:10:18 +0000
+Message-ID: <41219.patch.a12a277e6247@nixpkgs.nixlore.dev>
+In-Reply-To: <41219@nixpkgs.nixlore.dev>
+References: <41219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41219/commits/a12a277e6247a7f43b11f7b16bcf815cd5af2d98
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Racket checks the current platform via uname, then disallows
 unix domain socket usage based on the result. Previously, it could not
 successfully call uname at all, so it fell back to denying UDS.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/racket/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-cc @henrytill
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41219
-base-commit: af147183921f2edc970a58532184835d7a7e773c
+diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+index 32d24fa88356..f25d2933ab7f 100644
+--- a/pkgs/development/interpreters/racket/default.nix
++++ b/pkgs/development/interpreters/racket/default.nix
+@@ -58,7 +58,9 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     unset AR
+-    substituteInPlace src/configure --replace /usr/bin/uname ${coreutils}/bin/uname
++    for f in src/configure src/racket/src/string.c; do
++      substituteInPlace "$f" --replace /usr/bin/uname ${coreutils}/bin/uname
++    done
+     mkdir src/build
+     cd src/build
+   '';
