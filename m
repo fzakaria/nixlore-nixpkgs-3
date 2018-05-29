@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procps-ng: 3.3.13 -> 3.3.15
-Date: Tue, 29 May 2018 03:02:36 +0000
-Message-ID: <41082.c392639872@nixpkgs.nixlore.dev>
-In-Reply-To: <41082@nixpkgs.nixlore.dev>
-References: <41082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang_6: fix sanitizers under libstdc++
+Date: Tue, 29 May 2018 16:26:41 +0000
+Message-ID: <41065.c392840884@nixpkgs.nixlore.dev>
+In-Reply-To: <41065@nixpkgs.nixlore.dev>
+References: <41065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41082#issuecomment-392639872
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41065#issuecomment-392840884
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(apologies for my role in creating master/staging conflicts!)
+Is this blocked? As of #41081 I'm pretty sure the sanitizers have been outright broken for clang/libstdc++ (the more common configuration) on master, which is a step backwards from the initial state of affairs.
