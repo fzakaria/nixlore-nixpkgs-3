@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] invoice2data: init at 0.2.93
-Date: Tue, 29 May 2018 16:24:18 +0000
-Message-ID: <40925.c392840107@nixpkgs.nixlore.dev>
-In-Reply-To: <40925@nixpkgs.nixlore.dev>
-References: <40925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim_configurable: restore ability to override python for modules
+Date: Tue, 29 May 2018 18:30:43 +0000
+Message-ID: <40920.c392887191@nixpkgs.nixlore.dev>
+In-Reply-To: <40920@nixpkgs.nixlore.dev>
+References: <40920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925#issuecomment-392840107
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40920#issuecomment-392887191
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-failures on darwin and aarch64 seem to be unrelated.
-
-@Assassinkin: given #41207 was merged, do you want to add it to this package as well?
+Adding an option for the wrapper so it can be overridden sounds fine to me. Maybe we should keep it disabled by default since using PATH is now the default upstream, unless everybody thinks the wrapper makes more sense.
