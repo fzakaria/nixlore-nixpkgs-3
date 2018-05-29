@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth: 1.14.1 -> 1.14.2
-Date: Tue, 29 May 2018 18:30:33 +0000
-Message-ID: <41220.c392887112@nixpkgs.nixlore.dev>
-In-Reply-To: <41220@nixpkgs.nixlore.dev>
-References: <41220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Fix platforms issues with `nix-env -qaP -f . --xml --meta`
+Date: Tue, 29 May 2018 18:40:03 +0000
+Message-ID: <41216.merged.1527619203@nixpkgs.nixlore.dev>
+In-Reply-To: <41216@nixpkgs.nixlore.dev>
+References: <41216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41220#issuecomment-392887112
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41216
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41220&attempt_id=3dc4bb4e-c9ce-4ce3-95f0-9f28fbbe924d)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: wesnoth
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as c4342e94fa771377f9ad827da1256300bad26bd2.
