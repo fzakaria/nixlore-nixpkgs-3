@@ -1,86 +1,31 @@
-From: "Assassinkin" <iuns@outlook.fr>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pdfminer: replacing pdfminer with pdfminer_six
-Date: Tue, 29 May 2018 12:42:27 +0000
-Message-ID: <41207.patch.a3caa7bd05f7@nixpkgs.nixlore.dev>
-In-Reply-To: <41207@nixpkgs.nixlore.dev>
-References: <41207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mysql55: 5.5.58 -> 5.5.60; mysql57: 5.7.20 -> 5.7.22
+Date: Tue, 29 May 2018 12:42:44 +0000
+Message-ID: <41206.c392761925@nixpkgs.nixlore.dev>
+In-Reply-To: <41206@nixpkgs.nixlore.dev>
+References: <41206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41207/commits/a3caa7bd05f7a5070a02efa49eb7fd806b73b549
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41206#issuecomment-392761925
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pdfminer_six/default.nix   | 10 ++------
- pkgs/top-level/python-packages.nix            | 24 +------------------
- 2 files changed, 3 insertions(+), 31 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41206&attempt_id=8defef4d-3ebe-4206-afcb-c17e7c8e34b5)
 
-diff --git a/pkgs/development/python-modules/pdfminer_six/default.nix b/pkgs/development/python-modules/pdfminer_six/default.nix
-index 462c4d558567..71d439d4c201 100644
---- a/pkgs/development/python-modules/pdfminer_six/default.nix
-+++ b/pkgs/development/python-modules/pdfminer_six/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, six, pycryptodome, chardet, nose, pytest }:
-+{ stdenv, buildPythonPackage, python, fetchFromGitHub, six, pycryptodome, chardet, nose, pytest }:
- 
- buildPythonPackage rec {
-   pname = "pdfminer_six";
-@@ -15,13 +15,7 @@ buildPythonPackage rec {
-   
-   checkInputs = [ nose pytest ];
-   checkPhase = ''
--    # some crappy hack to ensure the test do not fail for python3
--    # for some reason importing from the folder tools fails :\
--    cp tools/dumppdf.py tests/
--    cp tools/pdf2txt.py tests/
--    sed -i '/from tools import dumppdf/c\    import dumppdf' tests/test_tools_dumppdf.py
--    sed -i '/import tools.pdf2txt as pdf2txt/c\import pdf2txt as pdf2txt' tests/test_tools_pdf2txt.py
--    pytest
-+    ${python.interpreter} -m pytest
-   '';
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4d926cb22892..f02a44d925a8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -311,7 +311,7 @@ in {
- 
-   outcome = callPackage ../development/python-modules/outcome {};
- 
--  pdfminer_six = callPackage ../development/python-modules/pdfminer_six { };
-+  pdfminer = callPackage ../development/python-modules/pdfminer_six { };
- 
-   plantuml = callPackage ../tools/misc/plantuml { };
- 
-@@ -3784,28 +3784,6 @@ in {
-     };
-   };
- 
--
--  pdfminer = buildPythonPackage rec {
--    version = "20140328";
--    name = "pdfminer-${version}";
--
--    disabled = ! isPy27;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pdfminer/pdfminer-${version}.tar.gz";
--      sha256 = "0qpjv4b776dwvpf5a7v19g41qsz97bv0qqsyvm7a31k50n9pn65s";
--    };
--
--    propagatedBuildInputs = with self; [  ];
--
--    meta = {
--      description = "Tool for extracting information from PDF documents";
--      homepage = http://euske.github.io/pdfminer/index.html;
--      license = licenses.mit;
--      maintainers = with maintainers; [ ];
--    };
--  };
--
-   peppercorn = buildPythonPackage rec {
-     name = "peppercorn-0.5";
- 
+Attempted: mysql55, mysql57, libmysqlconnectorcpp
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9/include/mysql_driver.h
+-- Installing: /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9/include/mysql_error.h
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9
+shrinking /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9/lib/libmysqlcppconn.so.7.1.1.9
+strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9/lib
+patching script interpreter paths in /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9
+checking for references to /build in /nix/store/9603gckjdjyqny9rj49win4kni0w5ks8-libmysqlconnectorcpp-1.1.9...
+[31;1merror:[0m build of '/nix/store/2qrw4hbs8790g0m0vnvvybf49c7sjg4i-mysql-5.5.60.drv' failed
+```
