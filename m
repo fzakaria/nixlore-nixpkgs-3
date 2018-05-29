@@ -1,33 +1,73 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "nagato.pain" <iuns@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pdfminer: replacing pdfminer with pdfminer_six
-Date: Tue, 29 May 2018 12:42:25 +0000
-Message-ID: <41207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pdfminer_six: init at 20170720
+Date: Tue, 29 May 2018 12:42:26 +0000
+Message-ID: <41207.patch.b37cb1de2b60@nixpkgs.nixlore.dev>
+In-Reply-To: <41207@nixpkgs.nixlore.dev>
+References: <41207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41207/commits/b37cb1de2b6051a3b65fb14e22ca10a30fb5955d
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PDFMiner.six is a fork of PDFMiner using six for Python 2+3 compatibility. I think it safe to remove the old pdfminer and only keep pdfminer.six (tested building weboob which as far as i know the only package that depends on pdfminer using the new pdfminer_six and it was successful)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pdfminer_six/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pdfminer_six/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41207
-base-commit: 510efa72488827937fb59763dae8e86735850679
+diff --git a/pkgs/development/python-modules/pdfminer_six/default.nix b/pkgs/development/python-modules/pdfminer_six/default.nix
+new file mode 100644
+index 000000000000..462c4d558567
+--- /dev/null
++++ b/pkgs/development/python-modules/pdfminer_six/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, six, pycryptodome, chardet, nose, pytest }:
++
++buildPythonPackage rec {
++  pname = "pdfminer_six";
++  version = "20170720";
++
++  src = fetchFromGitHub {
++    owner = "pdfminer";
++    repo = "pdfminer.six";
++    rev = "${version}";
++    sha256 = "0vax5k0a8qn8x86ybpzqydk7x3hajsk8b6xf3y610j19mgag6wvs";
++  };
++
++  propagatedBuildInputs = [ six pycryptodome chardet ];
++  
++  checkInputs = [ nose pytest ];
++  checkPhase = ''
++    # some crappy hack to ensure the test do not fail for python3
++    # for some reason importing from the folder tools fails :\
++    cp tools/dumppdf.py tests/
++    cp tools/pdf2txt.py tests/
++    sed -i '/from tools import dumppdf/c\    import dumppdf' tests/test_tools_dumppdf.py
++    sed -i '/import tools.pdf2txt as pdf2txt/c\import pdf2txt as pdf2txt' tests/test_tools_pdf2txt.py
++    pytest
++  '';
++
++  meta = with stdenv.lib; {
++    description = "fork of PDFMiner using six for Python 2+3 compatibility";
++    homepage = https://github.com/pdfminer/pdfminer.six;
++    license = licenses.mit;
++    maintainers = with maintainers; [ psyanticy ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 42f5f6c17112..4d926cb22892 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -311,6 +311,8 @@ in {
+ 
+   outcome = callPackage ../development/python-modules/outcome {};
+ 
++  pdfminer_six = callPackage ../development/python-modules/pdfminer_six { };
++
+   plantuml = callPackage ../tools/misc/plantuml { };
+ 
+   Pmw = callPackage ../development/python-modules/Pmw { };
