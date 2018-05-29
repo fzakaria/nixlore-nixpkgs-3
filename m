@@ -1,31 +1,15 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] haskell.compiler.ghc842: disable format hardening
-Date: Tue, 29 May 2018 03:40:34 +0000
-Message-ID: <41192.patch.29757f379025@nixpkgs.nixlore.dev>
-In-Reply-To: <41192@nixpkgs.nixlore.dev>
-References: <41192@nixpkgs.nixlore.dev>
+Subject: Re: Build of ghc-8.0.2 is broken
+Date: Tue, 29 May 2018 03:43:59 +0000
+Message-ID: <41166.c392644549@nixpkgs.nixlore.dev>
+In-Reply-To: <41166@nixpkgs.nixlore.dev>
+References: <41166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41192/commits/29757f379025a507f45a4cda12fc882b730d8053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41166#issuecomment-392644549
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/8.4.2.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/compilers/ghc/8.4.2.nix b/pkgs/development/compilers/ghc/8.4.2.nix
-index aa78480e3326..a2c1a751bc35 100644
---- a/pkgs/development/compilers/ghc/8.4.2.nix
-+++ b/pkgs/development/compilers/ghc/8.4.2.nix
-@@ -172,6 +172,8 @@ stdenv.mkDerivation rec {
- 
-   checkTarget = "test";
- 
-+  hardeningDisable = [ "format" ];
-+
-   postInstall = ''
-     for bin in "$out"/lib/${name}/bin/*; do
-       isELF "$bin" || continue
+See fix in #41192.
