@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.bcc: make it useable as a python library
-Date: Tue, 29 May 2018 14:14:24 +0000
-Message-ID: <40426.rc191440350@nixpkgs.nixlore.dev>
-In-Reply-To: <40426.patch.c52dff6d8413@nixpkgs.nixlore.dev>
-References: <40426@nixpkgs.nixlore.dev> <40426.patch.c52dff6d8413@nixpkgs.nixlore.dev>
+Date: Tue, 29 May 2018 19:06:40 +0000
+Message-ID: <40426.rc191538996@nixpkgs.nixlore.dev>
+In-Reply-To: <40426.rc191440350@nixpkgs.nixlore.dev>
+References: <40426@nixpkgs.nixlore.dev> <40426.rc191440350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40426#discussion_r191440350
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40426#discussion_r191538996
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    patch -p1 < libbcc-path.patch
 > +  '';
 
-I find the https://github.com/NixOS/nixpkgs/pull/41196/files#diff-c74e966bd35a02adf1e310fbcf2c8dd5R36 easier to maintain/read/understand.
+It is easier to understand but it can also silently break after updates. I added this patch so when updating bcc we can be sure it still replaces the right thing.
