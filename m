@@ -1,38 +1,31 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "vsqlite: fix build"
-Date: Tue, 29 May 2018 14:59:40 +0000
-Message-ID: <41211.patch.2100519278a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlite: do not contaminate dependent libtool-based projects with sqlite dependencies
+Date: Tue, 29 May 2018 15:14:18 +0000
+Message-ID: <41211.c392814695@nixpkgs.nixlore.dev>
 In-Reply-To: <41211@nixpkgs.nixlore.dev>
 References: <41211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41211/commits/2100519278a662714e0aa4ff406dc2bb9062dc7a
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41211#issuecomment-392814695
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e89414ff699ddd0689a696db7889b6e5654c847d.
----
- pkgs/development/libraries/vsqlite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41211&attempt_id=0697d0c8-4b02-4e47-b2a2-72f65e8846ad)
 
-diff --git a/pkgs/development/libraries/vsqlite/default.nix b/pkgs/development/libraries/vsqlite/default.nix
-index d9a9564e6de1..bfb07c2df337 100644
---- a/pkgs/development/libraries/vsqlite/default.nix
-+++ b/pkgs/development/libraries/vsqlite/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, boost, sqlite, zlib }:
-+{ stdenv, fetchurl, boost, sqlite }:
- 
- stdenv.mkDerivation rec {
-   name = "vsqlite-${version}";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "17fkj0d2jh0xkjpcayhs1xvbnh1d69f026i7vs1zqnbiwbkpz237";
-   };
- 
--  buildInputs = [ boost sqlite zlib ];
-+  buildInputs = [ boost sqlite ];
- 
-   prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
-     substituteInPlace Makefile.in \
+Attempted: sqlite
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/d07xbarzhj87gny9l96msszgm78k23pp-sqlite-3.23.1-dev...
+separating debug info from /nix/store/5ikcl119y2zh4kcms34r68wzr2mr43qr-sqlite-3.23.1/lib/libsqlite3.so.0.8.6 (build ID 9ae92ddc4c0249f2e684f2600be29d354d324ceb)
+shrinking RPATHs of ELF executables and libraries in /nix/store/5ikcl119y2zh4kcms34r68wzr2mr43qr-sqlite-3.23.1
+shrinking /nix/store/5ikcl119y2zh4kcms34r68wzr2mr43qr-sqlite-3.23.1/lib/libsqlite3.so.0.8.6
+patching script interpreter paths in /nix/store/5ikcl119y2zh4kcms34r68wzr2mr43qr-sqlite-3.23.1
+checking for references to /build in /nix/store/5ikcl119y2zh4kcms34r68wzr2mr43qr-sqlite-3.23.1...
+shrinking RPATHs of ELF executables and libraries in /nix/store/dn1fyrj03qxz0mzbdfdyavk9adzwmvnc-sqlite-3.23.1-debug
+patching script interpreter paths in /nix/store/dn1fyrj03qxz0mzbdfdyavk9adzwmvnc-sqlite-3.23.1-debug
+checking for references to /build in /nix/store/dn1fyrj03qxz0mzbdfdyavk9adzwmvnc-sqlite-3.23.1-debug...
+/nix/store/7aczjy7h4j076d3iv5i7gzwwp3z2xxm4-sqlite-3.23.1-bin
+```
