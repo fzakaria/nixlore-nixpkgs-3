@@ -1,33 +1,33 @@
-From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <balazs.lengyel@tuwien.ac.at>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] winetricks: 20180217 -> 20180513
-Date: Tue, 29 May 2018 12:05:46 +0000
-Message-ID: <41204.patch.2aebd62cfcf6@nixpkgs.nixlore.dev>
-In-Reply-To: <41204@nixpkgs.nixlore.dev>
-References: <41204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.qtlocation: enable parallel building
+Date: Tue, 29 May 2018 12:07:36 +0000
+Message-ID: <41205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41204/commits/2aebd62cfcf649e27e3298254eba7e6132910370
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41205
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index 5cb2a8208a64..c55fbbb0b8a1 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -56,8 +56,8 @@ in rec {
- 
-   winetricks = fetchFromGitHub rec {
-     # https://github.com/Winetricks/winetricks/releases
--    version = "20180217";
--    sha256 = "0k3vlsqjbzys5dfbxwgw76al8gh44jsjqkc06va103frkrgjxvc5";
-+    version = "20180513";
-+    sha256 = "0ijjqvx2110mfcfyj3rvw53phqbay91vsp5ncv40szx0d259jbw4";
-     owner = "Winetricks";
-     repo = "winetricks";
-     rev = version;
+Parallel building was fixed in [1] which is part of 5.9.2, 5.10.0.
+
+[1] https://github.com/qt/qtlocation/commit/3ac051c4549575634cecc706175b019f4ed4c3bf and https://github.com/qt/qtlocation/commit/b4ca6fea977e35e60d40d12c0e93d1c44fac5b5f
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41205
+base-commit: e89414ff699ddd0689a696db7889b6e5654c847d
