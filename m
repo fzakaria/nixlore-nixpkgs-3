@@ -1,38 +1,32 @@
-From: "patternspandemic" <patternspandemic@live.com>
+From: "patternspandemic" <patternspandemic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: 0.21.3 -> 0.22.2
-Date: Tue, 29 May 2018 23:44:49 +0000
-Message-ID: <41234.patch.2ce39aaf265b@nixpkgs.nixlore.dev>
-In-Reply-To: <41234@nixpkgs.nixlore.dev>
-References: <41234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pony-stable: 0.1.1 -> 0.1.2
+Date: Tue, 29 May 2018 23:46:36 +0000
+Message-ID: <41235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41234/commits/2ce39aaf265bd69eec75da3f8cadaf6438e44921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41235
 X-GitHub-Login: patternspandemic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ponyc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Version bump.
 
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index 28f12b8ba370..998d7cd90dee 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation ( rec {
-   name = "ponyc-${version}";
--  version = "0.21.3";
-+  version = "0.22.2";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
-     repo = "ponyc";
-     rev = version;
--    sha256 = "0cdp6wbpirl3jnlqkm0hbxyz67v00nwhi4hvk4sq2g74f36j2bnm";
-+    sha256 = "1sw038mci4174zn8n3b4p511bdwjb3hwrv5gyzbv477nna1y9lvn";
-   };
- 
-   buildInputs = [ llvm makeWrapper which ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41235
+base-commit: 6bb08e881dd41c7cda2569126bec930007c2cc0f
