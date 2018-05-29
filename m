@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sqlite: do not contaminate dependent libtool-based projects with sqlite dependencies
-Date: Tue, 29 May 2018 15:48:51 +0000
-Message-ID: <41211.c392827968@nixpkgs.nixlore.dev>
+Date: Tue, 29 May 2018 15:50:03 +0000
+Message-ID: <41211.c392828389@nixpkgs.nixlore.dev>
 In-Reply-To: <41211@nixpkgs.nixlore.dev>
 References: <41211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41211#issuecomment-392827968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41211#issuecomment-392828389
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41211&attempt_id=015305ed-676c-4e93-a658-fe005c37d938)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41211&attempt_id=ebae1f36-930d-4179-ba75-739a9967ffec)
 
 Attempted: sqlite
 
@@ -27,5 +27,5 @@ cannot build derivation '/nix/store/zzg32lq1875glx8v4n504c9vgap3lnf4-cctools-bin
 cannot build derivation '/nix/store/xif36r5y592vi1mjjscrzcqq569aamz4-clang-wrapper-5.0.2.drv': 9 dependencies couldn't be built
 cannot build derivation '/nix/store/p4rr4h4l44rdvcqbyyc82gh8h71a4clf-stdenv-darwin.drv': 35 dependencies couldn't be built
 cannot build derivation '/nix/store/348r20mqxhx32l39dw1qhdsbazay6yzh-sqlite-3.23.1.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/348r20mqxhx32l39dw1qhdsbazay6yzh-sqlite-3.23.1.drv' failed
+[31;1merror:[0m build of '/nix/store/348r20mqxhx32l39dw1qhdsbazay6yzh-sqlite-3.23.1.drv' failed
 ```
