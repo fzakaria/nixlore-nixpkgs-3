@@ -1,17 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] remove some format hardenings
-Date: Tue, 29 May 2018 07:45:05 +0000
-Message-ID: <41192.r123878213@nixpkgs.nixlore.dev>
-In-Reply-To: <41192@nixpkgs.nixlore.dev>
-References: <41192@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.tensorflow is broken.
+Date: Tue, 29 May 2018 07:47:46 +0000
+Message-ID: <41163.c392684146@nixpkgs.nixlore.dev>
+In-Reply-To: <41163@nixpkgs.nixlore.dev>
+References: <41163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41192#pullrequestreview-123878213
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41163#issuecomment-392684146
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This seems related to #40211. Most certainly some sort of incompatibility between bazel and tensorflow versions.
 
-Reviewed-by: peti <peti@users.noreply.github.com>
+Unfortunately, I understand nothing about bazel. A possible workaround would be to use the binary (wheel-based) build which was phased out some months ago.
