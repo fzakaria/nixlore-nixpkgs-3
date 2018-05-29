@@ -1,15 +1,15 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox: libgcc_s.so.1 must be installed for pthread_cancel to work.
-Date: Tue, 29 May 2018 08:26:10 +0000
-Message-ID: <41034.c392694856@nixpkgs.nixlore.dev>
-In-Reply-To: <41034@nixpkgs.nixlore.dev>
-References: <41034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] invoice2data: init at 0.2.93
+Date: Tue, 29 May 2018 09:11:40 +0000
+Message-ID: <40925.c392707884@nixpkgs.nixlore.dev>
+In-Reply-To: <40925@nixpkgs.nixlore.dev>
+References: <40925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41034#issuecomment-392694856
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40925#issuecomment-392707884
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cyraxjoe Thank you. Hmm..., I don't have any of `/lib`, `/lib32`, or `/lib64` in my filesystem.
+@GrahamcOfBorg build invoice2data
