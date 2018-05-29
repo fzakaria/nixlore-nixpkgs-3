@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-kde-theme: init at 20180512
-Date: Tue, 29 May 2018 17:48:12 +0000
-Message-ID: <41217.c392872629@nixpkgs.nixlore.dev>
-In-Reply-To: <41217@nixpkgs.nixlore.dev>
-References: <41217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitea: fix pre start script
+Date: Tue, 29 May 2018 17:58:38 +0000
+Message-ID: <41218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41217#issuecomment-392872629
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41218
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41217&attempt_id=7cbc22c5-aecf-4202-afb1-361fdeaa572c)
 
-Attempted: adapta-kde-theme
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-installing
-install flags: SHELL=/nix/store/m47apl3hq3i52fzy2cz24378p0xn4lyx-bash-4.4-p19/bin/bash PREFIX=\$\(out\) install
-mkdir -p /nix/store/c0p21fk5y9cj0z7b4p3g12hbcs215h53-adapta-kde-theme-20180512/share
-cp -R aurorae color-schemes konsole Kvantum plasma wallpapers yakuake /nix/store/c0p21fk5y9cj0z7b4p3g12hbcs215h53-adapta-kde-theme-20180512/share
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/c0p21fk5y9cj0z7b4p3g12hbcs215h53-adapta-kde-theme-20180512
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/c0p21fk5y9cj0z7b4p3g12hbcs215h53-adapta-kde-theme-20180512
-checking for references to /build in /nix/store/c0p21fk5y9cj0z7b4p3g12hbcs215h53-adapta-kde-theme-20180512...
-/nix/store/c0p21fk5y9cj0z7b4p3g12hbcs215h53-adapta-kde-theme-20180512
-```
+The hooks directory contains now one level deep subdirectories which need to be updated as well.
+If you use gitea via ssh, `~/.ssh/authorized_keys` also needs to be updated because of the hardcoded path to gitea in the "command" option.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41218
+base-commit: af147183921f2edc970a58532184835d7a7e773c
