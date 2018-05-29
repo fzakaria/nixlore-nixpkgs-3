@@ -1,25 +1,32 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 1.5.2 -> 1.6.2
-Date: Tue, 29 May 2018 16:35:03 +0000
-Message-ID: <41208.c392843536@nixpkgs.nixlore.dev>
-In-Reply-To: <41208@nixpkgs.nixlore.dev>
-References: <41208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.svn-all-fast-export: 1.0.11 -> 1.0.12
+Date: Tue, 29 May 2018 16:44:52 +0000
+Message-ID: <41213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41208#issuecomment-392843536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41213
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as for [Profpatsch/yarn2nix](https://github.com/Profpatsch/yarn2nix), for now I simply tried packaging the node subproject from a Træfik source checkout:
+patch for https://github.com/svn-all-fast-export/svn2git/pull/40 is
+contained in this release, so we can drop it here.
 
-```shell
-$ cd webui
-$ yarn2nix ./jsprotect/yarn.lock > npm-deps.nix
-$ yarn2nix --template ./jsproject/package.json > npm-package.nix
-# add default.nix from yarn2nix' README, replacing /path/to/yarn2nix
-$ nix-build
-```
+###### Things done
 
-with `yarn2nix` pointing to the result of a fresh `nix-build` of the [Profpatsch/yarn2nix](https://github.com/Profpatsch/yarn2nix) repo.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41213
+base-commit: 0450c7f5f3b197a27e3d75544ec062adc46ef47e
