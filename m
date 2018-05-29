@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "patternspandemic" <patternspandemic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stunnel: 5.45 -> 5.46
-Date: Tue, 29 May 2018 23:44:47 +0000
-Message-ID: <41232.c392983358@nixpkgs.nixlore.dev>
-In-Reply-To: <41232@nixpkgs.nixlore.dev>
-References: <41232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.21.3 -> 0.22.2
+Date: Tue, 29 May 2018 23:44:48 +0000
+Message-ID: <41234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41232#issuecomment-392983358
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41234
+X-GitHub-Login: patternspandemic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41232&attempt_id=e3493a8d-12b4-4c8d-a474-d1e469415acd)
+###### Motivation for this change
 
-Attempted: stunnel
+Supercedes #41107
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8yy5aw34wqf1hvgc9gjxlvp9fqxjrpn8-stunnel-5.46
-shrinking /nix/store/8yy5aw34wqf1hvgc9gjxlvp9fqxjrpn8-stunnel-5.46/lib/stunnel/libstunnel.so
-shrinking /nix/store/8yy5aw34wqf1hvgc9gjxlvp9fqxjrpn8-stunnel-5.46/bin/stunnel
-gzipping man pages under /nix/store/8yy5aw34wqf1hvgc9gjxlvp9fqxjrpn8-stunnel-5.46/share/man/
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8yy5aw34wqf1hvgc9gjxlvp9fqxjrpn8-stunnel-5.46/lib  /nix/store/8yy5aw34wqf1hvgc9gjxlvp9fqxjrpn8-stunnel-5.46/bin
-patching script interpreter paths in /nix/store/8yy5aw34wqf1hvgc9gjxlvp9fqxjrpn8-stunnel-5.46
-checking for references to /build in /nix/store/8yy5aw34wqf1hvgc9gjxlvp9fqxjrpn8-stunnel-5.46...
-/nix/store/8yy5aw34wqf1hvgc9gjxlvp9fqxjrpn8-stunnel-5.46
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41234
+base-commit: 6bb08e881dd41c7cda2569126bec930007c2cc0f
