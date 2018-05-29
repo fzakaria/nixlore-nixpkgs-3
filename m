@@ -1,15 +1,32 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.cairocffi is broken
-Date: Tue, 29 May 2018 08:46:04 +0000
-Message-ID: <41183.c392700556@nixpkgs.nixlore.dev>
-In-Reply-To: <41183@nixpkgs.nixlore.dev>
-References: <41183@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Fix gnome urls
+Date: Tue, 29 May 2018 08:47:57 +0000
+Message-ID: <41198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41183#issuecomment-392700556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41198
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure how to fix it. For what is worth, Arch uses cairo 1.15 as well, and they allow the tests to fail https://www.archlinux.org/packages/community/any/python-cairocffi/. Issue should probably opened with https://github.com/Kozea/cairocffi/issues
+###### Motivation for this change
+GNOME migrated most of the repos to GitLab but for some URLs, redirects were not estabilished.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41198
+base-commit: 8baaa433b6775f480fcd25e36dc8b00ed03e0757
