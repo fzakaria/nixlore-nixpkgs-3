@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.transcrypt: 1.0.3 -> 1.1.0
-Date: Tue, 29 May 2018 23:27:11 +0000
-Message-ID: <41231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.transcrypt: 1.0.3 -> 1.1.0
+Date: Tue, 29 May 2018 23:27:12 +0000
+Message-ID: <41231.patch.7312e5b9bf15@nixpkgs.nixlore.dev>
+In-Reply-To: <41231@nixpkgs.nixlore.dev>
+References: <41231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41231/commits/7312e5b9bf1525a1306811a29e69602ba068978f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 1.1.0 with grep in /nix/store/rnqjmp32pr8zq5y7bn9n0qcrnwg5qi82-transcrypt-1.1.0
 - directory tree listing: https://gist.github.com/74399ed2dc0f5e79c6face443cf11691
 - du listing: https://gist.github.com/6c7f5baa546117396d7b51993bf84dba
-
-
-meta.description for gitAndTools.transcrypt is: '"Transparently encrypt files within a Git repository"'.
-
-cc @elasticdog for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41231
-base-commit: 6bb08e881dd41c7cda2569126bec930007c2cc0f
+ .../version-management/git-and-tools/transcrypt/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix b/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix
+index d04f0d5792b2..35e9c17438f7 100644
+--- a/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "transcrypt-${version}";
+-  version = "1.0.3";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elasticdog";
+     repo = "transcrypt";
+     rev = "v${version}";
+-    sha256 = "1hvg4ipsxm27n5yn5jpk43qyvvx5gx3z3cczw1z3r6hrs4n8d5rz";
++    sha256 = "1dkr69plk16wllk5bzlkchrzw63pk239dgbjhrb3mb61i065jdam";
+   };
+ 
+   buildInputs = [ git makeWrapper openssl ];
