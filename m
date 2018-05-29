@@ -1,31 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Remove gtk2 from gnome3 attrset
-Date: Tue, 29 May 2018 13:16:47 +0000
-Message-ID: <41209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] signal-desktop: use top-level gtk
+Date: Tue, 29 May 2018 13:16:48 +0000
+Message-ID: <41209.patch.1ac4be3052c7@nixpkgs.nixlore.dev>
+In-Reply-To: <41209@nixpkgs.nixlore.dev>
+References: <41209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41209/commits/1ac4be3052c7e78ed07cd6fc8e6150fec4c1db48
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41209
-base-commit: dc57cda6421f124cd2a7f8951e1e01f0dd6b2871
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 8258fa315dbc..b9c1c2a1db0a 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, dpkg, gnome3, atk, cairo, pango, gdk_pixbuf, glib, freetype,
++{ stdenv, lib, fetchurl, dpkg, gnome3, gtk2, atk, cairo, pango, gdk_pixbuf, glib, freetype,
+ fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr,
+ libXcomposite, libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss,
+ nspr, alsaLib, cups, expat, udev
+@@ -16,7 +16,7 @@ let
+     gdk_pixbuf
+     glib
+     gnome3.gconf
+-    gnome3.gtk2
++    gtk2
+     pango
+     libX11
+     libXScrnSaver
