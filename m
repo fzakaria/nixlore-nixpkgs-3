@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.bcc: make it useable as a python library
-Date: Tue, 29 May 2018 14:01:45 +0000
-Message-ID: <40426.c392787842@nixpkgs.nixlore.dev>
-In-Reply-To: <40426@nixpkgs.nixlore.dev>
-References: <40426@nixpkgs.nixlore.dev>
+Date: Tue, 29 May 2018 14:14:24 +0000
+Message-ID: <40426.rc191440350@nixpkgs.nixlore.dev>
+In-Reply-To: <40426.patch.c52dff6d8413@nixpkgs.nixlore.dev>
+References: <40426@nixpkgs.nixlore.dev> <40426.patch.c52dff6d8413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40426#issuecomment-392787842
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40426#discussion_r191440350
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40426&attempt_id=c0135604-0381-472e-a689-0722d47dc4c1)
+> diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
+> @@ -26,18 +28,31 @@ stdenv.mkDerivation rec {
+> [...]
+> +    "-DENABLE_USDT=ON"
+> +    "-DENABLE_CPP_API=ON"
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteAll ${./libbcc-path.patch} ./libbcc-path.patch
+> +    patch -p1 < libbcc-path.patch
+> +  '';
 
-Attempted: linuxPackages.bcc
-
-Partial log (click to expand)
-```
-wrapping `/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0/share/bcc/tools/trace'...
-wrapping `/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0/share/bcc/tools/ttysnoop'...
-wrapping `/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0/share/bcc/tools/vfscount'...
-wrapping `/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0/share/bcc/tools/vfsstat'...
-wrapping `/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0/share/bcc/tools/wakeuptime'...
-wrapping `/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0/share/bcc/tools/xfsdist'...
-wrapping `/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0/share/bcc/tools/xfsslower'...
-wrapping `/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0/share/bcc/tools/zfsdist'...
-wrapping `/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0/share/bcc/tools/zfsslower'...
-/nix/store/d90chi5qw76bbncy4b1b0qb2m065c7yh-bcc-0.5.0
-```
+I find the https://github.com/NixOS/nixpkgs/pull/41196/files#diff-c74e966bd35a02adf1e310fbcf2c8dd5R36 easier to maintain/read/understand.
