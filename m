@@ -1,49 +1,31 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 1.5.2 -> 1.6.2
-Date: Tue, 29 May 2018 12:44:31 +0000
-Message-ID: <41208.patch.ec81eaea7f7b@nixpkgs.nixlore.dev>
-In-Reply-To: <41208@nixpkgs.nixlore.dev>
-References: <41208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: 10.0.0 -> 10.3.0
+Date: Tue, 29 May 2018 12:45:01 +0000
+Message-ID: <41172.c392762540@nixpkgs.nixlore.dev>
+In-Reply-To: <41172@nixpkgs.nixlore.dev>
+References: <41172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41208/commits/ec81eaea7f7b9c617436b6fa1ca2e94436d80736
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41172#issuecomment-392762540
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- pkgs/servers/traefik/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41172&attempt_id=d8cb8d07-a9c8-4243-b06f-e8376df81a77)
 
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index d38405688fc5..1ed50a65e91a 100644
---- a/pkgs/servers/traefik/default.nix
-+++ b/pkgs/servers/traefik/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "traefik-${version}";
--  version = "1.5.2";
-+  version = "1.6.2";
- 
-   goPackagePath = "github.com/containous/traefik";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "containous";
-     repo = "traefik";
-     rev = "v${version}";
--    sha256 = "0cv05nm7jj1g2630l5zmzpmsrjx712ba3l7klh8nqs02mzykzsha";
-+    sha256 = "1gklji9zwdprvv7fvy7rhgazfslwsyjq97w193v9dpsriz1rk5qa";
-   };
- 
-   buildInputs = [ go-bindata bash ];
-@@ -34,6 +34,6 @@ buildGoPackage rec {
-     homepage = https://traefik.io;
-     description = "A modern reverse proxy";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hamhut1066 ];
-+    maintainers = with maintainers; [ hamhut1066 vdemeester ];
-   };
- }
+Attempted: nodejs-10_x
+
+Partial log (click to expand)
+```
+  clang++ '-DV8_GYP_BUILD' '-DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=0' '-D_DARWIN_USE_64_BIT_INODE=1' '-DV8_TARGET_ARCH_X64' '-DV8_EMBEDDER_STRING="-node.8"' '-DENABLE_DISASSEMBLER' '-DV8_PROMISE_INTERNAL_FIELD_COUNT' '-Dv8_promise_internal_field_count' '-DV8_INTL_SUPPORT' '-DV8_CONCURRENT_MARKING' '-DDISABLE_UNTRUSTED_CODE_MITIGATIONS' '-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_STATIC' '-DUCONFIG_NO_SERVICE=1' '-DUCONFIG_NO_REGULAR_EXPRESSIONS=1' '-DU_ENABLE_DYLOAD=0' '-DU_STATIC_IMPLEMENTATION=1' '-DU_HAVE_STD_STRING=1' '-DUCONFIG_NO_BREAK_ITERATION=0' -I../deps/v8 -I../. -I/private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj/gen -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include -I/nix/store/9hcmw5hmzd3x7f28yr91qi057b8312d0-libuv-1.20.2/include -I/nix/store/5zy1p7vf8df1g6skrp57vgq3nb3mfg2d-openssl-1.1.0h-dev/include -I../deps/v8/include -I../deps/icu-small/source/i18n -I../deps/icu-small/source/common  -O3 -gdwarf-2 -fstrict-aliasing -mmacosx-version-min=10.7 -arch x86_64 -Wall -Wendif-labels -W -Wno-unused-parameter -std=gnu++1y -stdlib=libc++ -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-strict-aliasing -MMD -MF /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/.deps//private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/debug/debug.o.d.raw   -c -o /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/debug/debug.o ../deps/v8/src/debug/debug.cc
+  clang++ '-DV8_GYP_BUILD' '-DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=0' '-D_DARWIN_USE_64_BIT_INODE=1' '-DV8_TARGET_ARCH_X64' '-DV8_EMBEDDER_STRING="-node.8"' '-DENABLE_DISASSEMBLER' '-DV8_PROMISE_INTERNAL_FIELD_COUNT' '-Dv8_promise_internal_field_count' '-DV8_INTL_SUPPORT' '-DV8_CONCURRENT_MARKING' '-DDISABLE_UNTRUSTED_CODE_MITIGATIONS' '-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_STATIC' '-DUCONFIG_NO_SERVICE=1' '-DUCONFIG_NO_REGULAR_EXPRESSIONS=1' '-DU_ENABLE_DYLOAD=0' '-DU_STATIC_IMPLEMENTATION=1' '-DU_HAVE_STD_STRING=1' '-DUCONFIG_NO_BREAK_ITERATION=0' -I../deps/v8 -I../. -I/private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj/gen -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include -I/nix/store/9hcmw5hmzd3x7f28yr91qi057b8312d0-libuv-1.20.2/include -I/nix/store/5zy1p7vf8df1g6skrp57vgq3nb3mfg2d-openssl-1.1.0h-dev/include -I../deps/v8/include -I../deps/icu-small/source/i18n -I../deps/icu-small/source/common  -O3 -gdwarf-2 -fstrict-aliasing -mmacosx-version-min=10.7 -arch x86_64 -Wall -Wendif-labels -W -Wno-unused-parameter -std=gnu++1y -stdlib=libc++ -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-strict-aliasing -MMD -MF /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/.deps//private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/debug/liveedit.o.d.raw   -c -o /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/debug/liveedit.o ../deps/v8/src/debug/liveedit.cc
+  clang++ '-DV8_GYP_BUILD' '-DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=0' '-D_DARWIN_USE_64_BIT_INODE=1' '-DV8_TARGET_ARCH_X64' '-DV8_EMBEDDER_STRING="-node.8"' '-DENABLE_DISASSEMBLER' '-DV8_PROMISE_INTERNAL_FIELD_COUNT' '-Dv8_promise_internal_field_count' '-DV8_INTL_SUPPORT' '-DV8_CONCURRENT_MARKING' '-DDISABLE_UNTRUSTED_CODE_MITIGATIONS' '-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_STATIC' '-DUCONFIG_NO_SERVICE=1' '-DUCONFIG_NO_REGULAR_EXPRESSIONS=1' '-DU_ENABLE_DYLOAD=0' '-DU_STATIC_IMPLEMENTATION=1' '-DU_HAVE_STD_STRING=1' '-DUCONFIG_NO_BREAK_ITERATION=0' -I../deps/v8 -I../. -I/private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj/gen -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include -I/nix/store/9hcmw5hmzd3x7f28yr91qi057b8312d0-libuv-1.20.2/include -I/nix/store/5zy1p7vf8df1g6skrp57vgq3nb3mfg2d-openssl-1.1.0h-dev/include -I../deps/v8/include -I../deps/icu-small/source/i18n -I../deps/icu-small/source/common  -O3 -gdwarf-2 -fstrict-aliasing -mmacosx-version-min=10.7 -arch x86_64 -Wall -Wendif-labels -W -Wno-unused-parameter -std=gnu++1y -stdlib=libc++ -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-strict-aliasing -MMD -MF /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/.deps//private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/deoptimize-reason.o.d.raw   -c -o /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/deoptimize-reason.o ../deps/v8/src/deoptimize-reason.cc
+  clang++ '-DV8_GYP_BUILD' '-DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=0' '-D_DARWIN_USE_64_BIT_INODE=1' '-DV8_TARGET_ARCH_X64' '-DV8_EMBEDDER_STRING="-node.8"' '-DENABLE_DISASSEMBLER' '-DV8_PROMISE_INTERNAL_FIELD_COUNT' '-Dv8_promise_internal_field_count' '-DV8_INTL_SUPPORT' '-DV8_CONCURRENT_MARKING' '-DDISABLE_UNTRUSTED_CODE_MITIGATIONS' '-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_STATIC' '-DUCONFIG_NO_SERVICE=1' '-DUCONFIG_NO_REGULAR_EXPRESSIONS=1' '-DU_ENABLE_DYLOAD=0' '-DU_STATIC_IMPLEMENTATION=1' '-DU_HAVE_STD_STRING=1' '-DUCONFIG_NO_BREAK_ITERATION=0' -I../deps/v8 -I../. -I/private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj/gen -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include -I/nix/store/9hcmw5hmzd3x7f28yr91qi057b8312d0-libuv-1.20.2/include -I/nix/store/5zy1p7vf8df1g6skrp57vgq3nb3mfg2d-openssl-1.1.0h-dev/include -I../deps/v8/include -I../deps/icu-small/source/i18n -I../deps/icu-small/source/common  -O3 -gdwarf-2 -fstrict-aliasing -mmacosx-version-min=10.7 -arch x86_64 -Wall -Wendif-labels -W -Wno-unused-parameter -std=gnu++1y -stdlib=libc++ -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-strict-aliasing -MMD -MF /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/.deps//private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/deoptimizer.o.d.raw   -c -o /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/deoptimizer.o ../deps/v8/src/deoptimizer.cc
+  clang++ '-DV8_GYP_BUILD' '-DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=0' '-D_DARWIN_USE_64_BIT_INODE=1' '-DV8_TARGET_ARCH_X64' '-DV8_EMBEDDER_STRING="-node.8"' '-DENABLE_DISASSEMBLER' '-DV8_PROMISE_INTERNAL_FIELD_COUNT' '-Dv8_promise_internal_field_count' '-DV8_INTL_SUPPORT' '-DV8_CONCURRENT_MARKING' '-DDISABLE_UNTRUSTED_CODE_MITIGATIONS' '-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_STATIC' '-DUCONFIG_NO_SERVICE=1' '-DUCONFIG_NO_REGULAR_EXPRESSIONS=1' '-DU_ENABLE_DYLOAD=0' '-DU_STATIC_IMPLEMENTATION=1' '-DU_HAVE_STD_STRING=1' '-DUCONFIG_NO_BREAK_ITERATION=0' -I../deps/v8 -I../. -I/private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj/gen -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include -I/nix/store/9hcmw5hmzd3x7f28yr91qi057b8312d0-libuv-1.20.2/include -I/nix/store/5zy1p7vf8df1g6skrp57vgq3nb3mfg2d-openssl-1.1.0h-dev/include -I../deps/v8/include -I../deps/icu-small/source/i18n -I../deps/icu-small/source/common  -O3 -gdwarf-2 -fstrict-aliasing -mmacosx-version-min=10.7 -arch x86_64 -Wall -Wendif-labels -W -Wno-unused-parameter -std=gnu++1y -stdlib=libc++ -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-strict-aliasing -MMD -MF /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/.deps//private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/disassembler.o.d.raw   -c -o /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/disassembler.o ../deps/v8/src/disassembler.cc
+  clang++ '-DV8_GYP_BUILD' '-DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=0' '-D_DARWIN_USE_64_BIT_INODE=1' '-DV8_TARGET_ARCH_X64' '-DV8_EMBEDDER_STRING="-node.8"' '-DENABLE_DISASSEMBLER' '-DV8_PROMISE_INTERNAL_FIELD_COUNT' '-Dv8_promise_internal_field_count' '-DV8_INTL_SUPPORT' '-DV8_CONCURRENT_MARKING' '-DDISABLE_UNTRUSTED_CODE_MITIGATIONS' '-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_STATIC' '-DUCONFIG_NO_SERVICE=1' '-DUCONFIG_NO_REGULAR_EXPRESSIONS=1' '-DU_ENABLE_DYLOAD=0' '-DU_STATIC_IMPLEMENTATION=1' '-DU_HAVE_STD_STRING=1' '-DUCONFIG_NO_BREAK_ITERATION=0' -I../deps/v8 -I../. -I/private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj/gen -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include -I/nix/store/9hcmw5hmzd3x7f28yr91qi057b8312d0-libuv-1.20.2/include -I/nix/store/5zy1p7vf8df1g6skrp57vgq3nb3mfg2d-openssl-1.1.0h-dev/include -I../deps/v8/include -I../deps/icu-small/source/i18n -I../deps/icu-small/source/common  -O3 -gdwarf-2 -fstrict-aliasing -mmacosx-version-min=10.7 -arch x86_64 -Wall -Wendif-labels -W -Wno-unused-parameter -std=gnu++1y -stdlib=libc++ -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-strict-aliasing -MMD -MF /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/.deps//private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/diy-fp.o.d.raw   -c -o /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/diy-fp.o ../deps/v8/src/diy-fp.cc
+  clang++ '-DV8_GYP_BUILD' '-DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=0' '-D_DARWIN_USE_64_BIT_INODE=1' '-DV8_TARGET_ARCH_X64' '-DV8_EMBEDDER_STRING="-node.8"' '-DENABLE_DISASSEMBLER' '-DV8_PROMISE_INTERNAL_FIELD_COUNT' '-Dv8_promise_internal_field_count' '-DV8_INTL_SUPPORT' '-DV8_CONCURRENT_MARKING' '-DDISABLE_UNTRUSTED_CODE_MITIGATIONS' '-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_STATIC' '-DUCONFIG_NO_SERVICE=1' '-DUCONFIG_NO_REGULAR_EXPRESSIONS=1' '-DU_ENABLE_DYLOAD=0' '-DU_STATIC_IMPLEMENTATION=1' '-DU_HAVE_STD_STRING=1' '-DUCONFIG_NO_BREAK_ITERATION=0' -I../deps/v8 -I../. -I/private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj/gen -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include -I/nix/store/9hcmw5hmzd3x7f28yr91qi057b8312d0-libuv-1.20.2/include -I/nix/store/5zy1p7vf8df1g6skrp57vgq3nb3mfg2d-openssl-1.1.0h-dev/include -I../deps/v8/include -I../deps/icu-small/source/i18n -I../deps/icu-small/source/common  -O3 -gdwarf-2 -fstrict-aliasing -mmacosx-version-min=10.7 -arch x86_64 -Wall -Wendif-labels -W -Wno-unused-parameter -std=gnu++1y -stdlib=libc++ -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-strict-aliasing -MMD -MF /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/.deps//private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/dtoa.o.d.raw   -c -o /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/dtoa.o ../deps/v8/src/dtoa.cc
+  clang++ '-DV8_GYP_BUILD' '-DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP=0' '-D_DARWIN_USE_64_BIT_INODE=1' '-DV8_TARGET_ARCH_X64' '-DV8_EMBEDDER_STRING="-node.8"' '-DENABLE_DISASSEMBLER' '-DV8_PROMISE_INTERNAL_FIELD_COUNT' '-Dv8_promise_internal_field_count' '-DV8_INTL_SUPPORT' '-DV8_CONCURRENT_MARKING' '-DDISABLE_UNTRUSTED_CODE_MITIGATIONS' '-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_STATIC' '-DUCONFIG_NO_SERVICE=1' '-DUCONFIG_NO_REGULAR_EXPRESSIONS=1' '-DU_ENABLE_DYLOAD=0' '-DU_STATIC_IMPLEMENTATION=1' '-DU_HAVE_STD_STRING=1' '-DUCONFIG_NO_BREAK_ITERATION=0' -I../deps/v8 -I../. -I/private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj/gen -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include -I/nix/store/9hcmw5hmzd3x7f28yr91qi057b8312d0-libuv-1.20.2/include -I/nix/store/5zy1p7vf8df1g6skrp57vgq3nb3mfg2d-openssl-1.1.0h-dev/include -I../deps/v8/include -I../deps/icu-small/source/i18n -I../deps/icu-small/source/common  -O3 -gdwarf-2 -fstrict-aliasing -mmacosx-version-min=10.7 -arch x86_64 -Wall -Wendif-labels -W -Wno-unused-parameter -std=gnu++1y -stdlib=libc++ -fno-rtti -fno-exceptions -fno-threadsafe-statics -fno-strict-aliasing -MMD -MF /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/.deps//private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/eh-frame.o.d.raw   -c -o /private/tmp/nix-build-nodejs-10.2.1.drv-0/node-v10.2.1/out/Release/obj.target/v8_base/deps/v8/src/eh-frame.o ../deps/v8/src/eh-frame.cc
+building of '/nix/store/w8a7s2gd32dy03zphj2zwsapmnnhkag5-nodejs-10.2.1.drv' timed out after 1800 seconds
+error: build of '/nix/store/w8a7s2gd32dy03zphj2zwsapmnnhkag5-nodejs-10.2.1.drv' failed
+```
