@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: 2.18.17 -> 2.18.20
-Date: Tue, 29 May 2018 23:01:35 +0000
-Message-ID: <41195.c392974869@nixpkgs.nixlore.dev>
-In-Reply-To: <41195@nixpkgs.nixlore.dev>
-References: <41195@nixpkgs.nixlore.dev>
+Subject: nix-index exits with an error
+Date: Tue, 29 May 2018 23:15:33 +0000
+Message-ID: <41229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41195#issuecomment-392974869
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41229
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41195&attempt_id=22ea9df7-2702-4e43-9087-f253c1a6d1d6)
-
-Attempted: qgis
-
-Partial log (click to expand)
+## Issue description
+Hello, 
+running the command `nix-index` from attribute nixos.nix-index (from unstable) exits with an error:
+```console
+$ nix-index
++ querying available packages
+error: querying available packages failed
+caused by: nix-env failed with error: nix-env failed with exit code 1:
+error: attribute 'mesa' missing, at /nix/store/ahbvrkbap9rhwl67pdj4fyc3pvab9vs6-nixos-18.09pre140920.5b468ea6b1d/nixos/pkgs/development/haskell-modules/hackage-packages.nix:227767:10
 ```
-/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash /private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/libtool --mode=compile --silent --tag=CXX c++ -std=c++11 -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/port -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/gcore -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/alg -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr/ogrsf_frmts -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/gnm -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/apps -Wold-style-cast -DHAVE_MITAB -DHAVE_AVX_AT_COMPILE_TIME -DHAVE_SSSE3_AT_COMPILE_TIME -DHAVE_SSE_AT_COMPILE_TIME -fpermissive  -Wall -Wextra -Winit-self -Wunused-parameter -Wformat -Werror=format-security -Wno-format-nonliteral -Wshorten-64-to-32 -Wshadow -Werror=vla -Wdate-time -Wnull-dereference -Wextra-semi -Wcomma -Wfloat-conversion -Wdocumentation -Wno-documentation-deprecated-sync -Wunused-private-field -Wmissing-prototypes -Wmissing-declarations -Wnon-virtual-dtor -Woverloaded-virtual -fno-operator-names -Wzero-as-null-pointer-constant -Wimplicit-fallthrough  -Iogrsf_frmts -Iogrsf_frmts/mem -Iogrsf_frmts/geojson -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr/ogrsf_frmts/geojson/libjson -I.  -I/nix/store/vgwvslf16mdh1zhvcn4zlr80z3mvdjad-proj-4.9.3/include -DPROJ_STATIC -DPROJ_VERSION=4 -DHAVE_GEOS=1 -I/nix/store/0xd7sn015y0fcngqjajyxba1xa2px3cf-geos-3.6.2/include -DGNM_ENABLED -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/port -I/nix/store/mzj01cl9w299q7m84hbx90jx6mcixryy-netcdf-4.6.1/include -I/nix/store/hizhfskfbrfi6cn7qw475009h3iapdv5-libjpeg-turbo-1.5.3-dev -I/nix/store/hizhfskfbrfi6cn7qw475009h3iapdv5-libjpeg-turbo-1.5.3-dev/include -I/nix/store/nmq268x1nq5jjqc49zp5qfgzw0p2rxll-libgeotiff-1.4.2/include -I/nix/store/mh86r0h1r3sm7l29cc5qhib31wswhkdq-libtiff-4.0.9-dev/include -I/nix/store/x7b4b7gx4lak1q73j9ikv8wrk5jbjn03-libpng-apng-1.6.34-dev -I/nix/store/x7b4b7gx4lak1q73j9ikv8wrk5jbjn03-libpng-apng-1.6.34-dev/include -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include  -DGDAL_COMPILATION  -c -o ogrgeomfielddefn.lo ogrgeomfielddefn.cpp
-/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash /private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/libtool --mode=compile --silent --tag=CXX c++ -std=c++11 -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/port -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/gcore -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/alg -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr/ogrsf_frmts -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/gnm -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/apps -Wold-style-cast -DHAVE_MITAB -DHAVE_AVX_AT_COMPILE_TIME -DHAVE_SSSE3_AT_COMPILE_TIME -DHAVE_SSE_AT_COMPILE_TIME -fpermissive  -Wall -Wextra -Winit-self -Wunused-parameter -Wformat -Werror=format-security -Wno-format-nonliteral -Wshorten-64-to-32 -Wshadow -Werror=vla -Wdate-time -Wnull-dereference -Wextra-semi -Wcomma -Wfloat-conversion -Wdocumentation -Wno-documentation-deprecated-sync -Wunused-private-field -Wmissing-prototypes -Wmissing-declarations -Wnon-virtual-dtor -Woverloaded-virtual -fno-operator-names -Wzero-as-null-pointer-constant -Wimplicit-fallthrough  -Iogrsf_frmts -Iogrsf_frmts/mem -Iogrsf_frmts/geojson -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr/ogrsf_frmts/geojson/libjson -I.  -I/nix/store/vgwvslf16mdh1zhvcn4zlr80z3mvdjad-proj-4.9.3/include -DPROJ_STATIC -DPROJ_VERSION=4 -DHAVE_GEOS=1 -I/nix/store/0xd7sn015y0fcngqjajyxba1xa2px3cf-geos-3.6.2/include -DGNM_ENABLED -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/port -I/nix/store/mzj01cl9w299q7m84hbx90jx6mcixryy-netcdf-4.6.1/include -I/nix/store/hizhfskfbrfi6cn7qw475009h3iapdv5-libjpeg-turbo-1.5.3-dev -I/nix/store/hizhfskfbrfi6cn7qw475009h3iapdv5-libjpeg-turbo-1.5.3-dev/include -I/nix/store/nmq268x1nq5jjqc49zp5qfgzw0p2rxll-libgeotiff-1.4.2/include -I/nix/store/mh86r0h1r3sm7l29cc5qhib31wswhkdq-libtiff-4.0.9-dev/include -I/nix/store/x7b4b7gx4lak1q73j9ikv8wrk5jbjn03-libpng-apng-1.6.34-dev -I/nix/store/x7b4b7gx4lak1q73j9ikv8wrk5jbjn03-libpng-apng-1.6.34-dev/include -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include  -DGDAL_COMPILATION  -c -o ograpispy.lo ograpispy.cpp
-/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash /private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/libtool --mode=compile --silent --tag=CXX c++ -std=c++11 -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/port -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/gcore -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/alg -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr/ogrsf_frmts -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/gnm -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/apps -Wold-style-cast -DHAVE_MITAB -DHAVE_AVX_AT_COMPILE_TIME -DHAVE_SSSE3_AT_COMPILE_TIME -DHAVE_SSE_AT_COMPILE_TIME -fpermissive  -Wall -Wextra -Winit-self -Wunused-parameter -Wformat -Werror=format-security -Wno-format-nonliteral -Wshorten-64-to-32 -Wshadow -Werror=vla -Wdate-time -Wnull-dereference -Wextra-semi -Wcomma -Wfloat-conversion -Wdocumentation -Wno-documentation-deprecated-sync -Wunused-private-field -Wmissing-prototypes -Wmissing-declarations -Wnon-virtual-dtor -Woverloaded-virtual -fno-operator-names -Wzero-as-null-pointer-constant -Wimplicit-fallthrough  -Iogrsf_frmts -Iogrsf_frmts/mem -Iogrsf_frmts/geojson -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr/ogrsf_frmts/geojson/libjson -I.  -I/nix/store/vgwvslf16mdh1zhvcn4zlr80z3mvdjad-proj-4.9.3/include -DPROJ_STATIC -DPROJ_VERSION=4 -DHAVE_GEOS=1 -I/nix/store/0xd7sn015y0fcngqjajyxba1xa2px3cf-geos-3.6.2/include -DGNM_ENABLED -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/port -I/nix/store/mzj01cl9w299q7m84hbx90jx6mcixryy-netcdf-4.6.1/include -I/nix/store/hizhfskfbrfi6cn7qw475009h3iapdv5-libjpeg-turbo-1.5.3-dev -I/nix/store/hizhfskfbrfi6cn7qw475009h3iapdv5-libjpeg-turbo-1.5.3-dev/include -I/nix/store/nmq268x1nq5jjqc49zp5qfgzw0p2rxll-libgeotiff-1.4.2/include -I/nix/store/mh86r0h1r3sm7l29cc5qhib31wswhkdq-libtiff-4.0.9-dev/include -I/nix/store/x7b4b7gx4lak1q73j9ikv8wrk5jbjn03-libpng-apng-1.6.34-dev -I/nix/store/x7b4b7gx4lak1q73j9ikv8wrk5jbjn03-libpng-apng-1.6.34-dev/include -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include  -DGDAL_COMPILATION  -c -o ogr_xerces.lo ogr_xerces.cpp
-/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash /private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/libtool --mode=compile --silent --tag=CXX c++ -std=c++11 -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/port -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/gcore -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/alg -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr/ogrsf_frmts -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/gnm -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/apps -Wold-style-cast -DHAVE_MITAB -DHAVE_AVX_AT_COMPILE_TIME -DHAVE_SSSE3_AT_COMPILE_TIME -DHAVE_SSE_AT_COMPILE_TIME -fpermissive  -Wall -Wextra -Winit-self -Wunused-parameter -Wformat -Werror=format-security -Wno-format-nonliteral -Wshorten-64-to-32 -Wshadow -Werror=vla -Wdate-time -Wnull-dereference -Wextra-semi -Wcomma -Wfloat-conversion -Wdocumentation -Wno-documentation-deprecated-sync -Wunused-private-field -Wmissing-prototypes -Wmissing-declarations -Wnon-virtual-dtor -Woverloaded-virtual -fno-operator-names -Wzero-as-null-pointer-constant -Wimplicit-fallthrough  -Iogrsf_frmts -Iogrsf_frmts/mem -Iogrsf_frmts/geojson -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr/ogrsf_frmts/geojson/libjson -I.  -I/nix/store/vgwvslf16mdh1zhvcn4zlr80z3mvdjad-proj-4.9.3/include -DPROJ_STATIC -DPROJ_VERSION=4 -DHAVE_GEOS=1 -I/nix/store/0xd7sn015y0fcngqjajyxba1xa2px3cf-geos-3.6.2/include -DGNM_ENABLED -I/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/port -I/nix/store/mzj01cl9w299q7m84hbx90jx6mcixryy-netcdf-4.6.1/include -I/nix/store/hizhfskfbrfi6cn7qw475009h3iapdv5-libjpeg-turbo-1.5.3-dev -I/nix/store/hizhfskfbrfi6cn7qw475009h3iapdv5-libjpeg-turbo-1.5.3-dev/include -I/nix/store/nmq268x1nq5jjqc49zp5qfgzw0p2rxll-libgeotiff-1.4.2/include -I/nix/store/mh86r0h1r3sm7l29cc5qhib31wswhkdq-libtiff-4.0.9-dev/include -I/nix/store/x7b4b7gx4lak1q73j9ikv8wrk5jbjn03-libpng-apng-1.6.34-dev -I/nix/store/x7b4b7gx4lak1q73j9ikv8wrk5jbjn03-libpng-apng-1.6.34-dev/include -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev -I/nix/store/h2lpi28aiyf1ym36f4k7q8i7ipsr9bbk-zlib-1.2.11-dev/include  -DGDAL_COMPILATION  -c -o ogr_geo_utils.lo ogr_geo_utils.cpp
-make[1]: Leaving directory '/private/tmp/nix-build-gdal-2.3.0.drv-0/gdal-2.3.0/ogr'
-builder for '/nix/store/f1gzshgcnz69b4vqdmcy9qbl08sq2hb9-gdal-2.3.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/2pvm9xjfhjm4y6bldcvpj9k6jh3k9z3d-libLAS-1.8.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/mr3rl3scmdv9qa5s0mamhkf7mf1ll1md-grass-7.2.2.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/k0cvfmhb7a3n0wyyl13z0zdgs5kpb83m-qgis-2.18.20.drv': 8 dependencies couldn't be built
-error: build of '/nix/store/k0cvfmhb7a3n0wyyl13z0zdgs5kpb83m-qgis-2.18.20.drv' failed
+
+### Steps to reproduce
+```console
+# nix-env -iA nixos.nix-index
+[...]
+# nix-index
 ```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.16.11, NixOS, 18.09pre140920.5b468ea6b1d (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(root): `"nixos-18.09pre140920.5b468ea6b1d"`
+ - channels(azazel): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41229
