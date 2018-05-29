@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uftp: 4.9.6 -> 4.9.7
-Date: Tue, 29 May 2018 23:50:04 +0000
-Message-ID: <41236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uftp: 4.9.6 -> 4.9.7
+Date: Tue, 29 May 2018 23:50:05 +0000
+Message-ID: <41236.patch.41758c652516@nixpkgs.nixlore.dev>
+In-Reply-To: <41236@nixpkgs.nixlore.dev>
+References: <41236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41236/commits/41758c652516bcf8ce6cdd088e272478fd37e80e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +28,25 @@ These checks were done:
 - found 4.9.7 with grep in /nix/store/xdg3hz58kdakygb1qigw2x1kh1gk5z4n-uftp-4.9.7
 - directory tree listing: https://gist.github.com/1fe6684f427417f8a9e189f960c84a74
 - du listing: https://gist.github.com/15a89b170d541884994e503690c961ef
-
-
-meta.description for uftp is: '"Encrypted UDP based FTP with multicast"'.
-
-cc @fadenb for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41236
-base-commit: 6bb08e881dd41c7cda2569126bec930007c2cc0f
+ pkgs/servers/uftp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/uftp/default.nix b/pkgs/servers/uftp/default.nix
+index d1ec31d6b856..a484e0382104 100644
+--- a/pkgs/servers/uftp/default.nix
++++ b/pkgs/servers/uftp/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "uftp-${version}";
+-  version = "4.9.6";
++  version = "4.9.7";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/uftp-multicast/source-tar/uftp-${version}.tar.gz";
+-    sha256 = "0byg7ff39i32ljzqxn6rhiz3zs1b04y50xpvzmjx5v8pmdajn0sz";
++    sha256 = "1gh1zpc6dh690xjhfp5x2ajhwjkchyh5wazr8agm6axxwqhd9gn8";
+   };
+ 
+   buildInputs = [ openssl ];
