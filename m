@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] set low priority for man-pages package
-Date: Mon, 28 May 2018 22:55:33 +0000
-Message-ID: <41121.merged.1527548133@nixpkgs.nixlore.dev>
-In-Reply-To: <41121@nixpkgs.nixlore.dev>
-References: <41121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps-ng: 3.3.13 -> 3.3.15
+Date: Tue, 29 May 2018 03:02:36 +0000
+Message-ID: <41082.c392639872@nixpkgs.nixlore.dev>
+In-Reply-To: <41082@nixpkgs.nixlore.dev>
+References: <41082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41121
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41082#issuecomment-392639872
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf3e3f72877ecd9041834bfb9fde65af605245b7.
+(apologies for my role in creating master/staging conflicts!)
