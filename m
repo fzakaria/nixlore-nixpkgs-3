@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add video recording to NixOS VM tests
-Date: Tue, 29 May 2018 02:15:39 +0000
-Message-ID: <41165.c392633928@nixpkgs.nixlore.dev>
-In-Reply-To: <41165@nixpkgs.nixlore.dev>
-References: <41165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-linuxbrowser: init at 0.3.1
+Date: Tue, 29 May 2018 02:15:54 +0000
+Message-ID: <41190.rc191291364@nixpkgs.nixlore.dev>
+In-Reply-To: <41190.patch.347f73aeb214@nixpkgs.nixlore.dev>
+References: <41190@nixpkgs.nixlore.dev> <41190.patch.347f73aeb214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165#issuecomment-392633928
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41190#discussion_r191291364
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41165&attempt_id=2e18cd02-dd7e-4c98-944d-336b01ae518b)
+> diff --git a/pkgs/applications/video/obs-studio/linuxbrowser.nix b/pkgs/applications/video/obs-studio/linuxbrowser.nix
+> @@ -0,0 +1,48 @@
+> +# We don't have a wrapper which can supply obs-studio plugins so you have to
+> +# somewhat manually install this:
+> +
+> +# nix-env -f . -iA obs-linuxbrowser
+> +# mkdir -p ~/.config/obs-studio/plugins
+> +# ln -s ~/.nix-profile/share/obs/obs-plugins/obs-linuxbrowser ~/.config/obs-studio/plugins/
 
-Attempted: qemu_test
-
-Partial log (click to expand)
-```
-CC      libavcodec/aacenctab.o
-HOSTCC  libavcodec/aacps_fixed_tablegen.o
-/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash: gcc: command not found
-make: *** [ffbuild/common.mak:152: libavcodec/aacps_fixed_tablegen.o] Error 127
-make: *** Waiting for unfinished jobs....
-2 warnings generated.
-builder for '/nix/store/xsvcfml2m4imhagn2pcwphr2fhh0zkq2-ffmpeg-3.4.2.drv' failed with exit code 2
-cannot build derivation '/nix/store/c1vahagnxmg7kzy28l214j3298x92cx4-nixos-test-encode-video.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/s9p0rl04rgw215hwfvn4sdmz7gjvinky-qemu-for-nixos-tests-2.12.0.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/s9p0rl04rgw215hwfvn4sdmz7gjvinky-qemu-for-nixos-tests-2.12.0.drv' failed
-```
+It would be great if we could write an obs-studio-with-plugins derivation. I had a quick go but it doesn't look straight forward to get obs-studio to look into a specific plugins path. I also can't figure out where the plugin paths are specified in the obs-studio code.
