@@ -1,33 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: Fix platforms issues with `nix-env -qaP -f . --xml --meta`
-Date: Tue, 29 May 2018 17:08:28 +0000
-Message-ID: <41216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: Fix `nix-env -qaP -f . --xml --meta`
+Date: Tue, 29 May 2018 17:08:29 +0000
+Message-ID: <41216.patch.72fa40f72dda@nixpkgs.nixlore.dev>
+In-Reply-To: <41216@nixpkgs.nixlore.dev>
+References: <41216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41216/commits/72fa40f72ddaff7042846a435d019804474c3d54
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 A merge undid my fix in d437f2c365a12fb3894eb87f52decf53c745f475.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/systems/for-meta.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41216
-base-commit: 0450c7f5f3b197a27e3d75544ec062adc46ef47e
+diff --git a/lib/systems/for-meta.nix b/lib/systems/for-meta.nix
+index d545bcbeb7d3..96e8b6f86eb0 100644
+--- a/lib/systems/for-meta.nix
++++ b/lib/systems/for-meta.nix
+@@ -22,9 +22,9 @@ in rec {
+   freebsd = [ patterns.isFreeBSD ];
+   # Should be better, but MinGW is unclear, and HURD is bit-rotted.
+   gnu     = [
+-    { kernel = parse.kernels.linux; abi = parse.abis.gnu; }
+-    { kernel = parse.kernels.linux; abi = parse.abis.gnueabi; }
+-    { kernel = parse.kernels.linux; abi = parse.abis.gnueabihf; }
++    { kernel = parse.kernels.linux; abi = abis.gnu; }
++    { kernel = parse.kernels.linux; abi = abis.gnueabi; }
++    { kernel = parse.kernels.linux; abi = abis.gnueabihf; }
+   ];
+   illumos = [ patterns.isSunOS ];
+   linux   = [ patterns.isLinux ];
