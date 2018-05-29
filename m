@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thttpd: 2.28 -> 2.29
-Date: Tue, 29 May 2018 23:39:57 +0000
-Message-ID: <41233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thttpd: 2.28 -> 2.29
+Date: Tue, 29 May 2018 23:39:58 +0000
+Message-ID: <41233.patch.4280636c7022@nixpkgs.nixlore.dev>
+In-Reply-To: <41233@nixpkgs.nixlore.dev>
+References: <41233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41233/commits/4280636c7022d0444d9e8919d37fff1b218d6a00
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,10 +28,25 @@ These checks were done:
 - found 2.29 with grep in /nix/store/hbab4sxrd03rn29fr2hzxcqhdb11ac7r-thttpd-2.29
 - directory tree listing: https://gist.github.com/e0eb71192cc958ded9003250a4a4f65b
 - du listing: https://gist.github.com/890be31bcaa84f99915896503cde2679
-
-
-meta.description for thttpd is: '"Tiny/turbo/throttling HTTP server"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41233
-base-commit: 6bb08e881dd41c7cda2569126bec930007c2cc0f
+ pkgs/servers/http/thttpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/thttpd/default.nix b/pkgs/servers/http/thttpd/default.nix
+index c234a1ae1ee7..8256bd9c734b 100644
+--- a/pkgs/servers/http/thttpd/default.nix
++++ b/pkgs/servers/http/thttpd/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "thttpd-${version}";
+-  version = "2.28";
++  version = "2.29";
+ 
+   src = fetchurl {
+     url = "http://acme.com/software/thttpd/${name}.tar.gz";
+-    sha256 = "0a03w7wg994dizdb37pf4kd9s5lf2q414721jfqnrqpdshlzjll5";
++    sha256 = "15x3h4b49wgfywn82i3wwbf38mdns94mbi4ma9xiwsrjv93rzh4r";
+   };
+ 
+   prePatch = ''
