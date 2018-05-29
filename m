@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord: gnome2 cleanup
-Date: Tue, 29 May 2018 19:59:06 +0000
-Message-ID: <41174.merged.1527623946@nixpkgs.nixlore.dev>
-In-Reply-To: <41174@nixpkgs.nixlore.dev>
-References: <41174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] messenger-for-desktop: gnome2 cleanup
+Date: Tue, 29 May 2018 20:00:18 +0000
+Message-ID: <41160.c392923757@nixpkgs.nixlore.dev>
+In-Reply-To: <41160@nixpkgs.nixlore.dev>
+References: <41160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41174
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41160#issuecomment-392923757
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bab973a28b3d8e565300e798cc43e63fb2bf2a0c.
+@xeji @shawndellysse  I just checked and this application was archived by it's author. It should be removed. If anyone is looking for an alternative to this app they should package [Caprine](https://github.com/sindresorhus/caprine)
