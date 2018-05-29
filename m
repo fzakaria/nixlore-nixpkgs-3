@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wesnoth: 1.14.1 -> 1.14.2
-Date: Tue, 29 May 2018 18:17:44 +0000
-Message-ID: <41220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wesnoth: 1.14.1 -> 1.14.2
+Date: Tue, 29 May 2018 18:17:45 +0000
+Message-ID: <41220.patch.1d2338957a2a@nixpkgs.nixlore.dev>
+In-Reply-To: <41220@nixpkgs.nixlore.dev>
+References: <41220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41220/commits/1d2338957a2ad44be0ccfc02b864f8b427815764
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 1.14.2 with grep in /nix/store/5sh8gb3jwfb9086wiyb5sh66zx158bcc-wesnoth-1.14.2
 - directory tree listing: https://gist.github.com/b0e3a41a54024956b2d7971ee078d50e
 - du listing: https://gist.github.com/b92ba34a8adb15bfdc22fe1082734759
-
-
-meta.description for wesnoth is: '"The Battle for Wesnoth, a free, turn-based strategy game with a fantasy theme"'.
-
-cc @abbradar for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41220
-base-commit: af147183921f2edc970a58532184835d7a7e773c
+ pkgs/games/wesnoth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+index 4a3d2bd78a0b..a30685338b00 100644
+--- a/pkgs/games/wesnoth/default.nix
++++ b/pkgs/games/wesnoth/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wesnoth";
+-  version = "1.14.1";
++  version = "1.14.2";
+ 
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/sourceforge/${pname}/${name}.tar.bz2";
+-    sha256 = "1mzrnbv71b4s41c5x8clhb53l8lidiwzny1hl828228pvys5bxkb";
++    sha256 = "1xhnhxjc8zjv89xmrbffa54fa4ybw6x0p34k14n9lrz1y18vaar8";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
