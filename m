@@ -1,15 +1,33 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add video recording to NixOS VM tests
-Date: Tue, 29 May 2018 02:09:18 +0000
-Message-ID: <41165.c392633162@nixpkgs.nixlore.dev>
-In-Reply-To: <41165@nixpkgs.nixlore.dev>
-References: <41165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] obs-linuxbrowser: init at 0.3.1
+Date: Tue, 29 May 2018 02:14:18 +0000
+Message-ID: <41190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165#issuecomment-392633162
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41190
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build qemu_test
+###### Motivation for this change
+
+I use obs-studio to make videos. I'd like to have a browser overlay. I managed to get [obs-linuxbrowser](https://github.com/bazukas/obs-linuxbrowser) to work, with some effort.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41190
+base-commit: 11b799db8bebb617fa5332112ff4a06b01f62723
