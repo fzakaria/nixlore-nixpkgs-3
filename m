@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hyper: gnome2 cleanup
-Date: Tue, 29 May 2018 19:32:00 +0000
-Message-ID: <41170.c392913354@nixpkgs.nixlore.dev>
+Date: Tue, 29 May 2018 19:32:14 +0000
+Message-ID: <41170.c392913444@nixpkgs.nixlore.dev>
 In-Reply-To: <41170@nixpkgs.nixlore.dev>
 References: <41170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41170#issuecomment-392913354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41170#issuecomment-392913444
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41170&attempt_id=3f53c5bc-4c72-459e-9940-0ceb45cb20d8)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41170&attempt_id=fc943cbf-0694-4309-8c00-832f19ab2203)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: hyper
+The following builds were skipped because they don't evaluate on aarch64-linux: hyper
 
 Partial log (click to expand)
 ```
