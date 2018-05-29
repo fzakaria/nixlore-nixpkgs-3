@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yoshimi: 1.5.7 -> 1.5.8
-Date: Tue, 29 May 2018 18:55:44 +0000
-Message-ID: <41221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yoshimi: 1.5.7 -> 1.5.8
+Date: Tue, 29 May 2018 18:55:45 +0000
+Message-ID: <41221.patch.d52f587b01e8@nixpkgs.nixlore.dev>
+In-Reply-To: <41221@nixpkgs.nixlore.dev>
+References: <41221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41221/commits/d52f587b01e84f701c3d1d07db65028e03d3a0e7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 1.5.8 with grep in /nix/store/jpvzkcfk0dablksr19lnwi7xajm7d7bh-yoshimi-1.5.8
 - directory tree listing: https://gist.github.com/53f8899fb2961c61707a03b4bcb225d1
 - du listing: https://gist.github.com/3b61f944f2b81b3f5bc299051a284cec
-
-
-meta.description for yoshimi is: '"High quality software synthesizer based on ZynAddSubFX"'.
-
-cc @cillianderoiste for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41221
-base-commit: c4342e94fa771377f9ad827da1256300bad26bd2
+ pkgs/applications/audio/yoshimi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/yoshimi/default.nix b/pkgs/applications/audio/yoshimi/default.nix
+index 678345a91ddd..0c85d72cc901 100644
+--- a/pkgs/applications/audio/yoshimi/default.nix
++++ b/pkgs/applications/audio/yoshimi/default.nix
+@@ -6,11 +6,11 @@ assert stdenv ? glibc;
+ 
+ stdenv.mkDerivation  rec {
+   name = "yoshimi-${version}";
+-  version = "1.5.7";
++  version = "1.5.8";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/yoshimi/${name}.tar.bz2";
+-    sha256 = "1w916mmi6hh547a7icrgx6qr2kwxlxwlm6ampql427rshcz9r61k";
++    sha256 = "0gwsr5srzy28hwqhfzrc8pswysmyra8kbww3bxfx8bq4mdjifdj6";
+   };
+ 
+   buildInputs = [
