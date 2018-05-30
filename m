@@ -1,23 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openshift: fix mkdir command
-Date: Wed, 30 May 2018 23:25:13 +0000
-Message-ID: <41274.rc191952030@nixpkgs.nixlore.dev>
-In-Reply-To: <41274.patch.b9dc71bddf42@nixpkgs.nixlore.dev>
-References: <41274@nixpkgs.nixlore.dev> <41274.patch.b9dc71bddf42@nixpkgs.nixlore.dev>
+Date: Wed, 30 May 2018 23:27:42 +0000
+Message-ID: <41274.c393351557@nixpkgs.nixlore.dev>
+In-Reply-To: <41274@nixpkgs.nixlore.dev>
+References: <41274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41274#discussion_r191952030
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41274#issuecomment-393351557
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
-> @@ -48,7 +48,7 @@ in stdenv.mkDerivation rec {
->  
->      substituteInPlace pkg/oc/bootstrap/docker/host/host.go  \
->        --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt mkdir' \
-> -      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/mount'
-> +      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/mkdir'
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41274&attempt_id=8098edf9-d296-4546-8d21-642ba2c96765)
 
-Did you test this? `mkdir` is part of `coreutils`, not `utillinux`.
+Attempted: openshift
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cfy5791igrz91wbc9035xvmdrc9yqbqh-openshift-origin-3.9.0
+shrinking /nix/store/cfy5791igrz91wbc9035xvmdrc9yqbqh-openshift-origin-3.9.0/bin/oc
+shrinking /nix/store/cfy5791igrz91wbc9035xvmdrc9yqbqh-openshift-origin-3.9.0/bin/openshift
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cfy5791igrz91wbc9035xvmdrc9yqbqh-openshift-origin-3.9.0/bin
+patching script interpreter paths in /nix/store/cfy5791igrz91wbc9035xvmdrc9yqbqh-openshift-origin-3.9.0
+checking for references to /build in /nix/store/cfy5791igrz91wbc9035xvmdrc9yqbqh-openshift-origin-3.9.0...
+/nix/store/cfy5791igrz91wbc9035xvmdrc9yqbqh-openshift-origin-3.9.0
+```
