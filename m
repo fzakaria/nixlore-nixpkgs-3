@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] herwig 7.1.3
-Date: Wed, 30 May 2018 21:23:52 +0000
-Message-ID: <41283.c393324223@nixpkgs.nixlore.dev>
-In-Reply-To: <41283@nixpkgs.nixlore.dev>
-References: <41283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qbittorrent: 4.1.0 -> 4.1.1
+Date: Wed, 30 May 2018 21:26:48 +0000
+Message-ID: <41252.rc191928473@nixpkgs.nixlore.dev>
+In-Reply-To: <41252.rc191914102@nixpkgs.nixlore.dev>
+References: <41252@nixpkgs.nixlore.dev> <41252.rc191914102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41283#issuecomment-393324223
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41252#discussion_r191928473
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41283&attempt_id=dbf3b9e9-915e-4c00-ab65-39367ee66bb9)
+> diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+> @@ -1,44 +1,45 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "mirror://sourceforge/qbittorrent/${name}.tar.xz";
+> -    sha256 = "0fdr74sc31x421sb69vlgal1hxpccjxxk8hrrzz9f5bg4jv895pw";
+> +  src = fetchFromGitHub {
+> +    rev = "release-${version}";
+> +    owner = "qbittorrent";
+> +    repo = "qbittorrent";
+> +    sha256 = "09bf1jr2sfdps8cb154gjw7zhdcpsamhnfbgacdmkfyd7qgcbykf";
 
-Attempted: herwig, thepeg
-
-Partial log (click to expand)
-```
-shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/HwAnalysis.so.11.0.0
-shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/HwJetsAnalysis.so.4.0.0
-shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/HwSampling.so.6.0.0
-shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/libHerwigAPI.so.2.0.0
-shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/Herwig.so.24.0.0
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib  /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/bin
-patching script interpreter paths in /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3
-/nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/bin/herwig-config: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/m47apl3hq3i52fzy2cz24378p0xn4lyx-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3...
-```
+Fixed.
