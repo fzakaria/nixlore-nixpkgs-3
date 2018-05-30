@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sc-controller: 0.4.2 -> 0.4.3
-Date: Wed, 30 May 2018 00:31:52 +0000
-Message-ID: <41240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sc-controller: 0.4.2 -> 0.4.3
+Date: Wed, 30 May 2018 00:31:53 +0000
+Message-ID: <41240.patch.bd46b38b8fe1@nixpkgs.nixlore.dev>
+In-Reply-To: <41240@nixpkgs.nixlore.dev>
+References: <41240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41240/commits/bd46b38b8fe1c5d125132d82e482ecdc883fc3fe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -52,12 +54,27 @@ These checks were done:
 - found 0.4.3 with grep in /nix/store/2qlhi6fqx37zhcxdfn5gygl8xq4zkyip-sc-controller-0.4.3
 - directory tree listing: https://gist.github.com/28b55137e29bb39ba0741bd1847fe529
 - du listing: https://gist.github.com/446c39be30dba3aa0dc166afa85e757a
-
-
-meta.description for sc-controller is: '"User-mode driver and GUI for Steam Controller and other controllers"'.
-
-cc @orivej @rnhmjoj for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41240
-base-commit: 9d338974618b7071a3c36844b5aa2b162bb5b34a
+ pkgs/misc/drivers/sc-controller/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/drivers/sc-controller/default.nix b/pkgs/misc/drivers/sc-controller/default.nix
+index d4ed749ca9cc..5583461d3754 100644
+--- a/pkgs/misc/drivers/sc-controller/default.nix
++++ b/pkgs/misc/drivers/sc-controller/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "sc-controller";
+-  version = "0.4.2";
++  version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner  = "kozec";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "19i9z5cjjgi3a94hrz5g3a6m4vj71p1gs6mhklc6dq8ydwsadwzz";
++    sha256 = "0w4ykl78vdppqr3d4d0h1f31wly6kis57a1gxhnrbpfrgpj0qhvj";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
