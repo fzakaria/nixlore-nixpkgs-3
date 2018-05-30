@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khal: 0.9.8 -> 0.9.9
-Date: Wed, 30 May 2018 22:20:35 +0000
-Message-ID: <41267.c393338458@nixpkgs.nixlore.dev>
-In-Reply-To: <41267@nixpkgs.nixlore.dev>
-References: <41267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qbittorrent: 4.1.0 -> 4.1.1
+Date: Wed, 30 May 2018 22:21:20 +0000
+Message-ID: <41252.rc191941086@nixpkgs.nixlore.dev>
+In-Reply-To: <41252.patch.09f2d9b888bb@nixpkgs.nixlore.dev>
+References: <41252@nixpkgs.nixlore.dev> <41252.patch.09f2d9b888bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41267#issuecomment-393338458
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41252#discussion_r191941086
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41267&attempt_id=8fa4ee57-5eb0-43a3-a85a-510d18ee2437)
+> diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+> @@ -1,44 +1,46 @@
+> [...]
+>  
+> -  nativeBuildInputs = [ pkgconfig which ];
+> +  nativeBuildInputs = [ pkgconfig ];
+>  
+> -  buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg ]
+> -    ++ optional guiSupport dbus_libs;
+> +  buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg
+> +  ] ++ (if guiSupport then [ dbus ] else []); # D(esktop)-Bus depends on GUI support
 
-Attempted: khal
+This evaluates correctly.
 
-Partial log (click to expand)
+The comment should be the other way around, "GUI support depends on dbus", but `assert guiSupport -> (dbus != null);` above says exactly this, so the comment is redundant.
+
+Please understand that the old version,
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wkssgwwqyffwnf7c8p1zi180xjm256il-khal-0.9.9
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wkssgwwqyffwnf7c8p1zi180xjm256il-khal-0.9.9/lib  /nix/store/wkssgwwqyffwnf7c8p1zi180xjm256il-khal-0.9.9/bin
-patching script interpreter paths in /nix/store/wkssgwwqyffwnf7c8p1zi180xjm256il-khal-0.9.9
-checking for references to /build in /nix/store/wkssgwwqyffwnf7c8p1zi180xjm256il-khal-0.9.9...
-wrapping `/nix/store/wkssgwwqyffwnf7c8p1zi180xjm256il-khal-0.9.9/bin/khal'...
-wrapping `/nix/store/wkssgwwqyffwnf7c8p1zi180xjm256il-khal-0.9.9/bin/ikhal'...
-running install tests
-/nix/store/wkssgwwqyffwnf7c8p1zi180xjm256il-khal-0.9.9
+buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg ]
+  ++ optional guiSupport dbus;
 ```
+is the most usual in Nixpkgs and it is more readable once you get accustomed. You may like the new version more now, but you will probably prefer the old version in the future, and in such cases as this essentially everyone writes `optional`. The way you've made `configureFlags` consistent is fine (although going in the other direction with `optionals (!guiSupport) [ "--disable-gui --enable-systemd" ] ++ optional (!webuiSupport) "--disable-webui"` is more conventional; this is a good example: https://github.com/NixOS/nixpkgs/blob/18.03/pkgs/applications/networking/mailreaders/claws-mail/default.nix#L69), but the old `buildInputs` are perfect and can not be improved.
