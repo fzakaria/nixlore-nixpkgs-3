@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] povray: 3.7.0.7 -> 3.7.0.8
-Date: Wed, 30 May 2018 18:22:24 +0000
-Message-ID: <41269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] povray: 3.7.0.7 -> 3.7.0.8
+Date: Wed, 30 May 2018 18:22:25 +0000
+Message-ID: <41269.patch.33b4d9d700dd@nixpkgs.nixlore.dev>
+In-Reply-To: <41269@nixpkgs.nixlore.dev>
+References: <41269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41269/commits/33b4d9d700dd1097c6362f5088fd4380aa75bd29
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,27 @@ These checks were done:
 - found 3.7.0.8 with grep in /nix/store/hl6rn2fjd9h2g4vks7hrm3yv2f1zh3yc-povray-3.7.0.8
 - directory tree listing: https://gist.github.com/d35bed4b147aefbe2b8c6e42bdf56ccb
 - du listing: https://gist.github.com/75bee836a81741aa901a3677fb40aa16
-
-
-meta.description for povray is: '"Persistence of Vision Raytracer"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41269
-base-commit: a8ed1fc4edb6949c6eb0bdbf773c05f9b4a15a0c
+ pkgs/tools/graphics/povray/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/povray/default.nix b/pkgs/tools/graphics/povray/default.nix
+index 5dfed3722e09..217a85f266ab 100644
+--- a/pkgs/tools/graphics/povray/default.nix
++++ b/pkgs/tools/graphics/povray/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "povray-${version}";
+-  version = "3.7.0.7";
++  version = "3.7.0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "POV-Ray";
+     repo = "povray";
+     rev = "v${version}";
+-    sha256 = "0gqbc4ycjfqpnixzzqxlygmargk6sm77b0k3xzff9dxdrak3xng7";
++    sha256 = "1q114n4m3r7qy3yn954fq7p46rg7ypdax5fazxr9yj1jklf1lh6z";
+   };
+ 
+ 
