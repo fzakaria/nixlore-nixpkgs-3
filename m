@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] terminus: gnome2 cleanup
-Date: Wed, 30 May 2018 07:05:05 +0000
-Message-ID: <41173.c393052884@nixpkgs.nixlore.dev>
+Date: Wed, 30 May 2018 07:05:08 +0000
+Message-ID: <41173.c393052894@nixpkgs.nixlore.dev>
 In-Reply-To: <41173@nixpkgs.nixlore.dev>
 References: <41173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41173#issuecomment-393052884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41173#issuecomment-393052894
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41173&attempt_id=78463d6b-faf3-45ee-adfc-29d4fabbee9d)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41173&attempt_id=47cb5eef-0fc5-4c14-98f6-a8a682b95cd1)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: terminus
+The following builds were skipped because they don't evaluate on x86_64-darwin: terminus
 
 Partial log (click to expand)
 ```
