@@ -1,36 +1,27 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: allows to be less strict on modDirVersion
-Date: Wed, 30 May 2018 15:44:09 +0000
-Message-ID: <41262.patch.175849dab5b6@nixpkgs.nixlore.dev>
-In-Reply-To: <41262@nixpkgs.nixlore.dev>
-References: <41262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mint-lang: Init at 2018.05.27
+Date: Wed, 30 May 2018 15:46:26 +0000
+Message-ID: <41148.rc191820970@nixpkgs.nixlore.dev>
+In-Reply-To: <41148.rc191816384@nixpkgs.nixlore.dev>
+References: <41148@nixpkgs.nixlore.dev> <41148.rc191816384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41262/commits/175849dab5b6b4eab8c76ac698667b0d2f0c8866
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41148#discussion_r191820970
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos requires the nix package modDirVersion to match exactly the kernel
-version, it might be best to leave some room for error (on minor version
-for example).
----
- pkgs/os-specific/linux/kernel/manual-config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/mint/default.nix b/pkgs/development/compilers/mint/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  installPhase = ''true'';
+> +
+> +  meta = {
+> +    description = "A refreshing language for the front-end web.";
+> +    homepage = https://mint-lang.com/;
+> +    license = stdenv.lib.licenses.bsd3;
+> +    maintainers = with stdenv.lib.maintainers; [ manveru ];
+> +    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index fe46b9eab403..a9a08b08596a 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -170,8 +170,8 @@ let
-         fi
-         make modules_install $makeFlags "''${makeFlagsArray[@]}" \
-           $installFlags "''${installFlagsArray[@]}"
--        unlink $out/lib/modules/${modDirVersion}/build
--        unlink $out/lib/modules/${modDirVersion}/source
-+        unlink $out/lib/modules/$actualModDirVersion/build
-+        unlink $out/lib/modules/$actualModDirVersion/source
- 
-         mkdir -p $dev/lib/modules/${modDirVersion}/build
-         cp -dpR .. $dev/lib/modules/${modDirVersion}/source
+Crystal only has releases for these platforms: https://github.com/crystal-lang/crystal/releases/tag/0.24.2 and since you need Crystal to build Crystal, i don't think we'll have other platforms soon. Please correct me if I'm wrong, but those platforms are also set in the meta of the crystal package itself.
