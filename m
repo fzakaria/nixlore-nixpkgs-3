@@ -1,19 +1,15 @@
-From: "cyraxjoe" <cyraxjoe@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox: libgcc_s.so.1 must be installed for pthread_cancel to work.
-Date: Tue, 29 May 2018 22:11:24 +0000
-Message-ID: <41034.c392963387@nixpkgs.nixlore.dev>
-In-Reply-To: <41034@nixpkgs.nixlore.dev>
-References: <41034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim_configurable: restore ability to override python for modules
+Date: Wed, 30 May 2018 07:24:18 +0000
+Message-ID: <40920.c393057559@nixpkgs.nixlore.dev>
+In-Reply-To: <40920@nixpkgs.nixlore.dev>
+References: <40920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41034#issuecomment-392963387
-X-GitHub-Login: cyraxjoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40920#issuecomment-393057559
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:thinking: maybe some additional details might help.
-
-I'm using 18.03, and I did had the issue that I mentioned (had an empty `/lib64` for some reason).
-
-Have you inspected the chroot environment that the package creates in the nix store? You can see where is by looking into the `dropbox` wrapper that the nix package creates.
+@LnL7 you're right, the behavior is optional now %)
