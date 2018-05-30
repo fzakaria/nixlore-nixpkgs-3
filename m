@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] p11-kit: 0.23.10 -> 0.23.11
-Date: Wed, 30 May 2018 18:36:24 +0000
-Message-ID: <41271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p11-kit: 0.23.10 -> 0.23.11
+Date: Wed, 30 May 2018 18:36:25 +0000
+Message-ID: <41271.patch.6d2ffac0cb32@nixpkgs.nixlore.dev>
+In-Reply-To: <41271@nixpkgs.nixlore.dev>
+References: <41271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41271/commits/6d2ffac0cb32cd4572910f1054d0cd7d10d9122c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 0.23.11 with grep in /nix/store/9whclrmrld36nawkkdshhj636jlh1cdm-p11-kit-0.23.11
 - directory tree listing: https://gist.github.com/be74c2d2f6d0b1ee2fb5e2b0e30fb945
 - du listing: https://gist.github.com/470d2f00cd777773ea45ea6ea280a07a
-
-
-meta.description for p11-kit is: '""'.
-
-cc @wkennington for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41271
-base-commit: ef695239a07cc7e16b9d4687e44349ca33be15ae
+ pkgs/development/libraries/p11-kit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+index 9c6631862879..225623fa4916 100644
+--- a/pkgs/development/libraries/p11-kit/default.nix
++++ b/pkgs/development/libraries/p11-kit/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "p11-kit-${version}";
+-  version = "0.23.10";
++  version = "0.23.11";
+ 
+   src = fetchFromGitHub {
+     owner = "p11-glue";
+     repo = "p11-kit";
+     rev = version;
+-    sha256 = "0n0wqv028flzvnxllqv8i6x9nv705csl7ddzi0fzvppc9fp2yinp";
++    sha256 = "08jfxml3w8gn85qz19ps1z8yb66k921z0cgzizqn1ipl9pp5pxyd";
+   };
+ 
+   outputs = [ "out" "dev"];
