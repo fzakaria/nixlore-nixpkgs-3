@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pacman: 5.0.2 -> 5.1.0
-Date: Wed, 30 May 2018 18:58:38 +0000
-Message-ID: <41275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pacman: 5.0.2 -> 5.1.0
+Date: Wed, 30 May 2018 18:58:39 +0000
+Message-ID: <41275.patch.1dec13bd2adf@nixpkgs.nixlore.dev>
+In-Reply-To: <41275@nixpkgs.nixlore.dev>
+References: <41275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41275/commits/1dec13bd2adfade3da54479a0fee57bca6fc41af
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,12 +37,25 @@ These checks were done:
 - found 5.1.0 with grep in /nix/store/mgfrpaqbzbby4qy7wxj20h6dx0dh1sqz-pacman-5.1.0
 - directory tree listing: https://gist.github.com/61f365ecd9146adf48fc68403568904d
 - du listing: https://gist.github.com/391d88c911aeda73c0cd89f80ced8ce2
-
-
-meta.description for pacman is: '"A simple library-based package manager"'.
-
-cc @mt-caret for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41275
-base-commit: 6bced693052c0f305dc290155865a5ce1e8bb201
+ pkgs/tools/package-management/pacman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/pacman/default.nix b/pkgs/tools/package-management/pacman/default.nix
+index cdee8c15d8b5..d343064cc539 100644
+--- a/pkgs/tools/package-management/pacman/default.nix
++++ b/pkgs/tools/package-management/pacman/default.nix
+@@ -3,11 +3,11 @@ zlib, bzip2, lzma }:
+ 
+ stdenv.mkDerivation rec {
+   name = "pacman-${version}";
+-  version = "5.0.2";
++  version = "5.1.0";
+ 
+   src = fetchurl {
+     url = "https://git.archlinux.org/pacman.git/snapshot/pacman-${version}.tar.gz";
+-    sha256 = "1lk54k7d281v55fryqsajl4xav7rhpk8x8pxcms2v6dapp959hgi";
++    sha256 = "1b545zvh661vkypnqr1cdicypym9d2kfvnxbf4a61qkyza6kzx35";
+   };
+ 
+   # trying to build docs fails with a2x errors, unable to fix through asciidoc
