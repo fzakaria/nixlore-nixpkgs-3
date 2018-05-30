@@ -1,34 +1,31 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fail2ban is not creating the iptables firewall chains
-Date: Wed, 30 May 2018 06:19:26 +0000
-Message-ID: <41246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkd: dontStrip as a workaround for binutils strip problem
+Date: Wed, 30 May 2018 06:30:53 +0000
+Message-ID: <41226.c393045608@nixpkgs.nixlore.dev>
+In-Reply-To: <41226@nixpkgs.nixlore.dev>
+References: <41226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41246
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41226#issuecomment-393045608
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41226&attempt_id=84e4ece3-3e00-44b5-a2f7-b0eb713fe9d1)
 
-When using iptables, fail2ban works by adding chains into which it inserts rules. According to the configuration (ex. `/etc/fail2ban/action.d/iptables.conf`) fail2ban should be creating chains with the prefix "f2b"
+The following builds were skipped because they don't evaluate on aarch64-linux: gtkd
 
-These chains are not being created, so although fail2ban is logging IPs those IPs are not being blocked.
+Partial log (click to expand)
+```
 
-## How to reproduce
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-To reproduce, add `services.fail2ban.enable = true;` to `configuration.nix`, do the `nixos-rebuild` dance, and check your firewall chains with `iptables -L`.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
-## Technical details
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.43, NixOS, 18.09pre140920.5b468ea6b1d (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixos-18.09pre140920.5b468ea6b1d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41246
+```
