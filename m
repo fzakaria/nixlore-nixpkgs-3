@@ -1,15 +1,15 @@
-From: "tenten8401" <tenten8401@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: init at 0.4.14
-Date: Sun, 20 May 2018 17:52:20 +0000
-Message-ID: <35609.c390499323@nixpkgs.nixlore.dev>
-In-Reply-To: <35609@nixpkgs.nixlore.dev>
-References: <35609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 0.9.3 -> 1.0.6
+Date: Wed, 30 May 2018 01:29:48 +0000
+Message-ID: <35602.c393001096@nixpkgs.nixlore.dev>
+In-Reply-To: <35602@nixpkgs.nixlore.dev>
+References: <35602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35609#issuecomment-390499323
-X-GitHub-Login: tenten8401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35602#issuecomment-393001096
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should possibly init/update this to 0.4.16 as some updates have passed recently.
+https://github.com/NixOS/nixpkgs/pull/41239#issuecomment-393000879 explains how to update the Ruby dependencies, which is apparently necessary on current nixpkgs
