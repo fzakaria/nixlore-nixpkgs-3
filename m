@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khal: 0.9.8 -> 0.9.9
-Date: Wed, 30 May 2018 17:41:56 +0000
-Message-ID: <41267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khal: 0.9.8 -> 0.9.9
+Date: Wed, 30 May 2018 17:41:57 +0000
+Message-ID: <41267.patch.37f20bd93c86@nixpkgs.nixlore.dev>
+In-Reply-To: <41267@nixpkgs.nixlore.dev>
+References: <41267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41267/commits/37f20bd93c86a941ccd4eaa436621b9f6213dec6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +28,25 @@ These checks were done:
 - found 0.9.9 with grep in /nix/store/wkssgwwqyffwnf7c8p1zi180xjm256il-khal-0.9.9
 - directory tree listing: https://gist.github.com/a146a88f248f45c280a17c50a0d46b79
 - du listing: https://gist.github.com/72d0555178317dce9c07ab814f13f512
-
-
-meta.description for khal is: '"CLI calendar application"'.
-
-cc @jgeerds for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41267
-base-commit: a8ed1fc4edb6949c6eb0bdbf773c05f9b4a15a0c
+ pkgs/applications/misc/khal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+index 5351cd41b251..9dd466c442aa 100644
+--- a/pkgs/applications/misc/khal/default.nix
++++ b/pkgs/applications/misc/khal/default.nix
+@@ -5,11 +5,11 @@ with python3Packages;
+ buildPythonApplication rec {
+   name = "${pname}-${version}";
+   pname = "khal";
+-  version = "0.9.8";
++  version = "0.9.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1blx3gxnv7sj302biqphfw7i6ilzl2xlmvzp130n3113scg9w17y";
++    sha256 = "0dq9aqb9pqjfqrnfg43mhpb7m0szmychxy1ydb3lwzf3500c9rsh";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
