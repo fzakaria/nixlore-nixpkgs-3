@@ -1,63 +1,54 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] what the hell am I doing, go to sleep already
-Date: Wed, 30 May 2018 17:07:39 +0000
-Message-ID: <41264.patch.548b12edf8e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] hum
+Date: Wed, 30 May 2018 17:07:40 +0000
+Message-ID: <41264.patch.19017fdde8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <41264@nixpkgs.nixlore.dev>
 References: <41264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41264/commits/548b12edf8e834b6886a73b61bfc9647daca620c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41264/commits/19017fdde8a3609e01aa4744bf37fa52bbf2578b
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/castxml/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix            | 6 ++++--
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ .../libraries/science/networking/ns3/default.nix       |  3 +--
+ pkgs/top-level/all-packages.nix                        | 10 +++-------
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/castxml/default.nix b/pkgs/development/tools/castxml/default.nix
-index c0587ee50d78..92c414e7b280 100644
---- a/pkgs/development/tools/castxml/default.nix
-+++ b/pkgs/development/tools/castxml/default.nix
-@@ -24,11 +24,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/science/networking/ns3/default.nix b/pkgs/development/libraries/science/networking/ns3/default.nix
+index 4d5355341eaf..9de44f989e00 100644
+--- a/pkgs/development/libraries/science/networking/ns3/default.nix
++++ b/pkgs/development/libraries/science/networking/ns3/default.nix
+@@ -56,8 +56,7 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optional withManual [ dia tetex ghostscript texlive.combined.scheme-medium ];
  
-   buildInputs = [
-     cmake
--    llvmPackages.clang-unwrapped
-+    # need to keep it for cmake to find the LLVM_DIR
-     llvmPackages.llvm
-   ] ++ stdenv.lib.optionals withMan [ pythonPackages.sphinx ];
- 
--  propagatedbuildInputs = [ llvmPackages.libclang
-+  propagatedbuildInputs = [
-+    llvmPackages.libclang
-     llvmPackages.libcxx
+   propagatedBuildInputs = [
+-    stdenv.cc
+-    # gcc6
++    # stdenv.cc ?
+     pythonEnv
    ];
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 21a1f92e2d0c..b3d5f4d5d57b 100644
+index b3d5f4d5d57b..8c44d43c3d8e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -113,7 +113,8 @@ with pkgs;
-   buildMaven = callPackage ../build-support/build-maven.nix {};
+@@ -21720,13 +21720,9 @@ with pkgs;
+   megam = callPackage ../applications/science/misc/megam { };
  
-   castxml = callPackage ../development/tools/castxml {
--     stdenv = clangStdenv;
+   ns-3 = callPackage ../development/libraries/science/networking/ns3 {
+-    # generates
+-#/nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/include/c++/7.3.0/ext/hash_map:60:10: fatal error: 'backward_warning.h' file not found
+-##include "backward_warning.h"
+-#         ^~~~~~~~~~~~~~~~~~~~
+-    stdenv = llvmPackages.libcxxStdenv; # fails
+-
+-       # stdenv = clangStdenv;
++    # can't find pyembed with it
 +    # stdenv = llvmPackages.libcxxStdenv; # fails
-+    stdenv = clangStdenv;
-   };
- 
-   cmark = callPackage ../development/libraries/cmark { };
-@@ -21723,8 +21724,9 @@ with pkgs;
- #/nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/include/c++/7.3.0/ext/hash_map:60:10: fatal error: 'backward_warning.h' file not found
- ##include "backward_warning.h"
- #         ^~~~~~~~~~~~~~~~~~~~
-+    stdenv = llvmPackages.libcxxStdenv; # fails
- 
--#        stdenv = clangStdenv;
-+       # stdenv = clangStdenv;
++    # stdenv = clangStdenv;
    };
  
    root = callPackage ../applications/science/misc/root {
