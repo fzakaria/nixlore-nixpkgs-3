@@ -1,32 +1,31 @@
-From: "jensbin" <jensbin@users.noreply.github.com>
+From: "Jens Binkert" <jensbin+git@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openshift: fix mkdir command
-Date: Wed, 30 May 2018 18:57:22 +0000
-Message-ID: <41274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openshift: fix mkdir command
+Date: Wed, 30 May 2018 18:57:23 +0000
+Message-ID: <41274.patch.b9dc71bddf42@nixpkgs.nixlore.dev>
+In-Reply-To: <41274@nixpkgs.nixlore.dev>
+References: <41274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41274/commits/b9dc71bddf424c592bbcd2758e08747cfcf3dbea
 X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wrong command replacement (mount -> mkdir)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/openshift/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41274
-base-commit: 98981ec9c036bfe2222c12fbeea3b459026c378f
+diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
+index 79eb8bb233c9..6b6a2dc8986b 100644
+--- a/pkgs/applications/networking/cluster/openshift/default.nix
++++ b/pkgs/applications/networking/cluster/openshift/default.nix
+@@ -48,7 +48,7 @@ in stdenv.mkDerivation rec {
+ 
+     substituteInPlace pkg/oc/bootstrap/docker/host/host.go  \
+       --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt mkdir' \
+-      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/mount'
++      'nsenter --mount=/rootfs/proc/1/ns/mnt ${coreutils}/bin/mkdir'
+   '';
+ 
+   buildPhase = ''
