@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nfs-utils: 2.1.1 -> 2.3.2
-Date: Wed, 30 May 2018 20:38:12 +0000
-Message-ID: <41285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nfs-utils: 2.1.1 -> 2.3.2
+Date: Wed, 30 May 2018 20:38:13 +0000
+Message-ID: <41285.patch.1a8548ada65e@nixpkgs.nixlore.dev>
+In-Reply-To: <41285@nixpkgs.nixlore.dev>
+References: <41285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41285/commits/1a8548ada65ea6c051f5e29628cfeea3700a3c06
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,12 +46,25 @@ These checks were done:
 - found 2.3.2 with grep in /nix/store/80ykp8ybb24daz3f0cchm6jrnhpcmk2h-nfs-utils-2.3.2
 - directory tree listing: https://gist.github.com/0a71a1a411b8fb692477b30c78e76c9b
 - du listing: https://gist.github.com/7cfce89a9aded3e765ebac4021464f09
-
-
-meta.description for nfs-utils is: '"Linux user-space NFS utilities"'.
-
-cc @abbradar for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41285
-base-commit: e2126dfd71a536c0db7c890e94c574afa06f01e7
+ pkgs/os-specific/linux/nfs-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
+index 359d18690843..9f6cd7df074d 100644
+--- a/pkgs/os-specific/linux/nfs-utils/default.nix
++++ b/pkgs/os-specific/linux/nfs-utils/default.nix
+@@ -14,11 +14,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "nfs-utils-${version}";
+-  version = "2.1.1";
++  version = "2.3.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/nfs/${name}.tar.bz2";
+-    sha256 = "02dvxphndpm8vpqqnl0zvij97dq9vsq2a179pzrjcv2i91ll2a0a";
++    sha256 = "05x79hjn244adhd12gj4mj97rbw51zn62yy0bhlb5kjjwi3a0j0p";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
