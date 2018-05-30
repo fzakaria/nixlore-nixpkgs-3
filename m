@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update to Gambit and Gerbil
-Date: Wed, 30 May 2018 14:45:45 +0000
-Message-ID: <41253.c393190357@nixpkgs.nixlore.dev>
-In-Reply-To: <41253@nixpkgs.nixlore.dev>
-References: <41253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python.pkgs.tensorflow: wheel version
+Date: Wed, 30 May 2018 14:51:38 +0000
+Message-ID: <41259.rc191799387@nixpkgs.nixlore.dev>
+In-Reply-To: <41259.patch.397c4b7748df@nixpkgs.nixlore.dev>
+References: <41259@nixpkgs.nixlore.dev> <41259.patch.397c4b7748df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41253#issuecomment-393190357
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41259#discussion_r191799387
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41253&attempt_id=87fa0672-449e-4ad1-82c9-77fe448dc519)
+> diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
+> @@ -192,6 +192,13 @@ in {
+>      gcc = gcc5;
+>    };
+>  
+> +  cudatoolkit90 = common {
 
-Attempted: gambit, gambit-unstable, gerbil, gerbil-unstable
+`cudatoolkit90` while we have `cudatoolkit9` is very confusing.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12/lib/scheme/time__rt.o1
-shrinking /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12/lib/scheme/write-impl__0.o1
-shrinking /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12/lib/scheme/write-impl__rt.o1
-shrinking /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12/lib/scheme/write__rt.o1
-shrinking /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12/lib/scheme/r5rs__rt.o1
-shrinking /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12/lib/scheme/r5rs-null__rt.o1
-shrinking /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12/lib/scheme/r7rs__rt.o1
-shrinking /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12/lib/scheme/r7rs__1.o1
-patching script interpreter paths in /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12
-checking for references to /build in /nix/store/7f0v5rbzaw0a5spc4gc45w1yrpq5mdp4-gerbil-unstable-2018-05-12...
-```
+Would you mind rewriting these all to `cudatoolkit_X_X` or `cudatoolkit_X` in a separate commit, which will form the base for this change?
