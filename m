@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strongswan: 5.6.2 -> 5.6.3
-Date: Wed, 30 May 2018 00:20:58 +0000
-Message-ID: <41237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strongswan: 5.6.2 -> 5.6.3
+Date: Wed, 30 May 2018 00:20:59 +0000
+Message-ID: <41237.patch.4320de133cdc@nixpkgs.nixlore.dev>
+In-Reply-To: <41237@nixpkgs.nixlore.dev>
+References: <41237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41237/commits/4320de133cdc1b593b75cf3f125dc2f47250f333
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,10 +29,25 @@ These checks were done:
 - found 5.6.3 with grep in /nix/store/9qicaqwg2cvmahh3hqwig5bcqpd41k9a-strongswan-5.6.3
 - directory tree listing: https://gist.github.com/258736889db4e822d054b65e7035147b
 - du listing: https://gist.github.com/478dbb4f44b4ed18b112076b17451a4e
-
-
-meta.description for strongswan is: '"OpenSource IPsec-based VPN Solution"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41237
-base-commit: 6bb08e881dd41c7cda2569126bec930007c2cc0f
+ pkgs/tools/networking/strongswan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+index eb466745ef84..9ceb08ad72e9 100644
+--- a/pkgs/tools/networking/strongswan/default.nix
++++ b/pkgs/tools/networking/strongswan/default.nix
+@@ -16,11 +16,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "strongswan-${version}";
+-  version = "5.6.2";
++  version = "5.6.3";
+ 
+   src = fetchurl {
+     url = "http://download.strongswan.org/${name}.tar.bz2";
+-    sha256 = "14ifqay54brw2b2hbmm517bxw8bs9631d7jm4g139igkxcq0m9p0";
++    sha256 = "095zg7h7qwsc456sqgwb1lhhk29ac3mk5z9gm6xja1pl061driy3";
+   };
+ 
+   dontPatchELF = true;
