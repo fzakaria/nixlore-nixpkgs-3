@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rr: 5.1.0 -> 5.2.0
-Date: Wed, 30 May 2018 08:39:57 +0000
-Message-ID: <41248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rr: 5.1.0 -> 5.2.0
+Date: Wed, 30 May 2018 08:39:58 +0000
+Message-ID: <41248.patch.8d27a46ef74a@nixpkgs.nixlore.dev>
+In-Reply-To: <41248@nixpkgs.nixlore.dev>
+References: <41248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41248/commits/8d27a46ef74aff159830712273506dca49fb7f11
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,12 +31,28 @@ These checks were done:
 - found 5.2.0 with grep in /nix/store/yavka83b6xy0fd22d63gvs5jhzq2yl4f-rr-5.2.0
 - directory tree listing: https://gist.github.com/74edbd75eb39af483431d15e9b4c34a8
 - du listing: https://gist.github.com/a6983da3782900061246fd222ecc50f9
-
-
-meta.description for rr is: '"Records nondeterministic executions and debugs them deterministically"'.
-
-cc @nbp @thoughtpolice for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41248
-base-commit: 159c1576c8943d76b8e916e6e60e7a4a99b60405
+ pkgs/development/tools/analysis/rr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+index 84bcac18b0fd..01caa59fe4c3 100644
+--- a/pkgs/development/tools/analysis/rr/default.nix
++++ b/pkgs/development/tools/analysis/rr/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, cmake, libpfm, zlib, pkgconfig, python2Packages, which, procps, gdb, capnproto }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.1.0";
++  version = "5.2.0";
+   name = "rr-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "rr";
+     rev = version;
+-    sha256 = "16v08irycb295jjw5yrcjdagvkgcgg4hl5qz215hrw1ff4g7sazy";
++    sha256 = "19jsnm8n2smalx2z60x9d8f6g4kdm7zghwyjfvwcxnslk1vn9dkc";
+   };
+ 
+   postPatch = ''
