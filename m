@@ -1,21 +1,32 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "udono" <udono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: fix pre start script
-Date: Wed, 30 May 2018 19:33:38 +0000
-Message-ID: <41218.r124559476@nixpkgs.nixlore.dev>
-In-Reply-To: <41218@nixpkgs.nixlore.dev>
-References: <41218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update tryton 4 8
+Date: Wed, 30 May 2018 19:34:46 +0000
+Message-ID: <41280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41218#pullrequestreview-124559476
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41280
+X-GitHub-Login: udono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Minor bugfix release.
 
-This is something I've been thinking of looking into but haven't got around to and also the main reason for me not having auto-updates enabled on my gitea box.
+###### Things done
 
-It looks reasonable and paths and regexes seems to work as expected.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: etu <etu@users.noreply.github.com>
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41280
+base-commit: 3010d99648aa169cd8a1075b4387337d93ebf867
