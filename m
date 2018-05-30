@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 4.1.0 -> 4.1.1
-Date: Wed, 30 May 2018 18:30:46 +0000
-Message-ID: <41266.c393269427@nixpkgs.nixlore.dev>
-In-Reply-To: <41266@nixpkgs.nixlore.dev>
-References: <41266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] groovy: 2.4.15 -> 2.5.0
+Date: Wed, 30 May 2018 18:31:05 +0000
+Message-ID: <41270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41266#issuecomment-393269427
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41270
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41266&attempt_id=61febea0-215b-455f-a92c-026926beeb59)
+###### Motivation for this change
+Update groovy to latest stable version.
 
-Attempted: qbittorrent
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/f7xq1m1krv8qi30bqq38s56dqgvc8c1c-qbittorrent-4.1.1
-shrinking /nix/store/f7xq1m1krv8qi30bqq38s56dqgvc8c1c-qbittorrent-4.1.1/bin/qbittorrent
-gzipping man pages under /nix/store/f7xq1m1krv8qi30bqq38s56dqgvc8c1c-qbittorrent-4.1.1/share/man/
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f7xq1m1krv8qi30bqq38s56dqgvc8c1c-qbittorrent-4.1.1/bin
-patching script interpreter paths in /nix/store/f7xq1m1krv8qi30bqq38s56dqgvc8c1c-qbittorrent-4.1.1
-checking for references to /build in /nix/store/f7xq1m1krv8qi30bqq38s56dqgvc8c1c-qbittorrent-4.1.1...
-postPatchMkspecs
-/nix/store/f7xq1m1krv8qi30bqq38s56dqgvc8c1c-qbittorrent-4.1.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41270
+base-commit: a8ed1fc4edb6949c6eb0bdbf773c05f9b4a15a0c
