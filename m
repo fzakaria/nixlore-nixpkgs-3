@@ -1,15 +1,31 @@
-From: "jbboehr" <jbboehr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul-ui: fix build
-Date: Wed, 30 May 2018 18:05:09 +0000
-Message-ID: <41268.c393260883@nixpkgs.nixlore.dev>
-In-Reply-To: <41268@nixpkgs.nixlore.dev>
-References: <41268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 4.1.0 -> 4.1.1
+Date: Wed, 30 May 2018 18:11:42 +0000
+Message-ID: <41266.c393262938@nixpkgs.nixlore.dev>
+In-Reply-To: <41266@nixpkgs.nixlore.dev>
+References: <41266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41268#issuecomment-393260883
-X-GitHub-Login: jbboehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41266#issuecomment-393262938
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c Looks like there might be an issue with your latest [commit](https://github.com/NixOS/nixpkgs/commit/a4867b30d1863e2ca45a66a2d5d4640c5e9b05d3): https://gist.github.com/GrahamcOfBorg/27d3550cdabe42098a41f92d433a4181
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41266&attempt_id=e23c0199-95e0-417f-9697-9efc76ee8302)
+
+Attempted: qbittorrent
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/96gr73fbwqjmbbqnhnv12y6517kjz2s0-qbittorrent-4.1.1
+shrinking /nix/store/96gr73fbwqjmbbqnhnv12y6517kjz2s0-qbittorrent-4.1.1/bin/qbittorrent
+gzipping man pages under /nix/store/96gr73fbwqjmbbqnhnv12y6517kjz2s0-qbittorrent-4.1.1/share/man/
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/96gr73fbwqjmbbqnhnv12y6517kjz2s0-qbittorrent-4.1.1/bin
+patching script interpreter paths in /nix/store/96gr73fbwqjmbbqnhnv12y6517kjz2s0-qbittorrent-4.1.1
+checking for references to /build in /nix/store/96gr73fbwqjmbbqnhnv12y6517kjz2s0-qbittorrent-4.1.1...
+postPatchMkspecs
+/nix/store/96gr73fbwqjmbbqnhnv12y6517kjz2s0-qbittorrent-4.1.1
+```
