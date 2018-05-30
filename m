@@ -1,34 +1,32 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "Casey Ransom" <casey@dailykos.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librarian-puppet-go: update license
-Date: Wed, 30 May 2018 14:42:15 +0000
-Message-ID: <41260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librarian-puppet-go: update license
+Date: Wed, 30 May 2018 14:42:16 +0000
+Message-ID: <41260.patch.3088bdd04e11@nixpkgs.nixlore.dev>
+In-Reply-To: <41260@nixpkgs.nixlore.dev>
+References: <41260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41260/commits/3088bdd04e118b5bc7927224df4ffd2e17082a8b
 X-GitHub-Login: cransom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Issue closed and upstream notes it's under MIT.
-
-###### Motivation for this change
-I just happened to be crawling through the packages and saw the source author defined the license.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/librarian-puppet-go/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41260
-base-commit: db82093857902d15b3ae35f783e2e1f431105e1c
+diff --git a/pkgs/development/tools/librarian-puppet-go/default.nix b/pkgs/development/tools/librarian-puppet-go/default.nix
+index 1e2a421a6702..8adea820ec76 100644
+--- a/pkgs/development/tools/librarian-puppet-go/default.nix
++++ b/pkgs/development/tools/librarian-puppet-go/default.nix
+@@ -18,7 +18,7 @@ buildGoPackage rec {
+   meta = with lib; {
+     inherit (src.meta) homepage;
+     description = "librarian-puppet implementation in go.";
+-    license = licenses.unfree; # still unspecified https://github.com/tmtk75/librarian-puppet-go/issues/5
++    license = licenses.mit;
+     maintainers = with maintainers; [ womfoo ];
+     platforms = [ "x86_64-linux" ];
+   };
