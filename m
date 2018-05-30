@@ -1,27 +1,44 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python.pkgs.tensorflow: wheel version
-Date: Wed, 30 May 2018 15:05:13 +0000
-Message-ID: <41259.rc191805148@nixpkgs.nixlore.dev>
-In-Reply-To: <41259.patch.82540b5e1a1c@nixpkgs.nixlore.dev>
-References: <41259@nixpkgs.nixlore.dev> <41259.patch.82540b5e1a1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mininet: init at 2.3.0d4
+Date: Wed, 30 May 2018 15:05:30 +0000
+Message-ID: <41261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41259#discussion_r191805148
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41261
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/tf1.7.1-hashes.nix b/pkgs/development/python-modules/tensorflow/tf1.7.1-hashes.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  sha256 = "1icbsvvwkkc09s6bdd43drvnhc6v6xmnqwjzipgc8rmpj1z71yz5";
-> +};
-> +mac_py_3_cpu = {
-> +  url = "https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-1.7.1-py3-none-any.whl";
-> +  sha256 = "0s5dy956jvwazqflc90v15i912zvhwsbzlf0cl8k7isq52j6g3kp";
-> +};
-> +}
-> +# This file, prefetcher.sh, was generated using the following script:
+Mininet (https://github.com/mininet/mininet) is a popular network emulator that
+glues several components such as network namespaces, traffic control
+commands into a set of python bindings. It is then "easy" to describe a
+topology and run experiments on it.
 
-just check in the script in a separate file
+To test it, you should rebuild with    `programs.mininet.enable = true;`
+Then you can run
+`nix-shell -p 'python.withPackages(ps: [ps.mininet-python])' --verbose` and launch your own scripts or just `sudo mn`
+
+###### Motivation for this change
+I use it for experimentation
+
+###### Things done
+The current Makefile is very limiting so I submitted this PR https://github.com/mininet/mininet/pull/803 but there is only one maintainer so it might take time for the patch to get in so I embedded it in nixpkgs.
+
+Mininet can work with several openflow controllers. I have written nix packages for  https://github.com/CPqD/ofsoftswitch13 (and its netbee dependency) but it didn't work so I fell back on openvswitch.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41261
+base-commit: 5835b2796e245daf00c569b78d3230dd0bcf4c11
