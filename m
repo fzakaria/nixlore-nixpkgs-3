@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jbboehr" <jbboehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.3.0 -> 1.3.1
-Date: Wed, 30 May 2018 17:49:55 +0000
-Message-ID: <41263.c393256116@nixpkgs.nixlore.dev>
-In-Reply-To: <41263@nixpkgs.nixlore.dev>
-References: <41263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] consul-ui: fix build
+Date: Wed, 30 May 2018 17:54:01 +0000
+Message-ID: <41268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41263#issuecomment-393256116
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41268
+X-GitHub-Login: jbboehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41263&attempt_id=5b23c268-93e7-48b2-aaaa-30cde084966a)
+###### Motivation for this change
 
-Attempted: qutebrowser
+consul-ui is currently failing to build in 18.03 and master (#41238).
 
-Partial log (click to expand)
-```
-compiling generated/JSIDBOpenDBRequest.cpp
-[14659/17795] CXX obj/content/common/common/throttling_url_loader.o
-[14660/17795] CXX obj/content/common/common/swapped_out_messages.o
-building of '/nix/store/5ldlljz00mkkbgz0m42wb7cz4937l5pc-qtwebengine-5.10.1.drv' timed out after 4000 seconds
-compiling generated/JSIDBRequest.cpp
-compiling generated/JSIDBTransaction.cpp
-building of '/nix/store/m6a5m8f7j5gyky76af602x7fzb58bhnl-qtwebkit-5.9.1.drv' timed out after 4000 seconds
-cannot build derivation '/nix/store/2y82mc1zv8pf8dlv54a2rk6i349z8fwq-python3.6-PyQt-5.10.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/vxab72i0f4llpw5klmwjrlr9xkjdlyic-qutebrowser-1.3.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/vxab72i0f4llpw5klmwjrlr9xkjdlyic-qutebrowser-1.3.1.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+My previous PR (#41239) was against the 18.03 branch because the fix did not work in master. This newer version works in both master and 18.03.
+
+Update the dependencies used for building consul-ui. therubyracer is no longer required and fails to build. Instead, a nodejs binary is required to build the assets. Patch out unnecessary executions of `bundle` which can cause failures and also prevents need for patching the Gemfile.lock in the consul source, based on suggestion by @nh2.
+
+Closes #41238
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41268
+base-commit: a8ed1fc4edb6949c6eb0bdbf773c05f9b4a15a0c
