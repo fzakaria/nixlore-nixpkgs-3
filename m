@@ -1,27 +1,34 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PowerShell: init at 6.0.2
-Date: Wed, 30 May 2018 20:24:13 +0000
-Message-ID: <41242.rc191910557@nixpkgs.nixlore.dev>
-In-Reply-To: <41242.rc191901732@nixpkgs.nixlore.dev>
-References: <41242@nixpkgs.nixlore.dev> <41242.rc191901732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests.cc-wrapper: skip known-broken sanitizer cases
+Date: Wed, 30 May 2018 20:24:43 +0000
+Message-ID: <41284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#discussion_r191910557
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41284
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    sha256 = "000mmv5iblnmwydfdvg5izli3vpb6l14xy4qy3smcikpf0h87fhl";
-> +    stripRoot = false;
-> +  };
-> +
-> +  buildInputs = [ autoPatchelfHook stdenv.cc.cc ];
-> +
-> +  installPhase = ''
-> +  mkdir -p $out/bin
+###### Motivation for this change
+Fixes overly-broad testing due to #41065. Let me know if there's a better way to test for libc++ being in use.
 
-I believe it's addressed now, too.
+CC @Ericson2314 @LnL7
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41284
+base-commit: 4afe59cb360da4a8134b6599e0f54fa7351949e0
