@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentsdb: 2.3.0 -> 2.3.1
-Date: Wed, 30 May 2018 18:43:05 +0000
-Message-ID: <41273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentsdb: 2.3.0 -> 2.3.1
+Date: Wed, 30 May 2018 18:43:06 +0000
+Message-ID: <41273.patch.5a50c6701099@nixpkgs.nixlore.dev>
+In-Reply-To: <41273@nixpkgs.nixlore.dev>
+References: <41273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41273/commits/5a50c6701099bcc96178e8b17eae66fbac63169d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 2.3.1 with grep in /nix/store/bzg1dfd5xpc3rqgi601a162vajil47r0-opentsdb-2.3.1
 - directory tree listing: https://gist.github.com/b48d02ce7d61ccc9a1066feef216ebeb
 - du listing: https://gist.github.com/fa09ba05d6c0f628805a900c2624ac13
-
-
-meta.description for opentsdb is: '"Time series database with millisecond precision"'.
-
-cc @ocharles for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41273
-base-commit: 6bced693052c0f305dc290155865a5ce1e8bb201
+ pkgs/tools/misc/opentsdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/opentsdb/default.nix b/pkgs/tools/misc/opentsdb/default.nix
+index 31375eeaf85d..f6aea4a92ab9 100644
+--- a/pkgs/tools/misc/opentsdb/default.nix
++++ b/pkgs/tools/misc/opentsdb/default.nix
+@@ -6,11 +6,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "opentsdb-${version}";
+-  version = "2.3.0";
++  version = "2.3.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/OpenTSDB/opentsdb/releases/download/v${version}/${name}.tar.gz";
+-    sha256 = "0nip40rh3vl5azfc27yha4ngnm9sw47hf110c90hg0warzz85sch";
++    sha256 = "1lf1gynr11silla4bsrkwqv023dxirsb88ncs2qmc2ng35593fjd";
+   };
+ 
+   buildInputs = [ autoconf automake curl jdk makeWrapper nettools python git ];
