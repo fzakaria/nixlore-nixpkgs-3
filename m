@@ -1,10 +1,12 @@
-From: "jensbin" <jensbin@users.noreply.github.com>
+From: "Jens Binkert" <jensbin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openshift: Fix path to mount and findmnt command
-Date: Wed, 30 May 2018 18:38:11 +0000
-Message-ID: <41272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openshift: Fix path to mount and findmnt command
+Date: Wed, 30 May 2018 18:38:12 +0000
+Message-ID: <41272.patch.82b02fd93f77@nixpkgs.nixlore.dev>
+In-Reply-To: <41272@nixpkgs.nixlore.dev>
+References: <41272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41272/commits/82b02fd93f77bcd53612914986653cbd9d40429f
 X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,38 @@ Content-Transfer-Encoding: 8bit
 Fix openshift oc cluster up mount
 
 (cherry picked from commit fd09c3dcae0365871b9bc995a5241431a210e506)
-
-###### Motivation for this change
 Reason: The basic functionality to spin up a local cluster using "oc
 cluster up" is broken due to wrong paths to mount and findmnt.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/openshift/default.nix       | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41272
-base-commit: b9d98c06ebcb4409f32a514fee989660f06205be
+diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
+index 3f7e0650e0d5..07c9e9ba6784 100644
+--- a/pkgs/applications/networking/cluster/openshift/default.nix
++++ b/pkgs/applications/networking/cluster/openshift/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, removeReferencesTo, which, go_1_9, go-bindata, makeWrapper, rsync
++{ stdenv, lib, fetchFromGitHub, fetchpatch, removeReferencesTo, which, go_1_9, go-bindata, makeWrapper, rsync, utillinux
+ , iptables, coreutils, kerberos, clang
+ , components ? [
+   "cmd/oc"
+@@ -37,6 +37,18 @@ in stdenv.mkDerivation rec {
+ 
+   patchPhase = ''
+     patchShebangs ./hack
++
++    substituteInPlace pkg/oc/bootstrap/docker/host/host.go  \
++      --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt findmnt' \
++      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/findmnt'
++
++    substituteInPlace pkg/oc/bootstrap/docker/host/host.go  \
++      --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt mount' \
++      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/mount'
++
++    substituteInPlace pkg/oc/bootstrap/docker/host/host.go  \
++      --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt mkdir' \
++      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/mount'
+   '';
+ 
+   buildPhase = ''
