@@ -1,15 +1,35 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pony-stable: 0.1.1 -> 0.1.2
-Date: Wed, 30 May 2018 09:55:15 +0000
-Message-ID: <41235.merged.1527674115@nixpkgs.nixlore.dev>
-In-Reply-To: <41235@nixpkgs.nixlore.dev>
-References: <41235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] qbittorrent: 4.1.0 -> 4.1.1
+Date: Wed, 30 May 2018 10:17:35 +0000
+Message-ID: <41252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41235
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41252
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad14ad89ab67c02772466665146df5a1541bf0bb.
+###### Motivation for this change
+- [x] qBittorrent 4.1.0 -> 4.1.1
+- [x] SourceForge -> GitHub (development moved to GH long ago)
+- [x] Updated description
+- [x] Clean-up
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41252
+base-commit: a3e65a13ce72dcb5c04c9d231d870e8672262928
