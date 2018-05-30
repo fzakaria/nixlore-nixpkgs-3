@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sc-controller: 0.4.2 -> 0.4.3
-Date: Wed, 30 May 2018 00:44:44 +0000
-Message-ID: <41240.c392994326@nixpkgs.nixlore.dev>
+Date: Wed, 30 May 2018 00:45:56 +0000
+Message-ID: <41240.c392994515@nixpkgs.nixlore.dev>
 In-Reply-To: <41240@nixpkgs.nixlore.dev>
 References: <41240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41240#issuecomment-392994326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41240#issuecomment-392994515
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41240&attempt_id=65a740d8-cbc6-4558-96c2-2b0870e1ddc5)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41240&attempt_id=98ee35f2-89e8-41bb-ac0d-461bafe3149f)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: sc-controller
+Attempted: sc-controller
 
 Partial log (click to expand)
 ```
+tests/test_parser/test_macros.py .........                               [ 37%]
+tests/test_parser/test_modifiers.py ...................                  [ 51%]
+tests/test_parser/test_special_actions.py ............                   [ 60%]
+tests/test_profile/test_actions.py .......................               [ 76%]
+tests/test_profile/test_modeshift.py ..                                  [ 77%]
+tests/test_profile/test_modifiers.py ..................                  [ 90%]
+tests/test_profile/test_special_actions.py ............                  [ 99%]
+tests/test_strings/test_modifiers.py .                                   [100%]
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+========================== 140 passed in 0.89 seconds ==========================
 ```
