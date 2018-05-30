@@ -1,18 +1,25 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hub: 2.2.9 -> 2.3.0
-Date: Wed, 30 May 2018 19:07:11 +0000
-Message-ID: <41255.c393281307@nixpkgs.nixlore.dev>
-In-Reply-To: <41255@nixpkgs.nixlore.dev>
-References: <41255@nixpkgs.nixlore.dev>
+Subject: nix from nixpkgs 18.03 fails to build on Darwin
+Date: Wed, 30 May 2018 19:08:15 +0000
+Message-ID: <41277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41255#issuecomment-393281307
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41277
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cc @layus do you mind if we remove hubUnstable again?
+## Issue description
+https://hydra.nixos.org/build/74965578
 
-No, I do not. Please proceed :-)
-We could maybe deprecate it properly ?
+The culprit appears to be in doInstallCheck
+
+### Steps to reproduce
+nix build nixpkgs.nix
+
+## Technical details
+nixpkgs rev fdb5ba4cdf9f61e3cba204cbb5b1f81e49231958
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41277
