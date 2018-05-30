@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libunistring: 0.9.9 -> 0.9.10
-Date: Wed, 30 May 2018 22:25:18 +0000
-Message-ID: <41289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libunistring: 0.9.9 -> 0.9.10
+Date: Wed, 30 May 2018 22:25:19 +0000
+Message-ID: <41289.patch.54bceb8e5f0a@nixpkgs.nixlore.dev>
+In-Reply-To: <41289@nixpkgs.nixlore.dev>
+References: <41289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41289/commits/54bceb8e5f0ace6cdb8fec11699e9bde74bdbf23
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,25 @@ These checks were done:
 - found 0.9.10 with grep in /nix/store/riqyx0fb7ngq713fnpqb6ajhxkmngisd-libunistring-0.9.10
 - directory tree listing: https://gist.github.com/9f56dbfdcfad3ced299ff55e6bce9e98
 - du listing: https://gist.github.com/3f085a632b3b0ece77d88dcb5daf344e
-
-
-meta.description for libunistring is: '"Unicode string library"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41289
-base-commit: 5d61168461b6e5a3e50473f3cd64f222f6686b43
+ pkgs/development/libraries/libunistring/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libunistring/default.nix b/pkgs/development/libraries/libunistring/default.nix
+index e3be66e8b1ca..7d57609110dd 100644
+--- a/pkgs/development/libraries/libunistring/default.nix
++++ b/pkgs/development/libraries/libunistring/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libunistring-${version}";
+-  version = "0.9.9";
++  version = "0.9.10";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/libunistring/${name}.tar.gz";
+-    sha256 = "0jm8pr469y7ybb90ll8k1585rciqm8ckzif0laipqhp5z440rsgm";
++    sha256 = "02v17za10mxnj095x4pvm80jxyqwk93kailfc2j8xa1r6crmnbm8";
+   };
+ 
+   outputs = [ "out" "dev" "info" "doc" ];
