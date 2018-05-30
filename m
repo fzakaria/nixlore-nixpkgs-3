@@ -1,52 +1,33 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgis: 2.4.3 -> 2.4.4
-Date: Wed, 30 May 2018 19:12:02 +0000
-Message-ID: <41278.patch.0c2a7b65c70c@nixpkgs.nixlore.dev>
-In-Reply-To: <41278@nixpkgs.nixlore.dev>
-References: <41278@nixpkgs.nixlore.dev>
+Subject: hoogle itself cannot be built using `ghcWithHoogle`
+Date: Wed, 30 May 2018 19:16:02 +0000
+Message-ID: <41279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41278/commits/0c2a7b65c70ce44af72928b3cae43d462601b681
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41279
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://svn.osgeo.org/postgis/tags/2.4.4/NEWS for release notes
----
- pkgs/development/libraries/postgis/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+Pinging @peti, in case this points to an infrastructure problem.
 
-diff --git a/pkgs/development/libraries/postgis/default.nix b/pkgs/development/libraries/postgis/default.nix
-index d201654fbb4c..9a72e03ef2c6 100644
---- a/pkgs/development/libraries/postgis/default.nix
-+++ b/pkgs/development/libraries/postgis/default.nix
-@@ -44,8 +44,8 @@
- 
- 
- let
--  version = "2.4.3";
--  sha256 = "1fg4pmla5m903m76ndjd8q5dkcykf67v1p4dcajmnr3bvg2p8lza";
-+  version = "2.4.4";
-+  sha256 = "1hm8migjb53cymp4qvg1h20yqllmy9f7x0awv5450391i6syyqq6";
- in stdenv.mkDerivation rec {
-   name = "postgis-${version}";
- 
-@@ -54,17 +54,6 @@ in stdenv.mkDerivation rec {
-     inherit sha256;
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://trac.osgeo.org/postgis/changeset/16417?format=diff&new=16417";
--      name = "json-c-0.13.patch";
--      sha256 = "1hk2fh4nsvq76ksi7z4shlgj7fik6ac3sjsb0khsypsjfhz7ic8z";
--      stripLen = 3;
--      extraPrefix = "";
--      excludes = [ "NEWS" ];
--    })
--  ];
--
-   # don't pass these vars to the builder
-   removeAttrs = ["sql_comments" "sql_srcs"];
- 
+Using this command:
+```
+nix-build -E "(import <nixpkgs> {}).pkgs.haskell.packages.ghc822.ghcWithHoogle (p: [ p.hoogle ])"
+```
+I get this failure:
+```
+[59/140] haskeline... 0.01s
+[60/140] haskell-src-exts... 0.14s
+[61/140] CHANGES... hoogle: hseToItem failed, Add mode = embed support
+CallStack (from HasCallStack):
+  error, called at src/Input/Haddock.hs:78:47 in hoogle-5.0.17.3-JaNkzxYhqElLfDqrNAPOm8:Input.Haddock
+builder for '/nix/store/hjrpsyksjbkljx3m3qqa5i88qyfhnav6-hoogle-local-0.1.drv' failed with exit code 1
+cannot build derivation '/nix/store/97l9cipkyczik471il228sm0nj17xas5-ghc-8.2.2-with-packages.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/97l9cipkyczik471il228sm0nj17xas5-ghc-8.2.2-with-packages.drv' failed
+```
+Granted that since `hoogle` is included when using `ghcWithHoogle` this should not be a problem, so I'd marked this issue as low priority, this error surprised me.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41279
