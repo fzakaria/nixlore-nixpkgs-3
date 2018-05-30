@@ -1,74 +1,166 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [wip] ns3 update + Dce (direct code execution init)
-Date: Wed, 30 May 2018 17:07:33 +0000
-Message-ID: <41264@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] dce: init at 1.10
+Date: Wed, 30 May 2018 17:07:34 +0000
+Message-ID: <41264.patch.4ad5139420b0@nixpkgs.nixlore.dev>
+In-Reply-To: <41264@nixpkgs.nixlore.dev>
+References: <41264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41264/commits/4ad5139420b0fd9d7140063b1bf3f57d084c4b1a
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It's a bit messy at the moment but I share because I have some trouble generating the python bindings, castxml can't find standard headers such as stddef.h. I've read a few issues about it and tried a few things to no avail.
-```
-./waf --apiscan=all --no32bit-scan -v
-Waf: Entering directory `/home/teto/scratch/source/build'
-Modules to scan:  ['antenna', 'applications', 'bridge', 'buildings', 'config-store', 'core', 'csma', 'energy', 'fd-net-device', 'internet', 'lr-wpan', 'lte', 'mobility', 'mpi', 'network', 'point-to-point', 'point-to-point-layout', 'propagation', 'spectrum', 'stats', 'traffic-control', 'uan', 'virtual-net-device', 'wave', 'wifi', 'wimax']
-api-scan-gcc_LP64
-api-scan-gcc_LP64
-api-scan-gcc_LP64
-api-scan-gcc_LP64
-<ns3modulegen_core_customizations.SmartPointerTransformation object at 0x7f92fba03dd0>
-<ns3modulegen_core_customizations.SmartPointerTransformation object at 0x7f5c4c9b5dd0>
-<ns3modulegen_core_customizations.SmartPointerTransformation object at 0x7fe54ff56dd0>
-INFO Parsing source file "/home/teto/scratch/source/build/ns3/antenna-module.h" ... 
-INFO Parsing source file "/home/teto/scratch/source/build/ns3/buildings-module.h" ... 
-INFO Parsing source file "/home/teto/scratch/source/build/ns3/bridge-module.h" ... 
-warning: argument unused during compilation: '-nostdlibinc' [-Wunused-command-line-argument]
-<ns3modulegen_core_customizations.SmartPointerTransformation object at 0x7f2470e35dd0>
-warning: argument unused during compilation: '-nostdlibinc' [-Wunused-command-line-argument]
-warning: argument unused during compilation: '-nostdlibinc' [-Wunused-command-line-argument]
-In file included from /home/teto/scratch/source/build/ns3/bridge-module.h:10:
-In file included from /home/teto/scratch/source/build/ns3/bridge-channel.h:21:
-In file included from /home/teto/scratch/source/build/ns3/net-device.h:25:
-In file included from /home/teto/scratch/source/build/ns3/callback.h:24:
-In file included from /home/teto/scratch/source/build/ns3/ptr.h:24:
-In file included from /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/include/c++/7.3.0/iostream:39:
-In file included from /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/include/c++/7.3.0/ostream:38:
-In file included from /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/include/c++/7.3.0/ios:38:
-In file included from /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/include/c++/7.3.0/iosfwd:40:
-In file included from /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/include/c++/7.3.0/bits/postypes.h:40:
-In file included from /nix/store/ng5kbr6kmh979qaachifbsbblydrcmqc-gcc-7.3.0/include/c++/7.3.0/cwchar:44:
-/nix/store/lb3kkvyylnbcxn5jad9i11szxlhkpkjq-glibc-2.27-dev/include/wchar.h:35:10: fatal error: 
-      'stddef.h' file not found
-#include <stddef.h>
-         ^~~~~~~~~~
-```
-To reproduce the problem:
-```
-nix-shell -E 'with (import <nixpkgs> {}); ns3clang.override { pythonSupport=true; }
-$ unpackPhase
-$ cd source
-$ configurePhase
-$ buildPhase
-$ ./waf --apiscan=all --no32bit-scan -v
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/networking/ns3/dce.nix  | 101 ++++++++++++++++++
+ .../science/networking/ns3/default.nix        |   4 +-
+ pkgs/top-level/all-packages.nix               |   6 ++
+ 3 files changed, 109 insertions(+), 2 deletions(-)
+ create mode 100755 pkgs/development/libraries/science/networking/ns3/dce.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41264
-base-commit: 50602de85e3da378e6ccc449a2a75bc5b5da7d9b
+diff --git a/pkgs/development/libraries/science/networking/ns3/dce.nix b/pkgs/development/libraries/science/networking/ns3/dce.nix
+new file mode 100755
+index 000000000000..9d66bc4f684a
+--- /dev/null
++++ b/pkgs/development/libraries/science/networking/ns3/dce.nix
+@@ -0,0 +1,101 @@
++# some dependencies need to be patched
++# http://code.nsnam.org/bake/file/c502b48053dc/bakeconf.xml
++{ stdenv, fetchFromGitHub, autoreconfHook, libtool, intltool, pkgconfig
++, ns-3, gcc
++, castxml ? null
++# hidden dependency of waf
++, ncurses
++, python
++, lib
++, fetchurl
++, withManual ? false
++, withQuagga ? false
++, withExamples ? false, openssl ? null, ccnd ? null, iperf2 ? null
++# shall we generate bindings
++, pythonSupport ? false
++, ...
++}:
++
++let
++  dce-version = "1.10";
++  modules = [ "core" "network" "internet" "point-to-point" "fd-net-device"
++  "point-to-point-layout" "netanim" "tap-bridge" "mobility" "flow-monitor"]
++  ++ lib.optionals withQuagga [ "internet-apps" ]
++  ;
++
++  ns3forDce = ns-3.override( { inherit modules python; });
++  pythonEnv = python.withPackages(ps:
++    stdenv.lib.optional withManual ps.sphinx
++    ++ lib.optionals pythonSupport (with ps;[ pybindgen pygccxml ])
++  );
++
++  dce = stdenv.mkDerivation rec {
++    name    = "${pname}-${version}";
++    pname   = "direct-code-execution";
++    version = dce-version;
++
++    outputs = [ "out" ] ++ lib.optional pythonSupport "py";
++
++    # with other modules
++    srcs = [
++      /home/teto/dce
++      # (fetchFromGitHub {
++      #   owner  = "direct-code-execution";
++      #   repo   = "ns-3-dce";
++      #   rev    = "dce-${version}";
++      #   sha256 = "0f2g47mql8jjzn2q6lm0cbb5fv62sdqafdvx5g8s3lqri1sca14n";
++      #   name   = "dce";
++      # })
++    ]
++    ++ lib.optional withQuagga (fetchFromGitHub {
++      owner  = "direct-code-execution";
++      repo   = "ns-3-dce-quagga";
++      rev    = "dce-${dce-version}";
++      sha256 = "1bbb1v33mv1p8isiggg9qg3a8hs0yq5s1dqz22lbdx55jrdxm7rb";
++      name   = "dce-quagga";
++    })
++    ;
++
++    postUnpack = lib.optionalString withQuagga ''
++      # mv won't work :'(
++      cp -R dce-quagga/ ${sourceRoot}/myscripts
++    '';
++
++    sourceRoot = "dce";
++
++    buildInputs = [ ns3forDce gcc pythonEnv ]
++      ++ lib.optionals pythonSupport [ castxml ncurses ]
++      ++ lib.optionals withExamples [ openssl ]
++      ;
++
++    nativeBuildInputs = [ pkgconfig ];
++
++    doCheck = false;
++
++    patchPhase = ''
++      patchShebangs test.py
++    '';
++
++
++    configureScript = "${pythonEnv.interpreter} ./waf configure";
++
++    configureFlags = with stdenv.lib; [
++      "--with-ns3=${ns3forDce}"
++      # is it really needed ?
++      "--with-python=${pythonEnv.interpreter}"
++    ]
++    ++ lib.optional (!withExamples) "--disable-examples"
++    ++ lib.optional (!doCheck) "--disable-tests"
++    ;
++
++    hardeningDisable = [ "all" ];
++
++    meta = {
++      homepage = https://www.nsnam.org/overview/projects/direct-code-execution;
++      license = stdenv.lib.licenses.gpl3;
++      description = "Run real applications/network stacks in the simulator ns-3";
++      platforms = with stdenv.lib.platforms; unix;
++    };
++  };
++in
++  dce
+diff --git a/pkgs/development/libraries/science/networking/ns3/default.nix b/pkgs/development/libraries/science/networking/ns3/default.nix
+index 632380328db1..097e5b6f8841 100644
+--- a/pkgs/development/libraries/science/networking/ns3/default.nix
++++ b/pkgs/development/libraries/science/networking/ns3/default.nix
+@@ -62,14 +62,14 @@ stdenv.mkDerivation rec {
+     patchShebangs doc/ns3_html_theme/get_version.sh
+   '';
+ 
+-  configureScript = "${python.interpreter} ./waf configure";
++  configureScript = "${pythonEnv.interpreter} ./waf configure";
+ 
+   configureFlags = with stdenv.lib; [
+       "--enable-modules=${stdenv.lib.concatStringsSep "," modules}"
+       "--with-python=${pythonEnv.interpreter}"
+   ]
+   ++ optional (build_profile != null) "--build-profile=${build_profile}"
+-  ++ optional generateBindings [  ]
++  ++ optional generateBindings "--apiscan=all"
+   ++ optional withExamples " --enable-examples "
+   ++ optional doCheck " --enable-tests "
+   ;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91e78f8d28ea..77de52c22a24 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21763,6 +21763,12 @@ with pkgs;
+ 
+   cernlib = callPackage ../development/libraries/physics/cernlib { };
+ 
++  dce = callPackage ../development/libraries/science/networking/ns3/dce.nix {
++    # python=python3;
++  };
++
++  dce-quagga = dce.override { withQuagga = true; };
++
+   g4py = callPackage ../development/libraries/physics/geant4/g4py { };
+ 
+   hepmc = callPackage ../development/libraries/physics/hepmc { };
