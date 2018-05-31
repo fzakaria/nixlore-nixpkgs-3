@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jhenahan" <jhenahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] os-prober: fix dependencies for version >= 1.75
-Date: Thu, 31 May 2018 20:15:48 +0000
-Message-ID: <41133.merged.1527797748@nixpkgs.nixlore.dev>
-In-Reply-To: <41133@nixpkgs.nixlore.dev>
-References: <41133@nixpkgs.nixlore.dev>
+Subject: Re: Test suite of Hasktags fails with GHC 8.4.2 and so I can't install it
+Date: Thu, 31 May 2018 20:44:10 +0000
+Message-ID: <41079.c393673422@nixpkgs.nixlore.dev>
+In-Reply-To: <41079@nixpkgs.nixlore.dev>
+References: <41079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41133
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41079#issuecomment-393673422
+X-GitHub-Login: jhenahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7a96aea20e2596c77679eaa116ec1fd69d1b0c9.
+I'll split off a develop branch (which I should probably do, anyway), and remove the failing testcases from master, then push a new release without the failing cases. In the meantime, i just use `dontCheck` in an overlay.
