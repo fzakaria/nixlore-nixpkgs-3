@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell infra: Allow overriding `haskellSrc2nix`
-Date: Thu, 31 May 2018 20:42:16 +0000
-Message-ID: <41330.merged.1527799336@nixpkgs.nixlore.dev>
-In-Reply-To: <41330@nixpkgs.nixlore.dev>
-References: <41330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PowerShell: init at 6.0.2
+Date: Thu, 31 May 2018 20:42:20 +0000
+Message-ID: <41242.c393672929@nixpkgs.nixlore.dev>
+In-Reply-To: <41242@nixpkgs.nixlore.dev>
+References: <41242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41330
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#issuecomment-393672929
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecabdfd12fcfa667c701169db62824e442bda825.
+@Mic92 my bad, updated
