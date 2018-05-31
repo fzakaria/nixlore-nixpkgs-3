@@ -1,30 +1,31 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qbittorrent: 4.1.0 -> 4.1.1
-Date: Thu, 31 May 2018 00:41:53 +0000
-Message-ID: <41252.rc191962412@nixpkgs.nixlore.dev>
-In-Reply-To: <41252.rc191941086@nixpkgs.nixlore.dev>
-References: <41252@nixpkgs.nixlore.dev> <41252.rc191941086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] herwig 7.1.3
+Date: Thu, 31 May 2018 00:43:29 +0000
+Message-ID: <41283.c393364725@nixpkgs.nixlore.dev>
+In-Reply-To: <41283@nixpkgs.nixlore.dev>
+References: <41283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41252#discussion_r191962412
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41283#issuecomment-393364725
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-> @@ -1,44 +1,46 @@
-> [...]
->  
-> -  nativeBuildInputs = [ pkgconfig which ];
-> +  nativeBuildInputs = [ pkgconfig ];
->  
-> -  buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg ]
-> -    ++ optional guiSupport dbus_libs;
-> +  buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg
-> +  ] ++ (if guiSupport then [ dbus ] else []); # D(esktop)-Bus depends on GUI support
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41283&attempt_id=8603646d-174a-46de-ae96-8f16a63a3166)
 
-No. D-Bus features is additional option to the GUI build.
-There are `--disable-qt-dbus` for Autotools and `DBUS={ON,OFF}` option for CMake, and that only for GUI build.
+Attempted: herwig, thepeg
 
-About `optional`s I agree.
+Partial log (click to expand)
+```
+make[1]: *** Waiting for unfinished jobs....
+make[1]: *** [Makefile:1045: D/libHwLooptoolsXFC_la-D0func.lo] Error 1
+clooptools.cc: In function 'int {anonymous}::start_redirection(std::__cxx11::string)':
+clooptools.cc:111:12: warning: ignoring return value of 'FILE* freopen(const char*, const char*, FILE*)', declared with attribute warn_unused_result [-Wunused-result]
+     freopen(logfilename.c_str(), "a", stdout);
+     ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+make[1]: Leaving directory '/build/Herwig-7.1.3/Looptools'
+make: *** [Makefile:520: all-recursive] Error 1
+builder for '/nix/store/b9n5kwx3im19czhrsp3avykd13qqgl9x-herwig-7.1.3.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/b9n5kwx3im19czhrsp3avykd13qqgl9x-herwig-7.1.3.drv' failed
+```
