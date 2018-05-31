@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iperf2: 2.0.10 -> 2.0.11
-Date: Thu, 31 May 2018 00:51:03 +0000
-Message-ID: <41292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iperf2: 2.0.10 -> 2.0.11
+Date: Thu, 31 May 2018 00:51:04 +0000
+Message-ID: <41292.patch.98463f7a6c8a@nixpkgs.nixlore.dev>
+In-Reply-To: <41292@nixpkgs.nixlore.dev>
+References: <41292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41292/commits/98463f7a6c8a1b7165aea9a5074362709e7b06f3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,25 @@ These checks were done:
 - found 2.0.11 with grep in /nix/store/96cfq6l9jpw5jb2xfmyqsqvpx9khvaff-iperf-2.0.11
 - directory tree listing: https://gist.github.com/9e979b025f65af2cc7e8ffe313002b2f
 - du listing: https://gist.github.com/68cf597a93df8e798cb97551f8303fa4
-
-
-meta.description for iperf2 is: '"Tool to measure IP bandwidth using UDP or TCP"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41292
-base-commit: 4afe59cb360da4a8134b6599e0f54fa7351949e0
+ pkgs/tools/networking/iperf/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/iperf/2.nix b/pkgs/tools/networking/iperf/2.nix
+index 94be3c25d1fc..33e9841eb058 100644
+--- a/pkgs/tools/networking/iperf/2.nix
++++ b/pkgs/tools/networking/iperf/2.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "iperf-2.0.10";
++  name = "iperf-2.0.11";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/iperf2/files/${name}.tar.gz";
+-    sha256 = "1whyi7lxrkllmbs7i1avc6jq8fvirn64mhx9197bf4x3rj6k9r3z";
++    sha256 = "1lm5inayc8fkqncj55fvzl9611rkmkj212lknmby7c3bgk851mmp";
+   };
+ 
+   hardeningDisable = [ "format" ];
