@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf2: 2.0.10 -> 2.0.11
-Date: Thu, 31 May 2018 01:04:07 +0000
-Message-ID: <41292.c393368454@nixpkgs.nixlore.dev>
-In-Reply-To: <41292@nixpkgs.nixlore.dev>
-References: <41292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qbittorrent: 4.1.0 -> 4.1.1
+Date: Thu, 31 May 2018 01:05:39 +0000
+Message-ID: <41252.c393368796@nixpkgs.nixlore.dev>
+In-Reply-To: <41252@nixpkgs.nixlore.dev>
+References: <41252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41292#issuecomment-393368454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41252#issuecomment-393368796
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41292&attempt_id=64bf5293-2ac6-4de4-94c3-f466488fc709)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41252&attempt_id=ca7f7512-a616-42ca-bb60-f50432dc9303)
 
-Attempted: iperf2
+Attempted: qbittorrent
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/iperf-2.0.11'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/a0cxryi7qzsk1y4hq8r590jby7mk7b9m-iperf-2.0.11
-shrinking /nix/store/a0cxryi7qzsk1y4hq8r590jby7mk7b9m-iperf-2.0.11/bin/iperf
-gzipping man pages under /nix/store/a0cxryi7qzsk1y4hq8r590jby7mk7b9m-iperf-2.0.11/share/man/
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a0cxryi7qzsk1y4hq8r590jby7mk7b9m-iperf-2.0.11/bin
-patching script interpreter paths in /nix/store/a0cxryi7qzsk1y4hq8r590jby7mk7b9m-iperf-2.0.11
-checking for references to /build in /nix/store/a0cxryi7qzsk1y4hq8r590jby7mk7b9m-iperf-2.0.11...
-/nix/store/a0cxryi7qzsk1y4hq8r590jby7mk7b9m-iperf-2.0.11
+checking pkg-config is at least version 0.23... yes
+checking whether to enable the Debug build... no
+checking whether to enable the stacktrace feature... yes
+checking whether to enable the GUI... yes
+checking whether to install the systemd service file... no
+checking whether to enable the WebUI... yes
+checking for Qt5 qmake >= 5.5.1... not found
+configure: error: Could not find qmake
+builder for '/nix/store/2f4cfh2gsrdr3nrly5ijsjk045nj3xsg-qbittorrent-4.1.1.drv' failed with exit code 1
+error: build of '/nix/store/2f4cfh2gsrdr3nrly5ijsjk045nj3xsg-qbittorrent-4.1.1.drv' failed
 ```
