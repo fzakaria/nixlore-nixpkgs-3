@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul-ui: fix build
-Date: Thu, 31 May 2018 07:33:16 +0000
-Message-ID: <41268.c393437520@nixpkgs.nixlore.dev>
-In-Reply-To: <41268@nixpkgs.nixlore.dev>
-References: <41268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groovy: 2.4.15 -> 2.5.0
+Date: Thu, 31 May 2018 07:33:43 +0000
+Message-ID: <41270.merged.1527752023@nixpkgs.nixlore.dev>
+In-Reply-To: <41270@nixpkgs.nixlore.dev>
+References: <41270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41268#issuecomment-393437520
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41270
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build consul-ui
+Merged into master as ecb257831655b8316ba60b2f3b37b97288edc469.
