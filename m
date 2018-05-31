@@ -1,34 +1,34 @@
-From: "jhenahan" <jhenahan@users.noreply.github.com>
+From: "Jack Henahan" <jhenahan@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] configuration-ghc-8.4.x: bump to dhall_1_14_0
-Date: Thu, 31 May 2018 20:40:19 +0000
-Message-ID: <41334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] configuration-ghc-8.4.x: bump to dhall_1_14_0
+Date: Thu, 31 May 2018 20:40:20 +0000
+Message-ID: <41334.patch.286f9ca70450@nixpkgs.nixlore.dev>
+In-Reply-To: <41334@nixpkgs.nixlore.dev>
+References: <41334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41334/commits/286f9ca704502c575f3a1a00a576a5d7b5242dcd
 X-GitHub-Login: jhenahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The `dhall_1_13_0` attribute doesn't exist, anymore.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Additionally, what's the process for library versions becoming the default? For this instance, what's preventing `dhall` just pointing at 1.14.0, rather than using a versioned attribute?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41334
-base-commit: f7a96aea20e2596c77679eaa116ec1fd69d1b0c9
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 55e80d7fb0c3..b0dc20128fc4 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -408,8 +408,8 @@ self: super: {
+   # Older versions don't compile.
+   base-compat = self.base-compat_0_10_1;
+   brick = self.brick_0_37_1;
+-  dhall = self.dhall_1_13_0;
+-  dhall_1_13_0 = doJailbreak super.dhall_1_13_0;  # support ansi-terminal 0.8.x
++  dhall = self.dhall_1_14_0;
++  dhall_1_13_0 = doJailbreak super.dhall_1_14_0;  # support ansi-terminal 0.8.x
+   HaTeX = self.HaTeX_3_19_0_0;
+   hpack = self.hpack_0_28_2;
+   hspec = dontCheck super.hspec_2_5_1;
