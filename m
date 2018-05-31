@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qbittorrent: 4.1.0 -> 4.1.1
-Date: Thu, 31 May 2018 08:14:58 +0000
-Message-ID: <41252.c393450035@nixpkgs.nixlore.dev>
-In-Reply-To: <41252@nixpkgs.nixlore.dev>
-References: <41252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: 3.0.4 -> 3.0.5
+Date: Thu, 31 May 2018 08:17:20 +0000
+Message-ID: <41302.c393450784@nixpkgs.nixlore.dev>
+In-Reply-To: <41302@nixpkgs.nixlore.dev>
+References: <41302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41252#issuecomment-393450035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41302#issuecomment-393450784
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41252&attempt_id=15a82fbc-57a8-4078-899e-3d3845c273f9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41302&attempt_id=a523d7a1-6e70-4fe7-aacf-3b5d240672cc)
 
-Attempted: qbittorrent
+Attempted: bison
 
 Partial log (click to expand)
 ```
+make[1]: Leaving directory '/build/bison-3.0.5'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/s65mrynh9mlp0wqgxr8clq7px2si5fif-qbittorrent-4.1.1
-shrinking /nix/store/s65mrynh9mlp0wqgxr8clq7px2si5fif-qbittorrent-4.1.1/bin/qbittorrent
-gzipping man pages under /nix/store/s65mrynh9mlp0wqgxr8clq7px2si5fif-qbittorrent-4.1.1/share/man/
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s65mrynh9mlp0wqgxr8clq7px2si5fif-qbittorrent-4.1.1/bin
-patching script interpreter paths in /nix/store/s65mrynh9mlp0wqgxr8clq7px2si5fif-qbittorrent-4.1.1
-checking for references to /build in /nix/store/s65mrynh9mlp0wqgxr8clq7px2si5fif-qbittorrent-4.1.1...
-postPatchMkspecs
-/nix/store/s65mrynh9mlp0wqgxr8clq7px2si5fif-qbittorrent-4.1.1
+shrinking RPATHs of ELF executables and libraries in /nix/store/q481pyq4xd66jis7wdcfjy3dldch0vwl-bison-3.0.5
+shrinking /nix/store/q481pyq4xd66jis7wdcfjy3dldch0vwl-bison-3.0.5/bin/bison
+gzipping man pages under /nix/store/q481pyq4xd66jis7wdcfjy3dldch0vwl-bison-3.0.5/share/man/
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q481pyq4xd66jis7wdcfjy3dldch0vwl-bison-3.0.5/lib  /nix/store/q481pyq4xd66jis7wdcfjy3dldch0vwl-bison-3.0.5/bin
+patching script interpreter paths in /nix/store/q481pyq4xd66jis7wdcfjy3dldch0vwl-bison-3.0.5
+/nix/store/q481pyq4xd66jis7wdcfjy3dldch0vwl-bison-3.0.5/bin/yacc: interpreter directive changed from " /bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/q481pyq4xd66jis7wdcfjy3dldch0vwl-bison-3.0.5...
 ```
