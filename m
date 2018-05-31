@@ -1,33 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell infra: Allow overriding `haskellSrc2nix`
-Date: Thu, 31 May 2018 20:31:03 +0000
-Message-ID: <41331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell infra: Allow overriding `haskellSrc2nix`
+Date: Thu, 31 May 2018 20:31:04 +0000
+Message-ID: <41331.patch.58ce59dd9610@nixpkgs.nixlore.dev>
+In-Reply-To: <41331@nixpkgs.nixlore.dev>
+References: <41331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41331/commits/58ce59dd96102dcdda28c162c4f8a3d397368af1
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #41330
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/make-package-set.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41331
-base-commit: 8f374ba6312f0204119fe71f321664fd8752a133
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 2a96c66dced5..271f1c1a8f72 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -149,7 +149,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+       filter = path: type:
+                  pkgs.lib.hasSuffix "${name}.cabal" path ||
+                  baseNameOf path == "package.yaml";
+-      expr = haskellSrc2nix {
++      expr = self.haskellSrc2nix {
+         inherit name;
+         src = if pkgs.lib.canCleanSource src
+                 then pkgs.lib.cleanSourceWith { inherit src filter; }
