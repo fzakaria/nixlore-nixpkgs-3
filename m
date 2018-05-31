@@ -1,36 +1,31 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: grpcio: 1.9.1 -> 1.12.0
-Date: Thu, 31 May 2018 03:34:30 +0000
-Message-ID: <41300.patch.90fd0c55eaa3@nixpkgs.nixlore.dev>
-In-Reply-To: <41300@nixpkgs.nixlore.dev>
-References: <41300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: 0.23.10 -> 0.23.11
+Date: Thu, 31 May 2018 03:38:03 +0000
+Message-ID: <41271.c393391450@nixpkgs.nixlore.dev>
+In-Reply-To: <41271@nixpkgs.nixlore.dev>
+References: <41271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41300/commits/90fd0c55eaa309d949d6fc3c0e219e78550398b6
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41271#issuecomment-393391450
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpcio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41271&attempt_id=ec7b8349-d226-46ca-9213-5313857e6b3f)
 
-diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-index d1f0903238c7..b434848006a1 100644
---- a/pkgs/development/python-modules/grpcio/default.nix
-+++ b/pkgs/development/python-modules/grpcio/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "grpcio";
--  version = "1.9.1";
-+  version = "1.12.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e7c43b5619deff48cc177c1b0618c4beeb2797f910f160e3c2035d5baf790a5d";
-+    sha256 = "0dsw58aimr8yyb6cgdvs7b7jc0rz2k9vhrsfglg2h7bmh83izzg1";
-   };
- 
-   propagatedBuildInputs = [ six protobuf ]
+Attempted: p11-kit
+
+Partial log (click to expand)
+```
+/nix/store/zlnhs51b0yvhk1q0w9ad05189nbdj7fy-p11-kit-0.23.11/libexec/p11-kit/trust-extract-compat: interpreter directive changed from "/bin/sh" to "/nix/store/vnb8q2h7951gd551nm2vq2g6n8296g5b-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/zlnhs51b0yvhk1q0w9ad05189nbdj7fy-p11-kit-0.23.11...
+shrinking RPATHs of ELF executables and libraries in /nix/store/1g2zf92b608wb9mif7l8l420b0g46ksz-p11-kit-0.23.11-dev
+shrinking /nix/store/1g2zf92b608wb9mif7l8l420b0g46ksz-p11-kit-0.23.11-dev/bin/trust
+shrinking /nix/store/1g2zf92b608wb9mif7l8l420b0g46ksz-p11-kit-0.23.11-dev/bin/p11-kit
+strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1g2zf92b608wb9mif7l8l420b0g46ksz-p11-kit-0.23.11-dev/lib  /nix/store/1g2zf92b608wb9mif7l8l420b0g46ksz-p11-kit-0.23.11-dev/bin
+patching script interpreter paths in /nix/store/1g2zf92b608wb9mif7l8l420b0g46ksz-p11-kit-0.23.11-dev
+checking for references to /build in /nix/store/1g2zf92b608wb9mif7l8l420b0g46ksz-p11-kit-0.23.11-dev...
+/nix/store/zlnhs51b0yvhk1q0w9ad05189nbdj7fy-p11-kit-0.23.11
+```
