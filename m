@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] procps-ng: 3.3.12 -> 3.3.15
-Date: Thu, 31 May 2018 19:56:38 +0000
-Message-ID: <41326.c393660198@nixpkgs.nixlore.dev>
-In-Reply-To: <41326@nixpkgs.nixlore.dev>
-References: <41326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 1.5.2 -> 1.6.2
+Date: Thu, 31 May 2018 19:57:19 +0000
+Message-ID: <41208.c393660460@nixpkgs.nixlore.dev>
+In-Reply-To: <41208@nixpkgs.nixlore.dev>
+References: <41208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41326#issuecomment-393660198
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41208#issuecomment-393660460
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't fix all the security issues, does it? https://www.freelists.org/post/procps/Procps-3315-Security-Update
-
-This kind of change can go directly to 18.03 &ndash; it's a few thousand rebuilds but security...
+Let's merge this now. The webui addition should be a separate PR when ready.
