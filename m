@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jl: 0.0.4 -> 0.0.5
-Date: Thu, 31 May 2018 17:18:11 +0000
-Message-ID: <41319.c393607099@nixpkgs.nixlore.dev>
+Date: Thu, 31 May 2018 17:19:25 +0000
+Message-ID: <41319.c393607503@nixpkgs.nixlore.dev>
 In-Reply-To: <41319@nixpkgs.nixlore.dev>
 References: <41319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41319#issuecomment-393607099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41319#issuecomment-393607503
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41319&attempt_id=3bf15b33-41d2-4c3b-b574-559a82853e97)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41319&attempt_id=ca907d3d-8b27-4493-940b-c872799507a1)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: jl
+Attempted: jl
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+Warning: The directory
+/nix/store/aml9488rn9za2vw80j2kvfilfgqvsvjl-jl-0.0.5/bin is not in the system
+search path.
+post-installation fixup
+strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/aml9488rn9za2vw80j2kvfilfgqvsvjl-jl-0.0.5/lib  /nix/store/aml9488rn9za2vw80j2kvfilfgqvsvjl-jl-0.0.5/bin
+patching script interpreter paths in /nix/store/aml9488rn9za2vw80j2kvfilfgqvsvjl-jl-0.0.5
+strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/md8fs7k9yq8llmsba3lc741wwm87q72s-jl-0.0.5-doc
+/nix/store/aml9488rn9za2vw80j2kvfilfgqvsvjl-jl-0.0.5
 ```
