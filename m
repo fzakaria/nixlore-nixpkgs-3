@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] byacc: 20180510 -> 20180525
-Date: Thu, 31 May 2018 07:48:45 +0000
-Message-ID: <41304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] byacc: 20180510 -> 20180525
+Date: Thu, 31 May 2018 07:48:46 +0000
+Message-ID: <41304.patch.d58cfe8d7f54@nixpkgs.nixlore.dev>
+In-Reply-To: <41304@nixpkgs.nixlore.dev>
+References: <41304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41304/commits/d58cfe8d7f545e0cedc529b39be7c91a93fababa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,28 @@ These checks were done:
 - found 20180525 with grep in /nix/store/bz6434x282zsy6xz19nbd3fhzmdr4yzy-byacc-20180525
 - directory tree listing: https://gist.github.com/fffd356f1d450bf13fc3f2bf8a8f5304
 - du listing: https://gist.github.com/3e8f1a51d1e20db022ff93cedc85b5a7
-
-
-meta.description for byacc is: '"Berkeley YACC"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41304
-base-commit: 5737e1f72972b375c5409c6ff4a7a44be4b5c35f
+ pkgs/development/tools/parsing/byacc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/byacc/default.nix b/pkgs/development/tools/parsing/byacc/default.nix
+index 2f8c97ff2711..17d1e47cb4ed 100644
+--- a/pkgs/development/tools/parsing/byacc/default.nix
++++ b/pkgs/development/tools/parsing/byacc/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "byacc-${version}";
+-  version = "20180510";
++  version = "20180525";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.invisible-island.net/byacc/${name}.tgz"
+       "https://invisible-mirror.net/archives/byacc/${name}.tgz"
+     ];
+-    sha256 = "14ynlrcsc2hwny3gxng19blfvglhqd4m7hl597fwksf7zfzhv56h";
++    sha256 = "1ridghk1xprxfg2k8ls87wjc00i4a7f39x2fkswfqb2wwf5qv6qj";
+   };
+ 
+   doCheck = true;
