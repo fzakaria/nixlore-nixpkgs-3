@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fftwLongDouble: 3.3.7 -> 3.3.8
-Date: Thu, 31 May 2018 03:33:13 +0000
-Message-ID: <41299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fftwLongDouble: 3.3.7 -> 3.3.8
+Date: Thu, 31 May 2018 03:33:14 +0000
+Message-ID: <41299.patch.a47a81725e0c@nixpkgs.nixlore.dev>
+In-Reply-To: <41299@nixpkgs.nixlore.dev>
+References: <41299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41299/commits/a47a81725e0ceb7685c5903328a87ed1a767e723
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,29 @@ These checks were done:
 - found 3.3.8 with grep in /nix/store/7csndk7q4h2wvv46ndgh6lm4j0ybx9zf-fftw-long-double-3.3.8
 - directory tree listing: https://gist.github.com/05084878f5535b72e17b90667821c468
 - du listing: https://gist.github.com/174653df406b155bf1a9c07da9257f54
-
-
-meta.description for fftwLongDouble is: '"Fastest Fourier Transform in the West library"'.
-
-cc @spwhitt for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41299
-base-commit: ef695239a07cc7e16b9d4687e44349ca33be15ae
+ pkgs/development/libraries/fftw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
+index 701209971074..3c5100f2f7f4 100644
+--- a/pkgs/development/libraries/fftw/default.nix
++++ b/pkgs/development/libraries/fftw/default.nix
+@@ -5,7 +5,7 @@ with lib;
+ assert elem precision [ "single" "double" "long-double" "quad-precision" ];
+ 
+ let
+-  version = "3.3.7";
++  version = "3.3.8";
+   withDoc = stdenv.cc.isGNU;
+ in
+ 
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "ftp://ftp.fftw.org/pub/fftw/fftw-${version}.tar.gz";
+-    sha256 = "0wsms8narnbhfsa8chdflv2j9hzspvflblnqdn7hw8x5xdzrnq1v";
++    sha256 = "00z3k8fq561wq2khssqg0kallk0504dzlx989x3vvicjdqpjc4v1";
+   };
+ 
+   outputs = [ "out" "dev" "man" ]
