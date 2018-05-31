@@ -1,27 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mininet: init at 2.3.0d4
-Date: Thu, 31 May 2018 08:30:49 +0000
-Message-ID: <41261.rc192024401@nixpkgs.nixlore.dev>
-In-Reply-To: <41261.rc191991033@nixpkgs.nixlore.dev>
-References: <41261@nixpkgs.nixlore.dev> <41261.rc191991033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qbittorrent: 4.1.0 -> 4.1.1
+Date: Thu, 31 May 2018 09:06:53 +0000
+Message-ID: <41252.c393465968@nixpkgs.nixlore.dev>
+In-Reply-To: <41252@nixpkgs.nixlore.dev>
+References: <41252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41261#discussion_r192024401
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41252#issuecomment-393465968
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/mininet.nix b/nixos/modules/programs/mininet.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +      Whether to enable mininet.
-> +    '';
-> +
-> +  config = mkIf cfg.enable {
-> +
-> +    virtualisation.vswitch.enable = true;
-> +
-> +    environment.systemPackages = with pkgs; [
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41252&attempt_id=4146a514-bf04-4d16-80f8-76dd1135a03c)
 
-Here is where they mount the network namespace https://github.com/teto/mininet/blob/9a069563e1f4fb5b544249a05fe5557416183827/mnexec.c#L129, I am not sure how PATH behave wit namespaces. Commands are run by this same mnexec binary so I believe wrapping it should work. Will try this evening.
+Attempted: qbittorrent
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dywlskjx3rfqr03iffcia7mgn52lc14a-qbittorrent-4.1.1
+shrinking /nix/store/dywlskjx3rfqr03iffcia7mgn52lc14a-qbittorrent-4.1.1/bin/qbittorrent
+gzipping man pages under /nix/store/dywlskjx3rfqr03iffcia7mgn52lc14a-qbittorrent-4.1.1/share/man/
+strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dywlskjx3rfqr03iffcia7mgn52lc14a-qbittorrent-4.1.1/bin
+patching script interpreter paths in /nix/store/dywlskjx3rfqr03iffcia7mgn52lc14a-qbittorrent-4.1.1
+checking for references to /build in /nix/store/dywlskjx3rfqr03iffcia7mgn52lc14a-qbittorrent-4.1.1...
+postPatchMkspecs
+/nix/store/dywlskjx3rfqr03iffcia7mgn52lc14a-qbittorrent-4.1.1
+```
