@@ -1,33 +1,31 @@
-From: "Yuriy Taraday" <yorik.sar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] chromium: bump dev version
-Date: Thu, 31 May 2018 00:32:43 +0000
-Message-ID: <41291.patch.a3efa24da976@nixpkgs.nixlore.dev>
-In-Reply-To: <41291@nixpkgs.nixlore.dev>
-References: <41291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] herwig 7.1.3
+Date: Thu, 31 May 2018 00:32:48 +0000
+Message-ID: <41283.c393363119@nixpkgs.nixlore.dev>
+In-Reply-To: <41283@nixpkgs.nixlore.dev>
+References: <41283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41291/commits/a3efa24da976a993848059fa9adf5e28fccb0d65
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41283#issuecomment-393363119
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41283&attempt_id=6775c58b-931f-47c1-8ab7-92fd70676aa6)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index b0da1b5809c2..2113b9cdbed7 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -7,8 +7,8 @@
-   };
-   dev = {
-     sha256 = "0hy36r938k6c89alam4a8yy2wynnlcc0zqhhb0jgy3qlnqrksvrc";
--    sha256bin64 = "0y69ykzj1phpvmhd380wijzs0f8s15gmvb88zd4m8fzqi6gg51dj";
--    version = "68.0.3438.3";
-+    sha256bin64 = "0liqgz8sip5fz5mxb54zagz3p8s24j96p26i5dql935bic7p3lhw";
-+    version = "68.0.3440.7";
-   };
-   stable = {
-     sha256 = "03bpznpnr22lphixvvc1cr0pn4p7fxjlz0wwysjw9j7i5y9n7vnm";
+Attempted: herwig, thepeg
+
+Partial log (click to expand)
+```
+shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/HwPomeronPDF.so.3.0.0
+shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/Hw64Decay.so.9.0.0
+shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/HwSampling.so.6.0.0
+shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/HwUA5.so.6.0.0
+shrinking /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib/Herwig/HwMEDIS.so.7.0.0
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/lib  /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/bin
+patching script interpreter paths in /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3
+/nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3/bin/herwig-config: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/m47apl3hq3i52fzy2cz24378p0xn4lyx-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/44s5dz9gw93dlxg3sn27zzg4cj3za2l1-herwig-7.1.3...
+```
