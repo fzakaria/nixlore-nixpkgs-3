@@ -1,27 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qbittorrent: 4.1.0 -> 4.1.1
-Date: Thu, 31 May 2018 01:50:47 +0000
-Message-ID: <41252.rc191970338@nixpkgs.nixlore.dev>
-In-Reply-To: <41252.patch.09f2d9b888bb@nixpkgs.nixlore.dev>
-References: <41252@nixpkgs.nixlore.dev> <41252.patch.09f2d9b888bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2018.05.21.00 -> 2018.05.28.00
+Date: Thu, 31 May 2018 01:51:43 +0000
+Message-ID: <41294.c393375890@nixpkgs.nixlore.dev>
+In-Reply-To: <41294@nixpkgs.nixlore.dev>
+References: <41294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41252#discussion_r191970338
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41294#issuecomment-393375890
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-> @@ -1,44 +1,47 @@
-> [...]
-> +  nativeBuildInputs = [ pkgconfig ];
->  
->    buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg ]
-> -    ++ optional guiSupport dbus_libs;
-> +    ++ optional guiSupport dbus; # D(esktop)-Bus depends on GUI support
->  
-> -  # Otherwise qm_gen.pri assumes lrelease-qt5, which does not exist.
-> +  # HACK: 2018-05-31: Otherwise qm_gen.pri assumes lrelease-qt5, which does not exist.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41294&attempt_id=e6a610a0-dac3-4c8c-9e8d-00c646e8bf33)
 
-Actually this is not a hack, since this is how we are supposed to configure the path to lrelease: https://github.com/qbittorrent/qBittorrent/commit/f4dc5c6809f59b07ee4d10893dfba177357d27a5
+Attempted: folly
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/j0vmqnzcn83749cw2x6rzzf3bay2zyg0-folly-2018.05.28.00
+shrinking /nix/store/j0vmqnzcn83749cw2x6rzzf3bay2zyg0-folly-2018.05.28.00/lib/libfolly.so.57.0.0
+shrinking /nix/store/j0vmqnzcn83749cw2x6rzzf3bay2zyg0-folly-2018.05.28.00/lib/libfollybenchmark.so.57.0.0
+shrinking /nix/store/j0vmqnzcn83749cw2x6rzzf3bay2zyg0-folly-2018.05.28.00/lib/libfollyinit.so.57.0.0
+shrinking /nix/store/j0vmqnzcn83749cw2x6rzzf3bay2zyg0-folly-2018.05.28.00/lib/libfollylogging.so.57.0.0
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/j0vmqnzcn83749cw2x6rzzf3bay2zyg0-folly-2018.05.28.00/lib
+patching script interpreter paths in /nix/store/j0vmqnzcn83749cw2x6rzzf3bay2zyg0-folly-2018.05.28.00
+checking for references to /build in /nix/store/j0vmqnzcn83749cw2x6rzzf3bay2zyg0-folly-2018.05.28.00...
+/nix/store/j0vmqnzcn83749cw2x6rzzf3bay2zyg0-folly-2018.05.28.00
+```
