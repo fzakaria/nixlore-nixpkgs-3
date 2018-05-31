@@ -1,32 +1,34 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz.otlinghaus@stuvus.uni-stuttgart.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gams: move optgams and gamslice to $out/share/gams
-Date: Thu, 31 May 2018 13:03:11 +0000
-Message-ID: <41313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gams: move optgams and gamslice to $out/share/gams
+Date: Thu, 31 May 2018 13:03:12 +0000
+Message-ID: <41313.patch.99946606eb0b@nixpkgs.nixlore.dev>
+In-Reply-To: <41313@nixpkgs.nixlore.dev>
+References: <41313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41313/commits/99946606eb0b4f81420cb37705fb72f58d550cd0
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-GAMS was not finding the license, it needs to be placed next to the gams bin
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/gams/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41313
-base-commit: 56023ac0ba5d24708a3210db7ba087ebd86e3d6c
+diff --git a/pkgs/tools/misc/gams/default.nix b/pkgs/tools/misc/gams/default.nix
+index 613fdc0f4555..84d3239729f5 100644
+--- a/pkgs/tools/misc/gams/default.nix
++++ b/pkgs/tools/misc/gams/default.nix
+@@ -17,9 +17,9 @@ stdenv.mkDerivation rec {
+     mkdir -p "$out/bin" "$out/share/gams"
+     cp -a * "$out/share/gams"
+ 
+-    cp ${licenseFile} $out/share/gamslice.txt
++    cp ${licenseFile} $out/share/gams/gamslice.txt
+   '' + stdenv.lib.optionalString (optgamsFile != null) ''
+-    cp ${optgamsFile} $out/share/optgams.def
++    cp ${optgamsFile} $out/share/gams/optgams.def
+     ln -s $out/share/gams/optgams.def $out/bin/optgams.def
+   '';
+ 
