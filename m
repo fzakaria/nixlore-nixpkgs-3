@@ -1,27 +1,27 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mininet: init at 2.3.0d4
-Date: Thu, 31 May 2018 05:59:24 +0000
-Message-ID: <41261.rc191995944@nixpkgs.nixlore.dev>
-In-Reply-To: <41261.rc191991033@nixpkgs.nixlore.dev>
-References: <41261@nixpkgs.nixlore.dev> <41261.rc191991033@nixpkgs.nixlore.dev>
+Date: Thu, 31 May 2018 05:59:38 +0000
+Message-ID: <41261.rc191995967@nixpkgs.nixlore.dev>
+In-Reply-To: <41261.rc191991153@nixpkgs.nixlore.dev>
+References: <41261@nixpkgs.nixlore.dev> <41261.rc191991153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41261#discussion_r191995944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41261#discussion_r191995967
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/mininet.nix b/nixos/modules/programs/mininet.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/tools/virtualization/mininet/default.nix b/pkgs/tools/virtualization/mininet/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +      Whether to enable mininet.
-> +    '';
+> +    ${pyEnv.interpreter} setup.py install --root="/" --prefix=$py
+> +  '';
 > +
-> +  config = mkIf cfg.enable {
+> +  doCheck = false;
 > +
-> +    virtualisation.vswitch.enable = true;
+> +  buildInputs = [ which help2man ] ++ lib.optional pythonSupport pyEnv;
 > +
-> +    environment.systemPackages = with pkgs; [
+> +  meta = with lib; {
 
-I wonder. I could write a wrapper for the official "mn" script but what about user scripts ? users would need to add these tools (iperf & co) themselves to PATH. People using mininet are likely to either use it in a VM or playing with iperf either way.
+my bad I forgot
