@@ -1,23 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hydra is broken on master
-Date: Thu, 31 May 2018 10:28:42 +0000
-Message-ID: <41307@nixpkgs.nixlore.dev>
+Subject: Re: Idea Ultimate download fails with 403
+Date: Thu, 31 May 2018 10:35:19 +0000
+Message-ID: <41282.c393489142@nixpkgs.nixlore.dev>
+In-Reply-To: <41282@nixpkgs.nixlore.dev>
+References: <41282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41307
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41282#issuecomment-393489142
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Due to darcs being broken: #41306
-
-### Steps to reproduce
-`nix-build '<nixpkgs>' -A hydra`
-
-## Technical details
-nixpkgs rev 288ce0cb845c03fafa1f3c673440e9922f22131a
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41307
+I'm using 18.03. Then maybe we should cherry-pick the update.
