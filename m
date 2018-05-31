@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.1.6 -> 0.3.0-beta.1
-Date: Thu, 31 May 2018 10:02:02 +0000
-Message-ID: <41301.c393481210@nixpkgs.nixlore.dev>
-In-Reply-To: <41301@nixpkgs.nixlore.dev>
-References: <41301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mininet: init at 2.3.0d4
+Date: Thu, 31 May 2018 10:03:28 +0000
+Message-ID: <41261.c393481577@nixpkgs.nixlore.dev>
+In-Reply-To: <41261@nixpkgs.nixlore.dev>
+References: <41261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41301#issuecomment-393481210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41261#issuecomment-393481577
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41301&attempt_id=f88815f3-1aba-4edd-9673-296619511af7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41261&attempt_id=7482d321-1e8a-45a9-9aa6-ed6b5a7aed2c)
 
-Attempted: cargo-edit
+Attempted: mininet
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/968786gqlsc9av3bhym3wfwslg51qssj-rust_serde_derive-1.0.18.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/0k6654nxy2nxwadgrpz5mqajqy0qdpbw-rust_crates-io-0.11.0.drv': 30 dependencies couldn't be built
-cannot build derivation '/nix/store/dbxyfj2hgvq0nxy705k6xngxsahgmr0w-rust_docopt-0.8.1.drv': 19 dependencies couldn't be built
-cannot build derivation '/nix/store/sv160xq3bs691080ah2iwwqrg69h5z0f-rust_git2-curl-0.7.0.drv': 20 dependencies couldn't be built
-cannot build derivation '/nix/store/fsaj8bh4akdi6d6wa9is5pvfnx7g6wd1-rust_ignore-0.2.2.drv': 18 dependencies couldn't be built
-cannot build derivation '/nix/store/s2gmz1i9v4gsxlwg90p6i9fnvxzw9bcr-rust_cargo-0.22.0.drv': 78 dependencies couldn't be built
-cannot build derivation '/nix/store/bjykj5a101hl72m7fj7fbx02b0w9f5hh-rust_cargo-vendor-0.1.13.drv': 79 dependencies couldn't be built
-cannot build derivation '/nix/store/fh5ssbs1kkcnwbrmjhiisixqfxwzhahd-cargo-edit-0.3.0-beta.1-vendor.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/hf4hr7xw6px188rc1nr3wlgs9wq38s5m-cargo-edit-0.3.0-beta.1.drv': 3 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/hf4hr7xw6px188rc1nr3wlgs9wq38s5m-cargo-edit-0.3.0-beta.1.drv' failed
+gzipping man pages under /nix/store/yg781159ia6f3fgaq5m05qm2wklm3jx7-mininet-2.2.2/share/man/
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yg781159ia6f3fgaq5m05qm2wklm3jx7-mininet-2.2.2/bin
+patching script interpreter paths in /nix/store/yg781159ia6f3fgaq5m05qm2wklm3jx7-mininet-2.2.2
+checking for references to /build in /nix/store/yg781159ia6f3fgaq5m05qm2wklm3jx7-mininet-2.2.2...
+shrinking RPATHs of ELF executables and libraries in /nix/store/il4s4wm6r13avaxbpdiifjm922gx0nba-mininet-2.2.2-py
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/il4s4wm6r13avaxbpdiifjm922gx0nba-mininet-2.2.2-py/lib  /nix/store/il4s4wm6r13avaxbpdiifjm922gx0nba-mininet-2.2.2-py/bin
+patching script interpreter paths in /nix/store/il4s4wm6r13avaxbpdiifjm922gx0nba-mininet-2.2.2-py
+checking for references to /build in /nix/store/il4s4wm6r13avaxbpdiifjm922gx0nba-mininet-2.2.2-py...
 ```
