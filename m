@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] galen: 2.3.6 -> 2.3.7
-Date: Thu, 31 May 2018 03:03:16 +0000
-Message-ID: <41296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] galen: 2.3.6 -> 2.3.7
+Date: Thu, 31 May 2018 03:03:17 +0000
+Message-ID: <41296.patch.21da8a7fc2df@nixpkgs.nixlore.dev>
+In-Reply-To: <41296@nixpkgs.nixlore.dev>
+References: <41296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41296/commits/21da8a7fc2dfef9dfe4416142651e187f3bb740a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +26,28 @@ These checks were done:
 - found 2.3.7 with grep in /nix/store/s5whrksq3l5xnv6m5jqbpgmycgj8f9n6-galen-2.3.7
 - directory tree listing: https://gist.github.com/c69a7c8c8a31e5b3b0d3243ea03c777f
 - du listing: https://gist.github.com/a6d7632f5a3c34d8c20c3f24715aa6a3
-
-
-meta.description for galen is: '"Automated layout testing for websites"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41296
-base-commit: 98981ec9c036bfe2222c12fbeea3b459026c378f
+ pkgs/development/tools/galen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/galen/default.nix b/pkgs/development/tools/galen/default.nix
+index bbcdc0cd798e..2bb67d6f761b 100644
+--- a/pkgs/development/tools/galen/default.nix
++++ b/pkgs/development/tools/galen/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "galen";
+-  version = "2.3.6";
++  version = "2.3.7";
+   name = "${pname}-${version}";
+ 
+   inherit jre8;
+ 
+   src = fetchurl {
+     url = "https://github.com/galenframework/galen/releases/download/galen-${version}/galen-bin-${version}.zip";
+-    sha256 = "0kndib3slj7mdvhd36fxin5q87cnsz4hs135yxgjx0nccxq4f2h5";
++    sha256 = "045y1s4n8jd52jnk9kwd0k4x3yscvcfsf2rxzn0xngvn9nkw2g65";
+   };
+ 
+   buildInputs = [ unzip ];
