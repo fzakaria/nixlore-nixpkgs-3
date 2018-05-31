@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flyway: 5.0.7 -> 5.1.1
-Date: Thu, 31 May 2018 03:21:10 +0000
-Message-ID: <41298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flyway: 5.0.7 -> 5.1.1
+Date: Thu, 31 May 2018 03:21:11 +0000
+Message-ID: <41298.patch.3414e67a9de7@nixpkgs.nixlore.dev>
+In-Reply-To: <41298@nixpkgs.nixlore.dev>
+References: <41298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41298/commits/3414e67a9de794948a595e94f31bc29eac3f95e3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 5.1.1 with grep in /nix/store/g01xk8pg48hnpaazi1kl0rhc2qzln0ds-flyway-5.1.1
 - directory tree listing: https://gist.github.com/4d37780b7850ab73ad0c8dadf82a0a5b
 - du listing: https://gist.github.com/40c8567fb139fa68811ad82c15399369
-
-
-meta.description for flyway is: '"Evolve your Database Schema easily and reliably across all your instances"'.
-
-cc @cmcdragonkai for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41298
-base-commit: 98981ec9c036bfe2222c12fbeea3b459026c378f
+ pkgs/development/tools/flyway/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
+index 43026e55e7f3..924dde91acc5 100644
+--- a/pkgs/development/tools/flyway/default.nix
++++ b/pkgs/development/tools/flyway/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, jre_headless, makeWrapper }:
+   let
+-    version = "5.0.7";
++    version = "5.1.1";
+   in
+     stdenv.mkDerivation {
+       name = "flyway-${version}";
+       src = fetchurl {
+-        url = "https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/5.0.7/flyway-commandline-${version}.tar.gz";
+-        sha256 = "1zmnzz7d5kb2wpmfizryxxhpjs16j5k9mich1hbb2qfkqvygk6sv";
++        url = "https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/5.1.1/flyway-commandline-${version}.tar.gz";
++        sha256 = "0kdi7m5rwlik0d2rn9s3siqmc83xfkhhsdxw3g7r1mvk2ivscb7f";
+       };
+       buildInputs = [ makeWrapper ];
+       dontBuild = true;
