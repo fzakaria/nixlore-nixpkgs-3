@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bison: 3.0.4 -> 3.0.5
-Date: Thu, 31 May 2018 07:06:13 +0000
-Message-ID: <41302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bison: 3.0.4 -> 3.0.5
+Date: Thu, 31 May 2018 07:06:14 +0000
+Message-ID: <41302.patch.68fe8f65f5b7@nixpkgs.nixlore.dev>
+In-Reply-To: <41302@nixpkgs.nixlore.dev>
+References: <41302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41302/commits/68fe8f65f5b7e7ec251a0ae31450ed56b7bb216a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +26,25 @@ These checks were done:
 - found 3.0.5 with grep in /nix/store/q481pyq4xd66jis7wdcfjy3dldch0vwl-bison-3.0.5
 - directory tree listing: https://gist.github.com/76c5b3a38b02115e31a48c51785d1bd3
 - du listing: https://gist.github.com/566dbfdfcc7a89fa9cd11d1ddf49935c
-
-
-meta.description for bison is: '"Yacc-compatible parser generator"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41302
-base-commit: ef695239a07cc7e16b9d4687e44349ca33be15ae
+ pkgs/development/tools/parsing/bison/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/bison/3.x.nix b/pkgs/development/tools/parsing/bison/3.x.nix
+index 9c75e93bb1c1..921f5d2d948c 100644
+--- a/pkgs/development/tools/parsing/bison/3.x.nix
++++ b/pkgs/development/tools/parsing/bison/3.x.nix
+@@ -1,11 +1,11 @@
+ { stdenv, hostPlatform, fetchurl, m4, perl, help2man }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "bison-3.0.4";
++  name = "bison-3.0.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/bison/${name}.tar.gz";
+-    sha256 = "b67fd2daae7a64b5ba862c66c07c1addb9e6b1b05c5f2049392cfd8a2172952e";
++    sha256 = "0rnml9spd6p0i5qy9g4r82drwdr09r1z9cf4p89agbrkxqmrsffd";
+   };
+ 
+   patches = stdenv.lib.optional hostPlatform.isDarwin stdenv.secure-format-patch;
