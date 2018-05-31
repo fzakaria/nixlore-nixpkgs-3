@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.1.6 -> 0.3.0-beta.1
-Date: Thu, 31 May 2018 07:52:47 +0000
-Message-ID: <41301.c393443127@nixpkgs.nixlore.dev>
-In-Reply-To: <41301@nixpkgs.nixlore.dev>
-References: <41301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.12.1-P2 -> 9.13.0
+Date: Thu, 31 May 2018 07:54:51 +0000
+Message-ID: <41303.c393443716@nixpkgs.nixlore.dev>
+In-Reply-To: <41303@nixpkgs.nixlore.dev>
+References: <41303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41301#issuecomment-393443127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41303#issuecomment-393443716
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41301&attempt_id=5cd41304-60d6-4e5d-9ed1-2f8c2b92d358)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41303&attempt_id=25ca8484-9a8f-404d-bb8b-48f4e1e6bf4a)
 
-Attempted: cargo-edit
+Attempted: bind
 
 Partial log (click to expand)
 ```
-
-
-failures:
-    upgrade_prints_messages
-
-test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out
-
-error: test failed, to rerun pass '--test cargo-upgrade'
-builder for '/nix/store/4l2zgrmjw7nh2x3ids7101n6qhld1b2w-cargo-edit-0.3.0-beta.1.drv' failed with exit code 101
-error: build of '/nix/store/4l2zgrmjw7nh2x3ids7101n6qhld1b2w-cargo-edit-0.3.0-beta.1.drv' failed
+gzipping man pages under /nix/store/0f8djxaz7sx4mc2kki9dkk297qmxr2px-bind-9.13.0-man/share/man/
+strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/0f8djxaz7sx4mc2kki9dkk297qmxr2px-bind-9.13.0-man
+strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1kv5qs4rmhyhpazlq1fjg0sn9zrlixyq-bind-9.13.0-dnsutils/bin
+patching script interpreter paths in /nix/store/1kv5qs4rmhyhpazlq1fjg0sn9zrlixyq-bind-9.13.0-dnsutils
+strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cm43q831p6gb7xcf2kqa5r8abxgamd2l-bind-9.13.0-host/bin
+patching script interpreter paths in /nix/store/cm43q831p6gb7xcf2kqa5r8abxgamd2l-bind-9.13.0-host
+/nix/store/5szy3y7c9fmjph3xyjrbgmvdkiga544p-bind-9.13.0
 ```
