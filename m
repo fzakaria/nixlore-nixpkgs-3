@@ -1,32 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages.ghcjs.terminfo: Bump version
-Date: Thu, 31 May 2018 21:35:43 +0000
-Message-ID: <41337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.ghcjs.terminfo: Bump version
+Date: Thu, 31 May 2018 21:35:44 +0000
+Message-ID: <41337.patch.4accf944617f@nixpkgs.nixlore.dev>
+In-Reply-To: <41337@nixpkgs.nixlore.dev>
+References: <41337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41337/commits/4accf944617f844757e1b44b794ea9144f6b2b1b
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Referenced version no longer exists in the package set.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-ghcjs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41337
-base-commit: 001a84f22adb50971c5d3898012eb92a5c90d503
+diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+index 7a6416b9e13b..c04686734675 100644
+--- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
++++ b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+@@ -50,7 +50,7 @@ self: super:
+   haskeline = self.haskeline_0_7_3_1;
+   hoopl = self.hoopl_3_10_2_1;
+   hpc = self.hpc_0_6_0_2;
+-  terminfo = self.terminfo_0_4_0_2;
++  terminfo = self.terminfo_0_4_1_1;
+   xhtml = self.xhtml_3000_2_1;
+ 
+ ## OTHER PACKAGES
