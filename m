@@ -1,31 +1,61 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nftables: 0.8.3 -> 0.8.5
-Date: Thu, 31 May 2018 17:44:41 +0000
-Message-ID: <41288.c393615709@nixpkgs.nixlore.dev>
-In-Reply-To: <41288@nixpkgs.nixlore.dev>
-References: <41288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PowerShell: init at 6.0.2
+Date: Thu, 31 May 2018 17:50:46 +0000
+Message-ID: <41242.c393617645@nixpkgs.nixlore.dev>
+In-Reply-To: <41242@nixpkgs.nixlore.dev>
+References: <41242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41288#issuecomment-393615709
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#issuecomment-393617645
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41288&attempt_id=1fbd9464-8390-4f7f-8db5-ecdf2fc8748d)
+I decided to go with the prebuilt version. The reasons are:
 
-Attempted: nftables
+1. The pre-built version includes more modules than the we one I got from the source code (most notably, [Find|Install]-Package (note: for installation to work, current user scope should be used: `Install-Package -Scope CurrentUser <PackageName>`)
+2. The pre-built version is faster at startup:
 
-Partial log (click to expand)
+Pre-built:
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5
-shrinking /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5/sbin/nft
-shrinking /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5/lib/libnftables.so.0.0.0
-gzipping man pages under /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5/share/man/
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5/lib  /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5/sbin
-patching script interpreter paths in /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5
-checking for references to /build in /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5...
-moving /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5/sbin/* to /nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5/bin
-/nix/store/n7q4qjgbc3f00b9mbirypa4f2s51y29s-nftables-0.8.5
+$ time ./result/bin/pwsh -c Get-Uptime
+
+
+Days              : 4
+Hours             : 2
+Minutes           : 43
+Seconds           : 12
+Milliseconds      : 0
+Ticks             : 3553920000000
+TotalDays         : 4.11333333333333
+TotalHours        : 98.72
+TotalMinutes      : 5923.2
+TotalSeconds      : 355392
+TotalMilliseconds : 355392000
+
+
+
+0.45user 0.06system 0:00.43elapsed 117%CPU (0avgtext+0avgdata 92684maxresident)k
+```
+Built:
+```
+ $ time ./result/bin/pwsh -c Get-Uptime
+
+
+Days              : 4
+Hours             : 2
+Minutes           : 43
+Seconds           : 0
+Milliseconds      : 0
+Ticks             : 3553800000000
+TotalDays         : 4.11319444444444
+TotalHours        : 98.7166666666667
+TotalMinutes      : 5923
+TotalSeconds      : 355380
+TotalMilliseconds : 355380000
+
+
+
+1.37user 0.17system 0:01.26elapsed 121%CPU (0avgtext+0avgdata 88052maxresident)k
 ```
