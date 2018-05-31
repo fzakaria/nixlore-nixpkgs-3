@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fftwLongDouble: 3.3.7 -> 3.3.8
-Date: Thu, 31 May 2018 03:58:12 +0000
-Message-ID: <41299.c393394163@nixpkgs.nixlore.dev>
-In-Reply-To: <41299@nixpkgs.nixlore.dev>
-References: <41299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-utils: 2.1.1 -> 2.3.2
+Date: Thu, 31 May 2018 03:58:25 +0000
+Message-ID: <41285.c393394195@nixpkgs.nixlore.dev>
+In-Reply-To: <41285@nixpkgs.nixlore.dev>
+References: <41285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41299#issuecomment-393394163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41285#issuecomment-393394195
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41299&attempt_id=dae194bf-d902-4293-a6b1-2ffea3f40995)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41285&attempt_id=94d69a23-c48d-4529-a4c5-e55ae7514502)
 
-Attempted: fftwLongDouble
+Attempted: tests.nfs3, tests.nfs4
 
 Partial log (click to expand)
 ```
-strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mwi2i28l75kmmcxidxi1dkp6nb6nnccm-fftw-long-double-3.3.8/lib
-patching script interpreter paths in /nix/store/mwi2i28l75kmmcxidxi1dkp6nb6nnccm-fftw-long-double-3.3.8
-strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/371w0fb59y7hkzzlh6gpqmlcrdd44w25-fftw-long-double-3.3.8-dev/lib  /nix/store/371w0fb59y7hkzzlh6gpqmlcrdd44w25-fftw-long-double-3.3.8-dev/bin
-patching script interpreter paths in /nix/store/371w0fb59y7hkzzlh6gpqmlcrdd44w25-fftw-long-double-3.3.8-dev
-/nix/store/371w0fb59y7hkzzlh6gpqmlcrdd44w25-fftw-long-double-3.3.8-dev/bin/fftw-wisdom-to-conf: interpreter directive changed from " /bin/sh" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/sh"
-gzipping man pages under /nix/store/68h9qfp9cvy49dzakg2qbw5zqgxb78v8-fftw-long-double-3.3.8-man/share/man/
-strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/68h9qfp9cvy49dzakg2qbw5zqgxb78v8-fftw-long-double-3.3.8-man
+syncing
+client2: running command: sync
+client2: exit status 0
+test script finished in 275.08s
+cleaning up
+killing client2 (pid 649)
+killing server (pid 749)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+[31;1merror:[0m build of '/nix/store/9gvqqhc5l65i55flgjy4f9fzdg9a2rkm-vm-test-run-nfs.drv' failed
 ```
