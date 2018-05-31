@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] PowerShell: init at 6.0.2
-Date: Thu, 31 May 2018 16:46:59 +0000
-Message-ID: <41242.c393597644@nixpkgs.nixlore.dev>
+Date: Thu, 31 May 2018 16:47:26 +0000
+Message-ID: <41242.c393597780@nixpkgs.nixlore.dev>
 In-Reply-To: <41242@nixpkgs.nixlore.dev>
 References: <41242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#issuecomment-393597644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#issuecomment-393597780
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41242&attempt_id=9d76c4e9-513c-4acb-84ca-8b180714b268)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41242&attempt_id=942506cf-ee05-4e43-896f-3b23811563cc)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: powershell
+The following builds were skipped because they don't evaluate on x86_64-darwin: powershell
 
 Partial log (click to expand)
 ```
