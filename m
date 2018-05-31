@@ -1,15 +1,42 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 1.5.2 -> 1.6.2
-Date: Thu, 31 May 2018 19:57:30 +0000
-Message-ID: <41208.merged.1527796650@nixpkgs.nixlore.dev>
-In-Reply-To: <41208@nixpkgs.nixlore.dev>
-References: <41208@nixpkgs.nixlore.dev>
+Subject: Re: lib: include a `pow` function
+Date: Thu, 31 May 2018 19:58:15 +0000
+Message-ID: <41251.c393660714@nixpkgs.nixlore.dev>
+In-Reply-To: <41251@nixpkgs.nixlore.dev>
+References: <41251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41208
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41251#issuecomment-393660714
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d456bf0c136234e4e9150f92c956727668bb405.
+Speaking of bikeshedding:
+```nix
+let
+  pow = base: exponent:
+    if exponent > 0 then
+      let
+        and1 = x: (x / 2) * 2 != x;
+        x = pow base (exponent / 2);
+      in
+assert and1 0 == false;
+assert and1 1 == true;
+assert and1 2 == false;
+assert and1 3 == true;
+        x * x * (if and1 exponent then base else 1)
+    else if exponent == 0 then
+      1
+    else
+      throw "undefined";
+in
+assert pow 0 1000 == 0;
+assert pow 1000 0 == 1;
+assert pow 2 30 == 1073741824;
+assert pow 3 3 == 27;
+assert pow (-5) 3 == -125;
+  {
+    inherit pow;
+  }
+```
