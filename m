@@ -1,15 +1,17 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "comonoid" <comonoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [WIP] anbox: init at 2018-01-06
-Date: Wed, 30 May 2018 05:36:27 +0000
-Message-ID: <33970.closed.1527658587@nixpkgs.nixlore.dev>
-In-Reply-To: <33970@nixpkgs.nixlore.dev>
-References: <33970@nixpkgs.nixlore.dev>
+Subject: Re: Idris doesn't have Builtins or Prelude packages available
+Date: Thu, 31 May 2018 20:40:59 +0000
+Message-ID: <33994.c393672491@nixpkgs.nixlore.dev>
+In-Reply-To: <33994@nixpkgs.nixlore.dev>
+References: <33994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33970
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33994#issuecomment-393672491
+X-GitHub-Login: comonoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> install idris instead of haskellPackages.idris
+
+Works for me, thanks!
