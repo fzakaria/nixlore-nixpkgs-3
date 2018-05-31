@@ -1,27 +1,31 @@
-From: "jhenahan" <jhenahan@users.noreply.github.com>
+From: "Jack Henahan" <jhenahan@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-modules/configuration-ghc-8.4.x: bugfix - hoopl is still a core library
-Date: Thu, 31 May 2018 20:34:13 +0000
-Message-ID: <41333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] configuration-ghc-8.4.x: bugfix
+Date: Thu, 31 May 2018 20:34:14 +0000
+Message-ID: <41333.patch.5165c683c9ce@nixpkgs.nixlore.dev>
+In-Reply-To: <41333@nixpkgs.nixlore.dev>
+References: <41333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41333/commits/5165c683c9ce8d57c0b134210d0beacd773e1610
 X-GitHub-Login: jhenahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, ghc84 won't build. The change is present in the 8.2.x config, but doesn't seem to have made it to 8.4.x. Trying to get `nox` working, so I can test more thoroughly.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`hoopl` is still a core library. It looks like this just didn't get copied over from the 8.2.x config. This prevents ghc84 from building.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41333
-base-commit: f7a96aea20e2596c77679eaa116ec1fd69d1b0c9
+ pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 55e80d7fb0c3..ac90e53cdc3d 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -23,6 +23,7 @@ self: super: {
+   ghc-prim = null;
+   ghci = null;
+   haskeline = null;
++  hoopl = null;
+   hpc = null;
+   integer-gmp = null;
+   mtl = null;
