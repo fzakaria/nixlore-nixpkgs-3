@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add an additional dependency for home-assistant
-Date: Thu, 31 May 2018 20:03:20 +0000
-Message-ID: <41328.c393662130@nixpkgs.nixlore.dev>
-In-Reply-To: <41328@nixpkgs.nixlore.dev>
-References: <41328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-kafka: include Kafka Connect shell scripts
+Date: Thu, 31 May 2018 20:03:49 +0000
+Message-ID: <41322.merged.1527797029@nixpkgs.nixlore.dev>
+In-Reply-To: <41322@nixpkgs.nixlore.dev>
+References: <41322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41328#issuecomment-393662130
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41322
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41328&attempt_id=db1d1572-a52c-49c3-ae23-25f01f998ee6)
-
-Attempted: python36Packages.voluptuous-serialize
-
-Partial log (click to expand)
-```
-/nix/store/vnyzw2qyzr1pf7v71cqplhr3bnpfh6zg-python3.6-voluptuous-serialize-1.0.0
-```
+Merged into master as 0b6dd07980975cf0db8573241fca5933ec4dc0d5.
