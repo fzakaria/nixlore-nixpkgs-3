@@ -1,32 +1,21 @@
-From: "Colin King" <colin@mercury.co>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kafka: include Kafka Connect shell scripts
-Date: Thu, 31 May 2018 18:00:24 +0000
-Message-ID: <41322.patch.522693874ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <41322@nixpkgs.nixlore.dev>
-References: <41322@nixpkgs.nixlore.dev>
+Subject: Re: lib: include a `pow` function
+Date: Thu, 31 May 2018 18:02:55 +0000
+Message-ID: <41251.c393621543@nixpkgs.nixlore.dev>
+In-Reply-To: <41251@nixpkgs.nixlore.dev>
+References: <41251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41322/commits/522693874ce0bef17f5426104ba74ac74c5820ff
-X-GitHub-Login: hakujin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41251#issuecomment-393621543
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kafka Connect is a newer addition to Kafka and these scripts may be
-handy to keep around.
----
- pkgs/servers/apache-kafka/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+We could also just call it `pow64`, if that works on 32 bits platforms.
 
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index fe67bdd0282c..fd9c48f3469e 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
- 
-     mkdir -p $out/bin
-     cp bin/kafka* $out/bin
-+    cp bin/connect* $out/bin
- 
-     # allow us the specify logging directory using env
-     substituteInPlace $out/bin/kafka-run-class.sh \
+My concern with this thread is that it would become a bikeshed issue. Even if the name `pow_pow_pow_pow_pow` would be used, that would be better than everyone having their own version of basic functions.
+
+I don't know of the performance overhead of having almost everything in `<math.h>` (or in some existing functional programming language's math library) as primitives, but I would perhaps just generate a corresponding Nix standard library out of that. For documentation one can then just write a link to some other system and there is no extra investment if you already happen to know that other language. To a certain extent this has been done with the list functions already.
+
+If backwards compatibility is a concern, we could just introduce `lib1.math` and `lib2.math`, and keep the various lib versions around either forever or for a decade.
