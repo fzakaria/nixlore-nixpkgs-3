@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [18.03] procps-ng: 3.3.12 -> 3.3.15
-Date: Thu, 31 May 2018 20:52:10 +0000
-Message-ID: <41326.c393675936@nixpkgs.nixlore.dev>
+Date: Thu, 31 May 2018 20:52:42 +0000
+Message-ID: <41326.c393676102@nixpkgs.nixlore.dev>
 In-Reply-To: <41326@nixpkgs.nixlore.dev>
 References: <41326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41326#issuecomment-393675936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41326#issuecomment-393676102
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41326&attempt_id=fb70c047-65b6-4d9c-a8be-f930a672d29e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41326&attempt_id=43673a26-28fc-4e2d-9d01-04983253ccbd)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: procps-ng
+Attempted: procps-ng
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15/bin/free
+shrinking /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15/bin/ps
+shrinking /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15/lib/libprocps.so.7.1.0
+gzipping man pages under /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15/share/man/
+strip is /nix/store/ppn001bfygzlqx4h50n9zgxc3kqv2d6k-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15/lib  /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15/bin  /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15/sbin
+patching script interpreter paths in /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15
+checking for references to /build in /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15...
+moving /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15/sbin/* to /nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15/bin
+/nix/store/fwzrax38xl6bspfy2vcd7fp3zz2qj65j-procps-3.3.15
 ```
