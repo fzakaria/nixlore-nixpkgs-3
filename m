@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add an additional dependency for home-assistant
-Date: Thu, 31 May 2018 20:04:22 +0000
-Message-ID: <41328.c393662420@nixpkgs.nixlore.dev>
-In-Reply-To: <41328@nixpkgs.nixlore.dev>
-References: <41328@nixpkgs.nixlore.dev>
+Subject: Re: lib: include a `pow` function
+Date: Thu, 31 May 2018 20:14:52 +0000
+Message-ID: <41251.c393665280@nixpkgs.nixlore.dev>
+In-Reply-To: <41251@nixpkgs.nixlore.dev>
+References: <41251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41328#issuecomment-393662420
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41251#issuecomment-393665280
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41328&attempt_id=0a801488-3fa2-44f8-b08c-e3cc71a8e71d)
-
-Attempted: python36Packages.voluptuous-serialize
-
-Partial log (click to expand)
-```
-/nix/store/sfch6xvhqym8wh0kbbxx2rzf0lmm7s3b-python3.6-voluptuous-serialize-1.0.0
-```
+@volth Yes. But while we are in transition, nixpkgs would need to implement backup versions in pure nix before we can use those.
