@@ -1,34 +1,30 @@
-From: "Jack Henahan" <jhenahan@me.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] configuration-ghc-8.4.x: bump to dhall_1_14_0
-Date: Thu, 31 May 2018 20:40:20 +0000
-Message-ID: <41334.patch.286f9ca70450@nixpkgs.nixlore.dev>
-In-Reply-To: <41334@nixpkgs.nixlore.dev>
-References: <41334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] procps-ng: 3.3.12 -> 3.3.15
+Date: Thu, 31 May 2018 20:42:12 +0000
+Message-ID: <41326.c393672888@nixpkgs.nixlore.dev>
+In-Reply-To: <41326@nixpkgs.nixlore.dev>
+References: <41326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41334/commits/286f9ca704502c575f3a1a00a576a5d7b5242dcd
-X-GitHub-Login: jhenahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41326#issuecomment-393672888
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `dhall_1_13_0` attribute doesn't exist, anymore.
----
- pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I get some strange download problem
+```
+these derivations will be built:
+  /nix/store/wkclaf1jliv18li7rwsyrbiixyw6nwqn-procps-ng-3.3.15.tar.xz.drv
+  /nix/store/35p59fh2z2p10l3pc4jiw1ac9is20i22-procps-3.3.15.drv
+building path(s) ‘/nix/store/x4766ppwlqp09qq94d30bs5v4qknrr6a-procps-ng-3.3.15.tar.xz’
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index 55e80d7fb0c3..b0dc20128fc4 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -408,8 +408,8 @@ self: super: {
-   # Older versions don't compile.
-   base-compat = self.base-compat_0_10_1;
-   brick = self.brick_0_37_1;
--  dhall = self.dhall_1_13_0;
--  dhall_1_13_0 = doJailbreak super.dhall_1_13_0;  # support ansi-terminal 0.8.x
-+  dhall = self.dhall_1_14_0;
-+  dhall_1_13_0 = doJailbreak super.dhall_1_14_0;  # support ansi-terminal 0.8.x
-   HaTeX = self.HaTeX_3_19_0_0;
-   hpack = self.hpack_0_28_2;
-   hspec = dontCheck super.hspec_2_5_1;
+trying http://downloads.sourceforge.net/procps-ng/procps-ng-3.3.15.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100   746  100   746    0     0   1497      0 --:--:-- --:--:-- --:--:--     0
+output path ‘/nix/store/x4766ppwlqp09qq94d30bs5v4qknrr6a-procps-ng-3.3.15.tar.xz’ has sha256 hash ‘1vc97w0kvchxzlf0v7nn1fzx7pi0ih29cdqd6r7rg1y6parqa6i5’ when ‘0r84kwa5fl0sjdashcn4vh7hgfm7ahdcysig3mcjvpmkzi7p9g8h’ was expected
+cannot build derivation ‘/nix/store/35p59fh2z2p10l3pc4jiw1ac9is20i22-procps-3.3.15.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/35p59fh2z2p10l3pc4jiw1ac9is20i22-procps-3.3.15.drv’ failed
+```
