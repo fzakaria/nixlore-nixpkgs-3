@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bison: 3.0.4 -> 3.0.5
-Date: Thu, 31 May 2018 09:51:08 +0000
-Message-ID: <41302.c393478176@nixpkgs.nixlore.dev>
-In-Reply-To: <41302@nixpkgs.nixlore.dev>
-References: <41302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mininet: init at 2.3.0d4
+Date: Thu, 31 May 2018 09:52:14 +0000
+Message-ID: <41261.c393478488@nixpkgs.nixlore.dev>
+In-Reply-To: <41261@nixpkgs.nixlore.dev>
+References: <41261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41302#issuecomment-393478176
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41261#issuecomment-393478488
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41302&attempt_id=9f5504f2-6e10-438f-8058-74aed4cbf97c)
-
-Attempted: bison
-
-Partial log (click to expand)
+I use mininet only within a nix-shell but I guess people would expect the `mn` python binary in path so I've added this to all-packages.nix
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2a4k39zx040b51z4fx6hcwdl5szba7s6-bison-3.0.5
-shrinking /nix/store/2a4k39zx040b51z4fx6hcwdl5szba7s6-bison-3.0.5/bin/bison
-gzipping man pages under /nix/store/2a4k39zx040b51z4fx6hcwdl5szba7s6-bison-3.0.5/share/man/
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2a4k39zx040b51z4fx6hcwdl5szba7s6-bison-3.0.5/lib  /nix/store/2a4k39zx040b51z4fx6hcwdl5szba7s6-bison-3.0.5/bin
-patching script interpreter paths in /nix/store/2a4k39zx040b51z4fx6hcwdl5szba7s6-bison-3.0.5
-/nix/store/2a4k39zx040b51z4fx6hcwdl5szba7s6-bison-3.0.5/bin/yacc: interpreter directive changed from " /bin/sh" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/2a4k39zx040b51z4fx6hcwdl5szba7s6-bison-3.0.5...
-/nix/store/2a4k39zx040b51z4fx6hcwdl5szba7s6-bison-3.0.5
+  mn = let
+      mnApp = with pythonPackages; toPythonApplication mininet-python;
+    in  pkgs.runCommand "mnexec-wrapper"
+    { buildInputs = [ pkgs.makeWrapper ]; }
+    ''
+      # This wrapper prevents from polluting PATH
+      makeWrapper ${mnApp}/bin/mn \
+        $out/bin/mn \
+        --prefix PATH : "${pkgs.telnet}/bin/telnet"
+
+    '';
+
 ```
+which fails with
+`Cannot wrap '/nix/store/1n59kgfdc0x8w6xjpr58ymccaflkkz7i-mininet-2.2.2/bin/mn' because it is not an executable file`
+Shouldn't toPythonApplication chmod +x python scripts in bin or do I misinterpret the error ? I pushed my changes.
