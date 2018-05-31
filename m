@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-hub: 1.0.0 -> 1.0.1
-Date: Thu, 31 May 2018 03:11:58 +0000
-Message-ID: <41297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-hub: 1.0.0 -> 1.0.1
+Date: Thu, 31 May 2018 03:11:59 +0000
+Message-ID: <41297.patch.b8110dbee652@nixpkgs.nixlore.dev>
+In-Reply-To: <41297@nixpkgs.nixlore.dev>
+References: <41297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41297/commits/b8110dbee652cd41c0868a6d8e19e86557d50046
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,24 @@ These checks were done:
 - found 1.0.1 with grep in /nix/store/alnsn3bczp0j8x9d8f390q67aql5y7cc-git-hub-1.0.1
 - directory tree listing: https://gist.github.com/fc09f98152d4008f23cb52855621b6bb
 - du listing: https://gist.github.com/29489408ac7b6cb1137948d9edd0fef6
-
-
-meta.description for git-hub is: '"Git command line interface to GitHub"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41297
-base-commit: 98981ec9c036bfe2222c12fbeea3b459026c378f
+ .../version-management/git-and-tools/git-hub/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-hub/default.nix b/pkgs/applications/version-management/git-and-tools/git-hub/default.nix
+index b4c3baecd417..94143e652f95 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-hub/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-hub/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "git-hub-${version}";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "07756pidrm4cph3nm90z16imvnylvz3fw4369wrglbdr27filf3x";
++    sha256 = "1lizjyi8vac1p1anbnh6qrr176rwxp5yjc1787asw437sackkwza";
+     rev = "v${version}";
+     repo = "git-hub";
+     owner = "sociomantic-tsunami";
