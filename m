@@ -1,41 +1,32 @@
-From: "Shkiv" <Shkiv@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot change 'channels(root)' using NixOps
-Date: Thu, 31 May 2018 15:42:18 +0000
-Message-ID: <41316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] compton-git: 2016-08-10 -> 2018-05-21
+Date: Thu, 31 May 2018 15:47:59 +0000
+Message-ID: <41317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41316
-X-GitHub-Login: Shkiv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41317
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Cannot change 'channels(root)' using NixOps.
+###### Motivation for this change
+Bumps compton-git to a more maintained version by @yshui .
 
-### Steps to reproduce
-1. Change `system.stateVersion = "17.09";` to 18.03.
-2. Set `channelURL = "https://nixos.org/channels/nixos-18.03"` in `nixpkgs/default.nix`
-2. Enter `nixops-shell`
-3. Run `nixops deploy`
-4. Deploy the configuration
-5. Run `nix-shell -p nix-info --run "nix-info -m"`
-6. Check `channels(root)`
+###### Things done
 
-## Technical details
-```
-Your nixpkgs is 0 days old before latest channel, (channel is at commit 8aa385069f830fc801c8a04d2bd8a70a02be3de4)
-NIX_PATH was pinned to nixpkgs=/nix/store/qjdy255ivq0mabglcqbmyl73azjid5pd-nixpkgs-patched:fleet=/home/mrom/production/fleet (from https://github.com/NixOS/nixpkgs/archive/8aa385069f830fc801c8a04d2bd8a70a02be3de4.tar.gz)
-- with patch 'nixos-shell' (https://github.com/NixOS/nixpkgs/compare/master...danbst:nixos-shell.diff)
-- with patch 'create journald cursor before system activation' (/nix/store/ifyqivd75a4r0rbfp9rav73knqm02m8x-patch-journal-cursor)
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.46, NixOS, 18.03pre-git (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixos-17.09.2752.fea24301317"`
- - nixpkgs: `/nix/store/qjdy255ivq0mabglcqbmyl73azjid5pd-nixpkgs-patched`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41316
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41317
+base-commit: e754f60fd9dccc65c0034092be6255d604675b05
