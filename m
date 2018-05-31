@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom, atom-beta: 1.27.1 -> 1.27.2, 1.28.0-beta1 -> 1.28.0-beta2
-Date: Thu, 31 May 2018 16:09:31 +0000
-Message-ID: <41318.c393584904@nixpkgs.nixlore.dev>
-In-Reply-To: <41318@nixpkgs.nixlore.dev>
-References: <41318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jl: 0.0.4 -> 0.0.5
+Date: Thu, 31 May 2018 16:11:50 +0000
+Message-ID: <41319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41318#issuecomment-393584904
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41319
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41318&attempt_id=1c277221-8a23-406b-be35-b10cb14d80f0)
+###### Motivation for this change
 
-Attempted: atom, atom-beta
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/83x2dp62z1a9wqg3q11rs6bav5vj88ny-atom-1.27.2/share/atom/resources/app/apm/node_modules/open/vendor/xdg-open: interpreter directive changed from "/bin/sh" to "/nix/store/m47apl3hq3i52fzy2cz24378p0xn4lyx-bash-4.4-p19/bin/sh"
-/nix/store/83x2dp62z1a9wqg3q11rs6bav5vj88ny-atom-1.27.2/share/atom/resources/app/apm/node_modules/keytar/script/cibuild: interpreter directive changed from "/bin/bash" to "/nix/store/m47apl3hq3i52fzy2cz24378p0xn4lyx-bash-4.4-p19/bin/bash"
-/nix/store/83x2dp62z1a9wqg3q11rs6bav5vj88ny-atom-1.27.2/share/atom/resources/app/apm/script/postinstall.sh: interpreter directive changed from "/bin/bash" to "/nix/store/m47apl3hq3i52fzy2cz24378p0xn4lyx-bash-4.4-p19/bin/bash"
-/nix/store/83x2dp62z1a9wqg3q11rs6bav5vj88ny-atom-1.27.2/share/atom/resources/app/atom.sh: interpreter directive changed from "/bin/bash" to "/nix/store/m47apl3hq3i52fzy2cz24378p0xn4lyx-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/83x2dp62z1a9wqg3q11rs6bav5vj88ny-atom-1.27.2...
-cannot find section .dynamic
-file /nix/store/83x2dp62z1a9wqg3q11rs6bav5vj88ny-atom-1.27.2/share/atom/atom had a PT_GNU_STACK program header, converted
-file /nix/store/83x2dp62z1a9wqg3q11rs6bav5vj88ny-atom-1.27.2/share/atom/resources/app/apm/bin/node had a PT_GNU_STACK program header, converted
-/nix/store/83x2dp62z1a9wqg3q11rs6bav5vj88ny-atom-1.27.2
-/nix/store/jrm3xl61hdlnapshcf1gzllgfpjlvr8p-atom-beta-1.28.0-beta2
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41319
+base-commit: 37b90ed9af899b118758199b2e9b24b9570a30c0
