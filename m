@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgis: 2.4.3 -> 2.4.4
-Date: Thu, 31 May 2018 00:40:46 +0000
-Message-ID: <41278.c393364315@nixpkgs.nixlore.dev>
-In-Reply-To: <41278@nixpkgs.nixlore.dev>
-References: <41278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qbittorrent: 4.1.0 -> 4.1.1
+Date: Thu, 31 May 2018 00:41:53 +0000
+Message-ID: <41252.rc191962412@nixpkgs.nixlore.dev>
+In-Reply-To: <41252.rc191941086@nixpkgs.nixlore.dev>
+References: <41252@nixpkgs.nixlore.dev> <41252.rc191941086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41278#issuecomment-393364315
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41252#discussion_r191962412
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41278&attempt_id=0eff3796-b2ad-4e93-a802-5b8b20dede0f)
+> diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+> @@ -1,44 +1,46 @@
+> [...]
+>  
+> -  nativeBuildInputs = [ pkgconfig which ];
+> +  nativeBuildInputs = [ pkgconfig ];
+>  
+> -  buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg ]
+> -    ++ optional guiSupport dbus_libs;
+> +  buildInputs = [ boost libtorrentRasterbar qtbase qttools qtsvg
+> +  ] ++ (if guiSupport then [ dbus ] else []); # D(esktop)-Bus depends on GUI support
 
-Attempted: postgis
+No. D-Bus features is additional option to the GUI build.
+There are `--disable-qt-dbus` for Autotools and `DBUS={ON,OFF}` option for CMake, and that only for GUI build.
 
-Partial log (click to expand)
-```
-                 (filerec_t *file_rec,const void * buf,int32 bytes);
-                                                       ^~~~~
-                                                       int
-/build/hdf-4.2.13/hdf/src/hdatainfo.h:62:15: error: unknown type name 'intn'
-     HDFLIBAPI intn GRgetpalinfo(int32 gr_id, uintn pal_count, hdf_ddinfo_t *palinfo_array);
-               ^~~~
-building of '/nix/store/giarf539gkbdn52qpbwb10fqm3qcybxg-hdf-4.2.13.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/j28av2cfv7k1acqsccvncxzhsfncvzcw-gdal-2.3.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/s8c7lj5wblwjsp3pdacmyzycx5f60a9p-postgis-2.4.4.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/s8c7lj5wblwjsp3pdacmyzycx5f60a9p-postgis-2.4.4.drv' failed
-```
+About `optional`s I agree.
