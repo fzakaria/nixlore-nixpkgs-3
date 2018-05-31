@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.amazon_kclpy: init at 1.5.0
-Date: Thu, 31 May 2018 12:05:38 +0000
-Message-ID: <41310.c393508835@nixpkgs.nixlore.dev>
+Date: Thu, 31 May 2018 12:05:50 +0000
+Message-ID: <41310.c393508875@nixpkgs.nixlore.dev>
 In-Reply-To: <41310@nixpkgs.nixlore.dev>
 References: <41310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41310#issuecomment-393508835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41310#issuecomment-393508875
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41310&attempt_id=699aa22b-4021-464d-88c8-80fdc4a5aefc)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41310&attempt_id=9e8f2db6-f7ef-42b0-b4e4-79da61dcd4cb)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: pythonPackages.amazon_kclpy, python3Packages.amazon_kclpy
+The following builds were skipped because they don't evaluate on aarch64-linux: pythonPackages.amazon_kclpy, python3Packages.amazon_kclpy
 
 Partial log (click to expand)
 ```
