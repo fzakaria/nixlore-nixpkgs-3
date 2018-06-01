@@ -1,82 +1,33 @@
-From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pass: Add pass-audit extension
-Date: Fri, 01 Jun 2018 18:12:23 +0000
-Message-ID: <41370.patch.fea0215ec0ce@nixpkgs.nixlore.dev>
-In-Reply-To: <41370@nixpkgs.nixlore.dev>
-References: <41370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pass-import: fix environment bugs
+Date: Fri, 01 Jun 2018 18:15:46 +0000
+Message-ID: <41371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41370/commits/fea0215ec0ce159cb776421d0b5eb07890818a96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41371
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pass/extensions/audit.nix | 42 +++++++++++++++++++
- .../security/pass/extensions/default.nix      |  3 ++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/tools/security/pass/extensions/audit.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/pass/extensions/audit.nix b/pkgs/tools/security/pass/extensions/audit.nix
-new file mode 100644
-index 000000000000..79dd1fadb01c
---- /dev/null
-+++ b/pkgs/tools/security/pass/extensions/audit.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, pass, fetchFromGitHub, pythonPackages, makeWrapper }:
-+
-+let
-+  pythonEnv = pythonPackages.python.withPackages (p: [ p.requests ]);
-+
-+in stdenv.mkDerivation rec {
-+  name = "pass-audit-${version}";
-+  version = "0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "roddhjav";
-+    repo = "pass-audit";
-+    rev = "v${version}";
-+    sha256 = "0v0db8bzpcaa7zqz17syn3c78mgvw4mpg8qg1gh5rmbjsjfxw6sm";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [ pythonEnv ];
-+
-+  patchPhase = ''
-+    sed -i -e "s|/usr/lib|$out/lib|" audit.bash
-+    sed -i -e 's|$0|${pass}/bin/pass|' audit.bash
-+  '';
-+
-+  dontBuild = true;
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  postFixup = ''
-+    wrapProgram $out/lib/password-store/extensions/audit.bash \
-+      --prefix PATH : "${pythonEnv}/bin" \
-+      --run "export PREFIX"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Pass extension for auditing your password repository.";
-+    homepage = https://github.com/roddhjav/pass-audit;
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/tools/security/pass/extensions/default.nix b/pkgs/tools/security/pass/extensions/default.nix
-index dfb853c0a0bf..f69687e512b8 100644
---- a/pkgs/tools/security/pass/extensions/default.nix
-+++ b/pkgs/tools/security/pass/extensions/default.nix
-@@ -3,6 +3,9 @@
- with pkgs;
- 
- {
-+  pass-audit = callPackage ./audit.nix {
-+    pythonPackages = python3Packages;
-+  };
-   pass-import = callPackage ./import.nix {
-     pythonPackages = python3Packages;
-   };
+Fixes #41323.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41371
+base-commit: 1fc2853e6b9f6be55c2492f808707f3f6edf8a1f
