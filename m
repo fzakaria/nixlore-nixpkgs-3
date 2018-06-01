@@ -1,15 +1,19 @@
-From: "va1entin" <va1entin@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcsx2: GS plugin failed to open
-Date: Fri, 01 Jun 2018 11:11:01 +0000
-Message-ID: <40834.c393849451@nixpkgs.nixlore.dev>
-In-Reply-To: <40834@nixpkgs.nixlore.dev>
-References: <40834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeronet: init at 0.6.2
+Date: Fri, 01 Jun 2018 12:08:53 +0000
+Message-ID: <40883.rc192375875@nixpkgs.nixlore.dev>
+In-Reply-To: <40883.rc190013409@nixpkgs.nixlore.dev>
+References: <40883@nixpkgs.nixlore.dev> <40883.rc190013409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40834#issuecomment-393849451
-X-GitHub-Login: va1entin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40883#discussion_r192375875
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hrdinka Sorry for not commenting the last few days, I've been too busy. Thanks for your comment, I'll certainly reply this weekend. :)
+> diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
+> @@ -0,0 +1,41 @@
+> +{ stdenv, fetchFromGitHub, python2Packages, python2 }:
+
+Fixed
