@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: grpcio: 1.9.1 -> 1.12.0
-Date: Fri, 01 Jun 2018 10:29:37 +0000
-Message-ID: <41300.c393840948@nixpkgs.nixlore.dev>
-In-Reply-To: <41300@nixpkgs.nixlore.dev>
-References: <41300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome2.gtksourceview: fix build on darwin
+Date: Fri, 01 Jun 2018 10:29:47 +0000
+Message-ID: <41353.c393840984@nixpkgs.nixlore.dev>
+In-Reply-To: <41353@nixpkgs.nixlore.dev>
+References: <41353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41300#issuecomment-393840948
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41353#issuecomment-393840984
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  build python27Packages.grpcio python36Packages.grpcio
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41353&attempt_id=c0b4f98f-130f-4566-ad91-2505b73851fd)
+
+Attempted: gnome2.gtksourceview
+
+Partial log (click to expand)
+```
+/nix/store/i93p6y3baffnrb2hcr8mvqq4iay8s8bg-gtksourceview-2.10.5
+```
