@@ -1,49 +1,46 @@
-From: "Eric Litak" <elitak@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipfs: 0.4.14 -> 0.4.15
-Date: Fri, 01 Jun 2018 22:44:23 +0000
-Message-ID: <41376.patch.c68570955bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <41376@nixpkgs.nixlore.dev>
-References: <41376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/slurm: Improve slurm configuration options and features.
+Date: Fri, 01 Jun 2018 22:46:44 +0000
+Message-ID: <41377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41376/commits/c68570955bd56fb4499062303309e6974d0c21fe
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ipfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+On the way to achieve the full potential of Slurm.
+Some cleanup in the module to allow for secondary configure files (e.g. cgroup.conf) that need to be in the same directory as slurm.conf. Added more libraries to the packages. Slurm can now run X11 support natively. The man pages are now available when slurm services are enabled in the module.
 
-diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
-index 4153d527b9ff..56dc9fc4d5a2 100644
---- a/pkgs/applications/networking/ipfs/default.nix
-+++ b/pkgs/applications/networking/ipfs/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "ipfs-${version}";
--  version = "0.4.14";
-+  version = "0.4.15";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/ipfs/go-ipfs";
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-   extraSrcPaths = [
-     (fetchgx {
-       inherit name src;
--      sha256 = "0gad5y5clkrk5jsjj9gmrlnx8kbn2vg50vka1b8jg7b55hdvvlcg";
-+      sha256 = "0bysfh2hd040i8lnyzhy96frflls4kdnlw748cl51ngqg3rwbhgz";
-     })
-   ];
- 
-@@ -18,7 +18,7 @@ buildGoPackage rec {
-     owner = "ipfs";
-     repo = "go-ipfs";
-     inherit rev;
--    sha256 = "0wvjw8jziwhvfwhksg26qlj2irznl5bs2yll9jkv335pnwb5qi3v";
-+    sha256 = "1ry4a4pq26dbwy2b9cwi3xjaiyq6sng9lxnb1n30zxhp4w7rla2h";
-   };
- 
-   meta = with stdenv.lib; {
+CC @joachifm @lsix @jagajaga
+###### Things done
+Summary of changes:
+* add freeipmi to get power meter readings
+* readline support for scontrol
+* libssh2 support for native X11 support
+* Add note to enableSrunX11 in module
+* fix hwloc support (was not detected by configure)
+* Add man pages to wrapedSlurm
+* Added extraPlugstackConfig parameter. User supplied spank modules are possible
+* Added option enableStools (submit jobs from host with no daemon enabled)
+* Added cgroup.conf to module
+* Update test, add pure submit host to test 'enableStools'
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+Test runs (`nixos/tests/slurm.nix`), tested the cgroup feature on a life system (by backporting to 18.03)
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41377
+base-commit: e126a8c8a5a45fc42822a2d90131c8cae1e4357d
