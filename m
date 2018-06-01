@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mpd: allow services.mpd.dbFile to be null
-Date: Fri, 01 Jun 2018 17:39:17 +0000
-Message-ID: <41367.merged.1527874757@nixpkgs.nixlore.dev>
-In-Reply-To: <41367@nixpkgs.nixlore.dev>
-References: <41367@nixpkgs.nixlore.dev>
+Subject: Re: pass: extensions have wrong $PASSWORD_STORE_DIR
+Date: Fri, 01 Jun 2018 17:48:30 +0000
+Message-ID: <41323.c393958477@nixpkgs.nixlore.dev>
+In-Reply-To: <41323@nixpkgs.nixlore.dev>
+References: <41323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41367
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41323#issuecomment-393958477
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc069622dde963680f3e71c24f96a6fd32ed412e.
+I'll have a pull request up to fix this issue soon.
