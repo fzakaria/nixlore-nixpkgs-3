@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep2nix: init at 0.0.1
-Date: Fri, 01 Jun 2018 09:58:42 +0000
-Message-ID: <41352.c393834071@nixpkgs.nixlore.dev>
-In-Reply-To: <41352@nixpkgs.nixlore.dev>
-References: <41352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Git: init at 0.42
+Date: Fri, 01 Jun 2018 09:58:48 +0000
+Message-ID: <41349.merged.1527847128@nixpkgs.nixlore.dev>
+In-Reply-To: <41349@nixpkgs.nixlore.dev>
+References: <41349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41352#issuecomment-393834071
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41349
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41352&attempt_id=d2e34d46-6280-4ea3-9ab1-9a44a2027b4b)
-
-Attempted: dep2nix
-
-Partial log (click to expand)
-```
-installing
-/private/tmp/nix-build-dep2nix-0.0.1.drv-0/go /private/tmp/nix-build-dep2nix-0.0.1.drv-0
-/private/tmp/nix-build-dep2nix-0.0.1.drv-0
-post-installation fixup
-strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h9k7w3jqvzlg5afljhc88yfd22y8hgcb-dep2nix-0.0.1-bin/bin
-patching script interpreter paths in /nix/store/h9k7w3jqvzlg5afljhc88yfd22y8hgcb-dep2nix-0.0.1-bin
-strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/i2ld2sx1m1cvnndzf6gxz7g7a789ba9n-dep2nix-0.0.1
-/nix/store/h9k7w3jqvzlg5afljhc88yfd22y8hgcb-dep2nix-0.0.1-bin
-```
+Merged into master as 0dd8cb2920c659aa7e4d6dd1a60c516128f5f6a5.
