@@ -1,15 +1,18 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opaline: init at 0.3.1
-Date: Fri, 01 Jun 2018 19:29:54 +0000
-Message-ID: <41346.merged.1527881394@nixpkgs.nixlore.dev>
-In-Reply-To: <41346@nixpkgs.nixlore.dev>
-References: <41346@nixpkgs.nixlore.dev>
+Subject: Re: Unable to install GOG games
+Date: Fri, 01 Jun 2018 19:30:19 +0000
+Message-ID: <41364.c393986279@nixpkgs.nixlore.dev>
+In-Reply-To: <41364@nixpkgs.nixlore.dev>
+References: <41364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41346
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41364#issuecomment-393986279
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33a418e2e6abe489c45d282a0d1d250ff08f8ac7.
+I had no idea about `steam-run`, thank you!
+As far as I can tell, the fact that this works means coretemp's question is answered.
+It seems like making a `gog-run` might be a good idea, but may be redundant if `steam-run` works.
+Closing since this is fixed, thanks!
