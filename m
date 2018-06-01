@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass-audit: init at 0.1
-Date: Fri, 01 Jun 2018 18:57:27 +0000
-Message-ID: <41370.c393978153@nixpkgs.nixlore.dev>
-In-Reply-To: <41370@nixpkgs.nixlore.dev>
-References: <41370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PowerShell: init at 6.0.2
+Date: Fri, 01 Jun 2018 18:58:10 +0000
+Message-ID: <41242.rc192486823@nixpkgs.nixlore.dev>
+In-Reply-To: <41242.rc192354741@nixpkgs.nixlore.dev>
+References: <41242@nixpkgs.nixlore.dev> <41242.rc192354741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41370#issuecomment-393978153
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#discussion_r192486823
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-your rebase seems to have gone wrong, see the extra commits that don't belong here
+> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ autoPatchelfHook makeWrapper ];
+> +  propagatedBuildInputs = [ libunwind libuuid icu curl cacert less openssl ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp -r * $out
+
+Done!
