@@ -1,44 +1,31 @@
-From: "goibhniu" <cillian.deroiste@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linkchecker: use the default requests package
-Date: Fri, 01 Jun 2018 15:02:31 +0000
-Message-ID: <41362.patch.8df34ab1cd9d@nixpkgs.nixlore.dev>
-In-Reply-To: <41362@nixpkgs.nixlore.dev>
-References: <41362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dep2nix: init at 0.0.1
+Date: Fri, 01 Jun 2018 15:02:43 +0000
+Message-ID: <41352.c393908318@nixpkgs.nixlore.dev>
+In-Reply-To: <41352@nixpkgs.nixlore.dev>
+References: <41352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41362/commits/8df34ab1cd9d102cc5e51f30c328c373d4c06f17
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41352#issuecomment-393908318
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes SSL issues.
----
- pkgs/tools/networking/linkchecker/default.nix | 16 +---------------
- 1 file changed, 1 insertion(+), 15 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41352&attempt_id=190a899c-9f2d-4c60-80fc-5afa9c4cb137)
 
-diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
-index 6e41de8999b9..320152505085 100644
---- a/pkgs/tools/networking/linkchecker/default.nix
-+++ b/pkgs/tools/networking/linkchecker/default.nix
-@@ -1,19 +1,5 @@
- { stdenv, lib, fetchFromGitHub, fetchpatch, python2, gettext }:
--let
--  # pin requests version until next release.
--  # see: https://github.com/linkcheck/linkchecker/issues/76
--  python2Packages = (python2.override {
--    packageOverrides = self: super: {   
--      requests = super.requests.overridePythonAttrs(oldAttrs: rec {
--        version = "2.14.2";
--        src = oldAttrs.src.override {
--          inherit version;
--          sha256 = "0lyi82a0ijs1m7k9w1mqwbmq1qjsac35fazx7xqyh8ws76xanx52";
--        };
--      });
--    };
--  }).pkgs;
--in
-+
- python2Packages.buildPythonApplication rec {
-   pname = "LinkChecker";
-   version = "9.3.1";
+Attempted: dep2nix
+
+Partial log (click to expand)
+```
+shrinking /nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin/bin/dep2nix
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin/bin
+patching script interpreter paths in /nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin
+checking for references to /build in /nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/0rcggmgf0fs0c55kh4ijki0g0ljvxpi2-dep2nix-0.0.1
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/0rcggmgf0fs0c55kh4ijki0g0ljvxpi2-dep2nix-0.0.1
+checking for references to /build in /nix/store/0rcggmgf0fs0c55kh4ijki0g0ljvxpi2-dep2nix-0.0.1...
+/nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin
+```
