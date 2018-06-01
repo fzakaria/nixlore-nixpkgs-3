@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.3.0 -> 0.4.1
-Date: Fri, 01 Jun 2018 07:12:57 +0000
-Message-ID: <41348.c393786162@nixpkgs.nixlore.dev>
-In-Reply-To: <41348@nixpkgs.nixlore.dev>
-References: <41348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.Git: init at 0.42
+Date: Fri, 01 Jun 2018 07:16:24 +0000
+Message-ID: <41349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41348#issuecomment-393786162
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41349
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41348&attempt_id=34631093-f5ff-45e3-bc91-753a37ac1b1b)
+###### Motivation for this change
+Add Git module from CPAN.
 
-Attempted: bat
+###### Things done
 
-Partial log (click to expand)
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/prbixska7xzrycxyww9g1bjvijvf34py-bat-0.4.1
-shrinking /nix/store/prbixska7xzrycxyww9g1bjvijvf34py-bat-0.4.1/bin/bat
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/prbixska7xzrycxyww9g1bjvijvf34py-bat-0.4.1/bin
-patching script interpreter paths in /nix/store/prbixska7xzrycxyww9g1bjvijvf34py-bat-0.4.1
-checking for references to /build in /nix/store/prbixska7xzrycxyww9g1bjvijvf34py-bat-0.4.1...
-/nix/store/prbixska7xzrycxyww9g1bjvijvf34py-bat-0.4.1
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41349
+base-commit: 5fb1cfb77bf5330d33ad5ccf232c2fdd1cf4eaf7
