@@ -1,37 +1,36 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws-mail: add support for python plugin
-Date: Fri, 01 Jun 2018 17:16:06 +0000
-Message-ID: <41357.rc192460368@nixpkgs.nixlore.dev>
-In-Reply-To: <41357.rc192421886@nixpkgs.nixlore.dev>
-References: <41357@nixpkgs.nixlore.dev> <41357.rc192421886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mpd: allow services.mpd.dbFile to be null
+Date: Fri, 01 Jun 2018 17:16:20 +0000
+Message-ID: <41367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41357#discussion_r192460368
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41367
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-> @@ -41,18 +41,19 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" ];
->  
-> -  patches = [ ./mime.patch ];
-> +  patches = [ ./mime.patch ./disable-python-detection.patch ];
+###### Motivation for this change
 
-I can provide you the config.log, if you want to. The relevant part looks something like:
-```
-| #include <dlfcn.h>
-|                    #define PYTHON_SO_FILE "libpython2.7.so"
-|
-| int
-| main ()
-| {
-| if (!dlopen(PYTHON_SO_FILE, RTLD_NOW | RTLD_GLOBAL)) return 1; return 0;
-|   ;
-|   return 0;
-| }
-|
-configure:22304: result: no
-configure:22306: WARNING: Could not find Python shared libary: libpython2.7.so. Maybe you need to install development packages for Python.```
+This change allows users to specify an alternative database method. For
+example an mpd satellite setup where another mpd on the network shares
+it's database with the local instance. The `dbFile` parameter must not be
+configured in that case.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41367
+base-commit: e864247f08be32197953b7da5ba5c0626068e9a2
