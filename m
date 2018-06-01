@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep2nix: init at 0.0.1
-Date: Fri, 01 Jun 2018 13:13:03 +0000
-Message-ID: <41352.c393876262@nixpkgs.nixlore.dev>
-In-Reply-To: <41352@nixpkgs.nixlore.dev>
-References: <41352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spotify: 1.0.79.223.g92622cc2-21 -> 1.0.80.480.g51b03ac3-13
+Date: Fri, 01 Jun 2018 13:15:53 +0000
+Message-ID: <41356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41352#issuecomment-393876262
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41356
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41352&attempt_id=e5c648df-e58a-4638-8c06-83eb84172076)
 
-Attempted: dep2nix
+###### Motivation for this change
+Version 1.0.79.223.g92622cc2-21 doesn't exists in [spotify](https://repository-origin.spotify.com/pool/non-free/s/spotify-client/) repository, so i decided to update it to exists version
 
-Partial log (click to expand)
-```
-shrinking /nix/store/450vmlwrvw6q91c26xd9lwqf5gim3ci3-dep2nix-0.0.1-bin/bin/dep2nix
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/450vmlwrvw6q91c26xd9lwqf5gim3ci3-dep2nix-0.0.1-bin/bin
-patching script interpreter paths in /nix/store/450vmlwrvw6q91c26xd9lwqf5gim3ci3-dep2nix-0.0.1-bin
-checking for references to /build in /nix/store/450vmlwrvw6q91c26xd9lwqf5gim3ci3-dep2nix-0.0.1-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/9b2aw47sp96wlg0fz0pn51ijsv6mqq1b-dep2nix-0.0.1
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/9b2aw47sp96wlg0fz0pn51ijsv6mqq1b-dep2nix-0.0.1
-checking for references to /build in /nix/store/9b2aw47sp96wlg0fz0pn51ijsv6mqq1b-dep2nix-0.0.1...
-/nix/store/450vmlwrvw6q91c26xd9lwqf5gim3ci3-dep2nix-0.0.1-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS(I don't have macOS on my PC)
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41356
+base-commit: c69cc21338d476358af7c794fcdad18f678785eb
