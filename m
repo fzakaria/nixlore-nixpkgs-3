@@ -1,23 +1,29 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "itstool: 2.0.2 -> 2.0.4"
-Date: Fri, 01 Jun 2018 06:50:36 +0000
-Message-ID: <41339.rc192310465@nixpkgs.nixlore.dev>
-In-Reply-To: <41339.patch.2bfa0f9d2538@nixpkgs.nixlore.dev>
-References: <41339@nixpkgs.nixlore.dev> <41339.patch.2bfa0f9d2538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: 0.3.0 -> 0.4.1
+Date: Fri, 01 Jun 2018 06:55:57 +0000
+Message-ID: <41348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41339#discussion_r192310465
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41348
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/itstool/default.nix b/pkgs/development/tools/misc/itstool/default.nix
-> @@ -2,11 +2,11 @@
->  # We need the same Python as is used to build libxml2Python
->  
->  stdenv.mkDerivation rec {
-> -  name = "itstool-2.0.4";
-> +  name = "itstool-2.0.2";
+###### Things done
 
-Please add a comment that 2.0.4 is broken linking to the upstream issue, so that we do not accidentally update again.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41348
+base-commit: 5fb1cfb77bf5330d33ad5ccf232c2fdd1cf4eaf7
