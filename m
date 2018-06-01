@@ -1,20 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC fails because argument list created by nix is too long
-Date: Fri, 01 Jun 2018 12:47:30 +0000
-Message-ID: <41340.c393869874@nixpkgs.nixlore.dev>
-In-Reply-To: <41340@nixpkgs.nixlore.dev>
-References: <41340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dep2nix: init at 0.0.1
+Date: Fri, 01 Jun 2018 12:59:34 +0000
+Message-ID: <41352.rc192387595@nixpkgs.nixlore.dev>
+In-Reply-To: <41352.rc192373831@nixpkgs.nixlore.dev>
+References: <41352@nixpkgs.nixlore.dev> <41352.rc192373831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-393869874
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41352#discussion_r192387595
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can see the duplicated `-L` paths already in `echo $NIX_LDFLAGS` in `nix-shell`.
+> diff --git a/pkgs/development/tools/dep2nix/default.nix b/pkgs/development/tools/dep2nix/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  goDeps = ./deps.nix;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Convert `Gopkg.lock` files from golang dep into `deps.nix`";
+> +    license = licenses.bsd3;
+> +    homepage = https://github.com/nixcloud.io/dep2nix;
 
-The nixpkgs manual says
->  Bintools Wrapper's setup hook causes any `lib` and `lib64` subdirectories to be added to `NIX_LDFLAGS`.
-
-but I haven't quite found yet where it's done and whether we can dedupe it there.
+fixed
