@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autojump: rework
-Date: Fri, 01 Jun 2018 14:58:15 +0000
-Message-ID: <40725.c393906930@nixpkgs.nixlore.dev>
-In-Reply-To: <40725@nixpkgs.nixlore.dev>
-References: <40725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns: 4.1.2 -> 4.1.3
+Date: Fri, 01 Jun 2018 20:49:26 +0000
+Message-ID: <41046.merged.1527886166@nixpkgs.nixlore.dev>
+In-Reply-To: <41046@nixpkgs.nixlore.dev>
+References: <41046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40725#issuecomment-393906930
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41046
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a Z shell user, and as I (poorly) stated above, I only tested on fish, but now the site functions are installed to `$out/share/zsh/site-functions/`, so that should Just Work™, right?
+Merged into master as 3cb531f828a0cf316949a21c89db78e5de293318.
