@@ -1,27 +1,15 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PowerShell: init at 6.0.2
-Date: Fri, 01 Jun 2018 20:43:29 +0000
-Message-ID: <41242.rc192510700@nixpkgs.nixlore.dev>
-In-Reply-To: <41242.rc192494349@nixpkgs.nixlore.dev>
-References: <41242@nixpkgs.nixlore.dev> <41242.rc192494349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nftables: 0.8.3 -> 0.8.5
+Date: Fri, 01 Jun 2018 20:46:29 +0000
+Message-ID: <41288.merged.1527885989@nixpkgs.nixlore.dev>
+In-Reply-To: <41288@nixpkgs.nixlore.dev>
+References: <41288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#discussion_r192510700
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41288
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mkdir -p $out/share/powershell
-> +    cp -r * $out/share/powershell
-> +    rm $out/share/powershell/DELETE_ME_TO_DISABLE_CONSOLEHOST_TELEMETRY
-> +    makeWrapper $out/share/powershell/pwsh $out/bin/pwsh --prefix ${platformLdLibraryPath} : "${stdenv.lib.makeLibraryPath [ libunwind libuuid icu openssl curl ]}" \
-> +                                           --set PAGER ${less}/bin/less --set TERM linux
-
-@Mic92 I'm not sure what you mean exactly
+Merged into master as d9cc753a9d63b517b848fc886ea6e28644317ceb.
