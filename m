@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dep2nix: init at 0.0.1
-Date: Fri, 01 Jun 2018 15:02:43 +0000
-Message-ID: <41352.c393908318@nixpkgs.nixlore.dev>
+Date: Fri, 01 Jun 2018 15:03:20 +0000
+Message-ID: <41352.c393908511@nixpkgs.nixlore.dev>
 In-Reply-To: <41352@nixpkgs.nixlore.dev>
 References: <41352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41352#issuecomment-393908318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41352#issuecomment-393908511
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41352&attempt_id=190a899c-9f2d-4c60-80fc-5afa9c4cb137)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41352&attempt_id=7c0eca2f-ef02-49a0-9fe8-aa2e8906f3db)
 
 Attempted: dep2nix
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin/bin/dep2nix
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin/bin
-patching script interpreter paths in /nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin
-checking for references to /build in /nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/0rcggmgf0fs0c55kh4ijki0g0ljvxpi2-dep2nix-0.0.1
-strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/0rcggmgf0fs0c55kh4ijki0g0ljvxpi2-dep2nix-0.0.1
-checking for references to /build in /nix/store/0rcggmgf0fs0c55kh4ijki0g0ljvxpi2-dep2nix-0.0.1...
-/nix/store/sqn4jn7lw4l4p8cgsqyg4akcjgpbzfds-dep2nix-0.0.1-bin
+installing
+/private/tmp/nix-build-dep2nix-0.0.1.drv-0/go /private/tmp/nix-build-dep2nix-0.0.1.drv-0
+/private/tmp/nix-build-dep2nix-0.0.1.drv-0
+post-installation fixup
+strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/j47c7sqjsscvjl1c4wqays1zh973k0jz-dep2nix-0.0.1-bin/bin
+patching script interpreter paths in /nix/store/j47c7sqjsscvjl1c4wqays1zh973k0jz-dep2nix-0.0.1-bin
+strip is /nix/store/r5mcn9vqq80v5pfqp45d7290cis7dwp4-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/xgrs8r61ccqx33d4fy8fdxcdwwrx872a-dep2nix-0.0.1
+/nix/store/j47c7sqjsscvjl1c4wqays1zh973k0jz-dep2nix-0.0.1-bin
 ```
