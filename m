@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linking frameworks on macOS fails in sandboxed mode
-Date: Thu, 31 May 2018 22:17:49 +0000
-Message-ID: <41099.c393698840@nixpkgs.nixlore.dev>
-In-Reply-To: <41099@nixpkgs.nixlore.dev>
-References: <41099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps-ng: 3.3.13 -> 3.3.15
+Date: Fri, 01 Jun 2018 19:27:18 +0000
+Message-ID: <41082.c393985534@nixpkgs.nixlore.dev>
+In-Reply-To: <41082@nixpkgs.nixlore.dev>
+References: <41082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41099#issuecomment-393698840
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41082#issuecomment-393985534
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's nothing like user namespaces available in darwin, I don't think there's anything we could use to do that. The ofborg error is indeed something different, not sure what that's about, but it could be something intermittent like the machine being out of disk space, etc.
+closing in favor of #41324
