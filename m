@@ -1,25 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fixes doc auto-formatting oopsies
-Date: Fri, 01 Jun 2018 13:42:17 +0000
-Message-ID: <41342.rc192399557@nixpkgs.nixlore.dev>
-In-Reply-To: <41342.patch.6bf54191fb3a@nixpkgs.nixlore.dev>
-References: <41342@nixpkgs.nixlore.dev> <41342.patch.6bf54191fb3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify: 1.0.79.223.g92622cc2-21 -> 1.0.80.480.g51b03ac3-13
+Date: Fri, 01 Jun 2018 13:44:37 +0000
+Message-ID: <41356.c393885088@nixpkgs.nixlore.dev>
+In-Reply-To: <41356@nixpkgs.nixlore.dev>
+References: <41356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41342#discussion_r192399557
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41356#issuecomment-393885088
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-> @@ -827,7 +855,9 @@ passthru = {
->        </listitem>
->       </varlistentry>
->       <varlistentry>
-> -      <term>Directories in the Nix store</term>
-> +      <term>
-> +       Directories in the Nix store
-> +      </term>
-
-The above three shouldn't be terms
+And just the squashing of the two commits to follow the guidelines of commit messages left: https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
