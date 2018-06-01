@@ -1,17 +1,17 @@
-From: "comonoid" <comonoid@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idris doesn't have Builtins or Prelude packages available
-Date: Thu, 31 May 2018 20:40:59 +0000
-Message-ID: <33994.c393672491@nixpkgs.nixlore.dev>
-In-Reply-To: <33994@nixpkgs.nixlore.dev>
-References: <33994@nixpkgs.nixlore.dev>
+Subject: Re: apache solr: CVE-2017-12629 & CVE-2017-3163
+Date: Fri, 01 Jun 2018 17:55:07 +0000
+Message-ID: <33876.c393960787@nixpkgs.nixlore.dev>
+In-Reply-To: <33876@nixpkgs.nixlore.dev>
+References: <33876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33994#issuecomment-393672491
-X-GitHub-Login: comonoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33876#issuecomment-393960787
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> install idris instead of haskellPackages.idris
+another attempt at this.. If no maintainer shows interest in at least upgrading those packages we should remove them.
 
-Works for me, thanks!
+@cstrahan @mdaiter @rickynils @domenkozar
