@@ -1,15 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "itstool: 2.0.2 -> 2.0.4"
-Date: Fri, 01 Jun 2018 15:27:40 +0000
-Message-ID: <41339.c393916042@nixpkgs.nixlore.dev>
-In-Reply-To: <41339@nixpkgs.nixlore.dev>
-References: <41339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-snmp-exporter: 0.9.0 -> 0.11.0
+Date: Fri, 01 Jun 2018 15:28:09 +0000
+Message-ID: <41363.c393916196@nixpkgs.nixlore.dev>
+In-Reply-To: <41363@nixpkgs.nixlore.dev>
+References: <41363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41339#issuecomment-393916042
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41363#issuecomment-393916196
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is, https://github.com/NixOS/nixpkgs/pull/37028 already got to master and is breaking it.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41363&attempt_id=27f0052a-1227-49fc-a32d-7afa67a0a366)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: prometheus-snmp-exporter
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
