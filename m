@@ -1,69 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opaline: init at 0.3.1
-Date: Fri, 01 Jun 2018 05:31:08 +0000
-Message-ID: <41346.patch.c6887c5494a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opaline: init at 0.3.1
+Date: Fri, 01 Jun 2018 05:44:53 +0000
+Message-ID: <41346.c393766408@nixpkgs.nixlore.dev>
 In-Reply-To: <41346@nixpkgs.nixlore.dev>
 References: <41346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41346/commits/c6887c5494a019c46b9286f322be4f9b5ab7c428
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41346#issuecomment-393766408
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opaline is a lightweight replacement for opam-installer.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41346&attempt_id=e244ffd4-dadc-42a6-a4e5-1bf74c6da9d8)
 
-Homepage: https://github.com/jaapb/opaline
----
- .../tools/ocaml/opaline/default.nix           | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/opaline/default.nix
+Attempted: opaline
 
-diff --git a/pkgs/development/tools/ocaml/opaline/default.nix b/pkgs/development/tools/ocaml/opaline/default.nix
-new file mode 100644
-index 000000000000..10088cce4912
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/opaline/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, ocamlPackages }:
-+
-+stdenv.mkDerivation rec {
-+  version = "0.3.1";
-+  name = "opaline-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "jaapb";
-+    repo = "opaline";
-+    rev = "v${version}";
-+    sha256 = "0vd5xaf272hk4iqfj347jvbppy7my5p5gz8yqpkvl1d1i6lzh08v";
-+  };
-+
-+  buildInputs = with ocamlPackages; [ ocaml findlib ocamlbuild opam-file-format ];
-+
-+  preInstall = "mkdir -p $out/bin";
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = {
-+    description = "OPAm Light INstaller Engine";
-+    license = stdenv.lib.licenses.mit;
-+    maintainers = [ stdenv.lib.maintainers.vbgl ];
-+    inherit (src.meta) homepage;
-+    inherit (ocamlPackages.ocaml.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7c718fe8780..0cae9451da89 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6873,6 +6873,8 @@ with pkgs;
-     ocamlPackages = ocamlPackages_4_02;
-   };
- 
-+  opaline = callPackage ../development/tools/ocaml/opaline { };
-+
-   opam = callPackage ../development/tools/ocaml/opam { };
- 
-   picat = callPackage ../development/compilers/picat {
+Partial log (click to expand)
+```
+install flags: SHELL=/nix/store/m47apl3hq3i52fzy2cz24378p0xn4lyx-bash-4.4-p19/bin/bash PREFIX=\$\(out\) install
+install -m 0755 opaline /nix/store/sv4ln63gl7blgfjrwm1dq1qmnhhh71fr-opaline-0.3.1/bin
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sv4ln63gl7blgfjrwm1dq1qmnhhh71fr-opaline-0.3.1
+shrinking /nix/store/sv4ln63gl7blgfjrwm1dq1qmnhhh71fr-opaline-0.3.1/bin/opaline
+strip is /nix/store/92d2ifxcni4n3zx9s8wnkcjlvnx5ajlc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sv4ln63gl7blgfjrwm1dq1qmnhhh71fr-opaline-0.3.1/bin
+patching script interpreter paths in /nix/store/sv4ln63gl7blgfjrwm1dq1qmnhhh71fr-opaline-0.3.1
+checking for references to /build in /nix/store/sv4ln63gl7blgfjrwm1dq1qmnhhh71fr-opaline-0.3.1...
+/nix/store/sv4ln63gl7blgfjrwm1dq1qmnhhh71fr-opaline-0.3.1
+```
