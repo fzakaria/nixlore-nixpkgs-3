@@ -1,33 +1,39 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome2.gtksourceview: fix build on darwin
-Date: Fri, 01 Jun 2018 10:14:43 +0000
-Message-ID: <41353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome2.gtksourceview: fix build on darwin
+Date: Fri, 01 Jun 2018 10:14:44 +0000
+Message-ID: <41353.patch.6959a83972ff@nixpkgs.nixlore.dev>
+In-Reply-To: <41353@nixpkgs.nixlore.dev>
+References: <41353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41353/commits/6959a83972fff10bcb5d2b574816ab9bb9bc7453
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`gnome2.gtksourceview` currently fails to build on darwin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41353
-base-commit: 82d837cde2f438eb6ba1c3f5ae1fc8f78152b8c1
+diff --git a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix b/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+index caf067532392..b40cb98cbefc 100644
+--- a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
++++ b/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+@@ -1,6 +1,6 @@
+ {stdenv, fetchpatch, fetchurl, autoreconfHook, pkgconfig, atk, cairo, glib
+ , gnome-common, gtk, pango
+-, libxml2Python, perl, intltool, gettext, gtk-mac-integration }:
++, libxml2Python, perl, intltool, gettext, gtk-mac-integration-gtk2 }:
+ 
+ with stdenv.lib;
+ 
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     pango libxml2Python perl intltool
+     gettext
+   ] ++ optionals stdenv.isDarwin [
+-    autoreconfHook gnome-common gtk-mac-integration
++    autoreconfHook gnome-common gtk-mac-integration-gtk2
+   ];
+ 
+   preConfigure = optionalString stdenv.isDarwin ''
