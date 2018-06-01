@@ -1,29 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: traefik: ship webui
-Date: Fri, 01 Jun 2018 23:24:10 +0000
-Message-ID: <41378@nixpkgs.nixlore.dev>
+Subject: Re: fixed-output derivation produced path XXX instead of the expected hash YYY for fetchFromGithub
+Date: Fri, 01 Jun 2018 23:54:22 +0000
+Message-ID: <41374.c394037914@nixpkgs.nixlore.dev>
+In-Reply-To: <41374@nixpkgs.nixlore.dev>
+References: <41374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41378
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41374#issuecomment-394037914
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Copied over from #41208:
+> You might have updated rev without updating `sha256`, and then either GCed Nix cache or update Nixpkgs to the version of `fetchFromGithub` that downloads into the source directory
 
-> Since 1.6.0, Træfik normally ships a webui (containous/traefik#2226) at http://localhost:8080/dashboard/, displaying current configuration, status and latest errors (if enabled).
-> 
-> The upstream build process seems to include spinning up a docker container, basically compiling files in webui using ng build --prod --no-delete-output-path --output-path ../static/ (from inside webui folder), which is then baked into the binary using go-bindata.
-> 
-> Our build process leaves the static folder empty, so the dashboard would return a 404.
-> We should at least document that, but it would be even better if we shipped the dashboard too, as it's really nice :-)
-> 
-> I tried packaging ng and the webui subproject using yarn2nix, while trying to bump this package at an earlier attempt, but wasn't that successful.
-> I got all dependencies properly nixified, but had problems with building the ng binary itself.
+@orivej I still don't understand 100% how either of these approaches can associate a wrong hash with what was downloaded before.
 
-/cc @vdemeester @ryantm @xeji
+If the steps are as follows:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41378
+1. Originally write that `.nix` file; write correct `sha256 = 123` and `rev = a`
+2. Update to `rev = b` but forget to update `sha256`
+
+then I think what happens is that nix doesn't do anything and just reuses the sha you already have. Or is that not correct and it actually associates `rev=b` with the wrong hash `123`?
+
+I'm not clear on how exactly that works or how to guarantee it cannot happen.
