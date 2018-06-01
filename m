@@ -1,40 +1,23 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Problems building python36Packages.cython on aarch64 on latest nixos-unstable
-Date: Fri, 01 Jun 2018 06:27:01 +0000
-Message-ID: <41347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "itstool: 2.0.2 -> 2.0.4"
+Date: Fri, 01 Jun 2018 06:50:36 +0000
+Message-ID: <41339.rc192310465@nixpkgs.nixlore.dev>
+In-Reply-To: <41339.patch.2bfa0f9d2538@nixpkgs.nixlore.dev>
+References: <41339@nixpkgs.nixlore.dev> <41339.patch.2bfa0f9d2538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41347
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41339#discussion_r192310465
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I'm trying to install python36Packages.cython on my raspberry pi. It works if I go in to the cython's file `pkgs/development/python-modules/Cython/default.nix` and add `doCheck = false;` and build it. Then it's fine.
+> diff --git a/pkgs/development/tools/misc/itstool/default.nix b/pkgs/development/tools/misc/itstool/default.nix
+> @@ -2,11 +2,11 @@
+>  # We need the same Python as is used to build libxml2Python
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "itstool-2.0.4";
+> +  name = "itstool-2.0.2";
 
-So I think it has something to do with `numpy`.
-
-### Steps to reproduce
-
-I have a complete build log from running: `nix-build -A python36Packages.cython 2> log` here: https://ptpb.pw/jkjC
-
-It only took 15.49 hours or so to run on that hardware :smile:, I haven't enabled more than one build core.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"aarch64-linux"`
- - host os: `Linux 4.16.11, NixOS, 18.09.git.5b468ea6b1d (Jellyfish)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixos-18.09pre140920.5b468ea6b1d"`
- - nixpkgs: `/etc/nixos/nixpkgs`
-
-cc @FRidh maybe?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41347
+Please add a comment that 2.0.4 is broken linking to the upstream issue, so that we do not accidentally update again.
