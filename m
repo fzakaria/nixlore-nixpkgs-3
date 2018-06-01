@@ -1,12 +1,12 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] doc: ran `make format`
-Date: Fri, 01 Jun 2018 00:55:48 +0000
-Message-ID: <41342.patch.a45edd9024b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/doc: ran `make format`
+Date: Fri, 01 Jun 2018 00:55:49 +0000
+Message-ID: <41342.patch.88ca2b1ec4fc@nixpkgs.nixlore.dev>
 In-Reply-To: <41342@nixpkgs.nixlore.dev>
 References: <41342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41342/commits/a45edd9024b8fdbe1ace26d7bd8e39370e96ae52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41342/commits/88ca2b1ec4fcdadb48ed6084b2bf4cae58d6ccea
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,700 +14,261 @@ Content-Transfer-Encoding: 8bit
 
 With visual inspection that nothing got worse.
 ---
- doc/coding-conventions.xml         | 168 +++++++++---
- doc/cross-compilation.xml          |  27 +-
- doc/functions.xml                  |  48 ++--
- doc/languages-frameworks/bower.xml |   4 +-
- doc/meta.xml                       |  52 ++--
- doc/multiple-output.xml            |  32 +--
- doc/package-notes.xml              |  12 +-
- doc/stdenv.xml                     | 426 +++++++++++++++++++----------
- 8 files changed, 513 insertions(+), 256 deletions(-)
+ .../manual/administration/boot-problems.xml   |  15 +-
+ .../doc/manual/configuration/config-file.xml  |  24 +++-
+ .../doc/manual/development/building-parts.xml |  27 ++--
+ .../development/option-declarations.xml       |  12 +-
+ nixos/doc/manual/development/option-types.xml | 129 +++++++++++------
+ .../development/writing-nixos-tests.xml       |  81 +++++++----
+ nixos/doc/manual/installation/installing.xml  |  20 ++-
+ nixos/doc/manual/man-nixos-build-vms.xml      |  27 ++--
+ nixos/doc/manual/man-nixos-enter.xml          |  49 +++++--
+ .../doc/manual/man-nixos-generate-config.xml  |  41 ++++--
+ nixos/doc/manual/man-nixos-install.xml        |  92 ++++++++----
+ nixos/doc/manual/man-nixos-option.xml         |  30 ++--
+ nixos/doc/manual/man-nixos-rebuild.xml        | 135 ++++++++++++------
+ nixos/doc/manual/man-nixos-version.xml        |  28 ++--
+ nixos/doc/manual/release-notes/rl-1509.xml    |  10 +-
+ nixos/doc/manual/release-notes/rl-1809.xml    | 101 +++++++------
+ 16 files changed, 553 insertions(+), 268 deletions(-)
 
-diff --git a/doc/coding-conventions.xml b/doc/coding-conventions.xml
-index f244c11d4f20..b3f7f093835c 100644
---- a/doc/coding-conventions.xml
-+++ b/doc/coding-conventions.xml
-@@ -312,11 +312,15 @@ args.stdenv.mkDerivation (args // {
- 
-    <variablelist>
-     <varlistentry>
--     <term>If it’s used to support <emphasis>software development</emphasis>:</term>
-+     <term>
-+      If it’s used to support <emphasis>software development</emphasis>:
-+     </term>
-      <listitem>
-       <variablelist>
-        <varlistentry>
--        <term>If it’s a <emphasis>library</emphasis> used by other packages:</term>
-+        <term>
-+         If it’s a <emphasis>library</emphasis> used by other packages:
-+        </term>
-         <listitem>
-          <para>
-           <filename>development/libraries</filename> (e.g.
-@@ -325,7 +329,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s a <emphasis>compiler</emphasis>:</term>
-+        <term>
-+         If it’s a <emphasis>compiler</emphasis>:
-+        </term>
-         <listitem>
-          <para>
-           <filename>development/compilers</filename> (e.g.
-@@ -334,7 +340,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s an <emphasis>interpreter</emphasis>:</term>
-+        <term>
-+         If it’s an <emphasis>interpreter</emphasis>:
-+        </term>
-         <listitem>
-          <para>
-           <filename>development/interpreters</filename> (e.g.
-@@ -343,11 +351,15 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s a (set of) development <emphasis>tool(s)</emphasis>:</term>
-+        <term>
-+         If it’s a (set of) development <emphasis>tool(s)</emphasis>:
-+        </term>
-         <listitem>
-          <variablelist>
-           <varlistentry>
--           <term>If it’s a <emphasis>parser generator</emphasis> (including lexers):</term>
-+           <term>
-+            If it’s a <emphasis>parser generator</emphasis> (including lexers):
-+           </term>
-            <listitem>
-             <para>
-              <filename>development/tools/parsing</filename> (e.g.
-@@ -356,7 +368,9 @@ args.stdenv.mkDerivation (args // {
-            </listitem>
-           </varlistentry>
-           <varlistentry>
--           <term>If it’s a <emphasis>build manager</emphasis>:</term>
-+           <term>
-+            If it’s a <emphasis>build manager</emphasis>:
-+           </term>
-            <listitem>
-             <para>
-              <filename>development/tools/build-managers</filename> (e.g.
-@@ -365,7 +379,9 @@ args.stdenv.mkDerivation (args // {
-            </listitem>
-           </varlistentry>
-           <varlistentry>
--           <term>Else:</term>
-+           <term>
-+            Else:
-+           </term>
-            <listitem>
-             <para>
-              <filename>development/tools/misc</filename> (e.g.
-@@ -377,7 +393,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>Else:</term>
-+        <term>
-+         Else:
-+        </term>
-         <listitem>
-          <para>
-           <filename>development/misc</filename>
-@@ -388,7 +406,9 @@ args.stdenv.mkDerivation (args // {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>If it’s a (set of) <emphasis>tool(s)</emphasis>:</term>
-+     <term>
-+      If it’s a (set of) <emphasis>tool(s)</emphasis>:
-+     </term>
-      <listitem>
-       <para>
-        (A tool is a relatively small program, especially one intended to be
-@@ -396,7 +416,9 @@ args.stdenv.mkDerivation (args // {
-       </para>
-       <variablelist>
-        <varlistentry>
--        <term>If it’s for <emphasis>networking</emphasis>:</term>
-+        <term>
-+         If it’s for <emphasis>networking</emphasis>:
-+        </term>
-         <listitem>
-          <para>
-           <filename>tools/networking</filename> (e.g.
-@@ -405,7 +427,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s for <emphasis>text processing</emphasis>:</term>
-+        <term>
-+         If it’s for <emphasis>text processing</emphasis>:
-+        </term>
-         <listitem>
-          <para>
-           <filename>tools/text</filename> (e.g. <filename>diffutils</filename>)
-@@ -413,9 +437,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s a <emphasis>system utility</emphasis>, i.e.,
--          something related or essential to the operation of a
--          system:</term>
-+        <term>
-+         If it’s a <emphasis>system utility</emphasis>, i.e., something related or essential to the operation of a system:
-+        </term>
-         <listitem>
-          <para>
-           <filename>tools/system</filename> (e.g. <filename>cron</filename>)
-@@ -423,8 +447,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s an <emphasis>archiver</emphasis> (which may
--          include a compression function):</term>
-+        <term>
-+         If it’s an <emphasis>archiver</emphasis> (which may include a compression function):
-+        </term>
-         <listitem>
-          <para>
-           <filename>tools/archivers</filename> (e.g. <filename>zip</filename>,
-@@ -433,7 +458,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s a <emphasis>compression</emphasis> program:</term>
-+        <term>
-+         If it’s a <emphasis>compression</emphasis> program:
-+        </term>
-         <listitem>
-          <para>
-           <filename>tools/compression</filename> (e.g.
-@@ -442,7 +469,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s a <emphasis>security</emphasis>-related program:</term>
-+        <term>
-+         If it’s a <emphasis>security</emphasis>-related program:
-+        </term>
-         <listitem>
-          <para>
-           <filename>tools/security</filename> (e.g. <filename>nmap</filename>,
-@@ -451,7 +480,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>Else:</term>
-+        <term>
-+         Else:
-+        </term>
-         <listitem>
-          <para>
-           <filename>tools/misc</filename>
-@@ -462,7 +493,9 @@ args.stdenv.mkDerivation (args // {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>If it’s a <emphasis>shell</emphasis>:</term>
-+     <term>
-+      If it’s a <emphasis>shell</emphasis>:
-+     </term>
-      <listitem>
-       <para>
-        <filename>shells</filename> (e.g. <filename>bash</filename>)
-@@ -470,11 +503,15 @@ args.stdenv.mkDerivation (args // {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>If it’s a <emphasis>server</emphasis>:</term>
-+     <term>
-+      If it’s a <emphasis>server</emphasis>:
-+     </term>
-      <listitem>
-       <variablelist>
-        <varlistentry>
--        <term>If it’s a web server:</term>
-+        <term>
-+         If it’s a web server:
-+        </term>
-         <listitem>
-          <para>
-           <filename>servers/http</filename> (e.g.
-@@ -483,7 +520,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s an implementation of the X Windowing System:</term>
-+        <term>
-+         If it’s an implementation of the X Windowing System:
-+        </term>
-         <listitem>
-          <para>
-           <filename>servers/x11</filename> (e.g. <filename>xorg</filename> —
-@@ -492,7 +531,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>Else:</term>
-+        <term>
-+         Else:
-+        </term>
-         <listitem>
-          <para>
-           <filename>servers/misc</filename>
-@@ -503,7 +544,9 @@ args.stdenv.mkDerivation (args // {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>If it’s a <emphasis>desktop environment</emphasis>:</term>
-+     <term>
-+      If it’s a <emphasis>desktop environment</emphasis>:
-+     </term>
-      <listitem>
-       <para>
-        <filename>desktops</filename> (e.g. <filename>kde</filename>,
-@@ -512,7 +555,9 @@ args.stdenv.mkDerivation (args // {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>If it’s a <emphasis>window manager</emphasis>:</term>
-+     <term>
-+      If it’s a <emphasis>window manager</emphasis>:
-+     </term>
-      <listitem>
-       <para>
-        <filename>applications/window-managers</filename> (e.g.
-@@ -521,7 +566,9 @@ args.stdenv.mkDerivation (args // {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>If it’s an <emphasis>application</emphasis>:</term>
-+     <term>
-+      If it’s an <emphasis>application</emphasis>:
-+     </term>
-      <listitem>
-       <para>
-        A (typically large) program with a distinct user interface, primarily
-@@ -529,7 +576,9 @@ args.stdenv.mkDerivation (args // {
-       </para>
-       <variablelist>
-        <varlistentry>
--        <term>If it’s a <emphasis>version management system</emphasis>:</term>
-+        <term>
-+         If it’s a <emphasis>version management system</emphasis>:
-+        </term>
-         <listitem>
-          <para>
-           <filename>applications/version-management</filename> (e.g.
-@@ -538,7 +587,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s for <emphasis>video playback / editing</emphasis>:</term>
-+        <term>
-+         If it’s for <emphasis>video playback / editing</emphasis>:
-+        </term>
-         <listitem>
-          <para>
-           <filename>applications/video</filename> (e.g.
-@@ -547,7 +598,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s for <emphasis>graphics viewing / editing</emphasis>:</term>
-+        <term>
-+         If it’s for <emphasis>graphics viewing / editing</emphasis>:
-+        </term>
-         <listitem>
-          <para>
-           <filename>applications/graphics</filename> (e.g.
-@@ -556,11 +609,15 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s for <emphasis>networking</emphasis>:</term>
-+        <term>
-+         If it’s for <emphasis>networking</emphasis>:
-+        </term>
-         <listitem>
-          <variablelist>
-           <varlistentry>
--           <term>If it’s a <emphasis>mailreader</emphasis>:</term>
-+           <term>
-+            If it’s a <emphasis>mailreader</emphasis>:
-+           </term>
-            <listitem>
-             <para>
-              <filename>applications/networking/mailreaders</filename> (e.g.
-@@ -569,7 +626,9 @@ args.stdenv.mkDerivation (args // {
-            </listitem>
-           </varlistentry>
-           <varlistentry>
--           <term>If it’s a <emphasis>newsreader</emphasis>:</term>
-+           <term>
-+            If it’s a <emphasis>newsreader</emphasis>:
-+           </term>
-            <listitem>
-             <para>
-              <filename>applications/networking/newsreaders</filename> (e.g.
-@@ -578,7 +637,9 @@ args.stdenv.mkDerivation (args // {
-            </listitem>
-           </varlistentry>
-           <varlistentry>
--           <term>If it’s a <emphasis>web browser</emphasis>:</term>
-+           <term>
-+            If it’s a <emphasis>web browser</emphasis>:
-+           </term>
-            <listitem>
-             <para>
-              <filename>applications/networking/browsers</filename> (e.g.
-@@ -587,7 +648,9 @@ args.stdenv.mkDerivation (args // {
-            </listitem>
-           </varlistentry>
-           <varlistentry>
--           <term>Else:</term>
-+           <term>
-+            Else:
-+           </term>
-            <listitem>
-             <para>
-              <filename>applications/networking/misc</filename>
-@@ -598,7 +661,9 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>Else:</term>
-+        <term>
-+         Else:
-+        </term>
-         <listitem>
-          <para>
-           <filename>applications/misc</filename>
-@@ -609,12 +674,15 @@ args.stdenv.mkDerivation (args // {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>If it’s <emphasis>data</emphasis> (i.e., does not have a
--    straight-forward executable semantics):</term>
-+     <term>
-+      If it’s <emphasis>data</emphasis> (i.e., does not have a straight-forward executable semantics):
-+     </term>
-      <listitem>
-       <variablelist>
-        <varlistentry>
--        <term>If it’s a <emphasis>font</emphasis>:</term>
-+        <term>
-+         If it’s a <emphasis>font</emphasis>:
-+        </term>
-         <listitem>
-          <para>
-           <filename>data/fonts</filename>
-@@ -622,11 +690,15 @@ args.stdenv.mkDerivation (args // {
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term>If it’s related to <emphasis>SGML/XML processing</emphasis>:</term>
-+        <term>
-+         If it’s related to <emphasis>SGML/XML processing</emphasis>:
-+        </term>
-         <listitem>
-          <variablelist>
-           <varlistentry>
--           <term>If it’s an <emphasis>XML DTD</emphasis>:</term>
-+           <term>
-+            If it’s an <emphasis>XML DTD</emphasis>:
-+           </term>
-            <listitem>
-             <para>
-              <filename>data/sgml+xml/schemas/xml-dtd</filename> (e.g.
-@@ -635,7 +707,9 @@ args.stdenv.mkDerivation (args // {
-            </listitem>
-           </varlistentry>
-           <varlistentry>
--           <term>If it’s an <emphasis>XSLT stylesheet</emphasis>:</term>
-+           <term>
-+            If it’s an <emphasis>XSLT stylesheet</emphasis>:
-+           </term>
-            <listitem>
-             <para>
-              (Okay, these are executable...)
-@@ -653,7 +727,9 @@ args.stdenv.mkDerivation (args // {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>If it’s a <emphasis>game</emphasis>:</term>
-+     <term>
-+      If it’s a <emphasis>game</emphasis>:
-+     </term>
-      <listitem>
-       <para>
-        <filename>games</filename>
-@@ -661,7 +737,9 @@ args.stdenv.mkDerivation (args // {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>Else:</term>
-+     <term>
-+      Else:
-+     </term>
-      <listitem>
-       <para>
-        <filename>misc</filename>
-diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
-index fe0e0d88d30e..3b433fdcc1d2 100644
---- a/doc/cross-compilation.xml
-+++ b/doc/cross-compilation.xml
-@@ -60,7 +60,8 @@
- 
-    <variablelist>
-     <varlistentry>
--     <term><varname>buildPlatform</varname>
-+     <term>
-+      <varname>buildPlatform</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -71,7 +72,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>hostPlatform</varname>
-+     <term>
-+      <varname>hostPlatform</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -82,7 +84,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>targetPlatform</varname>
-+     <term>
-+      <varname>targetPlatform</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -128,7 +131,8 @@
- 
-    <variablelist>
-     <varlistentry>
--     <term><varname>system</varname>
-+     <term>
-+      <varname>system</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -141,7 +145,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>config</varname>
-+     <term>
-+      <varname>config</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -157,7 +162,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>parsed</varname>
-+     <term>
-+      <varname>parsed</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -171,7 +177,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>libc</varname>
-+     <term>
-+      <varname>libc</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -183,7 +190,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>is*</varname>
-+     <term>
-+      <varname>is*</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -195,7 +203,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>platform</varname>
-+     <term>
-+      <varname>platform</varname>
-      </term>
-      <listitem>
-       <para>
-diff --git a/doc/functions.xml b/doc/functions.xml
-index cdae96703f13..746ef7131f86 100644
---- a/doc/functions.xml
-+++ b/doc/functions.xml
-@@ -321,7 +321,8 @@ merge:"diff3"
- 
+diff --git a/nixos/doc/manual/administration/boot-problems.xml b/nixos/doc/manual/administration/boot-problems.xml
+index 5f05ad261ef3..de3d8ac21aeb 100644
+--- a/nixos/doc/manual/administration/boot-problems.xml
++++ b/nixos/doc/manual/administration/boot-problems.xml
+@@ -14,7 +14,8 @@
+   NixOS boot scripts or by systemd:
    <variablelist>
     <varlistentry>
--    <term><literal>name</literal>
+-    <term><literal>boot.shell_on_fail</literal>
 +    <term>
-+     <literal>name</literal>
++     <literal>boot.shell_on_fail</literal>
      </term>
      <listitem>
       <para>
-@@ -330,7 +331,8 @@ merge:"diff3"
+@@ -25,7 +26,8 @@
      </listitem>
     </varlistentry>
     <varlistentry>
--    <term><literal>targetPkgs</literal>
+-    <term><literal>boot.debug1</literal>
 +    <term>
-+     <literal>targetPkgs</literal>
++     <literal>boot.debug1</literal>
      </term>
      <listitem>
       <para>
-@@ -340,7 +342,8 @@ merge:"diff3"
+@@ -37,7 +39,8 @@
      </listitem>
     </varlistentry>
     <varlistentry>
--    <term><literal>multiPkgs</literal>
+-    <term><literal>boot.trace</literal>
 +    <term>
-+     <literal>multiPkgs</literal>
++     <literal>boot.trace</literal>
      </term>
      <listitem>
       <para>
-@@ -351,7 +354,8 @@ merge:"diff3"
+@@ -46,7 +49,8 @@
      </listitem>
     </varlistentry>
     <varlistentry>
--    <term><literal>extraBuildCommands</literal>
+-    <term><literal>single</literal>
 +    <term>
-+     <literal>extraBuildCommands</literal>
++     <literal>single</literal>
      </term>
      <listitem>
       <para>
-@@ -361,7 +365,8 @@ merge:"diff3"
+@@ -59,7 +63,8 @@
      </listitem>
     </varlistentry>
     <varlistentry>
--    <term><literal>extraBuildCommandsMulti</literal>
+-    <term><literal>systemd.log_level=debug systemd.log_target=console</literal>
 +    <term>
-+     <literal>extraBuildCommandsMulti</literal>
++     <literal>systemd.log_level=debug systemd.log_target=console</literal>
      </term>
      <listitem>
       <para>
-@@ -371,7 +376,8 @@ merge:"diff3"
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><literal>extraOutputsToInstall</literal>
-+    <term>
-+     <literal>extraOutputsToInstall</literal>
-     </term>
-     <listitem>
-      <para>
-@@ -381,7 +387,8 @@ merge:"diff3"
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><literal>extraInstallCommands</literal>
-+    <term>
-+     <literal>extraInstallCommands</literal>
-     </term>
-     <listitem>
-      <para>
-@@ -391,7 +398,8 @@ merge:"diff3"
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><literal>runScript</literal>
-+    <term>
-+     <literal>runScript</literal>
-     </term>
-     <listitem>
-      <para>
-@@ -624,9 +632,9 @@ merge:"diff3"
- 
-    <para>
-     This function is analogous to the <command>docker pull</command> command,
--    in that can be used to pull a Docker image from a Docker registry.
--    By default <link xlink:href="https://hub.docker.com/">Docker Hub</link>
--    is used to pull images.
-+    in that can be used to pull a Docker image from a Docker registry. By
-+    default <link xlink:href="https://hub.docker.com/">Docker Hub</link> is
-+    used to pull images.
-    </para>
- 
-    <para>
-@@ -648,15 +656,15 @@ merge:"diff3"
-    <calloutlist>
-     <callout arearefs='ex-dockerTools-pullImage-1'>
-      <para>
--      <varname>imageName</varname> specifies the name of the image to be downloaded,
--      which can also include the registry namespace (e.g. <literal>nixos</literal>).
--      This argument is required.
-+      <varname>imageName</varname> specifies the name of the image to be
-+      downloaded, which can also include the registry namespace (e.g.
-+      <literal>nixos</literal>). This argument is required.
-      </para>
-     </callout>
-     <callout arearefs='ex-dockerTools-pullImage-2'>
-      <para>
--      <varname>imageDigest</varname> specifies the digest of the image
--      to be downloaded. Skopeo can be used to get the digest of an image
-+      <varname>imageDigest</varname> specifies the digest of the image to be
-+      downloaded. Skopeo can be used to get the digest of an image
- <programlisting>
-   $ skopeo inspect docker://docker.io/nixos/nix:1.11 | jq -r '.Digest'
-   sha256:20d9485b25ecfd89204e843a962c1bd70e9cc6858d65d7f5fadc340246e2116b
-@@ -666,10 +674,10 @@ merge:"diff3"
-     </callout>
-     <callout arearefs='ex-dockerTools-pullImage-3'>
-      <para>
--      <varname>finalImageTag</varname>, if specified, this is the tag of
--      the image to be created. Note it is never used to fetch the image
--      since we prefer to rely on the immutable digest ID. By default
--      it's <literal>latest</literal>.
-+      <varname>finalImageTag</varname>, if specified, this is the tag of the
-+      image to be created. Note it is never used to fetch the image since we
-+      prefer to rely on the immutable digest ID. By default it's
-+      <literal>latest</literal>.
-      </para>
-     </callout>
-     <callout arearefs='ex-dockerTools-pullImage-4'>
-diff --git a/doc/languages-frameworks/bower.xml b/doc/languages-frameworks/bower.xml
-index db7536cdc14e..118f6e10473a 100644
---- a/doc/languages-frameworks/bower.xml
-+++ b/doc/languages-frameworks/bower.xml
-@@ -205,8 +205,8 @@ pkgs.stdenv.mkDerivation {
- 
+diff --git a/nixos/doc/manual/configuration/config-file.xml b/nixos/doc/manual/configuration/config-file.xml
+index a9420b3fc921..8a1a39c98c10 100644
+--- a/nixos/doc/manual/configuration/config-file.xml
++++ b/nixos/doc/manual/configuration/config-file.xml
+@@ -80,7 +80,9 @@ The option value `services.httpd.enable' in `/etc/nixos/configuration.nix' is no
+   Options have various types of values. The most important are:
    <variablelist>
     <varlistentry>
--    <term><literal>ENOCACHE</literal> errors from
--    <varname>buildBowerComponents</varname>
+-    <term>Strings</term>
 +    <term>
-+     <literal>ENOCACHE</literal> errors from <varname>buildBowerComponents</varname>
++     Strings
++    </term>
+     <listitem>
+      <para>
+       Strings are enclosed in double quotes, e.g.
+@@ -112,7 +114,9 @@ The option value `services.httpd.enable' in `/etc/nixos/configuration.nix' is no
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term>Booleans</term>
++    <term>
++     Booleans
++    </term>
+     <listitem>
+      <para>
+       These can be <literal>true</literal> or <literal>false</literal>, e.g.
+@@ -124,7 +128,9 @@ The option value `services.httpd.enable' in `/etc/nixos/configuration.nix' is no
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term>Integers</term>
++    <term>
++     Integers
++    </term>
+     <listitem>
+      <para>
+       For example,
+@@ -141,7 +147,9 @@ The option value `services.httpd.enable' in `/etc/nixos/configuration.nix' is no
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term>Sets</term>
++    <term>
++     Sets
++    </term>
+     <listitem>
+      <para>
+       Sets were introduced above. They are name/value pairs enclosed in braces,
+@@ -157,7 +165,9 @@ The option value `services.httpd.enable' in `/etc/nixos/configuration.nix' is no
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term>Lists</term>
++    <term>
++     Lists
++    </term>
+     <listitem>
+      <para>
+       The important thing to note about lists is that list elements are
+@@ -173,7 +183,9 @@ swapDevices = [ { device = "/dev/disk/by-label/swap"; } ];
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term>Packages</term>
++    <term>
++     Packages
++    </term>
+     <listitem>
+      <para>
+       Usually, the packages you need are already part of the Nix Packages
+diff --git a/nixos/doc/manual/development/building-parts.xml b/nixos/doc/manual/development/building-parts.xml
+index 031048aaa377..eaffc0ef47c2 100644
+--- a/nixos/doc/manual/development/building-parts.xml
++++ b/nixos/doc/manual/development/building-parts.xml
+@@ -15,7 +15,8 @@ $ nix-build -A config.<replaceable>option</replaceable></screen>
+   include:
+   <variablelist>
+    <varlistentry>
+-    <term><varname>system.build.toplevel</varname>
++    <term>
++     <varname>system.build.toplevel</varname>
      </term>
      <listitem>
       <para>
-diff --git a/doc/meta.xml b/doc/meta.xml
-index ab6befd4381c..496b32916552 100644
---- a/doc/meta.xml
-+++ b/doc/meta.xml
-@@ -83,7 +83,8 @@ hello-2.3  A program that produces a familiar, friendly greeting
- 
+@@ -32,7 +33,8 @@ $ nix-build -A system</screen>
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>system.build.manual.manual</varname>
++    <term>
++     <varname>system.build.manual.manual</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -41,7 +43,8 @@ $ nix-build -A system</screen>
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>system.build.etc</varname>
++    <term>
++     <varname>system.build.etc</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -51,9 +54,11 @@ $ nix-build -A system</screen>
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>system.build.initialRamdisk</varname>
++    <term>
++     <varname>system.build.initialRamdisk</varname>
+     </term>
+-    <term><varname>system.build.kernel</varname>
++    <term>
++     <varname>system.build.kernel</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -69,11 +74,14 @@ $ qemu-system-x86_64 -kernel ./kernel/bzImage -initrd ./initrd/initrd -hda /dev/
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>system.build.nixos-rebuild</varname>
++    <term>
++     <varname>system.build.nixos-rebuild</varname>
+     </term>
+-    <term><varname>system.build.nixos-install</varname>
++    <term>
++     <varname>system.build.nixos-install</varname>
+     </term>
+-    <term><varname>system.build.nixos-generate-config</varname>
++    <term>
++     <varname>system.build.nixos-generate-config</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -82,7 +90,8 @@ $ qemu-system-x86_64 -kernel ./kernel/bzImage -initrd ./initrd/initrd -hda /dev/
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>systemd.units.<replaceable>unit-name</replaceable>.unit</varname>
++    <term>
++     <varname>systemd.units.<replaceable>unit-name</replaceable>.unit</varname>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/development/option-declarations.xml b/nixos/doc/manual/development/option-declarations.xml
+index a8f528a0a804..eee81bf64263 100644
+--- a/nixos/doc/manual/development/option-declarations.xml
++++ b/nixos/doc/manual/development/option-declarations.xml
+@@ -32,7 +32,8 @@ xlink:href="https://nixos.org/nixpkgs/manual/#sec-package-naming">
+   The function <varname>mkOption</varname> accepts the following arguments.
    <variablelist>
+    <varlistentry>
+-    <term><varname>type</varname>
++    <term>
++     <varname>type</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -43,7 +44,8 @@ xlink:href="https://nixos.org/nixpkgs/manual/#sec-package-naming">
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>default</varname>
++    <term>
++     <varname>default</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -55,7 +57,8 @@ xlink:href="https://nixos.org/nixpkgs/manual/#sec-package-naming">
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>example</varname>
++    <term>
++     <varname>example</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -64,7 +67,8 @@ xlink:href="https://nixos.org/nixpkgs/manual/#sec-package-naming">
+     </listitem>
+    </varlistentry>
     <varlistentry>
 -    <term><varname>description</varname>
 +    <term>
@@ -715,1588 +276,1851 @@ index ab6befd4381c..496b32916552 100644
      </term>
      <listitem>
       <para>
-@@ -106,7 +107,8 @@ hello-2.3  A program that produces a familiar, friendly greeting
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>longDescription</varname>
-+    <term>
-+     <varname>longDescription</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -115,7 +117,8 @@ hello-2.3  A program that produces a familiar, friendly greeting
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>branch</varname>
-+    <term>
-+     <varname>branch</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -126,7 +129,8 @@ hello-2.3  A program that produces a familiar, friendly greeting
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>homepage</varname>
-+    <term>
-+     <varname>homepage</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -136,7 +140,8 @@ hello-2.3  A program that produces a familiar, friendly greeting
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>downloadPage</varname>
-+    <term>
-+     <varname>downloadPage</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -146,7 +151,8 @@ hello-2.3  A program that produces a familiar, friendly greeting
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>license</varname>
-+    <term>
-+     <varname>license</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -198,7 +204,8 @@ hello-2.3  A program that produces a familiar, friendly greeting
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>maintainers</varname>
-+    <term>
-+     <varname>maintainers</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -213,7 +220,8 @@ hello-2.3  A program that produces a familiar, friendly greeting
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>priority</varname>
-+    <term>
-+     <varname>priority</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -225,7 +233,8 @@ hello-2.3  A program that produces a familiar, friendly greeting
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>platforms</varname>
-+    <term>
-+     <varname>platforms</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -242,7 +251,8 @@ meta.platforms = stdenv.lib.platforms.linux;
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>hydraPlatforms</varname>
-+    <term>
-+     <varname>hydraPlatforms</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -261,7 +271,8 @@ meta.hydraPlatforms = [];
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>broken</varname>
-+    <term>
-+     <varname>broken</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -273,7 +284,8 @@ meta.hydraPlatforms = [];
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>updateWalker</varname>
-+    <term>
-+     <varname>updateWalker</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -305,8 +317,8 @@ meta.hydraPlatforms = [];
-    generic options are available:
-    <variablelist>
-     <varlistentry>
--     <term><varname>stdenv.lib.licenses.free</varname>,
--    <varname>"free"</varname>
-+     <term>
-+      <varname>stdenv.lib.licenses.free</varname>, <varname>"free"</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -315,8 +327,8 @@ meta.hydraPlatforms = [];
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>stdenv.lib.licenses.unfreeRedistributable</varname>,
--    <varname>"unfree-redistributable"</varname>
-+     <term>
-+      <varname>stdenv.lib.licenses.unfreeRedistributable</varname>, <varname>"unfree-redistributable"</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -336,8 +348,8 @@ meta.hydraPlatforms = [];
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>stdenv.lib.licenses.unfree</varname>,
--    <varname>"unfree"</varname>
-+     <term>
-+      <varname>stdenv.lib.licenses.unfree</varname>, <varname>"unfree"</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -348,8 +360,8 @@ meta.hydraPlatforms = [];
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>stdenv.lib.licenses.unfreeRedistributableFirmware</varname>,
--    <varname>"unfree-redistributable-firmware"</varname>
-+     <term>
-+      <varname>stdenv.lib.licenses.unfreeRedistributableFirmware</varname>, <varname>"unfree-redistributable-firmware"</varname>
-      </term>
-      <listitem>
-       <para>
-diff --git a/doc/multiple-output.xml b/doc/multiple-output.xml
-index 040c12c92913..981b4b966cdf 100644
---- a/doc/multiple-output.xml
-+++ b/doc/multiple-output.xml
-@@ -188,8 +188,8 @@
- 
-    <variablelist>
-     <varlistentry>
--     <term><varname>
--         $outputDev</varname>
-+     <term>
-+      <varname> $outputDev</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -200,8 +200,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>
--        $outputBin</varname>
-+     <term>
-+      <varname> $outputBin</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -211,8 +211,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>
--        $outputLib</varname>
-+     <term>
-+      <varname> $outputLib</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -223,8 +223,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>
--        $outputDoc</varname>
-+     <term>
-+      <varname> $outputDoc</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -235,8 +235,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>
--        $outputDevdoc</varname>
-+     <term>
-+      <varname> $outputDevdoc</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -248,8 +248,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>
--        $outputMan</varname>
-+     <term>
-+      <varname> $outputMan</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -259,8 +259,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>
--        $outputDevman</varname>
-+     <term>
-+      <varname> $outputDevman</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -270,8 +270,8 @@
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>
--        $outputInfo</varname>
-+     <term>
-+      <varname> $outputInfo</varname>
-      </term>
-      <listitem>
-       <para>
-diff --git a/doc/package-notes.xml b/doc/package-notes.xml
-index f16826ae6806..a6347bfdebaf 100644
---- a/doc/package-notes.xml
-+++ b/doc/package-notes.xml
-@@ -428,7 +428,9 @@ packageOverrides = pkgs: {
-    <para>
-     <variablelist>
-      <varlistentry>
--      <term>Steam fails to start. What do I do?</term>
-+      <term>
-+       Steam fails to start. What do I do?
-+      </term>
-       <listitem>
-        <para>
-         Try to run
-@@ -438,7 +440,9 @@ packageOverrides = pkgs: {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term>Using the FOSS Radeon or nouveau (nvidia) drivers</term>
-+      <term>
-+       Using the FOSS Radeon or nouveau (nvidia) drivers
-+      </term>
-       <listitem>
-        <itemizedlist>
-         <listitem>
-@@ -462,7 +466,9 @@ packageOverrides = pkgs: {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term>Java</term>
-+      <term>
-+       Java
-+      </term>
-       <listitem>
-        <orderedlist>
-         <listitem>
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 78fa1d209b58..f6180d5ca6a8 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -361,7 +361,8 @@ let f(h, h + 1, i) = i + h
-   <variablelist>
-    <title>Variables specifying dependencies</title>
-    <varlistentry>
--    <term><varname>depsBuildBuild</varname>
-+    <term>
-+     <varname>depsBuildBuild</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -386,7 +387,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>nativeBuildInputs</varname>
-+    <term>
-+     <varname>nativeBuildInputs</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -412,7 +414,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>depsBuildTarget</varname>
-+    <term>
-+     <varname>depsBuildTarget</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -451,7 +454,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>depsHostHost</varname>
-+    <term>
-+     <varname>depsHostHost</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -469,7 +473,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>buildInputs</varname>
-+    <term>
-+     <varname>buildInputs</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -492,7 +497,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>depsTargetTarget</varname>
-+    <term>
-+     <varname>depsTargetTarget</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -508,7 +514,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>depsBuildBuildPropagated</varname>
-+    <term>
-+     <varname>depsBuildBuildPropagated</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -519,7 +526,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>propagatedNativeBuildInputs</varname>
-+    <term>
-+     <varname>propagatedNativeBuildInputs</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -539,7 +547,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>depsBuildTargetPropagated</varname>
-+    <term>
-+     <varname>depsBuildTargetPropagated</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -549,7 +558,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>depsHostHostPropagated</varname>
-+    <term>
-+     <varname>depsHostHostPropagated</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -558,7 +568,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>propagatedBuildInputs</varname>
-+    <term>
-+     <varname>propagatedBuildInputs</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -569,7 +580,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>depsTargetTarget</varname>
-+    <term>
-+     <varname>depsTargetTarget</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -586,7 +598,8 @@ let f(h, h + 1, i) = i + h
-   <variablelist>
-    <title>Variables affecting <literal>stdenv</literal> initialisation</title>
-    <varlistentry>
--    <term><varname>NIX_DEBUG</varname>
-+    <term>
-+     <varname>NIX_DEBUG</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -607,7 +620,8 @@ let f(h, h + 1, i) = i + h
-   <variablelist>
-    <title>Variables affecting build properties</title>
-    <varlistentry>
--    <term><varname>enableParallelBuilding</varname>
-+    <term>
-+     <varname>enableParallelBuilding</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -624,7 +638,8 @@ let f(h, h + 1, i) = i + h
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>preferLocalBuild</varname>
-+    <term>
-+     <varname>preferLocalBuild</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -642,7 +657,8 @@ let f(h, h + 1, i) = i + h
-   <variablelist>
-    <title>Special variables</title>
-    <varlistentry>
--    <term><varname>passthru</varname>
-+    <term>
-+     <varname>passthru</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -707,7 +723,8 @@ passthru = {
-     <variablelist>
-      <title>Variables affecting phase control</title>
-      <varlistentry>
--      <term><varname>phases</varname>
-+      <term>
-+       <varname>phases</varname>
-       </term>
-       <listitem>
-        <para>
-@@ -727,7 +744,8 @@ passthru = {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term><varname>prePhases</varname>
-+      <term>
-+       <varname>prePhases</varname>
-       </term>
-       <listitem>
-        <para>
-@@ -736,7 +754,8 @@ passthru = {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term><varname>preConfigurePhases</varname>
-+      <term>
-+       <varname>preConfigurePhases</varname>
-       </term>
-       <listitem>
-        <para>
-@@ -745,7 +764,8 @@ passthru = {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term><varname>preBuildPhases</varname>
-+      <term>
-+       <varname>preBuildPhases</varname>
-       </term>
-       <listitem>
-        <para>
-@@ -754,7 +774,8 @@ passthru = {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term><varname>preInstallPhases</varname>
-+      <term>
-+       <varname>preInstallPhases</varname>
-       </term>
-       <listitem>
-        <para>
-@@ -763,7 +784,8 @@ passthru = {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term><varname>preFixupPhases</varname>
-+      <term>
-+       <varname>preFixupPhases</varname>
-       </term>
-       <listitem>
-        <para>
-@@ -772,7 +794,8 @@ passthru = {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term><varname>preDistPhases</varname>
-+      <term>
-+       <varname>preDistPhases</varname>
-       </term>
-       <listitem>
-        <para>
-@@ -781,7 +804,8 @@ passthru = {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term><varname>postPhases</varname>
-+      <term>
-+       <varname>postPhases</varname>
-       </term>
-       <listitem>
-        <para>
-@@ -804,7 +828,9 @@ passthru = {
-     default:
-     <variablelist>
-      <varlistentry>
--      <term>Tar files</term>
-+      <term>
-+       Tar files
-+      </term>
-       <listitem>
-        <para>
-         These can optionally be compressed using <command>gzip</command>
-@@ -817,7 +843,9 @@ passthru = {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term>Zip files</term>
-+      <term>
-+       Zip files
-+      </term>
-       <listitem>
-        <para>
-         Zip files are unpacked using <command>unzip</command>. However,
-@@ -827,7 +855,9 @@ passthru = {
-       </listitem>
-      </varlistentry>
-      <varlistentry>
--      <term>Directories in the Nix store</term>
-+      <term>
-+       Directories in the Nix store
-+      </term>
-       <listitem>
-        <para>
-         These are simply copied to the current directory. The hash part of the
-@@ -847,7 +877,8 @@ passthru = {
-    <variablelist>
-     <title>Variables controlling the unpack phase</title>
-     <varlistentry>
--     <term><varname>srcs</varname> / <varname>src</varname>
-+     <term>
-+      <varname>srcs</varname> / <varname>src</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -857,7 +888,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>sourceRoot</varname>
-+     <term>
-+      <varname>sourceRoot</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -869,7 +901,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>setSourceRoot</varname>
-+     <term>
-+      <varname>setSourceRoot</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -881,7 +914,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>preUnpack</varname>
-+     <term>
-+      <varname>preUnpack</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -890,7 +924,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>postUnpack</varname>
-+     <term>
-+      <varname>postUnpack</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -899,7 +934,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontMakeSourcesWritable</varname>
-+     <term>
-+      <varname>dontMakeSourcesWritable</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -911,7 +947,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>unpackCmd</varname>
-+     <term>
-+      <varname>unpackCmd</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -935,7 +972,8 @@ passthru = {
-    <variablelist>
-     <title>Variables controlling the patch phase</title>
-     <varlistentry>
--     <term><varname>patches</varname>
-+     <term>
-+      <varname>patches</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -948,7 +986,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>patchFlags</varname>
-+     <term>
-+      <varname>patchFlags</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -959,7 +998,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>prePatch</varname>
-+     <term>
-+      <varname>prePatch</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -968,7 +1008,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>postPatch</varname>
-+     <term>
-+      <varname>postPatch</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -991,7 +1032,8 @@ passthru = {
-    <variablelist>
-     <title>Variables controlling the configure phase</title>
-     <varlistentry>
--     <term><varname>configureScript</varname>
-+     <term>
-+      <varname>configureScript</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1003,7 +1045,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>configureFlags</varname>
-+     <term>
-+      <varname>configureFlags</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1013,7 +1056,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>configureFlagsArray</varname>
-+     <term>
-+      <varname>configureFlagsArray</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1024,7 +1068,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontAddPrefix</varname>
-+     <term>
-+      <varname>dontAddPrefix</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1034,7 +1079,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>prefix</varname>
-+     <term>
-+      <varname>prefix</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1045,7 +1091,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontAddDisableDepTrack</varname>
-+     <term>
-+      <varname>dontAddDisableDepTrack</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1056,7 +1103,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontFixLibtool</varname>
-+     <term>
-+      <varname>dontFixLibtool</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1076,7 +1124,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontDisableStatic</varname>
-+     <term>
-+      <varname>dontDisableStatic</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1090,7 +1139,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>configurePlatforms</varname>
-+     <term>
-+      <varname>configurePlatforms</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1111,7 +1161,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>preConfigure</varname>
-+     <term>
-+      <varname>preConfigure</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1120,7 +1171,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>postConfigure</varname>
-+     <term>
-+      <varname>postConfigure</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1146,7 +1198,8 @@ passthru = {
-    <variablelist>
-     <title>Variables controlling the build phase</title>
-     <varlistentry>
--     <term><varname>dontBuild</varname>
-+     <term>
-+      <varname>dontBuild</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1155,7 +1208,8 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>makefile</varname>
-+     <term>
-+      <varname>makefile</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1164,15 +1218,19 @@ passthru = {
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--      <term><varname>checkInputs</varname>
--      </term>
--      <listitem><para>
--        A list of dependencies used by the phase. This gets included in
--        <varname>buildInputs</varname> when <varname>doCheck</varname> is set.
--      </para></listitem>
-+     <term>
-+      <varname>checkInputs</varname>
-+     </term>
-+     <listitem>
-+      <para>
-+       A list of dependencies used by the phase. This gets included in
-+       <varname>buildInputs</varname> when <varname>doCheck</varname> is set.
-+      </para>
-+     </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>makeFlags</varname>
-+     <term>
-+      <varname>makeFlags</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1193,7 +1251,8 @@ makeFlags = [ "PREFIX=$(out)" ];
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>makeFlagsArray</varname>
-+     <term>
-+      <varname>makeFlagsArray</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1211,7 +1270,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>buildFlags</varname> / <varname>buildFlagsArray</varname>
-+     <term>
-+      <varname>buildFlags</varname> / <varname>buildFlagsArray</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1222,7 +1282,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>preBuild</varname>
-+     <term>
-+      <varname>preBuild</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1231,7 +1292,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>postBuild</varname>
-+     <term>
-+      <varname>postBuild</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1266,7 +1328,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-    <variablelist>
-     <title>Variables controlling the check phase</title>
-     <varlistentry>
--     <term><varname>doCheck</varname>
-+     <term>
-+      <varname>doCheck</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1282,9 +1345,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>makeFlags</varname> /
--    <varname>makeFlagsArray</varname> /
--    <varname>makefile</varname>
-+     <term>
-+      <varname>makeFlags</varname> / <varname>makeFlagsArray</varname> / <varname>makefile</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1293,7 +1355,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>checkTarget</varname>
-+     <term>
-+      <varname>checkTarget</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1303,7 +1366,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>checkFlags</varname> / <varname>checkFlagsArray</varname>
-+     <term>
-+      <varname>checkFlags</varname> / <varname>checkFlagsArray</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1314,7 +1378,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>preCheck</varname>
-+     <term>
-+      <varname>preCheck</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1323,7 +1388,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>postCheck</varname>
-+     <term>
-+      <varname>postCheck</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1347,9 +1413,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-    <variablelist>
-     <title>Variables controlling the install phase</title>
-     <varlistentry>
--     <term><varname>makeFlags</varname> /
--    <varname>makeFlagsArray</varname> /
--    <varname>makefile</varname>
-+     <term>
-+      <varname>makeFlags</varname> / <varname>makeFlagsArray</varname> / <varname>makefile</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1358,7 +1423,8 @@ makeFlagsArray=(CFLAGS="-O0 -g" LDFLAGS="-lfoo -lbar")
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>installTargets</varname>
-+     <term>
-+      <varname>installTargets</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1370,7 +1436,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>installFlags</varname> / <varname>installFlagsArray</varname>
-+     <term>
-+      <varname>installFlags</varname> / <varname>installFlagsArray</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1381,7 +1448,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>preInstall</varname>
-+     <term>
-+      <varname>preInstall</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1390,7 +1458,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>postInstall</varname>
-+     <term>
-+      <varname>postInstall</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1444,7 +1513,8 @@ installTargets = "install-bin install-doc";</programlisting>
-    <variablelist>
-     <title>Variables controlling the fixup phase</title>
-     <varlistentry>
--     <term><varname>dontStrip</varname>
-+     <term>
-+      <varname>dontStrip</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1454,7 +1524,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontStripHost</varname>
-+     <term>
-+      <varname>dontStripHost</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1466,7 +1537,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontStripTarget</varname>
-+     <term>
-+      <varname>dontStripTarget</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1478,7 +1550,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontMoveSbin</varname>
-+     <term>
-+      <varname>dontMoveSbin</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1488,7 +1561,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>stripAllList</varname>
-+     <term>
-+      <varname>stripAllList</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1500,7 +1574,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>stripAllFlags</varname>
-+     <term>
-+      <varname>stripAllFlags</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1511,7 +1586,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>stripDebugList</varname>
-+     <term>
-+      <varname>stripDebugList</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1522,7 +1598,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>stripDebugFlags</varname>
-+     <term>
-+      <varname>stripDebugFlags</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1533,7 +1610,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontPatchELF</varname>
-+     <term>
-+      <varname>dontPatchELF</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1543,7 +1621,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontPatchShebangs</varname>
-+     <term>
-+      <varname>dontPatchShebangs</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1553,7 +1632,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>forceShare</varname>
-+     <term>
-+      <varname>forceShare</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1564,7 +1644,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>setupHook</varname>
-+     <term>
-+      <varname>setupHook</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1579,7 +1660,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>preFixup</varname>
-+     <term>
-+      <varname>preFixup</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1588,7 +1670,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>postFixup</varname>
-+     <term>
-+      <varname>postFixup</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1597,7 +1680,8 @@ installTargets = "install-bin install-doc";</programlisting>
-      </listitem>
-     </varlistentry>
-     <varlistentry xml:id="stdenv-separateDebugInfo">
--     <term><varname>separateDebugInfo</varname>
-+     <term>
-+      <varname>separateDebugInfo</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1639,7 +1723,8 @@ set debug-file-directory ~/.nix-profile/lib/debug
-    <variablelist>
-     <title>Variables controlling the installCheck phase</title>
-     <varlistentry>
--     <term><varname>doInstallCheck</varname>
-+     <term>
-+      <varname>doInstallCheck</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1655,16 +1740,20 @@ set debug-file-directory ~/.nix-profile/lib/debug
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--      <term><varname>installCheckInputs</varname>
--      </term>
--      <listitem><para>
--        A list of dependencies used by the phase. This gets included in
--        <varname>buildInputs</varname> when <varname>doInstallCheck</varname>
--        is set.
--      </para></listitem>
-+     <term>
-+      <varname>installCheckInputs</varname>
-+     </term>
-+     <listitem>
-+      <para>
-+       A list of dependencies used by the phase. This gets included in
-+       <varname>buildInputs</varname> when <varname>doInstallCheck</varname> is
-+       set.
-+      </para>
-+     </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>preInstallCheck</varname>
-+     <term>
-+      <varname>preInstallCheck</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1673,7 +1762,8 @@ set debug-file-directory ~/.nix-profile/lib/debug
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>postInstallCheck</varname>
-+     <term>
-+      <varname>postInstallCheck</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1698,7 +1788,8 @@ set debug-file-directory ~/.nix-profile/lib/debug
-    <variablelist>
-     <title>Variables controlling the distribution phase</title>
-     <varlistentry>
--     <term><varname>distTarget</varname>
-+     <term>
-+      <varname>distTarget</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1708,7 +1799,8 @@ set debug-file-directory ~/.nix-profile/lib/debug
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>distFlags</varname> / <varname>distFlagsArray</varname>
-+     <term>
-+      <varname>distFlags</varname> / <varname>distFlagsArray</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1717,7 +1809,8 @@ set debug-file-directory ~/.nix-profile/lib/debug
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>tarballs</varname>
-+     <term>
-+      <varname>tarballs</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1728,7 +1821,8 @@ set debug-file-directory ~/.nix-profile/lib/debug
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>dontCopyDist</varname>
-+     <term>
-+      <varname>dontCopyDist</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1737,7 +1831,8 @@ set debug-file-directory ~/.nix-profile/lib/debug
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>preDist</varname>
-+     <term>
-+      <varname>preDist</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1746,7 +1841,8 @@ set debug-file-directory ~/.nix-profile/lib/debug
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term><varname>postDist</varname>
-+     <term>
-+      <varname>postDist</varname>
-      </term>
-      <listitem>
-       <para>
-@@ -1766,7 +1862,8 @@ set debug-file-directory ~/.nix-profile/lib/debug
+diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
+index 5cb747e6d9f1..bf2e38b4c4d6 100644
+--- a/nixos/doc/manual/development/option-types.xml
++++ b/nixos/doc/manual/development/option-types.xml
+@@ -22,7 +22,8 @@
  
    <variablelist>
-    <varlistentry xml:id='fun-makeWrapper'>
--    <term><function>makeWrapper</function><replaceable>executable</replaceable><replaceable>wrapperfile</replaceable><replaceable>args</replaceable>
+    <varlistentry>
+-    <term><varname>types.attrs</varname>
 +    <term>
-+     <function>makeWrapper</function><replaceable>executable</replaceable><replaceable>wrapperfile</replaceable><replaceable>args</replaceable>
++     <varname>types.attrs</varname>
      </term>
      <listitem>
       <para>
-@@ -1791,7 +1888,8 @@ makeWrapper $out/bin/foo $wrapperfile --prefix PATH : ${lib.makeBinPath [ hello
+@@ -31,7 +32,8 @@
      </listitem>
     </varlistentry>
-    <varlistentry xml:id='fun-substitute'>
--    <term><function>substitute</function><replaceable>infile</replaceable><replaceable>outfile</replaceable><replaceable>subs</replaceable>
+    <varlistentry>
+-    <term><varname>types.bool</varname>
 +    <term>
-+     <function>substitute</function><replaceable>infile</replaceable><replaceable>outfile</replaceable><replaceable>subs</replaceable>
++     <varname>types.bool</varname>
      </term>
      <listitem>
       <para>
-@@ -1801,7 +1899,8 @@ makeWrapper $out/bin/foo $wrapperfile --prefix PATH : ${lib.makeBinPath [ hello
-       <replaceable>subs</replaceable> are of the following form:
+@@ -41,7 +43,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.path</varname>
++    <term>
++     <varname>types.path</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -52,7 +55,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.package</varname>
++    <term>
++     <varname>types.package</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -68,7 +72,8 @@
+ 
+   <variablelist>
+    <varlistentry>
+-    <term><varname>types.int</varname>
++    <term>
++     <varname>types.int</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -77,7 +82,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.ints.{s8, s16, s32}</varname>
++    <term>
++     <varname>types.ints.{s8, s16, s32}</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -91,7 +97,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.ints.unsigned</varname>
++    <term>
++     <varname>types.ints.unsigned</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -100,7 +107,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.ints.{u8, u16, u32}</varname>
++    <term>
++     <varname>types.ints.{u8, u16, u32}</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -114,7 +122,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.ints.positive</varname>
++    <term>
++     <varname>types.ints.positive</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -130,7 +139,8 @@
+ 
+   <variablelist>
+    <varlistentry>
+-    <term><varname>types.str</varname>
++    <term>
++     <varname>types.str</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -139,7 +149,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.lines</varname>
++    <term>
++     <varname>types.lines</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -149,7 +160,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.commas</varname>
++    <term>
++     <varname>types.commas</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -159,7 +171,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.envVar</varname>
++    <term>
++     <varname>types.envVar</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -169,7 +182,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.strMatching</varname>
++    <term>
++     <varname>types.strMatching</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -191,7 +205,8 @@
+ 
+   <variablelist>
+    <varlistentry>
+-    <term><varname>types.enum</varname><replaceable>l</replaceable>
++    <term>
++     <varname>types.enum</varname><replaceable>l</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -202,7 +217,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.separatedString</varname><replaceable>sep</replaceable>
++    <term>
++     <varname>types.separatedString</varname><replaceable>sep</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -212,7 +228,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.ints.between</varname><replaceable>lowest</replaceable><replaceable>highest</replaceable>
++    <term>
++     <varname>types.ints.between</varname><replaceable>lowest</replaceable><replaceable>highest</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -223,7 +240,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.submodule</varname><replaceable>o</replaceable>
++    <term>
++     <varname>types.submodule</varname><replaceable>o</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -250,7 +268,8 @@
+ 
+   <variablelist>
+    <varlistentry>
+-    <term><varname>types.listOf</varname><replaceable>t</replaceable>
++    <term>
++     <varname>types.listOf</varname><replaceable>t</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -260,7 +279,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.attrsOf</varname><replaceable>t</replaceable>
++    <term>
++     <varname>types.attrsOf</varname><replaceable>t</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -271,7 +291,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.loaOf</varname><replaceable>t</replaceable>
++    <term>
++     <varname>types.loaOf</varname><replaceable>t</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -281,7 +302,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.nullOr</varname><replaceable>t</replaceable>
++    <term>
++     <varname>types.nullOr</varname><replaceable>t</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -291,7 +313,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.uniq</varname><replaceable>t</replaceable>
++    <term>
++     <varname>types.uniq</varname><replaceable>t</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -301,7 +324,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.either</varname><replaceable>t1</replaceable><replaceable>t2</replaceable>
++    <term>
++     <varname>types.either</varname><replaceable>t1</replaceable><replaceable>t2</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -312,7 +336,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>types.coercedTo</varname><replaceable>from</replaceable><replaceable>f</replaceable><replaceable>to</replaceable>
++    <term>
++     <varname>types.coercedTo</varname><replaceable>from</replaceable><replaceable>f</replaceable><replaceable>to</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -468,7 +493,8 @@ config.mod.two = { foo = 2; bar = "two"; };</screen>
+ 
+   <variablelist>
+    <varlistentry>
+-    <term><varname>check</varname>
++    <term>
++     <varname>check</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -501,7 +527,8 @@ nixThings = mkOption {
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>merge</varname>
++    <term>
++     <varname>merge</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -534,7 +561,8 @@ nixThings = mkOption {
+ 
+   <variablelist>
+    <varlistentry>
+-    <term><varname>name</varname>
++    <term>
++     <varname>name</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -543,7 +571,8 @@ nixThings = mkOption {
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>definition</varname>
++    <term>
++     <varname>definition</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -553,7 +582,8 @@ nixThings = mkOption {
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>check</varname>
++    <term>
++     <varname>check</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -565,7 +595,8 @@ nixThings = mkOption {
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>merge</varname>
++    <term>
++     <varname>merge</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -573,7 +604,8 @@ nixThings = mkOption {
+      </para>
+      <variablelist>
+       <varlistentry>
+-       <term><replaceable>loc</replaceable>
++       <term>
++        <replaceable>loc</replaceable>
+        </term>
+        <listitem>
+         <para>
+@@ -583,7 +615,8 @@ nixThings = mkOption {
+        </listitem>
+       </varlistentry>
+       <varlistentry>
+-       <term><replaceable>defs</replaceable>
++       <term>
++        <replaceable>defs</replaceable>
+        </term>
+        <listitem>
+         <para>
+@@ -600,7 +633,8 @@ nixThings = mkOption {
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>getSubOptions</varname>
++    <term>
++     <varname>getSubOptions</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -615,7 +649,8 @@ nixThings = mkOption {
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>getSubModules</varname>
++    <term>
++     <varname>getSubModules</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -628,7 +663,8 @@ nixThings = mkOption {
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>substSubModules</varname>
++    <term>
++     <varname>substSubModules</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -644,7 +680,8 @@ nixThings = mkOption {
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>typeMerge</varname>
++    <term>
++     <varname>typeMerge</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -654,7 +691,8 @@ nixThings = mkOption {
+      </para>
+      <variablelist>
+       <varlistentry>
+-       <term><replaceable>f</replaceable>
++       <term>
++        <replaceable>f</replaceable>
+        </term>
+        <listitem>
+         <para>
+@@ -670,7 +708,8 @@ nixThings = mkOption {
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><varname>functor</varname>
++    <term>
++     <varname>functor</varname>
+     </term>
+     <listitem>
+      <para>
+@@ -679,7 +718,8 @@ nixThings = mkOption {
+      </para>
+      <variablelist>
+       <varlistentry>
+-       <term><varname>type</varname>
++       <term>
++        <varname>type</varname>
+        </term>
+        <listitem>
+         <para>
+@@ -688,7 +728,8 @@ nixThings = mkOption {
+        </listitem>
+       </varlistentry>
+       <varlistentry>
+-       <term><varname>wrapped</varname>
++       <term>
++        <varname>wrapped</varname>
+        </term>
+        <listitem>
+         <para>
+@@ -697,7 +738,8 @@ nixThings = mkOption {
+        </listitem>
+       </varlistentry>
+       <varlistentry>
+-       <term><varname>payload</varname>
++       <term>
++        <varname>payload</varname>
+        </term>
+        <listitem>
+         <para>
+@@ -709,7 +751,8 @@ nixThings = mkOption {
+        </listitem>
+       </varlistentry>
+       <varlistentry>
+-       <term><varname>binOp</varname>
++       <term>
++        <varname>binOp</varname>
+        </term>
+        <listitem>
+         <para>
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.xml b/nixos/doc/manual/development/writing-nixos-tests.xml
+index 89a6a4423627..5935fbc049bd 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.xml
++++ b/nixos/doc/manual/development/writing-nixos-tests.xml
+@@ -54,7 +54,8 @@ xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nfs.nix">nf
+ <!-- FIXME: would be nice to generate this automatically. -->
+   <variablelist>
+    <varlistentry>
+-    <term><option>virtualisation.memorySize</option>
++    <term>
++     <option>virtualisation.memorySize</option>
+     </term>
+     <listitem>
+      <para>
+@@ -63,7 +64,8 @@ xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nfs.nix">nf
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>virtualisation.vlans</option>
++    <term>
++     <option>virtualisation.vlans</option>
+     </term>
+     <listitem>
+      <para>
+@@ -75,7 +77,8 @@ xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nfs.nix">nf
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>virtualisation.writableStore</option>
++    <term>
++     <option>virtualisation.writableStore</option>
+     </term>
+     <listitem>
+      <para>
+@@ -120,7 +123,8 @@ startAll;
+   The following methods are available on machine objects:
+   <variablelist>
+    <varlistentry>
+-    <term><methodname>start</methodname>
++    <term>
++     <methodname>start</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -130,7 +134,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>shutdown</methodname>
++    <term>
++     <methodname>shutdown</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -139,7 +144,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>crash</methodname>
++    <term>
++     <methodname>crash</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -148,7 +154,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>block</methodname>
++    <term>
++     <methodname>block</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -158,7 +165,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>unblock</methodname>
++    <term>
++     <methodname>unblock</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -167,7 +175,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>screenshot</methodname>
++    <term>
++     <methodname>screenshot</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -177,7 +186,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>getScreenText</methodname>
++    <term>
++     <methodname>getScreenText</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -193,7 +203,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>sendMonitorCommand</methodname>
++    <term>
++     <methodname>sendMonitorCommand</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -203,7 +214,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>sendKeys</methodname>
++    <term>
++     <methodname>sendKeys</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -213,7 +225,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>sendChars</methodname>
++    <term>
++     <methodname>sendChars</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -224,7 +237,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>execute</methodname>
++    <term>
++     <methodname>execute</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -235,7 +249,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>succeed</methodname>
++    <term>
++     <methodname>succeed</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -245,7 +260,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>fail</methodname>
++    <term>
++     <methodname>fail</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -255,7 +271,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>waitUntilSucceeds</methodname>
++    <term>
++     <methodname>waitUntilSucceeds</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -264,7 +281,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>waitUntilFails</methodname>
++    <term>
++     <methodname>waitUntilFails</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -273,7 +291,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>waitForUnit</methodname>
++    <term>
++     <methodname>waitForUnit</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -282,7 +301,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>waitForFile</methodname>
++    <term>
++     <methodname>waitForFile</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -291,7 +311,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>waitForOpenPort</methodname>
++    <term>
++     <methodname>waitForOpenPort</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -301,7 +322,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>waitForClosedPort</methodname>
++    <term>
++     <methodname>waitForClosedPort</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -310,7 +332,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>waitForX</methodname>
++    <term>
++     <methodname>waitForX</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -319,7 +342,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>waitForText</methodname>
++    <term>
++     <methodname>waitForText</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -336,7 +360,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>waitForWindow</methodname>
++    <term>
++     <methodname>waitForWindow</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -346,7 +371,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>copyFileFromHost</methodname>
++    <term>
++     <methodname>copyFileFromHost</methodname>
+     </term>
+     <listitem>
+      <para>
+@@ -361,7 +387,8 @@ startAll;
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><methodname>systemctl</methodname>
++    <term>
++     <methodname>systemctl</methodname>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
+index 4e1fde662d6e..6066d025adbf 100644
+--- a/nixos/doc/manual/installation/installing.xml
++++ b/nixos/doc/manual/installation/installing.xml
+@@ -16,7 +16,9 @@
+    </para>
+    <variablelist>
+     <varlistentry>
+-     <term>UEFI systems</term>
++     <term>
++      UEFI systems
++     </term>
+      <listitem>
+       <para>
+        You should boot the live CD in UEFI mode (consult your specific
+@@ -138,7 +140,9 @@
+      <listitem>
        <variablelist>
         <varlistentry>
--        <term><option>--replace</option><replaceable>s1</replaceable><replaceable>s2</replaceable>
+-        <term>UEFI systems</term>
 +        <term>
-+         <option>--replace</option><replaceable>s1</replaceable><replaceable>s2</replaceable>
-         </term>
++         UEFI systems
++        </term>
          <listitem>
           <para>
-@@ -1811,7 +1910,8 @@ makeWrapper $out/bin/foo $wrapperfile --prefix PATH : ${lib.makeBinPath [ hello
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term><option>--subst-var</option><replaceable>varName</replaceable>
-+        <term>
-+         <option>--subst-var</option><replaceable>varName</replaceable>
-         </term>
-         <listitem>
-          <para>
-@@ -1826,7 +1926,8 @@ makeWrapper $out/bin/foo $wrapperfile --prefix PATH : ${lib.makeBinPath [ hello
-         </listitem>
-        </varlistentry>
-        <varlistentry>
--        <term><option>--subst-var-by</option><replaceable>varName</replaceable><replaceable>s</replaceable>
-+        <term>
-+         <option>--subst-var-by</option><replaceable>varName</replaceable><replaceable>s</replaceable>
-         </term>
-         <listitem>
-          <para>
-@@ -1860,7 +1961,8 @@ substitute ./foo.in ./foo.out \
-     </listitem>
-    </varlistentry>
-    <varlistentry xml:id='fun-substituteInPlace'>
--    <term><function>substituteInPlace</function><replaceable>file</replaceable><replaceable>subs</replaceable>
-+    <term>
-+     <function>substituteInPlace</function><replaceable>file</replaceable><replaceable>subs</replaceable>
-     </term>
-     <listitem>
-      <para>
-@@ -1870,7 +1972,8 @@ substitute ./foo.in ./foo.out \
-     </listitem>
-    </varlistentry>
-    <varlistentry xml:id='fun-substituteAll'>
--    <term><function>substituteAll</function><replaceable>infile</replaceable><replaceable>outfile</replaceable>
-+    <term>
-+     <function>substituteAll</function><replaceable>infile</replaceable><replaceable>outfile</replaceable>
-     </term>
-     <listitem>
-      <para>
-@@ -1909,7 +2012,8 @@ echo @foo@
-     </listitem>
-    </varlistentry>
-    <varlistentry xml:id='fun-substituteAllInPlace'>
--    <term><function>substituteAllInPlace</function><replaceable>file</replaceable>
-+    <term>
-+     <function>substituteAllInPlace</function><replaceable>file</replaceable>
-     </term>
-     <listitem>
-      <para>
-@@ -1919,7 +2023,8 @@ echo @foo@
-     </listitem>
-    </varlistentry>
-    <varlistentry xml:id='fun-stripHash'>
--    <term><function>stripHash</function><replaceable>path</replaceable>
-+    <term>
-+     <function>stripHash</function><replaceable>path</replaceable>
-     </term>
-     <listitem>
-      <para>
-@@ -1939,7 +2044,8 @@ someVar=$(stripHash $name)
-     </listitem>
-    </varlistentry>
-    <varlistentry xml:id='fun-wrapProgram'>
--    <term><function>wrapProgram</function><replaceable>executable</replaceable><replaceable>makeWrapperArgs</replaceable>
-+    <term>
-+     <function>wrapProgram</function><replaceable>executable</replaceable><replaceable>makeWrapperArgs</replaceable>
-     </term>
-     <listitem>
-      <para>
-@@ -2039,7 +2145,9 @@ addEnvHooks "$hostOffset" myBashFunction
-    mechanism is only to be used as a last resort, it might be.
+           For creating boot partitions: <command>mkfs.fat</command>. Again
+@@ -178,7 +182,9 @@
+   <listitem>
     <variablelist>
      <varlistentry>
--     <term>Bintools Wrapper</term>
+-     <term>UEFI systems</term>
 +     <term>
-+      Bintools Wrapper
++      UEFI systems
 +     </term>
       <listitem>
        <para>
-        Bintools Wrapper wraps the binary utilities for a bunch of miscellaneous
-@@ -2109,7 +2217,9 @@ addEnvHooks "$hostOffset" myBashFunction
+        Mount the boot file system on <filename>/mnt/boot</filename>, e.g.
+@@ -234,7 +240,9 @@
+    </para>
+    <variablelist>
+     <varlistentry>
+-     <term>BIOS systems</term>
++     <term>
++      BIOS systems
++     </term>
+      <listitem>
+       <para>
+        You <emphasis>must</emphasis> set the option
+@@ -244,7 +252,9 @@
       </listitem>
      </varlistentry>
      <varlistentry>
--     <term>CC Wrapper</term>
+-     <term>UEFI systems</term>
 +     <term>
-+      CC Wrapper
++      UEFI systems
 +     </term>
       <listitem>
        <para>
-        CC Wrapper wraps a C toolchain for a bunch of miscellaneous purposes.
-@@ -2140,7 +2250,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>Perl</term>
-+     <term>
-+      Perl
-+     </term>
-      <listitem>
-       <para>
-        Adds the <filename>lib/site_perl</filename> subdirectory of each build
-@@ -2152,7 +2264,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>Python</term>
-+     <term>
-+      Python
-+     </term>
-      <listitem>
-       <para>
-        Adds the <filename>lib/${python.libPrefix}/site-packages</filename>
-@@ -2162,7 +2276,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>pkg-config</term>
-+     <term>
-+      pkg-config
-+     </term>
-      <listitem>
-       <para>
-        Adds the <filename>lib/pkgconfig</filename> and
-@@ -2172,7 +2288,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>Automake</term>
-+     <term>
-+      Automake
-+     </term>
-      <listitem>
-       <para>
-        Adds the <filename>share/aclocal</filename> subdirectory of each build
-@@ -2181,7 +2299,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>Autoconf</term>
-+     <term>
-+      Autoconf
-+     </term>
-      <listitem>
-       <para>
-        The <varname>autoreconfHook</varname> derivation adds
-@@ -2192,7 +2312,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>libxml2</term>
-+     <term>
-+      libxml2
-+     </term>
-      <listitem>
-       <para>
-        Adds every file named <filename>catalog.xml</filename> found under the
-@@ -2203,7 +2325,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>teTeX / TeX Live</term>
-+     <term>
-+      teTeX / TeX Live
-+     </term>
-      <listitem>
-       <para>
-        Adds the <filename>share/texmf-nix</filename> subdirectory of each build
-@@ -2212,7 +2336,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>Qt 4</term>
-+     <term>
-+      Qt 4
-+     </term>
-      <listitem>
-       <para>
-        Sets the <envar>QTDIR</envar> environment variable to Qt’s path.
-@@ -2220,7 +2346,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>gdk-pixbuf</term>
-+     <term>
-+      gdk-pixbuf
-+     </term>
-      <listitem>
-       <para>
-        Exports <envar>GDK_PIXBUF_MODULE_FILE</envar> environment variable the
-@@ -2230,7 +2358,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>GHC</term>
-+     <term>
-+      GHC
-+     </term>
-      <listitem>
-       <para>
-        Creates a temporary package database and registers every Haskell build
-@@ -2239,7 +2369,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>GStreamer</term>
-+     <term>
-+      GStreamer
-+     </term>
-      <listitem>
-       <para>
-        Adds the GStreamer plugins subdirectory of each build input to the
-@@ -2249,7 +2381,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>paxctl</term>
-+     <term>
-+      paxctl
-+     </term>
-      <listitem>
-       <para>
-        Defines the <varname>paxmark</varname> helper for setting per-executable
-@@ -2271,7 +2405,9 @@ addEnvHooks "$hostOffset" myBashFunction
-      </listitem>
-     </varlistentry>
-     <varlistentry>
--     <term>autoPatchelfHook</term>
-+     <term>
-+      autoPatchelfHook
-+     </term>
-      <listitem>
-       <para>
-        This is a special setup hook which helps in packaging proprietary
-@@ -2330,7 +2466,8 @@ addEnvHooks "$hostOffset" myBashFunction
- 
+        You <emphasis>must</emphasis> set the option
+diff --git a/nixos/doc/manual/man-nixos-build-vms.xml b/nixos/doc/manual/man-nixos-build-vms.xml
+index 02dad4c548b8..87e4f3dae869 100644
+--- a/nixos/doc/manual/man-nixos-build-vms.xml
++++ b/nixos/doc/manual/man-nixos-build-vms.xml
+@@ -12,14 +12,22 @@
+   </refname><refpurpose>build a network of virtual machines from a network of NixOS configurations</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+-  <cmdsynopsis><command>nixos-build-vms</command>
+-   <arg><option>--show-trace</option>
++  <cmdsynopsis>
++   <command>nixos-build-vms</command> 
++   <arg>
++    <option>--show-trace</option>
+    </arg>
+-   <arg><option>--no-out-link</option>
++    
++   <arg>
++    <option>--no-out-link</option>
+    </arg>
+-   <arg><option>--help</option>
++    
++   <arg>
++    <option>--help</option>
+    </arg>
+-   <arg choice="plain"><replaceable>network.nix</replaceable>
++    
++   <arg choice="plain">
++    <replaceable>network.nix</replaceable>
+    </arg>
+   </cmdsynopsis>
+  </refsynopsisdiv>
+@@ -78,7 +86,8 @@
+   </para>
    <variablelist>
     <varlistentry>
--    <term><varname>format</varname>
+-    <term><option>--show-trace</option>
 +    <term>
-+     <varname>format</varname>
++     <option>--show-trace</option>
      </term>
      <listitem>
       <para>
-@@ -2354,7 +2491,8 @@ cc1plus: some warnings being treated as errors
+@@ -87,7 +96,8 @@
      </listitem>
     </varlistentry>
     <varlistentry>
--    <term><varname>stackprotector</varname>
+-    <term><option>--no-out-link</option>
 +    <term>
-+     <varname>stackprotector</varname>
++     <option>--no-out-link</option>
      </term>
      <listitem>
       <para>
-@@ -2375,7 +2513,8 @@ bin/blib.a(bios_console.o): In function `bios_handle_cup':
+@@ -96,7 +106,8 @@
      </listitem>
     </varlistentry>
     <varlistentry>
--    <term><varname>fortify</varname>
+-    <term><option>-h</option>, <option>--help</option>
 +    <term>
-+     <varname>fortify</varname>
++     <option>-h</option>, <option>--help</option>
      </term>
      <listitem>
       <para>
-@@ -2415,7 +2554,8 @@ fcntl2.h:50:4: error: call to '__open_missing_mode' declared with attribute erro
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>pic</varname>
-+    <term>
-+     <varname>pic</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -2439,7 +2579,8 @@ ccbLfRgg.s:33: Error: missing or invalid displacement expression `private_key_le
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>strictoverflow</varname>
-+    <term>
-+     <varname>strictoverflow</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -2457,7 +2598,8 @@ ccbLfRgg.s:33: Error: missing or invalid displacement expression `private_key_le
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>relro</varname>
-+    <term>
-+     <varname>relro</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -2477,7 +2619,8 @@ ccbLfRgg.s:33: Error: missing or invalid displacement expression `private_key_le
-     </listitem>
-    </varlistentry>
-    <varlistentry>
--    <term><varname>bindnow</varname>
-+    <term>
-+     <varname>bindnow</varname>
-     </term>
-     <listitem>
-      <para>
-@@ -2509,7 +2652,8 @@ intel_drv.so: undefined symbol: vgaHWFreeHWRec
- 
+diff --git a/nixos/doc/manual/man-nixos-enter.xml b/nixos/doc/manual/man-nixos-enter.xml
+index 7db4b72ee36e..42edaa1ae5b6 100644
+--- a/nixos/doc/manual/man-nixos-enter.xml
++++ b/nixos/doc/manual/man-nixos-enter.xml
+@@ -12,26 +12,40 @@
+   </refname><refpurpose>run a command in a NixOS chroot environment</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+-  <cmdsynopsis><command>nixos-enter</command>
++  <cmdsynopsis>
++   <command>nixos-enter</command> 
+    <arg>
+-    <arg choice='plain'><option>--root</option>
+-    </arg><replaceable>root</replaceable>
++    <arg choice='plain'>
++     <option>--root</option>
++    </arg>
++     <replaceable>root</replaceable>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--system</option>
+-    </arg><replaceable>system</replaceable>
++    <arg choice='plain'>
++     <option>--system</option>
++    </arg>
++     <replaceable>system</replaceable>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>-c</option>
+-    </arg><replaceable>shell-command</replaceable>
++    <arg choice='plain'>
++     <option>-c</option>
++    </arg>
++     <replaceable>shell-command</replaceable>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--help</option>
++    <arg choice='plain'>
++     <option>--help</option>
+     </arg>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--</option>
+-    </arg><replaceable>arguments</replaceable>
++    <arg choice='plain'>
++     <option>--</option>
++    </arg>
++     <replaceable>arguments</replaceable>
+    </arg>
+   </cmdsynopsis>
+  </refsynopsisdiv>
+@@ -50,7 +64,8 @@
+   </para>
    <variablelist>
     <varlistentry>
--    <term><varname>pie</varname>
+-    <term><option>--root</option>
 +    <term>
-+     <varname>pie</varname>
++     <option>--root</option>
      </term>
      <listitem>
       <para>
+@@ -60,7 +75,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--system</option>
++    <term>
++     <option>--system</option>
+     </term>
+     <listitem>
+      <para>
+@@ -72,9 +88,11 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--command</option>
++    <term>
++     <option>--command</option>
+     </term>
+-    <term><option>-c</option>
++    <term>
++     <option>-c</option>
+     </term>
+     <listitem>
+      <para>
+@@ -83,7 +101,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--</option>
++    <term>
++     <option>--</option>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/man-nixos-generate-config.xml b/nixos/doc/manual/man-nixos-generate-config.xml
+index 8bf90f452db6..1227873f5780 100644
+--- a/nixos/doc/manual/man-nixos-generate-config.xml
++++ b/nixos/doc/manual/man-nixos-generate-config.xml
+@@ -12,16 +12,24 @@
+   </refname><refpurpose>generate NixOS configuration modules</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+-  <cmdsynopsis><command>nixos-generate-config</command>
+-   <arg><option>--force</option>
++  <cmdsynopsis>
++   <command>nixos-generate-config</command> 
++   <arg>
++    <option>--force</option>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--root</option>
+-    </arg><replaceable>root</replaceable>
++    <arg choice='plain'>
++     <option>--root</option>
++    </arg>
++     <replaceable>root</replaceable>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--dir</option>
+-    </arg><replaceable>dir</replaceable>
++    <arg choice='plain'>
++     <option>--dir</option>
++    </arg>
++     <replaceable>dir</replaceable>
+    </arg>
+   </cmdsynopsis>
+  </refsynopsisdiv>
+@@ -31,7 +39,8 @@
+    This command writes two NixOS configuration modules:
+    <variablelist>
+     <varlistentry>
+-     <term><option>/etc/nixos/hardware-configuration.nix</option>
++     <term>
++      <option>/etc/nixos/hardware-configuration.nix</option>
+      </term>
+      <listitem>
+       <para>
+@@ -53,7 +62,8 @@
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><option>/etc/nixos/configuration.nix</option>
++     <term>
++      <option>/etc/nixos/configuration.nix</option>
+      </term>
+      <listitem>
+       <para>
+@@ -74,7 +84,8 @@
+   </para>
+   <variablelist>
+    <varlistentry>
+-    <term><option>--root</option>
++    <term>
++     <option>--root</option>
+     </term>
+     <listitem>
+      <para>
+@@ -88,7 +99,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--dir</option>
++    <term>
++     <option>--dir</option>
+     </term>
+     <listitem>
+      <para>
+@@ -99,7 +111,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--force</option>
++    <term>
++     <option>--force</option>
+     </term>
+     <listitem>
+      <para>
+@@ -109,7 +122,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--no-filesystems</option>
++    <term>
++     <option>--no-filesystems</option>
+     </term>
+     <listitem>
+      <para>
+@@ -119,7 +133,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--show-hardware-config</option>
++    <term>
++     <option>--show-hardware-config</option>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/man-nixos-install.xml b/nixos/doc/manual/man-nixos-install.xml
+index 2d45e83a863f..34b3eef8b212 100644
+--- a/nixos/doc/manual/man-nixos-install.xml
++++ b/nixos/doc/manual/man-nixos-install.xml
+@@ -12,47 +12,76 @@
+   </refname><refpurpose>install bootloader and NixOS</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+-  <cmdsynopsis><command>nixos-install</command>
++  <cmdsynopsis>
++   <command>nixos-install</command> 
+    <arg>
+-    <arg choice='plain'><option>-I</option>
+-    </arg><replaceable>path</replaceable>
++    <arg choice='plain'>
++     <option>-I</option>
++    </arg>
++     <replaceable>path</replaceable>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--root</option>
+-    </arg><replaceable>root</replaceable>
++    <arg choice='plain'>
++     <option>--root</option>
++    </arg>
++     <replaceable>root</replaceable>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--system</option>
+-    </arg><replaceable>path</replaceable>
++    <arg choice='plain'>
++     <option>--system</option>
++    </arg>
++     <replaceable>path</replaceable>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--no-channel-copy</option>
++    <arg choice='plain'>
++     <option>--no-channel-copy</option>
+     </arg>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--no-root-passwd</option>
++    <arg choice='plain'>
++     <option>--no-root-passwd</option>
+     </arg>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--no-bootloader</option>
++    <arg choice='plain'>
++     <option>--no-bootloader</option>
+     </arg>
+    </arg>
+-   <arg><group choice='req'>
+-    <arg choice='plain'><option>--max-jobs</option>
++    
++   <arg>
++    <group choice='req'> 
++    <arg choice='plain'>
++     <option>--max-jobs</option>
+     </arg>
+-    <arg choice='plain'><option>-j</option>
+-    </arg></group><replaceable>number</replaceable>
++     
++    <arg choice='plain'>
++     <option>-j</option>
++    </arg>
++     </group><replaceable>number</replaceable>
+    </arg>
+-   <arg><option>--cores</option><replaceable>number</replaceable>
++    
++   <arg>
++    <option>--cores</option><replaceable>number</replaceable>
+    </arg>
+-   <arg><option>--option</option><replaceable>name</replaceable><replaceable>value</replaceable>
++    
++   <arg>
++    <option>--option</option><replaceable>name</replaceable><replaceable>value</replaceable>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--show-trace</option>
++    <arg choice='plain'>
++     <option>--show-trace</option>
+     </arg>
+    </arg>
++    
+    <arg>
+-    <arg choice='plain'><option>--help</option>
++    <arg choice='plain'>
++     <option>--help</option>
+     </arg>
+    </arg>
+   </cmdsynopsis>
+@@ -106,7 +135,8 @@
+   </para>
+   <variablelist>
+    <varlistentry>
+-    <term><option>--root</option>
++    <term>
++     <option>--root</option>
+     </term>
+     <listitem>
+      <para>
+@@ -117,7 +147,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--system</option>
++    <term>
++     <option>--system</option>
+     </term>
+     <listitem>
+      <para>
+@@ -135,7 +166,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>-I</option>
++    <term>
++     <option>-I</option>
+     </term>
+     <listitem>
+      <para>
+@@ -147,9 +179,11 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--max-jobs</option>
++    <term>
++     <option>--max-jobs</option>
+     </term>
+-    <term><option>-j</option>
++    <term>
++     <option>-j</option>
+     </term>
+     <listitem>
+      <para>
+@@ -160,7 +194,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--cores</option>
++    <term>
++     <option>--cores</option>
+     </term>
+     <listitem>
+      <para>
+@@ -177,7 +212,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--option</option><replaceable>name</replaceable><replaceable>value</replaceable>
++    <term>
++     <option>--option</option><replaceable>name</replaceable><replaceable>value</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -187,7 +223,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--show-trace</option>
++    <term>
++     <option>--show-trace</option>
+     </term>
+     <listitem>
+      <para>
+@@ -197,7 +234,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--help</option>
++    <term>
++     <option>--help</option>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/man-nixos-option.xml b/nixos/doc/manual/man-nixos-option.xml
+index c22c3811dedf..e087a18eba8f 100644
+--- a/nixos/doc/manual/man-nixos-option.xml
++++ b/nixos/doc/manual/man-nixos-option.xml
+@@ -12,14 +12,22 @@
+   </refname><refpurpose>inspect a NixOS configuration</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+-  <cmdsynopsis><command>nixos-option</command>
+-   <arg><option>-I</option><replaceable>path</replaceable>
++  <cmdsynopsis>
++   <command>nixos-option</command> 
++   <arg>
++    <option>-I</option><replaceable>path</replaceable>
+    </arg>
+-   <arg><option>--verbose</option>
++    
++   <arg>
++    <option>--verbose</option>
+    </arg>
+-   <arg><option>--xml</option>
++    
++   <arg>
++    <option>--xml</option>
+    </arg>
+-   <arg choice="plain"><replaceable>option.name</replaceable>
++    
++   <arg choice="plain">
++    <replaceable>option.name</replaceable>
+    </arg>
+   </cmdsynopsis>
+  </refsynopsisdiv>
+@@ -42,7 +50,8 @@
+   </para>
+   <variablelist>
+    <varlistentry>
+-    <term><option>-I</option><replaceable>path</replaceable>
++    <term>
++     <option>-I</option><replaceable>path</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -52,7 +61,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--verbose</option>
++    <term>
++     <option>--verbose</option>
+     </term>
+     <listitem>
+      <para>
+@@ -62,7 +72,8 @@
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--xml</option>
++    <term>
++     <option>--xml</option>
+     </term>
+     <listitem>
+      <para>
+@@ -76,7 +87,8 @@
+   <title>Environment</title>
+   <variablelist>
+    <varlistentry>
+-    <term><envar>NIXOS_CONFIG</envar>
++    <term>
++     <envar>NIXOS_CONFIG</envar>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index e1a2c7108d18..1dbcfd329bcd 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -12,43 +12,75 @@
+   </refname><refpurpose>reconfigure a NixOS machine</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+-  <cmdsynopsis><command>nixos-rebuild</command><group choice='req'>
+-   <arg choice='plain'><option>switch</option>
++  <cmdsynopsis>
++   <command>nixos-rebuild</command><group choice='req'> 
++   <arg choice='plain'>
++    <option>switch</option>
+    </arg>
+-   <arg choice='plain'><option>boot</option>
++    
++   <arg choice='plain'>
++    <option>boot</option>
+    </arg>
+-   <arg choice='plain'><option>test</option>
++    
++   <arg choice='plain'>
++    <option>test</option>
+    </arg>
+-   <arg choice='plain'><option>build</option>
++    
++   <arg choice='plain'>
++    <option>build</option>
+    </arg>
+-   <arg choice='plain'><option>dry-build</option>
++    
++   <arg choice='plain'>
++    <option>dry-build</option>
+    </arg>
+-   <arg choice='plain'><option>dry-activate</option>
++    
++   <arg choice='plain'>
++    <option>dry-activate</option>
+    </arg>
+-   <arg choice='plain'><option>build-vm</option>
++    
++   <arg choice='plain'>
++    <option>build-vm</option>
+    </arg>
+-   <arg choice='plain'><option>build-vm-with-bootloader</option>
+-   </arg></group>
++    
++   <arg choice='plain'>
++    <option>build-vm-with-bootloader</option>
++   </arg>
++    </group>
+    <sbr />
+-   <arg><option>--upgrade</option>
++   <arg>
++    <option>--upgrade</option>
+    </arg>
+-   <arg><option>--install-bootloader</option>
++    
++   <arg>
++    <option>--install-bootloader</option>
+    </arg>
+-   <arg><option>--no-build-nix</option>
++    
++   <arg>
++    <option>--no-build-nix</option>
+    </arg>
+-   <arg><option>--fast</option>
++    
++   <arg>
++    <option>--fast</option>
+    </arg>
+-   <arg><option>--rollback</option>
++    
++   <arg>
++    <option>--rollback</option>
+    </arg>
+    <sbr />
+-   <arg><group choice='req'>
+-    <arg choice='plain'><option>--profile-name</option>
++   <arg>
++    <group choice='req'> 
++    <arg choice='plain'>
++     <option>--profile-name</option>
++    </arg>
++     
++    <arg choice='plain'>
++     <option>-p</option>
+     </arg>
+-    <arg choice='plain'><option>-p</option>
+-    </arg></group><replaceable>name</replaceable>
++     </group><replaceable>name</replaceable>
+    </arg>
+    <sbr />
+-   <arg><option>--show-trace</option>
++   <arg>
++    <option>--show-trace</option>
+    </arg>
+   </cmdsynopsis>
+  </refsynopsisdiv>
+@@ -68,7 +100,8 @@
+    operation. It must be one of the following:
+    <variablelist>
+     <varlistentry>
+-     <term><option>switch</option>
++     <term>
++      <option>switch</option>
+      </term>
+      <listitem>
+       <para>
+@@ -82,7 +115,8 @@
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><option>boot</option>
++     <term>
++      <option>boot</option>
+      </term>
+      <listitem>
+       <para>
+@@ -94,7 +128,8 @@
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><option>test</option>
++     <term>
++      <option>test</option>
+      </term>
+      <listitem>
+       <para>
+@@ -107,7 +142,8 @@
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><option>build</option>
++     <term>
++      <option>build</option>
+      </term>
+      <listitem>
+       <para>
+@@ -124,7 +160,8 @@ $ nix-build /path/to/nixpkgs/nixos -A system
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><option>dry-build</option>
++     <term>
++      <option>dry-build</option>
+      </term>
+      <listitem>
+       <para>
+@@ -134,7 +171,8 @@ $ nix-build /path/to/nixpkgs/nixos -A system
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><option>dry-activate</option>
++     <term>
++      <option>dry-activate</option>
+      </term>
+      <listitem>
+       <para>
+@@ -147,7 +185,8 @@ $ nix-build /path/to/nixpkgs/nixos -A system
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><option>build-vm</option>
++     <term>
++      <option>build-vm</option>
+      </term>
+      <listitem>
+       <para>
+@@ -186,7 +225,8 @@ $ ./result/bin/run-*-vm
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><option>build-vm-with-bootloader</option>
++     <term>
++      <option>build-vm-with-bootloader</option>
+      </term>
+      <listitem>
+       <para>
+@@ -213,7 +253,8 @@ $ ./result/bin/run-*-vm
+   </para>
+   <variablelist>
+    <varlistentry>
+-    <term><option>--upgrade</option>
++    <term>
++     <option>--upgrade</option>
+     </term>
+     <listitem>
+      <para>
+@@ -222,7 +263,8 @@ $ ./result/bin/run-*-vm
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--install-bootloader</option>
++    <term>
++     <option>--install-bootloader</option>
+     </term>
+     <listitem>
+      <para>
+@@ -232,7 +274,8 @@ $ ./result/bin/run-*-vm
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--no-build-nix</option>
++    <term>
++     <option>--no-build-nix</option>
+     </term>
+     <listitem>
+      <para>
+@@ -246,7 +289,8 @@ $ ./result/bin/run-*-vm
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--fast</option>
++    <term>
++     <option>--fast</option>
+     </term>
+     <listitem>
+      <para>
+@@ -258,7 +302,8 @@ $ ./result/bin/run-*-vm
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--rollback</option>
++    <term>
++     <option>--rollback</option>
+     </term>
+     <listitem>
+      <para>
+@@ -271,9 +316,11 @@ $ ./result/bin/run-*-vm
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--profile-name</option>
++    <term>
++     <option>--profile-name</option>
+     </term>
+-    <term><option>-p</option>
++    <term>
++     <option>-p</option>
+     </term>
+     <listitem>
+      <para>
+@@ -299,7 +346,8 @@ $ nixos-rebuild switch -p test -I nixos-config=./test.nix
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--build-host</option>
++    <term>
++     <option>--build-host</option>
+     </term>
+     <listitem>
+      <para>
+@@ -323,7 +371,8 @@ $ nixos-rebuild switch -p test -I nixos-config=./test.nix
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><option>--target-host</option>
++    <term>
++     <option>--target-host</option>
+     </term>
+     <listitem>
+      <para>
+@@ -361,7 +410,8 @@ $ nixos-rebuild switch -p test -I nixos-config=./test.nix
+   <title>Environment</title>
+   <variablelist>
+    <varlistentry>
+-    <term><envar>NIXOS_CONFIG</envar>
++    <term>
++     <envar>NIXOS_CONFIG</envar>
+     </term>
+     <listitem>
+      <para>
+@@ -371,7 +421,8 @@ $ nixos-rebuild switch -p test -I nixos-config=./test.nix
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><envar>NIX_SSHOPTS</envar>
++    <term>
++     <envar>NIX_SSHOPTS</envar>
+     </term>
+     <listitem>
+      <para>
+@@ -386,7 +437,8 @@ $ nixos-rebuild switch -p test -I nixos-config=./test.nix
+   <title>Files</title>
+   <variablelist>
+    <varlistentry>
+-    <term><filename>/run/current-system</filename>
++    <term>
++     <filename>/run/current-system</filename>
+     </term>
+     <listitem>
+      <para>
+@@ -395,7 +447,8 @@ $ nixos-rebuild switch -p test -I nixos-config=./test.nix
+     </listitem>
+    </varlistentry>
+    <varlistentry>
+-    <term><filename>/nix/var/nix/profiles/system</filename>
++    <term>
++     <filename>/nix/var/nix/profiles/system</filename>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/man-nixos-version.xml b/nixos/doc/manual/man-nixos-version.xml
+index c173bce19136..931c4a5ad029 100644
+--- a/nixos/doc/manual/man-nixos-version.xml
++++ b/nixos/doc/manual/man-nixos-version.xml
+@@ -11,10 +11,14 @@
+   </refname><refpurpose>show the NixOS version</refpurpose>
+  </refnamediv>
+  <refsynopsisdiv>
+-  <cmdsynopsis><command>nixos-version</command>
+-   <arg><option>--hash</option>
++  <cmdsynopsis>
++   <command>nixos-version</command> 
++   <arg>
++    <option>--hash</option>
+    </arg>
+-   <arg><option>--revision</option>
++    
++   <arg>
++    <option>--revision</option>
+    </arg>
+   </cmdsynopsis>
+  </refsynopsisdiv>
+@@ -29,7 +33,8 @@
+    The version consists of the following elements:
+    <variablelist>
+     <varlistentry>
+-     <term><literal>16.03</literal>
++     <term>
++      <literal>16.03</literal>
+      </term>
+      <listitem>
+       <para>
+@@ -39,7 +44,8 @@
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><literal>1011</literal>
++     <term>
++      <literal>1011</literal>
+      </term>
+      <listitem>
+       <para>
+@@ -53,7 +59,8 @@
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><literal>6317da4</literal>
++     <term>
++      <literal>6317da4</literal>
+      </term>
+      <listitem>
+       <para>
+@@ -63,7 +70,8 @@
+      </listitem>
+     </varlistentry>
+     <varlistentry>
+-     <term><literal>Emu</literal>
++     <term>
++      <literal>Emu</literal>
+      </term>
+      <listitem>
+       <para>
+@@ -83,9 +91,11 @@
+   </para>
+   <variablelist>
+    <varlistentry>
+-    <term><option>--hash</option>
++    <term>
++     <option>--hash</option>
+     </term>
+-    <term><option>--revision</option>
++    <term>
++     <option>--revision</option>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/release-notes/rl-1509.xml b/nixos/doc/manual/release-notes/rl-1509.xml
+index 734bc076b852..2465f370cf13 100644
+--- a/nixos/doc/manual/release-notes/rl-1509.xml
++++ b/nixos/doc/manual/release-notes/rl-1509.xml
+@@ -435,11 +435,11 @@ system.autoUpgrade.enable = true;
+ <programlisting>
+ system.nixos.stateVersion = "14.12";
+ </programlisting>
+-     The new option <option>system.nixos.stateVersion</option> ensures that certain
+-     configuration changes that could break existing systems (such as the
+-     <command>sshd</command> host key setting) will maintain compatibility with
+-     the specified NixOS release. NixOps sets the state version of existing
+-     deployments automatically.
++     The new option <option>system.nixos.stateVersion</option> ensures that
++     certain configuration changes that could break existing systems (such as
++     the <command>sshd</command> host key setting) will maintain compatibility
++     with the specified NixOS release. NixOps sets the state version of
++     existing deployments automatically.
+     </para>
+    </listitem>
+    <listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+index 35dc69515ffd..ae0f35046fff 100644
+--- a/nixos/doc/manual/release-notes/rl-1809.xml
++++ b/nixos/doc/manual/release-notes/rl-1809.xml
+@@ -53,10 +53,12 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+ 
+   <itemizedlist>
+    <listitem>
+-     <para>When enabled the <literal>iproute2</literal> will copy the files
+-       expected by ip route (e.g., <filename>rt_tables</filename>) in
+-       <filename>/run/iproute2</filename>. This allows to write aliases for
+-       routing tables for instance.</para>
++    <para>
++     When enabled the <literal>iproute2</literal> will copy the files expected
++     by ip route (e.g., <filename>rt_tables</filename>) in
++     <filename>/run/iproute2</filename>. This allows to write aliases for
++     routing tables for instance.
++    </para>
+    </listitem>
+   </itemizedlist>
+  </section>
+@@ -99,20 +101,24 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+    </listitem>
+    <listitem>
+     <para>
+-     The <varname>services.docker-registry.extraConfig</varname> object doesn't contain
+-     environment variables anymore. Instead it needs to provide an object structure
+-     that can be mapped onto the YAML configuration defined in <link xlink:href="https://github.com/docker/distribution/blob/v2.6.2/docs/configuration.md">the <varname>docker/distribution</varname> docs</link>.
++     The <varname>services.docker-registry.extraConfig</varname> object doesn't
++     contain environment variables anymore. Instead it needs to provide an
++     object structure that can be mapped onto the YAML configuration defined in
++     <link xlink:href="https://github.com/docker/distribution/blob/v2.6.2/docs/configuration.md">the
++     <varname>docker/distribution</varname> docs</link>.
+     </para>
+    </listitem>
+    <listitem>
+     <para>
+-     <literal>gnucash</literal> has changed from version 2.4 to 3.x.
+-     If you've been using <literal>gnucash</literal> (version 2.4) instead of
+-     <literal>gnucash26</literal> (version 2.6) you must open your Gnucash 
+-     data file(s) with <literal>gnucash26</literal> and then save them to
+-     upgrade the file format. Then you may use your data file(s) with
+-     Gnucash 3.x. See the upgrade <link xlink:href="https://wiki.gnucash.org/wiki/FAQ#Using_Different_Versions.2C_Up_And_Downgrade">documentation</link>.
+-     Gnucash 2.4 is still available under the attribute <literal>gnucash24</literal>.
++     <literal>gnucash</literal> has changed from version 2.4 to 3.x. If you've
++     been using <literal>gnucash</literal> (version 2.4) instead of
++     <literal>gnucash26</literal> (version 2.6) you must open your Gnucash data
++     file(s) with <literal>gnucash26</literal> and then save them to upgrade
++     the file format. Then you may use your data file(s) with Gnucash 3.x. See
++     the upgrade
++     <link xlink:href="https://wiki.gnucash.org/wiki/FAQ#Using_Different_Versions.2C_Up_And_Downgrade">documentation</link>.
++     Gnucash 2.4 is still available under the attribute
++     <literal>gnucash24</literal>.
+     </para>
+    </listitem>
+   </itemizedlist>
+@@ -128,9 +134,9 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+   <itemizedlist>
+    <listitem>
+     <para>
+-     <literal>dockerTools.pullImage</literal> relies on image digest
+-     instead of image tag to download the image. The
+-     <literal>sha256</literal> of a pulled image has to be updated.
++     <literal>dockerTools.pullImage</literal> relies on image digest instead of
++     image tag to download the image. The <literal>sha256</literal> of a pulled
++     image has to be updated.
+     </para>
+    </listitem>
+    <listitem>
+@@ -187,32 +193,40 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+     <para>
+      The module for <option>security.dhparams</option> has two new options now:
+     </para>
+-
+     <variablelist>
+      <varlistentry>
+-      <term><option>security.dhparams.stateless</option></term>
+-      <listitem><para>
+-       Puts the generated Diffie-Hellman parameters into the Nix store instead
+-       of managing them in a stateful manner in
+-       <filename class="directory">/var/lib/dhparams</filename>.
+-      </para></listitem>
++      <term>
++       <option>security.dhparams.stateless</option>
++      </term>
++      <listitem>
++       <para>
++        Puts the generated Diffie-Hellman parameters into the Nix store instead
++        of managing them in a stateful manner in
++        <filename class="directory">/var/lib/dhparams</filename>.
++       </para>
++      </listitem>
+      </varlistentry>
+      <varlistentry>
+-      <term><option>security.dhparams.defaultBitSize</option></term>
+-      <listitem><para>
+-       The default bit size to use for the generated Diffie-Hellman parameters.
+-      </para></listitem>
++      <term>
++       <option>security.dhparams.defaultBitSize</option>
++      </term>
++      <listitem>
++       <para>
++        The default bit size to use for the generated Diffie-Hellman
++        parameters.
++       </para>
++      </listitem>
+      </varlistentry>
+     </variablelist>
+-
+-    <note><para>
+-     The path to the actual generated parameter files should now be queried
+-     using
+-     <literal>config.security.dhparams.params.<replaceable>name</replaceable>.path</literal>
+-     because it might be either in the Nix store or in a directory configured
+-     by <option>security.dhparams.path</option>.
+-    </para></note>
+-
++    <note>
++     <para>
++      The path to the actual generated parameter files should now be queried
++      using
++      <literal>config.security.dhparams.params.<replaceable>name</replaceable>.path</literal>
++      because it might be either in the Nix store or in a directory configured
++      by <option>security.dhparams.path</option>.
++     </para>
++    </note>
+     <note>
+      <title>For developers:</title>
+      <para>
+@@ -237,20 +251,23 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+    </listitem>
+    <listitem>
+     <para>
+-     <literal>networking.networkmanager.useDnsmasq</literal> has been deprecated. Use
+-     <literal>networking.networkmanager.dns</literal> instead.
++     <literal>networking.networkmanager.useDnsmasq</literal> has been
++     deprecated. Use <literal>networking.networkmanager.dns</literal> instead.
+     </para>
+    </listitem>
+    <listitem>
+     <para>
+-     The option <varname>services.kubernetes.apiserver.admissionControl</varname>
+-     was renamed to <varname>services.kubernetes.apiserver.enableAdmissionPlugins</varname>.
++     The option
++     <varname>services.kubernetes.apiserver.admissionControl</varname> was
++     renamed to
++     <varname>services.kubernetes.apiserver.enableAdmissionPlugins</varname>.
+     </para>
+    </listitem>
+    <listitem>
+     <para>
+      Recommented way to access the Kubernetes Dashboard is with HTTPS (TLS)
+-     Therefore; public service port for the dashboard has changed to 443 (container port 8443) and scheme to https.
++     Therefore; public service port for the dashboard has changed to 443
++     (container port 8443) and scheme to https.
+     </para>
+    </listitem>
+   </itemizedlist>
