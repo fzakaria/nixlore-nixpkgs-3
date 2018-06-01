@@ -1,112 +1,191 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] doc: Fixes squishedtogether definitions.
-Date: Fri, 01 Jun 2018 01:48:59 +0000
-Message-ID: <41344.patch.eeea0ff82f1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/doc+man: Fixes squishedtogether definitions.
+Date: Fri, 01 Jun 2018 01:49:00 +0000
+Message-ID: <41344.patch.3a33c586dc66@nixpkgs.nixlore.dev>
 In-Reply-To: <41344@nixpkgs.nixlore.dev>
 References: <41344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41344/commits/eeea0ff82f1bcd0456eaf868bfda692f0c1db2aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41344/commits/3a33c586dc6698ae48af51afdd534c4cfc3a387e
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv.xml | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ nixos/doc/manual/development/option-types.xml | 22 +++++++++----------
+ nixos/doc/manual/man-nixos-install.xml        |  8 +++----
+ nixos/doc/manual/man-nixos-option.xml         |  4 ++--
+ nixos/doc/manual/man-nixos-rebuild.xml        |  2 +-
+ 4 files changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 678e30a9cb3a..6728f7fa06a8 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -1840,7 +1840,7 @@ set debug-file-directory ~/.nix-profile/lib/debug
+diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
+index 62e68ecd66c6..871cf959ba5c 100644
+--- a/nixos/doc/manual/development/option-types.xml
++++ b/nixos/doc/manual/development/option-types.xml
+@@ -196,7 +196,7 @@
    <variablelist>
-    <varlistentry xml:id='fun-makeWrapper'>
+    <varlistentry>
      <term>
--     <function>makeWrapper</function><replaceable>executable</replaceable><replaceable>wrapperfile</replaceable><replaceable>args</replaceable>
-+     <function>makeWrapper</function> <replaceable>executable</replaceable> <replaceable>wrapperfile</replaceable> <replaceable>args</replaceable>
+-     <varname>types.enum</varname><replaceable>l</replaceable>
++     <varname>types.enum</varname> <replaceable>l</replaceable>
      </term>
      <listitem>
       <para>
-@@ -1866,7 +1866,7 @@ makeWrapper $out/bin/foo $wrapperfile --prefix PATH : ${lib.makeBinPath [ hello
+@@ -208,7 +208,7 @@
     </varlistentry>
-    <varlistentry xml:id='fun-substitute'>
+    <varlistentry>
      <term>
--     <function>substitute</function><replaceable>infile</replaceable><replaceable>outfile</replaceable><replaceable>subs</replaceable>
-+     <function>substitute</function> <replaceable>infile</replaceable> <replaceable>outfile</replaceable> <replaceable>subs</replaceable>
+-     <varname>types.separatedString</varname><replaceable>sep</replaceable>
++     <varname>types.separatedString</varname> <replaceable>sep</replaceable>
      </term>
      <listitem>
       <para>
-@@ -1877,7 +1877,7 @@ makeWrapper $out/bin/foo $wrapperfile --prefix PATH : ${lib.makeBinPath [ hello
-       <variablelist>
-        <varlistentry>
-         <term>
--         <option>--replace</option><replaceable>s1</replaceable><replaceable>s2</replaceable>
-+         <option>--replace</option> <replaceable>s1</replaceable> <replaceable>s2</replaceable>
-         </term>
-         <listitem>
-          <para>
-@@ -1888,7 +1888,7 @@ makeWrapper $out/bin/foo $wrapperfile --prefix PATH : ${lib.makeBinPath [ hello
-        </varlistentry>
-        <varlistentry>
-         <term>
--         <option>--subst-var</option><replaceable>varName</replaceable>
-+         <option>--subst-var</option> <replaceable>varName</replaceable>
-         </term>
-         <listitem>
-          <para>
-@@ -1904,7 +1904,7 @@ makeWrapper $out/bin/foo $wrapperfile --prefix PATH : ${lib.makeBinPath [ hello
-        </varlistentry>
-        <varlistentry>
-         <term>
--         <option>--subst-var-by</option><replaceable>varName</replaceable><replaceable>s</replaceable>
-+         <option>--subst-var-by</option> <replaceable>varName</replaceable> <replaceable>s</replaceable>
-         </term>
-         <listitem>
-          <para>
-@@ -1939,7 +1939,7 @@ substitute ./foo.in ./foo.out \
+@@ -219,7 +219,7 @@
     </varlistentry>
-    <varlistentry xml:id='fun-substituteInPlace'>
+    <varlistentry>
      <term>
--     <function>substituteInPlace</function><replaceable>file</replaceable><replaceable>subs</replaceable>
-+     <function>substituteInPlace</function> <replaceable>file</replaceable> <replaceable>subs</replaceable>
+-     <varname>types.ints.between</varname><replaceable>lowest</replaceable><replaceable>highest</replaceable>
++     <varname>types.ints.between</varname> <replaceable>lowest</replaceable> <replaceable>highest</replaceable>
      </term>
      <listitem>
       <para>
-@@ -1950,7 +1950,7 @@ substitute ./foo.in ./foo.out \
+@@ -231,7 +231,7 @@
     </varlistentry>
-    <varlistentry xml:id='fun-substituteAll'>
+    <varlistentry>
      <term>
--     <function>substituteAll</function><replaceable>infile</replaceable><replaceable>outfile</replaceable>
-+     <function>substituteAll</function> <replaceable>infile</replaceable> <replaceable>outfile</replaceable>
+-     <varname>types.submodule</varname><replaceable>o</replaceable>
++     <varname>types.submodule</varname> <replaceable>o</replaceable>
      </term>
      <listitem>
       <para>
-@@ -1990,7 +1990,7 @@ echo @foo@
+@@ -259,7 +259,7 @@
+   <variablelist>
+    <varlistentry>
+     <term>
+-     <varname>types.listOf</varname><replaceable>t</replaceable>
++     <varname>types.listOf</varname> <replaceable>t</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -270,7 +270,7 @@
     </varlistentry>
-    <varlistentry xml:id='fun-substituteAllInPlace'>
+    <varlistentry>
      <term>
--     <function>substituteAllInPlace</function><replaceable>file</replaceable>
-+     <function>substituteAllInPlace</function> <replaceable>file</replaceable>
+-     <varname>types.attrsOf</varname><replaceable>t</replaceable>
++     <varname>types.attrsOf</varname> <replaceable>t</replaceable>
      </term>
      <listitem>
       <para>
-@@ -2001,7 +2001,7 @@ echo @foo@
+@@ -282,7 +282,7 @@
     </varlistentry>
-    <varlistentry xml:id='fun-stripHash'>
+    <varlistentry>
      <term>
--     <function>stripHash</function><replaceable>path</replaceable>
-+     <function>stripHash</function> <replaceable>path</replaceable>
+-     <varname>types.loaOf</varname><replaceable>t</replaceable>
++     <varname>types.loaOf</varname> <replaceable>t</replaceable>
      </term>
      <listitem>
       <para>
-@@ -2022,7 +2022,7 @@ someVar=$(stripHash $name)
+@@ -293,7 +293,7 @@
     </varlistentry>
-    <varlistentry xml:id='fun-wrapProgram'>
+    <varlistentry>
      <term>
--     <function>wrapProgram</function><replaceable>executable</replaceable><replaceable>makeWrapperArgs</replaceable>
-+     <function>wrapProgram</function> <replaceable>executable</replaceable> <replaceable>makeWrapperArgs</replaceable>
+-     <varname>types.nullOr</varname><replaceable>t</replaceable>
++     <varname>types.nullOr</varname> <replaceable>t</replaceable>
      </term>
      <listitem>
       <para>
+@@ -304,7 +304,7 @@
+    </varlistentry>
+    <varlistentry>
+     <term>
+-     <varname>types.uniq</varname><replaceable>t</replaceable>
++     <varname>types.uniq</varname> <replaceable>t</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -315,7 +315,7 @@
+    </varlistentry>
+    <varlistentry>
+     <term>
+-     <varname>types.either</varname><replaceable>t1</replaceable><replaceable>t2</replaceable>
++     <varname>types.either</varname> <replaceable>t1</replaceable> <replaceable>t2</replaceable>
+     </term>
+     <listitem>
+      <para>
+@@ -327,7 +327,7 @@
+    </varlistentry>
+    <varlistentry>
+     <term>
+-     <varname>types.coercedTo</varname><replaceable>from</replaceable><replaceable>f</replaceable><replaceable>to</replaceable>
++     <varname>types.coercedTo</varname> <replaceable>from</replaceable> <replaceable>f</replaceable> <replaceable>to</replaceable>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/man-nixos-install.xml b/nixos/doc/manual/man-nixos-install.xml
+index 34b3eef8b212..25f4f40613ac 100644
+--- a/nixos/doc/manual/man-nixos-install.xml
++++ b/nixos/doc/manual/man-nixos-install.xml
+@@ -62,15 +62,15 @@
+     <arg choice='plain'>
+      <option>-j</option>
+     </arg>
+-     </group><replaceable>number</replaceable>
++     </group> <replaceable>number</replaceable>
+    </arg>
+     
+    <arg>
+-    <option>--cores</option><replaceable>number</replaceable>
++    <option>--cores</option> <replaceable>number</replaceable>
+    </arg>
+     
+    <arg>
+-    <option>--option</option><replaceable>name</replaceable><replaceable>value</replaceable>
++    <option>--option</option> <replaceable>name</replaceable> <replaceable>value</replaceable>
+    </arg>
+     
+    <arg>
+@@ -213,7 +213,7 @@
+    </varlistentry>
+    <varlistentry>
+     <term>
+-     <option>--option</option><replaceable>name</replaceable><replaceable>value</replaceable>
++     <option>--option</option> <replaceable>name</replaceable> <replaceable>value</replaceable>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/man-nixos-option.xml b/nixos/doc/manual/man-nixos-option.xml
+index e087a18eba8f..d436cce742a2 100644
+--- a/nixos/doc/manual/man-nixos-option.xml
++++ b/nixos/doc/manual/man-nixos-option.xml
+@@ -15,7 +15,7 @@
+   <cmdsynopsis>
+    <command>nixos-option</command> 
+    <arg>
+-    <option>-I</option><replaceable>path</replaceable>
++    <option>-I</option> <replaceable>path</replaceable>
+    </arg>
+     
+    <arg>
+@@ -51,7 +51,7 @@
+   <variablelist>
+    <varlistentry>
+     <term>
+-     <option>-I</option><replaceable>path</replaceable>
++     <option>-I</option> <replaceable>path</replaceable>
+     </term>
+     <listitem>
+      <para>
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index 1dbcfd329bcd..551a65f5e96b 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -76,7 +76,7 @@
+     <arg choice='plain'>
+      <option>-p</option>
+     </arg>
+-     </group><replaceable>name</replaceable>
++     </group> <replaceable>name</replaceable>
+    </arg>
+    <sbr />
+    <arg>
