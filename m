@@ -1,31 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opaline: init at 0.3.1
-Date: Fri, 01 Jun 2018 05:45:17 +0000
-Message-ID: <41346.c393766493@nixpkgs.nixlore.dev>
-In-Reply-To: <41346@nixpkgs.nixlore.dev>
-References: <41346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mininet: init at 2.3.0d4
+Date: Fri, 01 Jun 2018 05:49:54 +0000
+Message-ID: <41261.c393767495@nixpkgs.nixlore.dev>
+In-Reply-To: <41261@nixpkgs.nixlore.dev>
+References: <41261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41346#issuecomment-393766493
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41261#issuecomment-393767495
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41346&attempt_id=0dec8284-40a2-4b51-b8e5-6aaffd2cdb95)
+`Cannot wrap '/nix/store/1n59kgfdc0x8w6xjpr58ymccaflkkz7i-mininet-2.2.2/bin/mn' because it is not an executable file` was because the file didn't exist. I fixed it.
 
-Attempted: opaline
-
-Partial log (click to expand)
-```
-install flags: SHELL=/nix/store/vnb8q2h7951gd551nm2vq2g6n8296g5b-bash-4.4-p19/bin/bash PREFIX=\$\(out\) install
-install -m 0755 opaline /nix/store/3rr0g0zd43lw2pg9nxb0p8zipwy2ff11-opaline-0.3.1/bin
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3rr0g0zd43lw2pg9nxb0p8zipwy2ff11-opaline-0.3.1
-shrinking /nix/store/3rr0g0zd43lw2pg9nxb0p8zipwy2ff11-opaline-0.3.1/bin/opaline
-strip is /nix/store/8yfik687kfccisxnad42j19lfb7ij9b4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3rr0g0zd43lw2pg9nxb0p8zipwy2ff11-opaline-0.3.1/bin
-patching script interpreter paths in /nix/store/3rr0g0zd43lw2pg9nxb0p8zipwy2ff11-opaline-0.3.1
-checking for references to /build in /nix/store/3rr0g0zd43lw2pg9nxb0p8zipwy2ff11-opaline-0.3.1...
-/nix/store/3rr0g0zd43lw2pg9nxb0p8zipwy2ff11-opaline-0.3.1
-```
+Nevertheless I found a behavior that doesn't seem normal anymore, like I would expect toPythonApplication to work on a pythonPackage @FRidh :
+If you try to build
+` toto= pythonPackages.toPythonApplication (pythonPackages.libxml2));`
+it will give out the store path of the original libxml2 package  `/nix/store/2smihv5941z5wvyiblqs026snkj2wb32-libxml2-2.9.7-bin` instead of the path of the pythonPackage `/nix/store/lqqg9npvk4w4x89af71gvnb7bazr6xvq-libxml2-2.9.7-py`.
