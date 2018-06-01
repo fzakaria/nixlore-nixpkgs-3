@@ -1,27 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adobe_flex_sdk: 4.0.0.14159 -> apache-flex-sdk: 4.16.1
-Date: Fri, 01 Jun 2018 19:09:56 +0000
-Message-ID: <41257.rc192489711@nixpkgs.nixlore.dev>
-In-Reply-To: <41257.patch.98c1146c701a@nixpkgs.nixlore.dev>
-References: <41257@nixpkgs.nixlore.dev> <41257.patch.98c1146c701a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zoom-us: update && added new field to `meta` attributes
+Date: Fri, 01 Jun 2018 19:10:26 +0000
+Message-ID: <41215.c393981449@nixpkgs.nixlore.dev>
+In-Reply-To: <41215@nixpkgs.nixlore.dev>
+References: <41215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41257#discussion_r192489711
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41215#issuecomment-393981449
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/apache-flex-sdk/default.nix b/pkgs/development/compilers/apache-flex-sdk/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    t=$out/opt/apache-flex-sdk
-> +    mkdir -p $t $out/bin
-> +    mv * $t
-> +    rm $t/bin/*.bat
-> +    for i in $t/bin/*; do
-> +      b="$(basename "$i")";
-> +    cat > "$out/bin/$b" << EOF
-> +    #!/bin/sh
-
-These extra  shell scripts aren't really necessary. Just use symlinks instead.
+Agreed, let's drop https://github.com/NixOS/nixpkgs/pull/41215/commits/5ae83615ff33445475f5f505423dc361fda0eedd and open that as a separate PR.
