@@ -1,23 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/slurm: Improve slurm configuration options and features.
-Date: Sat, 02 Jun 2018 10:45:10 +0000
-Message-ID: <41377.rc192556587@nixpkgs.nixlore.dev>
-In-Reply-To: <41377.rc192556346@nixpkgs.nixlore.dev>
-References: <41377@nixpkgs.nixlore.dev> <41377.rc192556346@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.cairocffi is broken
+Date: Sat, 02 Jun 2018 10:46:17 +0000
+Message-ID: <41183.c394077743@nixpkgs.nixlore.dev>
+In-Reply-To: <41183@nixpkgs.nixlore.dev>
+References: <41183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192556587
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41183#issuecomment-394077743
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-> @@ -142,7 +186,7 @@ in
->        wrappedSlurm = pkgs.stdenv.mkDerivation {
->          name = "wrappedSlurm";
->  
-> -        propagatedBuildInputs = [ cfg.package configFile ];
-> +        propagatedBuildInputs = [ cfg.package etcSlurm ];
-
-That is a very good question. The `wrappedSlurm` derivation only contains the wrappers (and now the man pages). Is the `propagatedBuildInputs = [ cfg.package ]` even necessary here?
+@orivej Is this another cairo bug?
