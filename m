@@ -1,12 +1,12 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/slurm: Improve slurm configuration options and features.
-Date: Sat, 02 Jun 2018 11:39:47 +0000
-Message-ID: <41377.rc192557620@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jun 2018 11:42:14 +0000
+Message-ID: <41377.rc192557671@nixpkgs.nixlore.dev>
 In-Reply-To: <41377.rc192556346@nixpkgs.nixlore.dev>
 References: <41377@nixpkgs.nixlore.dev> <41377.rc192556346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192557620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192557671
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        propagatedBuildInputs = [ cfg.package configFile ];
 > +        propagatedBuildInputs = [ cfg.package etcSlurm ];
 
-Well, no ... I hadn't noticed that it uses a custom builder ... I also see that it explicitly links in the manpage so propagation would be pointless anyway :)
+In other cases, `propagatedUserEnvPkgs` is the correct choice, however, but ofc. requires that the builder at least runs the standard fixup phase or something like it.
