@@ -1,31 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/programs.mosh: refactor
-Date: Sat, 02 Jun 2018 18:42:01 +0000
-Message-ID: <41375.rc192567069@nixpkgs.nixlore.dev>
-In-Reply-To: <41375.patch.7c34c28cfaac@nixpkgs.nixlore.dev>
-References: <41375@nixpkgs.nixlore.dev> <41375.patch.7c34c28cfaac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevent: Pull in patches to support LibreSSL 2.7.
+Date: Sat, 02 Jun 2018 18:59:14 +0000
+Message-ID: <41386.rc192567454@nixpkgs.nixlore.dev>
+In-Reply-To: <41386.rc192554685@nixpkgs.nixlore.dev>
+References: <41386@nixpkgs.nixlore.dev> <41386.rc192554685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41375#discussion_r192567069
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41386#discussion_r192567454
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/mosh.nix b/nixos/modules/programs/mosh.nix
-> @@ -16,10 +16,28 @@ in
-> [...]
-> +      default = true;
-> +      type = lib.types.bool;
-> +    };
+> diff --git a/pkgs/development/libraries/libevent/default.nix b/pkgs/development/libraries/libevent/default.nix
+> @@ -13,6 +13,17 @@ stdenv.mkDerivation rec {
+>      sha256 = "1hhxnxlr0fsdv7bdmzsnhdz16fxf3jg2r6vyljcl3kj6pflcap4n";
 >    };
 >  
->    config = mkIf cfg.enable {
-> -    environment.systemPackages = with pkgs; [ mosh ];
-> +    environment.systemPackages = [ ( pkgs.mosh.override { inherit (cfg) withUtempter; } ) ];
+> +  patches = [
+> +    (fetchurl {
+> +      url = "https://github.com/libevent/libevent/commit/22dd14945c25600de3cf8b91000c66703b551e4f.patch";
 
-This will trigger a local rebuild of `mosh` if `withUtempter=true;` because Hydra only builds the default version.
-
-You could add `mosh-with-utempter = mosh.override { withUtempter = true; }` to `pkgs/top-level/all-packages.nix` to have Hydra build that version too. 
-
-Or you can build mosh with utempter support by default, provided it doesn't break when the setuid wrapper is missing.
+Ach. Thanks! Fixed. I think.
