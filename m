@@ -1,27 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/slurm: Improve slurm configuration options and features.
-Date: Sat, 02 Jun 2018 10:51:52 +0000
-Message-ID: <41377.rc192556711@nixpkgs.nixlore.dev>
-In-Reply-To: <41377.rc192556347@nixpkgs.nixlore.dev>
-References: <41377@nixpkgs.nixlore.dev> <41377.rc192556347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resolve build failed syncserver
+Date: Sat, 02 Jun 2018 10:55:55 +0000
+Message-ID: <41358.c394078345@nixpkgs.nixlore.dev>
+In-Reply-To: <41358@nixpkgs.nixlore.dev>
+References: <41358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192556711
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41358#issuecomment-394078345
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-> @@ -46,7 +61,17 @@ in
-> [...]
-> 
-> +      enableStools = mkOption {
-> +        type = types.bool;
-> +        default = false;
-> +        description = ''
-> +          Wether to provide a slurm.conf file.
-> +          Enable this option if you do not run a slurm daemon on this host
-> +          (i.e. <literal>server.enable</literal> and <literal>client.enable</literal> are <literal>false</literal>)
+> But does it work, despite the failing tests?
 
-The comment says to set it to true if the others are false, seems like that could be done in the default directly.
+I can build it but maybe someone should test in a test environment. It works for docker container in fact.
+ 
+> I suggest doing this in a single PR with commits for each of the components.
+
+Ok
