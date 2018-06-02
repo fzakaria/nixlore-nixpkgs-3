@@ -1,26 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fixed-output derivation produced path XXX instead of the expected hash YYY for fetchFromGithub
-Date: Fri, 01 Jun 2018 23:54:22 +0000
-Message-ID: <41374.c394037914@nixpkgs.nixlore.dev>
-In-Reply-To: <41374@nixpkgs.nixlore.dev>
-References: <41374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-import: fix environment bugs
+Date: Sat, 02 Jun 2018 00:17:00 +0000
+Message-ID: <41371.c394040594@nixpkgs.nixlore.dev>
+In-Reply-To: <41371@nixpkgs.nixlore.dev>
+References: <41371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41374#issuecomment-394037914
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41371#issuecomment-394040594
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You might have updated rev without updating `sha256`, and then either GCed Nix cache or update Nixpkgs to the version of `fetchFromGithub` that downloads into the source directory
-
-@orivej I still don't understand 100% how either of these approaches can associate a wrong hash with what was downloaded before.
-
-If the steps are as follows:
-
-1. Originally write that `.nix` file; write correct `sha256 = 123` and `rev = a`
-2. Update to `rev = b` but forget to update `sha256`
-
-then I think what happens is that nix doesn't do anything and just reuses the sha you already have. Or is that not correct and it actually associates `rev=b` with the wrong hash `123`?
-
-I'm not clear on how exactly that works or how to guarantee it cannot happen.
+This only fixes one of the issues, now there is a different problem related to `PASSWORD_STORE_BIN` being set to `$0`, because it assumes that it is being invoked as `/path/to/pass import`.
