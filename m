@@ -1,32 +1,36 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "Meghea Iulian" <iulian.meghea@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitkraken: 3.6.1 -> 3.6.3
-Date: Sat, 02 Jun 2018 10:36:49 +0000
-Message-ID: <41390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitkraken: 3.6.1 -> 3.6.3
+Date: Sat, 02 Jun 2018 10:36:50 +0000
+Message-ID: <41390.patch.5a4d428d7c3b@nixpkgs.nixlore.dev>
+In-Reply-To: <41390@nixpkgs.nixlore.dev>
+References: <41390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41390/commits/5a4d428d7c3b725a92f8f6e3eb2bb579d5563a4a
 X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade gitkraken to 3.6.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/gitkraken/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41390
-base-commit: ae512f2d8e2907f2624d0d36f7c40dadea87d424
+diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+index 74364327645d..dc983e003365 100644
+--- a/pkgs/applications/version-management/gitkraken/default.nix
++++ b/pkgs/applications/version-management/gitkraken/default.nix
+@@ -12,11 +12,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "gitkraken-${version}";
+-  version = "3.6.1";
++  version = "3.6.3";
+ 
+   src = fetchurl {
+     url = "https://release.gitkraken.com/linux/v${version}.deb";
+-    sha256 = "1f77y281r3dp35vw3zdai2cgwwy2gpg7px6g66ylfz4gkig26dz8";
++    sha256 = "1bl4zz4k9whv5q6bkf6hyki26dkjhm19rzx2800zzadbrdgs7iz4";
+   };
+ 
+   libPath = makeLibraryPath [
