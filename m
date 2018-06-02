@@ -1,23 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/programs.mosh: refactor
-Date: Sat, 02 Jun 2018 18:34:55 +0000
-Message-ID: <41375.rc192566888@nixpkgs.nixlore.dev>
-In-Reply-To: <41375.patch.7c34c28cfaac@nixpkgs.nixlore.dev>
-References: <41375@nixpkgs.nixlore.dev> <41375.patch.7c34c28cfaac@nixpkgs.nixlore.dev>
+Subject: Re: Problems building python36Packages.cython on aarch64 on latest nixos-unstable
+Date: Sat, 02 Jun 2018 18:41:42 +0000
+Message-ID: <41347.c394107972@nixpkgs.nixlore.dev>
+In-Reply-To: <41347@nixpkgs.nixlore.dev>
+References: <41347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41375#discussion_r192566888
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41347#issuecomment-394107972
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libutempter/default.nix b/pkgs/development/libraries/libutempter/default.nix
-> @@ -26,6 +27,17 @@ stdenv.mkDerivation rec {
->  
->    meta = {
->      description = "Interface for terminal emulators such as screen and xterm to record user sessions to utmp and wtmp files";
-> +    longDescription = ''
-> +    Requires a wrapper to work.
-
-This explanation only makes sense for NixOS systems. Please try to document the more general requirement (also for non-NixOS systems):  `utempter` must be run as a user belonging to group `utmp`. On NixOS systems, this can be achieved by creating a setuid wrapper...
+These issues are for upstream (Cython) to look at. Considering there are not many Cython on Arm users I am sure they would be interested in seeing this.
