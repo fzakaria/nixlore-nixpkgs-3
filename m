@@ -1,17 +1,34 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Use Nix-builtin fetchurl where possible
-Date: Sat, 02 Jun 2018 06:51:53 +0000
-Message-ID: <41147.c394063897@nixpkgs.nixlore.dev>
-In-Reply-To: <41147@nixpkgs.nixlore.dev>
-References: <41147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libevent: Pull in patches to support LibreSSL 2.7.
+Date: Sat, 02 Jun 2018 07:28:52 +0000
+Message-ID: <41386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41147#issuecomment-394063897
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41386
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's true, but `fetchurl` is also being used by packages that are based on bundix/node2nix/mvn2nix/etc. For those you do want to be able to fetch private resources. I fixed this issue by overriding `fetchurl` with a built-in fetchurl for only these packages, but this is somewhat non-trivial. This is not something I'd like to recommend beginning Nix users. It hurts the UX and is hard to document.
+###### Motivation for this change
+The current release of `libevent` does not support `libressl-2.7`. However, upstream master does have patches to support it. These are cherry-picked here.
 
-A global netrc file would help quite a lot in this regard. It will work for private Nix imports, private cache as well as private src. A lot easier to grasp imo.
+This triggers a huge rebuild; my system seems to work perfectly since.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41386
+base-commit: 9d1d27492833c5f22895b7807eeb994c61821c2d
