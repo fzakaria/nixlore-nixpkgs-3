@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Disable installing frameworks for qt
-Date: Sat, 02 Jun 2018 17:59:00 +0000
-Message-ID: <40187.rc192566054@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jun 2018 18:01:59 +0000
+Message-ID: <40187.rc192566131@nixpkgs.nixlore.dev>
 In-Reply-To: <40187.rc192563724@nixpkgs.nixlore.dev>
 References: <40187@nixpkgs.nixlore.dev> <40187.rc192563724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40187#discussion_r192566054
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40187#discussion_r192566131
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    configureFlags = [ "-no-framework" ]
 > +                  ++ (args.configureFlags or []);
 
-Yes that will work. My confusion is from thinking that all qt derivations use the configure script. Most will just use qmake & hopefully -no-framework is remembered.
+Please try this place: https://github.com/NixOS/nixpkgs/blob/18.03/pkgs/development/libraries/qt-5/modules/qtbase.nix#L299
