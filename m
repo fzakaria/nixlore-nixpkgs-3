@@ -1,15 +1,15 @@
-From: "ciil" <ciil@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox has broken U2F support
-Date: Fri, 01 Jun 2018 07:23:27 +0000
-Message-ID: <34747.c393789449@nixpkgs.nixlore.dev>
-In-Reply-To: <34747@nixpkgs.nixlore.dev>
-References: <34747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] morty: init -> 0.2.0
+Date: Sat, 02 Jun 2018 10:00:52 +0000
+Message-ID: <34886.c394075220@nixpkgs.nixlore.dev>
+In-Reply-To: <34886@nixpkgs.nixlore.dev>
+References: <34886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34747#issuecomment-393789449
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34886#issuecomment-394075220
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, of course. I've tried various settings and permission changes in the package over time, always with a fresh install (aka move the .mozilla config dir), but I just can't get it to work. Was really hoping this package update would just magically fix the issue.
+@joachifm: split into one commit for the package and one for the service.
