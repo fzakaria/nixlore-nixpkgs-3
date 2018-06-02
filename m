@@ -1,35 +1,27 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mono is outdated
-Date: Sat, 02 Jun 2018 15:11:07 +0000
-Message-ID: <39216.c394094140@nixpkgs.nixlore.dev>
-In-Reply-To: <39216@nixpkgs.nixlore.dev>
-References: <39216@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 40 (release-18.03)
+Date: Sat, 02 Jun 2018 20:35:09 +0000
+Message-ID: <39366.c394115346@nixpkgs.nixlore.dev>
+In-Reply-To: <39366@nixpkgs.nixlore.dev>
+References: <39366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39216#issuecomment-394094140
-X-GitHub-Login: jirkadanek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39366#issuecomment-394115346
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an attempt to update mono to the current stable version. Everything seems to work fine so far, except for latest msbuild. I am wondering if anybody else is interested in updating this and may help.
+Looking at the source of [exiv2](https://github.com/NixOS/nixpkgs/blob/release-18.03/pkgs/development/libraries/exiv2/default.nix) it seems that [this patch](https://github.com/Exiv2/exiv2/pull/120) is included. It fixes some of the CVE's:
 
-It seems that there is at least one file coming from msbuild (Microsoft.Common.props) which is expected to be placed under mono in /nix/store. Yet, if I am to create a msbuild package, the msbuild package must depend on the mono package, and not the way around. So I am at a loss how to resolve this.
-
-In more detail.
-
-Previously, mono shipped its own implementation of msbuild, called xbuild. There is still xbuild 14.0 in current mono sources, which builds and runs just fine. However, starting with 15.0, xbuild is deprecated and mono maintains their own branch of msbuild at https://github.com/mono/msbuild/. If I change version and hash in current mono package, and then attempt to use binary packages of msbuild from https://github.com/mono/msbuild/releases, msbuild fails for me with error
-
->>> "Unable to create directory "/Debug/". Access to the path "/Debug/" is denied."
-
-And (sometimes, only in some projects), the closer-to-root-cause
-
->>> The imported project "/nix/store/ifpwn28g6rw8ki2a7ngyiwq9i8zqy95l-mono-5.12.0.226/lib/mono/xbuild/15.0/Microsoft.Common.props" was not found. Confirm that the path in the <Import> declaration is correct, and that the file exists on disk.  /home/jdanek/Downloads/msbuild/msbuild/Sdks/Microsoft.NET.Sdk/Sdk/Sdk.props
-
-A temporary solution for this is to set
-
-    export MSBuildExtensionsPath=/home/jdanek/Downloads/msbuild/msbuild/Extensions
-
-and then msbuild runs correctly.
-
-My conclusion is that I need to take content of msbuild/msbuild/Extensions/15.0 and put it under /nix/store/ifpwn28g6rw8ki2a7ngyiwq9i8zqy95l-mono-5.12.0.226/lib/mono/xbuild/15.0/. How can I do that, since I need to have mono already in place, so I can build msbuild?
+CVE-2017-11337
+CVE-2017-11338
+CVE-2017-11339
+CVE-2017-11340
+CVE-2017-11553
+CVE-2017-11591
+CVE-2017-11592
+CVE-2017-11683
+CVE-2017-12955
+CVE-2017-12956
+CVE-2017-12957
