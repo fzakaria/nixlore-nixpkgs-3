@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/slurm: Improve slurm configuration options and features.
-Date: Sat, 02 Jun 2018 11:42:14 +0000
-Message-ID: <41377.rc192557671@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jun 2018 11:42:20 +0000
+Message-ID: <41377.rc192557673@nixpkgs.nixlore.dev>
 In-Reply-To: <41377.rc192556346@nixpkgs.nixlore.dev>
 References: <41377@nixpkgs.nixlore.dev> <41377.rc192556346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192557671
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192557673
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        propagatedBuildInputs = [ cfg.package configFile ];
 > +        propagatedBuildInputs = [ cfg.package etcSlurm ];
 
-In other cases, `propagatedUserEnvPkgs` is the correct choice, however, but ofc. requires that the builder at least runs the standard fixup phase or something like it.
+Then the conclusion is that we can remove the line `propagatedBuildInputs = [ cfg.package configFile ];` entirely? I just ran the test without it. It still works.
