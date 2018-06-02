@@ -1,12 +1,12 @@
 From: "phryneas" <phryneas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/programs.mosh: refactor
-Date: Sat, 02 Jun 2018 20:24:20 +0000
-Message-ID: <41375.rc192569550@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jun 2018 20:34:35 +0000
+Message-ID: <41375.rc192569777@nixpkgs.nixlore.dev>
 In-Reply-To: <41375.rc192566888@nixpkgs.nixlore.dev>
 References: <41375@nixpkgs.nixlore.dev> <41375.rc192566888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41375#discussion_r192569550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41375#discussion_r192569777
 X-GitHub-Login: phryneas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,9 @@ Content-Transfer-Encoding: 8bit
 > +    longDescription = ''
 > +    Requires a wrapper to work.
 
-Ah, didn't think about non-NixOs users. You're right, thanks!
+I have thought about this and I think it has more implications than just documentation.
+
+You see, I'm patching the path of utempter from `/var/lib/utempter/utempter` to `/run/wrappers/bin/utempter`. So, as it currently stands, there would be a file with that path required, no matter if on NixOS or any other operating system.
+
+So this might break other systems that had `/var/lib/utempter/utempter` present, maybe as part of the original operating system.
+So I guess, I should also make another modification that this path is only patched for NixOs targets. Would this be the preferred way to go?
