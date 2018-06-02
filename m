@@ -1,28 +1,28 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] at-spi2-atk, at-spi2-core, clutter-gtk, fribidi: updates, build with meson, adding updareScript
-Date: Sat, 02 Jun 2018 12:25:27 +0000
-Message-ID: <41365.c394083798@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jun 2018 12:44:57 +0000
+Message-ID: <41365.c394084938@nixpkgs.nixlore.dev>
 In-Reply-To: <41365@nixpkgs.nixlore.dev>
 References: <41365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41365#issuecomment-394083798
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41365#issuecomment-394084938
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During my work:
+> Is our Xorg packages more granular in some way to other distributions?
 
-1. Is our Xorg packages more granular in some way to other distributions?
-https://www.archlinux.org/packages/extra/x86_64/at-spi2-core/
+Not sure, but other distributions often omit transitive dependencies from packages’ dependency list. Nix needs to list all dependencies that are not propagated from other dependencies.
 
-I see that not developers, not packages in other distros do not use: `xextproto libSM libICE` for this package.
+Though some of the dependencies might no longer be needed, for example `dbus-glib` is not (it was replaced by `glib` and `dbus`).
 
-2. Do we need include API documentation generation for the package?
-As a general rule, do we include developer-related documentation.
+> Do we need include API documentation generation for the package? As a general rule, do we include developer-related documentation.
 
-3. Since I would include D-Bus:
-Is this really needed:
+Having a developer documentation is preferred, we use a `devdoc` output for that. Unfortunately, building it is often not trivial so packagers do not bother with it.
 
-https://github.com/NixOS/nixpkgs/blob/c30bd1c1316d778ad7eb53973232f1a929f6e878/pkgs/development/libraries/at-spi2-core/default.nix#L22-L27
+> Since I would include D-Bus:
+> Is this really needed:
+
+meson does not use `configureFlags`. The corresponding thing would be [`dbus_daemon` flag](https://gitlab.gnome.org/GNOME/at-spi2-core/blob/432e2ab84a4f0e14e3f6066792635842e0846a86/meson_options.txt#L5-8), but it is not needed since `dbus-daemon` is [auto-detected](https://gitlab.gnome.org/GNOME/at-spi2-core/blob/432e2ab84a4f0e14e3f6066792635842e0846a86/bus/meson.build#L42-48).
