@@ -1,24 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ipfs: 0.4.14 -> 0.4.15
-Date: Sat, 02 Jun 2018 09:04:07 +0000
-Message-ID: <41376.c394071882@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jun 2018 09:08:02 +0000
+Message-ID: <41376.c394072098@nixpkgs.nixlore.dev>
 In-Reply-To: <41376@nixpkgs.nixlore.dev>
 References: <41376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41376#issuecomment-394071882
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41376#issuecomment-394072098
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41376&attempt_id=6412d581-16fd-460e-87b5-0e4460147737)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.ipfs
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `tests.ipfs' because:
-error: attribute 'ipfs' in selection path 'tests.ipfs' not found
-
-```
+`nixos/tests/ipfs.nix` module test is not part of `release.nix`, so ofborg doesn't find it. Test succeeds locally.
