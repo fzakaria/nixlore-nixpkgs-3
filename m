@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs: 0.4.14 -> 0.4.15
-Date: Sat, 02 Jun 2018 08:42:34 +0000
-Message-ID: <41376.c394070610@nixpkgs.nixlore.dev>
-In-Reply-To: <41376@nixpkgs.nixlore.dev>
-References: <41376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adobe_flex_sdk: 4.0.0.14159 -> apache-flex-sdk: 4.16.1
+Date: Sat, 02 Jun 2018 08:42:57 +0000
+Message-ID: <41257.c394070637@nixpkgs.nixlore.dev>
+In-Reply-To: <41257@nixpkgs.nixlore.dev>
+References: <41257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41376#issuecomment-394070610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41257#issuecomment-394070637
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41376&attempt_id=5dbc83f0-53f4-45e5-af91-a69a90eca7c4)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41257&attempt_id=8b941c13-3abc-4b3a-a685-d3e63628b15c)
 
-Attempted: ipfs
+Attempted: apache-flex-sdk
 
 Partial log (click to expand)
 ```
-/nix/store/30zm2sab76wxm6cmvjqj9d3mah2j1vdm-ipfs-0.4.15/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0280-plugin-git.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash"
-/nix/store/30zm2sab76wxm6cmvjqj9d3mah2j1vdm-ipfs-0.4.15/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0300-docker-image.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash"
-/nix/store/30zm2sab76wxm6cmvjqj9d3mah2j1vdm-ipfs-0.4.15/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0301-docker-migrate.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash"
-/nix/store/30zm2sab76wxm6cmvjqj9d3mah2j1vdm-ipfs-0.4.15/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0400-api-security.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash"
-/nix/store/30zm2sab76wxm6cmvjqj9d3mah2j1vdm-ipfs-0.4.15/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0410-api-add.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash"
-/nix/store/30zm2sab76wxm6cmvjqj9d3mah2j1vdm-ipfs-0.4.15/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0500-issues-and-regressions-offline.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash"
-/nix/store/30zm2sab76wxm6cmvjqj9d3mah2j1vdm-ipfs-0.4.15/share/go/src/github.com/ipfs/go-ipfs/test/sharness/t0600-issues-and-regressions-online.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash"
-/nix/store/30zm2sab76wxm6cmvjqj9d3mah2j1vdm-ipfs-0.4.15/share/go/src/github.com/ipfs/go-ipfs/test/sharness/x0601-pin-fail-test.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/bash"
-/nix/store/30zm2sab76wxm6cmvjqj9d3mah2j1vdm-ipfs-0.4.15/share/go/src/github.com/ipfs/go-ipfs/test/sharness_test_coverage_helper.sh: interpreter directive changed from "/bin/sh" to "/nix/store/i9g6883w05pyj9aa4sl8hn945qyy6j53-bash-4.4-p19/bin/sh"
-/nix/store/sq7garlw42gn0jd8a9a0fnqw4ywfxhdj-ipfs-0.4.15-bin
+unpacking source archive /nix/store/f56fii2rd9lc5v8gh1l251nfprp9cv66-apache-flex-sdk-4.16.1-bin.tar.gz
+source root is apache-flex-sdk-4.16.1-bin
+setting SOURCE_DATE_EPOCH to timestamp 1510733747 of file apache-flex-sdk-4.16.1-bin/samples/themes/graphite/src/assets/flex_skins.swf
+patching sources
+configuring
+no configure script, doing nothing
+building
+installing
+post-installation fixup
+/nix/store/nbc3c2l05j1il9z533j9a3s3c3cd70d2-apache-flex-sdk-4.16.1
 ```
