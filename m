@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pykdtree: init at 1.3.0
-Date: Sat, 02 Jun 2018 10:51:50 +0000
-Message-ID: <41355.c394078059@nixpkgs.nixlore.dev>
-In-Reply-To: <41355@nixpkgs.nixlore.dev>
-References: <41355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/slurm: Improve slurm configuration options and features.
+Date: Sat, 02 Jun 2018 10:51:52 +0000
+Message-ID: <41377.rc192556711@nixpkgs.nixlore.dev>
+In-Reply-To: <41377.rc192556347@nixpkgs.nixlore.dev>
+References: <41377@nixpkgs.nixlore.dev> <41377.rc192556347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41355#issuecomment-394078059
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192556711
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41355&attempt_id=41361e46-dab1-42e6-baf6-b137d8e0850a)
+> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+> @@ -46,7 +61,17 @@ in
+> [...]
+> 
+> +      enableStools = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Wether to provide a slurm.conf file.
+> +          Enable this option if you do not run a slurm daemon on this host
+> +          (i.e. <literal>server.enable</literal> and <literal>client.enable</literal> are <literal>false</literal>)
 
-Attempted: pythonPackages.pykdtree, python3Packages.pykdtree
-
-Partial log (click to expand)
-```
-pykdtree.test_tree.test1d_mask ... ok
-pykdtree.test_tree.test1d_all_masked ... ok
-pykdtree.test_tree.test3d_mask ... ok
-
-----------------------------------------------------------------------
-Ran 14 tests in 0.084s
-
-OK
-/nix/store/izny5w0wwpffbh90xsh0gy5dan56xlsn-python2.7-pykdtree-1.3.0
-/nix/store/1k0n3dpwcss755p8p1k221spnhhn2w0p-python3.6-pykdtree-1.3.0
-```
+The comment says to set it to true if the others are false, seems like that could be done in the default directly.
