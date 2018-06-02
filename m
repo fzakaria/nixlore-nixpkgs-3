@@ -1,23 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/slurm: Improve slurm configuration options and features.
-Date: Sat, 02 Jun 2018 11:43:54 +0000
-Message-ID: <41377.rc192557702@nixpkgs.nixlore.dev>
-In-Reply-To: <41377.rc192556346@nixpkgs.nixlore.dev>
-References: <41377@nixpkgs.nixlore.dev> <41377.rc192556346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Switch Nixpkgs to using more NetBSD stuff for MUSL
+Date: Sat, 02 Jun 2018 11:44:22 +0000
+Message-ID: <41320.c394081126@nixpkgs.nixlore.dev>
+In-Reply-To: <41320@nixpkgs.nixlore.dev>
+References: <41320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192557702
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41320#issuecomment-394081126
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-> @@ -142,7 +186,7 @@ in
->        wrappedSlurm = pkgs.stdenv.mkDerivation {
->          name = "wrappedSlurm";
->  
-> -        propagatedBuildInputs = [ cfg.package configFile ];
-> +        propagatedBuildInputs = [ cfg.package etcSlurm ];
-
-Absolutely, given that it doesn't run the fixup phase, it made no difference to begin with
+This broke samba build, now discussed on #nixos-dev with @7c6f434c.
