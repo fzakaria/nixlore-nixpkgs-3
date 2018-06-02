@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] all-packages: move aliases to aliases.nix
-Date: Fri, 01 Jun 2018 20:02:01 +0000
-Message-ID: <39686.c393993847@nixpkgs.nixlore.dev>
-In-Reply-To: <39686@nixpkgs.nixlore.dev>
-References: <39686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP fwupd: 1.0.5 -> 1.1.0
+Date: Sat, 02 Jun 2018 15:03:27 +0000
+Message-ID: <39792.c394093656@nixpkgs.nixlore.dev>
+In-Reply-To: <39792@nixpkgs.nixlore.dev>
+References: <39792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39686#issuecomment-393993847
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39792#issuecomment-394093656
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A thumb rule could be buildability of nixpkgs with config.skipAliases = true.
-
-I would agree at least if you substitute "buildability" with "eval". Aliases should not affect the building of anything.
-
-Right now I think skipAliases will always fail but we can definitely improve that.
+@jtojnar the issue for the missing os-release file has been closed upstream as nofix
