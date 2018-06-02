@@ -1,34 +1,32 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "patternspandemic" <patternspandemic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PowerShell: init at 6.0.2
-Date: Sat, 02 Jun 2018 01:30:50 +0000
-Message-ID: <41242.rc192544271@nixpkgs.nixlore.dev>
-In-Reply-To: <41242.rc192494349@nixpkgs.nixlore.dev>
-References: <41242@nixpkgs.nixlore.dev> <41242.rc192494349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.22.2 -> 0.22.3
+Date: Sat, 02 Jun 2018 01:33:37 +0000
+Message-ID: <41380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#discussion_r192544271
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41380
+X-GitHub-Login: patternspandemic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mkdir -p $out/share/powershell
-> +    cp -r * $out/share/powershell
-> +    rm $out/share/powershell/DELETE_ME_TO_DISABLE_CONSOLEHOST_TELEMETRY
-> +    makeWrapper $out/share/powershell/pwsh $out/bin/pwsh --prefix ${platformLdLibraryPath} : "${stdenv.lib.makeLibraryPath [ libunwind libuuid icu openssl curl ]}" \
-> +                                           --set PAGER ${less}/bin/less --set TERM linux
+###### Motivation for this change
+https://www.ponylang.org/blog/2018/05/0.22.3-released/
 
-As for the pager issue, it appears to be fixed in a preview version of PowerShell (v6.1.0-preview.1 - 2018-03-23) as per their changelog (search for 6144) https://github.com/PowerShell/PowerShell/pull/6144
+###### Things done
 
-I suppose we have two options:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* Use a preview build instead of the release
-* Keep PAGER set as it is right now but add a TODO: "remove after upgrading to v6.1.0-preview.1 or later" or similar.
+---
 
-Suggestions?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41380
+base-commit: 1fc2853e6b9f6be55c2492f808707f3f6edf8a1f
