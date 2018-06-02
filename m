@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: kubernetes default "admin" user isn't authorized to do anything useful
-Date: Sat, 02 Jun 2018 10:53:03 +0000
-Message-ID: <40560.c394078135@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jun 2018 20:12:57 +0000
+Message-ID: <40560.c394114067@nixpkgs.nixlore.dev>
 In-Reply-To: <40560@nixpkgs.nixlore.dev>
 References: <40560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40560#issuecomment-394078135
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40560#issuecomment-394114067
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this is related, but last time I tried setting up K8s,   the `kube-dns` service wouldn't come up as it couldn't connect to the `apiserver`. I feel it was maybe some permission problem as well
+Eh, you should open another issue and to try to clarify it a bit.
