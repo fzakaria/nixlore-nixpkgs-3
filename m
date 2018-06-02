@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hadoop: 2.2.0 -> 2.7.6, 2.8.6, 2.9.1, 3.0.2, 3.1.0
-Date: Sat, 02 Jun 2018 03:11:10 +0000
-Message-ID: <40712.merged.1527909070@nixpkgs.nixlore.dev>
-In-Reply-To: <40712@nixpkgs.nixlore.dev>
-References: <40712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.40 -> 1.4.50
+Date: Sat, 02 Jun 2018 04:18:09 +0000
+Message-ID: <40694.c394056883@nixpkgs.nixlore.dev>
+In-Reply-To: <40694@nixpkgs.nixlore.dev>
+References: <40694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40712
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40694#issuecomment-394056883
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3faed86d92a46a623077e731c1b520290fa18936.
+This is fine for `master` since it rebuilds a few packages, and this allows to triage possible issues quicker. See the previous PRs: https://github.com/NixOS/nixpkgs/pulls?q=in%3Atitle+aws-sdk-cpp
