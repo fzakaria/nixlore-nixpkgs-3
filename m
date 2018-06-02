@@ -1,20 +1,33 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert remaining GNOME packages to meson
-Date: Fri, 01 Jun 2018 20:00:03 +0000
-Message-ID: <32803.c393993377@nixpkgs.nixlore.dev>
-In-Reply-To: <32803@nixpkgs.nixlore.dev>
-References: <32803@nixpkgs.nixlore.dev>
+Subject: Re: Investigate GNOME wayland support
+Date: Sat, 02 Jun 2018 06:54:26 +0000
+Message-ID: <32806.c394064062@nixpkgs.nixlore.dev>
+In-Reply-To: <32806@nixpkgs.nixlore.dev>
+References: <32806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32803#issuecomment-393993377
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32806#issuecomment-394064062
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far I ported:
-- [x] `at-spi2-atk`
-- [x] `at-spi2-core`
-- [x] `clutter-gtk`
-
-In https://github.com/NixOS/nixpkgs/pull/41365.
+@colemickens I am running gnome+wayland, though not from GDM, but started manually like that:
+[run_gnome_session.nixsh]
+```
+#! /usr/bin/env nix-shell
+#! nix-shell -p glib.dev -i bash
+XDG_SESSION_TYPE=wayland dbus-run-session $(nix-build '<nixpkgs>' -A gnome3.gnome_session)/bin/gnome-session
+```
+[.profile]
+```
+if [[ `tty` = /dev/tty1 ]]
+then
+	while true
+	do	
+		echo "=========================== STARTING GNOME SHELL ================================="
+		/home/balsoft/run_gnome_session.nixsh
+		echo "=========================== EXITING GNOME SHELL =================================="
+	done
+fi
+```
