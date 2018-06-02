@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/slurm: Improve slurm configuration options and features.
-Date: Sat, 02 Jun 2018 11:42:20 +0000
-Message-ID: <41377.rc192557673@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jun 2018 11:43:54 +0000
+Message-ID: <41377.rc192557702@nixpkgs.nixlore.dev>
 In-Reply-To: <41377.rc192556346@nixpkgs.nixlore.dev>
 References: <41377@nixpkgs.nixlore.dev> <41377.rc192556346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192557673
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41377#discussion_r192557702
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        propagatedBuildInputs = [ cfg.package configFile ];
 > +        propagatedBuildInputs = [ cfg.package etcSlurm ];
 
-Then the conclusion is that we can remove the line `propagatedBuildInputs = [ cfg.package configFile ];` entirely? I just ran the test without it. It still works.
+Absolutely, given that it doesn't run the fixup phase, it made no difference to begin with
