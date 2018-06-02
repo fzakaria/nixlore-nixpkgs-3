@@ -1,42 +1,29 @@
-From: "qoli" <qoli@protonmail.ch>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libarchive: pull in patch to support LibresSSL-2.7.
-Date: Sat, 02 Jun 2018 21:04:33 +0000
-Message-ID: <41395.patch.eb1d20b71dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <41395@nixpkgs.nixlore.dev>
-References: <41395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/programs.mosh: refactor
+Date: Sat, 02 Jun 2018 21:10:53 +0000
+Message-ID: <41375.rc192570567@nixpkgs.nixlore.dev>
+In-Reply-To: <41375.rc192566888@nixpkgs.nixlore.dev>
+References: <41375@nixpkgs.nixlore.dev> <41375.rc192566888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41395/commits/eb1d20b71dbc561c2d0db228d5a6d2dd6ce50d50
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41375#discussion_r192570567
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libarchive/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libutempter/default.nix b/pkgs/development/libraries/libutempter/default.nix
+> @@ -26,6 +27,17 @@ stdenv.mkDerivation rec {
+>  
+>    meta = {
+>      description = "Interface for terminal emulators such as screen and xterm to record user sessions to utmp and wtmp files";
+> +    longDescription = ''
+> +    Requires a wrapper to work.
 
-diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
-index 9a9c3b1fa64d..da1bffb367d9 100644
---- a/pkgs/development/libraries/libarchive/default.nix
-+++ b/pkgs/development/libraries/libarchive/default.nix
-@@ -1,5 +1,5 @@
- {
--  fetchurl, stdenv, pkgconfig,
-+  fetchurl, fetchpatch, stdenv, pkgconfig,
-   acl, attr, bzip2, e2fsprogs, libxml2, lzo, openssl, sharutils, xz, zlib,
- 
-   # Optional but increases closure only negligibly.
-@@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./CVE-2017-14166.patch
-     ./CVE-2017-14502.patch
-+
-+    # LibreSSL patch; this is from upstream, and can be removed when the next release is made.
-+    (fetchpatch {
-+      url = "https://github.com/libarchive/libarchive/commit/5da00ad75b09e262774ec3675bbe4d5a4502a852.patch";
-+      sha256 = "1r5n09dqhs5f8jx4iyqy06f0ryrxnbz60ww9aiww0j4gp5fs77qk";
-+    })
-   ];
- 
-   outputs = [ "out" "lib" "dev" ];
+> You see, I'm patching the path of utempter from /var/lib/utempter/utempter to /run/wrappers/bin/utempter. 
+
+Correct, I missed that. `libutempter` should not be patched at all. nixpkgs packages must be self-contained and work on all supported systems (NixOs or other) without any implicit assumptions like the existence of such wrappers.
+
+> So I guess, I should also make another modification that this path is only patched for NixOs targets. Would this be the preferred way to go?
+
+No, as explained above. But maybe you can patch `mosh` to search for `utempter` in `PATH`. That would work on both NixOS and non-nixOS systems: on NixOS systems, `/run/wrappers/bin` is in PATH, and on non-NixOS systems the user can add a setgit'd copy of utempter to their PATH. But you need to be able to install and use the `mosh` package with or without the corresponding module.
