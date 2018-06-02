@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.40 -> 1.4.50
-Date: Sat, 02 Jun 2018 08:06:50 +0000
-Message-ID: <40694.c394068428@nixpkgs.nixlore.dev>
+Date: Sat, 02 Jun 2018 08:08:27 +0000
+Message-ID: <40694.merged.1527926907@nixpkgs.nixlore.dev>
 In-Reply-To: <40694@nixpkgs.nixlore.dev>
 References: <40694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40694#issuecomment-394068428
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40694
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40694&attempt_id=5038072c-5cb2-434b-9247-4f07b60cacb5)
-
-Attempted: nix
-
-Partial log (click to expand)
-```
-running test tests/fetchGit.sh... [SKIP]
-running test tests/fetchMercurial.sh... [SKIP]
-running test tests/signing.sh... [PASS]
-running test tests/run.sh... [PASS]
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-All tests succeeded
-/nix/store/hfwi6swrhqnicdmqgk8517dijahs3ph9-nix-2.0.4
-```
+Merged into master as a1bc16a18f553eebc3e1c2f9cae18c35c1607969.
