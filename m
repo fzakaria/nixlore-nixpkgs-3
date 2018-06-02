@@ -1,24 +1,31 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libevent: Pull in patches to support LibreSSL 2.7.
-Date: Sat, 02 Jun 2018 18:59:14 +0000
-Message-ID: <41386.rc192567454@nixpkgs.nixlore.dev>
-In-Reply-To: <41386.rc192554685@nixpkgs.nixlore.dev>
-References: <41386@nixpkgs.nixlore.dev> <41386.rc192554685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claws-mail: add support for python plugin
+Date: Sat, 02 Jun 2018 19:01:24 +0000
+Message-ID: <41357.rc192567492@nixpkgs.nixlore.dev>
+In-Reply-To: <41357.rc192421886@nixpkgs.nixlore.dev>
+References: <41357@nixpkgs.nixlore.dev> <41357.rc192421886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41386#discussion_r192567454
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41357#discussion_r192567492
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libevent/default.nix b/pkgs/development/libraries/libevent/default.nix
-> @@ -13,6 +13,17 @@ stdenv.mkDerivation rec {
->      sha256 = "1hhxnxlr0fsdv7bdmzsnhdz16fxf3jg2r6vyljcl3kj6pflcap4n";
->    };
+> diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+> @@ -41,18 +41,19 @@ stdenv.mkDerivation rec {
 >  
-> +  patches = [
-> +    (fetchurl {
-> +      url = "https://github.com/libevent/libevent/commit/22dd14945c25600de3cf8b91000c66703b551e4f.patch";
+>    outputs = [ "out" "dev" ];
+>  
+> -  patches = [ ./mime.patch ];
+> +  patches = [ ./mime.patch ./disable-python-detection.patch ];
 
-Ach. Thanks! Fixed. I think.
+Ok then the following snippet will be slightly shorter and do not require to maintain a patch:
+
+
+```
+preConfigure = ''
+    # autotools check tries to dlopen libpython as a requirement for the python plugin
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${python}/lib
+'';
+```
