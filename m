@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix GHCJS 8.4/8.2 in sandboxed builds
-Date: Sun, 03 Jun 2018 18:45:50 +0000
-Message-ID: <41411.c394182602@nixpkgs.nixlore.dev>
-In-Reply-To: <41411@nixpkgs.nixlore.dev>
-References: <41411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] schema2ldif: Init at 1.3
+Date: Sun, 03 Jun 2018 18:50:04 +0000
+Message-ID: <41424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41411#issuecomment-394182602
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41424
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41411&attempt_id=b1ad0a46-29cf-462b-9336-b8f5219a127a)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on aarch64-linux: haskell.compiler.ghcjs
+schema2ldif was not available yet
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41424
+base-commit: b3e7923b94bb99cebb699bcd75486aa1e277dfe2
