@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jira: fix build
-Date: Sun, 03 Jun 2018 16:57:49 +0000
-Message-ID: <41419.c394175666@nixpkgs.nixlore.dev>
-In-Reply-To: <41419@nixpkgs.nixlore.dev>
-References: <41419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick: depend on fftw for fft feature
+Date: Sun, 03 Jun 2018 16:58:03 +0000
+Message-ID: <41409.c394175689@nixpkgs.nixlore.dev>
+In-Reply-To: <41409@nixpkgs.nixlore.dev>
+References: <41409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41419#issuecomment-394175666
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41409#issuecomment-394175689
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41419&attempt_id=c23fcbf8-7eea-4c95-8284-6009075de53c)
-
-Attempted: python36Packages.jira
-
-Partial log (click to expand)
-```
-  The script jirashell is installed in '/nix/store/6s1ygvbhhckcvg95lfik7w4928ncck5k-python3.6-jira-1.0.15/bin' which is not on PATH.
-  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
-Successfully installed jira-1.0.15
-/private/tmp/nix-build-python3.6-jira-1.0.15.drv-0/jira-1.0.15
-post-installation fixup
-strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6s1ygvbhhckcvg95lfik7w4928ncck5k-python3.6-jira-1.0.15/lib  /nix/store/6s1ygvbhhckcvg95lfik7w4928ncck5k-python3.6-jira-1.0.15/bin
-patching script interpreter paths in /nix/store/6s1ygvbhhckcvg95lfik7w4928ncck5k-python3.6-jira-1.0.15
-wrapping `/nix/store/6s1ygvbhhckcvg95lfik7w4928ncck5k-python3.6-jira-1.0.15/bin/jirashell'...
-/nix/store/6s1ygvbhhckcvg95lfik7w4928ncck5k-python3.6-jira-1.0.15
-```
+darwin failure is in a dependency.
