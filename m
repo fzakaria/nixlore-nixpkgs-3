@@ -1,31 +1,34 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bloop: Init 1.0.0-M11
-Date: Sun, 03 Jun 2018 20:44:20 +0000
-Message-ID: <41430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add myself as maintainer
+Date: Sun, 03 Jun 2018 20:44:21 +0000
+Message-ID: <41430.patch.d8bb4c3ffa9c@nixpkgs.nixlore.dev>
+In-Reply-To: <41430@nixpkgs.nixlore.dev>
+References: <41430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41430/commits/d8bb4c3ffa9ceb4ba764e217a181f20dd7996b92
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41430
-base-commit: 904114fdb85df99e5e9472c9f6fd6432dc4f9d74
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d99ce88d61ef..bafb7f8c1183 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3906,6 +3906,11 @@
+     github = "tokudan";
+     name = "Daniel Frank";
+   };
++  tomahna = {
++    email = "kevin.rauscher@tomahna.fr";
++    github = "Tomahna";
++    name = "Kevin Rauscher";
++  };
+   tomberek = {
+     email = "tomberek@gmail.com";
+     github = "tomberek";
