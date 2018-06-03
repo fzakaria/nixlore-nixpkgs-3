@@ -1,27 +1,15 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] bash-language-server:init at 1..3.1
-Date: Sat, 02 Jun 2018 23:17:06 +0000
-Message-ID: <41399.patch.9fbf622ed115@nixpkgs.nixlore.dev>
-In-Reply-To: <41399@nixpkgs.nixlore.dev>
-References: <41399@nixpkgs.nixlore.dev>
+Subject: Re: Build of bootstrap-stage0-binutils-wrapper, required for more or less every other package, fails due to failure to chmod things
+Date: Sun, 03 Jun 2018 00:11:42 +0000
+Message-ID: <41341.c394125724@nixpkgs.nixlore.dev>
+In-Reply-To: <41341@nixpkgs.nixlore.dev>
+References: <41341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41399/commits/9fbf622ed115154b6d16bf314be98f820dbbf7e2
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41341#issuecomment-394125724
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages-v6.json       |    1 +
- .../node-packages/node-packages-v6.nix        | 4480 +++++++++--------
- .../node-packages/node-packages-v8.nix        |  724 ++-
- 3 files changed, 2692 insertions(+), 2513 deletions(-)
-
-[nixlore: this patch is 446835 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages-v6.json b/pkgs/development/node-packages/node-packages-v6.json
-diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
-diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9fbf622ed115154b6d16bf314be98f820dbbf7e2.patch
+Instead of this sticky bit business, you need to set up Nix in multi-user mode for these sort of things to work: https://nixos.org/nix/manual/#ssec-multi-user
