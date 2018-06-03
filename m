@@ -1,27 +1,23 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] schema2ldif: Init at 1.3
-Date: Sun, 03 Jun 2018 19:39:17 +0000
-Message-ID: <41424.rc192600189@nixpkgs.nixlore.dev>
-In-Reply-To: <41424.rc192599897@nixpkgs.nixlore.dev>
-References: <41424@nixpkgs.nixlore.dev> <41424.rc192599897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.jira: fix build
+Date: Sun, 03 Jun 2018 19:39:30 +0000
+Message-ID: <41419.rc192600199@nixpkgs.nixlore.dev>
+In-Reply-To: <41419.patch.11bfd13e3ab2@nixpkgs.nixlore.dev>
+References: <41419@nixpkgs.nixlore.dev> <41419.patch.11bfd13e3ab2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41424#discussion_r192600189
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41419#discussion_r192600199
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/schema2ldif/default.nix b/pkgs/tools/text/schema2ldif/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    gzip -c man/schema2ldif.1 > $out/share/man/man1/schema2ldif.1.gz
-> +    gzip -c man/ldap-schema-manager.1 > $out/share/man/man1/ldap-schema-manager.1.gz
-> +
-> +    wrapProgram $out/bin/schema2ldif \
-> +       --prefix PERL5PATH : "${stdenv.lib.makePerlPath [ perlPackages.GetoptLong perlPackages.PodUsage ]}"
-> +  '';
-> +
-> +  meta = {
+> diff --git a/pkgs/development/python-modules/jira/default.nix b/pkgs/development/python-modules/jira/default.nix
+> @@ -1,29 +1,35 @@
+>  { lib, buildPythonPackage, fetchPypi, isPy3k
+>  , pytest, pytestrunner, pbr, glibcLocales , pytestcov
+> -, requests, requests_oauthlib, requests_toolbelt, defusedxml }:
+> +, requests, requests_oauthlib, requests_toolbelt, defusedxml
+> +, flaky, ipython
 
-Fixed and rebased
+I don't see where `flaky` is used below.
