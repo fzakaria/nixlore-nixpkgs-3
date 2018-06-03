@@ -1,33 +1,31 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5: all menus gone after upgrade
-Date: Sun, 03 Jun 2018 16:40:14 +0000
-Message-ID: <41416.c394174556@nixpkgs.nixlore.dev>
-In-Reply-To: <41416@nixpkgs.nixlore.dev>
-References: <41416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick: depend on fftw for fft feature
+Date: Sun, 03 Jun 2018 16:43:23 +0000
+Message-ID: <41409.c394174750@nixpkgs.nixlore.dev>
+In-Reply-To: <41409@nixpkgs.nixlore.dev>
+References: <41409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41416#issuecomment-394174556
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41409#issuecomment-394174750
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I have this too for a long time.
-I saw a bugreport that KDE does not ran `kbuildsycoca5` on login. That is in the process of fix by our guys.
-There is number of bugreports around KDE can not find new path after update.
-Probably it is a sign that we can talk to KDE team to have a global solution.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41409&attempt_id=a571e5f7-3a93-4f6f-8bfe-42abd1b3745d)
 
-* KDE will not automatically update it's start menu #40915
-* ksysguard desktop file does not have an Exec line #40916
-* Application launcher menu is not updated #20776
+Attempted: imagemagick
 
-##### Reliability
-Plasma and KDE can not be reliable with that bugtracker workflow. Most of KDE problems I blame on that bug reporting, which is completely broken in KDE. Many people, like myself, reported there, but had a huge mixbag with that system. Many KDE devs don't even look there. 
-
-Now GNOME switched to GitLab, and abandoned Bugzilla. I love KDE, but GNOME solved bugtracking problem in ruthless one shot migration. KDE can not jump for 10 years.
-
-I do packaging in these days and already reported 3 bug reports to GNOME GitLab just yesterday, because it is right at hand in my workflow.
-
-For me it is a miracle how KDE is so very stable despite that bug reporting is in coma. Maybe we can help them with our strengths, with technologies and automated testing.
-
-...And since there work in progress to run tests on desktops and record visual GUI response... 8)
+Partial log (click to expand)
+```
+/nix/store/3wl04hp84d706b5m5z4bj0hp0bf91f21-imagemagick-6.9.9-34-dev/bin/Magick++-config: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
+/nix/store/3wl04hp84d706b5m5z4bj0hp0bf91f21-imagemagick-6.9.9-34-dev/bin/MagickWand-config: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
+/nix/store/3wl04hp84d706b5m5z4bj0hp0bf91f21-imagemagick-6.9.9-34-dev/bin/MagickCore-config: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
+/nix/store/3wl04hp84d706b5m5z4bj0hp0bf91f21-imagemagick-6.9.9-34-dev/bin/Magick-config: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
+/nix/store/3wl04hp84d706b5m5z4bj0hp0bf91f21-imagemagick-6.9.9-34-dev/bin/Wand-config: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/3wl04hp84d706b5m5z4bj0hp0bf91f21-imagemagick-6.9.9-34-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/29ifdlcd8gyfjpy5p1l1cdxjqgp47nad-imagemagick-6.9.9-34-doc
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/29ifdlcd8gyfjpy5p1l1cdxjqgp47nad-imagemagick-6.9.9-34-doc
+checking for references to /build in /nix/store/29ifdlcd8gyfjpy5p1l1cdxjqgp47nad-imagemagick-6.9.9-34-doc...
+```
