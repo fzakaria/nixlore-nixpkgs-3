@@ -1,19 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update python-dateutil 2.6.1 -> 2.7.3
-Date: Sun, 03 Jun 2018 22:47:21 +0000
-Message-ID: <41413.c394197867@nixpkgs.nixlore.dev>
-In-Reply-To: <41413@nixpkgs.nixlore.dev>
-References: <41413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] haskell generic-builder: Use strictDeps always
+Date: Sun, 03 Jun 2018 22:50:44 +0000
+Message-ID: <41420.c394198076@nixpkgs.nixlore.dev>
+In-Reply-To: <41420@nixpkgs.nixlore.dev>
+References: <41420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41413#issuecomment-394197867
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41420#issuecomment-394198076
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR has been rebased.
-
-Version 2.7.x ([changelog](https://github.com/dateutil/dateutil/blob/2.7.3/NEWS#L97)) most notably drops support for Python 2.6 and 3.2, whereas versions 2.7 and 3.6 are used in NixOS. Other changes mostly consist of bug fixes, feature addition and a few deprecation. I hope this doesn't break other packages.
-
-As a side note, updating this library would enable the resolution of some issues in other packages like [this one](https://github.com/Kozea/Radicale/issues/646).
+@Ericson2314 It seems like strictDeps does not ameliorate this issue when it is encountered with stack builds (or maybe I'm doing something totally incorrectly). Do you have any idea how to fix the stack build of taffybar?
