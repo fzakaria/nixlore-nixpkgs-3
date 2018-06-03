@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld: -rpath can only be used when targeting Mac OS X 10.5 or later
-Date: Sat, 02 Jun 2018 15:19:53 +0000
-Message-ID: <40787.c394094659@nixpkgs.nixlore.dev>
-In-Reply-To: <40787@nixpkgs.nixlore.dev>
-References: <40787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.typing-extensions: init at 3.6.5
+Date: Sun, 03 Jun 2018 08:18:00 +0000
+Message-ID: <40983.c394145520@nixpkgs.nixlore.dev>
+In-Reply-To: <40983@nixpkgs.nixlore.dev>
+References: <40983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40787#issuecomment-394094659
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40983#issuecomment-394145520
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The extra `--rpath` generated from ld-wrapper should already be disabled when building for Darwin too.
+Is it mergeable?
