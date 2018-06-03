@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] configuration-ghc-8.4.x: bump to dhall_1_14_0
-Date: Sun, 03 Jun 2018 12:41:37 +0000
-Message-ID: <41334.c394159764@nixpkgs.nixlore.dev>
-In-Reply-To: <41334@nixpkgs.nixlore.dev>
-References: <41334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taffybar: work around repeated arguments bug
+Date: Sun, 03 Jun 2018 12:41:41 +0000
+Message-ID: <41408.c394159770@nixpkgs.nixlore.dev>
+In-Reply-To: <41408@nixpkgs.nixlore.dev>
+References: <41408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41334#issuecomment-394159764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41408#issuecomment-394159770
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41334&attempt_id=aed8ec73-5ad9-482e-94d6-72a36e4da6b4)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41408&attempt_id=df0ae910-294c-42bc-a399-035ff1ad8e32)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: haskell.packages.ghc843.dhall
+The following builds were skipped because they don't evaluate on aarch64-linux: haskell.packages.ghc822.taffybar, haskell.packages.ghc843.taffybar
 
 Partial log (click to expand)
 ```
