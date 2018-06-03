@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix GHCJS 8.4/8.2 in sandboxed builds
-Date: Sun, 03 Jun 2018 19:12:59 +0000
-Message-ID: <41411.c394184330@nixpkgs.nixlore.dev>
-In-Reply-To: <41411@nixpkgs.nixlore.dev>
-References: <41411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claws-mail: add support for python plugin
+Date: Sun, 03 Jun 2018 19:14:56 +0000
+Message-ID: <41357.rc192599596@nixpkgs.nixlore.dev>
+In-Reply-To: <41357.rc192421886@nixpkgs.nixlore.dev>
+References: <41357@nixpkgs.nixlore.dev> <41357.rc192421886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41411#issuecomment-394184330
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41357#discussion_r192599596
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41411&attempt_id=92495851-7d6b-4649-85a5-c2e242cdb2de)
+> diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
+> @@ -41,18 +41,19 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ];
+>  
+> -  patches = [ ./mime.patch ];
+> +  patches = [ ./mime.patch ./disable-python-detection.patch ];
 
-Attempted: haskell.compiler.ghcjs
-
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/1pschzzx5n70dhsv8a27i1b80xq52l91-ghcjs-8.2.0.1-data
-checking for references to /build in /nix/store/1pschzzx5n70dhsv8a27i1b80xq52l91-ghcjs-8.2.0.1-data...
-building '/nix/store/pdjcail1rc3vcvjpghivcp206sqkhd6r-ghcjs-8.2.0.1.drv'...
-unpacking sources
-unpacking source archive /nix/store/xq9lhh7rgsnnaagqb8whdfswdzax96pn-configured-ghcjs-src
-source root is configured-ghcjs-src
-building
-/nix/store/81s6y9ja92h9gx0rshnabmw4krgk03c6-ghcjs-8.2.0.1/bin: No such file or directory
-builder for '/nix/store/pdjcail1rc3vcvjpghivcp206sqkhd6r-ghcjs-8.2.0.1.drv' failed with exit code 1
-error: build of '/nix/store/pdjcail1rc3vcvjpghivcp206sqkhd6r-ghcjs-8.2.0.1.drv' failed
-```
+Done. Thanks for all your input! This is definitely cleaner.
