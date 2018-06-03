@@ -1,27 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GCE image: properly remove the temporary ssh host keys files/directory
-Date: Sun, 03 Jun 2018 21:30:06 +0000
-Message-ID: <41311.rc192603079@nixpkgs.nixlore.dev>
-In-Reply-To: <41311.patch.1398d0c31283@nixpkgs.nixlore.dev>
-References: <41311@nixpkgs.nixlore.dev> <41311.patch.1398d0c31283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix GHCJS 8.4/8.2 in sandboxed builds
+Date: Sun, 03 Jun 2018 21:35:07 +0000
+Message-ID: <41411.c394193296@nixpkgs.nixlore.dev>
+In-Reply-To: <41411@nixpkgs.nixlore.dev>
+References: <41411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41311#discussion_r192603079
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41411#issuecomment-394193296
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
-> @@ -253,11 +253,12 @@ in
-> [...]
->                chmod 644 /etc/ssh/ssh_host_ed25519_key.pub
-> +              rm $SSH_HOST_KEYS_DIR/*
->            else
->                echo "Setup of ssh host keys from http://metadata.google.internal/computeMetadata/v1/instance/attributes/ failed."
->                false
->            fi
-> -          rm -f $SSH_HOST_KEYS_DIR
-> +          rm -r $SSH_HOST_KEYS_DIR
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41411&attempt_id=c5ffef6a-fd7f-4df1-907e-1fe1fd762bdd)
 
-let's make this `rm -rf` to prevent error messages and prompts.
+The following builds were skipped because they don't evaluate on aarch64-linux: haskell.compiler.ghcjs
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
