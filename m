@@ -1,15 +1,31 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taffybar: work around repeated arguments bug
-Date: Sun, 03 Jun 2018 14:05:30 +0000
-Message-ID: <41408.r125397064@nixpkgs.nixlore.dev>
-In-Reply-To: <41408@nixpkgs.nixlore.dev>
-References: <41408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: 0.10.1 -> 0.10.2
+Date: Sun, 03 Jun 2018 14:31:48 +0000
+Message-ID: <41405.c394166308@nixpkgs.nixlore.dev>
+In-Reply-To: <41405@nixpkgs.nixlore.dev>
+References: <41405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41408#pullrequestreview-125397064
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41405#issuecomment-394166308
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/NixOS/nixpkgs/pull/41408#issuecomment-394151445 taffybar can't be compiled (due to broken dependencies). Did you test this PR?
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41405&attempt_id=b10728db-bae8-4f61-905a-533466cfca15)
+
+Attempted: tests.prosody
+
+Partial log (click to expand)
+```
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 92.59s
+cleaning up
+killing machine (pid 627)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/b7pk4h369fqrvl26pkgaz3yqj9m2ng29-vm-test-run-prosody
+```
