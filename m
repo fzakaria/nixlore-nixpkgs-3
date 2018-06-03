@@ -1,15 +1,15 @@
-From: "azazel75" <azazel75@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes default "admin" user isn't authorized to do anything useful
-Date: Sat, 02 Jun 2018 20:12:57 +0000
-Message-ID: <40560.c394114067@nixpkgs.nixlore.dev>
-In-Reply-To: <40560@nixpkgs.nixlore.dev>
-References: <40560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] systemd.network: module fixes
+Date: Sun, 03 Jun 2018 15:01:02 +0000
+Message-ID: <40573.c394168249@nixpkgs.nixlore.dev>
+In-Reply-To: <40573@nixpkgs.nixlore.dev>
+References: <40573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40560#issuecomment-394114067
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40573#issuecomment-394168249
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eh, you should open another issue and to try to clarify it a bit.
+Thank you for importing my fixes =)
