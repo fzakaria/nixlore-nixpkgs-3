@@ -1,17 +1,20 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Sat, 02 Jun 2018 10:46:39 +0000
-Message-ID: <40399.c394077765@nixpkgs.nixlore.dev>
-In-Reply-To: <40399@nixpkgs.nixlore.dev>
-References: <40399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Ghcjs 8.2 & 8.4
+Date: Sun, 03 Jun 2018 09:32:42 +0000
+Message-ID: <40392.c394149288@nixpkgs.nixlore.dev>
+In-Reply-To: <40392@nixpkgs.nixlore.dev>
+References: <40392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-394077765
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40392#issuecomment-394149288
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK thanks @xeji I have rebased.
+@ElvishJerricco, neither of these builds has ever succeeded on Hydra:
 
-Now that there are separate NixOS modules for v5 and v6, I am more keen to get this reviewed and merged. The testing I have done is with nixops and virtualbox, with the basic host dashboard metrics, and the postgresql integration.
+ - https://hydra.nixos.org/job/nixpkgs/haskell-updates/haskell.compiler.ghcjs84.x86_64-linux
+ - https://hydra.nixos.org/job/nixpkgs/haskell-updates/haskell.compiler.ghcjs82.x86_64-linux
+
+Can you please take a look at these issues? If the  package does not build, then we should have this code in Nixpkgs and I'm inclined to revert these changes if that state does not change.
