@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot switch users
-Date: Sat, 02 Jun 2018 19:46:38 +0000
-Message-ID: <34221.closed.1527968798@nixpkgs.nixlore.dev>
-In-Reply-To: <34221@nixpkgs.nixlore.dev>
-References: <34221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrho: Fix build on non x86_64 platforms
+Date: Sun, 03 Jun 2018 15:27:36 +0000
+Message-ID: <34316.closed.1528039656@nixpkgs.nixlore.dev>
+In-Reply-To: <34316@nixpkgs.nixlore.dev>
+References: <34316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34221
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34316
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
