@@ -1,37 +1,41 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] haskell lib: Make helpers to add benchmark and test tool depends
-Date: Sun, 03 Jun 2018 16:55:28 +0000
-Message-ID: <41420.patch.1e6aeeddce97@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] haskell generic-builder: Make test and benchmark tool depends `nativeBuildInputs`
+Date: Sun, 03 Jun 2018 16:55:29 +0000
+Message-ID: <41420.patch.359e0ce4bb08@nixpkgs.nixlore.dev>
 In-Reply-To: <41420@nixpkgs.nixlore.dev>
 References: <41420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41420/commits/1e6aeeddce974b843881102cba2fe55817e1f0e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41420/commits/359e0ce4bb084a07a39fa369a0121a2f997548a3
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These seems to be common omissions due to a) non-new-build being overly
-flexible, and b) code gen most often used for test boilerplate.
+I suppose I forgot these when I did this before.
 ---
- pkgs/development/haskell-modules/lib.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/haskell-modules/generic-builder.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index fb1302f60ea5..e6131de52f4a 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -143,6 +143,12 @@ rec {
-   addBuildTool = drv: x: addBuildTools drv [x];
-   addBuildTools = drv: xs: overrideCabal drv (drv: { buildTools = (drv.buildTools or []) ++ xs; });
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 9ac88dca83e3..d1304c796949 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -182,12 +182,14 @@ let
+   depsBuildBuild = [ nativeGhc ];
+   nativeBuildInputs = [ ghc removeReferencesTo ] ++ optional (allPkgconfigDepends != []) pkgconfig ++
+                       setupHaskellDepends ++
+-                      buildTools ++ libraryToolDepends ++ executableToolDepends;
++                      buildTools ++ libraryToolDepends ++ executableToolDepends ++
++                      optionals doCheck testToolDepends ++
++                      optionals doBenchmark benchmarkToolDepends;
+   propagatedBuildInputs = buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends ++ libraryFrameworkDepends;
+   otherBuildInputs = extraLibraries ++ librarySystemDepends ++ executableSystemDepends ++ executableFrameworkDepends ++
+                      allPkgconfigDepends ++
+-                     optionals doCheck (testDepends ++ testHaskellDepends ++ testSystemDepends ++ testToolDepends ++ testFrameworkDepends) ++
+-                     optionals doBenchmark (benchmarkDepends ++ benchmarkHaskellDepends ++ benchmarkSystemDepends ++ benchmarkToolDepends ++ benchmarkFrameworkDepends);
++                     optionals doCheck (testDepends ++ testHaskellDepends ++ testSystemDepends ++ testFrameworkDepends) ++
++                     optionals doBenchmark (benchmarkDepends ++ benchmarkHaskellDepends ++ benchmarkSystemDepends ++ benchmarkFrameworkDepends);
  
-+  addTestToolDepend = drv: x: addTestToolDepends drv [x];
-+  addTestToolDepends = drv: xs: overrideCabal drv (drv: { testToolDepends = (drv.testToolDepends or []) ++ xs; });
-+
-+  addBenchmarkToolDepend = drv: x: addBenchmarkToolDepends drv [x];
-+  addBenchmarkToolDepends = drv: xs: overrideCabal drv (drv: { benchmarkToolDepends = (drv.benchmarkToolDepends or []) ++ xs; });
-+
-   addExtraLibrary = drv: x: addExtraLibraries drv [x];
-   addExtraLibraries = drv: xs: overrideCabal drv (drv: { extraLibraries = (drv.extraLibraries or []) ++ xs; });
+   allBuildInputs = propagatedBuildInputs ++ otherBuildInputs;
  
