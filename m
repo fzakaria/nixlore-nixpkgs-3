@@ -1,64 +1,43 @@
 From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libbladerf: enable Darwin building
-Date: Sun, 03 Jun 2018 21:50:23 +0000
-Message-ID: <41431.patch.0f6682c97fab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] rtl-sdr: fix linking errors on Darwin
+Date: Sun, 03 Jun 2018 21:50:24 +0000
+Message-ID: <41431.patch.691596086f8c@nixpkgs.nixlore.dev>
 In-Reply-To: <41431@nixpkgs.nixlore.dev>
 References: <41431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41431/commits/0f6682c97fab3b098fb4351375c60a29c4f083f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41431/commits/691596086f8c082f25cc6e3cbd793db1578b12a0
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libbladeRF/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/rtl-sdr/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
-index 1597765aaa9c..04bd3f3d71ed 100644
---- a/pkgs/development/libraries/libbladeRF/default.nix
-+++ b/pkgs/development/libraries/libbladeRF/default.nix
+diff --git a/pkgs/applications/misc/rtl-sdr/default.nix b/pkgs/applications/misc/rtl-sdr/default.nix
+index 92e96a7fb5ee..bedfc563b1c0 100644
+--- a/pkgs/applications/misc/rtl-sdr/default.nix
++++ b/pkgs/applications/misc/rtl-sdr/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pkgconfig, cmake, git, doxygen, help2man, tecla
-+{ stdenv, lib, fetchFromGitHub, pkgconfig, cmake, git, doxygen, help2man, ncurses, tecla
- , libusb1, udev }:
+-{ stdenv, fetchgit, cmake, pkgconfig, libusb1 }:
++{ stdenv, lib, fetchpatch, fetchgit, cmake, pkgconfig, libusb1 }:
  
  stdenv.mkDerivation rec {
-@@ -13,7 +13,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ cmake git doxygen help2man tecla libusb1 udev ];
-+  # ncurses used due to https://github.com/Nuand/bladeRF/blob/ab4fc672c8bab4f8be34e8917d3f241b1d52d0b8/host/utilities/bladeRF-cli/CMakeLists.txt#L208
-+  buildInputs = [ cmake git doxygen help2man tecla libusb1 ]
-+    ++ lib.optionals stdenv.isLinux [ udev ]
-+    ++ lib.optionals stdenv.isDarwin [ ncurses ];
- 
-   # Fixup shebang
-   prePatch = "patchShebangs host/utilities/bladeRF-cli/src/cmd/doc/generate.bash";
-@@ -24,19 +27,19 @@ stdenv.mkDerivation rec {
+   name = "rtl-sdr-${version}";
+@@ -26,7 +26,13 @@ stdenv.mkDerivation rec {
+     grep -q "Requires:" "$pcfile" && { echo "Upstream has added 'Requires:' in $(basename "$pcfile"); update nix expression."; exit 1; }
+     echo "Requires: libusb-1.0" >> "$pcfile"
    '';
- 
-   cmakeFlags = [
--    "-DCMAKE_BUILD_TYPE=Debug"
-+    "-DBUILD_DOCUMENTATION=ON"
-+  ] ++ lib.optionals stdenv.isLinux [
-     "-DUDEV_RULES_PATH=etc/udev/rules.d"
-     "-DINSTALL_UDEV_RULES=ON"
--    "-DBUILD_DOCUMENTATION=ON"
-   ];
- 
-   hardeningDisable = [ "fortify" ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = https://nuand.com/libbladeRF-doc;
-     description = "Supporting library of the BladeRF SDR opensource hardware";
-     license = licenses.lgpl21;
-     maintainers = with maintainers; [ funfunctor ];
--    platforms = with platforms; linux;
-+    platforms = platforms.unix;
-   };
- }
+-
++  patches = lib.optionals stdenv.isDarwin [
++    (fetchpatch {
++      name = "linker-fix.patch";
++      url = "https://github.com/lukeadams/rtl-sdr/commit/7a66dcf268305b5aa507d1756799942c74549b72.patch";
++      sha256 = "0cn9fyf4ay4i3shvxj1ivgyxjvfm401irk560jdjl594nzadrcsl";
++    })
++  ];
+   meta = with stdenv.lib; {
+     description = "Turns your Realtek RTL2832 based DVB dongle into a SDR receiver";
+     homepage = http://sdr.osmocom.org/trac/wiki/rtl-sdr;
