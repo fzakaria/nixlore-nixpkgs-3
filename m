@@ -1,23 +1,63 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jira: fix build
-Date: Sun, 03 Jun 2018 19:49:35 +0000
-Message-ID: <41419.rc192600478@nixpkgs.nixlore.dev>
-In-Reply-To: <41419.rc192600199@nixpkgs.nixlore.dev>
-References: <41419@nixpkgs.nixlore.dev> <41419.rc192600199@nixpkgs.nixlore.dev>
+Subject: Kontact does find Kontact/Plugin service type -> empty window
+Date: Sun, 03 Jun 2018 19:54:45 +0000
+Message-ID: <41426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41419#discussion_r192600478
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41426
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jira/default.nix b/pkgs/development/python-modules/jira/default.nix
-> @@ -1,29 +1,35 @@
->  { lib, buildPythonPackage, fetchPypi, isPy3k
->  , pytest, pytestrunner, pbr, glibcLocales , pytestcov
-> -, requests, requests_oauthlib, requests_toolbelt, defusedxml }:
-> +, requests, requests_oauthlib, requests_toolbelt, defusedxml
-> +, flaky, ipython
+## Issue description
 
-... it's a lot easier to find this stuff in other people's code than in your own :smile:
+Kontact does not find the Kontact/Plugin service type resulting empty window:
+
+![screenshot_20180603_205250](https://user-images.githubusercontent.com/96200/40890581-2b816414-6770-11e8-8fab-5c1b99cd2eee.png)
+
+I was also able to reproduce the error with this little c++ snippet:
+```
+# main.pro
+SOURCES = main.cpp
+QT += KService KCoreAddons
+```
+```
+// main.cpp
+#include <KServiceType>
+#include <KServiceTypeTrader>
+
+int main(int argc, char** argv) {
+  QCoreApplication a(argc, argv);
+  auto res = KServiceTypeTrader::self()->query(QStringLiteral("Kontact/Plugin"));
+}
+```
+```
+qmake main.pro
+make
+./main
+kf5.kservice.services: KServiceTypeTrader: serviceType "Kontact/Plugin" not found
+
+```
+### Steps to reproduce
+```
+$ kontact
+grantlee.template: "Plugin library 'kde_grantlee_plugin' not found."
+grantlee.template: "Plugin library 'kde_grantlee_plugin' not found."
+kf5.kservice.services: KServiceTypeTrader: serviceType "Kontact/Plugin" not found
+grantlee.template: "Plugin library 'kde_grantlee_plugin' not found."
+grantlee.template: "Plugin library 'kde_grantlee_plugin' not found."
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.42, NixOS, 18.09.git.3c5bdec (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `""`
+ - channels(joerg): `"nixpkgs, unstable-small-18.09pre137207.92f0d31b949"`
+ - nixpkgs: `/home/joerg/git/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41426
