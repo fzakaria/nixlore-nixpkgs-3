@@ -1,33 +1,36 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taffybar: work around repeated arguments bug
-Date: Sun, 03 Jun 2018 09:25:01 +0000
-Message-ID: <41408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taffybar: work around repeated arguments bug
+Date: Sun, 03 Jun 2018 09:25:02 +0000
+Message-ID: <41408.patch.9dcf7d0d4e51@nixpkgs.nixlore.dev>
+In-Reply-To: <41408@nixpkgs.nixlore.dev>
+References: <41408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41408/commits/9dcf7d0d4e5194677785996d3fbc7f044240b853
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #40013
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41408
-base-commit: 033798f96150324367679b2331eecf34dfcd475c
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 387983003af3..b7419a1ff403 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1049,6 +1049,12 @@ self: super: {
+   # Work around overspecified constraint on github ==0.18.
+   github-backup = doJailbreak super.github-backup;
+ 
++  # Work around large number of repeated arguments
++  # https://github.com/NixOS/nixpkgs/issues/40013
++  taffybar = super.taffybar.overrideDerivation (drv: {
++    strictDeps = true;
++  });
++
+ }
+ 
+ //
