@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/scripts/update-python-libraries: support fetchFromGitHub
-Date: Sun, 03 Jun 2018 11:40:23 +0000
-Message-ID: <41149.rc192586456@nixpkgs.nixlore.dev>
-In-Reply-To: <41149.rc191124238@nixpkgs.nixlore.dev>
-References: <41149@nixpkgs.nixlore.dev> <41149.rc191124238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix GHCJS 8.4/8.2 in sandboxed builds
+Date: Sun, 03 Jun 2018 11:51:28 +0000
+Message-ID: <41411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41149#discussion_r192586456
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41411
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
-> @@ -169,7 +182,24 @@ def _get_latest_version_pypi(package, extension, current_version, target):
-> [...]
-> +        release = github.get_user(owner).get_repo(repo).get_latest_release()
-> +        tag = release.tag_name
-> +        # TODO: more fine-grained parsing, possibly using the info from the 'rev' attribute
-> +        if tag[0] == 'v':
-> +            version = tag[1:]
-> +        else:
-> +            version = tag
-> +        sha256 = nix_prefetch_github(owner=owner, repo=repo, rev=tag)['sha256']
+###### Motivation for this change
 
-Note that the requests limits for downloading without token is quite low so you would likely to run into limits.
+`cabal` previously tried to contact hackage.haskell.org, which it definitely does not need to do. Instead we create a nearly empty `.cabal/config` file.
+
+As a side benefit, we also get to fix cabal looking for `gcc` when it should be using `$CC`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41411
+base-commit: 93cb47a2fc93637b4c5a92f2648e53c5b0de00c9
