@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Use Nix-builtin fetchurl where possible
-Date: Sun, 03 Jun 2018 02:19:41 +0000
-Message-ID: <41147.c394130040@nixpkgs.nixlore.dev>
-In-Reply-To: <41147@nixpkgs.nixlore.dev>
-References: <41147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevent: Pull in patches to support LibreSSL 2.7.
+Date: Sun, 03 Jun 2018 03:34:04 +0000
+Message-ID: <41386.c394132455@nixpkgs.nixlore.dev>
+In-Reply-To: <41386@nixpkgs.nixlore.dev>
+References: <41386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41147#issuecomment-394130040
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41386#issuecomment-394132455
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I'd be excited to get rid of `fetchurlBoot`
+@Anton-Latukha, thanks for the comment. Fixed.
