@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowsocks-libev: supports darwin
-Date: Sun, 03 Jun 2018 18:40:14 +0000
-Message-ID: <41421.c394182213@nixpkgs.nixlore.dev>
-In-Reply-To: <41421@nixpkgs.nixlore.dev>
-References: <41421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix GHCJS 8.4/8.2 in sandboxed builds
+Date: Sun, 03 Jun 2018 18:41:58 +0000
+Message-ID: <41411.c394182315@nixpkgs.nixlore.dev>
+In-Reply-To: <41411@nixpkgs.nixlore.dev>
+References: <41411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41421#issuecomment-394182213
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41411#issuecomment-394182315
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 thanks for reviewing, fixed
+@GrahamcOfBorg build haskell.compiler.ghcjs
