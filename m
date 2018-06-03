@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 0.3.2 -> 0.4.0
-Date: Sun, 03 Jun 2018 16:01:03 +0000
-Message-ID: <41417.c394172058@nixpkgs.nixlore.dev>
-In-Reply-To: <41417@nixpkgs.nixlore.dev>
-References: <41417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opendune: init at 0.9
+Date: Sun, 03 Jun 2018 16:14:27 +0000
+Message-ID: <41415.rc192594939@nixpkgs.nixlore.dev>
+In-Reply-To: <41415.patch.7cf5a17ee912@nixpkgs.nixlore.dev>
+References: <41415@nixpkgs.nixlore.dev> <41415.patch.7cf5a17ee912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41417#issuecomment-394172058
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41415#discussion_r192594939
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41417&attempt_id=b1c72fd4-e1a0-46f2-890c-315a350ae0a5)
+> diff --git a/pkgs/games/opendune/default.nix b/pkgs/games/opendune/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  name = "opendune-${version}";
+> +  version = "0.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "OpenDUNE";
+> +    repo = "OpenDUNE";
+> +    rev = "af3f3239eca1073ac9d621286014fba282c1dc5a";
 
-Attempted: skim
-
-Partial log (click to expand)
-```
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9by1xrifz9paq5jqpdpjiwvjgk8hfjl8-skim-0.4.0/bin
-patching script interpreter paths in /nix/store/9by1xrifz9paq5jqpdpjiwvjgk8hfjl8-skim-0.4.0
-/nix/store/9by1xrifz9paq5jqpdpjiwvjgk8hfjl8-skim-0.4.0/bin/sk-tmux: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/9by1xrifz9paq5jqpdpjiwvjgk8hfjl8-skim-0.4.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/2f9q4vzcqmsbgg25aji1z9kvms98mmb0-skim-0.4.0-vim
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/2f9q4vzcqmsbgg25aji1z9kvms98mmb0-skim-0.4.0-vim
-checking for references to /build in /nix/store/2f9q4vzcqmsbgg25aji1z9kvms98mmb0-skim-0.4.0-vim...
-/nix/store/9by1xrifz9paq5jqpdpjiwvjgk8hfjl8-skim-0.4.0
-```
+You can use `rev = version` here.
