@@ -1,25 +1,29 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How are you supposed to use fetchpatch?
-Date: Sun, 03 Jun 2018 04:05:37 +0000
-Message-ID: <41401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] synapse-bt: init at 2018-06-04
+Date: Sun, 03 Jun 2018 06:31:01 +0000
+Message-ID: <41402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41401
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41402
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-It seems unclear exactly how you are supposed to use `fetchpatch`. I can't find anything by searching.
+###### Things done
 
-Specifically, how are you supposed to determine the `sha256` value in advance, as you use `nix-prefetch-url` to determine it for `fetchurl`?
-
-Also, what really is purpose, above `fetchurl`? Git's commit hashes never change, so, any URL pointing to a GitHub commit will be immutable. Or at least, as immutable as any URL you might point something to. Right?
-
-Finally, if you provide the wrong hash to `fetchpatch` inside a package derivation, that package fails to install with an error message – but only the first time you try it. The second time it will silently work.
-
-Is all this documented somewhere? The [contributor guide](https://nixos.org/nixpkgs/manual/#sec-patches) mentions `fetchpatch` but doesn't answer these questions I think.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41401
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41402
+base-commit: 4ae5f8a92aa1e8ae21c3e40d5cbb29fae424de1b
