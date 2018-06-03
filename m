@@ -1,23 +1,31 @@
-From: "mulderr" <mulderr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] odpic: init at 2.3.2
-Date: Sun, 03 Jun 2018 09:28:48 +0000
-Message-ID: <41354.c394149079@nixpkgs.nixlore.dev>
-In-Reply-To: <41354@nixpkgs.nixlore.dev>
-References: <41354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taffybar: work around repeated arguments bug
+Date: Sun, 03 Jun 2018 09:30:42 +0000
+Message-ID: <41408.c394149182@nixpkgs.nixlore.dev>
+In-Reply-To: <41408@nixpkgs.nixlore.dev>
+References: <41408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41354#issuecomment-394149079
-X-GitHub-Login: mulderr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41408#issuecomment-394149182
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This one](https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/python-modules/cx_oracle) right?
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41408&attempt_id=5b3ee40f-838e-4657-ab53-36cf61f6a97f)
 
-Documentation says that ODPI-C can be used in two different ways. As a shared library or by including the source directly in another project. I think `cx_Oracle` does the latter while `odpic-raw` currently expects the former.
+The following builds were skipped because they don't evaluate on x86_64-darwin: haskell.packages.ghc822.taffybar, haskell.packages.ghc843.taffybar
 
-The patch is just fixing the path to `libclntsh`? I decided to override RPATH instead. The net effect should be identical but browsing through nixpkgs patchelf seems to be the goto solution.
+Partial log (click to expand)
+```
 
-Hm, while I don't have immediate use for it (other than to make `odpic-raw` work), it makes sense to me that this should be offered as a separate library in case anyone wants to use it from C/C++ etc.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-Luckily, correct me if I'm wrong, this shouldn't break cx_Oracle in any way? So any project that was using odpic directly can keep using a version independent of the one in nixpkgs - for example via git submodules as cx_Oracle does.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
