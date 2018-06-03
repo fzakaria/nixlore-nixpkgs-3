@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix GHCJS 8.4/8.2 in sandboxed builds
-Date: Sun, 03 Jun 2018 17:30:42 +0000
-Message-ID: <41411.c394177787@nixpkgs.nixlore.dev>
-In-Reply-To: <41411@nixpkgs.nixlore.dev>
-References: <41411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update python-dateutil 2.6.1 -> 2.7.3
+Date: Sun, 03 Jun 2018 17:31:39 +0000
+Message-ID: <41413.c394177841@nixpkgs.nixlore.dev>
+In-Reply-To: <41413@nixpkgs.nixlore.dev>
+References: <41413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41411#issuecomment-394177787
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41413#issuecomment-394177841
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskell.compiler.ghcjs
+Bumps of this package typically cause quite some breakage, so don't merge. This needs more investigation.
