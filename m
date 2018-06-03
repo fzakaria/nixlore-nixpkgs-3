@@ -1,35 +1,39 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: add optional extraProfile
-Date: Sun, 03 Jun 2018 22:08:09 +0000
-Message-ID: <41432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: add optional extraProfile
+Date: Sun, 03 Jun 2018 22:08:10 +0000
+Message-ID: <41432.patch.0edad9f5c8d3@nixpkgs.nixlore.dev>
+In-Reply-To: <41432@nixpkgs.nixlore.dev>
+References: <41432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41432/commits/0edad9f5c8d3deb6950537256f6077c2b086896c
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Personally, I have a pulseaudio setup where I have all my clients connect to a remote server.
-This can be easily achieved by setting the PULSE_SERVER environmental variable.
-
-I would say this is a general enough approach to solve my problem, that it might be useful for other users and other purposes, like settings environmental variables to tell your GPU driver to do something non-default.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/steam/chrootenv.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41432
-base-commit: ea52ca64e8fe1553316f851cb8a4a542e8b120ad
+diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+index c44a166268cc..4de5f6608186 100644
+--- a/pkgs/games/steam/chrootenv.nix
++++ b/pkgs/games/steam/chrootenv.nix
+@@ -3,6 +3,7 @@
+ , withJava ? false
+ , withPrimus ? false
+ , extraPkgs ? pkgs: [ ] # extra packages to add to targetPkgs
++, extraProfile ? "" # string to append to profile
+ , nativeOnly ? false
+ , runtimeOnly ? false
+ }:
+@@ -178,7 +179,7 @@ in buildFHSUserEnv rec {
+ 
+   profile = ''
+     export STEAM_RUNTIME=${if nativeOnly then "0" else "/steamrt"}
+-  '';
++  '' + extraProfile;
+ 
+   runScript = writeScript "steam-wrapper.sh" ''
+     #!${stdenv.shell}
