@@ -1,12 +1,12 @@
-From: "R. RyanTM" <ryantm+bot@ryantm.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qutebrowser: 1.2.1 -> 1.3.0
-Date: Sun, 03 Jun 2018 20:15:00 +0000
-Message-ID: <41427.patch.02b0389cbc21@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qutebrowser: 1.3.0 -> 1.3.1 (#41263)
+Date: Sun, 03 Jun 2018 20:15:01 +0000
+Message-ID: <41427.patch.684f69a5587c@nixpkgs.nixlore.dev>
 In-Reply-To: <41427@nixpkgs.nixlore.dev>
 References: <41427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41427/commits/02b0389cbc21a8a48946e3b4c04cc03d4c07da60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41427/commits/684f69a5587c4b130c84be7f6de52698951d6070
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,37 +19,37 @@ This update was made based on information from https://repology.org/metapackage/
 These checks were done:
 
 - built on NixOS
-- ran ‘/nix/store/nckfqg5crmyrx3aazk6szii42qy7v1g3-qutebrowser-1.3.0/bin/qutebrowser -h’ got 0 exit code
-- ran ‘/nix/store/nckfqg5crmyrx3aazk6szii42qy7v1g3-qutebrowser-1.3.0/bin/qutebrowser --help’ got 0 exit code
-- ran ‘/nix/store/nckfqg5crmyrx3aazk6szii42qy7v1g3-qutebrowser-1.3.0/bin/..qutebrowser-wrapped-wrapped -h’ got 0 exit code
-- ran ‘/nix/store/nckfqg5crmyrx3aazk6szii42qy7v1g3-qutebrowser-1.3.0/bin/..qutebrowser-wrapped-wrapped --help’ got 0 exit code
-- ran ‘/nix/store/nckfqg5crmyrx3aazk6szii42qy7v1g3-qutebrowser-1.3.0/bin/.qutebrowser-wrapped -h’ got 0 exit code
-- ran ‘/nix/store/nckfqg5crmyrx3aazk6szii42qy7v1g3-qutebrowser-1.3.0/bin/.qutebrowser-wrapped --help’ got 0 exit code
-- found 1.3.0 with grep in /nix/store/nckfqg5crmyrx3aazk6szii42qy7v1g3-qutebrowser-1.3.0
-- directory tree listing: https://gist.github.com/b9f575b232cde51598aeed723a03f7ec
+- /nix/store/g9592dbmfj1icx0njg1dhj094v2l8rcj-qutebrowser-1.3.1/bin/qutebrowser passed the binary check.
+- /nix/store/g9592dbmfj1icx0njg1dhj094v2l8rcj-qutebrowser-1.3.1/bin/..qutebrowser-wrapped-wrapped passed the binary check.
+- /nix/store/g9592dbmfj1icx0njg1dhj094v2l8rcj-qutebrowser-1.3.1/bin/.qutebrowser-wrapped passed the binary check.
+- 3 of 3 passed binary check by having a zero exit code.
+- 0 of 3 passed binary check by having the new version present in output.
+- found 1.3.1 with grep in /nix/store/g9592dbmfj1icx0njg1dhj094v2l8rcj-qutebrowser-1.3.1
+- directory tree listing: https://gist.github.com/c6f74ace4cd8ac51662079876bcef904
+- du listing: https://gist.github.com/c1a964f74432d7f8c83f9825d26fbad0
 
-(cherry picked from commit 871bffd98f41aa0e9d49fcabf74909b227366581)
+(cherry picked from commit a8925a2188b61347e7435429c6e171d0941d61a2)
 ---
  pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 2e31f625f2e7..0cebdd62140c 100644
+index 0cebdd62140c..38aaf8115166 100644
 --- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
 +++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
 @@ -29,13 +29,13 @@ let
  in python3Packages.buildPythonApplication rec {
    name = "qutebrowser-${version}${versionPostfix}";
    namePrefix = "";
--  version = "1.2.1";
-+  version = "1.3.0";
+-  version = "1.3.0";
++  version = "1.3.1";
    versionPostfix = "";
  
    # the release tarballs are different from the git checkout!
    src = fetchurl {
      url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${name}.tar.gz";
--    sha256 = "1svbski378x276033v07jailm81b0i6hxdakbiqkwvgh6hkczrhw";
-+    sha256 = "159h669x60pfla71zx28wnrik8rvsrw5i8kbd3xccynk6klm3kw3";
+-    sha256 = "159h669x60pfla71zx28wnrik8rvsrw5i8kbd3xccynk6klm3kw3";
++    sha256 = "121fz549vlxdasw0lcx6v394x8g34nadvrfs4svw3b65n0shv1ky";
    };
  
    # Needs tox
