@@ -1,129 +1,31 @@
-From: "obadz" <obadz-git@obadz.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensmtpd: 6.0.2p1 -> 6.0.3p1
-Date: Sun, 03 Jun 2018 23:00:19 +0000
-Message-ID: <41434.patch.d46aa9d60619@nixpkgs.nixlore.dev>
-In-Reply-To: <41434@nixpkgs.nixlore.dev>
-References: <41434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninja: build manual with docbook
+Date: Sun, 03 Jun 2018 23:01:53 +0000
+Message-ID: <41433.c394198786@nixpkgs.nixlore.dev>
+In-Reply-To: <41433@nixpkgs.nixlore.dev>
+References: <41433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41434/commits/d46aa9d606199a8acd49248e880783aa07560a06
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41433#issuecomment-394198786
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/opensmtpd/default.nix    | 13 ++++----
- pkgs/servers/mail/opensmtpd/proc_path.diff | 37 ++++------------------
- 2 files changed, 12 insertions(+), 38 deletions(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41433&attempt_id=23bc6f3a-a939-4b87-b04a-c4dce7293a01)
 
-diff --git a/pkgs/servers/mail/opensmtpd/default.nix b/pkgs/servers/mail/opensmtpd/default.nix
-index d2667597c627..e562fdc88a6c 100644
---- a/pkgs/servers/mail/opensmtpd/default.nix
-+++ b/pkgs/servers/mail/opensmtpd/default.nix
-@@ -5,28 +5,27 @@
- # see also https://github.com/OpenSMTPD/OpenSMTPD/issues/678
- , unpriviledged_smtpctl_encrypt ? true
- 
--# This enables you to override the '+' character which typically separates the user from the tag in user+tag@domain.tld
-+# Deprecated: use the subaddressing-delimiter in the config file going forward
- , tag_char ? null
- }:
- 
--stdenv.mkDerivation rec {
-+if (tag_char != null)
-+then throw "opensmtpd: the tag_char argument is deprecated as it can now be specified at runtime via the 'subaddressing-delimiter' option of the configuration file"
-+else stdenv.mkDerivation rec {
-   name = "opensmtpd-${version}";
--  version = "6.0.2p1";
-+  version = "6.0.3p1";
- 
-   nativeBuildInputs = [ autoconf automake libtool bison ];
-   buildInputs = [ libasr libevent zlib openssl db pam ];
- 
-   src = fetchurl {
-     url = "https://www.opensmtpd.org/archives/${name}.tar.gz";
--    sha256 = "1b4h64w45hpmfq5721smhg4s0shs64gbcjqjpx3fbiw4hz8bdy9a";
-+    sha256 = "291881862888655565e8bbe3cfb743310f5dc0edb6fd28a889a9a547ad767a81";
-   };
- 
-   patches = [ ./proc_path.diff ];
- 
-   postPatch = with builtins; with lib;
--    optionalString (isString tag_char) ''
--      sed -i -e "s,TAG_CHAR.*'+',TAG_CHAR '${tag_char}'," smtpd/smtpd-defines.h
--    '' +
-     optionalString unpriviledged_smtpctl_encrypt ''
-       substituteInPlace smtpd/smtpctl.c --replace \
-         'if (geteuid())' \
-diff --git a/pkgs/servers/mail/opensmtpd/proc_path.diff b/pkgs/servers/mail/opensmtpd/proc_path.diff
-index 9306685e365e..5e1cfd004299 100644
---- a/pkgs/servers/mail/opensmtpd/proc_path.diff
-+++ b/pkgs/servers/mail/opensmtpd/proc_path.diff
-@@ -1,33 +1,8 @@
--diff --git a/smtpd/parse.y b/smtpd/parse.y
--index ab02719..c1c77d9 100644
----- a/smtpd/parse.y
--+++ b/smtpd/parse.y
--@@ -2534,13 +2534,19 @@ create_filter_proc(char *name, char *prog)
-- {
-- 	struct filter_conf	*f;
-- 	char			*path;
--+	const char		*proc_path;
-- 
-- 	if (dict_get(&conf->sc_filters, name)) {
-- 		yyerror("filter \"%s\" already defined", name);
-- 		return (NULL);
-- 	}
-- 
---	if (asprintf(&path, "%s/filter-%s", PATH_LIBEXEC, prog) == -1) {
--+	proc_path = getenv("OPENSMTPD_PROC_PATH");
--+	if (proc_path == NULL) {
--+		proc_path = PATH_LIBEXEC;
--+	}
--+
--+	if (asprintf(&path, "%s/filter-%s", proc_path, prog) == -1) {
-- 		yyerror("filter \"%s\" asprintf failed", name);
-- 		return (0);
-- 	}
- diff --git a/smtpd/smtpd.c b/smtpd/smtpd.c
--index afc8891..9b0a80f 100644
-+index e049f07c..a1bd03a0 100644
- --- a/smtpd/smtpd.c
- +++ b/smtpd/smtpd.c
--@@ -795,6 +795,7 @@ fork_proc_backend(const char *key, const char *conf, const char *procname)
-+@@ -1157,6 +1157,7 @@ fork_proc_backend(const char *key, const char *conf, const char *procname)
-  	char		path[PATH_MAX];
-  	char		name[PATH_MAX];
-  	char		*arg;
-@@ -35,7 +10,7 @@ index afc8891..9b0a80f 100644
-  
-  	if (strlcpy(name, conf, sizeof(name)) >= sizeof(name)) {
-  		log_warnx("warn: %s-proc: conf too long", key);
--@@ -805,7 +806,12 @@ fork_proc_backend(const char *key, const char *conf, const char *procname)
-+@@ -1167,7 +1168,12 @@ fork_proc_backend(const char *key, const char *conf, const char *procname)
-  	if (arg)
-  		*arg++ = '\0';
-  
-@@ -50,10 +25,10 @@ index afc8891..9b0a80f 100644
-  		log_warn("warn: %s-proc: exec path too long", key);
-  		return (-1);
- diff --git a/smtpd/table.c b/smtpd/table.c
--index 21ee237..95b5164 100644
-+index 9cfdfb99..24dfcca4 100644
- --- a/smtpd/table.c
- +++ b/smtpd/table.c
--@@ -193,6 +193,7 @@ table_create(const char *backend, const char *name, const char *tag,
-+@@ -201,6 +201,7 @@ table_create(const char *backend, const char *name, const char *tag,
-  	struct table_backend	*tb;
-  	char			 buf[LINE_MAX];
-  	char			 path[LINE_MAX];
-@@ -61,7 +36,7 @@ index 21ee237..95b5164 100644
-  	size_t			 n;
-  	struct stat		 sb;
-  
--@@ -207,11 +208,16 @@ table_create(const char *backend, const char *name, const char *tag,
-+@@ -215,11 +216,16 @@ table_create(const char *backend, const char *name, const char *tag,
-  	if (name && table_find(name, NULL))
-  		fatalx("table_create: table \"%s\" already defined", name);
-  
+Attempted: ninja
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/dzwjqazk48hv0gbhkyjy8w2rgj1mmb1m-readline-6.3p08.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/xg7shp8k2wmapm7wfq42882rknl9i6dv-libtool-2.4.6.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/aj9kwp3g1fahsib1ln2pgh39371q9cd0-python-2.7.15.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/wri1i2kkmzd5mwbi60pgyk42r8m6zxr7-asciidoc-8.6.9.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/mvfynh0109lnscqrv1m2808dk8pnhw5v-hook.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/d2z84wd46xrvjhq3y3n5bvfc591gzvjz-libxml2-2.9.8.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/jr81vhfz0ngz1ggr1ahwgkbnfaza61lr-libxslt-1.1.32.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/3dbjln0sf3sggm6x6p2g719gcrhdz04s-re2c-1.0.3.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/rdlljjl2kzzmd3jxypn00a9524d9na8a-ninja-1.8.2.drv': 8 dependencies couldn't be built
+error: build of '/nix/store/rdlljjl2kzzmd3jxypn00a9524d9na8a-ninja-1.8.2.drv' failed
+```
