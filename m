@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass-audit: init at 0.1
-Date: Sun, 03 Jun 2018 13:05:27 +0000
-Message-ID: <41370.c394161116@nixpkgs.nixlore.dev>
-In-Reply-To: <41370@nixpkgs.nixlore.dev>
-References: <41370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] rpcs3: 0.0.4-8032 -> 0.0.5-6980
+Date: Sun, 03 Jun 2018 13:27:16 +0000
+Message-ID: <41414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41370#issuecomment-394161116
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41414
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41370&attempt_id=6c2c1578-239b-4e07-8da4-cfada04dbd7f)
+###### Motivation for this change
+- Uses the [LLVM fork of rpcs3](https://github.com/RPCS3/llvm) instead of upstream LLVM.
+- ~~Enable leaveDotGit to report correct version info (branch name and commit count). Let me know if this causes some problems (see #8567).~~
+- Manually write version info to header file
 
-Attempted: passExtensions.pass-audit
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/h8birc2axij868daa1ns9y0j1psl6lf1-pass-audit-0.1
-gzipping man pages under /nix/store/h8birc2axij868daa1ns9y0j1psl6lf1-pass-audit-0.1/share/man/
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h8birc2axij868daa1ns9y0j1psl6lf1-pass-audit-0.1/lib
-patching script interpreter paths in /nix/store/h8birc2axij868daa1ns9y0j1psl6lf1-pass-audit-0.1
-/nix/store/h8birc2axij868daa1ns9y0j1psl6lf1-pass-audit-0.1/lib/password-store/audit/audit.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/1w2223yyj514dipdbfj07mw15yiar9bx-python3-3.6.5-env/bin/python3"
-/nix/store/h8birc2axij868daa1ns9y0j1psl6lf1-pass-audit-0.1/lib/password-store/extensions/audit.bash: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/h8birc2axij868daa1ns9y0j1psl6lf1-pass-audit-0.1...
-/nix/store/h8birc2axij868daa1ns9y0j1psl6lf1-pass-audit-0.1
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41414
+base-commit: 448d7d648d1a2e8aacc85f9d0abc90643ca2e89b
