@@ -1,42 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fail2ban module configuration: Fatal: can't open lock file /run/xtables.lock: Read-only file system
-Date: Sun, 03 Jun 2018 17:08:50 +0000
-Message-ID: <41422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Jetbrains IDEA: 2018.1.3 -> 2018.1.4
+Date: Sun, 03 Jun 2018 17:09:51 +0000
+Message-ID: <41410.c394176413@nixpkgs.nixlore.dev>
+In-Reply-To: <41410@nixpkgs.nixlore.dev>
+References: <41410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41422
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41410#issuecomment-394176413
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41410&attempt_id=7e485e75-7e6f-47c5-a47b-e4fcb9f05f1d)
 
-The fail2ban service returns:
+The following builds were skipped because they don't evaluate on x86_64-darwin: jetbrains.idea-community
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
 
 ```
-.fail2ban-serve[610]: fail2ban.utils          [610]: ERROR   7fe5847617b0 -- stderr: "Fatal: can't open lock file /run/xtables.lock: Read-only file system"
-```
-
-### Steps to reproduce
-Open up port 22 to the Internet and wait for someone to attack your machine or just simulate an attack yourself.
-
-```
-  services.fail2ban.enable = true;
-```
-## Expected behaviour:
-No fatal messages.
-
-## Technical details
-
-Stable branch, but likely in all NixOS versions.
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 18.03.git.03ba84e (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.2`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41422
