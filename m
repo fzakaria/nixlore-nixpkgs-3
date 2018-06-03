@@ -1,32 +1,62 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] base-compat: Add missing build tool dependency
-Date: Sun, 03 Jun 2018 16:55:32 +0000
-Message-ID: <41420.patch.242ca11b03e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] alex: `which` needs to be a tool dep so it's a nativeBuildInput
+Date: Sun, 03 Jun 2018 16:55:33 +0000
+Message-ID: <41420.patch.d2f6f527f40d@nixpkgs.nixlore.dev>
 In-Reply-To: <41420@nixpkgs.nixlore.dev>
 References: <41420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41420/commits/242ca11b03e9540c91a696da1db3d0fd45446865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41420/commits/d2f6f527f40ddacb0af4dac4a931fc68f945720a
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also pull it from `buildPackages`, as that is where nativeBuildInputs
+come from.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ pkgs/development/haskell-modules/default.nix              | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 812711ddcb57..6e582454e9ce 100644
+index 6e582454e9ce..39bdfe3fd031 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1101,6 +1101,9 @@ self: super: {
-   hspec-core = self.hspec-core_2_5_1;
-   hspec-discover = self.hspec-discover_2_5_1;
-   hspec-smallcheck = self.hspec-smallcheck_0_5_2;
-+
-+  # The build-tool-depends this hacks around has been added on master.
-+  base-compat = addTestToolDepend super.base-compat self.hspec-discover;
- }
+@@ -9,7 +9,7 @@
+ #
+ # See comment at the top of configuration-nix.nix for more information about this
+ # distinction.
+-{ pkgs, haskellLib }:
++{ buildPackages, pkgs, haskellLib }:
  
- //
+ with haskellLib;
+ 
+@@ -1036,7 +1036,7 @@ self: super: {
+ 
+   # The test suite does not know how to find the 'alex' binary.
+   alex = overrideCabal super.alex (drv: {
+-    testSystemDepends = (drv.testSystemDepends or []) ++ [pkgs.which];
++    testToolDepends = (drv.testSystemDepends or []) ++ [ buildPackages.which ];
+     preCheck = ''export PATH="$PWD/dist/build/alex:$PATH"'';
+   });
+ 
+diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+index 7b512e46da80..5d253cb3c2b8 100644
+--- a/pkgs/development/haskell-modules/default.nix
++++ b/pkgs/development/haskell-modules/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, stdenv, lib, haskellLib, ghc, all-cabal-hashes
++{ buildPackages, pkgs, stdenv, lib, haskellLib, ghc, all-cabal-hashes
+ , buildHaskellPackages
+ , compilerConfig ? (self: super: {})
+ , packageSetConfig ? (self: super: {})
+@@ -18,7 +18,7 @@ let
+     inherit stdenv haskellLib ghc buildHaskellPackages extensible-self all-cabal-hashes;
+   };
+ 
+-  commonConfiguration = configurationCommon { inherit pkgs haskellLib; };
++  commonConfiguration = configurationCommon { inherit buildPackages pkgs haskellLib; };
+   nixConfiguration = configurationNix { inherit pkgs haskellLib; };
+ 
+   extensible-self = makeExtensible
