@@ -1,17 +1,27 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] haskell generic-builder: Use strictDeps always
-Date: Sun, 03 Jun 2018 20:38:45 +0000
-Message-ID: <41420.r125407511@nixpkgs.nixlore.dev>
-In-Reply-To: <41420@nixpkgs.nixlore.dev>
-References: <41420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-libev: supports darwin
+Date: Sun, 03 Jun 2018 20:39:12 +0000
+Message-ID: <41421.rc192601743@nixpkgs.nixlore.dev>
+In-Reply-To: <41421.rc192601351@nixpkgs.nixlore.dev>
+References: <41421@nixpkgs.nixlore.dev> <41421.rc192601351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41420#pullrequestreview-125407511
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41421#discussion_r192601743
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/shadowsocks-libev/default.nix b/pkgs/tools/networking/shadowsocks-libev/default.nix
+> @@ -24,6 +24,19 @@ stdenv.mkDerivation rec {
+> [...]
+>      mv $out/pkgconfig $out/lib
+> +
+> +    ${stdenv.lib.optionalString stdenv.isDarwin ''
+> +      install_name_tool -change libcork.dylib $out/lib/libcork.dylib $out/lib/libipset.dylib
+> +      install_name_tool -change libbloom.dylib $out/lib/libbloom.dylib $out/lib/libipset.dylib
+> +
+> +      for exe in $out/bin/*; do
+> +        install_name_tool -change libmbedtls.dylib ${mbedtls}/lib/libmbedtls.dylib $exe
 
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+It's ok, the package itself will work properly now and there's currently nothing in nixpkgs that links against it.
