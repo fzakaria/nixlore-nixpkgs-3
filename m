@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosody: 0.10.0 -> 0.10.2
-Date: Sun, 03 Jun 2018 12:40:00 +0000
-Message-ID: <41406.c394159644@nixpkgs.nixlore.dev>
-In-Reply-To: <41406@nixpkgs.nixlore.dev>
-References: <41406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] configuration-ghc-8.4.x: bump to dhall_1_14_0
+Date: Sun, 03 Jun 2018 12:41:37 +0000
+Message-ID: <41334.c394159764@nixpkgs.nixlore.dev>
+In-Reply-To: <41334@nixpkgs.nixlore.dev>
+References: <41334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41406#issuecomment-394159644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41334#issuecomment-394159764
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41406&attempt_id=fba9d309-ebf7-467c-a0e7-da40d2ef668b)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41334&attempt_id=aed8ec73-5ad9-482e-94d6-72a36e4da6b4)
 
-Attempted: prosody
+The following builds were skipped because they don't evaluate on aarch64-linux: haskell.packages.ghc843.dhall
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2/lib/prosody/util/hashes.so
-shrinking /nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2/lib/prosody/util/encodings.so
-gzipping man pages under /nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2/share/man/
-strip is /nix/store/ppn001bfygzlqx4h50n9zgxc3kqv2d6k-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2/lib  /nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2/bin
-patching script interpreter paths in /nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2
-/nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2/bin/.prosodyctl-wrapped: interpreter directive changed from "/usr/bin/env lua" to "/nix/store/g4dvxs2rrn3jxng4dx1klgaw4z019zwb-lua-5.2.3/bin/lua"
-/nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2/bin/.prosody-wrapped: interpreter directive changed from "/usr/bin/env lua" to "/nix/store/g4dvxs2rrn3jxng4dx1klgaw4z019zwb-lua-5.2.3/bin/lua"
-checking for references to /build in /nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2...
-/nix/store/4zq2jyxyvh56cpl8ybv5k47hgz5ka5dh-prosody-0.10.2
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
