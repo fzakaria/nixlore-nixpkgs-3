@@ -1,33 +1,39 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] imagemagick: depend on fftw for fft feature
-Date: Sun, 03 Jun 2018 10:10:03 +0000
-Message-ID: <41409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] imagemagick: depend on fftw for fft feature
+Date: Sun, 03 Jun 2018 10:10:04 +0000
+Message-ID: <41409.patch.33a51d78a2c1@nixpkgs.nixlore.dev>
+In-Reply-To: <41409@nixpkgs.nixlore.dev>
+References: <41409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41409/commits/33a51d78a2c1e6c32f80e0bc321613e9bc78a17f
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Be able to use the [`-fft`](https://www.imagemagick.org/Usage/fourier) feature of Imagemagick.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41409
-base-commit: da11a271095467062694891c4d8addc89177440d
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 4b8d2ab291b7..daa48e515b0a 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch, pkgconfig, libtool
+ , bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg
+-, lcms2, openexr, libpng, librsvg, libtiff, libxml2, openjpeg, libwebp
++, lcms2, openexr, libpng, librsvg, libtiff, libxml2, openjpeg, libwebp, fftw
+ , ApplicationServices
+ , buildPlatform, hostPlatform
+ }:
+@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional stdenv.isDarwin ApplicationServices;
+ 
+   propagatedBuildInputs =
+-    [ bzip2 freetype libjpeg lcms2 ]
++    [ bzip2 freetype libjpeg lcms2 fftw ]
+     ++ lib.optionals (!hostPlatform.isMinGW)
+       [ libX11 libXext libXt libwebp ]
+     ;
