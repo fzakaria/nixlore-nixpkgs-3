@@ -1,17 +1,27 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idea Ultimate download fails with 403
-Date: Sun, 03 Jun 2018 11:10:40 +0000
-Message-ID: <41282.c394154579@nixpkgs.nixlore.dev>
-In-Reply-To: <41282@nixpkgs.nixlore.dev>
-References: <41282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/scripts/update-python-libraries: support fetchFromGitHub
+Date: Sun, 03 Jun 2018 11:40:23 +0000
+Message-ID: <41149.rc192586456@nixpkgs.nixlore.dev>
+In-Reply-To: <41149.rc191124238@nixpkgs.nixlore.dev>
+References: <41149@nixpkgs.nixlore.dev> <41149.rc191124238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41282#issuecomment-394154579
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41149#discussion_r192586456
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have made PR #41410 for master, I will make one for 18.03 once it gets accepted.
+> diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
+> @@ -169,7 +182,24 @@ def _get_latest_version_pypi(package, extension, current_version, target):
+> [...]
+> +        release = github.get_user(owner).get_repo(repo).get_latest_release()
+> +        tag = release.tag_name
+> +        # TODO: more fine-grained parsing, possibly using the info from the 'rev' attribute
+> +        if tag[0] == 'v':
+> +            version = tag[1:]
+> +        else:
+> +            version = tag
+> +        sha256 = nix_prefetch_github(owner=owner, repo=repo, rev=tag)['sha256']
 
-Unfortunately the update script we are using to update Jetbrains' products has been recently broken, I will try to fix it, too.
+Note that the requests limits for downloading without token is quite low so you would likely to run into limits.
