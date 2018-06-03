@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnumake3: remove
-Date: Sat, 02 Jun 2018 12:23:37 +0000
-Message-ID: <37658.rc192558412@nixpkgs.nixlore.dev>
-In-Reply-To: <37658.patch.0244d8b094e0@nixpkgs.nixlore.dev>
-References: <37658@nixpkgs.nixlore.dev> <37658.patch.0244d8b094e0@nixpkgs.nixlore.dev>
+Date: Sun, 03 Jun 2018 18:19:32 +0000
+Message-ID: <37658.rc192598189@nixpkgs.nixlore.dev>
+In-Reply-To: <37658.rc192558412@nixpkgs.nixlore.dev>
+References: <37658@nixpkgs.nixlore.dev> <37658.rc192558412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37658#discussion_r192558412
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37658#discussion_r192598189
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ glib zlib libpng cmake gnumake3 ];
 > +  nativeBuildInputs = [ cmake pkgconfig ];
 
-Could you add ninja, it is usually faster than make.
+I'd think that in the context of Nix, make vs. ninja wouldn't make much difference. Ninja is certainly faster at determining that *nothing needs to be done*, but when you are building the project for the first time, and Ninja hasn't built up its databases yet, then I'd be surprised if the build time were changed significantly.
