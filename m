@@ -1,39 +1,32 @@
-From: "ajs124" <git@ajs124.de>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: add optional extraProfile
-Date: Sun, 03 Jun 2018 22:08:10 +0000
-Message-ID: <41432.patch.0edad9f5c8d3@nixpkgs.nixlore.dev>
-In-Reply-To: <41432@nixpkgs.nixlore.dev>
-References: <41432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ninja: build manual with docbook
+Date: Sun, 03 Jun 2018 22:15:41 +0000
+Message-ID: <41433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41432/commits/0edad9f5c8d3deb6950537256f6077c2b086896c
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41433
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/chrootenv.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index c44a166268cc..4de5f6608186 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -3,6 +3,7 @@
- , withJava ? false
- , withPrimus ? false
- , extraPkgs ? pkgs: [ ] # extra packages to add to targetPkgs
-+, extraProfile ? "" # string to append to profile
- , nativeOnly ? false
- , runtimeOnly ? false
- }:
-@@ -178,7 +179,7 @@ in buildFHSUserEnv rec {
- 
-   profile = ''
-     export STEAM_RUNTIME=${if nativeOnly then "0" else "/steamrt"}
--  '';
-+  '' + extraProfile;
- 
-   runScript = writeScript "steam-wrapper.sh" ''
-     #!${stdenv.shell}
+It is not meant to be built with asciidoc alone: it lacks the table of contents
+and styles. See  https://github.com/ninja-build/ninja/blob/v1.8.2/doc/README.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41433
+base-commit: a4e53b64d0e771fc907c61ece903c8ca66ba42ed
