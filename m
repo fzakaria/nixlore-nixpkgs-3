@@ -1,17 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Point nix at curl 7.59.0
-Date: Mon, 04 Jun 2018 23:31:59 +0000
-Message-ID: <41452.c394532684@nixpkgs.nixlore.dev>
-In-Reply-To: <41452@nixpkgs.nixlore.dev>
-References: <41452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.0.6 -> 5.1.0
+Date: Mon, 04 Jun 2018 23:37:35 +0000
+Message-ID: <41468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41452#issuecomment-394532684
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41468
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej that was my finding as well when bisecting! (https://github.com/dtzWill/nix/commit/ba509d834086401d3e7a60c2ba3955a1c6e606d8)
+###### Motivation for this change
 
-Sorry for not better communicating findings earlier, but wasn't sure problem wasn't in my setup/environment  Thanks for investigating and getting a workaround in place!
+ * [Updates dbeaver 5.1.0](https://dbeaver.io/2018/06/04/dbeaver-5-1/).
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41468
+base-commit: 8414fa2d6bb1249ed77565ff6b9f312fd52917da
