@@ -1,15 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Haproxy 1.8.9
-Date: Mon, 04 Jun 2018 21:12:36 +0000
-Message-ID: <41466.c394501255@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jun 2018 21:12:51 +0000
+Message-ID: <41466.c394501311@nixpkgs.nixlore.dev>
 In-Reply-To: <41466@nixpkgs.nixlore.dev>
 References: <41466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41466#issuecomment-394501255
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41466#issuecomment-394501311
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haproxy
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41466&attempt_id=a73691f2-c91b-495d-8984-1a8a6c3f3e52)
+
+Attempted: haproxy
+
+Partial log (click to expand)
+```
+/nix/store/ddvad5m093khg6px9wa05m82f86ipxrd-haproxy-1.8.9
+```
