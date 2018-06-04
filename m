@@ -1,15 +1,15 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] systemd.network: module fixes
-Date: Sun, 03 Jun 2018 15:01:02 +0000
-Message-ID: <40573.c394168249@nixpkgs.nixlore.dev>
-In-Reply-To: <40573@nixpkgs.nixlore.dev>
-References: <40573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-update: init at 1.5.2
+Date: Mon, 04 Jun 2018 11:57:22 +0000
+Message-ID: <40575.c394329544@nixpkgs.nixlore.dev>
+In-Reply-To: <40575@nixpkgs.nixlore.dev>
+References: <40575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40573#issuecomment-394168249
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40575#issuecomment-394329544
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for importing my fixes =)
+https://github.com/NixOS/nixpkgs/pull/40808 got merged and includes the fix.
