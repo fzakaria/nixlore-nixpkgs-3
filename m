@@ -1,35 +1,33 @@
 From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gitea: Nix store paths are permanantly associated with repos + ssh keys
-Date: Mon, 04 Jun 2018 00:47:23 +0000
-Message-ID: <41436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gitea: Respect gitea-dump enable option.
+Date: Mon, 04 Jun 2018 00:47:50 +0000
+Message-ID: <41437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41437
 X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When repos are created on a gitea server running on nixos, various git hooks under the repository link directly to the nix path of the gitea binary. Likewise, adding ssh keys adds them specifically for the nix path of the currently running gitea binary.
+`services.gitea.dump.enable` was being ignored (and treated as true). This leads to servers creating unused (very large) dumps daily.
 
-When a new version of gitea is installed, and the old one garbage collected, this results in a) hooks producing errors, and b) ssh accesses failing.
+###### Things done
 
-Due to their common history, this likely affects gogs too.
-
-### Steps to reproduce
-
-* Enable gitea
-* Create a repository
-* Update gitea
-* GC old gitea
-* Try to pull/push/etc the old repository
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41436
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41437
+base-commit: ea52ca64e8fe1553316f851cb8a4a542e8b120ad
