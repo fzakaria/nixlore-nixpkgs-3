@@ -1,33 +1,36 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lombok: 1.6.20 -> 1.6.22
-Date: Mon, 04 Jun 2018 16:41:19 +0000
-Message-ID: <41455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lombok: 1.6.20 -> 1.6.22
+Date: Mon, 04 Jun 2018 16:41:20 +0000
+Message-ID: <41455.patch.16fa5f2629d9@nixpkgs.nixlore.dev>
+In-Reply-To: <41455@nixpkgs.nixlore.dev>
+References: <41455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41455/commits/16fa5f2629d910c5ddd484962c9f4194aa4a3578
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To bump Lombok to latest version.
-
-Maintainer CC: @CrystalGamma
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41455
-base-commit: 5c4a404b0d0e5125070dde5c1787210149157e83
+ pkgs/development/libraries/java/lombok/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/java/lombok/default.nix b/pkgs/development/libraries/java/lombok/default.nix
+index df9b3f96c871..5ec4634d6323 100644
+--- a/pkgs/development/libraries/java/lombok/default.nix
++++ b/pkgs/development/libraries/java/lombok/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "lombok-1.16.20";
++  name = "lombok-1.16.22";
+ 
+   src = fetchurl {
+     url = "https://projectlombok.org/downloads/${name}.jar";
+-    sha256 = "0v8fq4qlpjh4b87xx35m32y2xpnj4d05xflrgghia6mar8c8n5y5";
++    sha256 = "1hr2jjlqdnxrw7ablqkf7ljc6n2q6a04ww14di06zs6i3l82zzpa";
+   };
+ 
+   buildCommand = ''
