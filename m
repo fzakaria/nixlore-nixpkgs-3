@@ -1,33 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Investigate GNOME wayland support
-Date: Sat, 02 Jun 2018 06:54:26 +0000
-Message-ID: <32806.c394064062@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jun 2018 02:25:23 +0000
+Message-ID: <32806.c394217657@nixpkgs.nixlore.dev>
 In-Reply-To: <32806@nixpkgs.nixlore.dev>
 References: <32806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32806#issuecomment-394064062
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32806#issuecomment-394217657
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens I am running gnome+wayland, though not from GDM, but started manually like that:
-[run_gnome_session.nixsh]
-```
-#! /usr/bin/env nix-shell
-#! nix-shell -p glib.dev -i bash
-XDG_SESSION_TYPE=wayland dbus-run-session $(nix-build '<nixpkgs>' -A gnome3.gnome_session)/bin/gnome-session
-```
-[.profile]
-```
-if [[ `tty` = /dev/tty1 ]]
-then
-	while true
-	do	
-		echo "=========================== STARTING GNOME SHELL ================================="
-		/home/balsoft/run_gnome_session.nixsh
-		echo "=========================== EXITING GNOME SHELL =================================="
-	done
-fi
-```
+It only partially works for me. Somehow it breaks my shell (locale or something? I'll post a screenshot later). It also seems to break gpg-agent somehow (and it's not the usual gnome-keyring thing), maybe due to it not getting a valid loginctl session?
+
+What needs to happen to NixOS to support Wayland sessions?
