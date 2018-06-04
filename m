@@ -1,79 +1,35 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests; add haproxy
-Date: Mon, 04 Jun 2018 20:19:23 +0000
-Message-ID: <41466.patch.e1790030262d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haproxy: fix build on darwin
+Date: Mon, 04 Jun 2018 20:19:24 +0000
+Message-ID: <41466.patch.4c9c4c0a97c1@nixpkgs.nixlore.dev>
 In-Reply-To: <41466@nixpkgs.nixlore.dev>
 References: <41466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41466/commits/e1790030262d1ce4a28144363469af96a588b21d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41466/commits/4c9c4c0a97c175e931ef695b8de744947b237e5f
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/release.nix       |  1 +
- nixos/tests/haproxy.nix | 41 +++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 nixos/tests/haproxy.nix
+ pkgs/tools/networking/haproxy/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 8777d85c5d46..fd4c40a24c89 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -300,6 +300,7 @@ in rec {
-   tests.grafana = callTest tests/grafana.nix {};
-   tests.graphite = callTest tests/graphite.nix {};
-   tests.hardened = callTest tests/hardened.nix { };
-+  tests.haproxy = callTest tests/haproxy.nix {};
-   tests.hibernate = callTest tests/hibernate.nix {};
-   tests.hitch = callTest tests/hitch {};
-   tests.home-assistant = callTest tests/home-assistant.nix { };
-diff --git a/nixos/tests/haproxy.nix b/nixos/tests/haproxy.nix
-new file mode 100644
-index 000000000000..ce4094237db2
---- /dev/null
-+++ b/nixos/tests/haproxy.nix
-@@ -0,0 +1,41 @@
-+import ./make-test.nix ({ pkgs, ...}: {
-+  name = "haproxy";
-+  nodes = {
-+    machine = { config, ...}: {
-+      imports = [ ../modules/profiles/minimal.nix ];
-+      services.haproxy = {
-+        enable = true;
-+        config = ''
-+          defaults
-+            timeout connect 10s
-+
-+          backend http_server
-+            mode http
-+            server httpd [::1]:8000
-+
-+          frontend http
-+            bind *:80
-+            mode http
-+            use_backend http_server
-+        '';
-+      };
-+      services.httpd = {
-+        enable = true;
-+        documentRoot = pkgs.writeTextDir "index.txt" "We are all good!";
-+        adminAddr = "notme@yourhost.local";
-+        listen = [{
-+          ip = "::1";
-+          port = 8000;
-+        }];
-+      };
-+    };
-+  };
-+  testScript = ''
-+    startAll;
-+    $machine->waitForUnit('multi-user.target');
-+    $machine->waitForUnit('haproxy.service');
-+    $machine->waitForUnit('httpd.service');
-+    $machine->succeed('curl -k http://localhost:80/index.txt | grep "We are all good!"');
-+
-+  '';
-+})
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index e01b62b54f1c..1690d3fcc3e3 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -23,7 +23,11 @@ stdenv.mkDerivation rec {
+       url = "https://git.haproxy.org/?p=haproxy-1.8.git;a=patch;h=17514045e5d934dede62116216c1b016fe23dd06";
+       sha256 = "0hzcvghg8qz45n3mrcgsjgvrvicvbvm52cc4hs5jbk1yb50qvls7";
+     })
+-  ];
++  ] ++ stdenv.lib.optional stdenv.isDarwin (fetchpatch {
++    name = "fix-darwin-no-threads-build.patch";
++    url = "https://git.haproxy.org/?p=haproxy-1.8.git;a=patch;h=fbf09c441a4e72c4a690bc7ef25d3374767fe5c5;hp=3157ef219c493f3b01192f1b809a086a5b119a1e";
++    sha256 = "16ckzb160anf7xih7mmqy59pfz8sdywmyblxnr7lz9xix3jwk55r";
++  });
+ 
+   buildInputs = [ openssl zlib ]
+     ++ stdenv.lib.optional useLua lua5_3
