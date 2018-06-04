@@ -1,21 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] odpic: init at 2.3.2
-Date: Mon, 04 Jun 2018 19:47:23 +0000
-Message-ID: <41354.c394476081@nixpkgs.nixlore.dev>
-In-Reply-To: <41354@nixpkgs.nixlore.dev>
-References: <41354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PowerShell: init at 6.0.2
+Date: Mon, 04 Jun 2018 20:02:31 +0000
+Message-ID: <41242.rc192863043@nixpkgs.nixlore.dev>
+In-Reply-To: <41242.rc192494349@nixpkgs.nixlore.dev>
+References: <41242@nixpkgs.nixlore.dev> <41242.rc192494349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41354#issuecomment-394476081
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41242#discussion_r192863043
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overriding rpath is also possible, and probably cleaner than maintaining a patch in nixpkgs. Agreed :-)
+> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/share/powershell
+> +    cp -r * $out/share/powershell
+> +    rm $out/share/powershell/DELETE_ME_TO_DISABLE_CONSOLEHOST_TELEMETRY
+> +    makeWrapper $out/share/powershell/pwsh $out/bin/pwsh --prefix ${platformLdLibraryPath} : "${stdenv.lib.makeLibraryPath [ libunwind libuuid icu openssl curl ]}" \
+> +                                           --set PAGER ${less}/bin/less --set TERM linux
 
-Since https://github.com/oracle/python-cx_Oracle/commit/9baa55b3bffaa1d79c443dd0f7db16162a22cb93, it's possible to build `cx_oracle` with an external odpic library, so I updated my drv accordingly to use the new odpi drv:
+@Mic92 added TODO, pushed
 
-https://github.com/flokli/nixpkgs/commit/cx_oracle-odpi-c
-
-Could you cherry-pick that on top of your PR?
+Anything else?
