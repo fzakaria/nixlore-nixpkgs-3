@@ -1,91 +1,179 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] [WIP] znc: more flexible module
-Date: Mon, 04 Jun 2018 22:57:00 +0000
-Message-ID: <41467@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] znc service: convert to semantic config file
+Date: Mon, 04 Jun 2018 22:57:01 +0000
+Message-ID: <41467.patch.9669b727664f@nixpkgs.nixlore.dev>
+In-Reply-To: <41467@nixpkgs.nixlore.dev>
+References: <41467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41467/commits/9669b727664f0fdffa34df542fbe486cde3e1c29
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds one major new option to the znc module:
-services.znc.config. It can represents the full ZNC configuration as a
-Nix value, see its description for more info. It acts as a more
-flexible alternative for the older services.znc.confOptions.* options.
-Effectively this also allows the user to change previously fixed options. Along
-with this comes a nicely generated config file with proper indentation.
-
-Unless I made a mistake, these changes are 100% backwards compatible.
-
-Other changes:
-- Proper escaping in start script -> allows for special directory/file
-names
-- All znc modules packaged in nixpkgs are added to the
-services.znc.modulePackages option by default, because they are very
-small (<100KB each)
-- Clean up the module in general and split the old options into a
-separate file.
-- Correct network.service -> network.target
-
-It's now possible to:
-- Have multiple users
-- Set channels as detached
-- Define QuitMsg
-- And everything else that wasn't previously possible
-
-The new configuration style is a direct translation of the xml-like znc config file syntax, all the options are described in the [official ZNC wiki](https://wiki.znc.in/Configuration). It looks like this:
-```nix
-{
-  services.znc = {
-    enable = true;
-    openFirewall = true;
-    mutable = false;
-    config = {
-      LoadModule = [ "playback" ];
-      Listener.l = {
-        Port = 5000;
-        IPv4 = true;
-        IPv6 = true;
-        SSL = true;
-      };
-      User.infinisil = {
-        Admin = true;
-        LoadModule = [ "push" ];
-        QuitMsg = "Configuring ZNC, sorry for the joins/quits!";
-        Nick = "infinisil";
-        AltNick = "infinisi1";
-        Ident = "infinisil";
-
-        Network.freenode = {
-          Server = "chat.freenode.net +6697";
-          Chan = {
-            "#nixos" = { Detached = true; };
-            "#zfsonlinux" = { Disabled = true; };
-          };
-        };
-      };
-    };
-  };
-}
-```
-If you don't define the new `config` option, the legacy `confOptions` option will be used for it.
-
-My [better-znc-module branch](https://github.com/Infinisil/nixpkgs/tree/better-znc-module) contains the unsquashed version of this PR. It would probably have been nicer to have multiple commits because of the many changes.
-
-Pinging the people who have toched the module in the past: @layus @mbrgm @vaibhavsagar @nocoolnametom @schneefux @lethalman
-
-And pinging the maintainers of the package: @viric @schneefux @LnL7
-
-## Todo
-- [ ] Test it some more
-- [ ] Minimize the znc config in the example, might not need everything there
-- [ ] I think in the old options there is one that's not used at all, remove it or deprecate it in case anybody set it in the hopes of it doing something?
-- [ ] Maybe add a section in the docs regarding this. The `services.znc.config` description explains it pretty well already though.
-- [ ] Fine tune option descriptions
-- [x] What to do with the bitlebee thing? -> [Ain't gonna do anything!](https://github.com/NixOS/nixpkgs/pull/41467#issuecomment-394815164)
-
+- Will make it easy to add support for any additional znc config file
+options
+- Will provide a way to override default config file options
+- Generates a nicer config file without unnecessary newlines and proper
+tabs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41467
-base-commit: 08fe15fab8e403f1cc166d7bdc745163d033809c
+ nixos/modules/services/networking/znc.nix | 126 ++++++++++++++--------
+ 1 file changed, 83 insertions(+), 43 deletions(-)
+
+diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
+index 76e4899c85ee..34ffa15856f2 100644
+--- a/nixos/modules/services/networking/znc.nix
++++ b/nixos/modules/services/networking/znc.nix
+@@ -5,6 +5,52 @@ with lib;
+ let
+   cfg = config.services.znc;
+ 
++
++  # Converts a semantic config to a string
++  semanticToString = cfg: let
++
++    getAttrs = set: sort (a: b:
++      # Attributes should be last
++      if builtins.isAttrs set.${a}
++      then if builtins.isAttrs set.${b} then a < b else false
++      else if builtins.isAttrs set.${b} then true else a < b
++    ) (builtins.attrNames set);
++
++    toLines = set: flatten (map (name: let
++      value = set.${name};
++      atom = val: {
++        bool = "${name} = ${if val then "true" else "false"}";
++        string = if name == "extraConfig" then val else "${name} = ${val}";
++        int = "${name} = ${toString val}";
++      };
++      forType = atom value // {
++
++        set = map (subname: let
++          subvalue = value.${subname};
++        in if subvalue == null then [] else [
++          "<${name} ${subname}>"
++          (map (line: "\t${line}") (toLines subvalue))
++          "</${name}>"
++        ]) (builtins.attrNames value);
++
++        list = map (elem: (atom elem).${builtins.typeOf elem}) value;
++
++      }; in
++        forType.${builtins.typeOf value}
++    ) (getAttrs set));
++
++  in concatStringsSep "\n" (toLines cfg);
++
++  semanticConfigType = with types; let
++    zncAtom = either (either int bool) str;
++    zncList = listOf zncAtom;
++    zncAttr = attrsOf (nullOr semanticConfigType);
++    zncAll = either (either zncAtom zncList) zncAttr;
++  in attrsOf (zncAll // {
++    description = "znc value (atoms (str, int, bool), list of atoms, or attrsets of znc values)";
++  });
++
++
+   defaultUser = "znc"; # Default user to own process.
+ 
+   # Default user and pass:
+@@ -12,13 +58,13 @@ let
+   # pw=nixospass
+ 
+   defaultUserName = "znc";
+-  defaultPassBlock = "
+-        <Pass password>
+-                Method = sha256
+-                Hash = e2ce303c7ea75c571d80d8540a8699b46535be6a085be3414947d638e48d9e93
+-                Salt = l5Xryew4g*!oa(ECfX2o
+-        </Pass>
+-  ";
++  defaultPassBlock = {
++    Pass.password = {
++      Method = "sha256";
++      Hash = "e2ce303c7ea75c571d80d8540a8699b46535be6a085be3414947d638e48d9e93";
++      Salt = "l5Xryew4g*!oa(ECfX2o";
++    };
++  };
+ 
+   modules = pkgs.buildEnv {
+     name = "znc-modules";
+@@ -27,47 +73,41 @@ let
+ 
+   # Keep znc.conf in nix store, then symlink or copy into `dataDir`, depending on `mutable`.
+   notNull = a: ! isNull a;
+-  mkZncConf = confOpts: ''
+-    Version = 1.6.3
+-    ${concatMapStrings (n: "LoadModule = ${n}\n") confOpts.modules}
+-
+-    <Listener l>
+-            Port = ${toString confOpts.port}
+-            IPv4 = true
+-            IPv6 = true
+-            SSL = ${boolToString confOpts.useSSL}
+-    </Listener>
+-
+-    <User ${confOpts.userName}>
+-            ${confOpts.passBlock}
+-            Admin = true
+-            Nick = ${confOpts.nick}
+-            AltNick = ${confOpts.nick}_
+-            Ident = ${confOpts.nick}
+-            RealName = ${confOpts.nick}
+-            ${concatMapStrings (n: "LoadModule = ${n}\n") confOpts.userModules}
+-
+-            ${ lib.concatStringsSep "\n" (lib.mapAttrsToList (name: net: ''
+-              <Network ${name}>
+-                  ${concatMapStrings (m: "LoadModule = ${m}\n") net.modules}
+-                  Server = ${net.server} ${lib.optionalString net.useSSL "+"}${toString net.port} ${net.password}
+-                  ${concatMapStrings (c: "<Chan #${c}>\n</Chan>\n") net.channels}
+-                  ${lib.optionalString net.hasBitlbeeControlChannel ''
+-                    <Chan &bitlbee>
+-                    </Chan>
+-                  ''}
+-                  ${net.extraConf}
+-              </Network>
+-              '') confOpts.networks) }
+-    </User>
+-    ${confOpts.extraZncConf}
+-  '';
++  toSemantic = confOpts: {
++    Version = "1.6.3";
++    LoadModule = confOpts.modules;
++    Listener.l = {
++      Port = confOpts.port;
++      IPv4 = true;
++      IPv6 = true;
++      SSL = confOpts.useSSL;
++    };
++    User.${confOpts.userName} = {
++      Admin = true;
++      Nick = confOpts.nick;
++      AltNick = confOpts.nick + "_";
++      Ident = confOpts.nick;
++      RealName = confOpts.nick;
++      LoadModule = confOpts.userModules;
++      Network = mapAttrs (name: net: {
++        LoadModule = net.modules;
++        Server = "${net.server} ${optionalString net.useSSL "+"}${toString net.port} ${net.password}";
++        Chan = optionalAttrs net.hasBitlbeeControlChannel { "&bitlbee" = {}; } //
++          listToAttrs (map (n: { name = n; value = {}; }) net.channels);
++        extraConfig = net.extraConf;
++      }) confOpts.networks;
++      extraConfig = ''
++        ${confOpts.passBlock}
++        ${confOpts.extraZncConf}
++      '';
++    };
++  };
+ 
+   zncConfFile = pkgs.writeTextFile {
+     name = "znc.conf";
+     text = if cfg.zncConf != ""
+       then cfg.zncConf
+-      else mkZncConf cfg.confOptions;
++      else semanticToString (toSemantic cfg.confOptions);
+   };
+ 
+   networkOpts = { ... }: {
