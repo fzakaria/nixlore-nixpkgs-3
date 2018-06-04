@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: Fix darwin build
-Date: Mon, 04 Jun 2018 13:06:34 +0000
-Message-ID: <41445.c394347710@nixpkgs.nixlore.dev>
-In-Reply-To: <41445@nixpkgs.nixlore.dev>
-References: <41445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] docker, dockerTools: Unpin Go 1.9 (remove Go from Docker closure)
+Date: Mon, 04 Jun 2018 13:20:54 +0000
+Message-ID: <41435.c394351930@nixpkgs.nixlore.dev>
+In-Reply-To: <41435@nixpkgs.nixlore.dev>
+References: <41435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41445#issuecomment-394347710
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41435#issuecomment-394351930
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41445&attempt_id=74fd62a7-6b22-44b8-8637-90f44be0797a)
+Putting it in `docker/default.nix`, makes:
+* obvious for everyone who looks at `docker`
+* since situation with Docker&Go versions soon can change, that means people would automatically maintain this topic
+* here we work to solve `removeReferencesTo` for overrides.
 
-Attempted: gdal
-
-Partial log (click to expand)
-```
-shrinking /nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0/lib/python2.7/site-packages/osgeo/_gdalconst.so
-shrinking /nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0/lib/python2.7/site-packages/osgeo/_gdal.so
-shrinking /nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0/lib/python2.7/site-packages/osgeo/_gdal_array.so
-shrinking /nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0/lib/python2.7/site-packages/osgeo/_ogr.so
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0/lib  /nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0/bin
-patching script interpreter paths in /nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0
-/nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0/bin/gdal-config: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0...
-/nix/store/41i8b0jgnm1kb87v84x6yq5rz6vdxci8-gdal-2.3.0
-```
+Putting it in `all-packages.nix` would result in the same:
+* I would not track it.
+* everyone looks at `docker/default.nix`, and try to figure-out what is going on.
+* we return to initial position with Docker closure includes Go, while Go with introduction of 1.10 became gargantuan `1,368,973,064` ([graphic](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.go.x86_64-linux#tabs-charts)), and it adds to Docker `673,164,112` at current moment.
