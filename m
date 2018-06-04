@@ -1,33 +1,17 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] Remove unnecessary (and confusing) parens
-Date: Mon, 04 Jun 2018 22:57:16 +0000
-Message-ID: <41467.patch.c09bdea84b7e@nixpkgs.nixlore.dev>
-In-Reply-To: <41467@nixpkgs.nixlore.dev>
-References: <41467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Point nix at curl 7.59.0
+Date: Mon, 04 Jun 2018 23:31:59 +0000
+Message-ID: <41452.c394532684@nixpkgs.nixlore.dev>
+In-Reply-To: <41452@nixpkgs.nixlore.dev>
+References: <41452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41467/commits/c09bdea84b7e8ad603cd0487c4af91a5a774e369
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41452#issuecomment-394532684
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/znc/opts.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@orivej that was my finding as well when bisecting! (https://github.com/dtzWill/nix/commit/ba509d834086401d3e7a60c2ba3955a1c6e606d8)
 
-diff --git a/nixos/modules/services/networking/znc/opts.nix b/nixos/modules/services/networking/znc/opts.nix
-index e24272f9ee6b..76a0d6320535 100644
---- a/nixos/modules/services/networking/znc/opts.nix
-+++ b/nixos/modules/services/networking/znc/opts.nix
-@@ -242,8 +242,8 @@ in
-           Network = mapAttrs (name: net: {
-             LoadModule = net.modules;
-             Server = "${net.server} ${optionalString net.useSSL "+"}${toString net.port} ${net.password}";
--            Chan = (optionalAttrs net.hasBitlbeeControlChannel { "&bitlbee" = {}; } //
--              listToAttrs (map (n: nameValuePair "#${n}" {}) net.channels));
-+            Chan = optionalAttrs net.hasBitlbeeControlChannel { "&bitlbee" = {}; } //
-+              listToAttrs (map (n: nameValuePair "#${n}" {}) net.channels);
-             extraConfig = if net.extraConf == "" then null else net.extraConf;
-           }) c.networks;
-           extraConfig = ([
+Sorry for not better communicating findings earlier, but wasn't sure problem wasn't in my setup/environment  Thanks for investigating and getting a workaround in place!
