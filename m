@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bumping dhall
-Date: Mon, 04 Jun 2018 12:36:55 +0000
-Message-ID: <41404.c394339524@nixpkgs.nixlore.dev>
-In-Reply-To: <41404@nixpkgs.nixlore.dev>
-References: <41404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "curl: 7.59.0 -> 7.60.0"
+Date: Mon, 04 Jun 2018 12:44:20 +0000
+Message-ID: <41442.c394341497@nixpkgs.nixlore.dev>
+In-Reply-To: <41442@nixpkgs.nixlore.dev>
+References: <41442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41404#issuecomment-394339524
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41442#issuecomment-394341497
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/commercialhaskell/lts-haskell#readme has all the information you'll need.
+You can avoid the mass rebuild by introducing `curl_7_59` and using it for Nix. Have you tested that the downgrade helps?
