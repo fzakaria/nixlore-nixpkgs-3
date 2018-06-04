@@ -1,23 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.cc-wrapper: skip known-broken sanitizer cases
-Date: Mon, 04 Jun 2018 00:40:53 +0000
-Message-ID: <41284.c394206258@nixpkgs.nixlore.dev>
-In-Reply-To: <41284@nixpkgs.nixlore.dev>
-References: <41284@nixpkgs.nixlore.dev>
+Subject: Gitea: Nix store paths are permanantly associated with repos + ssh keys
+Date: Mon, 04 Jun 2018 00:47:23 +0000
+Message-ID: <41436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41284#issuecomment-394206258
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41436
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ralith Do you know what's going on with this latest error:
+## Issue description
 
-https://hydra.nixos.org/build/75406498/nixlog/1
+When repos are created on a gitea server running on nixos, various git hooks under the repository link directly to the nix path of the gitea binary. Likewise, adding ssh keys adds them specifically for the nix path of the currently running gitea binary.
 
-```
-ld: file not found: /nix/store/wdiibxx7221iiv8cdgdafgbmkvb58bw9-clang-wrapper-6.0.0/resource-root/lib/darwin/libclang_rt.asan_osx_dynamic.dylib
-clang-6.0: error: linker command failed with exit code 1 (use -v to see invocation)
-builder for '/nix/store/ih843k6q8xv3xbakp7r370377z18wnci-cc-wrapper-test.drv' failed with exit code 1
-```
+When a new version of gitea is installed, and the old one garbage collected, this results in a) hooks producing errors, and b) ssh accesses failing.
+
+Due to their common history, this likely affects gogs too.
+
+### Steps to reproduce
+
+* Enable gitea
+* Create a repository
+* Update gitea
+* GC old gitea
+* Try to pull/push/etc the old repository
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41436
