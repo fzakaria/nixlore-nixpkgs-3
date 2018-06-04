@@ -1,30 +1,33 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Support keyfile offsets
-Date: Mon, 04 Jun 2018 04:10:41 +0000
-Message-ID: <41425.rc192623731@nixpkgs.nixlore.dev>
-In-Reply-To: <41425.patch.690dac11f3a3@nixpkgs.nixlore.dev>
-References: <41425@nixpkgs.nixlore.dev> <41425.patch.690dac11f3a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: corrected spelling mistake in docs
+Date: Mon, 04 Jun 2018 05:01:07 +0000
+Message-ID: <41439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41425#discussion_r192623731
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41439
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -316,6 +317,19 @@ in
-> [...]
->            };
->  
-> +          keyFileOffset = mkOption {
-> +            default = null;
-> +            example = 4096;
-> +            type = types.nullOr types.int;
-> +            description = ''
-> +              The offset of the key file. Use this  in combination with
+###### Motivation for this change
 
-Minor nitpicks, but:
-- You've got an extra space after "Use this"
-- "use part of a file as key" - do you mean "as the key"?
-- "is used as key file" - you may mean "used as a key file"?
+Accessibility and correctness (tm)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41439
+base-commit: 1c7acb09fa50b122ba6df52da2bc03e2aa0450d8
