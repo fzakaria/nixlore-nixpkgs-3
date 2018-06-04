@@ -1,19 +1,17 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "4levels" <4levels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How are you supposed to use fetchpatch?
-Date: Mon, 04 Jun 2018 17:38:49 +0000
-Message-ID: <41401.c394437744@nixpkgs.nixlore.dev>
-In-Reply-To: <41401@nixpkgs.nixlore.dev>
-References: <41401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpfpm: allow configuring PHP package per-pool
+Date: Mon, 04 Jun 2018 17:41:03 +0000
+Message-ID: <41440.c394438444@nixpkgs.nixlore.dev>
+In-Reply-To: <41440@nixpkgs.nixlore.dev>
+References: <41440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41401#issuecomment-394437744
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41440#issuecomment-394438444
+X-GitHub-Login: 4levels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll take a look at #39392, thanks.
+Hi @wmertens,
 
-It seems like an oversight to have to construct a failing build in order to get at the hashes. And, as I found out in my recent PRs, if you've already downloaded patches with `fetchurl`, `fetchpatch` will find those and not even check the hashes you give it, making it very easy to PR incorrect hashes.
-
-Would it be possible to make a `fetchpatch` equivalent of `nix-prefetch-url`? Or, since it doesn't exist already, nobody must want it very much. Am I missing something?
+Are you sure? I was forced to adjust my phpFpm configurations due to the new nested config attribute. I failed to use the passed set as the new config if no config attribute exists, hope this still makes sense :wink: pm me if it doesn't
