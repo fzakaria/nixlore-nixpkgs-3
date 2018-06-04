@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move from GitHub long-term
-Date: Mon, 04 Jun 2018 17:22:19 +0000
-Message-ID: <41448.c394432678@nixpkgs.nixlore.dev>
-In-Reply-To: <41448@nixpkgs.nixlore.dev>
-References: <41448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevent: Pull in patches to support LibreSSL 2.7.
+Date: Mon, 04 Jun 2018 17:31:55 +0000
+Message-ID: <41386.c394435565@nixpkgs.nixlore.dev>
+In-Reply-To: <41386@nixpkgs.nixlore.dev>
+References: <41386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-394432678
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41386#issuecomment-394435565
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No panic yet!  Microsoft loves open-source, reportedly, so perhaps they will open-source GitHub code :rainbow:
+Ugh, sorry guys. I'd already downloaded the patches to my store with `fetchurl`, and I guess `fetchpatch` just uses the same store locations, despite needing different hashes.
 
-EDIT: BTW I really like GitLab and we use it at my work all the time (full-time open-source).  Back then when Nix* went to GitHub, there was no other option getting close in usability (for free).  Now it's mainly about the cost to make such a big change (issues, PRs, Borg, etc.), and I hope Microsoft won't make it worth to pay the price...
+Is there a way to drop things from your store, to avoid this?
