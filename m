@@ -1,49 +1,31 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add an additional dependency for home-assistant
-Date: Mon, 04 Jun 2018 18:05:58 +0000
-Message-ID: <41328.c394446146@nixpkgs.nixlore.dev>
-In-Reply-To: <41328@nixpkgs.nixlore.dev>
-References: <41328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.cython: Disable tests on aarch64
+Date: Mon, 04 Jun 2018 18:07:18 +0000
+Message-ID: <41453.c394446544@nixpkgs.nixlore.dev>
+In-Reply-To: <41453@nixpkgs.nixlore.dev>
+References: <41453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41328#issuecomment-394446146
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#issuecomment-394446544
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried the following, but none of them run any tests:
-```diff
-diff --git a/pkgs/development/python-modules/voluptuous-serialize/default.nix b/pkgs/development/python-modules/voluptuous-serialize/default.nix
-index f899e869758..7954ab15155 100644
---- a/pkgs/development/python-modules/voluptuous-serialize/default.nix
-+++ b/pkgs/development/python-modules/voluptuous-serialize/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, voluptuous }:
-+{ stdenv, buildPythonPackage, fetchFromGitHub, voluptuous, pytest, python }:
- 
- buildPythonPackage rec  {
-   pname = "voluptuous-serialize";
-@@ -15,6 +15,20 @@ buildPythonPackage rec  {
-     voluptuous
-   ];
- 
-+  checkInputs = [
-+    pytest
-+  ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest discover -s ./tests -p ./tests/test_lib.py
-+    ${python.interpreter} -m unittest discover -p tests/test_lib.py
-+    ${python.interpreter} -m unittest discover
-+    ${python.interpreter} -m unittest tests/test_lib.py
-+    ${python.interpreter} tests/test_lib.py
-+    ${python.interpreter} -m unittest
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/balloob/voluptuous-serialize;
-     license = licenses.asl20;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41453&attempt_id=81d8a0e0-cbf9-445d-9f70-0ae7cbec975a)
+
+Attempted: python36Packages.cython
+
+Partial log (click to expand)
 ```
 
-So I have no idea what more to try...
+OK
+Following tests excluded because of missing dependencies on your system:
+   Cython.Coverage
+   run.coverage_api
+   run.coverage_cmd
+   run.coverage_nogil
+   run.numpy_pythran
+ALL DONE
+/nix/store/69lq0i8zjm0fviwp02lxc8grpsr2q740-python3.6-Cython-0.28.2
+```
