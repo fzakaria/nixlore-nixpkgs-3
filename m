@@ -1,37 +1,35 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] docker, dockerTools: Unpin Go 1.9 (remove Go from Docker closure)
-Date: Mon, 04 Jun 2018 12:16:43 +0000
-Message-ID: <41435.c394334086@nixpkgs.nixlore.dev>
-In-Reply-To: <41435@nixpkgs.nixlore.dev>
-References: <41435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tt-rss: Support plugins and themes
+Date: Mon, 04 Jun 2018 12:17:30 +0000
+Message-ID: <41444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41435#issuecomment-394334086
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41444
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am figuring-out why:
-```nix
-{  go ? null, go_1_9 ? null }:    # <---
-rec {
-  dockerGen = { ... }:
-    let
-      docker-containerd = containerd.overrideAttrs (oldAttrs: rec {
-        go = (if versionAtLeast version "18.05.5-ce" then go else go_1_9);    # <---
-        buildInputs = [ removeReferencesTo go ];
-      });
-    in
-    stdenv.mkDerivation ( rec {
-      inherit docker-containerd;
-      buildInputs = [ removeReferences go ];
-    });
 
-  docker_18_03 = dockerGen rec { ... };
+###### Motivation for this change
 
-  docker_18_05 = dockerGen rec { ... };
-}
-```
-Makes Go to come back.
-Note, both in (`18_03` && `18_05`) versions.
+I'd like to use another theme and to authenticate against LDAP. This means both a theme and a plugin is required.
+Also, the LDAP plugin is configured via config.php, so I added `extraConfig`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41444
+base-commit: 19332e4d527e0cc8ae98923126217cc7c9fba0b1
