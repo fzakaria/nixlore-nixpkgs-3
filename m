@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.cython: Disable tests on aarch64
-Date: Mon, 04 Jun 2018 15:47:42 +0000
-Message-ID: <41453.c394403533@nixpkgs.nixlore.dev>
-In-Reply-To: <41453@nixpkgs.nixlore.dev>
-References: <41453@nixpkgs.nixlore.dev>
+Subject: Re: Move from GitHub long-term
+Date: Mon, 04 Jun 2018 15:49:43 +0000
+Message-ID: <41448.c394404178@nixpkgs.nixlore.dev>
+In-Reply-To: <41448@nixpkgs.nixlore.dev>
+References: <41448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#issuecomment-394403533
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-394404178
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41453&attempt_id=ef7ee201-8991-4330-8fb0-e057b60ad9f0)
+People, let's wait.
 
-Attempted: python36Packages.cython
+The beautiful thing is, we would wait.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2/lib/python3.6/site-packages/Cython/Tempita/_tempita.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2/lib/python3.6/site-packages/Cython/StringIOTree.cpython-36m-aarch64-linux-gnu.so
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2/lib  /nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2/bin
-patching script interpreter paths in /nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2
-checking for references to /build in /nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2...
-wrapping `/nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2/bin/cythonize'...
-wrapping `/nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2/bin/cython'...
-wrapping `/nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2/bin/cygdb'...
-/nix/store/8p0bgxylavg1l4r3wd0wwmrhkmp2n4dq-python3.6-Cython-0.28.2
-```
+And watch and IT people flip-out because they don't understand that Microsoft would only refresh GitHub AND GitLab development at this point.
+ 
+And all IT guys flip-out. And move to GitLab. And GitLab development goes through the roof, and it becomes superB over time.
+I can see people right now start writing code for migration from GitHub to GitLab. 8)
+
+We can sit and watch the GitLab grow (https://www.openhub.net/p/gitlab) and receive all kinds of features and become ready for our migration to it.
