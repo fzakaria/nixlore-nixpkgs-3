@@ -1,24 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opendkim is broken in master
-Date: Mon, 04 Jun 2018 19:13:38 +0000
-Message-ID: <41460@nixpkgs.nixlore.dev>
+Subject: Re: avrgcc error
+Date: Mon, 04 Jun 2018 19:13:40 +0000
+Message-ID: <41210.c394466282@nixpkgs.nixlore.dev>
+In-Reply-To: <41210@nixpkgs.nixlore.dev>
+References: <41210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41460
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41210#issuecomment-394466282
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Please read this commit message:
 
-After 480434f7eeefed7026dbbd11a4a0b1e4bfc1f137, `opendkim` no longer compiles in `master`.
-
-### Steps to reproduce
-
-    $ nix-build ~/src/nixpkgs --no-out-link -A opendkim
-
-Ping @matthewbauer.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41460
+https://github.com/NixOS/nixpkgs/commit/6a458c169b86725b6d0b21918bee4526a9289c2f
