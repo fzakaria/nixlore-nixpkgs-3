@@ -1,22 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mulderr" <mulderr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Haproxy 1.8.9
-Date: Mon, 04 Jun 2018 21:13:27 +0000
-Message-ID: <41466.c394501485@nixpkgs.nixlore.dev>
-In-Reply-To: <41466@nixpkgs.nixlore.dev>
-References: <41466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] odpic: init at 2.3.2
+Date: Mon, 04 Jun 2018 21:28:39 +0000
+Message-ID: <41354.c394505712@nixpkgs.nixlore.dev>
+In-Reply-To: <41354@nixpkgs.nixlore.dev>
+References: <41354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41466#issuecomment-394501485
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41354#issuecomment-394505712
+X-GitHub-Login: mulderr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41466&attempt_id=b5372d09-6313-4be3-8342-174d5c24f106)
+Sure! Some checks are apparently failing though. Looking into it now.
 
-Attempted: haproxy
-
-Partial log (click to expand)
-```
-/nix/store/04vnsms7jsxnqa2026whq5azx7wqcb5q-haproxy-1.8.9
-```
+Edit: my bad. A typo in the metadata which I thought I already fixed before. Should be ok.
