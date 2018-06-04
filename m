@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "pandaman64" <pandaman64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.25.0 -> 1.26.2
-Date: Sun, 03 Jun 2018 21:38:22 +0000
-Message-ID: <40356.c394193512@nixpkgs.nixlore.dev>
-In-Reply-To: <40356@nixpkgs.nixlore.dev>
-References: <40356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qiskit: init at 0.4.15
+Date: Mon, 04 Jun 2018 04:16:58 +0000
+Message-ID: <40395.c394230034@nixpkgs.nixlore.dev>
+In-Reply-To: <40395@nixpkgs.nixlore.dev>
+References: <40395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40356#issuecomment-394193512
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40395#issuecomment-394230034
+X-GitHub-Login: pandaman64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests were disabled on darwin in https://github.com/NixOS/nixpkgs/commit/332b9dedc87b364a652c80aca675cd5282268519
+@FRidh All build issues should be fixed now.
