@@ -1,17 +1,21 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Can't disable NixOS service modem-manager
-Date: Mon, 04 Jun 2018 14:41:26 +0000
-Message-ID: <41055.c394379119@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jun 2018 15:13:17 +0000
+Message-ID: <41055.c394390783@nixpkgs.nixlore.dev>
 In-Reply-To: <41055@nixpkgs.nixlore.dev>
 References: <41055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41055#issuecomment-394379119
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41055#issuecomment-394390783
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any modem-manager service being declared in nixpkgs/nixos.
+@zimbatm 
 
-Can you give me the output of `systemctl cat ModemManager` or `systemctl cat modem-manager`? I suspect that this is a user service that is being spawned by network-manager itself as I don't see it on my system.
+it is defined here https://github.com/NixOS/nixpkgs/blob/db920b5a0ab4b71f5388f9b138e7e15ff4e112f4/nixos/modules/services/networking/networkmanager.nix#L136 and is used by `systemd.packages` here https://github.com/NixOS/nixpkgs/blob/db920b5a0ab4b71f5388f9b138e7e15ff4e112f4/nixos/modules/services/networking/networkmanager.nix#L331
+
+So, `modem-manager` service file comes from `modemmanager` package. It isn't defined as NixOS `systemd.services`, however activation script **should** do the merge of both (like in OP-post example)
+
+https://github.com/NixOS/nixpkgs/blob/db920b5a0ab4b71f5388f9b138e7e15ff4e112f4/nixos/modules/system/boot/systemd-lib.nix#L135-L160
