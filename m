@@ -1,20 +1,21 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] 18.03/haproxy 1.8.9
-Date: Mon, 04 Jun 2018 20:19:17 +0000
-Message-ID: <41465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haproxy: 1.8.4 -> 1.8.9
+Date: Mon, 04 Jun 2018 20:19:18 +0000
+Message-ID: <41465.patch.4697ed67bddf@nixpkgs.nixlore.dev>
+In-Reply-To: <41465@nixpkgs.nixlore.dev>
+References: <41465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41465/commits/4697ed67bddfff7a13dfc777d2caf16be9dd17ec
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This fixes CVE-2018-10184 a potential remote denial of service in the
-http/2 module and CVE-2018-11469. The version bump also includes various other changes that
+http/2 module. The version bump also includes various other changes that
 are described in the changelog [1]:
-```
+
 2018/05/18 : 1.8.9
     - BUG/MINOR: pattern: Add a missing HA_SPIN_INIT() in pat_ref_newid()
     - BUG/MAJOR: channel: Fix crash when trying to read from a closed socket
@@ -128,23 +129,30 @@ are described in the changelog [1]:
     - BUG/MEDIUM: h2: properly account for DATA padding in flow control
     - BUG/MINOR: h2: ensure we can never send an RST_STREAM in response to an RST_STREAM
     - BUG/MINOR: listener: Don't decrease actconn twice when a new session is rejected
-```
-[1] haproxy.org/download/1.8/src/CHANGELOG
 
-###### Things done
+[1] https://www.haproxy.org/download/1.8/src/CHANGELOG
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 6d03390d12dc5c2adb76028d736690eb8bfa5867)
 ---
+ pkgs/tools/networking/haproxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41465
-base-commit: 5c2d2ad432cea3ca67e3c86ee401b20b4c6da10f
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index 598557380e28..d327c109dc2c 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -9,12 +9,12 @@ assert usePcre -> pcre != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "haproxy";
+-  version = "1.8.4";
++  version = "1.8.9";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://www.haproxy.org/download/${stdenv.lib.versions.majorMinor version}/src/${name}.tar.gz";
+-    sha256 = "19l4i0p92ahm3vaw42gz3rmmidfivk36mvqyhir81h6ywyjb01g3";
++    sha256 = "00miblgwll3mycsgmp3gd3cn4lwsagxzgjxk5i6csnyqgj97fss3";
+   };
+ 
+   buildInputs = [ openssl zlib ]
