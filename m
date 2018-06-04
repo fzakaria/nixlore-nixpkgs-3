@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Haproxy 1.8.9
-Date: Mon, 04 Jun 2018 20:44:07 +0000
-Message-ID: <41466.c394492917@nixpkgs.nixlore.dev>
-In-Reply-To: <41466@nixpkgs.nixlore.dev>
-References: <41466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] 18.03/haproxy 1.8.9
+Date: Mon, 04 Jun 2018 20:44:19 +0000
+Message-ID: <41465.c394492984@nixpkgs.nixlore.dev>
+In-Reply-To: <41465@nixpkgs.nixlore.dev>
+References: <41465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41466#issuecomment-394492917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41465#issuecomment-394492984
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41466&attempt_id=aca2e44d-6c36-4421-9896-467588731f2a)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41465&attempt_id=5f6f693e-8a4a-473d-8403-b1928e4c3bbe)
 
 Attempted: haproxy
 
 Partial log (click to expand)
 ```
-/nix/store/ddvad5m093khg6px9wa05m82f86ipxrd-haproxy-1.8.9
+include/proto/fd.h:154:31: error: use of undeclared identifier 'all_threads_mask'
+        if ((fdtab[fd].update_mask & all_threads_mask) == 0) {
+                                     ^
+src/ev_poll.c:115:30: error: use of undeclared identifier 'all_threads_mask'
+                        fdtab[fd].update_mask &= ~all_threads_mask;
+                                                  ^
+2 errors generated.
+make: *** [Makefile:909: src/ev_poll.o] Error 1
+builder for '/nix/store/g5lm80zhv64cwi7m7am9d2y28j4dcpmz-haproxy-1.8.9.drv' failed with exit code 2
+error: build of '/nix/store/g5lm80zhv64cwi7m7am9d2y28j4dcpmz-haproxy-1.8.9.drv' failed
 ```
