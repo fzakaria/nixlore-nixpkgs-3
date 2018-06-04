@@ -1,43 +1,41 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.vinagre: fix build
-Date: Mon, 04 Jun 2018 14:25:12 +0000
-Message-ID: <41449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.vinagre: fix build
+Date: Mon, 04 Jun 2018 14:25:13 +0000
+Message-ID: <41449.patch.67eaab86b4fb@nixpkgs.nixlore.dev>
+In-Reply-To: <41449@nixpkgs.nixlore.dev>
+References: <41449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41449/commits/67eaab86b4fb2541d63571d99935f790f9e500f7
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Currently, vinagre fails to build with the following message:
-```
+
 vinagre/vinagre-utils.c: In function 'vinagre_utils_request_credential':
 vinagre/vinagre-utils.c:686:2: error: format not a string literal, argument types not checked [-Werror=format-nonliteral]
   _tmp12_ = g_strdup_printf (_tmp10_, _tmp11_);
   ^~~~~~~
-```
+
 vinagre-utils.c seems to be generated from vinagre-utils.vala. I
 couldn't find anything weird in here, so let's disable
 -Werror=format-nonliteral for now as done elsewhere, too.
-
-###### Motivation for this change
-vinagre didn't build
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/apps/vinagre/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41449
-base-commit: 5c4a404b0d0e5125070dde5c1787210149157e83
+diff --git a/pkgs/desktops/gnome-3/apps/vinagre/default.nix b/pkgs/desktops/gnome-3/apps/vinagre/default.nix
+index 4f358cf0b4f6..566624431dc6 100644
+--- a/pkgs/desktops/gnome-3/apps/vinagre/default.nix
++++ b/pkgs/desktops/gnome-3/apps/vinagre/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gtk3 vte libxml2 gtkvnc intltool libsecret
+                   itstool makeWrapper gnome3.defaultIconTheme librsvg ];
+ 
++  NIX_CFLAGS_COMPILE = "-Wno-format-nonliteral";
++
+   preFixup = ''
+     wrapProgram "$out/bin/vinagre" \
+       --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:$out/share"
