@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "nickbeljaev" <nickbeljaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] 18.03/haproxy 1.8.9
-Date: Mon, 04 Jun 2018 20:43:44 +0000
-Message-ID: <41465.c394492792@nixpkgs.nixlore.dev>
-In-Reply-To: <41465@nixpkgs.nixlore.dev>
-References: <41465@nixpkgs.nixlore.dev>
+Subject: Re: avrgcc error
+Date: Mon, 04 Jun 2018 20:43:47 +0000
+Message-ID: <41210.closed.1528145027@nixpkgs.nixlore.dev>
+In-Reply-To: <41210@nixpkgs.nixlore.dev>
+References: <41210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41465#issuecomment-394492792
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41210
+X-GitHub-Login: nickbeljaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haproxy
+Closed.
