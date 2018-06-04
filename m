@@ -1,23 +1,23 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Move from GitHub long-term
-Date: Mon, 04 Jun 2018 16:52:49 +0000
-Message-ID: <41448.c394424205@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jun 2018 17:04:18 +0000
+Message-ID: <41448.c394427607@nixpkgs.nixlore.dev>
 In-Reply-To: <41448@nixpkgs.nixlore.dev>
 References: <41448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-394424205
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-394427607
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, now as I look closely to interface, seems GitLab has most features I thought was not present.
-I personally use GitLab as private stash. And used GNOME one quite a big portion of time in recent days. GNOME hosting seems slow.
+Initial title did not communicate intent clearly, I'm concerned about moving away from GitHub rather than by specifically going with GitLab.
 
-And if discussion is not about Microsoft acquiring GitHub, but about migration to GitLab, because better - I am interested.
+Regarding that tangent, GitLab does have all the features, and Nix highlighting is better in that it properly highlights key pairs outside of attrsets. Say, GitHub doesn't highlight this properly:
+```nix
+imports = [ <nixpkgs/pkgs/top-level/all-packages.nix> ];
+```
+It is unlikely that there would be issues regarding feature set, but sunk cost is obviously huge: there are over 40000 issues and pull requests. GitLab has auto-import that retains interlinking, wikis, etc., that should help, but even then this would be hard to pull off.
 
-I am for migrating when it would be solid-prof migration. With issues, and a everything.
-GitHub in fact have a lack of features, khm... (inline highlighting) khm... (SVGs) khm...
-
-@yegortimoshenko Can you refer to Pros/Cons articles, Slant in the head message, maybe have a small list of useful to us features? Then if after this issue would be reopened, referred to everyone would know the points.
+The main thing going behind this is that Linux distributions have traditionally preferred libre infrastructure and Nix/NixOS/Nixpkgs is a major exception. This is a chance to make things right in regards to that, and this might help migrate more people to NixOS that are reluctant to do so because of less principled stance on centralization and software freedom.
