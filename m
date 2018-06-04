@@ -1,21 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Shkiv" <Shkiv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Move from GitHub long-term
-Date: Mon, 04 Jun 2018 14:06:44 +0000
-Message-ID: <41448@nixpkgs.nixlore.dev>
+Subject: Re: Cannot change 'channels(root)' using NixOps
+Date: Mon, 04 Jun 2018 14:23:45 +0000
+Message-ID: <41316.c394372984@nixpkgs.nixlore.dev>
+In-Reply-To: <41316@nixpkgs.nixlore.dev>
+References: <41316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41316#issuecomment-394372984
+X-GitHub-Login: Shkiv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See:
-
-* https://blog.github.com/2018-06-04-github-microsoft/
-* https://blogs.microsoft.com/blog/2018/06/04/microsoft-github-empowering-developers/
-
-Maybe it's worth looking into hosting a GitLab instance, as GNOME and FreeDesktop projects do.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41448
+I already changed this 2 times (and channel). 16.09 -> 17.03 -> 17.09.
