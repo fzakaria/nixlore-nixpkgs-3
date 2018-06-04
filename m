@@ -1,15 +1,33 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] docker, dockerTools: Unpin Go 1.9 (remove Go from Docker closure)
-Date: Mon, 04 Jun 2018 13:38:26 +0000
-Message-ID: <41435.c394357660@nixpkgs.nixlore.dev>
-In-Reply-To: <41435@nixpkgs.nixlore.dev>
-References: <41435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: Allow to override serviceConfig
+Date: Mon, 04 Jun 2018 13:44:50 +0000
+Message-ID: <41446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41435#issuecomment-394357660
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41446
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since `removeReferencesTo` is a cool concept, and at this moment not really used, so we better figure-out how to make it work with overrides of `buildInputs`.
+This has been reported by @qknight in his Stack Overflow question:
+
+https://stackoverflow.com/q/50678639
+
+The correct way to override a single value would be to use something like this:
+
+```nix
+{ systemd.services.nagios.serviceConfig.Restart = lib.mkForce "no"; }
+```
+
+However, this doesn't work because the check is applied for the `attrsOf` type and thus the attribute values might still contain the attribute set created by `mkOverride`.
+
+The `unitOption` type however did already account for this, but at this stage it's already too late.
+
+So now the actual value is unpacked while checking the values of the attribute set, which should allow us to override values in `serviceConfig`.
+
+Cc: @edolstra, @qknight
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41446
+base-commit: c548814b81ac93a64ae858b87ea41d4de0671624
