@@ -1,19 +1,17 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zfs is broken on kernel 4.16
-Date: Mon, 04 Jun 2018 16:19:35 +0000
-Message-ID: <39225.c394414097@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jun 2018 16:59:28 +0000
+Message-ID: <39225.c394426244@nixpkgs.nixlore.dev>
 In-Reply-To: <39225@nixpkgs.nixlore.dev>
 References: <39225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-394414097
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-394426244
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fails on accessing fs->lock in the vn_set_fs_pwd function. fs is an fs_struct that is labelled "__randomize_layout". [LWN](https://lwn.net/Articles/722293/) says:
+That looked promising, but after looking into it more I don't think randstruct is the problem. For one, randstruct was added in 4.13, and we didn't have any problems until 4.16. Also, I don't think it is enabled by default and NixOS does not enable it AFAIK. It is controlled by the option `CONFIG_GCC_PLUGIN_RANDSTRUCT`, which does not appear in the diff between the Arch and NixOS kernel I posted earlier.
 
-> There is one major caveat to structure randomization: to build third party or out-of-tree kernel modules against a kernel with randomized structures, the randomization seed is required.
-
-As fs_struct is pretty much the first struct that zfs accesses (we are failing right after _init) my hunch is that we are broken by randstruct. I haven't found a way to disable this yet.
+Lastly, the module loader will refuse to load modules with the wrong seed. This is demonstrated in #30316, where the `linux-hardened` package used to enable `GCC_PLUGIN_RANDSTRUCT`, which prevented the VirtualBox modules from loading.
