@@ -1,31 +1,119 @@
-From: "ixxie" <ixxie@users.noreply.github.com>
+From: "Augustin Borsu" <a.borsu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Jupyterlab
-Date: Mon, 04 Jun 2018 17:34:32 +0000
-Message-ID: <41457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] jupyterKernel: init no version
+Date: Mon, 04 Jun 2018 17:34:33 +0000
+Message-ID: <41457.patch.cec28b1b7b61@nixpkgs.nixlore.dev>
+In-Reply-To: <41457@nixpkgs.nixlore.dev>
+References: <41457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41457/commits/cec28b1b7b61c928204e2aed4ba33766b2336816
 X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is a meta package for creating a jupyter notebook
+kernel definition folder. It must be used in conjunction
+with jupyter or jupyterhub to make different environements
+availables.
 ---
+ .../misc/jupyterKernels/default.nix           | 76 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/misc/jupyterKernels/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41457
-base-commit: 5c4a404b0d0e5125070dde5c1787210149157e83
+diff --git a/pkgs/development/misc/jupyterKernels/default.nix b/pkgs/development/misc/jupyterKernels/default.nix
+new file mode 100644
+index 000000000000..c43bde6f4f6c
+--- /dev/null
++++ b/pkgs/development/misc/jupyterKernels/default.nix
+@@ -0,0 +1,76 @@
++{ lib, pkgs, stdenv}:
++
++let
++
++  defaultKernelDefinition = {
++    python3 = let
++      env = (pkgs.python3.withPackages (pythonPackages: with pythonPackages; [
++              ipykernel
++              pandas
++              scikitlearn
++            ]));
++    in {
++      displayName = "Python 3";
++      argv = [
++        "${env.interpreter}"
++        "-m"
++        "ipykernel_launcher"
++        "-f"
++        "{connection_file}"
++      ];
++      language = "python";
++      logo32 = "${env.sitePackages}/ipykernel/resources/logo-32x32.png";
++      logo64 = "${env.sitePackages}/ipykernel/resources/logo-64x64.png";
++    };
++  };
++
++in
++{
++  defaultKernelDefinition = defaultKernelDefinition;
++  create = { kernelDefinitions ?  defaultKernelDefinition }:
++  with lib; stdenv.mkDerivation rec {
++    name = "jupyter-kernels";
++
++    src = "/dev/null";
++
++    unpackCmd ="mkdir jupyter_kernels";
++
++    installPhase =  ''
++        mkdir kernels
++
++        ${concatStringsSep "\n" (mapAttrsToList (kernelName: kernel:
++          let
++            config = builtins.toJSON {
++              display_name = if (kernel.displayName != "")
++                then kernel.displayName
++                else kernelName;
++              argv = kernel.argv;
++              language = kernel.language;
++            };
++            logo32 =
++              if (kernel.logo32 != null)
++              then "ln -s ${kernel.logo32} 'kernels/${kernelName}/logo-32x32.png';"
++              else "";
++            logo64 =
++              if (kernel.logo64 != null)
++              then "ln -s ${kernel.logo64} 'kernels/${kernelName}/logo-64x64.png';"
++              else "";
++          in ''
++            mkdir 'kernels/${kernelName}';
++            echo '${config}' > 'kernels/${kernelName}/kernel.json';
++            ${logo32}
++            ${logo64}
++          '') kernelDefinitions)}
++
++        mkdir $out
++        cp -r kernels $out
++      '';
++
++    meta = {
++      description = "Wrapper to create jupyter notebook kernel definitions";
++      homepage = http://jupyter.org/;
++      # NIXOS license as this is a nixos meta package.
++      maintainers = with maintainers; [ aborsu ];
++    };
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1cfa3463ef3..d0a814623043 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3109,6 +3109,8 @@ with pkgs;
+ 
+   jupp = callPackage ../applications/editors/jupp { };
+ 
++  jupyterKernels = callPackage ../development/misc/jupyterKernels { };
++
+   jwhois = callPackage ../tools/networking/jwhois { };
+ 
+   k2pdfopt = callPackage ../applications/misc/k2pdfopt { };
