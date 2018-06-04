@@ -1,33 +1,31 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: corrected spelling mistake in docs
-Date: Mon, 04 Jun 2018 05:01:07 +0000
-Message-ID: <41439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: corrected spelling mistake in docs
+Date: Mon, 04 Jun 2018 05:01:08 +0000
+Message-ID: <41439.patch.0247a90cd74f@nixpkgs.nixlore.dev>
+In-Reply-To: <41439@nixpkgs.nixlore.dev>
+References: <41439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41439/commits/0247a90cd74f8566c87dd04ed5b3495edf02d7ec
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Accessibility and correctness (tm)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/cluster/kubernetes/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41439
-base-commit: 1c7acb09fa50b122ba6df52da2bc03e2aa0450d8
+diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+index 501925597023..e624f41601b3 100644
+--- a/nixos/modules/services/cluster/kubernetes/default.nix
++++ b/nixos/modules/services/cluster/kubernetes/default.nix
+@@ -78,7 +78,7 @@ let
+     };
+ 
+     caFile = mkOption {
+-      description = "${prefix} certificate authrority file used to connect to kube-apiserver.";
++      description = "${prefix} certificate authority file used to connect to kube-apiserver.";
+       type = types.nullOr types.path;
+       default = cfg.caFile;
+     };
