@@ -1,40 +1,35 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 5.0.6 -> 5.1.0
-Date: Mon, 04 Jun 2018 23:37:36 +0000
-Message-ID: <41468.patch.35a188a1f936@nixpkgs.nixlore.dev>
-In-Reply-To: <41468@nixpkgs.nixlore.dev>
-References: <41468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.0.6 -> 5.1.0 (18.03)
+Date: Mon, 04 Jun 2018 23:37:40 +0000
+Message-ID: <41469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41468/commits/35a188a1f936cfee2dd8647fb7956bbc5206e595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41469
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 35a188a1f936cfee2dd8647fb7956bbc5206e595)
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index b7acd297d3ee..84150a4c32c6 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.0.6";
-+  version = "5.1.0";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "12crrazlfzvr1c6y33z7v4z7ip9pjbzki8cw15v5d2irkpa710ky";
-+    sha256 = "041wqlipkwk4xp3qa4rrwyw6rgsn1ppv25qb4h2mkhrsjcjagqhj";
-   };
- 
-   installPhase = ''
+###### Motivation for this change
+
+ * [Updates dbeaver 5.1.0](https://dbeaver.io/2018/06/04/dbeaver-5-1/).
+
+This cherry-picks #41468
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41469
+base-commit: c58d0fc3677d455024cd21916f4570c5e2d23727
