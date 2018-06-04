@@ -1,33 +1,40 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "Thomas Kerber" <tk@drwx.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: Respect gitea-dump enable option.
-Date: Mon, 04 Jun 2018 00:47:50 +0000
-Message-ID: <41437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: Respect gitea-dump enable option.
+Date: Mon, 04 Jun 2018 00:47:51 +0000
+Message-ID: <41437.patch.00b137953314@nixpkgs.nixlore.dev>
+In-Reply-To: <41437@nixpkgs.nixlore.dev>
+References: <41437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41437/commits/00b13795331461fb547566451d3e03a79b19c85f
 X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`services.gitea.dump.enable` was being ignored (and treated as true). This leads to servers creating unused (very large) dumps daily.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitea.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41437
-base-commit: ea52ca64e8fe1553316f851cb8a4a542e8b120ad
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 45dfdc71eb36..46efc1df12eb 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -356,7 +356,7 @@ in
+         text = cfg.database.password;
+       })));
+ 
+-    systemd.services.gitea-dump = {
++    systemd.services.gitea-dump = mkIf cfg.dump.enable {
+        description = "gitea dump";
+        after = [ "gitea.service" ];
+        wantedBy = [ "default.target" ];
+@@ -376,7 +376,7 @@ in
+        };
+     };
+ 
+-    systemd.timers.gitea-dump = {
++    systemd.timers.gitea-dump = mkIf cfg.dump.enable {
+       description = "Update timer for gitea-dump";
+       partOf = [ "gitea-dump.service" ];
+       wantedBy = [ "timers.target" ];
