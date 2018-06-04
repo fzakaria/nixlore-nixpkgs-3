@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome3.vinagre: fix build
-Date: Mon, 04 Jun 2018 14:39:32 +0000
-Message-ID: <41449.c394378451@nixpkgs.nixlore.dev>
+Date: Mon, 04 Jun 2018 14:39:37 +0000
+Message-ID: <41449.c394378481@nixpkgs.nixlore.dev>
 In-Reply-To: <41449@nixpkgs.nixlore.dev>
 References: <41449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41449#issuecomment-394378451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41449#issuecomment-394378481
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41449&attempt_id=4d011c26-69df-4a4a-acfc-2f3de7baaead)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41449&attempt_id=c0768d41-6431-4ad2-9e43-05ef845b08fe)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: gnome3.vinagre
+Attempted: gnome3.vinagre
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+glibPreFixupPhase
+hicolorPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/yjs836mp5wlccd4smv1grqh6wfh8jqms-vinagre-3.22.0
+shrinking /nix/store/yjs836mp5wlccd4smv1grqh6wfh8jqms-vinagre-3.22.0/bin/.vinagre-wrapped
+gzipping man pages under /nix/store/yjs836mp5wlccd4smv1grqh6wfh8jqms-vinagre-3.22.0/share/man/
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yjs836mp5wlccd4smv1grqh6wfh8jqms-vinagre-3.22.0/bin
+patching script interpreter paths in /nix/store/yjs836mp5wlccd4smv1grqh6wfh8jqms-vinagre-3.22.0
+checking for references to /build in /nix/store/yjs836mp5wlccd4smv1grqh6wfh8jqms-vinagre-3.22.0...
 ```
