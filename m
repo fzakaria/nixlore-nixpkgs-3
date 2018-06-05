@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urh: 2.0.4 -> 2.1.0
-Date: Tue, 05 Jun 2018 21:33:30 +0000
-Message-ID: <41500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urh: 2.0.4 -> 2.1.0
+Date: Tue, 05 Jun 2018 21:33:31 +0000
+Message-ID: <41500.patch.051df3682878@nixpkgs.nixlore.dev>
+In-Reply-To: <41500@nixpkgs.nixlore.dev>
+References: <41500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41500/commits/051df36828789b1ca272ba76c4d02a1dea3a9f6c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,12 +28,27 @@ These checks were done:
 - found 2.1.0 with grep in /nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0
 - directory tree listing: https://gist.github.com/a3d9fe3fa0702e0f4b952663ee34adbb
 - du listing: https://gist.github.com/d28e0203aeb3c009339b4497256f911a
-
-
-meta.description for urh is: '"Universal Radio Hacker: investigate wireless protocols like a boss"'.
-
-cc @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41500
-base-commit: 44f3a1dd41bc6ec78d827bb2aa5997a4cb67be70
+ pkgs/applications/misc/urh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/urh/default.nix b/pkgs/applications/misc/urh/default.nix
+index b1966539f2c6..1a9cd2a12525 100644
+--- a/pkgs/applications/misc/urh/default.nix
++++ b/pkgs/applications/misc/urh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "urh-${version}";
+-  version = "2.0.4";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jopohl";
+     repo = "urh";
+     rev = "v${version}";
+-    sha256 = "1b796lfwasp02q1340g43z0gmza5y6jn1ga6nb22vfas0yvqpz6p";
++    sha256 = "0i01pj71p3lc1kcqj6mixax6865vbxd9k9jczi2xh4p9nmfa5m2a";
+   };
+ 
+   buildInputs = [ hackrf rtl-sdr ];
