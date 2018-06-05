@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renpy: 6.99.14.3 -> 7.0.0
-Date: Tue, 05 Jun 2018 23:24:18 +0000
-Message-ID: <41515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renpy: 6.99.14.3 -> 7.0.0
+Date: Tue, 05 Jun 2018 23:24:19 +0000
+Message-ID: <41515.patch.6ad9f92c802d@nixpkgs.nixlore.dev>
+In-Reply-To: <41515@nixpkgs.nixlore.dev>
+References: <41515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41515/commits/6ad9f92c802d65ad97066b42a4a8d5aa050797ad
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,10 +25,29 @@ These checks were done:
 - found 7.0.0 with grep in /nix/store/ahy8smyhk0l4jhca9gnzvw7pgl82aw0z-renpy-7.0.0
 - directory tree listing: https://gist.github.com/d2bcdfe97ec6d25a85ed5c0960610062
 - du listing: https://gist.github.com/a9cf861b24bbd391732cfc7a596b829a
-
-
-meta.description for renpy is: '"Ren'Py Visual Novel Engine"'.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41515
-base-commit: 26c194d000d641ddf2d892157ab2a520baa2a83f
+ pkgs/development/interpreters/renpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/renpy/default.nix b/pkgs/development/interpreters/renpy/default.nix
+index a992717d94f3..220aa9abe558 100644
+--- a/pkgs/development/interpreters/renpy/default.nix
++++ b/pkgs/development/interpreters/renpy/default.nix
+@@ -7,7 +7,7 @@ with pythonPackages;
+ 
+ stdenv.mkDerivation rec {
+   name = "renpy-${version}";
+-  version = "6.99.14.3";
++  version = "7.0.0";
+ 
+   meta = with stdenv.lib; {
+     description = "Ren'Py Visual Novel Engine";
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://www.renpy.org/dl/${version}/renpy-${version}-source.tar.bz2";
+-    sha256 = "15n29ybblcpnfbmhc31gm5vj7cpqd8cwrcqxlwnxy0gjpbc50x73";
++    sha256 = "0yrwp5iw4fjg7kbd041qv8gh2p0dnbrnkrgmn0ndk5k10pjij82g";
+   };
+ 
+   patches = [
