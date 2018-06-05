@@ -1,33 +1,35 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] nixos/tests/statsd: fix non-deterministic failure
-Date: Tue, 05 Jun 2018 11:49:46 +0000
-Message-ID: <41482.patch.461e6843b540@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] nixos/release-combined.nix: fix eval of tested job
+Date: Tue, 05 Jun 2018 11:49:47 +0000
+Message-ID: <41482.patch.b1a9f68ed075@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/461e6843b540d970c1af1a2d10ff7fd66b5fca6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/b1a9f68ed0759c7d178f7a9d9d8c57fc7caab663
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test failed sometimes because the service took more time to start.
-
-(cherry picked from commit 844698c436d8857fe07cd95a89e967506d9cf98b)
+bug introduced by e5be49aec1b3e05180ab957af98e61b4b86eecd7
 ---
- nixos/tests/statsd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/release-combined.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/statsd.nix b/nixos/tests/statsd.nix
-index a9d7dc61cb60..c71949249a4b 100644
---- a/nixos/tests/statsd.nix
-+++ b/nixos/tests/statsd.nix
-@@ -35,6 +35,6 @@ with lib;
-   testScript = ''
-     $statsd1->start();
-     $statsd1->waitForUnit("statsd.service");
--    $statsd1->succeed("nc -z 127.0.0.1 8126");
-+    $statsd1->waitUntilSucceeds("nc -z 127.0.0.1 8126");
-   '';
- })
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index deb28835968d..87929d65aadd 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -115,7 +115,10 @@ in rec {
+         (all nixos.tests.nfs4)
+         (all nixos.tests.openssh)
+         (all nixos.tests.php-pcre)
+-        (all nixos.tests.predictable-interface-names)
++        (all nixos.tests.predictable-interface-names.vm-test-run-predictableInterfaceNames)
++        (all nixos.tests.predictable-interface-names.vm-test-run-predictableInterfaceNames-with-networkd)
++        (all nixos.tests.predictable-interface-names.vm-test-run-unpredictableInterfaceNames)
++        (all nixos.tests.predictable-interface-names.vm-test-run-unpredictableInterfaceNames-with-networkd)
+         (all nixos.tests.printing)
+         (all nixos.tests.proxy)
+         (all nixos.tests.sddm.default)
