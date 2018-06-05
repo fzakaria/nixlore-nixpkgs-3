@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireless-regdb: 2018.05.09 -> 2018.05.31
-Date: Tue, 05 Jun 2018 21:56:50 +0000
-Message-ID: <41502.c394873532@nixpkgs.nixlore.dev>
-In-Reply-To: <41502@nixpkgs.nixlore.dev>
-References: <41502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: support darwin
+Date: Tue, 05 Jun 2018 21:58:37 +0000
+Message-ID: <41503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41502#issuecomment-394873532
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41503
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41502&attempt_id=e0036f21-0ba5-4001-9d4e-5b8892294ea0)
+###### Motivation for this change
 
-Attempted: wireless-regdb
+This enables darwin support for `bat`.
 
-Partial log (click to expand)
-```
-install -m 755 -d /nix/store/wxmwg6k8ihigmy2nl5j541qf45p61w4g-wireless-regdb-2018.05.31//share/man//man5/
-install -m 644 -t /nix/store/wxmwg6k8ihigmy2nl5j541qf45p61w4g-wireless-regdb-2018.05.31//share/man//man5/ regulatory.bin.5.gz regulatory.db.5.gz
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wxmwg6k8ihigmy2nl5j541qf45p61w4g-wireless-regdb-2018.05.31
-gzipping man pages under /nix/store/wxmwg6k8ihigmy2nl5j541qf45p61w4g-wireless-regdb-2018.05.31/share/man/
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wxmwg6k8ihigmy2nl5j541qf45p61w4g-wireless-regdb-2018.05.31/lib
-patching script interpreter paths in /nix/store/wxmwg6k8ihigmy2nl5j541qf45p61w4g-wireless-regdb-2018.05.31
-checking for references to /build in /nix/store/wxmwg6k8ihigmy2nl5j541qf45p61w4g-wireless-regdb-2018.05.31...
-/nix/store/wxmwg6k8ihigmy2nl5j541qf45p61w4g-wireless-regdb-2018.05.31
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41503
+base-commit: c958516cb3e8b68433097c15f49eedcac781b93d
