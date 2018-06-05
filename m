@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pandaman64" <pandaman64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustc: 1.25.0 -> 1.26.2
-Date: Tue, 05 Jun 2018 07:52:21 +0000
-Message-ID: <40356.c394615961@nixpkgs.nixlore.dev>
-In-Reply-To: <40356@nixpkgs.nixlore.dev>
-References: <40356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qiskit: init at 0.4.15
+Date: Tue, 05 Jun 2018 15:17:53 +0000
+Message-ID: <40395.c394749467@nixpkgs.nixlore.dev>
+In-Reply-To: <40395@nixpkgs.nixlore.dev>
+References: <40395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40356#issuecomment-394615961
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40395#issuecomment-394749467
+X-GitHub-Login: pandaman64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably we can disable rust-docs for all targets, if it is not needed for bootstrapping.
+@FRidh Why don't you approve?
