@@ -1,31 +1,79 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singularity-tools: create mount points for image building
-Date: Tue, 05 Jun 2018 00:04:15 +0000
-Message-ID: <41470.patch.fd2d0684cd6c@nixpkgs.nixlore.dev>
-In-Reply-To: <41470@nixpkgs.nixlore.dev>
-References: <41470@nixpkgs.nixlore.dev>
+Subject: vscode-with-extensions not showing on rofi mode drun
+Date: Tue, 05 Jun 2018 01:09:29 +0000
+Message-ID: <41471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41470/commits/fd2d0684cd6c682c7962795394bc2a1f29f5eafe
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41471
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/singularity-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
+Rofi doesn't seem to find the application for VSCode even though the .desktop file seems to be there. It shows the command `code` when running `rofi -show run` but when running `rofi -show drun` it doesn't seem it show.
 
-diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-index 60271e592a23..db2bef367e9e 100644
---- a/pkgs/build-support/singularity-tools/default.nix
-+++ b/pkgs/build-support/singularity-tools/default.nix
-@@ -96,7 +96,7 @@ rec {
-             echo creating
-             singularity image.create -s $((1 + size * 4 / 1024 + ${toString extraSpace})) $out
-             echo importing
--            mkdir -p /var/singularity/mnt/container
-+            mkdir -p /var/singularity/mnt/{container,final,overlay,session,source}
-             tar -c . | singularity image.import $out
-           '');
- 
+```
+root@x> find / -type f -name "code.desktop"                                                                                                                                  ~
+/nix/store/9dj4yhpbc8c9y0gm60nzy44snwlfarjy-vscode-1.23.1/share/applications/code.desktop
+/nix/store/645l13nf2y001lms2m7am7ab4vbfaklr-code.desktop/share/applications/code.desktop
+```
+
+### Steps to reproduce
+configuration.nix
+```
+in {
+  environment = {
+    systemPackages =
+    (with pkgs; [
+      ...
+      vscode
+      ...
+    ]);
+  };
+}
+```
+```
+rofi -show drun
+```
+configuration.nix
+```
+in {
+  environment = {
+    systemPackages =
+    (with pkgs; [
+      ...
+      vscode-with-extensions
+      ...
+    ]);
+  };
+}
+```
+```
+rofi -show drun
+```
+
+## Technical details
+```
+[1] root@x> nix-shell -p nix-info --run "nix-info -m"                                                                                                                        ~
+these paths will be fetched (0.56 MiB download, 2.75 MiB unpacked):
+  /nix/store/9yhr50rvn6sw3i1sky125p0fgyb2fr1r-bash-4.4-p19-man
+  /nix/store/fcvnn0gkdlg60z49rbp60dchvnrlg4fr-bash-4.4-p19-dev
+  /nix/store/fjazq1b9xkgjamx9g9wxsv0mcix1k2gw-bash-4.4-p19-dev
+  /nix/store/l9jc3w9q4wc6yn85yz8bdmjl1d52s05i-bash-4.4-p19-doc
+  /nix/store/lv10424kaqa9gxajpmq3qd8iydwqi6cw-bash-4.4-p19-info
+copying path '/nix/store/l9jc3w9q4wc6yn85yz8bdmjl1d52s05i-bash-4.4-p19-doc' from 'https://cache.nixos.org'...
+copying path '/nix/store/lv10424kaqa9gxajpmq3qd8iydwqi6cw-bash-4.4-p19-info' from 'https://cache.nixos.org'...
+copying path '/nix/store/9yhr50rvn6sw3i1sky125p0fgyb2fr1r-bash-4.4-p19-man' from 'https://cache.nixos.org'...
+copying path '/nix/store/fcvnn0gkdlg60z49rbp60dchvnrlg4fr-bash-4.4-p19-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/fjazq1b9xkgjamx9g9wxsv0mcix1k2gw-bash-4.4-p19-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.43, NixOS, 18.09pre140958.696c6bed4e8 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41471
