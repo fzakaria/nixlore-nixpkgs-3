@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: 0.14.47 -> 0.14.48
-Date: Tue, 05 Jun 2018 22:55:13 +0000
-Message-ID: <41513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing: 0.14.47 -> 0.14.48
+Date: Tue, 05 Jun 2018 22:55:14 +0000
+Message-ID: <41513.patch.f2d7142b3316@nixpkgs.nixlore.dev>
+In-Reply-To: <41513@nixpkgs.nixlore.dev>
+References: <41513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41513/commits/f2d7142b33168aafde2bc030d2a31107b52aef54
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,28 @@ These checks were done:
 - found 0.14.48 with grep in /nix/store/h4ya458k1kcphch5pxzm16v38l07qv7r-syncthing-0.14.48
 - directory tree listing: https://gist.github.com/ba1db3154a5999b389aae4932af21f2b
 - du listing: https://gist.github.com/a469360f23a2909c7550178ab7a1d0f2
-
-
-meta.description for syncthing is: '"Open Source Continuous File Synchronization"'.
-
-cc @pshendry @jokogr @peterhoeg @andrew-d for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41513
-base-commit: 26c194d000d641ddf2d892157ab2a520baa2a83f
+ pkgs/applications/networking/syncthing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index e1a2cf8d1716..25d482fd9b06 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -3,14 +3,14 @@
+ let
+   common = { stname, target, patches ? [], postInstall ? "" }:
+     stdenv.mkDerivation rec {
+-      version = "0.14.47";
++      version = "0.14.48";
+       name = "${stname}-${version}";
+ 
+       src = fetchFromGitHub {
+         owner  = "syncthing";
+         repo   = "syncthing";
+         rev    = "v${version}";
+-        sha256 = "1md835c13f3c9bknnm6pxn0r8k8g2wg56zfav96bpnpk4aqx41bh";
++        sha256 = "10jls0z3y081fq097xarplzv5sz076ibhawzm65bq695f6s5sdzw";
+       };
+ 
+       inherit patches;
