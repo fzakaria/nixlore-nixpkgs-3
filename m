@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thermald: 1.7.1 -> 1.7.2
-Date: Tue, 05 Jun 2018 23:04:54 +0000
-Message-ID: <41512.c394888052@nixpkgs.nixlore.dev>
-In-Reply-To: <41512@nixpkgs.nixlore.dev>
-References: <41512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 2.3 -> 2.3.1
+Date: Tue, 05 Jun 2018 23:09:11 +0000
+Message-ID: <41501.c394888795@nixpkgs.nixlore.dev>
+In-Reply-To: <41501@nixpkgs.nixlore.dev>
+References: <41501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41512#issuecomment-394888052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41501#issuecomment-394888795
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41512&attempt_id=92ac0c4f-cbc2-46e8-9820-ea3a47625a21)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41501&attempt_id=2edca2eb-7412-429f-a8cf-b6edff022ca0)
 
-Attempted: thermald
+Attempted: xpra
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2
-shrinking /nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2/sbin/thermald
-gzipping man pages under /nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2/share/man/
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2/sbin
-patching script interpreter paths in /nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2
-checking for references to /build in /nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2...
-moving /nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2/sbin/* to /nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2/bin
-/nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2
+   char *__pyx_v_a_2d_char_ptr_array[10][20];
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+cvardef.cpp:1074:10: warning: variable ‘__pyx_v_a_2d_char_ptr_ptr_array’ set but not used [-Wunused-but-set-variable]
+   char **__pyx_v_a_2d_char_ptr_ptr_array[10][20];
+          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+==============================
+building of '/nix/store/n3pfmiijz0b0gz8kv518ns8k9hmp32j2-python2.7-Cython-0.28.2.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/090ad1w9x3nyr7whn78lrv187197g38z-python2.7-rencode-git20150810.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/801q6rwr011143vdp862icc8px0v4sbx-xpra-2.3.1.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/801q6rwr011143vdp862icc8px0v4sbx-xpra-2.3.1.drv' failed
 ```
