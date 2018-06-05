@@ -1,41 +1,37 @@
 From: =?utf-8?q?Teo_Klestrup_R=C3=B6ijezon?= <teo@nullable.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/gitlab: create uploads folder
-Date: Tue, 05 Jun 2018 19:42:01 +0000
-Message-ID: <41495.patch.51eace3a8662@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/gitlab: don't install pg_trgm for remote hosts
+Date: Tue, 05 Jun 2018 19:42:02 +0000
+Message-ID: <41495.patch.340da00feb62@nixpkgs.nixlore.dev>
 In-Reply-To: <41495@nixpkgs.nixlore.dev>
 References: <41495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41495/commits/51eace3a866256aa789319ad754388aba9aca865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41495/commits/340da00feb62b0bda1e917d1f26ed16bdfca0a0c
 X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like Gitlab doesn't pick up GITLAB_UPLOADS_PATH. The internal uploads
-folder is already symlinked to /run/gitlab/uploads by the gitlab package. Here
-we symlink this further to ${statePath}/uploads, since /run is (usually) a tmpfs.
+Fixes #41476
 ---
- nixos/modules/services/misc/gitlab.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/misc/gitlab.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 304e8714eca0..0fd9c1980a31 100644
+index 0fd9c1980a31..1deaffe8d7a0 100644
 --- a/nixos/modules/services/misc/gitlab.nix
 +++ b/nixos/modules/services/misc/gitlab.nix
-@@ -560,6 +560,7 @@ in {
-         mkdir -p ${cfg.statePath}/tmp/sockets
-         mkdir -p ${cfg.statePath}/shell
-         mkdir -p ${cfg.statePath}/db
-+        mkdir -p ${cfg.statePath}/uploads
+@@ -612,10 +612,11 @@ in {
+             ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} ${config.services.postgresql.package}/bin/createdb --owner ${cfg.databaseUsername} ${cfg.databaseName}
+             touch "${cfg.statePath}/db-created"
+           fi
++
++          # enable required pg_trgm extension for gitlab
++          ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql ${cfg.databaseName} -c "CREATE EXTENSION IF NOT EXISTS pg_trgm"
+         fi
  
-         rm -rf ${cfg.statePath}/config ${cfg.statePath}/shell/hooks
-         mkdir -p ${cfg.statePath}/config
-@@ -570,6 +571,7 @@ in {
-         mkdir -p ${cfg.statePath}/log
-         ln -sf ${cfg.statePath}/log /run/gitlab/log
-         ln -sf ${cfg.statePath}/tmp /run/gitlab/tmp
-+        ln -sf ${cfg.statePath}/uploads /run/gitlab/uploads
-         ln -sf $GITLAB_SHELL_CONFIG_PATH /run/gitlab/shell-config.yml
-         chown -R ${cfg.user}:${cfg.group} /run/gitlab
+-        # enable required pg_trgm extension for gitlab
+-        ${pkgs.sudo}/bin/sudo -u ${pgSuperUser} psql ${cfg.databaseName} -c "CREATE EXTENSION IF NOT EXISTS pg_trgm"
+         # Always do the db migrations just to be sure the database is up-to-date
+         ${gitlab-rake}/bin/gitlab-rake db:migrate RAILS_ENV=production
  
