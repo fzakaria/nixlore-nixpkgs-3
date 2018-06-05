@@ -1,43 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grub: Support when boot.loader.grub.font is null
-Date: Tue, 05 Jun 2018 14:42:58 +0000
-Message-ID: <41486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grub-config.xml: handle a null font
+Date: Tue, 05 Jun 2018 14:42:59 +0000
+Message-ID: <41486.patch.52de38f5f40a@nixpkgs.nixlore.dev>
+In-Reply-To: <41486@nixpkgs.nixlore.dev>
+References: <41486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41486/commits/52de38f5f40a97dc46bbb9a442903f26e087bd30
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In order for the grub interface to function properly on the serial console provided by some ARM/aarch64 hardware, the background image and font functionality of Grub must not be used.
-
-The grub module's font type supports being nullable, however the code utilizing the font variable did not accept the null option.
-
-The first commit should be backported, fixing the null option. This will mean that a server where the font has always been null, no font will be loaded.
-
-The second commit would be nice to backport, but I would understand if there is hesitation. This commit would fix systems where a font has been copied in to place, but is no longer desirable after setting font to null.
-
-This behavior is modeled after how the background image is handled. Ideally we would also _remove_ the font / background image, but I'm not sure that should be in scope for this fix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/loader/grub/grub.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-cc @dezgeg
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41486
-base-commit: bd0058453a058c07db3b15b7def1d4339aaca848
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index 67daaa333e5e..2e497ff9f2c4 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -64,9 +64,10 @@ let
+       )) + ":" + (makeSearchPathOutput "bin" "sbin" [
+         pkgs.mdadm pkgs.utillinux
+       ]);
+-      font = if lib.last (lib.splitString "." cfg.font) == "pf2"
++      font = if cfg.font == null then ""
++        else (if lib.last (lib.splitString "." cfg.font) == "pf2"
+              then cfg.font
+-             else "${convertedFont}";
++             else "${convertedFont}");
+     });
+ 
+   bootDeviceCounters = fold (device: attr: attr // { "${device}" = (attr."${device}" or 0) + 1; }) {}
