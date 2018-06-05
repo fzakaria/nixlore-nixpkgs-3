@@ -1,83 +1,45 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Winnie Quinn" <me@winniequinn.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] ruby: fix darwin dependencies
-Date: Tue, 05 Jun 2018 11:48:57 +0000
-Message-ID: <41482.patch.94a3649e4cad@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] vscode: 1.21.1 -> 1.22.1
+Date: Tue, 05 Jun 2018 11:48:58 +0000
+Message-ID: <41482.patch.c114f619ef55@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/94a3649e4cad68fab637100b26805a00dbfc192e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/c114f619ef55f45018fb5d6c2a0712fd730646cb
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 814938a7ce2d9bd25c90065fdde6c98c1e389c5c)
+(cherry picked from commit 374fde067b1ecee233c711598eb526d4bbcf4c24)
 ---
- pkgs/development/interpreters/ruby/default.nix | 15 +++++++--------
- pkgs/top-level/all-packages.nix                |  5 ++++-
- 2 files changed, 11 insertions(+), 9 deletions(-)
+ pkgs/applications/editors/vscode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index b98e2c1a6739..89d394c87569 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, buildPackages, lib
- , fetchurl, fetchpatch, fetchFromSavannah, fetchFromGitHub
- , zlib, openssl, gdbm, ncurses, readline, groff, libyaml, libffi, autoreconfHook, bison
--, autoconf, darwin ? null
--, buildEnv, bundler, bundix, Foundation
-+, autoconf, libiconv, libobjc, libunwind, Foundation
-+, buildEnv, bundler, bundix
- } @ args:
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index a8b38012a131..7a6fa1961e20 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -2,7 +2,7 @@
+   makeWrapper, libXScrnSaver, libxkbfile, libsecret }:
  
  let
-@@ -37,7 +37,7 @@ let
-     isRuby25 = ver.majMin == "2.5";
-     baseruby = self.override { useRailsExpress = false; };
-     self = lib.makeOverridable (
--  { stdenv, buildPackages, lib
-+      { stdenv, buildPackages, lib
-       , fetchurl, fetchpatch, fetchFromSavannah, fetchFromGitHub
-       , useRailsExpress ? true
-       , zlib, zlibSupport ? true
-@@ -48,8 +48,8 @@ let
-       , libyaml, yamlSupport ? true
-       , libffi, fiddleSupport ? true
-       , autoreconfHook, bison, autoconf
--      , darwin ? null
--      , buildEnv, bundler, bundix, Foundation
-+      , buildEnv, bundler, bundix
-+      , libiconv, libobjc, libunwind, Foundation
-       }:
-       let rubySrc =
-         if useRailsExpress then fetchFromGitHub {
-@@ -93,9 +93,8 @@ let
-           # support is not enabled, so add readline to the build inputs if curses
-           # support is disabled (if it's enabled, we already have it) and we're
-           # running on darwin
--          ++ (op (!cursesSupport && stdenv.isDarwin) readline)
--          ++ (op (isRuby25 && stdenv.isDarwin) Foundation)
--          ++ (ops stdenv.isDarwin (with darwin; [ libiconv libobjc libunwind ]));
-+          ++ op (!cursesSupport && stdenv.isDarwin) readline
-+          ++ ops stdenv.isDarwin [ libiconv libobjc libunwind Foundation ];
+-  version = "1.21.1";
++  version = "1.22.1";
+   channel = "stable";
  
-         enableParallelBuilding = true;
+   plat = {
+@@ -12,9 +12,9 @@ let
+   }.${stdenv.system};
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59fd4fde77a3..b6a181a73c4d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7259,7 +7259,10 @@ with pkgs;
-   bundlerEnv = callPackage ../development/ruby-modules/bundler-env { };
-   bundlerApp = callPackage ../development/ruby-modules/bundler-app { };
+   sha256 = {
+-    "i686-linux" = "0c5wh6i4yl601hg0r1c8y25lz7j2p4vhisdnvnx9nzd6v4ib27cj";
+-    "x86_64-linux" = "19i0wkl0qccq2cm10khy0xxb53a6g2m061g71y54s4cxb4wimc9l";
+-    "x86_64-darwin" = "0d1ws4c3n80gypiarqbylyipg273ssc0m29jnrg7hx1mcy5ljb1i";
++    "i686-linux" = "1w1ywf21vcwmfq5ngag1y076nxbdqg3qav90ilxgd3dkv5j6fkjr";
++    "x86_64-linux" = "14phpsrkkv09dgr7phqhgjzfhm3zzbh3w2yhyng0cj3vwzysikcs";
++    "x86_64-darwin" = "0fqsr4ramanl7v1damf01zkmg75s9nlfkj6298h9sjvhc93pfcll";
+   }.${stdenv.system};
  
--  inherit (callPackage ../development/interpreters/ruby { inherit (darwin.apple_sdk.frameworks) Foundation; })
-+  inherit (callPackage ../development/interpreters/ruby {
-+    inherit (darwin) libiconv libobjc libunwind;
-+    inherit (darwin.apple_sdk.frameworks) Foundation;
-+  })
-     ruby_2_3
-     ruby_2_4
-     ruby_2_5;
+   archive_fmt = if stdenv.system == "x86_64-darwin" then "zip" else "tar.gz";
