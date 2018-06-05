@@ -1,33 +1,55 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "Mathijs Kwik" <mathijs@bluescreen303.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Small improvements to the docker registry module
-Date: Tue, 05 Jun 2018 09:30:28 +0000
-Message-ID: <41478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/docker-registry: allow nested config options
+Date: Tue, 05 Jun 2018 09:30:29 +0000
+Message-ID: <41478.patch.5f1ad293407e@nixpkgs.nixlore.dev>
+In-Reply-To: <41478@nixpkgs.nixlore.dev>
+References: <41478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41478/commits/5f1ad293407ee82998a62ce93130f93ba9249f89
 X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+for example:
 
-I needed to be able to run the registry on ssl and port 443 without putting some web server in front
+services.dockerRegistry = {
+    enable = true;
+    extraConfig = {
+        http = {
+            host = "https://${config.networking.hostName}:5000";
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+            tls = {
+                certificate = "${registry-tls}/snakeoil.pem";
+                key = "${registry-tls}/snakeoil.key";
+            };
+        };
+    };
+};
 ---
+ nixos/modules/services/misc/docker-registry.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41478
-base-commit: 13705c02ce7bd8417dfcc70ec635c1f349cb0728
+diff --git a/nixos/modules/services/misc/docker-registry.nix b/nixos/modules/services/misc/docker-registry.nix
+index 45931cb42b54..fe0a8e58de3d 100644
+--- a/nixos/modules/services/misc/docker-registry.nix
++++ b/nixos/modules/services/misc/docker-registry.nix
+@@ -42,7 +42,7 @@ let
+     };
+   };
+ 
+-  configFile = pkgs.writeText "docker-registry-config.yml" (builtins.toJSON (registryConfig // cfg.extraConfig));
++  configFile = pkgs.writeText "docker-registry-config.yml" (builtins.toJSON (recursiveUpdate registryConfig cfg.extraConfig));
+ 
+ in {
+   options.services.dockerRegistry = {
+@@ -91,7 +91,7 @@ in {
+         Docker extra registry configuration via environment variables.
+       '';
+       default = {};
+-      type = types.attrsOf types.str;
++      type = types.attrs;
+     };
+ 
+     enableGarbageCollect = mkEnableOption "garbage collect";
