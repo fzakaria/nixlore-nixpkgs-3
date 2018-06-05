@@ -1,50 +1,59 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] tor-browser-bundle-bin: 7.5.3 -> 7.5.4
-Date: Tue, 05 Jun 2018 11:49:51 +0000
-Message-ID: <41482.patch.e41af9a1a0c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nixos/tests/graphite: fix test
+Date: Tue, 05 Jun 2018 11:49:52 +0000
+Message-ID: <41482.patch.32aecad0f86f@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/e41af9a1a0c2cf24f9063a9fce18360c7c03ed0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/32aecad0f86f22ac842230f1a76a83bd2836cefe
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b15da3e3308d37b0c976ea809e3f4d07d7fdd6ad)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- adapt netcat options to libressl-nc
+- wait for services to be started and accepting connections
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 8a8abb42f55e..73f3f0f582f6 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -98,7 +98,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "7.5.3";
-+  version = "7.5.4";
- 
-   lang = "en-US";
- 
-@@ -108,7 +108,7 @@ let
-         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "0vgw1qsd6rqbbgnsw9zwcv5m308abh7wp1p12mp8g04xndxnzw0d";
-+      sha256 = "1d5q2vc7kyd2wizl4551yf54rcagh3y2xf1lzvrswxq4kasii3h9";
-     };
- 
-     "i686-linux" = fetchurl {
-@@ -116,7 +116,7 @@ let
-         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "0scjy51zmyn7za0gii0dvndq06slip64nd0ik2cjyq232agvbxmr";
-+      sha256 = "18v7ykv23gsylvn9mlkp5547yz3y833i9h126r7195wsqdshizdj";
-     };
-   };
- in
+(cherry picked from commit 840e5d8bda527bb0986efee9df0d45b6e59521d2)
+---
+ nixos/tests/graphite.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/graphite.nix b/nixos/tests/graphite.nix
+index a22ef224580a..5a1f50bd29b1 100644
+--- a/nixos/tests/graphite.nix
++++ b/nixos/tests/graphite.nix
+@@ -4,6 +4,7 @@ import ./make-test.nix ({ pkgs, ...} :
+   nodes = {
+     one =
+       { config, pkgs, ... }: {
++        virtualisation.memorySize = 1024;
+         time.timeZone = "UTC";
+         services.graphite = {
+           web.enable = true;
+@@ -21,12 +22,17 @@ import ./make-test.nix ({ pkgs, ...} :
+   testScript = ''
+     startAll;
+     $one->waitForUnit("default.target");
+-    $one->requireActiveUnit("graphiteWeb.service");
+-    $one->requireActiveUnit("graphiteApi.service");
+-    $one->requireActiveUnit("graphitePager.service");
+-    $one->requireActiveUnit("carbonCache.service");
+-    $one->requireActiveUnit("seyren.service");
+-    $one->succeed("echo \"foo 1 `date +%s`\" | nc -q0 localhost 2003");
+-    $one->waitUntilSucceeds("curl 'http://localhost:8080/metrics/find/?query=foo&format=treejson' --silent | grep foo")
++    $one->waitForUnit("graphiteWeb.service");
++    $one->waitForUnit("graphiteApi.service");
++    $one->waitForUnit("graphitePager.service");
++    $one->waitForUnit("carbonCache.service");
++    $one->waitForUnit("seyren.service");
++    # The services above are of type "simple". systemd considers them active immediately
++    # even if they're still in preStart (which takes quite long for graphiteWeb).
++    # Wait for ports to open so we're sure the services are up and listening.
++    $one->waitForOpenPort(8080);
++    $one->waitForOpenPort(2003);
++    $one->succeed("echo \"foo 1 `date +%s`\" | nc -N localhost 2003");
++    $one->waitUntilSucceeds("curl 'http://localhost:8080/metrics/find/?query=foo&format=treejson' --silent | grep foo >&2");
+   '';
+ })
