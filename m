@@ -1,56 +1,55 @@
-From: "obadz" <obadz-git@obadz.com>
+From: "xeji" <36407913+xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] citrix-receiver: 13.9.0 -> 13.9.1
-Date: Tue, 05 Jun 2018 11:50:09 +0000
-Message-ID: <41482.patch.8eca57b4dca0@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nixos/tests/mysql-backup: fix non-deterministic failure (#40258)
+Date: Tue, 05 Jun 2018 11:50:10 +0000
+Message-ID: <41482.patch.8c27464d43ad@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/8eca57b4dca0305e81a7dc0318e2dcf37d4837d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/8c27464d43ad746a9989a4887bbe8f4e54fd4c57
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 204049763b8fe80c383457976a0c9957308a11e2)
----
- .../networking/remote/citrix-receiver/default.nix     | 11 +++++++++++
- pkgs/top-level/all-packages.nix                       |  3 ++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+Sometimes failed because of delayed creation of the backup file.
 
-diff --git a/pkgs/applications/networking/remote/citrix-receiver/default.nix b/pkgs/applications/networking/remote/citrix-receiver/default.nix
-index 51a37d3152b7..dcaffb2051e5 100644
---- a/pkgs/applications/networking/remote/citrix-receiver/default.nix
-+++ b/pkgs/applications/networking/remote/citrix-receiver/default.nix
-@@ -91,6 +91,17 @@ let
-       x86hash   = "117fwynpxfnrw98933y8z8v2q4g6ycs1sngvpbki2qj09bjkwmag";
-       x64suffix = "102";
-       x86suffix = "102";
-+      homepage  = https://www.citrix.com/downloads/citrix-receiver/linux/receiver-for-linux-latest.html; # This version has disappeared from Citrix's website... *sigh*
-+    };
+(cherry picked from commit a19cc36e1a2f55767a7413effd02598278c6003f)
+---
+ nixos/tests/mysql-backup.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/mysql-backup.nix b/nixos/tests/mysql-backup.nix
+index f5bcc460cba7..ff3650988836 100644
+--- a/nixos/tests/mysql-backup.nix
++++ b/nixos/tests/mysql-backup.nix
+@@ -23,17 +23,25 @@ import ./make-test.nix ({ pkgs, ... } : {
+   testScript =
+     '' startAll;
+ 
++       # Delete backup file that may be left over from a previous test run.
++       # This is not needed on Hydra but useful for repeated local test runs.
++       $master->execute("rm -f /var/backup/mysql/testdb.gz");
 +
-+    "13.9.1" = {
-+      major     = "13";
-+      minor     = "9";
-+      patch     = "1";
-+      x64hash   = "A9A9157CE8C287E8AA11447A0E3C3AB7C227330E9D8882C6F7B938A4DD5925BC";
-+      x86hash   = "A93E9770FD10FDD3586A2D47448559EA037265717A7000B9BD2B1DCCE7B0A483";
-+      x64suffix = "6";
-+      x86suffix = "6";
-       homepage  = https://www.citrix.com/downloads/citrix-receiver/linux/receiver-for-linux-latest.html;
-     };
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ef6f94a349d..9a38d7fd5218 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1595,7 +1595,8 @@ with pkgs;
+        # Need to have mysql started so that it can be populated with data.
+        $master->waitForUnit("mysql.service");
  
-   ciopfs = callPackage ../tools/filesystems/ciopfs { };
+-       # Wait for testdb to be populated.
+-       $master->sleep(10);
++       # Wait for testdb to be fully populated (5 rows).
++       $master->waitUntilSucceeds("mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5");
  
--  citrix_receiver        = hiPrio citrix_receiver_13_9_0;
-+  citrix_receiver        = hiPrio citrix_receiver_13_9_1;
-+  citrix_receiver_13_9_1 = callPackage ../applications/networking/remote/citrix-receiver { version = "13.9.1"; };
-   citrix_receiver_13_9_0 = callPackage ../applications/networking/remote/citrix-receiver { version = "13.9.0"; };
-   citrix_receiver_13_8_0 = callPackage ../applications/networking/remote/citrix-receiver { version = "13.8.0"; };
-   citrix_receiver_13_7_0 = callPackage ../applications/networking/remote/citrix-receiver { version = "13.7.0"; };
+-       # Do a backup and wait for it to finish.
++       # Do a backup and wait for it to start
+        $master->startJob("mysql-backup.service");
+        $master->waitForJob("mysql-backup.service");
+ 
+-       # Check that data appears in backup
++       # wait for backup to fail, because of database 'doesnotexist'
++       $master->waitUntilFails("systemctl is-active -q mysql-backup.service");
++
++       # wait for backup file and check that data appears in backup
++       $master->waitForFile("/var/backup/mysql/testdb.gz");
+        $master->succeed("${pkgs.gzip}/bin/zcat /var/backup/mysql/testdb.gz | grep hello");
+ 
+        # Check that a failed backup is logged
