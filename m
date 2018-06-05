@@ -1,141 +1,233 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Re-revert "Merge #39979: llvm5: 5.0.1 -> 5.0.2"
-Date: Tue, 05 Jun 2018 11:49:29 +0000
-Message-ID: <41482.patch.7dde6517ebfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] oraclejdk: add version 10
+Date: Tue, 05 Jun 2018 11:49:30 +0000
+Message-ID: <41482.patch.042cd6ecd4d4@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/7dde6517ebfa404e70b353f2062b9e72f5fc15e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/042cd6ecd4d48b20dbbfd22cc62109672a1f303c
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 08aea7c3c6ba6beca515ed6b0fd86a4f3f20b688.
+(cherry picked from commit d2d859d5c54db6c0008ab01d0e56d5300f592c10)
 ---
- pkgs/development/compilers/llvm/5/clang/default.nix  | 2 +-
- pkgs/development/compilers/llvm/5/default.nix        | 6 +++---
- pkgs/development/compilers/llvm/5/libc++/default.nix | 2 +-
- pkgs/development/compilers/llvm/5/libc++abi.nix      | 2 +-
- pkgs/development/compilers/llvm/5/lld.nix            | 2 +-
- pkgs/development/compilers/llvm/5/lldb.nix           | 2 +-
- pkgs/development/compilers/llvm/5/llvm.nix           | 2 +-
- pkgs/development/compilers/llvm/5/openmp.nix         | 2 +-
- 8 files changed, 10 insertions(+), 10 deletions(-)
+ .../compilers/oraclejdk/jdk10-linux.nix       | 158 ++++++++++++++++++
+ .../compilers/oraclejdk/jdk9-linux.nix        |   2 +-
+ pkgs/top-level/all-packages.nix               |  10 ++
+ 3 files changed, 169 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/oraclejdk/jdk10-linux.nix
 
-diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
-index b5aea54b5771..4b360f208fec 100644
---- a/pkgs/development/compilers/llvm/5/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/5/clang/default.nix
-@@ -9,7 +9,7 @@ let
-     name = "clang-${version}";
- 
-     unpackPhase = ''
--      unpackFile ${fetch "cfe" "1zyh4dggxd55lnfg73c8fybnkssqcaa6bq2h4bzimnnj1jdnqpqk"}
-+      unpackFile ${fetch "cfe" "0018520c4qxf5hgjdqgpz2dgl3faf4gsz87fdlb8zdmx99rfk77s"}
-       mv cfe-${version}* clang
-       sourceRoot=$PWD/clang
-       unpackFile ${clang-tools-extra_src}
-diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
-index 13e1d2308f8c..67fceb317499 100644
---- a/pkgs/development/compilers/llvm/5/default.nix
-+++ b/pkgs/development/compilers/llvm/5/default.nix
-@@ -6,7 +6,7 @@
- let
-   callPackage = newScope (self // { inherit stdenv cmake libxml2 python2 isl release_version version fetch; });
- 
--  release_version = "5.0.1";
-+  release_version = "5.0.2";
-   version = release_version; # differentiating these is important for rc's
- 
-   fetch = name: sha256: fetchurl {
-@@ -14,8 +14,8 @@ let
-     inherit sha256;
+diff --git a/pkgs/development/compilers/oraclejdk/jdk10-linux.nix b/pkgs/development/compilers/oraclejdk/jdk10-linux.nix
+new file mode 100644
+index 000000000000..1d06f122b235
+--- /dev/null
++++ b/pkgs/development/compilers/oraclejdk/jdk10-linux.nix
+@@ -0,0 +1,158 @@
++{ swingSupport ? true
++, stdenv
++, requireFile
++, makeWrapper
++, unzip
++, file
++, xorg ? null
++, packageType ? "JDK" # JDK, JRE, or ServerJRE
++, pluginSupport ? true
++, glib
++, libxml2
++, ffmpeg_2
++, libxslt
++, libGL
++, freetype
++, fontconfig
++, gtk2
++, pango
++, cairo
++, alsaLib
++, atk
++, gdk_pixbuf
++, zlib
++, elfutils
++, setJavaClassPath
++}:
++
++assert stdenv.system == "x86_64-linux";
++assert swingSupport -> xorg != null;
++
++let
++  version = "10";
++
++  downloadUrlBase = http://www.oracle.com/technetwork/java/javase/downloads;
++
++  rSubPaths = [
++    "lib/jli"
++    "lib/server"
++    "lib"
++  ];
++
++in
++
++let result = stdenv.mkDerivation rec {
++  name = if packageType == "JDK"       then "oraclejdk-${version}"
++    else if packageType == "JRE"       then "oraclejre-${version}"
++    else if packageType == "ServerJRE" then "oracleserverjre-${version}"
++    else abort "unknown package Type ${packageType}";
++
++  src =
++    if packageType == "JDK" then
++      requireFile {
++        name = "jdk-${version}_linux-x64_bin.tar.gz";
++        url =  "${downloadUrlBase}/jdk10-downloads-4416644.html";
++        sha256 = "0338m0x5lka0xjsbcll70r1i308bjw3m42cm9dx9zmfk70kplj5c";
++      }
++    else if packageType == "JRE" then
++      requireFile {
++        name = "jre-${version}_linux-x64_bin.tar.gz";
++        url = "${downloadUrlBase}/jre10-downloads-4417026.html";
++        sha256 = "1clawcahkla1h9pxnqfqzcgv51aqgq78v1ws5jygbk6fbbi7l54w";
++      }
++    else if packageType == "ServerJRE" then
++      requireFile {
++        name = "serverjre-${version}_linux-x64_bin.tar.gz";
++        url = "${downloadUrlBase}/sjre10-downloads-4417025.html";
++        sha256 = "0kiyg33fv29ad0nyl35r7y0bhyxivb2hxlds44m9l0259s55nwhw";
++      }
++    else abort "unknown package Type ${packageType}";
++
++  nativeBuildInputs = [ file ];
++
++  buildInputs = [ makeWrapper ];
++
++  # See: https://github.com/NixOS/patchelf/issues/10
++  dontStrip = 1;
++
++  installPhase = ''
++    cd ..
++
++    # Set PaX markings
++    exes=$(file $sourceRoot/bin/* 2> /dev/null | grep -E 'ELF.*(executable|shared object)' | sed -e 's/: .*$//')
++    for file in $exes; do
++      paxmark m "$file"
++      # On x86 for heap sizes over 700MB disable SEGMEXEC and PAGEEXEC as well.
++      ${stdenv.lib.optionalString stdenv.isi686 ''paxmark msp "$file"''}
++    done
++
++    mv $sourceRoot $out
++
++    shopt -s extglob
++    for file in $out/*
++    do
++      if test -f $file ; then
++        rm $file
++      fi
++    done
++
++    if test -z "$pluginSupport"; then
++      rm -f $out/bin/javaws
++    fi
++
++    mkdir $out/lib/plugins
++    ln -s $out/lib/libnpjp2.so $out/lib/plugins
++
++    # for backward compatibility
++    ln -s $out $out/jre
++
++    mkdir -p $out/nix-support
++    printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
++
++    # Set JAVA_HOME automatically.
++    cat <<EOF >> $out/nix-support/setup-hook
++    if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out; fi
++    EOF
++  '';
++
++  postFixup = ''
++    rpath+="''${rpath:+:}${stdenv.lib.concatStringsSep ":" (map (a: "$out/${a}") rSubPaths)}"
++
++    # set all the dynamic linkers
++    find $out -type f -perm -0100 \
++        -exec patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++        --set-rpath "$rpath" {} \;
++
++    find $out -name "*.so" -exec patchelf --set-rpath "$rpath" {} \;
++
++    # Oracle Java Mission Control needs to know where libgtk-x11 and related is
++    if test -x $out/bin/jmc; then
++      wrapProgram "$out/bin/jmc" \
++          --suffix-each LD_LIBRARY_PATH ':' "$rpath"
++    fi
++  '';
++
++  /**
++   * libXt is only needed on amd64
++   */
++  libraries =
++    [stdenv.cc.libc glib libxml2 ffmpeg_2 libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk_pixbuf atk zlib elfutils] ++
++    (if swingSupport then [xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXp xorg.libXt xorg.libXrender stdenv.cc.cc] else []);
++
++  rpath = stdenv.lib.strings.makeLibraryPath libraries;
++
++  passthru.mozillaPlugin = "/lib/plugins";
++
++  passthru.jre = result; # FIXME: use multiple outputs or return actual JRE package
++
++  passthru.home = result;
++
++  # for backward compatibility
++  passthru.architecture = "";
++
++  meta = with stdenv.lib; {
++    license = licenses.unfree;
++    platforms = [ "x86_64-linux" ]; # some inherit jre.meta.platforms
++  };
++
++}; in result
+diff --git a/pkgs/development/compilers/oraclejdk/jdk9-linux.nix b/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
+index 87f2e49b4431..df0e295c3ed8 100644
+--- a/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
++++ b/pkgs/development/compilers/oraclejdk/jdk9-linux.nix
+@@ -155,4 +155,4 @@ let result = stdenv.mkDerivation rec {
+     platforms = [ "x86_64-linux" ]; # some inherit jre.meta.platforms
    };
  
--  compiler-rt_src = fetch "compiler-rt" "1nlmm0b3wpdwxkldqp1klzv3rpqf94q2a248xgqb7aapyhbi9paf";
--  clang-tools-extra_src = fetch "clang-tools-extra" "09fjii7w43kvxvsxxs6gig9vz95vnvx1779rqd36h8kksvws3bcs";
-+  compiler-rt_src = fetch "compiler-rt" "0ipd4jdxpczgr2w6lzrabymz6dhzj69ywmyybjjc1q397zgrvziy";
-+  clang-tools-extra_src = fetch "clang-tools-extra" "018b3fiwah8f8br5i26qmzh6sjvzchpn358sn8v079m49f2jldm3";
+-}; in result
++}; in stdenv.lib.warn "Oracle JDK/JRE 9 is not updated anymore. Use 10." result
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 360ca7e15016..f4edb190db5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6438,6 +6438,8 @@ with pkgs;
  
-   # Add man output without introducing extra dependencies.
-   overrideManOutput = drv:
-diff --git a/pkgs/development/compilers/llvm/5/libc++/default.nix b/pkgs/development/compilers/llvm/5/libc++/default.nix
-index 9ddeea7ef79a..6a486636d33a 100644
---- a/pkgs/development/compilers/llvm/5/libc++/default.nix
-+++ b/pkgs/development/compilers/llvm/5/libc++/default.nix
-@@ -3,7 +3,7 @@
- stdenv.mkDerivation rec {
-   name = "libc++-${version}";
+   oraclejdk9 = pkgs.oraclejdk9distro "JDK" false;
  
--  src = fetch "libcxx" "003wwniwlikgh38cbqbcshc5gkiv3a2jkmbn6am9s46y5gfrk3zs";
-+  src = fetch "libcxx" "1672aaf95fgy4xsfra8pw24f6r93zwzpan1033hkcm8p2glqipvf";
++  oraclejdk10 = pkgs.oraclejdk10distro "JDK" false;
++
+   oraclejre = lowPrio (pkgs.jdkdistro false false);
  
-   postUnpack = ''
-     unpackFile ${libcxxabi.src}
-diff --git a/pkgs/development/compilers/llvm/5/libc++abi.nix b/pkgs/development/compilers/llvm/5/libc++abi.nix
-index 6d27dcd47b0b..69970543674c 100644
---- a/pkgs/development/compilers/llvm/5/libc++abi.nix
-+++ b/pkgs/development/compilers/llvm/5/libc++abi.nix
-@@ -3,7 +3,7 @@
- stdenv.mkDerivation {
-   name = "libc++abi-${version}";
+   oraclejre8 = lowPrio (pkgs.oraclejdk8distro false false);
+@@ -6446,8 +6448,12 @@ with pkgs;
  
--  src = fetch "libcxxabi" "0m78yr4arlz2b9m96xcygk15m2pbz8i10snk78i3q7pjnwn1a9as";
-+  src = fetch "libcxxabi" "12lp799rskr4fc2xr64qn4jfkjnfd8b1aymvsxyn4k9ar7r9pgqv";
+   oraclejre9 = lowPrio (pkgs.oraclejdk9distro "JRE" false);
  
-   nativeBuildInputs = [ cmake ];
-   buildInputs = stdenv.lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) libunwind;
-diff --git a/pkgs/development/compilers/llvm/5/lld.nix b/pkgs/development/compilers/llvm/5/lld.nix
-index 1d00b16cce1f..05801f2f08f0 100644
---- a/pkgs/development/compilers/llvm/5/lld.nix
-+++ b/pkgs/development/compilers/llvm/5/lld.nix
-@@ -10,7 +10,7 @@
- stdenv.mkDerivation {
-   name = "lld-${version}";
++  oraclejre10 = lowPrio (pkgs.oraclejdk10distro "JRE" false);
++
+   oracleserverjre9 = lowPrio (pkgs.oraclejdk9distro "ServerJRE" false);
  
--  src = fetch "lld" "15fq2zvkliyiw5qi7ig2r8bshgbz4kzvs5in16mhfkw20l06rcym";
-+  src = fetch "lld" "1ah75rjly6747jk1zbwca3z0svr9b09ylgxd4x9ns721xir6sia6";
++  oracleserverjre10 = lowPrio (pkgs.oraclejdk10distro "ServerJRE" false);
++
+   jrePlugin = jre8Plugin;
  
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ llvm ];
-diff --git a/pkgs/development/compilers/llvm/5/lldb.nix b/pkgs/development/compilers/llvm/5/lldb.nix
-index 559c52831cd2..5e670d4de159 100644
---- a/pkgs/development/compilers/llvm/5/lldb.nix
-+++ b/pkgs/development/compilers/llvm/5/lldb.nix
-@@ -17,7 +17,7 @@
- stdenv.mkDerivation {
-   name = "lldb-${version}";
+   jre8Plugin = lowPrio (pkgs.oraclejdk8distro false true);
+@@ -6466,6 +6472,10 @@ with pkgs;
+     (if pluginSupport then appendToName "with-plugin" else x: x)
+       (callPackage ../development/compilers/oraclejdk/jdk9-linux.nix { inherit packageType pluginSupport; });
  
--  src = fetch "lldb" "0sipv8k37ai44m7jcf6wsbm2q41dgk3sk9m3i6823jkmg7kckhdp";
-+  src = fetch "lldb" "05j2a63yzln43852nng8a7y47spzlyr1cvdmgmbxgd29c8r0bfkq";
++  oraclejdk10distro = packageType: pluginSupport:
++    (if pluginSupport then appendToName "with-plugin" else x: x)
++      (callPackage ../development/compilers/oraclejdk/jdk10-linux.nix { inherit packageType pluginSupport; });
++
+   jikes = callPackage ../development/compilers/jikes { };
  
-   postPatch = ''
-     # Fix up various paths that assume llvm and clang are installed in the same place
-diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
-index ac575a0bf7aa..66985861e386 100644
---- a/pkgs/development/compilers/llvm/5/llvm.nix
-+++ b/pkgs/development/compilers/llvm/5/llvm.nix
-@@ -20,7 +20,7 @@
- }:
- 
- let
--  src = fetch "llvm" "1c07i0b61j69m578lgjkyayg419sh7sn40xb3j112nr2q2gli9sz";
-+  src = fetch "llvm" "0g1bbj2n6xv4p1n6hh17vj3vpvg56wacipc81dgwga9mg2lys8nm";
- 
-   # Used when creating a version-suffixed symlink of libLLVM.dylib
-   shortVersion = with stdenv.lib;
-diff --git a/pkgs/development/compilers/llvm/5/openmp.nix b/pkgs/development/compilers/llvm/5/openmp.nix
-index 5a01c191b5ae..5c2b7501f979 100644
---- a/pkgs/development/compilers/llvm/5/openmp.nix
-+++ b/pkgs/development/compilers/llvm/5/openmp.nix
-@@ -10,7 +10,7 @@
- stdenv.mkDerivation {
-   name = "openmp-${version}";
- 
--  src = fetch "openmp" "0lr6r87xzg87w1q9rrh04nqpyr8c929dh4qy3csjiy7rsb6kbdmd";
-+  src = fetch "openmp" "0p2n52676wlq6y9q99n5pivq6pvvda1p994r69fxj206ahn59jir";
- 
-   nativeBuildInputs = [ cmake perl ];
-   buildInputs = [ llvm ];
+   julia_04 = callPackage ../development/compilers/julia {
