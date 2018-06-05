@@ -1,46 +1,43 @@
-From: "florianjacob" <accounts+github@florianjacob.de>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] matrix-synapse: 0.26.1 -> 0.28.1
-Date: Tue, 05 Jun 2018 11:48:50 +0000
-Message-ID: <41482.patch.202c9e6d1b29@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] canonicaljson: 1.0.0 -> 1.1.3
+Date: Tue, 05 Jun 2018 11:48:51 +0000
+Message-ID: <41482.patch.76f1b17c619e@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/202c9e6d1b290483cc97ef9ce07e43e77b60b7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/76f1b17c619e36d47159d5af6c3a0cf6b04ce82c
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security update, backport of #39922.
+(cherry picked from commit 3d974552f35c450d6f6f74e18932e1d55d06e541)
 ---
- pkgs/servers/matrix-synapse/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 4c7d1649832e..77bcc98da04e 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -26,20 +26,16 @@ let
-   };
- in pythonPackages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
--  version = "0.26.1";
-+  version = "0.28.1";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a0b4e6454f0a..4cfcba87d7a2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18745,16 +18745,16 @@ EOF
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    sha256 = "1rm15qj743k376skjxyyfmzwajx3rb8z2inzc4309kl98jfw3cw0";
-+    sha256 = "1xgiprnhp893zc0g3i7wpwzgjy6q5nb858p0s6kcsca60vr9j6h0";
-   };
+   canonicaljson = buildPythonPackage rec {
+     name = "canonicaljson-${version}";
+-    version = "1.0.0";
++    version = "1.1.3";
  
-   patches = [
--    (fetchpatch { # Update pynacl dependency
--      url = "https://github.com/matrix-org/synapse/pull/2888.patch";
--      sha256 = "0gr9vwv02ps17d6pzassp9xmj1qbdgxwn1z4kckx4x964zzhyn4f";
--    })
-     ./matrix-synapse.patch
-   ];
+     src = pkgs.fetchgit {
+       url = "https://github.com/matrix-org/python-canonicaljson.git";
+       rev = "refs/tags/v${version}";
+-      sha256 = "0r82zlip93y169ijkn8xpbp0yr22mf92pni6dw420vb53l27sprq";
++      sha256 = "11j0xmbw2hbl789pyfga02w8aa3s8rkc8pk6501r1sfy8xljd8zy";
+     };
+ 
+     propagatedBuildInputs = with self; [
+-      frozendict simplejson
++      frozendict simplejson six
+     ];
+   };
  
