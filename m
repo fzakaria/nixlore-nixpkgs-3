@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.22.3 -> 0.22.5
+Subject: Re: [PATCH 0/2] grub: Support when boot.loader.grub.font is null
 Date: Tue, 05 Jun 2018 15:28:22 +0000
-Message-ID: <41484.c394753375@nixpkgs.nixlore.dev>
-In-Reply-To: <41484@nixpkgs.nixlore.dev>
-References: <41484@nixpkgs.nixlore.dev>
+Message-ID: <41486.c394753365@nixpkgs.nixlore.dev>
+In-Reply-To: <41486@nixpkgs.nixlore.dev>
+References: <41486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41484#issuecomment-394753375
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41486#issuecomment-394753365
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ponyc
+cc @samueldr @aszlig either of you have opinions on this PR &/|| backporting?
