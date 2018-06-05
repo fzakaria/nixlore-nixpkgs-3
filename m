@@ -1,38 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] utillinux: patch CVE-2018-7738 (upstream)
-Date: Tue, 05 Jun 2018 11:49:07 +0000
-Message-ID: <41482.patch.7979cb54e653@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] libgdiplus: remove conflicting libungif that causes segfaults when opening a GIF file
+Date: Tue, 05 Jun 2018 11:49:08 +0000
+Message-ID: <41482.patch.1540594b277d@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/7979cb54e653aadb5b88198a7874976be0cf7388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/1540594b277d59e000945c4793db0e11c606e883
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nixpkgs master/staging we have 2.32 - that includes this patch.
-https://nvd.nist.gov/vuln/detail/CVE-2018-7738 claims 2.32-rc1 fixes
-this and upstream master hasn't changed umount completion except for
-this patch, so it has to be it. /cc #38994.
+(cherry picked from commit b41ede5e3a398683d5722b7c0503e019a365d222)
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/libgdiplus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index e8a2b3428496..17cef18fdd84 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -17,6 +17,11 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libgdiplus/default.nix b/pkgs/development/libraries/libgdiplus/default.nix
+index f84cc677d16d..d3a21ee7fa29 100644
+--- a/pkgs/development/libraries/libgdiplus/default.nix
++++ b/pkgs/development/libraries/libgdiplus/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, glib, cairo, Carbon, fontconfig
+-, libtiff, giflib, libungif, libjpeg, libpng, monoDLLFixer
++, libtiff, giflib, libjpeg, libpng, monoDLLFixer
+ , libXrender, libexif }:
  
-   patches = [
-     ./rtcwake-search-PATH-for-shutdown.patch
-+    (fetchpatch {
-+      name = "CVE-2018-7738.diff";
-+      url = "https://github.com/karelzak/util-linux/commit/75f03badd7ed9.diff";
-+      sha256 = "0b8x1s7b9bh9p8a99bpdgjbqzqwsvb7l7cf3yy83jip1c38p685w";
-+    })
-   ];
+ stdenv.mkDerivation rec {
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   patchFlags = "-p0";
  
-   outputs = [ "bin" "dev" "out" "man" ];
+   buildInputs =
+-    [ pkgconfig glib cairo fontconfig libtiff giflib libungif
++    [ pkgconfig glib cairo fontconfig libtiff giflib
+       libjpeg libpng libXrender libexif
+     ]
+     ++ stdenv.lib.optional stdenv.isDarwin Carbon;
