@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.0.4 -> 2.1.0
-Date: Tue, 05 Jun 2018 21:48:41 +0000
-Message-ID: <41500.c394871702@nixpkgs.nixlore.dev>
-In-Reply-To: <41500@nixpkgs.nixlore.dev>
-References: <41500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.2.14 -> 10.2.15
+Date: Tue, 05 Jun 2018 21:48:56 +0000
+Message-ID: <41497.c394871762@nixpkgs.nixlore.dev>
+In-Reply-To: <41497@nixpkgs.nixlore.dev>
+References: <41497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41500#issuecomment-394871702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41497#issuecomment-394871762
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41500&attempt_id=6883d707-599b-4051-b841-c0e1af87ad02)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41497&attempt_id=40d7a63f-2ebd-4fbe-ac88-2d388e8cf4f7)
 
-Attempted: urh
+Attempted: mariadb
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0/lib/python3.6/site-packages/urh/cythonext/util.cpython-36m-x86_64-linux-gnu.so
-shrinking /nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0/lib/python3.6/site-packages/urh/cythonext/signalFunctions.cpython-36m-x86_64-linux-gnu.so
-shrinking /nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0/lib/python3.6/site-packages/urh/cythonext/path_creator.cpython-36m-x86_64-linux-gnu.so
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0/lib  /nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0/bin
-patching script interpreter paths in /nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0
-checking for references to /build in /nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0...
-wrapping `/nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0/bin/urh'...
-wrapping `/nix/store/mn4bz8dm9vgkskyw0r4xnhfgwvz1vx1i-urh-2.1.0/bin/urh_cli'...
-postPatchMkspecs
+/nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15/bin/galera_new_cluster: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
+/nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15/bin/mariadb-service-convert: interpreter directive changed from "/bin/bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
+/nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15/bin/wsrep_sst_mysqldump: interpreter directive changed from "/bin/bash -ue" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash -ue"
+/nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15/bin/wsrep_sst_xtrabackup-v2: interpreter directive changed from "/bin/bash -ue" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash -ue"
+/nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15/bin/mysql_secure_installation: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
+/nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15/bin/msql2mysql: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
+/nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15/bin/wsrep_sst_rsync: interpreter directive changed from "/bin/sh -ue" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh -ue"
+/nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15/bin/wsrep_sst_mariabackup: interpreter directive changed from "/bin/bash -ue" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash -ue"
+checking for references to /build in /nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15...
+/nix/store/i16kkz8jcw9bl9dw41w9h0b57xmj2b57-mariadb-10.2.15
 ```
