@@ -1,33 +1,29 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Klaas van Schelven" <klaas@vanschelven.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readline 7.0.3 -> 7.0.5
-Date: Tue, 05 Jun 2018 19:16:21 +0000
-Message-ID: <41493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readline 7.0.3 -> 7.0.5
+Date: Tue, 05 Jun 2018 19:16:22 +0000
+Message-ID: <41493.patch.56313513addf@nixpkgs.nixlore.dev>
+In-Reply-To: <41493@nixpkgs.nixlore.dev>
+References: <41493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41493/commits/56313513addfd90c5bd832ca5862e54dcdf6dd12
 X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream patches
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/readline/readline-7.0-patches.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41493
-base-commit: eb79ad8ab452c06f0277380b7aeca0ed049c1fe6
+diff --git a/pkgs/development/libraries/readline/readline-7.0-patches.nix b/pkgs/development/libraries/readline/readline-7.0-patches.nix
+index 45bec6b64812..c34ef2bf97bb 100644
+--- a/pkgs/development/libraries/readline/readline-7.0-patches.nix
++++ b/pkgs/development/libraries/readline/readline-7.0-patches.nix
+@@ -4,4 +4,6 @@ patch: [
+ (patch "001" "0xm3sxvwmss7ddyfb11n6pgcqd1aglnpy15g143vzcf75snb7hcs")
+ (patch "002" "0n1dxmqsbjgrfxb1hgk5c6lsraw4ncbnzxlsx7m35nym6lncjiw7")
+ (patch "003" "1027kmymniizcy0zbdlrczxfx3clxcdln5yq05q9yzlc6y9slhwy")
++(patch "004" "0r3bbaf12iz8m02z6p3fzww2m365fhn71xmzab2p62gj54s6h9gr")
++(patch "005" "0lxpa4f72y2nsgj6fgrhjk2nmmxvccys6aciwfxwchb5f21rq5fa")
+ ]
