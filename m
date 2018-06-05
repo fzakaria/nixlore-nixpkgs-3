@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] springLobby: 0.255 -> 0.264
-Date: Tue, 05 Jun 2018 22:25:26 +0000
-Message-ID: <41508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] springLobby: 0.255 -> 0.264
+Date: Tue, 05 Jun 2018 22:25:27 +0000
+Message-ID: <41508.patch.dbaf716a4d66@nixpkgs.nixlore.dev>
+In-Reply-To: <41508@nixpkgs.nixlore.dev>
+References: <41508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41508/commits/dbaf716a4d66d0a31d9816d0733c61a733372c82
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,25 @@ These checks were done:
 - found 0.264 with grep in /nix/store/i6g7iand22k99ry0hjda1gs71amk9q11-springlobby-0.264
 - directory tree listing: https://gist.github.com/4d077ab682c9643337f22bf2bd75f51c
 - du listing: https://gist.github.com/f215b8788c2ea5ebb286f3dddc34fdf9
-
-
-meta.description for springLobby is: '"Cross-platform lobby client for the Spring RTS project"'.
-
-cc @phreedom @qknight @domenkozar for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41508
-base-commit: c958516cb3e8b68433097c15f49eedcac781b93d
+ pkgs/games/spring/springlobby.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/spring/springlobby.nix b/pkgs/games/spring/springlobby.nix
+index 36256d31fda7..2000398b537d 100644
+--- a/pkgs/games/spring/springlobby.nix
++++ b/pkgs/games/spring/springlobby.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "springlobby-${version}";
+-  version = "0.255";
++  version = "0.264";
+ 
+   src = fetchurl {
+     url = "http://www.springlobby.info/tarballs/springlobby-${version}.tar.bz2";
+-    sha256 = "12iv6h1mz998lzxc2jwkza0m1yvaaq8h05k36i85xyp7g90197jw";
++    sha256 = "1i31anvvywhl2m8014m3vk74cj74l37j6a0idzfhd4ack8b9hg2x";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
