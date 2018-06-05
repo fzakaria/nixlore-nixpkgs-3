@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmr-stak: 2.4.3 -> 2.4.4
-Date: Tue, 05 Jun 2018 22:08:02 +0000
-Message-ID: <41506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmr-stak: 2.4.3 -> 2.4.4
+Date: Tue, 05 Jun 2018 22:08:03 +0000
+Message-ID: <41506.patch.6ac695e28d04@nixpkgs.nixlore.dev>
+In-Reply-To: <41506@nixpkgs.nixlore.dev>
+References: <41506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41506/commits/6ac695e28d04f2fc6c02997900bf83ca3c1a2dcf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 2.4.4 with grep in /nix/store/bfj12k7pz2bj2jzx3swkmz2kk3dfqx5p-xmr-stak-2.4.4
 - directory tree listing: https://gist.github.com/5ef7f1fd13c10bef56522a028b52c82e
 - du listing: https://gist.github.com/be63ac59af2a152db46085c4509cdcd3
-
-
-meta.description for xmr-stak is: '"Unified All-in-one Monero miner"'.
-
-cc @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41506
-base-commit: c958516cb3e8b68433097c15f49eedcac781b93d
+ pkgs/applications/misc/xmr-stak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmr-stak/default.nix b/pkgs/applications/misc/xmr-stak/default.nix
+index 51fd2ee80648..5dcaeb1226e5 100644
+--- a/pkgs/applications/misc/xmr-stak/default.nix
++++ b/pkgs/applications/misc/xmr-stak/default.nix
+@@ -12,13 +12,13 @@ in
+ 
+ stdenv'.mkDerivation rec {
+   name = "xmr-stak-${version}";
+-  version = "2.4.3";
++  version = "2.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "fireice-uk";
+     repo = "xmr-stak";
+     rev = "${version}";
+-    sha256 = "0plks4yyd9gjnfg7sfsgsvdgczkbghf5xjwb8bzv01f0fndn10r1";
++    sha256 = "1j75466hfs18w05k64yb60pw865ah226vjib46qr1wb1mcd82i5s";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-O3";
