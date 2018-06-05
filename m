@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pykdtree: init at 1.3.0
-Date: Tue, 05 Jun 2018 12:01:17 +0000
-Message-ID: <41355.c394683183@nixpkgs.nixlore.dev>
-In-Reply-To: <41355@nixpkgs.nixlore.dev>
-References: <41355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: 3.0.1 -> 3.0.3
+Date: Tue, 05 Jun 2018 12:04:08 +0000
+Message-ID: <41483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41355#issuecomment-394683183
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41483
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41355&attempt_id=924375d3-10b7-4946-b193-264e003e964c)
+Besides updating the version, a patch is applied for building with
+QT5.11.
 
-Attempted: pythonPackages.pykdtree, python3Packages.pykdtree
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-pykdtree.test_tree.test1d_mask ... ok
-pykdtree.test_tree.test1d_all_masked ... ok
-pykdtree.test_tree.test3d_mask ... ok
+###### Things done
 
-----------------------------------------------------------------------
-Ran 14 tests in 0.074s
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-OK
-/nix/store/kazgrm1s9gkd184r17dwhh52mkc4g84h-python2.7-pykdtree-1.3.0
-/nix/store/9fpaj3ic7kqfm1dbj2xw3kcwp316sqb9-python3.6-pykdtree-1.3.0
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41483
+base-commit: f44c16401e71aac01028a75f46bd52480f9b49b0
