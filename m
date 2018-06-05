@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unetbootin: 657 -> 661
-Date: Tue, 05 Jun 2018 22:57:46 +0000
-Message-ID: <41514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unetbootin: 657 -> 661
+Date: Tue, 05 Jun 2018 22:57:47 +0000
+Message-ID: <41514.patch.f63c52bc424e@nixpkgs.nixlore.dev>
+In-Reply-To: <41514@nixpkgs.nixlore.dev>
+References: <41514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41514/commits/f63c52bc424e1c2c91cc679e880e8c8db980df42
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +26,27 @@ These checks were done:
 - found 661 with grep in /nix/store/25pjsiav4kpzyvms0a24zfmm3267nsq9-unetbootin-661
 - directory tree listing: https://gist.github.com/b36c6d9dbe30c7b0e794715dafed8272
 - du listing: https://gist.github.com/2da554212740e7e9655de8e211d2e8ed
-
-
-meta.description for unetbootin is: '"A tool to create bootable live USB drives from ISO images"'.
-
-cc @ebzzry for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41514
-base-commit: 26c194d000d641ddf2d892157ab2a520baa2a83f
+ pkgs/tools/cd-dvd/unetbootin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/cd-dvd/unetbootin/default.nix b/pkgs/tools/cd-dvd/unetbootin/default.nix
+index 7deac71f1512..502937dd565b 100644
+--- a/pkgs/tools/cd-dvd/unetbootin/default.nix
++++ b/pkgs/tools/cd-dvd/unetbootin/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "unetbootin-${version}";
+-  version = "657";
++  version = "661";
+ 
+   src = fetchFromGitHub {
+     owner  = "unetbootin";
+     repo   = "unetbootin";
+     rev    = version;
+-    sha256 = "18bbcrjk6ladr46kl3dvqz5pq2xcv4nnwmajqllb4sl3k1xqsngy";
++    sha256 = "0jwmmym86x9hc6yr619dxdbxdawx8x0zwld0dfrhzwxvwbqbpav5";
+   };
+ 
+   setSourceRoot = ''
