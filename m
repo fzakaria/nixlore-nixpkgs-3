@@ -1,31 +1,36 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mc: 4.8.20 -> 4.8.21
-Date: Tue, 05 Jun 2018 20:03:30 +0000
-Message-ID: <41496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mc: 4.8.20 -> 4.8.21
+Date: Tue, 05 Jun 2018 20:03:31 +0000
+Message-ID: <41496.patch.1ef97b97c5c5@nixpkgs.nixlore.dev>
+In-Reply-To: <41496@nixpkgs.nixlore.dev>
+References: <41496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41496/commits/1ef97b97c5c5955a3c59307c4bb1fd97e587cb64
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/mc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41496
-base-commit: 1499c812a19f6f0bf5771d57e01f9898ac54d121
+diff --git a/pkgs/tools/misc/mc/default.nix b/pkgs/tools/misc/mc/default.nix
+index bc097e2a0857..bdae1e0cf848 100644
+--- a/pkgs/tools/misc/mc/default.nix
++++ b/pkgs/tools/misc/mc/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mc-${version}";
+-  version = "4.8.20";
++  version = "4.8.21";
+ 
+   src = fetchurl {
+     url = "http://www.midnight-commander.org/downloads/${name}.tar.xz";
+-    sha256 = "072h7n9b3j79fqn48xaw0xhlcjavpsmfpz6nyh20lhmfz3sffzh1";
++    sha256 = "130lzrcmazinznnnpf00lcizdlmjdhfiqfx00g1cjcbwmi3fadwg";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
