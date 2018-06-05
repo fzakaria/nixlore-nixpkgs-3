@@ -1,51 +1,34 @@
 From: "xeji" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] nixos/tests/gnome3-gdm: fix broken test
-Date: Tue, 05 Jun 2018 11:50:17 +0000
-Message-ID: <41482.patch.6b50b98bf133@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] nixos/test/systemd: fix broken test
+Date: Tue, 05 Jun 2018 11:50:18 +0000
+Message-ID: <41482.patch.ef74cafd3e59@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/6b50b98bf13396c17cc0a2c05ec7a1fae3723ed8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/ef74cafd3e5914fdadd08bf20303328d72d65d6c
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test always failed due to multiple bugs
+timing bug resulted in sporadic test failures on hydra
 
-(cherry picked from commit 4c14202bd1e0384daeb8e241af20414dd8bf12e3)
+(cherry picked from commit 9d5af5871d7099185d35c836934fc5b551a0080a)
 ---
- nixos/tests/gnome3-gdm.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ nixos/tests/systemd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/gnome3-gdm.nix b/nixos/tests/gnome3-gdm.nix
-index 4b459e93e1be..71ae1709d526 100644
---- a/nixos/tests/gnome3-gdm.nix
-+++ b/nixos/tests/gnome3-gdm.nix
-@@ -26,15 +26,22 @@ import ./make-test.nix ({ pkgs, ...} : {
+diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
+index 2df6f341c4ef..65aa553b3148 100644
+--- a/nixos/tests/systemd.nix
++++ b/nixos/tests/systemd.nix
+@@ -46,6 +46,8 @@ import ./make-test.nix {
  
-   testScript =
-     ''
-+      # wait for gdm to start and bring up X
-+      $machine->waitForUnit("display-manager.service");
-       $machine->waitForX;
--      $machine->sleep(15);
-+
-+      # wait for alice to be logged in
-+      $machine->waitForUnit("default.target","alice");
+   testScript = ''
+     $machine->waitForX;
++    # wait for user services
++    $machine->waitForUnit("default.target","alice");
  
-       # Check that logging in has given the user ownership of devices.
-       $machine->succeed("getfacl /dev/snd/timer | grep -q alice");
- 
--      $machine->succeed("su - alice -c 'DISPLAY=:0.0 gnome-terminal &'");
--      $machine->succeed("xauth merge ~alice/.Xauthority");
-+      # open a terminal and check it's there
-+      $machine->succeed("su - alice -c 'DISPLAY=:0.0 XAUTHORITY=/run/user/\$UID/gdm/Xauthority gnome-terminal'");
-+      $machine->succeed("xauth merge /run/user/1000/gdm/Xauthority");
-       $machine->waitForWindow(qr/Terminal/);
-+
-+      # wait to get a nice screenshot
-       $machine->sleep(20);
-       $machine->screenshot("screen");
-     '';
+     # Regression test for https://github.com/NixOS/nixpkgs/issues/35415
+     subtest "configuration files are recognized by systemd", sub {
