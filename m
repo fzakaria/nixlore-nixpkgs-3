@@ -1,43 +1,37 @@
 From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] canonicaljson: 1.0.0 -> 1.1.3
-Date: Tue, 05 Jun 2018 11:48:51 +0000
-Message-ID: <41482.patch.76f1b17c619e@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python-frozendict: 0.5 -> 1.2
+Date: Tue, 05 Jun 2018 11:48:52 +0000
+Message-ID: <41482.patch.a824fbcace56@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/76f1b17c619e36d47159d5af6c3a0cf6b04ce82c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/a824fbcace5643e63e61aa7a5c302369fa6feac0
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d974552f35c450d6f6f74e18932e1d55d06e541)
+(cherry picked from commit ce3961cc70d506838084834c22e29983899c5011)
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0b4e6454f0a..4cfcba87d7a2 100644
+index 4cfcba87d7a2..a3862558a94d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18745,16 +18745,16 @@ EOF
+@@ -4341,11 +4341,11 @@ in {
+   fritzconnection = callPackage ../development/python-modules/fritzconnection { };
  
-   canonicaljson = buildPythonPackage rec {
-     name = "canonicaljson-${version}";
--    version = "1.0.0";
-+    version = "1.1.3";
+   frozendict = buildPythonPackage rec {
+-    name = "frozendict-0.5";
++    name = "frozendict-1.2";
  
-     src = pkgs.fetchgit {
-       url = "https://github.com/matrix-org/python-canonicaljson.git";
-       rev = "refs/tags/v${version}";
--      sha256 = "0r82zlip93y169ijkn8xpbp0yr22mf92pni6dw420vb53l27sprq";
-+      sha256 = "11j0xmbw2hbl789pyfga02w8aa3s8rkc8pk6501r1sfy8xljd8zy";
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/f/frozendict/${name}.tar.gz";
+-      sha256 = "0m4kg6hbadvf99if78nx01q7qnbyhdw3x4znl5dasgciyi54432n";
++      sha256 = "0ibf1wipidz57giy53dh7mh68f2hz38x8f4wdq88mvxj5pr7jhbp";
      };
  
-     propagatedBuildInputs = with self; [
--      frozendict simplejson
-+      frozendict simplejson six
-     ];
-   };
- 
+     meta = {
