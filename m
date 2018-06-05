@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snd: 18.3 -> 18.4
-Date: Tue, 05 Jun 2018 22:13:31 +0000
-Message-ID: <41507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snd: 18.3 -> 18.4
+Date: Tue, 05 Jun 2018 22:13:32 +0000
+Message-ID: <41507.patch.96ea550a3bc4@nixpkgs.nixlore.dev>
+In-Reply-To: <41507@nixpkgs.nixlore.dev>
+References: <41507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41507/commits/96ea550a3bc4ab6f1e675c48fc0a4b03c9e9dbb3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,25 @@ These checks were done:
 - found 18.4 with grep in /nix/store/mjj4w55zxs6frv2k1jwwj6prfvc5khq8-snd-18.4
 - directory tree listing: https://gist.github.com/3273a4d6d644822345c927f1c5898be3
 - du listing: https://gist.github.com/990100affe939370c541757ed1ee0839
-
-
-meta.description for snd is: '"Sound editor"'.
-
-cc @fuuzetsu for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41507
-base-commit: c958516cb3e8b68433097c15f49eedcac781b93d
+ pkgs/applications/audio/snd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/snd/default.nix b/pkgs/applications/audio/snd/default.nix
+index cacc6e04429d..9b386ea7ac7e 100644
+--- a/pkgs/applications/audio/snd/default.nix
++++ b/pkgs/applications/audio/snd/default.nix
+@@ -4,11 +4,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "snd-18.3";
++  name = "snd-18.4";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/snd/${name}.tar.gz";
+-    sha256 = "117sgvdv0a03ys1v27bs99mgzpfm2a7xg6s0q6m1f79jniia12ss";
++    sha256 = "1asc513d0cmbq0ldzpzmfbydvlj5hwpp480qnicgkn96wplp9c7s";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
