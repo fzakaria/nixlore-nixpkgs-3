@@ -1,36 +1,31 @@
-From: "Izorkin" <Izorkin@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mc: 4.8.20 -> 4.8.21
-Date: Tue, 05 Jun 2018 20:03:31 +0000
-Message-ID: <41496.patch.1ef97b97c5c5@nixpkgs.nixlore.dev>
-In-Reply-To: <41496@nixpkgs.nixlore.dev>
-References: <41496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.cython: Disable tests on aarch64
+Date: Tue, 05 Jun 2018 20:06:34 +0000
+Message-ID: <41453.c394842690@nixpkgs.nixlore.dev>
+In-Reply-To: <41453@nixpkgs.nixlore.dev>
+References: <41453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41496/commits/1ef97b97c5c5955a3c59307c4bb1fd97e587cb64
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#issuecomment-394842690
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41453&attempt_id=532f4bdb-3eb1-4af6-8770-3928f3e6141b)
 
-diff --git a/pkgs/tools/misc/mc/default.nix b/pkgs/tools/misc/mc/default.nix
-index bc097e2a0857..bdae1e0cf848 100644
---- a/pkgs/tools/misc/mc/default.nix
-+++ b/pkgs/tools/misc/mc/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "mc-${version}";
--  version = "4.8.20";
-+  version = "4.8.21";
- 
-   src = fetchurl {
-     url = "http://www.midnight-commander.org/downloads/${name}.tar.xz";
--    sha256 = "072h7n9b3j79fqn48xaw0xhlcjavpsmfpz6nyh20lhmfz3sffzh1";
-+    sha256 = "130lzrcmazinznnnpf00lcizdlmjdhfiqfx00g1cjcbwmi3fadwg";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Attempted: python36Packages.cython
+
+Partial log (click to expand)
+```
+these paths will be fetched (13.22 MiB download, 69.07 MiB unpacked):
+  /nix/store/1lv0f3c2dqzrxsgvyh3hzggk0kd1pf0l-python3.6-Cython-0.28.2
+  /nix/store/acxw8n8pijhy9zl2ghhr0ihwk31ry6wq-python3.6-setuptools-39.0.1
+  /nix/store/d0az5vfrk5cm65wcvxmfj2hjk613k9ni-xz-5.2.4
+  /nix/store/rsa1rsd6c6szy0dmi61599b33aqiy269-python3-3.6.5
+copying path '/nix/store/d0az5vfrk5cm65wcvxmfj2hjk613k9ni-xz-5.2.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/rsa1rsd6c6szy0dmi61599b33aqiy269-python3-3.6.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/acxw8n8pijhy9zl2ghhr0ihwk31ry6wq-python3.6-setuptools-39.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/1lv0f3c2dqzrxsgvyh3hzggk0kd1pf0l-python3.6-Cython-0.28.2' from 'https://cache.nixos.org'...
+/nix/store/1lv0f3c2dqzrxsgvyh3hzggk0kd1pf0l-python3.6-Cython-0.28.2
+```
