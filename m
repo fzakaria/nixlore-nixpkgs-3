@@ -1,33 +1,32 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dropbox: fix missing libgcc_s.so required by pthread_cancel
-Date: Tue, 05 Jun 2018 15:41:13 +0000
-Message-ID: <41487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dropbox: fix missing libgcc_s.so required by pthread_cancel
+Date: Tue, 05 Jun 2018 15:41:14 +0000
+Message-ID: <41487.patch.d9732b172b30@nixpkgs.nixlore.dev>
+In-Reply-To: <41487@nixpkgs.nixlore.dev>
+References: <41487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41487/commits/d9732b172b308d9772c779cc9409bd31a695494b
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #41034
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/dropbox/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41487
-base-commit: 70faa56775c86c2294ce95cdd7164f81f1888355
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+index 2d364450677a..6cf5552ef75a 100644
+--- a/pkgs/applications/networking/dropbox/default.nix
++++ b/pkgs/applications/networking/dropbox/default.nix
+@@ -45,6 +45,9 @@ buildFHSUserEnv {
+   '';
+ 
+   runScript = writeScript "install-and-start-dropbox" ''
++    # Fix for "libgcc_s.so.1 must be installed for pthread_cancel to work"
++    export NIX_LDFLAGS="-lgcc_s"
++
+     export BROWSER=firefox
+ 
+     set -e
