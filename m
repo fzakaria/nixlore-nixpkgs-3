@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.typing-extensions: init at 3.6.5
-Date: Tue, 05 Jun 2018 07:23:50 +0000
-Message-ID: <40983.rc192970561@nixpkgs.nixlore.dev>
-In-Reply-To: <40983.rc192969823@nixpkgs.nixlore.dev>
-References: <40983@nixpkgs.nixlore.dev> <40983.rc192969823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/hydra: build a trivial derivation
+Date: Tue, 05 Jun 2018 07:53:53 +0000
+Message-ID: <40729.rc192978157@nixpkgs.nixlore.dev>
+In-Reply-To: <40729.rc189330818@nixpkgs.nixlore.dev>
+References: <40729@nixpkgs.nixlore.dev> <40729.rc189330818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40983#discussion_r192970561
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40729#discussion_r192978157
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/nixos/tests/hydra/default.nix b/nixos/tests/hydra/default.nix
+> @@ -0,0 +1,75 @@
 > [...]
-> +  version = "3.6.5";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "09xxykw8mk30r0g33r2gy5qlqw3sqj5vkp6h7nh0flp59hxqw2hw";
 > +  };
 > +
-> +  checkInputs = if isPy3k then [] else [ typing ];
+> +  machine =
+> +    { config, pkgs, ... }:
+> +
+> +    {
+> +      virtualisation.memorySize = 1024;
+> +      environment.systemPackages = [ createTrivialProject pkgs.jq ];
 
-Actually I think it should be `pythonOlder "3.5"` because `typing` is only part of the standard library since 3.5: https://docs.python.org/3/library/typing.html
+I'm not able to find these warnings. Could you paste an example? Are they in the nix-build output or in the generated html test log?
