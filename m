@@ -1,27 +1,29 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add video recording to NixOS VM tests
-Date: Tue, 05 Jun 2018 16:16:23 +0000
-Message-ID: <41165.rc193134646@nixpkgs.nixlore.dev>
-In-Reply-To: <41165.rc193124655@nixpkgs.nixlore.dev>
-References: <41165@nixpkgs.nixlore.dev> <41165.rc193124655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.linenoise: init at 1.1.0
+Date: Tue, 05 Jun 2018 16:22:14 +0000
+Message-ID: <41489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41165#discussion_r193134646
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41489
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu-test/encode-video.c b/pkgs/applications/virtualization/qemu-test/encode-video.c
-> @@ -0,0 +1,737 @@
-> [...]
-> +            maybe_close_avio(fcontext);
-> +        avformat_free_context(fcontext);
-> +    }
-> +    gzclose_r(ifile);
-> +    av_dict_free(&opt);
-> +
-> +    return ecode;
-> +}
+###### Things done
 
-I could also put them into a separate repository if you'd prefer that.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41489
+base-commit: bfea60ff64d0e27f054aa04704576ff24d46c622
