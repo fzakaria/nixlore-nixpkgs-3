@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: 10.2.14 -> 10.2.15
-Date: Tue, 05 Jun 2018 22:32:14 +0000
-Message-ID: <41497.c394881537@nixpkgs.nixlore.dev>
-In-Reply-To: <41497@nixpkgs.nixlore.dev>
-References: <41497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: support darwin
+Date: Tue, 05 Jun 2018 22:35:38 +0000
+Message-ID: <41503.c394882263@nixpkgs.nixlore.dev>
+In-Reply-To: <41503@nixpkgs.nixlore.dev>
+References: <41503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41497#issuecomment-394881537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41503#issuecomment-394882263
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41497&attempt_id=8e700da1-6340-4c08-9e1f-f071f5d55e38)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41503&attempt_id=1b0c774c-0be4-4b4e-aa4c-abf391e3b51d)
 
-Attempted: mariadb
+Attempted: bat
 
 Partial log (click to expand)
 ```
-[ 98%] Building CXX object storage/mroonga/CMakeFiles/mroonga.dir/lib/mrn_context_pool.cpp.o
-[ 98%] Building CXX object storage/mroonga/CMakeFiles/mroonga.dir/lib/mrn_smart_bitmap.cpp.o
-[ 98%] Building CXX object storage/mroonga/CMakeFiles/mroonga.dir/lib/mrn_operations.cpp.o
-[ 98%] Building CXX object storage/mroonga/CMakeFiles/mroonga.dir/lib/mrn_table_fields_offset_mover.cpp.o
-[ 98%] Building CXX object storage/mroonga/CMakeFiles/mroonga.dir/lib/mrn_operation.cpp.o
-[ 98%] Building CXX object storage/mroonga/CMakeFiles/mroonga.dir/lib/mrn_count_skip_checker.cpp.o
-[ 98%] Linking CXX shared module ha_mroonga.so
-[ 98%] Built target mroonga
-building of '/nix/store/p8cn06sllr5626ycb3pz9w15kw4vqrjn-mariadb-10.2.15.drv' timed out after 3600 seconds
-error: build of '/nix/store/p8cn06sllr5626ycb3pz9w15kw4vqrjn-mariadb-10.2.15.drv' failed
+
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/q1b0zdb4k27hd3ixsakn26dkvyl50i2q-bat-0.4.1
+shrinking /nix/store/q1b0zdb4k27hd3ixsakn26dkvyl50i2q-bat-0.4.1/bin/bat
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q1b0zdb4k27hd3ixsakn26dkvyl50i2q-bat-0.4.1/bin
+patching script interpreter paths in /nix/store/q1b0zdb4k27hd3ixsakn26dkvyl50i2q-bat-0.4.1
+checking for references to /build in /nix/store/q1b0zdb4k27hd3ixsakn26dkvyl50i2q-bat-0.4.1...
+/nix/store/q1b0zdb4k27hd3ixsakn26dkvyl50i2q-bat-0.4.1
 ```
