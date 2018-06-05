@@ -1,24 +1,31 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: support darwin
-Date: Tue, 05 Jun 2018 22:05:40 +0000
-Message-ID: <41503.rc193237382@nixpkgs.nixlore.dev>
-In-Reply-To: <41503.rc193236824@nixpkgs.nixlore.dev>
-References: <41503@nixpkgs.nixlore.dev> <41503.rc193236824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.cython: Disable tests on aarch64
+Date: Tue, 05 Jun 2018 22:06:07 +0000
+Message-ID: <41453.c394875767@nixpkgs.nixlore.dev>
+In-Reply-To: <41453@nixpkgs.nixlore.dev>
+References: <41453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41503#discussion_r193237382
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#issuecomment-394875767
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
-> @@ -15,11 +15,15 @@ rustPlatform.buildRustPackage rec {
->  
->    nativeBuildInputs = [ cmake pkgconfig zlib ];
->  
-> +  buildInputs = [] ++ stdenv.lib.optionals stdenv.isDarwin [
-> +    libiconv darwin.apple_sdk.frameworks.Security
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41453&attempt_id=83562ee7-826b-49be-8f77-b355cfa74c26)
 
-Sure, will do.
-FWIW: this was inspired by [`exa`](https://github.com/NixOS/nixpkgs/blob/c958516cb3e8b68433097c15f49eedcac781b93d/pkgs/tools/misc/exa/default.nix#L23) which also only includes `libiconv` conditionally.
+Attempted: python36Packages.cython
+
+Partial log (click to expand)
+```
+   int __pyx_t_2[1];
+       ^~~~~~~~~
+==============================
+
+=== C/C++ compiler error output: ===
+khavkine1.cpp: In function ‘PyObject* __pyx_f_9khavkine1___pyx_unpickle_T__set_state(__pyx_obj_9khavkine1_T*, PyObject*)’:
+khavkine1.cpp:1914:7: warning: ‘__pyx_t_2’ may be used uninitialized in this function [-Wmaybe-uninitialized]
+   int __pyx_t_2[1];
+building of '/nix/store/qz8a66gp92hn3v3aajplyx4r91m07kj5-python3.6-Cython-0.28.2.drv' timed out after 3600 seconds
+error: build of '/nix/store/qz8a66gp92hn3v3aajplyx4r91m07kj5-python3.6-Cython-0.28.2.drv' failed
+```
