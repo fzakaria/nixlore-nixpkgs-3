@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.cython: Disable tests on aarch64
-Date: Tue, 05 Jun 2018 20:08:29 +0000
-Message-ID: <41453.rc193204905@nixpkgs.nixlore.dev>
-In-Reply-To: <41453.patch.370f41b0e831@nixpkgs.nixlore.dev>
-References: <41453@nixpkgs.nixlore.dev> <41453.patch.370f41b0e831@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jun 2018 20:09:58 +0000
+Message-ID: <41453.rc193205386@nixpkgs.nixlore.dev>
+In-Reply-To: <41453.rc193204905@nixpkgs.nixlore.dev>
+References: <41453@nixpkgs.nixlore.dev> <41453.rc193204905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#discussion_r193204905
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#discussion_r193205386
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # now until upstream finds a workaround.
 > +    ++ stdenv.lib.optionals stdenv.isAarch64 [ "test_coerce_to_numpy" ]
 
-Please add a link to the upstream issue.
+Done.
