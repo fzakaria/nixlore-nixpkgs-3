@@ -1,15 +1,15 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "abrooks" <abrooks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
-Date: Sun, 03 Jun 2018 17:20:37 +0000
-Message-ID: <35127.c394177132@nixpkgs.nixlore.dev>
-In-Reply-To: <35127@nixpkgs.nixlore.dev>
-References: <35127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fwupd: 1.0.5 update & cleanups
+Date: Tue, 05 Jun 2018 21:13:31 +0000
+Message-ID: <35065.c394862362@nixpkgs.nixlore.dev>
+In-Reply-To: <35065@nixpkgs.nixlore.dev>
+References: <35065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#issuecomment-394177132
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35065#issuecomment-394862362
+X-GitHub-Login: abrooks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done :)
+@jtojnar I was following #39386 but missed #39792. Thanks for pointing me to that PR.
