@@ -1,42 +1,51 @@
 From: "xeji" <36407913+xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nixos/tests/plotinus: fix non-deterministic failure (#40239)
-Date: Tue, 05 Jun 2018 11:49:43 +0000
-Message-ID: <41482.patch.f1e419f3cccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] nixos/release-combined.nix: make tests consistent (#40131)
+Date: Tue, 05 Jun 2018 11:49:44 +0000
+Message-ID: <41482.patch.e5be49aec1b3@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/f1e419f3ccccfe829203713cde7f9008f1ceb0dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/e5be49aec1b3e05180ab957af98e61b4b86eecd7
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test failed sometimes, likely because a window didn't get focus.
+... with release-small.nix
+Tests for small channel should be a subset of tests for full channel.
 
-(cherry picked from commit 558f4b3368b83844837fccd58e9e89490911a1b3)
+(cherry picked from commit f8d047da50dbc7d012a8d322b4d5e5a0b639733c)
 ---
- nixos/tests/plotinus.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/release-combined.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/tests/plotinus.nix b/nixos/tests/plotinus.nix
-index 557d65f7960a..9058c59c92de 100644
---- a/nixos/tests/plotinus.nix
-+++ b/nixos/tests/plotinus.nix
-@@ -15,11 +15,11 @@ import ./make-test.nix ({ pkgs, ... }: {
-   testScript =
-     ''
-       $machine->waitForX;
--      $machine->execute("xterm -e 'gnome-calculator' &");
--      $machine->waitForWindow(qr/Calculator/);
--      $machine->execute("xdotool key ctrl+shift+p");
--      $machine->sleep(1); # wait for the popup
--      $machine->execute("xdotool key p r e f e r e n c e s Return");
-+      $machine->succeed("gnome-calculator &");
-+      $machine->waitForWindow(qr/gnome-calculator/);
-+      $machine->succeed("xdotool search --sync --onlyvisible --class gnome-calculator windowfocus --sync key ctrl+shift+p");
-+      $machine->sleep(5); # wait for the popup
-+      $machine->succeed("xdotool key --delay 100 p r e f e r e n c e s Return");
-       $machine->waitForWindow(qr/Preferences/);
-       $machine->screenshot("screen");
-     '';
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index e010b532a688..deb28835968d 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -58,6 +58,8 @@ in rec {
+         nixos.ova.x86_64-linux or []
+ 
+         #(all nixos.tests.containers)
++        (all nixos.tests.containers-imperative)
++        (all nixos.tests.containers-ipv4)
+         nixos.tests.chromium.x86_64-linux or []
+         (all nixos.tests.firefox)
+         (all nixos.tests.firewall)
+@@ -98,6 +100,7 @@ in rec {
+         (all nixos.tests.misc)
+         (all nixos.tests.mutableUsers)
+         (all nixos.tests.nat.firewall)
++        (all nixos.tests.nat.firewall-conntrack)
+         (all nixos.tests.nat.standalone)
+         (all nixos.tests.networking.scripted.loopback)
+         (all nixos.tests.networking.scripted.static)
+@@ -112,6 +115,7 @@ in rec {
+         (all nixos.tests.nfs4)
+         (all nixos.tests.openssh)
+         (all nixos.tests.php-pcre)
++        (all nixos.tests.predictable-interface-names)
+         (all nixos.tests.printing)
+         (all nixos.tests.proxy)
+         (all nixos.tests.sddm.default)
