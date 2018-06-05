@@ -1,15 +1,25 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Xearth
-Date: Tue, 05 Jun 2018 11:58:10 +0000
-Message-ID: <41482.closed.1528199890@nixpkgs.nixlore.dev>
-In-Reply-To: <41482@nixpkgs.nixlore.dev>
-References: <41482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pykdtree: init at 1.3.0
+Date: Tue, 05 Jun 2018 12:00:30 +0000
+Message-ID: <41355.c394682999@nixpkgs.nixlore.dev>
+In-Reply-To: <41355@nixpkgs.nixlore.dev>
+References: <41355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41355#issuecomment-394682999
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Apparently `openmp` is in `llvmPackages.openmp`, so you can add it like this (I didn't check if it really works, just copied from another package):
+
+```
+pykdtree = callPackage ../development/python-modules/pykdtree { 
+  inherit (llvmPackages) openmp;
+};
+```
+
+But disabling it should also be fine, so let's try that first.
+
+@GrahamcOfBorg build  pythonPackages.pykdtree python3Packages.pykdtree
