@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireless-regdb: 2018.05.09 -> 2018.05.31
-Date: Tue, 05 Jun 2018 21:43:49 +0000
-Message-ID: <41502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireless-regdb: 2018.05.09 -> 2018.05.31
+Date: Tue, 05 Jun 2018 21:43:50 +0000
+Message-ID: <41502.patch.a4e2407816e8@nixpkgs.nixlore.dev>
+In-Reply-To: <41502@nixpkgs.nixlore.dev>
+References: <41502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41502/commits/a4e2407816e865e70173a01d9966f362afa8a621
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,12 +24,25 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/eb0bfbd5021737ca480ef0988bdb7c0b
 - du listing: https://gist.github.com/bef51cf6379ac49345c3a945c0d86181
-
-
-meta.description for wireless-regdb is: '"Wireless regulatory database for CRDA"'.
-
-cc @fpletz for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41502
-base-commit: 44f3a1dd41bc6ec78d827bb2aa5997a4cb67be70
+ pkgs/data/misc/wireless-regdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/wireless-regdb/default.nix b/pkgs/data/misc/wireless-regdb/default.nix
+index 0805a62b15e0..b386b18e69e2 100644
+--- a/pkgs/data/misc/wireless-regdb/default.nix
++++ b/pkgs/data/misc/wireless-regdb/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "wireless-regdb-${version}";
+-  version = "2018.05.09";
++  version = "2018.05.31";
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/network/wireless-regdb/${name}.tar.xz";
+-    sha256 = "0db4p8m194cjydrv9q7ygx62v202sighb9pizbn8a29anvm0cmzd";
++    sha256 = "0yxydxkmcb6iryrbazdk8lqqibig102kq323gw3p64vpjwxvrpz1";
+   };
+ 
+   dontBuild = true;
