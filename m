@@ -1,36 +1,31 @@
-From: "Izorkin" <Izorkin@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb: 10.2.14 -> 10.2.15
-Date: Tue, 05 Jun 2018 21:00:55 +0000
-Message-ID: <41497.patch.0ba2223a8d21@nixpkgs.nixlore.dev>
-In-Reply-To: <41497@nixpkgs.nixlore.dev>
-References: <41497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.cython: Disable tests on aarch64
+Date: Tue, 05 Jun 2018 21:06:02 +0000
+Message-ID: <41453.c394860202@nixpkgs.nixlore.dev>
+In-Reply-To: <41453@nixpkgs.nixlore.dev>
+References: <41453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41497/commits/0ba2223a8d21330758bca51ca20643483d63b33f
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#issuecomment-394860202
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mariadb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41453&attempt_id=662066c9-e722-4ead-bcad-81cbaa6cbd03)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index e22e3a64fac1..fea5583ea591 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -15,11 +15,11 @@ mariadb = everything // {
- };
- 
- common = rec { # attributes common to both builds
--  version = "10.2.14";
-+  version = "10.2.15";
- 
-   src = fetchurl {
-     url    = "https://downloads.mariadb.org/f/mariadb-${version}/source/mariadb-${version}.tar.gz";
--    sha256 = "0zizf3q0hdkmsn6rpwdbfm5xkj21cwpnnzq9knjfpwcadqnyqhrl";
-+    sha256 = "04ds6vkb7k2lqpcdz663z4ll1jx1zz2hqxz5nj7gs8pwb18j1pik";
-     name   = "mariadb-${version}.tar.gz";
-   };
- 
+Attempted: python36Packages.cython
+
+Partial log (click to expand)
+```
+                 from /nix/store/sh7z6vib9kxhsj5rjydcd0hqs9acs5y0-python3.6-numpy-1.14.3/lib/python3.6/site-packages/numpy/core/include/numpy/ndarrayobject.h:18,
+                 from /nix/store/sh7z6vib9kxhsj5rjydcd0hqs9acs5y0-python3.6-numpy-1.14.3/lib/python3.6/site-packages/numpy/core/include/numpy/arrayobject.h:4,
+                 from memoryviewattrs.cpp:580:
+/nix/store/sh7z6vib9kxhsj5rjydcd0hqs9acs5y0-python3.6-numpy-1.14.3/lib/python3.6/site-packages/numpy/core/include/numpy/npy_1_7_deprecated_api.h:15:2: warning: #warning "Using deprecated NumPy API, disable it by " "#defining NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION" [-Wcpp]
+ #warning "Using deprecated NumPy API, disable it by " \
+  ^~~~~~~
+acquired default
+acquired Global_A
+building of '/nix/store/qz8a66gp92hn3v3aajplyx4r91m07kj5-python3.6-Cython-0.28.2.drv' timed out after 3600 seconds
+error: build of '/nix/store/qz8a66gp92hn3v3aajplyx4r91m07kj5-python3.6-Cython-0.28.2.drv' failed
+```
