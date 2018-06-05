@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thermald: 1.7.1 -> 1.7.2
-Date: Tue, 05 Jun 2018 22:41:58 +0000
-Message-ID: <41512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thermald: 1.7.1 -> 1.7.2
+Date: Tue, 05 Jun 2018 22:41:59 +0000
+Message-ID: <41512.patch.4c13874b7943@nixpkgs.nixlore.dev>
+In-Reply-To: <41512@nixpkgs.nixlore.dev>
+References: <41512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41512/commits/4c13874b794383d335dec7badd18d77812d7f57a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,12 +25,27 @@ These checks were done:
 - found 1.7.2 with grep in /nix/store/nbpmvairfm9zrzjijmwhr30bzmp2653h-thermald-1.7.2
 - directory tree listing: https://gist.github.com/ad1f865238e5c5f860f3887649db1e4e
 - du listing: https://gist.github.com/7d5e5cedb23a1867821a4444b72d29ab
-
-
-meta.description for thermald is: '"Thermal Daemon"'.
-
-cc @abbradar for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41512
-base-commit: c958516cb3e8b68433097c15f49eedcac781b93d
+ pkgs/tools/system/thermald/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/thermald/default.nix b/pkgs/tools/system/thermald/default.nix
+index 1300a6a87655..27458174dc2a 100644
+--- a/pkgs/tools/system/thermald/default.nix
++++ b/pkgs/tools/system/thermald/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "thermald-${version}";
+-  version = "1.7.1";
++  version = "1.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "01org";
+     repo = "thermal_daemon";
+     rev = "v${version}";
+-    sha256 = "0y0r8zcaxcnim3axc7kh5pm4py33pgv5mwh002cbrw6h90l2qzq1";
++    sha256 = "1cs2pq8xvfnsvrhg2bxawk4kn3z1qmfrnpnhs178pvfbglzh15hc";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
