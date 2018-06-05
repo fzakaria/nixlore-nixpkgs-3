@@ -1,48 +1,190 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixops: make overrides build instead of failing with 'nixops-_version_-py2-none-any.whl is not a valid wheel filename'
-Date: Tue, 05 Jun 2018 02:05:02 +0000
-Message-ID: <41472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixops: make it overridable
+Date: Tue, 05 Jun 2018 02:05:03 +0000
+Message-ID: <41472.patch.ece53b56f6eb@nixpkgs.nixlore.dev>
+In-Reply-To: <41472@nixpkgs.nixlore.dev>
+References: <41472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41472/commits/ece53b56f6ebd2a4b512442bd848fb3b4296d614
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-I have a backlog of 3/4 PRs in my nixops repo and I got fed up with running ./dev-shell every time I wanted to use nixops. I wanted to install my fork instead but when overriding the src attribute of nixops I would end up with:
+When overriding the src attribute of nixops I would end up with:
 'nixops-_version_-py2-none-any.whl is not a valid wheel filename'.
 
 One workaround is https://github.com/grahamc/network/blob/master/shell.nix#L14
 It appears that nixops/release.nix has its own nix package. A better solution might
 be to move these changes back to nixpkgs.
-
-###### Things done
-Make
-```
-nixops-dev = super.nixops.overrideAttrs ( src: {
-    name = "nixops-dev";
-    src = myCustomFork...;
-  });
-```
-installable.
-
-The changes seem to break the documentation generation but as I know nothing about this and it seemed a bit complex (plus I know the doc system changed recently), I would appreciate it someone knowledgeable in the area could provide a patch @grahamc ?
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../package-management/nixops/default.nix     | 73 ++++++++++++++++++-
+ .../package-management/nixops/generic.nix     | 51 -------------
+ pkgs/top-level/all-packages.nix               | 10 ++-
+ 3 files changed, 78 insertions(+), 56 deletions(-)
+ delete mode 100644 pkgs/tools/package-management/nixops/generic.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41472
-base-commit: 84440379bade6fc7c42b11377e0595e6c3ff7117
+diff --git a/pkgs/tools/package-management/nixops/default.nix b/pkgs/tools/package-management/nixops/default.nix
+index ec82115087b7..d7035899b364 100644
+--- a/pkgs/tools/package-management/nixops/default.nix
++++ b/pkgs/tools/package-management/nixops/default.nix
+@@ -1,9 +1,76 @@
+-{ callPackage, fetchurl }:
++{ lib, buildPythonApplication, fetchurl, libxslt, docbook5_xsl, openssh
++, prettytable, boto, boto3, hetzner, libcloud, azure-storage, azure-mgmt-compute, azure-mgmt-network, azure-mgmt-resource, azure-mgmt-storage, adal, libvirt, pysqlite, datadog, digital-ocean
++, nose, coverage
++, cacert
++, enableDoc ? false
++}:
+ 
+-callPackage ./generic.nix (rec {
++buildPythonApplication rec {
++  pname = "nixops";
+   version = "1.6";
++
+   src = fetchurl {
+     url = "http://nixos.org/releases/nixops/nixops-${version}/nixops-${version}.tar.bz2";
+     sha256 = "0f8ql1a9maf9swl8q054b1haxqckdn78p2xgpwl7paxc98l67i7x";
+   };
+-})
++
++  postPatch = ''
++    for i in scripts/nixops setup.py doc/manual/manual.xml; do
++      substituteInPlace $i --subst-var-by version ${version}
++    done
++  '';
++
++
++  buildInputs = lib.optionals enableDoc [ libxslt docbook5_xsl ];
++
++  pythonPath = [
++    prettytable
++      boto
++      boto3
++      hetzner
++      libcloud
++      azure-storage
++      azure-mgmt-compute
++      azure-mgmt-network
++      azure-mgmt-resource
++      azure-mgmt-storage
++      adal
++      # Go back to sqlite once Python 2.7.13 is released
++      pysqlite
++      datadog
++      digital-ocean
++      libvirt
++    ];
++
++  checkInputs = [ nose coverage ];
++
++  doCheck = true;
++
++  # Needed by libcloud during tests
++  SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
++  shellHook = ''
++    export PYTHONPATH=$(pwd):$PYTHONPATH
++    export PATH=$(pwd)/scripts:${openssh}/bin:$PATH
++  '';
++
++  postInstall = lib.optionalString enableDoc ''
++    make -C doc/manual install nixops.1 docbookxsl=${docbook5_xsl}/xml/xsl/docbook \
++      docdir=$out/share/doc/nixops mandir=$out/share/man
++    ''
++    + ''
++    mkdir -p $out/share/nix/nixops
++    cp -av "nix/"* $out/share/nix/nixops
++
++    # Add openssh to nixops' PATH. On some platforms, e.g. CentOS and RHEL
++    # the version of openssh is causing errors when have big networks (40+)
++    wrapProgram $out/bin/nixops --prefix PATH : "${openssh}/bin"
++  '';
++
++  meta = {
++    homepage = https://github.com/NixOS/nixops;
++    description = "NixOS cloud provisioning and deployment tool";
++    maintainers = with lib.maintainers; [ eelco rob domenkozar ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/tools/package-management/nixops/generic.nix b/pkgs/tools/package-management/nixops/generic.nix
+deleted file mode 100644
+index f392e0f50ed1..000000000000
+--- a/pkgs/tools/package-management/nixops/generic.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ lib, python2Packages, fetchurl, libxslt, docbook5_xsl, openssh
+-# version args
+-, src, version
+-}:
+-
+-python2Packages.buildPythonApplication {
+-  name = "nixops-${version}";
+-  inherit version src;
+-
+-  buildInputs = [ libxslt ];
+-
+-  pythonPath = with python2Packages;
+-    [ prettytable
+-      boto
+-      boto3
+-      hetzner
+-      libcloud
+-      azure-storage
+-      azure-mgmt-compute
+-      azure-mgmt-network
+-      azure-mgmt-resource
+-      azure-mgmt-storage
+-      adal
+-      # Go back to sqlite once Python 2.7.13 is released
+-      pysqlite
+-      datadog
+-      digital-ocean
+-      libvirt
+-    ];
+-
+-  doCheck = false;
+-
+-  postInstall = ''
+-    make -C doc/manual install nixops.1 docbookxsl=${docbook5_xsl}/xml/xsl/docbook \
+-      docdir=$out/share/doc/nixops mandir=$out/share/man
+-
+-    mkdir -p $out/share/nix/nixops
+-    cp -av "nix/"* $out/share/nix/nixops
+-
+-    # Add openssh to nixops' PATH. On some platforms, e.g. CentOS and RHEL
+-    # the version of openssh is causing errors when have big networks (40+)
+-    wrapProgram $out/bin/nixops --prefix PATH : "${openssh}/bin"
+-  '';
+-
+-  meta = {
+-    homepage = https://github.com/NixOS/nixops;
+-    description = "NixOS cloud provisioning and deployment tool";
+-    maintainers = with lib.maintainers; [ eelco rob domenkozar ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae5da9a8a622..34e1477f1b8d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20925,9 +20925,15 @@ with pkgs;
+     nixStable
+     nixUnstable;
+ 
+-  nixops = callPackage ../tools/package-management/nixops { };
++  nixops = pythonPackages.callPackage ../tools/package-management/nixops { };
+ 
+-  nixopsUnstable = lowPrio (callPackage ../tools/package-management/nixops/unstable.nix { });
++  nixopsUnstable = lowPrio (nixops.overrideAttrs( oa: rec {
++    version = "1.6.1pre2622_f10999a";
++    src = fetchurl {
++      url = "https://hydra.nixos.org/build/73716350/download/2/nixops-${version}.tar.bz2";
++      sha256 = "08886b6vxhjc3cp0ikxp920zap7wp6r92763fp785rvxrmb00rbd";
++    };
++  }));
+ 
+   nixops-dns = callPackage ../tools/package-management/nixops/nixops-dns.nix { };
+ 
