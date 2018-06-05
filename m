@@ -1,72 +1,87 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] owamp: init at 3.5.6
-Date: Tue, 05 Jun 2018 13:18:05 +0000
-Message-ID: <41485.patch.8981cb7b6849@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] owamp: adding module
+Date: Tue, 05 Jun 2018 13:18:06 +0000
+Message-ID: <41485.patch.358296c05a79@nixpkgs.nixlore.dev>
 In-Reply-To: <41485@nixpkgs.nixlore.dev>
 References: <41485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41485/commits/8981cb7b6849ac3d69293d54f7af0538365a75a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41485/commits/358296c05a790777e11938f3eb97febcb8da0685
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A tool for performing one-way active measurements.
-https://github.com/perfsonar/owamp
-
-This is the reference implementation for the IETF rfc
-https://tools.ietf.org/html/rfc4656
+You can retrieve the one way latency between your client and the remote
+host via owping.
 ---
- .../applications/networking/owamp/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/networking/owamp/default.nix
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/networking/owamp.nix | 47 +++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 nixos/modules/services/networking/owamp.nix
 
-diff --git a/pkgs/applications/networking/owamp/default.nix b/pkgs/applications/networking/owamp/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 65b4cfd7e0b5..1084e5ca17b6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -536,6 +536,7 @@
+   ./services/networking/openntpd.nix
+   ./services/networking/openvpn.nix
+   ./services/networking/ostinato.nix
++  ./services/networking/owamp.nix
+   ./services/networking/pdnsd.nix
+   ./services/networking/polipo.nix
+   ./services/networking/powerdns.nix
+diff --git a/nixos/modules/services/networking/owamp.nix b/nixos/modules/services/networking/owamp.nix
 new file mode 100644
-index 000000000000..293c67164835
+index 000000000000..a0d3e70d8e57
 --- /dev/null
-+++ b/pkgs/applications/networking/owamp/default.nix
-@@ -0,0 +1,28 @@
-+{stdenv, fetchurl, fetchFromGitHub
-+, autoconf, automake, mandoc }:
++++ b/nixos/modules/services/networking/owamp.nix
+@@ -0,0 +1,47 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "owamp-${version}";
-+  version = "3.5.6";
-+  buildInputs = [ autoconf automake mandoc ];
-+  src = fetchFromGitHub {
-+    owner = "perfsonar";
-+    repo = "owamp";
-+    rev = version;
-+    sha256="019rcshmrqk8pfp510j5jvazdcnz0igfkwv44mfxb5wirzj9p6s7";
-+    fetchSubmodules = true;
++with lib;
++
++let
++  cfg = config.services.owamp;
++in
++{
++
++  ###### interface
++
++  options = {
++    services.owamp.enable = mkEnableOption ''Enable OWAMP server'';
 +  };
 +
-+  preConfigure = ''
-+    I2util/bootstrap.sh
-+    ./bootstrap
-+  '';
 +
-+  meta = with stdenv.lib; {
-+    homepage = http://software.internet2.edu/owamp/;
-+    description = ''A tool for performing one-way active measurements'';
-+    platforms = platforms.linux;
-+    maintainers = [maintainers.teto];
-+    license = licenses.asl20;
++  ###### implementation
++
++  config = mkIf cfg.enable {
++    users.extraUsers = singleton {
++      name = "owamp";
++      group = "owamp";
++      description = "Owamp daemon";
++    };
++
++    users.extraGroups = singleton {
++      name = "owamp";
++    };
++
++    systemd.services.owamp = {
++      description = "Owamp server";
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        ExecStart="${pkgs.owamp}/bin/owampd -R /run/owamp -d /run/owamp -v -Z ";
++        PrivateTmp = true;
++        Restart = "always";
++        Type="simple";
++        User = "owamp";
++        Group = "owamp";
++        RuntimeDirectory = "owamp";
++        StateDirectory = "owamp";
++        AmbientCapabilities = "cap_net_bind_service";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ae5da9a8a622..6b6a35a41b57 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17348,6 +17348,8 @@ with pkgs;
- 
-   osmctools = callPackage ../applications/misc/osmctools { };
- 
-+  owamp = callPackage ../applications/networking/owamp { };
-+
-   vivaldi = callPackage ../applications/networking/browsers/vivaldi {};
- 
-   vivaldi-ffmpeg-codecs = callPackage ../applications/networking/browsers/vivaldi/ffmpeg-codecs.nix {};
