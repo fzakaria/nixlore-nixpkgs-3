@@ -1,35 +1,34 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: =?utf-8?q?Teo_Klestrup_R=C3=B6ijezon?= <teo@nullable.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Various nixos/gitlab fixes
-Date: Tue, 05 Jun 2018 19:41:59 +0000
-Message-ID: <41495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/gitlab: don't delete ${statePath}/lib if it doesn't exist
+Date: Tue, 05 Jun 2018 19:42:00 +0000
+Message-ID: <41495.patch.5578614374ee@nixpkgs.nixlore.dev>
+In-Reply-To: <41495@nixpkgs.nixlore.dev>
+References: <41495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41495/commits/5578614374ee0e3fd798e237520a6e1009824d06
 X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently Gitlab doesn't even launch properly, because a few paths aren't set up properly. This patch fixes that.
-
-It also disables automatic installation of `pg_trgm` if the server isn't set to `127.0.0.1` (localhost), since the `psql` calls aren't aware of remote servers (see #41476).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The old behaviour caused new instances to be unable to start
 ---
+ nixos/modules/services/misc/gitlab.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41495
-base-commit: d3a07d790e6d3a15894de9192af485734e67e990
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index e80abf96da48..304e8714eca0 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -584,7 +584,9 @@ in {
+           ln -sf ${smtpSettings} ${cfg.statePath}/config/initializers/smtp_settings.rb
+         ''}
+         ln -sf ${cfg.statePath}/config /run/gitlab/config
+-        rm ${cfg.statePath}/lib
++        if [ -e ${cfg.statePath}/lib ]; then
++          rm ${cfg.statePath}/lib
++        fi
+         ln -sf ${pkgs.gitlab}/share/gitlab/lib ${cfg.statePath}/lib
+         cp ${cfg.packages.gitlab}/share/gitlab/VERSION ${cfg.statePath}/VERSION
+ 
