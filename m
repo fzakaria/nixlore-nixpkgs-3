@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: 5.2.3 -> 5.2.4
-Date: Tue, 05 Jun 2018 22:26:45 +0000
-Message-ID: <41505.c394880380@nixpkgs.nixlore.dev>
-In-Reply-To: <41505@nixpkgs.nixlore.dev>
-References: <41505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/munge: run munge as user munge instead of root.
+Date: Tue, 05 Jun 2018 22:27:16 +0000
+Message-ID: <41509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41505#issuecomment-394880380
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41509
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41505&attempt_id=8db8cf37-3d72-4d5e-900e-ca7ad7f85716)
+###### Motivation for this change
+The munge daemon does not require root privileges.
 
-Attempted: gnuplot
+Fixes https://github.com/NixOS/nixpkgs/issues/41092
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/1s5fcjgbkvp6v89bhgsxl2fs5yjp3yv4-gnuplot-5.2.4
-shrinking /nix/store/1s5fcjgbkvp6v89bhgsxl2fs5yjp3yv4-gnuplot-5.2.4/bin/.gnuplot-wrapped
-shrinking /nix/store/1s5fcjgbkvp6v89bhgsxl2fs5yjp3yv4-gnuplot-5.2.4/libexec/gnuplot/5.2/gnuplot_x11
-gzipping man pages under /nix/store/1s5fcjgbkvp6v89bhgsxl2fs5yjp3yv4-gnuplot-5.2.4/share/man/
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1s5fcjgbkvp6v89bhgsxl2fs5yjp3yv4-gnuplot-5.2.4/libexec  /nix/store/1s5fcjgbkvp6v89bhgsxl2fs5yjp3yv4-gnuplot-5.2.4/bin
-patching script interpreter paths in /nix/store/1s5fcjgbkvp6v89bhgsxl2fs5yjp3yv4-gnuplot-5.2.4
-checking for references to /build in /nix/store/1s5fcjgbkvp6v89bhgsxl2fs5yjp3yv4-gnuplot-5.2.4...
-```
+###### Things done
+* Added a note in release notes (incompatibilities)
+* Adapt slurm test
+* Change user to munge in service.munge
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+The slurm test requires munge to run and thus serves also as a test for munge.
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41509
+base-commit: 19b4ec986a9efcbd0a3dca9141ef429d496e9f44
