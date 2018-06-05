@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 5.0.6 -> 5.1.0 (18.03)
-Date: Tue, 05 Jun 2018 11:29:36 +0000
-Message-ID: <41469.c394675358@nixpkgs.nixlore.dev>
-In-Reply-To: <41469@nixpkgs.nixlore.dev>
-References: <41469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iasl: integrate upstream patch for acpica/acpica#387
+Date: Tue, 05 Jun 2018 11:30:20 +0000
+Message-ID: <41481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41469#issuecomment-394675358
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41481
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41469&attempt_id=8fd4fa6d-70c7-4969-b3a1-fb4fd99cc3eb)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on aarch64-linux: dbeaver
+See:
+ - https://github.com/acpica/acpica/issues/387
 
-Partial log (click to expand)
-```
+~~Probably want to wait until https://github.com/acpica/acpica/pull/389 is merged.~~ :heavy_check_mark:
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+###### Things done
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+---
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41481
+base-commit: a581c10acab775776b66285dee70ab8e9eddc9af
