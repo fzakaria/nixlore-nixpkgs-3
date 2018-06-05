@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iasl: integrate upstream patch for acpica/acpica#387
-Date: Tue, 05 Jun 2018 16:42:50 +0000
-Message-ID: <41481.c394779263@nixpkgs.nixlore.dev>
-In-Reply-To: <41481@nixpkgs.nixlore.dev>
-References: <41481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "lib: bitAnd, bitOr, bitXor"
+Date: Tue, 05 Jun 2018 16:44:35 +0000
+Message-ID: <41490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41481#issuecomment-394779263
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41490
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41481&attempt_id=ddae7742-c671-4dc5-ae06-4bc2c6219d72)
+Reverts NixOS/nixpkgs#41373
 
-Attempted: iasl
+The literal 64 bit integer `9223372036854775807` breaks 32 bit nix installations (the integer doesn’t parse there).
 
-Partial log (click to expand)
-```
-
-trying https://github.com/acpica/acpica/pull/935ca65f780.patch
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download 935ca65f780.patch from any mirror
-builder for '/nix/store/d7sl9q1mk8kd5gq3dk6xp6vsbpcn2aig-935ca65f780.patch.drv' failed with exit code 1
-cannot build derivation '/nix/store/79i4bl08vy7dcnb51ffi2mffnc36hiwm-iasl-20180313.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/79i4bl08vy7dcnb51ffi2mffnc36hiwm-iasl-20180313.drv' failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41490
+base-commit: 6842319f8148cfb9d1644ebc0465169d75d91317
