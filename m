@@ -1,32 +1,45 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catch: add separate derivation for the catch2 branch
-Date: Tue, 05 Jun 2018 15:59:47 +0000
-Message-ID: <41488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catch: 1.12.0 -> 2.2.3
+Date: Tue, 05 Jun 2018 15:59:48 +0000
+Message-ID: <41488.patch.3b727393f66d@nixpkgs.nixlore.dev>
+In-Reply-To: <41488@nixpkgs.nixlore.dev>
+References: <41488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41488/commits/3b727393f66df5b7b7e055a257702b6452762d4e
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `catch` package issues releases for both v1 and v2 branches.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/catch/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41488
-base-commit: ea69fba953841a94d15339cae32604cece655b54
+diff --git a/pkgs/development/libraries/catch/default.nix b/pkgs/development/libraries/catch/default.nix
+index 116216d500e2..e64fbcf6de3b 100644
+--- a/pkgs/development/libraries/catch/default.nix
++++ b/pkgs/development/libraries/catch/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchFromGitHub, cmake }:
++{ stdenv, fetchFromGitHub, cmake, python }:
+ 
+ stdenv.mkDerivation rec {
+   name = "catch-${version}";
+-  version = "1.12.0";
++  version = "2.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "catchorg";
+-    repo = "Catch";
++    repo = "Catch2";
+     rev = "v${version}";
+-    sha256 = "0hkcmycvyyazzi9dywnyiipnmbx399iirh5xk5g957c8zl0505kd";
++    sha256 = "1v7j7rd2i79qaij0izvidjvcjximxp6drimc1ih7sinv2194j1f8";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake ] ++ stdenv.lib.optional doCheck python;
+   cmakeFlags = [ "-DUSE_CPP14=ON" ];
+ 
+   doCheck = true;
