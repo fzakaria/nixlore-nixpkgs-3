@@ -1,212 +1,44 @@
-From: "Ambroz Bizjak" <ambrop7@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] vscode-with-extensions: Move to vscode dir
-Date: Tue, 05 Jun 2018 11:49:04 +0000
-Message-ID: <41482.patch.92296a77637f@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] vscode: 1.22.2 -> 1.23.0
+Date: Tue, 05 Jun 2018 11:49:05 +0000
+Message-ID: <41482.patch.b43b76dd5299@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/92296a77637f53dcffde9fbdc2508876adfe35e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/b43b76dd5299c7105b839acdb25e16e1125f92b0
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This synchronizes with the move in master to make backports easier.
 ---
- .../vscode-with-extensions/default.nix        | 82 -------------------
- .../editors/vscode/with-extensions.nix        | 82 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 83 insertions(+), 83 deletions(-)
- delete mode 100644 pkgs/applications/editors/vscode-with-extensions/default.nix
- create mode 100644 pkgs/applications/editors/vscode/with-extensions.nix
+ pkgs/applications/editors/vscode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode-with-extensions/default.nix b/pkgs/applications/editors/vscode-with-extensions/default.nix
-deleted file mode 100644
-index c54c8a4277f1..000000000000
---- a/pkgs/applications/editors/vscode-with-extensions/default.nix
-+++ /dev/null
-@@ -1,82 +0,0 @@
--{ stdenv, lib, fetchurl, runCommand, buildEnv, vscode, which, writeScript
--, vscodeExtensions ? [] }:
--
--/*
--  `vscodeExtensions`
--   :  A set of vscode extensions to be installed alongside the editor. Here's a an
--      example:
--
--      ~~~
--      vscode-with-extensions.override {
--
--        # When the extension is already available in the default extensions set.
--        vscodeExtensions = with vscode-extensions; [
--          bbenoist.Nix
--        ]   
--
--        # Concise version from the vscode market place when not available in the default set.
--        ++ vscode-utils.extensionsFromVscodeMarketplace [
--          {
--            name = "code-runner";
--            publisher = "formulahendry";
--            version = "0.6.33";
--            sha256 = "166ia73vrcl5c9hm4q1a73qdn56m0jc7flfsk5p5q41na9f10lb0";
--          }
--        ];
--      }
--      ~~~
--
--      This expression should fetch 
--       -  the *nix* vscode extension from whatever source defined in the
--          default nixpkgs extensions set `vscodeExtensions`.
--
--       -  the *code-runner* vscode extension from the marketplace using the 
--          following url:
--
--          ~~~
--          https://bbenoist.gallery.vsassets.io/_apis/public/gallery/publisher/bbenoist/extension/nix/1.0.1/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
--          ~~~
--
--      The original `code` executable will be wrapped so that it uses the set of pre-installed / unpacked
--      extensions as its `--extensions-dir`.
--*/
--
--let
--
--  wrappedPkgVersion = lib.getVersion vscode;
--  wrappedPkgName = lib.removeSuffix "-${wrappedPkgVersion}" vscode.name;
--
--  combinedExtensionsDrv = buildEnv {
--    name = "${wrappedPkgName}-extensions-${wrappedPkgVersion}";
--    paths = vscodeExtensions;
--  };
--
--  wrappedExeName = "code";
--  exeName = wrappedExeName;
--
--  wrapperExeFile = writeScript "${exeName}" ''
--    #!${stdenv.shell}
--    exec ${vscode}/bin/${wrappedExeName} \
--      --extensions-dir "${combinedExtensionsDrv}/share/${wrappedPkgName}/extensions" \
--      "$@"
--  '';
--
--in
--
--# When no extensions are requested, we simply redirect to the original
--# non-wrapped vscode executable.
--runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
--  buildInputs = [ vscode which ];
--  dontPatchELF = true;
--  dontStrip = true;
--  meta = vscode.meta;
--} ''
--  mkdir -p "$out/bin"
--  ${if [] == vscodeExtensions
--    then ''
--      ln -sT "${vscode}/bin/${wrappedExeName}" "$out/bin/${exeName}"
--    ''
--    else ''
--      ln -sT "${wrapperExeFile}" "$out/bin/${exeName}"
--    ''}
--''
-diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
-new file mode 100644
-index 000000000000..c54c8a4277f1
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/with-extensions.nix
-@@ -0,0 +1,82 @@
-+{ stdenv, lib, fetchurl, runCommand, buildEnv, vscode, which, writeScript
-+, vscodeExtensions ? [] }:
-+
-+/*
-+  `vscodeExtensions`
-+   :  A set of vscode extensions to be installed alongside the editor. Here's a an
-+      example:
-+
-+      ~~~
-+      vscode-with-extensions.override {
-+
-+        # When the extension is already available in the default extensions set.
-+        vscodeExtensions = with vscode-extensions; [
-+          bbenoist.Nix
-+        ]   
-+
-+        # Concise version from the vscode market place when not available in the default set.
-+        ++ vscode-utils.extensionsFromVscodeMarketplace [
-+          {
-+            name = "code-runner";
-+            publisher = "formulahendry";
-+            version = "0.6.33";
-+            sha256 = "166ia73vrcl5c9hm4q1a73qdn56m0jc7flfsk5p5q41na9f10lb0";
-+          }
-+        ];
-+      }
-+      ~~~
-+
-+      This expression should fetch 
-+       -  the *nix* vscode extension from whatever source defined in the
-+          default nixpkgs extensions set `vscodeExtensions`.
-+
-+       -  the *code-runner* vscode extension from the marketplace using the 
-+          following url:
-+
-+          ~~~
-+          https://bbenoist.gallery.vsassets.io/_apis/public/gallery/publisher/bbenoist/extension/nix/1.0.1/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
-+          ~~~
-+
-+      The original `code` executable will be wrapped so that it uses the set of pre-installed / unpacked
-+      extensions as its `--extensions-dir`.
-+*/
-+
-+let
-+
-+  wrappedPkgVersion = lib.getVersion vscode;
-+  wrappedPkgName = lib.removeSuffix "-${wrappedPkgVersion}" vscode.name;
-+
-+  combinedExtensionsDrv = buildEnv {
-+    name = "${wrappedPkgName}-extensions-${wrappedPkgVersion}";
-+    paths = vscodeExtensions;
-+  };
-+
-+  wrappedExeName = "code";
-+  exeName = wrappedExeName;
-+
-+  wrapperExeFile = writeScript "${exeName}" ''
-+    #!${stdenv.shell}
-+    exec ${vscode}/bin/${wrappedExeName} \
-+      --extensions-dir "${combinedExtensionsDrv}/share/${wrappedPkgName}/extensions" \
-+      "$@"
-+  '';
-+
-+in
-+
-+# When no extensions are requested, we simply redirect to the original
-+# non-wrapped vscode executable.
-+runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
-+  buildInputs = [ vscode which ];
-+  dontPatchELF = true;
-+  dontStrip = true;
-+  meta = vscode.meta;
-+} ''
-+  mkdir -p "$out/bin"
-+  ${if [] == vscodeExtensions
-+    then ''
-+      ln -sT "${vscode}/bin/${wrappedExeName}" "$out/bin/${exeName}"
-+    ''
-+    else ''
-+      ln -sT "${wrapperExeFile}" "$out/bin/${exeName}"
-+    ''}
-+''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59fd4fde77a3..45696da8fbf3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18194,7 +18194,7 @@ with pkgs;
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index 5c10f6fb3bbc..41d4c114c75a 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -2,7 +2,7 @@
+   makeWrapper, libXScrnSaver, libxkbfile, libsecret }:
  
-   vscode = callPackage ../applications/editors/vscode { };
+ let
+-  version = "1.22.2";
++  version = "1.23.0";
+   channel = "stable";
  
--  vscode-with-extensions = callPackage ../applications/editors/vscode-with-extensions {};
-+  vscode-with-extensions = callPackage ../applications/editors/vscode/with-extensions.nix {};
+   plat = {
+@@ -12,9 +12,9 @@ let
+   }.${stdenv.system};
  
-   vscode-utils = callPackage ../misc/vscode-extensions/vscode-utils.nix {};
+   sha256 = {
+-    "i686-linux" = "17iqqg6vdccbl1k4k2ks3kkgg7619j6qdvca4k27pjfqm17mvw5n";
+-    "x86_64-linux" = "1ng2jhhaghsf7a2dmrimazh817jh0ag88whija179ywgrg3i6xam";
+-    "x86_64-darwin" = "083hizigzxm45hcy6yqwznj9ibqdaxg2xv8rsyas4ig9x55irrcj";
++    "i686-linux" = "1nyrcgnf18752n3i7xaq6gpb2k4wsfzk671kxg6za4ycrriw1f5l";
++    "x86_64-linux" = "1mkxyavzav522sl3fjn2hdlbj0bkdl3hagqiw9i6h8wgkxcvsszy";
++    "x86_64-darwin" = "123ggzssd5qd80jxar2pf5g2n2473pd2j8pfjyir1c7xkaqji2w6";
+   }.${stdenv.system};
  
+   archive_fmt = if stdenv.system == "x86_64-darwin" then "zip" else "tar.gz";
