@@ -1,50 +1,67 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] skopeo: 1.28 -> 1.29
-Date: Tue, 05 Jun 2018 11:49:41 +0000
-Message-ID: <41482.patch.897a827d786e@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] skopeo: build manpage
+Date: Tue, 05 Jun 2018 11:49:42 +0000
+Message-ID: <41482.patch.a08e4908e2a6@nixpkgs.nixlore.dev>
 In-Reply-To: <41482@nixpkgs.nixlore.dev>
 References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/897a827d786e68b772e4ad92c4f79f35fef7fb62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/a08e4908e2a6a7642008fb7f32ba14f2c9b8f516
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add myself in the maintainer list.
-
-(cherry picked from commit 919d68e6871cb489000d347b4872ad78faa14179)
+(cherry picked from commit 679ac626dc2d2ea88e34b6f7f26f9fe3715ff892)
 ---
- pkgs/development/tools/skopeo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/skopeo/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index de0d7fc54de2..ea0b09241e5e 100644
+index ea0b09241e5e..bb99e887ac6f 100644
 --- a/pkgs/development/tools/skopeo/default.nix
 +++ b/pkgs/development/tools/skopeo/default.nix
-@@ -4,13 +4,13 @@
+@@ -1,5 +1,6 @@
+ { stdenv, lib, buildGoPackage, fetchFromGitHub, runCommand
+-, gpgme, libgpgerror, devicemapper, btrfs-progs, pkgconfig, ostree, libselinux }:
++, gpgme, libgpgerror, devicemapper, btrfs-progs, pkgconfig, ostree, libselinux
++, go-md2man }:
+ 
  with stdenv.lib;
  
- let
--  version = "0.1.28";
-+  version = "0.1.29";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "projectatomic";
-     repo = "skopeo";
--    sha256 = "068nwrr3nr27alravcq1sxyhdd5jjr24213vdgn1dqva3885gbi0";
-+    sha256 = "1lhzbyj2mm25x12s7g2jx4v8w19izjwlgx4lml13r5yy1spn65k2";
-   };
+@@ -15,15 +16,18 @@ let
  
    defaultPolicyFile = runCommand "skopeo-default-policy.json" {} "cp ${src}/default-policy.json $out";
-@@ -36,7 +36,7 @@ buildGoPackage rec {
+ 
++  goPackagePath = "github.com/projectatomic/skopeo";
++
+ in
+ buildGoPackage rec {
+   name = "skopeo-${version}";
+-  inherit src;
++  inherit src goPackagePath;
++
++  outputs = [ "bin" "man" "out" ];
+ 
+-  goPackagePath = "github.com/projectatomic/skopeo";
+   excludedPackages = "integration";
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig (lib.getBin go-md2man) ];
+   buildInputs = [ gpgme libgpgerror devicemapper btrfs-progs ostree libselinux ];
+ 
+   buildFlagsArray = "-ldflags= -X github.com/projectatomic/skopeo/vendor/github.com/containers/image/signature.systemDefaultPolicyPath=${defaultPolicyFile}";
+@@ -33,6 +37,13 @@ buildGoPackage rec {
+     export CGO_LDFLAGS="-L${getLib gpgme}/lib -L${getLib libgpgerror}/lib -L${getLib devicemapper}/lib"
+   '';
+ 
++  postBuild = ''
++    # depends on buildGoPackage not changing …
++    pushd ./go/src/${goPackagePath}
++    make install-docs MANINSTALLDIR="$man"
++    popd
++  '';
++
    meta = {
      description = "A command line utility for various operations on container images and image repositories";
      homepage = https://github.com/projectatomic/skopeo;
--    maintainers = with stdenv.lib.maintainers; [ vdemeester ];
-+    maintainers = with stdenv.lib.maintainers; [ vdemeester lewo ];
-     license = stdenv.lib.licenses.asl20;
-   };
- }
