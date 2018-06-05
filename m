@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.cython: Disable tests on aarch64
-Date: Tue, 05 Jun 2018 20:06:34 +0000
-Message-ID: <41453.c394842690@nixpkgs.nixlore.dev>
-In-Reply-To: <41453@nixpkgs.nixlore.dev>
-References: <41453@nixpkgs.nixlore.dev>
+Date: Tue, 05 Jun 2018 20:07:24 +0000
+Message-ID: <41453.rc193204537@nixpkgs.nixlore.dev>
+In-Reply-To: <41453.rc193182847@nixpkgs.nixlore.dev>
+References: <41453@nixpkgs.nixlore.dev> <41453.rc193182847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#issuecomment-394842690
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#discussion_r193204537
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41453&attempt_id=532f4bdb-3eb1-4af6-8770-3928f3e6141b)
+> diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+> @@ -31,10 +31,13 @@ buildPythonPackage rec {
+> [...]
+> +  #
+> +  # Disable the tests "test_coerce_to_numpy" on aarch64.
+>    checkPhase = ''
+>      export HOME="$NIX_BUILD_TOP"
+>      ${python.interpreter} runtests.py \
+> -      ${if stdenv.cc.isClang or false then ''--exclude="(cpdef_extern_func|libcpp_algo)"'' else ""}
+> +      ${if stdenv.cc.isClang or false then ''--exclude="(cpdef_extern_func|libcpp_algo)"'' else ""} \
+> +      ${if stdenv.isArch64 or false then ''--exclude="test_coerce_to_numpy"''  else ""}
 
-Attempted: python36Packages.cython
-
-Partial log (click to expand)
-```
-these paths will be fetched (13.22 MiB download, 69.07 MiB unpacked):
-  /nix/store/1lv0f3c2dqzrxsgvyh3hzggk0kd1pf0l-python3.6-Cython-0.28.2
-  /nix/store/acxw8n8pijhy9zl2ghhr0ihwk31ry6wq-python3.6-setuptools-39.0.1
-  /nix/store/d0az5vfrk5cm65wcvxmfj2hjk613k9ni-xz-5.2.4
-  /nix/store/rsa1rsd6c6szy0dmi61599b33aqiy269-python3-3.6.5
-copying path '/nix/store/d0az5vfrk5cm65wcvxmfj2hjk613k9ni-xz-5.2.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/rsa1rsd6c6szy0dmi61599b33aqiy269-python3-3.6.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/acxw8n8pijhy9zl2ghhr0ihwk31ry6wq-python3.6-setuptools-39.0.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/1lv0f3c2dqzrxsgvyh3hzggk0kd1pf0l-python3.6-Cython-0.28.2' from 'https://cache.nixos.org'...
-/nix/store/1lv0f3c2dqzrxsgvyh3hzggk0kd1pf0l-python3.6-Cython-0.28.2
-```
+`stdenv.cc.isClang` isn't always defined?
