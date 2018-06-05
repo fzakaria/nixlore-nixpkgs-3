@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysstat: 11.7.3 -> 11.7.4
-Date: Tue, 05 Jun 2018 22:27:17 +0000
-Message-ID: <41510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysstat: 11.7.3 -> 11.7.4
+Date: Tue, 05 Jun 2018 22:27:18 +0000
+Message-ID: <41510.patch.37f6e5a67032@nixpkgs.nixlore.dev>
+In-Reply-To: <41510@nixpkgs.nixlore.dev>
+References: <41510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41510/commits/37f6e5a670327cda137a4859fd3b84aec5f4af76
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,12 +31,25 @@ These checks were done:
 - found 11.7.4 with grep in /nix/store/gz1jvhynz6ixwh9z33kw5fi603nq090q-sysstat-11.7.4
 - directory tree listing: https://gist.github.com/099df05f7cbb5510144a7b1741ff0fda
 - du listing: https://gist.github.com/21956b2e9d623a7923391b59af578f7e
-
-
-meta.description for sysstat is: '"A collection of performance monitoring tools for Linux (such as sar, iostat and pidstat)"'.
-
-cc @edolstra for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41510
-base-commit: c958516cb3e8b68433097c15f49eedcac781b93d
+ pkgs/os-specific/linux/sysstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sysstat/default.nix b/pkgs/os-specific/linux/sysstat/default.nix
+index db9f05f5f4d8..0da32371b351 100644
+--- a/pkgs/os-specific/linux/sysstat/default.nix
++++ b/pkgs/os-specific/linux/sysstat/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, gettext, bzip2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "sysstat-11.7.3";
++  name = "sysstat-11.7.4";
+ 
+   src = fetchurl {
+     url = "http://perso.orange.fr/sebastien.godard/${name}.tar.xz";
+-    sha256 = "1sk6rhdqr8xsm456fkhkcmbnqgkymqqs3jkapcf8mrnsx36gz94f";
++    sha256 = "144h5fb93s33w3pmgw7qadw1f7c4jq41m5lzcs49ihl44yi6aqm9";
+   };
+ 
+   buildInputs = [ gettext ];
