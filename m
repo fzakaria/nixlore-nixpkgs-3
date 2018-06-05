@@ -1,33 +1,37 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Xearth
-Date: Tue, 05 Jun 2018 11:48:42 +0000
-Message-ID: <41482@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] youtubeDL: 2018.04.25 -> 2018.05.01
+Date: Tue, 05 Jun 2018 11:48:43 +0000
+Message-ID: <41482.patch.171aa0d90bcf@nixpkgs.nixlore.dev>
+In-Reply-To: <41482@nixpkgs.nixlore.dev>
+References: <41482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41482/commits/171aa0d90bcf497987b3d6737aafbde86a317de2
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-add a derivation for a the xearth tool
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4d6a14e915b8e2f4142eaf54c225bbce0d75dd87)
 ---
-sorry something went  please close this pull request
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41482
-base-commit: 5413bce5d3a839ef1b959118b656e9f597d40c3b
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 55c785b06da0..d2e490373da0 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -16,11 +16,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
+ 
+   pname = "youtube-dl";
+-  version = "2018.04.25";
++  version = "2018.05.01";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "17zxgwfcy7c6gdyxdgh02f5zi52gvmy0zpccfj6zjkhw5iqj1vbw";
++    sha256 = "1mpyqdyjip5a6nn8lj1kaaab4pj75js6i8qzgap8bmn0k46awb1n";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
