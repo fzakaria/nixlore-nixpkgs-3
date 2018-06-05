@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove libgsystem
-Date: Tue, 05 Jun 2018 17:07:17 +0000
-Message-ID: <40923.c394787345@nixpkgs.nixlore.dev>
-In-Reply-To: <40923@nixpkgs.nixlore.dev>
-References: <40923@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox: libgcc_s.so.1 must be installed for pthread_cancel to work.
+Date: Tue, 05 Jun 2018 18:21:52 +0000
+Message-ID: <41034.c394810962@nixpkgs.nixlore.dev>
+In-Reply-To: <41034@nixpkgs.nixlore.dev>
+References: <41034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40923#issuecomment-394787345
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41034#issuecomment-394810962
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no hurry, we can probably wait for a patch for https://github.com/ostreedev/ostree/issues/1592.
+Cannot reproduce the issue on NixOS x86_64-linux master @ dcfaef2b8ee59a7c329ae1d0a8cf8fe2a9556ccc
