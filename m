@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 2.3 -> 2.3.1
+Subject: Re: [PATCH 0/1] syncthing: 0.14.47 -> 0.14.48
 Date: Tue, 05 Jun 2018 23:09:11 +0000
-Message-ID: <41501.c394888795@nixpkgs.nixlore.dev>
-In-Reply-To: <41501@nixpkgs.nixlore.dev>
-References: <41501@nixpkgs.nixlore.dev>
+Message-ID: <41513.c394888796@nixpkgs.nixlore.dev>
+In-Reply-To: <41513@nixpkgs.nixlore.dev>
+References: <41513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41501#issuecomment-394888795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41513#issuecomment-394888796
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41501&attempt_id=2edca2eb-7412-429f-a8cf-b6edff022ca0)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41513&attempt_id=d68d2a40-293c-472b-9d7e-f5acf20a1bac)
 
-Attempted: xpra
+Attempted: syncthing
 
 Partial log (click to expand)
 ```
-   char *__pyx_v_a_2d_char_ptr_array[10][20];
-         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-cvardef.cpp:1074:10: warning: variable ‘__pyx_v_a_2d_char_ptr_ptr_array’ set but not used [-Wunused-but-set-variable]
-   char **__pyx_v_a_2d_char_ptr_ptr_array[10][20];
-          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-==============================
-building of '/nix/store/n3pfmiijz0b0gz8kv518ns8k9hmp32j2-python2.7-Cython-0.28.2.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/090ad1w9x3nyr7whn78lrv187197g38z-python2.7-rencode-git20150810.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/801q6rwr011143vdp862icc8px0v4sbx-xpra-2.3.1.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/801q6rwr011143vdp862icc8px0v4sbx-xpra-2.3.1.drv' failed
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/h4ya458k1kcphch5pxzm16v38l07qv7r-syncthing-0.14.48
+shrinking /nix/store/h4ya458k1kcphch5pxzm16v38l07qv7r-syncthing-0.14.48/bin/syncthing
+gzipping man pages under /nix/store/h4ya458k1kcphch5pxzm16v38l07qv7r-syncthing-0.14.48/share/man/
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/h4ya458k1kcphch5pxzm16v38l07qv7r-syncthing-0.14.48/lib  /nix/store/h4ya458k1kcphch5pxzm16v38l07qv7r-syncthing-0.14.48/bin
+patching script interpreter paths in /nix/store/h4ya458k1kcphch5pxzm16v38l07qv7r-syncthing-0.14.48
+checking for references to /build in /nix/store/h4ya458k1kcphch5pxzm16v38l07qv7r-syncthing-0.14.48...
+/nix/store/h4ya458k1kcphch5pxzm16v38l07qv7r-syncthing-0.14.48
 ```
