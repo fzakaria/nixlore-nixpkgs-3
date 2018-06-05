@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] springLobby: 0.255 -> 0.264
-Date: Tue, 05 Jun 2018 22:42:07 +0000
-Message-ID: <41508.c394883508@nixpkgs.nixlore.dev>
-In-Reply-To: <41508@nixpkgs.nixlore.dev>
-References: <41508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urh: 2.0.4 -> 2.1.0
+Date: Tue, 05 Jun 2018 22:47:52 +0000
+Message-ID: <41500.c394884646@nixpkgs.nixlore.dev>
+In-Reply-To: <41500@nixpkgs.nixlore.dev>
+References: <41500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41508#issuecomment-394883508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41500#issuecomment-394884646
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41508&attempt_id=a8f47673-7a44-460d-9ba7-e6823c68033a)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41500&attempt_id=3007822c-205f-4970-9b90-2513f2d7a0fd)
 
-Attempted: springLobby
+Attempted: urh
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/i6g7iand22k99ry0hjda1gs71amk9q11-springlobby-0.264/bin/springlobby
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/i6g7iand22k99ry0hjda1gs71amk9q11-springlobby-0.264
-shrinking /nix/store/i6g7iand22k99ry0hjda1gs71amk9q11-springlobby-0.264/bin/.springlobby-wrapped
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i6g7iand22k99ry0hjda1gs71amk9q11-springlobby-0.264/bin
-patching script interpreter paths in /nix/store/i6g7iand22k99ry0hjda1gs71amk9q11-springlobby-0.264
-checking for references to /build in /nix/store/i6g7iand22k99ry0hjda1gs71amk9q11-springlobby-0.264...
-/nix/store/i6g7iand22k99ry0hjda1gs71amk9q11-springlobby-0.264
+[5050/17529] CC obj/third_party/libvpx/bundled_libvpx/vpx_convolve8_neon.o
+[5051/17529] CC obj/third_party/libvpx/bundled_libvpx/vp9_tokenize.o
+[5052/17529] CC obj/third_party/libvpx/bundled_libvpx/vpx_convolve.o
+[5053/17529] CC obj/third_party/libvpx/bundled_libvpx/vp9_decodemv.o
+[5054/17529] CC obj/third_party/libvpx/bundled_libvpx/sum_squares.o
+[5055/17529] CXX obj/third_party/icu/bundled_icuuc/rbbinode.o
+building of '/nix/store/8k9240d1cfnv670s79d2c7n9vc2bs26h-qtwebengine-5.10.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/sxr2a9lr5xf5wwk4visyfhcsahpgz9p4-python3.6-PyQt-5.10.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/nn5xg730486ba4l65g1hr5iwnfkvdimz-urh-2.1.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/nn5xg730486ba4l65g1hr5iwnfkvdimz-urh-2.1.0.drv' failed
 ```
