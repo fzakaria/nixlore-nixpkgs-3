@@ -1,79 +1,48 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode-with-extensions not showing on rofi mode drun
-Date: Tue, 05 Jun 2018 01:09:29 +0000
-Message-ID: <41471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixops: make overrides build instead of failing with 'nixops-_version_-py2-none-any.whl is not a valid wheel filename'
+Date: Tue, 05 Jun 2018 02:05:02 +0000
+Message-ID: <41472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41471
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41472
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Rofi doesn't seem to find the application for VSCode even though the .desktop file seems to be there. It shows the command `code` when running `rofi -show run` but when running `rofi -show drun` it doesn't seem it show.
 
-```
-root@x> find / -type f -name "code.desktop"                                                                                                                                  ~
-/nix/store/9dj4yhpbc8c9y0gm60nzy44snwlfarjy-vscode-1.23.1/share/applications/code.desktop
-/nix/store/645l13nf2y001lms2m7am7ab4vbfaklr-code.desktop/share/applications/code.desktop
-```
+###### Motivation for this change
+I have a backlog of 3/4 PRs in my nixops repo and I got fed up with running ./dev-shell every time I wanted to use nixops. I wanted to install my fork instead but when overriding the src attribute of nixops I would end up with:
+'nixops-_version_-py2-none-any.whl is not a valid wheel filename'.
 
-### Steps to reproduce
-configuration.nix
-```
-in {
-  environment = {
-    systemPackages =
-    (with pkgs; [
-      ...
-      vscode
-      ...
-    ]);
-  };
-}
-```
-```
-rofi -show drun
-```
-configuration.nix
-```
-in {
-  environment = {
-    systemPackages =
-    (with pkgs; [
-      ...
-      vscode-with-extensions
-      ...
-    ]);
-  };
-}
-```
-```
-rofi -show drun
-```
+One workaround is https://github.com/grahamc/network/blob/master/shell.nix#L14
+It appears that nixops/release.nix has its own nix package. A better solution might
+be to move these changes back to nixpkgs.
 
-## Technical details
+###### Things done
+Make
 ```
-[1] root@x> nix-shell -p nix-info --run "nix-info -m"                                                                                                                        ~
-these paths will be fetched (0.56 MiB download, 2.75 MiB unpacked):
-  /nix/store/9yhr50rvn6sw3i1sky125p0fgyb2fr1r-bash-4.4-p19-man
-  /nix/store/fcvnn0gkdlg60z49rbp60dchvnrlg4fr-bash-4.4-p19-dev
-  /nix/store/fjazq1b9xkgjamx9g9wxsv0mcix1k2gw-bash-4.4-p19-dev
-  /nix/store/l9jc3w9q4wc6yn85yz8bdmjl1d52s05i-bash-4.4-p19-doc
-  /nix/store/lv10424kaqa9gxajpmq3qd8iydwqi6cw-bash-4.4-p19-info
-copying path '/nix/store/l9jc3w9q4wc6yn85yz8bdmjl1d52s05i-bash-4.4-p19-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/lv10424kaqa9gxajpmq3qd8iydwqi6cw-bash-4.4-p19-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/9yhr50rvn6sw3i1sky125p0fgyb2fr1r-bash-4.4-p19-man' from 'https://cache.nixos.org'...
-copying path '/nix/store/fcvnn0gkdlg60z49rbp60dchvnrlg4fr-bash-4.4-p19-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/fjazq1b9xkgjamx9g9wxsv0mcix1k2gw-bash-4.4-p19-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.43, NixOS, 18.09pre140958.696c6bed4e8 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.2`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+nixops-dev = super.nixops.overrideAttrs ( src: {
+    name = "nixops-dev";
+    src = myCustomFork...;
+  });
 ```
+installable.
+
+The changes seem to break the documentation generation but as I know nothing about this and it seemed a bit complex (plus I know the doc system changed recently), I would appreciate it someone knowledgeable in the area could provide a patch @grahamc ?
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41471
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41472
+base-commit: 84440379bade6fc7c42b11377e0595e6c3ff7117
