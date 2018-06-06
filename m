@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutemaze: 1.2.2 -> 1.2.3
-Date: Wed, 06 Jun 2018 12:50:11 +0000
-Message-ID: <41572.c395056711@nixpkgs.nixlore.dev>
-In-Reply-To: <41572@nixpkgs.nixlore.dev>
-References: <41572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpica-tools: 20180508 -> 20180531
+Date: Wed, 06 Jun 2018 12:50:16 +0000
+Message-ID: <41575.c395056739@nixpkgs.nixlore.dev>
+In-Reply-To: <41575@nixpkgs.nixlore.dev>
+References: <41575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41572#issuecomment-395056711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41575#issuecomment-395056739
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41572&attempt_id=d5194efe-4552-417b-a37f-29f9a41a56d7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41575&attempt_id=bcc17f84-37b5-44fe-bba1-01f9fe262e99)
 
-Attempted: cutemaze
+Attempted: acpica-tools
 
 Partial log (click to expand)
 ```
-clang++ -stdlib=libc++ -o CuteMaze.app/Contents/MacOS/CuteMaze build/board.o build/cell.o build/locale_dialog.o build/main.o build/maze.o build/new_game_dialog.o build/path.o build/scores.o build/settings.o build/solver.o build/theme.o build/window.o build/qrc_icons.o build/qrc_theme.o build/qrc_preview.o build/moc_board.o build/moc_locale_dialog.o build/moc_new_game_dialog.o build/moc_scores.o build/moc_settings.o build/moc_window.o   -lQt5Svg -L/lib -framework DiskArbitration -framework IOKit -lQt5Widgets -lQt5Gui -lQt5Core -framework OpenGL -framework AGL
-installing
-install flags: SHELL=/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/bash install
-make: Nothing to be done for 'install'.
-post-installation fixup
-strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/ymxbix0zwqn23c7zfgn576wczck55c5d-cutemaze-1.2.3
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/ymxbix0zwqn23c7zfgn576wczck55c5d-cutemaze-1.2.3
+shrinking /nix/store/x1sw7fxqaqayhy9hyvh57xc2zjg5d4yw-acpica-tools-20180531/bin/acpidump
+shrinking /nix/store/x1sw7fxqaqayhy9hyvh57xc2zjg5d4yw-acpica-tools-20180531/bin/acpiexec
+shrinking /nix/store/x1sw7fxqaqayhy9hyvh57xc2zjg5d4yw-acpica-tools-20180531/bin/acpihelp
+shrinking /nix/store/x1sw7fxqaqayhy9hyvh57xc2zjg5d4yw-acpica-tools-20180531/bin/acpinames
+shrinking /nix/store/x1sw7fxqaqayhy9hyvh57xc2zjg5d4yw-acpica-tools-20180531/bin/acpixtract
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/x1sw7fxqaqayhy9hyvh57xc2zjg5d4yw-acpica-tools-20180531/bin
+patching script interpreter paths in /nix/store/x1sw7fxqaqayhy9hyvh57xc2zjg5d4yw-acpica-tools-20180531
+checking for references to /build in /nix/store/x1sw7fxqaqayhy9hyvh57xc2zjg5d4yw-acpica-tools-20180531...
+/nix/store/x1sw7fxqaqayhy9hyvh57xc2zjg5d4yw-acpica-tools-20180531
 ```
