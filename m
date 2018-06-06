@@ -1,42 +1,31 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cabal-install and hackage-security try to use different Cabal versions (GHC 8.4.x)
-Date: Wed, 06 Jun 2018 14:48:27 +0000
-Message-ID: <41588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.h5py: 2.7.1 -> 2.8.0
+Date: Wed, 06 Jun 2018 15:01:48 +0000
+Message-ID: <41581.c395100882@nixpkgs.nixlore.dev>
+In-Reply-To: <41581@nixpkgs.nixlore.dev>
+References: <41581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41588
-X-GitHub-Login: cocreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41581#issuecomment-395100882
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41581&attempt_id=774cf021-1883-4644-af41-10f932df1ca6)
 
-Trying to build `cabal-install` with GHC 8.4.3 (and 8.4.2) fails because `hackage-security` and `cabal-install` try to use a different version of `Cabal` which leads to the following error:
+Attempted: pythonPackages.h5py, python3Packages.h5py
+
+Partial log (click to expand)
 ```
-Warning:
-    This package indirectly depends on multiple versions of the same package. This is very likely to cause a compile failure.
-      package cabal-install (cabal-install-2.2.0.0) requires Cabal-2.2.0.1
-      package hackage-security (hackage-security-0.5.3.0-2nbBGnz0c9K55PQzv6EY1) requires Cabal-2.2.0.1-302vnEvwKgd3FEKLIV6HbI
+khavkine1.cpp: In function ‘PyObject* __pyx_f_9khavkine1___pyx_unpickle_T__set_state(__pyx_obj_9khavkine1_T*, PyObject*)’:
+khavkine1.cpp:1914:7: warning: ‘__pyx_t_2’ may be used uninitialized in this function [-Wmaybe-uninitialized]
+   int __pyx_t_2[1];
+       ^~~~~~~~~
+==============================
+building of '/nix/store/n3pfmiijz0b0gz8kv518ns8k9hmp32j2-python2.7-Cython-0.28.2.drv' timed out after 3600 seconds
+building of '/nix/store/zv7lw4zimiab12abjx26c7l6djv037mq-python3.6-Cython-0.28.2.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/fxjqw37jvzhf2qj4b1l8clib5xmn7swv-python2.7-h5py-2.8.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/m9b6z19p9aj8rx47yhm88szv4pcsymab-python3.6-h5py-2.8.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/fxjqw37jvzhf2qj4b1l8clib5xmn7swv-python2.7-h5py-2.8.0.drv', '/nix/store/m9b6z19p9aj8rx47yhm88szv4pcsymab-python3.6-h5py-2.8.0.drv' failed
 ```
-You can find the full log (and the `default.nix` that initially caused this error but as mentioned in the steps to reproduce below, you don’t need this) at https://gist.github.com/cocreature/12a4d80cfe5c73aa6ec36b7add413e4b.
-
-I am not overriding anything in any of those three packages so I’m not sure how this happens.
-
-### Steps to reproduce
-
-Run `NIX_PATH=nixpkgs=/path/to/nixpkgs nix-shell -p 'with import <nixpkgs> {}; haskell.packages.ghc843.cabal-install'` with nixpkgs at commit 3b1e15140c574c01ae25835b934fe71be3376877 (the most recent as of a few hours ago).
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.16.12-1-ARCH, Arch Linux, noversion`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.2`
- - channels(moritz): `""`
- - channels(root): `"nixpkgs-18.09pre140156.0e6fb50954b"`
- - nixpkgs: `/home/moritz/code/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41588
