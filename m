@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-applets: 1.20.1 -> 1.20.2
-Date: Wed, 06 Jun 2018 07:58:55 +0000
-Message-ID: <41546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-applets: 1.20.1 -> 1.20.2
+Date: Wed, 06 Jun 2018 07:58:56 +0000
+Message-ID: <41546.patch.44bf0c622621@nixpkgs.nixlore.dev>
+In-Reply-To: <41546@nixpkgs.nixlore.dev>
+References: <41546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41546/commits/44bf0c6226210d0c8c0dcf4dff325f5c0cab9ab2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.20.2 with grep in /nix/store/ll379k2bj134fdja5l40wl49d1zzyj5v-mate-applets-1.20.2
 - directory tree listing: https://gist.github.com/8917b9a2989aa781cfe8f2a3b86c8821
 - du listing: https://gist.github.com/867b59527b5cda0652968142a6f9ef54
-
-
-meta.description for mate.mate-applets is: '"Applets for use with the MATE panel"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 44bf0c6226210d0c8c0dcf4dff325f5c0cab9ab2 && nix-shell --pure -I nixpkgs=. -p mate.mate-applets
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41546
-base-commit: 0b97cb69f3b62e7cb4a482744ffdf6c17617b733
+ pkgs/desktops/mate/mate-applets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-applets/default.nix b/pkgs/desktops/mate/mate-applets/default.nix
+index b9f9e0ece35d..f154829c4cb5 100644
+--- a/pkgs/desktops/mate/mate-applets/default.nix
++++ b/pkgs/desktops/mate/mate-applets/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-applets-${version}";
+-  version = "1.20.1";
++  version = "1.20.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1a119g49sr7jrd8i32bw7sn2qlsg3sdiwqdb2v36bm2999j261wc";
++    sha256 = "0c860yxbphpvci281gj78ipw1rvcka4rr0bxwvg0nkpangdhj9ls";
+   };
+ 
+   nativeBuildInputs = [
