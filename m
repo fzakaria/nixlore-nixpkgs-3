@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elfutils: 0.170 -> 0.171
-Date: Wed, 06 Jun 2018 12:19:11 +0000
-Message-ID: <41574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elfutils: 0.170 -> 0.171
+Date: Wed, 06 Jun 2018 12:19:12 +0000
+Message-ID: <41574.patch.0ac4bae6ef5f@nixpkgs.nixlore.dev>
+In-Reply-To: <41574@nixpkgs.nixlore.dev>
+References: <41574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41574/commits/0ac4bae6ef5fe0c59bc5264ee1dcdaa90ac40905
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,25 +40,25 @@ These checks were done:
 - found 0.171 with grep in /nix/store/742pb58l3dabnraf988m4xvmccqyf85w-elfutils-0.171
 - directory tree listing: https://gist.github.com/a9aa0114a736db7e1428e99f018ccd37
 - du listing: https://gist.github.com/4fed4bdee872b7435662455c93469b5d
-
-
-meta.description for elfutils is: '"A set of utilities to handle ELF objects"'.
-
-cc @edolstra for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 0ac4bae6ef5fe0c59bc5264ee1dcdaa90ac40905 && nix-shell --pure -I nixpkgs=. -p elfutils
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41574
-base-commit: cf035b26a6fe6a573997c8829478422b7b131914
+ pkgs/development/tools/misc/elfutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index e89aba67999e..9ccac251ab89 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -3,11 +3,11 @@
+ # TODO: Look at the hardcoded paths to kernel, modules etc.
+ stdenv.mkDerivation rec {
+   name = "elfutils-${version}";
+-  version = "0.170";
++  version = "0.171";
+ 
+   src = fetchurl {
+     url = "https://sourceware.org/elfutils/ftp/${version}/${name}.tar.bz2";
+-    sha256 = "0rp0r54z44is49c594qy7hr211nhb00aa5y7z74vsybbaxslg10z";
++    sha256 = "0rph73czyhg7rv1vxrkyf9k12vscyxd688yw36xs7l75zzn87s6c";
+   };
+ 
+   patches = ./debug-info-from-env.patch;
