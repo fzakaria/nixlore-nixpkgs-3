@@ -1,15 +1,31 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bumblebee: fix libbsd dependency
-Date: Wed, 06 Jun 2018 15:05:00 +0000
-Message-ID: <41587.closed.1528297500@nixpkgs.nixlore.dev>
-In-Reply-To: <41587@nixpkgs.nixlore.dev>
-References: <41587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfutils: 0.170 -> 0.171
+Date: Wed, 06 Jun 2018 15:06:39 +0000
+Message-ID: <41574.c395102659@nixpkgs.nixlore.dev>
+In-Reply-To: <41574@nixpkgs.nixlore.dev>
+References: <41574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41587
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41574#issuecomment-395102659
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41574&attempt_id=f21cfd0b-8b94-46e2-b4f1-016d2ded720f)
+
+Attempted: elfutils
+
+Partial log (click to expand)
+```
+shrinking /nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171/lib/elfutils/libebl_i386-0.171.so
+shrinking /nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171/lib/libasm-0.171.so
+shrinking /nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171/lib/libdw-0.171.so
+shrinking /nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171/lib/libelf-0.171.so
+strip is /nix/store/3ki967c3ij4zi1q9ycc3g1vfwr608nrb-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171/lib  /nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171/bin
+patching script interpreter paths in /nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171
+/nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171/bin/eu-make-debug-archive: interpreter directive changed from "/bin/sh" to "/nix/store/252xdg4j71784qsxkq26kh97cbydn9pp-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171...
+/nix/store/x0zhi247n5wwdkfiq43izcc75bzqpj61-elfutils-0.171
+```
