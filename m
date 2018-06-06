@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Better dconf support, and removal from packages
-Date: Mon, 07 May 2018 22:42:00 +0000
-Message-ID: <11239.c387228977@nixpkgs.nixlore.dev>
-In-Reply-To: <11239@nixpkgs.nixlore.dev>
-References: <11239@nixpkgs.nixlore.dev>
+Subject: Re: The state of Emacs
+Date: Wed, 06 Jun 2018 15:03:44 +0000
+Message-ID: <11503.c395101602@nixpkgs.nixlore.dev>
+In-Reply-To: <11503@nixpkgs.nixlore.dev>
+References: <11503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11239#issuecomment-387228977
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-395101602
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still an issue with many GTK applications. A general fix would be great instead of fixing every single one separately.
+@oxij & @ttuegel: How often do we actually generate the melpa/melpaStable/elpa package sets?
