@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lttng-tools: 2.10.3 -> 2.10.4
-Date: Wed, 06 Jun 2018 07:22:29 +0000
-Message-ID: <41539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lttng-tools: 2.10.3 -> 2.10.4
+Date: Wed, 06 Jun 2018 07:22:30 +0000
+Message-ID: <41539.patch.8d19f7feba8b@nixpkgs.nixlore.dev>
+In-Reply-To: <41539@nixpkgs.nixlore.dev>
+References: <41539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41539/commits/8d19f7feba8bd42a2fcb2322c3c7752d20094c6b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,25 @@ These checks were done:
 - found 2.10.4 with grep in /nix/store/dkn45wpwlqz4afidp3f2z9gf4a2k331a-lttng-tools-2.10.4
 - directory tree listing: https://gist.github.com/e4d67a251f6e4d55bef4903a618d4c77
 - du listing: https://gist.github.com/5a95c60b995446339306ed79d3eee027
-
-
-meta.description for lttng-tools is: '"Tracing tools (kernel + user space) for Linux"'.
-
-cc @bjornfor for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8d19f7feba8bd42a2fcb2322c3c7752d20094c6b && nix-shell --pure -I nixpkgs=. -p lttng-tools
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41539
-base-commit: 832973d1791cacedb22f3ee4be87c4c84288f581
+ pkgs/development/tools/misc/lttng-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/lttng-tools/default.nix b/pkgs/development/tools/misc/lttng-tools/default.nix
+index 8294b68126fc..6be23c171a6a 100644
+--- a/pkgs/development/tools/misc/lttng-tools/default.nix
++++ b/pkgs/development/tools/misc/lttng-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lttng-tools-${version}";
+-  version = "2.10.3";
++  version = "2.10.4";
+ 
+   src = fetchurl {
+     url = "https://lttng.org/files/lttng-tools/${name}.tar.bz2";
+-    sha256 = "0x3b6jps053s9pxc7bslj5qsn2z53yf0fk9pcrmxjf9yri17n3qr";
++    sha256 = "1p3y7p8m5i5f8qvsib4da2m41rkw7pamvsngplh7wspgvg0zxvay";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
