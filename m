@@ -1,38 +1,69 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Restore freedesktop libbsd
-Date: Wed, 06 Jun 2018 03:53:22 +0000
-Message-ID: <41522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "libbsd-freedesktop: re-init at 0.9.1, use for samba"
+Date: Wed, 06 Jun 2018 03:53:23 +0000
+Message-ID: <41522.patch.13170a9694fc@nixpkgs.nixlore.dev>
+In-Reply-To: <41522@nixpkgs.nixlore.dev>
+References: <41522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41522/commits/13170a9694fc7b77501425b20c50e8d3b7221f45
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-netbsd.compat does not provide include files that are provided by libbsd [1], and it
-encumbers its transitive dependents with an obligatory include file that setups
-BSD-compatible C environment [2].
-
-[1] https://github.com/NixOS/nixpkgs/pull/41320#issuecomment-394922277
-[2] https://github.com/NixOS/nixpkgs/pull/41320#issuecomment-394928845
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Tested by building previously broken acme-client, hfsprogs, radiotray-ng.
-
+This reverts commit 8b5ed12952300846928555b20fc10893f9df3965.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41522
-base-commit: 907d1dee67f9422b107e34e11aac43148490666f
+ pkgs/development/libraries/libbsd/default.nix | 21 -------------------
+ pkgs/top-level/all-packages.nix               |  3 ---
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libbsd/default.nix
+
+diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
+deleted file mode 100644
+index 114d3209b58a..000000000000
+--- a/pkgs/development/libraries/libbsd/default.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ stdenv, fetchurl }:
+-
+-stdenv.mkDerivation rec {
+-  name = "libbsd-${version}";
+-  version = "0.9.1";
+-
+-  src = fetchurl {
+-    url = "http://libbsd.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "1957w2wi7iqar978qlfsm220dwywnrh5m58nrnn9zmi74ds3bn2n";
+-  };
+-
+-  patches = [];
+-
+-  meta = with stdenv.lib; {
+-    description = "Common functions found on BSD systems, Freedesktop fork";
+-    homepage = https://libbsd.freedesktop.org/;
+-    license = licenses.bsd3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ raskin ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc29d48760b8..c700f37fed9c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12963,7 +12963,6 @@ with pkgs;
+ 
+   samba4 = callPackage ../servers/samba/4.x.nix {
+     python = python2;
+-    libbsd = libbsd-freedesktop;
+   };
+ 
+   sambaMaster = callPackage ../servers/samba/master.nix { };
+@@ -21532,8 +21531,6 @@ with pkgs;
+ 
+   libbsd = netbsd.compat;
+ 
+-  libbsd-freedesktop = callPackage ../development/libraries/libbsd {};
+-
+   inherit (recurseIntoAttrs (callPackages ../os-specific/bsd { }))
+           netbsd;
+ 
