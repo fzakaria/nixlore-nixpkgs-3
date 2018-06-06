@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qmmp: 1.2.1 -> 1.2.2
-Date: Wed, 06 Jun 2018 05:02:22 +0000
-Message-ID: <41525.c394940838@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jun 2018 05:06:08 +0000
+Message-ID: <41525.c394941356@nixpkgs.nixlore.dev>
 In-Reply-To: <41525@nixpkgs.nixlore.dev>
 References: <41525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41525#issuecomment-394940838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41525#issuecomment-394941356
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41525&attempt_id=dfe150f3-0cf3-4911-83b3-5801221aaad9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41525&attempt_id=903586c9-0f6a-4bb6-97f8-573893673ded)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: qmmp
+Attempted: qmmp
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2/lib/qmmp/Input/libvorbis.so
+shrinking /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2/lib/qmmp/Input/libwildmidi.so
+shrinking /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2/lib/qmmp/Input/libflac.so
+shrinking /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2/lib/qmmp/Input/libmad.so
+shrinking /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2/lib/libqmmpui.so.1.2.2
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2/lib  /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2/bin
+patching script interpreter paths in /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2
+checking for references to /build in /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2...
+postPatchMkspecs
 ```
