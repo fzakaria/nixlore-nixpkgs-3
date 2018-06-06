@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debootstrap: 1.0.100 -> 1.0.101
-Date: Wed, 06 Jun 2018 12:15:53 +0000
-Message-ID: <41573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] debootstrap: 1.0.100 -> 1.0.101
+Date: Wed, 06 Jun 2018 12:15:54 +0000
+Message-ID: <41573.patch.eda28b46a6e6@nixpkgs.nixlore.dev>
+In-Reply-To: <41573@nixpkgs.nixlore.dev>
+References: <41573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41573/commits/eda28b46a6e6c6ff8b914822467411bc3d51a932
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 1.0.101 with grep in /nix/store/x9xnb4bkg9h18iz4xvjsqwq1yzy7y4fg-debootstrap-1.0.101
 - directory tree listing: https://gist.github.com/ff456a293ac749e2bb7a78fd6cf95906
 - du listing: https://gist.github.com/57824cbc8d981aa24e5d98ca35e86053
-
-
-meta.description for debootstrap is: '"Tool to create a Debian system in a chroot"'.
-
-cc @marcweber for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout eda28b46a6e6c6ff8b914822467411bc3d51a932 && nix-shell --pure -I nixpkgs=. -p debootstrap
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41573
-base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
+ pkgs/tools/misc/debootstrap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/debootstrap/default.nix b/pkgs/tools/misc/debootstrap/default.nix
+index d12038a707d2..bf4319759fb6 100644
+--- a/pkgs/tools/misc/debootstrap/default.nix
++++ b/pkgs/tools/misc/debootstrap/default.nix
+@@ -4,13 +4,13 @@
+ # There is also cdebootstrap now. Is that easier to maintain?
+ stdenv.mkDerivation rec {
+   name = "debootstrap-${version}";
+-  version = "1.0.100";
++  version = "1.0.101";
+ 
+   src = fetchurl {
+     # git clone git://git.debian.org/d-i/debootstrap.git
+     # I'd like to use the source. However it's lacking the lanny script ? (still true?)
+     url = "mirror://debian/pool/main/d/debootstrap/debootstrap_${version}.tar.gz";
+-    sha256 = "0jmwf26sq4bkdz6wi0dcjsrfkg8c8k3xdhi11xp6cdrw6qpw82ws";
++    sha256 = "1p1a81s8hq73byd7256iljdls389x2q7w6srgrgfmx5bl1csnzp3";
+   };
+ 
+   buildInputs = [ dpkg gettext gawk perl ];
