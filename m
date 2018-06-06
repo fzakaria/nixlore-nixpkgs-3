@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lttng-tools: 2.10.3 -> 2.10.4
-Date: Wed, 06 Jun 2018 07:41:42 +0000
-Message-ID: <41539.c394972593@nixpkgs.nixlore.dev>
-In-Reply-To: <41539@nixpkgs.nixlore.dev>
-References: <41539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] at-spi2-atk, at-spi2-core, clutter-gtk, fribidi: updates, build with meson, adding updareScript
+Date: Wed, 06 Jun 2018 07:49:52 +0000
+Message-ID: <41365.rc193321109@nixpkgs.nixlore.dev>
+In-Reply-To: <41365.patch.d4e524320760@nixpkgs.nixlore.dev>
+References: <41365@nixpkgs.nixlore.dev> <41365.patch.d4e524320760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41539#issuecomment-394972593
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41365#discussion_r193321109
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41539&attempt_id=f51c2046-f38e-4693-aec4-02c5334c7db9)
+> diff --git a/pkgs/development/libraries/at-spi2-atk/default.nix b/pkgs/development/libraries/at-spi2-atk/default.nix
+> @@ -1,24 +1,45 @@
+> [...]
+>  
+>  stdenv.mkDerivation rec {
+> -  versionMajor = "2.26";
+> -  versionMinor = "1";
+> -  moduleName   = "at-spi2-atk";
+> -  name = "${moduleName}-${versionMajor}.${versionMinor}";
+> +  name = "${pName}-${version}";
+> +  pName = "at-spi2-atk";
 
-Attempted: lttng-tools
-
-Partial log (click to expand)
-```
-shrinking /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4/bin/lttng-relayd
-shrinking /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4/bin/lttng-crash
-shrinking /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4/bin/lttng
-shrinking /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4/lib/lttng/libexec/lttng-consumerd
-shrinking /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4/lib/liblttng-ctl.so.0.0.0
-gzipping man pages under /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4/share/man/
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4/lib  /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4/bin
-patching script interpreter paths in /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4
-checking for references to /build in /nix/store/0qhhv287185cnjbf6rbdz0hsmxsc4l5s-lttng-tools-2.10.4...
-```
+Most packages use lowercase `pname; consider using it here as well for consistency.
