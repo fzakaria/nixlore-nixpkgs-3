@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: 5.2.3 -> 5.2.4
-Date: Wed, 06 Jun 2018 00:29:11 +0000
-Message-ID: <41505.c394902183@nixpkgs.nixlore.dev>
-In-Reply-To: <41505@nixpkgs.nixlore.dev>
-References: <41505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmr-stak: 2.4.3 -> 2.4.4
+Date: Wed, 06 Jun 2018 00:29:24 +0000
+Message-ID: <41506.c394902218@nixpkgs.nixlore.dev>
+In-Reply-To: <41506@nixpkgs.nixlore.dev>
+References: <41506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41505#issuecomment-394902183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41506#issuecomment-394902218
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41505&attempt_id=13c24ec7-5a01-4204-9db4-18f4615b66f6)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41506&attempt_id=2b7dadc9-0fc1-4243-b855-32ddb6b4bd20)
 
-Attempted: gnuplot
+The following builds were skipped because they don't evaluate on x86_64-darwin: xmr-stak
 
 Partial log (click to expand)
 ```
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-gnuplot-5.2.4.drv-0/gnuplot-5.2.4'
-make[1]: Leaving directory '/private/tmp/nix-build-gnuplot-5.2.4.drv-0/gnuplot-5.2.4'
-glibPreFixupPhase
-post-installation fixup
-gzipping man pages under /nix/store/ril8a15dxkiigak4gah58316zglam7km-gnuplot-5.2.4/share/man/
-strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ril8a15dxkiigak4gah58316zglam7km-gnuplot-5.2.4/libexec  /nix/store/ril8a15dxkiigak4gah58316zglam7km-gnuplot-5.2.4/bin
-patching script interpreter paths in /nix/store/ril8a15dxkiigak4gah58316zglam7km-gnuplot-5.2.4
-/nix/store/ril8a15dxkiigak4gah58316zglam7km-gnuplot-5.2.4
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
