@@ -1,15 +1,22 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-keyring doesn't pass check phase
-Date: Wed, 06 Jun 2018 20:20:44 +0000
-Message-ID: <41407.closed.1528316444@nixpkgs.nixlore.dev>
-In-Reply-To: <41407@nixpkgs.nixlore.dev>
-References: <41407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Small improvements to the docker registry module
+Date: Wed, 06 Jun 2018 20:29:14 +0000
+Message-ID: <41478.rc193548391@nixpkgs.nixlore.dev>
+In-Reply-To: <41478.rc193013296@nixpkgs.nixlore.dev>
+References: <41478@nixpkgs.nixlore.dev> <41478.rc193013296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41407
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41478#discussion_r193548391
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/misc/docker-registry.nix b/nixos/modules/services/misc/docker-registry.nix
+> @@ -119,6 +119,7 @@ in {
+>  
+>        serviceConfig = {
+>          User = "docker-registry";
+> +        AmbientCapabilities = "cap_net_bind_service";
+
+done that, tnx, nice addition
