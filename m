@@ -1,29 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] [WIP] julia 0.7
-Date: Wed, 06 Jun 2018 10:18:55 +0000
-Message-ID: <41499.rc193362978@nixpkgs.nixlore.dev>
-In-Reply-To: <41499.rc193341325@nixpkgs.nixlore.dev>
-References: <41499@nixpkgs.nixlore.dev> <41499.rc193341325@nixpkgs.nixlore.dev>
+Subject: Re: Move from GitHub long-term
+Date: Wed, 06 Jun 2018 10:19:18 +0000
+Message-ID: <41448.c395019906@nixpkgs.nixlore.dev>
+In-Reply-To: <41448@nixpkgs.nixlore.dev>
+References: <41448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#discussion_r193362978
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-395019906
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/0.7.nix b/pkgs/development/compilers/julia/0.7.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +      "JULIA_CPU_TARGET=${cpuTarget}"
-> +      "PREFIX=$(out)"
-> +      "prefix=$(out)"
-> +      "SHELL=${stdenv.shell}"
-> +
-> +      "USE_SYSTEM_BLAS=1"
-> +      "USE_BLAS64=${if openblas.blas64 then "1" else "0"}"
-> +      "LIBBLAS=-lopenblas"
-
-@. rand(10000,10000)^11 * rand(10000,10000)
-
-100% on all 4 CPUs
+I've reframed the issue title to only be concerned about long-term decision, and de facto discussion still continues, so reopening just to keep this option on the table.
