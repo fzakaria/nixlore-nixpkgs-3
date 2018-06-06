@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.0.4 -> 2.1.0
-Date: Wed, 06 Jun 2018 00:26:57 +0000
-Message-ID: <41500.c394901865@nixpkgs.nixlore.dev>
-In-Reply-To: <41500@nixpkgs.nixlore.dev>
-References: <41500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireless-regdb: 2018.05.09 -> 2018.05.31
+Date: Wed, 06 Jun 2018 00:27:14 +0000
+Message-ID: <41502.c394901907@nixpkgs.nixlore.dev>
+In-Reply-To: <41502@nixpkgs.nixlore.dev>
+References: <41502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41500#issuecomment-394901865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41502#issuecomment-394901907
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41500&attempt_id=07868fc5-1ca4-4d86-8a06-fe3faee983bd)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41502&attempt_id=9cc55a83-b44c-4738-b8cf-5cebda712b28)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: urh
+Attempted: wireless-regdb
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+install -m 644 -t /nix/store/bw97ih00y41jbjf2zr6jjvkj23nswgkz-wireless-regdb-2018.05.31//lib/crda/ regulatory.bin
+install -m 644 -t /nix/store/bw97ih00y41jbjf2zr6jjvkj23nswgkz-wireless-regdb-2018.05.31//lib/firmware regulatory.db regulatory.db.p7s
+install -m 755 -d /nix/store/bw97ih00y41jbjf2zr6jjvkj23nswgkz-wireless-regdb-2018.05.31//share/man//man5/
+install -m 644 -t /nix/store/bw97ih00y41jbjf2zr6jjvkj23nswgkz-wireless-regdb-2018.05.31//share/man//man5/ regulatory.bin.5.gz regulatory.db.5.gz
+post-installation fixup
+gzipping man pages under /nix/store/bw97ih00y41jbjf2zr6jjvkj23nswgkz-wireless-regdb-2018.05.31/share/man/
+strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bw97ih00y41jbjf2zr6jjvkj23nswgkz-wireless-regdb-2018.05.31/lib
+patching script interpreter paths in /nix/store/bw97ih00y41jbjf2zr6jjvkj23nswgkz-wireless-regdb-2018.05.31
+/nix/store/bw97ih00y41jbjf2zr6jjvkj23nswgkz-wireless-regdb-2018.05.31
 ```
