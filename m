@@ -1,34 +1,31 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] [WIP] julia 0.7
-Date: Wed, 06 Jun 2018 09:46:51 +0000
-Message-ID: <41499.rc193354199@nixpkgs.nixlore.dev>
-In-Reply-To: <41499.rc193341325@nixpkgs.nixlore.dev>
-References: <41499@nixpkgs.nixlore.dev> <41499.rc193341325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmiutil: 3.1.0 -> 3.1.1
+Date: Wed, 06 Jun 2018 09:47:47 +0000
+Message-ID: <41553.c395011645@nixpkgs.nixlore.dev>
+In-Reply-To: <41553@nixpkgs.nixlore.dev>
+References: <41553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#discussion_r193354199
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41553#issuecomment-395011645
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/0.7.nix b/pkgs/development/compilers/julia/0.7.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +      "JULIA_CPU_TARGET=${cpuTarget}"
-> +      "PREFIX=$(out)"
-> +      "prefix=$(out)"
-> +      "SHELL=${stdenv.shell}"
-> +
-> +      "USE_SYSTEM_BLAS=1"
-> +      "USE_BLAS64=${if openblas.blas64 then "1" else "0"}"
-> +      "LIBBLAS=-lopenblas"
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41553&attempt_id=494ebe4f-1889-409f-b745-4781d7d21826)
 
-It's compiled with 
+The following builds were skipped because they don't evaluate on x86_64-darwin: ipmiutil
 
-```      "FC=gfortran"
-      ''PREFIX="''$(out)"''
-      "NUM_THREADS=64"
-      "INTERFACE64=${if blas64 then "1" else "0"}"
-      "NO_STATIC=1"
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
