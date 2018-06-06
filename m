@@ -1,42 +1,31 @@
-From: "Melanie Sigl" <melanie.sigl@fau.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add myself as maintainer
-Date: Wed, 06 Jun 2018 08:23:40 +0000
-Message-ID: <41549.patch.941cfe9631b1@nixpkgs.nixlore.dev>
-In-Reply-To: <41549@nixpkgs.nixlore.dev>
-References: <41549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-applets: 1.20.1 -> 1.20.2
+Date: Wed, 06 Jun 2018 08:23:55 +0000
+Message-ID: <41546.c394985368@nixpkgs.nixlore.dev>
+In-Reply-To: <41546@nixpkgs.nixlore.dev>
+References: <41546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41549/commits/941cfe9631b18818ada3e30c8e95d3997ff259c8
-X-GitHub-Login: melsigl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41546#issuecomment-394985368
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41546&attempt_id=681fe5c1-ffe6-4e81-a117-3e84a891aca1)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 782a3ee6aadd..c9dcf4d23f49 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -96,6 +96,7 @@
-     github = "KibaFox";
-     name = "Kiba Fox";
-   };
-+  
-   MP2E = {
-     email = "MP2E@archlinux.us";
-     github = "MP2E";
-@@ -2363,6 +2364,11 @@
-     github = "mdaiter";
-     name = "Matthew S. Daiter";
-   };
-+  melsigl = {
-+    email = "melanie.bianca.sigl@gmail.com";
-+    github = "melsigl";
-+    name = "Melanie B. Sigl";
-+  };
-   meditans = {
-     email = "meditans@gmail.com";
-     github = "meditans";
+The following builds were skipped because they don't evaluate on x86_64-darwin: mate.mate-applets
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
