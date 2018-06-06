@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkcs11helper: 1.22 -> 1.23
-Date: Wed, 06 Jun 2018 05:23:55 +0000
-Message-ID: <41530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkcs11helper: 1.22 -> 1.23
+Date: Wed, 06 Jun 2018 05:23:56 +0000
+Message-ID: <41530.patch.96bb40dbd9c7@nixpkgs.nixlore.dev>
+In-Reply-To: <41530@nixpkgs.nixlore.dev>
+References: <41530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41530/commits/96bb40dbd9c791c3605a94da380d4750084ee7c5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,27 @@ These checks were done:
 - found 1.23 with grep in /nix/store/njd3rr6rvfss4xm4slpj7pxcp7ydlkxx-pkcs11-helper-1.23
 - directory tree listing: https://gist.github.com/dfd004f45e4a3e63bf0656538040eb38
 - du listing: https://gist.github.com/197b03678f9126503098e42ad217a12b
-
-
-meta.description for pkcs11helper is: '"Library that simplifies the interaction with PKCS#11 providers"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 96bb40dbd9c791c3605a94da380d4750084ee7c5 && nix-shell --pure -I nixpkgs=. -p pkcs11helper
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41530
-base-commit: e32cdcb7e6250dcc555fe1ac38197cfcb37954be
+ pkgs/development/libraries/pkcs11helper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pkcs11helper/default.nix b/pkgs/development/libraries/pkcs11helper/default.nix
+index 1a1bb1800cf2..0c5d5e22e696 100644
+--- a/pkgs/development/libraries/pkcs11helper/default.nix
++++ b/pkgs/development/libraries/pkcs11helper/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pkcs11-helper-${version}";
+-  version = "1.22";
++  version = "1.23";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenSC";
+     repo = "pkcs11-helper";
+     rev = "${name}";
+-    sha256 = "01v3zv6sr5phqhr2f21fl2rmcnmkp9518dkq82g1v2y9ysjksg7q";
++    sha256 = "1m3fp3v6c903cs36bvvg0h65p1sdamsmzy13ww0zyvplcycarz0n";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
