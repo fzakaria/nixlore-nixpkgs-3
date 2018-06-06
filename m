@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Mint: 2018-05-27 -> 0.0.3
-Date: Wed, 06 Jun 2018 19:59:48 +0000
-Message-ID: <41554.c395194626@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jun 2018 20:01:49 +0000
+Message-ID: <41554.c395195229@nixpkgs.nixlore.dev>
 In-Reply-To: <41554@nixpkgs.nixlore.dev>
 References: <41554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41554#issuecomment-395194626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41554#issuecomment-395195229
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41554&attempt_id=a6b14003-f044-4ee7-93c8-248ccd06fcd4)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41554&attempt_id=c5f1c197-9d41-46db-9936-c6ac5ca0000f)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: mint
+The following builds were skipped because they don't evaluate on x86_64-darwin: mint
 
 Partial log (click to expand)
 ```
