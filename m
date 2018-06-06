@@ -1,34 +1,39 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "gdk-pixbuf: make loaders builtin on Darwin"
-Date: Wed, 06 Jun 2018 10:10:12 +0000
-Message-ID: <41559.patch.14987c6336ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Revert "gdk-pixbuf: patch library rpath references on darwin"
+Date: Wed, 06 Jun 2018 10:10:13 +0000
+Message-ID: <41559.patch.06cdd7d83f38@nixpkgs.nixlore.dev>
 In-Reply-To: <41559@nixpkgs.nixlore.dev>
 References: <41559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41559/commits/14987c6336ba956b433f5384cf2ac3454440f778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41559/commits/06cdd7d83f388b880081be7bbcd81cd2afaa2599
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6d3b9763a6b343531a510ca495ec1bc260d41c32.
+This reverts commit 6bb08e881dd41c7cda2569126bec930007c2cc0f.
 
 See the next commit.
 ---
- pkgs/development/libraries/gdk-pixbuf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/gdk-pixbuf/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index b0a86644afb2..849e72d9a976 100644
+index 849e72d9a976..ea14e2fab2d1 100644
 --- a/pkgs/development/libraries/gdk-pixbuf/default.nix
 +++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
-     "-Djasper=true"
-     "-Dx11=true"
-     "-Dgir=${if gobjectIntrospection != null then "true" else "false"}"
--  ] ++ stdenv.lib.optional stdenv.isDarwin "-Dbuiltin_loaders=all";
-+  ];
+@@ -82,12 +82,8 @@ stdenv.mkDerivation rec {
+       $dev/bin/gdk-pixbuf-query-loaders --update-cache
+     '';
  
-   postPatch = ''
-     chmod +x build-aux/* # patchShebangs only applies to executables
+-  # The fixDarwinDylibNames hook doesn't patch library references or binaries.
++  # The fixDarwinDylibNames hook doesn't patch binaries.
+   preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
+-    for f in $(find $out/lib -name '*.dylib'); do
+-        install_name_tool -change @rpath/libgdk_pixbuf-2.0.0.dylib $out/lib/libgdk_pixbuf-2.0.0.dylib $f
+-    done
+-
+     for f in $out/bin/* $dev/bin/*; do
+         install_name_tool -change @rpath/libgdk_pixbuf-2.0.0.dylib $out/lib/libgdk_pixbuf-2.0.0.dylib $f
+     done
