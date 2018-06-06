@@ -1,69 +1,34 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "libbsd-freedesktop: re-init at 0.9.1, use for samba"
-Date: Wed, 06 Jun 2018 03:53:23 +0000
-Message-ID: <41522.patch.13170a9694fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Revert "opendkim: fix libbsd dependency"
+Date: Wed, 06 Jun 2018 03:53:24 +0000
+Message-ID: <41522.patch.f2682af9c977@nixpkgs.nixlore.dev>
 In-Reply-To: <41522@nixpkgs.nixlore.dev>
 References: <41522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41522/commits/13170a9694fc7b77501425b20c50e8d3b7221f45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41522/commits/f2682af9c9777068933c863065bf02b8d72706a6
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 8b5ed12952300846928555b20fc10893f9df3965.
+This reverts commit b529dda3a19856cb2c1a26db0f0d2e0f6d268861.
 ---
- pkgs/development/libraries/libbsd/default.nix | 21 -------------------
- pkgs/top-level/all-packages.nix               |  3 ---
- 2 files changed, 24 deletions(-)
- delete mode 100644 pkgs/development/libraries/libbsd/default.nix
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-deleted file mode 100644
-index 114d3209b58a..000000000000
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ stdenv, fetchurl }:
--
--stdenv.mkDerivation rec {
--  name = "libbsd-${version}";
--  version = "0.9.1";
--
--  src = fetchurl {
--    url = "http://libbsd.freedesktop.org/releases/${name}.tar.xz";
--    sha256 = "1957w2wi7iqar978qlfsm220dwywnrh5m58nrnn9zmi74ds3bn2n";
--  };
--
--  patches = [];
--
--  meta = with stdenv.lib; {
--    description = "Common functions found on BSD systems, Freedesktop fork";
--    homepage = https://libbsd.freedesktop.org/;
--    license = licenses.bsd3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ raskin ];
--  };
--}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc29d48760b8..c700f37fed9c 100644
+index c700f37fed9c..c537cdf8bc77 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12963,7 +12963,6 @@ with pkgs;
+@@ -4162,9 +4162,7 @@ with pkgs;
  
-   samba4 = callPackage ../servers/samba/4.x.nix {
-     python = python2;
+   opendht = callPackage ../development/libraries/opendht {};
+ 
+-  opendkim = callPackage ../development/libraries/opendkim {
 -    libbsd = libbsd-freedesktop;
-   };
+-  };
++  opendkim = callPackage ../development/libraries/opendkim { };
  
-   sambaMaster = callPackage ../servers/samba/master.nix { };
-@@ -21532,8 +21531,6 @@ with pkgs;
- 
-   libbsd = netbsd.compat;
- 
--  libbsd-freedesktop = callPackage ../development/libraries/libbsd {};
--
-   inherit (recurseIntoAttrs (callPackages ../os-specific/bsd { }))
-           netbsd;
- 
+   opendylan = callPackage ../development/compilers/opendylan {
+     opendylan-bootstrap = opendylan_bin;
