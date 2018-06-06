@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtkwave: 3.3.90 -> 3.3.91
-Date: Wed, 06 Jun 2018 10:29:21 +0000
-Message-ID: <41560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtkwave: 3.3.90 -> 3.3.91
+Date: Wed, 06 Jun 2018 10:29:22 +0000
+Message-ID: <41560.patch.d219fe2ad088@nixpkgs.nixlore.dev>
+In-Reply-To: <41560@nixpkgs.nixlore.dev>
+References: <41560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41560/commits/d219fe2ad0889108b15dfc0e2afc600e1d78b4d2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,25 +41,25 @@ These checks were done:
 - found 3.3.91 with grep in /nix/store/saxwlbm10w3r18rlj0svnfbrf5crwr4w-gtkwave-3.3.91
 - directory tree listing: https://gist.github.com/3ce8b90b2a4e815255bced6a94d99818
 - du listing: https://gist.github.com/8571bbab590243bbfadf05271e188f20
-
-
-meta.description for gtkwave is: '"VCD/Waveform viewer for Unix and Win32"'.
-
-cc @thoughtpolice @viric for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d219fe2ad0889108b15dfc0e2afc600e1d78b4d2 && nix-shell --pure -I nixpkgs=. -p gtkwave
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41560
-base-commit: 2a49af0213493092742a82824ce9085e83da111a
+ pkgs/applications/science/electronics/gtkwave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/gtkwave/default.nix b/pkgs/applications/science/electronics/gtkwave/default.nix
+index 4ca489c40b3f..3583c3dbd19c 100644
+--- a/pkgs/applications/science/electronics/gtkwave/default.nix
++++ b/pkgs/applications/science/electronics/gtkwave/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gtkwave-${version}";
+-  version = "3.3.90";
++  version = "3.3.91";
+ 
+   src = fetchurl {
+     url    = "mirror://sourceforge/gtkwave/${name}.tar.gz";
+-    sha256 = "1q1fi0nqja9d8xj24h7ykvnpms6zqgn24jmyj1mxn48qig301c6m";
++    sha256 = "1vp9qj3wyfwm36jk3pajvi09xvc1m1crf3d4gphfbs6nkyx2z942";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
