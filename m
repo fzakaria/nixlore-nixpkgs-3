@@ -1,32 +1,32 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Fix rWrapper on darwin
-Date: Wed, 06 Jun 2018 22:03:31 +0000
-Message-ID: <41606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] rPackages.cluster: fix darwin build
+Date: Wed, 06 Jun 2018 22:03:32 +0000
+Message-ID: <41606.patch.5d092b3052b2@nixpkgs.nixlore.dev>
+In-Reply-To: <41606@nixpkgs.nixlore.dev>
+References: <41606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41606/commits/5d092b3052b2fad2c1b6f73bb4765cc6f2eca8e2
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This should fix the `rWrapper` derivation on darwin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This fixes the error:
+    ld: library not found for -liconv
 ---
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41606
-base-commit: 75601e10cb30d5220c09c5d0cf2c8ee55fc4b34a
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index cbaea0f0d85e..82ebe2f15e49 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -433,6 +433,7 @@ let
+     PET = [ pkgs.which pkgs.xorg.xdpyinfo pkgs.imagemagick ];
+     dti = [ pkgs.which pkgs.xorg.xdpyinfo pkgs.imagemagick ];
+     mzR = [ pkgs.netcdf ];
++    cluster = [ pkgs.libiconv ];
+   };
+ 
+   packagesRequireingX = [
