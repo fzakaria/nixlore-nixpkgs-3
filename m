@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmr-stak: 2.4.3 -> 2.4.4
-Date: Wed, 06 Jun 2018 00:29:24 +0000
-Message-ID: <41506.c394902218@nixpkgs.nixlore.dev>
-In-Reply-To: <41506@nixpkgs.nixlore.dev>
-References: <41506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: support darwin
+Date: Wed, 06 Jun 2018 00:33:48 +0000
+Message-ID: <41503.c394902854@nixpkgs.nixlore.dev>
+In-Reply-To: <41503@nixpkgs.nixlore.dev>
+References: <41503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41506#issuecomment-394902218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41503#issuecomment-394902854
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41506&attempt_id=2b7dadc9-0fc1-4243-b855-32ddb6b4bd20)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41503&attempt_id=634af42f-99a0-4067-9f74-380f0814f9c8)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: xmr-stak
+Attempted: bat
 
 Partial log (click to expand)
 ```
+test test_snapshots ... ok
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+installing
+post-installation fixup
+strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3dwi3sljj8pqzmnb2asypkj49hpmvxc5-bat-0.4.1/bin
+patching script interpreter paths in /nix/store/3dwi3sljj8pqzmnb2asypkj49hpmvxc5-bat-0.4.1
+/nix/store/3dwi3sljj8pqzmnb2asypkj49hpmvxc5-bat-0.4.1
 ```
