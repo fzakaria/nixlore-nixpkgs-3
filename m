@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logcheck: 1.3.18 -> 1.3.19
-Date: Wed, 06 Jun 2018 07:30:23 +0000
-Message-ID: <41542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logcheck: 1.3.18 -> 1.3.19
+Date: Wed, 06 Jun 2018 07:30:24 +0000
+Message-ID: <41542.patch.632b00f0c975@nixpkgs.nixlore.dev>
+In-Reply-To: <41542@nixpkgs.nixlore.dev>
+References: <41542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41542/commits/632b00f0c975a338873594574702892d95b27fa7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,26 @@ These checks were done:
 - found 1.3.19 with grep in /nix/store/mvacp7nmvc8fg9jyrspb3if7x22wwa9p-logcheck-1.3.19
 - directory tree listing: https://gist.github.com/8e0cb190715df3e41d3fe55fb5ea865f
 - du listing: https://gist.github.com/42a702aaffbc35973caa3cde9f16868a
-
-
-meta.description for logcheck is: '"Mails anomalies in the system logfiles to the administrator"'.
-
-cc @bluescreen303 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 632b00f0c975a338873594574702892d95b27fa7 && nix-shell --pure -I nixpkgs=. -p logcheck
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41542
-base-commit: 832973d1791cacedb22f3ee4be87c4c84288f581
+ pkgs/tools/system/logcheck/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/logcheck/default.nix b/pkgs/tools/system/logcheck/default.nix
+index f27a0cbcb999..0f2de9888e44 100644
+--- a/pkgs/tools/system/logcheck/default.nix
++++ b/pkgs/tools/system/logcheck/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "logcheck-${version}";
+-  version = "1.3.18";
++  version = "1.3.19";
+   _name    = "logcheck_${version}";
+ 
+   src = fetchurl {
+     url = "mirror://debian/pool/main/l/logcheck/${_name}.tar.xz";
+-    sha256 = "1x4skb5nmv2xj8cygj8pq1rd1ws4m2fsibw54yslgdyjri4r2yq7";
++    sha256 = "1a9ccy92lg1lnx86di6i1wpdv4ccf5w7gials2iyq5915c4lqa86";
+   };
+ 
+   prePatch = ''
