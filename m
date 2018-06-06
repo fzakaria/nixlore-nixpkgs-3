@@ -1,33 +1,31 @@
-From: "krav" <krav@users.noreply.github.com>
+From: =?utf-8?q?Kristoffer_Th=C3=B8mt_Ravneberg?= <ktra@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitaly: Cause ruby-cd to be wrapped so bundler will work
-Date: Wed, 06 Jun 2018 11:31:31 +0000
-Message-ID: <41566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitaly: Cause ruby-cd to be wrapped so bundler will work
+Date: Wed, 06 Jun 2018 11:31:32 +0000
+Message-ID: <41566.patch.786449aa770f@nixpkgs.nixlore.dev>
+In-Reply-To: <41566@nixpkgs.nixlore.dev>
+References: <41566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41566/commits/786449aa770f89c9db7c80d91375680f2a7e5348
 X-GitHub-Login: krav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Gitaly is broken. It handles dependencies by calling bundler. ruby-cd needs to be wrapped for it to work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/gitaly/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41566
-base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
+diff --git a/pkgs/applications/version-management/gitaly/default.nix b/pkgs/applications/version-management/gitaly/default.nix
+index 375e7ad001d1..52d46a991187 100644
+--- a/pkgs/applications/version-management/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitaly/default.nix
+@@ -23,6 +23,8 @@ in buildGoPackage rec {
+     inherit rubyEnv;
+   };
+ 
++  buildInputs = [rubyEnv.wrappedRuby];
++
+   postInstall = ''
+     mkdir -p $ruby
+     cp -rv $src/ruby/{bin,lib,vendor} $ruby
