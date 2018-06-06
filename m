@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-themes: 3.22.16 -> 3.22.17
-Date: Wed, 06 Jun 2018 07:29:17 +0000
-Message-ID: <41541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-themes: 3.22.16 -> 3.22.17
+Date: Wed, 06 Jun 2018 07:29:18 +0000
+Message-ID: <41541.patch.7ed6d8d189e9@nixpkgs.nixlore.dev>
+In-Reply-To: <41541@nixpkgs.nixlore.dev>
+References: <41541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41541/commits/7ed6d8d189e93534f37c19deedb2f5e7617e7e8b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 3.22.17 with grep in /nix/store/vnrs1vjrq1jjqff5872k2vyqnf5bj5iw-mate-themes-3.22.17
 - directory tree listing: https://gist.github.com/7496d09132d21dac1574730a34586a9d
 - du listing: https://gist.github.com/fae90128247da010e9abf4c845ceb824
-
-
-meta.description for mate.mate-themes is: '"A set of themes from MATE"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7ed6d8d189e93534f37c19deedb2f5e7617e7e8b && nix-shell --pure -I nixpkgs=. -p mate.mate-themes
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41541
-base-commit: 832973d1791cacedb22f3ee4be87c4c84288f581
+ pkgs/desktops/mate/mate-themes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
+index 9d82d439c825..8d6d470727dd 100644
+--- a/pkgs/desktops/mate/mate-themes/default.nix
++++ b/pkgs/desktops/mate/mate-themes/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-themes-${version}";
+-  version = "3.22.16";
++  version = "3.22.17";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/themes/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1k8qp2arjv4vj8kyjhjgyj5h46jy0darlfh48l5h25623z1firdj";
++    sha256 = "1bf1swyrr5dkfsp1ihc0svr5nnwv22zxjwgmf6zhxl638ng9f41h";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
