@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powerstat: 0.02.16 -> 0.02.17
-Date: Wed, 06 Jun 2018 05:26:03 +0000
-Message-ID: <41531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powerstat: 0.02.16 -> 0.02.17
+Date: Wed, 06 Jun 2018 05:26:04 +0000
+Message-ID: <41531.patch.cb1fa92cd39d@nixpkgs.nixlore.dev>
+In-Reply-To: <41531@nixpkgs.nixlore.dev>
+References: <41531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41531/commits/cb1fa92cd39d5ad317945063e1a8021045abb041
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,24 @@ These checks were done:
 - found 0.02.17 with grep in /nix/store/1q7hifi7jvv22y20h3rgp268k1p52cph-powerstat-0.02.17
 - directory tree listing: https://gist.github.com/899a2e562dda36e64002479fff344183
 - du listing: https://gist.github.com/5ede1bb4a0659e6dbfdb8882dc2efa39
-
-
-meta.description for powerstat is: '"Laptop power measuring tool"'.
-
-cc @womfoo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout cb1fa92cd39d5ad317945063e1a8021045abb041 && nix-shell --pure -I nixpkgs=. -p powerstat
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41531
-base-commit: e32cdcb7e6250dcc555fe1ac38197cfcb37954be
+ pkgs/os-specific/linux/powerstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/powerstat/default.nix b/pkgs/os-specific/linux/powerstat/default.nix
+index 2d4d8f8266f7..5408c4237ec4 100644
+--- a/pkgs/os-specific/linux/powerstat/default.nix
++++ b/pkgs/os-specific/linux/powerstat/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "powerstat-${version}";
+-  version = "0.02.16";
++  version = "0.02.17";
+   src = fetchurl {
+     url = "http://kernel.ubuntu.com/~cking/tarballs/powerstat/powerstat-${version}.tar.gz";
+-    sha256 = "14sx37l40038sjygsnp95542fkbhhc911vd9k5rf85czmvndz29m";
++    sha256 = "1lxzrvwlf6h35i0d8v1yj1ka63i9i0yvv3adhy3pa3fl8arpvycs";
+   };
+   installFlags = [ "DESTDIR=$(out)" ];
+   postInstall = ''
