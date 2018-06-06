@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cutemaze: 1.2.2 -> 1.2.3
-Date: Wed, 06 Jun 2018 12:08:48 +0000
-Message-ID: <41572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cutemaze: 1.2.2 -> 1.2.3
+Date: Wed, 06 Jun 2018 12:08:49 +0000
+Message-ID: <41572.patch.7e7104ceb8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <41572@nixpkgs.nixlore.dev>
+References: <41572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41572/commits/7e7104ceb8b5e5375970627d9495c233724f3cad
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.2.3 with grep in /nix/store/sqmwkpsp62yarxbxil0xwl6c7434bhns-cutemaze-1.2.3
 - directory tree listing: https://gist.github.com/a8cfdfb66984a0f73bf7653f74bd4875
 - du listing: https://gist.github.com/ad7863094421835157fc96f90206e350
-
-
-meta.description for cutemaze is: '"Simple, top-down game in which mazes are randomly generated"'.
-
-cc @dotlambda for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7e7104ceb8b5e5375970627d9495c233724f3cad && nix-shell --pure -I nixpkgs=. -p cutemaze
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41572
-base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
+ pkgs/games/cutemaze/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/cutemaze/default.nix b/pkgs/games/cutemaze/default.nix
+index 253a7fcbf304..2570ccb51dcd 100644
+--- a/pkgs/games/cutemaze/default.nix
++++ b/pkgs/games/cutemaze/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cutemaze-${version}";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchurl {
+     url = "https://gottcode.org/cutemaze/${name}-src.tar.bz2";
+-    sha256 = "1a2jmkm7fjzdrvzgvbqfq20k0vvpwfcycagsm0haxb3fpv86950y";
++    sha256 = "1gczg8bki9d2kkkkrac5wi4vnjdynv8xjw2qxn9lx1jfkm8fk1qk";
+   };
+ 
+   nativeBuildInputs = [ qmake qttools ];
