@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] altcoins.litecoin: 0.15.1 -> 0.16.0
-Date: Wed, 06 Jun 2018 07:54:12 +0000
-Message-ID: <41545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] altcoins.litecoin: 0.15.1 -> 0.16.0
+Date: Wed, 06 Jun 2018 07:54:13 +0000
+Message-ID: <41545.patch.a7c0848b0f4b@nixpkgs.nixlore.dev>
+In-Reply-To: <41545@nixpkgs.nixlore.dev>
+References: <41545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41545/commits/a7c0848b0f4b07db8db6a06887b2b29343cdaabd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,25 +31,27 @@ These checks were done:
 - found 0.16.0 with grep in /nix/store/27nwgb0f89hmkhfd4rs7lp78dhdnmkd3-litecoin-0.16.0
 - directory tree listing: https://gist.github.com/c4a75d440e40edc63d7f86819e60beda
 - du listing: https://gist.github.com/72a199fee6e78c7261e85fc15fa3c1d6
-
-
-meta.description for altcoins.litecoin is: '"A lite version of Bitcoin using scrypt as a proof-of-work algorithm"'.
-
-cc @offlinehacker @AndersonTorres for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a7c0848b0f4b07db8db6a06887b2b29343cdaabd && nix-shell --pure -I nixpkgs=. -p altcoins.litecoin
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41545
-base-commit: 832973d1791cacedb22f3ee4be87c4c84288f581
+ pkgs/applications/altcoins/litecoin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/altcoins/litecoin.nix b/pkgs/applications/altcoins/litecoin.nix
+index 12cf5dcb71c1..b930923e8f45 100644
+--- a/pkgs/applications/altcoins/litecoin.nix
++++ b/pkgs/applications/altcoins/litecoin.nix
+@@ -8,13 +8,13 @@ with stdenv.lib;
+ stdenv.mkDerivation rec {
+ 
+   name = "litecoin" + (toString (optional (!withGui) "d")) + "-" + version;
+-  version = "0.15.1";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "litecoin-project";
+     repo = "litecoin";
+     rev = "v${version}";
+-    sha256 = "01q0lj0grabyfh67ar984m9lv9xs0rakadkci8jpfbp8xw166r40";
++    sha256 = "1g79sbplkn2bnb17i2kyh1d64bjl3ihbx83n0xssvjaajn56hbzw";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
