@@ -1,36 +1,39 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.http-link-header: disable tests
-Date: Wed, 06 Jun 2018 16:09:35 +0000
-Message-ID: <41593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.http-link-header: disable tests
+Date: Wed, 06 Jun 2018 16:09:36 +0000
+Message-ID: <41593.patch.33ffa1f88843@nixpkgs.nixlore.dev>
+In-Reply-To: <41593@nixpkgs.nixlore.dev>
+References: <41593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41593/commits/33ffa1f88843e38749083edc339de91e6f8c1d68
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My patch at #41592 might be applicable to `master` as well.
+The test
 
-###### Motivation for this change
+  Network.HTTP.Link, writeLinkHeader → parseLinkHeader, roundtrips successfully
 
+seems to flap, as I cannot reproduce the failure locally, but it occured on
+Hydra [0]. Also upstream is aware of the problem [1].
 
-###### Things done
-
-Disabled tests on `haskellPackages.http-link-header`.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[0] https://hydra.nixos.org/build/75041105
+[1] https://github.com/myfreeweb/http-link-header/issues/7
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41593
-base-commit: f8e77b3373d111e516ff440f8cdbae97adb1c6a4
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b92ba205b843..b24a4b0c2a46 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -342,6 +342,7 @@ self: super: {
+   HTF = dontCheck super.HTF;
+   htsn = dontCheck super.htsn;
+   htsn-import = dontCheck super.htsn-import;
++  http-link-header = dontCheck super.http-link-header; # non deterministic failure https://hydra.nixos.org/build/75041105
+   ihaskell = dontCheck super.ihaskell;
+   influxdb = dontCheck super.influxdb;
+   itanium-abi = dontCheck super.itanium-abi;
