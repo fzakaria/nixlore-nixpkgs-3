@@ -1,51 +1,31 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminfo-extra: init
-Date: Wed, 06 Jun 2018 07:38:50 +0000
-Message-ID: <41544.patch.d62364e4d3ad@nixpkgs.nixlore.dev>
-In-Reply-To: <41544@nixpkgs.nixlore.dev>
-References: <41544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 3.5.0 -> 3.5.1
+Date: Wed, 06 Jun 2018 07:40:15 +0000
+Message-ID: <41540.c394972115@nixpkgs.nixlore.dev>
+In-Reply-To: <41540@nixpkgs.nixlore.dev>
+References: <41540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41544/commits/d62364e4d3ad9dc4312954a626cfeaeee6211373
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41540#issuecomment-394972115
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/terminfo-extra/default.nix | 12 ++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/data/misc/terminfo-extra/default.nix
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41540&attempt_id=76e33550-efe4-4268-bf53-c00fa8f9a753)
 
-diff --git a/pkgs/data/misc/terminfo-extra/default.nix b/pkgs/data/misc/terminfo-extra/default.nix
-new file mode 100644
-index 000000000000..dda96e7ac6e2
---- /dev/null
-+++ b/pkgs/data/misc/terminfo-extra/default.nix
-@@ -0,0 +1,12 @@
-+{ rxvt_unicode, st, runCommandNoCC, ncurses }:
-+runCommandNoCC "terminfo-extra" {
-+  nativeBuildInputs = [ ncurses ];
-+  srcs = [ rxvt_unicode.src st.src ];
-+  sourceRoot = ".";
-+} ''
-+  unpackPhase
-+
-+  mkdir -p $out/share/terminfo
-+  tic -xo $out/share/terminfo */doc/etc/rxvt-unicode.terminfo
-+  tic -xo $out/share/terminfo */st.info
-+''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99c3324e0673..20e2fc7e4bdb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14667,6 +14667,8 @@ with pkgs;
- 
-   stix-two = callPackage ../data/fonts/stix-two { };
- 
-+  terminfo-extra = callPackage ../data/misc/terminfo-extra { };
-+
-   inherit (callPackages ../data/fonts/gdouros { })
-     symbola aegyptus akkadian anatolian maya unidings musica analecta textfonts aegan abydos;
- 
+Attempted: matomo
+
+Partial log (click to expand)
+```
+post-installation fixup
+strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bsiylfkxapy26jwx0rma7ygrhr8x5cg3-matomo-3.5.1/bin
+patching script interpreter paths in /nix/store/bsiylfkxapy26jwx0rma7ygrhr8x5cg3-matomo-3.5.1
+/nix/store/bsiylfkxapy26jwx0rma7ygrhr8x5cg3-matomo-3.5.1/share/misc/composer/build-xhprof.sh: interpreter directive changed from "/bin/bash" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/bash"
+/nix/store/bsiylfkxapy26jwx0rma7ygrhr8x5cg3-matomo-3.5.1/share/misc/composer/clean-xhprof.sh: interpreter directive changed from "/bin/bash" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/bash"
+/nix/store/bsiylfkxapy26jwx0rma7ygrhr8x5cg3-matomo-3.5.1/share/misc/cron/archive.sh: interpreter directive changed from "/bin/sh -e" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/sh -e"
+/nix/store/bsiylfkxapy26jwx0rma7ygrhr8x5cg3-matomo-3.5.1/share/vendor/pear/archive_tar/sync-php4: interpreter directive changed from "/bin/sh" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/sh"
+/nix/store/bsiylfkxapy26jwx0rma7ygrhr8x5cg3-matomo-3.5.1/share/vendor/leafo/lessphp/package.sh: interpreter directive changed from "/bin/sh" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/sh"
+/nix/store/bsiylfkxapy26jwx0rma7ygrhr8x5cg3-matomo-3.5.1
+```
