@@ -1,15 +1,27 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipmiutil: 3.1.0 -> 3.1.1
-Date: Wed, 06 Jun 2018 10:43:16 +0000
-Message-ID: <41553.merged.1528281796@nixpkgs.nixlore.dev>
-In-Reply-To: <41553@nixpkgs.nixlore.dev>
-References: <41553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [WIP] julia 0.7
+Date: Wed, 06 Jun 2018 10:45:53 +0000
+Message-ID: <41499.rc193367853@nixpkgs.nixlore.dev>
+In-Reply-To: <41499.rc193340386@nixpkgs.nixlore.dev>
+References: <41499@nixpkgs.nixlore.dev> <41499.rc193340386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#discussion_r193367853
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 165a27eb5cc61d312cfcce7c4f056009aad60011.
+> diff --git a/pkgs/development/compilers/julia/0.7.nix b/pkgs/development/compilers/julia/0.7.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +
+> +  makeFlags =
+> +    let
+> +      arch = head (splitString "-" stdenv.system);
+> +      march = { "x86_64" = "x86-64"; "i686" = "pentium4"; }."${arch}"
+> +              or (throw "unsupported architecture: ${arch}");
+> +      # Julia requires Pentium 4 (SSE2) or better
+> +      cpuTarget = { "x86_64" = "x86-64"; "i686" = "pentium4"; }."${arch}"
+
+I think it was way before 0.7, though, if there are improvements. we could try being optimistic.
