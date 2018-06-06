@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fanficfare: 2.25.0 -> 2.26.0
-Date: Wed, 06 Jun 2018 11:36:53 +0000
-Message-ID: <41569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fanficfare: 2.25.0 -> 2.26.0
+Date: Wed, 06 Jun 2018 11:36:54 +0000
+Message-ID: <41569.patch.e9ce49860a00@nixpkgs.nixlore.dev>
+In-Reply-To: <41569@nixpkgs.nixlore.dev>
+References: <41569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41569/commits/e9ce49860a003f8e091b3d8023a2431eeb2f44aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 2.26.0 with grep in /nix/store/8xysybhmjya5wx4rsykxk7d9f37g3qbk-fanficfare-2.26.0
 - directory tree listing: https://gist.github.com/8dac0cbfced5624b49e894cfb51f13be
 - du listing: https://gist.github.com/3710839076360d257f245cd976e974fa
-
-
-meta.description for fanficfare is: '"FanFicFare is a tool for making eBooks from fanfiction web sites"'.
-
-cc @lucas8 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e9ce49860a003f8e091b3d8023a2431eeb2f44aa && nix-shell --pure -I nixpkgs=. -p fanficfare
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41569
-base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
+ pkgs/tools/text/fanficfare/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/fanficfare/default.nix b/pkgs/tools/text/fanficfare/default.nix
+index 2ebab9d63904..7a395eb8905e 100644
+--- a/pkgs/tools/text/fanficfare/default.nix
++++ b/pkgs/tools/text/fanficfare/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, python27Packages }:
+ 
+ python27Packages.buildPythonApplication rec {
+-  version = "2.25.0";
++  version = "2.26.0";
+   name = "fanficfare-${version}";
+   nameprefix = "";
+ 
+   src = fetchurl {
+     url = "https://github.com/JimmXinu/FanFicFare/archive/v${version}.tar.gz";
+-    sha256 = "1fval2jhrv3w762rmrbhbn8zj161aalvqy8n8q74yr8hzmpcvlwn";
++    sha256 = "1gas5x0xzkxnc0rvyi04phzxpxxd1jfmx9a7l2fhqmlw67lml4rr";
+   };
+ 
+   propagatedBuildInputs = with python27Packages; [ beautifulsoup4 chardet html5lib html2text ];
