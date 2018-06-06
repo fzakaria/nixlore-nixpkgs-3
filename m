@@ -1,42 +1,33 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] ocamlPackages.js-build-tools: use opaline
-Date: Wed, 06 Jun 2018 15:53:18 +0000
-Message-ID: <41591.patch.733d88574b46@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] ocamlPackages.findlib: fix stublibs
+Date: Wed, 06 Jun 2018 15:53:19 +0000
+Message-ID: <41591.patch.94445ed4bc42@nixpkgs.nixlore.dev>
 In-Reply-To: <41591@nixpkgs.nixlore.dev>
 References: <41591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41591/commits/733d88574b46b666648140c3505f32fc5cc6acec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41591/commits/94445ed4bc4229d8bc40076f0d77ff265138c3c9
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/janestreet/js-build-tools.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/ocaml/findlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/js-build-tools.nix b/pkgs/development/ocaml-modules/janestreet/js-build-tools.nix
-index 2c314f3dbdea..f77b793bcaab 100644
---- a/pkgs/development/ocaml-modules/janestreet/js-build-tools.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/js-build-tools.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildOcaml, fetchurl, ocaml_oasis, opam }:
-+{ stdenv, buildOcaml, fetchurl, ocaml_oasis, opaline }:
- 
- buildOcaml rec {
-   name = "js-build-tools";
-@@ -13,11 +13,11 @@ buildOcaml rec {
- 
-   hasSharedObjects = true;
- 
--  buildInputs = [ ocaml_oasis opam ];
-+  buildInputs = [ ocaml_oasis opaline ];
- 
-   dontAddPrefix = true;
-   configurePhase = "./configure --prefix $prefix";
--  installPhase = "opam-installer -i --prefix $prefix --libdir `ocamlfind printconf destdir` ${name}.install";
-+  installPhase = "opaline -prefix $prefix -libdir $OCAMLFIND_DESTDIR ${name}.install";
- 
-   patches = [ ./js-build-tools-darwin.patch ];
- 
+diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
+index e25b94714b68..18b84e2c961d 100644
+--- a/pkgs/development/tools/ocaml/findlib/default.nix
++++ b/pkgs/development/tools/ocaml/findlib/default.nix
+@@ -50,8 +50,8 @@ stdenv.mkDerivation rec {
+         if test -d "''$1/lib/ocaml/${ocaml.version}/site-lib"; then
+             export OCAMLPATH="''${OCAMLPATH}''${OCAMLPATH:+:}''$1/lib/ocaml/${ocaml.version}/site-lib/"
+         fi
+-        if test -d "''$1/lib/ocaml/${ocaml.version}/site-lib/stubslibs"; then
+-            export CAML_LD_LIBRARY_PATH="''${CAML_LD_LIBRARY_PATH}''${CAML_LD_LIBRARY_PATH:+:}''$1/lib/ocaml/${ocaml.version}/site-lib/stubslibs"
++        if test -d "''$1/lib/ocaml/${ocaml.version}/site-lib/stublibs"; then
++            export CAML_LD_LIBRARY_PATH="''${CAML_LD_LIBRARY_PATH}''${CAML_LD_LIBRARY_PATH:+:}''$1/lib/ocaml/${ocaml.version}/site-lib/stublibs"
+         fi
+         export OCAMLFIND_DESTDIR="''$out/lib/ocaml/${ocaml.version}/site-lib/"
+         if test -n "$createFindlibDestdir"; then
