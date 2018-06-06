@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipopt: 3.12.9 -> 3.12.10
-Date: Wed, 06 Jun 2018 09:37:59 +0000
-Message-ID: <41555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipopt: 3.12.9 -> 3.12.10
+Date: Wed, 06 Jun 2018 09:38:00 +0000
+Message-ID: <41555.patch.3b77f00b31fb@nixpkgs.nixlore.dev>
+In-Reply-To: <41555@nixpkgs.nixlore.dev>
+References: <41555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41555/commits/3b77f00b31fb424ade8a1c7d819733ed69a91967
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 3.12.10 with grep in /nix/store/6748l35g9dz7z77wqwal99ylrhn87liv-ipopt-3.12.10
 - directory tree listing: https://gist.github.com/5da4bb4853af0913caca26e8cbc87666
 - du listing: https://gist.github.com/c4d8373c7d9a61f39479151fdffa99cb
-
-
-meta.description for ipopt is: '"A software package for large-scale nonlinear optimization"'.
-
-cc @abbradar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3b77f00b31fb424ade8a1c7d819733ed69a91967 && nix-shell --pure -I nixpkgs=. -p ipopt
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41555
-base-commit: 692e42bfe09e933892627f8378f3af92bc7fdef8
+ pkgs/development/libraries/science/math/ipopt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/ipopt/default.nix b/pkgs/development/libraries/science/math/ipopt/default.nix
+index f694f72f22b6..0af00f75d994 100644
+--- a/pkgs/development/libraries/science/math/ipopt/default.nix
++++ b/pkgs/development/libraries/science/math/ipopt/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ipopt-${version}";
+-  version = "3.12.9";
++  version = "3.12.10";
+ 
+   src = fetchurl {
+     url = "http://www.coin-or.org/download/source/Ipopt/Ipopt-${version}.zip";
+-    sha256 = "1fqdjgxh6l1xjvw1ffma7lg92xqg0l8sj02y0zqvbfnx8i47qs9a";
++    sha256 = "004pd90knnnzcx727knb7ffkabb1ggbskb8s607bfvfgdd7wlli9";
+   };
+ 
+   CXXDEFS = [ "-DHAVE_RAND" "-DHAVE_CSTRING" "-DHAVE_CSTDIO" ];
