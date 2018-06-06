@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libedit: 20170329-3.1 -> 20180525-3.1
-Date: Wed, 06 Jun 2018 13:04:59 +0000
-Message-ID: <41550.c395060982@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jun 2018 13:06:22 +0000
+Message-ID: <41550.c395061422@nixpkgs.nixlore.dev>
 In-Reply-To: <41550@nixpkgs.nixlore.dev>
 References: <41550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41550#issuecomment-395060982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41550#issuecomment-395061422
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41550&attempt_id=bbf02604-dda5-4b37-9c2e-dcd6378a72a2)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41550&attempt_id=da198bbe-08e8-425c-bf8e-7f01a4673a94)
 
 Attempted: libedit
 
 Partial log (click to expand)
 ```
-building '/nix/store/9b7i6n85r58wc4hxs49w627x6flrc8ij-hook.drv'...
-building '/nix/store/wqmf560djx97x9qsbqn9vgvynpb5czcx-bootstrap-stage1-stdenv-darwin.drv'...
-building '/nix/store/crdww4abalagdpbw92dlj4z18jgg8gcv-CarbonHeaders-osx-10.6.2.drv'...
-building '/nix/store/mnb56jjl2pl5m8bzmfrlvxpgncmnziw8-CommonCrypto-osx-10.11.6.drv'...
-building '/nix/store/0f1h1vlzkjzfrg2jjq8ys58ccvjxbnfm-Csu-osx-10.11.6.drv'...
-building '/nix/store/5j9sz3bbq7kdhzxp56fzr9xsm92gpc2w-Libinfo-osx-10.11.6.drv'...
-building '/nix/store/4znkb1aiyavxn353nn8sq81rmi6cbwfd-Libm-osx-10.7.4.drv'...
-building '/nix/store/j62gk6992gb7wm7lzsridmab2paf5qw7-Libnotify-osx-10.11.6.drv'...
-building '/nix/store/vqxaaykcxq667sy35nhjahisys9blj29-Security-osx-10.9.5.drv'...
-error: all build users are currently in use; consider creating additional users and adding them to the 'nixbld' group
+gzipping man pages under /nix/store/lj5gdjzjqjfbh2mhyxkyjx8885gl3jcz-libedit-20180525-3.1/share/man/
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lj5gdjzjqjfbh2mhyxkyjx8885gl3jcz-libedit-20180525-3.1/lib
+patching script interpreter paths in /nix/store/lj5gdjzjqjfbh2mhyxkyjx8885gl3jcz-libedit-20180525-3.1
+checking for references to /build in /nix/store/lj5gdjzjqjfbh2mhyxkyjx8885gl3jcz-libedit-20180525-3.1...
+shrinking RPATHs of ELF executables and libraries in /nix/store/80v1hgz8qip8bi4pvcsmn35k64rpcgqd-libedit-20180525-3.1-dev
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/80v1hgz8qip8bi4pvcsmn35k64rpcgqd-libedit-20180525-3.1-dev/lib
+patching script interpreter paths in /nix/store/80v1hgz8qip8bi4pvcsmn35k64rpcgqd-libedit-20180525-3.1-dev
+checking for references to /build in /nix/store/80v1hgz8qip8bi4pvcsmn35k64rpcgqd-libedit-20180525-3.1-dev...
 ```
