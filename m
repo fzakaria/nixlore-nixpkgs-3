@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osinfo-db: 20180514 -> 20180531
-Date: Wed, 06 Jun 2018 05:30:39 +0000
-Message-ID: <41532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osinfo-db: 20180514 -> 20180531
+Date: Wed, 06 Jun 2018 05:30:40 +0000
+Message-ID: <41532.patch.ca1e1fbd5adc@nixpkgs.nixlore.dev>
+In-Reply-To: <41532@nixpkgs.nixlore.dev>
+References: <41532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41532/commits/ca1e1fbd5adcdbdabc159be593285d1c81d00d3d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 20180531 with grep in /nix/store/25851x07kvaxfb8s7427mhpvylj8swg1-osinfo-db-20180531
 - directory tree listing: https://gist.github.com/60bc6cf4445cc0ea32c19263635f4abc
 - du listing: https://gist.github.com/f17e071004c463f800b9a570501643e5
-
-
-meta.description for osinfo-db is: '"Osinfo database of information about operating systems for virtualization provisioning tools"'.
-
-cc @bjornfor for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ca1e1fbd5adcdbdabc159be593285d1c81d00d3d && nix-shell --pure -I nixpkgs=. -p osinfo-db
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41532
-base-commit: e32cdcb7e6250dcc555fe1ac38197cfcb37954be
+ pkgs/data/misc/osinfo-db/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
+index 7f0fbd71021b..9919fb57f7cc 100644
+--- a/pkgs/data/misc/osinfo-db/default.nix
++++ b/pkgs/data/misc/osinfo-db/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, osinfo-db-tools, intltool, libxml2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "osinfo-db-20180514";
++  name = "osinfo-db-20180531";
+ 
+   src = fetchurl {
+     url = "https://releases.pagure.org/libosinfo/${name}.tar.xz";
+-    sha256 = "1pyz89gwn3s9ha4chgfcfddi6dixm2dp4zsypfd38fwhqa9v0ij2";
++    sha256 = "0vw6hn7xdfj0q7wc3k9b0nvbghdp1b9dl63xz2v7frr55qv59m5x";
+   };
+ 
+   nativeBuildInputs = [ osinfo-db-tools intltool libxml2 ];
