@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eid-mw: 4.4.1 -> 4.4.2
-Date: Wed, 06 Jun 2018 12:05:29 +0000
-Message-ID: <41571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eid-mw: 4.4.1 -> 4.4.2
+Date: Wed, 06 Jun 2018 12:05:30 +0000
+Message-ID: <41571.patch.daecb043eedd@nixpkgs.nixlore.dev>
+In-Reply-To: <41571@nixpkgs.nixlore.dev>
+References: <41571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41571/commits/daecb043eedd0427971228662cbd8aa2c9c4ecac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,24 @@ These checks were done:
 - found 4.4.2 with grep in /nix/store/fb82i287dxzdi7iymk84yyvrx5ph4x41-eid-mw-4.4.2
 - directory tree listing: https://gist.github.com/9bc7e47978cdc6d1c57b60a0cdf06ffc
 - du listing: https://gist.github.com/8f3d2be711226cec456c9d62c6e114d6
-
-
-meta.description for eid-mw is: '"Belgian electronic identity card (eID) middleware"'.
-
-cc @bfortz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout daecb043eedd0427971228662cbd8aa2c9c4ecac && nix-shell --pure -I nixpkgs=. -p eid-mw
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41571
-base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
+ pkgs/tools/security/eid-mw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
+index eb8861486747..53ce183d4afb 100644
+--- a/pkgs/tools/security/eid-mw/default.nix
++++ b/pkgs/tools/security/eid-mw/default.nix
+@@ -7,10 +7,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "eid-mw-${version}";
+-  version = "4.4.1";
++  version = "4.4.2";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0an7xgj5rzl75kq6qfrmm886v639hhlh7c9yfs8iihc47wghpma8"; 
++    sha256 = "0jsa1jl51kz8i8dpi3664a7y3bhypr3ipk1srzxfkk6aph4a5cdf"; 
+     rev = "v${version}";
+     repo = "eid-mw";
+     owner = "Fedict";
