@@ -1,36 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/8]_gnome3.gnome-terminal:_3.28.1_=E2=86=92_3.28.2?=
-Date: Wed, 06 Jun 2018 09:45:58 +0000
-Message-ID: <41556.patch.fba07434d1c8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_7/8]_gnome3.libdazzle:_3.28.1_=E2=86=92_3.28.2?=
+Date: Wed, 06 Jun 2018 09:45:59 +0000
+Message-ID: <41556.patch.35dc5875cb1d@nixpkgs.nixlore.dev>
 In-Reply-To: <41556@nixpkgs.nixlore.dev>
 References: <41556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41556/commits/fba07434d1c8386be6c4818ab59393cdc62498fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41556/commits/35dc5875cb1db9d25c759617c2a45509b2d6e761
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-terminal/default.nix | 4 ++--
+ pkgs/development/libraries/libdazzle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
-index 6f80fe0c90bf..d224f0561703 100644
---- a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/libraries/libdazzle/default.nix b/pkgs/development/libraries/libdazzle/default.nix
+index faa8b483a780..67552181d9a6 100644
+--- a/pkgs/development/libraries/libdazzle/default.nix
++++ b/pkgs/development/libraries/libdazzle/default.nix
+@@ -2,7 +2,7 @@
+ , gtk-doc, docbook_xsl, dbus, xvfb_run, glib, gtk3, gnome3 }:
  
- stdenv.mkDerivation rec {
-   name = "gnome-terminal-${version}";
+ let
 -  version = "3.28.1";
 +  version = "3.28.2";
+   pname = "libdazzle";
+ in
+ stdenv.mkDerivation {
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-terminal/${gnome3.versionBranch version}/${name}.tar.xz";
--    sha256 = "1hqwh12hiy73mazqgvyrq8jk4c669x2fb4nh8mwby3qbk8ca19pp";
-+    sha256 = "0ybjansg6lr279191w8z8r45gy4rxwzw1ajm98cgkv0fk2jdr0x2";
+     url = "mirror://gnome/sources/libdazzle/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "04j9pjigpgxddq6y90y73k8qyjixlalip87q121ss5d8zp8xnz32";
++    sha256 = "1kfxnyqjwb1r8d4bpr59j1cikd94m6nxf1641hlg7dqlpl9rwlan";
    };
  
-   passthru = {
+   nativeBuildInputs = [ ninja meson pkgconfig vala gobjectIntrospection libxml2 gtk-doc docbook_xsl dbus xvfb_run ];
