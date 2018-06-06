@@ -1,27 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] at-spi2-atk, at-spi2-core, clutter-gtk, fribidi: updates, build with meson, adding updareScript
-Date: Wed, 06 Jun 2018 22:05:13 +0000
-Message-ID: <41365.rc193573985@nixpkgs.nixlore.dev>
-In-Reply-To: <41365.patch.1d84ebc32519@nixpkgs.nixlore.dev>
-References: <41365@nixpkgs.nixlore.dev> <41365.patch.1d84ebc32519@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jun 2018 22:06:05 +0000
+Message-ID: <41365.c395229366@nixpkgs.nixlore.dev>
+In-Reply-To: <41365@nixpkgs.nixlore.dev>
+References: <41365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41365#discussion_r193573985
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41365#issuecomment-395229366
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
-> @@ -1,19 +1,23 @@
-> [...]
-> -  src = fetchFromGitHub {
-> -    owner = "fribidi";
-> -    repo = "fribidi";
-> -    rev = version;
-> -    sha256 = "10q5jfch5qzrj2w4fbkr086ank66plx8hp7ra9a01irj80pbk96d";
-> +  # NOTE: 2018-06-06 v1.0.4: Only URL tarball has "Have pre-generated man pages: true", which works-around upstream usage of rare ancient `c2man` fossil.
-> +  src = fetchurl {
-> +    url = "https://github.com/${pname}/${pname}/releases/download/v{$version}/${name}.tar.bz2";
+`fribidi` does not have maintainers.
+I use `LANG=en_US.UTF-8` so I am not a candidate there.
 
-This looks wrong
+`clutter-gtk` I left mostly untouched, it is important package and I decided to left it to maintainers who know the stack. It can have `devdoc`, probably this:
+https://github.com/NixOS/nixpkgs/blob/dc488634d96cca77d243ef6565f4cc03e2df9503/pkgs/development/libraries/clutter-gtk/default.nix#L17
+was before split-packages, if I know what I am talking about.
