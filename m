@@ -1,35 +1,49 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] ocamlPackages: use opaline instead of opam-installer
-Date: Wed, 06 Jun 2018 15:53:08 +0000
-Message-ID: <41591@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] ocamlPackages.gg: use opaline
+Date: Wed, 06 Jun 2018 15:53:09 +0000
+Message-ID: <41591.patch.9114b4731454@nixpkgs.nixlore.dev>
+In-Reply-To: <41591@nixpkgs.nixlore.dev>
+References: <41591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41591/commits/9114b4731454cbbe547b8a0279b5084a672e6064
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `opam` package which provides the `opam-installer` tool does not currently build on aarch64 and has too many dependencies.
-
-The `opaline` tool provides similar functionality to `opam-installer`, without the drawbacks listed above.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/gg/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41591
-base-commit: 19b4ec986a9efcbd0a3dca9141ef429d496e9f44
+diff --git a/pkgs/development/ocaml-modules/gg/default.nix b/pkgs/development/ocaml-modules/gg/default.nix
+index 0839ff361aea..0c80f39d9d7d 100644
+--- a/pkgs/development/ocaml-modules/gg/default.nix
++++ b/pkgs/development/ocaml-modules/gg/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam }:
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opaline }:
+ 
+ let
+   inherit (stdenv.lib) getVersion versionAtLeast;
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0czj41sr8jsivl3z8wyblf9k971j3kx2wc3s0c1nhzcc8allg9i2";
+   };
+ 
+-  buildInputs = [ ocaml findlib ocamlbuild opam ];
++  buildInputs = [ ocaml findlib ocamlbuild opaline ];
+ 
+   createFindlibDestdir = true;
+ 
+@@ -27,10 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = "ocaml pkg/build.ml native=true native-dynlink=true";
+ 
+-  installPhase = ''
+-    opam-installer --script --prefix=$out ${pname}.install | sh
+-    ln -s $out/lib/${pname} $out/lib/ocaml/${getVersion ocaml}/site-lib/${pname}
+-  '';
++  installPhase = "opaline -libdir $OCAMLFIND_DESTDIR";
+ 
+   meta = with stdenv.lib; {
+     description = "Basic types for computer graphics in OCaml";
