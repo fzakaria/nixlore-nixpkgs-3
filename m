@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pstoedit: 3.71 -> 3.73
-Date: Wed, 06 Jun 2018 05:13:31 +0000
-Message-ID: <41528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pstoedit: 3.71 -> 3.73
+Date: Wed, 06 Jun 2018 05:13:32 +0000
+Message-ID: <41528.patch.e4bd5626daa0@nixpkgs.nixlore.dev>
+In-Reply-To: <41528@nixpkgs.nixlore.dev>
+References: <41528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41528/commits/e4bd5626daa0c223c88a09b81fb93ed6a86d8a1d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 3.73 with grep in /nix/store/m0nhahi727p7jwnxysk68svbyxv17k8m-pstoedit-3.73
 - directory tree listing: https://gist.github.com/4da3ca3d5e74c32b039a23ccafc88d68
 - du listing: https://gist.github.com/66649e7e80a80f79059715f8158aff56
-
-
-meta.description for pstoedit is: '"Translates PostScript and PDF graphics into other vector formats"'.
-
-cc @marcweber for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e4bd5626daa0c223c88a09b81fb93ed6a86d8a1d && nix-shell --pure -I nixpkgs=. -p pstoedit
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41528
-base-commit: 134a2b8af43dd8c0cad8e2dc65df7ff115dd773a
+ pkgs/tools/graphics/pstoedit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/pstoedit/default.nix b/pkgs/tools/graphics/pstoedit/default.nix
+index a31a9848c101..623415a314b5 100644
+--- a/pkgs/tools/graphics/pstoedit/default.nix
++++ b/pkgs/tools/graphics/pstoedit/default.nix
+@@ -4,11 +4,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "pstoedit-3.71";
++  name = "pstoedit-3.73";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pstoedit/${name}.tar.gz";
+-    sha256 = "15dwrwjbixjqph2jmdqzi9fihwpqc1kz5jcv5phxw8wwrlicv285";
++    sha256 = "147jkgvm9n6mbkl6ndqnm9x74x5y9agbxkfwj0jrw6yxyhxx2cdd";
+   };
+ 
+   outputs = [ "out" "dev" ];
