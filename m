@@ -1,18 +1,31 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Failing nixos.tests.keymap.dvp test blocks channel update
-Date: Wed, 06 Jun 2018 06:58:30 +0000
-Message-ID: <41538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monit: 5.25.1 -> 5.25.2
+Date: Wed, 06 Jun 2018 07:00:34 +0000
+Message-ID: <41535.c394962057@nixpkgs.nixlore.dev>
+In-Reply-To: <41535@nixpkgs.nixlore.dev>
+References: <41535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41538
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41535#issuecomment-394962057
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.keymap.dvp.x86_64-linux, the test `nixos:trunk-combined:nixos.tests.keymap.dvp.x86_64-linux` has failed consistently for 2+ weeks and is blocking an update of the `nixos-unstable` channel. Could someone who knows what this code is doing please have a look?
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41535&attempt_id=7bf0bdcd-7ee9-47eb-aa81-48d20c8cb33e)
 
-@aszlig, maybe?
+The following builds were skipped because they don't evaluate on x86_64-darwin: monit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41538
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
