@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pstoedit: 3.71 -> 3.73
-Date: Wed, 06 Jun 2018 05:31:52 +0000
-Message-ID: <41528.c394945104@nixpkgs.nixlore.dev>
-In-Reply-To: <41528@nixpkgs.nixlore.dev>
-References: <41528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerstat: 0.02.16 -> 0.02.17
+Date: Wed, 06 Jun 2018 05:40:57 +0000
+Message-ID: <41531.c394946533@nixpkgs.nixlore.dev>
+In-Reply-To: <41531@nixpkgs.nixlore.dev>
+References: <41531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41528#issuecomment-394945104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41531#issuecomment-394946533
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41528&attempt_id=c3fb98a7-9c65-4ee0-b627-fc87610850ee)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41531&attempt_id=4a6a4efb-202e-44ac-90be-c5d24c4d3ac5)
 
-Attempted: pstoedit
+Attempted: powerstat
 
 Partial log (click to expand)
 ```
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2bkll6bs8jslwbyn98vwv0vi9v0zpbdx-pstoedit-3.73/lib  /nix/store/2bkll6bs8jslwbyn98vwv0vi9v0zpbdx-pstoedit-3.73/bin
-patching script interpreter paths in /nix/store/2bkll6bs8jslwbyn98vwv0vi9v0zpbdx-pstoedit-3.73
-checking for references to /build in /nix/store/2bkll6bs8jslwbyn98vwv0vi9v0zpbdx-pstoedit-3.73...
-shrinking RPATHs of ELF executables and libraries in /nix/store/cbfpl973sacn664a1d3xhl6xij4bxgcq-pstoedit-3.73-dev
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cbfpl973sacn664a1d3xhl6xij4bxgcq-pstoedit-3.73-dev/lib
-patching script interpreter paths in /nix/store/cbfpl973sacn664a1d3xhl6xij4bxgcq-pstoedit-3.73-dev
-checking for references to /build in /nix/store/cbfpl973sacn664a1d3xhl6xij4bxgcq-pstoedit-3.73-dev...
-/nix/store/2bkll6bs8jslwbyn98vwv0vi9v0zpbdx-pstoedit-3.73
+cp powerstat.8.gz /nix/store/1q7hifi7jvv22y20h3rgp268k1p52cph-powerstat-0.02.17/usr/share/man/man8
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/1q7hifi7jvv22y20h3rgp268k1p52cph-powerstat-0.02.17
+shrinking /nix/store/1q7hifi7jvv22y20h3rgp268k1p52cph-powerstat-0.02.17/bin/powerstat
+gzipping man pages under /nix/store/1q7hifi7jvv22y20h3rgp268k1p52cph-powerstat-0.02.17/share/man/
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1q7hifi7jvv22y20h3rgp268k1p52cph-powerstat-0.02.17/bin
+patching script interpreter paths in /nix/store/1q7hifi7jvv22y20h3rgp268k1p52cph-powerstat-0.02.17
+checking for references to /build in /nix/store/1q7hifi7jvv22y20h3rgp268k1p52cph-powerstat-0.02.17...
+/nix/store/1q7hifi7jvv22y20h3rgp268k1p52cph-powerstat-0.02.17
 ```
