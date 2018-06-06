@@ -1,17 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking of projects that are migrating from GitHub (to GitLab, etc.)
-Date: Wed, 06 Jun 2018 15:19:48 +0000
-Message-ID: <41477.c395107584@nixpkgs.nixlore.dev>
-In-Reply-To: <41477@nixpkgs.nixlore.dev>
-References: <41477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/munge: run munge as user munge instead of root.
+Date: Wed, 06 Jun 2018 16:01:11 +0000
+Message-ID: <41509.rc193466126@nixpkgs.nixlore.dev>
+In-Reply-To: <41509.patch.6363016aa71f@nixpkgs.nixlore.dev>
+References: <41509@nixpkgs.nixlore.dev> <41509.patch.6363016aa71f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41477#issuecomment-395107584
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41509#discussion_r193466126
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think crawling the web for information about packages is hard. It seems like every package does things slightly differently. 
+> diff --git a/nixos/modules/services/security/munge.nix b/nixos/modules/services/security/munge.nix
+> @@ -44,14 +52,20 @@ in
+>        preStart = ''
+>          chmod 0700 ${cfg.password}
+>          mkdir -p /var/lib/munge -m 0711
+> +        chown munge:munge /var/lib/munge
 
-nixpkgs-update uses Repology to get information about the URLs for sources and it can even change the URL for a `fetchurl` src derivation. It should be possible to detect the switch from GitHub to GitLab and change the fetcher. If someone knows an example of a project that has made the move, I'd like to hear about it so I can try testing switcher code on it.
+Good point.
