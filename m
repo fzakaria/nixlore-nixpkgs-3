@@ -1,15 +1,27 @@
-From: "pandaman64" <pandaman64@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qiskit: init at 0.4.15
-Date: Wed, 06 Jun 2018 12:09:19 +0000
-Message-ID: <40395.c395046020@nixpkgs.nixlore.dev>
-In-Reply-To: <40395@nixpkgs.nixlore.dev>
-References: <40395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: 1.25.0 -> 1.26.2
+Date: Wed, 06 Jun 2018 18:24:36 +0000
+Message-ID: <40356.rc193512821@nixpkgs.nixlore.dev>
+In-Reply-To: <40356.rc193346859@nixpkgs.nixlore.dev>
+References: <40356@nixpkgs.nixlore.dev> <40356.rc193346859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40395#issuecomment-395046020
-X-GitHub-Login: pandaman64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40356#discussion_r193512821
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Fixed darwin build issue. Sorry for pinging you a lot.
+> diff --git a/pkgs/development/compilers/rust/patches/net-tcp-disable-tests.patch b/pkgs/development/compilers/rust/patches/net-tcp-disable-tests.patch
+> @@ -0,0 +1,104 @@
+> [...]
+> +     #[test]
+> +     fn peek() {
+> +         each_ip(&mut |addr| {
+> +@@ -1679,6 +1689,7 @@ mod tests {
+> +     }
+> + 
+> +     #[test]
+> ++    #[cfg_attr(target_os = "linux", target_os = "macos", ignore)]
+
+Yeah, I messed up the conditional afterwards. Checking 1.26.2 now.
