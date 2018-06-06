@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki: 2.0.51 -> 2.0.52
-Date: Wed, 06 Jun 2018 13:12:27 +0000
-Message-ID: <41582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki: 2.0.51 -> 2.0.52
+Date: Wed, 06 Jun 2018 13:12:28 +0000
+Message-ID: <41582.patch.bc8fdbeeb0e2@nixpkgs.nixlore.dev>
+In-Reply-To: <41582@nixpkgs.nixlore.dev>
+References: <41582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41582/commits/bc8fdbeeb0e2327cc0c865e1f887b1368f625194
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,29 @@ These checks were done:
 - found 2.0.52 with grep in /nix/store/2dqw72sffcynzzgcfk0k9mh7jn8sw0kw-anki-2.0.52
 - directory tree listing: https://gist.github.com/1a53026ee3eea78708113c1b6e9d857f
 - du listing: https://gist.github.com/c8dcabda5b46155a959b86843ee24ddd
-
-
-meta.description for anki is: '"Spaced repetition flashcard program"'.
-
-cc @the-kenny for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout bc8fdbeeb0e2327cc0c865e1f887b1368f625194 && nix-shell --pure -I nixpkgs=. -p anki
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41582
-base-commit: f5150da8f95f389bc6ab0a14f839d3e47745290d
+ pkgs/games/anki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index efc30c1bbf3c..e9f239b4df32 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -28,7 +28,7 @@ let
+     qt4 = pyqt4.qt;
+ 
+ in buildPythonApplication rec {
+-    version = "2.0.51";
++    version = "2.0.52";
+     name = "anki-${version}";
+ 
+     src = fetchurl {
+@@ -37,7 +37,7 @@ in buildPythonApplication rec {
+         # "http://ankisrs.net/download/mirror/${name}.tgz"
+         # "http://ankisrs.net/download/mirror/archive/${name}.tgz"
+       ];
+-      sha256 = "17prfkz9hbz1sdb62ddi6m4jwsb50n08myhai997x8d0r0xxilw0";
++      sha256 = "0yjyxgpk79rplz9z2r93kmlk09ari6xxfrz1cfm2yl9v8zfw1n6l";
+     };
+ 
+     propagatedBuildInputs = [ pyqt4 sqlalchemy pyaudio beautifulsoup httplib2 ]
