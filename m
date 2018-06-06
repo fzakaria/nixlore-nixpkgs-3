@@ -1,27 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.cc: use libc++ as default c++ standard library on darwin
-Date: Wed, 06 Jun 2018 18:15:07 +0000
-Message-ID: <41589.rc193509566@nixpkgs.nixlore.dev>
-In-Reply-To: <41589.rc193455056@nixpkgs.nixlore.dev>
-References: <41589@nixpkgs.nixlore.dev> <41589.rc193455056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom-beta: 1.28.0-beta2 -> 1.28.0-beta3
+Date: Wed, 06 Jun 2018 18:15:18 +0000
+Message-ID: <41597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41589#discussion_r193509566
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41597
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -42,8 +42,14 @@ let
-> [...]
->    coreutils_bin = if nativeTools then "" else getBin coreutils;
->  
-> -  default_cxx_stdlib_compile = optionalString (targetPlatform.isLinux && !(cc.isGNU or false) && !nativeTools)
-> -    "-isystem $(echo -n ${cc.gcc}/include/c++/*) -isystem $(echo -n ${cc.gcc}/include/c++/*)/$(${cc.gcc}/bin/gcc -dumpmachine)";
-> +  default_cxx_stdlib_compile = if (targetPlatform.isLinux && !(cc.isGNU or false) && !nativeTools) then
-> +      "-isystem $(echo -n ${cc.gcc}/include/c++/*) -isystem $(echo -n ${cc.gcc}/include/c++/*)/$(${cc.gcc}/bin/gcc -dumpmachine)"
-> +    else if (targetPlatform.isDarwin && (cc.isClang or true) && !nativeTools && libcxx != null) then
-> +      "-isystem ${libcxx}/include/c++/v1"
+###### Motivation for this change
 
-I might be wrong, but I think this has impact on bootstrapping the darwin stdenv.
+New version (but only for the beta)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41597
+base-commit: 4e0de0c587891017b214f6bedacdb31dca83e45d
