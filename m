@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptoverif: 1.28 -> 2.00
-Date: Wed, 06 Jun 2018 11:59:46 +0000
-Message-ID: <41570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptoverif: 1.28 -> 2.00
+Date: Wed, 06 Jun 2018 11:59:47 +0000
+Message-ID: <41570.patch.ac6db5c1be78@nixpkgs.nixlore.dev>
+In-Reply-To: <41570@nixpkgs.nixlore.dev>
+References: <41570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41570/commits/ac6db5c1be7856f2592616bb8bb74b49d7021aaa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 2.00 with grep in /nix/store/449i03imd329g3yi4gbmcbq9pv5ijpib-cryptoverif-2.00
 - directory tree listing: https://gist.github.com/b4cdf4e1befb51addd9b1dc1c39d78d9
 - du listing: https://gist.github.com/18190fb11f51471790dcc668635aba6a
-
-
-meta.description for cryptoverif is: '"Cryptographic protocol verifier in the computational model"'.
-
-cc @thoughtpolice for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ac6db5c1be7856f2592616bb8bb74b49d7021aaa && nix-shell --pure -I nixpkgs=. -p cryptoverif
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41570
-base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
+ pkgs/applications/science/logic/cryptoverif/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/cryptoverif/default.nix b/pkgs/applications/science/logic/cryptoverif/default.nix
+index 3257977f5b5a..df9e58af08bb 100644
+--- a/pkgs/applications/science/logic/cryptoverif/default.nix
++++ b/pkgs/applications/science/logic/cryptoverif/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cryptoverif-${version}";
+-  version = "1.28";
++  version = "2.00";
+ 
+   src = fetchurl {
+     url    = "http://prosecco.gforge.inria.fr/personal/bblanche/cryptoverif/cryptoverif${version}.tar.gz";
+-    sha256 = "0vssz751g1nn8wclkiwgghpm475jl00xkivc164vgbr9acxsr7n7";
++    sha256 = "0g8pkj58b48zk4c0sgpln0qhbj82v75mz3w6cl3w5bvmxsbkwvy1";
+   };
+ 
+   buildInputs = [ ocaml ];
