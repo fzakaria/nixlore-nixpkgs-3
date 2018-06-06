@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flent: fix fetchFromGitHub version
-Date: Wed, 06 Jun 2018 02:37:09 +0000
-Message-ID: <41520.c394921331@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jun 2018 02:37:40 +0000
+Message-ID: <41520.c394921414@nixpkgs.nixlore.dev>
 In-Reply-To: <41520@nixpkgs.nixlore.dev>
 References: <41520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41520#issuecomment-394921331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41520#issuecomment-394921414
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41520&attempt_id=9a908bd7-96bf-4a92-b551-90b218562c1c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41520&attempt_id=cbbcbe00-5df6-44fd-b816-1ee1398a7289)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: flent
+Attempted: flent
 
 Partial log (click to expand)
 ```
+test_create_timeseries (unittests.test_plotters.TestPlotters) ... ok
+test_create_timeseries_combine (unittests.test_plotters.TestPlotters) ... ok
+test_load_tests (unittests.test_tests.TestTests) ... ok
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+----------------------------------------------------------------------
+Ran 26 tests in 3.398s
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+OK
+postPatchMkspecs
+/nix/store/zjvbiz5di6bfxyqnki2symykia6l0634-flent-1.2.2
 ```
