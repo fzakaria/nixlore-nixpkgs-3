@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluez: 5.49 -> 5.50
-Date: Wed, 06 Jun 2018 14:22:11 +0000
-Message-ID: <41583.c395086469@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jun 2018 14:34:28 +0000
+Message-ID: <41583.c395090615@nixpkgs.nixlore.dev>
 In-Reply-To: <41583@nixpkgs.nixlore.dev>
 References: <41583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41583#issuecomment-395086469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41583#issuecomment-395090615
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41583&attempt_id=9f1a83b1-2170-4531-849b-a8e56ad0f29a)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41583&attempt_id=3edf1bd7-ca63-4c65-afff-3d89826385bf)
 
 The following builds were skipped because they don't evaluate on x86_64-darwin: bluez
 
