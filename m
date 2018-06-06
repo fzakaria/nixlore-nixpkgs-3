@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fio: 3.6 -> 3.7
-Date: Wed, 06 Jun 2018 11:13:30 +0000
-Message-ID: <41564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fio: 3.6 -> 3.7
+Date: Wed, 06 Jun 2018 11:13:31 +0000
+Message-ID: <41564.patch.88a4886820c6@nixpkgs.nixlore.dev>
+In-Reply-To: <41564@nixpkgs.nixlore.dev>
+References: <41564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41564/commits/88a4886820c6567b496e2ea2d6a01fa4844faa1d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,23 +35,22 @@ These checks were done:
 - found 3.7 with grep in /nix/store/1q2bln9rv2q8sym6zvgavzqk2w8hpc1x-fio-3.7
 - directory tree listing: https://gist.github.com/bd1f8351a206f7ab3391b9aaf656b1cf
 - du listing: https://gist.github.com/f8ccaaf11e78def220b20bc5d0fcfa4a
-
-
-meta.description for fio is: '"Flexible IO Tester - an IO benchmark tool"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 88a4886820c6567b496e2ea2d6a01fa4844faa1d && nix-shell --pure -I nixpkgs=. -p fio
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41564
-base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
+ pkgs/tools/system/fio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/fio/default.nix b/pkgs/tools/system/fio/default.nix
+index 6e63f467f600..2a5eea0b2516 100644
+--- a/pkgs/tools/system/fio/default.nix
++++ b/pkgs/tools/system/fio/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, libaio, python, zlib }:
+ 
+ let
+-  version = "3.6";
+-  sha256 = "1dilsn6r958skq1kpknm13fdzw7whb3bqa3wwnn2j9gba28599pq";
++  version = "3.7";
++  sha256 = "1m2slyxhzyznq283m6ljjgjg38i0hxg537bwhfs12qskv00c4vsk";
+ in
+ 
+ stdenv.mkDerivation rec {
