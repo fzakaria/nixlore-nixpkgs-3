@@ -1,32 +1,31 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atom-beta: 1.28.0-beta2 -> 1.28.0-beta3
-Date: Wed, 06 Jun 2018 18:15:19 +0000
-Message-ID: <41597.patch.dd8cd12a2e2f@nixpkgs.nixlore.dev>
-In-Reply-To: <41597@nixpkgs.nixlore.dev>
-References: <41597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: 390.48 -> 390.67
+Date: Wed, 06 Jun 2018 18:22:36 +0000
+Message-ID: <41598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41597/commits/dd8cd12a2e2f1e61d4350945cdb15e89842a66ec
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41598
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/atom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index f80a14c1e0f3..a68c841d53bc 100644
---- a/pkgs/applications/editors/atom/default.nix
-+++ b/pkgs/applications/editors/atom/default.nix
-@@ -63,7 +63,7 @@ in stdenv.lib.mapAttrs common {
-   };
- 
-   atom-beta = {
--    version = "1.28.0-beta2";
--    sha256 = "0fc9j1l776hv057dirw2bv9wmvhcaba5c4nq1cgs5rb5whxir2n6";
-+    version = "1.28.0-beta3";
-+    sha256 = "07mmzkbc7xzcwh6ylrs2w1g3l5gmyfk0gdmr2kzr6jdr00cq73y0";
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41598
+base-commit: 4e0de0c587891017b214f6bedacdb31dca83e45d
