@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fvwm: 2.6.7 -> 2.6.8
-Date: Wed, 06 Jun 2018 11:20:31 +0000
-Message-ID: <41565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fvwm: 2.6.7 -> 2.6.8
+Date: Wed, 06 Jun 2018 11:20:32 +0000
+Message-ID: <41565.patch.f85b37514af1@nixpkgs.nixlore.dev>
+In-Reply-To: <41565@nixpkgs.nixlore.dev>
+References: <41565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41565/commits/f85b37514af173f30d2f2efb660bfe8573532961
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,25 +37,26 @@ These checks were done:
 - found 2.6.8 with grep in /nix/store/kycw0a7gqxh0v7lxq001j9sjysnz1v6h-fvwm-2.6.8
 - directory tree listing: https://gist.github.com/94e21d8ab3a4808980c94f1fbb20f1b6
 - du listing: https://gist.github.com/6db3d3e079f7808b93a1bbc20e5f396e
-
-
-meta.description for fvwm is: '"A multiple large virtual desktop window manager"'.
-
-cc @edanaher for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f85b37514af173f30d2f2efb660bfe8573532961 && nix-shell --pure -I nixpkgs=. -p fvwm
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41565
-base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
+ pkgs/applications/window-managers/fvwm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/fvwm/default.nix b/pkgs/applications/window-managers/fvwm/default.nix
+index 0b9c286aa9de..20a95f36cee3 100644
+--- a/pkgs/applications/window-managers/fvwm/default.nix
++++ b/pkgs/applications/window-managers/fvwm/default.nix
+@@ -9,12 +9,12 @@ assert gestures -> libstroke != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "fvwm";
+-  version = "2.6.7";
++  version = "2.6.8";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/fvwmorg/fvwm/releases/download/${version}/${name}.tar.gz";
+-    sha256 = "01654d5abdcde6dac131cae9befe5cf6f01f9f7524d097c3b0f316e39f84ef73";
++    sha256 = "0hgkkdzcqjnaabvv9cnh0bz90nnjskbhjg9qnzpi2x0mbliwjdpv";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
