@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altcoins.parity-ui: 0.2.1 -> 0.2.5
-Date: Wed, 06 Jun 2018 05:53:20 +0000
-Message-ID: <41533.c394948560@nixpkgs.nixlore.dev>
-In-Reply-To: <41533@nixpkgs.nixlore.dev>
-References: <41533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20180514 -> 20180531
+Date: Wed, 06 Jun 2018 05:55:00 +0000
+Message-ID: <41532.c394948867@nixpkgs.nixlore.dev>
+In-Reply-To: <41532@nixpkgs.nixlore.dev>
+References: <41532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41533#issuecomment-394948560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41532#issuecomment-394948867
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41533&attempt_id=00c7c170-ccc5-4d15-aa2d-6decce54ab52)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41532&attempt_id=edcd185d-e1a0-4a6e-82ba-d5abf36ab938)
 
-Attempted: altcoins.parity-ui
+The following builds were skipped because they don't evaluate on x86_64-darwin: osinfo-db
 
 Partial log (click to expand)
 ```
-building '/nix/store/8k0bq3fib20h5zpa59m5gr5vsccdwfsm-parity-ui-0.2.5.drv'...
-shrinking RPATHs of ELF executables and libraries in /nix/store/2aph1kzcjppfld8ynp0ks7r4w6ghh1ir-parity-ui-0.2.5
-shrinking /nix/store/2aph1kzcjppfld8ynp0ks7r4w6ghh1ir-parity-ui-0.2.5/share/parity-ui/libffmpeg.so
-shrinking /nix/store/2aph1kzcjppfld8ynp0ks7r4w6ghh1ir-parity-ui-0.2.5/share/parity-ui/libnode.so
-shrinking /nix/store/2aph1kzcjppfld8ynp0ks7r4w6ghh1ir-parity-ui-0.2.5/share/parity-ui/parity-ui
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/2aph1kzcjppfld8ynp0ks7r4w6ghh1ir-parity-ui-0.2.5
-checking for references to /build in /nix/store/2aph1kzcjppfld8ynp0ks7r4w6ghh1ir-parity-ui-0.2.5...
-file /nix/store/2aph1kzcjppfld8ynp0ks7r4w6ghh1ir-parity-ui-0.2.5/share/parity-ui/parity-ui had a PT_GNU_STACK program header, converted
-/nix/store/2aph1kzcjppfld8ynp0ks7r4w6ghh1ir-parity-ui-0.2.5
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
