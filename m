@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qsampler: 0.5.0 -> 0.5.1
-Date: Wed, 06 Jun 2018 04:43:31 +0000
-Message-ID: <41526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qsampler: 0.5.0 -> 0.5.1
+Date: Wed, 06 Jun 2018 04:43:32 +0000
+Message-ID: <41526.patch.93526169f9ed@nixpkgs.nixlore.dev>
+In-Reply-To: <41526@nixpkgs.nixlore.dev>
+References: <41526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41526/commits/93526169f9ed755b1312f3da87d851a4b409fc0d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.5.1 with grep in /nix/store/wjb056clfsdy4z4f31nnr5jsm97lkrd3-qsampler-0.5.1
 - directory tree listing: https://gist.github.com/bb864f141bbd7bd8f3d6ced7d86fbac5
 - du listing: https://gist.github.com/bdce0e9f2ef4b38440f76509b4012a26
-
-
-meta.description for qsampler is: '"Graphical frontend to LinuxSampler"'.
-
-cc @cillianderoiste for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 93526169f9ed755b1312f3da87d851a4b409fc0d && nix-shell --pure -I nixpkgs=. -p qsampler
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41526
-base-commit: 907d1dee67f9422b107e34e11aac43148490666f
+ pkgs/applications/audio/qsampler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/qsampler/default.nix b/pkgs/applications/audio/qsampler/default.nix
+index 518fef0c4f5e..19255dce6b0c 100644
+--- a/pkgs/applications/audio/qsampler/default.nix
++++ b/pkgs/applications/audio/qsampler/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "qsampler-${version}";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qsampler/${name}.tar.gz";
+-    sha256 = "0kn1mv31ygjjsric03pkbv7r8kg3bri9ldx2ajc9pyx0p8ggnbmc";
++    sha256 = "18j4cwmn7waih9x5b66cba2aa85spqqp507bf19ahsb5gl358yhh";
+   };
+ 
+   nativeBuildInputs = [ autoconf automake libtool pkgconfig qttools ];
