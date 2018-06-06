@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "linc01n" <linc01n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gnome3 update
-Date: Wed, 06 Jun 2018 11:33:30 +0000
-Message-ID: <41556.c395037287@nixpkgs.nixlore.dev>
-In-Reply-To: <41556@nixpkgs.nixlore.dev>
-References: <41556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fcitx-table-extra: init at 0.3.8
+Date: Wed, 06 Jun 2018 11:35:47 +0000
+Message-ID: <41568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41556#issuecomment-395037287
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41568
+X-GitHub-Login: linc01n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41556&attempt_id=42ec6dbe-89fc-4eb0-96b7-69cee192ffa0)
+###### Motivation for this change
+Add extra table for fcitx.
 
-Attempted: gnome3.epiphany, gnome3.gdm, gnome3.geocode-glib, gnome3.gnome-control-center, gnome3.gnome-disk-utility, gnome3.gnome-terminal, gnome3.libdazzle, gnome3.vte
+###### Things done
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/00gxi3mqb0acaipzkb8krfvnk076di4x-gnome-control-center-3.28.2
-checking for references to /build in /nix/store/00gxi3mqb0acaipzkb8krfvnk076di4x-gnome-control-center-3.28.2...
-/nix/store/mqjjawvdzmj8211lfnmi73p5k0cbv6sj-epiphany-3.28.2.1
-/nix/store/gd9k745pqs1bn5w7bg2vllnfi81l45bj-gdm-3.28.2
-/nix/store/96j121z4nhwiyz57a5gdp0l2qpds2v4l-geocode-glib-3.26.0
-/nix/store/00gxi3mqb0acaipzkb8krfvnk076di4x-gnome-control-center-3.28.2
-/nix/store/5yfxbcqmkwwfq720dsxhrj81izbk64al-gnome-disk-utility-3.28.3
-/nix/store/a03c4pjpvghqvyy2p1y7ssz7bpdmyw9x-gnome-terminal-3.28.2
-/nix/store/plcmga579ja6h2qkdxvyhpp7niy5nz7d-libdazzle-3.28.2
-/nix/store/g1ggnqlfpsh8l9zxgb8shfaizzv298lb-vte-0.52.2
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41568
+base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
