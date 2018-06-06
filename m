@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acpica-tools: 20180508 -> 20180531
-Date: Wed, 06 Jun 2018 12:36:46 +0000
-Message-ID: <41575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acpica-tools: 20180508 -> 20180531
+Date: Wed, 06 Jun 2018 12:36:47 +0000
+Message-ID: <41575.patch.f925ff0f35a7@nixpkgs.nixlore.dev>
+In-Reply-To: <41575@nixpkgs.nixlore.dev>
+References: <41575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41575/commits/f925ff0f35a78a7004bda87f805d205f79a6ce65
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,25 @@ These checks were done:
 - 0 of 6 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/0bdfbe66fba66901dbdc08214997cf2d
 - du listing: https://gist.github.com/28d13e951134d3565b807bef5d9610ec
-
-
-meta.description for acpica-tools is: '"ACPICA Tools"'.
-
-cc @tadfisher for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f925ff0f35a78a7004bda87f805d205f79a6ce65 && nix-shell --pure -I nixpkgs=. -p acpica-tools
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41575
-base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
+ pkgs/tools/system/acpica-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
+index edb7828f95b7..c9a33bc64e0c 100644
+--- a/pkgs/tools/system/acpica-tools/default.nix
++++ b/pkgs/tools/system/acpica-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "acpica-tools-${version}";
+-  version = "20180508";
++  version = "20180531";
+ 
+   src = fetchurl {
+     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
+-    sha256 = "1n7lqmv77kg28drahvxzybwl9v4hzwi8i7xkpgliclfcp5ff909b";
++    sha256 = "0rbn0anxs6r1ks1lgaxqhiv2kqgh4f1fq5qi2kdv7hir82mdqv4g";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-O3";
