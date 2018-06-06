@@ -1,15 +1,34 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: 5.49 -> 5.50
-Date: Wed, 06 Jun 2018 20:31:40 +0000
-Message-ID: <41583.merged.1528317100@nixpkgs.nixlore.dev>
-In-Reply-To: <41583@nixpkgs.nixlore.dev>
-References: <41583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.elasticsearch-curator: fix on staging
+Date: Wed, 06 Jun 2018 20:34:44 +0000
+Message-ID: <41603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41583
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41603
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4b391934e965f7ecc1022150377160f50b40aec8.
+###### Motivation for this change
+
+Fix build of `elasticsearch-curator`.
+cc @basvandijk
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41603
+base-commit: a45b78dd6ba1741cec0feebb4800871e0368091d
