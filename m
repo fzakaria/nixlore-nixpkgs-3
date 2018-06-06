@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quodlibet: 4.0.2 -> 4.1.0
-Date: Wed, 06 Jun 2018 04:22:12 +0000
-Message-ID: <41523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quodlibet: 4.0.2 -> 4.1.0
+Date: Wed, 06 Jun 2018 04:22:13 +0000
+Message-ID: <41523.patch.5835aff59c78@nixpkgs.nixlore.dev>
+In-Reply-To: <41523@nixpkgs.nixlore.dev>
+References: <41523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41523/commits/5835aff59c78deda25a882ebe025017802a4abf0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,25 +33,29 @@ These checks were done:
 - found 4.1.0 with grep in /nix/store/3p27i5pd743r3jxcpffgm4646xmcx5x7-quodlibet-4.1.0
 - directory tree listing: https://gist.github.com/296d4e647e2235036b698f635ea58ee1
 - du listing: https://gist.github.com/78b82ba179474dd128d2bd74355001fe
-
-
-meta.description for quodlibet is: '"GTK+-based audio player written in Python, using the Mutagen tagging library"'.
-
-cc @coroa @sauyon for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 5835aff59c78deda25a882ebe025017802a4abf0 && nix-shell --pure -I nixpkgs=. -p quodlibet
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41523
-base-commit: 907d1dee67f9422b107e34e11aac43148490666f
+ pkgs/applications/audio/quodlibet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
+index 972da4f773f6..e7073d0c95e9 100644
+--- a/pkgs/applications/audio/quodlibet/default.nix
++++ b/pkgs/applications/audio/quodlibet/default.nix
+@@ -9,7 +9,7 @@
+ let optionals = stdenv.lib.optionals; in
+ python3.pkgs.buildPythonApplication rec {
+   name = "quodlibet${tag}-${version}";
+-  version = "4.0.2";
++  version = "4.1.0";
+ 
+   # XXX, tests fail
+   # https://github.com/quodlibet/quodlibet/issues/2820
+@@ -17,7 +17,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/quodlibet/quodlibet/releases/download/release-${version}/quodlibet-${version}.tar.gz";
+-    sha256 = "072s983p3n84yl807pbdxsy5vrgs8jzzfl648gsri6kpwsp6w5fz";
++    sha256 = "1vcxx4sz5i4ag74pjpdfw7jkwxfb8jhvn8igcjwd5cccw4gscm2z";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook gettext intltool ];
