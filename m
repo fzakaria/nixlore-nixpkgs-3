@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.cython: Disable tests on aarch64
-Date: Wed, 06 Jun 2018 06:09:40 +0000
-Message-ID: <41453.c394951414@nixpkgs.nixlore.dev>
-In-Reply-To: <41453@nixpkgs.nixlore.dev>
-References: <41453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireless-regdb: 2018.05.09 -> 2018.05.31
+Date: Wed, 06 Jun 2018 06:27:08 +0000
+Message-ID: <41502.merged.1528266428@nixpkgs.nixlore.dev>
+In-Reply-To: <41502@nixpkgs.nixlore.dev>
+References: <41502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41453#issuecomment-394951414
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41502
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just want to wait for my raspberry to finish building this just to be sure... :)
+Merged into master as 0a016775338f62843a14bcd21499b1b9b3c521b1.
