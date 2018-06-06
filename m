@@ -1,34 +1,31 @@
-From: "Alexander Krupenkin" <mail@akru.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] parity: 1.9.7 -> 1.10.6
-Date: Wed, 06 Jun 2018 12:48:18 +0000
-Message-ID: <41578.patch.7e45efc0f2f0@nixpkgs.nixlore.dev>
-In-Reply-To: <41578@nixpkgs.nixlore.dev>
-References: <41578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutemaze: 1.2.2 -> 1.2.3
+Date: Wed, 06 Jun 2018 12:49:06 +0000
+Message-ID: <41572.c395056434@nixpkgs.nixlore.dev>
+In-Reply-To: <41572@nixpkgs.nixlore.dev>
+References: <41572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41578/commits/7e45efc0f2f01bbceffb29f4748b4778842869f0
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41572#issuecomment-395056434
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/parity/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41572&attempt_id=a8fff120-46b4-4dce-b7fe-b82c533434ba)
 
-diff --git a/pkgs/applications/altcoins/parity/default.nix b/pkgs/applications/altcoins/parity/default.nix
-index d85fc25355c8..3ba2495d45a2 100644
---- a/pkgs/applications/altcoins/parity/default.nix
-+++ b/pkgs/applications/altcoins/parity/default.nix
-@@ -1,7 +1,7 @@
- let
--  version     = "1.9.7";
--  sha256      = "1h9rmyqkdv2v83g12dadgqflq1n1qqgd5hrpy20ajha0qpbiv3ph";
--  cargoSha256 = "0ss5jw43850r8l34prai5vk1zd5d5fjyg4rcav1asbq6v683bww0";
--  patches     = [ ./patches/vendored-sources-1.9.patch ];
-+  version     = "1.10.6";
-+  sha256      = "1x2sm262z8fdkx8zin6r8nwbb7znziw9nm224pr6ap3p0jmv7fcq";
-+  cargoSha256 = "1wf1lh32f9dlhv810gdcssv92g1yximx09lw63m0mxcjbn9813bs";
-+  patches     = [ ./patches/vendored-sources-1.10.patch ];
- in
-   import ./parity.nix { inherit version sha256 cargoSha256 patches; }
+Attempted: cutemaze
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/sqmwkpsp62yarxbxil0xwl6c7434bhns-cutemaze-1.2.3
+shrinking /nix/store/sqmwkpsp62yarxbxil0xwl6c7434bhns-cutemaze-1.2.3/bin/cutemaze
+gzipping man pages under /nix/store/sqmwkpsp62yarxbxil0xwl6c7434bhns-cutemaze-1.2.3/share/man/
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sqmwkpsp62yarxbxil0xwl6c7434bhns-cutemaze-1.2.3/bin
+patching script interpreter paths in /nix/store/sqmwkpsp62yarxbxil0xwl6c7434bhns-cutemaze-1.2.3
+checking for references to /build in /nix/store/sqmwkpsp62yarxbxil0xwl6c7434bhns-cutemaze-1.2.3...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/sqmwkpsp62yarxbxil0xwl6c7434bhns-cutemaze-1.2.3
+```
