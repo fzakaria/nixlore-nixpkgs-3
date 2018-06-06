@@ -1,22 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Small improvements to the docker registry module
-Date: Wed, 06 Jun 2018 20:29:14 +0000
-Message-ID: <41478.rc193548391@nixpkgs.nixlore.dev>
-In-Reply-To: <41478.rc193013296@nixpkgs.nixlore.dev>
-References: <41478@nixpkgs.nixlore.dev> <41478.rc193013296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manual: make epub a build product on hydra
+Date: Wed, 06 Jun 2018 20:36:18 +0000
+Message-ID: <41475.merged.1528317378@nixpkgs.nixlore.dev>
+In-Reply-To: <41475@nixpkgs.nixlore.dev>
+References: <41475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41478#discussion_r193548391
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41475
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/docker-registry.nix b/nixos/modules/services/misc/docker-registry.nix
-> @@ -119,6 +119,7 @@ in {
->  
->        serviceConfig = {
->          User = "docker-registry";
-> +        AmbientCapabilities = "cap_net_bind_service";
-
-done that, tnx, nice addition
+Merged into master as 75601e10cb30d5220c09c5d0cf2c8ee55fc4b34a.
