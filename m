@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.cc-wrapper: skip known-broken sanitizer cases
-Date: Wed, 06 Jun 2018 17:32:11 +0000
-Message-ID: <41284.c395150926@nixpkgs.nixlore.dev>
-In-Reply-To: <41284@nixpkgs.nixlore.dev>
-References: <41284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [WIP] julia 0.7
+Date: Wed, 06 Jun 2018 17:35:29 +0000
+Message-ID: <41499.c395151952@nixpkgs.nixlore.dev>
+In-Reply-To: <41499@nixpkgs.nixlore.dev>
+References: <41499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41284#issuecomment-395150926
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#issuecomment-395151952
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for handling that! I wonder why the asan stuff is missing. Maybe some option we need to pass to the compiler-rt build, or perhaps one of our darwin-specific patches or options is disabling it.
+It shouln't change since I've not touched llvm. I've looked at the patches but nothing seems to relate to python/sysctl. You could try disabling all the pachets (from file all-packags.nix line 6682 on), compile llmv6, if it works enable one more and check again.
