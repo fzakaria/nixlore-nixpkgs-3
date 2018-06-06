@@ -1,27 +1,33 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.cc: use libc++ as default c++ standard library on darwin
-Date: Wed, 06 Jun 2018 15:31:57 +0000
-Message-ID: <41589.rc193455474@nixpkgs.nixlore.dev>
-In-Reply-To: <41589.patch.9264e8b49b69@nixpkgs.nixlore.dev>
-References: <41589@nixpkgs.nixlore.dev> <41589.patch.9264e8b49b69@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux: remove libstdc++5 dependency
+Date: Wed, 06 Jun 2018 15:44:43 +0000
+Message-ID: <41590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41589#discussion_r193455474
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41590
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -42,8 +42,14 @@ let
-> [...]
-> +  default_cxx_stdlib_compile = if (targetPlatform.isLinux && !(cc.isGNU or false) && !nativeTools) then
-> +      "-isystem $(echo -n ${cc.gcc}/include/c++/*) -isystem $(echo -n ${cc.gcc}/include/c++/*)/$(${cc.gcc}/bin/gcc -dumpmachine)"
-> +    else if (targetPlatform.isDarwin && (cc.isClang or true) && !nativeTools && libcxx != null) then
-> +      "-isystem ${libcxx}/include/c++/v1"
-> +    else
-> +      "";
-> +  default_cxx_stdlib_link = optionalString (targetPlatform.isDarwin && (cc.isClang or true) && !nativeTools && libcxx != null)
-> +    "-L${libcxx}/lib -stdlib=libc++";
+###### Motivation for this change
 
-I think there's a function to get the library directory of a derivation, I forget what it was though (`getLib` maybe), and whether it should be used in this situation.
+`skypeforlinux` does not require `libstdc++5` to function, and the latter is currently broken (See #41585).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41590
+base-commit: 19b4ec986a9efcbd0a3dca9141ef429d496e9f44
