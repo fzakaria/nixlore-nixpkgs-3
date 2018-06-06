@@ -1,24 +1,17 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "Mathijs Kwik" <mathijs@bluescreen303.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/recursiveUpdateUntil: fix code to match documentation
-Date: Wed, 06 Jun 2018 21:03:36 +0000
-Message-ID: <41604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/recursiveUpdateUntil: fix code to match documentation
+Date: Wed, 06 Jun 2018 21:03:37 +0000
+Message-ID: <41604.patch.0ab01bc4f158@nixpkgs.nixlore.dev>
+In-Reply-To: <41604@nixpkgs.nixlore.dev>
+References: <41604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41604/commits/0ab01bc4f1582fb9754ff3a680b73d1ec31bc81f
 X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The function `recursiveUpdateUntil` did not produce the expected result for the exact example given in the documentation.
-
-This fixes that and makes the function useable for any predicate that actually looks at the path argument. In current nixpkgs, there is only 1 location that touches this functionality:
-https://github.com/NixOS/nixpkgs/blob/75601e10cb30d5220c09c5d0cf2c8ee55fc4b34a/nixos/maintainers/option-usages.nix#L128-L131
-
-I'm not fully sure what that is all about, but since it's maintainer-only I do not expect issues will arise because of this fix, as they probably just assumed this function worked as advertised as well.
-```
 $ nix repl lib
 Welcome to Nix version 2.0.2. Type :? for help.
 
@@ -46,21 +39,26 @@ nix-repl> recursiveUpdateUntil (path: l: r: path == ["foo"]) {
     bar = 3;     # 'bar' from the first set
     baz = 4;     # 'baz' from the second set
 }
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/attrsets.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41604
-base-commit: 75601e10cb30d5220c09c5d0cf2c8ee55fc4b34a
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 19218cfe8ecb..2b94f8d16051 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -383,11 +383,12 @@ rec {
+   recursiveUpdateUntil = pred: lhs: rhs:
+     let f = attrPath:
+       zipAttrsWith (n: values:
++        let here = attrPath ++ [n]; in
+         if tail values == []
+-        || pred attrPath (head (tail values)) (head values) then
++        || pred here (head (tail values)) (head values) then
+           head values
+         else
+-          f (attrPath ++ [n]) values
++          f here values
+       );
+     in f [] [rhs lhs];
+ 
