@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ne: 3.0.1 -> 3.1.1
-Date: Wed, 06 Jun 2018 06:56:10 +0000
-Message-ID: <41536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ne: 3.0.1 -> 3.1.1
+Date: Wed, 06 Jun 2018 06:56:11 +0000
+Message-ID: <41536.patch.7fa6eff0bc4a@nixpkgs.nixlore.dev>
+In-Reply-To: <41536@nixpkgs.nixlore.dev>
+References: <41536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41536/commits/7fa6eff0bc4a714ef9caa673be05bac3532a4b8a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,26 @@ These checks were done:
 - found 3.1.1 with grep in /nix/store/3fg6chzj3d06c3vgdg6nm31s8wh0rcy7-ne-3.1.1
 - directory tree listing: https://gist.github.com/42510d37e15dd038fe5cb41d40afdd1b
 - du listing: https://gist.github.com/bc434bb32e50be446738c27c6e76a14e
-
-
-meta.description for ne is: '"The nice editor"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7fa6eff0bc4a714ef9caa673be05bac3532a4b8a && nix-shell --pure -I nixpkgs=. -p ne
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41536
-base-commit: 46dfe1eca806defde9a13fb8a94254ba5b086f7a
+ pkgs/applications/editors/ne/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/ne/default.nix b/pkgs/applications/editors/ne/default.nix
+index 7feb7f22e222..a24fb90ed9c7 100644
+--- a/pkgs/applications/editors/ne/default.nix
++++ b/pkgs/applications/editors/ne/default.nix
+@@ -3,12 +3,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ne-${version}";
+-  version = "3.0.1";
++  version = "3.1.1";
+   src = fetchFromGitHub {
+     owner = "vigna";
+     repo = "ne";
+     rev = version;
+-    sha256 = "05inzhlqlf4ka22q78q389pr34bsb4lgp1i5qh550vjkb2cvbdfp";
++    sha256 = "1i4vk5r2wn4cd6sgsidzqs9s3bmb4j9cn4392izkidi0j9mm3hvg";
+   };
+   buildInputs = [ ncurses texlive.combined.scheme-medium texinfo perl ghostscript ];
+   dontBuild = true;
