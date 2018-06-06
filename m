@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monit: 5.25.1 -> 5.25.2
-Date: Wed, 06 Jun 2018 06:44:39 +0000
-Message-ID: <41535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monit: 5.25.1 -> 5.25.2
+Date: Wed, 06 Jun 2018 06:44:40 +0000
+Message-ID: <41535.patch.cd1dd31772cf@nixpkgs.nixlore.dev>
+In-Reply-To: <41535@nixpkgs.nixlore.dev>
+References: <41535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41535/commits/cd1dd31772cfc969089d0a130a375d744ce6736c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 5.25.2 with grep in /nix/store/mh4qnd2ljfha67cv20lvkiyxr1cj0ar7-monit-5.25.2
 - directory tree listing: https://gist.github.com/510e765f79571ddc4c2542c69dffc6f3
 - du listing: https://gist.github.com/31af9a371bca965d4d606614e84025d4
-
-
-meta.description for monit is: '"Monitoring system"'.
-
-cc @7c6f434c @wmertens for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout cd1dd31772cfc969089d0a130a375d744ce6736c && nix-shell --pure -I nixpkgs=. -p monit
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41535
-base-commit: 46dfe1eca806defde9a13fb8a94254ba5b086f7a
+ pkgs/tools/system/monit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/monit/default.nix b/pkgs/tools/system/monit/default.nix
+index a5d6f2f518c8..17e472b8d2be 100644
+--- a/pkgs/tools/system/monit/default.nix
++++ b/pkgs/tools/system/monit/default.nix
+@@ -3,11 +3,11 @@
+ let useSSL = (openssl != null);
+     isCross = ( buildPlatform != hostPlatform ) ; in
+ stdenv.mkDerivation rec {
+-  name = "monit-5.25.1";
++  name = "monit-5.25.2";
+ 
+   src = fetchurl {
+     url = "${meta.homepage}dist/${name}.tar.gz";
+-    sha256 = "1g417cf6j0v6z233a3625fw1cxsh45xql7ag83jz2988n772ap2b";
++    sha256 = "0jn6mdsh50zd3jc61hr1y8sd80r01gqcyvd860zf8m8i3lvfc35a";
+   };
+ 
+   nativeBuildInputs = [ bison flex ];
