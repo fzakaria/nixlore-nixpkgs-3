@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "krav" <krav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gnome3 update
-Date: Wed, 06 Jun 2018 11:24:29 +0000
-Message-ID: <41556.c395035078@nixpkgs.nixlore.dev>
-In-Reply-To: <41556@nixpkgs.nixlore.dev>
-References: <41556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitaly: Cause ruby-cd to be wrapped so bundler will work
+Date: Wed, 06 Jun 2018 11:31:31 +0000
+Message-ID: <41566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41556#issuecomment-395035078
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41566
+X-GitHub-Login: krav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41556&attempt_id=4f901a26-0525-40e5-9b11-5a76205c577e)
+###### Motivation for this change
 
-Attempted: gnome3.epiphany, gnome3.gdm, gnome3.geocode-glib, gnome3.gnome-control-center, gnome3.gnome-disk-utility, gnome3.gnome-terminal, gnome3.libdazzle, gnome3.vte
+Gitaly is broken. It handles dependencies by calling bundler. ruby-cd needs to be wrapped for it to work.
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/i9q1xry8jr190c05wlj7x8xxxw4wzhb3-gnome-control-center-3.28.2
-checking for references to /build in /nix/store/i9q1xry8jr190c05wlj7x8xxxw4wzhb3-gnome-control-center-3.28.2...
-/nix/store/fp8drah6wn9df4sb8f28slbm3vcz3bjc-epiphany-3.28.2.1
-/nix/store/za6g4nzm9yij718rgfs91400qzn5k3g4-gdm-3.28.2
-/nix/store/ws66nyl84r7xf9qh35rhzpx71fsfhdjy-geocode-glib-3.26.0
-/nix/store/i9q1xry8jr190c05wlj7x8xxxw4wzhb3-gnome-control-center-3.28.2
-/nix/store/rmpvzw54zr33sbf2rlx8rhdgi1pf9vmq-gnome-disk-utility-3.28.3
-/nix/store/8dfp9hihg707660kl0nk329y5xfnw9nj-gnome-terminal-3.28.2
-/nix/store/g15b2r0c2knmrw67nlqlh6makv9lik9g-libdazzle-3.28.2
-/nix/store/4md2hn6dgf636a0d1r1jr40qc2877gjm-vte-0.52.2
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41566
+base-commit: 3b1e15140c574c01ae25835b934fe71be3376877
