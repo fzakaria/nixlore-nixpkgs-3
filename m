@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxcfs: 3.0.0 -> 3.0.1
-Date: Wed, 06 Jun 2018 07:31:27 +0000
-Message-ID: <41543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxcfs: 3.0.0 -> 3.0.1
+Date: Wed, 06 Jun 2018 07:31:28 +0000
+Message-ID: <41543.patch.fea9bd7717b3@nixpkgs.nixlore.dev>
+In-Reply-To: <41543@nixpkgs.nixlore.dev>
+References: <41543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41543/commits/fea9bd7717b39eb957857606cab7c8fa221a8f9c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 3.0.1 with grep in /nix/store/cl7h5cnf1g85ig7sd82iar0cgj1ms4f1-lxcfs-3.0.1
 - directory tree listing: https://gist.github.com/76388e1795e7273b4e3035a87a0d4749
 - du listing: https://gist.github.com/8217b030a3bd3d182b6edc6439ae67e0
-
-
-meta.description for lxcfs is: '"FUSE filesystem for LXC"'.
-
-cc @mic92 @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout fea9bd7717b39eb957857606cab7c8fa221a8f9c && nix-shell --pure -I nixpkgs=. -p lxcfs
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41543
-base-commit: 832973d1791cacedb22f3ee4be87c4c84288f581
+ pkgs/os-specific/linux/lxcfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lxcfs/default.nix b/pkgs/os-specific/linux/lxcfs/default.nix
+index 6f7dd2f56ff7..2bdec70b6f9c 100644
+--- a/pkgs/os-specific/linux/lxcfs/default.nix
++++ b/pkgs/os-specific/linux/lxcfs/default.nix
+@@ -3,13 +3,13 @@
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+-  name = "lxcfs-3.0.0";
++  name = "lxcfs-3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lxc";
+     repo = "lxcfs";
+     rev = name;
+-    sha256 = "0fsy2h7b5dkzvfm6m8vqzhnji42cszdn0b3ndnaxiwv3402ccmvk";
++    sha256 = "0rwk1nbcjnp2d2zbyng8ix9dmww211aiqq8870r9p4j11xv9mgx4";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig help2man autoreconfHook ];
