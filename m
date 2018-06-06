@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gdk-pixbuf: fix loader.cache on darwin
-Date: Wed, 06 Jun 2018 10:19:23 +0000
-Message-ID: <41559.rc193363061@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jun 2018 10:24:40 +0000
+Message-ID: <41559.rc193364023@nixpkgs.nixlore.dev>
 In-Reply-To: <41559.rc193362311@nixpkgs.nixlore.dev>
 References: <41559@nixpkgs.nixlore.dev> <41559.rc193362311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41559#discussion_r193363061
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41559#discussion_r193364023
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      for f in $out/${passthru.moduleDir}/*.dylib; do
 > +          install_name_tool -change @rpath/libgdk_pixbuf-2.0.0.dylib $out/lib/libgdk_pixbuf-2.0.0.dylib $f
 
-No, it is a normal lib, not a GLib module, and it was `.dylib` in gdk-pixbuf-2.36.7.
+Oh, I thought the `install_name` needs to match the filename.
