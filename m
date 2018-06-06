@@ -1,17 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "GlennS" <GlennS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Gradle-based applications
-Date: Mon, 04 Jun 2018 21:27:01 +0000
-Message-ID: <17342.c394505255@nixpkgs.nixlore.dev>
-In-Reply-To: <17342@nixpkgs.nixlore.dev>
-References: <17342@nixpkgs.nixlore.dev>
+Subject: Re: Unfree software is unintuitively hidden for new users
+Date: Wed, 06 Jun 2018 03:55:43 +0000
+Message-ID: <17126.c394932325@nixpkgs.nixlore.dev>
+In-Reply-To: <17126@nixpkgs.nixlore.dev>
+References: <17126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17342#issuecomment-394505255
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126#issuecomment-394932325
+X-GitHub-Login: GlennS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gradle 4.8 was just released. It includes locking of versions, which might be useful for Nix:
+I've been using Nix for about a year and a half now, and just encountered this problem while trying to install VSCode. It wasted probably half an hour to an hour of my time.
 
-https://docs.gradle.org/current/release-notes.html#locking-of-dynamic-dependencies
+I'd really appreciate it if it was mentioned in the NixOS manual.
