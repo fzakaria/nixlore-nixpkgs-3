@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] altcoins.parity-ui: 0.2.1 -> 0.2.5
-Date: Wed, 06 Jun 2018 05:31:49 +0000
-Message-ID: <41533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] altcoins.parity-ui: 0.2.1 -> 0.2.5
+Date: Wed, 06 Jun 2018 05:31:50 +0000
+Message-ID: <41533.patch.f16c03912143@nixpkgs.nixlore.dev>
+In-Reply-To: <41533@nixpkgs.nixlore.dev>
+References: <41533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41533/commits/f16c03912143ec9e6cd2b9e4ba96f4deb6b72ef8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.2.5 with grep in /nix/store/2aph1kzcjppfld8ynp0ks7r4w6ghh1ir-parity-ui-0.2.5
 - directory tree listing: https://gist.github.com/c69e2d05d926decf9c0435e7ed94fab9
 - du listing: https://gist.github.com/8a81380e0a3c16f2804599e811b3c336
-
-
-meta.description for altcoins.parity-ui is: '"UI for Parity. Fast, light, robust Ethereum implementation"'.
-
-cc @sorpaas for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f16c03912143ec9e6cd2b9e4ba96f4deb6b72ef8 && nix-shell --pure -I nixpkgs=. -p altcoins.parity-ui
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41533
-base-commit: e32cdcb7e6250dcc555fe1ac38197cfcb37954be
+ pkgs/applications/altcoins/parity-ui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/altcoins/parity-ui/default.nix b/pkgs/applications/altcoins/parity-ui/default.nix
+index 316c1fa3701d..33e72125c6bd 100644
+--- a/pkgs/applications/altcoins/parity-ui/default.nix
++++ b/pkgs/applications/altcoins/parity-ui/default.nix
+@@ -6,11 +6,11 @@ uiEnv = pkgs.callPackage ./env.nix { };
+ 
+ in stdenv.mkDerivation rec {
+   name = "parity-ui-${version}";
+-  version = "0.2.1";
++  version = "0.2.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/parity-js/shell/releases/download/v${version}/parity-ui_${version}_amd64.deb";
+-    sha256 = "08gh438mqxj2h8i9hv826bx040wmkmdgsda5grj0k81459vds31l";
++    sha256 = "1jk7ac6qqxs47hf16vhr94ix4wf51qzpm55q8h6wsx1lrgy1y3g6";
+     name = "${name}.deb";
+   };
+ 
