@@ -1,32 +1,54 @@
-From: "melsigl" <melsigl@users.noreply.github.com>
+From: "Melanie Sigl" <melanie.sigl@fau.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remmina: 1.2.0-rcgit.24 -> 1.2.0-rcgit.29
-Date: Wed, 06 Jun 2018 08:23:38 +0000
-Message-ID: <41549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remmina: 1.2.0-rcgit.24 -> 1.2.0-rcgit.29
+Date: Wed, 06 Jun 2018 08:23:39 +0000
+Message-ID: <41549.patch.e0e3a640a394@nixpkgs.nixlore.dev>
+In-Reply-To: <41549@nixpkgs.nixlore.dev>
+References: <41549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41549/commits/e0e3a640a3948d16e43f0b803f0cc8b146961c7c
 X-GitHub-Login: melsigl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated remmina to newer version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/remote/remmina/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41549
-base-commit: 692e42bfe09e933892627f8378f3af92bc7fdef8
+diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
+index 6d32036def55..8ed6ea9b814a 100644
+--- a/pkgs/applications/networking/remote/remmina/default.nix
++++ b/pkgs/applications/networking/remote/remmina/default.nix
+@@ -4,13 +4,13 @@
+ , pcre, webkitgtk, libdbusmenu-gtk3, libappindicator-gtk3
+ , libvncserver, libpthreadstubs, libXdmcp, libxkbcommon
+ , libsecret, spice-protocol, spice-gtk, epoxy, at-spi2-core
+-, openssl, gsettings-desktop-schemas
++, openssl, gsettings-desktop-schemas, json-glib
+ # The themes here are soft dependencies; only icons are missing without them.
+ , hicolor-icon-theme, adwaita-icon-theme
+ }:
+ 
+ let
+-  version = "1.2.0-rcgit.24";
++  version = "1.2.0-rcgit.29";
+ 
+   desktopItem = makeDesktopItem {
+     name = "remmina";
+@@ -29,13 +29,13 @@ in stdenv.mkDerivation {
+     owner  = "FreeRDP";
+     repo   = "Remmina";
+     rev    = "v${version}";
+-    sha256 = "1x7kygl9a5nh7rf2gfrk0wwv23mbw7rrjms402l3zp1w53hrhwmg";
++    sha256 = "1x2b31mb0mk53bg73p5ayqffibwglakmbi1sq44w2l1cd8yp67kv";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ cmake wrapGAppsHook gsettings-desktop-schemas
+                   glib gtk3 gettext libxkbfile libgnome-keyring libX11
+-                  freerdp libssh libgcrypt gnutls
++                  freerdp libssh libgcrypt gnutls json-glib
+                   pcre webkitgtk libdbusmenu-gtk3 libappindicator-gtk3
+                   libvncserver libpthreadstubs libXdmcp libxkbcommon
+                   libsecret spice-protocol spice-gtk epoxy at-spi2-core
