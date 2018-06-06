@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fwts: 18.03.00 -> 18.05.00
-Date: Wed, 06 Jun 2018 11:05:48 +0000
-Message-ID: <41563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fwts: 18.03.00 -> 18.05.00
+Date: Wed, 06 Jun 2018 11:05:49 +0000
+Message-ID: <41563.patch.c05d12f0ec7b@nixpkgs.nixlore.dev>
+In-Reply-To: <41563@nixpkgs.nixlore.dev>
+References: <41563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41563/commits/c05d12f0ec7b3e640bfb46fcfcdeabe8d312333e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 18.05.00 with grep in /nix/store/v5wy7231jv43gnni4s3jcq0lz1qx21bs-fwts-18.05.00
 - directory tree listing: https://gist.github.com/8fb4995cd885cdeea7a35d51b7edca3b
 - du listing: https://gist.github.com/8cc61b948b8e0aa4a1a8088464c5536d
-
-
-meta.description for fwts is: '"Firmware Test Suite"'.
-
-cc @tadfisher for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c05d12f0ec7b3e640bfb46fcfcdeabe8d312333e && nix-shell --pure -I nixpkgs=. -p fwts
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41563
-base-commit: 074f6b009efc8f36379cc2632b28e4434872538b
+ pkgs/os-specific/linux/fwts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
+index c02bfb1615c3..a3d8d0a0eece 100644
+--- a/pkgs/os-specific/linux/fwts/default.nix
++++ b/pkgs/os-specific/linux/fwts/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fwts-${version}";
+-  version = "18.03.00";
++  version = "18.05.00";
+ 
+   src = fetchzip {
+     url = "http://fwts.ubuntu.com/release/fwts-V${version}.tar.gz";
+-    sha256 = "1f2gdnaygsj0spd6a559bzf3wii7l59k3sk49rjbbdb9g77nkhg2";
++    sha256 = "0ixc82zdv4cfj8g2mwd851fc47cpjj81mwjhn00n5wddb9cxmgkj";
+     stripRoot = false;
+   };
+ 
