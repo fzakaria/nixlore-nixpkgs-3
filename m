@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdeconnect: 1.3.0 -> 1.3.1
-Date: Wed, 06 Jun 2018 08:55:13 +0000
-Message-ID: <41551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeconnect: 1.3.0 -> 1.3.1
+Date: Wed, 06 Jun 2018 08:55:14 +0000
+Message-ID: <41551.patch.22397f814822@nixpkgs.nixlore.dev>
+In-Reply-To: <41551@nixpkgs.nixlore.dev>
+References: <41551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41551/commits/22397f814822a9fbed1c23c01f674bb9934cd972
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,26 @@ These checks were done:
 - found 1.3.1 with grep in /nix/store/2w9c8qf2zm1hvmd67j23q0wv5i3v26v0-kdeconnect-1.3.1
 - directory tree listing: https://gist.github.com/a152722e459e7e8094cfdbd791a8c55b
 - du listing: https://gist.github.com/665212497cfba50b98110a2788e52eec
-
-
-meta.description for kdeconnect is: '"KDE Connect provides several features to integrate your phone and your computer"'.
-
-cc @fridh for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 22397f814822a9fbed1c23c01f674bb9934cd972 && nix-shell --pure -I nixpkgs=. -p kdeconnect
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41551
-base-commit: 692e42bfe09e933892627f8378f3af92bc7fdef8
+ pkgs/applications/misc/kdeconnect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/kdeconnect/default.nix b/pkgs/applications/misc/kdeconnect/default.nix
+index 0d02dbba69eb..97e371e9e72c 100644
+--- a/pkgs/applications/misc/kdeconnect/default.nix
++++ b/pkgs/applications/misc/kdeconnect/default.nix
+@@ -20,12 +20,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kdeconnect";
+-  version = "1.3.0";
++  version = "1.3.1";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://kde/stable/${pname}/${version}/src/${pname}-kde-${version}.tar.xz";
+-    sha256 = "0gzv55hks6j37pf7d18l40n1q6j8b74j9qg3v44p8sp0gnglwkcm";
++    sha256 = "0rzjbn4d2lh81n19dd3a5ilm8qml3zs3g3ahg75avcw8770rr344";
+   };
+ 
+   buildInputs = [
