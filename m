@@ -1,33 +1,30 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "Thomas Kerber" <t.kerber@ed.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bumblebee: fix libbsd dependency
-Date: Wed, 06 Jun 2018 14:40:10 +0000
-Message-ID: <41587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bumblebee: fix libbsd dependency
+Date: Wed, 06 Jun 2018 14:40:11 +0000
+Message-ID: <41587.patch.57e5004d94fa@nixpkgs.nixlore.dev>
+In-Reply-To: <41587@nixpkgs.nixlore.dev>
+References: <41587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41587/commits/57e5004d94fa1faf204ac48cf20d120ce265d8a7
 X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`bumblebee` fails to build on master due to switching `libbsd` to `netbsd-compat`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41587
-base-commit: f5150da8f95f389bc6ab0a14f839d3e47745290d
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc29d48760b8..b642c7ca11b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18464,6 +18464,7 @@ with pkgs;
+   };
+ 
+   bumblebee = callPackage ../tools/X11/bumblebee {
++    libbsd = libbsd-freedesktop;
+     nvidia_x11 = linuxPackages.nvidia_x11;
+     nvidia_x11_i686 = if system == "x86_64-linux"
+       then pkgsi686Linux.linuxPackages.nvidia_x11.override { libsOnly = true; }
