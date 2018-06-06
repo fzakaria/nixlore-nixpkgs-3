@@ -1,21 +1,22 @@
-From: "Mikolaj" <Mikolaj@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Job nixpkgs:trunk:haskellPackages.async_2_2_1.x86_64-linux doesn't exist.
-Date: Wed, 06 Jun 2018 04:24:59 +0000
-Message-ID: <41524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Switch Nixpkgs to using more NetBSD stuff for MUSL
+Date: Wed, 06 Jun 2018 04:34:30 +0000
+Message-ID: <41320.c394937141@nixpkgs.nixlore.dev>
+In-Reply-To: <41320@nixpkgs.nixlore.dev>
+References: <41320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41524
-X-GitHub-Login: Mikolaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41320#issuecomment-394937141
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Haskell package async seems to be stuck at version  2.1.1.1.
+Sorry, I was wrong about indirect dependencies in:
 
-### Steps to reproduce
-Go to https://hackage.haskell.org/package/async and press the `NixOS:2.2.1` link. You should see `
-Job nixpkgs:trunk:haskellPackages.async_2_2_1.x86_64-linux doesn't exist.`
+> I have noticed that having a direct or an indirect dependency on `netbsd.compat` adds `-include nbtool_config.h` to `NIX_CFLAGS_COMPILE`
+> Is this `-include` necessary? If it is, can it be limited to direct dependencies?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41524
+I have tested this with a package that indirectly depended on `netbsd.fts` which propagates `netbsd.compat`.
+
+However, a package with `-include nbtool_config.h` in its `setupHook` should not be propagated. The packages that currently propagate it should have the same `setupHook` instead. I'm going to propose this in a PR.
