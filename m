@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] [WIP] julia 0.7
-Date: Wed, 06 Jun 2018 10:45:53 +0000
-Message-ID: <41499.rc193367853@nixpkgs.nixlore.dev>
-In-Reply-To: <41499.rc193340386@nixpkgs.nixlore.dev>
-References: <41499@nixpkgs.nixlore.dev> <41499.rc193340386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxcfs: 3.0.0 -> 3.0.1
+Date: Wed, 06 Jun 2018 11:03:23 +0000
+Message-ID: <41543.merged.1528283003@nixpkgs.nixlore.dev>
+In-Reply-To: <41543@nixpkgs.nixlore.dev>
+References: <41543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#discussion_r193367853
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41543
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/0.7.nix b/pkgs/development/compilers/julia/0.7.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +
-> +  makeFlags =
-> +    let
-> +      arch = head (splitString "-" stdenv.system);
-> +      march = { "x86_64" = "x86-64"; "i686" = "pentium4"; }."${arch}"
-> +              or (throw "unsupported architecture: ${arch}");
-> +      # Julia requires Pentium 4 (SSE2) or better
-> +      cpuTarget = { "x86_64" = "x86-64"; "i686" = "pentium4"; }."${arch}"
-
-I think it was way before 0.7, though, if there are improvements. we could try being optimistic.
+Merged into master as 074f6b009efc8f36379cc2632b28e4434872538b.
