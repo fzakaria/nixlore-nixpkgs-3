@@ -1,38 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/8]_gnome3.gnome-control-center:_3.28.1_=E2=86=92_3.28.?= =?utf-8?q?2?=
-Date: Wed, 06 Jun 2018 09:45:56 +0000
-Message-ID: <41556.patch.e12afbe11579@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/8]_gnome3.gnome-disk-utility:_3.28.2_=E2=86=92_3.28.3?=
+Date: Wed, 06 Jun 2018 09:45:57 +0000
+Message-ID: <41556.patch.933383ceb8d3@nixpkgs.nixlore.dev>
 In-Reply-To: <41556@nixpkgs.nixlore.dev>
 References: <41556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41556/commits/e12afbe11579c295e11c089a1ad308a615e1c9d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41556/commits/933383ceb8d363dd9e9fee192cd8530ccdb1c4fe
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-control-center/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-index 55ac087cfa2c..6d5777614118 100644
---- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
+index 38f105bfcb0f..2eb66b02627b 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
+@@ -5,11 +5,11 @@
  
- let
-   pname = "gnome-control-center";
--  version = "3.28.1";
-+  version = "3.28.2";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+ stdenv.mkDerivation rec {
+   name = "gnome-disk-utility-${version}";
+-  version = "3.28.2";
++  version = "3.28.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
--    sha256 = "0f2p91bzbl39q3cb1qj5vi55km7wxb2fibx07vciz39g5va5cpn6";
-+    sha256 = "0d6pjdbsra16nav8201kaadja5yma92bhziki9601ilk2ry3v7pz";
+     url = "mirror://gnome/sources/gnome-disk-utility/${gnome3.versionBranch version}/${name}.tar.xz";
+-    sha256 = "1j3l4b1prbnixzy6srvcsjfg1dx5nqys2lmygm31ygfdq7svp3m6";
++    sha256 = "11ajz4cbsdns81kihd6242b6pwxbw8bkr9qqkf4qnb4kp363a38m";
    };
  
-   nativeBuildInputs = [
+   passthru = {
