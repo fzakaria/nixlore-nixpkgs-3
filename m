@@ -1,46 +1,40 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] ocamlPackages.uchar: use opaline
-Date: Wed, 06 Jun 2018 15:53:10 +0000
-Message-ID: <41591.patch.853fb4598fcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] ocamlPackages.topkg: use opaline
+Date: Wed, 06 Jun 2018 15:53:11 +0000
+Message-ID: <41591.patch.c066d9dfc3c3@nixpkgs.nixlore.dev>
 In-Reply-To: <41591@nixpkgs.nixlore.dev>
 References: <41591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41591/commits/853fb4598fcc96c7f27c795332d49292f871edcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41591/commits/c066d9dfc3c3848036ee6ea6c90622de006215b3
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/uchar/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ pkgs/development/ocaml-modules/topkg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/uchar/default.nix b/pkgs/development/ocaml-modules/uchar/default.nix
-index 6b27f00fb150..8fddf883da5d 100644
---- a/pkgs/development/ocaml-modules/uchar/default.nix
-+++ b/pkgs/development/ocaml-modules/uchar/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ocaml, ocamlbuild, opam }:
-+{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opaline }:
+diff --git a/pkgs/development/ocaml-modules/topkg/default.nix b/pkgs/development/ocaml-modules/topkg/default.nix
+index 9a655e055131..3ff641ff93e5 100644
+--- a/pkgs/development/ocaml-modules/topkg/default.nix
++++ b/pkgs/development/ocaml-modules/topkg/default.nix
+@@ -5,7 +5,7 @@ The `buildPhase` and `installPhase` attributes can be reused directly
+ in many cases. When more fine-grained control on how to run the “topkg”
+ build system is required, the attribute `run` can be used.
+ */
+-{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, result, opam }:
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, result, opaline }:
  
- stdenv.mkDerivation {
-   name = "ocaml${ocaml.version}-uchar-0.0.2";
-@@ -9,15 +9,9 @@ stdenv.mkDerivation {
-   };
+ if !stdenv.lib.versionAtLeast ocaml.version "4.01"
+ then throw "topkg is not available for OCaml ${ocaml.version}"
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   unpackCmd = "tar xjf ${src}";
+   buildPhase = "${run} build";
+   createFindlibDestdir = true;
+-  installPhase = "${opam}/bin/opam-installer -i --prefix=$out --libdir=$OCAMLFIND_DESTDIR";
++  installPhase = "${opaline}/bin/opaline -prefix $out -libdir $OCAMLFIND_DESTDIR";
  
-   unpackCmd = "tar xjf $src";
--  buildInputs = [ ocaml ocamlbuild opam ];
-+  buildInputs = [ ocaml ocamlbuild findlib opaline ];
-   buildPhase = "ocaml pkg/build.ml native=true native-dynlink=true";
--  installPhase = ''
--    opam-installer --script --prefix=$out uchar.install > install.sh
--    sh install.sh
--    mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/
--    ln -s $out/lib/uchar $out/lib/ocaml/${ocaml.version}/site-lib/
--  '';
--
-+  installPhase = "opaline -libdir $OCAMLFIND_DESTDIR";
+   passthru = { inherit run; };
  
-   meta = {
-     description = "Compatibility library for OCaml’s Uchar module";
