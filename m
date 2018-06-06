@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: 5.49 -> 5.50
-Date: Wed, 06 Jun 2018 14:37:53 +0000
-Message-ID: <41583.c395091846@nixpkgs.nixlore.dev>
-In-Reply-To: <41583@nixpkgs.nixlore.dev>
-References: <41583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bumblebee: fix libbsd dependency
+Date: Wed, 06 Jun 2018 14:40:10 +0000
+Message-ID: <41587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41583#issuecomment-395091846
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41587
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41583&attempt_id=9ecbb589-6ece-49ac-abd1-64b7427eb7a9)
+###### Motivation for this change
 
-Attempted: bluez
+`bumblebee` fails to build on master due to switching `libbsd` to `netbsd-compat`.
 
-Partial log (click to expand)
-```
-/nix/store/51jd2ng0afzfvsjv1bx1pxl60258b8cm-bluez-5.50-test/test/.list-devices-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15/bin/python"
-/nix/store/51jd2ng0afzfvsjv1bx1pxl60258b8cm-bluez-5.50-test/test/.test-sap-server-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15/bin/python"
-/nix/store/51jd2ng0afzfvsjv1bx1pxl60258b8cm-bluez-5.50-test/test/.simple-agent-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15/bin/python"
-/nix/store/51jd2ng0afzfvsjv1bx1pxl60258b8cm-bluez-5.50-test/test/.simple-endpoint-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15/bin/python"
-/nix/store/51jd2ng0afzfvsjv1bx1pxl60258b8cm-bluez-5.50-test/test/.test-hfp-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15/bin/python"
-/nix/store/51jd2ng0afzfvsjv1bx1pxl60258b8cm-bluez-5.50-test/test/.test-network-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15/bin/python"
-/nix/store/51jd2ng0afzfvsjv1bx1pxl60258b8cm-bluez-5.50-test/test/.opp-client-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15/bin/python"
-/nix/store/51jd2ng0afzfvsjv1bx1pxl60258b8cm-bluez-5.50-test/test/.simple-player-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15/bin/python"
-checking for references to /build in /nix/store/51jd2ng0afzfvsjv1bx1pxl60258b8cm-bluez-5.50-test...
-/nix/store/yccgiayvk82zn2p85ym526db1djsl4mp-bluez-5.50
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41587
+base-commit: f5150da8f95f389bc6ab0a14f839d3e47745290d
