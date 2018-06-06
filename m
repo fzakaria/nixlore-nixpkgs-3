@@ -1,36 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_8/8]_gnome3.vte:_0.52.1_=E2=86=92_0.52.2?=
-Date: Wed, 06 Jun 2018 09:46:00 +0000
-Message-ID: <41556.patch.027180ab0349@nixpkgs.nixlore.dev>
-In-Reply-To: <41556@nixpkgs.nixlore.dev>
-References: <41556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] racket: use latest gtk (gtk2 -> gkt3)
+Date: Wed, 06 Jun 2018 09:51:45 +0000
+Message-ID: <41557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41556/commits/027180ab034989e0cd6302b6605ff7ea75d68d43
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41557
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/vte/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome-3/core/vte/default.nix b/pkgs/desktops/gnome-3/core/vte/default.nix
-index 6577ba3ae587..ed313221e56a 100644
---- a/pkgs/desktops/gnome-3/core/vte/default.nix
-+++ b/pkgs/desktops/gnome-3/core/vte/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "vte-${version}";
--  version = "0.52.1";
-+  version = "0.52.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/vte/${gnome3.versionBranch version}/${name}.tar.xz";
--    sha256 = "1lva70inb5y8p42rg95fb88z2ybwcz0lybla3ixbgp2sj0s4rzdh";
-+    sha256 = "1br6kg0wzf1wmww1hadihhcpqbamalqmbppfdzjvzk1ayp75f9hg";
-   };
- 
-   passthru = {
+Racket currently uses `gtk2` which is rather ugly. `gtk3` is a lot more visually appealing. This change also exhibited a problem whereby racket crashes when one opens the file search modal. This was solved by including `gsettings_desktop_schemas` and setting `XDG_DATA_DIRS`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41557
+base-commit: a073f266d439e26858132735271ed8a4bc8d75d7
