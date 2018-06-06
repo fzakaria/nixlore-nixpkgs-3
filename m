@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipmiutil: 3.1.0 -> 3.1.1
-Date: Wed, 06 Jun 2018 09:22:49 +0000
-Message-ID: <41553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipmiutil: 3.1.0 -> 3.1.1
+Date: Wed, 06 Jun 2018 09:22:50 +0000
+Message-ID: <41553.patch.fa209571e8b3@nixpkgs.nixlore.dev>
+In-Reply-To: <41553@nixpkgs.nixlore.dev>
+References: <41553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41553/commits/fa209571e8b352c247af09f46e166b8c5b6bea9c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,25 +46,26 @@ These checks were done:
 - 0 of 23 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/2e464372bda59e64858903e01bf01472
 - du listing: https://gist.github.com/310a0565ebec0aa5644c80c0d97ffb94
-
-
-meta.description for ipmiutil is: '"An easy-to-use IPMI server management utility"'.
-
-cc @7c6f434c for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout fa209571e8b352c247af09f46e166b8c5b6bea9c && nix-shell --pure -I nixpkgs=. -p ipmiutil
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41553
-base-commit: 692e42bfe09e933892627f8378f3af92bc7fdef8
+ pkgs/tools/system/ipmiutil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/ipmiutil/default.nix b/pkgs/tools/system/ipmiutil/default.nix
+index bace31a17bda..f3bd820e3e85 100644
+--- a/pkgs/tools/system/ipmiutil/default.nix
++++ b/pkgs/tools/system/ipmiutil/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   baseName = "ipmiutil";
+-  version = "3.1.0";
++  version = "3.1.1";
+   name = "${baseName}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/${baseName}/${name}.tar.gz";
+-    sha256 = "1vvdydql5gmq103wr0ris2fvr3l5an2a8zgg2mmgdi88pxi11xfx";
++    sha256 = "1w1smjhinddf139yir44y88j5bjw5kzmprk2ljc3k6xz3va7v1k0";
+   };
+ 
+   buildInputs = [ openssl ];
