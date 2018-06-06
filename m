@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libedit: 20170329-3.1 -> 20180525-3.1
-Date: Wed, 06 Jun 2018 08:37:26 +0000
-Message-ID: <41550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libedit: 20170329-3.1 -> 20180525-3.1
+Date: Wed, 06 Jun 2018 08:37:27 +0000
+Message-ID: <41550.patch.4fb4916c2546@nixpkgs.nixlore.dev>
+In-Reply-To: <41550@nixpkgs.nixlore.dev>
+References: <41550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41550/commits/4fb4916c2546bf0eb5c3e7ec5c6fe8a8c9644b37
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,25 @@ These checks were done:
 - found 20180525-3.1 with grep in /nix/store/cjyizgchlbid5kq9qhgjm4bsn78i0kw7-libedit-20180525-3.1
 - directory tree listing: https://gist.github.com/2cbcdedff99016d29804a14409a498fd
 - du listing: https://gist.github.com/7e82fe655e6c31f0f57fef287fd71e54
-
-
-meta.description for libedit is: '"A port of the NetBSD Editline library (libedit)"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 4fb4916c2546bf0eb5c3e7ec5c6fe8a8c9644b37 && nix-shell --pure -I nixpkgs=. -p libedit
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41550
-base-commit: cf035b26a6fe6a573997c8829478422b7b131914
+ pkgs/development/libraries/libedit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libedit/default.nix b/pkgs/development/libraries/libedit/default.nix
+index 154128144201..da4bbcad4fb6 100644
+--- a/pkgs/development/libraries/libedit/default.nix
++++ b/pkgs/development/libraries/libedit/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ncurses, groff }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libedit-20170329-3.1";
++  name = "libedit-20180525-3.1";
+ 
+   src = fetchurl {
+     url = "http://thrysoee.dk/editline/${name}.tar.gz";
+-    sha256 = "1gnlgl0x8g9ky59s70nriy5gv47676d1s4ypvbv8y11apl7xkwli";
++    sha256 = "05iicng4kag5hxdc7adbyj1gm3qbmvcc33m9cyx5gys0s67yl6y4";
+   };
+ 
+   outputs = [ "out" "dev" ];
