@@ -1,85 +1,46 @@
-From: "Susan Potter" <me@susanpotter.net>
+From: "MasseR" <MasseR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] documentation: add sub-section for the nixpkgs manual Haskell section
-Date: Wed, 06 Jun 2018 18:47:42 +0000
-Message-ID: <41600.patch.a15d3101680d@nixpkgs.nixlore.dev>
-In-Reply-To: <41600@nixpkgs.nixlore.dev>
-References: <41600@nixpkgs.nixlore.dev>
+Subject: Dovecot requires ssl_dh
+Date: Wed, 06 Jun 2018 19:29:44 +0000
+Message-ID: <41601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41600/commits/a15d3101680d4a8e98022afecc97fb93e9a1756f
-X-GitHub-Login: mbbx6spp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41601
+X-GitHub-Login: MasseR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/haskell.section.md | 56 +++++++++++++++++++++
- 1 file changed, 56 insertions(+)
+## Dovecot requires ssl_dh
 
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index 3b8971c295bb..c740f0d6df64 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -716,6 +716,62 @@ sets at once:
- }
- ```
- 
-+### How to specify source overrides for your Haskell package
-+
-+When starting a Haskell project you can use `developPackage`
-+to define a derivation for your package at the `root` path
-+as well as source override versions for Hackage packages, like so:
-+
-+```nix
-+# default.nix
-+{ compilerVersion ? "ghc842" }:
-+let
-+  # pinning nixpkgs using new Nix 2.0 builtin `fetchGit`
-+  pkgs = import (fetchGit (import ./version.nix)) { };
-+  compiler = pkgs.haskell.packages."${compilerVersion}";
-+  pkg = compiler.developPackage {
-+    root = ./.;
-+    source-overrides = {
-+      # Let's say the GHC 8.4.2 haskellPackages uses 1.6.0.0 and your test suite is incompatible with >= 1.6.0.0
-+      HUnit = "1.5.0.0";
-+    };
-+  };
-+in pkg
-+```
-+
-+This could be used in place of a simplified `stack.yaml` defining a Nix
-+derivation for your Haskell package.
-+
-+As you can see this allows you to specify only the source version found on
-+Hackage and nixpkgs will take care of the rest.
-+
-+You can also specify `buildInputs` for your Haskell derivation for packages
-+that directly depend on external libraries like so:
-+
-+```nix
-+# default.nix
-+{ compilerVersion ? "ghc842" }:
-+let
-+  # pinning nixpkgs using new Nix 2.0 builtin `fetchGit`
-+  pkgs = import (fetchGit (import ./version.nix)) { };
-+  compiler = pkgs.haskell.packages."${compilerVersion}";
-+  pkg = compiler.developPackage {
-+    root = ./.;
-+    source-overrides = {
-+      HUnit = "1.5.0.0"; # Let's say the GHC 8.4.2 haskellPackages uses 1.6.0.0 and your test suite is incompatible with >= 1.6.0.0
-+    };
-+  };
-+  # in case your package source depends on any libraries directly, not just transitively.
-+  buildInputs = [ zlib ];
-+in pkg.overrideAttrs(attrs: {
-+  buildInputs = attrs.buildInputs ++ buildInputs;
-+})
-+```
-+
-+Notice that you will need to override (via `overrideAttrs` or similar) the
-+derivation returned by the `developPackage` Nix lambda as there is no `buildInputs`
-+named argument you can pass directly into the `developPackage` lambda.
-+
- ### How to recover from GHC's infamous non-deterministic library ID bug
- 
- GHC and distributed build farms don't get along well:
+Since version v2.3 dovecot requires ssl_dh parameter to be set, but this is not configurable in the service.
+
+You can see it in the logs:
+
+`Jun 06 22:23:23 domain dovecot[5158]: imap-login: Error: Failed to initialize SSL server context: Couldn't parse DH parameters: error:0906D06C:PEM routines:PEM>`
+
+### Steps to reproduce
+
+~~~
+  services.dovecot2 = {                                                                                                                                         
+    enable = true;                                                                                                                                              
+    mailLocation = "maildir:~/Mail:LAYOUT=fs";                                                                                                                  
+    sslServerCert = "/var/lib/acme/domain/fullchain.pem";                                                                                         
+    sslServerKey = "/var/lib/acme/domain/key.pem";                                                                                                
+  };
+~~~
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.47, NixOS, 18.03.132597.9df3c53f38b (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(root): `"nixos-18.03.132597.9df3c53f38b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41601
