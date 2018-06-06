@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpqxx: 6.2.3 -> 6.2.4
-Date: Wed, 06 Jun 2018 08:09:11 +0000
-Message-ID: <41547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpqxx: 6.2.3 -> 6.2.4
+Date: Wed, 06 Jun 2018 08:09:12 +0000
+Message-ID: <41547.patch.cdc2cd898f88@nixpkgs.nixlore.dev>
+In-Reply-To: <41547@nixpkgs.nixlore.dev>
+References: <41547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41547/commits/cdc2cd898f88b0ffdb93d35ba2133207b9be42cf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 6.2.4 with grep in /nix/store/d309iqn144gbq4g5dd2w2jnbqdi4ywrz-libpqxx-6.2.4
 - directory tree listing: https://gist.github.com/9ba0b82a0fae29ca1da4ffd51bf8c2e2
 - du listing: https://gist.github.com/eb156369be72c9249ae90e6536eb3537
-
-
-meta.description for libpqxx is: '"A C++ library to access PostgreSQL databases"'.
-
-cc @edolstra for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout cdc2cd898f88b0ffdb93d35ba2133207b9be42cf && nix-shell --pure -I nixpkgs=. -p libpqxx
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41547
-base-commit: 07ebb8bb792be16de33596e2cea120eb72b2ec77
+ pkgs/development/libraries/libpqxx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpqxx/default.nix b/pkgs/development/libraries/libpqxx/default.nix
+index f027b767db68..5c4699d26268 100644
+--- a/pkgs/development/libraries/libpqxx/default.nix
++++ b/pkgs/development/libraries/libpqxx/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libpqxx-${version}";
+-  version = "6.2.3";
++  version = "6.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "jtv";
+     repo = "libpqxx";
+     rev = version;
+-    sha256 = "130mkkq46l23aaxfc2bnlf9mi3qxfn5465ziz0048bxymbxa7b58";
++    sha256 = "18fkyfa3a917ljmarf3jy8ycdhqzpc47cj87542sjpxnpaj9hy59";
+   };
+ 
+   nativeBuildInputs = [ gnused python2 ];
