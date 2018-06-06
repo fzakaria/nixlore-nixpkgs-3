@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matomo: 3.5.0 -> 3.5.1
-Date: Wed, 06 Jun 2018 07:27:14 +0000
-Message-ID: <41540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matomo: 3.5.0 -> 3.5.1
+Date: Wed, 06 Jun 2018 07:27:15 +0000
+Message-ID: <41540.patch.569b5e00cae1@nixpkgs.nixlore.dev>
+In-Reply-To: <41540@nixpkgs.nixlore.dev>
+References: <41540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41540/commits/569b5e00cae13e95fda4d27eec5c3cbff240cfe3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 3.5.1 with grep in /nix/store/r4kflygmbi1z0vl2gp5b64h5dnbw0zps-matomo-3.5.1
 - directory tree listing: https://gist.github.com/1ab3b04c7d594c57458b6d4ef8e65867
 - du listing: https://gist.github.com/c105a7109ba84d6e2715bc3800c66780
-
-
-meta.description for matomo is: '"A real-time web analytics application"'.
-
-cc @florianjacob for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 569b5e00cae13e95fda4d27eec5c3cbff240cfe3 && nix-shell --pure -I nixpkgs=. -p matomo
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41540
-base-commit: 832973d1791cacedb22f3ee4be87c4c84288f581
+ pkgs/servers/web-apps/matomo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
+index 27cf873e7908..a4a26fd506bc 100644
+--- a/pkgs/servers/web-apps/matomo/default.nix
++++ b/pkgs/servers/web-apps/matomo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "matomo-${version}";
+-  version = "3.5.0";
++  version = "3.5.1";
+ 
+   src = fetchurl {
+     # TODO: As soon as the tarballs are renamed as well on future releases, this should be enabled again
+     # url = "https://builds.matomo.org/${name}.tar.gz";
+     url = "https://builds.matomo.org/piwik-${version}.tar.gz";
+-    sha256 = "1l656b194h7z3k52ywl7sfa2h6sxa5gf22wcfrp0pp07v9p6pc5f";
++    sha256 = "0ifrgaw30h4d6hwwzrz8i9k036dxzkxgh71y9s0ds10lhr8vidym";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
