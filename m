@@ -1,12 +1,12 @@
 From: "nalimilan" <nalimilan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] [WIP] julia 0.7
-Date: Wed, 06 Jun 2018 09:01:55 +0000
-Message-ID: <41499.rc193341325@nixpkgs.nixlore.dev>
+Date: Wed, 06 Jun 2018 09:02:22 +0000
+Message-ID: <41499.rc193341458@nixpkgs.nixlore.dev>
 In-Reply-To: <41499.r126287247@nixpkgs.nixlore.dev>
 References: <41499@nixpkgs.nixlore.dev> <41499.r126287247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#discussion_r193341325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#discussion_r193341458
 X-GitHub-Login: nalimilan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/julia/0.7.nix b/pkgs/development/compilers/julia/0.7.nix
 > @@ -0,0 +1,200 @@
 > [...]
-> +      "JULIA_CPU_TARGET=${cpuTarget}"
-> +      "PREFIX=$(out)"
-> +      "prefix=$(out)"
-> +      "SHELL=${stdenv.shell}"
-> +
-> +      "USE_SYSTEM_BLAS=1"
-> +      "USE_BLAS64=${if openblas.blas64 then "1" else "0"}"
-> +      "LIBBLAS=-lopenblas"
+> +      "USE_SYSTEM_MPFR=1"
+> +      "USE_SYSTEM_OPENLIBM=1"
+> +      "USE_SYSTEM_OPENSPECFUN=1"
+> +      "USE_SYSTEM_PATCHELF=1"
+> +      "USE_SYSTEM_PCRE=1"
+> +      "PCRE_CONFIG=${pcre2.dev}/bin/pcre2-config"
+> +      "PCRE_INCL_PATH=${pcre2.dev}/include/pcre2.h"
+> +      "USE_SYSTEM_READLINE=1"
 
-Do you know is this is the threaded OpenBLAS? I'm asking because I remember it wasn't completely obvious which library to use when I created the Fedora package.
+This option has been removed in 0.7.
