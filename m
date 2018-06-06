@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] h2o: 2.2.4 -> 2.2.5
-Date: Wed, 06 Jun 2018 10:31:43 +0000
-Message-ID: <41561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] h2o: 2.2.4 -> 2.2.5
+Date: Wed, 06 Jun 2018 10:31:44 +0000
+Message-ID: <41561.patch.6db7eab8760a@nixpkgs.nixlore.dev>
+In-Reply-To: <41561@nixpkgs.nixlore.dev>
+References: <41561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41561/commits/6db7eab8760a24deca7fdd1bb801e65ea9020b16
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 2.2.5 with grep in /nix/store/dwz174x5lsj14gm3a89rhpw2mb4wciap-h2o-2.2.5
 - directory tree listing: https://gist.github.com/b8176825df6a9bbef22331d62ac7208c
 - du listing: https://gist.github.com/4c5ecd9f4cd736d08daeeab72549037e
-
-
-meta.description for h2o is: '"Optimized HTTP/1 and HTTP/2 server"'.
-
-cc @thoughtpolice for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6db7eab8760a24deca7fdd1bb801e65ea9020b16 && nix-shell --pure -I nixpkgs=. -p h2o
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41561
-base-commit: 2a49af0213493092742a82824ce9085e83da111a
+ pkgs/servers/http/h2o/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/h2o/default.nix b/pkgs/servers/http/h2o/default.nix
+index cd2985960a75..e05624fa46c8 100644
+--- a/pkgs/servers/http/h2o/default.nix
++++ b/pkgs/servers/http/h2o/default.nix
+@@ -7,13 +7,13 @@ with builtins;
+ 
+ stdenv.mkDerivation rec {
+   name = "h2o-${version}";
+-  version = "2.2.4";
++  version = "2.2.5";
+ 
+   src = fetchFromGitHub {
+     owner  = "h2o";
+     repo   = "h2o";
+     rev    = "refs/tags/v${version}";
+-    sha256 = "0176x0bzjry19zs074a9i5vhncc842xikmx43wj61jky318nq4w4";
++    sha256 = "0jyvbp6cjiirj44nxqa2fi5y473gnc8awfn8zv82hb1y9rlxqfyv";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig cmake ];
