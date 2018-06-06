@@ -1,42 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flent: fix fetchFromGitHub version
-Date: Wed, 06 Jun 2018 02:23:50 +0000
-Message-ID: <41520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flent: fix fetchFromGitHub version
+Date: Wed, 06 Jun 2018 02:23:51 +0000
+Message-ID: <41520.patch.e14fa60cb61e@nixpkgs.nixlore.dev>
+In-Reply-To: <41520@nixpkgs.nixlore.dev>
+References: <41520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41520/commits/e14fa60cb61e285258c202762e7a102add8a42f1
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Lacked a "v" in revision.
-
-###### Motivation for this change
-
-before the change:
-```
-trying https://github.com/tohojo/flent/archive/1.2.2.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   119    0   119    0     0    171      0 --:--:-- --:--:-- --:--:--   171
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/flent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41520
-base-commit: 5db9181fa197b02d05b98a747b5256587948ed05
+diff --git a/pkgs/applications/networking/flent/default.nix b/pkgs/applications/networking/flent/default.nix
+index 9a0bb0104d4c..90ff868d6bec 100644
+--- a/pkgs/applications/networking/flent/default.nix
++++ b/pkgs/applications/networking/flent/default.nix
+@@ -6,8 +6,8 @@ buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "tohojo";
+     repo = "flent";
+-    rev = version;
+-    sha256 = "0rl4ahynl6ymw7r04vpg9p90pplrxc41rjlzvm0swxsvpw40yvkm";
++    rev = "v${version}";
++    sha256 = "1llcdakk0nk9xlpjjz7mv4a80yq4sjnbqhaqvyj9m6lbcxgssh2r";
+   };
+ 
+   buildInputs = [ netperf ];
