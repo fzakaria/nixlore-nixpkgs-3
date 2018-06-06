@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez: 5.49 -> 5.50
-Date: Wed, 06 Jun 2018 13:21:14 +0000
-Message-ID: <41583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: 5.49 -> 5.50
+Date: Wed, 06 Jun 2018 13:21:15 +0000
+Message-ID: <41583.patch.69ccf165e1dc@nixpkgs.nixlore.dev>
+In-Reply-To: <41583@nixpkgs.nixlore.dev>
+References: <41583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41583/commits/69ccf165e1dcbe89f3fe04dfee1dbef17b60848f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -69,23 +71,25 @@ These checks were done:
 - found 5.50 with grep in /nix/store/sdf6cl55n4fp0iq5q9ky6n56inpsln2x-bluez-5.50
 - directory tree listing: https://gist.github.com/d81fb1f39a7430f91d1e576b1eb599e7
 - du listing: https://gist.github.com/7555f6b1dcd34da7c9731a6de05e553b
-
-
-meta.description for bluez is: '"Bluetooth support for Linux"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 69ccf165e1dcbe89f3fe04dfee1dbef17b60848f && nix-shell --pure -I nixpkgs=. -p bluez
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41583
-base-commit: 10c94913b82d2207da0fcce7782d52525fe64e78
+ pkgs/os-specific/linux/bluez/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+index a67133c32367..b095096caa76 100644
+--- a/pkgs/os-specific/linux/bluez/default.nix
++++ b/pkgs/os-specific/linux/bluez/default.nix
+@@ -3,11 +3,11 @@
+   systemd, enableWiimote ? false, enableMidi ? false }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "bluez-5.49";
++  name = "bluez-5.50";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/bluetooth/${name}.tar.xz";
+-    sha256 = "15ffsaz7l3fgdg03l7g1xx9jw7xgs6pc548zxqsxawsca5x1sc1k";
++    sha256 = "048r91vx9gs5nwwbah2s0xig04nwk14c5s0vb7qmaqdvighsmz2z";
+   };
+ 
+   pythonPath = with pythonPackages; [
