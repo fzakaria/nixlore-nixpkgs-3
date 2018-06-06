@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qmmp: 1.2.1 -> 1.2.2
-Date: Wed, 06 Jun 2018 04:37:21 +0000
-Message-ID: <41525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qmmp: 1.2.1 -> 1.2.2
+Date: Wed, 06 Jun 2018 04:37:22 +0000
+Message-ID: <41525.patch.b9259c27d773@nixpkgs.nixlore.dev>
+In-Reply-To: <41525@nixpkgs.nixlore.dev>
+References: <41525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41525/commits/b9259c27d7731abcc6a12a4db591be5c69015ce7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.2.2 with grep in /nix/store/wmri4qc7h7p1xb90x82fjknxpq8mr50c-qmmp-1.2.2
 - directory tree listing: https://gist.github.com/5df37ecfd2a1e3650a65dec2b57cef84
 - du listing: https://gist.github.com/49d55015de390d6d3f1477dad43024ac
-
-
-meta.description for qmmp is: '"Qt-based audio player that looks like Winamp"'.
-
-cc @bjornfor for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b9259c27d7731abcc6a12a4db591be5c69015ce7 && nix-shell --pure -I nixpkgs=. -p qmmp
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41525
-base-commit: 907d1dee67f9422b107e34e11aac43148490666f
+ pkgs/applications/audio/qmmp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
+index e2218f477a59..dc12baefed14 100644
+--- a/pkgs/applications/audio/qmmp/default.nix
++++ b/pkgs/applications/audio/qmmp/default.nix
+@@ -29,11 +29,11 @@
+ # handle that.
+ 
+ stdenv.mkDerivation rec {
+-  name = "qmmp-1.2.1";
++  name = "qmmp-1.2.2";
+ 
+   src = fetchurl {
+     url = "http://qmmp.ylsoftware.com/files/${name}.tar.bz2";
+-    sha256 = "1ag8wh11dq394zjqdyz5g1srjnm4fnq4cwlhpb9k89gpmlk42cdr";
++    sha256 = "01nnyg8m3p3px1fj3lfsqqv9zh1388dwx1bm2qv4v87jywimgp79";
+   };
+ 
+   buildInputs =
