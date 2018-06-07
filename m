@@ -1,19 +1,21 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.cc: use libc++ as default c++ standard library on darwin
-Date: Thu, 07 Jun 2018 00:16:17 +0000
-Message-ID: <41589.c395253218@nixpkgs.nixlore.dev>
-In-Reply-To: <41589@nixpkgs.nixlore.dev>
-References: <41589@nixpkgs.nixlore.dev>
+Subject: Re: `boot.initrd.secrets` is undocumented and appears broken
+Date: Thu, 07 Jun 2018 00:51:09 +0000
+Message-ID: <41608.c395258445@nixpkgs.nixlore.dev>
+In-Reply-To: <41608@nixpkgs.nixlore.dev>
+References: <41608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41589#issuecomment-395253218
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41608#issuecomment-395258445
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to get this to work: https://github.com/NixOS/nixpkgs/issues/30670#issuecomment-360288678
+When I submitted my PR, I assumed it was ok to make a backwards incompatible to master, and that users running NixOS unstable would be willing to accept such changes.
 
-I'd like `nix-env -iA clang` (it installs clang-wrapper-5.0.2 right now) to install a clang compiler that can be used outside of nixpkgs.
+I did not create the `boot.initrd.secrets` option, I simply added support for it to grub. It is documented here: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-1.nix#L476
 
-According to the discussion in #30670 we should have an wrapper for clang being used outside of nixpkgs, then nixpkgs can used the unwrapped one? I thought that was already the case with `wrapCC`? Or is that a different kind of wrapper?
+I assume you have `boot.loader.grub.copyKernels=false`. I forgot to account for the fact that `/boot/kernels` might not exist if that option was set. I will submit a PR to fix this soon.
+
+@joachifm Feel free to revert this until I can fix the issue.
