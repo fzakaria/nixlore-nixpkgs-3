@@ -1,15 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing nixos.tests.gnome3 tests block channel update
-Date: Thu, 07 Jun 2018 09:28:19 +0000
-Message-ID: <41616.c395355503@nixpkgs.nixlore.dev>
-In-Reply-To: <41616@nixpkgs.nixlore.dev>
-References: <41616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-therapist: fix build
+Date: Thu, 07 Jun 2018 09:28:39 +0000
+Message-ID: <41621.c395355600@nixpkgs.nixlore.dev>
+In-Reply-To: <41621@nixpkgs.nixlore.dev>
+References: <41621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41616#issuecomment-395355503
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41621#issuecomment-395355600
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did not see this one. Will investigate later.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41621&attempt_id=5924aa0b-13ca-48ab-8efa-85f489a4882e)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: dwarf-therapist
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
