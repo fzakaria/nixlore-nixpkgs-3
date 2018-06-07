@@ -1,31 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wireguard: fix checksum
-Date: Thu, 07 Jun 2018 22:18:48 +0000
-Message-ID: <41649.patch.502472511898@nixpkgs.nixlore.dev>
-In-Reply-To: <41649@nixpkgs.nixlore.dev>
-References: <41649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nheko: 0.4.2 -> 0.4.3
+Date: Thu, 07 Jun 2018 22:24:32 +0000
+Message-ID: <41636.c395584863@nixpkgs.nixlore.dev>
+In-Reply-To: <41636@nixpkgs.nixlore.dev>
+References: <41636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41649/commits/502472511898bb06b77d544c0ff4fefa5089072a
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41636#issuecomment-395584863
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wireguard-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41636&attempt_id=abce5ba5-bc9a-4330-9f1e-8057b5a2b7ca)
 
-diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-index ecc522f97af0..276d7066c561 100644
---- a/pkgs/tools/networking/wireguard-tools/default.nix
-+++ b/pkgs/tools/networking/wireguard-tools/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "ff653095cc0e4c491ab6cd095ddf5d1db207f48f947fb92873a73220363f423c";
-+    sha256 = "0944zxmpx2cs71nxl7rcyhpqlwplkzd7jsf1n66vflngw2sjxm03";
-   };
- 
-   sourceRoot = "source/src/tools";
+Attempted: nheko
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cfvcv0b32a2g40987rn6hvaiqzsah2zi-nheko-0.4.3
+shrinking /nix/store/cfvcv0b32a2g40987rn6hvaiqzsah2zi-nheko-0.4.3/bin/nheko
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cfvcv0b32a2g40987rn6hvaiqzsah2zi-nheko-0.4.3/bin
+patching script interpreter paths in /nix/store/cfvcv0b32a2g40987rn6hvaiqzsah2zi-nheko-0.4.3
+checking for references to /build in /nix/store/cfvcv0b32a2g40987rn6hvaiqzsah2zi-nheko-0.4.3...
+postPatchMkspecs
+/nix/store/cfvcv0b32a2g40987rn6hvaiqzsah2zi-nheko-0.4.3
+```
