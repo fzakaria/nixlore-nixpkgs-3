@@ -1,36 +1,33 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] [WIP/RFC] make-derivation: default name if pname and version are both set
-Date: Thu, 07 Jun 2018 11:24:08 +0000
-Message-ID: <41627@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] make-derivation: use pname-version as default name if both are present
+Date: Thu, 07 Jun 2018 11:24:09 +0000
+Message-ID: <41627.patch.c313e0798fa1@nixpkgs.nixlore.dev>
+In-Reply-To: <41627@nixpkgs.nixlore.dev>
+References: <41627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41627/commits/c313e0798fa1be186e8b4024e31e7496108f802e
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is done in, for example, `buildPythonPackage`
-
-###### TODO
-
-- [x] The basic change (c313e07) 
-- [x] Remove `name = "${pname}-${version}"` from packages that define it that way (ef6ece0) 
-- [ ] Update a lot of Gnome packages such that they don't use `${name}` in the `fetchUrl` anymore (see
-af1b4f4)
-- [ ] Change `name = "foobar-${version}"` for to `pname = "foobar"` for packages that define it that way (WIP on my machine, will give a lot of pings once I push it: there are 3k+ packages that use this method.)
-- [ ] Documentation:
-    - [ ] Document that this exists
-    - [ ] Recommend it as the default way of defining packages?
-- [ ] Cleanup:
-    - [ ] Remove `rec` from packages that don't need it anymore
-    - [ ] Squash/reorder a few commits in this pr
-- [ ] A full build to check that I didn't make any mistakes.
-
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41627
-base-commit: 398112988e61f30cc9cdb5effb0ecb3317436c36
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index dce715a6a53e..424fb1cbf4f8 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -12,7 +12,9 @@ rec {
+   # * https://nixos.org/nix/manual/#ssec-derivation
+   #   Explanation about derivations in general
+   mkDerivation =
+-    { name ? ""
++    { name ? if builtins.hasAttr "pname" attrs && builtins.hasAttr "version" attrs
++        then "${attrs.pname}-${attrs.version}"
++        else ""
+ 
+     # These types of dependencies are all exhaustively documented in
+     # the "Specifying Dependencies" section of the "Standard
