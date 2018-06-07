@@ -1,15 +1,24 @@
-From: "katyo" <katyo@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: document distributed builds and add test case
-Date: Sun, 27 May 2018 10:11:50 +0000
-Message-ID: <24914.c392319728@nixpkgs.nixlore.dev>
-In-Reply-To: <24914@nixpkgs.nixlore.dev>
-References: <24914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpd: Add patch to allow getpid syscall in seccomp filter.
+Date: Thu, 07 Jun 2018 14:50:31 +0000
+Message-ID: <24573.rc193775595@nixpkgs.nixlore.dev>
+In-Reply-To: <24573.rc109319490@nixpkgs.nixlore.dev>
+References: <24573@nixpkgs.nixlore.dev> <24573.rc109319490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24914#issuecomment-392319728
-X-GitHub-Login: katyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24573#discussion_r193775595
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien Thanks
+> diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
+> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "0whbyf82lrczbri4adbsa4hg1ppfa6c7qcj7nhjwdfp1g1vjh95p";
+>    };
+>  
+> +  # The hardcoded list of allowed system calls for seccomp is
+> +  # insufficient for NixOS, add more to make it work (issue #21136).
+> +  patches = [ ./seccomp.patch ];
+
+it also fails due to the use of the `openat` syscall when it tries to update the drift file
