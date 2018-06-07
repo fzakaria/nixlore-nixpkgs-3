@@ -1,37 +1,34 @@
-From: "lrittel" <lrittel@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sonic-pi crashes at startup
-Date: Thu, 07 Jun 2018 09:53:28 +0000
-Message-ID: <41622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cura: 3.2.1 -> 3.3.1
+Date: Thu, 07 Jun 2018 10:05:59 +0000
+Message-ID: <41623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41622
-X-GitHub-Login: lrittel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41623
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Sonic Pi crashed at startup with the following message:
-```
-sonic-pi: include/boost/interprocess/segment_manager.hpp:861: void* boost::interprocess::segment_manager<CharType, MemoryAlgorithm, IndexType>::priv_generic_find(const CharT*, IndexType<boost::interprocess::ipcdetail::index_config<CharT, MemoryAlgorithm> >&, boost::interprocess::ipcdetail::in_place_interface&, boost::interprocess::segment_manager<CharType, MemoryAlgorithm, IndexType>::size_type&, boost::interprocess::ipcdetail::true_, bool) [with CharT = char; CharType = char; MemoryAlgorithm = boost::interprocess::rbtree_best_fit<boost::interprocess::mutex_family>; IndexType = boost::interprocess::iset_index; boost::interprocess::segment_manager<CharType, MemoryAlgorithm, IndexType>::size_type = long unsigned int; boost::interprocess::ipcdetail::true_ = boost::interprocess::ipcdetail::bool_<true>]: Assertion `(ctrl_data->m_value_bytes % table.size) == 0' failed.
-```
-### Steps to reproduce
+Updating cura and related packages.
 
-`nix-shell -p qt5.full sonic-pi supercollider --run sonic-pi`
+###### Things done
 
-This is reproducible on master ( 4dc7cc8cc7eb6993c24ebdaeac074738c538cb2f ) and tho version below.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.46, NixOS, 18.03.132545.c40fdcd26c2 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixos-18.03.132545.c40fdcd26c2"`
- - channels(lennart): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41622
+cc @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41623
+base-commit: 5095e9e32eacfcc794227bfe4fd45d5e60285f73
