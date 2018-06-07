@@ -1,40 +1,45 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libarcus: 3.2.1 -> 3.3.0
-Date: Thu, 07 Jun 2018 10:06:01 +0000
-Message-ID: <41623.patch.8ec26d8e5c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] curaengine: 3.2.1 -> 3.3.0
+Date: Thu, 07 Jun 2018 10:06:02 +0000
+Message-ID: <41623.patch.e187dd170f0e@nixpkgs.nixlore.dev>
 In-Reply-To: <41623@nixpkgs.nixlore.dev>
 References: <41623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41623/commits/8ec26d8e5c6a8b9ec0babc00c7c667c43405fbc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41623/commits/e187dd170f0e32b1064d3373046352d83bee55e7
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libarcus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/curaengine/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
-index d9cc5fb0d9e5..cf556a790033 100644
---- a/pkgs/development/python-modules/libarcus/default.nix
-+++ b/pkgs/development/python-modules/libarcus/default.nix
-@@ -7,7 +7,7 @@ else
+diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
+index c3a19e6551a2..ac4c68f9b536 100644
+--- a/pkgs/applications/misc/curaengine/default.nix
++++ b/pkgs/applications/misc/curaengine/default.nix
+@@ -2,19 +2,19 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "libarcus";
-   name = "${pname}-${version}";
+   name = "curaengine-${version}";
 -  version = "3.2.1";
 +  version = "3.3.0";
-   
+ 
    src = fetchFromGitHub {
      owner = "Ultimaker";
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     repo = "CuraEngine";
+     rev = version;
+-    sha256 = "1yqpp6qhixzni3ik11vbk5kcdrhlz2j4ylzmh8f6c86r4d73a0cp";
++    sha256 = "1dj80lk58qb54apdv7n9cmcck4smb00lidgqld21xnndnnqqb4lw";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ libarcus ];
+ 
+-  enableParallelBuilding = true;
++  cmakeFlags = [ "-DCURA_ENGINE_VERSION=${version}" ];
  
    meta = with stdenv.lib; {
-     description = "Communication library between internal components for Ultimaker software";
--    homepage = "https://github.com/Ultimaker/libArcus";
-+    homepage = https://github.com/Ultimaker/libArcus;
-     license = licenses.agpl3;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ abbradar ];
+     description = "A powerful, fast and robust engine for processing 3D models into 3D printing instruction";
