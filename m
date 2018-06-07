@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc update
-Date: Thu, 07 Jun 2018 20:37:57 +0000
-Message-ID: <41640.rc193881757@nixpkgs.nixlore.dev>
-In-Reply-To: <41640.patch.09c7befed125@nixpkgs.nixlore.dev>
-References: <41640@nixpkgs.nixlore.dev> <41640.patch.09c7befed125@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jun 2018 20:42:58 +0000
+Message-ID: <41640.rc193883085@nixpkgs.nixlore.dev>
+In-Reply-To: <41640.rc193881757@nixpkgs.nixlore.dev>
+References: <41640@nixpkgs.nixlore.dev> <41640.rc193881757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41640#discussion_r193881757
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41640#discussion_r193883085
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          This isn't enabled by default for possible performance penalties
 > +          resulting form running in an isolated network and mount namespace.
 
-This could be confusing since the build is not running slower due the fact it is running a different namespace.
-Instead creating a sandbox takes time itself which is especially relevant if many short-running derivations (i.e creating a configuration file in NixOS) are build:
-
-```
-This is not enabled by default for performance reason due to the initial setup time of a sandbox for each build.
-```
+@Mic92 OK, good, that meshes better with my world view anyway - I was confused by the original phrasing as well. - thanks!
