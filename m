@@ -1,31 +1,31 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashplayer: fix sha256 hash
-Date: Thu, 07 Jun 2018 22:03:51 +0000
-Message-ID: <41648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashplayer: fix sha256 hash
+Date: Thu, 07 Jun 2018 22:03:52 +0000
+Message-ID: <41648.patch.16ee92eba9ed@nixpkgs.nixlore.dev>
+In-Reply-To: <41648@nixpkgs.nixlore.dev>
+References: <41648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41648/commits/16ee92eba9ed6306d573bdb310d19cf87f4a5066
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/chromium/plugins.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-https://github.com/NixOS/nixpkgs/pull/41645#discussion_r193899309
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41648
-base-commit: 673628e10cff3037552b576e5a45d3a576c2a348
+diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
+index 1f704c824283..70d457028292 100644
+--- a/pkgs/applications/networking/browsers/chromium/plugins.nix
++++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
+@@ -103,7 +103,7 @@ let
+     src = fetchzip {
+       url = "https://fpdownload.adobe.com/pub/flashplayer/pdc/"
+           + "${version}/flash_player_ppapi_linux.x86_64.tar.gz";
+-      sha256 = "092fjp5znnc8mz6jh4nm9kswkhfr31v2l7kasr97f32rw9fksi9g";
++      sha256 = "0bcsrsz2dd12xs9vn2977k4s6hag1cknkrsgxz3c9pxk4jz99f3k";
+       stripRoot = false;
+     };
+ 
