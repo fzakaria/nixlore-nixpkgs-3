@@ -1,15 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma5 lockscreen: impossible to enter password in certain circumstances
-Date: Thu, 07 Jun 2018 08:07:03 +0000
-Message-ID: <41586.c395331289@nixpkgs.nixlore.dev>
-In-Reply-To: <41586@nixpkgs.nixlore.dev>
-References: <41586@nixpkgs.nixlore.dev>
+Subject: Re: Failing nixos.tests.gnome3 tests block channel update
+Date: Thu, 07 Jun 2018 08:28:31 +0000
+Message-ID: <41616.c395337322@nixpkgs.nixlore.dev>
+In-Reply-To: <41616@nixpkgs.nixlore.dev>
+References: <41616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41586#issuecomment-395331289
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41616#issuecomment-395337322
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched to lightdm, but the lockscreen looks exactly the same, so I think it's just a plasma thing, if that also has a virtual keyboard.
+So the test failure from https://hydra.nixos.org/build/75538093 is fixed now?
