@@ -1,27 +1,27 @@
-From: "phryneas" <phryneas@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/programs.mosh: refactor
-Date: Thu, 07 Jun 2018 15:26:33 +0000
-Message-ID: <41375.rc193789499@nixpkgs.nixlore.dev>
-In-Reply-To: <41375.rc193724186@nixpkgs.nixlore.dev>
-References: <41375@nixpkgs.nixlore.dev> <41375.rc193724186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] odpic: init at 2.3.2
+Date: Thu, 07 Jun 2018 16:12:34 +0000
+Message-ID: <41354.rc193806422@nixpkgs.nixlore.dev>
+In-Reply-To: <41354.patch.f4434bef8bb2@nixpkgs.nixlore.dev>
+References: <41354@nixpkgs.nixlore.dev> <41354.patch.f4434bef8bb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41375#discussion_r193789499
-X-GitHub-Login: phryneas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41354#discussion_r193806422
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
-> @@ -10,15 +11,21 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/odpic/default.nix b/pkgs/development/libraries/odpic/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
->    '';
->  
-> -  configureFlags = [ "--enable-completion" ];
-> +  postFixup = lib.optionalString withUtempter ''
-> +    wrapProgram $out/bin/mosh-server \
-> +      --prefix PATH : "/run/wrappers/bin" \
-> +      --suffix PATH : "${libutempter}/lib/utempter"
-> +  '';
+> +  libPath = stdenv.lib.makeLibraryPath
+> +    [ oracle-instantclient ];
+> +
+> +  dontPatchELF = true;
+> +  makeFlags = [ "PREFIX=$(out)" ];
+> +
+> +  postFixup = ''
+> +    patchelf --set-rpath "${libPath}" $out/lib/libodpic.so
 
-You're absolutely right, I was thinking way too complicated there. Removed it.
+`stdenv.hostPlatform.extensions.sharedLibrary` instead of `so`
