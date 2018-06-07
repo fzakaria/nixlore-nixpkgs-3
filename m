@@ -1,16 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim_configurable: custom buildInputs not on PATH
-Date: Thu, 07 Jun 2018 21:37:12 +0000
-Message-ID: <41613.c395573362@nixpkgs.nixlore.dev>
-In-Reply-To: <41613@nixpkgs.nixlore.dev>
-References: <41613@nixpkgs.nixlore.dev>
+Subject: Re: How to depend on SDL2 (libGL error)
+Date: Thu, 07 Jun 2018 23:30:19 +0000
+Message-ID: <41620.c395597710@nixpkgs.nixlore.dev>
+In-Reply-To: <41620@nixpkgs.nixlore.dev>
+References: <41620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41613#issuecomment-395573362
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41620#issuecomment-395597710
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `buildInputs` is build time only, these won't automatically become available at runtime. 
-Support for python modules was added in https://github.com/NixOS/nixpkgs/pull/40920, maybe we should generalise that to also support extra binaries.
+Then your `LD_LIBRARY_PATH` environment variable should contain `/run/opengl-driver/lib:/run/opengl-driver-32/lib` with `libGL.so.1` in both of them. Is that so?
