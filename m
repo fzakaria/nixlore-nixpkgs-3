@@ -1,29 +1,29 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] odpic: init at 2.3.2
-Date: Thu, 07 Jun 2018 01:26:19 +0000
-Message-ID: <41354.rc193604298@nixpkgs.nixlore.dev>
-In-Reply-To: <41354.patch.f4434bef8bb2@nixpkgs.nixlore.dev>
-References: <41354@nixpkgs.nixlore.dev> <41354.patch.f4434bef8bb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dylibbundler: init
+Date: Thu, 07 Jun 2018 01:28:13 +0000
+Message-ID: <41517.rc193604489@nixpkgs.nixlore.dev>
+In-Reply-To: <41517.patch.c7520b66702b@nixpkgs.nixlore.dev>
+References: <41517@nixpkgs.nixlore.dev> <41517.patch.c7520b66702b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41354#discussion_r193604298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41517#discussion_r193604489
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/odpic/default.nix b/pkgs/development/libraries/odpic/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/tools/misc/dylibbundler/default.nix b/pkgs/tools/misc/dylibbundler/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
+> +  src  = fetchFromGitHub {
+> +    owner  = "auriamg";
+> +    repo   = "/macdylibbundler";
+> +    rev    = "a59987097d970d45473ae3383cec9c8f78cf556c";
+> +    sha256 = "13pqzlm6lhbndw1ij3bpkhcl5va519552hfavff7pyifgk6liz6z";
+> +  };
 > +
-> +  buildInputs = [ libaio oracle-instantclient ];
-> +
-> +  libPath = stdenv.lib.makeLibraryPath
-> +    [ oracle-instantclient ];
-> +
-> +  dontPatchELF = true;
 > +  installPhase = ''
 
-We should be able to reuse the "install" phase by setting prefix correctly:
+We should use the provided install phase:
 
- https://github.com/oracle/odpi/blob/master/Makefile#L23
+https://github.com/auriamg/macdylibbundler/blob/master/Makefile#L19
