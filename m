@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.cc: use libc++ as default c++ standard library on darwin
-Date: Thu, 07 Jun 2018 01:54:17 +0000
-Message-ID: <41589.c395267728@nixpkgs.nixlore.dev>
-In-Reply-To: <41589@nixpkgs.nixlore.dev>
-References: <41589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: use curl with c-ares resolver
+Date: Thu, 07 Jun 2018 01:57:04 +0000
+Message-ID: <41609.c395268170@nixpkgs.nixlore.dev>
+In-Reply-To: <41609@nixpkgs.nixlore.dev>
+References: <41609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41589#issuecomment-395267728
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41609#issuecomment-395268170
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would be a really good refactoring project if someone is looking for something to do: remove all references in Nixpkg to clang or gcc directly - packages shouldn't depend on them, instead they should use the corresponding stdenv (there are a few exceptions with libclang however).
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41609&attempt_id=1bde059d-a2c6-4f2d-954a-3429f8450690)
+
+Attempted: nix
+
+Partial log (click to expand)
+```
+running test tests/fetchGit.sh... [SKIP]
+running test tests/fetchMercurial.sh... [SKIP]
+running test tests/signing.sh... [PASS]
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+All tests succeeded
+/nix/store/6xpa5j1l0wwpwryky8agd4fnwv0n699h-nix-2.0.4
+```
