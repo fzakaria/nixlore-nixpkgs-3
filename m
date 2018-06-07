@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: use curl with c-ares resolver
-Date: Thu, 07 Jun 2018 01:57:04 +0000
-Message-ID: <41609.c395268170@nixpkgs.nixlore.dev>
-In-Reply-To: <41609@nixpkgs.nixlore.dev>
-References: <41609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv.cc: use libc++ as default c++ standard library on darwin
+Date: Thu, 07 Jun 2018 02:14:37 +0000
+Message-ID: <41589.c395270695@nixpkgs.nixlore.dev>
+In-Reply-To: <41589@nixpkgs.nixlore.dev>
+References: <41589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41609#issuecomment-395268170
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41589#issuecomment-395270695
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41609&attempt_id=1bde059d-a2c6-4f2d-954a-3429f8450690)
+> That shouldn't be too hard if it's not being used anywhere else. Just set:
 
-Attempted: nix
+I don't understand. The unwrapped version cannot be used outside of nixpkgs since it doesn't have the c++ standard library, so that wouldn't help? Do you mean nixpkgs should use the unwrapped one everywhere, and then we can make the wrapped one work outside of nixpkgs?
 
-Partial log (click to expand)
-```
-running test tests/fetchGit.sh... [SKIP]
-running test tests/fetchMercurial.sh... [SKIP]
-running test tests/signing.sh... [PASS]
-running test tests/run.sh... [PASS]
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-All tests succeeded
-/nix/store/6xpa5j1l0wwpwryky8agd4fnwv0n699h-nix-2.0.4
-```
+I'm confused what the wrapping is for now if it's not to make it work outside of nixpkgs?
