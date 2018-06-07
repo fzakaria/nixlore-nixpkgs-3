@@ -1,42 +1,38 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "daniels" <daniels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perl fails to build (a URL seems to be down)
-Date: Thu, 07 Jun 2018 21:11:19 +0000
-Message-ID: <41646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] odt2txt: 0.4 -> 0.5
+Date: Thu, 07 Jun 2018 21:23:46 +0000
+Message-ID: <41647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41646
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41647
+X-GitHub-Login: daniels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Builds of `perl` are failing for me with:
-```
-...
-trying https://anonscm.debian.org/viewvc/pkg-gnome/desktop/unstable/intltool/debian/patches/perl5.22-regex-fixes?revision=47258&view=co&pathrev=47258
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download perl-5.22.patch from any mirror
-builder for '/nix/store/5nghdklzxxkmjvcyrss64karc9vr0jr6-perl-5.22.patch.drv' failed with exit code 1
-...
-```
-Did `anonscm.debian.org` decide to stop hosting patches or something? There server itself is up.
 
+###### Motivation for this change
 
-## Technical details
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"armv7l-linux"`
- - host os: `Linux 4.16.13, NixOS, 18.09.git.eb1d20b (Jellyfish)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.09pre140682.5da85431fb1"`
- - nixpkgs: `/nix/nixpkgs`
-```
+Version 0.4 failed to build for me on MacOS 10.12.6 (16G1314). (Might be related to the removed libiconv-hacks.) Version 0.5 as specified builds cleanly.
+
+Also 0.4 is from 2008 while 0.5 was released in 2014.
+
+The old homepage now redirects to the GitHub repo.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41646
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41647
+base-commit: 673628e10cff3037552b576e5a45d3a576c2a348
