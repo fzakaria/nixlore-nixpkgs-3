@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 29.0.0.171 -> 30.0.0.113
-Date: Thu, 07 Jun 2018 20:52:42 +0000
-Message-ID: <41645.c395561068@nixpkgs.nixlore.dev>
-In-Reply-To: <41645@nixpkgs.nixlore.dev>
-References: <41645@nixpkgs.nixlore.dev>
+Subject: perl fails to build (a URL seems to be down)
+Date: Thu, 07 Jun 2018 21:11:19 +0000
+Message-ID: <41646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41645#issuecomment-395561068
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41646
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41645&attempt_id=3782ddb7-c0c1-45c9-b033-42c72e6e7562)
+## Issue description
+Builds of `perl` are failing for me with:
+```
+...
+trying https://anonscm.debian.org/viewvc/pkg-gnome/desktop/unstable/intltool/debian/patches/perl5.22-regex-fixes?revision=47258&view=co&pathrev=47258
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404 Not Found
+error: cannot download perl-5.22.patch from any mirror
+builder for '/nix/store/5nghdklzxxkmjvcyrss64karc9vr0jr6-perl-5.22.patch.drv' failed with exit code 1
+...
+```
+Did `anonscm.debian.org` decide to stop hosting patches or something? There server itself is up.
 
-The following builds were skipped because they don't evaluate on x86_64-linux: flashplayer
 
-Partial log (click to expand)
+## Technical details
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"armv7l-linux"`
+ - host os: `Linux 4.16.13, NixOS, 18.09.git.eb1d20b (Jellyfish)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.09pre140682.5da85431fb1"`
+ - nixpkgs: `/nix/nixpkgs`
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41646
