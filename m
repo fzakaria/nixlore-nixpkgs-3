@@ -1,15 +1,15 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "daniels" <daniels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl fails to build (a URL seems to be down)
-Date: Thu, 07 Jun 2018 21:56:50 +0000
-Message-ID: <41646.closed.1528408610@nixpkgs.nixlore.dev>
-In-Reply-To: <41646@nixpkgs.nixlore.dev>
-References: <41646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odt2txt: 0.4 -> 0.5
+Date: Thu, 07 Jun 2018 21:58:42 +0000
+Message-ID: <41647.c395578874@nixpkgs.nixlore.dev>
+In-Reply-To: <41647@nixpkgs.nixlore.dev>
+References: <41647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41646
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41647#issuecomment-395578874
+X-GitHub-Login: daniels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Probably should have mentioned that I didn't build this with master but with nixpkgs-unstable 18.09pre140731.c29d2fde74d.
