@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.4.1 -> 1.4.2
-Date: Thu, 07 Jun 2018 12:10:52 +0000
-Message-ID: <41629.c395397951@nixpkgs.nixlore.dev>
-In-Reply-To: <41629@nixpkgs.nixlore.dev>
-References: <41629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sdk-cpp: 1.4.50 -> 1.4.60
+Date: Thu, 07 Jun 2018 12:20:36 +0000
+Message-ID: <41630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41629#issuecomment-395397951
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41630
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41629&attempt_id=59a7ed87-c134-43ab-8acc-5ecd3be8a581)
+No particular motivation.
 
-Attempted: gitea
+Nix seems to work same :).
 
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/rrpkxrhq15zmpw4ic9mq65blapnklfpr-gitea-1.4.2-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/67n201rpx5n3mb95f749ryrp10dhm8gs-gitea-1.4.2
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/67n201rpx5n3mb95f749ryrp10dhm8gs-gitea-1.4.2
-checking for references to /build in /nix/store/67n201rpx5n3mb95f749ryrp10dhm8gs-gitea-1.4.2...
-shrinking RPATHs of ELF executables and libraries in /nix/store/4xs00v1axg1q3bbyc524hcx3sp4zg36y-gitea-1.4.2-data
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/4xs00v1axg1q3bbyc524hcx3sp4zg36y-gitea-1.4.2-data
-checking for references to /build in /nix/store/4xs00v1axg1q3bbyc524hcx3sp4zg36y-gitea-1.4.2-data...
-/nix/store/rrpkxrhq15zmpw4ic9mq65blapnklfpr-gitea-1.4.2-bin
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41630
+base-commit: 01040d9c27cce96a095dffe8225e220fb8e8dbcc
