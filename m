@@ -1,34 +1,36 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "Thomas Bach" <hacking@babibo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jenkins: 2.89.4 -> 2.107.3
-Date: Thu, 07 Jun 2018 06:44:07 +0000
-Message-ID: <41618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jenkins: 2.89.4 -> 2.107.3
+Date: Thu, 07 Jun 2018 06:44:08 +0000
+Message-ID: <41618.patch.20b3bc9f74e0@nixpkgs.nixlore.dev>
+In-Reply-To: <41618@nixpkgs.nixlore.dev>
+References: <41618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41618/commits/20b3bc9f74e0131a1ca0fb5e2d32dbb38d66134d
 X-GitHub-Login: fuzzy-id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest LTS release.
-
-###### Things done
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41618
-base-commit: f5b0d6d88963b77659348805f5347bb6655ec713
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 2d534435b5f9..ebbf5023374f 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jenkins-${version}";
+-  version = "2.89.4";
++  version = "2.107.3";
+ 
+   src = fetchurl {
+     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
+-    sha256 = "0lwv3y12r36amkr70fap5g1zfd7vv92809lh9w7178s91sikm28x";
++    sha256 = "1f4sz1dqcfypdywdwcz4byjmir7ismcpzg2hbgg6pcf5pq4yba8p";
+   };
+ 
+   buildCommand = ''
