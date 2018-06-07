@@ -1,24 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.elasticsearch-curator: fix on staging
-Date: Thu, 07 Jun 2018 08:58:33 +0000
-Message-ID: <41603.rc193673821@nixpkgs.nixlore.dev>
-In-Reply-To: <41603.patch.2c7dd7237ec8@nixpkgs.nixlore.dev>
-References: <41603@nixpkgs.nixlore.dev> <41603.patch.2c7dd7237ec8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix: use curl with blocking resolver
+Date: Thu, 07 Jun 2018 08:59:54 +0000
+Message-ID: <41619.c395346795@nixpkgs.nixlore.dev>
+In-Reply-To: <41619@nixpkgs.nixlore.dev>
+References: <41619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41603#discussion_r193673821
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41619#issuecomment-395346795
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-> @@ -5,12 +5,12 @@
->  
->  buildPythonPackage rec {
->    pname = "certifi";
-> -  version = "2018.1.18";
-> +  version = "2018.4.16";
->    name = "${pname}-${version}";
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41619&attempt_id=3517cff4-a94f-41e6-8f31-0683b3b6d3ed)
 
-Please remove this line. `name` is set automatically.
+Attempted: curl, nix
+
+Partial log (click to expand)
+```
+running test tests/fetchMercurial.sh... [SKIP]
+running test tests/signing.sh... [PASS]
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+All tests succeeded
+/nix/store/bzspsgimak6r72wg615vky75jsfpfrvk-curl-7.60.0-bin
+/nix/store/zqpncg11frcv05v0nzhaxlvxdsckx0pj-nix-2.0.4
+```
