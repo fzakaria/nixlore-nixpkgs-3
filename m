@@ -1,41 +1,31 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell infra: Use `self.ghc` rather than closing over initial value
-Date: Thu, 07 Jun 2018 18:31:17 +0000
-Message-ID: <41641.patch.f379be939c92@nixpkgs.nixlore.dev>
-In-Reply-To: <41641@nixpkgs.nixlore.dev>
-References: <41641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nheko: 0.4.2 -> 0.4.3
+Date: Thu, 07 Jun 2018 18:34:34 +0000
+Message-ID: <41636.c395521525@nixpkgs.nixlore.dev>
+In-Reply-To: <41636@nixpkgs.nixlore.dev>
+References: <41636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41641/commits/f379be939c92a5775556e92564b435c077508a21
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41636#issuecomment-395521525
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/make-package-set.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41636&attempt_id=3855b0b4-37f7-4428-8971-fd463f8ec3fd)
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 7fc921037a2a..a54967c4e45e 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -102,8 +102,7 @@ let
-   callPackage = drv: args: callPackageWithScope defaultScope drv args;
- 
-   withPackages = packages: buildPackages.callPackage ./with-packages-wrapper.nix {
--    inherit (self) llvmPackages;
--    inherit ghc;
-+    inherit (self) ghc llvmPackages;
-     inherit packages;
-   };
- 
-@@ -120,7 +119,7 @@ let
-       installPhase = ''
-         export HOME="$TMP"
-         mkdir -p "$out"
--        cabal2nix --compiler=${ghc.haskellCompilerName} --system=${hostPlatform.system} ${sha256Arg} "${src}" ${extraCabal2nixOptions} > "$out/default.nix"
-+        cabal2nix --compiler=${self.ghc.haskellCompilerName} --system=${hostPlatform.system} ${sha256Arg} "${src}" ${extraCabal2nixOptions} > "$out/default.nix"
-       '';
-   };
- 
+Attempted: nheko
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8zrd7rklz092if1gb5ylabx6i5srvb4c-nheko-0.4.3
+shrinking /nix/store/8zrd7rklz092if1gb5ylabx6i5srvb4c-nheko-0.4.3/bin/nheko
+strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8zrd7rklz092if1gb5ylabx6i5srvb4c-nheko-0.4.3/bin
+patching script interpreter paths in /nix/store/8zrd7rklz092if1gb5ylabx6i5srvb4c-nheko-0.4.3
+checking for references to /build in /nix/store/8zrd7rklz092if1gb5ylabx6i5srvb4c-nheko-0.4.3...
+postPatchMkspecs
+/nix/store/8zrd7rklz092if1gb5ylabx6i5srvb4c-nheko-0.4.3
+```
