@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unetbootin: 657 -> 661
-Date: Thu, 07 Jun 2018 02:29:28 +0000
-Message-ID: <41514.merged.1528338568@nixpkgs.nixlore.dev>
-In-Reply-To: <41514@nixpkgs.nixlore.dev>
-References: <41514@nixpkgs.nixlore.dev>
+Subject: Re: Wrap some utilities in flent ?
+Date: Thu, 07 Jun 2018 04:55:35 +0000
+Message-ID: <41521.c395292749@nixpkgs.nixlore.dev>
+In-Reply-To: <41521@nixpkgs.nixlore.dev>
+References: <41521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41514
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41521#issuecomment-395292749
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55cf1a5bf7e121411e3928b68b9686929c66428f.
+I did some wrapping there https://github.com/NixOS/nixpkgs/pull/41614
