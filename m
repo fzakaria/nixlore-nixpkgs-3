@@ -1,15 +1,25 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunistring: re-enable tests w/musl, update seems to have fixed
-Date: Thu, 07 Jun 2018 18:40:49 +0000
-Message-ID: <41638.merged.1528396849@nixpkgs.nixlore.dev>
-In-Reply-To: <41638@nixpkgs.nixlore.dev>
-References: <41638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openblas: remove patch that's no longer needed (PR merged)
+Date: Thu, 07 Jun 2018 18:52:22 +0000
+Message-ID: <41639.c395526948@nixpkgs.nixlore.dev>
+In-Reply-To: <41639@nixpkgs.nixlore.dev>
+References: <41639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41638
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41639#issuecomment-395526948
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8bf4d3e09ad0c2e411eb31d37bf59d4c16215ee.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41639&attempt_id=548903c0-d759-49c2-8a8f-d99241ce0f09)
+
+Attempted: openblas
+
+Partial log (click to expand)
+```
+these paths will be fetched (1.97 MiB download, 10.57 MiB unpacked):
+  /nix/store/7778440yqj6g3hcaq433i0zrc41ybyzk-openblas-0.3.0
+copying path '/nix/store/7778440yqj6g3hcaq433i0zrc41ybyzk-openblas-0.3.0' from 'https://cache.nixos.org'...
+/nix/store/7778440yqj6g3hcaq433i0zrc41ybyzk-openblas-0.3.0
+```
