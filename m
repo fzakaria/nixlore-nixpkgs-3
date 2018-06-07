@@ -1,18 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Failing nixos.tests.gnome3 tests block channel update
-Date: Thu, 07 Jun 2018 06:21:50 +0000
-Message-ID: <41616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [nixos-18.03] haskellPackages.http-link-header: disable tests
+Date: Thu, 07 Jun 2018 06:22:31 +0000
+Message-ID: <41592.r126645620@nixpkgs.nixlore.dev>
+In-Reply-To: <41592@nixpkgs.nixlore.dev>
+References: <41592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41592#pullrequestreview-126645620
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos.tests.gnome3` test hasn't succeeded in quite a while (https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.gnome3.x86_64-linux), blocking any channel updates of `nixos-unstable`. Could someone who knows what this test does please have a look?
+Approved.
 
-Ping @jtojnar, @edolstra, @domenkozar.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41616
+Reviewed-by: peti <peti@users.noreply.github.com>
