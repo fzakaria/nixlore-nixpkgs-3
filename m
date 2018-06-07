@@ -1,15 +1,16 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.Tensorflow: fix dependencies
-Date: Thu, 07 Jun 2018 18:01:47 +0000
-Message-ID: <41628.c395511604@nixpkgs.nixlore.dev>
-In-Reply-To: <41628@nixpkgs.nixlore.dev>
-References: <41628@nixpkgs.nixlore.dev>
+Subject: Re: vim_configurable: custom buildInputs not on PATH
+Date: Thu, 07 Jun 2018 21:37:12 +0000
+Message-ID: <41613.c395573362@nixpkgs.nixlore.dev>
+In-Reply-To: <41613@nixpkgs.nixlore.dev>
+References: <41613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41628#issuecomment-395511604
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41613#issuecomment-395573362
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same error as @GrahamcOfBorg  on NixOS
+Adding `buildInputs` is build time only, these won't automatically become available at runtime. 
+Support for python modules was added in https://github.com/NixOS/nixpkgs/pull/40920, maybe we should generalise that to also support extra binaries.
