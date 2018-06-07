@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "rened" <rened@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrap some utilities in flent ?
-Date: Thu, 07 Jun 2018 04:55:35 +0000
-Message-ID: <41521.c395292749@nixpkgs.nixlore.dev>
-In-Reply-To: <41521@nixpkgs.nixlore.dev>
-References: <41521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [WIP] julia 0.7
+Date: Thu, 07 Jun 2018 05:48:38 +0000
+Message-ID: <41499.c395300672@nixpkgs.nixlore.dev>
+In-Reply-To: <41499@nixpkgs.nixlore.dev>
+References: <41499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41521#issuecomment-395292749
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#issuecomment-395300672
+X-GitHub-Login: rened
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some wrapping there https://github.com/NixOS/nixpkgs/pull/41614
+@nico202 I simply had to disable `doCheck =true` in `llvm_6.overrideDerivation` - the llvm package has `doCheck = stdenv.isLinux && (!stdenv.isi686);`, so testing does not seem to be supported on darwin.
+
+The build worked and julia starts!
