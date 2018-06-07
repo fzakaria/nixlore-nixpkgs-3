@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vlc + vaapi?
-Date: Mon, 04 Jun 2018 18:53:49 +0000
-Message-ID: <29641.closed.1528138429@nixpkgs.nixlore.dev>
-In-Reply-To: <29641@nixpkgs.nixlore.dev>
-References: <29641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RDY] kernel doc: explain how to configure custom kernel
+Date: Thu, 07 Jun 2018 03:52:40 +0000
+Message-ID: <29944.c395284469@nixpkgs.nixlore.dev>
+In-Reply-To: <29944@nixpkgs.nixlore.dev>
+References: <29944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29641
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29944#issuecomment-395284469
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Does that seem ok :> ?
