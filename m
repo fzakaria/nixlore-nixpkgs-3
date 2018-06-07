@@ -1,22 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunistring: re-enable tests w/musl, update seems to have fixed
-Date: Thu, 07 Jun 2018 17:00:21 +0000
-Message-ID: <41638.c395493058@nixpkgs.nixlore.dev>
-In-Reply-To: <41638@nixpkgs.nixlore.dev>
-References: <41638@nixpkgs.nixlore.dev>
+Subject: Re: trash-cli cannot find libc.so outside nix-shell
+Date: Thu, 07 Jun 2018 17:19:06 +0000
+Message-ID: <41637.c395498867@nixpkgs.nixlore.dev>
+In-Reply-To: <41637@nixpkgs.nixlore.dev>
+References: <41637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41638#issuecomment-395493058
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41637#issuecomment-395498867
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41638&attempt_id=bf4f80ee-db01-4b35-a542-43f8833c54d1)
+Reverted https://github.com/NixOS/nixpkgs/commit/c923e938a3de8738ac881bd8762a18961aadc796 so hopefully it's fixed.
 
-Attempted: libunistring
-
-Partial log (click to expand)
-```
-/nix/store/l6bvjfypcl0512vbdpqyh211arjz7cib-libunistring-0.9.9
-```
+I was trying to get trash-cli to work on my mac - but for some reason python's find_library is broken and it requires that patch.
