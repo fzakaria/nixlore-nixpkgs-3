@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [RFC/RDY] flent: add manpage + init http-getter
-Date: Thu, 07 Jun 2018 05:08:30 +0000
-Message-ID: <41614.c395294599@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jun 2018 05:08:45 +0000
+Message-ID: <41614.c395294634@nixpkgs.nixlore.dev>
 In-Reply-To: <41614@nixpkgs.nixlore.dev>
 References: <41614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41614#issuecomment-395294599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41614#issuecomment-395294634
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41614&attempt_id=dc981f18-c1f3-45b2-aeb2-a12e34af11cd)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41614&attempt_id=50296df1-bbd6-4ba8-821a-9eedc2d5d01b)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: flent
+Attempted: flent
 
 Partial log (click to expand)
 ```
+test_create_timeseries (unittests.test_plotters.TestPlotters) ... ok
+test_create_timeseries_combine (unittests.test_plotters.TestPlotters) ... ok
+test_load_tests (unittests.test_tests.TestTests) ... ok
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+----------------------------------------------------------------------
+Ran 26 tests in 4.563s
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+OK
+postPatchMkspecs
+/nix/store/5z6i0bd4r248jahlhl9fmbl9b19m6c9d-flent-1.2.2
 ```
