@@ -1,71 +1,56 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] dwarf-therapist: fix build
-Date: Thu, 07 Jun 2018 11:32:18 +0000
-Message-ID: <41628.patch.1b6dcf493661@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python.packages.astunparse: init at 1.5.0
+Date: Thu, 07 Jun 2018 11:32:19 +0000
+Message-ID: <41628.patch.48696cf4fea6@nixpkgs.nixlore.dev>
 In-Reply-To: <41628@nixpkgs.nixlore.dev>
 References: <41628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41628/commits/1b6dcf493661bc18f8ffd4b327f73b0d2d91aa8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41628/commits/48696cf4fea6e9a49f83c4487626f2522babcb0b
 X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update for dfc4744afd82b2d26a8df71b05ffacf05230af50.
 ---
- .../dwarf-fortress/dwarf-therapist/default.nix    | 15 ---------------
- .../dwarf-fortress/dwarf-therapist/wrapper.nix    |  4 ++--
- 2 files changed, 2 insertions(+), 17 deletions(-)
+ .../python-modules/astunparse/default.nix       | 17 +++++++++++++++++
+ pkgs/top-level/python-packages.nix              |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/python-modules/astunparse/default.nix
 
-diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
-index 6d96f98aec94..2e54258c4be9 100644
---- a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
-+++ b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
-@@ -11,24 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "0b5y7800nzydn0jcc0vglgi9mzkj8f3qhw16wd872cf5396xnag9";
-   };
+diff --git a/pkgs/development/python-modules/astunparse/default.nix b/pkgs/development/python-modules/astunparse/default.nix
+new file mode 100644
+index 000000000000..4c46f93b547c
+--- /dev/null
++++ b/pkgs/development/python-modules/astunparse/default.nix
+@@ -0,0 +1,17 @@
++{ stdenv, fetchPypi, buildPythonPackage, six }:
++
++buildPythonPackage rec {
++  pname = "astunparse";
++  version =  "1.5.0";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1kc9lm2jvfcip3z8snj04dar5a9jh857a704m6lvcv4xclm3rpsm";
++  };
++  propagatedBuildInputs = [ six ];
++  doCheck = false; # no tests
++  meta = with stdenv.lib; {
++    description = "This is a factored out version of unparse found in the Python source distribution";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ jyp ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index de99a1e64d8b..7a0248a05b3b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18171,6 +18171,8 @@ EOF
  
--  outputs = [ "out" "layouts" ];
-   buildInputs = [ qtbase qtdeclarative ];
-   nativeBuildInputs = [ texlive cmake ninja ];
+   spectral-cube = callPackage ../development/python-modules/spectral-cube { };
  
--  configurePhase = ''
--    cmake -GNinja
--  '';
--
--  buildPhase = ''
--    ninja -j$NIX_BUILD_CORES
--  '';
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp ./DwarfTherapist $out/bin/DwarfTherapist
--    cp -r ./share/memory_layouts $layouts
--  '';
--
-   meta = with stdenv.lib; {
-     description = "Tool to manage dwarves in in a running game of Dwarf Fortress";
-     maintainers = with maintainers; [ the-kenny abbradar bendlas ];
-diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
-index 6debf0bb0b2b..f9e3e468cdc0 100644
---- a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
-+++ b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
-@@ -18,7 +18,7 @@ in symlinkJoin {
-   postBuild = ''
-     # DwarfTherapist assumes it's run in $out/share/dwarftherapist and
-     # therefore uses many relative paths.
--    wrapProgram $out/bin/DwarfTherapist \
-+    wrapProgram $out/bin/dwarftherapist \
-       --run "cd $out/share/dwarftherapist"
++  astunparse = callPackage ../development/python-modules/astunparse { };
++
+ });
  
-     rm -rf $out/share/dwarftherapist/memory_layouts/linux
-@@ -26,7 +26,7 @@ in symlinkJoin {
-     origmd5=$(cat "${dfHashFile}.orig" | cut -c1-8)
-     patchedmd5=$(cat "${dfHashFile}" | cut -c1-8)
-     substitute \
--      ${dt.layouts}/${inifile} \
-+      ${dt}/share/dwarftherapist/memory_layouts/${inifile} \
-       $out/share/dwarftherapist/memory_layouts/${inifile} \
-       --replace "$origmd5" "$patchedmd5"
-   '';
+ in fix' (extends overrides packages)
