@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] [WIP/RFC] make-derivation: default name if pname and version are both set
-Date: Thu, 07 Jun 2018 15:17:32 +0000
-Message-ID: <41627.c395459008@nixpkgs.nixlore.dev>
-In-Reply-To: <41627@nixpkgs.nixlore.dev>
-References: <41627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nheko: 0.4.2 -> 0.4.3
+Date: Thu, 07 Jun 2018 15:37:38 +0000
+Message-ID: <41636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41627#issuecomment-395459008
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41636
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin I suspect we should document this as well?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41636
+base-commit: 3ebcac8d8563d8e10fdcde86af8ca0568b32c18a
