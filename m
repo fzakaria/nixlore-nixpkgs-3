@@ -1,41 +1,31 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minikube: bundle kvm2 driver
-Date: Thu, 07 Jun 2018 19:09:44 +0000
-Message-ID: <41644.patch.aef546444c75@nixpkgs.nixlore.dev>
-In-Reply-To: <41644@nixpkgs.nixlore.dev>
-References: <41644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openblas: remove patch that's no longer needed (PR merged)
+Date: Thu, 07 Jun 2018 19:13:29 +0000
+Message-ID: <41639.c395533169@nixpkgs.nixlore.dev>
+In-Reply-To: <41639@nixpkgs.nixlore.dev>
+References: <41639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41644/commits/aef546444c75e73d61a0171dd81267b5b1fddf66
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41639#issuecomment-395533169
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/minikube/default.nix        | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41639&attempt_id=9fde9834-7c71-4ee8-87bf-d0e17200f411)
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index 97bcb1bd1b4d..217998bbf82a 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -1,7 +1,15 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, fetchurl, go-bindata, libvirt, qemu, docker-machine-kvm,
--  gpgme, makeWrapper, hostPlatform, vmnet, python }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, fetchurl, go-bindata, libvirt, qemu
-+, gpgme, makeWrapper, hostPlatform, vmnet, python, pkgconfig
-+, docker-machine-kvm, docker-machine-kvm2
-+, extraDrivers ? []
-+}:
- 
--let binPath = stdenv.lib.optionals stdenv.isLinux [ libvirt qemu docker-machine-kvm ];
-+let
-+  drivers = stdenv.lib.filter (d: d != null) (extraDrivers
-+            ++ stdenv.lib.optionals stdenv.isLinux [ docker-machine-kvm docker-machine-kvm2 ]);
-+
-+  binPath = drivers
-+            ++ stdenv.lib.optionals stdenv.isLinux ([ libvirt qemu ]);
- 
- in buildGoPackage rec {
-   pname   = "minikube";
+Attempted: openblas
+
+Partial log (click to expand)
+```
+Generating openblas.pc in /nix/store/aybfrfn64a0661qwvwkjm5hdw2rg4bnb-openblas-0.3.0/lib/pkgconfig
+Generating OpenBLASConfig.cmake in /nix/store/aybfrfn64a0661qwvwkjm5hdw2rg4bnb-openblas-0.3.0/lib/cmake/openblas
+Generating OpenBLASConfigVersion.cmake in /nix/store/aybfrfn64a0661qwvwkjm5hdw2rg4bnb-openblas-0.3.0/lib/cmake/openblas
+Install OK!
+make[1]: Leaving directory '/private/tmp/nix-build-openblas-0.3.0.drv-0/OpenBLAS-0.3.0'
+post-installation fixup
+strip is /nix/store/8q05v40n0f7amgw70pk6bkb23r7hrzgn-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/aybfrfn64a0661qwvwkjm5hdw2rg4bnb-openblas-0.3.0/lib  /nix/store/aybfrfn64a0661qwvwkjm5hdw2rg4bnb-openblas-0.3.0/bin
+patching script interpreter paths in /nix/store/aybfrfn64a0661qwvwkjm5hdw2rg4bnb-openblas-0.3.0
+/nix/store/aybfrfn64a0661qwvwkjm5hdw2rg4bnb-openblas-0.3.0
+```
