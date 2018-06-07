@@ -1,22 +1,15 @@
-From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
+From: "kirk86" <kirk86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cool-retro-term fails to run
-Date: Sun, 27 May 2018 15:45:13 +0000
-Message-ID: <12027.c392341054@nixpkgs.nixlore.dev>
-In-Reply-To: <12027@nixpkgs.nixlore.dev>
-References: <12027@nixpkgs.nixlore.dev>
+Subject: Re: kde5.dolphin: QPixmap problem
+Date: Thu, 07 Jun 2018 17:14:10 +0000
+Message-ID: <11556.c395497380@nixpkgs.nixlore.dev>
+In-Reply-To: <11556@nixpkgs.nixlore.dev>
+References: <11556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12027#issuecomment-392341054
-X-GitHub-Login: ivanovsaleksejs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11556#issuecomment-395497380
+X-GitHub-Login: kirk86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just got the same error:
-
-`QQmlApplicationEngine failed to load component`
-`qrc:/main.qml:135 Type TerminalContainer unavailable`
-`qrc:/TerminalContainer.qml:37 Type PreprocessedTerminal unavailable`
-`qrc:/PreprocessedTerminal.qml:24 module "QMLTermWidget" is not installed`
-
-`Cannot load QML interface`
+@ttuegel what if we don't wanna use kde5 as wm but still wanna use dolphin in either gnome or xfce. Then how can we solve the issue?
