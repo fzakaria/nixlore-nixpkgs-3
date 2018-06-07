@@ -1,15 +1,22 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Ghcjs 8.2 & 8.4
-Date: Thu, 07 Jun 2018 20:02:32 +0000
-Message-ID: <40392.c395546837@nixpkgs.nixlore.dev>
-In-Reply-To: <40392@nixpkgs.nixlore.dev>
-References: <40392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustc: 1.25.0 -> 1.26.2
+Date: Thu, 07 Jun 2018 23:44:46 +0000
+Message-ID: <40356.c395600206@nixpkgs.nixlore.dev>
+In-Reply-To: <40356@nixpkgs.nixlore.dev>
+References: <40356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40392#issuecomment-395546837
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40356#issuecomment-395600206
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now in nixpkgs-unstable.
+rustc failed on x86_64-linux on Hydra (https://hydra.nixos.org/build/75678845):
+```
+thread '<unnamed>' panicked at 'output doesn't contain `RUN_TEST_NEW_ENV2=456`
+…
+test process::tests::test_inherit_env ... FAILED
+…
+test result: FAILED. 767 passed; 1 failed; 2 ignored; 0 measured; 0 filtered out
+```
