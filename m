@@ -1,48 +1,53 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-esr: 52.8.0esr -> 52.8.1esr, 60.0.1esr -> 60.0.2esr
-Date: Thu, 07 Jun 2018 00:07:09 +0000
-Message-ID: <41607.patch.72361967a692@nixpkgs.nixlore.dev>
-In-Reply-To: <41607@nixpkgs.nixlore.dev>
-References: <41607@nixpkgs.nixlore.dev>
+Subject: `boot.initrd.secrets` is undocumented and appears broken
+Date: Thu, 07 Jun 2018 00:09:55 +0000
+Message-ID: <41608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41607/commits/72361967a692b0d2d73c2c3a83d9c4410999a0e9
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41608
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/browsers/firefox/packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index ff277c1c6e83..4d55c52fbbf9 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -47,10 +47,10 @@ rec {
- 
-   firefox-esr-52 = common rec {
-     pname = "firefox-esr";
--    version = "52.8.0esr";
-+    version = "52.8.1esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "4136fa582e4ffd754d46a79bdb562bd12da4d013d87dfe40fa92addf377e95f5f642993c8b783edd5290089619beeb5a907a0810b68b8808884f087986977df1";
-+      sha512 = "a4883550fdf62e66b10f1de7416d3614a2cb0ce3a004d9a79ecc37a726794d7bbdb0a6767faab4ea97278d2192462597551fc13b7e9a9c38d043c2879d51095a";
-     };
- 
-     patches = nixpkgsPatches;
-@@ -66,10 +66,10 @@ rec {
- 
-   firefox-esr-60 = common rec {
-     pname = "firefox-esr";
--    version = "60.0.1esr";
-+    version = "60.0.2esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "2kswaf2d8qbhx1ry4ai7y2hr8cprpm00wwdr9qwpdr31m7w0jzndh0fn7jn1f57s42j6jk0jg78d34x10p2rvdii8hrbbr9q9sw8v4b";
-+      sha512 = "0vbilh4iwqfzkj598zbgkmwbkxh4bia8gn7p9x6xd7yvhb6708p4dfkkbg61hdh3bddyaxx1zd0wi8qxfxbrx19mc6k9dpc6xz52iy1";
-     };
- 
-     patches = nixpkgsPatches ++ [
+c06d7950f1b97abf510bc70bd2a2b0445e8d36f2 introduced `boot.initrd.secrets`, in place of the prior `boot.loader.grub.extraInitrd`.
+
+While I sincerely appreciate trying to handle this directly, it has four problems that I can see:
+
+0. It arbitrarily breaks working systems
+    Not even a deprecation period, just suddenly I can't rebuild.
+1. No documentation!
+    This seems like it should be a baseline requirement for a feature like this, but instead we removed a documented option in favor of one with no documentation.  As a user, I'm extremely disappointed by this.
+2. None of the seemingly obvious values worked
+    Trying what seem to me the intuitive options didn't work---you can't just give it a file, and you can't just give it an array of files.  I read the code, and it appears you must give it an attribute set?  I can guess that my keyfile is supposed to be one or the other, but what's the *other* thing supposed to be?
+3. If you read the code and at least guess what is supposed to happen, it doesn't appear to work because it makes assumptions that don't appear to hold on all systems.
+   It appears to be assuming things about paths existing.
+
+It seems like this could have stood more review.  CC: @joachifm as committer, and @lopsided98 as author.
+
+### Steps to reproduce
+
+Add `boot.initrd.secrets = { "" = "/luks-root.key"; };` to your `/etc/nixos/configuration.nix`.  Try to rebuild your system, and you'll see this error:
+
+```
+Error getting name to temp file from template /boot/kernels/initrd-secrets.XXXXXXXX: Parent directory (/boot/kernels/) does not exist at /nix/store/rhaqrbjcx5mzd7zq2819x8bm83crwl35-install-grub.pl line 360.
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.17.0, NixOS, 18.09.git.eddb6f9 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `""`
+ - channels(mdorman): `""`
+ - nixpkgs: `/var/nixup/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41608
