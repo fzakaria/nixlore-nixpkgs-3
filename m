@@ -1,12 +1,12 @@
 From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] [WIP/RFC] make-derivation: default name if pname and version are both set
-Date: Thu, 07 Jun 2018 14:02:27 +0000
-Message-ID: <41627.rc193757671@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jun 2018 14:16:45 +0000
+Message-ID: <41627.rc193762826@nixpkgs.nixlore.dev>
 In-Reply-To: <41627.rc193755323@nixpkgs.nixlore.dev>
 References: <41627@nixpkgs.nixlore.dev> <41627.rc193755323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41627#discussion_r193757671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41627#discussion_r193762826
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    { name ? ""
 > +    { name ? if builtins.hasAttr "pname" attrs && builtins.hasAttr "version" attrs
 
-Okay, I'll add it.
+Does 0c1d5d1 look good to you?
