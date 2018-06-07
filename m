@@ -1,17 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.elasticsearch-curator: fix on staging
-Date: Thu, 07 Jun 2018 12:48:05 +0000
-Message-ID: <41603.c395407894@nixpkgs.nixlore.dev>
-In-Reply-To: <41603@nixpkgs.nixlore.dev>
-References: <41603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.h5py: 2.7.1 -> 2.8.0
+Date: Thu, 07 Jun 2018 12:53:02 +0000
+Message-ID: <41581.c395409330@nixpkgs.nixlore.dev>
+In-Reply-To: <41581@nixpkgs.nixlore.dev>
+References: <41581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41603#issuecomment-395407894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41581#issuecomment-395409330
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst Please squash the last commit into the appropriate one and format your commit messages according to the contributing guidelines, i.e. as the title of this PR.
-
-@GrahamcOfBorg build python2.pkgs.certifi python3.pkgs.certifi python2.pkgs.elasticsearch-curator python3.pkgs.elasticsearch-curator
+Edward and tflearn were broken before.
