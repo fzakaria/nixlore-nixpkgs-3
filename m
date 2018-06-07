@@ -1,55 +1,54 @@
 From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python.packages.astunparse: init at 1.5.0
-Date: Thu, 07 Jun 2018 11:32:19 +0000
-Message-ID: <41628.patch.48696cf4fea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python.packages.gast: init at 0.2.0
+Date: Thu, 07 Jun 2018 11:32:20 +0000
+Message-ID: <41628.patch.72f051a97025@nixpkgs.nixlore.dev>
 In-Reply-To: <41628@nixpkgs.nixlore.dev>
 References: <41628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41628/commits/48696cf4fea6e9a49f83c4487626f2522babcb0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41628/commits/72f051a97025f85dbbb6e6b6f74a8c4ea451e3f2
 X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/astunparse/default.nix       | 17 +++++++++++++++++
- pkgs/top-level/python-packages.nix              |  2 ++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/python-modules/astunparse/default.nix
+ pkgs/development/python-modules/gast/default.nix | 16 ++++++++++++++++
+ pkgs/top-level/python-packages.nix               |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gast/default.nix
 
-diff --git a/pkgs/development/python-modules/astunparse/default.nix b/pkgs/development/python-modules/astunparse/default.nix
+diff --git a/pkgs/development/python-modules/gast/default.nix b/pkgs/development/python-modules/gast/default.nix
 new file mode 100644
-index 000000000000..4c46f93b547c
+index 000000000000..036bed9dd792
 --- /dev/null
-+++ b/pkgs/development/python-modules/astunparse/default.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, fetchPypi, buildPythonPackage, six }:
++++ b/pkgs/development/python-modules/gast/default.nix
+@@ -0,0 +1,16 @@
++{ stdenv, fetchPypi, buildPythonPackage, astunparse }:
 +
 +buildPythonPackage rec {
-+  pname = "astunparse";
-+  version =  "1.5.0";
++  pname = "gast";
++  version =  "0.2.0";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1kc9lm2jvfcip3z8snj04dar5a9jh857a704m6lvcv4xclm3rpsm";
++    sha256 = "0c296xm1vz9x4w4inmdl0k8mnc0i9arw94si2i7pglpc461r0s3h";
 +  };
-+  propagatedBuildInputs = [ six ];
-+  doCheck = false; # no tests
++  checkInputs = [ astunparse ] ;
 +  meta = with stdenv.lib; {
-+    description = "This is a factored out version of unparse found in the Python source distribution";
++    description = "GAST provides a compatibility layer between the AST of various Python versions, as produced by ast.parse from the standard ast module.";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ jyp ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de99a1e64d8b..7a0248a05b3b 100644
+index 7a0248a05b3b..fc0ebcdc2e6f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18171,6 +18171,8 @@ EOF
+@@ -18173,6 +18173,8 @@ EOF
  
-   spectral-cube = callPackage ../development/python-modules/spectral-cube { };
+   astunparse = callPackage ../development/python-modules/astunparse { };
  
-+  astunparse = callPackage ../development/python-modules/astunparse { };
++  gast = callPackage ../development/python-modules/gast { };
 +
  });
  
