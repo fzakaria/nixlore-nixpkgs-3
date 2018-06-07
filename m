@@ -1,37 +1,24 @@
-From: "Michael Raitza" <spacefrogg-github@meterriblecrew.net>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus: Add NSS modules path to dbus system bus service
-Date: Thu, 07 Jun 2018 14:56:19 +0000
-Message-ID: <41635.patch.e598fdf22949@nixpkgs.nixlore.dev>
-In-Reply-To: <41635@nixpkgs.nixlore.dev>
-References: <41635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] [WIP/RFC] make-derivation: default name if pname and version are both set
+Date: Thu, 07 Jun 2018 15:00:45 +0000
+Message-ID: <41627.c395452820@nixpkgs.nixlore.dev>
+In-Reply-To: <41627@nixpkgs.nixlore.dev>
+References: <41627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41635/commits/e598fdf2294998b233d11ae707dc22230b5d67e2
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41627#issuecomment-395452820
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- DBus seems to resolve user IDs directly via glibc, circumventing nscd. In more
- advanced setups this leads to user's coming from LDAP or SSSD not being
- resolved by the dbus system bus daemon. The effect for such users is, that all
- access to the system bus (e.g. busctl or nmcli) is denied.
+e0d2348 seems to break Python packages, since they define the following:
 
- Adding the respective NSS modules to the service's environment solves the issue
- the same way it does for nscd.
----
- nixos/modules/services/system/dbus.nix | 1 +
- 1 file changed, 1 insertion(+)
+name: python2.7-Twisted-17.9.0                                                                                                                                                                
+pname: Twisted                                                                                                                                                                                 
+version: 17.9.0
 
-diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-index 643bec188142..248df7351a8c 100644
---- a/nixos/modules/services/system/dbus.nix
-+++ b/nixos/modules/services/system/dbus.nix
-@@ -100,6 +100,7 @@ in
-       # Don't restart dbus-daemon. Bad things tend to happen if we do.
-       reloadIfChanged = true;
-       restartTriggers = [ configDir ];
-+      environment = { LD_LIBRARY_PATH = config.system.nssModules.path; };
-     };
- 
-     systemd.user = {
+What should we do with that?
+
+@globin                                              
+Edit: adding an explicit exception (`hasPrefix "python" attrs.name`) seems to work, is that the way to go?
