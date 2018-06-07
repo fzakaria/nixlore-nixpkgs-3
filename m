@@ -1,16 +1,16 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Michael Raitza" <spacefrogg-github@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus: Add NSS modules path to dbus system bus service
-Date: Thu, 07 Jun 2018 14:56:18 +0000
-Message-ID: <41635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus: Add NSS modules path to dbus system bus service
+Date: Thu, 07 Jun 2018 14:56:19 +0000
+Message-ID: <41635.patch.e598fdf22949@nixpkgs.nixlore.dev>
+In-Reply-To: <41635@nixpkgs.nixlore.dev>
+References: <41635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41635/commits/e598fdf2294998b233d11ae707dc22230b5d67e2
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
  DBus seems to resolve user IDs directly via glibc, circumventing nscd. In more
  advanced setups this leads to user's coming from LDAP or SSSD not being
@@ -19,21 +19,19 @@ Content-Transfer-Encoding: 8bit
 
  Adding the respective NSS modules to the service's environment solves the issue
  the same way it does for nscd.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/system/dbus.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41635
-base-commit: 3ebcac8d8563d8e10fdcde86af8ca0568b32c18a
+diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+index 643bec188142..248df7351a8c 100644
+--- a/nixos/modules/services/system/dbus.nix
++++ b/nixos/modules/services/system/dbus.nix
+@@ -100,6 +100,7 @@ in
+       # Don't restart dbus-daemon. Bad things tend to happen if we do.
+       reloadIfChanged = true;
+       restartTriggers = [ configDir ];
++      environment = { LD_LIBRARY_PATH = config.system.nssModules.path; };
+     };
+ 
+     systemd.user = {
