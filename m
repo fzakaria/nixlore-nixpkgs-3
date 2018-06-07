@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openblas: remove patch that's no longer needed (PR merged)
-Date: Thu, 07 Jun 2018 18:24:14 +0000
-Message-ID: <41639.c395518382@nixpkgs.nixlore.dev>
-In-Reply-To: <41639@nixpkgs.nixlore.dev>
-References: <41639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell infra: Use `self.ghc` rather than closing over initial value
+Date: Thu, 07 Jun 2018 18:31:16 +0000
+Message-ID: <41641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41639#issuecomment-395518382
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41641
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41639&attempt_id=cb921d92-aa64-477e-bfd4-88b5bfb3dcbd)
+###### Motivation for this change
 
-Attempted: openblas
+If someone takes `haskellSrc2nix` from a different package set to avoid hydra IFD problems when the hydra eval is a different platform than build or host, it fails because the wrong `--compiler` is being passed.
 
-Partial log (click to expand)
-```
-clang-5.0: warning: argument unused during compilation: '-isystem /nix/store/j9wm8cmpszcyfcl8lsbn0j3zw1cxjx09-libc++-5.0.2/include' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-isystem /nix/store/j9wm8cmpszcyfcl8lsbn0j3zw1cxjx09-libc++-5.0.2/include' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/jm3ac6lisvvlkqixxc4aih578w6makzx-CF-osx-10.10.5/Library/Frameworks' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/jm3ac6lisvvlkqixxc4aih578w6makzx-CF-osx-10.10.5/Library/Frameworks' [-Wunused-command-line-argument]
-gfortran -O2 -m128bit-long-double -Wall -m64 -fdefault-integer-8 -fPIC -c -o clahef_rk.o clahef_rk.f
-gfortran -O2 -m128bit-long-double -Wall -m64 -fdefault-integer-8 -fPIC -c -o clahqr.o clahqr.f
-f951: Warning: command line option '-Wformat=1' is valid for C/C++/ObjC/ObjC++ but not for Fortran
-f951: Warning: command line option '-Wformat-security' is valid for C/C++/ObjC/ObjC++ but not for Fortran
-building of '/nix/store/2qbmcg7dmmdh2b67val4jdacgmdp9ar0-openblas-0.3.0.drv' timed out after 1800 seconds
-error: build of '/nix/store/2qbmcg7dmmdh2b67val4jdacgmdp9ar0-openblas-0.3.0.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41641
+base-commit: c923e938a3de8738ac881bd8762a18961aadc796
