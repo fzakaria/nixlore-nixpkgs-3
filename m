@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sondr3" <sondr3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pvlib: init at 0.5.2
-Date: Thu, 07 Jun 2018 10:08:27 +0000
-Message-ID: <41562.c395367252@nixpkgs.nixlore.dev>
-In-Reply-To: <41562@nixpkgs.nixlore.dev>
-References: <41562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Jetbrains CLion: 2018.1.2 -> 2018.1.3
+Date: Thu, 07 Jun 2018 10:12:57 +0000
+Message-ID: <41624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41562#issuecomment-395367252
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41624
+X-GitHub-Login: sondr3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41562&attempt_id=32c27dfb-6426-4981-8896-c1895ce7daef)
+###### Motivation for this change
+Not sure if CLions update came out a bit later than the rest, but the latest upgrade in #40812 didn't upgrade CLion so here's my pull request to fix that.
 
-Attempted: python2.pkgs.pvlib, python3.pkgs.pvlib
+I removed the `/* updated by script */` line because I upgraded it manually, but I can reinstate it if there's need for it.
 
-Partial log (click to expand)
-```
-acquired Global_A
-building of '/nix/store/29h5im265mc174afsf4qza8iqzv0svq0-python2.7-Cython-0.28.2.drv' timed out after 3600 seconds
-building of '/nix/store/zh4vgh550i8iypbhi305wavx1xdkcrv2-python3.6-Cython-0.28.2.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/lprsmq4x0a4xgqgjgc0aw6njj9fznx0l-python2.7-tables-3.4.3.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/042y67vqlvxbf7viy23j55wpgjv20yiy-python3.6-tables-3.4.3.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/a73xddy4gh4rq4b9x45x51960y9v0f31-python2.7-pandas-0.22.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/5fgsl6jcxyjz3fz5n3m3waysil64gi9k-python3.6-pandas-0.22.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/v4r8428s77hy2rwbq9v58sfnf0zhigky-python2.7-pvlib-0.5.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/065d0n3gpqfzxnqabpcg3m8b1jhqcn80-python3.6-pvlib-0.5.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/065d0n3gpqfzxnqabpcg3m8b1jhqcn80-python3.6-pvlib-0.5.2.drv', '/nix/store/v4r8428s77hy2rwbq9v58sfnf0zhigky-python2.7-pvlib-0.5.2.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41624
+base-commit: 41cdec2e513dbf78ab0fae5a493f0f8b1354ca5e
