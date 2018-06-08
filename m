@@ -1,15 +1,33 @@
-From: "retrry" <retrry@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 quick launch Alt-F2 shortcut stopped working
-Date: Fri, 08 Jun 2018 10:25:44 +0000
-Message-ID: <41665.c395719699@nixpkgs.nixlore.dev>
-In-Reply-To: <41665@nixpkgs.nixlore.dev>
-References: <41665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hub: 2.3.0 -> 2.4.0
+Date: Fri, 08 Jun 2018 10:29:32 +0000
+Message-ID: <41670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41665#issuecomment-395719699
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41670
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes krunner crashes and I need to start it manually for Alt+F2 to work.
+###### Motivation for this change
+
+New release!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41670
+base-commit: 47529594e4dbc02ab31d30df608bff0cc991b869
