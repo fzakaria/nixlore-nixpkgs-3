@@ -1,15 +1,37 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: android-studio requires KVM?
-Date: Fri, 08 Jun 2018 19:31:29 +0000
-Message-ID: <41703.c395865698@nixpkgs.nixlore.dev>
-In-Reply-To: <41703@nixpkgs.nixlore.dev>
-References: <41703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
+Date: Fri, 08 Jun 2018 20:46:45 +0000
+Message-ID: <41723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41703#issuecomment-395865698
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a kvm device on my machine, and I just added kvm-intel like you suggest, but the problem persists.
+###### Motivation for this change
+
+This bumps udisks to 2.7.6, packages new necessary dependencies, and sets udisks PATH to fix #34999.
+This was already started in #35551, from which I took over now.
+
+required by https://github.com/NixOS/nixpkgs/pull/38382
+/cc @jtojnar @jfrankenau @yegortimoshenko
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41723
+base-commit: 4206554555f23df899eb9f8aea40661ad8947bee
