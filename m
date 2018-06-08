@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dcraw: 9.27.0 -> 9.28.0
-Date: Fri, 08 Jun 2018 17:02:12 +0000
-Message-ID: <41716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcraw: 9.27.0 -> 9.28.0
+Date: Fri, 08 Jun 2018 17:02:13 +0000
+Message-ID: <41716.patch.80fed289fb93@nixpkgs.nixlore.dev>
+In-Reply-To: <41716@nixpkgs.nixlore.dev>
+References: <41716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41716/commits/80fed289fb93c5cd7c218a081d000e73feb81b1c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,25 @@ These checks were done:
 - found 9.28.0 with grep in /nix/store/i7qixx7ll7p7hamiq04sjn73v2f58fjj-dcraw-9.28.0
 - directory tree listing: https://gist.github.com/6f620f3965b3cc4522f8f02eaf1115da
 - du listing: https://gist.github.com/835f683cdb46fe5ac50f063aeb7d0226
-
-
-meta.description for dcraw is: '"Decoder for many camera raw picture formats"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 80fed289fb93c5cd7c218a081d000e73feb81b1c && nix-shell --pure -I nixpkgs=. -p dcraw
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41716
-base-commit: 60e4907256a481ccf3894c7e06c5ce81575cca16
+ pkgs/tools/graphics/dcraw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/dcraw/default.nix b/pkgs/tools/graphics/dcraw/default.nix
+index 0223375a0884..44ad267f9d4e 100644
+--- a/pkgs/tools/graphics/dcraw/default.nix
++++ b/pkgs/tools/graphics/dcraw/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, libjpeg, lcms2, gettext, jasper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "dcraw-9.27.0";
++  name = "dcraw-9.28.0";
+ 
+   src = fetchurl {
+     url = "http://www.cybercom.net/~dcoffin/dcraw/archive/${name}.tar.gz";
+-    sha256 = "16bhk3pl5kb9ikv367szl8m92nx85rqypz5im8x3sakm357wrn61";
++    sha256 = "1fdl3xa1fbm71xzc3760rsjkvf0x5jdjrvdzyg2l9ka24vdc7418";
+   };
+ 
+   buildInputs = [ libjpeg lcms2 gettext jasper ];
