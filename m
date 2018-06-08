@@ -1,90 +1,31 @@
-From: "Anton-Latukha" <anton.latukha@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hiawatha: add build options, use system mbedTLS, platforms -> unix
-Date: Fri, 08 Jun 2018 18:34:04 +0000
-Message-ID: <41722.patch.ea083f26f2fd@nixpkgs.nixlore.dev>
-In-Reply-To: <41722@nixpkgs.nixlore.dev>
-References: <41722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burp: 2.1.32 -> 2.2.4
+Date: Fri, 08 Jun 2018 18:34:58 +0000
+Message-ID: <41721.c395850307@nixpkgs.nixlore.dev>
+In-Reply-To: <41721@nixpkgs.nixlore.dev>
+References: <41721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722/commits/ea083f26f2fdf1badb2ef5f578ad0208d938b6e3
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41721#issuecomment-395850307
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/hiawatha/default.nix | 43 +++++++++++++-------------
- 1 file changed, 22 insertions(+), 21 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41721&attempt_id=9ce86f01-dcd0-448e-ad18-d3b9f8a9fb38)
 
-diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
-index 39722c6d831f..e10799e27f8a 100644
---- a/pkgs/servers/http/hiawatha/default.nix
-+++ b/pkgs/servers/http/hiawatha/default.nix
-@@ -3,16 +3,16 @@
- 
- , cmake
- , ninja
--
--, libxslt
--, libxml2
--
--, enableSSL ? true
--, enableMonitor ? false
--, enableRproxy ? true
--, enableTomahawk ? false
--, enableXSLT ? true
--, enableToolkit ? true
-+, mbedtls
-+
-+, enableCache     ? true     # Internal cache support.
-+, enableIpV6      ? true
-+, enableTls       ? true
-+, enableMonitor   ? false    # Support for the Hiawatha Monitor.
-+, enableRproxy    ? true     # Reverse proxy support.
-+, enableTomahawk  ? false    # Tomahawk, the Hiawatha command shell.
-+, enableXslt      ? true, libxml2 ? null, libxslt ? null
-+, enableToolkit   ? true     # The URL Toolkit.
- }:
- 
- stdenv.mkDerivation rec {
-@@ -27,28 +27,29 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ cmake ninja ];
--  buildInputs = [ libxslt libxml2 ];
-+  buildInputs = [ mbedtls ] ++ stdenv.lib.optionals enableXslt [ libxslt libxml2 ];
- 
-   prePatch = ''
-     substituteInPlace CMakeLists.txt --replace SETUID ""
-   '';
- 
-   cmakeFlags = [
--    (
--      # FIXME: 2018-06-08: Uses bundled library, with external ("-DUSE_SYSTEM_MBEDTLS=on") asks:
--      # ../src/tls.c:46:2: error: #error "The mbed TLS library must be compiled with MBEDTLS_THREADING_PTHREAD and MBEDTLS_THREADING_C enabled."
--      if enableSSL then "-DENABLE_TLS=on" else "-DENABLE_TLS=off" )
--    ( if enableMonitor then "-DENABLE_MONITOR=on" else "-DENABLE_MONITOR=off" )
--    ( if enableRproxy then "-DENABLE_RPROXY=on" else "-DENABLE_RPROXY=off" )
--    ( if enableTomahawk then "-DENABLE_TOMAHAWK=on" else "-DENABLE_TOMAHAWK=off" )
--    ( if enableXSLT then "-DENABLE_XSLT=on" else "-DENABLE_XSLT=off" )
--    ( if enableToolkit then "-DENABLE_TOOLKIT=on" else "-DENABLE_TOOLKIT=off" )
-+    "-DUSE_SYSTEM_MBEDTLS=on" # Policy to use Nix deps, and Nix uses up to date deps
-+    ( if enableCache     then "-DENABLE_CACHE=on"       else "-DENABLE_CACHE=off"       )
-+    ( if enableIpV6      then "-DENABLE_IPV6=on"        else "-DENABLE_IPV6=off"        )
-+    ( if enableTls       then "-DENABLE_TLS=on"         else "-DENABLE_TLS=off"         )
-+    ( if enableMonitor   then "-DENABLE_MONITOR=on"     else "-DENABLE_MONITOR=off"     )
-+    ( if enableRproxy    then "-DENABLE_RPROXY=on"      else "-DENABLE_RPROXY=off"      )
-+    ( if enableTomahawk  then "-DENABLE_TOMAHAWK=on"    else "-DENABLE_TOMAHAWK=off"    )
-+    ( if enableXslt      then "-DENABLE_XSLT=on"        else "-DENABLE_XSLT=off"        )
-+    ( if enableToolkit   then "-DENABLE_TOOLKIT=on"     else "-DENABLE_TOOLKIT=off"     )
-   ];
- 
-   meta = with stdenv.lib; {
-+    homepage = https://www.hiawatha-webserver.org;
-     description = "An advanced and secure webserver";
-     license = licenses.gpl2;
--    homepage = https://www.hiawatha-webserver.org;
-+    platforms = platforms.unix;    # "Hiawatha runs perfectly on Linux, BSD and MacOS X"
-     maintainers = [ maintainers.ndowens ];
-   };
- 
+Attempted: burp
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/bin  /nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/sbin
+patching script interpreter paths in /nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4
+/nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/sbin/burp_ca: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/bash"
+/nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/share/burp/scripts/backup_tool_script: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/bash"
+/nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/share/burp/scripts/notify_script: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/bash"
+/nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/share/burp/scripts/ssl_extra_checks_script: interpreter directive changed from "/bin/sh" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/sh"
+/nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/share/burp/scripts/summary_script: interpreter directive changed from "/bin/sh" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/sh"
+/nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/share/burp/scripts/timer_script: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/bash"
+moving /nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/sbin/* to /nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4/bin
+/nix/store/5xxnml59dmd7h9lhx2274j9vg65gjsab-burp-2.2.4
+```
