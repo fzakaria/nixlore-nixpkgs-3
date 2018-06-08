@@ -1,40 +1,31 @@
-From: "Frank Doepper" <woffs@woffs.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] loadwatch: 1.1 -> 1.1-1-g6d2544c
-Date: Fri, 08 Jun 2018 10:48:02 +0000
-Message-ID: <41674.patch.e7af719b9687@nixpkgs.nixlore.dev>
-In-Reply-To: <41674@nixpkgs.nixlore.dev>
-References: <41674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] detox: fix missing safe.tbl
+Date: Fri, 08 Jun 2018 10:50:58 +0000
+Message-ID: <41671.c395725092@nixpkgs.nixlore.dev>
+In-Reply-To: <41671@nixpkgs.nixlore.dev>
+References: <41671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41674/commits/e7af719b96874f70e712087f1c4de9bf48098424
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41671#issuecomment-395725092
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adopted the source and fixed the compiler warnings
----
- pkgs/tools/system/loadwatch/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41671&attempt_id=3b7bb7e5-6c6f-43e4-ac33-b6ef30819c90)
 
-diff --git a/pkgs/tools/system/loadwatch/default.nix b/pkgs/tools/system/loadwatch/default.nix
-index ea1de93b2709..eb7f1e3bb59b 100644
---- a/pkgs/tools/system/loadwatch/default.nix
-+++ b/pkgs/tools/system/loadwatch/default.nix
-@@ -1,10 +1,11 @@
--{ stdenv, fetchurl, ... }:
-+{ stdenv, fetchgit, ... }:
- 
- stdenv.mkDerivation {
--  name = "loadwatch-1.1";
--  src = fetchurl {
--    url = "mirror://debian/pool/main/l/loadwatch/loadwatch_1.0+1.1alpha1.orig.tar.gz";
--    sha256 = "1abjl3cy4sa4ivdm7wghv9rq93h8kix4wjbiv7pb906rdqs4881a";
-+  name = "loadwatch-1.1-1-g6d2544c";
-+  src = fetchgit {
-+    url = "git://woffs.de/git/fd/loadwatch.git";
-+    sha256 = "1bhw5ywvhyb6snidsnllfpdi1migy73wg2gchhsfbcpm8aaz9c9b";
-+    rev = "6d2544c0caaa8a64bbafc3f851e06b8056c30e6e";
-   };
-   installPhase = ''
-     mkdir -p $out/bin
+Attempted: detox
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/i8nkcpcxcjjfkk8khqwi4br32qnayzcy-detox-1.2.0
+shrinking /nix/store/i8nkcpcxcjjfkk8khqwi4br32qnayzcy-detox-1.2.0/bin/inline-detox
+shrinking /nix/store/i8nkcpcxcjjfkk8khqwi4br32qnayzcy-detox-1.2.0/bin/detox
+gzipping man pages under /nix/store/i8nkcpcxcjjfkk8khqwi4br32qnayzcy-detox-1.2.0/share/man/
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i8nkcpcxcjjfkk8khqwi4br32qnayzcy-detox-1.2.0/bin
+patching script interpreter paths in /nix/store/i8nkcpcxcjjfkk8khqwi4br32qnayzcy-detox-1.2.0
+checking for references to /build in /nix/store/i8nkcpcxcjjfkk8khqwi4br32qnayzcy-detox-1.2.0...
+/nix/store/i8nkcpcxcjjfkk8khqwi4br32qnayzcy-detox-1.2.0
+```
