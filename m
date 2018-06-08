@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpqxx: 6.2.3 -> 6.2.4
-Date: Fri, 08 Jun 2018 22:53:32 +0000
-Message-ID: <41547.c395913656@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jun 2018 22:54:42 +0000
+Message-ID: <41547.c395913864@nixpkgs.nixlore.dev>
 In-Reply-To: <41547@nixpkgs.nixlore.dev>
 References: <41547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41547#issuecomment-395913656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41547#issuecomment-395913864
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41547&attempt_id=f52b211c-60fc-4feb-b35d-17f52a162442)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41547&attempt_id=6037b478-40e6-4eb5-94c7-5ef1a595dfcd)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: hydra
+The following builds were skipped because they don't evaluate on aarch64-linux: hydra
 
 Partial log (click to expand)
 ```
