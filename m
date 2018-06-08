@@ -1,15 +1,15 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-go: remove from tree
-Date: Fri, 08 Jun 2018 21:46:45 +0000
-Message-ID: <41710.c395900045@nixpkgs.nixlore.dev>
-In-Reply-To: <41710@nixpkgs.nixlore.dev>
-References: <41710@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_18.03-cups-not-found_-_"error:_cannot_download_?= =?utf-8?q?cups-2.2.6-source.tar.=E2=80=A6?=
+Date: Fri, 08 Jun 2018 21:51:42 +0000
+Message-ID: <41709.c395901048@nixpkgs.nixlore.dev>
+In-Reply-To: <41709@nixpkgs.nixlore.dev>
+References: <41709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41710#issuecomment-395900045
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41709#issuecomment-395901048
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an update in activities, I've now emailed @kirelagin in order to direct his attention toward this PR.
+Thank you for submitting this pull request. CUPS 2.2.6 source is still available under the original URL (I just checked). The download error you apparently experienced seems to have been temporary. I am closing this since there is no need to update the package for the stable release.
