@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urlwatch: 2.11 -> 2.13
-Date: Fri, 08 Jun 2018 05:40:13 +0000
-Message-ID: <41657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urlwatch: 2.11 -> 2.13
+Date: Fri, 08 Jun 2018 05:40:14 +0000
+Message-ID: <41657.patch.d62db346c881@nixpkgs.nixlore.dev>
+In-Reply-To: <41657@nixpkgs.nixlore.dev>
+References: <41657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41657/commits/d62db346c881741e4380d93d197502f68b5f4498
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 2.13 with grep in /nix/store/yxp495qcrnid39kivd5b748j8frqlkdm-urlwatch-2.13
 - directory tree listing: https://gist.github.com/255d16f15c73bd3e1d6a677d1dd4c3c6
 - du listing: https://gist.github.com/a3fa79092d3a5ca8f6929ee7b05f686f
-
-
-meta.description for urlwatch is: '"A tool for monitoring webpages for updates"'.
-
-cc @4z3 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d62db346c881741e4380d93d197502f68b5f4498 && nix-shell --pure -I nixpkgs=. -p urlwatch
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41657
-base-commit: 7fc58ea6a742d8f9440d6c50faac5d4523f5c87e
+ pkgs/tools/networking/urlwatch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/urlwatch/default.nix b/pkgs/tools/networking/urlwatch/default.nix
+index 3efc9e6be232..ecaf498da42d 100644
+--- a/pkgs/tools/networking/urlwatch/default.nix
++++ b/pkgs/tools/networking/urlwatch/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "urlwatch-${version}";
+-  version = "2.11";
++  version = "2.13";
+ 
+   src = fetchFromGitHub {
+     owner  = "thp";
+     repo   = "urlwatch";
+     rev    = version;
+-    sha256 = "0vp85d62zhca7d841vg82mwlqb8yihshyc8q2cvwm3rpn5vwf0pi";
++    sha256 = "0rspb5j02mmb0r2dnfryx7jaczvb22lsnysgrr1l9iag0djcgdf5";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
