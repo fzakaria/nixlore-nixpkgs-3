@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darktable: 2.4.3 -> 2.4.4
-Date: Fri, 08 Jun 2018 17:44:48 +0000
-Message-ID: <41718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darktable: 2.4.3 -> 2.4.4
+Date: Fri, 08 Jun 2018 17:44:49 +0000
+Message-ID: <41718.patch.46f032000935@nixpkgs.nixlore.dev>
+In-Reply-To: <41718@nixpkgs.nixlore.dev>
+References: <41718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41718/commits/46f03200093529374b94430039ae4013d41d5b13
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -36,25 +38,26 @@ These checks were done:
 - found 2.4.4 with grep in /nix/store/jgj8pvq3axhdwb75mjz3pv6a0fricl5s-darktable-2.4.4
 - directory tree listing: https://gist.github.com/5bf935d4e34e2708e7c6c17628c7ee7b
 - du listing: https://gist.github.com/b5ad3482552e5573dfaea42499dc0fb2
-
-
-meta.description for darktable is: '"Virtual lighttable and darkroom for photographers"'.
-
-cc @cillianderoiste @rickynils @flosse @mrVanDalo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 46f03200093529374b94430039ae4013d41d5b13 && nix-shell --pure -I nixpkgs=. -p darktable
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41718
-base-commit: 276bf53ae95870eddc257a4463e4ebd66fb8fa82
+ pkgs/applications/graphics/darktable/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
+index 4de49524f82f..ee35afb09237 100644
+--- a/pkgs/applications/graphics/darktable/default.nix
++++ b/pkgs/applications/graphics/darktable/default.nix
+@@ -6,12 +6,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.3";
++  version = "2.4.4";
+   name = "darktable-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
+-    sha256 = "1lq3xp7hhfhfwqrz0f2mrp3xywnpvb0nlw6lbm5cgx22s5xzri8x";
++    sha256 = "0kdhmiw4wxk2w9v2hms9yk8nl4ymdshnqyj0l07nivzzr6w20hwn";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja llvm pkgconfig intltool perl desktop-file-utils wrapGAppsHook ];
