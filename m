@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.cc: use libc++ as default c++ standard library on darwin
-Date: Fri, 08 Jun 2018 14:25:48 +0000
-Message-ID: <41589.c395777455@nixpkgs.nixlore.dev>
-In-Reply-To: <41589@nixpkgs.nixlore.dev>
-References: <41589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: 2.38 -> 2.39
+Date: Fri, 08 Jun 2018 15:07:02 +0000
+Message-ID: <41580.c395790480@nixpkgs.nixlore.dev>
+In-Reply-To: <41580@nixpkgs.nixlore.dev>
+References: <41580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41589#issuecomment-395777455
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41580#issuecomment-395790480
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay yeah there's other ways to fix this with like a pkg-config wrapper which is what I really want. Let's hold off for a second sorry.
+Meanwhile chromedriver `2.40` has been released.
