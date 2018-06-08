@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grml-zsh-config: 0.14.3 -> 0.15.0
-Date: Fri, 08 Jun 2018 15:06:44 +0000
-Message-ID: <41702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grml-zsh-config: 0.14.3 -> 0.15.0
+Date: Fri, 08 Jun 2018 15:06:45 +0000
+Message-ID: <41702.patch.67af5ba643c7@nixpkgs.nixlore.dev>
+In-Reply-To: <41702@nixpkgs.nixlore.dev>
+References: <41702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41702/commits/67af5ba643c708397b76ffc1bf8033bed04f0783
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,27 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/f301ffb4e2c7eb9a9e2a03bc7291a958
 - du listing: https://gist.github.com/810ea8b2fb0bfc9f2bd5eee5e90fce2a
-
-
-meta.description for grml-zsh-config is: '"grml's zsh setup"'.
-
-cc @msteen @rvolosatovs for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 67af5ba643c708397b76ffc1bf8033bed04f0783 && nix-shell --pure -I nixpkgs=. -p grml-zsh-config
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41702
-base-commit: e0129b64f386c10c2aa4a281542d403d23472bc9
+ pkgs/shells/zsh/grml-zsh-config/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/zsh/grml-zsh-config/default.nix b/pkgs/shells/zsh/grml-zsh-config/default.nix
+index e516393a23ca..1c5535ba1c69 100644
+--- a/pkgs/shells/zsh/grml-zsh-config/default.nix
++++ b/pkgs/shells/zsh/grml-zsh-config/default.nix
+@@ -5,13 +5,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "grml-zsh-config-${version}";
+-  version = "0.14.3";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "grml";
+     repo = "grml-etc-core";
+     rev = "v${version}";
+-    sha256 = "1akx6lwxnbcccddzw41rci8rb9n5vb6q2vpn5qr07f0grchyiifk";
++    sha256 = "0a39m7rlf30r0ja56mmhidqbalck8f5gkmgngcvkxy3n486xxmkm";
+   };
+ 
+   buildInputs = [ zsh coreutils txt2tags procps ]
