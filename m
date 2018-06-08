@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pynac: 0.7.19 -> 0.7.21
-Date: Fri, 08 Jun 2018 08:10:51 +0000
-Message-ID: <41662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pynac: 0.7.19 -> 0.7.21
+Date: Fri, 08 Jun 2018 08:10:52 +0000
+Message-ID: <41662.patch.c1a775e9c385@nixpkgs.nixlore.dev>
+In-Reply-To: <41662@nixpkgs.nixlore.dev>
+References: <41662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41662/commits/c1a775e9c385d2288dce44d5c97be670b90f2934
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,28 @@ These checks were done:
 - found 0.7.21 with grep in /nix/store/883yhmfc1k4vz1dd37l73v7clvnyaa3v-pynac-0.7.21
 - directory tree listing: https://gist.github.com/a0f53cebb1c4cae07c81edef938ac632
 - du listing: https://gist.github.com/78800724710d0766e4add7ed1847c3fc
-
-
-meta.description for pynac is: '"Python is Not a CAS -- modified version of Ginac"'.
-
-cc @timokau for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c1a775e9c385d2288dce44d5c97be670b90f2934 && nix-shell --pure -I nixpkgs=. -p pynac
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41662
-base-commit: eb7e0d42dbe44a452dcbf9afea979ac9591c2fd1
+ pkgs/applications/science/math/pynac/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/pynac/default.nix b/pkgs/applications/science/math/pynac/default.nix
+index fd566abd9a9a..a3ff0d6d0f1e 100644
+--- a/pkgs/applications/science/math/pynac/default.nix
++++ b/pkgs/applications/science/math/pynac/default.nix
+@@ -9,14 +9,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.19";
++  version = "0.7.21";
+   name = "pynac-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "pynac";
+     repo = "pynac";
+     rev = "pynac-${version}";
+-    sha256 = "132bibvapm245c5xy29j3xmjs0pawvw7lv05374m8vv1m39127d3";
++    sha256 = "072mdziyx52y0knxjf2hs6nab36bckkanp7g6ff6qiy4fm0v8q04";
+   };
+ 
+   buildInputs = [
