@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graylog: 2.4.4 -> 2.4.5
-Date: Fri, 08 Jun 2018 13:18:44 +0000
-Message-ID: <41686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graylog: 2.4.4 -> 2.4.5
+Date: Fri, 08 Jun 2018 13:18:45 +0000
+Message-ID: <41686.patch.120822734e43@nixpkgs.nixlore.dev>
+In-Reply-To: <41686@nixpkgs.nixlore.dev>
+References: <41686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41686/commits/120822734e433c800ddd67227646e52976754bfd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,26 @@ These checks were done:
 - found 2.4.5 with grep in /nix/store/957p5ly7vbcn5rbzcsqz1fhwih4avkzh-graylog-2.4.5
 - directory tree listing: https://gist.github.com/b91cd0e75ee5014ab3b6ef789d72127d
 - du listing: https://gist.github.com/36db46a4bf59057799ab10aa9dca0f9b
-
-
-meta.description for graylog is: '"Open source log management solution"'.
-
-cc @fadenb for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 120822734e433c800ddd67227646e52976754bfd && nix-shell --pure -I nixpkgs=. -p graylog
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41686
-base-commit: e2d5c40e31ff296362598fe65b2c8f9616c9dd3d
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index f79be961378b..60e7f273a338 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, makeWrapper, jre_headless }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.4";
++  version = "2.4.5";
+   name = "graylog-${version}";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "0wiqwwsy306hr7zn57f5hvh8wvcc2q46x0hdlabi0n9m44wk993i";
++    sha256 = "0yb8r7f64s1m83dqw64yakxmlyn7d3kdi2rd9mpw3rnz4kqcarly";
+   };
+ 
+   dontBuild = true;
