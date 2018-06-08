@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngspice: 27 -> 28
-Date: Fri, 08 Jun 2018 09:55:00 +0000
-Message-ID: <41668.c395712382@nixpkgs.nixlore.dev>
-In-Reply-To: <41668@nixpkgs.nixlore.dev>
-References: <41668@nixpkgs.nixlore.dev>
+Subject: Re: doc: explain assert condition -> package != null;
+Date: Fri, 08 Jun 2018 09:59:15 +0000
+Message-ID: <41650.c395713417@nixpkgs.nixlore.dev>
+In-Reply-To: <41650@nixpkgs.nixlore.dev>
+References: <41650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41668#issuecomment-395712382
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41650#issuecomment-395713417
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41668&attempt_id=fe8ddb72-999b-41bb-9e92-480558b5c348)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: ngspice
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Yes. This is in a more strict terms.
