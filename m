@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] burp: 2.1.32 -> 2.2.4
-Date: Fri, 08 Jun 2018 18:09:01 +0000
-Message-ID: <41721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] burp: 2.1.32 -> 2.2.4
+Date: Fri, 08 Jun 2018 18:09:02 +0000
+Message-ID: <41721.patch.8057724367d6@nixpkgs.nixlore.dev>
+In-Reply-To: <41721@nixpkgs.nixlore.dev>
+References: <41721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41721/commits/8057724367d6d10465d0162f6a1ac2571e5c04cf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,27 @@ These checks were done:
 - found 2.2.4 with grep in /nix/store/i0y9xzbnb96za235kvfcwkxpiwknlq2i-burp-2.2.4
 - directory tree listing: https://gist.github.com/224271e4689d60b0382d2a5c5811dc22
 - du listing: https://gist.github.com/bef4478c00d47c37b7091cf65e15f5ad
-
-
-meta.description for burp is: '"BURP - BackUp and Restore Program"'.
-
-cc @tokudan for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8057724367d6d10465d0162f6a1ac2571e5c04cf && nix-shell --pure -I nixpkgs=. -p burp
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41721
-base-commit: 276bf53ae95870eddc257a4463e4ebd66fb8fa82
+ pkgs/tools/backup/burp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/burp/default.nix b/pkgs/tools/backup/burp/default.nix
+index 4133478dbf98..3ef6be79531b 100644
+--- a/pkgs/tools/backup/burp/default.nix
++++ b/pkgs/tools/backup/burp/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "burp-${version}";
+-  version = "2.1.32";
++  version = "2.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "grke";
+     repo = "burp";
+     rev = version;
+-    sha256 = "1izs5vavffvj6z478s5x1shg71p2v5bnnrsam1avs21ylxbfnxi5";
++    sha256 = "0y63z1vcm5h7s0q5lv94gpdqnfgi2qb0g0h81idai5p0yqw09v8h";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
