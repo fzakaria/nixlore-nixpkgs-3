@@ -1,79 +1,78 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libndctl: init at 60.3
-Date: Fri, 08 Jun 2018 20:46:48 +0000
-Message-ID: <41723.patch.1034ef2193bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libblockdev: init at 2.17
+Date: Fri, 08 Jun 2018 20:46:49 +0000
+Message-ID: <41723.patch.058b0e7a47f1@nixpkgs.nixlore.dev>
 In-Reply-To: <41723@nixpkgs.nixlore.dev>
 References: <41723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723/commits/1034ef2193bbdb5624341a92fc923fa20142e3a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723/commits/058b0e7a47f1ef99569a2dc3eb321bc9410cc309
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libndctl/default.nix            | 40 +++++++++++++++++++
+ .../libraries/libblockdev/default.nix         | 39 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/libraries/libndctl/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/libraries/libblockdev/default.nix
 
-diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
+diff --git a/pkgs/development/libraries/libblockdev/default.nix b/pkgs/development/libraries/libblockdev/default.nix
 new file mode 100644
-index 000000000000..fa48fc390aa0
+index 000000000000..077efe299ec3
 --- /dev/null
-+++ b/pkgs/development/libraries/libndctl/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, autoconf, automake, asciidoc, docbook_xsl, docbook_xml_dtd_45, libxslt, xmlto, pkgconfig, json_c, kmod, which, systemd, utillinux
++++ b/pkgs/development/libraries/libblockdev/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, gtk-doc, libxslt, docbook_xsl
++, docbook_xml_dtd_43, python3, gobjectIntrospection, glib, libudev, kmod, parted
++, cryptsetup, devicemapper, dmraid, utillinux, libbytesize, libndctl, nss, volume_key
 +}:
 +
 +let
-+  version = "60.3";
++  version = "2.17";
 +in stdenv.mkDerivation rec {
-+  name = "libndctl-${version}";
++  name = "libblockdev-${version}";
 +
 +  src = fetchFromGitHub {
-+    owner = "pmem";
-+    repo = "ndctl";
-+    rev = "v${version}";
-+    sha256 = "0w19yh6f9skf5zy4bhdjlrn3wdx5xx9cq8j6h04cmw4nla6zj9ar";
++    owner = "storaged-project";
++    repo = "libblockdev";
++    rev = "${version}-1";
++    sha256 = "14f52cj2qcnm8i2zb57qfpdk3kij2gb3xgqkbvidmf6sjicq84z2";
 +  };
 +
-+  outputs = [ "out" "man" "dev" ];
++  outputs = [ "out" "dev" "devdoc" ];
++
++  postPatch = ''
++    patchShebangs scripts
++  '';
 +
 +  nativeBuildInputs = [
-+    autoreconfHook asciidoc pkgconfig xmlto docbook_xml_dtd_45 docbook_xsl libxslt
++    autoreconfHook pkgconfig gtk-doc libxslt docbook_xsl docbook_xml_dtd_43 python3 gobjectIntrospection
 +  ];
 +
 +  buildInputs = [
-+    json_c kmod systemd utillinux
++    glib libudev kmod parted cryptsetup devicemapper dmraid utillinux libbytesize libndctl nss volume_key
 +  ];
 +
-+  preAutoreconf = ''
-+    substituteInPlace configure.ac --replace "which" "${which}/bin/which"
-+    substituteInPlace git-version --replace /bin/bash ${stdenv.shell}
-+    substituteInPlace git-version-gen --replace /bin/sh ${stdenv.shell}
-+    echo "m4_define([GIT_VERSION], [${version}])" > version.m4;
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "Utility library for managing the libnvdimm (non-volatile memory device) sub-system in the Linux kernel";
-+    homepage = https://github.com/pmem/ndctl;
-+    license = licenses.lgpl21;
++    description = "A library for manipulating block devices";
++    homepage = http://storaged.org/libblockdev/;
++    license = licenses.lgpl2Plus; # lgpl2Plus for the library, gpl2Plus for the utils
 +    maintainers = with maintainers; [];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ad6cda7b11c..4128933ad153 100644
+index 4128933ad153..e9f24b91331d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10354,6 +10354,8 @@ with pkgs;
+@@ -9790,6 +9790,8 @@ with pkgs;
  
-   libmx = callPackage ../development/libraries/libmx { };
+   libbdplus = callPackage ../development/libraries/libbdplus { };
  
-+  libndctl = callPackage ../development/libraries/libndctl { };
++  libblockdev = callPackage ../development/libraries/libblockdev { };
 +
-   libnet = callPackage ../development/libraries/libnet { };
+   libblocksruntime = callPackage ../development/libraries/libblocksruntime { };
  
-   libnetfilter_conntrack = callPackage ../development/libraries/libnetfilter_conntrack { };
+   libbluray = callPackage ../development/libraries/libbluray { };
