@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harfbuzz-icu: 1.7.6 -> 1.8.0
-Date: Fri, 08 Jun 2018 13:37:36 +0000
-Message-ID: <41690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harfbuzz-icu: 1.7.6 -> 1.8.0
+Date: Fri, 08 Jun 2018 13:37:37 +0000
+Message-ID: <41690.patch.e24bbdcc97f4@nixpkgs.nixlore.dev>
+In-Reply-To: <41690@nixpkgs.nixlore.dev>
+References: <41690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41690/commits/e24bbdcc97f4f993cbc4f2e9d94f0b6131d5b459
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,29 @@ These checks were done:
 - found 1.8.0 with grep in /nix/store/pmvppvi868g4ibbvs9gjwi3ph762g3jr-harfbuzz-icu-1.8.0
 - directory tree listing: https://gist.github.com/bb27570dfb82354e8c73dae012fd6813
 - du listing: https://gist.github.com/091761781e243362ba103066c2496295
-
-
-meta.description for harfbuzz-icu is: '"An OpenType text shaping engine"'.
-
-cc @edolstra for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e24bbdcc97f4f993cbc4f2e9d94f0b6131d5b459 && nix-shell --pure -I nixpkgs=. -p harfbuzz-icu
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41690
-base-commit: 2890ff777d420eff5ec0a29f5f90c4d1086e3cf4
+ pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index d098dd8fd146..81a2c8691796 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ let
+-  version = "1.7.6";
++  version = "1.8.0";
+   inherit (stdenv.lib) optional optionals optionalString;
+ in
+ 
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.bz2";
+-    sha256 = "16rf7qwgy1gza74v2ws79zdwwb1lpvgz2abwwm8ws9j82cwysyys";
++    sha256 = "18wnbq919k5h8pfm1pfy38gs1qzj1hnfr1wq989bix1n2jiii1d1";
+   };
+ 
+   outputs = [ "out" "dev" ];
