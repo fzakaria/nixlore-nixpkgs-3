@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunistring: 0.9.9 -> 0.9.10
-Date: Thu, 07 Jun 2018 23:33:39 +0000
-Message-ID: <41289.c395598309@nixpkgs.nixlore.dev>
-In-Reply-To: <41289@nixpkgs.nixlore.dev>
-References: <41289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] at-spi2-atk, at-spi2-core, clutter-gtk, fribidi: updates, build with meson, adding updareScript
+Date: Fri, 08 Jun 2018 00:57:53 +0000
+Message-ID: <41365.c395612185@nixpkgs.nixlore.dev>
+In-Reply-To: <41365@nixpkgs.nixlore.dev>
+References: <41365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41289#issuecomment-395598309
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41365#issuecomment-395612185
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been released: http://lists.gnu.org/archive/html/bug-libunistring/2018-06/msg00002.html
+It sometimes requires to list the package names, not sure why
+
+@GrahamcOfBorg build at-spi2-core at-spi2-atk clutter-gtk fribidi gnome3.lightsoff
