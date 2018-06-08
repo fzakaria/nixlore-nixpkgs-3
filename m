@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 13.0.2 -> 13.0.3
-Date: Fri, 08 Jun 2018 09:43:05 +0000
-Message-ID: <41666.c395709329@nixpkgs.nixlore.dev>
-In-Reply-To: <41666@nixpkgs.nixlore.dev>
-References: <41666@nixpkgs.nixlore.dev>
+Subject: Re: doc: explain assert condition -> package != null;
+Date: Fri, 08 Jun 2018 09:54:21 +0000
+Message-ID: <41650.c395712230@nixpkgs.nixlore.dev>
+In-Reply-To: <41650@nixpkgs.nixlore.dev>
+References: <41650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41666#issuecomment-395709329
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41650#issuecomment-395712230
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41666&attempt_id=2098506c-bdba-4f0c-aac8-c2a11ab11add)
+> And `e1; e2` is `if e1 then e2 else False`
 
-Attempted: nextcloud
+There is no such thing as `e1; e2` in Nix. The semicolon only makes sense as a separator in `let`…`in` or `assert` construct.
 
-Partial log (click to expand)
-```
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lv9bcqzhc2n6h5cvi0pi5ahhmfx1r38q-nextcloud-13.0.3
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lv9bcqzhc2n6h5cvi0pi5ahhmfx1r38q-nextcloud-13.0.3/lib
-patching script interpreter paths in /nix/store/lv9bcqzhc2n6h5cvi0pi5ahhmfx1r38q-nextcloud-13.0.3
-checking for references to /build in /nix/store/lv9bcqzhc2n6h5cvi0pi5ahhmfx1r38q-nextcloud-13.0.3...
-/nix/store/lv9bcqzhc2n6h5cvi0pi5ahhmfx1r38q-nextcloud-13.0.3
+You could compare the `assert e1; e2` expression to `if`…`else` expression, but it would not return `false` in the `else` branch, but a [bottom](https://wiki.haskell.org/Bottom):
+
+
+```haskell
+if (if enableFeature then package !=null else True)
+  then stdenv.mkDerivation rec {}
+  else error "assertion failed"
 ```
