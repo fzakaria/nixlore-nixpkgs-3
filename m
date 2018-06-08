@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] securefs: 0.8.1 -> 0.8.2
-Date: Fri, 08 Jun 2018 05:58:23 +0000
-Message-ID: <41658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] securefs: 0.8.1 -> 0.8.2
+Date: Fri, 08 Jun 2018 05:58:24 +0000
+Message-ID: <41658.patch.f2f681d918df@nixpkgs.nixlore.dev>
+In-Reply-To: <41658@nixpkgs.nixlore.dev>
+References: <41658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41658/commits/f2f681d918df1c9f81b8dc76ed8ecdc09db0c10b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,24 @@ These checks were done:
 - found 0.8.2 with grep in /nix/store/rbd37l5asgzjv9l2vsiyylgj841kjada-securefs-0.8.2
 - directory tree listing: https://gist.github.com/5aa426f3a1d68b6b2658022bc9848445
 - du listing: https://gist.github.com/984ae2a71ea3f57fbfa4d993661314d4
-
-
-meta.description for securefs is: '"Transparent encryption filesystem"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f2f681d918df1c9f81b8dc76ed8ecdc09db0c10b && nix-shell --pure -I nixpkgs=. -p securefs
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41658
-base-commit: 7fc58ea6a742d8f9440d6c50faac5d4523f5c87e
+ pkgs/tools/filesystems/securefs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/securefs/default.nix b/pkgs/tools/filesystems/securefs/default.nix
+index 6fc7ba6499ea..37eb8b9aa72c 100644
+--- a/pkgs/tools/filesystems/securefs/default.nix
++++ b/pkgs/tools/filesystems/securefs/default.nix
+@@ -4,10 +4,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "securefs-${version}";
+-  version = "0.8.1";
++  version = "0.8.2";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "065n3mskv0b2dlk9w4b3pa70h5ymrnanydbanwyx74mf7n8c80r2";
++    sha256 = "0m3nv748g31b5nzxbwqqqjvygmz41x9vmhrjh655086g26gzrfib";
+     rev = version;
+     repo = "securefs";
+     owner = "netheril96";
