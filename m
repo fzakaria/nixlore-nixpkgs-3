@@ -1,33 +1,31 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Issues building python36Packages.cython on hydra on aarch64
-Date: Fri, 08 Jun 2018 10:44:26 +0000
-Message-ID: <41673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] loadwatch: init at 1.1
+Date: Fri, 08 Jun 2018 10:48:00 +0000
+Message-ID: <41674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41673
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41674
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-This is a follow-up issue on #41347 and #41453.
+###### Motivation for this change
 
-Since the tests was enabled for Cython the build has failed on aarch64. One of the first issues was that one test didn't work on that architecture. That test has now been excluded from the build while on that architecture.
+###### Things done
 
-The second issue is that it takes more than ten hours to run this build, even on Hydra: https://hydra.nixos.org/build/75636013
-
-You can see my build logs from my RaspberryPi that took about 15.5 hours to run. But we hoped that Hydra would be quicker. But it appears that Hydra wasn't quick enough to crunch through this within ten hours.
-
-### Steps to reproduce
-Available on Hydra.
-
-### How do we take this forward?
-The situation is improved with #41453 since one can go and build Cython and get a working package. But it's still quite bad since it takes 15.5 hours to do so (in my case). And on top of that time one has to compile all the things that depends on Cython as well.
-
-One solution would be to increase the timeout but I'm not sure if that's the right move. Like it was done in 537d14f4e2c8ef908641223bc80fe8e2bca74e90 or something.
-
-Any opinions? @grahamc @FRidh @dotlambda mabye?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41673
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41674
+base-commit: 47529594e4dbc02ab31d30df608bff0cc991b869
