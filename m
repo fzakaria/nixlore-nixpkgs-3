@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddcutil: 0.9.0 -> 0.9.1
-Date: Fri, 08 Jun 2018 17:52:59 +0000
-Message-ID: <41719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddcutil: 0.9.0 -> 0.9.1
+Date: Fri, 08 Jun 2018 17:53:00 +0000
+Message-ID: <41719.patch.e1d726f660eb@nixpkgs.nixlore.dev>
+In-Reply-To: <41719@nixpkgs.nixlore.dev>
+References: <41719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41719/commits/e1d726f660eb211d5de245e76acdb51fed1eb4db
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.9.1 with grep in /nix/store/s0wznnnrk2688704nlzkplhvh8zcs7xq-ddcutil-0.9.1
 - directory tree listing: https://gist.github.com/e013a05120e8a9b8e765dbfe9ada44c3
 - du listing: https://gist.github.com/bb63986822a2bb627a9f6623b2570c2b
-
-
-meta.description for ddcutil is: '"Query and change Linux monitor settings using DDC/CI and USB"'.
-
-cc @rnhmjoj for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e1d726f660eb211d5de245e76acdb51fed1eb4db && nix-shell --pure -I nixpkgs=. -p ddcutil
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41719
-base-commit: 276bf53ae95870eddc257a4463e4ebd66fb8fa82
+ pkgs/tools/misc/ddcutil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/ddcutil/default.nix b/pkgs/tools/misc/ddcutil/default.nix
+index e5af0c8d7263..35c18954bf3f 100644
+--- a/pkgs/tools/misc/ddcutil/default.nix
++++ b/pkgs/tools/misc/ddcutil/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ddcutil-${version}";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "rockowitz";
+     repo   = "ddcutil";
+     rev    = "v${version}";
+-    sha256 = "1lcn3jbhpcm6ixp24vsfnk1v0qi0fjkkf57f4grs1wg148s3jpvc";
++    sha256 = "0chs5bfw4yjnr7brhxxqydybcxdkjv4gnik2s0cvjzcj3bqnz73b";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
