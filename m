@@ -1,32 +1,33 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Frank Doepper" <github@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] detox: fix missing safe.tbl
-Date: Fri, 08 Jun 2018 10:37:41 +0000
-Message-ID: <41671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] detox: fix missing safe.tbl
+Date: Fri, 08 Jun 2018 10:37:42 +0000
+Message-ID: <41671.patch.aec5eada5a5f@nixpkgs.nixlore.dev>
+In-Reply-To: <41671@nixpkgs.nixlore.dev>
+References: <41671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41671/commits/aec5eada5a5fe6b3d6f26bc2f879edd19013b934
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-detox was not working. For unknown reasons, safe.tbl got not installed.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/detox/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41671
-base-commit: 47529594e4dbc02ab31d30df608bff0cc991b869
+diff --git a/pkgs/tools/misc/detox/default.nix b/pkgs/tools/misc/detox/default.nix
+index 7d17dee8b53c..874da29da4fa 100644
+--- a/pkgs/tools/misc/detox/default.nix
++++ b/pkgs/tools/misc/detox/default.nix
+@@ -12,6 +12,10 @@ stdenv.mkDerivation {
+ 
+   hardeningDisable = [ "format" ];
+ 
++  postInstall = ''
++    install -m644 safe.tbl $out/share/detox/
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = http://detox.sourceforge.net/;
+     description = "Utility designed to clean up filenames";
