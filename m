@@ -1,17 +1,23 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix: use curl with blocking resolver
-Date: Thu, 07 Jun 2018 23:37:21 +0000
-Message-ID: <41619.c395598942@nixpkgs.nixlore.dev>
-In-Reply-To: <41619@nixpkgs.nixlore.dev>
-References: <41619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documentation: add sub-section for the nixpkgs manual Haskell section
+Date: Fri, 08 Jun 2018 04:35:08 +0000
+Message-ID: <41600.c395644021@nixpkgs.nixlore.dev>
+In-Reply-To: <41600@nixpkgs.nixlore.dev>
+References: <41600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41619#issuecomment-395598942
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41600#issuecomment-395644021
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like threaded was enabled by default ~7.55 bouncing through commit history.
+Thanks for drawing attention to this, I didn't know about it.
 
-Then https://github.com/curl/curl/issues/2636#issuecomment-394859741 is not sufficient to explain our case, and I am not sure that this is not a curl bug after all.
+We should mention that the `root` directory name has to be the same as the name of the haskell package.
+
+One correction: I think `buildInputs = attrs.buildInputs // buildInputs;` is supposed to be `buildInputs = attrs.buildInputs ++ buildInputs;` ?
+
+To conceptually explain what this feature is for, would it be fair to recommend putting the examples you've written into a `default.nix` file, and likening that file roughly to what you'd use a `stack.yaml` for if you were using stack instead of nix to set up the build environment?
+
+I don't understand the purpose of the `buildInputs = [ zlib ];` part of the second example. I've been testing with libraries that depend on zlib (I'm building a project with scotty) and everything's been working fine without having to explicitly declare a zlib dependency anywhere in the nix setup.
