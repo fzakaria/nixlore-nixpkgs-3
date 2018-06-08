@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: 3.0.0 -> 3.0.1
-Date: Fri, 08 Jun 2018 11:08:52 +0000
-Message-ID: <41672.c395728916@nixpkgs.nixlore.dev>
-In-Reply-To: <41672@nixpkgs.nixlore.dev>
-References: <41672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] loadwatch: init at 1.1
+Date: Fri, 08 Jun 2018 11:16:14 +0000
+Message-ID: <41674.c395730587@nixpkgs.nixlore.dev>
+In-Reply-To: <41674@nixpkgs.nixlore.dev>
+References: <41674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41672#issuecomment-395728916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41674#issuecomment-395730587
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41672&attempt_id=cd11644a-ef09-4013-a1ac-0fc84e58719e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41674&attempt_id=b1c449eb-9f52-4b93-9bd1-0492b6f7656f)
 
-Attempted: lxc
+Attempted: loadwatch
 
 Partial log (click to expand)
 ```
-/nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1/share/lxc/hooks/ubuntu-cloud-prep: interpreter directive changed from "/bin/bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-/nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1/share/lxc/hooks/mountecryptfsroot: interpreter directive changed from "/bin/sh" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/sh"
-/nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1/share/lxc/hooks/clonehostname: interpreter directive changed from "/bin/sh" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/sh"
-/nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1/share/lxc/templates/lxc-oci: interpreter directive changed from "/bin/bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-/nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1/share/lxc/templates/lxc-local: interpreter directive changed from "/bin/sh" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/sh"
-/nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1/share/lxc/templates/lxc-download: interpreter directive changed from "/bin/sh" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/sh"
-/nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1/share/lxc/templates/lxc-busybox: interpreter directive changed from "/bin/sh" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1...
-moving /nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1/sbin/* to /nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1/bin
-/nix/store/zlm48lj8cxygisvmifm6yfnx83yv6hza-lxc-3.0.1
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/6md9qjcv89s1f87lbspmw8x95wxydj6q-loadwatch-1.1
+shrinking /nix/store/6md9qjcv89s1f87lbspmw8x95wxydj6q-loadwatch-1.1/bin/lw-ctl
+shrinking /nix/store/6md9qjcv89s1f87lbspmw8x95wxydj6q-loadwatch-1.1/bin/loadwatch
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6md9qjcv89s1f87lbspmw8x95wxydj6q-loadwatch-1.1/bin
+patching script interpreter paths in /nix/store/6md9qjcv89s1f87lbspmw8x95wxydj6q-loadwatch-1.1
+checking for references to /build in /nix/store/6md9qjcv89s1f87lbspmw8x95wxydj6q-loadwatch-1.1...
+/nix/store/6md9qjcv89s1f87lbspmw8x95wxydj6q-loadwatch-1.1
 ```
