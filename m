@@ -1,31 +1,69 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz-icu: 1.7.6 -> 1.8.0
-Date: Fri, 08 Jun 2018 15:17:03 +0000
-Message-ID: <41690.c395793591@nixpkgs.nixlore.dev>
-In-Reply-To: <41690@nixpkgs.nixlore.dev>
-References: <41690@nixpkgs.nixlore.dev>
+Subject: android-studio requires KVM?
+Date: Fri, 08 Jun 2018 15:17:45 +0000
+Message-ID: <41703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41690#issuecomment-395793591
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41703
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41690&attempt_id=110381e5-347f-4527-9250-aa5e2e3e74d9)
+## Issue description
+When I install android-studio, and then try to run a simple [hello world app](https://github.com/chiuki/android-hello-world), I get the error 
 
-Attempted: harfbuzz-icu
+```
+KVM is required to run this AVD.
+Unknown Error
+```
 
-Partial log (click to expand)
+in a pop-up window.
+
+I tried adding KVM to where I thought it would reach the target, i.e.
+
 ```
-checking for references to /build in /nix/store/1l6007fkih8rirah988kcvwcv8x6y67k-harfbuzz-icu-1.8.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/cmxphm3az4hjj4qjvlrikpmb8ilf9shf-harfbuzz-icu-1.8.0-dev
-shrinking /nix/store/cmxphm3az4hjj4qjvlrikpmb8ilf9shf-harfbuzz-icu-1.8.0-dev/bin/hb-view
-shrinking /nix/store/cmxphm3az4hjj4qjvlrikpmb8ilf9shf-harfbuzz-icu-1.8.0-dev/bin/hb-shape
-shrinking /nix/store/cmxphm3az4hjj4qjvlrikpmb8ilf9shf-harfbuzz-icu-1.8.0-dev/bin/hb-subset
-shrinking /nix/store/cmxphm3az4hjj4qjvlrikpmb8ilf9shf-harfbuzz-icu-1.8.0-dev/bin/hb-ot-shape-closure
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cmxphm3az4hjj4qjvlrikpmb8ilf9shf-harfbuzz-icu-1.8.0-dev/lib  /nix/store/cmxphm3az4hjj4qjvlrikpmb8ilf9shf-harfbuzz-icu-1.8.0-dev/bin
-patching script interpreter paths in /nix/store/cmxphm3az4hjj4qjvlrikpmb8ilf9shf-harfbuzz-icu-1.8.0-dev
-checking for references to /build in /nix/store/cmxphm3az4hjj4qjvlrikpmb8ilf9shf-harfbuzz-icu-1.8.0-dev...
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -15,6 +15,7 @@
+ , gzip
+ , fontconfig
+ , freetype
++, kvm
+ , libpulseaudio
+ , libX11
+ , libXext
+@@ -61,6 +62,7 @@ let
+           gnused
+ 
+           # For Android emulator
++          kvm
+           file
+           glxinfo
+           pciutils
 ```
+
+but this had no discernible effect.
+
+
+### Steps to reproduce
+1. add `android-studio` to systemPackages
+1. `sudo nixos-rebuild switch`
+1. `android-studio`
+1. Go through setup wizard. Install everything.
+1. Try to run an app
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.43, NixOS, 18.09pre140958.696c6bed4e8 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(root): `"nixos"`
+ - channels(qolen): `"nixos-18.09pre140682.5da85431fb1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41703
