@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owl-lisp: 0.1.15 -> 0.1.16
-Date: Fri, 08 Jun 2018 08:56:47 +0000
-Message-ID: <41663.c395696801@nixpkgs.nixlore.dev>
-In-Reply-To: <41663@nixpkgs.nixlore.dev>
-References: <41663@nixpkgs.nixlore.dev>
+Subject: Plasma5 quick launch Alt-F2 shortcut stopped working
+Date: Fri, 08 Jun 2018 09:15:41 +0000
+Message-ID: <41665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41663#issuecomment-395696801
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41665
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41663&attempt_id=bd3b164e-6ae9-4588-8e74-9fb5e0295b37)
+## Issue description
+Pressing Alt-F2 is supposed to bring up Plasma5 quick launch. `xev` shows that Alt and F2 are working properly. 
 
-Attempted: owl-lisp
+### Steps to reproduce
+Unknown
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5ypw6zg15a0jgyr35125wcpi2f68dwcx-owl-lisp-0.1.16
-shrinking /nix/store/5ypw6zg15a0jgyr35125wcpi2f68dwcx-owl-lisp-0.1.16/bin/ovm
-shrinking /nix/store/5ypw6zg15a0jgyr35125wcpi2f68dwcx-owl-lisp-0.1.16/bin/ol
-gzipping man pages under /nix/store/5ypw6zg15a0jgyr35125wcpi2f68dwcx-owl-lisp-0.1.16/share/man/
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5ypw6zg15a0jgyr35125wcpi2f68dwcx-owl-lisp-0.1.16/bin
-patching script interpreter paths in /nix/store/5ypw6zg15a0jgyr35125wcpi2f68dwcx-owl-lisp-0.1.16
-checking for references to /build in /nix/store/5ypw6zg15a0jgyr35125wcpi2f68dwcx-owl-lisp-0.1.16...
-/nix/store/5ypw6zg15a0jgyr35125wcpi2f68dwcx-owl-lisp-0.1.16
-```
+## Workaround
+Logout and login
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.47, NixOS, 18.03.git.0f73fef (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - nixpkgs: https://github.com/NixOS/nixpkgs/tree/0f73fef53a97ff68205715d6ab6c0362db95b32f
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41665
