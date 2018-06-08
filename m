@@ -1,33 +1,24 @@
-From: "redfish64" <redfish64@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Thu, 07 Jun 2018 19:31:57 +0000
-Message-ID: <24711.c395538396@nixpkgs.nixlore.dev>
-In-Reply-To: <24711@nixpkgs.nixlore.dev>
-References: <24711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpd: Add patch to allow getpid syscall in seccomp filter.
+Date: Fri, 08 Jun 2018 07:12:20 +0000
+Message-ID: <24573.rc193970565@nixpkgs.nixlore.dev>
+In-Reply-To: <24573.rc109319490@nixpkgs.nixlore.dev>
+References: <24573@nixpkgs.nixlore.dev> <24573.rc109319490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-395538396
-X-GitHub-Login: redfish64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24573#discussion_r193970565
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I had a problem similar to this. "/drv/dri/" wasn't showing up even though the i915 kernel module was installed, and xorg wouldn't start.
+> diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
+> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "0whbyf82lrczbri4adbsa4hg1ppfa6c7qcj7nhjwdfp1g1vjh95p";
+>    };
+>  
+> +  # The hardcoded list of allowed system calls for seccomp is
+> +  # insufficient for NixOS, add more to make it work (issue #21136).
+> +  patches = [ ./seccomp.patch ];
 
-The problem is my videocard is rather new, and I had to add the following to configuration.nix to get it to work:
-
-```
-  boot.extraModprobeConfig = ''
-options i915 alpha_support=1
-'';
-
-```
-
-You can tell if you have this same problem, by running journalctl and searching for something like
-
-```
-ernel: [drm] The driver support for your hardware in this kernel version is alpha quality
-                               See CONFIG_DRM_I915_ALPHA_SUPPORT or i915.alpha_support module parameter
-                               to enable support in this kernel version, or check for kernel updates.
-
-```
+I still think a blacklist is better. There is a whole class of *at system calls that might be used instead of their pendants by libc.
