@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ndpi: 1.8 -> 2.2
-Date: Fri, 08 Jun 2018 09:20:32 +0000
-Message-ID: <41667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ndpi: 1.8 -> 2.2
+Date: Fri, 08 Jun 2018 09:20:33 +0000
+Message-ID: <41667.patch.ac6573cf23c9@nixpkgs.nixlore.dev>
+In-Reply-To: <41667@nixpkgs.nixlore.dev>
+References: <41667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41667/commits/ac6573cf23c91d65e403d315680e3bb5ad8aaddb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,28 @@ These checks were done:
 - found 2.2 with grep in /nix/store/0wzn4dsnqb45c38lzvhlhbc8bjqqy6ig-ndpi-2.2
 - directory tree listing: https://gist.github.com/7144c4f9a07d41666dd0187209a7e06e
 - du listing: https://gist.github.com/be818fd366b25df61d730577ad3512c9
-
-
-meta.description for ndpi is: '"A library for deep-packet inspection"'.
-
-cc @takikawa for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ac6573cf23c91d65e403d315680e3bb5ad8aaddb && nix-shell --pure -I nixpkgs=. -p ndpi
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41667
-base-commit: 2f79089553bb9324acb292050ab34cfa09e20051
+ pkgs/development/libraries/ndpi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ndpi/default.nix b/pkgs/development/libraries/ndpi/default.nix
+index c84cddc897c1..0fd531fa282f 100644
+--- a/pkgs/development/libraries/ndpi/default.nix
++++ b/pkgs/development/libraries/ndpi/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, which, autoconf, automake, libtool, libpcap }:
+ 
+-let version = "1.8"; in
++let version = "2.2"; in
+ 
+ stdenv.mkDerivation rec {
+   name = "ndpi-${version}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     owner = "ntop";
+     repo = "nDPI";
+     rev = "${version}";
+-    sha256 = "0kxp9dv4d1nmr2cxv6zsfy2j14wyb0q6am0qyxg0npjb08p7njf4";
++    sha256 = "06gg8lhn944arlczmv5i40jkjdnl1nrvsmvm843l9ybcswpayv4m";
+   };
+ 
+   configureScript = "./autogen.sh";
