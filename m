@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirp: 20180519 -> 20180606
-Date: Fri, 08 Jun 2018 17:24:24 +0000
-Message-ID: <41717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirp: 20180519 -> 20180606
+Date: Fri, 08 Jun 2018 17:24:25 +0000
+Message-ID: <41717.patch.b0c5bf6f4d35@nixpkgs.nixlore.dev>
+In-Reply-To: <41717@nixpkgs.nixlore.dev>
+References: <41717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41717/commits/b0c5bf6f4d3528e01c6565c69d908d6c7073ee12
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 20180606 with grep in /nix/store/i289vfzp7kk8h7q27cxcyfsp92yjsgk6-chirp-daily-20180606
 - directory tree listing: https://gist.github.com/17376dee8e40c9f3de24818bb3278341
 - du listing: https://gist.github.com/aefa3450ce2ed4ccd781360dc0a1de4e
-
-
-meta.description for chirp is: '"A free, open-source tool for programming your amateur radio"'.
-
-cc @the-kenny for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b0c5bf6f4d3528e01c6565c69d908d6c7073ee12 && nix-shell --pure -I nixpkgs=. -p chirp
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41717
-base-commit: 276bf53ae95870eddc257a4463e4ebd66fb8fa82
+ pkgs/applications/misc/chirp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/chirp/default.nix b/pkgs/applications/misc/chirp/default.nix
+index 90d7ecd082c8..7004b247667d 100644
+--- a/pkgs/applications/misc/chirp/default.nix
++++ b/pkgs/applications/misc/chirp/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "chirp-daily-${version}";
+-  version = "20180519";
++  version = "20180606";
+ 
+   src = fetchurl {
+     url = "https://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${name}.tar.gz";
+-    sha256 = "1sb4cw95lcj2cdfzzgnwjgmnpk2nqjys4am5qvj4pnh0x447sznv";
++    sha256 = "1v1s02675gyghhxasp4pxjrifkgshc82p99haxph1yzkq7gsf03w";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
