@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memcached: 1.5.5 -> 1.5.8
-Date: Fri, 08 Jun 2018 23:19:05 +0000
-Message-ID: <41727.c395917438@nixpkgs.nixlore.dev>
-In-Reply-To: <41727@nixpkgs.nixlore.dev>
-References: <41727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 0.30.0 -> 0.31.1
+Date: Fri, 08 Jun 2018 23:19:18 +0000
+Message-ID: <41728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41727#issuecomment-395917438
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41728
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41727&attempt_id=0ab8d648-6a5b-42c0-bf27-ab128c9314bc)
+###### Motivation for this change
+[v0.31.1](https://matrix.org/blog/2018/06/08/synapse-0-31-1-released/) fixes a security bug where the rules for message visibility were not correctly applied over federation, I interpret this as other matrix servers federating with yours could request a specific message despite no user of that other homeserver should have access to that message.
 
-Attempted: memcached
+[v0.30.0](https://matrix.org/blog/2018/06/06/synapse-v0-31-0-released/)'s main change:
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/memcached-1.5.8'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wcjqh2p3r2f1ik7krxfjp0bx6gxp2n7c-memcached-1.5.8
-shrinking /nix/store/wcjqh2p3r2f1ik7krxfjp0bx6gxp2n7c-memcached-1.5.8/bin/memcached
-gzipping man pages under /nix/store/wcjqh2p3r2f1ik7krxfjp0bx6gxp2n7c-memcached-1.5.8/share/man/
-strip is /nix/store/ppn001bfygzlqx4h50n9zgxc3kqv2d6k-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wcjqh2p3r2f1ik7krxfjp0bx6gxp2n7c-memcached-1.5.8/bin
-patching script interpreter paths in /nix/store/wcjqh2p3r2f1ik7krxfjp0bx6gxp2n7c-memcached-1.5.8
-checking for references to /build in /nix/store/wcjqh2p3r2f1ik7krxfjp0bx6gxp2n7c-memcached-1.5.8...
-/nix/store/wcjqh2p3r2f1ik7krxfjp0bx6gxp2n7c-memcached-1.5.8
-```
+> Most notable change from v0.30.0 is to switch to python prometheus library to improve system stats reporting. WARNING this changes a number of prometheus metrics in a backwards-incompatible manner.
+
+Not totally sure whether I should advise to backport to stable, the security bug really isn't nice and probably quite easy to exploit, but private conversations are hopefully using e2e encryption to protect from this. Backporting this will quite certainly break the setups of people using the prometheus monitoring system to monitor their matrix instance, but on the other hand, the intersection between NixOS, matrix and prometheus users might be near zero, or at least much less than there are people using synapse on NixOS in general.
+
+*NOTE*: As of #41038, I can't run the synapse tests myself.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41728
+base-commit: 7193d8653ffd94331aa90bc20e4170e895c6e7ab
