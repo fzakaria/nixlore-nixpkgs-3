@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gperftools: 2.6.3 -> 2.7
-Date: Fri, 08 Jun 2018 15:02:33 +0000
-Message-ID: <41701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gperftools: 2.6.3 -> 2.7
+Date: Fri, 08 Jun 2018 15:02:34 +0000
+Message-ID: <41701.patch.769fa7ad769d@nixpkgs.nixlore.dev>
+In-Reply-To: <41701@nixpkgs.nixlore.dev>
+References: <41701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41701/commits/769fa7ad769d38ce86f14536c453826fd67e77ce
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 2.7 with grep in /nix/store/8y8rcib0axcnrrq1xvg9yn3vn3i2a323-gperftools-2.7
 - directory tree listing: https://gist.github.com/563708d434af605d1d26161b144b73c0
 - du listing: https://gist.github.com/6feff1a0de5dc812f3e49aa97551174a
-
-
-meta.description for gperftools is: '"Fast, multi-threaded malloc() and nifty performance analysis tools"'.
-
-cc @vcunat @wkennington for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 769fa7ad769d38ce86f14536c453826fd67e77ce && nix-shell --pure -I nixpkgs=. -p gperftools
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41701
-base-commit: a7983403c2f77d7be16b34103b551a80df02ba7b
+ pkgs/development/libraries/gperftools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+index de71704cff85..a532f5b7f66f 100644
+--- a/pkgs/development/libraries/gperftools/default.nix
++++ b/pkgs/development/libraries/gperftools/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, libunwind }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gperftools-2.6.3";
++  name = "gperftools-2.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/gperftools/gperftools/releases/download/${name}/${name}.tar.gz";
+-    sha256 = "17zfivp6n00rlqbrx6q6h71y2f815nvlzysff1ihgk4mxpv2yjri";
++    sha256 = "1jb30zxmw7h9qxa8yi76rfxj4ssk60rv8n9y41m6pzqfk9lwis0y";
+   };
+ 
+   buildInputs = stdenv.lib.optional stdenv.isLinux libunwind;
