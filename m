@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mbedtls: 2.9.0 -> 2.10.0
-Date: Fri, 08 Jun 2018 10:29:48 +0000
-Message-ID: <41669.c395720558@nixpkgs.nixlore.dev>
+Date: Fri, 08 Jun 2018 10:30:22 +0000
+Message-ID: <41669.c395720682@nixpkgs.nixlore.dev>
 In-Reply-To: <41669@nixpkgs.nixlore.dev>
 References: <41669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41669#issuecomment-395720558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41669#issuecomment-395720682
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41669&attempt_id=24cf7778-c388-40cd-8b07-d7bbaa2a9a07)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41669&attempt_id=a152dcbc-6933-4c0e-b678-06c2f36c85e1)
 
 Attempted: mbedtls
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0/bin/mbedtls_cert_app
-shrinking /nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0/bin/mbedtls_cert_req
-shrinking /nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0/bin/mbedtls_cert_write
-shrinking /nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0/bin/mbedtls_crl_app
-shrinking /nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0/bin/mbedtls_req_app
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0/lib  /nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0/bin
-patching script interpreter paths in /nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0
-checking for references to /build in /nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0...
-/nix/store/q18bxf7hgbdqa9w5di6ndcf3xs28r6h5-mbedtls-2.10.0
+test_suite_xtea ................................................... PASS
+------------------------------------------------------------------------
+PASSED (61 suites, 6533 tests run)
+installing
+install flags: SHELL=/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/bash SHARED=1 DLEXT=dylib DESTDIR=\$\{out\} install
+post-installation fixup
+strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/prhwrmr7sh4bizvsig0dfxdx6kd9jjsn-mbedtls-2.10.0/lib  /nix/store/prhwrmr7sh4bizvsig0dfxdx6kd9jjsn-mbedtls-2.10.0/bin
+patching script interpreter paths in /nix/store/prhwrmr7sh4bizvsig0dfxdx6kd9jjsn-mbedtls-2.10.0
+/nix/store/prhwrmr7sh4bizvsig0dfxdx6kd9jjsn-mbedtls-2.10.0
 ```
