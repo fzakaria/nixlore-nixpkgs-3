@@ -1,17 +1,18 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mbedtls: cmake&ninja, threading, clean-up; hiawatha: options, Nix mbedtls
-Date: Fri, 08 Jun 2018 21:10:49 +0000
-Message-ID: <41722.c395891355@nixpkgs.nixlore.dev>
-In-Reply-To: <41722@nixpkgs.nixlore.dev>
-References: <41722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.hnix: dont jailbreak
+Date: Fri, 08 Jun 2018 21:30:21 +0000
+Message-ID: <41724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#issuecomment-395891355
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41724
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ARMmbed/mbedtls/blob/c041435fcf9e1fd55f9e4ea15c6f6e4107a4c97e/include/mbedtls/config.h#L2612-L2629
+The jailbreak itself produces a broken cabal file, and with the current
+haskellPackages hnix builds just fine.
 
-And all other options are there.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41724
+base-commit: 5e89ea75ba8a8609d4254327f909a94a69e1128b
