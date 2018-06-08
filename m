@@ -1,23 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard: 0.0.20180524 -> 0.0.20180531
-Date: Fri, 08 Jun 2018 15:59:41 +0000
-Message-ID: <41649.rc194104799@nixpkgs.nixlore.dev>
-In-Reply-To: <41649.rc194078531@nixpkgs.nixlore.dev>
-References: <41649@nixpkgs.nixlore.dev> <41649.rc194078531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 1.7.6 -> 1.8.0
+Date: Fri, 08 Jun 2018 16:02:00 +0000
+Message-ID: <41706.c395807681@nixpkgs.nixlore.dev>
+In-Reply-To: <41706@nixpkgs.nixlore.dev>
+References: <41706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41649#discussion_r194104799
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41706#issuecomment-395807681
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-> @@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
->  
->    src = fetchzip {
->      url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
-> -    sha256 = "ff653095cc0e4c491ab6cd095ddf5d1db207f48f947fb92873a73220363f423c";
-> +    sha256 = "0944zxmpx2cs71nxl7rcyhpqlwplkzd7jsf1n66vflngw2sjxm03";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41706&attempt_id=99a5ca31-11b8-41d5-8af5-1b4c4063573c)
 
-It depends on the fetcher used. The default one is `fetchurl`. Here `fetchzip` is used.
+Attempted: harfbuzz
+
+Partial log (click to expand)
+```
+/nix/store/w60rrq66xbmh7ssbz9aflpgbq0sm72hs-harfbuzz-1.8.0
+```
