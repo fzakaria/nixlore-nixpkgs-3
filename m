@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwipe: init at 0.24
-Date: Fri, 08 Jun 2018 09:39:08 +0000
-Message-ID: <41664.c395708309@nixpkgs.nixlore.dev>
-In-Reply-To: <41664@nixpkgs.nixlore.dev>
-References: <41664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 13.0.2 -> 13.0.3
+Date: Fri, 08 Jun 2018 09:42:36 +0000
+Message-ID: <41666.c395709195@nixpkgs.nixlore.dev>
+In-Reply-To: <41666@nixpkgs.nixlore.dev>
+References: <41666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41664#issuecomment-395708309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41666#issuecomment-395709195
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41664&attempt_id=10926f9a-a036-40cc-b02e-495882b8daac)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41666&attempt_id=dffe9edc-6a26-4b1a-b5c1-7a256ea4afe4)
 
-Attempted: nwipe
+Attempted: nextcloud
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/source'
+building
+no Makefile, doing nothing
+installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/s2jy115b95ddz1j1ibnncclw93v9ikrn-nwipe-0.24
-shrinking /nix/store/s2jy115b95ddz1j1ibnncclw93v9ikrn-nwipe-0.24/bin/nwipe
-gzipping man pages under /nix/store/s2jy115b95ddz1j1ibnncclw93v9ikrn-nwipe-0.24/share/man/
+shrinking RPATHs of ELF executables and libraries in /nix/store/hbps5w1zb88icnpqdpix29yx24hcf3ww-nextcloud-13.0.3
 strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s2jy115b95ddz1j1ibnncclw93v9ikrn-nwipe-0.24/bin
-patching script interpreter paths in /nix/store/s2jy115b95ddz1j1ibnncclw93v9ikrn-nwipe-0.24
-checking for references to /build in /nix/store/s2jy115b95ddz1j1ibnncclw93v9ikrn-nwipe-0.24...
-/nix/store/s2jy115b95ddz1j1ibnncclw93v9ikrn-nwipe-0.24
+stripping (with command strip and flags -S) in /nix/store/hbps5w1zb88icnpqdpix29yx24hcf3ww-nextcloud-13.0.3/lib
+patching script interpreter paths in /nix/store/hbps5w1zb88icnpqdpix29yx24hcf3ww-nextcloud-13.0.3
+checking for references to /build in /nix/store/hbps5w1zb88icnpqdpix29yx24hcf3ww-nextcloud-13.0.3...
+/nix/store/hbps5w1zb88icnpqdpix29yx24hcf3ww-nextcloud-13.0.3
 ```
