@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itstool: 2.0.2 -> 2.0.4
-Date: Fri, 08 Jun 2018 12:22:13 +0000
-Message-ID: <41685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itstool: 2.0.2 -> 2.0.4
+Date: Fri, 08 Jun 2018 12:22:14 +0000
+Message-ID: <41685.patch.d71ed3fe7b00@nixpkgs.nixlore.dev>
+In-Reply-To: <41685@nixpkgs.nixlore.dev>
+References: <41685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41685/commits/d71ed3fe7b00b67ff5570048bfd6ac774bc2a6d6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,25 @@ These checks were done:
 - found 2.0.4 with grep in /nix/store/529hp8wa185yycz3chnlvhzcmrpz56v9-itstool-2.0.4
 - directory tree listing: https://gist.github.com/914d166f6731c4ee40fe5862db64b679
 - du listing: https://gist.github.com/a04e85b32506657e23cf311ebe3d12cc
-
-
-meta.description for itstool is: '"XML to PO and back again"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d71ed3fe7b00b67ff5570048bfd6ac774bc2a6d6 && nix-shell --pure -I nixpkgs=. -p itstool
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41685
-base-commit: 2890ff777d420eff5ec0a29f5f90c4d1086e3cf4
+ pkgs/development/tools/misc/itstool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/itstool/default.nix b/pkgs/development/tools/misc/itstool/default.nix
+index 9368a3c1acf8..f508454f7638 100644
+--- a/pkgs/development/tools/misc/itstool/default.nix
++++ b/pkgs/development/tools/misc/itstool/default.nix
+@@ -4,11 +4,11 @@
+ stdenv.mkDerivation rec {
+   # 2.0.3+ breaks the build of gnome3.gnome-desktop
+   # https://github.com/itstool/itstool/issues/17
+-  name = "itstool-2.0.2";
++  name = "itstool-2.0.4";
+ 
+   src = fetchurl {
+     url = "http://files.itstool.org/itstool/${name}.tar.bz2";
+-    sha256 = "bf909fb59b11a646681a8534d5700fec99be83bb2c57badf8c1844512227033a";
++    sha256 = "0q7b4qrc758zfx3adsgvz0r93swdbxjr42w37rahngm33nshihlp";
+   };
+ 
+   buildInputs = [ python2 libxml2Python ];
