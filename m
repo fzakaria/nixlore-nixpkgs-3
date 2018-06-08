@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talloc: 2.1.12 -> 2.1.13
-Date: Fri, 08 Jun 2018 06:24:22 +0000
-Message-ID: <41659.c395660536@nixpkgs.nixlore.dev>
-In-Reply-To: <41659@nixpkgs.nixlore.dev>
-References: <41659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] securefs: 0.8.1 -> 0.8.2
+Date: Fri, 08 Jun 2018 06:25:26 +0000
+Message-ID: <41658.c395660720@nixpkgs.nixlore.dev>
+In-Reply-To: <41658@nixpkgs.nixlore.dev>
+References: <41658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41659#issuecomment-395660536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41658#issuecomment-395660720
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41659&attempt_id=07a8c5de-4698-437e-a66d-4bb042e9ad1d)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41658&attempt_id=15d34409-ff3f-4e97-90b7-a1444b5c67a1)
 
-Attempted: talloc
+Attempted: securefs
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/dh0bxr8awamjll8i560hmvb4af9rwaqm-talloc-2.1.13/lib/libtalloc-compat1-2.1.13.so
-shrinking /nix/store/dh0bxr8awamjll8i560hmvb4af9rwaqm-talloc-2.1.13/lib/libtalloc.so.2.1.13
-shrinking /nix/store/dh0bxr8awamjll8i560hmvb4af9rwaqm-talloc-2.1.13/lib/libpytalloc-util.so.2.1.13
-shrinking /nix/store/dh0bxr8awamjll8i560hmvb4af9rwaqm-talloc-2.1.13/lib/python2.7/site-packages/talloc.so
-gzipping man pages under /nix/store/dh0bxr8awamjll8i560hmvb4af9rwaqm-talloc-2.1.13/share/man/
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dh0bxr8awamjll8i560hmvb4af9rwaqm-talloc-2.1.13/lib
-patching script interpreter paths in /nix/store/dh0bxr8awamjll8i560hmvb4af9rwaqm-talloc-2.1.13
-checking for references to /build in /nix/store/dh0bxr8awamjll8i560hmvb4af9rwaqm-talloc-2.1.13...
-/nix/store/dh0bxr8awamjll8i560hmvb4af9rwaqm-talloc-2.1.13
+-- Install configuration: "Release"
+-- Installing: /nix/store/vgr4f6xl8f23aj7ynmfcf64ig3n12w8r-securefs-0.8.2/bin/securefs
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vgr4f6xl8f23aj7ynmfcf64ig3n12w8r-securefs-0.8.2
+shrinking /nix/store/vgr4f6xl8f23aj7ynmfcf64ig3n12w8r-securefs-0.8.2/bin/securefs
+strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vgr4f6xl8f23aj7ynmfcf64ig3n12w8r-securefs-0.8.2/bin
+patching script interpreter paths in /nix/store/vgr4f6xl8f23aj7ynmfcf64ig3n12w8r-securefs-0.8.2
+checking for references to /build in /nix/store/vgr4f6xl8f23aj7ynmfcf64ig3n12w8r-securefs-0.8.2...
+/nix/store/vgr4f6xl8f23aj7ynmfcf64ig3n12w8r-securefs-0.8.2
 ```
