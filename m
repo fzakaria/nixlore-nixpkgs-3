@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
-Date: Fri, 08 Jun 2018 22:45:21 +0000
-Message-ID: <41723.c395912236@nixpkgs.nixlore.dev>
-In-Reply-To: <41723@nixpkgs.nixlore.dev>
-References: <41723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwm-status: init at 0.4.0
+Date: Fri, 08 Jun 2018 22:48:45 +0000
+Message-ID: <41726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-395912236
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41726
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41723&attempt_id=729983d0-7c8d-405a-af27-34b4e5208311)
+###### Motivation for this change
 
-Attempted: libblockdev, libbytesize, libndctl, udisks2, volume_key
+Inits my own `dwm-status` package at version 0.4.0.
 
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/58c494ihvh7rd153gj5q3f310yz8vkl2-udisks-2.7.6-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/008wmdqgmdwfwzfg4mcf4rcdh1id60i4-udisks-2.7.6-devdoc
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/008wmdqgmdwfwzfg4mcf4rcdh1id60i4-udisks-2.7.6-devdoc
-checking for references to /build in /nix/store/008wmdqgmdwfwzfg4mcf4rcdh1id60i4-udisks-2.7.6-devdoc...
-/nix/store/yp3d8r5rvvcz5nmdcl63gwd1q8mlc6lz-libblockdev-2.17
-/nix/store/lanh5f1xgzk2i3kravs9s933w4d5nn1l-libbytesize-1.3
-/nix/store/s22rnmiz605d5a0q77q9skzrglj2c51l-libndctl-60.3
-/nix/store/b7ibh1ddxdyzc9ybzzxv2d08p18y8dc8-udisks-2.7.6
-/nix/store/98w6i7y90f8inhg08243yz9a2p9797dl-volume_key-0.3.10
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41726
+base-commit: e465cc7d0e85ba70454de6056498fbc8c31ae016
