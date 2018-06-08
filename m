@@ -1,17 +1,27 @@
-From: "sauyon" <sauyon@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quodlibet: 4.0.2 -> 4.1.0
-Date: Fri, 08 Jun 2018 10:40:36 +0000
-Message-ID: <41523.c395722882@nixpkgs.nixlore.dev>
-In-Reply-To: <41523@nixpkgs.nixlore.dev>
-References: <41523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dylibbundler: init
+Date: Fri, 08 Jun 2018 12:24:10 +0000
+Message-ID: <41517.rc194040238@nixpkgs.nixlore.dev>
+In-Reply-To: <41517.rc193604489@nixpkgs.nixlore.dev>
+References: <41517@nixpkgs.nixlore.dev> <41517.rc193604489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41523#issuecomment-395722882
-X-GitHub-Login: sauyon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41517#discussion_r194040238
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've built the new quodlibet-full and am using it with no issues, and can also set locale correctly.
+> diff --git a/pkgs/tools/misc/dylibbundler/default.nix b/pkgs/tools/misc/dylibbundler/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src  = fetchFromGitHub {
+> +    owner  = "auriamg";
+> +    repo   = "/macdylibbundler";
+> +    rev    = "a59987097d970d45473ae3383cec9c8f78cf556c";
+> +    sha256 = "13pqzlm6lhbndw1ij3bpkhcl5va519552hfavff7pyifgk6liz6z";
+> +  };
+> +
+> +  installPhase = ''
 
-The darwin bug appears to be due to the fact that pyobjc has python3 disabled because builds were erroring (this probably should have been tested, whoops). It's difficult for me to do anything with pyobjc because it's a darwin-only package and so anybody looking to take that over should probably do so.
+Thanks - fixed.
