@@ -1,39 +1,31 @@
-From: "Sander Hollaar" <git@humilis.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] 18.03-cups-not-found - "error: cannot download cups-2.2.6-source.tar.gz from any mirror"
-Date: Fri, 08 Jun 2018 15:29:50 +0000
-Message-ID: <41709.patch.3f497c16ff73@nixpkgs.nixlore.dev>
-In-Reply-To: <41709@nixpkgs.nixlore.dev>
-References: <41709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grml-zsh-config: 0.14.3 -> 0.15.0
+Date: Fri, 08 Jun 2018 15:30:04 +0000
+Message-ID: <41702.c395797673@nixpkgs.nixlore.dev>
+In-Reply-To: <41702@nixpkgs.nixlore.dev>
+References: <41702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41709/commits/3f497c16ff73e9722c3e10db6620c69189e88aca
-X-GitHub-Login: ookhoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41702#issuecomment-395797673
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41702&attempt_id=498f0417-2ab5-4540-80d5-0cc52383140a)
 
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index feeb73a27e90..7b8c8627a51f 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -9,13 +9,13 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "cups-${version}";
--  version = "2.2.6";
-+  version = "2.3b5";
- 
-   passthru = { inherit version; };
- 
-   src = fetchurl {
--    url = "https://github.com/apple/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
--    sha256 = "16qn41b84xz6khrr2pa2wdwlqxr29rrrkjfi618gbgdkq9w5ff20";
-+    url = "https://github.com/apple/cups/releases/download/v2.3b5/cups-${version}-source.tar.gz";
-+    sha256 = "1mf2m9myy5vny9bv9aiaw37alm12rjb0889px86ncav8qb9z6ihm";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" ];
+Attempted: grml-zsh-config
+
+Partial log (click to expand)
+```
+TXT2TAGS grmlzshrc.t2t > grmlzshrc.5
+TXT2TAGS grmlzshrc.t2t > grmlzshrc.html
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/lbpdd83vw4spfy7g28rh4g3s6yjx52ak-grml-zsh-config-0.15.0
+gzipping man pages under /nix/store/lbpdd83vw4spfy7g28rh4g3s6yjx52ak-grml-zsh-config-0.15.0/share/man/
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/lbpdd83vw4spfy7g28rh4g3s6yjx52ak-grml-zsh-config-0.15.0
+checking for references to /build in /nix/store/lbpdd83vw4spfy7g28rh4g3s6yjx52ak-grml-zsh-config-0.15.0...
+/nix/store/lbpdd83vw4spfy7g28rh4g3s6yjx52ak-grml-zsh-config-0.15.0
+```
