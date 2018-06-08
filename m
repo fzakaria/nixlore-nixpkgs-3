@@ -1,25 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nioncode" <nioncode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh: custom config key types
-Date: Fri, 08 Jun 2018 06:21:19 +0000
-Message-ID: <40686.rc193961855@nixpkgs.nixlore.dev>
-In-Reply-To: <40686.rc193753005@nixpkgs.nixlore.dev>
-References: <40686@nixpkgs.nixlore.dev> <40686.rc193753005@nixpkgs.nixlore.dev>
+Subject: Re: Broken cmake file with Qt5.10 full
+Date: Fri, 08 Jun 2018 13:00:51 +0000
+Message-ID: <40706.c395753517@nixpkgs.nixlore.dev>
+In-Reply-To: <40706@nixpkgs.nixlore.dev>
+References: <40706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40686#discussion_r193961855
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40706#issuecomment-395753517
+X-GitHub-Login: nioncode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-> @@ -62,6 +62,66 @@ in
->          '';
->        };
->  
-> +      pubkeyAcceptedKeyTypes = mkOption {
-> +        type = types.listOf types.str;
-> +        # Allow DSA keys for now. (These were deprecated in OpenSSH 7.0.)
-> +        default = [
-
-Changed to next variant
+Did you find out how to fix this? I'm currently facing the same problem compiling a CMake project.
