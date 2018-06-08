@@ -1,15 +1,15 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.Tensorflow: fix dependencies
-Date: Fri, 08 Jun 2018 13:18:06 +0000
-Message-ID: <41628.c395757898@nixpkgs.nixlore.dev>
-In-Reply-To: <41628@nixpkgs.nixlore.dev>
-References: <41628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv.cc: use libc++ as default c++ standard library on darwin
+Date: Fri, 08 Jun 2018 14:25:48 +0000
+Message-ID: <41589.c395777455@nixpkgs.nixlore.dev>
+In-Reply-To: <41589@nixpkgs.nixlore.dev>
+References: <41589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41628#issuecomment-395757898
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41589#issuecomment-395777455
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin Alright, sorry to be so dense. It should be fixed now.
+Okay yeah there's other ways to fix this with like a pkg-config wrapper which is what I really want. Let's hold off for a second sorry.
