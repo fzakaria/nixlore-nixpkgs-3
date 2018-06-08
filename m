@@ -1,33 +1,31 @@
-From: "Sander Hollaar" <git@humilis.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] 18.03-pinentry-debian-patch - anonscm.debian.org has migrated to salsa.debian.org
-Date: Fri, 08 Jun 2018 15:29:05 +0000
-Message-ID: <41708.patch.57d5883ae3c3@nixpkgs.nixlore.dev>
-In-Reply-To: <41708@nixpkgs.nixlore.dev>
-References: <41708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grml-zsh-config: 0.14.3 -> 0.15.0
+Date: Fri, 08 Jun 2018 15:29:37 +0000
+Message-ID: <41702.c395797531@nixpkgs.nixlore.dev>
+In-Reply-To: <41702@nixpkgs.nixlore.dev>
+References: <41702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41708/commits/57d5883ae3c31d09bdb4a85e74739d610771e996
-X-GitHub-Login: ookhoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41702#issuecomment-395797531
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pinentry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41702&attempt_id=ab778d86-4a4a-4892-b256-6e5b8df39447)
 
-diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
-index ac00c1fd5443..636f515a133f 100644
---- a/pkgs/tools/security/pinentry/default.nix
-+++ b/pkgs/tools/security/pinentry/default.nix
-@@ -23,8 +23,8 @@ stdenv.mkDerivation rec {
- 
-   patches = lib.optionals (gtk2 != null) [
-     (fetchpatch {
--      url = https://anonscm.debian.org/cgit/pkg-gnupg/pinentry.git/plain/debian/patches/0007-gtk2-When-X11-input-grabbing-fails-try-again-over-0..patch;
--      sha256 = "15r1axby3fdlzz9wg5zx7miv7gqx2jy4immaw4xmmw5skiifnhfd";
-+      url = https://sources.debian.org/data/main/p/pinentry/1.1.0-1/debian/patches/0007-gtk2-When-X11-input-grabbing-fails-try-again-over-0..patch;
-+      sha256 = "0zv8pfvadqy26cc3cxlyva3zrk5ai4mdzmv3m9kiqxmbmn8v04fi";
-     })
-   ];
- 
+Attempted: grml-zsh-config
+
+Partial log (click to expand)
+```
+TXT2TAGS grmlzshrc.t2t > grmlzshrc.5
+TXT2TAGS grmlzshrc.t2t > grmlzshrc.html
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/k0a31r3cy49bqxfkav16vyvaa7zf8glk-grml-zsh-config-0.15.0
+gzipping man pages under /nix/store/k0a31r3cy49bqxfkav16vyvaa7zf8glk-grml-zsh-config-0.15.0/share/man/
+strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/k0a31r3cy49bqxfkav16vyvaa7zf8glk-grml-zsh-config-0.15.0
+checking for references to /build in /nix/store/k0a31r3cy49bqxfkav16vyvaa7zf8glk-grml-zsh-config-0.15.0...
+/nix/store/k0a31r3cy49bqxfkav16vyvaa7zf8glk-grml-zsh-config-0.15.0
+```
