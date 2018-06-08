@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.pyezminc: init at 1.2
-Date: Thu, 07 Jun 2018 16:25:53 +0000
-Message-ID: <41086.merged.1528388753@nixpkgs.nixlore.dev>
-In-Reply-To: <41086@nixpkgs.nixlore.dev>
-References: <41086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: 0.4.6 -> 0.4.8
+Date: Fri, 08 Jun 2018 12:12:20 +0000
+Message-ID: <41094.c395742155@nixpkgs.nixlore.dev>
+In-Reply-To: <41094@nixpkgs.nixlore.dev>
+References: <41094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41086
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41094#issuecomment-395742155
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de4cbd048834f17e1143762be6df300d552cc80b.
+Should be possible now since we merged rustc 1.26.2
