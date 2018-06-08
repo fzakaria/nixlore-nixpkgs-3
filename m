@@ -1,20 +1,22 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move from GitHub long-term
-Date: Fri, 08 Jun 2018 21:32:22 +0000
-Message-ID: <41448.c395896982@nixpkgs.nixlore.dev>
-In-Reply-To: <41448@nixpkgs.nixlore.dev>
-References: <41448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Haproxy 1.8.9
+Date: Fri, 08 Jun 2018 21:32:26 +0000
+Message-ID: <41466.c395897000@nixpkgs.nixlore.dev>
+In-Reply-To: <41466@nixpkgs.nixlore.dev>
+References: <41466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-395896982
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41466#issuecomment-395897000
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linux work happens over clean Git, and mail list.
-Emacs through Git and old Savannah.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41466&attempt_id=93a83e37-1877-44cb-97d4-a3c8efa632b5)
 
-Besides GIT - they are developed on legacy workflows. Which slows development or lessens volume of contributions/contributors.
+Attempted: haproxy
 
-And since development processes of GitLab are using GitLab itself - it makes productivity progression correspond to a power function. `f(x) = cx^n`
+Partial log (click to expand)
+```
+/nix/store/04vnsms7jsxnqa2026whq5azx7wqcb5q-haproxy-1.8.9
+```
