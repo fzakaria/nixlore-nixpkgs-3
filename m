@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 13.0.2 -> 13.0.3
-Date: Fri, 08 Jun 2018 09:18:24 +0000
-Message-ID: <41666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 13.0.2 -> 13.0.3
+Date: Fri, 08 Jun 2018 09:18:25 +0000
+Message-ID: <41666.patch.624a58c84c2d@nixpkgs.nixlore.dev>
+In-Reply-To: <41666@nixpkgs.nixlore.dev>
+References: <41666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41666/commits/624a58c84c2d47827cd86d908af3c60190a377c3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 13.0.3 with grep in /nix/store/hbps5w1zb88icnpqdpix29yx24hcf3ww-nextcloud-13.0.3
 - directory tree listing: https://gist.github.com/feec7566b2d989d0e2f4a1870b1bb899
 - du listing: https://gist.github.com/52d6f78c92d6b0bbd7179d3ed6da3d75
-
-
-meta.description for nextcloud is: '"Sharing solution for files, calendars, contacts and more"'.
-
-cc @schneefux @bachp for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 624a58c84c2d47827cd86d908af3c60190a377c3 && nix-shell --pure -I nixpkgs=. -p nextcloud
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41666
-base-commit: 2f79089553bb9324acb292050ab34cfa09e20051
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 7513d3c71d2b..fb43643f9038 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name= "nextcloud-${version}";
+-  version = "13.0.2";
++  version = "13.0.3";
+ 
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
+-    sha256 = "0zf4z4cn4wwsybxirvzyk7l6xjw9gkc60lzm8jqz9aak3a5gk5kk";
++    sha256 = "1r4k3vbjxm07mlm430hmp61dx052ikgzw0bqlmg09p8011a6fdhq";
+   };
+ 
+   installPhase = ''
