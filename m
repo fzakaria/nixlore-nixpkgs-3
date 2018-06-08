@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ngspice: 27 -> 28
-Date: Fri, 08 Jun 2018 09:31:22 +0000
-Message-ID: <41668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ngspice: 27 -> 28
+Date: Fri, 08 Jun 2018 09:31:23 +0000
+Message-ID: <41668.patch.8195e37c14b1@nixpkgs.nixlore.dev>
+In-Reply-To: <41668@nixpkgs.nixlore.dev>
+References: <41668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41668/commits/8195e37c14b1c40f49604620e1dd58e8dc8d8c84
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,26 @@ These checks were done:
 - found 28 with grep in /nix/store/7mjpw971bh37wil41hin4ssn290wr3ad-ngspice-28
 - directory tree listing: https://gist.github.com/890c9d6d1b1aa9e86b2f4c8ddf86a36d
 - du listing: https://gist.github.com/099b236d47fee839749355d18a841493
-
-
-meta.description for ngspice is: '"The Next Generation Spice (Electronic Circuit Simulator)"'.
-
-cc @bgamari @viric @rongcuid for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8195e37c14b1c40f49604620e1dd58e8dc8d8c84 && nix-shell --pure -I nixpkgs=. -p ngspice
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41668
-base-commit: 2f79089553bb9324acb292050ab34cfa09e20051
+ pkgs/applications/science/electronics/ngspice/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/ngspice/default.nix b/pkgs/applications/science/electronics/ngspice/default.nix
+index 96025e8faa62..73e770b63e2d 100644
+--- a/pkgs/applications/science/electronics/ngspice/default.nix
++++ b/pkgs/applications/science/electronics/ngspice/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, readline, bison, flex, libX11, libICE, libXaw, libXext, fftw}:
+ 
+ stdenv.mkDerivation {
+-  name = "ngspice-27";
++  name = "ngspice-28";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/ngspice/ngspice-27.tar.gz";
+-    sha256 = "15862npsy5sj56z5yd1qiv3y0fgicrzj7wwn8hbcy89fgbawf20c";
++    url = "mirror://sourceforge/ngspice/ngspice-28.tar.gz";
++    sha256 = "0rnz2rdgyav16w7wfn3sfrk2lwvvgz1fh0l9107zkcldijklz04l";
+   };
+ 
+   nativeBuildInputs = [ flex bison ];
