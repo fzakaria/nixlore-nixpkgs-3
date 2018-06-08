@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libupnp: 1.6.21 -> 1.8.3
-Date: Fri, 08 Jun 2018 12:00:46 +0000
-Message-ID: <41684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libupnp: 1.6.21 -> 1.8.3
+Date: Fri, 08 Jun 2018 12:00:47 +0000
+Message-ID: <41684.patch.8313adb8df5b@nixpkgs.nixlore.dev>
+In-Reply-To: <41684@nixpkgs.nixlore.dev>
+References: <41684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41684/commits/8313adb8df5b66f701f5d905f8ac364c33138144
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,27 @@ These checks were done:
 - found 1.8.3 with grep in /nix/store/ymhnn5lpxcs62nkzd1m42yaqqa7iwy66-libupnp-1.8.3
 - directory tree listing: https://gist.github.com/c259447b3ed649aa6f8b474103c44f2c
 - du listing: https://gist.github.com/4c95913fe86ccf5adf874748002bc31d
-
-
-meta.description for libupnp is: '"libupnp, an open source UPnP development kit for Linux"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8313adb8df5b66f701f5d905f8ac364c33138144 && nix-shell --pure -I nixpkgs=. -p libupnp
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41684
-base-commit: 72f07e74f3bcac0635b880fecbd45c17938a6368
+ pkgs/development/libraries/pupnp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pupnp/default.nix b/pkgs/development/libraries/pupnp/default.nix
+index fd738faf5074..018a57ad0571 100644
+--- a/pkgs/development/libraries/pupnp/default.nix
++++ b/pkgs/development/libraries/pupnp/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libupnp-${version}";
+-  version = "1.6.21";
++  version = "1.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mrjimenez";
+     repo = "pupnp";
+     rev = "release-${version}";
+-    sha256 = "07ksfhadinaa20542gblrxi9pqz0v6y70a836hp3qr4037id4nm9";
++    sha256 = "1w0kfq1pg3y2wl6gwkm1w872g0qz29w1z9wj08xxmwnk5mkpvsrl";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
