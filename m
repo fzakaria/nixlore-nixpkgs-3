@@ -1,70 +1,77 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libbytesize: init at 1.3
-Date: Fri, 08 Jun 2018 20:46:46 +0000
-Message-ID: <41723.patch.6d4069964f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] volume_key: init at 0.3.9
+Date: Fri, 08 Jun 2018 20:46:47 +0000
+Message-ID: <41723.patch.f78ca4715b39@nixpkgs.nixlore.dev>
 In-Reply-To: <41723@nixpkgs.nixlore.dev>
 References: <41723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723/commits/6d4069964f6c1db91fa674bdc0798dde065092db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723/commits/f78ca4715b39c0c4924451d1e5bf9e497604a77f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libbytesize/default.nix         | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/libbytesize/default.nix
+ .../libraries/volume-key/default.nix          | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/libraries/volume-key/default.nix
 
-diff --git a/pkgs/development/libraries/libbytesize/default.nix b/pkgs/development/libraries/libbytesize/default.nix
+diff --git a/pkgs/development/libraries/volume-key/default.nix b/pkgs/development/libraries/volume-key/default.nix
 new file mode 100644
-index 000000000000..f1dcf60b3b94
+index 000000000000..53faf07623e9
 --- /dev/null
-+++ b/pkgs/development/libraries/libbytesize/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, gettext
-+, gtk-doc, libxslt, docbook_xml_dtd_43, docbook_xsl
-+, python3, pcre, gmp, mpfr
++++ b/pkgs/development/libraries/volume-key/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchgit, fetchpatch, autoreconfHook, pkgconfig, gettext, python2
++, swig, glib, utillinux, cryptsetup, nss, gpgme
 +}:
 +
 +let
-+  version = "1.3";
++  version = "0.3.10";
 +in stdenv.mkDerivation rec {
-+  name = "libbytesize-${version}";
++  name = "volume_key-${version}";
 +
-+  src = fetchFromGitHub {
-+    owner = "storaged-project";
-+    repo = "libbytesize";
-+    rev = version;
-+    sha256 = "1ys5d8rya8x4q34gn1hr96z7797s9gdzah0y0d7g84x5x6k50p30";
++  src = fetchgit {
++    url = https://pagure.io/volume_key.git;
++    rev = "ece1ce305234da454e330905c615ec474d9781c5";
++    sha256 = "16qdi5s6ycsh0iyc362gly7ggrwamky8i0zgbd4ajp3ymk9vqdva";
 +  };
 +
-+  outputs = [ "out" "dev" "devdoc" ];
++  outputs = [ "out" "man" "dev" ];
 +
-+  nativeBuildInputs = [ autoreconfHook pkgconfig gettext gtk-doc libxslt docbook_xml_dtd_43 docbook_xsl python3 ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig gettext python2 swig ];
 +
-+  buildInputs = [ pcre gmp mpfr ];
++  buildInputs = [ glib cryptsetup nss utillinux gpgme ];
++
++  patches = [
++    # Use pkg-config for locating Python.h
++    # https://pagure.io/volume_key/pull-request/12
++    (fetchpatch {
++      url = https://pagure.io/fork/cathay4t/volume_key/c/8eda66d3b734ea335e37cf9d7d173b9e8ebe2fd9.patch;
++      sha256 = "01lr1zijk0imkk681zynm4w5ad3y6c9vdrmrzaib7w7ima75iczr";
++    })
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A tiny library providing a C “class” for working with arbitrary big sizes in bytes";
-+    homepage = src.meta.homepage;
-+    license = licenses.lgpl2Plus;
++    description = "A library for manipulating storage volume encryption keys and storing them separately from volumes to handle forgotten passphrases, and the associated command-line tool";
++    homepage = https://pagure.io/volume_key/;
++    license = licenses.gpl2;
 +    maintainers = with maintainers; [];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc48df43f404..7f7859000567 100644
+index 7f7859000567..5ad6cda7b11c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9798,6 +9798,8 @@ with pkgs;
+@@ -5512,6 +5512,8 @@ with pkgs;
  
-   libburn = callPackage ../development/libraries/libburn { };
+   vobsub2srt = callPackage ../tools/cd-dvd/vobsub2srt { };
  
-+  libbytesize = callPackage ../development/libraries/libbytesize { };
++  volume_key = callPackage ../development/libraries/volume-key { };
 +
-   libcaca = callPackage ../development/libraries/libcaca {
-     inherit (xorg) libX11 libXext;
-   };
+   vorbisgain = callPackage ../tools/misc/vorbisgain { };
+ 
+   vpnc = callPackage ../tools/networking/vpnc { };
