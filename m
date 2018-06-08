@@ -1,27 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "i-am-the-slime" <i-am-the-slime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dylibbundler: init
-Date: Fri, 08 Jun 2018 12:24:10 +0000
-Message-ID: <41517.rc194040238@nixpkgs.nixlore.dev>
-In-Reply-To: <41517.rc193604489@nixpkgs.nixlore.dev>
-References: <41517@nixpkgs.nixlore.dev> <41517.rc193604489@nixpkgs.nixlore.dev>
+Subject: Re: GCC fails because argument list created by nix is too long
+Date: Fri, 08 Jun 2018 12:40:17 +0000
+Message-ID: <41340.c395748551@nixpkgs.nixlore.dev>
+In-Reply-To: <41340@nixpkgs.nixlore.dev>
+References: <41340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41517#discussion_r194040238
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-395748551
+X-GitHub-Login: i-am-the-slime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/dylibbundler/default.nix b/pkgs/tools/misc/dylibbundler/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src  = fetchFromGitHub {
-> +    owner  = "auriamg";
-> +    repo   = "/macdylibbundler";
-> +    rev    = "a59987097d970d45473ae3383cec9c8f78cf556c";
-> +    sha256 = "13pqzlm6lhbndw1ij3bpkhcl5va519552hfavff7pyifgk6liz6z";
-> +  };
-> +
-> +  installPhase = ''
-
-Thanks - fixed.
+So is there a workaround/trick how I can build a stack project now? Can I downgrade the version of something?
