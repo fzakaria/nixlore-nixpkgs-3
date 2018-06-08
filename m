@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxc: 3.0.0 -> 3.0.1
-Date: Fri, 08 Jun 2018 10:43:58 +0000
-Message-ID: <41672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxc: 3.0.0 -> 3.0.1
+Date: Fri, 08 Jun 2018 10:43:59 +0000
+Message-ID: <41672.patch.ebf5de7467e1@nixpkgs.nixlore.dev>
+In-Reply-To: <41672@nixpkgs.nixlore.dev>
+References: <41672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41672/commits/ebf5de7467e11c5ee90c70b534ea3b20b158afe1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -48,25 +50,25 @@ These checks were done:
 - found 3.0.1 with grep in /nix/store/x6894sbycq6n355c9nflvf51c5wl5b4a-lxc-3.0.1
 - directory tree listing: https://gist.github.com/99239516868c9c02f18f88c0399aa8f1
 - du listing: https://gist.github.com/60d07821cb31145506d2cba9745bbe7d
-
-
-meta.description for lxc is: '"Userspace tools for Linux Containers, a lightweight virtualization system"'.
-
-cc @wkennington @globin @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ebf5de7467e11c5ee90c70b534ea3b20b158afe1 && nix-shell --pure -I nixpkgs=. -p lxc
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41672
-base-commit: 47529594e4dbc02ab31d30df608bff0cc991b869
+ pkgs/os-specific/linux/lxc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
+index 1b15edcc923c..491f89f3cb44 100644
+--- a/pkgs/os-specific/linux/lxc/default.nix
++++ b/pkgs/os-specific/linux/lxc/default.nix
+@@ -9,11 +9,11 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "lxc-${version}";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src = fetchurl {
+     url = "https://linuxcontainers.org/downloads/lxc/lxc-${version}.tar.gz";
+-    sha256 = "12ldpkd17cy6fg7z1icr91cfs86jkkrsj61b6wdj0l7h4x624c32";
++    sha256 = "1nyml98k28sc5sda0260cmby4irkpnhpwgmx4yhqy10wpr4nr625";
+   };
+ 
+   nativeBuildInputs = [
