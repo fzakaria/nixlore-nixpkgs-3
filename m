@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owl-lisp: 0.1.15 -> 0.1.16
-Date: Fri, 08 Jun 2018 08:39:22 +0000
-Message-ID: <41663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owl-lisp: 0.1.15 -> 0.1.16
+Date: Fri, 08 Jun 2018 08:39:23 +0000
+Message-ID: <41663.patch.b7edc2b30e13@nixpkgs.nixlore.dev>
+In-Reply-To: <41663@nixpkgs.nixlore.dev>
+References: <41663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41663/commits/b7edc2b30e13cc30ccea951dec2e4c72e7dc2988
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 0.1.16 with grep in /nix/store/w56xh2wbvj0f9f7cs7px7jrwkw6lcb9q-owl-lisp-0.1.16
 - directory tree listing: https://gist.github.com/b4c2aa74b73f2272f18b1a116c55897a
 - du listing: https://gist.github.com/c130a766b1c674ed98f2f4e109186fe3
-
-
-meta.description for owl-lisp is: '"A functional lisp"'.
-
-cc @peterhoeg for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b7edc2b30e13cc30ccea951dec2e4c72e7dc2988 && nix-shell --pure -I nixpkgs=. -p owl-lisp
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41663
-base-commit: 0d1dee0dae3520d71ce10c31499bdd27a762b36d
+ pkgs/development/compilers/owl-lisp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/owl-lisp/default.nix b/pkgs/development/compilers/owl-lisp/default.nix
+index ee076acd8b17..ccd149bbb404 100644
+--- a/pkgs/development/compilers/owl-lisp/default.nix
++++ b/pkgs/development/compilers/owl-lisp/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "owl-lisp-${version}";
+-  version = "0.1.15";
++  version = "0.1.16";
+ 
+   src = fetchFromGitHub {
+     owner  = "aoh";
+     repo   = "owl-lisp";
+     rev    = "v${version}";
+-    sha256 = "0pczmra2x6icyz6b6g66pp5ij83cq4wszg0ssw8qm7a5314kxkq4";
++    sha256 = "1qp6p48bmlyn83rqi6k3d098dg4cribavg5rd4x17z37i181vxvj";
+   };
+ 
+   nativeBuildInputs = [ which ];
