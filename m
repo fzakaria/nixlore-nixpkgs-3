@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ookhoi" <ookhoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz-icu: 1.7.6 -> 1.8.0
-Date: Fri, 08 Jun 2018 15:27:41 +0000
-Message-ID: <41690.c395796878@nixpkgs.nixlore.dev>
-In-Reply-To: <41690@nixpkgs.nixlore.dev>
-References: <41690@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_cups-not-found_-_"error:_cannot_download_cups-2.2.6?= =?utf-8?q?-source.tar.gz_fro=E2=80=A6?=
+Date: Fri, 08 Jun 2018 15:28:02 +0000
+Message-ID: <41707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41690#issuecomment-395796878
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41707
+X-GitHub-Login: ookhoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41690&attempt_id=4015b43b-7968-4e95-9499-76ecaf2826b3)
+…m any mirror"
 
-Attempted: harfbuzz-icu
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/vd7068hkppyaca6f3lv7di5bz6cag234-harfbuzz-icu-1.8.0-dev
-shrinking /nix/store/vd7068hkppyaca6f3lv7di5bz6cag234-harfbuzz-icu-1.8.0-dev/bin/hb-ot-shape-closure
-shrinking /nix/store/vd7068hkppyaca6f3lv7di5bz6cag234-harfbuzz-icu-1.8.0-dev/bin/hb-subset
-shrinking /nix/store/vd7068hkppyaca6f3lv7di5bz6cag234-harfbuzz-icu-1.8.0-dev/bin/hb-shape
-shrinking /nix/store/vd7068hkppyaca6f3lv7di5bz6cag234-harfbuzz-icu-1.8.0-dev/bin/hb-view
-strip is /nix/store/3ki967c3ij4zi1q9ycc3g1vfwr608nrb-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vd7068hkppyaca6f3lv7di5bz6cag234-harfbuzz-icu-1.8.0-dev/lib  /nix/store/vd7068hkppyaca6f3lv7di5bz6cag234-harfbuzz-icu-1.8.0-dev/bin
-patching script interpreter paths in /nix/store/vd7068hkppyaca6f3lv7di5bz6cag234-harfbuzz-icu-1.8.0-dev
-checking for references to /build in /nix/store/vd7068hkppyaca6f3lv7di5bz6cag234-harfbuzz-icu-1.8.0-dev...
-/nix/store/ag28n3pql4fpj71z8ygy5fh56vc4ml5b-harfbuzz-icu-1.8.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41707
+base-commit: 53af41d3017d84359bb1fde51218bac946181a11
