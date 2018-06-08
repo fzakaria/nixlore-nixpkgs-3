@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.22.5 -> 0.22.6
-Date: Fri, 08 Jun 2018 08:26:37 +0000
-Message-ID: <41634.c395688615@nixpkgs.nixlore.dev>
-In-Reply-To: <41634@nixpkgs.nixlore.dev>
-References: <41634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pynac: 0.7.19 -> 0.7.21
+Date: Fri, 08 Jun 2018 08:27:46 +0000
+Message-ID: <41662.c395688920@nixpkgs.nixlore.dev>
+In-Reply-To: <41662@nixpkgs.nixlore.dev>
+References: <41662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41634#issuecomment-395688615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41662#issuecomment-395688920
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41634&attempt_id=9d3c693e-a2fa-4429-8fcc-0477c01af0e5)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41662&attempt_id=360c372c-bb41-4669-a46a-5edadc0566e4)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: ponyc, pony-stable
+The following builds were skipped because they don't evaluate on x86_64-darwin: pynac
 
 Partial log (click to expand)
 ```
