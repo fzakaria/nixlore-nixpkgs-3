@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerline-rs: 0.1.7 -> 0.1.8
-Date: Sat, 09 Jun 2018 06:29:16 +0000
-Message-ID: <41736.c395944556@nixpkgs.nixlore.dev>
-In-Reply-To: <41736@nixpkgs.nixlore.dev>
-References: <41736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiscamera: Init at 0.9.1
+Date: Sat, 09 Jun 2018 06:30:48 +0000
+Message-ID: <41738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41736#issuecomment-395944556
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41738
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41736&attempt_id=38850146-bfa8-4166-b9fd-667eceec1544)
+###### Motivation for this change
 
-Attempted: powerline-rs
+Linux uvc drivers for the imaging source camera.
 
-Partial log (click to expand)
-```
+###### Things done
 
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/d3kdxlpp7r0l25i3jr0mzf30r11bnm71-powerline-rs-0.1.8
-shrinking /nix/store/d3kdxlpp7r0l25i3jr0mzf30r11bnm71-powerline-rs-0.1.8/bin/powerline-rs
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d3kdxlpp7r0l25i3jr0mzf30r11bnm71-powerline-rs-0.1.8/bin
-patching script interpreter paths in /nix/store/d3kdxlpp7r0l25i3jr0mzf30r11bnm71-powerline-rs-0.1.8
-checking for references to /build in /nix/store/d3kdxlpp7r0l25i3jr0mzf30r11bnm71-powerline-rs-0.1.8...
-/nix/store/d3kdxlpp7r0l25i3jr0mzf30r11bnm71-powerline-rs-0.1.8
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41738
+base-commit: fff4f5ad9521f8b606179deb5bd575cf1c1dd54e
