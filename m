@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: 1.0.44 -> 2.0.0
-Date: Sat, 09 Jun 2018 20:26:49 +0000
-Message-ID: <41695.c395996364@nixpkgs.nixlore.dev>
-In-Reply-To: <41695@nixpkgs.nixlore.dev>
-References: <41695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb, mariadb.connector-c: fix source URLs
+Date: Sat, 09 Jun 2018 20:31:50 +0000
+Message-ID: <41767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41695#issuecomment-395996364
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41767
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41695&attempt_id=8f52fd9a-d327-4c68-bf3b-20b5f2f6c9fe)
+mariadb.org appears to be down; mariadb.com and github still have the source
+tarballs, though.
 
-Attempted: keybase
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/53j1wbbir5qswpgfz1qg3125w6x1akin-keybase-2.0.0/share/go/src/github.com/keybase/client/packaging/linux/deb/package_binaries.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/53j1wbbir5qswpgfz1qg3125w6x1akin-keybase-2.0.0/share/go/src/github.com/keybase/client/packaging/linux/test_all_credentials.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/53j1wbbir5qswpgfz1qg3125w6x1akin-keybase-2.0.0/share/go/src/github.com/keybase/client/packaging/linux/build_and_push_packages.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/53j1wbbir5qswpgfz1qg3125w6x1akin-keybase-2.0.0/share/go/src/github.com/keybase/client/packaging/linux/post_install.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/53j1wbbir5qswpgfz1qg3125w6x1akin-keybase-2.0.0/share/go/src/github.com/keybase/client/packaging/linux/docker_build.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/53j1wbbir5qswpgfz1qg3125w6x1akin-keybase-2.0.0/share/go/src/github.com/keybase/client/packaging/linux/run_keybase: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/53j1wbbir5qswpgfz1qg3125w6x1akin-keybase-2.0.0/share/go/src/github.com/keybase/client/packaging/linux/build_binaries.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/53j1wbbir5qswpgfz1qg3125w6x1akin-keybase-2.0.0/share/go/src/github.com/keybase/client/packaging/linux/inside_docker_main.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/53j1wbbir5qswpgfz1qg3125w6x1akin-keybase-2.0.0...
-/nix/store/578r8q0883mf52xc0b1vp203j15rs3r1-keybase-2.0.0-bin
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41767
+base-commit: 4b58e6134fed546ddfbe6fded6bccb425b32ddda
