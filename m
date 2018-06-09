@@ -1,15 +1,16 @@
 From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mbedtls: cmake&ninja, threading, clean-up; hiawatha: options, Nix mbedtls
-Date: Sat, 09 Jun 2018 17:24:07 +0000
-Message-ID: <41722.c395985480@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jun 2018 17:25:24 +0000
+Message-ID: <41722.c395985559@nixpkgs.nixlore.dev>
 In-Reply-To: <41722@nixpkgs.nixlore.dev>
 References: <41722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#issuecomment-395985480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#issuecomment-395985559
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calling maintainer @fpletz. Hello!
+@jtojnar.
+Please, can you say your word on this one.
