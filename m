@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: doc: explain assert condition -> package != null;
-Date: Sat, 09 Jun 2018 19:30:05 +0000
-Message-ID: <41650.closed.1528572605@nixpkgs.nixlore.dev>
-In-Reply-To: <41650@nixpkgs.nixlore.dev>
-References: <41650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hello-unfree: init at 1.0
+Date: Sat, 09 Jun 2018 19:51:30 +0000
+Message-ID: <41763.c395994358@nixpkgs.nixlore.dev>
+In-Reply-To: <41763@nixpkgs.nixlore.dev>
+References: <41763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41650
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41763#issuecomment-395994358
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> variable $src or $srcs should point to the source
+
+Fixed, thanks!
+
+(Every second time I get lazy "It's fine, it worked before the rebase." something breaks.)
