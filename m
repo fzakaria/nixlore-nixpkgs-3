@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planner: 20170429 -> split (into three versions)
-Date: Sat, 02 Jun 2018 11:21:28 +0000
-Message-ID: <25771.c394079759@nixpkgs.nixlore.dev>
-In-Reply-To: <25771@nixpkgs.nixlore.dev>
-References: <25771@nixpkgs.nixlore.dev>
+Subject: Re: BIND server is broken with seccomp enabled
+Date: Sat, 09 Jun 2018 14:10:03 +0000
+Message-ID: <25645.c395972151@nixpkgs.nixlore.dev>
+In-Reply-To: <25645@nixpkgs.nixlore.dev>
+References: <25645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25771#issuecomment-394079759
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25645#issuecomment-395972151
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like https://gitlab.com/amiloradovsky/planner/commit/23699814d5cc425b89baa20236a802f28dca7c2c has been merged upstream, so unofficial is no longer needed. It does not make much sense sense to publish ancient stable versions, I would just bump the `rev` of `planner` and add the extra features there.
+@fpletz just a heads up, BIND is dropping seccomp support: https://gitlab.isc.org/isc-projects/bind9/issues/93
