@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duplicati: add port and datafolder options
-Date: Sat, 09 Jun 2018 04:29:49 +0000
-Message-ID: <41057.merged.1528518589@nixpkgs.nixlore.dev>
-In-Reply-To: <41057@nixpkgs.nixlore.dev>
-References: <41057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: 0.4.6 -> 0.4.8
+Date: Sat, 09 Jun 2018 04:32:02 +0000
+Message-ID: <41094.c395938874@nixpkgs.nixlore.dev>
+In-Reply-To: <41094@nixpkgs.nixlore.dev>
+References: <41094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41057
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41094#issuecomment-395938874
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8219b4a7ab2bf4aa3b84b024e81be799ae02a313.
+Sorry for being so late once again, had to head off to bed. Timezones suck. Disabled tests since I don't have any anyway
