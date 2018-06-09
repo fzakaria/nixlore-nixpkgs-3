@@ -1,38 +1,42 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] aria2: 1.33.1 -> 1.34.0
-Date: Sat, 09 Jun 2018 15:30:34 +0000
-Message-ID: <41759.patch.2060ac6c79aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] tcsh: patch to fix w/musl
+Date: Sat, 09 Jun 2018 15:30:35 +0000
+Message-ID: <41759.patch.5b787eba2560@nixpkgs.nixlore.dev>
 In-Reply-To: <41759@nixpkgs.nixlore.dev>
 References: <41759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41759/commits/2060ac6c79aa1975e3cf9924248fc9aeea71f42d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41759/commits/5b787eba2560086070d96e4ce82ea10ce66add2e
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/aria2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/tcsh/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/aria2/default.nix b/pkgs/tools/networking/aria2/default.nix
-index 29186906d27b..87725f51a7fb 100644
---- a/pkgs/tools/networking/aria2/default.nix
-+++ b/pkgs/tools/networking/aria2/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/shells/tcsh/default.nix b/pkgs/shells/tcsh/default.nix
+index da76e2c3027a..1dc966559560 100644
+--- a/pkgs/shells/tcsh/default.nix
++++ b/pkgs/shells/tcsh/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl
++{ stdenv, fetchurl, fetchpatch
+ , ncurses }:
  
  stdenv.mkDerivation rec {
-   name = "aria2-${version}";
--  version = "1.33.1";
-+  version = "1.34.0";
+@@ -16,6 +16,13 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "aria2";
-     repo = "aria2";
-     rev = "release-${version}";
--    sha256 = "0ai84ijgsvnixwhxkj8if2mj9hcg2a41w81vy8bdvi89h3bmq9zf";
-+    sha256 = "0hwqnjyszasr6049vr5mn48slb48v5kw39cbpbxa68ggmhj9bw6m";
-   };
+   buildInputs = [ ncurses ];
  
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
++  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl
++    (fetchpatch {
++      name = "sysmalloc.patch";
++      url = "https://git.alpinelinux.org/cgit/aports/plain/community/tcsh/001-sysmalloc.patch?id=184585c046cdd56512f1a76e426dd799b368f8cf";
++      sha256 = "1qc6ydxhdfizsbkaxhpn3wib8sfphrw10xnnsxx2prvzg9g2zp67";
++    });
++
+   meta = with stdenv.lib;{
+     description = "An enhanced version of the Berkeley UNIX C shell (csh)";
+     longDescription = ''
