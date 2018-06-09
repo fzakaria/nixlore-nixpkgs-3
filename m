@@ -1,29 +1,42 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tcsh: patch to fix w/musl
-Date: Sat, 09 Jun 2018 07:50:55 +0000
-Message-ID: <41740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tcsh: patch to fix w/musl
+Date: Sat, 09 Jun 2018 07:50:56 +0000
+Message-ID: <41740.patch.5b787eba2560@nixpkgs.nixlore.dev>
+In-Reply-To: <41740@nixpkgs.nixlore.dev>
+References: <41740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41740/commits/5b787eba2560086070d96e4ce82ea10ce66add2e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor fixup from Alpine, crashes otherwise.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/tcsh/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41740
-base-commit: 0e07efa3c53b588dcd2efca8fafb35c779869d4e
+diff --git a/pkgs/shells/tcsh/default.nix b/pkgs/shells/tcsh/default.nix
+index da76e2c3027a..1dc966559560 100644
+--- a/pkgs/shells/tcsh/default.nix
++++ b/pkgs/shells/tcsh/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl
++{ stdenv, fetchurl, fetchpatch
+ , ncurses }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,6 +16,13 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ncurses ];
+ 
++  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl
++    (fetchpatch {
++      name = "sysmalloc.patch";
++      url = "https://git.alpinelinux.org/cgit/aports/plain/community/tcsh/001-sysmalloc.patch?id=184585c046cdd56512f1a76e426dd799b368f8cf";
++      sha256 = "1qc6ydxhdfizsbkaxhpn3wib8sfphrw10xnnsxx2prvzg9g2zp67";
++    });
++
+   meta = with stdenv.lib;{
+     description = "An enhanced version of the Berkeley UNIX C shell (csh)";
+     longDescription = ''
