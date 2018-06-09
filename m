@@ -1,31 +1,42 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: file 5.33 confuses ELF shared libraries as executables [was: patchelf: cannot find section .interp on Citrix Receiver after some upgrades]
-Date: Sat, 09 Jun 2018 13:29:53 +0000
-Message-ID: <41729.c395969425@nixpkgs.nixlore.dev>
-In-Reply-To: <41729@nixpkgs.nixlore.dev>
-References: <41729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtiff: 4.0.9 update patches
+Date: Sat, 09 Jun 2018 13:33:03 +0000
+Message-ID: <41753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41729#issuecomment-395969425
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41753
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Narrowed it down to `file: 5.32 -> 5.33`  #39063
+###### Motivation for this change
 
-Before:
+Get libtiff on the same patch level as Debian. The imported patch file contains:
 
-```
-$ nix-shell --pure -p file --command 'file /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libc-2.27.so'
-/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libc-2.27.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ld-linux-x86-64.so.2, BuildID[sha1]=da1a3d5c1cb27f3595f5c7679f747fb062f6a109, for GNU/Linux 2.6.32, not stripped
-```
+CVE-2017-9935
+CVE-2017-11613
+CVE-2017-17095
+CVE-2017-18013
+CVE-2018-5784
+CVE-2018-7456
 
-After:
-```
-$ nix-shell --pure -p file --command 'file /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libc-2.27.so'
-/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libc-2.27.so: ELF 64-bit LSB pie executable x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ld-linux-x86-64.so.2, BuildID[sha1]=da1a3d5c1cb27f3595f5c7679f747fb062f6a109, for GNU/Linux 2.6.32, not stripped
-                                                                                            ^^^^^^^^^^
-```
+Re #41750 (release 17.09)
 
-Note `ELF 64-bit LSB shared object` vs `ELF 64-bit LSB pie executable`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41753
+base-commit: cbfcc93ee0662a94306b518dca0b3e09cd8bf88b
