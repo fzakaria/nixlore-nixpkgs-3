@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb, mariadb.connector-c: fix source URLs
-Date: Sat, 09 Jun 2018 21:54:32 +0000
-Message-ID: <41767.c396001322@nixpkgs.nixlore.dev>
-In-Reply-To: <41767@nixpkgs.nixlore.dev>
-References: <41767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kontemplate: 1.5.0 -> 1.6.0
+Date: Sat, 09 Jun 2018 21:56:39 +0000
+Message-ID: <41766.c396001434@nixpkgs.nixlore.dev>
+In-Reply-To: <41766@nixpkgs.nixlore.dev>
+References: <41766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41767#issuecomment-396001322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41766#issuecomment-396001434
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41767&attempt_id=48e866df-1cca-452e-a55d-a918cf953fd8)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41766&attempt_id=14fef96f-0c47-4cc6-b153-b2ed602a6a32)
 
-Attempted: mariadb
+Attempted: kontemplate
 
 Partial log (click to expand)
 ```
-/nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15/bin/wsrep_sst_mysqldump: interpreter directive changed from "/bin/bash -ue" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash -ue"
-/nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15/bin/wsrep_sst_rsync: interpreter directive changed from "/bin/sh -ue" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/sh -ue"
-/nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15/bin/wsrep_sst_xtrabackup: interpreter directive changed from "/bin/bash -ue" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash -ue"
-/nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15/bin/wsrep_sst_xtrabackup-v2: interpreter directive changed from "/bin/bash -ue" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash -ue"
-/nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15/bin/wsrep_sst_mariabackup: interpreter directive changed from "/bin/bash -ue" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash -ue"
-/nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15/bin/mariadb-service-convert: interpreter directive changed from "/bin/bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
-/nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15/bin/galera_new_cluster: interpreter directive changed from "/bin/sh" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/sh"
-/nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15/bin/galera_recovery: interpreter directive changed from "/bin/sh" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/sh"
-/nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15/etc/mysql/init.d/mysql: interpreter directive changed from "/bin/sh" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/926dql0lnvg8dd6dapjvhndhf4bv97ba-mariadb-10.2.15...
+shrinking /nix/store/8061r7k1z3g2qj3vba27g5j0nc21z75f-kontemplate-1.6.0-bin/bin/kontemplate
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8061r7k1z3g2qj3vba27g5j0nc21z75f-kontemplate-1.6.0-bin/bin
+patching script interpreter paths in /nix/store/8061r7k1z3g2qj3vba27g5j0nc21z75f-kontemplate-1.6.0-bin
+checking for references to /build in /nix/store/8061r7k1z3g2qj3vba27g5j0nc21z75f-kontemplate-1.6.0-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/v5b3dn5pn819lyw19amiixi9phcm7ywb-kontemplate-1.6.0
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/v5b3dn5pn819lyw19amiixi9phcm7ywb-kontemplate-1.6.0
+checking for references to /build in /nix/store/v5b3dn5pn819lyw19amiixi9phcm7ywb-kontemplate-1.6.0...
+/nix/store/8061r7k1z3g2qj3vba27g5j0nc21z75f-kontemplate-1.6.0-bin
 ```
