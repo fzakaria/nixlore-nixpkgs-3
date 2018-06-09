@@ -1,22 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fftw: support multiple src URLs
-Date: Sat, 09 Jun 2018 23:33:48 +0000
-Message-ID: <41773.c396006227@nixpkgs.nixlore.dev>
-In-Reply-To: <41773@nixpkgs.nixlore.dev>
-References: <41773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshd: change location config file
+Date: Sat, 09 Jun 2018 23:35:28 +0000
+Message-ID: <41744.r127381057@nixpkgs.nixlore.dev>
+In-Reply-To: <41744@nixpkgs.nixlore.dev>
+References: <41744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41773#issuecomment-396006227
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41744#pullrequestreview-127381057
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41773&attempt_id=c5aa36b8-089c-450e-ab15-b538f8a75d82)
+Approved.
 
-Attempted: fftw
+The actual file content remains in the nix store, and this is more consistent with `/etc/ssh/ssh_config`
 
-Partial log (click to expand)
-```
-/nix/store/k6s5y6cx2z4jz43hd4fcwvviycc7ln2q-fftw-double-3.3.8
-```
+Reviewed-by: xeji <xeji@users.noreply.github.com>
