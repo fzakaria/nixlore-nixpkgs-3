@@ -1,22 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb, mariadb.connector-c: fix source URLs
-Date: Sat, 09 Jun 2018 20:50:03 +0000
-Message-ID: <41767.c395997886@nixpkgs.nixlore.dev>
-In-Reply-To: <41767@nixpkgs.nixlore.dev>
-References: <41767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.iproute2mac: init at 1.2.1
+Date: Sat, 09 Jun 2018 20:54:13 +0000
+Message-ID: <41768.rc194238766@nixpkgs.nixlore.dev>
+In-Reply-To: <41768.patch.dcdeaa1a2455@nixpkgs.nixlore.dev>
+References: <41768@nixpkgs.nixlore.dev> <41768.patch.dcdeaa1a2455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41767#issuecomment-395997886
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41768#discussion_r194238766
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41767&attempt_id=2a0883cd-a7f0-4db4-a15e-93ea795acae3)
+> diff --git a/pkgs/os-specific/darwin/iproute2mac/default.nix b/pkgs/os-specific/darwin/iproute2mac/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "1n6la7blbxza2m79cpnywsavhzsdv4gzdxrkly4dppyidjg6jy1h";
+> +  };
+> +
+> +  buildInputs = [ python ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/ip.py --replace /usr/bin/python ${python}/bin/python
 
-Attempted: mariadb
-
-Partial log (click to expand)
-```
-/nix/store/5b7r3sgd95hahw3hgm22ib1i4ff4f9s0-mariadb-10.2.15
-```
+Can you also wrap the other commands here? darwin.network_cmds should have them all.
