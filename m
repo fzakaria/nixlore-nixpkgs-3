@@ -1,21 +1,31 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixcw : init at 3.5.1
-Date: Sat, 09 Jun 2018 20:39:57 +0000
-Message-ID: <41747.c395997082@nixpkgs.nixlore.dev>
-In-Reply-To: <41747@nixpkgs.nixlore.dev>
-References: <41747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase: 1.0.44 -> 2.0.0
+Date: Sat, 09 Jun 2018 20:40:58 +0000
+Message-ID: <41695.c395997140@nixpkgs.nixlore.dev>
+In-Reply-To: <41695@nixpkgs.nixlore.dev>
+References: <41695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41747#issuecomment-395997082
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41695#issuecomment-395997140
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Ryan,
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41695&attempt_id=dab23b78-7c1e-4353-9f45-20da88c375d8)
 
-Thanks for looking at my pull request. I'm still new to this.
-Is it possible to update a pull request with a squashed commit
-or to I have to close this pull request and open a new one?
+Attempted: keybase
 
-(Update: Found out myself ! : git push --force)
+Partial log (click to expand)
+```
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/jenkins_test.sh: interpreter directive changed from "/bin/bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
+/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/react-native/android/gradlew: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
+/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/react-native/gobuild.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
+/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/react-native/packageAndBuild.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
+/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/react-native/uploadApp.sh: interpreter directive changed from "/bin/bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0...
+/nix/store/nmq44a5w0g08rxanq71jcbm2ailv0499-keybase-2.0.0-bin
+```
