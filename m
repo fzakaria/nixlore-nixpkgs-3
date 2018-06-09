@@ -1,15 +1,41 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.importify broken
-Date: Sat, 09 Jun 2018 13:03:31 +0000
-Message-ID: <41751.c395967662@nixpkgs.nixlore.dev>
-In-Reply-To: <41751@nixpkgs.nixlore.dev>
-References: <41751@nixpkgs.nixlore.dev>
+Subject: texlive.combined.scheme-full doesn't install biber
+Date: Sat, 09 Jun 2018 13:26:57 +0000
+Message-ID: <41752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41751#issuecomment-395967662
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41752
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that the [`haskellPackages` list](https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/development/haskell-modules/hackage-packages.nix) is auto generated, what are the ways to influence this?
+## Issue description
+
+Installing `texlive.combined.scheme-full` doesn't install biber.  Biber is a part of a normal tex installation, and should be installed if the biblatex package is installed. 
+
+### Steps to reproduce
+
+```
+$ nix-shell -p texlive.combined.scheme-full --pure
+$ biber
+The program ‘biber’ is currently not installed. You can install it by typing:
+  nix-env -iA nixos.biber
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.16.14, NixOS, 18.03.132610.49a6964a425 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(thblt): `""`
+ - channels(root): `"nixos-18.03.132610.49a6964a425"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41752
