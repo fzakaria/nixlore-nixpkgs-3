@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 13.0.2 -> 13.0.3
-Date: Sat, 09 Jun 2018 20:46:32 +0000
-Message-ID: <41666.merged.1528577192@nixpkgs.nixlore.dev>
-In-Reply-To: <41666@nixpkgs.nixlore.dev>
-References: <41666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.iproute2mac: init at 1.2.1
+Date: Sat, 09 Jun 2018 20:47:02 +0000
+Message-ID: <41768.rc194238622@nixpkgs.nixlore.dev>
+In-Reply-To: <41768.rc194238578@nixpkgs.nixlore.dev>
+References: <41768@nixpkgs.nixlore.dev> <41768.rc194238578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41666
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41768#discussion_r194238622
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fff4f5ad9521f8b606179deb5bd575cf1c1dd54e.
+> diff --git a/pkgs/os-specific/darwin/iproute2mac/default.nix b/pkgs/os-specific/darwin/iproute2mac/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    repo = "iproute2mac";
+> +    rev = "v${version}";
+> +    sha256 = "1n6la7blbxza2m79cpnywsavhzsdv4gzdxrkly4dppyidjg6jy1h";
+> +  };
+> +
+> +  buildInputs = [ python ];
+> +
+> +  __impureHostDeps = [
+
+ok, wasn't aware. will strip them out.
