@@ -1,15 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotty: 0.6.0-RC1 -> 0.8.0-RC1
-Date: Sat, 09 Jun 2018 07:32:39 +0000
-Message-ID: <41626.merged.1528529559@nixpkgs.nixlore.dev>
-In-Reply-To: <41626@nixpkgs.nixlore.dev>
-References: <41626@nixpkgs.nixlore.dev>
+Subject: Re: Failing nixos.tests.gnome3 tests block channel update
+Date: Sat, 09 Jun 2018 08:12:52 +0000
+Message-ID: <41616.c395950234@nixpkgs.nixlore.dev>
+In-Reply-To: <41616@nixpkgs.nixlore.dev>
+References: <41616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41626
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41616#issuecomment-395950234
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1417bab036d2683c0df5ea3e7af1af2fe188c1fe.
+After some experiments I don't think there's a problem with the test itself. https://hydra.nixos.org/build/75538093 fails because the gnome3 session reproducibly fails to start in a VM with the slim display manager (which is the default used in the test), while it works fine with lightdm and gdm. Don't know why yet, the logs don't tell much.
+@jtojnar maybe you have an idea ?
+
+I did my experiments on the same revision as the hydra test failure. Cannot test this on current master as some gnome3 packages currently fail to build, so these will have to be fixed first.
