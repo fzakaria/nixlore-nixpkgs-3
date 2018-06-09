@@ -1,20 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperftools: 2.6.3 -> 2.7
-Date: Sat, 09 Jun 2018 07:28:14 +0000
-Message-ID: <41701.c395947591@nixpkgs.nixlore.dev>
-In-Reply-To: <41701@nixpkgs.nixlore.dev>
-References: <41701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Fix "zfs-sync" for modern systemd
+Date: Sat, 09 Jun 2018 07:29:27 +0000
+Message-ID: <41733.merged.1528529367@nixpkgs.nixlore.dev>
+In-Reply-To: <41733@nixpkgs.nixlore.dev>
+References: <41733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41701#issuecomment-395947591
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41733
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin would become a regression, apparently, as it seems to build now: https://hydra.nixos.org/job/nixpkgs/trunk/gperftools.x86_64-darwin
-
-EDIT: the real error there is
-```
-error: 'operator delete[]' is unavailable: introduced in macOS 10.12
-```
+Merged into master as bf070df972aa8607c02af92e744b10a54e076b92.
