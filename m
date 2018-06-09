@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/memcached: added simple set/get test
-Date: Sat, 09 Jun 2018 00:13:00 +0000
-Message-ID: <41731.c395923546@nixpkgs.nixlore.dev>
-In-Reply-To: <41731@nixpkgs.nixlore.dev>
-References: <41731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] some overrideDerivation cleanups
+Date: Sat, 09 Jun 2018 00:14:34 +0000
+Message-ID: <41732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41731#issuecomment-395923546
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41732
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41731&attempt_id=0151a780-eb5a-4b01-ac9e-c705caeae274)
+These four top-level packages were the only ones that didn't have the
+meta.position attribute automagically set. This commit fixes this.
 
-Attempted: tests.memcached
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-machine# [   12.462896] dhcpcd[702]: eth0: leased 10.0.2.15 for 86400 seconds
-machine# [   12.623285] dhcpcd[702]: eth0: adding route to 10.0.2.0/24
-machine# [   12.624995] dhcpcd[702]: eth0: adding default route via 10.0.2.2
-machine: exit status 0
-test script finished in 14.16s
-cleaning up
-killing machine (pid 593)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/cizdjph9r9rig4nadp4cmrj4y3gk1k6g-vm-test-run-memcached
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41732
+base-commit: 2c08c768ed4c3bcfcf22d105536f136239583294
