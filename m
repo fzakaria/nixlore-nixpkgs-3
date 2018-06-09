@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: 1.0.44 -> 2.0.0
-Date: Sat, 09 Jun 2018 20:40:58 +0000
-Message-ID: <41695.c395997140@nixpkgs.nixlore.dev>
-In-Reply-To: <41695@nixpkgs.nixlore.dev>
-References: <41695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] darwin.iproute2mac: init at 1.2.1
+Date: Sat, 09 Jun 2018 20:41:20 +0000
+Message-ID: <41768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41695#issuecomment-395997140
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41768
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41695&attempt_id=dab23b78-7c1e-4353-9f45-20da88c375d8)
+###### Motivation for this change
+This adds `iproute2mac`, a CLI wrapper for basic network utilites on Mac OS X inspired with iproute2 on Linux.
 
-Attempted: keybase
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/jenkins_test.sh: interpreter directive changed from "/bin/bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/react-native/android/gradlew: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/react-native/gobuild.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/react-native/packageAndBuild.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-/nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0/share/go/src/github.com/keybase/client/shared/react-native/uploadApp.sh: interpreter directive changed from "/bin/bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/fka3vcdgj45qa65j4srmrb3v1578m59i-keybase-2.0.0...
-/nix/store/nmq44a5w0g08rxanq71jcbm2ailv0499-keybase-2.0.0-bin
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @LnL7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41768
+base-commit: fff4f5ad9521f8b606179deb5bd575cf1c1dd54e
