@@ -1,98 +1,31 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssl-cert-check: init at 3.31
-Date: Sat, 09 Jun 2018 00:32:13 +0000
-Message-ID: <41734.patch.f7e397ed9b87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssl-cert-check: init at 3.31
+Date: Sat, 09 Jun 2018 01:03:39 +0000
+Message-ID: <41734.c395928115@nixpkgs.nixlore.dev>
 In-Reply-To: <41734@nixpkgs.nixlore.dev>
 References: <41734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41734/commits/f7e397ed9b871859b1ebf73d54619d06d35b9476
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41734#issuecomment-395928115
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ssl-cert-check/default.nix | 59 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/tools/admin/ssl-cert-check/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41734&attempt_id=247a4e68-7457-4aa4-b901-4c332e08db93)
 
-diff --git a/pkgs/tools/admin/ssl-cert-check/default.nix b/pkgs/tools/admin/ssl-cert-check/default.nix
-new file mode 100644
-index 000000000000..8d30307af2d3
---- /dev/null
-+++ b/pkgs/tools/admin/ssl-cert-check/default.nix
-@@ -0,0 +1,59 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, makeWrapper
-+, openssl
-+, which
-+, gnugrep
-+, gnused
-+, gawk
-+, mktemp
-+, coreutils
-+, findutils
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ssl-cert-check";
-+  name = "${pname}-${version}";
-+  version = "3.31";
-+
-+  src = fetchFromGitHub {
-+    owner = "Matty9191";
-+    repo = pname;
-+    rev = "698c1996d05152cfaf2a1a3df4cc70482411fac8";
-+    sha256 = "0jvi9phs0ngfwrj9zixb03v9byavbwxx8xkp0h5m98qppn1kvl3n";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [
-+    openssl
-+    which
-+    gnugrep
-+    mktemp
-+    gawk
-+    gnused
-+    coreutils
-+    findutils
-+  ];
-+
-+  prePatch = ''
-+    substituteInPlace $pname --replace PATH= NOT_PATH=
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp $pname $out/bin/$pname
-+    wrapProgram $out/bin/$pname \
-+      --set PATH "${stdenv.lib.makeBinPath buildInputs}"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "a Bourne shell script that can be used to report on expiring SSL certificates";
-+    homepage = https://github.com/Matty9191/ssl-cert-check;
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.ryantm ];
-+    platforms = platforms.linux;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a5dacded6fe6..43e57c5ae164 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19562,6 +19562,8 @@ with pkgs;
- 
-   springLobby = callPackage ../games/spring/springlobby.nix { };
- 
-+  ssl-cert-check = callPackage ../tools/admin/ssl-cert-check { };
-+
-   stardust = callPackage ../games/stardust {};
- 
-   stockfish = callPackage ../games/stockfish { };
+Attempted: ssl-cert-check
+
+Partial log (click to expand)
+```
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qiglclwrj8zdaa03j5qyb0r8zjy2mm51-ssl-cert-check-3.31
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qiglclwrj8zdaa03j5qyb0r8zjy2mm51-ssl-cert-check-3.31/bin
+patching script interpreter paths in /nix/store/qiglclwrj8zdaa03j5qyb0r8zjy2mm51-ssl-cert-check-3.31
+/nix/store/qiglclwrj8zdaa03j5qyb0r8zjy2mm51-ssl-cert-check-3.31/bin/.ssl-cert-check-wrapped: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/qiglclwrj8zdaa03j5qyb0r8zjy2mm51-ssl-cert-check-3.31...
+/nix/store/qiglclwrj8zdaa03j5qyb0r8zjy2mm51-ssl-cert-check-3.31
+```
