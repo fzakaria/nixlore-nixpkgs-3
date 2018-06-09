@@ -1,25 +1,45 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/gnome3: switch to lightdm
-Date: Sat, 09 Jun 2018 09:11:43 +0000
-Message-ID: <41742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/gnome3: switch to lightdm
+Date: Sat, 09 Jun 2018 09:11:44 +0000
+Message-ID: <41742.patch.d1eb8743fa5d@nixpkgs.nixlore.dev>
+In-Reply-To: <41742@nixpkgs.nixlore.dev>
+References: <41742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41742/commits/d1eb8743fa5d223dd589d142a7e5d881a4480e05
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#41616. The test failed because the the `slim` display manager doesn't start the gnome3 session correctly. Switch it to `lightdm`. (`slim` is unmaintained since 2014 and shouldn't be the default anymore, see #30890. For `gdm` we already have  a separate test `gnome3-gdm`.)
-
-/cc @jtojnar and listed maintainers @domenkozar  @eelco @chaoflow @lethalman 
-
-###### Things done
-
-Test succeeds on local machine.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41742
-base-commit: 61f0c1ce8757d67af4498bf04e2f5f52023027b2
+ nixos/tests/gnome3.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/gnome3.nix b/nixos/tests/gnome3.nix
+index 492fa61484a0..591ed8600685 100644
+--- a/nixos/tests/gnome3.nix
++++ b/nixos/tests/gnome3.nix
+@@ -11,8 +11,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+ 
+       services.xserver.enable = true;
+ 
+-      services.xserver.displayManager.auto.enable = true;
+-      services.xserver.displayManager.auto.user = "alice";
++      services.xserver.displayManager.lightdm.enable = true;
++      services.xserver.displayManager.lightdm.autoLogin.enable = true;
++      services.xserver.displayManager.lightdm.autoLogin.user = "alice";
+       services.xserver.desktopManager.gnome3.enable = true;
+ 
+       virtualisation.memorySize = 1024;
+@@ -21,7 +22,9 @@ import ./make-test.nix ({ pkgs, ...} : {
+   testScript =
+     ''
+       $machine->waitForX;
+-      $machine->sleep(15);
++
++      # wait for alice to be logged in
++      $machine->waitForUnit("default.target","alice");
+ 
+       # Check that logging in has given the user ownership of devices.
+       $machine->succeed("getfacl /dev/snd/timer | grep -q alice");
