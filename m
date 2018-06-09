@@ -1,45 +1,32 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/gnome3: switch to lightdm
-Date: Sat, 09 Jun 2018 09:11:44 +0000
-Message-ID: <41742.patch.d1eb8743fa5d@nixpkgs.nixlore.dev>
-In-Reply-To: <41742@nixpkgs.nixlore.dev>
-References: <41742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solargraph: 0.21.1 -> 0.22.0
+Date: Sat, 09 Jun 2018 09:13:55 +0000
+Message-ID: <41743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41742/commits/d1eb8743fa5d223dd589d142a7e5d881a4480e05
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41743
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/gnome3.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
+An update.
 
-diff --git a/nixos/tests/gnome3.nix b/nixos/tests/gnome3.nix
-index 492fa61484a0..591ed8600685 100644
---- a/nixos/tests/gnome3.nix
-+++ b/nixos/tests/gnome3.nix
-@@ -11,8 +11,9 @@ import ./make-test.nix ({ pkgs, ...} : {
- 
-       services.xserver.enable = true;
- 
--      services.xserver.displayManager.auto.enable = true;
--      services.xserver.displayManager.auto.user = "alice";
-+      services.xserver.displayManager.lightdm.enable = true;
-+      services.xserver.displayManager.lightdm.autoLogin.enable = true;
-+      services.xserver.displayManager.lightdm.autoLogin.user = "alice";
-       services.xserver.desktopManager.gnome3.enable = true;
- 
-       virtualisation.memorySize = 1024;
-@@ -21,7 +22,9 @@ import ./make-test.nix ({ pkgs, ...} : {
-   testScript =
-     ''
-       $machine->waitForX;
--      $machine->sleep(15);
-+
-+      # wait for alice to be logged in
-+      $machine->waitForUnit("default.target","alice");
- 
-       # Check that logging in has given the user ownership of devices.
-       $machine->succeed("getfacl /dev/snd/timer | grep -q alice");
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41743
+base-commit: 61f0c1ce8757d67af4498bf04e2f5f52023027b2
