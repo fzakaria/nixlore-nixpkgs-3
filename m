@@ -1,38 +1,31 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aria2: 1.33.1 -> 1.34.0
-Date: Sat, 09 Jun 2018 06:58:51 +0000
-Message-ID: <41739.patch.2060ac6c79aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aria2: 1.33.1 -> 1.34.0
+Date: Sat, 09 Jun 2018 07:24:36 +0000
+Message-ID: <41739.c395947393@nixpkgs.nixlore.dev>
 In-Reply-To: <41739@nixpkgs.nixlore.dev>
 References: <41739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41739/commits/2060ac6c79aa1975e3cf9924248fc9aeea71f42d
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41739#issuecomment-395947393
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/aria2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41739&attempt_id=f6c1b653-2fce-4868-85bd-fb18d4f38576)
 
-diff --git a/pkgs/tools/networking/aria2/default.nix b/pkgs/tools/networking/aria2/default.nix
-index 29186906d27b..87725f51a7fb 100644
---- a/pkgs/tools/networking/aria2/default.nix
-+++ b/pkgs/tools/networking/aria2/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "aria2-${version}";
--  version = "1.33.1";
-+  version = "1.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "aria2";
-     repo = "aria2";
-     rev = "release-${version}";
--    sha256 = "0ai84ijgsvnixwhxkj8if2mj9hcg2a41w81vy8bdvi89h3bmq9zf";
-+    sha256 = "0hwqnjyszasr6049vr5mn48slb48v5kw39cbpbxa68ggmhj9bw6m";
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+Attempted: aria2
+
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/fg8dckvl4s8b7x99r6ar3jb20i45gqdh-aria2-1.34.0
+shrinking /nix/store/fg8dckvl4s8b7x99r6ar3jb20i45gqdh-aria2-1.34.0/bin/aria2c
+gzipping man pages under /nix/store/fg8dckvl4s8b7x99r6ar3jb20i45gqdh-aria2-1.34.0/share/man/
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fg8dckvl4s8b7x99r6ar3jb20i45gqdh-aria2-1.34.0/bin
+patching script interpreter paths in /nix/store/fg8dckvl4s8b7x99r6ar3jb20i45gqdh-aria2-1.34.0
+checking for references to /build in /nix/store/fg8dckvl4s8b7x99r6ar3jb20i45gqdh-aria2-1.34.0...
+```
