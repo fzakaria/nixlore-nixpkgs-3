@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] remmina: 1.2.0-rcgit.24 -> 1.2.0-rcgit.29
-Date: Fri, 08 Jun 2018 23:27:01 +0000
-Message-ID: <41549.c395918355@nixpkgs.nixlore.dev>
+Date: Sat, 09 Jun 2018 00:01:05 +0000
+Message-ID: <41549.c395922186@nixpkgs.nixlore.dev>
 In-Reply-To: <41549@nixpkgs.nixlore.dev>
 References: <41549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41549#issuecomment-395918355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41549#issuecomment-395922186
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41549&attempt_id=63f60d10-2dcb-416c-a5b5-a9548730aa2e)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41549&attempt_id=50d6c375-6acb-4c6e-8563-f3edf12dc401)
 
 Attempted: remmina
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29
-/nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29/share/remmina/external_tools/launcher.sh: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
-/nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29/share/remmina/external_tools/functions.sh: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
-/nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29/share/remmina/external_tools/remmina_filezilla_sftp.sh: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
-/nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29/share/remmina/external_tools/remmina_filezilla_sftp_pki.sh: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
-/nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29/share/remmina/external_tools/remmina_nslookup.sh: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
-/nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29/share/remmina/external_tools/remmina_ping.sh: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
-/nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29/share/remmina/external_tools/remmina_traceroute.sh: interpreter directive changed from "/bin/sh" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29...
-Wrapping program /nix/store/r7q6y4pd6a1l94clic26j2vgcncyg6s2-remmina-1.2.0-rcgit.29/bin/remmina
+cannot build derivation '/nix/store/560k72x3gw1gbis2fhxw2dsd9shsivc8-cargo-1.26.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/fa14m90h5firblf1m8qf1qcgww51f3fq-librsvg-2.42.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/jqpisavg2c4544dpw62zch8lmgv5l4x3-gst-plugins-bad-1.14.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/wqwg410fnw9iaym374r8zb3jd7wky8px-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/yfpn31bbp0snabqyac37lkbqpy6fmig0-icon-naming-utils-0.8.90.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/36xdfr0agr22ikp33y604zm6y103y5kh-adwaita-icon-theme-3.28.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/7kjw4gzjdzqlj0xif0pjrhcrpg46bq2n-geoclue-2.4.8.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/61pcl96rrw5b73wmzypvvf7cssgbn2fw-webkitgtk-2.20.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/20vwxpr8hq20ckc874myix9iaz7p7g4a-remmina-1.2.0-rcgit.29.drv': 3 dependencies couldn't be built
+error: build of '/nix/store/20vwxpr8hq20ckc874myix9iaz7p7g4a-remmina-1.2.0-rcgit.29.drv' failed
 ```
