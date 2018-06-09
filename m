@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ansiconv: init at 1.0.0
-Date: Sat, 09 Jun 2018 03:04:08 +0000
-Message-ID: <41681.c395934831@nixpkgs.nixlore.dev>
-In-Reply-To: <41681@nixpkgs.nixlore.dev>
-References: <41681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wireguard-go: 0.0.20180519 -> 0.0.20180531
+Date: Sat, 09 Jun 2018 03:45:32 +0000
+Message-ID: <41735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41681#issuecomment-395934831
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41735
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41681&attempt_id=a3509a9b-6994-4d3d-bc32-f53f1166d007)
+###### Motivation for this change
 
-Attempted: python2.pkgs.ansiconv, python3.pkgs.ansiconv
+Update wireguard-go to the latest release to sync with wireguard-tools, also assume maintainership.
 
-Partial log (click to expand)
-```
-============================= test session starts ==============================
-platform linux -- Python 3.6.5, pytest-3.5.1, py-1.5.3, pluggy-0.6.0
-rootdir: /build/source, inifile:
-collected 11 items
+@zx2c4: is there a low-volume Atom/RSS feed or mailing list I could follow for updates?
 
-test/test_ansiconv.py ...........                                        [100%]
+###### Things done
 
-========================== 11 passed in 0.16 seconds ===========================
-/nix/store/zd55xvsaxcvyqbkav10kyzns2qnwm84d-python2.7-ansiconv-1.0.0
-/nix/store/15xl5z7lw85lm2aixig8425nrbfhniln-python3.6-ansiconv-1.0.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41735
+base-commit: 500f1a94388f817b9d2d91ffbb68cf554268c2d7
