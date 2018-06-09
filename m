@@ -1,31 +1,31 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wireguard-go: assign yegortimoshenko as maintainer
-Date: Sat, 09 Jun 2018 03:45:34 +0000
-Message-ID: <41735.patch.2a13dc778f3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard-go: 0.0.20180519 -> 0.0.20180531
+Date: Sat, 09 Jun 2018 03:57:36 +0000
+Message-ID: <41735.c395937463@nixpkgs.nixlore.dev>
 In-Reply-To: <41735@nixpkgs.nixlore.dev>
 References: <41735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41735/commits/2a13dc778f3a8b05905286e9a0b660ea88d6b0c7
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41735#issuecomment-395937463
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wireguard-go/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41735&attempt_id=7548f9e6-40d4-4d6b-93c8-ed7eb5b57657)
 
-diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-index f1f43fc30cc1..62ea3d64468a 100644
---- a/pkgs/tools/networking/wireguard-go/default.nix
-+++ b/pkgs/tools/networking/wireguard-go/default.nix
-@@ -22,7 +22,7 @@ buildGoPackage rec {
-     description = "Userspace Go implementation of WireGuard";
-     homepage = https://git.zx2c4.com/wireguard-go/about/;
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ kirelagin zx2c4 ];
-+    maintainers = with maintainers; [ kirelagin yegortimoshenko zx2c4 ];
-     platforms = platforms.darwin;
-   };
- }
+The following builds were skipped because they don't evaluate on x86_64-linux: wireguard-go
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
