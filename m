@@ -1,15 +1,27 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p7zip: fix src URL for debian gitlab move
-Date: Sat, 09 Jun 2018 21:14:01 +0000
-Message-ID: <41769.c395999351@nixpkgs.nixlore.dev>
-In-Reply-To: <41769@nixpkgs.nixlore.dev>
-References: <41769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.iproute2mac: init at 1.2.1
+Date: Sat, 09 Jun 2018 21:14:15 +0000
+Message-ID: <41768.rc194239104@nixpkgs.nixlore.dev>
+In-Reply-To: <41768.rc194238578@nixpkgs.nixlore.dev>
+References: <41768@nixpkgs.nixlore.dev> <41768.rc194238578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41769#issuecomment-395999351
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41768#discussion_r194239104
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build p7zip
+> diff --git a/pkgs/os-specific/darwin/iproute2mac/default.nix b/pkgs/os-specific/darwin/iproute2mac/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    repo = "iproute2mac";
+> +    rev = "v${version}";
+> +    sha256 = "1n6la7blbxza2m79cpnywsavhzsdv4gzdxrkly4dppyidjg6jy1h";
+> +  };
+> +
+> +  buildInputs = [ python ];
+> +
+> +  __impureHostDeps = [
+
+thanks for the explanation!
