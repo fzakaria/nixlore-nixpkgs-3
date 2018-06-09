@@ -1,41 +1,31 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: texlive.combined.scheme-full doesn't install biber
-Date: Sat, 09 Jun 2018 13:26:57 +0000
-Message-ID: <41752@nixpkgs.nixlore.dev>
+Subject: Re: file 5.33 confuses ELF shared libraries as executables [was: patchelf: cannot find section .interp on Citrix Receiver after some upgrades]
+Date: Sat, 09 Jun 2018 13:29:53 +0000
+Message-ID: <41729.c395969425@nixpkgs.nixlore.dev>
+In-Reply-To: <41729@nixpkgs.nixlore.dev>
+References: <41729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41752
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41729#issuecomment-395969425
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Narrowed it down to `file: 5.32 -> 5.33`  #39063
 
-Installing `texlive.combined.scheme-full` doesn't install biber.  Biber is a part of a normal tex installation, and should be installed if the biblatex package is installed. 
-
-### Steps to reproduce
+Before:
 
 ```
-$ nix-shell -p texlive.combined.scheme-full --pure
-$ biber
-The program ‘biber’ is currently not installed. You can install it by typing:
-  nix-env -iA nixos.biber
+$ nix-shell --pure -p file --command 'file /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libc-2.27.so'
+/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libc-2.27.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ld-linux-x86-64.so.2, BuildID[sha1]=da1a3d5c1cb27f3595f5c7679f747fb062f6a109, for GNU/Linux 2.6.32, not stripped
 ```
 
-## Technical details
+After:
+```
+$ nix-shell --pure -p file --command 'file /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libc-2.27.so'
+/nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/libc-2.27.so: ELF 64-bit LSB pie executable x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /nix/store/27x7pinqdsl9f3rpbm8bsszd9fhwq266-glibc-2.27/lib/ld-linux-x86-64.so.2, BuildID[sha1]=da1a3d5c1cb27f3595f5c7679f747fb062f6a109, for GNU/Linux 2.6.32, not stripped
+                                                                                            ^^^^^^^^^^
+```
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.16.14, NixOS, 18.03.132610.49a6964a425 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.2`
- - channels(thblt): `""`
- - channels(root): `"nixos-18.03.132610.49a6964a425"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41752
+Note `ELF 64-bit LSB shared object` vs `ELF 64-bit LSB pie executable`.
