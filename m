@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequeler: 0.5.4 -> 0.5.5
-Date: Sun, 10 Jun 2018 13:34:35 +0000
-Message-ID: <41785.c396049537@nixpkgs.nixlore.dev>
-In-Reply-To: <41785@nixpkgs.nixlore.dev>
-References: <41785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixcw : init at 3.5.1
+Date: Sun, 10 Jun 2018 13:37:34 +0000
+Message-ID: <41747.c396049713@nixpkgs.nixlore.dev>
+In-Reply-To: <41747@nixpkgs.nixlore.dev>
+References: <41747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41785#issuecomment-396049537
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41747#issuecomment-396049713
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might need to add `postPatch` with `patchShebangs` on the install script.
+@GrahamcOfBorg build unixcw
