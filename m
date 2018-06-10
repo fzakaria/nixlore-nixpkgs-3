@@ -1,57 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite{,-analyzer}: 2.23.1 -> 2.24.0
-Date: Sun, 10 Jun 2018 06:33:56 +0000
-Message-ID: <41780.patch.c4a9268efd2f@nixpkgs.nixlore.dev>
-In-Reply-To: <41780@nixpkgs.nixlore.dev>
-References: <41780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: 4.4p19 -> 4.4p23
+Date: Sun, 10 Jun 2018 06:35:11 +0000
+Message-ID: <41779.c396024673@nixpkgs.nixlore.dev>
+In-Reply-To: <41779@nixpkgs.nixlore.dev>
+References: <41779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41780/commits/c4a9268efd2f1a89fa60ce3a9b737f4375ed8a7e
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41779#issuecomment-396024673
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sqlite.org/releaselog/3_24_0.html
----
- pkgs/development/libraries/sqlite/analyzer.nix | 4 ++--
- pkgs/development/libraries/sqlite/default.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41779&attempt_id=4642e570-7443-452b-a6d7-7f12a9fc5321)
 
-diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
-index a0b1220b217d..031dd8f4f9c8 100644
---- a/pkgs/development/libraries/sqlite/analyzer.nix
-+++ b/pkgs/development/libraries/sqlite/analyzer.nix
-@@ -6,11 +6,11 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "sqlite-analyzer-${version}";
--  version = "3.23.1";
-+  version = "3.24.0";
- 
-   src = assert version == sqlite.version; fetchurl {
-     url = "https://sqlite.org/2018/sqlite-src-${archiveVersion version}.zip";
--    sha256 = "1z3xr8d8ds4l8ndkg34cii13d0w790nlxdkrw6virinqi7wmmd1d";
-+    sha256 = "19ck2sg13i6ga5vapxak42jn6050vpfid0zrmah7jh32mksh58vj";
-   };
- 
-   nativeBuildInputs = [ unzip ];
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 03f2f5c7199e..ed25fcb5b801 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -10,12 +10,12 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "sqlite-${version}";
--  version = "3.23.1";
-+  version = "3.24.0";
- 
-   # NB! Make sure to update analyzer.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2018/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "09ggapjhqjb2pzk0wkfczil77plijg3d77m2bpzlwx2y7ql2p14j";
-+    sha256 = "0jmprv2vpggzhy7ma4ynmv1jzn3pfiwzkld0kkg6hvgvqs44xlfr";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
+Attempted: bash
+
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/x8rj04gnwpkd6hswhg3ag7a8b8xybjm7-bash-4.4-p23-man/share/man/
+strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
+checking for references to /build in /nix/store/x8rj04gnwpkd6hswhg3ag7a8b8xybjm7-bash-4.4-p23-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/0sbj92qq84xbmm4b801cwi1acs5hic3b-bash-4.4-p23-doc
+strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
+checking for references to /build in /nix/store/0sbj92qq84xbmm4b801cwi1acs5hic3b-bash-4.4-p23-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/kyfbhh4wkkbd1mqj3yhv4jamnbk6hdyd-bash-4.4-p23-info
+strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
+checking for references to /build in /nix/store/kyfbhh4wkkbd1mqj3yhv4jamnbk6hdyd-bash-4.4-p23-info...
+/nix/store/byq52c6zm8d5i3vqq6k8ny8i3j8fkgc5-bash-4.4-p23
+```
