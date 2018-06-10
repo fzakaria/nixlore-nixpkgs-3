@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim_configurable: custom buildInputs not on PATH
-Date: Sun, 10 Jun 2018 19:19:02 +0000
-Message-ID: <41613.c396074416@nixpkgs.nixlore.dev>
-In-Reply-To: <41613@nixpkgs.nixlore.dev>
-References: <41613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RFC/RDY] flent: add manpage + init http-getter
+Date: Sun, 10 Jun 2018 21:21:55 +0000
+Message-ID: <41614.rc194270876@nixpkgs.nixlore.dev>
+In-Reply-To: <41614.patch.e96ce01e766a@nixpkgs.nixlore.dev>
+References: <41614@nixpkgs.nixlore.dev> <41614.patch.e96ce01e766a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41613#issuecomment-396074416
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41614#discussion_r194270876
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I worked around this for the `python` dependency in #40920, not sure if we want to implement this for all build inputs though.
+> diff --git a/pkgs/applications/networking/flent/default.nix b/pkgs/applications/networking/flent/default.nix
+> @@ -1,4 +1,33 @@
+> -{ stdenv, buildPythonApplication, fetchFromGitHub, matplotlib, netperf, procps, pyqt5 }:
+> +{ stdenv, buildPythonApplication, fetchFromGitHub, matplotlib, netperf, procps, pyqt5
+> +, makeWrapper, iperf2
+> +, withMan ? true, sphinx ? null
+
+I don't think it's worth making the manual optional. Doesn't take long to build (and hydra does it for you anyway), and it's put in a separate output. So I suggest to remove this option and always build the manual, which is the de-facto standard in nixpkgs.
