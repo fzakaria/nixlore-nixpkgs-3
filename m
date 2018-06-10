@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: nixos-generate-config: document all the common things
-Date: Sat, 09 Jun 2018 20:06:00 +0000
-Message-ID: <36274.c395995188@nixpkgs.nixlore.dev>
-In-Reply-To: <36274@nixpkgs.nixlore.dev>
-References: <36274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pkgconfig: 1.1.0 -> 1.3.1
+Date: Sun, 10 Jun 2018 15:56:42 +0000
+Message-ID: <36434.c396059971@nixpkgs.nixlore.dev>
+In-Reply-To: <36434@nixpkgs.nixlore.dev>
+References: <36434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36274#issuecomment-395995188
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36434#issuecomment-396059971
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36274&attempt_id=eb58b618-18ad-46a3-9f7d-2ecf859560e5)
+ping @FRidh 
 
-The following builds were skipped because they don't evaluate on x86_64-linux: hello-unfree
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+The changes in this pkgconfig version allow me to delete some copy-pasted code in every one of my build scripts, so I'm looking forward to it.
