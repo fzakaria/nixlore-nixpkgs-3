@@ -1,29 +1,37 @@
-From: "rhogenson" <rhogenson@users.noreply.github.com>
+From: "Raymond Hogenson" <rhogenson@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nethack: 3.6.0 -> 3.6.1
-Date: Sun, 10 Jun 2018 02:41:08 +0000
-Message-ID: <41778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nethack: 3.6.0 -> 3.6.1
+Date: Sun, 10 Jun 2018 02:41:09 +0000
+Message-ID: <41778.patch.ed628fb74e3c@nixpkgs.nixlore.dev>
+In-Reply-To: <41778@nixpkgs.nixlore.dev>
+References: <41778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41778/commits/ed628fb74e3cd68c96932a6fd2e396f2c6695fe6
 X-GitHub-Login: rhogenson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/nethack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41778
-base-commit: 924edffb0c7c32bbfb6f8b155a3338ede5373eb4
+diff --git a/pkgs/games/nethack/default.nix b/pkgs/games/nethack/default.nix
+index b67a79aa3fe7..9dd76581fd8b 100644
+--- a/pkgs/games/nethack/default.nix
++++ b/pkgs/games/nethack/default.nix
+@@ -13,11 +13,11 @@ let
+   binPath = lib.makeBinPath [ coreutils less ];
+ 
+ in stdenv.mkDerivation {
+-  name = "nethack-3.6.0";
++  name = "nethack-3.6.1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/nethack/nethack-360-src.tgz";
+-    sha256 = "12mi5kgqw3q029y57pkg3gnp930p7yvlqi118xxdif2qhj6nkphs";
++    url = "http://nethack.org/download/3.6.1/nethack-361-src.tgz";
++    sha256 = "1dha0ijvxhx7c9hr0452h93x81iiqsll8bc9msdnp7xdqcfbz32b";
+   };
+ 
+   buildInputs = [ ncurses ];
