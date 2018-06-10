@@ -1,27 +1,60 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mbedtls: cmake&ninja, threading, clean-up; hiawatha: options, Nix mbedtls
-Date: Sun, 10 Jun 2018 15:29:28 +0000
-Message-ID: <41722.rc194261171@nixpkgs.nixlore.dev>
-In-Reply-To: <41722.rc194234357@nixpkgs.nixlore.dev>
-References: <41722@nixpkgs.nixlore.dev> <41722.rc194234357@nixpkgs.nixlore.dev>
+Subject: Re: Pull requests becoming stale
+Date: Sun, 10 Jun 2018 15:30:16 +0000
+Message-ID: <41793.c396057982@nixpkgs.nixlore.dev>
+In-Reply-To: <41793@nixpkgs.nixlore.dev>
+References: <41793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#discussion_r194261171
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41793#issuecomment-396057982
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
-> @@ -7,7 +7,7 @@
->  , libxslt
->  , libxml2
->  
-> -, enableSSL ? true
-> +, enableSystemTls ? true, mbedtls ? null
+Reminder bot looks ok to me. I'd also like to have the mention bot back, I used to use it mentions as a criteria in filtering and it worked pretty well, now I have to use keywords instead. Why did it get nuked?
 
-Yes. I also understood words as they are about parallel threads in one application can indirectly disclose some information to one another.
+OfBorg could also just schedule PRs for automatic merging if they have some :+1:/LGTMs and no :-1:/Objections from trusted users.
 
-I would change comment notes.
+E.g.:
 
-As they are elementary, I implemented all Hiawatha build switches at this point. That looks like not too superfluous.
+1)
+
+  OP> Here's a PR.
+  OfBorg> Blame information suggests @TrustedUser and @AnotherTrustedUser as reviewers.
+  TrustedUser> LGTM.
+  AnotherTrustedUser> LGTM.
+  OfBorg> All checks pass, got 2 positive reviews. Scheduled for merge on YYYY-MM-DD unless someone objects.
+  [YYYY-MM-DD 00:00]
+  OfBorg> Merging today at 23:59 unless someone objects.
+  [YYYY-MM-DD 23:59]
+  OfBorg> Merged.
+
+2)
+
+  OP> Here's a PR.
+  OfBorg> Blame information suggests @TrustedUser and @AnotherTrustedUser as reviewers.
+  TrustedUser> LGTM.
+  AnotherTrustedUser> LGTM.
+  OfBorg> All checks pass, got 2 positive reviews. Scheduled for merge on YYYY-MM-DD unless someone objects.
+  YetAnotherTrustedUser> Objection!
+  OfBorg> Merge unscheduled. This PR is stalled.
+  ... some discussion ...
+  ... some changes ...
+  [week after last update]
+  OfBorg> This PR now conflicts with PR #XXX recently merged to master, please rebase onto REVISION to continue.
+  ... rebase ...
+  ... some more discussion ...
+  [week after last update]
+  OfBorg> All checks pass, got 2 old positive reviews, 1 old negative review. This PR is stalled.
+  TrustedUser> Still LGTM.
+  AnotherTrustedUser> Still LGTM.
+  OfBorg> All checks pass, got 2 positive reviews, 1 old negative review. This PR is stalled.
+  YetAnotherTrustedUser> Well, fine, LGTM, I guess.
+  OfBorg> All checks pass, got 3 positive reviews. Scheduled for merge on YYYY-MM-DD unless someone objects.
+  [YYYY-MM-DD 00:00]
+  OfBorg> Merging today at 23:59 unless someone objects.
+  [YYYY-MM-DD 23:59]
+  OfBorg> Merged.
+
+This will create pressure to review things.
