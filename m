@@ -1,23 +1,33 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Move from GitHub long-term
-Date: Sun, 10 Jun 2018 08:12:53 +0000
-Message-ID: <41448.c396030105@nixpkgs.nixlore.dev>
+Date: Sun, 10 Jun 2018 08:38:10 +0000
+Message-ID: <41448.c396031781@nixpkgs.nixlore.dev>
 In-Reply-To: <41448@nixpkgs.nixlore.dev>
 References: <41448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-396030105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-396031781
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->You see, I want to receive everything (for indexing), but at the same time have a header that can be used for filtering. Mailman has "List:" header that serves exactly such a purpose. GitHub sends some useful stuff in the headers but not nearly enough for the rate of PRs nixpkgs repo has. Discourse, as far as I can see, sends absolutely nothing useful in the message headers.
+> In short, the average NixOS developer doesn't know any better. You are underestimating the amount of knowledge you have and additionally it requires a certain level of intelligence to actually make use of those tools effectively.
 
-As you already have your own mail server, just multi-subscribe.
+Of course, finding anything in the Github mess by now might require even more knwoledge…
 
-(I do agree that having actual mail headers is better in principle)
+One would think that Nix community should be pre-filtered for ability to read a long document describing a weird workflow, though.
 
-> Instead, for the short-term gain of apparent simplicity (and Participation!) of GitHub we now pay with 3000 open PRs and issues, no public archive, and no way to filter all of this mess except by writing some more one-use software that can convert this mess back into RFC822 for archival purposes and filtering (which would also now require some unimaginable amounts of manual tagging).
+> Instead it turned out in some kind of democracy of ignorance; those who have most time to scream influence the decision the most, as opposed to those competent.
 
-Well, let's not downplay «having a git repository more often up than not and not thinking about keeping an eye on it».
+Naturally, in the choice of communication platform in case of a split the most lively platform will be the one chosen by people writing the most…
+
+In general, decision making in Nix* might sometimes work less predictably (which doesn't always — in my opinion — lead to any better outcomes).
+
+>That discussion is a gold mine for the science of decision making and ideally everyone should also be interviewed to state why they said the things they did, because it's an excellent example of how not to do things. 
+
+That's a risky topic, because studying decision-making in Nix* might turn out more interesting than actually maintaining Nixpkgs, with unfortunate implications.
+
+> Should we expect the chairman of the NixOS Foundation to also do that?
+
+We have a person who could do that, and he sometimes does (on various topics). Unfortunately, there are too many questions where people try to get the opinion of the same person, and he doesn't always have time to explain the position, let alone actually answer requests for clarifications (and there are signs there is not always enough time to look into the details beforehand).
