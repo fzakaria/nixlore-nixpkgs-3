@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move from GitHub long-term
-Date: Sun, 10 Jun 2018 20:37:44 +0000
-Message-ID: <41448.c396080082@nixpkgs.nixlore.dev>
-In-Reply-To: <41448@nixpkgs.nixlore.dev>
-References: <41448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autosuggestions: add module
+Date: Sun, 10 Jun 2018 21:08:08 +0000
+Message-ID: <41397.c396082108@nixpkgs.nixlore.dev>
+In-Reply-To: <41397@nixpkgs.nixlore.dev>
+References: <41397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-396080082
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41397#issuecomment-396082108
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Slight aside: brevity is a virtue. Please don't use this issue to filibuster about mailing lists, Discourse, Pulseaudio, mail configurations, project governance etc., since probably not many people have the time to read through all of that. I've hidden some of the more off-topic comments.
+Just tried it - nice. Maybe it's time for me to move from bash to zsh ...
