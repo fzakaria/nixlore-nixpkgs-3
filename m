@@ -1,42 +1,41 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: no_x_libs breaks NixOS due to pinentry change
-Date: Sun, 10 Jun 2018 21:29:31 +0000
-Message-ID: <41812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: bundle kvm2 driver
+Date: Sun, 10 Jun 2018 21:34:31 +0000
+Message-ID: <41644.rc194271151@nixpkgs.nixlore.dev>
+In-Reply-To: <41644.rc194247688@nixpkgs.nixlore.dev>
+References: <41644@nixpkgs.nixlore.dev> <41644.rc194247688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41812
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41644#discussion_r194271151
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16882,6 +16882,10 @@ with pkgs;
+>  
+>    minikube = callPackage ../applications/networking/cluster/minikube {
+>      inherit (darwin.apple_sdk.frameworks) vmnet;
+> +    drivers = lib.optionals stdenv.isLinux [
 
-Setting `environment.noXlibs = true` breaks `pinentry`. The reason being that `all_packages` defines `pinentry` and `pinentry_ncurses` as follows:
+How would I do this cleanly? This comes to mind:
+
 ```nix
-  pinentry = callPackage ../tools/security/pinentry {
-    libcap = if stdenv.isDarwin then null else libcap;
-  };
-
-  pinentry_ncurses = pinentry.override {
-    gtk2 = null;
-  };
+{ stdenv, buildGoPackage, fetchFromGitHub, fetchurl, go-bindata, libvirt, qemu
+, gpgme, makeWrapper, hostPlatform, vmnet, python, pkgconfig
+, pkgs, drivers ? stdenv.lib.optionals stdenv.isLinux [ pkgs.docker-machine-kvm pkgs.docker-machine-kvm2 ]
+}:
 ```
-Which then `no-x-libs` overrides with,
+
+But I don't like adding a `pkgs` argument. Or do I do something like:
+
+```nix
+{ stdenv, buildGoPackage, fetchFromGitHub, fetchurl, go-bindata, libvirt, qemu
+, gpgme, makeWrapper, hostPlatform, vmnet, python, pkgconfig
+, kvmDriver ? stdenv.isLinux, docker-machine-kvm
+, kvm2Driver ? stdenv.isLinux, docker-machine-kvm2
+}:
 ```
-      pinentry = pkgs.pinentry_ncurses;
-```
-Resulting in an infinite loop.
 
-This appears to be a regression due to bd0d5217749201a9f96fc8c5921a21bbe11eb3f8.
-
-### Steps to reproduce
-
-Set `environment.noXlibs = true`, try to build `system`.
-
-## Technical details
-
-Using `nixpkgs` 41cdec2e513dbf78ab0fae5a493f0f8b1354ca5e.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41812
+and handle those specifically in `binPath`?
