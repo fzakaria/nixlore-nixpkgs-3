@@ -1,27 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequeler: 0.5.4 -> 0.5.5
-Date: Sun, 10 Jun 2018 20:22:17 +0000
-Message-ID: <41785.rc194269247@nixpkgs.nixlore.dev>
-In-Reply-To: <41785.rc194269031@nixpkgs.nixlore.dev>
-References: <41785@nixpkgs.nixlore.dev> <41785.rc194269031@nixpkgs.nixlore.dev>
+Subject: Re: Building nixpkgs.haskell.packages.ghcjs.distributive fails
+Date: Sun, 10 Jun 2018 20:34:59 +0000
+Message-ID: <41806.c396079920@nixpkgs.nixlore.dev>
+In-Reply-To: <41806@nixpkgs.nixlore.dev>
+References: <41806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41785#discussion_r194269247
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41806#issuecomment-396079920
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
-> @@ -17,12 +18,18 @@ in stdenv.mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [ meson ninja pkgconfig vala gobjectIntrospection gettext wrapGAppsHook ];
->  
-> -  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 ];
-> +  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 libsecret ];
-> +
-> +  postPatch = ''
-> +    # /usr/bin/env is not available in the sandbox, and patchShebangs ignores it
-> +    substituteInPlace /build/source/meson/post_install.py                      \
+The error is that somehow two different versions of the same library got depended on. Scanning through the error, it looks like the core libraries built with the compiler have each have two versions; one with a hash suffix and one without. The hashless core libs only depend on hashless core libs, and hashed non-core libs never depend on hashless core libs.
 
-Oh, it needs to be executable before patchShebangs runs on the file. Now it works.
+So somewhere, something is introducing new versions of the core libs.
