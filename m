@@ -1,36 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: Enable RT53XX wifi support
-Date: Sun, 10 Jun 2018 14:47:50 +0000
-Message-ID: <41800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: Enable RT53XX wifi support
+Date: Sun, 10 Jun 2018 14:47:51 +0000
+Message-ID: <41800.patch.48cdc8866636@nixpkgs.nixlore.dev>
+In-Reply-To: <41800@nixpkgs.nixlore.dev>
+References: <41800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41800/commits/48cdc8866636f62e6bdde18682760444d8cff546
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
- - This solves https://github.com/NixOS/nixpkgs/issues/30422.
- - NixOS is more fun with an internet connection
-
-This adds only 160 bytes to the rt2800usb kernel modules and 1400 bytes to modules.alias (new supported devices)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41800
-base-commit: f0bfa9de83082fd27a092f330b22b697a7955883
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index a226061ecbfa..d1314431abe1 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -463,6 +463,7 @@ with stdenv.lib;
+   PPP_FILTER y
+   REGULATOR y # Voltage and Current Regulator Support
+   RC_DEVICES? y # Enable IR devices
++  RT2800USB_RT53XX y
+   RT2800USB_RT55XX y
+   SCHED_AUTOGROUP y
+   CFS_BANDWIDTH y
