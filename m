@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: 4.0.9 update patches
-Date: Sun, 10 Jun 2018 20:57:27 +0000
-Message-ID: <41753.c396081388@nixpkgs.nixlore.dev>
-In-Reply-To: <41753@nixpkgs.nixlore.dev>
-References: <41753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequeler: 0.5.4 -> 0.5.5
+Date: Sun, 10 Jun 2018 20:58:22 +0000
+Message-ID: <41785.rc194270353@nixpkgs.nixlore.dev>
+In-Reply-To: <41785.patch.530b287d6d95@nixpkgs.nixlore.dev>
+References: <41785@nixpkgs.nixlore.dev> <41785.patch.530b287d6d95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41753#issuecomment-396081388
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41785#discussion_r194270353
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build libtiff
+> diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
+> @@ -17,12 +17,17 @@ in stdenv.mkDerivation rec {
+> [...]
+> -  nativeBuildInputs = [ cmake ninja pkgconfig vala gobjectIntrospection gettext wrapGAppsHook ];
+> +  nativeBuildInputs = [ meson ninja pkgconfig vala gobjectIntrospection gettext wrapGAppsHook ];
+>  
+> -  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 ];
+> +  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 libsecret ];
+> +
+> +  postPatch = ''
+> +    chmod +x /build/source/meson/post_install.py
+
+Just use `meson/post_install.py` path.
