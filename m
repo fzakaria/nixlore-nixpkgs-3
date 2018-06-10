@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dwm-status: init at 0.4.0
-Date: Sun, 10 Jun 2018 21:40:30 +0000
-Message-ID: <41726.c396084086@nixpkgs.nixlore.dev>
+Date: Sun, 10 Jun 2018 21:41:09 +0000
+Message-ID: <41726.c396084116@nixpkgs.nixlore.dev>
 In-Reply-To: <41726@nixpkgs.nixlore.dev>
 References: <41726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41726#issuecomment-396084086
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41726#issuecomment-396084116
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  build dwm-status
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41726&attempt_id=46a57aff-02b6-4dc8-a2a6-0e1799eaddfb)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: dwm-status
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
