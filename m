@@ -1,20 +1,35 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS: default to Gnome
-Date: Sun, 10 Jun 2018 13:45:38 +0000
-Message-ID: <41797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ssh: add crypto options
+Date: Sun, 10 Jun 2018 13:48:53 +0000
+Message-ID: <41798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41797
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41798
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at an old [Tweet](https://twitter.com/chris__martin/status/797213525097713665), it seems there was some consensus that it would be nice to have the NixOS iso default to using Gnome, yet for legacy reasons still used KDE.
+###### Motivation for this change
+Add custom options - PreferredAuthentications, KexAlgorithms, Ciphers, MACs.
 
-Now, in 18.03, I came in as a new user to find this is still the case.
+###### Things done
 
-I'm not sure if new users are expected to somehow install in a different manner, but to make the experience more appealing, I hope it would be possible to default to Gnome instead.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/41797
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/41798)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41798
+base-commit: fc91a3f7923614d7fe65925029802e653955ebb5
