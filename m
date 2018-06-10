@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
-Date: Sun, 10 Jun 2018 23:41:27 +0000
-Message-ID: <41723.c396091235@nixpkgs.nixlore.dev>
-In-Reply-To: <41723@nixpkgs.nixlore.dev>
-References: <41723@nixpkgs.nixlore.dev>
+Subject: Re: Support SSH authorization for fetchcvs
+Date: Sun, 10 Jun 2018 23:44:54 +0000
+Message-ID: <41814.c396091413@nixpkgs.nixlore.dev>
+In-Reply-To: <41814@nixpkgs.nixlore.dev>
+References: <41814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-396091235
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41814#issuecomment-396091413
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41723&attempt_id=d8ae7dbc-b2e3-4d95-a43f-0fd137eeac9a)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: libblockdev, libbytesize, libndctl, udisks2, volume_key
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+This was fixed in 0dc26d0e7edfd6849643147b8e6c2d21ea7f5d5d.
