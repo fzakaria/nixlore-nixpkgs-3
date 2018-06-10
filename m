@@ -1,35 +1,31 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell: fix overriding haskellPackages using haskell.packageOverrides
-Date: Sun, 10 Jun 2018 10:39:54 +0000
-Message-ID: <41788.patch.a601787e55c5@nixpkgs.nixlore.dev>
-In-Reply-To: <41788@nixpkgs.nixlore.dev>
-References: <41788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pythonPackages.PyICU: 1.9.7 -> 2.0.3
+Date: Sun, 10 Jun 2018 10:46:17 +0000
+Message-ID: <41787.c396038976@nixpkgs.nixlore.dev>
+In-Reply-To: <41787@nixpkgs.nixlore.dev>
+References: <41787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41788/commits/a601787e55c50ca6805a34e5e5190a3943cfb00b
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41787#issuecomment-396038976
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested using:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41787&attempt_id=ac7aca6a-3d62-44bd-8890-a3dfafa4471b)
 
-$ nix-build -E '(import ./. { overlays = [(final : previous : { haskell = previous.haskell // { packageOverrides = self : super : {blablabla = super.scientific;};};})];}).haskellPackages.blablabla'
-/nix/store/s75xbfhn88187jk8238h4ii2ap9kg4m2-scientific-0.3.6.2
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Attempted: xdxf2slob
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc48df43f404..db65cd4a9b86 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6460,7 +6460,7 @@ with pkgs;
-   haskell = callPackage ./haskell-packages.nix { };
- 
-   haskellPackages = haskell.packages.ghc822.override {
--    overrides = config.haskellPackageOverrides or (self: super: {});
-+    overrides = config.haskellPackageOverrides or haskell.packageOverrides;
-   };
- 
-   inherit (haskellPackages) ghc;
+Partial log (click to expand)
+```
+writing top-level names to xdxf2slob.egg-info/top_level.txt
+reading manifest file 'xdxf2slob.egg-info/SOURCES.txt'
+writing manifest file 'xdxf2slob.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/gvfwk21027zysb3930dk934pbr5kmbyn-xdxf2slob-unstable-2015-06-30
+```
