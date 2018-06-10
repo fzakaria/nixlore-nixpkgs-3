@@ -1,17 +1,27 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: init at 0.4.0
-Date: Sun, 10 Jun 2018 23:14:26 +0000
-Message-ID: <41726.c396089646@nixpkgs.nixlore.dev>
-In-Reply-To: <41726@nixpkgs.nixlore.dev>
-References: <41726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
+Date: Sun, 10 Jun 2018 23:16:54 +0000
+Message-ID: <41723.rc194273660@nixpkgs.nixlore.dev>
+In-Reply-To: <41723.rc194250978@nixpkgs.nixlore.dev>
+References: <41723@nixpkgs.nixlore.dev> <41723.rc194250978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41726#issuecomment-396089646
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#discussion_r194273660
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That sounds reasonable, `xorg.xsetroot` and optionally `alsaUtils` should be included as runtime dependencies. I will open another PR to add these.
+> diff --git a/pkgs/development/libraries/libbytesize/default.nix b/pkgs/development/libraries/libbytesize/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = "libbytesize";
+> +    rev = version;
+> +    sha256 = "1ys5d8rya8x4q34gn1hr96z7797s9gdzah0y0d7g84x5x6k50p30";
+> +  };
+> +
+> +  outputs = [ "out" "dev" "devdoc" ];
+> +
+> +  nativeBuildInputs = [ autoreconfHook pkgconfig gettext gtk-doc libxslt docbook_xsl python3 ];
 
-Thank you!
+done.
