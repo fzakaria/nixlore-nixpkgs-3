@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] morty: init -> 0.2.0
-Date: Sat, 02 Jun 2018 10:26:10 +0000
-Message-ID: <34886.merged.1527935170@nixpkgs.nixlore.dev>
-In-Reply-To: <34886@nixpkgs.nixlore.dev>
-References: <34886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
+Date: Sun, 10 Jun 2018 19:11:12 +0000
+Message-ID: <34645.c396073816@nixpkgs.nixlore.dev>
+In-Reply-To: <34645@nixpkgs.nixlore.dev>
+References: <34645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34886
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#issuecomment-396073816
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae512f2d8e2907f2624d0d36f7c40dadea87d424.
+@dtzWill, why did you add `libiconv` to `propagatedBuildInputs` of `SDL2` rather than to its `buildInputs`?
