@@ -1,43 +1,31 @@
-From: "Matthew Robbetts" <mrobbetts@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update to use fetchFromGitHub.
-Date: Sun, 10 Jun 2018 07:16:48 +0000
-Message-ID: <41782.patch.0ea188d981ab@nixpkgs.nixlore.dev>
-In-Reply-To: <41782@nixpkgs.nixlore.dev>
-References: <41782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-snapshot: revive and update to latest 8 snapshot
+Date: Sun, 10 Jun 2018 07:35:47 +0000
+Message-ID: <41781.c396027965@nixpkgs.nixlore.dev>
+In-Reply-To: <41781@nixpkgs.nixlore.dev>
+References: <41781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41782/commits/0ea188d981ab4a27358c1b6bf7da86d2e193c128
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41781#issuecomment-396027965
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../os-specific/linux/kernel/linux-hardkernel-4.14.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41781&attempt_id=4408053e-d835-4b32-8653-e0a9c8f4e6d7)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
-index 64b5ca909317..6855c5c5f903 100644
---- a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPackages, hostPlatform, fetchurl, perl, buildLinux, libelf, utillinux, ... } @ args:
-+{ stdenv, buildPackages, hostPlatform, fetchFromGitHub, perl, buildLinux, libelf, utillinux, ... } @ args:
- 
- buildLinux (args // rec {
-   version = "4.14.47-139";
-@@ -9,9 +9,11 @@ buildLinux (args // rec {
-   # branchVersion needs to be x.y. 
-   extraMeta.branch = "4.14";
- 
--  src = fetchurl {
--    url = "https://github.com/hardkernel/linux/archive/${version}.tar.gz";
--    sha256 = "1n43a3rhpjq851qrn17r1dkibv6sqlmwxvl3hras4qr391x61y6n";
-+  src = fetchFromGitHub {
-+    owner = "hardkernel";
-+    repo = "linux";
-+    rev = version;
-+    sha256 = "0jjgrmvi1h8zs8snnvghnjd422yfmn7jv9y1n7xikmfv4nvwqrkv";
-   };
- 
- } // (args.argsOverride or {}))
+Attempted: gcc-snapshot
+
+Partial log (click to expand)
+```
+make[3]: *** [../../../gcc-8-20180608/libgcc/shared-object.mk:36: avx_savms64_s.o] Error 1
+make[3]: Leaving directory '/private/tmp/nix-build-gcc-8-20180608.drv-0/build/x86_64-apple-darwin/libgcc'
+make[2]: *** [Makefile:16352: all-stage1-target-libgcc] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-gcc-8-20180608.drv-0/build'
+make[1]: *** [Makefile:20872: stage1-bubble] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-gcc-8-20180608.drv-0/build'
+make: *** [Makefile:21177: bootstrap] Error 2
+builder for '/nix/store/s02wwfa7wbhrxd6j8nq34q7lrd8r4z5c-gcc-8-20180608.drv' failed with exit code 2
+cannot build derivation '/nix/store/5b288l0fzxc69a0hq8d2p9zhk1m2qk7w-gcc-wrapper-8-20180608.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/5b288l0fzxc69a0hq8d2p9zhk1m2qk7w-gcc-wrapper-8-20180608.drv' failed
+```
