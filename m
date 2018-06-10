@@ -1,41 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "rhogenson" <rhogenson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rambox/sencha: 6.5.2 -> 6.5.3
-Date: Sun, 10 Jun 2018 02:35:13 +0000
-Message-ID: <41777.patch.9bc8b6489422@nixpkgs.nixlore.dev>
-In-Reply-To: <41777@nixpkgs.nixlore.dev>
-References: <41777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nethack: 3.6.0 -> 3.6.1
+Date: Sun, 10 Jun 2018 02:41:08 +0000
+Message-ID: <41778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41777/commits/9bc8b64894229f0a2005156cbc30545fee7e19cf
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41778
+X-GitHub-Login: rhogenson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/rambox/sencha/bare.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/sencha/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/sencha/bare.nix
-index 5f68e6d86295..46157178fc1a 100644
---- a/pkgs/applications/networking/instant-messengers/rambox/sencha/bare.nix
-+++ b/pkgs/applications/networking/instant-messengers/rambox/sencha/bare.nix
-@@ -1,15 +1,15 @@
- { stdenv, fetchurl, gzip, which, unzip, jdk }:
- 
- let
--  version = "6.5.2";
-+  version = "6.5.3";
-   srcs = {
-     i686-linux = fetchurl {
-       url = "https://cdn.sencha.com/cmd/${version}/no-jre/SenchaCmd-${version}-linux-i386.sh.zip";
--      sha256 = "18gcqw9434xab97skcb97iw4p4s2pgggvq7jaisblap0ja00kqjr";
-+      sha256 = "0g3hk3fdgmkdsr6ck1fgsmaxa9wbj2fpk84rk382ff9ny55bbzv9";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://cdn.sencha.com/cmd/${version}/no-jre/SenchaCmd-${version}-linux-amd64.sh.zip";
--      sha256 = "1b8jv99k37q1bi7b29f23lfzxc66v5fqdmr1rxsrqchwcrllc0z7";
-+      sha256 = "08j8gak1xsxdjgkv6s24jv97jc49pi5yf906ynjmxb27wqpxn9mz";
-     };
-   };
- in
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41778
+base-commit: 924edffb0c7c32bbfb6f8b155a3338ede5373eb4
