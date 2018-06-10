@@ -1,44 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fira-mono: update url
-Date: Sun, 10 Jun 2018 18:24:12 +0000
-Message-ID: <41805.patch.55e0d5853175@nixpkgs.nixlore.dev>
-In-Reply-To: <41805@nixpkgs.nixlore.dev>
-References: <41805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-hosts: init at 0.4.1
+Date: Sun, 10 Jun 2018 18:24:39 +0000
+Message-ID: <41804.c396070365@nixpkgs.nixlore.dev>
+In-Reply-To: <41804@nixpkgs.nixlore.dev>
+References: <41804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41805/commits/55e0d5853175134d3c791887cac61d384858e34c
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41804#issuecomment-396070365
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/fira-mono/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41804&attempt_id=079a47cc-06ad-4276-942e-ed1c650c99b2)
 
-diff --git a/pkgs/data/fonts/fira-mono/default.nix b/pkgs/data/fonts/fira-mono/default.nix
-index 4fc6aab95108..2f50a83a70b4 100644
---- a/pkgs/data/fonts/fira-mono/default.nix
-+++ b/pkgs/data/fonts/fira-mono/default.nix
-@@ -3,17 +3,17 @@
- fetchzip {
-   name = "fira-mono-3.206";
- 
--  url = http://www.carrois.com/downloads/fira_mono_3_2/FiraMonoFonts3206.zip;
-+  url = https://github.com/mozilla/Fira/archive/4.106.zip;
- 
-   postFetch = ''
-     mkdir -p $out/share/fonts
--    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
-+    unzip -j $downloadedFile Fira-4.106/otf/FiraMono\*.otf -d $out/share/fonts/opentype
-   '';
- 
--  sha256 = "0m4kdjh4xjyznybpgh21a0gibv4wsxq0rqyl3wv942zk6mclmgdf";
-+  sha256 = "1ci3fxhdwabvfj4nl16pwcgqnh7s2slp8vblribk8zkpx8cbp1dj";
- 
-   meta = with stdenv.lib; {
--    homepage = http://www.carrois.com/fira-4-1/;
-+    homepage = https://mozilla.github.io/Fira/;
-     description = "Monospace font for Firefox OS";
-     longDescription = ''
-       Fira Mono is a monospace font designed by Erik Spiekermann,
+Attempted: pythonPackages.python-hosts, python3Packages.python-hosts
+
+Partial log (click to expand)
+```
+platform linux -- Python 3.6.5, pytest-3.5.1, py-1.5.3, pluggy-0.6.0
+rootdir: /build/python-hosts-0.4.1, inifile:
+plugins: cov-2.5.1
+collected 7 items
+
+tests/test_utils.py .......                                              [100%]
+
+=========================== 7 passed in 0.03 seconds ===========================
+/nix/store/9gam63c3hi21y08a3fpb35yxb1r9r87g-python2.7-python-hosts-0.4.1
+/nix/store/2hvidgy3llhbq564qdnp8kbqgrx5j23d-python3.6-python-hosts-0.4.1
+```
