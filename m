@@ -1,20 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move from GitHub long-term
-Date: Sun, 10 Jun 2018 13:22:10 +0000
-Message-ID: <41448.c396048844@nixpkgs.nixlore.dev>
-In-Reply-To: <41448@nixpkgs.nixlore.dev>
-References: <41448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] netbsd.compat: fix build with musl
+Date: Sun, 10 Jun 2018 14:50:24 +0000
+Message-ID: <41537.c396054976@nixpkgs.nixlore.dev>
+In-Reply-To: <41537@nixpkgs.nixlore.dev>
+References: <41537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-396048844
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41537#issuecomment-396054976
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Anton-Latukha funny timing — soon after the claim that Discourse mangles mail even worse than Github, and right after the claim that discussion-channel redirection has yet to result in anything productive…
-
-@oxij
-> But I think they themselves would agree that it would be prudent to do support in a way that can be archived and indexed for deduplication of efforts
-
-The «support» part seems to be a good catch — the speed of relevance decay is much higher, and deep-linking a section of the proper Wiki page is often a good enough deduplication solution, if someone is in mood to search and not just answer from memory.
+@Ericson2314 hmm, yes this would be nice to fix on master.  Can you look into that? Is it just picking that commit?
