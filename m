@@ -1,32 +1,57 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vscode-with-extensions: add desktop file
-Date: Sun, 10 Jun 2018 17:59:37 +0000
-Message-ID: <41803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vscode-with-extensions: add desktop file
+Date: Sun, 10 Jun 2018 17:59:38 +0000
+Message-ID: <41803.patch.0ccc2b489c9d@nixpkgs.nixlore.dev>
+In-Reply-To: <41803@nixpkgs.nixlore.dev>
+References: <41803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41803/commits/0ccc2b489c9de4e5a40ade77e077586241403352
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Resolves #41471.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x]  NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vscode/with-extensions.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41803
-base-commit: ea806634934eca67db796ccd0887b2d37a9a5b9a
+diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+index c54c8a4277f1..9b0d69ae65aa 100644
+--- a/pkgs/applications/editors/vscode/with-extensions.nix
++++ b/pkgs/applications/editors/vscode/with-extensions.nix
+@@ -12,7 +12,7 @@
+         # When the extension is already available in the default extensions set.
+         vscodeExtensions = with vscode-extensions; [
+           bbenoist.Nix
+-        ]   
++        ]
+ 
+         # Concise version from the vscode market place when not available in the default set.
+         ++ vscode-utils.extensionsFromVscodeMarketplace [
+@@ -26,11 +26,11 @@
+       }
+       ~~~
+ 
+-      This expression should fetch 
++      This expression should fetch
+        -  the *nix* vscode extension from whatever source defined in the
+           default nixpkgs extensions set `vscodeExtensions`.
+ 
+-       -  the *code-runner* vscode extension from the marketplace using the 
++       -  the *code-runner* vscode extension from the marketplace using the
+           following url:
+ 
+           ~~~
+@@ -72,6 +72,11 @@ runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
+   meta = vscode.meta;
+ } ''
+   mkdir -p "$out/bin"
++  mkdir -p "$out/share/applications"
++  mkdir -p "$out/share/pixmaps"
++
++  ln -sT "${vscode}/share/applications/code.desktop" "$out/share/applications/code.desktop"
++  ln -sT "${vscode}/share/pixmaps/code.png" "$out/share/pixmaps/code.png"
+   ${if [] == vscodeExtensions
+     then ''
+       ln -sT "${vscode}/bin/${wrappedExeName}" "$out/bin/${exeName}"
