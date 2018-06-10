@@ -1,25 +1,31 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pull requests becoming stale
-Date: Sun, 10 Jun 2018 12:20:20 +0000
-Message-ID: <41793.c396044814@nixpkgs.nixlore.dev>
-In-Reply-To: <41793@nixpkgs.nixlore.dev>
-References: <41793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb.connector-c: 2.3.5 -> 2.3.6
+Date: Sun, 10 Jun 2018 12:26:41 +0000
+Message-ID: <41794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41793#issuecomment-396044814
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41794
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to illustrate why I created this issue: when I sort the PRs by number of 👍's I'm seeing a lot of PRs that *seem* to be ready for quite some time, but are not being merged. It is likely they still need some changes, but they aren't getting feedback:
+###### Motivation for this change
 
-* ~https://github.com/NixOS/nixpkgs/pull/32422~ (:tada:)
-* https://github.com/NixOS/nixpkgs/pull/17494
-* ~https://github.com/NixOS/nixpkgs/pull/30890~ (:tada:)
-* ~https://github.com/NixOS/nixpkgs/pull/17757~ (:tada:)
+###### Things done
 
-There are also some that are so old and large that it would be quite a bit of effort to get it mergable again:
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* https://github.com/NixOS/nixpkgs/pull/18142
-* https://github.com/NixOS/nixpkgs/pull/10851
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41794
+base-commit: ae215d1ba8461b462e97cc464a3c6af494e5fce4
