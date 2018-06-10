@@ -1,15 +1,23 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pdf2image: init at 0.1.13
-Date: Sun, 10 Jun 2018 16:11:44 +0000
-Message-ID: <41741.c396061020@nixpkgs.nixlore.dev>
-In-Reply-To: <41741@nixpkgs.nixlore.dev>
-References: <41741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mbedtls: cmake&ninja, threading, clean-up; hiawatha: options, Nix mbedtls
+Date: Sun, 10 Jun 2018 16:51:57 +0000
+Message-ID: <41722.rc194263413@nixpkgs.nixlore.dev>
+In-Reply-To: <41722.rc194234357@nixpkgs.nixlore.dev>
+References: <41722@nixpkgs.nixlore.dev> <41722.rc194234357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41741#issuecomment-396061020
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#discussion_r194263413
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel cc
+> diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
+> @@ -7,7 +7,7 @@
+>  , libxslt
+>  , libxml2
+>  
+> -, enableSSL ? true
+> +, enableSystemTls ? true, mbedtls ? null
+
+If this is the case, it really would not matter when system library is used. The threads will use the same library in either case.
