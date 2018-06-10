@@ -1,20 +1,25 @@
 From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pull requests becoming stale
-Date: Sun, 10 Jun 2018 12:09:30 +0000
-Message-ID: <41793@nixpkgs.nixlore.dev>
+Subject: Re: Pull requests becoming stale
+Date: Sun, 10 Jun 2018 12:20:20 +0000
+Message-ID: <41793.c396044814@nixpkgs.nixlore.dev>
+In-Reply-To: <41793@nixpkgs.nixlore.dev>
+References: <41793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41793#issuecomment-396044814
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Just to illustrate why I created this issue: when I sort the PRs by number of 👍's I'm seeing a lot of PRs that *seem* to be ready for quite some time, but are not being merged. It is likely they still need some changes, but they aren't getting feedback:
 
-Pull requests seem to become stale at a time when they are ready to merge. I see this happening in a number of highly upvoted open pull requests. This issue isn't so much for these PRs specifically, but rather the problem in general: how can we avoid PRs from becoming stale.
+* ~https://github.com/NixOS/nixpkgs/pull/32422~ (:tada:)
+* https://github.com/NixOS/nixpkgs/pull/17494
+* ~https://github.com/NixOS/nixpkgs/pull/30890~ (:tada:)
+* ~https://github.com/NixOS/nixpkgs/pull/17757~ (:tada:)
 
-Should something like [probot-stale](https://github.com/probot/stale) be added to Nixpkgs, so that we can get reminder-comments when a PR is becoming stale?
+There are also some that are so old and large that it would be quite a bit of effort to get it mergable again:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41793
+* https://github.com/NixOS/nixpkgs/pull/18142
+* https://github.com/NixOS/nixpkgs/pull/10851
