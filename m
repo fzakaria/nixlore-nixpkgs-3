@@ -1,27 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwipe: init at 0.24
-Date: Sun, 10 Jun 2018 20:11:48 +0000
-Message-ID: <41664.rc194268970@nixpkgs.nixlore.dev>
-In-Reply-To: <41664.patch.49252763b516@nixpkgs.nixlore.dev>
-References: <41664@nixpkgs.nixlore.dev> <41664.patch.49252763b516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequeler: 0.5.4 -> 0.5.5
+Date: Sun, 10 Jun 2018 20:13:53 +0000
+Message-ID: <41785.rc194269031@nixpkgs.nixlore.dev>
+In-Reply-To: <41785.patch.530b287d6d95@nixpkgs.nixlore.dev>
+References: <41785@nixpkgs.nixlore.dev> <41785.patch.530b287d6d95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41664#discussion_r194268970
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41785#discussion_r194269031
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/nwipe/default.nix b/pkgs/tools/security/nwipe/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
+> @@ -17,12 +18,18 @@ in stdenv.mkDerivation rec {
 > [...]
-> +  name = "nwipe-${version}";
-> +  src = fetchFromGitHub {
-> +    owner = "martijnvanbrummelen";
-> +    repo = "nwipe";
-> +    rev = "v${version}";
-> +    sha256 = "0zminjngz98b4jl1ii6ssa7pkmf4xw6mmk8apxz3xr68cps12ls0";
-> +  };
-> +  nativeBuildInputs = [ automake autoconf ncurses parted pkgconfig ];
+> +  nativeBuildInputs = [ meson ninja pkgconfig vala gobjectIntrospection gettext wrapGAppsHook ];
+>  
+> -  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 ];
+> +  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 libsecret ];
+> +
+> +  postPatch = ''
+> +    # /usr/bin/env is not available in the sandbox, and patchShebangs ignores it
+> +    substituteInPlace /build/source/meson/post_install.py                      \
 
-`parted` and `ncurses` should be `buildInputs`, not `nativeBuildInputs` (they don't need to run during the build).
+patchShebangs definitely works with env
