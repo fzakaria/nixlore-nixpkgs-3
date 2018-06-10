@@ -1,15 +1,15 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apache solr: CVE-2017-12629 & CVE-2017-3163
-Date: Sat, 09 Jun 2018 21:19:19 +0000
-Message-ID: <33876.c395999612@nixpkgs.nixlore.dev>
-In-Reply-To: <33876@nixpkgs.nixlore.dev>
-References: <33876@nixpkgs.nixlore.dev>
+Subject: Re: [emacs] No longer able to use melpaUnstable from nixos-unstable in a stable Emacs
+Date: Sun, 10 Jun 2018 00:02:54 +0000
+Message-ID: <33777.c396007722@nixpkgs.nixlore.dev>
+In-Reply-To: <33777@nixpkgs.nixlore.dev>
+References: <33777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33876#issuecomment-395999612
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33777#issuecomment-396007722
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir , sadly I have none :(
+@michalrus could you please test this on 18.03?
