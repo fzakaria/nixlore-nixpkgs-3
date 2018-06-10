@@ -1,60 +1,31 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliases: fix using the wrong self refs
-Date: Sun, 10 Jun 2018 21:23:21 +0000
-Message-ID: <41810.patch.9555fd700da6@nixpkgs.nixlore.dev>
-In-Reply-To: <41810@nixpkgs.nixlore.dev>
-References: <41810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] gnupg: 2.2.6 -> 2.2.8
+Date: Sun, 10 Jun 2018 21:26:31 +0000
+Message-ID: <41809.c396083366@nixpkgs.nixlore.dev>
+In-Reply-To: <41809@nixpkgs.nixlore.dev>
+References: <41809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41810/commits/9555fd700da673809e23c350eb268907c6679fe3
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41809#issuecomment-396083366
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 6 +++---
- pkgs/top-level/stage.nix   | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41809&attempt_id=3b78cfe1-986e-4049-bd28-96dc651aba17)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f310fd156c33..5dafcfe22575 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1,4 +1,4 @@
--self:
-+lib: self: super:
- 
- with self;
- 
-@@ -19,7 +19,7 @@ let
- 
-   # Make sure that we are not shadowing something from
-   # all-packages.nix.
--  checkInPkgs = n: alias: if builtins.hasAttr n self
-+  checkInPkgs = n: alias: if builtins.hasAttr n super
-                           then throw "Alias ${n} is still in all-packages.nix"
-                           else alias;
- 
-@@ -32,7 +32,7 @@ in
- 
-   ### Deprecated aliases - for backward compatibility
- 
--mapAliases (rec {
-+mapAliases ({
-   PPSSPP = ppsspp; # added 2017-10-01
-   QmidiNet = qmidinet;  # added 2016-05-22
-   accounts-qt = libsForQt5.accounts-qt; # added 2015-12-19
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index e38f5442d3aa..f9941a1c500d 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -98,7 +98,7 @@ let
-     in res;
- 
-   aliases = self: super: if config.skipAliases or false then {}
--                         else import ./aliases.nix super;
-+                         else import ./aliases.nix lib self super;
- 
-   # stdenvOverrides is used to avoid having multiple of versions
-   # of certain dependencies that were used in bootstrapping the
+Attempted: gnupg
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/private/tmp/nix-build-gnupg-2.2.8.drv-0/gnupg-2.2.8'
+post-installation fixup
+gzipping man pages under /nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8/share/man/
+strip is /nix/store/wpnjl52wixb6jln26c9n3mfwq63pv8g4-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8/lib  /nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8/libexec  /nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8/bin  /nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8/sbin
+patching script interpreter paths in /nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8
+/nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8/sbin/applygnupgdefaults: interpreter directive changed from "/bin/sh" to "/nix/store/rjglqbbmg27dwwyyqsnn62jcz6qwxkli-bash-4.4-p12/bin/sh"
+/nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8/sbin/addgnupghome: interpreter directive changed from "/bin/sh" to "/nix/store/rjglqbbmg27dwwyyqsnn62jcz6qwxkli-bash-4.4-p12/bin/sh"
+moving /nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8/sbin/* to /nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8/bin
+/nix/store/rdgzy0x4np25qxx7pbbabryyslm26d37-gnupg-2.2.8
+```
