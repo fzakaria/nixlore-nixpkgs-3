@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixcw : init at 3.5.1
-Date: Sun, 10 Jun 2018 13:40:05 +0000
-Message-ID: <41747.c396049872@nixpkgs.nixlore.dev>
-In-Reply-To: <41747@nixpkgs.nixlore.dev>
-References: <41747@nixpkgs.nixlore.dev>
+Subject: Re: Pull requests becoming stale
+Date: Sun, 10 Jun 2018 13:41:44 +0000
+Message-ID: <41793.c396049977@nixpkgs.nixlore.dev>
+In-Reply-To: <41793@nixpkgs.nixlore.dev>
+References: <41793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41747#issuecomment-396049872
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41793#issuecomment-396049977
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41747&attempt_id=927844b8-d7c9-4d54-9cf0-4dc48cc59056)
+There is around a hundred people with commit access. People with a convincing track record (tens of accepted PRs, recent PRs being technically fine from the beginning, not completely inactive recently) get commit access if they ask — finding and informing such people that they could just ask might be a useful community service.
 
-Attempted: unixcw
-
-Partial log (click to expand)
-```
-shrinking /nix/store/rlnyxyhfinmxk59jdasi7rrmx8k54xb7-unixcw-3.5.1/bin/cwgen
-shrinking /nix/store/rlnyxyhfinmxk59jdasi7rrmx8k54xb7-unixcw-3.5.1/bin/cw
-shrinking /nix/store/rlnyxyhfinmxk59jdasi7rrmx8k54xb7-unixcw-3.5.1/lib/libcw.so.6.6.1
-gzipping man pages under /nix/store/rlnyxyhfinmxk59jdasi7rrmx8k54xb7-unixcw-3.5.1/share/man/
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rlnyxyhfinmxk59jdasi7rrmx8k54xb7-unixcw-3.5.1/lib  /nix/store/rlnyxyhfinmxk59jdasi7rrmx8k54xb7-unixcw-3.5.1/bin
-patching script interpreter paths in /nix/store/rlnyxyhfinmxk59jdasi7rrmx8k54xb7-unixcw-3.5.1
-checking for references to /build in /nix/store/rlnyxyhfinmxk59jdasi7rrmx8k54xb7-unixcw-3.5.1...
-postPatchMkspecs
-/nix/store/rlnyxyhfinmxk59jdasi7rrmx8k54xb7-unixcw-3.5.1
-```
+Unfortunately, there are PRs that get missed by mistake — more eyes would help here — and there are PRs that are missed because people are unsure if there is a «wrong approach» flamewar waiting to happen and do not want to be in the middle of it. Reading `lightdm` PR, for example, I am not completely sure if it is of the second kind, and I guess nobody is…
