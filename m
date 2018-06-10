@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pdf2image: init at 0.1.13
-Date: Sun, 10 Jun 2018 08:13:50 +0000
-Message-ID: <41741.c396030164@nixpkgs.nixlore.dev>
-In-Reply-To: <41741@nixpkgs.nixlore.dev>
-References: <41741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ansiconv: init at 1.0.0
+Date: Sun, 10 Jun 2018 08:14:28 +0000
+Message-ID: <41681.merged.1528618468@nixpkgs.nixlore.dev>
+In-Reply-To: <41681@nixpkgs.nixlore.dev>
+References: <41681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41741#issuecomment-396030164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41681
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pythonPackages.pdf2image python3Packages.pdf2image
+Merged into master as 1fdc5a9f0f37c11a0bb9330b341eeba913d538d1.
