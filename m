@@ -1,15 +1,15 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build tensorflow 1.6.0
-Date: Fri, 08 Jun 2018 12:59:58 +0000
-Message-ID: <40211.closed.1528462798@nixpkgs.nixlore.dev>
-In-Reply-To: <40211@nixpkgs.nixlore.dev>
-References: <40211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mongodb: 3.4.10 -> 4.0.12
+Date: Sun, 10 Jun 2018 22:34:30 +0000
+Message-ID: <40082.c396087399@nixpkgs.nixlore.dev>
+In-Reply-To: <40082@nixpkgs.nixlore.dev>
+References: <40082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40211
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082#issuecomment-396087399
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg  build mongodb
