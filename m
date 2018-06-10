@@ -1,30 +1,27 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slic3r: add missing perl dependencies
-Date: Sun, 10 Jun 2018 20:21:03 +0000
-Message-ID: <41807.patch.1e95ff1a9ed5@nixpkgs.nixlore.dev>
-In-Reply-To: <41807@nixpkgs.nixlore.dev>
-References: <41807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequeler: 0.5.4 -> 0.5.5
+Date: Sun, 10 Jun 2018 20:22:17 +0000
+Message-ID: <41785.rc194269247@nixpkgs.nixlore.dev>
+In-Reply-To: <41785.rc194269031@nixpkgs.nixlore.dev>
+References: <41785@nixpkgs.nixlore.dev> <41785.rc194269031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41807/commits/1e95ff1a9ed50fef957ebcab22863ea52150ec79
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41785#discussion_r194269247
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/slic3r/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
+> @@ -17,12 +18,18 @@ in stdenv.mkDerivation rec {
+> [...]
+> +  nativeBuildInputs = [ meson ninja pkgconfig vala gobjectIntrospection gettext wrapGAppsHook ];
+>  
+> -  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 ];
+> +  buildInputs = [ gtk3 glib granite libgee sqlGda gtksourceview libxml2 libsecret ];
+> +
+> +  postPatch = ''
+> +    # /usr/bin/env is not available in the sandbox, and patchShebangs ignores it
+> +    substituteInPlace /build/source/meson/post_install.py                      \
 
-diff --git a/pkgs/applications/misc/slic3r/default.nix b/pkgs/applications/misc/slic3r/default.nix
-index 8624cc9dda58..21b55e6e7a01 100644
---- a/pkgs/applications/misc/slic3r/default.nix
-+++ b/pkgs/applications/misc/slic3r/default.nix
-@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
-     MathConvexHullMonotoneChain MathGeometryVoronoi MathPlanePath Moo
-     IOStringy ClassXSAccessor Wx GrowlGNTP NetDBus ImportInto XMLSAX
-     ExtUtilsMakeMaker OpenGL WxGLCanvas ModuleBuild LWP
-+    ExtUtilsCppGuess ModuleBuildWithXSpp ExtUtilsTypemapsDefault
-   ];
- 
-   desktopItem = makeDesktopItem {
+Oh, it needs to be executable before patchShebangs runs on the file. Now it works.
