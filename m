@@ -1,25 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vagrant salt provisioner is broken
-Date: Sat, 26 May 2018 13:29:12 +0000
-Message-ID: <6374.c392261591@nixpkgs.nixlore.dev>
-In-Reply-To: <6374@nixpkgs.nixlore.dev>
-References: <6374@nixpkgs.nixlore.dev>
+Subject: Re: Observations/issues on Sony Vaio Pro 13
+Date: Sun, 10 Jun 2018 23:03:12 +0000
+Message-ID: <6304.c396088993@nixpkgs.nixlore.dev>
+In-Reply-To: <6304@nixpkgs.nixlore.dev>
+References: <6304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6374#issuecomment-392261591
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6304#issuecomment-396088993
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-pkgs.vagrant.overrideDerivation (o: {
-  preFixup = ''
-    chmod -x $out/lib/ruby/gems/2.4.0/gems/vagrant-2.0.2/plugins/provisioners/salt/bootstrap-salt.sh
-  '';
-  postFixup = ''
-    chmod +x $out/lib/ruby/gems/2.4.0/gems/vagrant-2.0.2/plugins/provisioners/salt/bootstrap-salt.sh
-  '';
-})
-
-```
+Closing because this is likely to not be applicable anymore: I can't reproduce any of the issues on any of hardware available to me, either on Xfce or GNOME.
