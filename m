@@ -1,27 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage-run: init
-Date: Sun, 10 Jun 2018 17:59:51 +0000
-Message-ID: <41762.rc194265225@nixpkgs.nixlore.dev>
-In-Reply-To: <41762.patch.f38459442af8@nixpkgs.nixlore.dev>
-References: <41762@nixpkgs.nixlore.dev> <41762.patch.f38459442af8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python-hosts: init at 0.4.1
+Date: Sun, 10 Jun 2018 18:07:19 +0000
+Message-ID: <41804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41762#discussion_r194265225
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41804
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/appimage-run/default.nix b/pkgs/tools/package-management/appimage-run/default.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +
-> +  runScript = writeScript "appimage-exec" ''
-> +    #!${stdenv.shell}
-> +    export SQUASHFS_ROOT="$(mktemp -d)"
-> +    export APPDIR="$SQUASHFS_ROOT/squashfs-root"
-> +    export APPIMAGE_SILENT_INSTALL=1
-> +
-> +    cd "$SQUASHFS_ROOT"
+###### Motivation for this change
 
-shouldn't this happen *after* the `[ ! -x ... ]` check? Now you'd have to specify absolute paths when cd-ing into `$SQUASHFS_ROOT` and checking paths afterwords
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41804
+base-commit: ea806634934eca67db796ccd0887b2d37a9a5b9a
