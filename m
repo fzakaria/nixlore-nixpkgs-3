@@ -1,23 +1,19 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mbedtls: cmake&ninja, threading, clean-up; hiawatha: options, Nix mbedtls
-Date: Sun, 10 Jun 2018 16:51:57 +0000
-Message-ID: <41722.rc194263413@nixpkgs.nixlore.dev>
-In-Reply-To: <41722.rc194234357@nixpkgs.nixlore.dev>
-References: <41722@nixpkgs.nixlore.dev> <41722.rc194234357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
+Date: Sun, 10 Jun 2018 16:54:25 +0000
+Message-ID: <41723.rc194263479@nixpkgs.nixlore.dev>
+In-Reply-To: <41723.rc194251404@nixpkgs.nixlore.dev>
+References: <41723@nixpkgs.nixlore.dev> <41723.rc194251404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#discussion_r194263413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#discussion_r194263479
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
-> @@ -7,7 +7,7 @@
->  , libxslt
->  , libxml2
->  
-> -, enableSSL ? true
-> +, enableSystemTls ? true, mbedtls ? null
+> diff --git a/pkgs/development/libraries/volume-key/default.nix b/pkgs/development/libraries/volume-key/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, fetchgit, fetchpatch, autoreconfHook, pkgconfig, gettext, python2
 
-If this is the case, it really would not matter when system library is used. The threads will use the same library in either case.
+python3 is not supported according to https://pagure.io/volume_key/pull-request/12
