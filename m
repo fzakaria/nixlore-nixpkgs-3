@@ -1,27 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
-Date: Sun, 10 Jun 2018 09:45:27 +0000
-Message-ID: <41723.rc194251476@nixpkgs.nixlore.dev>
-In-Reply-To: <41723.patch.41b140cb25a2@nixpkgs.nixlore.dev>
-References: <41723@nixpkgs.nixlore.dev> <41723.patch.41b140cb25a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] pythonPackages.PyICU: 1.9.7 -> 2.0.3
+Date: Sun, 10 Jun 2018 09:53:02 +0000
+Message-ID: <41787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#discussion_r194251476
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41787
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-> @@ -1,43 +1,55 @@
-> [...]
-> -  '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-> -      substituteInPlace udisks/udisksclient.c \
-> -        --replace 'defined( __GNUC_PREREQ)' 1 \
-> -        --replace '__GNUC_PREREQ(4,6)' 1
-> -  '';
-> +  nativeBuildInputs = [
-> +    pkgconfig gnome3.gnome-common libtool intltool gobjectIntrospection
-> +    gtk-doc libxslt docbook_xml_dtd_412 docbook_xml_dtd_43 docbook_xsl
+###### Motivation for this change
 
-Do you really need two versions of `docbook_xml_dtd` here?
+To update PyICU.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41787
+base-commit: f0bfa9de83082fd27a092f330b22b697a7955883
