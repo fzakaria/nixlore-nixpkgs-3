@@ -1,38 +1,31 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mbedtls: cmake&ninja, threading, clean-up; hiawatha: options, Nix mbedtls
-Date: Sun, 10 Jun 2018 09:06:49 +0000
-Message-ID: <41722.rc194250669@nixpkgs.nixlore.dev>
-In-Reply-To: <41722.rc194234410@nixpkgs.nixlore.dev>
-References: <41722@nixpkgs.nixlore.dev> <41722.rc194234410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequeler: 0.5.4 -> 0.5.5
+Date: Sun, 10 Jun 2018 09:14:34 +0000
+Message-ID: <41785.c396033812@nixpkgs.nixlore.dev>
+In-Reply-To: <41785@nixpkgs.nixlore.dev>
+References: <41785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#discussion_r194250669
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41785#issuecomment-396033812
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
-> @@ -10,47 +19,19 @@ stdenv.mkDerivation rec {
-> [...]
-> -  ];
-> -
-> -  installFlags = [
-> -    "DESTDIR=\${out}"
-> -  ];
-> -
-> -  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-> -    install_name_tool -change libmbedcrypto.dylib $out/lib/libmbedcrypto.dylib $out/lib/libmbedtls.dylib
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41785&attempt_id=77a5ee08-32ea-4487-a97c-8db5be023f79)
 
-@Mic92 Good day!
+Attempted: sequeler
 
-Long story short.
-I migrate mbed TLS to officially supported CMake.
-
-Mostly Linux and Mac builds seems to be clean.
-
-Please say your toughs on these changes that undo also `positInstalls` from [commit](https://github.com/NixOS/nixpkgs/commit/c7577fa1c3aab76f20c5798948f9448c33cb3ae6).
-
-I can not find way to text macOS, or get a bundle of builded by bot `/nix/store/csyz7nid4zkf766z9djsxspx4b6cafnd-mbedtls-2.10.0` to investigate.
-
-So, please say your thoughts on these changes.
+Partial log (click to expand)
+```
+Installing /build/source/data/assets/icons/128x128/com.github.alecaddd.sequeler.svg to /nix/store/78zpn1z3ppffdpq8hix4lgmhd1716hhj-sequeler-0.5.5/share/icons/hicolor/scalable/apps
+Installing /build/source/schemas/com.github.alecaddd.sequeler.gschema.xml to /nix/store/78zpn1z3ppffdpq8hix4lgmhd1716hhj-sequeler-0.5.5/share/glib-2.0/schemas
+Running custom install script '/nix/store/rsa1rsd6c6szy0dmi61599b33aqiy269-python3-3.6.5/bin/python3.6m /nix/store/3pihsh6nsn4nwy71hvz1p05fwj3dbk5c-meson-0.46.1/bin/meson --internal gettext install --subdir=po --localedir=share/locale --pkgname=com.github.alecaddd.sequeler'
+Running custom install script '/usr/bin/env python3 /build/source/meson/post_install.py'
+Failed to run install script '/usr/bin/env python3 /build/source/meson/post_install.py'
+FAILED: meson-install
+/nix/store/rsa1rsd6c6szy0dmi61599b33aqiy269-python3-3.6.5/bin/python3.6m /nix/store/3pihsh6nsn4nwy71hvz1p05fwj3dbk5c-meson-0.46.1/bin/meson --internal install /build/source/build/meson-private/install.dat
+ninja: build stopped: subcommand failed.
+builder for '/nix/store/ms4zrx1w5gzl83n7xhq5bcbwjaqld1fj-sequeler-0.5.5.drv' failed with exit code 1
+error: build of '/nix/store/ms4zrx1w5gzl83n7xhq5bcbwjaqld1fj-sequeler-0.5.5.drv' failed
+```
