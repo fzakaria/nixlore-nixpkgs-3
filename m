@@ -1,31 +1,29 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Move from GitHub long-term
-Date: Sat, 09 Jun 2018 22:59:02 +0000
-Message-ID: <41448.c396004675@nixpkgs.nixlore.dev>
+Date: Sun, 10 Jun 2018 07:26:53 +0000
+Message-ID: <41448.c396027543@nixpkgs.nixlore.dev>
 In-Reply-To: <41448@nixpkgs.nixlore.dev>
 References: <41448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-396004675
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-396027543
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teozkr
+> I find it really surprising anyone still wants to continue using all these barely working things (be it GitHub, Google Groups, or Discourse) when there's Mailman 3 which is a proper ML like Mailman 2 was but with an optional bling-bling HTTP interface for Participation! and Engagement!.
 
-Archiving is a first priority, IMO. Everything else can be done later. How do I download archives from Discourse?
+@oxij The reason is quite simply that in any technical community only a small percentage actually would be considered experienced. In short, the average NixOS developer doesn't know any better. You are underestimating the amount of knowledge you have and additionally it requires a certain level of intelligence to actually make use of those tools effectively. Expecting that everyone in this community can do that is not realistic (the proof is that we are using those inferior tools as you so eloquently have explained). (This comment would be a good example of what would go via an off-list message.)
 
-> So... Discourse categories?
+If selection of communication tooling would have been done better, actual needs would have been collected first, and candidate systems would have been eliminated based on some of the attributes you mentioned. Instead it turned out in some kind of democracy of ignorance; those who have most time to scream influence the decision the most, as opposed to those competent.
 
-You see, I want to receive everything (for indexing), but at the same time have a header that can be used for filtering. Mailman has "List:" header that serves exactly such a purpose. GitHub sends some useful stuff in the headers but not nearly enough for the rate of PRs nixpkgs repo has. Discourse, as far as I can see, sends absolutely nothing useful in the message headers.
+The appropriate response to:
 
-Another very useful thing about MLs is that you automatically receive author's address in the "From:" header. GitHub and Discourse mangle those to make you use their server for what could be a private discussion between two parties, in ML land people frequently fork off off-ML discussion seamlessly without asking anyone. That can be emulated with GitHub by grepping the repo for the email of the other party (which is meh, but better than nothing). AFAIK, can't be done with Discourse.
+> we gracefully received a free discourse instance: https://nixos.trydiscourse.com/ . I propose that we try this out as a replacement for the mailing-list. The goal is to encourage even further discussion by lowering the barriers to discussion. If we are happy with it, move it to discourse.nixos.org .
 
-Another somewhat less frequently useful thing about MLs is that you can sign messages. There's a talk on importing old ML into Discourse, but I hope you realize that you wouldn't be able to import messages and keep the signatures valid unless Discourse can store and serve RFC822 messages directly (which it can't). Nor can you sign Discourse messages (except, maybe, in armored ASCII, which is unreadable and will make other people angry if you are to use it frequently enough).
+should have been. "Do you have a detailed set of metrics on which to evaluate this?" and then nothing should have been said on the topic anymore until such metrics with data would have been provided. 
 
-Finally, you'd need to somehow import PRs with patches into Discourse to make categories from my previous message useful. Meanwhile, GitHub PRs look like ML threads produced by git-format-patch with a bunch of bling to me, so I expect it should be pretty easy to convert GitHub's JSONs into RFC822+git-format-patch for posterity and ease of filtering. I don't think you can do that with Discourse (because it is not a patch tracker).
+That discussion is a gold mine for the science of decision making and ideally everyone should also be interviewed to state why they said the things they did, because it's an excellent example of how not to do things. 
 
-In short, the more I think about this, the stronger my love of MLs gets. When NixOS was developed via old Mailman ML things were easy to follow (with some mail filters) and the whole thing could have been made manageable by splitting that ML into two-three MLs, adding some maintainer automation and a patch-tracking bot a-la OfBorg. Instead, for the short-term gain of apparent simplicity (and Participation!) of GitHub we now pay with 3000 open PRs and issues, no public archive, and no way to filter all of this mess except by writing some more one-use software that can convert this mess back into RFC822 for archival purposes and filtering (which would also now require some unimaginable amounts of manual tagging).
-
-I find it really surprising anyone still wants to continue using all these barely working things (be it GitHub, Google Groups, or Discourse) when there's Mailman 3 which is a proper ML like Mailman 2 was but with an optional bling-bling HTTP interface for Participation! and Engagement!.
+https://nixos.wiki/wiki/Nix_Community states the various people that are involved, but nowhere is it said how decisions are supposed to be reached when there is no consensus. RMS recently essentially asserted control over some project. Should we expect the chairman of the NixOS Foundation to also do that?
