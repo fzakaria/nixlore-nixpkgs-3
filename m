@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser: 52.8.0esr-7.5-1 -> 52.8.1esr-7.5-1
-Date: Mon, 11 Jun 2018 17:38:12 +0000
-Message-ID: <41851.c396324601@nixpkgs.nixlore.dev>
-In-Reply-To: <41851@nixpkgs.nixlore.dev>
-References: <41851@nixpkgs.nixlore.dev>
+Subject: Re: Building nixpkgs.haskell.packages.ghcjs.distributive fails
+Date: Mon, 11 Jun 2018 17:42:47 +0000
+Message-ID: <41806.c396326017@nixpkgs.nixlore.dev>
+In-Reply-To: <41806@nixpkgs.nixlore.dev>
+References: <41806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41851#issuecomment-396324601
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41806#issuecomment-396326017
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij does it make sense to start an ofborg build for this? Or would it time out anyway?
+We fixed this in https://github.com/ekmett/distributive/pull/47.
