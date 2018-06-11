@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trash-cli: enable darwin build
-Date: Mon, 11 Jun 2018 16:01:43 +0000
-Message-ID: <41847.merged.1528732903@nixpkgs.nixlore.dev>
-In-Reply-To: <41847@nixpkgs.nixlore.dev>
-References: <41847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.deap: init at 1.2.2
+Date: Mon, 11 Jun 2018 16:03:49 +0000
+Message-ID: <41839.c396296251@nixpkgs.nixlore.dev>
+In-Reply-To: <41839@nixpkgs.nixlore.dev>
+References: <41839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41847
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41839#issuecomment-396296251
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4206554555f23df899eb9f8aea40661ad8947bee.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41839&attempt_id=5c8ffb82-12e3-48f9-a992-1794e186f7e1)
+
+Attempted: python2.pkgs.deap, python3.pkgs.deap
+
+Partial log (click to expand)
+```
+test_pickle_tree_ephemeral (deap.tests.test_pickle.Pickling) ... ok
+test_pickle_tree_input (deap.tests.test_pickle.Pickling) ... ok
+test_pickle_tree_term (deap.tests.test_pickle.Pickling) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 5.724s
+
+OK
+/nix/store/kvjhla4rnpxqp6c59hxw99v9flbhqyh8-python2.7-deap-1.2.2
+/nix/store/nv7ycd3qasrjb89b787mgl0fv0a924cc-python3.6-deap-1.2.2
+```
