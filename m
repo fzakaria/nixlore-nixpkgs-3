@@ -1,37 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 91 -> 95
-Date: Mon, 11 Jun 2018 23:34:26 +0000
-Message-ID: <41870.patch.0eb9b21f707b@nixpkgs.nixlore.dev>
-In-Reply-To: <41870@nixpkgs.nixlore.dev>
-References: <41870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: provide multiple src url mirrors
+Date: Mon, 11 Jun 2018 23:42:18 +0000
+Message-ID: <41871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41870/commits/0eb9b21f707be41bfe4b85c13965344e1fa36820
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41871
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Both mariadb.com and mariadb.org appear to be canonical upstream sources, and
+have identical sha256 hashes at these URLs.
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 1987c6aed0ad..e2e2f66f558b 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -8,12 +8,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   name = "diffoscope-${version}";
--  version = "91";
-+  version = "95";
- 
-   src = fetchgit {
-     url    = "https://anonscm.debian.org/git/reproducible/diffoscope.git";
-     rev    = "refs/tags/${version}";
--    sha256 = "16xqy71115cj4kws6bkcjm98nlaff3a32fz82rn2l1xk9w9n3dnz";
-+    sha256 = "1x06krs3lp41x5w2l8ck8g47il3qzlclyphw9a2wv71sqkb5zxzi";
-   };
- 
-   patches = [
+For the third-party mirrors, we should provide multiple for better availability,
+and also note that some users may not be able to process FTP traffic due to
+network security settings.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41871
+base-commit: c51ac5eb335c632ec6a762f212bb3f5db0e55d05
