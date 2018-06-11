@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: add xsetroot and alsaUtils as runtime deps
-Date: Mon, 11 Jun 2018 01:00:32 +0000
-Message-ID: <41815.r127416117@nixpkgs.nixlore.dev>
-In-Reply-To: <41815@nixpkgs.nixlore.dev>
-References: <41815@nixpkgs.nixlore.dev>
+Subject: Re: Pull requests becoming stale
+Date: Mon, 11 Jun 2018 01:05:50 +0000
+Message-ID: <41793.c396097096@nixpkgs.nixlore.dev>
+In-Reply-To: <41793@nixpkgs.nixlore.dev>
+References: <41793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41815#pullrequestreview-127416117
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41793#issuecomment-396097096
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+If we could give per folder/files commit rights, then it would be easier to give those rights. Like I wouldn't mind asking commit rights for neovim (and some other packages I use, ns-3, cmd2, protocol) but asking them for the whole nixos repositoy is intimidating.
