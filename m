@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kicad-unstable: 2018-03-10 -> 2018-06-12
-Date: Mon, 11 Jun 2018 13:35:55 +0000
-Message-ID: <41818.c396245287@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jun 2018 13:44:39 +0000
+Message-ID: <41818.c396248109@nixpkgs.nixlore.dev>
 In-Reply-To: <41818@nixpkgs.nixlore.dev>
 References: <41818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41818#issuecomment-396245287
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41818#issuecomment-396248109
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41818&attempt_id=7a02633b-d791-4957-b68d-22415e9f2166)
-
-Attempted: kicad-unstable
-
-Partial log (click to expand)
+Difficult to tell from the log which dependency failed. There's a hash mismatch in the ~~`cmake`~~ build:
 ```
-shrinking /nix/store/ws8yfs67474xv787jym3jb9wc8zsw501-opencascade-oce-0.17.2/lib/libTKXmlXCAF.so.10.0.0
-shrinking /nix/store/ws8yfs67474xv787jym3jb9wc8zsw501-opencascade-oce-0.17.2/lib/libTKBinXCAF.so.10.0.0
-shrinking /nix/store/ws8yfs67474xv787jym3jb9wc8zsw501-opencascade-oce-0.17.2/lib/libTKXDEIGES.so.10.0.0
-shrinking /nix/store/ws8yfs67474xv787jym3jb9wc8zsw501-opencascade-oce-0.17.2/lib/libTKXDESTEP.so.10.0.0
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ws8yfs67474xv787jym3jb9wc8zsw501-opencascade-oce-0.17.2/lib
-patching script interpreter paths in /nix/store/ws8yfs67474xv787jym3jb9wc8zsw501-opencascade-oce-0.17.2
-checking for references to /build in /nix/store/ws8yfs67474xv787jym3jb9wc8zsw501-opencascade-oce-0.17.2...
-cannot build derivation '/nix/store/1ns11mf6f3g9kxy225v0p5zvgfb9q3c4-kicad-unstable-2018-06-10.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1ns11mf6f3g9kxy225v0p5zvgfb9q3c4-kicad-unstable-2018-06-10.drv' failed
+fixed-output derivation produced path '/nix/store/sylxhlnpa4rzqm2hgz8mdxqq1d19sklh-source' with sha256 hash '1g1wp4w90ag81vrl2l8dxdgn03pqs1ng0ksawiq0imqgda8zry64' instead of the expected hash '1yn5hj5hjnpb5fkzzlyawg62a96fbfvha49305s22dcp95riqvf0'
 ```
+Edit: the hash mismatch is not part of the cmake build, I got confused by the parallel build logs...
