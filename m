@@ -1,31 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: fix truststore-from-env patch for jdk10
-Date: Mon, 11 Jun 2018 02:23:18 +0000
-Message-ID: <41776.c396105337@nixpkgs.nixlore.dev>
-In-Reply-To: <41776@nixpkgs.nixlore.dev>
-References: <41776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pruneLibtoolFiles: init setup hook
+Date: Mon, 11 Jun 2018 02:23:26 +0000
+Message-ID: <41819.c396105351@nixpkgs.nixlore.dev>
+In-Reply-To: <41819@nixpkgs.nixlore.dev>
+References: <41819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41776#issuecomment-396105337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41819#issuecomment-396105351
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41776&attempt_id=d34eea4e-5d82-44d5-846b-33bf55432953)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41819&attempt_id=9daaa823-0412-4d0a-a15f-e9a290138c3a)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: jdk10
+Attempted: pruneLibtoolFiles
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+these derivations will be built:
+  /nix/store/jcaj9v25nxx58ya3pagyai4yvlvy4hfa-prune-libtool-files.drv
+building '/nix/store/jcaj9v25nxx58ya3pagyai4yvlvy4hfa-prune-libtool-files.drv'...
+/nix/store/z4y0sq4w6q2d9imxx1k63pyr2yv7279q-prune-libtool-files
 ```
