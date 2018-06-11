@@ -1,27 +1,22 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move from GitHub long-term
-Date: Sun, 10 Jun 2018 22:57:16 +0000
-Message-ID: <41448.c396088620@nixpkgs.nixlore.dev>
-In-Reply-To: <41448@nixpkgs.nixlore.dev>
-References: <41448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Various nixos/gitlab fixes
+Date: Mon, 11 Jun 2018 12:17:28 +0000
+Message-ID: <41495.rc194382741@nixpkgs.nixlore.dev>
+In-Reply-To: <41495.patch.340da00feb62@nixpkgs.nixlore.dev>
+References: <41495@nixpkgs.nixlore.dev> <41495.patch.340da00feb62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-396088620
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41495#discussion_r194382741
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij 
-> the lack of governance
-1. Is what is needed. As Linus said, evolution of Kernel happens naturally, without any plan. And this is the only living model so far. Even neural networks evolve.
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -560,6 +560,7 @@ in {
+>          mkdir -p ${cfg.statePath}/tmp/sockets
+>          mkdir -p ${cfg.statePath}/shell
+>          mkdir -p ${cfg.statePath}/db
+> +        mkdir -p ${cfg.statePath}/uploads
 
-2. I don't know about you, but my commits go through a great review process, and @jtojnar mentored me a lot.
-
-3. Number of PRs is stable (~660), so maintainers are keeping up the great work.
-
-4. GitHub could had even better bugtracking. But even now, issues have a slow, but healthy net gain.
-
-5. And yes, standardized full backup, and Free Software license - this would be big benefit.
-
-6. The less rules [RFCs], the more Wu wei the process is by itself - the better. NixPkgs are very Wu wei-able codebase.
+Are you sure that this is necessary, as far as I had understood `uploads.storage_path = cfg.statePath;` in the config above should have made it possible to remove this. How did you trigger an error?
