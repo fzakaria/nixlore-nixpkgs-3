@@ -1,28 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mbedtls: cmake&ninja, threading, clean-up; hiawatha: options, Nix mbedtls
-Date: Mon, 11 Jun 2018 08:39:08 +0000
-Message-ID: <41722.rc194328316@nixpkgs.nixlore.dev>
-In-Reply-To: <41722.rc194234410@nixpkgs.nixlore.dev>
-References: <41722@nixpkgs.nixlore.dev> <41722.rc194234410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix a typo in doc/languages-frameworks/python.section.md.
+Date: Mon, 11 Jun 2018 08:55:44 +0000
+Message-ID: <41824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#discussion_r194328316
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41824
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
-> @@ -10,47 +19,19 @@ stdenv.mkDerivation rec {
-> [...]
-> -  ];
-> -
-> -  installFlags = [
-> -    "DESTDIR=\${out}"
-> -  ];
-> -
-> -  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-> -    install_name_tool -change libmbedcrypto.dylib $out/lib/libmbedcrypto.dylib $out/lib/libmbedtls.dylib
+###### Motivation for this change
 
-I did not add these lines. 
-Are those required? @mnacamura
+I read the docs and found a typo. I did not test anything at all after changing the correponding md file.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41824
+base-commit: eca521aea7a745c848698d8097ad1e6213c1ad05
