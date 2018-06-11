@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sit: 0.3.2 -> 0.4.0
-Date: Mon, 11 Jun 2018 22:12:12 +0000
-Message-ID: <41863.c396403865@nixpkgs.nixlore.dev>
-In-Reply-To: <41863@nixpkgs.nixlore.dev>
-References: <41863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyperfine: 1.0.0 -> 1.1.0
+Date: Mon, 11 Jun 2018 22:12:22 +0000
+Message-ID: <41867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41863#issuecomment-396403865
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41867
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41863&attempt_id=cae38d25-d923-4c8a-997a-f6a51c090d82)
+###### Things done
 
-Attempted: sit
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0
-shrinking /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0/bin/sit
-shrinking /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0/bin/sit-web
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0/bin
-patching script interpreter paths in /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0
-checking for references to /build in /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0...
-/nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41867
+base-commit: cd550dcb66ff3101887c34066c006d613b4ac7a0
