@@ -1,15 +1,21 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "joehealy" <joehealy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 60.0.1 -> 60.0.2 critical security update
-Date: Mon, 11 Jun 2018 10:46:52 +0000
-Message-ID: <41830.c396201625@nixpkgs.nixlore.dev>
-In-Reply-To: <41830@nixpkgs.nixlore.dev>
-References: <41830@nixpkgs.nixlore.dev>
+Subject: rabbitmq-server 3.6.x has reached end of life
+Date: Mon, 11 Jun 2018 10:47:11 +0000
+Message-ID: <41832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41830#issuecomment-396201625
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41832
+X-GitHub-Login: joehealy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security advisory: https://www.mozilla.org/en-US/security/advisories/mfsa2018-14/
+## Issue description
+The current version of rabbitmq-server in nixpkgs has reached eol:
+
+https://www.rabbitmq.com/news.html#2018-05-09T17:00:00+00:00
+
+It would be good to upgrade to 3.7.5.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41832
