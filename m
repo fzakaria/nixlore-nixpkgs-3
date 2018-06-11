@@ -1,15 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg-config is unable to find packages even though installed
-Date: Mon, 11 Jun 2018 10:28:58 +0000
-Message-ID: <41825.closed.1528712938@nixpkgs.nixlore.dev>
-In-Reply-To: <41825@nixpkgs.nixlore.dev>
-References: <41825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
+Date: Mon, 11 Jun 2018 10:29:21 +0000
+Message-ID: <41723.c396197658@nixpkgs.nixlore.dev>
+In-Reply-To: <41723@nixpkgs.nixlore.dev>
+References: <41723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41825
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-396197658
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41723&attempt_id=2eccca6b-0ac1-4c0c-862d-54d9f2d50a0d)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: gvfs, udiskie
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
