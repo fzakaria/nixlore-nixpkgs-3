@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/qemu: tell qemu where to find smbd
-Date: Sun, 10 Jun 2018 22:18:31 +0000
-Message-ID: <41615.merged.1528669111@nixpkgs.nixlore.dev>
-In-Reply-To: <41615@nixpkgs.nixlore.dev>
-References: <41615@nixpkgs.nixlore.dev>
+Subject: Re: How to depend on SDL2 (libGL error)
+Date: Mon, 11 Jun 2018 02:18:25 +0000
+Message-ID: <41620.c396104791@nixpkgs.nixlore.dev>
+In-Reply-To: <41620@nixpkgs.nixlore.dev>
+References: <41620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41615
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41620#issuecomment-396104791
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b3f13d442642b9ea154b7cba88131a60bc1e54d.
+`SDL2` was not properly adapted for #37369, I'll fix it.
