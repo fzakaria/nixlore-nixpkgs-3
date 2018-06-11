@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwipe: init at 0.24
-Date: Mon, 11 Jun 2018 06:51:19 +0000
-Message-ID: <41664.c396139823@nixpkgs.nixlore.dev>
-In-Reply-To: <41664@nixpkgs.nixlore.dev>
-References: <41664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage-run: init
+Date: Mon, 11 Jun 2018 06:54:56 +0000
+Message-ID: <41762.c396140583@nixpkgs.nixlore.dev>
+In-Reply-To: <41762@nixpkgs.nixlore.dev>
+References: <41762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41664#issuecomment-396139823
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41762#issuecomment-396140583
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41664&attempt_id=dc05ced8-9c08-4fee-abfd-638ae0dba31b)
+@orivej It uses FUSE, which needs fusermount, which is SUID, which is not allowed in the sandbox `buildFHSUserEnv` uses. At least that's how I interpret this:
 
-Attempted: nwipe
+```
+fusermount: /nix/store/v6l2sacryfr88yqq0pq7sia8wfgm9q31-wrapper.c:203: main: Assertion `!(st.st_mode & S_ISUID) || (st.st_uid == geteuid())' failed.
 
-Partial log (click to expand)
+Cannot mount AppImage, please check your FUSE setup.
+You might still be able to extract the contents of this AppImage
+if you run it with the --appimage-extract option.
+See https://github.com/AppImage/AppImageKit/wiki/FUSE
+for more information
+open dir error: No such file or directory
 ```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/iylg1iz4q3yyh4j84gfm3irlhp4q21q6-nwipe-0.24
-shrinking /nix/store/iylg1iz4q3yyh4j84gfm3irlhp4q21q6-nwipe-0.24/bin/nwipe
-gzipping man pages under /nix/store/iylg1iz4q3yyh4j84gfm3irlhp4q21q6-nwipe-0.24/share/man/
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/iylg1iz4q3yyh4j84gfm3irlhp4q21q6-nwipe-0.24/bin
-patching script interpreter paths in /nix/store/iylg1iz4q3yyh4j84gfm3irlhp4q21q6-nwipe-0.24
-checking for references to /build in /nix/store/iylg1iz4q3yyh4j84gfm3irlhp4q21q6-nwipe-0.24...
-/nix/store/iylg1iz4q3yyh4j84gfm3irlhp4q21q6-nwipe-0.24
-```
+
+It can be done prettier, without a user env (by extracting into the store and patching there), but I don't see how it could be done with unextracted AppImages and without any kind of FHS env. :/
