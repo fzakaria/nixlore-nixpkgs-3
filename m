@@ -1,27 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click: fix 'locale' path
-Date: Mon, 11 Jun 2018 16:21:07 +0000
-Message-ID: <41843.rc194463398@nixpkgs.nixlore.dev>
-In-Reply-To: <41843.rc194432898@nixpkgs.nixlore.dev>
-References: <41843@nixpkgs.nixlore.dev> <41843.rc194432898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: Ensure references to go are removed from docker-containerd
+Date: Mon, 11 Jun 2018 16:22:46 +0000
+Message-ID: <41849.c396301909@nixpkgs.nixlore.dev>
+In-Reply-To: <41849@nixpkgs.nixlore.dev>
+References: <41849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41843#discussion_r194463398
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41849#issuecomment-396301909
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
-> @@ -9,6 +9,13 @@ buildPythonPackage rec {
->      sha256 = "02qkfpykbq35id8glfgwc38yc430427yd05z1wc5cnld8zgicmgi";
->    };
->  
-> +  patches = [
-> +    (substituteAll {
-> +      src = ./fix-paths.patch;
-> +      locale = "${glibc.bin}/bin/locale";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41849&attempt_id=6f055053-caf0-4350-b282-0dfa188d601d)
 
-Apparently there's this: https://gitlab.com/rilian-la-te/musl-locales which I've packaged here: https://github.com/dtzWill/nixpkgs/tree/feature/musl-locales
+Attempted: tests.docker-tools, tests.docker
 
-The tool maybe kinda works--IIRC there's some environment variable to set that tells musl where to look? Honestly not sure :).
+Partial log (click to expand)
+```
+syncing
+docker: running command: sync
+docker: exit status 0
+test script finished in 88.77s
+cleaning up
+killing docker (pid 593)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/gri1863dnarc64rr94r64v3p8jsc66pj-vm-test-run-docker-tools
+/nix/store/knswpsmw0ip5wzip2qsvcqm3hm1r9nx9-vm-test-run-docker
+```
