@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tomcat service: fix webapps default option
-Date: Mon, 11 Jun 2018 00:12:15 +0000
-Message-ID: <40657.c396093230@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jun 2018 00:16:11 +0000
+Message-ID: <40657.c396093577@nixpkgs.nixlore.dev>
 In-Reply-To: <40657@nixpkgs.nixlore.dev>
 References: <40657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40657#issuecomment-396093230
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40657#issuecomment-396093577
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40657&attempt_id=50a0d463-3cb5-4ae7-bf34-189a427e0c1d)
+A potential solution would look like this:
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.tomcat
+```diff
+--- a/nixos/modules/services/web-servers/tomcat.nix
++++ b/nixos/modules/services/web-servers/tomcat.nix
+@@ -109,8 +109,8 @@ in
 
-Partial log (click to expand)
+       webapps = mkOption {
+         type = types.listOf types.package;
+-        default = [ tomcat85.webapps ];
+-        defaultText = "[ tomcat85.webapps ]";
++        default = [ tomcat.webapps ];
++        defaultText = "[ pkgs.tomcat85.webapps ]";
+         description = "List containing WAR files or directories with WAR files which are web applications to be deployed on Tomcat";
+       };
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+(It is a bit hacky as it hides the truth about the webapps being picked from the selected tomcat by default... Is there a more elegant way?)
