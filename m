@@ -1,48 +1,43 @@
 From: "Ali Abrar" <aliabrar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] add signing to buildGradleApp
-Date: Mon, 11 Jun 2018 17:28:39 +0000
-Message-ID: <41855.patch.1cc64da8d4ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] Add android sdk license acceptance
+Date: Mon, 11 Jun 2018 17:28:40 +0000
+Message-ID: <41855.patch.465e3a01d40b@nixpkgs.nixlore.dev>
 In-Reply-To: <41855@nixpkgs.nixlore.dev>
 References: <41855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41855/commits/1cc64da8d4bad1f1134103fa466f627c4544acd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41855/commits/465e3a01d40ba3cc6af962dbf3587e6eea276280
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mobile/androidenv/build-gradle-app.nix    | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/development/mobile/androidenv/build-gradle-app.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/mobile/androidenv/build-gradle-app.nix b/pkgs/development/mobile/androidenv/build-gradle-app.nix
-index d1d7abdc9634..8921e78528ce 100644
+index 8921e78528ce..ee6783214723 100644
 --- a/pkgs/development/mobile/androidenv/build-gradle-app.nix
 +++ b/pkgs/development/mobile/androidenv/build-gradle-app.nix
-@@ -78,6 +78,25 @@ stdenv.mkDerivation ({
-                           };
+@@ -2,10 +2,11 @@
  
-   buildPhase = ''
-+    ${stdenv.lib.optionalString release ''
-+      # Provide key signing attributes
-+      ( echo "RELEASE_STORE_FILE=${keyStore}"
-+        echo "RELEASE_KEY_ALIAS=${keyAlias}"
-+        echo "RELEASE_STORE_PASSWORD=${keyStorePassword}"
-+        echo "RELEASE_KEY_PASSWORD=${keyAliasPassword}"
-+      ) >> local.properties
-+
-+      cat >>build.gradle <<EOF
-+      signingConfigs {
-+        release {
-+          storeFile file(RELEASE_STORE_FILE)
-+          storePassword RELEASE_STORE_PASSWORD
-+          keyAlias RELEASE_KEY_ALIAS
-+          keyPassword RELEASE_KEY_PASSWORD
-+        }
-+      }
-+      EOF
-+    ''}
-     buildDir=`pwd`
-     cp -r $ANDROID_HOME $buildDir/local_sdk
-     chmod -R 755 local_sdk
+ args@{ name, src, platformVersions ? [ "8" ], useGoogleAPIs ? false, useExtraSupportLibs ? false, useGooglePlayServices ? false
+ , release ? false, keyStore ? null, keyAlias ? null, keyStorePassword ? null, keyAliasPassword ? null
+-, useNDK ? false, buildInputs ? [], mavenDeps, gradleTask, buildDirectory ? "./."
++, useNDK ? false, buildInputs ? [], mavenDeps, gradleTask, buildDirectory ? "./.", acceptAndroidSdkLicenses ? false
+ }:
+ 
+ assert release -> keyStore != null && keyAlias != null && keyStorePassword != null && keyAliasPassword != null;
++assert acceptAndroidSdkLicenses;
+ 
+ let
+   m2install = { repo, version, artifactId, groupId, jarSha256, pomSha256, aarSha256, suffix ? "" }:
+@@ -108,7 +109,6 @@ stdenv.mkDerivation ({
+     echo -e "\n84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
+ 
+     export APP_HOME=`pwd`
+-    export CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
+ 
+     mkdir -p .m2/repository
+     for dep in $DEPENDENCIES ; do
