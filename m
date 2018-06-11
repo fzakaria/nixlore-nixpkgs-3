@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] musl-cross, native-musl, cross fixes, oh my!
-Date: Sun, 10 Jun 2018 23:33:22 +0000
-Message-ID: <34645.c396090656@nixpkgs.nixlore.dev>
-In-Reply-To: <34645@nixpkgs.nixlore.dev>
-References: <34645@nixpkgs.nixlore.dev>
+Subject: Re: gnome3.gnome-disk-utility unable to find parted
+Date: Mon, 11 Jun 2018 16:29:43 +0000
+Message-ID: <34999.closed.1528734583@nixpkgs.nixlore.dev>
+In-Reply-To: <34999@nixpkgs.nixlore.dev>
+References: <34999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34645#issuecomment-396090656
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34999
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I was using the full gnu libiconv, not what's available in musl which I think is what we're doing on master currently).
+Closed.
