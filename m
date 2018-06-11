@@ -1,25 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click: fix 'locale' path
-Date: Mon, 11 Jun 2018 15:15:32 +0000
-Message-ID: <41843.rc194441690@nixpkgs.nixlore.dev>
-In-Reply-To: <41843.rc194432898@nixpkgs.nixlore.dev>
-References: <41843@nixpkgs.nixlore.dev> <41843.rc194432898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.GitPython: set path to git executable
+Date: Mon, 11 Jun 2018 15:17:05 +0000
+Message-ID: <41844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41843#discussion_r194441690
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41844
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
-> @@ -9,6 +9,13 @@ buildPythonPackage rec {
->      sha256 = "02qkfpykbq35id8glfgwc38yc430427yd05z1wc5cnld8zgicmgi";
->    };
->  
-> +  patches = [
-> +    (substituteAll {
-> +      src = ./fix-paths.patch;
-> +      locale = "${glibc.bin}/bin/locale";
+###### Motivation for this change
+GitPython wants the git binary to be in `$PATH`, or some other environment variables being set to that executable. Patch path to git during initialization call to `${git}/bin/git`.
 
-I think we could probably add this to unix-tools.nix. Right now I don't think Musl comes with a locale implementation but NetBSD has a portable version.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41844
+base-commit: a1f226b78b5e6ed383aa584d71044fd5cf53753b
