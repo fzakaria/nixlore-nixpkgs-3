@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ntp: fix a missed syscall in seccomp
-Date: Mon, 11 Jun 2018 11:03:42 +0000
-Message-ID: <41831.c396205611@nixpkgs.nixlore.dev>
-In-Reply-To: <41831@nixpkgs.nixlore.dev>
-References: <41831@nixpkgs.nixlore.dev>
+Date: Mon, 11 Jun 2018 11:04:37 +0000
+Message-ID: <41831.rc194366332@nixpkgs.nixlore.dev>
+In-Reply-To: <41831.patch.f115afa5d5e3@nixpkgs.nixlore.dev>
+References: <41831@nixpkgs.nixlore.dev> <41831.patch.f115afa5d5e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41831#issuecomment-396205611
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41831#discussion_r194366332
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41831&attempt_id=f438f8cd-9be4-4d12-98f5-8fc89f7f042c)
+> diff --git a/pkgs/tools/networking/ntp/seccomp.patch b/pkgs/tools/networking/ntp/seccomp.patch
+> @@ -34,11 +34,12 @@ diff -urN ntp-4.2.8p10.orig/ntpd/ntpd.c ntp-4.2.8p10/ntpd/ntpd.c
+> [...]
+>   	SCMP_SYS(mmap2),
+> -@@ -1211,6 +1216,7 @@
+> +@@ -1211,6 +1216,8 @@
+>   	SCMP_SYS(select),
+>   	SCMP_SYS(setitimer),
+>   	SCMP_SYS(setsid),
+>  +        SCMP_SYS(setsockopt),
+> ++        SCMP_SYS(openat),
 
-Attempted: ntp
-
-Partial log (click to expand)
-```
-shrinking /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/bin/ntpq
-shrinking /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/bin/ntp-keygen
-shrinking /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/bin/ntptime
-shrinking /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/bin/tickadj
-gzipping man pages under /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/share/man/
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/libexec  /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/bin  /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/sbin
-patching script interpreter paths in /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11
-checking for references to /build in /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11...
-moving /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/sbin/* to /nix/store/d4j8jg29rha73mfpc9a30jark64mr2bz-ntp-4.2.8p11/bin
-```
+Could try in parallel to send this patch upstream?
