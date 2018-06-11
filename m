@@ -1,48 +1,31 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgit: Parametrise cgit subdirectory
-Date: Mon, 11 Jun 2018 10:53:55 +0000
-Message-ID: <41799.c396203223@nixpkgs.nixlore.dev>
-In-Reply-To: <41799@nixpkgs.nixlore.dev>
-References: <41799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntp: fix a missed syscall in seccomp
+Date: Mon, 11 Jun 2018 11:02:20 +0000
+Message-ID: <41831.c396205287@nixpkgs.nixlore.dev>
+In-Reply-To: <41831@nixpkgs.nixlore.dev>
+References: <41831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41799#issuecomment-396203223
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41831#issuecomment-396205287
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Reply to a message that disappeared:]
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41831&attempt_id=ca8a7c47-8a8b-4c6e-96fe-16728e10e95e)
 
-It shouldn't since it's escaped.
-But a forward slash is missing, I'll add it.
+The following builds were skipped because they don't evaluate on x86_64-darwin: ntp
 
-On Mon, Jun 11, 2018 at 09:37:33AM +0000, Jörg Thalheim wrote:
-> Mic92 commented on this pull request.
-> 
-> 
-> 
-> > @@ -18,8 +25,17 @@ in
->        type = types.bool;
->        description = ''
->          If true, enable cgit (fast web interface for git repositories) as a
-> -        sub-service in lighttpd. cgit will be accessible at
-> -        http://yourserver/cgit
-> +        sub-service in lighttpd.
-> +      '';
-> +    };
-> +
-> +    subdir = mkOption {
-> +      default = "cgit";
-> +      example = "";
-> +      type = types.str;
-> +      description = ''
-> +        The subdirectory in which to serve cgit. The web application will be
-> +        accessible at http://yourserver''${subdir}
-> 
-> This will rebuild the manual if `subdir` is changed from the default.
-> 
-> -- 
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/41799#pullrequestreview-127496019
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
