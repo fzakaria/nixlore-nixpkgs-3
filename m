@@ -1,17 +1,22 @@
-From: "ookhoi" <ookhoi@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsc-lite-not-found - alioth.debian.org decommissioned:
-Date: Mon, 11 Jun 2018 04:15:51 +0000
-Message-ID: <41790.c396118011@nixpkgs.nixlore.dev>
-In-Reply-To: <41790@nixpkgs.nixlore.dev>
-References: <41790@nixpkgs.nixlore.dev>
+Subject: Re: fetchurl: quoted arguments in curlOpts don't work
+Date: Mon, 11 Jun 2018 04:38:57 +0000
+Message-ID: <41820.c396120262@nixpkgs.nixlore.dev>
+In-Reply-To: <41820@nixpkgs.nixlore.dev>
+References: <41820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41790#issuecomment-396118011
-X-GitHub-Login: ookhoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41820#issuecomment-396120262
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple I can see why with Debian patches involved, but in this case I think it is better to use the actual source location. What is your opinion on that?
+> I honestly think someone would expect this to just work like that. Perhaps there should be a note somewhere, if no one is interested in supporting this, that you cannot use quoted args here.
 
-Up till now I did PRs on `master` and `release-18.03`. I tried to find a guide on the purpose of `staging` and how to do proper PRs. Would you be able to point me to such a guide?
+Actually you can use such quoted args only in scripts (e.g. `buildPhase` or `postInstall`).
+
+This could be made to work with Nix 2 and its structured attributes feature (even while maintaining compatibility with Nix 1):
+```
+curlOpts = [ "-H" "PRIVATE-TOKEN: XXXXXXX" ];
+```
