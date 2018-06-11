@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Crystal: 0.24.2 -> 0.25.0
-Date: Mon, 11 Jun 2018 11:12:36 +0000
-Message-ID: <41834.c396207737@nixpkgs.nixlore.dev>
-In-Reply-To: <41834@nixpkgs.nixlore.dev>
-References: <41834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntp: fix a missed syscall in seccomp
+Date: Mon, 11 Jun 2018 11:13:34 +0000
+Message-ID: <41831.c396207961@nixpkgs.nixlore.dev>
+In-Reply-To: <41831@nixpkgs.nixlore.dev>
+References: <41831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41834#issuecomment-396207737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41831#issuecomment-396207961
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41834&attempt_id=793613a8-4e0e-4f99-8844-702d2150ba58)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41831&attempt_id=b1fa35e6-01fd-45c8-8789-db2d1b6b982b)
 
-Attempted: crystal
+Attempted: ntp
 
 Partial log (click to expand)
 ```
-ar -rcs src/ext/libcrystal.a src/ext/sigfault.o
-./bin/crystal build --no-debug --release  -o .build/crystal src/compiler/crystal.cr -D without_openssl -D without_zlib
-Using /nix/store/bvrz6gfvmgb620knx2d9nr8kvz4l21i7-llvm-5.0.2/bin/llvm-config [version=5.0.2]
-./bin/crystal docs -b https://crystal-lang.org/api/latest src/docs_main.cr
-Using compiled compiler at `.build/crystal'
-installing
-post-installation fixup
-gzipping man pages under /nix/store/wjqg8sdcikrymh35rv4dxqadxmlbdcsk-crystal-0.25.0/share/man/
-patching script interpreter paths in /nix/store/wjqg8sdcikrymh35rv4dxqadxmlbdcsk-crystal-0.25.0
-/nix/store/wjqg8sdcikrymh35rv4dxqadxmlbdcsk-crystal-0.25.0
+shrinking /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11/bin/ntpdate
+shrinking /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11/bin/ntpd
+shrinking /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11/bin/sntp
+gzipping man pages under /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11/share/man/
+strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11/libexec  /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11/bin  /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11/sbin
+patching script interpreter paths in /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11
+checking for references to /build in /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11...
+moving /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11/sbin/* to /nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11/bin
+/nix/store/hfbszfn6dlq8r35x4ajv40fksp3hlf86-ntp-4.2.8p11
 ```
