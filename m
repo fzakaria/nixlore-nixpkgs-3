@@ -1,30 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
-Date: Sun, 10 Jun 2018 23:55:26 +0000
-Message-ID: <41723.c396092003@nixpkgs.nixlore.dev>
-In-Reply-To: <41723@nixpkgs.nixlore.dev>
-References: <41723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwm-status: add xsetroot and alsaUtils as runtime deps
+Date: Mon, 11 Jun 2018 00:00:34 +0000
+Message-ID: <41815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-396092003
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41815
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41723&attempt_id=1205aaa0-bcdb-4ef7-9e92-e9eb2419cbbf)
+###### Motivation for this change
 
-Attempted: libblockdev, libbytesize, libndctl, udisks2, volume_key
+Adds `xorg.xsetroot` and optional `alsaUtils` as runtime dependencies.
 
-Partial log (click to expand)
-```
-these derivations will be built:
-  /nix/store/w5szkw2zzmgk8lnsk7ic8xsc62y11b0r-libblockdev-2.17.drv
-  /nix/store/j9flncwgpx82nm1m5gblac8y81rxc2lg-udisks-2.7.6.drv
-waiting for locks or build slots...
-/nix/store/6ck4ys07s6n33lppv42kahmmmvhv71zh-libblockdev-2.17
-/nix/store/5y9k5rmnsh5xzhwqlzg7n8shms91pn41-libbytesize-1.3
-/nix/store/g0g5gxm7nl11xa87ca5fwj1i0cysffnk-libndctl-60.3
-/nix/store/phgv1i2fbfq0vvzkfq217370z6vqkmbi-udisks-2.7.6
-/nix/store/6a956dar39wfa5hbd42wszwv5kqb1f56-volume_key-0.3.10
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41815
+base-commit: a444dcad030800e3d05850425bc89457f7bf0e89
