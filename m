@@ -1,33 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] androidenv: add "androidsdk_latest" for latest sdk
-Date: Mon, 11 Jun 2018 17:28:45 +0000
-Message-ID: <41855.patch.2a0c32871243@nixpkgs.nixlore.dev>
-In-Reply-To: <41855@nixpkgs.nixlore.dev>
-References: <41855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zfs: fix vdev_id PATH
+Date: Mon, 11 Jun 2018 17:32:31 +0000
+Message-ID: <41856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41855/commits/2a0c328712438e1c37d76b6bf4da36045c2228e1
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41856
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is easier than having to remember which SDKs are supported, etc.
-Stuff based on this can become more future-proof.
----
- pkgs/development/mobile/androidenv/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+closes #41602
 
-diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
-index 65ec63201c83..d6d6b8a0cadc 100644
---- a/pkgs/development/mobile/androidenv/default.nix
-+++ b/pkgs/development/mobile/androidenv/default.nix
-@@ -222,6 +222,8 @@ rec {
-     useInstantApps = true;
-   };
- 
-+  androidsdk_latest = androidsdk_8_0;
-+
-   androidndk_10e = import ./androidndk.nix {
-     inherit (buildPackages)
-       p7zip makeWrapper;
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41856
+base-commit: f431f209d7b207a6c0c487fbd6e1a30d52fe769b
