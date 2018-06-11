@@ -1,30 +1,33 @@
-From: "Izorkin" <Izorkin@gmail.com>
+From: "tiramiseb" <tiramiseb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: fix autostart service
-Date: Mon, 11 Jun 2018 13:51:19 +0000
-Message-ID: <41841.patch.679d5e8bd508@nixpkgs.nixlore.dev>
-In-Reply-To: <41841@nixpkgs.nixlore.dev>
-References: <41841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] packer: 1.2.0 -> 1.2.4
+Date: Mon, 11 Jun 2018 14:07:11 +0000
+Message-ID: <41842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41841/commits/679d5e8bd5089b6c824a8d0d3d541c3a142460f7
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41842
+X-GitHub-Login: tiramiseb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/samba.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-index b23266e8d43a..7dcd3e2e410d 100644
---- a/nixos/modules/services/network-filesystems/samba.nix
-+++ b/nixos/modules/services/network-filesystems/samba.nix
-@@ -45,6 +45,7 @@ let
-   daemonService = appName: args:
-     { description = "Samba Service Daemon ${appName}";
- 
-+      after = [ "network.target" ];
-       requiredBy = [ "samba.target" ];
-       partOf = [ "samba.target" ];
- 
+Simple version upgrade
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41842
+base-commit: e0d1c6315aa699cf063af6d3661b91c814686b3c
