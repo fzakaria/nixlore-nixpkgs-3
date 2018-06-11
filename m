@@ -1,31 +1,32 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] use proper arguments for chown
-Date: Mon, 11 Jun 2018 19:33:38 +0000
-Message-ID: <41858.patch.b6eb7c13bb12@nixpkgs.nixlore.dev>
-In-Reply-To: <41858@nixpkgs.nixlore.dev>
-References: <41858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 13.03 -> 13.04
+Date: Mon, 11 Jun 2018 19:35:59 +0000
+Message-ID: <41859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41858/commits/b6eb7c13bb12b5cb663514e5d444ff9825ebcf43
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41859
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/update-users-groups.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Updates! yay!
 
-diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
-index 7260ccd4fc23..4a47414fe01d 100644
---- a/nixos/modules/config/update-users-groups.pl
-+++ b/nixos/modules/config/update-users-groups.pl
-@@ -220,7 +220,7 @@ foreach my $u (@{$spec->{users}}) {
-         }
-         if (defined $new_home && $u->{initialHomeContents}) {
-             system("cp --recursive --preserve=mode --no-preserve=owner $u->{initialHomeContents}/. $u->{home}");
--            system("chown -R $u->{uid}, $u->{gid}, $u->{home}");
-+            system("chown -R $u->{uid}:$u->{gid} $u->{home}");
-         }
-         chown $u->{uid}, $u->{gid}, $u->{home};
-     }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41859
+base-commit: d1a2853933b49f3798c35b7cf8382bb788ee0320
