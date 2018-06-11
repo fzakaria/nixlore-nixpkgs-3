@@ -1,30 +1,31 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python warrant package doesnt compile with pip 10
-Date: Mon, 11 Jun 2018 22:06:41 +0000
-Message-ID: <41866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sit: 0.3.2 -> 0.4.0
+Date: Mon, 11 Jun 2018 22:12:12 +0000
+Message-ID: <41863.c396403865@nixpkgs.nixlore.dev>
+In-Reply-To: <41863@nixpkgs.nixlore.dev>
+References: <41863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41866
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41863#issuecomment-396403865
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41863&attempt_id=cae38d25-d923-4c8a-997a-f6a51c090d82)
 
-This issue is related to: https://github.com/capless/warrant/issues/96
+Attempted: sit
 
-The current warrant python package doesn't build and reports:
-
-ModuleNotFoundError: No module named 'pip.req'
-
-This appears to be due to a change in pip 10 which has changed this to pip._internal.
-
-I suspect either pulling the latest version from devel *or* pulling the same version as current but using substituteInPlace to fix this would resolve (workaround) the issue but I can't get this to work. Any tips would be greatly appreciated!
-
-### Steps to reproduce
-
-Attempt to install the warrant python package (or home-assistant since this is a dependency.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/41866
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0
+shrinking /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0/bin/sit
+shrinking /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0/bin/sit-web
+strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0/bin
+patching script interpreter paths in /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0
+checking for references to /build in /nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0...
+/nix/store/kpjvg0c0v05h69a94hjdyjpdxlnzka6q-sit-0.4.0
+```
