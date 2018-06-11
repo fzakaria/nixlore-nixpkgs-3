@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb.connector-c: 2.3.5 -> 2.3.6
-Date: Mon, 11 Jun 2018 01:57:25 +0000
-Message-ID: <41794.c396102315@nixpkgs.nixlore.dev>
-In-Reply-To: <41794@nixpkgs.nixlore.dev>
-References: <41794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequeler: 0.5.4 -> 0.5.5
+Date: Mon, 11 Jun 2018 01:58:40 +0000
+Message-ID: <41785.c396102469@nixpkgs.nixlore.dev>
+In-Reply-To: <41785@nixpkgs.nixlore.dev>
+References: <41785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41794#issuecomment-396102315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41785#issuecomment-396102469
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41794&attempt_id=57399c8a-db5b-4197-beec-97eb45b497e5)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41785&attempt_id=7a938312-0fce-4893-a5ec-e7a8a9e4f13d)
 
-Attempted: mariadb, mariadb.connector-c
+Attempted: sequeler
 
 Partial log (click to expand)
 ```
-/nix/store/j4sd6l3x2wdyf8ks48vjh4n7rjxp7qjj-mariadb-10.2.15/bin/mysql_config: interpreter directive changed from "/bin/sh" to "/nix/store/252xdg4j71784qsxkq26kh97cbydn9pp-bash-4.4-p19/bin/sh"
-/nix/store/j4sd6l3x2wdyf8ks48vjh4n7rjxp7qjj-mariadb-10.2.15/bin/msql2mysql: interpreter directive changed from "/bin/sh" to "/nix/store/252xdg4j71784qsxkq26kh97cbydn9pp-bash-4.4-p19/bin/sh"
-/nix/store/j4sd6l3x2wdyf8ks48vjh4n7rjxp7qjj-mariadb-10.2.15/bin/mysql_install_db: interpreter directive changed from "/bin/sh" to "/nix/store/252xdg4j71784qsxkq26kh97cbydn9pp-bash-4.4-p19/bin/sh"
-/nix/store/j4sd6l3x2wdyf8ks48vjh4n7rjxp7qjj-mariadb-10.2.15/share/mysql/mysql.server: interpreter directive changed from "/bin/sh" to "/nix/store/252xdg4j71784qsxkq26kh97cbydn9pp-bash-4.4-p19/bin/sh"
-/nix/store/j4sd6l3x2wdyf8ks48vjh4n7rjxp7qjj-mariadb-10.2.15/share/mysql/wsrep_notify: interpreter directive changed from "/bin/sh -eu" to "/nix/store/252xdg4j71784qsxkq26kh97cbydn9pp-bash-4.4-p19/bin/sh -eu"
-/nix/store/j4sd6l3x2wdyf8ks48vjh4n7rjxp7qjj-mariadb-10.2.15/share/mysql/binary-configure: interpreter directive changed from "/bin/sh" to "/nix/store/252xdg4j71784qsxkq26kh97cbydn9pp-bash-4.4-p19/bin/sh"
-/nix/store/j4sd6l3x2wdyf8ks48vjh4n7rjxp7qjj-mariadb-10.2.15/share/mysql/mysqld_multi.server: interpreter directive changed from "/bin/sh" to "/nix/store/252xdg4j71784qsxkq26kh97cbydn9pp-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/j4sd6l3x2wdyf8ks48vjh4n7rjxp7qjj-mariadb-10.2.15...
-/nix/store/j4sd6l3x2wdyf8ks48vjh4n7rjxp7qjj-mariadb-10.2.15
-/nix/store/4mkjahd32pgv2kd89lgd8q4dr725q5fa-mariadb-connector-c-2.3.6
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/2mgj3fsz7xiq05zkhp6isjzb4mnl2qdh-granite-0.5
+shrinking /nix/store/2mgj3fsz7xiq05zkhp6isjzb4mnl2qdh-granite-0.5/bin/granite-demo
+shrinking /nix/store/2mgj3fsz7xiq05zkhp6isjzb4mnl2qdh-granite-0.5/lib/libgranite.so.4.0
+strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2mgj3fsz7xiq05zkhp6isjzb4mnl2qdh-granite-0.5/lib  /nix/store/2mgj3fsz7xiq05zkhp6isjzb4mnl2qdh-granite-0.5/bin
+patching script interpreter paths in /nix/store/2mgj3fsz7xiq05zkhp6isjzb4mnl2qdh-granite-0.5
+checking for references to /build in /nix/store/2mgj3fsz7xiq05zkhp6isjzb4mnl2qdh-granite-0.5...
+cannot build derivation '/nix/store/0l9sqrqr672m5iaprdnkxl1p4wn2xnlg-sequeler-0.5.5.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/0l9sqrqr672m5iaprdnkxl1p4wn2xnlg-sequeler-0.5.5.drv' failed
 ```
