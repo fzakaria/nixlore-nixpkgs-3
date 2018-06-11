@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asio: add old version 1.10.8
-Date: Mon, 11 Jun 2018 17:05:47 +0000
-Message-ID: <41822.c396314815@nixpkgs.nixlore.dev>
-In-Reply-To: <41822@nixpkgs.nixlore.dev>
-References: <41822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click: fix 'locale' path
+Date: Mon, 11 Jun 2018 17:06:59 +0000
+Message-ID: <41843.rc194477035@nixpkgs.nixlore.dev>
+In-Reply-To: <41843.rc194432898@nixpkgs.nixlore.dev>
+References: <41843@nixpkgs.nixlore.dev> <41843.rc194432898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41822#issuecomment-396314815
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41843#discussion_r194477035
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41822&attempt_id=38500b51-6dab-46e2-9e8a-ae3650d99ca4)
+> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+> @@ -9,6 +9,13 @@ buildPythonPackage rec {
+>      sha256 = "02qkfpykbq35id8glfgwc38yc430427yd05z1wc5cnld8zgicmgi";
+>    };
+>  
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./fix-paths.patch;
+> +      locale = "${glibc.bin}/bin/locale";
 
-Attempted: asio_1_10, asio_1_12
+> so if you can use "unixtools.locale" here that would be more portable. we will eventually add more implementations - right now it is just the glibc one.
 
-Partial log (click to expand)
-```
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/build/asio-1.10.8'
-make[1]: Leaving directory '/build/asio-1.10.8'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mrhnhrjhc9h9swxpm40gmb9pzz6ix7h0-asio-1.10.8
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/mrhnhrjhc9h9swxpm40gmb9pzz6ix7h0-asio-1.10.8
-checking for references to /build in /nix/store/mrhnhrjhc9h9swxpm40gmb9pzz6ix7h0-asio-1.10.8...
-/nix/store/mrhnhrjhc9h9swxpm40gmb9pzz6ix7h0-asio-1.10.8
-/nix/store/8qhkrv2cnxkc8ydjcbx5a402z3wsxb1f-asio-1.12.1
-```
+@matthewbauer `unixtools.locale` doesn't seem to exist currently, or am I'm missing something obvious? ;-)
+
+> The tool maybe kinda works--IIRC there's some environment variable to set that tells musl where to look? Honestly not sure :).
+
+@dtzWill looks like that might be [`MUSL_LOCPATH` for `musl-locales`](https://gitlab.com/rilian-la-te/musl-locales/blob/master/locale.c#L107), similar to `LOCALE_ARCHIVE` for `glibc`. But I'm not sure if it's the same when running applications linked against musl…
