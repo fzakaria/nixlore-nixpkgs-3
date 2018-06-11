@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mendeley: 1.18 -> 1.19.1
-Date: Mon, 11 Jun 2018 16:22:55 +0000
-Message-ID: <41848.c396301957@nixpkgs.nixlore.dev>
-In-Reply-To: <41848@nixpkgs.nixlore.dev>
-References: <41848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
+Date: Mon, 11 Jun 2018 16:29:34 +0000
+Message-ID: <41723.c396303916@nixpkgs.nixlore.dev>
+In-Reply-To: <41723@nixpkgs.nixlore.dev>
+References: <41723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41848#issuecomment-396301957
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-396303916
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41848&attempt_id=6e191b95-9d17-43db-bb34-1a87737badf9)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: mendeley
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Thank you!
