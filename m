@@ -1,27 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/uvcvideo.dynctrl: Init
-Date: Mon, 11 Jun 2018 15:07:19 +0000
-Message-ID: <41737.rc194438704@nixpkgs.nixlore.dev>
-In-Reply-To: <41737.patch.3dfc9cd8268b@nixpkgs.nixlore.dev>
-References: <41737@nixpkgs.nixlore.dev> <41737.patch.3dfc9cd8268b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click: fix 'locale' path
+Date: Mon, 11 Jun 2018 15:15:32 +0000
+Message-ID: <41843.rc194441690@nixpkgs.nixlore.dev>
+In-Reply-To: <41843.rc194432898@nixpkgs.nixlore.dev>
+References: <41843@nixpkgs.nixlore.dev> <41843.rc194432898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41737#discussion_r194438704
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41843#discussion_r194441690
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/uvcvideo/default.nix b/nixos/modules/hardware/video/uvcvideo/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +          into your environement and register all dynamic controls from
-> +          specified <command>packages</command> to the <command>uvcvideo</command> driver.
-> +        '';
-> +      };
-> +
-> +      packages = mkOption {
-> +        type = types.listOf types.path;
-> +        default = [];
+> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+> @@ -9,6 +9,13 @@ buildPythonPackage rec {
+>      sha256 = "02qkfpykbq35id8glfgwc38yc430427yd05z1wc5cnld8zgicmgi";
+>    };
+>  
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./fix-paths.patch;
+> +      locale = "${glibc.bin}/bin/locale";
 
-Can you provide an example value here? Is the module useful at all with an empty package list? If not, please remove `[]` as default.
+I think we could probably add this to unix-tools.nix. Right now I don't think Musl comes with a locale implementation but NetBSD has a portable version.
