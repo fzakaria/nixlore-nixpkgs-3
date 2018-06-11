@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uim: 1.8.6-20180501-git -> 1.8.8
-Date: Mon, 11 Jun 2018 16:49:56 +0000
-Message-ID: <41850.c396309952@nixpkgs.nixlore.dev>
-In-Reply-To: <41850@nixpkgs.nixlore.dev>
-References: <41850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: Ensure references to go are removed from docker-containerd
+Date: Mon, 11 Jun 2018 16:50:03 +0000
+Message-ID: <41849.c396309988@nixpkgs.nixlore.dev>
+In-Reply-To: <41849@nixpkgs.nixlore.dev>
+References: <41849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41850#issuecomment-396309952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41849#issuecomment-396309988
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41850&attempt_id=a4d47a72-68e2-4ef9-8ce4-058955d88bfa)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41849&attempt_id=2d0f0d1c-5afd-4635-bf1c-ec06002db43d)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: uim
+Attempted: docker
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/l3d4gdcw5ii6800smwbs8mp9iv6vnm0m-docker-18.03.1-ce
+shrinking /nix/store/l3d4gdcw5ii6800smwbs8mp9iv6vnm0m-docker-18.03.1-ce/libexec/docker/docker
+shrinking /nix/store/l3d4gdcw5ii6800smwbs8mp9iv6vnm0m-docker-18.03.1-ce/libexec/docker/dockerd
+patching script interpreter paths in /nix/store/l3d4gdcw5ii6800smwbs8mp9iv6vnm0m-docker-18.03.1-ce
+checking for references to /build in /nix/store/l3d4gdcw5ii6800smwbs8mp9iv6vnm0m-docker-18.03.1-ce...
+shrinking RPATHs of ELF executables and libraries in /nix/store/3k0w9fb53inpqzz4qs8kvz82x8s73gk5-docker-18.03.1-ce-man
+gzipping man pages under /nix/store/3k0w9fb53inpqzz4qs8kvz82x8s73gk5-docker-18.03.1-ce-man/share/man/
+patching script interpreter paths in /nix/store/3k0w9fb53inpqzz4qs8kvz82x8s73gk5-docker-18.03.1-ce-man
+checking for references to /build in /nix/store/3k0w9fb53inpqzz4qs8kvz82x8s73gk5-docker-18.03.1-ce-man...
+/nix/store/l3d4gdcw5ii6800smwbs8mp9iv6vnm0m-docker-18.03.1-ce
 ```
