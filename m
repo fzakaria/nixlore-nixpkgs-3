@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 13.03 -> 13.04
-Date: Mon, 11 Jun 2018 20:45:23 +0000
-Message-ID: <41859.c396381298@nixpkgs.nixlore.dev>
-In-Reply-To: <41859@nixpkgs.nixlore.dev>
-References: <41859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Add more ssh-keygen params
+Date: Mon, 11 Jun 2018 20:47:07 +0000
+Message-ID: <41745.rc194542481@nixpkgs.nixlore.dev>
+In-Reply-To: <41745.rc194347280@nixpkgs.nixlore.dev>
+References: <41745@nixpkgs.nixlore.dev> <41745.rc194347280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41859#issuecomment-396381298
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41745#discussion_r194542481
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41859&attempt_id=d93d2413-30b5-4c66-8a34-82aae8da36c5)
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -195,8 +195,8 @@ in
+>        hostKeys = mkOption {
+>          type = types.listOf types.attrs;
+>          default =
+> -          [ { type = "rsa"; bits = 4096; path = "/etc/ssh/ssh_host_rsa_key"; }
+> -            { type = "ed25519"; path = "/etc/ssh/ssh_host_ed25519_key"; }
+> +          [ { type = "rsa"; bits = 4096; path = "/etc/ssh/ssh_host_rsa_key"; rounds = 100; openSSHFormat = true; }
+> +            { type = "ed25519"; path = "/etc/ssh/ssh_host_ed25519_key"; rounds = 100; comment = "key comment"; }
 
-Attempted: nextcloud
-
-Partial log (click to expand)
-```
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/564pd1k5k45lgpffpif1hfdkg13q30hn-nextcloud-13.0.4
-strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/564pd1k5k45lgpffpif1hfdkg13q30hn-nextcloud-13.0.4/lib
-patching script interpreter paths in /nix/store/564pd1k5k45lgpffpif1hfdkg13q30hn-nextcloud-13.0.4
-checking for references to /build in /nix/store/564pd1k5k45lgpffpif1hfdkg13q30hn-nextcloud-13.0.4...
-/nix/store/564pd1k5k45lgpffpif1hfdkg13q30hn-nextcloud-13.0.4
-```
+Not sure about that part, but the parameters are taken from [this](https://stribika.github.io/2015/01/04/secure-secure-shell.html) article(see Client Authentication part), which is referenced in the file numerous times already.
