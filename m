@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgtop: fix darwin build
-Date: Mon, 11 Jun 2018 11:11:53 +0000
-Message-ID: <41827.c396207548@nixpkgs.nixlore.dev>
-In-Reply-To: <41827@nixpkgs.nixlore.dev>
-References: <41827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Crystal: 0.24.2 -> 0.25.0
+Date: Mon, 11 Jun 2018 11:12:36 +0000
+Message-ID: <41834.c396207737@nixpkgs.nixlore.dev>
+In-Reply-To: <41834@nixpkgs.nixlore.dev>
+References: <41834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41827#issuecomment-396207548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41834#issuecomment-396207737
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41827&attempt_id=4b9882c7-07a9-4f7f-8efb-13357b0c4191)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41834&attempt_id=793613a8-4e0e-4f99-8844-702d2150ba58)
 
-Attempted: libgtop
+Attempted: crystal
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
+ar -rcs src/ext/libcrystal.a src/ext/sigfault.o
+./bin/crystal build --no-debug --release  -o .build/crystal src/compiler/crystal.cr -D without_openssl -D without_zlib
+Using /nix/store/bvrz6gfvmgb620knx2d9nr8kvz4l21i7-llvm-5.0.2/bin/llvm-config [version=5.0.2]
+./bin/crystal docs -b https://crystal-lang.org/api/latest src/docs_main.cr
+Using compiled compiler at `.build/crystal'
+installing
 post-installation fixup
-Removing /nix/store/hagv8zv9fgr36vhq38y76h68dniks0gz-libgtop-2.38.0/share/gtk-doc
-rmdir: failed to remove '/nix/store/hagv8zv9fgr36vhq38y76h68dniks0gz-libgtop-2.38.0/share': Directory not empty
-shrinking RPATHs of ELF executables and libraries in /nix/store/hagv8zv9fgr36vhq38y76h68dniks0gz-libgtop-2.38.0
-shrinking /nix/store/hagv8zv9fgr36vhq38y76h68dniks0gz-libgtop-2.38.0/lib/libgtop-2.0.so.11.0.0
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hagv8zv9fgr36vhq38y76h68dniks0gz-libgtop-2.38.0/lib
-patching script interpreter paths in /nix/store/hagv8zv9fgr36vhq38y76h68dniks0gz-libgtop-2.38.0
-checking for references to /build in /nix/store/hagv8zv9fgr36vhq38y76h68dniks0gz-libgtop-2.38.0...
+gzipping man pages under /nix/store/wjqg8sdcikrymh35rv4dxqadxmlbdcsk-crystal-0.25.0/share/man/
+patching script interpreter paths in /nix/store/wjqg8sdcikrymh35rv4dxqadxmlbdcsk-crystal-0.25.0
+/nix/store/wjqg8sdcikrymh35rv4dxqadxmlbdcsk-crystal-0.25.0
 ```
