@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing nixos.tests.gnome3 tests block channel update
-Date: Mon, 11 Jun 2018 11:12:09 +0000
-Message-ID: <41616.c396207612@nixpkgs.nixlore.dev>
-In-Reply-To: <41616@nixpkgs.nixlore.dev>
-References: <41616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.elasticsearch-curator: fix on staging
+Date: Mon, 11 Jun 2018 14:37:47 +0000
+Message-ID: <41603.c396266520@nixpkgs.nixlore.dev>
+In-Reply-To: <41603@nixpkgs.nixlore.dev>
+References: <41603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41616#issuecomment-396207612
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41603#issuecomment-396266520
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opened #41835 for the hydra issue.
+Staging already has elasticsearch-curator: 5.5.4. We should include the certifi bump in the next package set update however.
