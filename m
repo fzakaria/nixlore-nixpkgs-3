@@ -1,26 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: fix autostart service
-Date: Mon, 11 Jun 2018 17:35:49 +0000
-Message-ID: <41841.c396323802@nixpkgs.nixlore.dev>
-In-Reply-To: <41841@nixpkgs.nixlore.dev>
-References: <41841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] init androidenv.buildGradleApp
+Date: Mon, 11 Jun 2018 17:37:01 +0000
+Message-ID: <41855.c396324195@nixpkgs.nixlore.dev>
+In-Reply-To: <41855@nixpkgs.nixlore.dev>
+References: <41855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41841#issuecomment-396323802
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41855#issuecomment-396324195
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- `samba.target`, which starts these services, already starts after `network.target`:
-
-```
-  systemd = {
-          targets.samba = {
-            description = "Samba Server";
-            requires = [ "samba-setup.service" ];
-            after = [ "samba-setup.service" "network.target" ];
-            wantedBy = [ "multi-user.target" ];
-};
-```
-I don't understand how repeating this in the individual services makes a difference.
+Some of these commits need to be reworked I think. For instance google-repository.nix should be replaced with a fetchzip call.
