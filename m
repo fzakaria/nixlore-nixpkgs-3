@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: 1.1.5 -> 1.1.6
-Date: Tue, 12 Jun 2018 12:50:12 +0000
-Message-ID: <41845.c396577591@nixpkgs.nixlore.dev>
-In-Reply-To: <41845@nixpkgs.nixlore.dev>
-References: <41845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: improvements
+Date: Tue, 12 Jun 2018 12:54:11 +0000
+Message-ID: <41884.rc194725837@nixpkgs.nixlore.dev>
+In-Reply-To: <41884.rc194716248@nixpkgs.nixlore.dev>
+References: <41884@nixpkgs.nixlore.dev> <41884.rc194716248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41845#issuecomment-396577591
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41884#discussion_r194725837
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41845&attempt_id=22fb1979-0080-46cd-ab24-d1f747ad1029)
+> diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+> @@ -265,7 +266,7 @@ in {
+>            to members of the cluster. This address must be reachable by the rest
+>            of the cluster.
+>          '';
+> -        default = null;
+> +        default = cfg.apiserver.bindAddress;
 
-Attempted: borgbackup
+I thought about that myself, however I think it is the correct way to go about it, since this is what the apiserver falls back to itself, according to the docs: https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/ . 
 
-Partial log (click to expand)
 ```
-skipping 'src/borg/platform/linux.c' Cython extension (up-to-date)
-building 'borg.platform.linux' extension
-gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes -fPIC -I/nix/store/rsa1rsd6c6szy0dmi61599b33aqiy269-python3-3.6.5/include/python3.6m -c src/borg/platform/linux.c -o build/temp.linux-x86_64-3.6/src/borg/platform/linux.o
-gcc -pthread -shared build/temp.linux-x86_64-3.6/src/borg/platform/linux.o -L/nix/store/rsa1rsd6c6szy0dmi61599b33aqiy269-python3-3.6.5/lib -lacl -lpython3.6m -o /build/borgbackup-1.1.6/src/borg/platform/linux.cpython-36m-x86_64-linux-gnu.so
+--advertise-address ip
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/2wlzvnff3ay4pzdd1hm5shvahca7gzcb-borgbackup-1.1.6
+   The IP address on which to advertise the apiserver to members of the cluster. 
+   This address must be reachable by the rest of the cluster.
+   If blank, the --bind-address will be used. 
+   If --bind-address is unspecified, the host's default interface will be used.
 ```
+
+... but perhaps it's better to let the apiserver itself to the fallback through 1. bind-address, 2. host-address. Thus making it default = null and implementing with `optionalString cfg.advertiseAddress --advertise-address cfg.advertiseAddress`. Then however, we would need to **not** use cfg.advertiseAddress in the kubelet config.
+
+.. a third option is therefore, don't set any default value for the advertiseAddress and require it to be configured? This is the best alternative I can think of.
+
+Of course all of this boils down to: How plug'n'play do we want the module to be?
