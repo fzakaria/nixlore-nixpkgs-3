@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "tenten8401" <tenten8401@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix aliases.nix using the wrong self refs.
-Date: Tue, 12 Jun 2018 18:09:43 +0000
-Message-ID: <41810.c396683214@nixpkgs.nixlore.dev>
-In-Reply-To: <41810@nixpkgs.nixlore.dev>
-References: <41810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Initial home contents
+Date: Tue, 12 Jun 2018 18:13:20 +0000
+Message-ID: <41858.c396684337@nixpkgs.nixlore.dev>
+In-Reply-To: <41858@nixpkgs.nixlore.dev>
+References: <41858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41810#issuecomment-396683214
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41858#issuecomment-396684337
+X-GitHub-Login: tenten8401
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mass rebuild seems correct. The difference is that after this PR `xz` and `lzma` (an alias for `xz`) are the same, but before this PR `xz` is built with `bootstrap-stage4-stdenv-linux` and `lzma` with the final `stdenv-linux`.
+Pretty sure it's so users can tweak it to their likings themselves and programs that require the ability to change them won't have problems
