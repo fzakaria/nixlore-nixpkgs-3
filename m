@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
-Date: Tue, 12 Jun 2018 09:32:00 +0000
-Message-ID: <38767.reopened.1528795920@nixpkgs.nixlore.dev>
-In-Reply-To: <38767@nixpkgs.nixlore.dev>
-References: <38767@nixpkgs.nixlore.dev>
+Subject: Re: plasma-workspace: pinned apps to taskmanager, when launched, have an additional launcher
+Date: Tue, 12 Jun 2018 18:18:41 +0000
+Message-ID: <38987.c396685925@nixpkgs.nixlore.dev>
+In-Reply-To: <38987@nixpkgs.nixlore.dev>
+References: <38987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38987#issuecomment-396685925
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+https://github.com/NixOS/nixpkgs/pull/40893
