@@ -1,83 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python: pandas: 0.22.0 -> 0.23.0
-Date: Tue, 12 Jun 2018 17:03:55 +0000
-Message-ID: <41894.patch.aeef0cd86a48@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python: pbr: 4.0.3 -> 4.0.4
+Date: Tue, 12 Jun 2018 17:03:56 +0000
+Message-ID: <41894.patch.0994f81f9b21@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/aeef0cd86a48a50a9c4515eacbcc9706f8ae48af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/0994f81f9b213cde2a876f93d8f346139faafa2e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pandas/default.nix  | 13 ++++++-------
- .../pandas/pandas-0.22.0-pytest-3.5.1.patch         | 13 -------------
- 2 files changed, 6 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pandas/pandas-0.22.0-pytest-3.5.1.patch
+ pkgs/development/python-modules/pbr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index cb497742e47a..c1f8c791cb9b 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -28,16 +28,18 @@ let
-   inherit (stdenv) isDarwin;
- in buildPythonPackage rec {
-   pname = "pandas";
--  version = "0.22.0";
--  name = "${pname}-${version}";
-+  version = "0.23.0";
+diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
+index 43ea5829d5a6..ae07942be127 100644
+--- a/pkgs/development/python-modules/pbr/default.nix
++++ b/pkgs/development/python-modules/pbr/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pbr";
+-  version = "4.0.3";
++  version = "4.0.4";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "44a94091dd71f05922eec661638ec1a35f26d573c119aa2fad964f10a2880e6c";
-+    sha256 = "84ab1d50590cb2d9554211f164dc1b1a216bc94da2ba922aed2690c83f248fd9";
+-    sha256 = "6874feb22334a1e9a515193cba797664e940b763440c88115009ec323a7f2df5";
++    sha256 = "a9c27eb8f0e24e786e544b2dbaedb729c9d8546342b5a6818d8eda098ad4340d";
    };
  
-   LC_ALL = "en_US.UTF-8";
--  buildInputs = [ pytest glibcLocales ] ++ optional isDarwin libcxx;
-+
-+  checkInputs = [ pytest glibcLocales moto ];
-+
-+  buildInputs = [] ++ optional isDarwin libcxx;
-   propagatedBuildInputs = [
-     cython
-     dateutil
-@@ -55,8 +57,6 @@ in buildPythonPackage rec {
-     xlwt
-   ];
- 
--  patches = [ ./pandas-0.22.0-pytest-3.5.1.patch ];
--
-   # For OSX, we need to add a dependency on libcxx, which provides
-   # `complex.h` and other libraries that pandas depends on to build.
-   postPatch = optionalString isDarwin ''
-@@ -67,7 +67,6 @@ in buildPythonPackage rec {
-                 "['pandas/src/klib', 'pandas/src', '$cpp_sdk']"
-   '';
- 
--  checkInputs = [ moto ];
-   checkPhase = ''
-     runHook preCheck
-   ''
-diff --git a/pkgs/development/python-modules/pandas/pandas-0.22.0-pytest-3.5.1.patch b/pkgs/development/python-modules/pandas/pandas-0.22.0-pytest-3.5.1.patch
-deleted file mode 100644
-index cba71b91316a..000000000000
---- a/pkgs/development/python-modules/pandas/pandas-0.22.0-pytest-3.5.1.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
----- a/pandas/tests/io/test_pytables.py
--+++ b/pandas/tests/io/test_pytables.py
--@@ -5028,8 +5028,8 @@ class TestHDFStore(Base):
--             with ensure_clean_path(self.path) as path:
--                 with catch_warnings(record=True):
--                     with pytest.raises(
---                        ValueError, msg=("cannot have non-object label "
---                                         "DataIndexableCol")):
--+                        ValueError, message=("cannot have non-object label "
--+                                             "DataIndexableCol")):
--                         df.to_hdf(path, 'df', format='table',
--                                   data_columns=True)
-- 
+   # circular dependencies with fixtures
