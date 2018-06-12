@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andreabedini" <andreabedini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.spglib: init at 1.10.3.65
-Date: Tue, 12 Jun 2018 05:01:18 +0000
-Message-ID: <41862.c396466246@nixpkgs.nixlore.dev>
-In-Reply-To: <41862@nixpkgs.nixlore.dev>
-References: <41862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sam-cli: init at 0.3.0
+Date: Tue, 12 Jun 2018 05:28:39 +0000
+Message-ID: <41877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41862#issuecomment-396466246
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41877
+X-GitHub-Login: andreabedini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41862&attempt_id=1c16bd74-89c7-46ff-b210-e7c95e838ed8)
+###### Motivation for this change
 
-Attempted: python2.pkgs.spglib, python3.pkgs.spglib
+New package
 
-Partial log (click to expand)
-```
+###### Things done
 
-OK
-test_standardize_cell_to_primitive (test_spglib.TestSpglib) ... ok
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-----------------------------------------------------------------------
-Ran 18 tests in 232.557s
+---
 
-OK
-/nix/store/4gm0l83iv6yxjbiqs5v1q70qia0gwf25-python2.7-spglib-1.10.3.65
-/nix/store/0903852v5qkyyjsiww994krlxh24kyym-python3.6-spglib-1.10.3.65
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41877
+base-commit: 4b649a99d8461c980e7028a693387dc48033c1f7
