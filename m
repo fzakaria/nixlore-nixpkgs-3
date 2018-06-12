@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python: Flask-Cors: 3.0.4 -> 3.0.6
-Date: Tue, 12 Jun 2018 17:03:04 +0000
-Message-ID: <41894.patch.5fe47cd4695a@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python: flask-marshmallow: 0.8.0 -> 0.9.0
+Date: Tue, 12 Jun 2018 17:03:05 +0000
+Message-ID: <41894.patch.5fb09ba7583a@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/5fe47cd4695aaaa85815a380bc645aed4a80b3fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/5fb09ba7583a36c182ab58cffdd72e8af95046ed
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-cors/default.nix | 4 ++--
+ pkgs/development/python-modules/flask-marshmallow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-cors/default.nix b/pkgs/development/python-modules/flask-cors/default.nix
-index 491ee22b0212..2b66b0f85f46 100644
---- a/pkgs/development/python-modules/flask-cors/default.nix
-+++ b/pkgs/development/python-modules/flask-cors/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/flask-marshmallow/default.nix b/pkgs/development/python-modules/flask-marshmallow/default.nix
+index 078b23869756..6ac958d6435c 100644
+--- a/pkgs/development/python-modules/flask-marshmallow/default.nix
++++ b/pkgs/development/python-modules/flask-marshmallow/default.nix
+@@ -5,7 +5,7 @@
  buildPythonPackage rec {
+   pname = "flask-marshmallow";
    name = "${pname}-${version}";
-   pname = "Flask-Cors";
--  version = "3.0.4";
-+  version = "3.0.6";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   meta = {
+     homepage = "https://github.com/marshmallow-code/flask-marshmallow";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "bec996f0603a0693c0ea63c8126e5f8e966bb679cf82e6104b254e9c7f3a7d08";
-+    sha256 = "ecc016c5b32fa5da813ec8d272941cfddf5f6bba9060c405a70285415cbf24c9";
+-    sha256 = "1fa6xgxrn9bbc2pazbg46iw3ykvpcwib5b5s46qn59ndwj77lifi";
++    sha256 = "db7aff4130eb99fd05ab78fd2e2c58843ba0f208899aeb1c14aff9cd98ae8c80";
    };
  
-   buildInputs = [ nose ];
+   propagatedBuildInputs = [ flask marshmallow ];
