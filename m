@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python: deprecation: 2.0.2 -> 2.0.3
-Date: Tue, 12 Jun 2018 17:02:51 +0000
-Message-ID: <41894.patch.61e756952d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python: distro: 1.2.0 -> 1.3.0
+Date: Tue, 12 Jun 2018 17:02:52 +0000
+Message-ID: <41894.patch.f8829b9c9ebd@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/61e756952d42a000e8cf7240cb1cc5897453556e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/f8829b9c9ebd34a8a9d03439332e19c655ce921e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deprecation/default.nix | 4 ++--
+ pkgs/development/python-modules/distro/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deprecation/default.nix b/pkgs/development/python-modules/deprecation/default.nix
-index 63c3fcd74cac..ea9a2bf1fe23 100644
---- a/pkgs/development/python-modules/deprecation/default.nix
-+++ b/pkgs/development/python-modules/deprecation/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/distro/default.nix b/pkgs/development/python-modules/distro/default.nix
+index da6984c9be9e..4029eb891395 100644
+--- a/pkgs/development/python-modules/distro/default.nix
++++ b/pkgs/development/python-modules/distro/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
-   pname = "deprecation";
--  version = "2.0.2";
-+  version = "2.0.3";
+   pname = "distro";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   buildInputs = [ pytest pytestcov tox];
+ 
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e8d0dc5a17d7d551730e5f23ff3a53fc9e438364b9efb47d41c3e9b05522eabe";
-+    sha256 = "af3180b9aa53e5d3e0ff23934bd14963c7d6effd39c5c8c21973bf1dff8e8479";
+-    sha256 = "d94370e43b676ac44fbe1ab68ca903a6147eaba3a9e8eff85b2c05556a455b76";
++    sha256 = "224041cef9600e72d19ae41ba006e71c05c4dc802516da715d7fda55ba3d8742";
    };
  
-   propagatedBuildInputs = [ packaging ];
+   meta = with stdenv.lib; {
