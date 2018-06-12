@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python: decorator: 4.2.1 -> 4.3.0
-Date: Tue, 12 Jun 2018 17:02:48 +0000
-Message-ID: <41894.patch.ecd4d6471347@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python: deluge-client: 1.4.0 -> 1.6.0
+Date: Tue, 12 Jun 2018 17:02:49 +0000
+Message-ID: <41894.patch.26ffcf2ab901@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/ecd4d64713474ba284a1fbf6d00ff0334ac7f8de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/26ffcf2ab9010717116950b3bd31a4c5d5130b79
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/decorator/default.nix | 4 ++--
+ pkgs/development/python-modules/deluge-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/decorator/default.nix b/pkgs/development/python-modules/decorator/default.nix
-index e852ac0385ca..e3b1bebcccb2 100644
---- a/pkgs/development/python-modules/decorator/default.nix
-+++ b/pkgs/development/python-modules/decorator/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/deluge-client/default.nix b/pkgs/development/python-modules/deluge-client/default.nix
+index cc991c7aeb4d..6e79119b6a8f 100644
+--- a/pkgs/development/python-modules/deluge-client/default.nix
++++ b/pkgs/development/python-modules/deluge-client/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "decorator";
--  version = "4.2.1";
-+  version = "4.3.0";
+   pname = "deluge-client";
+-  version = "1.4.0";
++  version = "1.6.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7d46dd9f3ea1cf5f06ee0e4e1277ae618cf48dfb10ada7c8427cd46c42702a0e";
-+    sha256 = "c39efa13fbdeb4506c476c9b3babf6a718da943dab7811c206005a4a956c080c";
+-    sha256 = "86979ebcb9f1f991554308e88c7a57469cbf339958b44c71cbdcba128291b043";
++    sha256 = "a95d5bc3cf12e842793cb90eecef5c91f4bd8a7fc4e1e8fdef36d62b643d87cb";
    };
  
-   meta = {
+   # it will try to connect to a running instance
