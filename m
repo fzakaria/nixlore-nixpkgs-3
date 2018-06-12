@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spice: 0.13.3 -> 0.14.0
-Date: Sat, 09 Jun 2018 07:39:33 +0000
-Message-ID: <37813.c395948367@nixpkgs.nixlore.dev>
-In-Reply-To: <37813@nixpkgs.nixlore.dev>
-References: <37813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc-{8.2.2,8.4.2}: fixups mostly for 2-stage cross, musl
+Date: Tue, 12 Jun 2018 22:56:08 +0000
+Message-ID: <37598.c396760267@nixpkgs.nixlore.dev>
+In-Reply-To: <37598@nixpkgs.nixlore.dev>
+References: <37598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37813#issuecomment-395948367
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37598#issuecomment-396760267
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.37813&attempt_id=024bd029-8572-478d-8eba-05241fd3b02a)
+> Since I put this together for someone on IRC, here's a command for turning hours of CPU time into a musl-based haskell "Hello World":
 
-Attempted: spice, xen
+@dtzWill Fantastic, this worked!
 
-Partial log (click to expand)
-```
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-moving /nix/store/dmaxpbh2cc6h5zlhsmn6pvn3rssx09as-xen-4.8.3/sbin/* to /nix/store/dmaxpbh2cc6h5zlhsmn6pvn3rssx09as-xen-4.8.3/bin
-```
+I have uploaded a built nix closure of the GHC built in that process here, so that people who don't want to wait hours to compile GHC can use my binary build:
+
+https://github.com/nh2/nixpkgs/releases/tag/ghc-cross-musl-works
