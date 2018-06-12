@@ -1,22 +1,37 @@
-From: "tenten8401" <tenten8401@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Initial home contents
-Date: Tue, 12 Jun 2018 21:09:49 +0000
-Message-ID: <41858.c396734912@nixpkgs.nixlore.dev>
-In-Reply-To: <41858@nixpkgs.nixlore.dev>
-References: <41858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] SDL2: do not propagate private dependencies
+Date: Tue, 12 Jun 2018 21:22:33 +0000
+Message-ID: <41902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41858#issuecomment-396734912
-X-GitHub-Login: tenten8401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41902
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like also when a new user is created, it isn't getting chmodded correctly, leaving me unable to login through SDDM (Xauthority unable to be written?). Chmodding my home directory non-recursively to 700 does fix the issue.
+###### Motivation for this change
 
-Properly chmodded home (isaac) vs. what it's getting chmodded to when user is created (testing14).
-![image](https://user-images.githubusercontent.com/6174343/41317344-e8a5409e-6e62-11e8-8e4a-2255761493cf.png)
+This uses `pruneLibtoolFiles` from #41819 to avoid the need to propagate private dependencies to dependent packages.
 
-I'm not sure if it's related to this PR or not but I didn't seem to start having issues until I applied the patch to a local copy of the nixos-18.03 channel.
+Fixes #41620 by adding libGL directory to libSDL2 runpath.
 
-Possibly related to this? https://github.com/bobvanderlinden/nixpkgs/blob/e406c2d95d497da3ca6d05ac0c0a84188d372bed/nixos/modules/config/update-users-groups.pl#L218
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested compilation of some dependent packages on NixOS and macOS.
+
+/cc @cpages as the maintainer, @oxij as the author of the previous refactoring.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41902
+base-commit: d1994ebd8acd3e9d81cd28f691417e7d872309a0
