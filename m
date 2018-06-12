@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python: coinmarketcap: 4.2.1 -> 5.0.3
-Date: Tue, 12 Jun 2018 17:02:42 +0000
-Message-ID: <41894.patch.e884920566df@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python: python-consul: 0.7.2 -> 1.0.1
+Date: Tue, 12 Jun 2018 17:02:43 +0000
+Message-ID: <41894.patch.bd2ce52bba8f@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/e884920566df1a90057dd52828da6c11afe0b6a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/bd2ce52bba8f77a505d2547558b849e4a94b1cfb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/coinmarketcap/default.nix | 4 ++--
+ pkgs/development/python-modules/consul/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coinmarketcap/default.nix b/pkgs/development/python-modules/coinmarketcap/default.nix
-index 52afdee46ab7..cfd6389ce5fb 100644
---- a/pkgs/development/python-modules/coinmarketcap/default.nix
-+++ b/pkgs/development/python-modules/coinmarketcap/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/consul/default.nix b/pkgs/development/python-modules/consul/default.nix
+index 5722893a8537..888e7a922528 100644
+--- a/pkgs/development/python-modules/consul/default.nix
++++ b/pkgs/development/python-modules/consul/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "coinmarketcap";
--  version = "4.2.1";
-+  version = "5.0.3";
+   pname = "python-consul";
+-  version = "0.7.2";
++  version = "1.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0bk530cmfqri84m9386ydn3f89gq23nxylvnl523gr5589vw54bj";
-+    sha256 = "1cfee31bf330a17cedf188e4e99588e6a4c6c969c93da71f55a9f4ec6a6c216f";
+-    sha256 = "ef0b7c8a2d8efba5f9602f45aadbe5035e22a511d245624ed732af81223a6571";
++    sha256 = "0feb7a14b6869bbfa9eb4868e823f040e3642b84e80c39ffdff3a8b7fd7017c4";
    };
  
-   propagatedBuildInputs = [ requests-cache ];
+   buildInputs = [ requests six pytest ];
