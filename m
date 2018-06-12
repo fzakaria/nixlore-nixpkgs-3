@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python: immutables: 0.5 -> 0.6
-Date: Tue, 12 Jun 2018 17:03:21 +0000
-Message-ID: <41894.patch.b8aca3bdcb95@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python: ipyparallel: 6.1.1 -> 6.2.1
+Date: Tue, 12 Jun 2018 17:03:22 +0000
+Message-ID: <41894.patch.1c2e30eeaffa@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/b8aca3bdcb950155e92943e7e5861a7224d7c604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/1c2e30eeaffac176e55e2ec9e22dfdb751fabf3f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/immutables/default.nix | 4 ++--
+ pkgs/development/python-modules/ipyparallel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/immutables/default.nix b/pkgs/development/python-modules/immutables/default.nix
-index 975353406ca9..64fc707b8fd8 100644
---- a/pkgs/development/python-modules/immutables/default.nix
-+++ b/pkgs/development/python-modules/immutables/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/ipyparallel/default.nix b/pkgs/development/python-modules/ipyparallel/default.nix
+index e4765a29e835..4b3481d7528e 100644
+--- a/pkgs/development/python-modules/ipyparallel/default.nix
++++ b/pkgs/development/python-modules/ipyparallel/default.nix
+@@ -16,12 +16,12 @@
  
  buildPythonPackage rec {
-   pname = "immutables";
--  version = "0.5";
-+  version = "0.6";
-   disabled = pythonOlder "3.5";
+   pname = "ipyparallel";
+-  version = "6.1.1";
++  version = "6.2.1";
+   name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1hba0vkqanwfnb5b3rs14bs7schsmczhan5nd93c1i6fzi17glap";
-+    sha256 = "63023fa0cceedc62e0d1535cd4ca7a1f6df3120a6d8e5c34e89037402a6fd809";
+-    sha256 = "f1e03ebb8d17f67f03bafa5d85f220883462f7bd7a97fe904c7d56ffba8534a3";
++    sha256 = "9afb0001d6fa2eca9340e9daab5da021db05211987868f47ab5b305d701cb12d";
    };
  
-   meta = {
+   buildInputs = [ nose ];
