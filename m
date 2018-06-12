@@ -1,23 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add git sync
-Date: Tue, 12 Jun 2018 14:03:06 +0000
-Message-ID: <41876.c396600870@nixpkgs.nixlore.dev>
-In-Reply-To: <41876@nixpkgs.nixlore.dev>
-References: <41876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/seahorse: require gnome3.dconf
+Date: Tue, 12 Jun 2018 14:11:53 +0000
+Message-ID: <41887.c396603993@nixpkgs.nixlore.dev>
+In-Reply-To: <41887@nixpkgs.nixlore.dev>
+References: <41887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41876#issuecomment-396600870
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41887#issuecomment-396603993
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IvanMalison You could build it in a more restricted way:
+I always though having a wrapper adding dconf as a module is enough.
 
 ```
-nix-build --option sandbox true --option restrict-eval true -A git-sync -K
+GIO_EXTRA_MODULES='/nix/store/7vqsjsmkm0gi2xksa9jq1xy22540dx47-dconf-0.28.0-lib/lib/gio/modules
 ```
 
-Can you change the commit message to say "git-sync: init at 20151024"?
-
-I think xeji is right about the file location too.
+Now it seems that the dbus service is required too.
+That would affect many other gnome applications too.
