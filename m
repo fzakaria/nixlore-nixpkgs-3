@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python: Flask-Common: 0.2.0 -> 0.3.0
-Date: Tue, 12 Jun 2018 17:03:03 +0000
-Message-ID: <41894.patch.06dec2fb9e42@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python: Flask-Cors: 3.0.4 -> 3.0.6
+Date: Tue, 12 Jun 2018 17:03:04 +0000
+Message-ID: <41894.patch.5fe47cd4695a@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/06dec2fb9e422a5ecc20e411040199aa892a730c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/5fe47cd4695aaaa85815a380bc645aed4a80b3fd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-common/default.nix | 4 ++--
+ pkgs/development/python-modules/flask-cors/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-common/default.nix b/pkgs/development/python-modules/flask-common/default.nix
-index 31fe2a677c39..05a728d78cb5 100644
---- a/pkgs/development/python-modules/flask-common/default.nix
-+++ b/pkgs/development/python-modules/flask-common/default.nix
-@@ -3,11 +3,11 @@
- 
+diff --git a/pkgs/development/python-modules/flask-cors/default.nix b/pkgs/development/python-modules/flask-cors/default.nix
+index 491ee22b0212..2b66b0f85f46 100644
+--- a/pkgs/development/python-modules/flask-cors/default.nix
++++ b/pkgs/development/python-modules/flask-cors/default.nix
+@@ -4,11 +4,11 @@
  buildPythonPackage rec {
-   pname = "Flask-Common";
--  version = "0.2.0";
-+  version = "0.3.0";
+   name = "${pname}-${version}";
+   pname = "Flask-Cors";
+-  version = "3.0.4";
++  version = "3.0.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1f6ibvkxpxgczxs4qcbh5bj8rf9ggggbagi2dkaphx5w29xbbys4";
-+    sha256 = "13d99f2dbc0a332b8bc4b2cc394d3e48f89672c266868e372cd9d7b433d921a9";
+-    sha256 = "bec996f0603a0693c0ea63c8126e5f8e966bb679cf82e6104b254e9c7f3a7d08";
++    sha256 = "ecc016c5b32fa5da813ec8d272941cfddf5f6bba9060c405a70285415cbf24c9";
    };
  
-   propagatedBuildInputs = [ crayons flask flask_cache gunicorn maya meinheld whitenoise ];
+   buildInputs = [ nose ];
