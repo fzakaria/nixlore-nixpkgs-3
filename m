@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python: kubernetes: 5.0.0 -> 6.0.0
-Date: Tue, 12 Jun 2018 17:03:33 +0000
-Message-ID: <41894.patch.a240ef0c3211@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python: python-ldap: 3.0.0 -> 3.1.0
+Date: Tue, 12 Jun 2018 17:03:34 +0000
+Message-ID: <41894.patch.850b3e792a04@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/a240ef0c321137ea7a91037a6271176ddd53d676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/850b3e792a04fb11c0633ea2f4959da6c27d858b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kubernetes/default.nix | 4 ++--
+ pkgs/development/python-modules/ldap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kubernetes/default.nix b/pkgs/development/python-modules/kubernetes/default.nix
-index 5566eea64eb8..9d91fdc9679d 100644
---- a/pkgs/development/python-modules/kubernetes/default.nix
-+++ b/pkgs/development/python-modules/kubernetes/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/ldap/default.nix b/pkgs/development/python-modules/ldap/default.nix
+index c039bcc043a2..95672600a30a 100644
+--- a/pkgs/development/python-modules/ldap/default.nix
++++ b/pkgs/development/python-modules/ldap/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "kubernetes";
--  version = "5.0.0";
-+  version = "6.0.0";
- 
-   prePatch = ''
-     sed -e 's/sphinx>=1.2.1,!=1.3b1,<1.4 # BSD/sphinx/' -i test-requirements.txt
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   pname = "python-ldap";
+-  version = "3.0.0";
++  version = "3.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1z8rrlq73bzli9rg57kj8ivz09vhsydyjq1ksbcis6j7h9c187zq";
-+    sha256 = "b370ab4abd925309db69a14a4723487948e9a83de60ca92782ec14992b741c89";
+-    sha256 = "86746b912a2cd37a54b06c694f021b0c8556d4caeab75ef50435ada152e2fbe1";
++    sha256 = "41975e79406502c092732c57ef0c2c2eb318d91e8e765f81f5d4ab6c1db727c5";
    };
  
-   checkInputs = [ isort coverage pytest mock sphinx autopep8 pep8 codecov recommonmark nose ];
+   propagatedBuildInputs = [ pyasn1 pyasn1-modules ];
