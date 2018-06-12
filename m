@@ -1,16 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos:trunk-combined eval fails on Hydra (not enough memory)
-Date: Tue, 12 Jun 2018 10:16:06 +0000
-Message-ID: <41835.c396539841@nixpkgs.nixlore.dev>
-In-Reply-To: <41835@nixpkgs.nixlore.dev>
-References: <41835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/create-azure.sh: remove hydra.nixos.org as binary cache
+Date: Tue, 12 Jun 2018 10:34:46 +0000
+Message-ID: <41883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41835#issuecomment-396539841
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41883
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After 2 days of failures, one eval succeeded again: https://hydra.nixos.org/eval/1462954. 
-Let's observe for some time...
+###### Motivation for this change
+
+hydra.nixos.org is in sync with cache.nixos.org
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41883
+base-commit: 6fb9d1121a529e33100abe670ad40119079794db
