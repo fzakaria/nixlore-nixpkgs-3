@@ -1,22 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Tue, 12 Jun 2018 19:11:41 +0000
-Message-ID: <41894.c396701321@nixpkgs.nixlore.dev>
-In-Reply-To: <41894@nixpkgs.nixlore.dev>
-References: <41894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinc_pre: 1.1pre15 -> 1.1pre16
+Date: Tue, 12 Jun 2018 19:18:24 +0000
+Message-ID: <41897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-396701321
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41897
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41894&attempt_id=a58c14df-3a0e-45de-a73c-eb7f7184d736)
+###### Motivation for this change
 
-Attempted: python
+update tinc_pre to recent version
+remove obsolete postInstall (since tinc-gui doesn't exist anymore)
 
-Partial log (click to expand)
-```
-/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41897
+base-commit: f45fd23bd12c01786d4401ce608b946fec7de69e
