@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python: gevent: 1.2.2 -> 1.3.3
-Date: Tue, 12 Jun 2018 17:03:08 +0000
-Message-ID: <41894.patch.2da1d730ff02@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python: google-api-python-client: 1.6.7 -> 1.7.3
+Date: Tue, 12 Jun 2018 17:03:09 +0000
+Message-ID: <41894.patch.54387acd1634@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/2da1d730ff02414dce10b64f77a74047e3eeefe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/54387acd1634fd79c82710f0bc1d6318e140d618
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gevent/default.nix | 4 ++--
+ .../python-modules/google-api-python-client/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
-index 6b94652402e3..5aea13ccdb53 100644
---- a/pkgs/development/python-modules/gevent/default.nix
-+++ b/pkgs/development/python-modules/gevent/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
+index 74fe88be4475..9ef2fe32f887 100644
+--- a/pkgs/development/python-modules/google-api-python-client/default.nix
++++ b/pkgs/development/python-modules/google-api-python-client/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "gevent";
--  version = "1.2.2";
-+  version = "1.3.3";
-   name = pname + "-" + version;
+   pname = "google-api-python-client";
+-  version = "1.6.7";
++  version = "1.7.3";
  
-   src = fetchurl {
-     url = "mirror://pypi/g/gevent/${name}.tar.gz";
--    sha256 = "0bbbjvi423y9k9xagrcsimnayaqymg6f2dj76m9z3mjpkjpci4a7";
-+    sha256 = "59465c7bce7671834f58b44ef62cd8626f1557a0e7e3de44a3b596056f8adc73";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "05583a386e323f428552419253765314a4b29828c3cee15be735f9ebfa5aebf2";
++    sha256 = "e32d30563b90c4f88ff042d4d891b5e8ed1f6cdca0adab95e9c2ce2603087436";
    };
  
-   buildInputs = [ libev ];
+   # No tests included in archive
