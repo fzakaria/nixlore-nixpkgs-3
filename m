@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platforms/raspberrypi: enable kernelAutoModules
-Date: Tue, 12 Jun 2018 17:44:24 +0000
-Message-ID: <41594.merged.1528825464@nixpkgs.nixlore.dev>
-In-Reply-To: <41594@nixpkgs.nixlore.dev>
-References: <41594@nixpkgs.nixlore.dev>
+Subject: Re: `boot.initrd.secrets` is undocumented and appears broken
+Date: Tue, 12 Jun 2018 20:48:50 +0000
+Message-ID: <41608.c396728740@nixpkgs.nixlore.dev>
+In-Reply-To: <41608@nixpkgs.nixlore.dev>
+References: <41608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41594
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41608#issuecomment-396728740
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cb01d58b22a163e2075c567ef6f470d5d5a2f99.
+@mdorman sure :) I just got the impression you were annoyed that this had broken a deployment of yours.
