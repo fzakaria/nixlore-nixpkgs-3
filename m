@@ -1,38 +1,29 @@
-From: "Michael Raitza" <spacefrogg-github@meterriblecrew.net>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngspice: Fix regression due to missing X libs
-Date: Tue, 12 Jun 2018 16:48:40 +0000
-Message-ID: <41890.patch.e14e792d961d@nixpkgs.nixlore.dev>
-In-Reply-To: <41890@nixpkgs.nixlore.dev>
-References: <41890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xcircuit: init at 3.9.73
+Date: Tue, 12 Jun 2018 16:53:50 +0000
+Message-ID: <41891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41890/commits/e14e792d961d23f18120bf52cf461ade52d8e9bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41891
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/ngspice/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/electronics/ngspice/default.nix b/pkgs/applications/science/electronics/ngspice/default.nix
-index 73e770b63e2d..af2ee49daee9 100644
---- a/pkgs/applications/science/electronics/ngspice/default.nix
-+++ b/pkgs/applications/science/electronics/ngspice/default.nix
-@@ -1,4 +1,5 @@
--{stdenv, fetchurl, readline, bison, flex, libX11, libICE, libXaw, libXext, fftw}:
-+{stdenv, fetchurl, bison, flex
-+, readline, libX11, libICE, libXaw, libXmu, libXext, libXt, fftw }:
- 
- stdenv.mkDerivation {
-   name = "ngspice-28";
-@@ -9,7 +10,7 @@ stdenv.mkDerivation {
-   };
- 
-   nativeBuildInputs = [ flex bison ];
--  buildInputs = [ readline libX11 libICE libXaw libXext fftw ];
-+  buildInputs = [ readline libX11 libICE libXaw libXmu libXext libXt fftw ];
- 
-   configureFlags = [ "--enable-x" "--with-x" "--with-readline" "--enable-xspice" "--enable-cider" ];
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41891
+base-commit: a8765ad7b5dcc0d093238cb8089dae32ed30864f
