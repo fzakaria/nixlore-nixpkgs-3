@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python: python-ldap: 3.0.0 -> 3.1.0
-Date: Tue, 12 Jun 2018 17:03:34 +0000
-Message-ID: <41894.patch.850b3e792a04@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python: ldap3: 2.4.1 -> 2.5
+Date: Tue, 12 Jun 2018 17:03:35 +0000
+Message-ID: <41894.patch.5273641a6c96@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/850b3e792a04fb11c0633ea2f4959da6c27d858b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/5273641a6c9693b9ae80142658c0d0125a8afebc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ldap/default.nix | 4 ++--
+ pkgs/development/python-modules/ldap3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ldap/default.nix b/pkgs/development/python-modules/ldap/default.nix
-index c039bcc043a2..95672600a30a 100644
---- a/pkgs/development/python-modules/ldap/default.nix
-+++ b/pkgs/development/python-modules/ldap/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/ldap3/default.nix b/pkgs/development/python-modules/ldap3/default.nix
+index a58090680cd9..24690d9d5302 100644
+--- a/pkgs/development/python-modules/ldap3/default.nix
++++ b/pkgs/development/python-modules/ldap3/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchPypi, buildPythonPackage, gssapi, pyasn1 }:
  
  buildPythonPackage rec {
-   pname = "python-ldap";
--  version = "3.0.0";
-+  version = "3.1.0";
+-  version = "2.4.1";
++  version = "2.5";
+   pname = "ldap3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "86746b912a2cd37a54b06c694f021b0c8556d4caeab75ef50435ada152e2fbe1";
-+    sha256 = "41975e79406502c092732c57ef0c2c2eb318d91e8e765f81f5d4ab6c1db727c5";
+-    sha256 = "1a66pc00az0nx9kvhzidbg099pvk52ngycf891bp5jyfm1ahvzp8";
++    sha256 = "55078bbc981f715a8867b4c040402627fdfccf5664e0277a621416559748e384";
    };
  
-   propagatedBuildInputs = [ pyasn1 pyasn1-modules ];
+   buildInputs = [ gssapi ];
