@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sit: 0.3.2 -> 0.4.0
-Date: Tue, 12 Jun 2018 08:56:55 +0000
-Message-ID: <41863.c396517356@nixpkgs.nixlore.dev>
-In-Reply-To: <41863@nixpkgs.nixlore.dev>
-References: <41863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure: stop carrying qemu-220 patch
+Date: Tue, 12 Jun 2018 09:08:33 +0000
+Message-ID: <41881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41863#issuecomment-396517356
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41881
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41863&attempt_id=92496a0e-4c6e-49ff-84a4-c357c9ffdcc8)
+###### Motivation for this change
+It hasn't been needed for some time.
 
-Attempted: sit
+Also, shrink the default OS disk size since it's easily overriden and Azure supports making the OS disk arbitrarily large at creation time.
 
-Partial log (click to expand)
-```
-test no_records ... ok
-test pgp_no_signature ... ok
-test query ... ok
-test record ... ok
-test repo_over_named_user_query ... ok
-test repo_over_named_user_filter ... ok
-test pgp_signature ... test pgp_signature has been running for over 60 seconds
-test pgp_signature_wrong_data ... test pgp_signature_wrong_data has been running for over 60 seconds
-building of '/nix/store/bjlvibz2hrm16bizhldk7c6xc7kakzqs-sit-0.4.0.drv' timed out after 1800 seconds
-error: build of '/nix/store/bjlvibz2hrm16bizhldk7c6xc7kakzqs-sit-0.4.0.drv' failed
-```
+I've tested this personally.
+
+Obsoletes #25661.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41881
+base-commit: b224bc1d2b75e212531a07c5953f6c978880fc77
