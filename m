@@ -1,15 +1,22 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: file 5.33 confuses ELF shared libraries as executables [was: patchelf: cannot find section .interp on Citrix Receiver after some upgrades]
-Date: Tue, 12 Jun 2018 19:24:35 +0000
-Message-ID: <41729.c396704768@nixpkgs.nixlore.dev>
-In-Reply-To: <41729@nixpkgs.nixlore.dev>
-References: <41729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set: major updates
+Date: Tue, 12 Jun 2018 19:30:29 +0000
+Message-ID: <41894.c396706459@nixpkgs.nixlore.dev>
+In-Reply-To: <41894@nixpkgs.nixlore.dev>
+References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41729#issuecomment-396704768
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-396706459
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this case it seems the problem only affects citrix and terraria. And I already fixed citrix in 34d3a97.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41894&attempt_id=cdd894c1-d5a3-4e56-a566-b6b30912e839)
+
+Attempted: python
+
+Partial log (click to expand)
+```
+/nix/store/nwsww2h72aa6040sg3yzprl9qrhkgymx-python-2.7.15
+```
