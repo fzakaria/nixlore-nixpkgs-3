@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: improvements
-Date: Tue, 12 Jun 2018 12:15:30 +0000
-Message-ID: <41884.c396568118@nixpkgs.nixlore.dev>
-In-Reply-To: <41884@nixpkgs.nixlore.dev>
-References: <41884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Initial home contents
+Date: Tue, 12 Jun 2018 12:17:53 +0000
+Message-ID: <41858.rc194715057@nixpkgs.nixlore.dev>
+In-Reply-To: <41858.rc194552146@nixpkgs.nixlore.dev>
+References: <41858@nixpkgs.nixlore.dev> <41858.rc194552146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41884#issuecomment-396568118
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41858#discussion_r194715057
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41884&attempt_id=6d81e829-e458-4edc-affc-8d5c5eb06b1b)
+> diff --git a/nixos/tests/initial-home-contents.nix b/nixos/tests/initial-home-contents.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    maintainers = [ bobvanderlinden ];
+> +  };
+> +
+> +  nodes = {
+> +    machine = { config, lib, pkgs, ... }: {
+> +      users.users.testuser = {
+> +        isNormalUser = true;
+> +        home = "/home/testuser";
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.kubernetes.dns.singlenode, tests.kubernetes.dns.multinode, tests.kubernetes.rbac.singlenode, tests.kubernetes.rbac.multinode
-
-Partial log (click to expand)
-```
-
-Cannot nix-instantiate `tests.kubernetes.dns.multinode' because:
-error: attribute 'multinode' in selection path 'tests.kubernetes.dns.multinode' not found
-
-Cannot nix-instantiate `tests.kubernetes.rbac.singlenode' because:
-error: attribute 'singlenode' in selection path 'tests.kubernetes.rbac.singlenode' not found
-
-Cannot nix-instantiate `tests.kubernetes.rbac.multinode' because:
-error: attribute 'multinode' in selection path 'tests.kubernetes.rbac.multinode' not found
-
-```
+`isNormalUser` implies `createHome` as well: https://github.com/bobvanderlinden/nixpkgs/blob/e406c2d95d497da3ca6d05ac0c0a84188d372bed/nixos/modules/config/users-groups.nix#L280-L286
