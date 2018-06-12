@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python: mozrunner: 6.15 -> 7.0.1
-Date: Tue, 12 Jun 2018 17:03:42 +0000
-Message-ID: <41894.patch.4a0b1d62a1ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python: marshmallow-sqlalchemy: 0.13.2 -> 0.14.0
+Date: Tue, 12 Jun 2018 17:03:43 +0000
+Message-ID: <41894.patch.7e29d72b17ce@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/4a0b1d62a1ad1628bac0dad950e8d88d12652c5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/7e29d72b17ce0dc069e30ba64d39b83c519a22ea
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marionette-harness/mozrunner.nix           | 4 ++--
+ .../python-modules/marshmallow-sqlalchemy/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marionette-harness/mozrunner.nix b/pkgs/development/python-modules/marionette-harness/mozrunner.nix
-index 51344a8a95a5..5e5144e25402 100644
---- a/pkgs/development/python-modules/marionette-harness/mozrunner.nix
-+++ b/pkgs/development/python-modules/marionette-harness/mozrunner.nix
-@@ -13,12 +13,12 @@
- 
+diff --git a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
+index 656f7f44f965..c07340987975 100644
+--- a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
+@@ -5,7 +5,7 @@
  buildPythonPackage rec {
-   pname = "mozrunner";
--  version = "6.15";
-+  version = "7.0.1";
+   pname = "marshmallow-sqlalchemy";
    name = "${pname}-${version}";
+-  version = "0.13.2";
++  version = "0.14.0";
+ 
+   meta = {
+     homepage = "https://github.com/marshmallow-code/marshmallow-sqlalchemy";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "985d4d4cf7597f09ed1b42165997d966fa35b0130a7a6bbcb2c71ecd5f4c453f";
-+    sha256 = "a4e3d532d1d7eb34b6332e0568612ebac3f56da849894005b3dbe68968e5d292";
+-    sha256 = "9804ef2829f781f469a06528d107c2a763f109c687266ab8b1f000f9684184ae";
++    sha256 = "32ff19350a8892b3e8dc954eeeac796576bb89356512f9e1ccd33da63f856930";
    };
  
-   propagatedBuildInputs = [ mozdevice mozfile mozinfo mozlog mozprocess
+   propagatedBuildInputs = [ marshmallow sqlalchemy ];
