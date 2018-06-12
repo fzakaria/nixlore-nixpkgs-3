@@ -1,83 +1,97 @@
 From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.requests-kerberos: init at 0.12.0
-Date: Tue, 12 Jun 2018 16:56:30 +0000
-Message-ID: <41892.patch.08db286889fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.exchangelib: init at 1.11.4
+Date: Tue, 12 Jun 2018 16:56:31 +0000
+Message-ID: <41892.patch.b8980e47bdb2@nixpkgs.nixlore.dev>
 In-Reply-To: <41892@nixpkgs.nixlore.dev>
 References: <41892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41892/commits/08db286889fd74a36abe2cc2f83d34ad6f9bacca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41892/commits/b8980e47bdb2913eb61b48e750adc4deaf1618a9
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../requests-kerberos/default.nix             | 27 +++++++++++++++++++
- .../requests-kerberos/fix_setup.patch         |  9 +++++++
+ .../python-modules/exchangelib/default.nix    | 32 +++++++++++++++++++
+ .../exchangelib/skip_failing_test.patch       | 18 +++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/requests-kerberos/default.nix
- create mode 100644 pkgs/development/python-modules/requests-kerberos/fix_setup.patch
+ 3 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/exchangelib/default.nix
+ create mode 100644 pkgs/development/python-modules/exchangelib/skip_failing_test.patch
 
-diff --git a/pkgs/development/python-modules/requests-kerberos/default.nix b/pkgs/development/python-modules/requests-kerberos/default.nix
+diff --git a/pkgs/development/python-modules/exchangelib/default.nix b/pkgs/development/python-modules/exchangelib/default.nix
 new file mode 100644
-index 000000000000..ab0758a84e16
+index 000000000000..b4c2767f9dd6
 --- /dev/null
-+++ b/pkgs/development/python-modules/requests-kerberos/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, buildPythonPackage, requests, pykerberos, mock }:
++++ b/pkgs/development/python-modules/exchangelib/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub, buildPythonPackage,
++  lxml, tzlocal, python-dateutil, pygments, future, requests-kerberos,
++  defusedxml, cached-property, isodate, requests_ntlm, dnspython,
++  psutil, requests-mock, pyyaml
++}:
 +
 +buildPythonPackage rec {
-+  pname = "requests-kerberos";
-+  version = "0.12.0";
++  pname = "exchangelib";
++  version = "1.11.4";
 +
 +  # tests are not present in the PyPI version
 +  src = fetchFromGitHub {
-+    owner = "requests";
++    owner = "ecederstrand";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1qw96aw84nljh9cip372mfv50p1yyirfgigavvavgpc3c5g278s6";
++    sha256 = "1fpbnjnmqm62vll3m2ys1naikch70kqm26hz86f1cl0r2l2afbab";
 +  };
 +
-+  checkInputs = [ mock ];
-+  propagatedBuildInputs = [ requests pykerberos ];
-+
-+  # they have a setup.py which mentions a test suite that doesn't exist...
-+  patches = [ ./fix_setup.patch ];
++  # one test is failing due to it trying to send a request to example.com
++  patches = [ ./skip_failing_test.patch ];
++  checkInputs = [ psutil requests-mock pyyaml ];
++  propagatedBuildInputs = [
++    lxml tzlocal python-dateutil pygments requests-kerberos
++    future defusedxml cached-property isodate requests_ntlm dnspython ];
 +
 +  meta = with stdenv.lib; {
-+    description = "An authentication handler for using Kerberos with Python Requests.";
-+    homepage    = "https://github.com/requests/requests-kerberos";
-+    license     = licenses.isc;
++    description = "Client for Microsoft Exchange Web Services (EWS)";
++    homepage    = "https://github.com/ecederstrand/exchangelib";
++    license     = licenses.bsd2;
 +    maintainers = with maintainers; [ catern ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/requests-kerberos/fix_setup.patch b/pkgs/development/python-modules/requests-kerberos/fix_setup.patch
+diff --git a/pkgs/development/python-modules/exchangelib/skip_failing_test.patch b/pkgs/development/python-modules/exchangelib/skip_failing_test.patch
 new file mode 100644
-index 000000000000..67cc3a60f77e
+index 000000000000..6c070acaf75a
 --- /dev/null
-+++ b/pkgs/development/python-modules/requests-kerberos/fix_setup.patch
-@@ -0,0 +1,9 @@
-+--- ./setup.py	1980-01-02 00:00:00.000000000 +0000
-++++ ./setup.py	1980-01-02 00:00:00.000000000 +0000
-+@@ -56,6 +56,5 @@
-+         ':sys_platform=="win32"': ['winkerberos>=0.5.0'],
-+         ':sys_platform!="win32"': ['pykerberos>=1.1.8,<2.0.0'],
-+     },
-+-    test_suite='test_requests_kerberos',
-+     tests_require=['mock'],
-+ )
++++ b/pkgs/development/python-modules/exchangelib/skip_failing_test.patch
+@@ -0,0 +1,18 @@
++--- ./tests/__init__.py	1980-01-02 00:00:00.000000000 +0000
+++++ ./tests/__init__.py	1980-01-02 00:00:00.000000000 +0000
++@@ -301,6 +301,7 @@
++             self.assertEqual(id(base_p.thread_pool), id(p.thread_pool))
++             self.assertEqual(id(base_p._session_pool), id(p._session_pool))
++ 
+++    @unittest.skip("no network connection inside the Nix sandbox")
++     def test_close(self):
++         proc = psutil.Process()
++         ip_addresses = {info[4][0] for info in socket.getaddrinfo(
++@@ -1257,6 +1258,7 @@
++         )
++ 
++ 
+++@unittest.skip("no network connection inside the Nix sandbox")
++ class EWSTest(unittest.TestCase):
++     @classmethod
++     def setUpClass(cls):
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 14f0215a0031..106235a78893 100644
+index 106235a78893..3100d2596816 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2102,6 +2102,8 @@ in {
+@@ -256,6 +256,8 @@ in {
  
-   requests-cache = callPackage ../development/python-modules/requests-cache { };
+   ewmh = callPackage ../development/python-modules/ewmh { };
  
-+  requests-kerberos = callPackage ../development/python-modules/requests-kerberos { };
++  exchangelib = callPackage ../development/python-modules/exchangelib { };
 +
-   requests-unixsocket = callPackage ../development/python-modules/requests-unixsocket {};
- 
-   howdoi = callPackage ../development/python-modules/howdoi {};
+   dbus-python = callPackage ../development/python-modules/dbus {
+     dbus = pkgs.dbus;
+   };
