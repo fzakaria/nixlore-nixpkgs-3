@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: provide multiple src url mirrors
-Date: Tue, 12 Jun 2018 00:23:39 +0000
-Message-ID: <41871.c396427104@nixpkgs.nixlore.dev>
-In-Reply-To: <41871@nixpkgs.nixlore.dev>
-References: <41871@nixpkgs.nixlore.dev>
+Subject: Re: file 5.33 confuses ELF shared libraries as executables [was: patchelf: cannot find section .interp on Citrix Receiver after some upgrades]
+Date: Tue, 12 Jun 2018 00:34:12 +0000
+Message-ID: <41729.c396428647@nixpkgs.nixlore.dev>
+In-Reply-To: <41729@nixpkgs.nixlore.dev>
+References: <41729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41871#issuecomment-396427104
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41729#issuecomment-396428647
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41871&attempt_id=ed12f1d4-b22e-4714-ad5c-4025ef68fe00)
-
-Attempted: mariadb
-
-Partial log (click to expand)
-```
-/nix/store/a0wayl52sqsv7zgsy8nkz4k4qb1w1693-mariadb-10.2.15
-```
+The problem with workarounds is that they pile up. Just `grep -i rebuild | grep -vi prebuild` in the repo, there's a bunch of those "TODO on next mass-rebuild" and similar things scattered around.
