@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python: phonenumbers: 8.9.6 -> 8.9.7
-Date: Tue, 12 Jun 2018 17:03:59 +0000
-Message-ID: <41894.patch.26f701866af1@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python: plotly: 2.5.1 -> 2.7.0
+Date: Tue, 12 Jun 2018 17:04:00 +0000
+Message-ID: <41894.patch.a8e5f21d382d@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/26f701866af1424a19de43404225387744a2cd95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/a8e5f21d382d6069bb55196cdf445101f478808e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
+ pkgs/development/python-modules/plotly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 12f4b76746e6..3d8644c39ad3 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+index 09a465b96d7c..136f518beaaf 100644
+--- a/pkgs/development/python-modules/plotly/default.nix
++++ b/pkgs/development/python-modules/plotly/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.9.6";
-+  version = "8.9.7";
+   pname = "plotly";
+-  version = "2.5.1";
++  version = "2.7.0";
    name = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "eec334a7908746b675a0ba296b3a11322ed970614b62f2a6e5f086de4f3e2a84";
-+    sha256 = "cd03748c15619ada0d03ac4a9e30b1b58f14b81ac641ea1c023636c25bd4cb3b";
+-    sha256 = "9dd816c36271cf81d82c854fba866c743cbd8cc71f1c95384195307def859a69";
++    sha256 = "f7305816a423fd899da20919282445703118aeece19a54fb97be4cbf302341f8";
    };
  
-   meta = {
+   propagatedBuildInputs = [
