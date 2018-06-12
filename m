@@ -1,15 +1,15 @@
-From: "eternaleye" <eternaleye@users.noreply.github.com>
+From: "tpanum" <tpanum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Always cross compile
-Date: Sun, 13 May 2018 17:02:11 +0000
-Message-ID: <21471.c388641102@nixpkgs.nixlore.dev>
-In-Reply-To: <21471@nixpkgs.nixlore.dev>
-References: <21471@nixpkgs.nixlore.dev>
+Subject: Re: error: cannot download flash_player_ppapi_linux.x86_64.tar.gz from any mirror
+Date: Tue, 12 Jun 2018 12:45:02 +0000
+Message-ID: <21119.c396576135@nixpkgs.nixlore.dev>
+In-Reply-To: <21119@nixpkgs.nixlore.dev>
+References: <21119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21471#issuecomment-388641102
-X-GitHub-Login: eternaleye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21119#issuecomment-396576135
+X-GitHub-Login: tpanum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg Yes; there's really no feasible way to do static analysis of autotools-based buildsystems.
+... and it's back again :cry:
