@@ -1,25 +1,25 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python: guessit: 2.1.4 -> 3.0.0
-Date: Tue, 12 Jun 2018 17:03:14 +0000
-Message-ID: <41894.patch.02e40d97fb15@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python: guessit: 2.1.4 -> 3.0.0
+Date: Tue, 12 Jun 2018 17:03:15 +0000
+Message-ID: <41894.patch.6e811253d901@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/02e40d97fb15e3e870e4c53ee209d8c1d2557fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/6e811253d9013db7858b0968e18142f1531ed03a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/guessit/2.0.nix | 4 ++--
+ pkgs/development/python-modules/guessit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/guessit/2.0.nix b/pkgs/development/python-modules/guessit/2.0.nix
-index c8f30746310a..3c85898ffbf9 100644
---- a/pkgs/development/python-modules/guessit/2.0.nix
-+++ b/pkgs/development/python-modules/guessit/2.0.nix
+diff --git a/pkgs/development/python-modules/guessit/default.nix b/pkgs/development/python-modules/guessit/default.nix
+index 77c45d12335b..fa68994ace96 100644
+--- a/pkgs/development/python-modules/guessit/default.nix
++++ b/pkgs/development/python-modules/guessit/default.nix
 @@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
