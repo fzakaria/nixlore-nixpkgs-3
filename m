@@ -1,38 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python: luftdaten: 0.1.4 -> 0.2.0
-Date: Tue, 12 Jun 2018 17:03:37 +0000
-Message-ID: <41894.patch.e75bfa3ff68d@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python: marionette-harness: 4.3.0 -> 4.5.0
+Date: Tue, 12 Jun 2018 17:03:38 +0000
+Message-ID: <41894.patch.27a6df5bfef9@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/e75bfa3ff68da49f8c452432e7f33bd55d2875ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/27a6df5bfef96c46b7bc1ef01b73470d57d41de8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/luftdaten/default.nix | 4 ++--
+ .../development/python-modules/marionette-harness/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/luftdaten/default.nix b/pkgs/development/python-modules/luftdaten/default.nix
-index dc40101284c0..f2fb4d3614a1 100644
---- a/pkgs/development/python-modules/luftdaten/default.nix
-+++ b/pkgs/development/python-modules/luftdaten/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/marionette-harness/default.nix b/pkgs/development/python-modules/marionette-harness/default.nix
+index f909974db6b3..b3c43836e42d 100644
+--- a/pkgs/development/python-modules/marionette-harness/default.nix
++++ b/pkgs/development/python-modules/marionette-harness/default.nix
+@@ -14,13 +14,13 @@
  
  buildPythonPackage rec {
-   pname = "luftdaten";
--  version = "0.1.4";
-+  version = "0.2.0";
- 
-   disabled = !isPy3k;
+   pname = "marionette-harness";
+-  version = "4.3.0";
++  version = "4.5.0";
+   name = "${pname}-${version}";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d3e3af830ad2b731c36af223bbb5d47d68aa3786b2965411216917a7381e1179";
-+    sha256 = "75fb177f61904dd1a7f93c1fa6c7cd468fd4a2e04ca45a87d37c802d290d17ad";
+-    sha256 = "a98bb65a0c63f60d9e3d7ef21dabc9c29676917dc2ec0d46851a3ed694c820cc";
++    sha256 = "241c7f6032d01b0d78f5c0d13ea691935ddce9f8fce991319cc4fe860d61a7c4";
    };
  
-   propagatedBuildInputs = [ aiohttp async-timeout ];
+   propagatedBuildInputs = [ mozprofile mozversion browsermob-proxy moztest 
