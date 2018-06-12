@@ -1,38 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python: py3exiv2: 0.2.1 -> 0.3.0
-Date: Tue, 12 Jun 2018 17:04:06 +0000
-Message-ID: <41894.patch.2e7207097543@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python: pyaxmlparser: 0.3.7 -> 0.3.9
+Date: Tue, 12 Jun 2018 17:04:07 +0000
+Message-ID: <41894.patch.6de6a385aebd@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/2e72070975432e932cb8eb452b313d6898c336fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/6de6a385aebd0649095e13c25d431ff4d73221bf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py3exiv2/default.nix | 4 ++--
+ pkgs/development/python-modules/pyaxmlparser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py3exiv2/default.nix b/pkgs/development/python-modules/py3exiv2/default.nix
-index 4656b99df0a0..bae2d393685f 100644
---- a/pkgs/development/python-modules/py3exiv2/default.nix
-+++ b/pkgs/development/python-modules/py3exiv2/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pyaxmlparser/default.nix b/pkgs/development/python-modules/pyaxmlparser/default.nix
+index be82cc7bf026..483ad84eb664 100644
+--- a/pkgs/development/python-modules/pyaxmlparser/default.nix
++++ b/pkgs/development/python-modules/pyaxmlparser/default.nix
+@@ -1,12 +1,12 @@
+ { buildPythonPackage, stdenv, lxml, click, fetchPypi }:
  
  buildPythonPackage rec {
-   pname = "py3exiv2";
--  version = "0.2.1";
-+  version = "0.3.0";
-   name = "${pname}-${version}";
-   disabled = !(isPy3k);
+-  version = "0.3.7";
++  version = "0.3.9";
+   pname = "pyaxmlparser";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "06q7mlqy05c3jr61nmz93fxb6ilizfyggbh5sg0krwjap2sw1fr8";
-+    sha256 = "14626aaa83cae4cd3d54f51646a0fd048e8ee0e3caf205522b33020226da8c0e";
+-    sha256 = "1spwr28sc6fc3cqdx2j2zq38qx889hixl4ahhf1nphpmrl39ypxr";
++    sha256 = "af714d8adafcea776dd14cbd6d09f5d6d278f7ba333f540dde3b4c34f5f04784";
    };
  
-   buildInputs = [ exiv2 boost ];
+   propagatedBuildInputs = [ lxml click ];
