@@ -1,32 +1,20 @@
-From: "gmarmstrong" <guthrie.armstrong@gmail.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/seahorse: require gnome3.dconf
-Date: Tue, 12 Jun 2018 13:23:14 +0000
-Message-ID: <41887.patch.2c0ba884c20a@nixpkgs.nixlore.dev>
-In-Reply-To: <41887@nixpkgs.nixlore.dev>
-References: <41887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sit: 0.3.2 -> 0.4.0
+Date: Tue, 12 Jun 2018 13:25:58 +0000
+Message-ID: <41863.c396588140@nixpkgs.nixlore.dev>
+In-Reply-To: <41863@nixpkgs.nixlore.dev>
+References: <41863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41887/commits/2c0ba884c20a2f8c6f40793e254c220871937088
-X-GitHub-Login: gmarmstrong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41863#issuecomment-396588140
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #41886.
----
- nixos/modules/services/desktops/gnome3/seahorse.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Looks like you need to add the `Security` framework for darwin. This must be passed from `top-leve/all-packages.nix` by adding:  `inherit (darwin.apple_sdk.frameworks) Security`,
+see other examples in nixpkgs.
 
-diff --git a/nixos/modules/services/desktops/gnome3/seahorse.nix b/nixos/modules/services/desktops/gnome3/seahorse.nix
-index e9ad738269e4..9631157934f9 100644
---- a/nixos/modules/services/desktops/gnome3/seahorse.nix
-+++ b/nixos/modules/services/desktops/gnome3/seahorse.nix
-@@ -29,7 +29,7 @@ with lib;
- 
-   config = mkIf config.services.gnome3.seahorse.enable {
- 
--    environment.systemPackages = [ pkgs.gnome3.seahorse ];
-+    environment.systemPackages = [ pkgs.gnome3.seahorse pkgs.gnome3.dconf ];
- 
-     services.dbus.packages = [ pkgs.gnome3.seahorse ];
- 
+Sorry for the iterations, but I don't have access to a Mac either, so we'll have to do this step by step.
+
+The timeout on x86_64-linux shouldn't be a problem if it builds locally.
