@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python: nipype: 1.0.3 -> 1.0.4
-Date: Tue, 12 Jun 2018 17:03:49 +0000
-Message-ID: <41894.patch.13cdf3ecd230@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python: notebook: 5.4.1 -> 5.5.0
+Date: Tue, 12 Jun 2018 17:03:50 +0000
+Message-ID: <41894.patch.cd2faa3bdb31@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/13cdf3ecd230c8c70289dc4ca742af957cf439dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/cd2faa3bdb315abca3ab122136ffb70c4cc8d1cf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nipype/default.nix | 4 ++--
+ pkgs/development/python-modules/notebook/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 372eeeec94a2..ccfd35dc646b 100644
---- a/pkgs/development/python-modules/nipype/default.nix
-+++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -33,11 +33,11 @@ assert !isPy3k -> configparser != null;
+diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+index 37c5774bba25..bd94d40c4bd3 100644
+--- a/pkgs/development/python-modules/notebook/default.nix
++++ b/pkgs/development/python-modules/notebook/default.nix
+@@ -24,11 +24,11 @@
  
  buildPythonPackage rec {
-   pname = "nipype";
--  version = "1.0.3";
-+  version = "1.0.4";
+   pname = "notebook";
+-  version = "5.4.1";
++  version = "5.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "17850c2a34f10f93d12c994101ce86b5a0b7e939e5b854e9f9920c9513cc8e76";
-+    sha256 = "4c3c1eb15fc016457525d1f7eb701d1bbe595eb48a036ae8dc2d21b843f9e525";
+-    sha256 = "01l6yp78sp27vns4cxh8ybr7x0pixxn97cp0i3w6s0lv1v8l6qbx";
++    sha256 = "fa915c231e64a30d19cc2c70ccab6444cbaa93e44e92b5f8233dd9147ad0e664";
    };
  
-   # see https://github.com/nipy/nipype/issues/2240
+   LC_ALL = "en_US.utf8";
