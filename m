@@ -1,31 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "tenten8401" <tenten8401@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcxxabi: use cmake as native build input
-Date: Tue, 12 Jun 2018 21:09:04 +0000
-Message-ID: <41900.c396734698@nixpkgs.nixlore.dev>
-In-Reply-To: <41900@nixpkgs.nixlore.dev>
-References: <41900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Initial home contents
+Date: Tue, 12 Jun 2018 21:09:49 +0000
+Message-ID: <41858.c396734912@nixpkgs.nixlore.dev>
+In-Reply-To: <41858@nixpkgs.nixlore.dev>
+References: <41858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41900#issuecomment-396734698
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41858#issuecomment-396734912
+X-GitHub-Login: tenten8401
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually this might be introducing its own issue:
+Seems like also when a new user is created, it isn't getting chmodded correctly, leaving me unable to login through SDDM (Xauthority unable to be written?). Chmodding my home directory non-recursively to 700 does fix the issue.
 
-```
-builder for '/nix/store/rhvp99aryldqa1adi14hm09iz9wqpg60-libc++abi-3.9.1-aarch64-apple-ios.drv' failed with exit code 127; last 10 log lines:
-  source root is libcxxabi-3.9.1.src
-  unpacking source archive /nix/store/0ry8hihgwjdnifnfpkyk8vfdcndvig8m-libcxx-3.9.1.src.tar.xz
-  unpacking source archive /nix/store/wbprv4amvhnp8alw8fhx7hpgmnwxa3br-llvm-3.9.1.src.tar.xz
-  setting SOURCE_DATE_EPOCH to timestamp 1471277406 of file libcxxabi-3.9.1.src/test/test_demangle.pass.cpp
-  patching sources
-  updateAutotoolsGnuConfigScriptsPhase
-  configuring
-  fixing cmake files...
-  cmake flags: -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_BUILD_RPATH=ON -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/1r4881l4sga4hjzlhsbwv8s9ay4jaapn-libc++abi-3.9.1-aarch64-apple-ios/include -DCMAKE_INSTALL_LIBDIR=/nix/store/1r4881l4sga4hjzlhsbwv8s9ay4jaapn-libc++abi-3.9.1-aarch64-apple-ios/lib -DCMAKE_INSTALL_NAME_DIR=/nix/store/1r4881l4sga4hjzlhsbwv8s9ay4jaapn-libc++abi-3.9.1-aarch64-apple-ios/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_DEPLOYMENT_TARGET= -DCMAKE_OSX_SYSROOT= -DCMAKE_FIND_FRAMEWORK=last -DCMAKE_STRIP=/nix/store/a1w8w04kr8b1glznwqyf4najcqz61pqa-aarch64-apple-ios-cctools-binutils-darwin/bin/aarch64-apple-ios-strip -DCMAKE_RANLIB=/nix/store/a1w8w04kr8b1glznwqyf4najcqz61pqa-aarch64-apple-ios-cctools-binutils-darwin/bin/aarch64-apple-ios-ranlib -DCMAKE_AR=/nix/store/a1w8w04kr8b1glznwqyf4najcqz61pqa-aarch64-apple-ios-cctools-binutils-darwin/bin/aarch64-apple-ios-ar -DCMAKE_C_COMPILER=aarch64-apple-ios-clang -DCMAKE_CXX_COMPILER=aarch64-apple-ios-clang++ -DCMAKE_INSTALL_PREFIX=/nix/store/1r4881l4sga4hjzlhsbwv8s9ay4jaapn-libc++abi-3.9.1-aarch64-apple-ios -DLLVM_PATH=/private/tmp/nix-build-libc++abi-3.9.1-aarch64-apple-ios.drv-0/llvm-3.9.1.src -DLIBCXXABI_LIBCXX_INCLUDES=/private/tmp/nix-build-libc++abi-3.9.1-aarch64-apple-ios.drv-0/libcxx-3.9.1.src/include 
-  /nix/store/z745hk4k2dzbv6dp2ydfpx7s4r6560cj-cmake-3.11.2/nix-support/setup-hook: line 79: cmake: command not found
-```
+Properly chmodded home (isaac) vs. what it's getting chmodded to when user is created (testing14).
+![image](https://user-images.githubusercontent.com/6174343/41317344-e8a5409e-6e62-11e8-8e4a-2255761493cf.png)
 
-I can't figure out why cmake can't be found. Is the buildPackages affecting it?
+I'm not sure if it's related to this PR or not but I didn't seem to start having issues until I applied the patch to a local copy of the nixos-18.03 channel.
+
+Possibly related to this? https://github.com/bobvanderlinden/nixpkgs/blob/e406c2d95d497da3ca6d05ac0c0a84188d372bed/nixos/modules/config/update-users-groups.pl#L218
