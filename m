@@ -1,33 +1,61 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] add pykerberos, requests-kerberos, exchangelib
-Date: Tue, 12 Jun 2018 16:56:28 +0000
-Message-ID: <41892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pykerberos: init at 1.2.1
+Date: Tue, 12 Jun 2018 16:56:29 +0000
+Message-ID: <41892.patch.aa86f70d18a9@nixpkgs.nixlore.dev>
+In-Reply-To: <41892@nixpkgs.nixlore.dev>
+References: <41892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41892/commits/aa86f70d18a942fe4b9ef740c6a87ed0a4d5b581
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want these packages
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pykerberos/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pykerberos/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41892
-base-commit: 28e11a0b6ba740aedcc8be27ff8ef334d187bd37
+diff --git a/pkgs/development/python-modules/pykerberos/default.nix b/pkgs/development/python-modules/pykerberos/default.nix
+new file mode 100644
+index 000000000000..7ee739752725
+--- /dev/null
++++ b/pkgs/development/python-modules/pykerberos/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchPypi, buildPythonPackage, krb5 }:
++
++buildPythonPackage rec {
++  pname = "pykerberos";
++  version = "1.2.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0v47p840myqgc7hr4lir72xshcfpa0w8j9n077h3njpqyn6wlbag";
++  };
++
++  buildInputs = [ krb5 ];
++
++  # there are no tests
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "High-level interface to Kerberos";
++    license     = licenses.asl20;
++    maintainers = with maintainers; [ catern ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c85af34cb12a..14f0215a0031 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -411,6 +411,8 @@ in {
+     inherit (pkgs.llvmPackages) openmp;
+   };
+ 
++  pykerberos = callPackage ../development/python-modules/pykerberos { };
++
+   pynisher = callPackage ../development/python-modules/pynisher { };
+ 
+   pyparser = callPackage ../development/python-modules/pyparser { };
