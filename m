@@ -1,23 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: add some more related packages
-Date: Tue, 12 Jun 2018 13:03:58 +0000
-Message-ID: <41764.c396581575@nixpkgs.nixlore.dev>
-In-Reply-To: <41764@nixpkgs.nixlore.dev>
-References: <41764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sam-cli: init at 0.3.0
+Date: Tue, 12 Jun 2018 13:04:20 +0000
+Message-ID: <41877.c396581688@nixpkgs.nixlore.dev>
+In-Reply-To: <41877@nixpkgs.nixlore.dev>
+References: <41877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41764#issuecomment-396581575
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41877#issuecomment-396581688
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These things are packages. Normally `relatedPackages` would print package names as "pkgs.xf86videonouveau". Drivers specified in the option in question have to be specified without this "xf86video" prefix. Xserver module will then look for specified drivers by doing various things, including adding that prefix to the name and checking if such package exists.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41877&attempt_id=9ea81418-d7de-4887-b926-b113346a7f8c)
 
-So the intent of this display is to show the name of the actual package, but also highlight the part of the name you should use when using it in the option in question.
+Attempted: aws-sam-cli
 
-If you find it confusing, let's change it to something different.
-
-Does "nouveau (pkgs.xorg.xf86videonouveau) (xf86-video-nouveau-1.0.15)" format look better?
-
-Or maybe I just explain this in the description?
+Partial log (click to expand)
+```
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed aws-sam-cli-0.3.0
+/build/aws-sam-cli-0.3.0
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8gi36vqrci05f8jrklm0ijsc9bg216z6-aws-sam-cli-0.3.0
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8gi36vqrci05f8jrklm0ijsc9bg216z6-aws-sam-cli-0.3.0/lib  /nix/store/8gi36vqrci05f8jrklm0ijsc9bg216z6-aws-sam-cli-0.3.0/bin
+patching script interpreter paths in /nix/store/8gi36vqrci05f8jrklm0ijsc9bg216z6-aws-sam-cli-0.3.0
+checking for references to /build in /nix/store/8gi36vqrci05f8jrklm0ijsc9bg216z6-aws-sam-cli-0.3.0...
+wrapping `/nix/store/8gi36vqrci05f8jrklm0ijsc9bg216z6-aws-sam-cli-0.3.0/bin/sam'...
+```
