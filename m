@@ -1,37 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python: plotly: 2.5.1 -> 2.7.0
-Date: Tue, 12 Jun 2018 17:04:00 +0000
-Message-ID: <41894.patch.a8e5f21d382d@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python: pluginbase: 0.5 -> 0.7
+Date: Tue, 12 Jun 2018 17:04:01 +0000
+Message-ID: <41894.patch.ce4b4ccfb675@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/a8e5f21d382d6069bb55196cdf445101f478808e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/ce4b4ccfb675036085841f49e8dfc8fb780f30ff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plotly/default.nix | 4 ++--
+ pkgs/development/python-modules/pluginbase/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index 09a465b96d7c..136f518beaaf 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/pluginbase/default.nix b/pkgs/development/python-modules/pluginbase/default.nix
+index 9d90c617fc16..fa1e75f6af87 100644
+--- a/pkgs/development/python-modules/pluginbase/default.nix
++++ b/pkgs/development/python-modules/pluginbase/default.nix
+@@ -2,14 +2,14 @@
  
  buildPythonPackage rec {
-   pname = "plotly";
--  version = "2.5.1";
-+  version = "2.7.0";
    name = "${pname}-${version}";
+-  version = "0.5";
++  version = "0.7";
+   pname = "pluginbase";
+ 
+   buildInputs = [ pytest tox ];
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9dd816c36271cf81d82c854fba866c743cbd8cc71f1c95384195307def859a69";
-+    sha256 = "f7305816a423fd899da20919282445703118aeece19a54fb97be4cbf302341f8";
+-    sha256 = "1palagrlszs4f4f5j6npzl4d195vclrlza3qr524z2h758j31y5l";
++    sha256 = "c0abe3218b86533cca287e7057a37481883c07acef7814b70583406938214cc8";
    };
  
-   propagatedBuildInputs = [
+   meta = with stdenv.lib; {
