@@ -1,13 +1,13 @@
-From: "Havvy" <Havvy@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Backport rust 1.26 from master.
-Date: Tue, 12 Jun 2018 22:59:20 +0000
-Message-ID: <41903.rc194913602@nixpkgs.nixlore.dev>
-In-Reply-To: <41903.patch.1d2c750d5884@nixpkgs.nixlore.dev>
-References: <41903@nixpkgs.nixlore.dev> <41903.patch.1d2c750d5884@nixpkgs.nixlore.dev>
+Date: Tue, 12 Jun 2018 23:01:44 +0000
+Message-ID: <41903.rc194913992@nixpkgs.nixlore.dev>
+In-Reply-To: <41903.rc194913602@nixpkgs.nixlore.dev>
+References: <41903@nixpkgs.nixlore.dev> <41903.rc194913602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41903#discussion_r194913602
-X-GitHub-Login: Havvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41903#discussion_r194913992
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # the wrong libraries in a bootstrap-build causing failures that
 > +      # are very hard to track dow. For details, see
 
-"dow" -> "down"
+Thanks, fixed in https://github.com/NixOS/nixpkgs/commit/afad9983e319be2a9c732f53a41cd092b548a0fd
