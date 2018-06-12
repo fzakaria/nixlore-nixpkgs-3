@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python: google-api-core: 1.1.2 -> 1.2.0
-Date: Tue, 12 Jun 2018 17:03:10 +0000
-Message-ID: <41894.patch.43b6196db684@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python: google-auth: 1.4.1 -> 1.5.0
+Date: Tue, 12 Jun 2018 17:03:11 +0000
+Message-ID: <41894.patch.eb59e0995264@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/43b6196db684a967f6ecf1c500a5695e2cc3a64f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/eb59e099526469e99b64f2f54fd04c1b57c78d93
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google_api_core/default.nix | 4 ++--
+ pkgs/development/python-modules/google_auth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_api_core/default.nix b/pkgs/development/python-modules/google_api_core/default.nix
-index 9e1a0c308047..ecaa1067ce27 100644
---- a/pkgs/development/python-modules/google_api_core/default.nix
-+++ b/pkgs/development/python-modules/google_api_core/default.nix
+diff --git a/pkgs/development/python-modules/google_auth/default.nix b/pkgs/development/python-modules/google_auth/default.nix
+index ef101077eaab..d908bb041510 100644
+--- a/pkgs/development/python-modules/google_auth/default.nix
++++ b/pkgs/development/python-modules/google_auth/default.nix
 @@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "google-api-core";
--  version = "1.1.2";
-+  version = "1.2.0";
+   pname = "google-auth";
+-  version = "1.4.1";
++  version = "1.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2000963305e95410a66e6ef6cfcc9f4627a4a95cb1c10abc98268814f2a6cd80";
-+    sha256 = "370d5dc108ac5dfea2eee8ef32b77693444bf957d4657820d12596ca5082e8ae";
+-    sha256 = "9051802d3dae256036cca9e34633a32c0ed1427730d4ebc513dff91ec8b6dd45";
++    sha256 = "1745c9066f698eac3da99cef082914495fb71bc09597ba7626efbbb64c4acc57";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ pytest mock oauth2client flask requests urllib3 pytest-localserver ];
