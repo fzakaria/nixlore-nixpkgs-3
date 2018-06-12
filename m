@@ -1,27 +1,22 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: improvements
-Date: Tue, 12 Jun 2018 20:51:47 +0000
-Message-ID: <41884.rc194884713@nixpkgs.nixlore.dev>
-In-Reply-To: <41884.rc194779546@nixpkgs.nixlore.dev>
-References: <41884@nixpkgs.nixlore.dev> <41884.rc194779546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcxxabi: use cmake as native build input
+Date: Tue, 12 Jun 2018 20:53:46 +0000
+Message-ID: <41900.c396730206@nixpkgs.nixlore.dev>
+In-Reply-To: <41900@nixpkgs.nixlore.dev>
+References: <41900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41884#discussion_r194884713
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41900#issuecomment-396730206
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/dns.nix b/nixos/modules/services/cluster/kubernetes/dns.nix
-> @@ -48,13 +26,46 @@ in {
-> [...]
->        type = types.str;
->      };
-> +
-> +    kube-dns = mkOption {
-> +      description = "Docker image to seed for the kube-dns main container.";
-> +      type = types.attrs;
-> +      default = {
-> +        imageName = "k8s.gcr.io/k8s-dns-kube-dns-amd64";
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41900&attempt_id=8af40352-d649-43fe-bb48-2c25cc1b921d)
 
-Haven't tested on other archs. At least now you can configure another image íf you want to :) Before this change, the image details were hardcoded.
+Attempted: llvm
+
+Partial log (click to expand)
+```
+/nix/store/zvv8vkmb0wp0499hk50n4nx6qb1gmwli-llvm-5.0.2
+```
