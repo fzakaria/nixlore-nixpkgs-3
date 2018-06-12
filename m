@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python: jsondiff: 1.1.1 -> 1.1.2
-Date: Tue, 12 Jun 2018 17:03:27 +0000
-Message-ID: <41894.patch.59e2e8182cf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python: junos-eznc: 2.1.7 -> 2.1.8
+Date: Tue, 12 Jun 2018 17:03:28 +0000
+Message-ID: <41894.patch.d49a3e978f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/59e2e8182cf2b3735523dcb7355656d249a1540c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894/commits/d49a3e978f6e95766b8ca2009f21ee5bfff92f12
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsondiff/default.nix | 4 ++--
+ pkgs/development/python-modules/junos-eznc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsondiff/default.nix b/pkgs/development/python-modules/jsondiff/default.nix
-index 9d4331c8ea80..fd31dc93fbfa 100644
---- a/pkgs/development/python-modules/jsondiff/default.nix
-+++ b/pkgs/development/python-modules/jsondiff/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/junos-eznc/default.nix b/pkgs/development/python-modules/junos-eznc/default.nix
+index 992780ef33d3..f72bec57e90b 100644
+--- a/pkgs/development/python-modules/junos-eznc/default.nix
++++ b/pkgs/development/python-modules/junos-eznc/default.nix
+@@ -15,11 +15,11 @@
  
  buildPythonPackage rec {
-   pname = "jsondiff";
--  version = "1.1.1";
-+  version = "1.1.2";
+   pname = "junos-eznc";
+-  version = "2.1.7";
++  version = "2.1.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2d0437782de9418efa34e694aa59f43d7adb1899bd9a793f063867ddba8f7893";
-+    sha256 = "7e18138aecaa4a8f3b7ac7525b8466234e6378dd6cae702b982c9ed851d2ae21";
+-    sha256 = "95a037cdd05618a189517357e46a06886909a18c7923b628c6ac43d5f54b2912";
++    sha256 = "daa62e5abfc66ef12e4fb43a1c264673e662e6f2d937cd10666c1c6dcf2ac6ac";
    };
  
-   # No tests
+ 
