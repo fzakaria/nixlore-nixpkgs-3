@@ -1,15 +1,15 @@
-From: "lezed1" <lezed1@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp: init at 2017.12.1
-Date: Mon, 11 Jun 2018 02:25:50 +0000
-Message-ID: <32998.c396105611@nixpkgs.nixlore.dev>
-In-Reply-To: <32998@nixpkgs.nixlore.dev>
-References: <32998@nixpkgs.nixlore.dev>
+Subject: Re: *** abort because of serious configure-time warning from Cabal
+Date: Wed, 13 Jun 2018 11:45:49 +0000
+Message-ID: <32586.c396909137@nixpkgs.nixlore.dev>
+In-Reply-To: <32586@nixpkgs.nixlore.dev>
+References: <32586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32998#issuecomment-396105611
-X-GitHub-Login: lezed1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32586#issuecomment-396909137
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c I don't think there is a particularly good reason. I vaguely remember doing that following some guide. I'll make it a single package (and update the binary too!)
+cabal-install and stack are totally happy with multiple versions. I could not figure which version they choose, though.
