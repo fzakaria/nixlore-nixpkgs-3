@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Riemann-tools: 0.2.6 -> 0.2.13
-Date: Wed, 13 Jun 2018 16:54:09 +0000
-Message-ID: <41927.c397009601@nixpkgs.nixlore.dev>
-In-Reply-To: <41927@nixpkgs.nixlore.dev>
-References: <41927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.7.1 -> 1.7.2
+Date: Wed, 13 Jun 2018 16:56:18 +0000
+Message-ID: <41933.c397010290@nixpkgs.nixlore.dev>
+In-Reply-To: <41933@nixpkgs.nixlore.dev>
+References: <41933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41927#issuecomment-397009601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41933#issuecomment-397010290
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41927&attempt_id=d2705892-2d4a-4a57-bde3-1c918d672e70)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41933&attempt_id=6bdb6839-1532-4bae-9868-b28d51113df9)
 
-Attempted: riemann-tools
+Attempted: unbound
 
 Partial log (click to expand)
 ```
-/nix/store/fcddc97zff7mhdqm4ypdjz30v89zkb1y-ruby2.4.4-riemann-tools-0.2.13/lib/ruby/gems/2.4.0/gems/riemann-tools-0.2.13/bin/riemann-portcheck: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/5bb1kx5zxfrh86zd80pv2qw0zmymq631-ruby-2.4.4/bin/ruby"
-/nix/store/fcddc97zff7mhdqm4ypdjz30v89zkb1y-ruby2.4.4-riemann-tools-0.2.13/lib/ruby/gems/2.4.0/gems/riemann-tools-0.2.13/bin/riemann-bench: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/5bb1kx5zxfrh86zd80pv2qw0zmymq631-ruby-2.4.4/bin/ruby"
-/nix/store/fcddc97zff7mhdqm4ypdjz30v89zkb1y-ruby2.4.4-riemann-tools-0.2.13/lib/ruby/gems/2.4.0/gems/riemann-tools-0.2.13/bin/riemann-kvminstance: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/5bb1kx5zxfrh86zd80pv2qw0zmymq631-ruby-2.4.4/bin/ruby"
-/nix/store/fcddc97zff7mhdqm4ypdjz30v89zkb1y-ruby2.4.4-riemann-tools-0.2.13/lib/ruby/gems/2.4.0/gems/riemann-tools-0.2.13/bin/riemann-dir-space: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/5bb1kx5zxfrh86zd80pv2qw0zmymq631-ruby-2.4.4/bin/ruby"
-/nix/store/fcddc97zff7mhdqm4ypdjz30v89zkb1y-ruby2.4.4-riemann-tools-0.2.13/lib/ruby/gems/2.4.0/gems/riemann-tools-0.2.13/bin/riemann-apache-status: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/5bb1kx5zxfrh86zd80pv2qw0zmymq631-ruby-2.4.4/bin/ruby"
-/nix/store/fcddc97zff7mhdqm4ypdjz30v89zkb1y-ruby2.4.4-riemann-tools-0.2.13/lib/ruby/gems/2.4.0/gems/riemann-tools-0.2.13/bin/riemann-proc: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/5bb1kx5zxfrh86zd80pv2qw0zmymq631-ruby-2.4.4/bin/ruby"
-checking for references to /build in /nix/store/fcddc97zff7mhdqm4ypdjz30v89zkb1y-ruby2.4.4-riemann-tools-0.2.13...
-building '/nix/store/dh3d4w3a0ha8a5f24xhp0nkwapzafy4l-riemann-tools-0.2.6.drv'...
-created 45 symlinks in user environment
-/nix/store/3npd5irzdhjrh9r7gc0cbmqklrk59rih-riemann-tools-0.2.6
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/frs375z9fgwswg7fh2lhzz7jnzfjwji0-unbound-1.7.2-lib/lib
+patching script interpreter paths in /nix/store/frs375z9fgwswg7fh2lhzz7jnzfjwji0-unbound-1.7.2-lib
+checking for references to /build in /nix/store/frs375z9fgwswg7fh2lhzz7jnzfjwji0-unbound-1.7.2-lib...
+shrinking RPATHs of ELF executables and libraries in /nix/store/l5mlxkfblj349jdjsidznhlaw24i4hly-unbound-1.7.2-man
+gzipping man pages under /nix/store/l5mlxkfblj349jdjsidznhlaw24i4hly-unbound-1.7.2-man/share/man/
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/l5mlxkfblj349jdjsidznhlaw24i4hly-unbound-1.7.2-man
+checking for references to /build in /nix/store/l5mlxkfblj349jdjsidznhlaw24i4hly-unbound-1.7.2-man...
+/nix/store/pka3ii26dp5xsxi7xs2rx3laxca2bv9l-unbound-1.7.2
 ```
