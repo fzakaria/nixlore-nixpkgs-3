@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngspice: Fix regression due to missing X libs
-Date: Wed, 13 Jun 2018 11:15:39 +0000
-Message-ID: <41890.c396901984@nixpkgs.nixlore.dev>
-In-Reply-To: <41890@nixpkgs.nixlore.dev>
-References: <41890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcircuit: init at 3.9.73
+Date: Wed, 13 Jun 2018 11:16:39 +0000
+Message-ID: <41891.c396902216@nixpkgs.nixlore.dev>
+In-Reply-To: <41891@nixpkgs.nixlore.dev>
+References: <41891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41890#issuecomment-396901984
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41891#issuecomment-396902216
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41890&attempt_id=e2e29257-6c0d-4a0d-b7a1-39fc722b9f00)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: ngspice
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@GrahamcOfBorg  build xcircuit
