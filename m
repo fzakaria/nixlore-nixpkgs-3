@@ -1,12 +1,12 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] drawpile: init at 2.0.10
-Date: Wed, 13 Jun 2018 13:30:50 +0000
-Message-ID: <41920.rc195081583@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jun 2018 13:31:11 +0000
+Message-ID: <41920.rc195081694@nixpkgs.nixlore.dev>
 In-Reply-To: <41920.patch.62a2574eb306@nixpkgs.nixlore.dev>
 References: <41920@nixpkgs.nixlore.dev> <41920.patch.62a2574eb306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41920#discussion_r195081583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41920#discussion_r195081694
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
 > @@ -0,0 +1,33 @@
 > [...]
-> +    miniupnpc # automatic port forwarding
 > +    kdnssd # local server discovery with Zeroconf
 > +  ];
 > +  configurePhase = "cmake -DCMAKE_INSTALL_PREFIX=$out .";
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with stdenv.lib; {
 > +    description = "A Free software collaborative drawing program that allows multiple users to sketch on the same canvas simultaneously";
 > +    homepage = "https://drawpile.net/";
+> +    downloadPage = "https://drawpile.net/download/";
 
 Do not use `"` for urls
