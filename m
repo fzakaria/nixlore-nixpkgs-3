@@ -1,35 +1,83 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <francygazz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawpile: init at 2.0.10
-Date: Wed, 13 Jun 2018 12:40:25 +0000
-Message-ID: <41920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawpile: init at 2.0.11
+Date: Wed, 13 Jun 2018 12:40:26 +0000
+Message-ID: <41920.patch.62a2574eb306@nixpkgs.nixlore.dev>
+In-Reply-To: <41920@nixpkgs.nixlore.dev>
+References: <41920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41920/commits/62a2574eb30608dd1a11ff61f2b209eee134b33f
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../graphics/drawpile/default.nix             | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/graphics/drawpile/default.nix
 
-There's only one issue that I found: I can't get the icons to show up when I run ./result/bin/drawpile . Maybe it's because i use a window manager instead of a full de?
-
-Edit: wait... once the package is installed with nix-env -i the icons show up. Is this normal?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41920
-base-commit: b2da2dfd36200899ab5203f5d9e33dafea04a356
+diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
+new file mode 100644
+index 000000000000..fd8f88aa53ad
+--- /dev/null
++++ b/pkgs/applications/graphics/drawpile/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv
++, fetchurl
++, cmake
++, qtbase
++, qtsvg
++, qtmultimedia
++, qttools
++, kdnssd
++, karchive
++, libsodium
++, libmicrohttpd
++, giflib
++, miniupnpc
++}:
++
++stdenv.mkDerivation rec {
++  name = "drawpile-${version}";
++  version = "2.0.11";
++  src = fetchurl {
++    url = "https://drawpile.net/files/src/drawpile-${version}.tar.gz";
++    sha256 = "0h018rxhc0lwpqwmlihalz634nd0xaafk4p2b782djjd87irnjpk";
++  };
++  buildInputs = [
++    cmake
++    qtbase qtsvg qtmultimedia qttools
++    karchive
++    # optional deps:
++    libsodium # ext-auth support
++    libmicrohttpd # HTTP admin api
++    giflib # gif animation export support
++    miniupnpc # automatic port forwarding
++    kdnssd # local server discovery with Zeroconf
++  ];
++  configurePhase = "cmake -DCMAKE_INSTALL_PREFIX=$out .";
++
++  meta = with stdenv.lib; {
++    description = "A collaborative drawing program that allows multiple users to sketch on the same canvas simultaneously";
++    homepage = https://drawpile.net/;
++    downloadPage = https://drawpile.net/download/;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ fgaz ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d2bf622e44e..16247a750243 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15860,6 +15860,8 @@ with pkgs;
+ 
+   dragonfly-reverb = callPackage ../applications/audio/dragonfly-reverb { };
+ 
++  drawpile = libsForQt5.callPackage ../applications/graphics/drawpile { };
++
+   droopy = callPackage ../applications/networking/droopy {
+     inherit (python3Packages) wrapPython;
+   };
