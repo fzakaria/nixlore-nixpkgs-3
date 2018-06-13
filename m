@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/seahorse: require gnome3.dconf
-Date: Wed, 13 Jun 2018 22:42:43 +0000
-Message-ID: <41887.c397111269@nixpkgs.nixlore.dev>
-In-Reply-To: <41887@nixpkgs.nixlore.dev>
-References: <41887@nixpkgs.nixlore.dev>
+Subject: Re: ispell fails to build on Darwin
+Date: Wed, 13 Jun 2018 22:48:13 +0000
+Message-ID: <41948.c397112315@nixpkgs.nixlore.dev>
+In-Reply-To: <41948@nixpkgs.nixlore.dev>
+References: <41948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41887#issuecomment-397111269
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41948#issuecomment-397112315
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gmarmstrong I mean that potentially other Gnome applications might be broken outside of GNOME for the same reason.
+From ispell `README` file:
+
+>  If you used the generic local.h file and are using a USG-style system (Linux, IRIX, HP-UX, Solaris, etc):
+> Edit local.h and change:
+> #undef USG
+> to:
+> #define USG
+
+So the `postPatch` should not add `#define USG` to `local.h` on Darwin.
