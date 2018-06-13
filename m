@@ -1,23 +1,23 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powershell: fix the build
-Date: Wed, 13 Jun 2018 07:42:23 +0000
-Message-ID: <41907.rc194982946@nixpkgs.nixlore.dev>
-In-Reply-To: <41907.rc194981757@nixpkgs.nixlore.dev>
-References: <41907@nixpkgs.nixlore.dev> <41907.rc194981757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlint: init at 0.1.7
+Date: Wed, 13 Jun 2018 07:44:02 +0000
+Message-ID: <41901.rc194983321@nixpkgs.nixlore.dev>
+In-Reply-To: <41901.rc194949644@nixpkgs.nixlore.dev>
+References: <41901@nixpkgs.nixlore.dev> <41901.rc194949644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41907#discussion_r194982946
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41901#discussion_r194983321
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-> @@ -22,7 +23,7 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1489,6 +1489,8 @@ with pkgs;
+>      utillinux = utillinuxMinimal;
 >    };
 >  
->    buildInputs = [ autoPatchelfHook makeWrapper ];
-> -  propagatedBuildInputs = [ libunwind libuuid icu curl cacert less openssl ];
-> +  propagatedBuildInputs = [ cacert less ] ++ libraries;
+> +  sqlint = callPackage ../development/tools/sqlint { };
 
-Perhaps I don't fully understand that part yet. The intention here was to submit that those are runtime dependencies, and not explosively build-time ones. If there's another, correct way to do this, please let me know.
+Sometimes packages of similar category are kept together. Sometimes they get out of order due merges being delayed.
+We still try to keep them alphabetical since this avoids merge conflicts.
