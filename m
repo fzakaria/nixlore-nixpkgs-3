@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gogs: allow git operations over ssh
-Date: Tue, 12 Jun 2018 23:00:47 +0000
-Message-ID: <38065.c396761198@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jun 2018 09:58:40 +0000
+Message-ID: <38065.c396883323@nixpkgs.nixlore.dev>
 In-Reply-To: <38065@nixpkgs.nixlore.dev>
 References: <38065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38065#issuecomment-396761198
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38065#issuecomment-396883323
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be backported to 18.03. I spent quite some time on figuring out why gogs was throwing internal errors on ssh.
+Backported to release-18.03: 0cdd824bd5f77a24d9785547bce584b173e81eb2.
