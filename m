@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost-desktop: init at 4.1.1
-Date: Wed, 13 Jun 2018 11:27:29 +0000
-Message-ID: <40794.merged.1528889249@nixpkgs.nixlore.dev>
-In-Reply-To: <40794@nixpkgs.nixlore.dev>
-References: <40794@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox: libgcc_s.so.1 must be installed for pthread_cancel to work.
+Date: Wed, 13 Jun 2018 22:30:35 +0000
+Message-ID: <41034.c397108721@nixpkgs.nixlore.dev>
+In-Reply-To: <41034@nixpkgs.nixlore.dev>
+References: <41034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40794
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41034#issuecomment-397108721
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15b5643023550b0c3fb71929e44c97a5595ff35a.
+To me, two suspicious lines are `dropbox: initializing python 2.7.11` and `dropbox: initializing python 3.5.4`. 
+ It's as if it is trying to restart with python3, but AFAICT python3 is not available in the closure.
