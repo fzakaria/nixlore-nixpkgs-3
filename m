@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dnsdist: init module
-Date: Wed, 13 Jun 2018 11:56:53 +0000
-Message-ID: <37289.merged.1528891013@nixpkgs.nixlore.dev>
-In-Reply-To: <37289@nixpkgs.nixlore.dev>
-References: <37289@nixpkgs.nixlore.dev>
+Subject: Re: ghc cross-compilation and ghc-musl: notes, issues encountered, progress
+Date: Wed, 13 Jun 2018 20:23:07 +0000
+Message-ID: <37522.c397073244@nixpkgs.nixlore.dev>
+In-Reply-To: <37522@nixpkgs.nixlore.dev>
+References: <37522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37289
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37522#issuecomment-397073244
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bffc59badd089545fb4d27bbbd9c403e31d629fd.
+@Ericson2314 hey whatcha doing? Are you intentionally pushing to my branch? Apparently broke some things, but mostly just wanna know what's going on.  Rebasing onto latest?
