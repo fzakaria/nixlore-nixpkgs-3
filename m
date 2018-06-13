@@ -1,27 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd: add custom options
-Date: Wed, 13 Jun 2018 21:58:36 +0000
-Message-ID: <41792.rc195249177@nixpkgs.nixlore.dev>
-In-Reply-To: <41792.rc195117406@nixpkgs.nixlore.dev>
-References: <41792@nixpkgs.nixlore.dev> <41792.rc195117406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome3.webkitgtk: 2.20.2 -> 2.20.3
+Date: Wed, 13 Jun 2018 22:00:34 +0000
+Message-ID: <41937.c397101646@nixpkgs.nixlore.dev>
+In-Reply-To: <41937@nixpkgs.nixlore.dev>
+References: <41937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41792#discussion_r195249177
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41937#issuecomment-397101646
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -422,15 +480,11 @@ in
-> [...]
-> -        ''}
-> -
-> -        ${if cfg.forwardX11 then ''
-> -          X11Forwarding yes
-> -        '' else ''
-> -          X11Forwarding no
-> -        ''}
-> +        ${if cfg.forwardX11
-
-OK, thanks for the confirmation.
+@GrahamcOfBorg  build webkitgtk
