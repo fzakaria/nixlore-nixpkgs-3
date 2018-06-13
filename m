@@ -1,19 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move from GitHub long-term
-Date: Tue, 12 Jun 2018 18:38:07 +0000
-Message-ID: <41448.c396691787@nixpkgs.nixlore.dev>
-In-Reply-To: <41448@nixpkgs.nixlore.dev>
-References: <41448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch: add separate derivation for the catch2 branch
+Date: Wed, 13 Jun 2018 16:55:22 +0000
+Message-ID: <41488.c397009983@nixpkgs.nixlore.dev>
+In-Reply-To: <41488@nixpkgs.nixlore.dev>
+References: <41488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-396691787
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41488#issuecomment-397009983
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Anton-Latukha 
-
-1. Linux kernel development is very organized and supported by tooling; that's why it works.  
-2. I think the review process has great variability, which would mean by definition that it's not a good progress. The *average* review engagement is quite high, but this is only one of the factors in determining process quality.  
-3. It was "stable" at 200 in a similar way a year ago or so.
+I've rebased and changed the patch so it replaces the old `catch`. I also verified that I could locally build `cpp-gsl` and `libjson-rpc-cpp`.
