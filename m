@@ -1,16 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat service: fix webapps default option
-Date: Mon, 11 Jun 2018 09:29:58 +0000
-Message-ID: <40657.c396181159@nixpkgs.nixlore.dev>
-In-Reply-To: <40657@nixpkgs.nixlore.dev>
-References: <40657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't let Qt require a minimum kernel of 3.17+ (even if we're building against headers satisfying that requirement)
+Date: Wed, 13 Jun 2018 12:09:27 +0000
+Message-ID: <40577.c396914936@nixpkgs.nixlore.dev>
+In-Reply-To: <40577@nixpkgs.nixlore.dev>
+References: <40577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40657#issuecomment-396181159
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40577#issuecomment-396914936
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @andir for catching this and your fix. Applied in 93cbb9b72fed5076d4d0038f14625be4debde255 and 19d04024ff100e7ba3d5c373a98fd39f936bed1a .
-This option probably needs a longer description including an explanation of how the default value is derived. The current description text doesn't fit well anyway (it's a list of packages, not WAR files or directories).
+@ttuegel Could this be backported to 18.03? I guess this would solve: #38832
