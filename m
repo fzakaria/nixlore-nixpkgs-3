@@ -1,38 +1,32 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powershell: fix the build
-Date: Wed, 13 Jun 2018 13:17:07 +0000
-Message-ID: <41907.rc195076571@nixpkgs.nixlore.dev>
-In-Reply-To: <41907.rc194981757@nixpkgs.nixlore.dev>
-References: <41907@nixpkgs.nixlore.dev> <41907.rc194981757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive: Fix 'match-parens' ruby dependency
+Date: Wed, 13 Jun 2018 13:17:42 +0000
+Message-ID: <41921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41907#discussion_r195076571
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41921
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-> @@ -22,7 +23,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    buildInputs = [ autoPatchelfHook makeWrapper ];
-> -  propagatedBuildInputs = [ libunwind libuuid icu curl cacert less openssl ];
-> +  propagatedBuildInputs = [ cacert less ] ++ libraries;
+###### Motivation for this change
+This fixes the ruby dependency for texlive match-parens. This was obviously a copy-paste error.
 
-As for `PAGER`, this is because there's a bug handling PAGER with arguments in the current release and there's a comment in this in the original nix file for PowerShell:
+###### Things done
 
-```nix
-# TODO: remove PAGER after upgrading to v6.1.0-preview.1 or later as it has been addressed in
-# https://github.com/PowerShell/PowerShell/pull/6144
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Without this setting, current version will fail commands like `Help`:
+---
 
-```
-PS /home/yrashk/Projects/nix/nixpkgs> help                                                                                                                                                                          
-Get-Command : The term 'less -R' is not recognized as the name of a cmdlet, function, script file, or operable program.
-Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
-```
-
-Once 6.1 is released, this can be removed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41921
+base-commit: 9c495cffd01f8aa0a47a19dea7bb6338ae608ab1
