@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 0.4.0 -> 0.5.0
-Date: Wed, 13 Jun 2018 18:41:08 +0000
-Message-ID: <41936.c397043354@nixpkgs.nixlore.dev>
-In-Reply-To: <41936@nixpkgs.nixlore.dev>
-References: <41936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-provider-ibm: 0.9.1 -> 0.10.0
+Date: Wed, 13 Jun 2018 18:44:22 +0000
+Message-ID: <41942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41936#issuecomment-397043354
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41942
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41936&attempt_id=97753c4e-6bda-4a5f-84ab-198fe3fe18fa)
+###### Motivation for this change
+Upstream version update
 
-Attempted: skim
+###### Things done
 
-Partial log (click to expand)
-```
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j95bavdghx536d1hkn4jyd22l71wbgz4-skim-0.5.0/bin
-patching script interpreter paths in /nix/store/j95bavdghx536d1hkn4jyd22l71wbgz4-skim-0.5.0
-/nix/store/j95bavdghx536d1hkn4jyd22l71wbgz4-skim-0.5.0/bin/sk-tmux: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/j95bavdghx536d1hkn4jyd22l71wbgz4-skim-0.5.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/fjz9ri8a1smlk68qpgs1v7yyclaixdsz-skim-0.5.0-vim
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/fjz9ri8a1smlk68qpgs1v7yyclaixdsz-skim-0.5.0-vim
-checking for references to /build in /nix/store/fjz9ri8a1smlk68qpgs1v7yyclaixdsz-skim-0.5.0-vim...
-/nix/store/j95bavdghx536d1hkn4jyd22l71wbgz4-skim-0.5.0
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41942
+base-commit: eb969e2f8917b52c207730c0f836258d73431f63
