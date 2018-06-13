@@ -1,28 +1,31 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Initial home contents
-Date: Wed, 13 Jun 2018 04:59:31 +0000
-Message-ID: <41858.c396813754@nixpkgs.nixlore.dev>
-In-Reply-To: <41858@nixpkgs.nixlore.dev>
-References: <41858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remarshal: supports darwin
+Date: Wed, 13 Jun 2018 05:04:33 +0000
+Message-ID: <41910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41858#issuecomment-396813754
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41910
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand this change is intended to mimic the functionality of `useradd --skel` but how about making it so that new files can be added after the initial creation of the home directory? 
+###### Motivation for this change
 
-The module could use an option similar to `environment.etc` to define the configuration at build time and then at runtime a systemd one-shot service (or an activation script) can copy any of the missing configurations to the user's home directory. In fact, the option can be used to define whether the file should be symlinked into the Nix store or copied.
+###### Things done
 
-      users.users.testuser = {
-        isNormalUser = true;
-        homeContents = {
-          ".config/openbox/rc.xml" = {
-            source = openboxConfig;
-          };
-        };
-      };
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This means that like with `environment.etc` other modules would be able to add content after-the-fact.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41910
+base-commit: b346b0226d703699bd389ad742b1a4592eeb4c52
