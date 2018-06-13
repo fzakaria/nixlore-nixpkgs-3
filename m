@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmr-stak: 2.4.4 -> 2.4.5
-Date: Wed, 13 Jun 2018 18:16:19 +0000
-Message-ID: <41941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmr-stak: 2.4.4 -> 2.4.5
+Date: Wed, 13 Jun 2018 18:16:20 +0000
+Message-ID: <41941.patch.1c479b27fa41@nixpkgs.nixlore.dev>
+In-Reply-To: <41941@nixpkgs.nixlore.dev>
+References: <41941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41941/commits/1c479b27fa41e0b92374d59a2847f5488586fcd9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 2.4.5 with grep in /nix/store/wbq2l97g7y24hnbz1zzs17yl8qh1csd3-xmr-stak-2.4.5
 - directory tree listing: https://gist.github.com/d748f1490c29ab43e9426b5d283a5e4e
 - du listing: https://gist.github.com/06e416d3c3db5caf733655c9ab632eea
-
-
-meta.description for xmr-stak is: '"Unified All-in-one Monero miner"'.
-
-cc @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 1c479b27fa41e0b92374d59a2847f5488586fcd9 && nix-shell --pure -I nixpkgs=. -p xmr-stak
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41941
-base-commit: eb969e2f8917b52c207730c0f836258d73431f63
+ pkgs/applications/misc/xmr-stak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmr-stak/default.nix b/pkgs/applications/misc/xmr-stak/default.nix
+index 5dcaeb1226e5..05530af12547 100644
+--- a/pkgs/applications/misc/xmr-stak/default.nix
++++ b/pkgs/applications/misc/xmr-stak/default.nix
+@@ -12,13 +12,13 @@ in
+ 
+ stdenv'.mkDerivation rec {
+   name = "xmr-stak-${version}";
+-  version = "2.4.4";
++  version = "2.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "fireice-uk";
+     repo = "xmr-stak";
+     rev = "${version}";
+-    sha256 = "1j75466hfs18w05k64yb60pw865ah226vjib46qr1wb1mcd82i5s";
++    sha256 = "0ix4vqhcm4x9j5p6pwdfwkm2ml6wmwsyn3ppzvxllhp4dj8blzwf";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-O3";
