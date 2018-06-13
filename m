@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.7.1 -> 1.7.2
-Date: Wed, 13 Jun 2018 17:34:27 +0000
-Message-ID: <41933.c397022125@nixpkgs.nixlore.dev>
-In-Reply-To: <41933@nixpkgs.nixlore.dev>
-References: <41933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: fix substitution of /bin/rm
+Date: Wed, 13 Jun 2018 17:37:21 +0000
+Message-ID: <41930.c397023001@nixpkgs.nixlore.dev>
+In-Reply-To: <41930@nixpkgs.nixlore.dev>
+References: <41930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41933#issuecomment-397022125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41930#issuecomment-397023001
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41933&attempt_id=f218512c-2e49-4d1c-934b-e8db42afd294)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41930&attempt_id=bcd1131d-a726-4a55-ad40-a19556e7b0e5)
 
-Attempted: unbound
+Attempted: linuxPackages.zfsStable, linuxPackages.zfsUnstable
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/8j5zdncpdpypx666zd3s4qhs4j568vmx-dns-root-data-2017-10-24.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/mm1vnmi41pgvvgmz1kcm0bx6qf6b1r41-expat-2.2.5.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/1nq6n3qbb3j4d8imfv7pfxa207nhpjnf-gnum4-1.4.18.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/198makih3m1bpr1nsnq0jq2yvi4df473-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/rc7c4xbji8lzdnb6g89xhf7n06hnzpwk-perl-5.24.3.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/hanzfvcjb6fam0fcn8z3am4v5yvs4wlr-nettle-3.4.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/hhxd0yyh2c5k9a6s0h83ga39212r6lvf-openssl-1.0.2o.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/q33g133crm7wbbl0m816hvhnnvml1fp2-libevent-2.1.8.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/bnn19aghsa14q5ks1qx0p3hjhvfclmfp-unbound-1.7.2.drv': 6 dependencies couldn't be built
-error: build of '/nix/store/bnn19aghsa14q5ks1qx0p3hjhvfclmfp-unbound-1.7.2.drv' failed
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/kmd02rsaal0asavi1dyk63srh8771gbk-zfs-kernel-2018-05-22-4.14.49
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kmd02rsaal0asavi1dyk63srh8771gbk-zfs-kernel-2018-05-22-4.14.49/lib  /nix/store/kmd02rsaal0asavi1dyk63srh8771gbk-zfs-kernel-2018-05-22-4.14.49/libexec
+patching script interpreter paths in /nix/store/kmd02rsaal0asavi1dyk63srh8771gbk-zfs-kernel-2018-05-22-4.14.49
+checking for references to /build in /nix/store/kmd02rsaal0asavi1dyk63srh8771gbk-zfs-kernel-2018-05-22-4.14.49...
+/nix/store/9ag9hk24i4inm0ia1bk2x0ci2pajig8k-zfs-kernel-0.7.9-4.14.49
+/nix/store/kmd02rsaal0asavi1dyk63srh8771gbk-zfs-kernel-2018-05-22-4.14.49
 ```
