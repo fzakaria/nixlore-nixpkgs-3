@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.7.1 -> 1.7.2
-Date: Wed, 13 Jun 2018 16:20:39 +0000
-Message-ID: <41933.c396999097@nixpkgs.nixlore.dev>
-In-Reply-To: <41933@nixpkgs.nixlore.dev>
-References: <41933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: add static output
+Date: Wed, 13 Jun 2018 16:23:32 +0000
+Message-ID: <41915.c397000123@nixpkgs.nixlore.dev>
+In-Reply-To: <41915@nixpkgs.nixlore.dev>
+References: <41915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41933#issuecomment-396999097
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41915#issuecomment-397000123
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41933&attempt_id=ad515856-8dd1-44d6-925c-2e59501514ba)
+> Shouldn't libxml2 install the .a files on its own.
 
-Attempted: unbound
+It apparently does that only when configured with `--enable-static`, which is what this PR does.
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/spd39ag9l1y86fcp1fvz916bkhhs3dvf-unbound-1.7.2/lib  /nix/store/spd39ag9l1y86fcp1fvz916bkhhs3dvf-unbound-1.7.2/bin
-patching script interpreter paths in /nix/store/spd39ag9l1y86fcp1fvz916bkhhs3dvf-unbound-1.7.2
-/nix/store/spd39ag9l1y86fcp1fvz916bkhhs3dvf-unbound-1.7.2/bin/unbound-control-setup: interpreter directive changed from "/bin/sh" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/sh"
-strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vpgzq7xqx34yh5syhgrz4d5lspp2w3ir-unbound-1.7.2-lib/lib
-patching script interpreter paths in /nix/store/vpgzq7xqx34yh5syhgrz4d5lspp2w3ir-unbound-1.7.2-lib
-gzipping man pages under /nix/store/lnrf6ki21pf4mjg93xy7cbwf35yyc7l9-unbound-1.7.2-man/share/man/
-strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/lnrf6ki21pf4mjg93xy7cbwf35yyc7l9-unbound-1.7.2-man
-/nix/store/spd39ag9l1y86fcp1fvz916bkhhs3dvf-unbound-1.7.2
-```
+> Anyway having a standardized ".a" output in https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/multiple-outputs.sh would be really useful for these cases anyway
+
+Sounds good.
