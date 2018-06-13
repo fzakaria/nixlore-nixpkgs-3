@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yoshimi: 1.5.8 -> 1.5.8.2
-Date: Wed, 13 Jun 2018 14:34:13 +0000
-Message-ID: <41925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yoshimi: 1.5.8 -> 1.5.8.2
+Date: Wed, 13 Jun 2018 14:34:14 +0000
+Message-ID: <41925.patch.c475b260d89c@nixpkgs.nixlore.dev>
+In-Reply-To: <41925@nixpkgs.nixlore.dev>
+References: <41925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41925/commits/c475b260d89c6f82abf26942668db7427f985da9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.5.8.2 with grep in /nix/store/k0c0kks60fdnismml72d956yca922nv4-yoshimi-1.5.8.2
 - directory tree listing: https://gist.github.com/cba4c23026b96fbb6a4cd4ee08212a0f
 - du listing: https://gist.github.com/867590c63053855dd8091a35257291d2
-
-
-meta.description for yoshimi is: '"High quality software synthesizer based on ZynAddSubFX"'.
-
-cc @cillianderoiste for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c475b260d89c6f82abf26942668db7427f985da9 && nix-shell --pure -I nixpkgs=. -p yoshimi
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41925
-base-commit: 41f3dee1767e88e497a2dbe139f5e1ffdfee04c5
+ pkgs/applications/audio/yoshimi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/yoshimi/default.nix b/pkgs/applications/audio/yoshimi/default.nix
+index 0c85d72cc901..65a3bbfdc011 100644
+--- a/pkgs/applications/audio/yoshimi/default.nix
++++ b/pkgs/applications/audio/yoshimi/default.nix
+@@ -6,11 +6,11 @@ assert stdenv ? glibc;
+ 
+ stdenv.mkDerivation  rec {
+   name = "yoshimi-${version}";
+-  version = "1.5.8";
++  version = "1.5.8.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/yoshimi/${name}.tar.bz2";
+-    sha256 = "0gwsr5srzy28hwqhfzrc8pswysmyra8kbww3bxfx8bq4mdjifdj6";
++    sha256 = "1kg7d6mnzdwzsqhrf7pmrf1hzgfpbpm5lv8xkaz32wiv391qrnxc";
+   };
+ 
+   buildInputs = [
