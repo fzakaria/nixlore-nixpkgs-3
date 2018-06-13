@@ -1,23 +1,33 @@
 From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ispell fails to build on Darwin
-Date: Wed, 13 Jun 2018 22:48:13 +0000
-Message-ID: <41948.c397112315@nixpkgs.nixlore.dev>
-In-Reply-To: <41948@nixpkgs.nixlore.dev>
-References: <41948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ispell: fix compilation on Darwin
+Date: Wed, 13 Jun 2018 22:54:53 +0000
+Message-ID: <41951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41948#issuecomment-397112315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41951
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From ispell `README` file:
+###### Motivation for this change
 
->  If you used the generic local.h file and are using a USG-style system (Linux, IRIX, HP-UX, Solaris, etc):
-> Edit local.h and change:
-> #undef USG
-> to:
-> #define USG
+Fixes #41948.
 
-So the `postPatch` should not add `#define USG` to `local.h` on Darwin.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41951
+base-commit: b0fb2c9f7d0fa5aee95d2bbcf73bb3df4ff652b2
