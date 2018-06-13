@@ -1,32 +1,40 @@
-From: "jensbin" <jensbin@users.noreply.github.com>
+From: "Jens Binkert" <jensbin+git@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-provider-ibm: 0.9.1 -> 0.10.0
-Date: Wed, 13 Jun 2018 18:44:22 +0000
-Message-ID: <41942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-provider-ibm: 0.9.1 -> 0.10.0
+Date: Wed, 13 Jun 2018 18:44:23 +0000
+Message-ID: <41942.patch.193d4b6af96b@nixpkgs.nixlore.dev>
+In-Reply-To: <41942@nixpkgs.nixlore.dev>
+References: <41942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41942/commits/193d4b6af96bc5bc8b6dc6f74fc4ad47e0186257
 X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream version update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/terraform-provider-ibm/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41942
-base-commit: eb969e2f8917b52c207730c0f836258d73431f63
+diff --git a/pkgs/applications/networking/cluster/terraform-provider-ibm/default.nix b/pkgs/applications/networking/cluster/terraform-provider-ibm/default.nix
+index 304df0947acf..66bf20c2b843 100644
+--- a/pkgs/applications/networking/cluster/terraform-provider-ibm/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-provider-ibm/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildGoPackage rec {
+   name = "terraform-provider-ibm-${version}";
+-  version = "0.9.1";
++  version = "0.10.0";
+ 
+   goPackagePath = "github.com/terraform-providers/terraform-provider-ibm";
+   subPackages = [ "./" ];
+@@ -20,7 +20,7 @@ buildGoPackage rec {
+   src = fetchFromGitHub {
+     owner = "IBM-Cloud";
+     repo = "terraform-provider-ibm";
+-    sha256 = "1j8v7r5lsvrg1afdbwxi8vq665qr47a9pddqgmpkirh99pzixgr6";
++    sha256 = "03drvhhh6pkk8yzzp8iiq478kcky9swxvxadxzxh0v4jzdprg9lr";
+     rev = "v${version}";
+   };
+ 
