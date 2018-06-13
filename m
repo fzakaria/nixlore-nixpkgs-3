@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unbound: 1.7.1 -> 1.7.2
-Date: Wed, 13 Jun 2018 15:57:02 +0000
-Message-ID: <41933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unbound: 1.7.1 -> 1.7.2
+Date: Wed, 13 Jun 2018 15:57:03 +0000
+Message-ID: <41933.patch.94d678d9b308@nixpkgs.nixlore.dev>
+In-Reply-To: <41933@nixpkgs.nixlore.dev>
+References: <41933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41933/commits/94d678d9b3086966e735223733c7b9efbe0f7a42
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,25 @@ These checks were done:
 - found 1.7.2 with grep in /nix/store/pka3ii26dp5xsxi7xs2rx3laxca2bv9l-unbound-1.7.2
 - directory tree listing: https://gist.github.com/24f2136689bd3209095feb3b71734811
 - du listing: https://gist.github.com/9efb5b527b161e93a47f0237c7d556a8
-
-
-meta.description for unbound is: '"Validating, recursive, and caching DNS resolver"'.
-
-cc @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 94d678d9b3086966e735223733c7b9efbe0f7a42 && nix-shell --pure -I nixpkgs=. -p unbound
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41933
-base-commit: 819f47bb36a9fbfa833abf323b1021d36cc60030
+ pkgs/tools/networking/unbound/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index d7ef54a2497d..dcb2f960837d 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "unbound-${version}";
+-  version = "1.7.1";
++  version = "1.7.2";
+ 
+   src = fetchurl {
+     url = "https://unbound.net/downloads/${name}.tar.gz";
+-    sha256 = "13b210hd200xxvaffyzqb4g58knv1sfigph70ai74lrcb3pqbq2n";
++    sha256 = "187a8l4292b43wwam2w12pzc33dvirii484b2b7r46bi6jxwfpx8";
+   };
+ 
+   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
