@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcxxabi: use cmake as native build input
-Date: Wed, 13 Jun 2018 19:18:59 +0000
-Message-ID: <41900.c397054493@nixpkgs.nixlore.dev>
-In-Reply-To: <41900@nixpkgs.nixlore.dev>
-References: <41900@nixpkgs.nixlore.dev>
+Subject: ghcjs-ng derivations are missing the haskellCompilerName attribute
+Date: Wed, 13 Jun 2018 19:24:31 +0000
+Message-ID: <41943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41900#issuecomment-397054493
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41943
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah this looks great. Lets do it in for all other versions too. (Can do staging-requring ones after cause nice to get stuff to master.)
+## Issue description
+
+The ghcjs-ng derivations (i.e. `haskell.packages.ghcjs82` and `haskell.packages.ghcjs84`) don’t have `haskellCompilerName` attributes. This means that `haskellSrc2nix` and thereby also `hackage2nix` and `callCabal2nix` will fail complaining about a missing attribute.
+
+### Steps to reproduce
+Use `haskell.packages.ghcjs84.hackage2nix` on any package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41943
