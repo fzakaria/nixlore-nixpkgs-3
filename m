@@ -1,22 +1,22 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ispell: fix compilation on Darwin
-Date: Wed, 13 Jun 2018 23:15:28 +0000
-Message-ID: <41951.rc195263894@nixpkgs.nixlore.dev>
-In-Reply-To: <41951.rc195262090@nixpkgs.nixlore.dev>
-References: <41951@nixpkgs.nixlore.dev> <41951.rc195262090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvm: Remove unneeded libcxxabi dependencies
+Date: Wed, 13 Jun 2018 23:27:25 +0000
+Message-ID: <41952.c397119485@nixpkgs.nixlore.dev>
+In-Reply-To: <41952@nixpkgs.nixlore.dev>
+References: <41952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41951#discussion_r195263894
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41952#issuecomment-397119485
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/ispell/default.nix b/pkgs/tools/text/ispell/default.nix
-> @@ -22,8 +22,8 @@ stdenv.mkDerivation rec {
->      ./patches/0030-Display-whole-multibyte-character.patch
->    ];
->    postPatch = ''
-> +    if [ ! stdenv.isDarwin ]; then echo "#define USG" >> local.h; fi
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41952&attempt_id=cad796e2-4a55-42a3-8f47-24d7c4615630)
 
-Thanks for the suggestion.
+Attempted: llvm
+
+Partial log (click to expand)
+```
+/nix/store/pdxfn617j4frnlbz13jv2y85s2ppgnb1-llvm-5.0.2
+```
