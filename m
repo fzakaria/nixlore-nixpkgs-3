@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zita-convolver: 3.1.0 -> 4.0.0
-Date: Wed, 13 Jun 2018 14:30:21 +0000
-Message-ID: <41924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zita-convolver: 3.1.0 -> 4.0.0
+Date: Wed, 13 Jun 2018 14:30:22 +0000
+Message-ID: <41924.patch.d7ee1be08f0b@nixpkgs.nixlore.dev>
+In-Reply-To: <41924@nixpkgs.nixlore.dev>
+References: <41924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41924/commits/d7ee1be08f0b5e06a573303e3288da99d654ee04
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,24 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/d4fff99f47b470ae2fb591d4d0eca6a9
 - du listing: https://gist.github.com/fa1de3cf8f7b6e64c8bcf06617b79635
-
-
-meta.description for zita-convolver is: '"Convolution library by Fons Adriaensen"'.
-
-cc @magnetophon for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d7ee1be08f0b5e06a573303e3288da99d654ee04 && nix-shell --pure -I nixpkgs=. -p zita-convolver
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41924
-base-commit: 41f3dee1767e88e497a2dbe139f5e1ffdfee04c5
+ pkgs/development/libraries/audio/zita-convolver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/audio/zita-convolver/default.nix b/pkgs/development/libraries/audio/zita-convolver/default.nix
+index 578bc7f4a2dc..48a409b5367a 100644
+--- a/pkgs/development/libraries/audio/zita-convolver/default.nix
++++ b/pkgs/development/libraries/audio/zita-convolver/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zita-convolver-${version}";
+-  version = "3.1.0";
++  version = "4.0.0";
+   src = fetchurl {
+     url = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/${name}.tar.bz2";
+-    sha256 = "14qrnczhp5mbwhky64il7kxc4hl1mmh495v60va7i2qnhasr6zmz";
++    sha256 = "0fx7f48ls0rlndqrmd4k7ifpnml39yxzc2f0n6xyysypgn06y673";
+   };
+ 
+   buildInputs = [ fftwFloat ];
