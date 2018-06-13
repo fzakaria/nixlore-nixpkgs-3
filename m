@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcxxabi: use cmake as native build input
-Date: Wed, 13 Jun 2018 00:35:04 +0000
-Message-ID: <41900.rc194927581@nixpkgs.nixlore.dev>
-In-Reply-To: <41900.patch.1cb1b9193b64@nixpkgs.nixlore.dev>
-References: <41900@nixpkgs.nixlore.dev> <41900.patch.1cb1b9193b64@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jun 2018 00:36:34 +0000
+Message-ID: <41900.rc194927743@nixpkgs.nixlore.dev>
+In-Reply-To: <41900.rc194927581@nixpkgs.nixlore.dev>
+References: <41900@nixpkgs.nixlore.dev> <41900.rc194927581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41900#discussion_r194927581
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41900#discussion_r194927743
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ cmake ] ++ stdenv.lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) libunwind;
 > +  nativeBuildInputs = [ cmake ] ++ stdenv.lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) libunwind;
 
-Please leave `libunwind` in the `buildInputs`.
+ok
