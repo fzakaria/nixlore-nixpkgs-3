@@ -1,15 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS AMI executes user data on restart
-Date: Wed, 13 Jun 2018 15:17:42 +0000
-Message-ID: <41826.c396975774@nixpkgs.nixlore.dev>
-In-Reply-To: <41826@nixpkgs.nixlore.dev>
-References: <41826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq: 2.5.0 -> 2.6.0
+Date: Wed, 13 Jun 2018 15:17:46 +0000
+Message-ID: <41926.c396975799@nixpkgs.nixlore.dev>
+In-Reply-To: <41926@nixpkgs.nixlore.dev>
+References: <41926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41826#issuecomment-396975774
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41926#issuecomment-396975799
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to political considerations ([Canonical](http://cloudinit.readthedocs.io/en/latest/topics/hacking.html) creates cloud-init and likely cannot allocate people who could implement this with acceptable quality), I retract my suggestion for `cloud-init`.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41926&attempt_id=f0a17669-9200-47c4-86c4-da411230be03)
+
+Attempted: yq
+
+Partial log (click to expand)
+```
+/build/yq-2.6.0
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/11iw84skak8ag78s93klhmn4mhz1v3qh-yq-2.6.0
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/11iw84skak8ag78s93klhmn4mhz1v3qh-yq-2.6.0/lib  /nix/store/11iw84skak8ag78s93klhmn4mhz1v3qh-yq-2.6.0/bin
+patching script interpreter paths in /nix/store/11iw84skak8ag78s93klhmn4mhz1v3qh-yq-2.6.0
+checking for references to /build in /nix/store/11iw84skak8ag78s93klhmn4mhz1v3qh-yq-2.6.0...
+wrapping `/nix/store/11iw84skak8ag78s93klhmn4mhz1v3qh-yq-2.6.0/bin/xq'...
+wrapping `/nix/store/11iw84skak8ag78s93klhmn4mhz1v3qh-yq-2.6.0/bin/yq'...
+/nix/store/11iw84skak8ag78s93klhmn4mhz1v3qh-yq-2.6.0
+```
