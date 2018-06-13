@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3.webkitgtk: 2.20.2 -> 2.20.3
-Date: Wed, 13 Jun 2018 23:01:09 +0000
-Message-ID: <41937.c397114821@nixpkgs.nixlore.dev>
-In-Reply-To: <41937@nixpkgs.nixlore.dev>
-References: <41937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asc-key-to-qr-code-gif: init at 20180613
+Date: Wed, 13 Jun 2018 23:01:13 +0000
+Message-ID: <41893.c397114832@nixpkgs.nixlore.dev>
+In-Reply-To: <41893@nixpkgs.nixlore.dev>
+References: <41893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41937#issuecomment-397114821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41893#issuecomment-397114832
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41937&attempt_id=51ce2c4b-ede8-460a-b97f-984c6523455d)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41893&attempt_id=635061d3-a34e-441d-b110-ce4651247ed6)
 
-Attempted: webkitgtk
+Attempted: asc-key-to-qr-code-gif
 
 Partial log (click to expand)
 ```
-[1864/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/NPObjectMessageReceiverMessageReceiver.cpp.o
-[1865/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/WebCoreSupport/WebInspectorClient.cpp.o
-[1866/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/WebProcessConnectionMessageReceiver.cpp.o
-[1867/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/PluginControllerProxyMessageReceiver.cpp.o
-[1868/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/StorageProcessMessageReceiver.cpp.o
-[1869/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/WebCoreSupport/WebEditorClient.cpp.o
-[1870/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/CacheStorageEngineConnectionMessageReceiver.cpp.o
-[1871/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/WebGeolocationManagerProxyMessageReceiver.cpp.o
-building of '/nix/store/dv719jszj26gln8albm4bkksxbf3r8cm-webkitgtk-2.20.3.drv' timed out after 3600 seconds
-error: build of '/nix/store/dv719jszj26gln8albm4bkksxbf3r8cm-webkitgtk-2.20.3.drv' failed
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+no configure script, doing nothing
+installing
+post-installation fixup
+patching script interpreter paths in /nix/store/5y2lw1vbvx7gbgs8sv6w2y30nkykfv91-asc-key-to-qr-code-gif-20180613
+/nix/store/5y2lw1vbvx7gbgs8sv6w2y30nkykfv91-asc-key-to-qr-code-gif-20180613/bin/asc-to-gif.sh: interpreter directive changed from "/bin/bash" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/5y2lw1vbvx7gbgs8sv6w2y30nkykfv91-asc-key-to-qr-code-gif-20180613...
+/nix/store/5y2lw1vbvx7gbgs8sv6w2y30nkykfv91-asc-key-to-qr-code-gif-20180613
 ```
