@@ -1,33 +1,33 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "Sebastien Maret" <sebastien.maret@univ-grenoble-alpes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ispell: fix compilation on Darwin
-Date: Wed, 13 Jun 2018 22:54:53 +0000
-Message-ID: <41951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ispell: fix compilation on Darwin
+Date: Wed, 13 Jun 2018 22:54:54 +0000
+Message-ID: <41951.patch.9f00b07aa40f@nixpkgs.nixlore.dev>
+In-Reply-To: <41951@nixpkgs.nixlore.dev>
+References: <41951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41951/commits/9f00b07aa40fd776706239b427424408a54cb2bc
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #41948.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Closes #41948.
 ---
+ pkgs/tools/text/ispell/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41951
-base-commit: b0fb2c9f7d0fa5aee95d2bbcf73bb3df4ff652b2
+diff --git a/pkgs/tools/text/ispell/default.nix b/pkgs/tools/text/ispell/default.nix
+index b2219d1e66d6..d35a3d61b1b4 100644
+--- a/pkgs/tools/text/ispell/default.nix
++++ b/pkgs/tools/text/ispell/default.nix
+@@ -22,8 +22,8 @@ stdenv.mkDerivation rec {
+     ./patches/0030-Display-whole-multibyte-character.patch
+   ];
+   postPatch = ''
++    if [ ! stdenv.isDarwin ]; then echo "#define USG" >> local.h; fi
+     cat >> local.h <<EOF
+-    #define USG
+     #define TERMLIB "-lncurses"
+     #define LANGUAGES "{american,MASTERDICTS=american.med,HASHFILES=americanmed.hash}"
+     #define MASTERHASH "americanmed.hash"
