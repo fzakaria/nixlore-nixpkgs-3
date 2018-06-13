@@ -1,47 +1,31 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skim: 0.4.0 -> 0.5.0
-Date: Wed, 13 Jun 2018 17:37:22 +0000
-Message-ID: <41936.patch.159d6152eeb1@nixpkgs.nixlore.dev>
-In-Reply-To: <41936@nixpkgs.nixlore.dev>
-References: <41936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.2.2 -> 0.3.0
+Date: Wed, 13 Jun 2018 17:37:50 +0000
+Message-ID: <41922.c397023143@nixpkgs.nixlore.dev>
+In-Reply-To: <41922@nixpkgs.nixlore.dev>
+References: <41922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41936/commits/159d6152eeb1759a1d69f7c02c68c722df6db5e9
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41922#issuecomment-397023143
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/skim/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41922&attempt_id=054baf92-2a20-4702-9b1a-ce5929d0c49c)
 
-diff --git a/pkgs/tools/misc/skim/default.nix b/pkgs/tools/misc/skim/default.nix
-index 169389928d06..31303dcdd4d7 100644
---- a/pkgs/tools/misc/skim/default.nix
-+++ b/pkgs/tools/misc/skim/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   name = "skim-${version}";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "lotabout";
-     repo = "skim";
-     rev = "v${version}";
--    sha256 = "067ds1sdi9ya1yqz9saczj1vml8arwzd46w35gmvdxgmxx4wmihs";
-+    sha256 = "0hk19mqfmrsyx28lb8h1hixivl6zrc8dg3imygk1ppgn66c0zf00";
-   };
- 
-   outputs = [ "out" "vim" ];
-@@ -17,6 +17,8 @@ rustPlatform.buildRustPackage rec {
- 
-   patchPhase = ''
-     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
-+    # fix Cargo.lock version
-+    sed -i -e '168s|0.4.0|0.5.0|' Cargo.lock
-   '';
- 
-   postInstall = ''
+Attempted: neovim
+
+Partial log (click to expand)
+```
+copying path '/nix/store/5q3s7vgbx7ldnnh2q4mjnsnxkpi88gc9-python3.6-neovim-0.2.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/2803z50pzlzb8yww4aq834nv6pf3rlc4-ruby2.4.4-msgpack-1.2.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/84rc2fa3slz99ygsfavy7mdr5klysszf-python3-3.6.5-env' from 'https://cache.nixos.org'...
+copying path '/nix/store/wv1jyd4ql89g8kf7y93wd4cnf2yzhsxp-ruby2.4.4-neovim-0.7.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/fxvisrcfka11633834djb88ls3r32xwy-unibilium-2.0.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/z3s4lqj2z8lbwgddaicscpv1lr3m7h1k-neovim-ruby-env' from 'https://cache.nixos.org'...
+copying path '/nix/store/ikm2lkimfcbvaggzm1r2d5iaijj3g01y-xsel-unstable-2016-09-02' from 'https://cache.nixos.org'...
+copying path '/nix/store/xr6hr01ym9adgj7hjicjhngingbfdwr6-neovim-unwrapped-0.3.0' from 'https://cache.nixos.org'...
+building '/nix/store/lnym5fxpxg1v53llpi34y1g7pn0q89jx-neovim-0.3.0.drv'...
+/nix/store/wv82s7caxz2z50fis5k5c6q0kskwjalg-neovim-0.3.0
+```
