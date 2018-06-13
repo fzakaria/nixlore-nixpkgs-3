@@ -1,23 +1,27 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd: add custom options
-Date: Wed, 13 Jun 2018 14:56:49 +0000
-Message-ID: <41792.rc195116163@nixpkgs.nixlore.dev>
-In-Reply-To: <41792.patch.5b6120a2cd6a@nixpkgs.nixlore.dev>
-References: <41792@nixpkgs.nixlore.dev> <41792.patch.5b6120a2cd6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set: major updates
+Date: Wed, 13 Jun 2018 14:58:01 +0000
+Message-ID: <41894.rc195116666@nixpkgs.nixlore.dev>
+In-Reply-To: <41894.patch.cd2faa3bdb31@nixpkgs.nixlore.dev>
+References: <41894@nixpkgs.nixlore.dev> <41894.patch.cd2faa3bdb31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41792#discussion_r195116163
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#discussion_r195116666
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -290,13 +290,71 @@ in
->          type = types.bool;
->          default = false;
->          description = ''
-> -          Specifies whether sshd(8) should look up the remote host name, and to check that the resolved host name for
-> +          Specifies whether sshd should look up the remote host name, and to check that the resolved host name for
+> diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+> @@ -24,11 +24,11 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "notebook";
+> -  version = "5.4.1";
+> +  version = "5.5.0";
 
-That `(8)` is desirable there and can just stay there.
+This breaks the build:
+
+```
+ERROR: Failure: ImportError (No module named selenium.webdriver.common.by)
+```
