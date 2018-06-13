@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ariutta" <ariutta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add git sync
-Date: Wed, 13 Jun 2018 03:50:25 +0000
-Message-ID: <41876.c396805021@nixpkgs.nixlore.dev>
-In-Reply-To: <41876@nixpkgs.nixlore.dev>
-References: <41876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlint: init at 0.1.7
+Date: Wed, 13 Jun 2018 03:50:43 +0000
+Message-ID: <41901.rc194949644@nixpkgs.nixlore.dev>
+In-Reply-To: <41901.patch.5fb615d99003@nixpkgs.nixlore.dev>
+References: <41901@nixpkgs.nixlore.dev> <41901.patch.5fb615d99003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41876#issuecomment-396805021
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41901#discussion_r194949644
+X-GitHub-Login: ariutta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41876&attempt_id=f309e975-de78-4c2f-9e11-86fa3c8684f3)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1489,6 +1489,8 @@ with pkgs;
+>      utillinux = utillinuxMinimal;
+>    };
+>  
+> +  sqlint = callPackage ../development/tools/sqlint { };
 
-Attempted: git-sync
-
-Partial log (click to expand)
-```
-unpacking source archive /nix/store/mq5m03kfalv5my77934l8gqz1v0hc8zd-source
-source root is source
-patching sources
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-patching script interpreter paths in /nix/store/bzflg4s6myvqhvdxf2qwfh4i2nls4z7h-git-sync-20151024/bin
-/nix/store/bzflg4s6myvqhvdxf2qwfh4i2nls4z7h-git-sync-20151024/bin/git-sync: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9gghkkqhn6v7dvpf2319qvrxkkw03vwr-bash-4.4-p19/bin/bash"
-/nix/store/bzflg4s6myvqhvdxf2qwfh4i2nls4z7h-git-sync-20151024
-```
+Not sure how these are intended to be sorted. Why do we go back to `a` below here?
