@@ -1,22 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 0.4.0 -> 0.5.0
-Date: Wed, 13 Jun 2018 19:00:27 +0000
-Message-ID: <41936.c397049419@nixpkgs.nixlore.dev>
-In-Reply-To: <41936@nixpkgs.nixlore.dev>
-References: <41936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshd: add custom options
+Date: Wed, 13 Jun 2018 19:02:57 +0000
+Message-ID: <41792.rc195200857@nixpkgs.nixlore.dev>
+In-Reply-To: <41792.rc195116759@nixpkgs.nixlore.dev>
+References: <41792@nixpkgs.nixlore.dev> <41792.rc195116759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41936#issuecomment-397049419
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41792#discussion_r195200857
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41936&attempt_id=ade2f75a-c0f2-488a-a60f-d117744880f7)
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -290,13 +290,71 @@ in
+> [...]
+> +          Specifies whether sshd should look up the remote host name, and to check that the resolved host name for
+>            the remote IP address maps back to the very same IP address.
+>            If this option is set to no (the default) then only addresses and not host names may be used in
+>            ~/.ssh/authorized_keys from and sshd_config Match Host directives.
+>          '';
+>        };
+>  
+> +      useTCPKeepAlive = mkOption {
 
-Attempted: skim
-
-Partial log (click to expand)
-```
-/nix/store/j95bavdghx536d1hkn4jyd22l71wbgz4-skim-0.5.0
-```
+Me use official documentation - https://man.openbsd.org/sshd_config#TCPKeepAlive Renamed to tcpKeepAlive
