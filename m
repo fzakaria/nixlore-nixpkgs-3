@@ -1,54 +1,40 @@
-From: "Uri Baghin" <uri@canva.com>
+From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel: fix darwin build
-Date: Wed, 13 Jun 2018 05:34:15 +0000
-Message-ID: <41911.patch.8bf1a5c4692f@nixpkgs.nixlore.dev>
-In-Reply-To: <41911@nixpkgs.nixlore.dev>
-References: <41911@nixpkgs.nixlore.dev>
+Subject: Bluetooth fails to connect after resume
+Date: Wed, 13 Jun 2018 05:41:31 +0000
+Message-ID: <41912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41911/commits/8bf1a5c4692fcd0fc2487cad3144ca5482b2729b
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41912
+X-GitHub-Login: ivanovsaleksejs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/bazel/default.nix          | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+## Issue description
+After suspend-resume I'm trying to connect via blueman-manager but I'm getting an error:
+```fail (/nix/store/39x33f2aw9jp5387wighw6z7790xzxjy-blueman-2.0.4/lib/python2.7/site-packages/blueman/gui/manager/ManagerDeviceMenu.py:124)
+fail org.freedesktop.DBus.Python.blueman.bluez.errors.DBusFailedError: DBusFailedError: Resource temporarily unavailable
+ 
+/nix/store/39x33f2aw9jp5387wighw6z7790xzxjy-blueman-2.0.4/lib/python2.7/site-packages/blueman/gui/manager/ManagerProgressbar.py:165: Warning: Source ID 403 was not found when attempting to remove it
+  GObject.source_remove(self.gsource)
+```
+After I run `systemctl restart bluetooth` I can connect again.
 
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index e641e69bae6d..941004234011 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -40,7 +40,6 @@ stdenv.mkDerivation rec {
-     extern char **environ;
- 
-     int main(int argc, char *argv[]) {
--      printf("environ: %s\n", environ[0]);
-       char *path = getenv("PATH");
-       char *pathToAppend = "${lib.makeBinPath [ coreutils ]}";
-       char *newPath;
-@@ -57,12 +56,22 @@ stdenv.mkDerivation rec {
-     }
-   '';
- 
--  postPatch = ''
-+  postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    export NIX_LDFLAGS="$NIX_LDFLAGS -F${CoreFoundation}/Library/Frameworks -F${CoreServices}/Library/Frameworks -F${Foundation}/Library/Frameworks"
-+  '' + ''
-     find src/main/java/com/google/devtools -type f -print0 | while IFS="" read -r -d "" path; do
-       substituteInPlace "$path" \
-         --replace /bin/bash ${customBash}/bin/bash \
-         --replace /usr/bin/env ${coreutils}/bin/env
-     done
-+    echo "build --copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --copt=\"/g')\"" >> .bazelrc
-+    echo "build --host_copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt=\"/g')\"" >> .bazelrc
-+    echo "build --linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt=\"-Wl,/g')\"" >> .bazelrc
-+    echo "build --host_linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --host_linkopt=\"-Wl,/g')\"" >> .bazelrc
-+    sed -i -e "348 a --copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --copt=\"/g')\" \\\\" scripts/bootstrap/compile.sh
-+    sed -i -e "348 a --host_copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt=\"/g')\" \\\\" scripts/bootstrap/compile.sh
-+    sed -i -e "348 a --linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt=\"-Wl,/g')\" \\\\" scripts/bootstrap/compile.sh
-+    sed -i -e "348 a --host_linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --host_linkopt=\"-Wl,/g')\" \\\\" scripts/bootstrap/compile.sh
-     patchShebangs .
-   '';
- 
+### Steps to reproduce
+1) Enable bluetooth;
+2) Suspend and resume;
+3) Try to connect.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.44, NixOS, 18.03.132645.43c77db3aa5 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.132645.43c77db3aa5"`
+ - channels(aleksejs): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41912
