@@ -1,35 +1,42 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Nick Novitski" <nick@expo.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fix dockertools.pullImage on darwin
-Date: Wed, 13 Jun 2018 02:00:00 +0000
-Message-ID: <41908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skopeo: fix build on darwin
+Date: Wed, 13 Jun 2018 02:00:01 +0000
+Message-ID: <41908.patch.64c6ff3dfc64@nixpkgs.nixlore.dev>
+In-Reply-To: <41908@nixpkgs.nixlore.dev>
+References: <41908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41908/commits/64c6ff3dfc64ec49114090c5b91d617e6b06af69
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`buildImage` works, so I wanted to start using it.
-
-The `--override-{os,architecture}` arguments are necessary for me, since skopeo's default behavior is to choose the manifest which matches the host system's os and architecture.  For people on macs, this frequently doesn't exist, and is rarely what we want.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/skopeo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41908
-base-commit: 28e11a0b6ba740aedcc8be27ff8ef334d187bd37
+diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+index dc157b672530..48f9822ad869 100644
+--- a/pkgs/development/tools/skopeo/default.nix
++++ b/pkgs/development/tools/skopeo/default.nix
+@@ -28,7 +28,7 @@ buildGoPackage rec {
+   excludedPackages = "integration";
+ 
+   nativeBuildInputs = [ pkgconfig (lib.getBin go-md2man) ];
+-  buildInputs = [ gpgme libgpgerror lvm2 btrfs-progs ostree libselinux ];
++  buildInputs = [ gpgme ] ++ lib.optionals stdenv.isLinux [ libgpgerror lvm2 btrfs-progs ostree libselinux ];
+ 
+   buildFlagsArray = ''
+     -ldflags=
+@@ -37,8 +37,8 @@ buildGoPackage rec {
+   '';
+ 
+   preBuild = ''
+-    export CGO_CFLAGS="-I${getDev gpgme}/include -I${getDev libgpgerror}/include -I${getDev lvm2}/include -I${getDev btrfs-progs}/include"
+-    export CGO_LDFLAGS="-L${getLib gpgme}/lib -L${getLib libgpgerror}/lib -L${getLib lvm2}/lib"
++    export CGO_CFLAGS="$CFLAGS"
++    export CGO_LDFLAGS="$LDFLAGS"
+   '';
+ 
+   postBuild = ''
