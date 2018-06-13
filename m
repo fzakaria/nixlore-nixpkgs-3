@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnome3.webkitgtk: 2.20.2 -> 2.20.3
-Date: Wed, 13 Jun 2018 17:40:18 +0000
-Message-ID: <41937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome3.webkitgtk: 2.20.2 -> 2.20.3
+Date: Wed, 13 Jun 2018 17:40:19 +0000
+Message-ID: <41937.patch.7ac71e987547@nixpkgs.nixlore.dev>
+In-Reply-To: <41937@nixpkgs.nixlore.dev>
+References: <41937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41937/commits/7ac71e987547aae0f45e794340923910c6682095
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,29 @@ These checks were done:
 - found 2.20.3 with grep in /nix/store/kg4axk1r8r3lw4hidrb639lvnhidkmg1-webkitgtk-2.20.3
 - directory tree listing: https://gist.github.com/9bcce0d9c55941e792a46ccc39ce7efb
 - du listing: https://gist.github.com/79054d0bb16c7cff8f636f5af11a2408
-
-
-meta.description for gnome3.webkitgtk is: '"Web content rendering engine, GTK+ port"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7ac71e987547aae0f45e794340923910c6682095 && nix-shell --pure -I nixpkgs=. -p gnome3.webkitgtk
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41937
-base-commit: 27e7143cf70a5586cffb49b9d2c9db304a4b5f4b
+ pkgs/development/libraries/webkitgtk/2.20.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/2.20.nix b/pkgs/development/libraries/webkitgtk/2.20.nix
+index 8b25a20d8eb9..7c94e824ccc4 100644
+--- a/pkgs/development/libraries/webkitgtk/2.20.nix
++++ b/pkgs/development/libraries/webkitgtk/2.20.nix
+@@ -15,7 +15,7 @@ assert stdenv.isDarwin -> !enableGtk2Plugins;
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "webkitgtk-${version}";
+-  version = "2.20.2";
++  version = "2.20.3";
+ 
+   meta = {
+     description = "Web content rendering engine, GTK+ port";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://webkitgtk.org/releases/${name}.tar.xz";
+-    sha256 = "1qi6nnj4qidzija1am9xscwjxwfqwhiy7x39ndriqgzh86i97znz";
++    sha256 = "1n0dy94bm7wvxln4jis1gp8plv8n4a01g41724zsf5psg1yk16sp";
+   };
+ 
+   patches = optionals stdenv.isDarwin [
