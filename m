@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Riemann-tools: 0.2.6 -> 0.2.13
-Date: Wed, 13 Jun 2018 16:27:54 +0000
-Message-ID: <41927.c397001675@nixpkgs.nixlore.dev>
-In-Reply-To: <41927@nixpkgs.nixlore.dev>
-References: <41927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.cmd2: 0.8.0 -> 0.9.1
+Date: Wed, 13 Jun 2018 16:29:05 +0000
+Message-ID: <41934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41927#issuecomment-397001675
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41934
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41927&attempt_id=4392d87a-5c63-432f-8f1d-9ee55dd1f48c)
+###### Motivation for this change
+Many new features in cmd2 (subcommands/argparse support...)
 
-Attempted: riemann-tools
+The problem is that cmd2 dropped python support so I think we should keep both python2 compatible version (0.8.X) and the newest one. Is there any example of this ?
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/vrahvlpbrchapkiqj00gfbpg4g8allkj-ruby-2.4.4.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/4znhr33ks6mkidgfjlwpgm35xk9z620q-bundler-1.16.1.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/ph30bx79vsg52z89k6ii316qcz6ifr5c-ruby2.4.4-beefcake-1.0.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/jldg6ahk5shjbjf7a2bp6qwk4xpxvy2x-ruby2.4.4-json-1.8.6.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/ji3by1h16ljppvwfxjrjqf0k3d6v80xp-ruby2.4.4-mtrc-0.0.4.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/mx4y62s5sf3zkycfky7b4ckj4cylay72-ruby2.4.4-trollop-2.1.2.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/sip8fxm75bkmrm4bffayc7y6ckr8h0fc-ruby2.4.4-riemann-client-0.2.6.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/11y5a0sq86g9rsnxhxxnyv61kbg9xlvz-ruby2.4.4-riemann-tools-0.2.13.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/clvd5cf83syrimafr1j8d5lb2y919lb5-riemann-tools-0.2.6.drv': 11 dependencies couldn't be built
-error: build of '/nix/store/clvd5cf83syrimafr1j8d5lb2y919lb5-riemann-tools-0.2.6.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41934
+base-commit: 25f97f901fe87d268b0d812d051589c0fd7bcc16
