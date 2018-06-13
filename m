@@ -1,31 +1,23 @@
-From: "Josef Kemetmueller" <josef.kemetmueller@zamg.ac.at>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive: Fix 'match-parens' ruby dependency
-Date: Wed, 13 Jun 2018 13:17:43 +0000
-Message-ID: <41921.patch.5bf8fd57e18b@nixpkgs.nixlore.dev>
-In-Reply-To: <41921@nixpkgs.nixlore.dev>
-References: <41921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powershell: fix the build
+Date: Wed, 13 Jun 2018 13:17:49 +0000
+Message-ID: <41907.rc195076808@nixpkgs.nixlore.dev>
+In-Reply-To: <41907.rc194981757@nixpkgs.nixlore.dev>
+References: <41907@nixpkgs.nixlore.dev> <41907.rc194981757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41921/commits/5bf8fd57e18b94f3c7fe80d9353246cd3490f71c
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41907#discussion_r195076808
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/combine.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+> @@ -22,7 +23,7 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    buildInputs = [ autoPatchelfHook makeWrapper ];
+> -  propagatedBuildInputs = [ libunwind libuuid icu curl cacert less openssl ];
+> +  propagatedBuildInputs = [ cacert less ] ++ libraries;
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 35fee64ba54f..3bf7ee1fdfec 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -30,7 +30,7 @@ let
-     pkgNeedsRuby = pkg: pkg.tlType == "run" && pkg.pname == "match-parens";
-     extraInputs =
-       lib.optional (lib.any pkgNeedsPython splitBin.wrong) python
--      ++ lib.optional (lib.any pkgNeedsPython splitBin.wrong) ruby;
-+      ++ lib.optional (lib.any pkgNeedsRuby splitBin.wrong) ruby;
-   };
- 
-   mkUniquePkgs = pkgs: fastUnique (a: b: a < b) # highlighting hack: >
+I've simplified build inputs to make this a much cleaner derivation as per your guidance.
