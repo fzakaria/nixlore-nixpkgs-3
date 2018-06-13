@@ -1,26 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.cmd2: 0.8.0 -> 0.9.1
+Subject: Re: [PATCH 0/1] editline: init at 1.15.3
 Date: Wed, 13 Jun 2018 22:35:34 +0000
-Message-ID: <41934.rc195256784@nixpkgs.nixlore.dev>
-In-Reply-To: <41934.patch.d62a3558843d@nixpkgs.nixlore.dev>
-References: <41934@nixpkgs.nixlore.dev> <41934.patch.d62a3558843d@nixpkgs.nixlore.dev>
+Message-ID: <41950.c397109809@nixpkgs.nixlore.dev>
+In-Reply-To: <41950@nixpkgs.nixlore.dev>
+References: <41950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41934#discussion_r195256784
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41950#issuecomment-397109809
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, fetchurl, buildPythonPackage }:
-> +
-> +buildPythonPackage rec {
-> +    name = "wcwidth-${version}";
-> +    version = "0.1.7";
-> +
-> +    src = fetchurl {
-> +      url = "mirror://pypi/w/wcwidth/${name}.tar.gz";
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41950&attempt_id=f7be8f62-0c40-47b1-bdfa-888b776383d0)
 
-fetchPypi instead of fetchurl
+Attempted: editline
+
+Partial log (click to expand)
+```
+ /nix/store/yrlzm8nkyzs5bwy7dhb1vhfzx936p6zn-coreutils-8.29/bin/mkdir -p '/nix/store/cmgh9qlry9ycpmzy209v7gcgbg85s4r9-editline-1.15.3/lib/pkgconfig'
+ /nix/store/yrlzm8nkyzs5bwy7dhb1vhfzx936p6zn-coreutils-8.29/bin/install -c -m 644 libeditline.pc '/nix/store/cmgh9qlry9ycpmzy209v7gcgbg85s4r9-editline-1.15.3/lib/pkgconfig'
+make[2]: Leaving directory '/private/tmp/nix-build-editline-1.15.3.drv-0/source'
+make[1]: Leaving directory '/private/tmp/nix-build-editline-1.15.3.drv-0/source'
+post-installation fixup
+gzipping man pages under /nix/store/cmgh9qlry9ycpmzy209v7gcgbg85s4r9-editline-1.15.3/share/man/
+strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cmgh9qlry9ycpmzy209v7gcgbg85s4r9-editline-1.15.3/lib
+patching script interpreter paths in /nix/store/cmgh9qlry9ycpmzy209v7gcgbg85s4r9-editline-1.15.3
+/nix/store/cmgh9qlry9ycpmzy209v7gcgbg85s4r9-editline-1.15.3
+```
