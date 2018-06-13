@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngspice: Fix regression due to missing X libs
-Date: Wed, 13 Jun 2018 11:13:58 +0000
-Message-ID: <41890.c396901586@nixpkgs.nixlore.dev>
-In-Reply-To: <41890@nixpkgs.nixlore.dev>
-References: <41890@nixpkgs.nixlore.dev>
+Subject: chromium: swiftshader broken, enable_swiftshader has no effect
+Date: Wed, 13 Jun 2018 11:14:44 +0000
+Message-ID: <41918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41890#issuecomment-396901586
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41918
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41890&attempt_id=505ca787-38ef-4754-814e-12cb43c787d3)
+## Issue description
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: ngspice
+In https://github.com/NixOS/nixpkgs/pull/29335 the copying of Chromium's swiftshader `.so` files was removed:
 
-Partial log (click to expand)
+```diff
+-cp -v "$buildPath/swiftshader/"*.so "$libExecPath/swiftshader/"
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+[due to an accident after it being defaulted to false](https://github.com/NixOS/nixpkgs/pull/29335#issuecomment-396750813).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+This [breaks](https://github.com/NixOS/nixpkgs/pull/29335#issuecomment-396283609) the effect of `enable_swiftshader = true`; it has no effect.
+
+We should do that copy exactly when `enable_swiftshader = true`.
 
 
-```
+### Steps to reproduce
+
+1. Build chromium with `enable_swiftshader = true`
+2. Run with `/nix/store/....-chromium-66.0.3359.181/bin/chromium --user-data-dir=/tmp/nix-chromium-temp-data-dir --use-gl=swiftshader`
+3. See in `chrome://gpu` that SwiftShader is not shown, and WebGL is broken
+
+---
+
+CC @bendlas @aszlig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41918
