@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: The state of Emacs
-Date: Thu, 07 Jun 2018 11:46:12 +0000
-Message-ID: <11503.c395391689@nixpkgs.nixlore.dev>
+Date: Wed, 13 Jun 2018 19:58:18 +0000
+Message-ID: <11503.c397065821@nixpkgs.nixlore.dev>
 In-Reply-To: <11503@nixpkgs.nixlore.dev>
 References: <11503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-395391689
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11503#issuecomment-397065821
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is not a regular schedule. There was an unintended hiatus a few months ago because `package-build` changed in a way that broke our updater. Currently, the updater is again broken by upstream changes.
+Does anyone have `pdf-tools` successfully working with Emacs under NixOS? That's related to the `emacsPackagesNg` refactor, correct?
