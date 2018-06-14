@@ -1,22 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm: Remove unneeded libcxxabi dependencies
-Date: Thu, 14 Jun 2018 01:28:12 +0000
-Message-ID: <41952.c397137966@nixpkgs.nixlore.dev>
-In-Reply-To: <41952@nixpkgs.nixlore.dev>
-References: <41952@nixpkgs.nixlore.dev>
+Subject: sage: ships it's own curl with no SSL support
+Date: Thu, 14 Jun 2018 03:24:35 +0000
+Message-ID: <41955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41952#issuecomment-397137966
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41955
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41952&attempt_id=26d3e5e4-02ab-4726-a10a-3fcf8806263c)
+Found out `sage` i.e. SageMath comes with it's own `curl` binary that is compiled without ssl support, instead of linking the system `curl` as a dependency. 
 
-Attempted: llvm
+having sagemath installed into the system and/or profile causes all other applications that call it from `PATH` to fail when accessing an https address.
 
-Partial log (click to expand)
+original post:
 ```
-/nix/store/bvrz6gfvmgb620knx2d9nr8kvz4l21i7-llvm-5.0.2
+curl/libcurl/git lacks SSL support
+i.e. curl: option --ssl: the installed libcurl version doesn't support this
+
+curl is no longer compiled with SSL support from nix binary cache
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/41955
