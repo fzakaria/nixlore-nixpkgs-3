@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skydive: init at 0.17.0
-Date: Thu, 14 Jun 2018 13:59:42 +0000
-Message-ID: <42010.c397305938@nixpkgs.nixlore.dev>
-In-Reply-To: <42010@nixpkgs.nixlore.dev>
-References: <42010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnftnl: 1.1.0 -> 1.1.1
+Date: Thu, 14 Jun 2018 14:00:02 +0000
+Message-ID: <41995.c397306064@nixpkgs.nixlore.dev>
+In-Reply-To: <41995@nixpkgs.nixlore.dev>
+References: <41995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42010#issuecomment-397305938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41995#issuecomment-397306064
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42010&attempt_id=9732beb9-df02-45f9-bead-4e944a967b1b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41995&attempt_id=5aceacde-bfa7-45d0-97d5-f04f0c4aac7d)
 
-Attempted: skydive
+Attempted: libnftnl
 
 Partial log (click to expand)
 ```
-/nix/store/wbh5zggfwrhq1ikhg87ffiivr4i9kkhg-skydive-0.17.0/share/go/src/github.com/skydive-project/skydive/scripts/ci/install-go-deps.sh: interpreter directive changed from "/bin/bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/wbh5zggfwrhq1ikhg87ffiivr4i9kkhg-skydive-0.17.0/share/go/src/github.com/skydive-project/skydive/scripts/topology.sh: interpreter directive changed from "/bin/bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/wbh5zggfwrhq1ikhg87ffiivr4i9kkhg-skydive-0.17.0/share/go/src/github.com/skydive-project/skydive/scripts/scale.sh: interpreter directive changed from "/bin/bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/wbh5zggfwrhq1ikhg87ffiivr4i9kkhg-skydive-0.17.0/share/go/src/github.com/skydive-project/skydive/scripts/simple.sh: interpreter directive changed from "/bin/bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/wbh5zggfwrhq1ikhg87ffiivr4i9kkhg-skydive-0.17.0/share/go/src/github.com/skydive-project/skydive/scripts/tunnel.sh: interpreter directive changed from "/bin/bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/wbh5zggfwrhq1ikhg87ffiivr4i9kkhg-skydive-0.17.0/share/go/src/github.com/skydive-project/skydive/contrib/packaging/rpm/generate-skydive-bootstrap.sh: interpreter directive changed from "/bin/bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/wbh5zggfwrhq1ikhg87ffiivr4i9kkhg-skydive-0.17.0/share/go/src/github.com/skydive-project/skydive/coverage.sh: interpreter directive changed from "/bin/bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-/nix/store/wbh5zggfwrhq1ikhg87ffiivr4i9kkhg-skydive-0.17.0/share/go/src/github.com/skydive-project/skydive/devstack/plugin.sh: interpreter directive changed from "/bin/bash" to "/nix/store/qckzjk3406va7h6s40cy9s75z2w715rq-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/wbh5zggfwrhq1ikhg87ffiivr4i9kkhg-skydive-0.17.0...
-/nix/store/5d8cd5cyp474cqzi9mj9za0f8ngb78y1-skydive-0.17.0-bin
+ /nix/store/n7qp8pffvcb5ff52l2nrc3g2wvxfrk75-coreutils-8.29/bin/install -c -m 644 libnftnl.pc '/nix/store/7h4hnp6kn2934xil3svyjm38x3498gd9-libnftnl-1.1.1/lib/pkgconfig'
+make[2]: Leaving directory '/build/libnftnl-1.1.1'
+make[1]: Leaving directory '/build/libnftnl-1.1.1'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/7h4hnp6kn2934xil3svyjm38x3498gd9-libnftnl-1.1.1
+shrinking /nix/store/7h4hnp6kn2934xil3svyjm38x3498gd9-libnftnl-1.1.1/lib/libnftnl.so.7.3.0
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7h4hnp6kn2934xil3svyjm38x3498gd9-libnftnl-1.1.1/lib
+patching script interpreter paths in /nix/store/7h4hnp6kn2934xil3svyjm38x3498gd9-libnftnl-1.1.1
+checking for references to /build in /nix/store/7h4hnp6kn2934xil3svyjm38x3498gd9-libnftnl-1.1.1...
 ```
