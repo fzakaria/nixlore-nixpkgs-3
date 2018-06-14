@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsixel: 1.7.3 -> 1.8.1
-Date: Thu, 14 Jun 2018 11:51:42 +0000
-Message-ID: <42005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsixel: 1.7.3 -> 1.8.1
+Date: Thu, 14 Jun 2018 11:51:43 +0000
+Message-ID: <42005.patch.d45db16d97ef@nixpkgs.nixlore.dev>
+In-Reply-To: <42005@nixpkgs.nixlore.dev>
+References: <42005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42005/commits/d45db16d97ef9f7d4098ef9b82359da347b31c3b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,27 @@ These checks were done:
 - found 1.8.1 with grep in /nix/store/ik92zw2fv4xpgnyrqj7aqyck2zzvxva5-libsixel-1.8.1
 - directory tree listing: https://gist.github.com/12d77ba43524f986a70f71b8e6f1714e
 - du listing: https://gist.github.com/9642634786b1c4b8f9c5396f7d8c02cd
-
-
-meta.description for libsixel is: '"The SIXEL library for console graphics, and converter programs"'.
-
-cc @vrthra for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d45db16d97ef9f7d4098ef9b82359da347b31c3b && nix-shell --pure -I nixpkgs=. -p libsixel
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42005
-base-commit: aa84c80cbc568114ccccb636766176dc94ab5e11
+ pkgs/development/libraries/libsixel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsixel/default.nix b/pkgs/development/libraries/libsixel/default.nix
+index 9d4b62eb97ab..bad5e7c59622 100644
+--- a/pkgs/development/libraries/libsixel/default.nix
++++ b/pkgs/development/libraries/libsixel/default.nix
+@@ -1,13 +1,13 @@
+ {stdenv, fetchFromGitHub}:
+ stdenv.mkDerivation rec {
+-  version = "1.7.3";
++  version = "1.8.1";
+   name = "libsixel-${version}";
+ 
+   src = fetchFromGitHub {
+     repo = "libsixel";
+     rev = "v${version}";
+     owner = "saitoha";
+-    sha256 = "1hzmypzzigmxl07vgc52wp4dgxkhya3gfk4yzaaxc8s630r6ixs8";
++    sha256 = "0cbhvd1yk0q08nxva5bga7bpp8yxjfdfnqicvip4l6k28mzz7pmf";
+   };
+ 
+   meta = with stdenv.lib; {
