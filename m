@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes-helm: 2.9.0 -> 2.9.1
-Date: Thu, 14 Jun 2018 12:12:57 +0000
-Message-ID: <42002.c397272393@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jun 2018 12:13:26 +0000
+Message-ID: <42002.c397272514@nixpkgs.nixlore.dev>
 In-Reply-To: <42002@nixpkgs.nixlore.dev>
 References: <42002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42002#issuecomment-397272393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42002#issuecomment-397272514
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42002&attempt_id=e3e540bf-5acb-4c75-93d3-2e5d7abf85e1)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42002&attempt_id=c6a20bcc-d11b-4bec-b792-0c5da75aeaef)
 
 Attempted: kubernetes-helm
 
 Partial log (click to expand)
 ```
-building '/nix/store/zf97hbkv7xm36x4wcldwq8lqh5ylx9f3-helm-2.9.1.drv'...
-building
-installing
-linux-amd64/
-linux-amd64/README.md
-linux-amd64/helm
-linux-amd64/LICENSE
-/nix/store/y3k7a4aizpfh4cvzm17wlvs0fwcdv4jf-stdenv-linux/setup: line 1288: /nix/store/dblzvl6xi9qg14cl2rhmwpb6kavhqwjd-helm-2.9.1/bin/helm: cannot execute binary file: Exec format error
-builder for '/nix/store/zf97hbkv7xm36x4wcldwq8lqh5ylx9f3-helm-2.9.1.drv' failed with exit code 126
-error: build of '/nix/store/zf97hbkv7xm36x4wcldwq8lqh5ylx9f3-helm-2.9.1.drv' failed
+copying path '/nix/store/c0k1jwy379s0r4sip1jbv7pnp2dl17fj-kubectl-1.10.4' from 'https://cache.nixos.org'...
+building '/nix/store/sw0fahcz727j11k0ylrraw7qjm3nbi61-helm-v2.9.1-darwin-amd64.tar.gz.drv'...
+
+trying https://kubernetes-helm.storage.googleapis.com/helm-v2.9.1-darwin-amd64.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 9472k  100 9472k    0     0  5173k      0  0:00:01  0:00:01 --:--:-- 5170k
+fixed-output derivation produced path '/nix/store/c6if9yyahcai2fm5qs25cjfqi6hvzyk9-helm-v2.9.1-darwin-amd64.tar.gz' with sha256 hash '1jzgy641hm3khj0bakfbr5wd5zl3s7w5jb622fjv2jxwmnv7dxiv' instead of the expected hash '0smwhj4pmd4k7csz82akbkrkb0j2jxnmb33ifhkqw7n33jhl3aqp'
+cannot build derivation '/nix/store/a175r84jkks8bx8x6mfamld949jzzm6f-helm-2.9.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/a175r84jkks8bx8x6mfamld949jzzm6f-helm-2.9.1.drv' failed
 ```
