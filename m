@@ -1,35 +1,32 @@
-From: "wfranzini" <wfranzini@users.noreply.github.com>
+From: "Walter Franzini" <walter.franzini@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] riemann-tools: 0.2.6 -> 0.2.13 (package name only)
-Date: Thu, 14 Jun 2018 20:06:17 +0000
-Message-ID: <42040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] riemann-tools: 0.2.6 -> 0.2.13 (package name only)
+Date: Thu, 14 Jun 2018 20:06:18 +0000
+Message-ID: <42040.patch.08a068ceb1ef@nixpkgs.nixlore.dev>
+In-Reply-To: <42040@nixpkgs.nixlore.dev>
+References: <42040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42040/commits/08a068ceb1ef2d587f0dbae58549dbc848e0a085
 X-GitHub-Login: wfranzini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fix the package name that a previous PR missed
-
-###### Motivation for this change
-
-an update to a package missed to change the package name
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/riemann-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42040
-base-commit: a63cf9a2db803c402ae0dbab8f9801f4e437828a
+diff --git a/pkgs/tools/misc/riemann-tools/default.nix b/pkgs/tools/misc/riemann-tools/default.nix
+index c518bc66984d..a20046deafc8 100644
+--- a/pkgs/tools/misc/riemann-tools/default.nix
++++ b/pkgs/tools/misc/riemann-tools/default.nix
+@@ -1,7 +1,7 @@
+ { bundlerEnv }:
+ 
+ bundlerEnv {
+-  name = "riemann-tools-0.2.6";
++  name = "riemann-tools-0.2.13";
+   gemfile = ./Gemfile;
+   lockfile = ./Gemfile.lock;
+   gemset = ./gemset.nix;
