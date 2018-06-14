@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite: 3.23.1 -> 3.24.0
-Date: Thu, 14 Jun 2018 04:17:44 +0000
-Message-ID: <41961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite: 3.23.1 -> 3.24.0
+Date: Thu, 14 Jun 2018 04:17:45 +0000
+Message-ID: <41961.patch.e3f13f037397@nixpkgs.nixlore.dev>
+In-Reply-To: <41961@nixpkgs.nixlore.dev>
+References: <41961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41961/commits/e3f13f0373975e219a537727896da9989ff205f3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,26 @@ These checks were done:
 - found 3.24.0 with grep in /nix/store/jaj4yabxvka5g1w40y97h74a3jl02znc-sqlite-3.24.0-bin
 - directory tree listing: https://gist.github.com/8828f08fe81685c3f619a89744163093
 - du listing: https://gist.github.com/e83807e6d09102e579c345b9a5aceeb3
-
-
-meta.description for sqlite is: '"A self-contained, serverless, zero-configuration, transactional SQL database engine"'.
-
-cc @edolstra @np for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e3f13f0373975e219a537727896da9989ff205f3 && nix-shell --pure -I nixpkgs=. -p sqlite
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41961
-base-commit: cebda2ffd0a1216f26585746b14f06467af69cfd
+ pkgs/development/libraries/sqlite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 03f2f5c7199e..ed25fcb5b801 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -10,12 +10,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "sqlite-${version}";
+-  version = "3.23.1";
++  version = "3.24.0";
+ 
+   # NB! Make sure to update analyzer.nix src (in the same directory).
+   src = fetchurl {
+     url = "https://sqlite.org/2018/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    sha256 = "09ggapjhqjb2pzk0wkfczil77plijg3d77m2bpzlwx2y7ql2p14j";
++    sha256 = "0jmprv2vpggzhy7ma4ynmv1jzn3pfiwzkld0kkg6hvgvqs44xlfr";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
