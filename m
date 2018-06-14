@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libidn: 1.34 -> 1.35
-Date: Thu, 14 Jun 2018 11:04:38 +0000
-Message-ID: <41998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libidn: 1.34 -> 1.35
+Date: Thu, 14 Jun 2018 11:04:39 +0000
+Message-ID: <41998.patch.56e1bdc7f9cc@nixpkgs.nixlore.dev>
+In-Reply-To: <41998@nixpkgs.nixlore.dev>
+References: <41998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41998/commits/56e1bdc7f9ccd0218acac2cbf29957a8c65e9990
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,25 @@ These checks were done:
 - found 1.35 with grep in /nix/store/74ylmqv8lbdh5c5l21yy1d0g3p78rnmq-libidn-1.35-bin
 - directory tree listing: https://gist.github.com/e62fc683ce58596153fc60c5831317bc
 - du listing: https://gist.github.com/1311ee90f306cce173678e131729d694
-
-
-meta.description for libidn is: '"Library for internationalized domain names"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 56e1bdc7f9ccd0218acac2cbf29957a8c65e9990 && nix-shell --pure -I nixpkgs=. -p libidn
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41998
-base-commit: cebda2ffd0a1216f26585746b14f06467af69cfd
+ pkgs/development/libraries/libidn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libidn/default.nix b/pkgs/development/libraries/libidn/default.nix
+index b6f08a9206ee..66ae352525ff 100644
+--- a/pkgs/development/libraries/libidn/default.nix
++++ b/pkgs/development/libraries/libidn/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libidn-1.34";
++  name = "libidn-1.35";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/libidn/${name}.tar.gz";
+-    sha256 = "0g3fzypp0xjcgr90c5cyj57apx1cmy0c6y9lvw2qdcigbyby469p";
++    sha256 = "07pyy0afqikfq51z5kbzbj9ldbd12mri0zvx0mfv3ds6bc0g26pi";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "info" "devdoc" ];
