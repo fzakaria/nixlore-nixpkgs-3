@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] innoextract: 1.6 -> 1.7
-Date: Thu, 14 Jun 2018 12:31:44 +0000
-Message-ID: <42008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] innoextract: 1.6 -> 1.7
+Date: Thu, 14 Jun 2018 12:31:45 +0000
+Message-ID: <42008.patch.6ccecc85389c@nixpkgs.nixlore.dev>
+In-Reply-To: <42008@nixpkgs.nixlore.dev>
+References: <42008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42008/commits/6ccecc85389c643b1d6b91f1c67b6bc045d40fdf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.7 with grep in /nix/store/xwz5h6cg32nl698gqa8xajimdl5dy3pw-innoextract-1.7
 - directory tree listing: https://gist.github.com/9339747cc50492bc9ca2c38a4971b3c6
 - du listing: https://gist.github.com/d275e3e2902e51ec26277a19a8479ad9
-
-
-meta.description for innoextract is: '"A tool to unpack installers created by Inno Setup"'.
-
-cc @abbradar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6ccecc85389c643b1d6b91f1c67b6bc045d40fdf && nix-shell --pure -I nixpkgs=. -p innoextract
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42008
-base-commit: 8a9079c78fa5c868cf10e5023370ee255399fa1e
+ pkgs/tools/archivers/innoextract/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/archivers/innoextract/default.nix b/pkgs/tools/archivers/innoextract/default.nix
+index 546e9a7aad98..14b128d15c7a 100644
+--- a/pkgs/tools/archivers/innoextract/default.nix
++++ b/pkgs/tools/archivers/innoextract/default.nix
+@@ -3,11 +3,11 @@
+ , withGog ? false, unar ? null }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "innoextract-1.6";
++  name = "innoextract-1.7";
+ 
+   src = fetchurl {
+     url = "http://constexpr.org/innoextract/files/${name}.tar.gz";
+-    sha256 = "0gh3q643l8qlwla030cmf3qdcdr85ixjygkb7j4dbm7zbwa3yik6";
++    sha256 = "197hs9aj1ska6czrsq4caazsw9v0xbaa0lazbh380fmwy8rbgvy1";
+   };
+ 
+   buildInputs = [ python lzma boost ];
