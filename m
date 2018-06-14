@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanomsg: 1.1.3 -> 1.1.4
-Date: Thu, 14 Jun 2018 09:25:31 +0000
-Message-ID: <41984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanomsg: 1.1.3 -> 1.1.4
+Date: Thu, 14 Jun 2018 09:25:32 +0000
+Message-ID: <41984.patch.e80ec04c832b@nixpkgs.nixlore.dev>
+In-Reply-To: <41984@nixpkgs.nixlore.dev>
+References: <41984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41984/commits/e80ec04c832be3d0cc0a9248f5fb1c8448d1ce17
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,28 @@ These checks were done:
 - found 1.1.4 with grep in /nix/store/cgrs63zfbqf7p2kq1xsm2sl5wligj9gh-nanomsg-1.1.4
 - directory tree listing: https://gist.github.com/ffcd786ca28d29d8689184633a4175e9
 - du listing: https://gist.github.com/3dc4771cae8f61cdb26717382321406a
-
-
-meta.description for nanomsg is: '"Socket library that provides several common communication patterns"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e80ec04c832be3d0cc0a9248f5fb1c8448d1ce17 && nix-shell --pure -I nixpkgs=. -p nanomsg
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41984
-base-commit: 25f97f901fe87d268b0d812d051589c0fd7bcc16
+ pkgs/development/libraries/nanomsg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nanomsg/default.nix b/pkgs/development/libraries/nanomsg/default.nix
+index 4950624a0b66..07bd4e7e9fbe 100644
+--- a/pkgs/development/libraries/nanomsg/default.nix
++++ b/pkgs/development/libraries/nanomsg/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, cmake, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.1.3";
++  version = "1.1.4";
+   name = "nanomsg-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "nanomsg";
+     repo = "nanomsg";
+     rev = version;
+-    sha256 = "0mckz63rm0hpnln7mkg79bwiybydzbxyzyb39y2m1bjj8xwxkp2m";
++    sha256 = "11mxbhkxkzqwdmpl79mfiiqby7zawgkalips7zr0bbdfyhq7jyrl";
+   };
+ 
+   buildInputs = [ cmake ];
