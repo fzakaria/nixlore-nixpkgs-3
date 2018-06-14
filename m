@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2018.05.28.00 -> 2018.06.11.00
-Date: Thu, 14 Jun 2018 14:43:23 +0000
-Message-ID: <42014.c397321023@nixpkgs.nixlore.dev>
-In-Reply-To: <42014@nixpkgs.nixlore.dev>
-References: <42014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcompris: 0.90 -> 0.91
+Date: Thu, 14 Jun 2018 14:43:48 +0000
+Message-ID: <42013.c397321185@nixpkgs.nixlore.dev>
+In-Reply-To: <42013@nixpkgs.nixlore.dev>
+References: <42013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42014#issuecomment-397321023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42013#issuecomment-397321185
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42014&attempt_id=bbcf7955-f20a-4511-ad27-0e74f6afcc88)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42013&attempt_id=dd520b7a-d9b0-4b4a-b66e-ea5fe1f82cbd)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: folly
+The following builds were skipped because they don't evaluate on x86_64-darwin: gcompris
 
 Partial log (click to expand)
 ```
