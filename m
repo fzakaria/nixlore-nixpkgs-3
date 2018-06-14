@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs-slim-10_x: 10.3.0 -> 10.4.1
-Date: Thu, 14 Jun 2018 08:28:42 +0000
-Message-ID: <41980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs-slim-10_x: 10.3.0 -> 10.4.1
+Date: Thu, 14 Jun 2018 08:28:43 +0000
+Message-ID: <41980.patch.2eb1d019f603@nixpkgs.nixlore.dev>
+In-Reply-To: <41980@nixpkgs.nixlore.dev>
+References: <41980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41980/commits/2eb1d019f603122b79176a95e87d7327b033be7c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,21 @@ These checks were done:
 - found 10.4.1 with grep in /nix/store/92hpxqhrs73yjvwqqwmgmrvpdcmik885-nodejs-slim-10.4.1
 - directory tree listing: https://gist.github.com/c9ab82225746d490c1a828bde9833b6b
 - du listing: https://gist.github.com/42d719fbd74063767d7524b4d9bf0b4f
-
-
-meta.description for nodejs-slim-10_x is: '"Event-driven I/O framework for the V8 JavaScript engine"'.
-
-cc @cillianderoiste @gilligan @cko for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2eb1d019f603122b79176a95e87d7327b033be7c && nix-shell --pure -I nixpkgs=. -p nodejs-slim-10_x
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41980
-base-commit: f784a8d925ba02ce8972db7eaeb844eb15d624ab
+ pkgs/development/web/nodejs/v10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v10.nix b/pkgs/development/web/nodejs/v10.nix
+index ec5a0e779c34..07f8e3b60002 100644
+--- a/pkgs/development/web/nodejs/v10.nix
++++ b/pkgs/development/web/nodejs/v10.nix
+@@ -5,7 +5,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "10.3.0";
+-    sha256 = "0c8zcwi7r7nnmk29lprdmvil693x5svy3nzbaaqywmg6x2yyk46b";
++    version = "10.4.1";
++    sha256 = "0i40mn8g71z7wildhnjp64j7fnlld32dibyq677bd4pra95migx5";
+     patches = lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ./no-xcodebuild.patch ];
+   }
