@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grantlee: 0.4.0 -> 0.5.1
-Date: Thu, 14 Jun 2018 13:57:48 +0000
-Message-ID: <42012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grantlee: 0.4.0 -> 0.5.1
+Date: Thu, 14 Jun 2018 13:57:49 +0000
+Message-ID: <42012.patch.bcc245b24eba@nixpkgs.nixlore.dev>
+In-Reply-To: <42012@nixpkgs.nixlore.dev>
+References: <42012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42012/commits/bcc245b24eba5540e6b8def735b4f60e185559ef
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,29 @@ These checks were done:
 - found 0.5.1 with grep in /nix/store/6g40ly4agw1h9kvb3cl6yf0g3swi95fc-grantlee-0.5.1
 - directory tree listing: https://gist.github.com/e74be5a3f1cab3f4f9f9a56612731410
 - du listing: https://gist.github.com/6e697a1e258b3e9e42c164a437f319f2
-
-
-meta.description for grantlee is: '"Qt4 port of Django template system"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout bcc245b24eba5540e6b8def735b4f60e185559ef && nix-shell --pure -I nixpkgs=. -p grantlee
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42012
-base-commit: a87b177be9aeb74f1b893a8aff98edda5320e119
+ pkgs/development/libraries/grantlee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/grantlee/default.nix b/pkgs/development/libraries/grantlee/default.nix
+index 3944d2ecab69..9dde67b5c795 100644
+--- a/pkgs/development/libraries/grantlee/default.nix
++++ b/pkgs/development/libraries/grantlee/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, qt4, cmake }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "grantlee-0.4.0";
++  name = "grantlee-0.5.1";
+ 
+ # Upstream download server has country code firewall, so I made a mirror.
+   src = fetchurl {
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+       "http://downloads.grantlee.org/${name}.tar.gz"
+       "http://www.loegria.net/grantlee/${name}.tar.gz"
+     ];
+-    sha256 = "0gqdckxx45qmyixyz5d7ipcqq2dw26r71m2fpsrlnh4j2c9di8hk";
++    sha256 = "1b501xbimizmbmysl1j5zgnp48qw0r2r7lhgmxvzhzlv9jzhj60r";
+   };
+ 
+   buildInputs = [ cmake qt4 ];
