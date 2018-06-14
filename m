@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes-helm: 2.9.0 -> 2.9.1
-Date: Thu, 14 Jun 2018 12:13:26 +0000
-Message-ID: <42002.c397272514@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jun 2018 12:18:22 +0000
+Message-ID: <42002.c397273678@nixpkgs.nixlore.dev>
 In-Reply-To: <42002@nixpkgs.nixlore.dev>
 References: <42002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42002#issuecomment-397272514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42002#issuecomment-397273678
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42002&attempt_id=c6a20bcc-d11b-4bec-b792-0c5da75aeaef)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42002&attempt_id=117cc5db-f0fb-4784-a5ad-967361515bdc)
 
 Attempted: kubernetes-helm
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/c0k1jwy379s0r4sip1jbv7pnp2dl17fj-kubectl-1.10.4' from 'https://cache.nixos.org'...
-building '/nix/store/sw0fahcz727j11k0ylrraw7qjm3nbi61-helm-v2.9.1-darwin-amd64.tar.gz.drv'...
-
-trying https://kubernetes-helm.storage.googleapis.com/helm-v2.9.1-darwin-amd64.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 9472k  100 9472k    0     0  5173k      0  0:00:01  0:00:01 --:--:-- 5170k
-fixed-output derivation produced path '/nix/store/c6if9yyahcai2fm5qs25cjfqi6hvzyk9-helm-v2.9.1-darwin-amd64.tar.gz' with sha256 hash '1jzgy641hm3khj0bakfbr5wd5zl3s7w5jb622fjv2jxwmnv7dxiv' instead of the expected hash '0smwhj4pmd4k7csz82akbkrkb0j2jxnmb33ifhkqw7n33jhl3aqp'
-cannot build derivation '/nix/store/a175r84jkks8bx8x6mfamld949jzzm6f-helm-2.9.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/a175r84jkks8bx8x6mfamld949jzzm6f-helm-2.9.1.drv' failed
+patching script interpreter paths in /nix/store/rb8w8xah34pgr4gk202kcr0hk9gyjc9q-kubectl-1.10.4-pause
+checking for references to /build in /nix/store/rb8w8xah34pgr4gk202kcr0hk9gyjc9q-kubectl-1.10.4-pause...
+building '/nix/store/87fp6nv399d67q7g0a1m92hgr01wm9bw-helm-2.9.1.drv'...
+building
+installing
+linux-amd64/
+linux-amd64/README.md
+linux-amd64/helm
+linux-amd64/LICENSE
+/nix/store/clpdnyjaysh2i2h1xjilxryzzb5ywp7y-helm-2.9.1
 ```
