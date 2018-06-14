@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cppcms: 1.0.5 -> 1.2.1
-Date: Thu, 14 Jun 2018 15:43:02 +0000
-Message-ID: <42024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cppcms: 1.0.5 -> 1.2.1
+Date: Thu, 14 Jun 2018 15:43:03 +0000
+Message-ID: <42024.patch.7da5dd5b7bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <42024@nixpkgs.nixlore.dev>
+References: <42024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42024/commits/7da5dd5b7bf2dcf9250771482dcdd398621cdc07
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,25 @@ These checks were done:
 - found 1.2.1 with grep in /nix/store/9rzm8kp5fc4w1n4iygff2fl9i9l47n83-cppcms-1.2.1
 - directory tree listing: https://gist.github.com/d1f2849fe9d35b02a9db07f7d396c6a7
 - du listing: https://gist.github.com/f5c96329d8e59da59472edbaf149d83d
-
-
-meta.description for cppcms is: '"High Performance C++ Web Framework"'.
-
-cc @juliendehos for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7da5dd5b7bf2dcf9250771482dcdd398621cdc07 && nix-shell --pure -I nixpkgs=. -p cppcms
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42024
-base-commit: e921a05febccbafa463be3a95bf2ff98811010e1
+ pkgs/development/libraries/cppcms/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/cppcms/default.nix b/pkgs/development/libraries/cppcms/default.nix
+index 6dc496d0e5aa..a2493e55fb0b 100644
+--- a/pkgs/development/libraries/cppcms/default.nix
++++ b/pkgs/development/libraries/cppcms/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cppcms-${version}";
+-  version = "1.0.5";
++  version = "1.2.1";
+ 
+   src = fetchurl {
+       url = "mirror://sourceforge/cppcms/${name}.tar.bz2";
+-      sha256 = "0r8qyp102sq4lw8xhrjhan0dnslhsmxj4zs9jzlw75yagfbqbdl4";
++      sha256 = "0lmcdjzicmzhnr8pa0q3f5lgapz2cnh9w0dr56i4kj890iqwgzhh";
+   };
+ 
+   enableParallelBuilding = true;
