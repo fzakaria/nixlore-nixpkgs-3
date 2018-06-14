@@ -1,37 +1,31 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pass: 1.7.1 -> 1.7.2
-Date: Thu, 14 Jun 2018 21:16:24 +0000
-Message-ID: <42049.patch.d55f7d3cb304@nixpkgs.nixlore.dev>
-In-Reply-To: <42049@nixpkgs.nixlore.dev>
-References: <42049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.10.2 -> 1.10.3
+Date: Thu, 14 Jun 2018 21:16:27 +0000
+Message-ID: <42018.c397441032@nixpkgs.nixlore.dev>
+In-Reply-To: <42018@nixpkgs.nixlore.dev>
+References: <42018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42049/commits/d55f7d3cb30401c3eebcc257d9876912416ba716
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42018#issuecomment-397441032
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42018&attempt_id=0d1697cc-d07f-4d44-99b7-aed216e03d91)
 
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index 5ce0ce0dbc21..37efbd80fbbe 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -29,12 +29,12 @@ let
-     };
- 
-   generic = extensionsEnv: extraPassthru: stdenv.mkDerivation rec {
--    version = "1.7.1";
-+    version = "1.7.2";
-     name    = "password-store-${version}";
- 
-     src = fetchurl {
-       url    = "http://git.zx2c4.com/password-store/snapshot/${name}.tar.xz";
--      sha256 = "0scqkpll2q8jhzcgcsh9kqz0gwdpvynivqjmmbzax2irjfaiklpn";
-+      sha256 = "1sl0d7nc85c6c2bmmmyb8rpmn47vhkj831l153mjlkawjvhwas27";
-     };
- 
-     patches = [ ./set-correct-program-name-for-sleep.patch
+Attempted: go
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/wlyjnzngcfc4ifzwz9ddk7jhz8yl1s4z-python2.7-hg-git-0.8.11.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/41zqpygnf8wv43pz4vn3qbngmc0firj9-Librpcsvc-osx-10.11.6.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/wzjb0p2d29x4wmkwfxxywd95skx3qd12-mercurial-4.5.2.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/gf92baqka6b11z51pffw6l6vkyh6jqx5-top-osx-10.11.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/zadmqq6ydvgr0p63v63bvrm6gxg30dl0-system_cmds-osx-10.11.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/xv2a033hi32j0a3damrgd40ccqqf9pny-top-1003.1-2008.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/nj0ipjsnyg8aximkv0myy1063gs0zlb6-sysctl-1003.1-2008.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/4pr8ja3bz1d3xhk7hwfvldfrwaqbflpv-procps-compat-1003.1-2008.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/y5awmdmfb7h5fb1xnzjg7r6a98h9mv52-go-1.10.3.drv': 10 dependencies couldn't be built
+error: build of '/nix/store/y5awmdmfb7h5fb1xnzjg7r6a98h9mv52-go-1.10.3.drv' failed
+```
