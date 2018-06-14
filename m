@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libndp: 1.6 -> 1.7
-Date: Thu, 14 Jun 2018 11:35:41 +0000
-Message-ID: <42003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libndp: 1.6 -> 1.7
+Date: Thu, 14 Jun 2018 11:35:42 +0000
+Message-ID: <42003.patch.a390573579ee@nixpkgs.nixlore.dev>
+In-Reply-To: <42003@nixpkgs.nixlore.dev>
+References: <42003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42003/commits/a390573579eef0b8b40fe4caeeb4fe23ebaadcfc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.7 with grep in /nix/store/772l53fskv0f58v9bqlszf6ggymdzczf-libndp-1.7
 - directory tree listing: https://gist.github.com/7b9d9ce7d36f0cafaa401244d6a6230f
 - du listing: https://gist.github.com/b53fc0582f55a83e692df8f85c980447
-
-
-meta.description for libndp is: '"Library for Neighbor Discovery Protocol"'.
-
-cc @lethalman for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a390573579eef0b8b40fe4caeeb4fe23ebaadcfc && nix-shell --pure -I nixpkgs=. -p libndp
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42003
-base-commit: cebda2ffd0a1216f26585746b14f06467af69cfd
+ pkgs/development/libraries/libndp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libndp/default.nix b/pkgs/development/libraries/libndp/default.nix
+index 888fe423b47c..78304246f12b 100644
+--- a/pkgs/development/libraries/libndp/default.nix
++++ b/pkgs/development/libraries/libndp/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libndp-1.6";
++  name = "libndp-1.7";
+ 
+   src = fetchurl {
+     url = "http://libndp.org/files/${name}.tar.gz";
+-    sha256 = "03mczwrxqbp54msafxzzyhaazkvjdwm2kipjkrb5xg8kw22glz8c";
++    sha256 = "1dlinhl39va00v55qygjc9ap77yqf7xvn4rwmvdr49xhzzxhlj1c";
+   };
+ 
+   meta = with stdenv.lib; {
