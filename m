@@ -1,15 +1,31 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skydive: init at 0.17.0
-Date: Thu, 14 Jun 2018 13:31:58 +0000
-Message-ID: <42010.c397296984@nixpkgs.nixlore.dev>
-In-Reply-To: <42010@nixpkgs.nixlore.dev>
-References: <42010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnftnl: 1.1.0 -> 1.1.1
+Date: Thu, 14 Jun 2018 13:34:49 +0000
+Message-ID: <41995.c397297903@nixpkgs.nixlore.dev>
+In-Reply-To: <41995@nixpkgs.nixlore.dev>
+References: <41995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42010#issuecomment-397296984
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41995#issuecomment-397297903
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build skydive
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41995&attempt_id=a99b8e3a-4ded-4484-80ed-31af17ddaa3b)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: libnftnl
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
