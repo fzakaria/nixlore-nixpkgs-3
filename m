@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.10.3 -> 1.11.0
-Date: Thu, 14 Jun 2018 13:42:55 +0000
-Message-ID: <41996.c397300433@nixpkgs.nixlore.dev>
-In-Reply-To: <41996@nixpkgs.nixlore.dev>
-References: <41996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libndp: 1.6 -> 1.7
+Date: Thu, 14 Jun 2018 13:43:23 +0000
+Message-ID: <42003.c397300570@nixpkgs.nixlore.dev>
+In-Reply-To: <42003@nixpkgs.nixlore.dev>
+References: <42003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41996#issuecomment-397300433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42003#issuecomment-397300570
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41996&attempt_id=66414f19-5a5c-4dd2-b6b2-d9d03cbab163)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42003&attempt_id=32dc3df3-1102-401c-88e2-4db96135b73d)
 
-Attempted: libinput
+Attempted: libndp
 
 Partial log (click to expand)
 ```
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6yrivgqy2v0i7ih2q272nr5j30q1zhl4-mtdev-1.1.5
-shrinking /nix/store/6yrivgqy2v0i7ih2q272nr5j30q1zhl4-mtdev-1.1.5/bin/mtdev-test
-shrinking /nix/store/6yrivgqy2v0i7ih2q272nr5j30q1zhl4-mtdev-1.1.5/lib/libmtdev.so.1.0.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/hpynk3mbdaldqz2fhs4s0x0dv2mdsk39-libndp-1.7
+shrinking /nix/store/hpynk3mbdaldqz2fhs4s0x0dv2mdsk39-libndp-1.7/bin/ndptool
+shrinking /nix/store/hpynk3mbdaldqz2fhs4s0x0dv2mdsk39-libndp-1.7/lib/libndp.so.0.1.1
+gzipping man pages under /nix/store/hpynk3mbdaldqz2fhs4s0x0dv2mdsk39-libndp-1.7/share/man/
 strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6yrivgqy2v0i7ih2q272nr5j30q1zhl4-mtdev-1.1.5/lib  /nix/store/6yrivgqy2v0i7ih2q272nr5j30q1zhl4-mtdev-1.1.5/bin
-patching script interpreter paths in /nix/store/6yrivgqy2v0i7ih2q272nr5j30q1zhl4-mtdev-1.1.5
-checking for references to /build in /nix/store/6yrivgqy2v0i7ih2q272nr5j30q1zhl4-mtdev-1.1.5...
-cannot build derivation '/nix/store/jdin2rymz70wkg0fpr89ni9ng2cf3s6m-libinput-1.11.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/jdin2rymz70wkg0fpr89ni9ng2cf3s6m-libinput-1.11.0.drv' failed
+stripping (with command strip and flags -S) in /nix/store/hpynk3mbdaldqz2fhs4s0x0dv2mdsk39-libndp-1.7/lib  /nix/store/hpynk3mbdaldqz2fhs4s0x0dv2mdsk39-libndp-1.7/bin
+patching script interpreter paths in /nix/store/hpynk3mbdaldqz2fhs4s0x0dv2mdsk39-libndp-1.7
+checking for references to /build in /nix/store/hpynk3mbdaldqz2fhs4s0x0dv2mdsk39-libndp-1.7...
+/nix/store/hpynk3mbdaldqz2fhs4s0x0dv2mdsk39-libndp-1.7
 ```
