@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] balsa: 2.5.5 -> 2.5.6
-Date: Thu, 14 Jun 2018 22:20:37 +0000
-Message-ID: <42054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] balsa: 2.5.5 -> 2.5.6
+Date: Thu, 14 Jun 2018 22:20:38 +0000
+Message-ID: <42054.patch.2c17abe5b8de@nixpkgs.nixlore.dev>
+In-Reply-To: <42054@nixpkgs.nixlore.dev>
+References: <42054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42054/commits/2c17abe5b8de73e82146fd6f2fdb49ae6505c764
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,25 @@ These checks were done:
 - found 2.5.6 with grep in /nix/store/1hgx73336q1zhd8r95wv2kicf6a2jmby-balsa-2.5.6
 - directory tree listing: https://gist.github.com/8c38ffd6950508c78fde54f6f3530673
 - du listing: https://gist.github.com/2156c87e8b84b7a84f6d6f4c4a7b8ebb
-
-
-meta.description for balsa is: '"An e-mail client for GNOME"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2c17abe5b8de73e82146fd6f2fdb49ae6505c764 && nix-shell --pure -I nixpkgs=. -p balsa
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42054
-base-commit: 493ce3b2c4c4a758818e0f90c61c39f550ec0f0e
+ pkgs/applications/networking/mailreaders/balsa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/balsa/default.nix b/pkgs/applications/networking/mailreaders/balsa/default.nix
+index 762c6222b58e..571a48951477 100644
+--- a/pkgs/applications/networking/mailreaders/balsa/default.nix
++++ b/pkgs/applications/networking/mailreaders/balsa/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "balsa-${version}";
+-  version = "2.5.5";
++  version = "2.5.6";
+ 
+   src = fetchurl {
+     url = "https://pawsa.fedorapeople.org/balsa/${name}.tar.bz2";
+-    sha256 = "0p4w81wvdxqhynkninzglsgqk6920x1zif2zmw8bml410lav2azz";
++    sha256 = "17k6wcsl8gki7cskr3hhmfj6n54rha8ca3b6fzd8blsl5shsankx";
+   };
+ 
+   nativeBuildInputs = [
