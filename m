@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gloox: 1.0.20 -> 1.0.21
-Date: Thu, 14 Jun 2018 14:52:29 +0000
-Message-ID: <42017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gloox: 1.0.20 -> 1.0.21
+Date: Thu, 14 Jun 2018 14:52:30 +0000
+Message-ID: <42017.patch.416f19c3c6df@nixpkgs.nixlore.dev>
+In-Reply-To: <42017@nixpkgs.nixlore.dev>
+References: <42017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42017/commits/416f19c3c6df6069e1833c42a30e53643af52266
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,28 @@ These checks were done:
 - found 1.0.21 with grep in /nix/store/rg6j9bzijkaszmpx52svk4bvykyykg3q-gloox-1.0.21
 - directory tree listing: https://gist.github.com/5bef3984f748d0cbcde9459c30cce4ac
 - du listing: https://gist.github.com/d53e4a8bbd0eeed46b31f97084f775c9
-
-
-meta.description for gloox is: '"A portable high-level Jabber/XMPP library for C++"'.
-
-cc @fuuzetsu for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 416f19c3c6df6069e1833c42a30e53643af52266 && nix-shell --pure -I nixpkgs=. -p gloox
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42017
-base-commit: a87b177be9aeb74f1b893a8aff98edda5320e119
+ pkgs/development/libraries/gloox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gloox/default.nix b/pkgs/development/libraries/gloox/default.nix
+index 9ce47ec2f1a2..b6de369a1ec3 100644
+--- a/pkgs/development/libraries/gloox/default.nix
++++ b/pkgs/development/libraries/gloox/default.nix
+@@ -11,14 +11,14 @@ assert idnSupport -> libidn != null;
+ with stdenv.lib;
+ 
+ let
+-  version = "1.0.20";
++  version = "1.0.21";
+ in
+ stdenv.mkDerivation rec {
+   name = "gloox-${version}";
+ 
+   src = fetchurl {
+     url = "http://camaya.net/download/gloox-${version}.tar.bz2";
+-    sha256 = "1a6yhs42wcdm8az3983m3lx4d9296bw0amz5v3b4012g1xn0hhq2";
++    sha256 = "1k57qgif1yii515m6jaqaibkdysfab6394bpawd2l67321f1a4rw";
+   };
+ 
+   buildInputs = [ ]
