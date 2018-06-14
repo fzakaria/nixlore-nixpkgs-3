@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] speedtest-cli: 2.0.1 -> 2.0.2
-Date: Thu, 14 Jun 2018 04:11:27 +0000
-Message-ID: <41957.c397164769@nixpkgs.nixlore.dev>
+Date: Thu, 14 Jun 2018 04:11:41 +0000
+Message-ID: <41957.c397164807@nixpkgs.nixlore.dev>
 In-Reply-To: <41957@nixpkgs.nixlore.dev>
 References: <41957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41957#issuecomment-397164769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41957#issuecomment-397164807
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41957&attempt_id=6b952670-aa46-4298-a4d4-ba7f5acb9eef)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41957&attempt_id=b1d98194-8ad8-4c3d-9af9-7ef6fcf8d9a5)
 
 Attempted: speedtest-cli
 
@@ -27,5 +27,5 @@ running build_ext
 Ran 0 tests in 0.000s
 
 OK
-/nix/store/r8inhzhd5sz16nxrj2ws0bmlcji1vh9m-speedtest-cli-2.0.2
+/nix/store/jmlzgqagi1326g2lwdm76xp97bqn56zk-speedtest-cli-2.0.2
 ```
