@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ace: 6.4.8 -> 6.5.0
-Date: Thu, 14 Jun 2018 20:00:19 +0000
-Message-ID: <42038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ace: 6.4.8 -> 6.5.0
+Date: Thu, 14 Jun 2018 20:00:20 +0000
+Message-ID: <42038.patch.e6dcec1812a7@nixpkgs.nixlore.dev>
+In-Reply-To: <42038@nixpkgs.nixlore.dev>
+References: <42038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42038/commits/e6dcec1812a79cb742d5005fc8f4b345aa3ab5d0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 6.5.0 with grep in /nix/store/4fh87988qw0bjzks9cy73ly1np8bkkn3-ace-6.5.0
 - directory tree listing: https://gist.github.com/fa80e4b2dda282f3a3dc47a359985002
 - du listing: https://gist.github.com/35c8e366656494975834ec145335d2f5
-
-
-meta.description for ace is: '"ADAPTIVE Communication Environment"'.
-
-cc @nico202 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e6dcec1812a79cb742d5005fc8f4b345aa3ab5d0 && nix-shell --pure -I nixpkgs=. -p ace
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42038
-base-commit: 4ad049fba0f2507cfc3c6effbbf002eea1a48637
+ pkgs/development/libraries/ace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ace/default.nix b/pkgs/development/libraries/ace/default.nix
+index e428b9a8c785..d1ddb17ba2fc 100644
+--- a/pkgs/development/libraries/ace/default.nix
++++ b/pkgs/development/libraries/ace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ace-${version}";
+-  version = "6.4.8";
++  version = "6.5.0";
+ 
+   src = fetchurl {
+     url = "http://download.dre.vanderbilt.edu/previous_versions/ACE-${version}.tar.bz2";
+-    sha256 = "190cyfs2najph2yycyj8abzddwa8s4wx8lx38iv237plwfl2308g";
++    sha256 = "0mzkyn7bjw3h8q22ajg765dflwxnsz6b20ql23gcbqkxfjvvdyyv";
+   };
+ 
+   enableParallelBuilding = true;
