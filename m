@@ -1,27 +1,44 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: Allow building systemd without libmicrohttpd
-Date: Thu, 14 Jun 2018 05:58:59 +0000
-Message-ID: <41970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: Allow building systemd without libmicrohttpd
+Date: Thu, 14 Jun 2018 05:59:00 +0000
+Message-ID: <41970.patch.76c4c7b9de89@nixpkgs.nixlore.dev>
+In-Reply-To: <41970@nixpkgs.nixlore.dev>
+References: <41970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41970/commits/76c4c7b9de8930d82af8064d2abde5f3b492cb0a
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41970
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ nixos/modules/system/boot/systemd.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index d2fe33488a7a..2a4f57fc90b6 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -70,8 +70,6 @@ let
+       "systemd-journald.socket"
+       "systemd-journald.service"
+       "systemd-journal-flush.service"
+-      "systemd-journal-gatewayd.socket"
+-      "systemd-journal-gatewayd.service"
+       "systemd-journal-catalog-update.service"
+       "systemd-journald-audit.socket"
+       "systemd-journald-dev-log.socket"
+@@ -160,8 +158,10 @@ let
+       "systemd-binfmt.service"
+       "systemd-exit.service"
+       "systemd-update-done.service"
+-    ]
+-    ++ cfg.additionalUpstreamSystemUnits;
++    ] ++ optionals config.services.journald.enableHttpGateway [
++      "systemd-journal-gatewayd.socket"
++      "systemd-journal-gatewayd.service"
++    ] ++ cfg.additionalUpstreamSystemUnits;
+ 
+   upstreamSystemWants =
+     [ "sysinit.target.wants"
