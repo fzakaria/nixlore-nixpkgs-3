@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-iris: 3.20.0 -> 3.21.1
-Date: Thu, 14 Jun 2018 08:51:38 +0000
-Message-ID: <41982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-iris: 3.20.0 -> 3.21.1
+Date: Thu, 14 Jun 2018 08:51:39 +0000
+Message-ID: <41982.patch.0da8196d1f65@nixpkgs.nixlore.dev>
+In-Reply-To: <41982@nixpkgs.nixlore.dev>
+References: <41982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41982/commits/0da8196d1f65187572f3a61a57d543bb0178f5d3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 3.21.1 with grep in /nix/store/ydhbxhldy8a9n64r8if9zy4ricl4in20-Mopidy-Iris-3.21.1
 - directory tree listing: https://gist.github.com/3ad4fbaeff603abf3078d8371547dbb4
 - du listing: https://gist.github.com/bcb4096a10cef861d8bcf1f384c7ae3e
-
-
-meta.description for mopidy-iris is: '"A fully-functional Mopidy web client encompassing Spotify and many other backends"'.
-
-cc @rvolosatovs for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 0da8196d1f65187572f3a61a57d543bb0178f5d3 && nix-shell --pure -I nixpkgs=. -p mopidy-iris
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41982
-base-commit: 2e36e26a8009527c7be25e51912c68154a1476e0
+ pkgs/applications/audio/mopidy/iris.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
+index dcd2d6f5f5ae..220ec80834ab 100644
+--- a/pkgs/applications/audio/mopidy/iris.nix
++++ b/pkgs/applications/audio/mopidy/iris.nix
+@@ -2,11 +2,11 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "Mopidy-Iris";
+-  version = "3.20.0";
++  version = "3.21.1";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1fva5ysik3af3x74l6059ngwsxrk9g6ml47wr5ck536k66i025ar";
++    sha256 = "10d97rkqk5qbrninrahn0gr90yd47ivw2zafb24sp7a2g0mm07md";
+   };
+ 
+   propagatedBuildInputs = [
