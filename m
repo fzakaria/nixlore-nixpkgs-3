@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picard-tools: 2.18.5 -> 2.18.7
-Date: Thu, 14 Jun 2018 06:29:04 +0000
-Message-ID: <41975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picard-tools: 2.18.5 -> 2.18.7
+Date: Thu, 14 Jun 2018 06:29:05 +0000
+Message-ID: <41975.patch.34624ffeead4@nixpkgs.nixlore.dev>
+In-Reply-To: <41975@nixpkgs.nixlore.dev>
+References: <41975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41975/commits/34624ffeead4c7e304b43954e154df908401866b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 2.18.7 with grep in /nix/store/siklhy9pl9xl9cq3nlqhln038554h72g-picard-tools-2.18.7
 - directory tree listing: https://gist.github.com/a49ed5f2ff312ce6180174183901e38f
 - du listing: https://gist.github.com/243f4d89d2100ef27d332e3562d5f173
-
-
-meta.description for picard-tools is: '"Tools for high-throughput sequencing (HTS) data and formats such as SAM/BAM/CRAM and VCF."'.
-
-cc @jbedo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 34624ffeead4c7e304b43954e154df908401866b && nix-shell --pure -I nixpkgs=. -p picard-tools
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41975
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/applications/science/biology/picard-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/picard-tools/default.nix b/pkgs/applications/science/biology/picard-tools/default.nix
+index 555542b76318..830f4af514a5 100644
+--- a/pkgs/applications/science/biology/picard-tools/default.nix
++++ b/pkgs/applications/science/biology/picard-tools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "picard-tools-${version}";
+-  version = "2.18.5";
++  version = "2.18.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/broadinstitute/picard/releases/download/${version}/picard.jar";
+-    sha256 = "1lk1qnwc2gwjh8js3rx4qayan5157an6yzxnhija6kqgrxv58f11";
++    sha256 = "00p5wmd3kb7pr3yvsqz660fsk845dwgj76bllwjfrbiscjdyhy9f";
+   };
+ 
+   buildInputs = [ jre makeWrapper ];
