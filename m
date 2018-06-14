@@ -1,19 +1,31 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdfonts: can be built on hydra?
-Date: Thu, 14 Jun 2018 09:56:42 +0000
-Message-ID: <41987.c397240202@nixpkgs.nixlore.dev>
-In-Reply-To: <41987@nixpkgs.nixlore.dev>
-References: <41987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-settings-daemon: 1.20.1 -> 1.20.3
+Date: Thu, 14 Jun 2018 09:57:45 +0000
+Message-ID: <41985.c397240496@nixpkgs.nixlore.dev>
+In-Reply-To: <41985@nixpkgs.nixlore.dev>
+References: <41985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41987#issuecomment-397240202
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41985#issuecomment-397240496
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tip, I'd try it.
-The problem is that I have 4Gb in my /tmp, nerdfonts is ~2Gb zip download and after the download unpacks it, so I run out of space. I was able to build it on another computer, and using a local nix cache I can install it on the old computer.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41985&attempt_id=3eef84c2-0f48-4b4e-a2a4-44944c197413)
 
-Anyways, if the hydra capacity is still the same, feel free to close this PR. 
-Thanks for your answer!
+Attempted: mate.mate-settings-daemon
+
+Partial log (click to expand)
+```
+shrinking /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/lib/mate-settings-daemon/liba11y-keyboard.so
+shrinking /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/libexec/.mate-settings-daemon-wrapped
+shrinking /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/libexec/.msd-datetime-mechanism-wrapped
+shrinking /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/libexec/.msd-locate-pointer-wrapped
+gzipping man pages under /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/share/man/
+strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/lib  /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/libexec
+patching script interpreter paths in /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3
+checking for references to /build in /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3...
+/nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3
+```
