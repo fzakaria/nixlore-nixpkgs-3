@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s3backer: 1.4.3 -> 1.5.0
-Date: Thu, 14 Jun 2018 03:58:13 +0000
-Message-ID: <41959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s3backer: 1.4.3 -> 1.5.0
+Date: Thu, 14 Jun 2018 03:58:14 +0000
+Message-ID: <41959.patch.aa754825e75b@nixpkgs.nixlore.dev>
+In-Reply-To: <41959@nixpkgs.nixlore.dev>
+References: <41959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41959/commits/aa754825e75bbf678df94ef43f044213df8b3f6c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,24 @@ These checks were done:
 - found 1.5.0 with grep in /nix/store/6lsma6d012qscsg8r5gcigk58f1bs93j-s3backer-1.5.0
 - directory tree listing: https://gist.github.com/70ca4de57ddd45b85eceae64476f7125
 - du listing: https://gist.github.com/d5deb0dd7314e7a74448e9af05d695e0
-
-
-meta.description for s3backer is: '"FUSE-based single file backing store via Amazon S3"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout aa754825e75bbf678df94ef43f044213df8b3f6c && nix-shell --pure -I nixpkgs=. -p s3backer
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41959
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/tools/filesystems/s3backer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/s3backer/default.nix b/pkgs/tools/filesystems/s3backer/default.nix
+index 1007d04036e2..16ecb1c9d153 100644
+--- a/pkgs/tools/filesystems/s3backer/default.nix
++++ b/pkgs/tools/filesystems/s3backer/default.nix
+@@ -4,10 +4,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "s3backer-${version}";
+-  version = "1.4.3";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0fhkha5kap8dji3iy48cbszhq83b2anssscgjj9d5dsl5dj57zak";
++    sha256 = "0pmszcnnlqyysljfyysd6jsvdz7fqgbk8z4vnkmda5dwwcm8b8fs";
+     rev = version;
+     repo = "s3backer";
+     owner = "archiecobbs";
