@@ -1,46 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geogebra: 5-0-444-0 -> 5-0-472-0
-Date: Thu, 14 Jun 2018 10:02:07 +0000
-Message-ID: <41990.patch.3d7cf0c9b6a8@nixpkgs.nixlore.dev>
-In-Reply-To: <41990@nixpkgs.nixlore.dev>
-References: <41990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.26.2 -> 0.27
+Date: Thu, 14 Jun 2018 10:08:57 +0000
+Message-ID: <41986.c397243458@nixpkgs.nixlore.dev>
+In-Reply-To: <41986@nixpkgs.nixlore.dev>
+References: <41986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41990/commits/3d7cf0c9b6a80f398c454ac5bf5cfc4cff7460f7
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41986#issuecomment-397243458
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to the latest version available.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41986&attempt_id=e3658fa5-4e56-459c-9d6d-ae8e30dd66cc)
 
-Also tested the `web.archive.org` backup to avoid broken downloads when
-the tarball is removed from the official download mirror.
----
- pkgs/applications/science/math/geogebra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Attempted: notmuch
 
-diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
-index 9e2c55d567cb..755a60940388 100644
---- a/pkgs/applications/science/math/geogebra/default.nix
-+++ b/pkgs/applications/science/math/geogebra/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   name = "geogebra-${version}";
--  version = "5-0-444-0";
-+  version = "5-0-472-0";
- 
-   preferLocalBuild = true;
- 
-   src = fetchurl {
-     urls = [
-       "https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
--      "http://web.archive.org/web/20180325075100/http://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
-+      "http://web.archive.org/https://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2"
-     ];
--    sha256 = "1x2h40m62zbhmy42hln5gjj3fwk4b6803v3k9agpv5c6j468sq0p";
-+    sha256 = "1f56k5r5wf2l27sgp2vjpvx7wl72gizwxs0a6hngk15nzzka87v9";
-   };
- 
-   srcIcon = fetchurl {
+Partial log (click to expand)
+```
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27/lib/libnotmuch.5.2.0.dylib: fixing dylib
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27/lib/libnotmuch.5.2.0.dylib: fixing dylib
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27/lib/libnotmuch.5.2.0.dylib: fixing dylib
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27/lib/libnotmuch.5.2.0.dylib: fixing dylib
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27/lib/libnotmuch.5.2.0.dylib: fixing dylib
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27/lib/libnotmuch.5.2.0.dylib: fixing dylib
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27/lib/libnotmuch.5.2.0.dylib: fixing dylib
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27/lib/libnotmuch.5.2.0.dylib: fixing dylib
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27/lib/libnotmuch.5.2.0.dylib: fixing dylib
+/nix/store/2shrcazwzzsvx9rdmiiwmp1106xz7fyl-notmuch-0.27
+```
