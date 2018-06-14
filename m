@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nsd: 4.1.21 -> 4.1.22
-Date: Thu, 14 Jun 2018 07:31:42 +0000
-Message-ID: <41979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nsd: 4.1.21 -> 4.1.22
+Date: Thu, 14 Jun 2018 07:31:43 +0000
+Message-ID: <41979.patch.a85927902803@nixpkgs.nixlore.dev>
+In-Reply-To: <41979@nixpkgs.nixlore.dev>
+References: <41979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41979/commits/a8592790280302c510c5518aa8aa7b7d249988e1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,25 @@ These checks were done:
 - found 4.1.22 with grep in /nix/store/cv3f36znw2zrckq1082wjf6j7vr5yzyg-nsd-4.1.22
 - directory tree listing: https://gist.github.com/ec1aa618f9ae7b813590da95020758aa
 - du listing: https://gist.github.com/8277d4bf5e8944c2b6396fb624e08250
-
-
-meta.description for nsd is: '"Authoritative only, high performance, simple and open source name server"'.
-
-cc @hrdinka for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a8592790280302c510c5518aa8aa7b7d249988e1 && nix-shell --pure -I nixpkgs=. -p nsd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41979
-base-commit: f784a8d925ba02ce8972db7eaeb844eb15d624ab
+ pkgs/servers/dns/nsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
+index c1c0d4e425c2..63e4f3baa8f4 100644
+--- a/pkgs/servers/dns/nsd/default.nix
++++ b/pkgs/servers/dns/nsd/default.nix
+@@ -15,11 +15,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "nsd-4.1.21";
++  name = "nsd-4.1.22";
+ 
+   src = fetchurl {
+     url = "http://www.nlnetlabs.nl/downloads/nsd/${name}.tar.gz";
+-    sha256 = "1gfjdgb5nc0nrbpdm36ngxml302khl2lnwkykl3q45byl0sbjn3q";
++    sha256 = "1704masmx77qcj7b7shzrmgp9hpf9vpd265cnvn3b2kn0mkyi1pi";
+   };
+ 
+   prePatch = ''
