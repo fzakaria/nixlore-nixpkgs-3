@@ -1,27 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin bootstrapping: Avoid overriding aliases for LLVM
-Date: Thu, 14 Jun 2018 21:15:11 +0000
-Message-ID: <42034.rc195573514@nixpkgs.nixlore.dev>
-In-Reply-To: <42034.rc195540722@nixpkgs.nixlore.dev>
-References: <42034@nixpkgs.nixlore.dev> <42034.rc195540722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pass: 1.7.1 -> 1.7.2
+Date: Thu, 14 Jun 2018 21:16:23 +0000
+Message-ID: <42049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42034#discussion_r195573514
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42049
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -272,13 +276,18 @@ in rec {
-> [...]
-> +        tools = super.llvmPackages_5.tools.extend (_: _: {
-> +          llvm = llvmPackages_5.llvm.override { inherit libcxxabi; };
-> +          clang-unwrapped = llvmPackages_5.clang-unwrapped.override { llvm = self.llvmPackages_5.llvm; };
-> +        });
-> +        libraries = super.llvmPackages_5.libraries.extend (_: _: {
-> +          inherit (llvmPackages_5) libcxx libcxxabi;
-> +        });
-> +      in { inherit tools libraries; } // tools // libraries);
+###### Motivation for this change
+Pass 1.7.2 has a number of important changes and bug fixes, including a fix
+for CVE-2018-12356.
 
-Yeah, or just deprecate the versioned aliases and only expose attributes for the current version.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42049
+base-commit: 8e09a4b8812ad7860df10e1a2e41e8aee6f187b3
