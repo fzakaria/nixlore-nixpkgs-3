@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balsa: 2.5.5 -> 2.5.6
-Date: Thu, 14 Jun 2018 22:42:10 +0000
-Message-ID: <42054.c397460062@nixpkgs.nixlore.dev>
-In-Reply-To: <42054@nixpkgs.nixlore.dev>
-References: <42054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.8.2 -> 1.8.3
+Date: Thu, 14 Jun 2018 22:42:25 +0000
+Message-ID: <42044.c397460106@nixpkgs.nixlore.dev>
+In-Reply-To: <42044@nixpkgs.nixlore.dev>
+References: <42044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42054#issuecomment-397460062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42044#issuecomment-397460106
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42054&attempt_id=eae8222b-e43b-4531-a49c-35509c5a548d)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42044&attempt_id=ef51cb27-82e5-417c-bdfc-d93ef2185141)
 
-Attempted: balsa
+Attempted: libgcrypt
 
 Partial log (click to expand)
 ```
-Call Stack (most recent call first):
-  CMakeLists.txt:13 (project)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-webkitgtk-2.20.3.drv-0/webkitgtk-2.20.3/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-webkitgtk-2.20.3.drv-0/webkitgtk-2.20.3/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/490j3zv9mzc81mb5znwhyyhcl8216qi5-webkitgtk-2.20.3.drv' failed with exit code 1
-cannot build derivation '/nix/store/v5078vbq0g402jliirl2prridhmp3v4p-balsa-2.5.6.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/v5078vbq0g402jliirl2prridhmp3v4p-balsa-2.5.6.drv' failed
+make[2]: Entering directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/doc'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/doc'
+make[1]: Leaving directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/doc'
+Making check in tests
+make[1]: Entering directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/tests'
+make  check-TESTS
+make[2]: Entering directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/tests'
+building of '/nix/store/nh2r6x98v1v3w5sy24wgnjc41yq53y0s-libgcrypt-1.8.3.drv' timed out after 1800 seconds
+error: build of '/nix/store/nh2r6x98v1v3w5sy24wgnjc41yq53y0s-libgcrypt-1.8.3.drv' failed
 ```
