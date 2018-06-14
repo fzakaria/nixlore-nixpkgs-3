@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfilezilla: 0.12.2 -> 0.12.3
-Date: Thu, 14 Jun 2018 11:18:13 +0000
-Message-ID: <42001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfilezilla: 0.12.2 -> 0.12.3
+Date: Thu, 14 Jun 2018 11:18:14 +0000
+Message-ID: <42001.patch.b7446bedc830@nixpkgs.nixlore.dev>
+In-Reply-To: <42001@nixpkgs.nixlore.dev>
+References: <42001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42001/commits/b7446bedc83084532cb66fceefbc4088cff8342c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.12.3 with grep in /nix/store/lnachvvi16drxzbfhcn8qwq5y1b0zz7p-libfilezilla-0.12.3
 - directory tree listing: https://gist.github.com/7e151bf94cbf478496df9bee90494f78
 - du listing: https://gist.github.com/c3f30a344f3a9f315027869969153779
-
-
-meta.description for libfilezilla is: '"A modern C++ library, offering some basic functionality to build high-performing, platform-independent programs"'.
-
-cc @pSub for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b7446bedc83084532cb66fceefbc4088cff8342c && nix-shell --pure -I nixpkgs=. -p libfilezilla
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42001
-base-commit: aa84c80cbc568114ccccb636766176dc94ab5e11
+ pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index f3a6983acae2..a86cf9b935ce 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libfilezilla-${version}";
+-  version = "0.12.2";
++  version = "0.12.3";
+ 
+   src = fetchurl {
+     url = "http://download.filezilla-project.org/libfilezilla/${name}.tar.bz2";
+-    sha256 = "1v461hwdk74whp89s490dj1z18gfqf9bz9140m5f11rsvrpid33p";
++    sha256 = "1v606kcz2rdmmlwxrv3xvwh7ia1nh6jfc9bhjw2r4ai3rm16gch5";
+   };
+ 
+   meta = with stdenv.lib; {
