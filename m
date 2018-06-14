@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pommed_light: 1.50lw -> 1.51lw
-Date: Thu, 14 Jun 2018 09:04:28 +0000
-Message-ID: <37321.merged.1528967068@nixpkgs.nixlore.dev>
-In-Reply-To: <37321@nixpkgs.nixlore.dev>
-References: <37321@nixpkgs.nixlore.dev>
+Subject: Re: ghc cross-compilation and ghc-musl: notes, issues encountered, progress
+Date: Thu, 14 Jun 2018 20:22:57 +0000
+Message-ID: <37522.c397426381@nixpkgs.nixlore.dev>
+In-Reply-To: <37522@nixpkgs.nixlore.dev>
+References: <37522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37321
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37522#issuecomment-397426381
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 424d148ea6e264184e6141dcb201bacec5d4af7e.
+Definitely keep working on this -- based on this, I now managed to build a Haskell package with lots of dependencies (`stack`) fully statically: https://github.com/nh2/static-haskell-nix
