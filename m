@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smenu: 0.9.11 -> 0.9.13
-Date: Thu, 14 Jun 2018 03:43:46 +0000
-Message-ID: <41956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smenu: 0.9.11 -> 0.9.13
+Date: Thu, 14 Jun 2018 03:43:47 +0000
+Message-ID: <41956.patch.8890e540d91f@nixpkgs.nixlore.dev>
+In-Reply-To: <41956@nixpkgs.nixlore.dev>
+References: <41956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41956/commits/8890e540d91f819b6383249da9515ae3d71000db
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,28 @@ These checks were done:
 - found 0.9.13 with grep in /nix/store/d1fp4j713cffpq0kkvi90aqh0bh6pd4d-smenu-0.9.13
 - directory tree listing: https://gist.github.com/26b5e2b7abfe62fcfd01cdbf1c27f655
 - du listing: https://gist.github.com/ff013902ab9eca9065e3794daccf7700
-
-
-meta.description for smenu is: '"Terminal selection utility"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8890e540d91f819b6383249da9515ae3d71000db && nix-shell --pure -I nixpkgs=. -p smenu
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41956
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/tools/misc/smenu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/smenu/default.nix b/pkgs/tools/misc/smenu/default.nix
+index 77622ce8a1ea..30475047c4f7 100644
+--- a/pkgs/tools/misc/smenu/default.nix
++++ b/pkgs/tools/misc/smenu/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.9.11";
++  version = "0.9.13";
+   name = "smenu-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "p-gen";
+     repo   = "smenu";
+     rev    = "v${version}";
+-    sha256 = "1va5gsxniin02casgdrqxvpzccm0vwjiql60qrsvncrq6nm6bz0d";
++    sha256 = "0ixfl1dxkvmzb3xy6zs1x94hlf8y7zmd14gmb50rp7gb7ff1ivm5";
+   };
+ 
+   buildInputs = [ ncurses ];
