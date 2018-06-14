@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sssd: 1.16.1 -> 1.16.2
-Date: Thu, 14 Jun 2018 04:33:59 +0000
-Message-ID: <41963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sssd: 1.16.1 -> 1.16.2
+Date: Thu, 14 Jun 2018 04:34:00 +0000
+Message-ID: <41963.patch.3074c72c9ef2@nixpkgs.nixlore.dev>
+In-Reply-To: <41963@nixpkgs.nixlore.dev>
+References: <41963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41963/commits/3074c72c9ef2dacd51b379ce76edac8a0ca464e6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,25 +40,25 @@ These checks were done:
 - found 1.16.2 with grep in /nix/store/i0srimsn8chzyqblbf6jvzxndw0w35lg-sssd-1.16.2
 - directory tree listing: https://gist.github.com/842245741e6082400e50d4fd7e764d2c
 - du listing: https://gist.github.com/e4b7c96457a7134ffcc6ecf385b7c5c6
-
-
-meta.description for sssd is: '"System Security Services Daemon"'.
-
-cc @e-user for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3074c72c9ef2dacd51b379ce76edac8a0ca464e6 && nix-shell --pure -I nixpkgs=. -p sssd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41963
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/os-specific/linux/sssd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+index 3d89fdfdc281..bbc4bc7da464 100644
+--- a/pkgs/os-specific/linux/sssd/default.nix
++++ b/pkgs/os-specific/linux/sssd/default.nix
+@@ -11,11 +11,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "sssd-${version}";
+-  version = "1.16.1";
++  version = "1.16.2";
+ 
+   src = fetchurl {
+     url = "https://fedorahosted.org/released/sssd/${name}.tar.gz";
+-    sha256 = "0vjh1c5960wh86zjsamdjhljls7bb5fz5jpcazgzrpmga5w6ggrd";
++    sha256 = "032ppk57qs1lnvz7pb7lw9ldwm9i1yagh9fzgqgn6na3bg61ynzy";
+   };
+ 
+   # Something is looking for <libxml/foo.h> instead of <libxml2/libxml/foo.h>
