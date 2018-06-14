@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 20180606 -> 20180611
-Date: Thu, 14 Jun 2018 20:31:19 +0000
-Message-ID: <42039.c397428641@nixpkgs.nixlore.dev>
-In-Reply-To: <42039@nixpkgs.nixlore.dev>
-References: <42039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.10.2 -> 1.10.3
+Date: Thu, 14 Jun 2018 20:31:23 +0000
+Message-ID: <42018.c397428664@nixpkgs.nixlore.dev>
+In-Reply-To: <42018@nixpkgs.nixlore.dev>
+References: <42018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42039#issuecomment-397428641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42018#issuecomment-397428664
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42039&attempt_id=ab75f6c5-8364-4e8a-8ab9-79a7aed1ea72)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42018&attempt_id=9dca2d16-78a7-4f2a-8282-5aa12557f75e)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: chirp
+Attempted: go
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+/nix/store/fi16pzcrzdwkkw9l3i1izwsq9ldri1b6-go-1.10.3
 ```
