@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-desktop: 1.20.3 -> 1.21.0
-Date: Thu, 14 Jun 2018 10:09:53 +0000
-Message-ID: <41991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-desktop: 1.20.3 -> 1.21.0
+Date: Thu, 14 Jun 2018 10:09:54 +0000
+Message-ID: <41991.patch.b9b991bf729e@nixpkgs.nixlore.dev>
+In-Reply-To: <41991@nixpkgs.nixlore.dev>
+References: <41991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41991/commits/b9b991bf729e3db6c078cb4cc0295332582ba85b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,25 @@ These checks were done:
 - found 1.21.0 with grep in /nix/store/dx51na6smf7cpbav7zgb2x5xyyfbpcbp-mate-desktop-1.21.0
 - directory tree listing: https://gist.github.com/b54e2f1e430d08d273ba8dab30a7f562
 - du listing: https://gist.github.com/74e6289b7a86dee591389adc61e024ed
-
-
-meta.description for mate.mate-desktop is: '"Library with common API for various MATE modules"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b9b991bf729e3db6c078cb4cc0295332582ba85b && nix-shell --pure -I nixpkgs=. -p mate.mate-desktop
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41991
-base-commit: 6295da0cb407f896073aa577a27f993763f50c40
+ pkgs/desktops/mate/mate-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-desktop/default.nix b/pkgs/desktops/mate/mate-desktop/default.nix
+index 09f8da17e096..124cd644467e 100644
+--- a/pkgs/desktops/mate/mate-desktop/default.nix
++++ b/pkgs/desktops/mate/mate-desktop/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-desktop-${version}";
+-  version = "1.20.3";
++  version = "1.21.0";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "132z1wwmh5115cpgkx9w6hzkk87f1vh66paaf3b2d2qfci7myffs";
++    sha256 = "0qd76p5zqgifiawkgv2casb9ll55j4qq4pfxgxj3j5zvjr3dgr47";
+   };
+ 
+   nativeBuildInputs = [
