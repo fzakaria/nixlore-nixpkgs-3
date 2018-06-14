@@ -1,18 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghc 8.4.3 is broken in master
-Date: Thu, 14 Jun 2018 18:40:57 +0000
-Message-ID: <42033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] webkitgtk: 2.20.2 -> 2.20.3
+Date: Thu, 14 Jun 2018 18:46:21 +0000
+Message-ID: <42030.c397399563@nixpkgs.nixlore.dev>
+In-Reply-To: <42030@nixpkgs.nixlore.dev>
+References: <42030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42033
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42030#issuecomment-397399563
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`haskell.compiler.ghc843` no longer compiles in current versions of `master`: https://hydra.nixos.org/build/75863743.
-
-Ping @Ericson2314. Could it be that 812decd5c1abe497d44d7752fb295b69d6eed100 is incomplete here?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42033
+@GrahamcOfBorg build webkitgtk
