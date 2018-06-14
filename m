@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute: 4.16.0 -> 4.17.0
-Date: Thu, 14 Jun 2018 14:00:39 +0000
-Message-ID: <42009.c397306276@nixpkgs.nixlore.dev>
-In-Reply-To: <42009@nixpkgs.nixlore.dev>
-References: <42009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libidn: 1.34 -> 1.35
+Date: Thu, 14 Jun 2018 14:00:53 +0000
+Message-ID: <41998.c397306353@nixpkgs.nixlore.dev>
+In-Reply-To: <41998@nixpkgs.nixlore.dev>
+References: <41998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42009#issuecomment-397306276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41998#issuecomment-397306353
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42009&attempt_id=26dbbb3a-7a6e-439e-9c3f-e1024f93179a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41998&attempt_id=e854e95e-0114-4d2d-8d2f-7da4cf9713fe)
 
-Attempted: iproute
+Attempted: libidn
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0/sbin/tc
-shrinking /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0/sbin/rtmon
-shrinking /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0/sbin/ip
-gzipping man pages under /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0/share/man/
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0/lib  /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0/sbin
-patching script interpreter paths in /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0
-checking for references to /build in /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0...
-moving /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0/sbin/* to /nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0/bin
-/nix/store/gc20sjl0j114brawrbq5qrc86fnwl2vv-iproute2-4.17.0
+checking for references to /build in /nix/store/9639hgw49wlra03qmlvp7q4sgqx4bfnd-libidn-1.35...
+shrinking RPATHs of ELF executables and libraries in /nix/store/vlckjmw4k8siz8r5rv23nznpvd4x2lsx-libidn-1.35-info
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/vlckjmw4k8siz8r5rv23nznpvd4x2lsx-libidn-1.35-info
+checking for references to /build in /nix/store/vlckjmw4k8siz8r5rv23nznpvd4x2lsx-libidn-1.35-info...
+shrinking RPATHs of ELF executables and libraries in /nix/store/36mfsja5cv9c3ki9m2241c2v1016k479-libidn-1.35-devdoc
+gzipping man pages under /nix/store/36mfsja5cv9c3ki9m2241c2v1016k479-libidn-1.35-devdoc/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/36mfsja5cv9c3ki9m2241c2v1016k479-libidn-1.35-devdoc
+checking for references to /build in /nix/store/36mfsja5cv9c3ki9m2241c2v1016k479-libidn-1.35-devdoc...
 ```
