@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raxml: 8.2.11 -> 8.2.12
-Date: Thu, 14 Jun 2018 05:19:02 +0000
-Message-ID: <41964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raxml: 8.2.11 -> 8.2.12
+Date: Thu, 14 Jun 2018 05:19:03 +0000
+Message-ID: <41964.patch.6cb6a9d10ca0@nixpkgs.nixlore.dev>
+In-Reply-To: <41964@nixpkgs.nixlore.dev>
+References: <41964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41964/commits/6cb6a9d10ca050f6396d8ed2c4a9103993e26c39
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,28 @@ These checks were done:
 - found 8.2.12 with grep in /nix/store/w8iy7fvdwhjw7zx1dkga3v56fz59s7r8-RAxML-8.2.12
 - directory tree listing: https://gist.github.com/8a2b70b299e53bfee9f18d2ab8cd5f9f
 - du listing: https://gist.github.com/02803409663f19671adc6be233a327fd
-
-
-meta.description for raxml is: '"A tool for Phylogenetic Analysis and Post-Analysis of Large Phylogenies"'.
-
-cc @unode for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6cb6a9d10ca050f6396d8ed2c4a9103993e26c39 && nix-shell --pure -I nixpkgs=. -p raxml
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41964
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/applications/science/biology/raxml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/raxml/default.nix b/pkgs/applications/science/biology/raxml/default.nix
+index 0bac6c778049..efe19a4e2b6e 100644
+--- a/pkgs/applications/science/biology/raxml/default.nix
++++ b/pkgs/applications/science/biology/raxml/default.nix
+@@ -7,14 +7,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "RAxML";
+-  version = "8.2.11";
++  version = "8.2.12";
+   name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "stamatak";
+     repo = "standard-${pname}";
+     rev = "v${version}";
+-    sha256 = "08fmqrr7y5a2fmmrgfz2p0hmn4mn71l5yspxfcwwsqbw6vmdfkhg";
++    sha256 = "1jqjzhch0rips0vp04prvb8vmc20c5pdmsqn8knadcf91yy859fh";
+   };
+ 
+   buildInputs = if mpi then [ pkgs.openmpi ] else [];
