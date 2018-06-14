@@ -1,22 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zfs: requestEncryptionCredentials only handles rootPool
-Date: Thu, 14 Jun 2018 17:31:08 +0000
-Message-ID: <41838.c397375960@nixpkgs.nixlore.dev>
-In-Reply-To: <41838@nixpkgs.nixlore.dev>
-References: <41838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.31.1 -> 0.31.2
+Date: Thu, 14 Jun 2018 17:42:39 +0000
+Message-ID: <42028.merged.1528998159@nixpkgs.nixlore.dev>
+In-Reply-To: <42028@nixpkgs.nixlore.dev>
+References: <42028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41838#issuecomment-397375960
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42028
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess loading the keys is a necessary prerequisite for an encrypted dataset before it can get mounted. So there is one of these things to be done:
-
-- load all keys in zfs-import.service (#41846), or
-- make a separate option for loading keys in zfs-import.service, or
-- make an option to do mount -al instead of mount -a in zfs-mount.service, or
-- something else more beautiful
-
-:-) thank you
+Merged into master as fafbabd0c7685fbae97004b41308ec1509e01498.
