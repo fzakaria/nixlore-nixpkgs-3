@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skydive: init at 0.17.0
-Date: Thu, 14 Jun 2018 21:04:18 +0000
-Message-ID: <42010.c397437797@nixpkgs.nixlore.dev>
-In-Reply-To: <42010@nixpkgs.nixlore.dev>
-References: <42010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvm 5: split out compiler-rt and remove libcxxabi dep
+Date: Thu, 14 Jun 2018 21:04:35 +0000
+Message-ID: <42048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42010#issuecomment-397437797
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42048
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42010&attempt_id=9f25350a-88a0-4191-83c5-0508096071af)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on aarch64-linux: skydive
+We already did them on non-mass-rebuild llvm 6. Also, this allows simplifying the stdenv booting.
 
-Partial log (click to expand)
-```
+We were missing the libcxxabi dep in compile-rt in llvm 6, so fixed that too.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+###### Things done
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+---
 
-```
+CC @Ralith
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42048
+base-commit: bdf750499ec4754ac0db17fdc84f03a90e155666
