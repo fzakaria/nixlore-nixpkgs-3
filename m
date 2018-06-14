@@ -1,15 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm: Remove unneeded libcxxabi dependencies
-Date: Wed, 13 Jun 2018 23:48:00 +0000
-Message-ID: <41952.c397122830@nixpkgs.nixlore.dev>
-In-Reply-To: <41952@nixpkgs.nixlore.dev>
-References: <41952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: 19.9 -> 19.13
+Date: Thu, 14 Jun 2018 00:01:55 +0000
+Message-ID: <41953.c397125073@nixpkgs.nixlore.dev>
+In-Reply-To: <41953@nixpkgs.nixlore.dev>
+References: <41953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41952#issuecomment-397122830
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41953#issuecomment-397125073
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got these builds in progress; That one I'm happy to just put through ofborg as it's basically a no-op for native. ~~So let's do it separately.~~ ~~separate commits is good enough.~~ ~~I can't immediately find the commit to start on, so separately.~~ found it and added it.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41953&attempt_id=8ff75528-2a67-4b8b-ad87-fe9c38756435)
+
+Attempted: dlib
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/ciry2d3b4ar3hyjc0nydbdpsqf3qf2d0-dlib-19.13/lib/cmake/dlib/dlib-release.cmake
+-- Installing: /nix/store/ciry2d3b4ar3hyjc0nydbdpsqf3qf2d0-dlib-19.13/lib/cmake/dlib/dlibConfig.cmake
+-- Installing: /nix/store/ciry2d3b4ar3hyjc0nydbdpsqf3qf2d0-dlib-19.13/lib/cmake/dlib/dlibConfigVersion.cmake
+-- Installing: /nix/store/ciry2d3b4ar3hyjc0nydbdpsqf3qf2d0-dlib-19.13/lib/pkgconfig/dlib-1.pc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ciry2d3b4ar3hyjc0nydbdpsqf3qf2d0-dlib-19.13
+strip is /nix/store/21ymadblbmsbb2bk4q7gl4kjasp8zmgd-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ciry2d3b4ar3hyjc0nydbdpsqf3qf2d0-dlib-19.13/lib
+patching script interpreter paths in /nix/store/ciry2d3b4ar3hyjc0nydbdpsqf3qf2d0-dlib-19.13
+checking for references to /build in /nix/store/ciry2d3b4ar3hyjc0nydbdpsqf3qf2d0-dlib-19.13...
+```
