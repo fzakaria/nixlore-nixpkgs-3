@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: 1.10.3 -> 1.11.0
-Date: Thu, 14 Jun 2018 10:49:56 +0000
-Message-ID: <41996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput: 1.10.3 -> 1.11.0
+Date: Thu, 14 Jun 2018 10:49:57 +0000
+Message-ID: <41996.patch.71082ca8cab9@nixpkgs.nixlore.dev>
+In-Reply-To: <41996@nixpkgs.nixlore.dev>
+References: <41996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41996/commits/71082ca8cab9ff9539a59b2c58b0b8d6ac52cbf9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.11.0 with grep in /nix/store/9zwm647j43m8gnnsy93y1v2p3zdv3r9y-libinput-1.11.0
 - directory tree listing: https://gist.github.com/5e13bfdd32812026c490e53be7854d3c
 - du listing: https://gist.github.com/d4f29b3f02d0f3fb05fd323af48a1f06
-
-
-meta.description for libinput is: '"Handles input devices in Wayland compositors and provides a generic X.Org input driver"'.
-
-cc @codyopel @wkennington for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 71082ca8cab9ff9539a59b2c58b0b8d6ac52cbf9 && nix-shell --pure -I nixpkgs=. -p libinput
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41996
-base-commit: cebda2ffd0a1216f26585746b14f06467af69cfd
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 6773b7c1b1f1..3b4e3233d554 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -16,11 +16,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libinput-${version}";
+-  version = "1.10.3";
++  version = "1.11.0";
+ 
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/libinput/${name}.tar.xz";
+-    sha256 = "0002xk9cqzpqrlhgav1wp8nimsbp9d2w8rd8mgygczq2hjar0lhd";
++    sha256 = "04mwl1v51b785h7q3v23hahr0qzr48qq1jzj7d3msjvgh97nr8v4";
+   };
+ 
+   outputs = [ "out" "dev" ];
