@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Structured maintainers
-Date: Sun, 10 Jun 2018 21:33:25 +0000
-Message-ID: <31739.closed.1528666405@nixpkgs.nixlore.dev>
-In-Reply-To: <31739@nixpkgs.nixlore.dev>
-References: <31739@nixpkgs.nixlore.dev>
+Subject: Re: ntpd 'adjtime failed: Invalid argument'
+Date: Thu, 14 Jun 2018 10:21:53 +0000
+Message-ID: <31885.c397246726@nixpkgs.nixlore.dev>
+In-Reply-To: <31885@nixpkgs.nixlore.dev>
+References: <31885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31739
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31885#issuecomment-397246726
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+PR merged => closing. I think ntpd might have the same problem (and same solution)
