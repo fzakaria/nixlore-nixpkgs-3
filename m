@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: 2.39 -> 2.40
-Date: Thu, 14 Jun 2018 20:59:15 +0000
-Message-ID: <42042.c397436244@nixpkgs.nixlore.dev>
-In-Reply-To: <42042@nixpkgs.nixlore.dev>
-References: <42042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] webkitgtk: 2.20.2 -> 2.20.3
+Date: Thu, 14 Jun 2018 20:59:21 +0000
+Message-ID: <42030.merged.1529009961@nixpkgs.nixlore.dev>
+In-Reply-To: <42030@nixpkgs.nixlore.dev>
+References: <42030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42042#issuecomment-397436244
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42030
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42042&attempt_id=6f2db0b3-b93a-407f-9537-33a3f32cdbe8)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: chromedriver
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into release-18.03 as 5fbbeaa31db0e5c079868e5ec8f993d9add5c76c.
