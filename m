@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcelog: 158 -> 159
-Date: Thu, 14 Jun 2018 10:19:40 +0000
-Message-ID: <41992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcelog: 158 -> 159
+Date: Thu, 14 Jun 2018 10:19:41 +0000
+Message-ID: <41992.patch.7e9017424806@nixpkgs.nixlore.dev>
+In-Reply-To: <41992@nixpkgs.nixlore.dev>
+References: <41992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41992/commits/7e9017424806568db15ff0055c9e8ddaf4908964
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,27 @@ These checks were done:
 - found 159 with grep in /nix/store/cb40l2kslmy5lr78j30h74d1mbpa6bxv-mcelog-159
 - directory tree listing: https://gist.github.com/453a2e6f8b596debb0596272afaf34c1
 - du listing: https://gist.github.com/57e4337775456719a1e299eee738068f
-
-
-meta.description for mcelog is: '"Log x86 machine checks: memory, IO, and CPU hardware errors"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7e9017424806568db15ff0055c9e8ddaf4908964 && nix-shell --pure -I nixpkgs=. -p mcelog
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41992
-base-commit: 5e08aab13d7826e328b9597fb75be73607faf8f0
+ pkgs/os-specific/linux/mcelog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/mcelog/default.nix b/pkgs/os-specific/linux/mcelog/default.nix
+index 18e90f85b448..e5ee5e202944 100644
+--- a/pkgs/os-specific/linux/mcelog/default.nix
++++ b/pkgs/os-specific/linux/mcelog/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mcelog-${version}";
+-  version = "158";
++  version = "159";
+ 
+   src = fetchFromGitHub {
+     owner  = "andikleen";
+     repo   = "mcelog";
+     rev    = "v${version}";
+-    sha256 = "0hiyj626fv4awzqgf4wnxjkr68cfcllqpibw0ncnpkvk9rn96rqp";
++    sha256 = "1w8y4igxi48r2d9s6g9fm1bgmsga94gfz6x0xaln6rhvbgi318xg";
+   };
+ 
+   postPatch = ''
