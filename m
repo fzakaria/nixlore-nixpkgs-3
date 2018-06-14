@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helm: 2.9.0 -> 2.9.1
-Date: Thu, 14 Jun 2018 11:30:19 +0000
-Message-ID: <42002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helm: 2.9.0 -> 2.9.1
+Date: Thu, 14 Jun 2018 11:30:20 +0000
+Message-ID: <42002.patch.e132426473cc@nixpkgs.nixlore.dev>
+In-Reply-To: <42002@nixpkgs.nixlore.dev>
+References: <42002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42002/commits/e132426473ccdc0373195ed3a6609d6a6866f06e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,24 @@ These checks were done:
 - found 2.9.1 with grep in /nix/store/clpdnyjaysh2i2h1xjilxryzzb5ywp7y-helm-2.9.1
 - directory tree listing: https://gist.github.com/ed779ecaf62619059b08a121472e6a96
 - du listing: https://gist.github.com/2621c9acfcbf3fa34c093d8bbd9d0292
-
-
-meta.description for kubernetes-helm is: '"A package manager for kubernetes"'.
-
-cc @rlupton20 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e132426473ccdc0373195ed3a6609d6a6866f06e && nix-shell --pure -I nixpkgs=. -p kubernetes-helm
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42002
-base-commit: aa84c80cbc568114ccccb636766176dc94ab5e11
+ pkgs/applications/networking/cluster/helm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index ae9dc3bbc34a..d2f4e84d0fa6 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -5,10 +5,10 @@ let
+          then "linux-amd64"
+          else "darwin-amd64";
+   checksum = if isLinux
+-             then "0bnjpiivhsxhl45ab32vzf6crv4z8nbq5kcjkvlbcbswdbgp0pq6"
++             then "1fk6w6sajdi6iphxrzi9r7xfyaf923nxcqnl01s6x3f611fjvbjn"
+              else "0smwhj4pmd4k7csz82akbkrkb0j2jxnmb33ifhkqw7n33jhl3aqp";
+   pname = "helm";
+-  version = "2.9.0";
++  version = "2.9.1";
+ in
+ stdenv.mkDerivation {
+   name = "${pname}-${version}";
