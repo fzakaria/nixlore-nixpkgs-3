@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromedriver: 2.39 -> 2.40
-Date: Thu, 14 Jun 2018 20:22:11 +0000
-Message-ID: <42042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromedriver: 2.39 -> 2.40
+Date: Thu, 14 Jun 2018 20:22:12 +0000
+Message-ID: <42042.patch.a74387b02793@nixpkgs.nixlore.dev>
+In-Reply-To: <42042@nixpkgs.nixlore.dev>
+References: <42042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42042/commits/a74387b0279367da133f6b4b5cef34e15fcd3585
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,29 @@ These checks were done:
 - found 2.40 with grep in /nix/store/b62dsg9dibywkpx8yzfm08dbcdfh9i60-chromedriver-2.40
 - directory tree listing: https://gist.github.com/2beed7dbaa434f54d37a742a2c0e2662
 - du listing: https://gist.github.com/8b1a61054a03382c346ba383ac79c163
-
-
-meta.description for chromedriver is: '"A WebDriver server for running Selenium tests on Chrome"'.
-
-cc @cillianderoiste for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a74387b0279367da133f6b4b5cef34e15fcd3585 && nix-shell --pure -I nixpkgs=. -p chromedriver
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42042
-base-commit: 2c08c768ed4c3bcfcf22d105536f136239583294
+ pkgs/development/tools/selenium/chromedriver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index f140c1a74508..82724924a4a8 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -6,7 +6,7 @@ let
+   allSpecs = {
+     "x86_64-linux" = {
+       system = "linux64";
+-      sha256 = "1rkdlf9v5lciaq3yp7cp2vwmca612vngbcnz55ck76jgx6rknh3g";
++      sha256 = "07b39j1glr53yxbbkkkkx12h8r44fybqkn4fd7s2lr1ysyq5vn1a";
+     };
+ 
+     "x86_64-darwin" = {
+@@ -28,7 +28,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "chromedriver-${version}";
+-  version = "2.39";
++  version = "2.40";
+ 
+   src = fetchurl {
+     url = "http://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
