@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spice-protocol: 0.12.13 -> 0.12.14
-Date: Thu, 14 Jun 2018 04:25:29 +0000
-Message-ID: <41962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spice-protocol: 0.12.13 -> 0.12.14
+Date: Thu, 14 Jun 2018 04:25:30 +0000
+Message-ID: <41962.patch.f819663b83cd@nixpkgs.nixlore.dev>
+In-Reply-To: <41962@nixpkgs.nixlore.dev>
+References: <41962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41962/commits/f819663b83cd6fb1cb2abb31114a263f64935f3c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.12.14 with grep in /nix/store/c8d98iaj9smm6k0fkcjnz8x9byb6vb1x-spice-protocol-0.12.14
 - directory tree listing: https://gist.github.com/4927fbed4bca5bd3e211633f48595e5f
 - du listing: https://gist.github.com/67d9c9cad3d1803064b71e56d68c8a26
-
-
-meta.description for spice-protocol is: '"Protocol headers for the SPICE protocol"'.
-
-cc @bluescreen303 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f819663b83cd6fb1cb2abb31114a263f64935f3c && nix-shell --pure -I nixpkgs=. -p spice-protocol
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41962
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/development/libraries/spice-protocol/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/spice-protocol/default.nix b/pkgs/development/libraries/spice-protocol/default.nix
+index 56adea9ca82e..19b68a0c43de 100644
+--- a/pkgs/development/libraries/spice-protocol/default.nix
++++ b/pkgs/development/libraries/spice-protocol/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "spice-protocol-0.12.13";
++  name = "spice-protocol-0.12.14";
+ 
+   src = fetchurl {
+     url = "http://www.spice-space.org/download/releases/${name}.tar.bz2";
+-    sha256 = "0cwrgkp558mblcf4vrhacb3iizz12khsrrl82w38w9nj0ar13vl9";
++    sha256 = "170ckpgazvqv7hxy209myg67pqnd6c0gvr4ysbqgsfch6320nd90";
+   };
+ 
+   postInstall = ''
