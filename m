@@ -1,15 +1,24 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlsec: 1.2.25 -> 1.2.26
-Date: Thu, 14 Jun 2018 15:51:06 +0000
-Message-ID: <41655.c397344688@nixpkgs.nixlore.dev>
-In-Reply-To: <41655@nixpkgs.nixlore.dev>
-References: <41655@nixpkgs.nixlore.dev>
+Subject: Re: android-studio requires KVM?
+Date: Thu, 14 Jun 2018 16:05:25 +0000
+Message-ID: <41703.c397349157@nixpkgs.nixlore.dev>
+In-Reply-To: <41703@nixpkgs.nixlore.dev>
+References: <41703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41655#issuecomment-397344688
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41703#issuecomment-397349157
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted in https://github.com/NixOS/nixpkgs/commit/31b4bfe649ce92b1a74dbc464f16c542c32e9043 because this update broke `libreoffice`: https://github.com/NixOS/nixpkgs/issues/37619#issuecomment-397309605.
+Ah, right. I forgot about that. So now I'm having this weird issue where inside the android-studio console, none of the normal executeables can be found. So I have to run it like 
+```
+/run/current-system/sw/bin/strace ~/Android/Sdk/tools/bin/avdmanager
+```
+
+But then I get the error `/usr/bin/env: ‘sh’: No such file or directory`
+
+Which I think is just again the same issue of none of the normal executables can be found.
+
+EDIT: Whoops. I'm being silly, I just had to add `/run/current-system/sw/bin` to `$PATH` for some reason I thought it was already there.
