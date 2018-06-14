@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libpfm: 4.9.0 -> 4.10.0
-Date: Thu, 14 Jun 2018 11:42:45 +0000
-Message-ID: <42004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpfm: 4.9.0 -> 4.10.0
+Date: Thu, 14 Jun 2018 11:42:46 +0000
+Message-ID: <42004.patch.3a2ffc736867@nixpkgs.nixlore.dev>
+In-Reply-To: <42004@nixpkgs.nixlore.dev>
+References: <42004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42004/commits/3a2ffc7368675ac670b4edc07b6272ab7f03589f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,26 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/18a96cac8552cdaa20b1dc95f0a5dd0d
 - du listing: https://gist.github.com/b27b79dfd650b016fa859607d16859d9
-
-
-meta.description for libpfm is: '"Helper library to program the performance monitoring events"'.
-
-cc @nbp for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3a2ffc7368675ac670b4edc07b6272ab7f03589f && nix-shell --pure -I nixpkgs=. -p libpfm
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42004
-base-commit: aa84c80cbc568114ccccb636766176dc94ab5e11
+ pkgs/development/libraries/libpfm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
+index a74d838e2eb6..a8a9d1f8c684 100644
+--- a/pkgs/development/libraries/libpfm/default.nix
++++ b/pkgs/development/libraries/libpfm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.9.0";
++  version = "4.10.0";
+   name = "libpfm-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/perfmon2/libpfm4/${name}.tar.gz";
+-    sha256 = "1qp4g4n6dw42p2w5rkwzdb7ynk8h7g5vg01ybpmvxncgwa7bw3yv";
++    sha256 = "0bldxhcrpav04hi256fmf907gxhyck24j1p998v48zbhm6aykw94";
+   };
+ 
+   installFlags = "DESTDIR=\${out} PREFIX= LDCONFIG=true";
