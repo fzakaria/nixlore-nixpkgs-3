@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qrencode: 4.0.1 -> 4.0.2
-Date: Thu, 14 Jun 2018 05:53:40 +0000
-Message-ID: <41969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qrencode: 4.0.1 -> 4.0.2
+Date: Thu, 14 Jun 2018 05:53:41 +0000
+Message-ID: <41969.patch.753ac6174d8c@nixpkgs.nixlore.dev>
+In-Reply-To: <41969@nixpkgs.nixlore.dev>
+References: <41969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41969/commits/753ac6174d8c6ac54b441377d6f8b2890adb937c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 4.0.2 with grep in /nix/store/cywxaw8h01kh5rvkhx7bh2738icds31s-qrencode-4.0.2
 - directory tree listing: https://gist.github.com/93c7bac0fe3aae76a9ef5ebbd9fba7de
 - du listing: https://gist.github.com/2b0d6fa748528181bfed9cbb453ed75a
-
-
-meta.description for qrencode is: '"QR code encoder"'.
-
-cc @yegortimoshenko for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 753ac6174d8c6ac54b441377d6f8b2890adb937c && nix-shell --pure -I nixpkgs=. -p qrencode
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41969
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/tools/graphics/qrencode/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/qrencode/default.nix b/pkgs/tools/graphics/qrencode/default.nix
+index 5620f5058a5f..8e186399d638 100644
+--- a/pkgs/tools/graphics/qrencode/default.nix
++++ b/pkgs/tools/graphics/qrencode/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, libpng, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "qrencode-4.0.1";
++  name = "qrencode-4.0.2";
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/${name}.tar.bz2";
+-    sha256 = "0j7cqhjc0l6i99lzph51gakmcmfs74x483plna93r4ngz328knph";
++    sha256 = "1d2q5d3v8g3hsi3h5jq4n177bjhf3kawms09immw7p187f6jgjy9";
+   };
+ 
+   buildInputs = [ libpng ];
