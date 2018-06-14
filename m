@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkvtoolnix: 23.0.0 -> 24.0.0
-Date: Thu, 14 Jun 2018 09:24:14 +0000
-Message-ID: <41983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkvtoolnix: 23.0.0 -> 24.0.0
+Date: Thu, 14 Jun 2018 09:24:15 +0000
+Message-ID: <41983.patch.efb84936881c@nixpkgs.nixlore.dev>
+In-Reply-To: <41983@nixpkgs.nixlore.dev>
+References: <41983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41983/commits/efb84936881c7c16e301624d47c6d54fdb6bd956
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,27 @@ These checks were done:
 - found 24.0.0 with grep in /nix/store/bnl49j7lsczpy2c1xpbw2v4s9l5qv4wn-mkvtoolnix-24.0.0
 - directory tree listing: https://gist.github.com/91328ec90c8ee5a51b0a1f29e5e11d51
 - du listing: https://gist.github.com/e66ad0366b78978eb90f87a6c66e434a
-
-
-meta.description for mkvtoolnix is: '"Cross-platform tools for Matroska"'.
-
-cc @codyopel @fuuzetsu @rnhmjoj for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout efb84936881c7c16e301624d47c6d54fdb6bd956 && nix-shell --pure -I nixpkgs=. -p mkvtoolnix
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41983
-base-commit: 25f97f901fe87d268b0d812d051589c0fd7bcc16
+ pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index 544e4917f453..1179398693d5 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -12,13 +12,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "mkvtoolnix-${version}";
+-  version = "23.0.0";
++  version = "24.0.0";
+ 
+   src = fetchFromGitLab {
+     owner  = "mbunkus";
+     repo   = "mkvtoolnix";
+     rev    = "release-${version}";
+-    sha256 = "13n2jvwws87bws483dncvhf9vqsjy3l0lxh7x741g71075299w73";
++    sha256 = "0r6v7n4wq1ivjcfs4br5ywz2f0jbwxrharfcjmycnbjsckz1l7ps";
+   };
+ 
+   nativeBuildInputs = [
