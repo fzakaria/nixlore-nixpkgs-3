@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stoken: 0.90 -> 0.92
-Date: Thu, 14 Jun 2018 04:16:02 +0000
-Message-ID: <41960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stoken: 0.90 -> 0.92
+Date: Thu, 14 Jun 2018 04:16:03 +0000
+Message-ID: <41960.patch.7dc7a8c8fca7@nixpkgs.nixlore.dev>
+In-Reply-To: <41960@nixpkgs.nixlore.dev>
+References: <41960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41960/commits/7dc7a8c8fca7b594770796e8201b9c2c2c06c302
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 0.92 with grep in /nix/store/hygpmiw7a636bsydqyrkh1rqiw5f36nh-stoken-0.92
 - directory tree listing: https://gist.github.com/4e9af90c5364e054183e3b51d2ec5d7a
 - du listing: https://gist.github.com/7671604980c1e3ec7cb11d47ad4f521d
-
-
-meta.description for stoken is: '"Software Token for Linux/UNIX"'.
-
-cc @fuuzetsu for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7dc7a8c8fca7b594770796e8201b9c2c2c06c302 && nix-shell --pure -I nixpkgs=. -p stoken
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41960
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/tools/security/stoken/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/stoken/default.nix b/pkgs/tools/security/stoken/default.nix
+index a9902fe50422..d28260ffb8b9 100644
+--- a/pkgs/tools/security/stoken/default.nix
++++ b/pkgs/tools/security/stoken/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stoken";
+-  version = "0.90";
++  version = "0.92";
+   name = "${pname}-${version}";
+   src = fetchFromGitHub {
+     owner = "cernekee";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1k7wn8pmp7dv646g938dsr99090lsphl7zy4m9x7qbh2zlnnf9af";
++    sha256 = "0q7cv8vy5b2cslm57maqb6jsm7s4rwacjyv6gplwp26yhm38hw7y";
+   };
+ 
+   preConfigure = ''
