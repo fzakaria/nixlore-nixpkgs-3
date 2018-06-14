@@ -1,27 +1,51 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Enable using klaus with uwsgi
-Date: Thu, 14 Jun 2018 05:49:09 +0000
-Message-ID: <41968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/uwsgi: use python.withPackages
+Date: Thu, 14 Jun 2018 05:49:10 +0000
+Message-ID: <41968.patch.c2ab820d6aea@nixpkgs.nixlore.dev>
+In-Reply-To: <41968@nixpkgs.nixlore.dev>
+References: <41968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41968/commits/c2ab820d6aeafeeb02f748e47a5e140170775f77
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41968
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ nixos/modules/services/web-servers/uwsgi.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/uwsgi.nix b/nixos/modules/services/web-servers/uwsgi.nix
+index 14596bb3add0..356b896a6dc9 100644
+--- a/nixos/modules/services/web-servers/uwsgi.nix
++++ b/nixos/modules/services/web-servers/uwsgi.nix
+@@ -31,9 +31,7 @@ let
+         inherit python;
+       };
+ 
+-      penv = python.buildEnv.override {
+-        extraLibs = (c.pythonPackages or (self: [])) pythonPackages;
+-      };
++      pythonEnv = python.withPackages (c.pythonPackages or (self: []));
+ 
+       uwsgiCfg = {
+         uwsgi =
+@@ -42,7 +40,7 @@ let
+               inherit plugins;
+             } // removeAttrs c [ "type" "pythonPackages" ]
+               // optionalAttrs (python != null) {
+-                pythonpath = "${penv}/${python.sitePackages}";
++                pythonpath = "${pythonEnv}/${python.sitePackages}";
+                 env =
+                   # Argh, uwsgi expects list of key-values there instead of a dictionary.
+                   let env' = c.env or [];
+@@ -51,7 +49,7 @@ let
+                            then substring (stringLength "PATH=") (stringLength x) x
+                            else null;
+                       oldPaths = filter (x: x != null) (map getPath env');
+-                  in env' ++ [ "PATH=${optionalString (oldPaths != []) "${last oldPaths}:"}${penv}/bin" ];
++                  in env' ++ [ "PATH=${optionalString (oldPaths != []) "${last oldPaths}:"}${pythonEnv}/bin" ];
+               }
+           else if c.type == "emperor"
+             then {
