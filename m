@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] folly: 2018.05.28.00 -> 2018.06.11.00
-Date: Thu, 14 Jun 2018 14:30:56 +0000
-Message-ID: <42014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] folly: 2018.05.28.00 -> 2018.06.11.00
+Date: Thu, 14 Jun 2018 14:30:57 +0000
+Message-ID: <42014.patch.03529ac0a2ce@nixpkgs.nixlore.dev>
+In-Reply-To: <42014@nixpkgs.nixlore.dev>
+References: <42014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42014/commits/03529ac0a2ce631ab329e1292c28c8509bf1f7d8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 2018.06.11.00 with grep in /nix/store/3x7mc1n99r135i68xrax71bqcxpk6cbs-folly-2018.06.11.00
 - directory tree listing: https://gist.github.com/cd02bb388dc7ae5c5b39289c8d8b3dc9
 - du listing: https://gist.github.com/87c16407b769dd56c0d14d59d577da32
-
-
-meta.description for folly is: '"An open-source C++ library developed and used at Facebook"'.
-
-cc @abbradar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 03529ac0a2ce631ab329e1292c28c8509bf1f7d8 && nix-shell --pure -I nixpkgs=. -p folly
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42014
-base-commit: a87b177be9aeb74f1b893a8aff98edda5320e119
+ pkgs/development/libraries/folly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+index 8abd42fe1744..5dd96c225846 100644
+--- a/pkgs/development/libraries/folly/default.nix
++++ b/pkgs/development/libraries/folly/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "folly-${version}";
+-  version = "2018.05.28.00";
++  version = "2018.06.11.00";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "folly";
+     rev = "v${version}";
+-    sha256 = "1n5zic8bgm4dfc7prjj3af2ipxalia6w7dk6w9pmrz1nkrpyd68c";
++    sha256 = "005p2i36vxy2nppxqhdd4a5x58yx7zljb2diyqb820jygz2hfz8a";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook python pkgconfig ];
