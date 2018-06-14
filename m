@@ -1,44 +1,31 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: Allow building systemd without libmicrohttpd
-Date: Thu, 14 Jun 2018 05:59:00 +0000
-Message-ID: <41970.patch.76c4c7b9de89@nixpkgs.nixlore.dev>
-In-Reply-To: <41970@nixpkgs.nixlore.dev>
-References: <41970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qjackctl: 0.5.1 -> 0.5.2
+Date: Thu, 14 Jun 2018 06:04:05 +0000
+Message-ID: <41967.c397181256@nixpkgs.nixlore.dev>
+In-Reply-To: <41967@nixpkgs.nixlore.dev>
+References: <41967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41970/commits/76c4c7b9de8930d82af8064d2abde5f3b492cb0a
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41967#issuecomment-397181256
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41967&attempt_id=63f631f3-af7b-47bf-92eb-88fde5c2c5b1)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index d2fe33488a7a..2a4f57fc90b6 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -70,8 +70,6 @@ let
-       "systemd-journald.socket"
-       "systemd-journald.service"
-       "systemd-journal-flush.service"
--      "systemd-journal-gatewayd.socket"
--      "systemd-journal-gatewayd.service"
-       "systemd-journal-catalog-update.service"
-       "systemd-journald-audit.socket"
-       "systemd-journald-dev-log.socket"
-@@ -160,8 +158,10 @@ let
-       "systemd-binfmt.service"
-       "systemd-exit.service"
-       "systemd-update-done.service"
--    ]
--    ++ cfg.additionalUpstreamSystemUnits;
-+    ] ++ optionals config.services.journald.enableHttpGateway [
-+      "systemd-journal-gatewayd.socket"
-+      "systemd-journal-gatewayd.service"
-+    ] ++ cfg.additionalUpstreamSystemUnits;
- 
-   upstreamSystemWants =
-     [ "sysinit.target.wants"
+The following builds were skipped because they don't evaluate on x86_64-darwin: qjackctl
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
