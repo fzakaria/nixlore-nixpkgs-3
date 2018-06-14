@@ -1,15 +1,16 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 1.8.4 -> 1.8.5
-Date: Thu, 14 Jun 2018 08:59:34 +0000
-Message-ID: <37998.closed.1528966774@nixpkgs.nixlore.dev>
-In-Reply-To: <37998@nixpkgs.nixlore.dev>
-References: <37998@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice: broken build
+Date: Thu, 14 Jun 2018 14:10:01 +0000
+Message-ID: <37619.c397309605@nixpkgs.nixlore.dev>
+In-Reply-To: <37619@nixpkgs.nixlore.dev>
+References: <37619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37998
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37619#issuecomment-397309605
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It was broken by the xmlsec minor version upgrade in 45eeb247019d6f05626ca06b9ea155fc2d8805a9
+If anyone needs a quick fix, just revert that.
