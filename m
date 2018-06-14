@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsixel: 1.7.3 -> 1.8.1
-Date: Thu, 14 Jun 2018 12:34:20 +0000
-Message-ID: <42005.c397277789@nixpkgs.nixlore.dev>
-In-Reply-To: <42005@nixpkgs.nixlore.dev>
-References: <42005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.cmd2: 0.8.0 -> 0.9.1
+Date: Thu, 14 Jun 2018 12:51:54 +0000
+Message-ID: <41934.c397283683@nixpkgs.nixlore.dev>
+In-Reply-To: <41934@nixpkgs.nixlore.dev>
+References: <41934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42005#issuecomment-397277789
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41934#issuecomment-397283683
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42005&attempt_id=74b5d09d-674e-401b-a916-6192ccac6930)
+name of the package is cmd2; the versions are respectively 0.8 and 0.9 so I
+believe cmd2_8 is better ?
 
-Attempted: libsixel
+2018-06-14 21:40 GMT+09:00 Frederik Rietdijk <notifications@github.com>:
 
-Partial log (click to expand)
-```
-shrinking /nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1/bin/sixel2png
-shrinking /nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1/bin/img2sixel
-shrinking /nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1/lib/libsixel.so.1.0.6
-gzipping man pages under /nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1/share/man/
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1/lib  /nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1/bin
-patching script interpreter paths in /nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1
-/nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1/bin/libsixel-config: interpreter directive changed from "/bin/sh" to "/nix/store/9rv2bzx7jz6wjbaxij5qq580qvzksj4i-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1...
-/nix/store/vs00r8a0hzax8pydyrmkhiv4wissl25c-libsixel-1.8.1
-```
+> *@FRidh* commented on this pull request.
+> ------------------------------
+>
+> In pkgs/top-level/python-packages.nix
+> <https://github.com/NixOS/nixpkgs/pull/41934#discussion_r195405895>:
+>
+> > @@ -9142,7 +9142,9 @@ in {
+>     cachetools_1 = callPackage ../development/python-modules/cachetools/1.nix {};
+>     cachetools = callPackage ../development/python-modules/cachetools {};
+>
+> -  cmd2 = callPackage ../development/python-modules/cmd2 {};
+> +  cmd2_8 = callPackage ../development/python-modules/cmd2/old.nix {};
+>
+> cmd_2_8
+> cmd_2_9
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/41934#pullrequestreview-128768278>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/AA2FOumV-lO5kcDvJsbvZm5ebXpE0o6Eks5t8lmogaJpZM4UmiDD>
+> .
+>
