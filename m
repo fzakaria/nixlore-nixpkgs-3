@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: 1.8.2 -> 1.8.3
-Date: Thu, 14 Jun 2018 22:42:25 +0000
-Message-ID: <42044.c397460106@nixpkgs.nixlore.dev>
-In-Reply-To: <42044@nixpkgs.nixlore.dev>
-References: <42044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bibutils: 6.3 -> 6.5
+Date: Thu, 14 Jun 2018 22:53:05 +0000
+Message-ID: <42041.c397462132@nixpkgs.nixlore.dev>
+In-Reply-To: <42041@nixpkgs.nixlore.dev>
+References: <42041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42044#issuecomment-397460106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42041#issuecomment-397462132
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42044&attempt_id=ef51cb27-82e5-417c-bdfc-d93ef2185141)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42041&attempt_id=b9af7347-7050-49bb-831a-14b49a8caee5)
 
-Attempted: libgcrypt
+Attempted: bibutils
 
 Partial log (click to expand)
 ```
-make[2]: Entering directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/doc'
-make[2]: Nothing to be done for 'check-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/doc'
-make[1]: Leaving directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/doc'
-Making check in tests
-make[1]: Entering directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/tests'
-make  check-TESTS
-make[2]: Entering directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/tests'
-building of '/nix/store/nh2r6x98v1v3w5sy24wgnjc41yq53y0s-libgcrypt-1.8.3.drv' timed out after 1800 seconds
-error: build of '/nix/store/nh2r6x98v1v3w5sy24wgnjc41yq53y0s-libgcrypt-1.8.3.drv' failed
+shrinking /nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5/bin/end2xml
+shrinking /nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5/bin/copac2xml
+shrinking /nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5/bin/biblatex2xml
+shrinking /nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5/bin/bib2xml
+shrinking /nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5/lib/libbibutils.so.6.5
+strip is /nix/store/3c42aixy417vmgs0h5yl5806zx81qz8y-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5/lib  /nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5/bin
+patching script interpreter paths in /nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5
+checking for references to /build in /nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5...
+/nix/store/n92dd00g42gwnwwak61vi2r5agapbaq1-bibutils-6.5
 ```
