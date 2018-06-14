@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "CharlesHD" <CharlesHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-settings-daemon: 1.20.1 -> 1.20.3
-Date: Thu, 14 Jun 2018 09:57:45 +0000
-Message-ID: <41985.c397240496@nixpkgs.nixlore.dev>
-In-Reply-To: <41985@nixpkgs.nixlore.dev>
-References: <41985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dozenal: init at version v12010904
+Date: Thu, 14 Jun 2018 09:57:58 +0000
+Message-ID: <41989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41985#issuecomment-397240496
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41989
+X-GitHub-Login: CharlesHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41985&attempt_id=3eef84c2-0f48-4b4e-a2a4-44944c197413)
+###### Motivation for this change
+dozenal is a toolsuite for working with base twelve instead of base ten that I use on a daily basis. 
 
-Attempted: mate.mate-settings-daemon
+hdate is a library for working with hebraic date, I do not use it but dozenal depends on hdate, so I added an hdate derivation too. The hdate utilities works too, maybe it can be useful to others.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/lib/mate-settings-daemon/liba11y-keyboard.so
-shrinking /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/libexec/.mate-settings-daemon-wrapped
-shrinking /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/libexec/.msd-datetime-mechanism-wrapped
-shrinking /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/libexec/.msd-locate-pointer-wrapped
-gzipping man pages under /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/share/man/
-strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/lib  /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3/libexec
-patching script interpreter paths in /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3
-checking for references to /build in /nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3...
-/nix/store/3fwq7zifdaj3jjxwrxasv6piwym0sr8r-mate-settings-daemon-1.20.3
-```
+###### Things done
+- Added a hdate derivation, which is a dozenal depency
+- Added the dozenal derivation
+- Added myself in the list of maintainers
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/41989
+base-commit: f520d7ce8c27962eceddf66f40a69e7735b118ad
