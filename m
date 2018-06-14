@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnupg1orig: 1.4.22 -> 1.4.23
-Date: Thu, 14 Jun 2018 14:35:58 +0000
-Message-ID: <42015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupg1orig: 1.4.22 -> 1.4.23
+Date: Thu, 14 Jun 2018 14:35:59 +0000
+Message-ID: <42015.patch.f217f0b2bad2@nixpkgs.nixlore.dev>
+In-Reply-To: <42015@nixpkgs.nixlore.dev>
+References: <42015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42015/commits/f217f0b2bad2948ab25b7b91212c02adb829bb58
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,23 +28,25 @@ These checks were done:
 - found 1.4.23 with grep in /nix/store/bxq2w522d82qykwqi8wscm4v105zs2bq-gnupg-1.4.23
 - directory tree listing: https://gist.github.com/37dc2e87340f0983866c3c125172de27
 - du listing: https://gist.github.com/4a84db46e37bd6d372fe020cc7826838
-
-
-meta.description for gnupg1orig is: '"Classic (1.4) release of the GNU Privacy Guard, a GPL OpenPGP implementation"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f217f0b2bad2948ab25b7b91212c02adb829bb58 && nix-shell --pure -I nixpkgs=. -p gnupg1orig
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42015
-base-commit: a87b177be9aeb74f1b893a8aff98edda5320e119
+ pkgs/tools/security/gnupg/1.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/gnupg/1.nix b/pkgs/tools/security/gnupg/1.nix
+index 9a147caa7e21..b86bb1a221c6 100644
+--- a/pkgs/tools/security/gnupg/1.nix
++++ b/pkgs/tools/security/gnupg/1.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, readline, bzip2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gnupg-1.4.22";
++  name = "gnupg-1.4.23";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
+-    sha256 = "1d1hz4szh1kvwhsw7w2zxa6q5ndrk3qy6hj289l1b8k3xi5s554m";
++    sha256 = "1fkq4sqldvf6a25mm2qz95swv1qjg464736091w51djiwqbjyin9";
+   };
+ 
+   buildInputs = [ readline bzip2 ];
