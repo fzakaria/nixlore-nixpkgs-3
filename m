@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] c-blosc: 1.11.3 -> 1.14.3
-Date: Thu, 14 Jun 2018 19:41:43 +0000
-Message-ID: <42036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] c-blosc: 1.11.3 -> 1.14.3
+Date: Thu, 14 Jun 2018 19:41:44 +0000
+Message-ID: <42036.patch.872b43fb5cbc@nixpkgs.nixlore.dev>
+In-Reply-To: <42036@nixpkgs.nixlore.dev>
+References: <42036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42036/commits/872b43fb5cbc958c306b92991f7416b92423e1cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,27 @@ These checks were done:
 - found 1.14.3 with grep in /nix/store/b83mqicbd21q8wm22qgp4jzm7cg90avw-c-blosc-1.14.3
 - directory tree listing: https://gist.github.com/05bbb5f5c067b769556ba71848514220
 - du listing: https://gist.github.com/cc182424092e94e9dd611e5300b7ac68
-
-
-meta.description for c-blosc is: '"A blocking, shuffling and loss-less compression library"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 872b43fb5cbc958c306b92991f7416b92423e1cd && nix-shell --pure -I nixpkgs=. -p c-blosc
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42036
-base-commit: fafbabd0c7685fbae97004b41308ec1509e01498
+ pkgs/development/libraries/c-blosc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/c-blosc/default.nix b/pkgs/development/libraries/c-blosc/default.nix
+index 2f60fb7391fb..3793b70de4b5 100644
+--- a/pkgs/development/libraries/c-blosc/default.nix
++++ b/pkgs/development/libraries/c-blosc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "c-blosc-${version}";
+-  version = "1.11.3";
++  version = "1.14.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Blosc";
+     repo = "c-blosc";
+     rev = "v${version}";
+-    sha256 = "18665lwszwbb48pxgisyxxjh92sr764hv6h7jw8zzsmzdkgzrmcw";
++    sha256 = "051x2hh0yq1zhiyjmiarvc2radi59v03vzs2sa4hmgfhfaxcklld";
+   };
+ 
+   buildInputs = [ cmake ];
