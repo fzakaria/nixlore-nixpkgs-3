@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlterm: 3.8.4 -> 3.8.6
-Date: Thu, 14 Jun 2018 10:28:48 +0000
-Message-ID: <41993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlterm: 3.8.4 -> 3.8.6
+Date: Thu, 14 Jun 2018 10:28:49 +0000
+Message-ID: <41993.patch.31d247d74758@nixpkgs.nixlore.dev>
+In-Reply-To: <41993@nixpkgs.nixlore.dev>
+References: <41993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41993/commits/31d247d747584bfbd6ce3b4a29ea2b55233f79cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,25 @@ These checks were done:
 - found 3.8.6 with grep in /nix/store/y5kq18q0af30rvbhl25jpxrrf7czp5b8-mlterm-3.8.6
 - directory tree listing: https://gist.github.com/917b0ce2af6e7d2a9baa6c66857143a5
 - du listing: https://gist.github.com/7b0c64048e0913af1cabbed5885116b2
-
-
-meta.description for mlterm is: '""'.
-
-cc @vrthra @ramkromberg for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 31d247d747584bfbd6ce3b4a29ea2b55233f79cd && nix-shell --pure -I nixpkgs=. -p mlterm
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41993
-base-commit: 5e08aab13d7826e328b9597fb75be73607faf8f0
+ pkgs/applications/misc/mlterm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/mlterm/default.nix b/pkgs/applications/misc/mlterm/default.nix
+index 701e4b2e052d..31793031dc1f 100644
+--- a/pkgs/applications/misc/mlterm/default.nix
++++ b/pkgs/applications/misc/mlterm/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mlterm-${version}";
+-  version = "3.8.4";
++  version = "3.8.6";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/mlterm/01release/${name}/${name}.tar.gz";
+-    sha256 = "07ih7953pr1jr99rayjn57ba5a0cr3niqkmvy9n59lcc1qwcrwf9";
++    sha256 = "06zylbinh84s9v79hrlvv44rd57z7kvgz9afbps3rjcbncxcmivd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoconf ];
