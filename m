@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qjackctl: 0.5.1 -> 0.5.2
-Date: Thu, 14 Jun 2018 05:48:46 +0000
-Message-ID: <41967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qjackctl: 0.5.1 -> 0.5.2
+Date: Thu, 14 Jun 2018 05:48:47 +0000
+Message-ID: <41967.patch.5a7934fe5ff2@nixpkgs.nixlore.dev>
+In-Reply-To: <41967@nixpkgs.nixlore.dev>
+References: <41967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41967/commits/5a7934fe5ff2e708d731b3145c14aa840a736787
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,28 @@ These checks were done:
 - found 0.5.2 with grep in /nix/store/33vv5dahzak40dz8dz3jhl8djhynd3ic-qjackctl-0.5.2
 - directory tree listing: https://gist.github.com/4a9fd6b4ad4fd10c1cd98b69e19013f6
 - du listing: https://gist.github.com/a247869091656e3b47ee3174d4077803
-
-
-meta.description for qjackctl is: '"A Qt application to control the JACK sound server daemon"'.
-
-cc @cillianderoiste for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 5a7934fe5ff2e708d731b3145c14aa840a736787 && nix-shell --pure -I nixpkgs=. -p qjackctl
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41967
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/applications/audio/qjackctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/qjackctl/default.nix b/pkgs/applications/audio/qjackctl/default.nix
+index aabd73430100..09249f7fbeaa 100644
+--- a/pkgs/applications/audio/qjackctl/default.nix
++++ b/pkgs/applications/audio/qjackctl/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, pkgconfig, alsaLib, libjack2, dbus, qtbase, qttools, qtx11extras }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.5.1";
++  version = "0.5.2";
+   name = "qjackctl-${version}";
+ 
+   # some dependencies such as killall have to be installed additionally
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qjackctl/${name}.tar.gz";
+-    sha256 = "0jw1s4qh4qjxnysddjv3j2lchwlslj9p4iisv9i89d3m7pf1svs4";
++    sha256 = "0nqr5f82lry3i4if8wdmrqsw84m45ijyj4psll30plxx5732zzaz";
+   };
+ 
+   buildInputs = [
