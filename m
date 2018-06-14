@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blink1-tool: 1.98 -> 1.98a
-Date: Thu, 14 Jun 2018 16:14:30 +0000
-Message-ID: <42026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blink1-tool: 1.98 -> 1.98a
+Date: Thu, 14 Jun 2018 16:14:31 +0000
+Message-ID: <42026.patch.9c3af34e13f4@nixpkgs.nixlore.dev>
+In-Reply-To: <42026@nixpkgs.nixlore.dev>
+References: <42026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42026/commits/9c3af34e13f44b35e204c157eb101acf98450288
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,25 @@ These checks were done:
 - 0 of 1 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/0cc79e1e579091f9661ad91db1c61635
 - du listing: https://gist.github.com/d2a0ee9aeb4e55c5008d64241727682d
-
-
-meta.description for blink1-tool is: '"Command line client for the blink(1) notification light"'.
-
-cc @cransom for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 9c3af34e13f44b35e204c157eb101acf98450288 && nix-shell --pure -I nixpkgs=. -p blink1-tool
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42026
-base-commit: 31b4bfe649ce92b1a74dbc464f16c542c32e9043
+ pkgs/tools/misc/blink1-tool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/blink1-tool/default.nix b/pkgs/tools/misc/blink1-tool/default.nix
+index e87987aa0835..4248dd6bd93c 100644
+--- a/pkgs/tools/misc/blink1-tool/default.nix
++++ b/pkgs/tools/misc/blink1-tool/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "blink1-${version}";
+-  version = "1.98";
++  version = "1.98a";
+ 
+   src = fetchurl {
+     url = "https://github.com/todbot/blink1/archive/v${version}.tar.gz";
+-    sha256 = "05hbnp20cdvyyqf6jr01waz1ycis20qzsd8hn27snmn6qd48igrb";
++    sha256 = "1waci6hccv5i50v5d3z7lx4h224fbkj66ywfynnsgn46w0jm6imv";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
