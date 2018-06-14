@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnftnl: 1.1.0 -> 1.1.1
-Date: Thu, 14 Jun 2018 10:40:42 +0000
-Message-ID: <41995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnftnl: 1.1.0 -> 1.1.1
+Date: Thu, 14 Jun 2018 10:40:43 +0000
+Message-ID: <41995.patch.011eda39e196@nixpkgs.nixlore.dev>
+In-Reply-To: <41995@nixpkgs.nixlore.dev>
+References: <41995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41995/commits/011eda39e196fdc8f18de9e858da98e2b5e5c0ed
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,26 @@ These checks were done:
 - found 1.1.1 with grep in /nix/store/mmg2pn2acsbya5c6nsx780hwfnxjjhg5-libnftnl-1.1.1
 - directory tree listing: https://gist.github.com/ea1868a4328d55362322213018ecd807
 - du listing: https://gist.github.com/59152a0c483d21545bad3d44052c7a1e
-
-
-meta.description for libnftnl is: '"A userspace library providing a low-level netlink API to the in-kernel nf_tables subsystem"'.
-
-cc @wkennington @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 011eda39e196fdc8f18de9e858da98e2b5e5c0ed && nix-shell --pure -I nixpkgs=. -p libnftnl
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41995
-base-commit: cebda2ffd0a1216f26585746b14f06467af69cfd
+ pkgs/development/libraries/libnftnl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
+index 6570d1eb3c0e..0d4d6504142a 100644
+--- a/pkgs/development/libraries/libnftnl/default.nix
++++ b/pkgs/development/libraries/libnftnl/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, pkgconfig, libmnl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.1.0";
++  version = "1.1.1";
+   name = "libnftnl-${version}";
+ 
+   src = fetchurl {
+     url = "https://netfilter.org/projects/libnftnl/files/${name}.tar.bz2";
+-    sha256 = "0v4gywcjvv2vg4zk632al1zv3ad0lx87nshynv110l8n3fhsq3pc";
++    sha256 = "1wmgjfcb35mscb2srzia5931srygywrs1aznxmg67v177x0nasjx";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
