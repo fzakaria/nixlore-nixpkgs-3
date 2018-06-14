@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libidn: 1.34 -> 1.35
-Date: Thu, 14 Jun 2018 13:45:25 +0000
-Message-ID: <41998.c397301210@nixpkgs.nixlore.dev>
-In-Reply-To: <41998@nixpkgs.nixlore.dev>
-References: <41998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: 1.20.2 -> 1.20.3
+Date: Thu, 14 Jun 2018 13:45:32 +0000
+Message-ID: <41999.c397301250@nixpkgs.nixlore.dev>
+In-Reply-To: <41999@nixpkgs.nixlore.dev>
+References: <41999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41998#issuecomment-397301210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41999#issuecomment-397301250
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41998&attempt_id=6202eac3-858e-4221-b9ba-6c39cdd5f158)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41999&attempt_id=973378cc-4db4-4ca6-a000-30cdfeadb0a0)
 
-Attempted: libidn
+Attempted: libuv
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/y81p5gs06hc2w9y0wbr3i5aq7qh5b47f-libidn-1.35-info
-strip is /nix/store/9izld2rdcq40lvlf6vjvyf2ps9vsn6bp-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/y81p5gs06hc2w9y0wbr3i5aq7qh5b47f-libidn-1.35-info
-checking for references to /build in /nix/store/y81p5gs06hc2w9y0wbr3i5aq7qh5b47f-libidn-1.35-info...
-shrinking RPATHs of ELF executables and libraries in /nix/store/iws1p4iwda04348rbpva08g254h25ybb-libidn-1.35-devdoc
-gzipping man pages under /nix/store/iws1p4iwda04348rbpva08g254h25ybb-libidn-1.35-devdoc/share/man/
-strip is /nix/store/9izld2rdcq40lvlf6vjvyf2ps9vsn6bp-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/iws1p4iwda04348rbpva08g254h25ybb-libidn-1.35-devdoc
-checking for references to /build in /nix/store/iws1p4iwda04348rbpva08g254h25ybb-libidn-1.35-devdoc...
-/nix/store/yl0fv5dxsp6lwq14c15nb356yay6z8si-libidn-1.35-bin
+ /nix/store/n7qp8pffvcb5ff52l2nrc3g2wvxfrk75-coreutils-8.29/bin/install -c -m 644 libuv.pc '/nix/store/mzgmpnmb4zvrh5kj5kybca7hb6mj2b00-libuv-1.20.3/lib/pkgconfig'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mzgmpnmb4zvrh5kj5kybca7hb6mj2b00-libuv-1.20.3
+shrinking /nix/store/mzgmpnmb4zvrh5kj5kybca7hb6mj2b00-libuv-1.20.3/lib/libuv.so.1.0.0
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mzgmpnmb4zvrh5kj5kybca7hb6mj2b00-libuv-1.20.3/lib
+patching script interpreter paths in /nix/store/mzgmpnmb4zvrh5kj5kybca7hb6mj2b00-libuv-1.20.3
+checking for references to /build in /nix/store/mzgmpnmb4zvrh5kj5kybca7hb6mj2b00-libuv-1.20.3...
+/nix/store/mzgmpnmb4zvrh5kj5kybca7hb6mj2b00-libuv-1.20.3
 ```
