@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qutebrowser: 1.3.1 -> 1.3.2
-Date: Thu, 14 Jun 2018 05:39:33 +0000
-Message-ID: <41965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: 1.3.1 -> 1.3.2
+Date: Thu, 14 Jun 2018 05:39:34 +0000
+Message-ID: <41965.patch.6ab9687000d6@nixpkgs.nixlore.dev>
+In-Reply-To: <41965@nixpkgs.nixlore.dev>
+References: <41965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41965/commits/6ab9687000d63035459dde56f5abdff658a68b13
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,27 @@ These checks were done:
 - found 1.3.2 with grep in /nix/store/d5f7w3hcgxzhk1sgk1gjnl36nrq30wlm-qutebrowser-1.3.2
 - directory tree listing: https://gist.github.com/86db26ab52e4c4aaabb2949ceba69142
 - du listing: https://gist.github.com/47c80976cbfff66061ccbffa47d02669
-
-
-meta.description for qutebrowser is: '"Keyboard-focused browser with a minimal GUI"'.
-
-cc @jagajaga for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6ab9687000d63035459dde56f5abdff658a68b13 && nix-shell --pure -I nixpkgs=. -p qutebrowser
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41965
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 38aaf8115166..90beb85bbf45 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -29,13 +29,13 @@ let
+ in python3Packages.buildPythonApplication rec {
+   name = "qutebrowser-${version}${versionPostfix}";
+   namePrefix = "";
+-  version = "1.3.1";
++  version = "1.3.2";
+   versionPostfix = "";
+ 
+   # the release tarballs are different from the git checkout!
+   src = fetchurl {
+     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${name}.tar.gz";
+-    sha256 = "121fz549vlxdasw0lcx6v394x8g34nadvrfs4svw3b65n0shv1ky";
++    sha256 = "0zy2cm85qq095hk94d8jk6yqpyy0f31vb2pfbdpgg93b9vvzajzz";
+   };
+ 
+   # Needs tox
