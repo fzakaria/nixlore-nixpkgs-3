@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poppler_min: 0.61.0 -> 0.65.0
-Date: Thu, 14 Jun 2018 06:16:58 +0000
-Message-ID: <41973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poppler_min: 0.61.0 -> 0.65.0
+Date: Thu, 14 Jun 2018 06:16:59 +0000
+Message-ID: <41973.patch.091dd1b58e62@nixpkgs.nixlore.dev>
+In-Reply-To: <41973@nixpkgs.nixlore.dev>
+References: <41973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41973/commits/091dd1b58e6220765ee6da0d8514b7e2e0ecbd2b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,29 @@ These checks were done:
 - found 0.65.0 with grep in /nix/store/rl5fzb807phqc11dmnqgs5gaq54n6vwb-poppler-min-0.65.0
 - directory tree listing: https://gist.github.com/182d3a2125fbd329e3601bcb5e271414
 - du listing: https://gist.github.com/435d483e560e865d9922b624ac46cd6f
-
-
-meta.description for poppler_min is: '"A PDF rendering library"'.
-
-cc @ttuegel for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 091dd1b58e6220765ee6da0d8514b7e2e0ecbd2b && nix-shell --pure -I nixpkgs=. -p poppler_min
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41973
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/development/libraries/poppler/0.61.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/poppler/0.61.nix b/pkgs/development/libraries/poppler/0.61.nix
+index 4456cd7ff285..57a8bc19ffae 100644
+--- a/pkgs/development/libraries/poppler/0.61.nix
++++ b/pkgs/development/libraries/poppler/0.61.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  version = "0.61.0";
++  version = "0.65.0";
+   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
+ in
+ stdenv.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/poppler-${version}.tar.xz";
+-    sha256 = "0zrbb1b77k6bm2qdnra08jnbyllv6vj29790igmp6fzs59xf3kak";
++    sha256 = "01wgvpi1l7nqkvixnmhmlpld0fjryhl7rlwvba6agz9yz1rwzj49";
+   };
+ 
+   outputs = [ "out" "dev" ];
