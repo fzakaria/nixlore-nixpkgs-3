@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzdoom: 3.3.2 -> 3.4.0
-Date: Thu, 14 Jun 2018 13:50:01 +0000
-Message-ID: <42011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzdoom: 3.3.2 -> 3.4.0
+Date: Thu, 14 Jun 2018 13:50:02 +0000
+Message-ID: <42011.patch.85459bc12dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <42011@nixpkgs.nixlore.dev>
+References: <42011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42011/commits/85459bc12dd5931f16451de55fe1b3a744a71048
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 3.4.0 with grep in /nix/store/f4bpkw3bk3p8ca0vcxdi17hc5lm2r3jz-gzdoom-3.4.0
 - directory tree listing: https://gist.github.com/1d92d331e8c24929e998260ca9018ddb
 - du listing: https://gist.github.com/ba47c37ae7b73d3fb85a14b537b6c270
-
-
-meta.description for gzdoom is: '"A Doom source port based on ZDoom. It features an OpenGL renderer and lots of new features"'.
-
-cc @Lassulus for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 85459bc12dd5931f16451de55fe1b3a744a71048 && nix-shell --pure -I nixpkgs=. -p gzdoom
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42011
-base-commit: a87b177be9aeb74f1b893a8aff98edda5320e119
+ pkgs/games/gzdoom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
+index 3964eefb9b33..4115dccf577e 100644
+--- a/pkgs/games/gzdoom/default.nix
++++ b/pkgs/games/gzdoom/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gzdoom-${version}";
+-  version = "3.3.2";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "coelckers";
+     repo = "gzdoom";
+     rev = "g${version}";
+-    sha256 = "0zlkja0jcqi3s4iw5h076iwqxa3haradqksjnx9jxcbkvaw75p3k";
++    sha256 = "09400w0xpw6sk593c0fr6m9qmgn6n5r1qdardizim6m0r5ki565i";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper ];
