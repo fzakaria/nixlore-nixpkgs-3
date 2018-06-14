@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: 2.39 -> 2.40
-Date: Thu, 14 Jun 2018 21:19:24 +0000
-Message-ID: <42042.c397441741@nixpkgs.nixlore.dev>
-In-Reply-To: <42042@nixpkgs.nixlore.dev>
-References: <42042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.8.2 -> 1.8.3
+Date: Thu, 14 Jun 2018 21:20:11 +0000
+Message-ID: <42044.c397441944@nixpkgs.nixlore.dev>
+In-Reply-To: <42044@nixpkgs.nixlore.dev>
+References: <42044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42042#issuecomment-397441741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42044#issuecomment-397441944
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42042&attempt_id=60ceaced-b7e1-40a7-8b34-cce7fc139b1b)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42044&attempt_id=b7eae2da-bc0f-4937-8108-b6c101208005)
 
-Attempted: chromedriver
+Attempted: libgcrypt
 
 Partial log (click to expand)
 ```
-configuring
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-strip is /nix/store/yyak5sjv68n9vdgnkd2cb5djk1l9sqj5-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9apimlqfzxrnvmcv75kl31s8a0abifbp-chromedriver-2.40/bin
-patching script interpreter paths in /nix/store/9apimlqfzxrnvmcv75kl31s8a0abifbp-chromedriver-2.40
-/nix/store/9apimlqfzxrnvmcv75kl31s8a0abifbp-chromedriver-2.40
+make[2]: Entering directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/doc'
+make[2]: Nothing to be done for 'check-am'.
+make[2]: Leaving directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/doc'
+make[1]: Leaving directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/doc'
+Making check in tests
+make[1]: Entering directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/tests'
+make  check-TESTS
+make[2]: Entering directory '/private/tmp/nix-build-libgcrypt-1.8.3.drv-0/libgcrypt-1.8.3/tests'
+building of '/nix/store/nh2r6x98v1v3w5sy24wgnjc41yq53y0s-libgcrypt-1.8.3.drv' timed out after 1800 seconds
+error: build of '/nix/store/nh2r6x98v1v3w5sy24wgnjc41yq53y0s-libgcrypt-1.8.3.drv' failed
 ```
