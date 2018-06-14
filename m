@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] byacc: 20180525 -> 20180609
-Date: Thu, 14 Jun 2018 23:27:09 +0000
-Message-ID: <42058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] byacc: 20180525 -> 20180609
+Date: Thu, 14 Jun 2018 23:27:10 +0000
+Message-ID: <42058.patch.98030eee151c@nixpkgs.nixlore.dev>
+In-Reply-To: <42058@nixpkgs.nixlore.dev>
+References: <42058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42058/commits/98030eee151c3f3da3dc57ad9566272825a3f850
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,28 @@ These checks were done:
 - found 20180609 with grep in /nix/store/rngxfbcnpk0n5v16msm7dhg609xfg5jp-byacc-20180609
 - directory tree listing: https://gist.github.com/a6550f00724283aca52496de32c95794
 - du listing: https://gist.github.com/85e15144de69a0381160d89701d1b858
-
-
-meta.description for byacc is: '"Berkeley YACC"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 98030eee151c3f3da3dc57ad9566272825a3f850 && nix-shell --pure -I nixpkgs=. -p byacc
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42058
-base-commit: 4821a073708ee6ca0cae06ff51322a785b3983db
+ pkgs/development/tools/parsing/byacc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/byacc/default.nix b/pkgs/development/tools/parsing/byacc/default.nix
+index 17d1e47cb4ed..fc0c6c9ed8a1 100644
+--- a/pkgs/development/tools/parsing/byacc/default.nix
++++ b/pkgs/development/tools/parsing/byacc/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "byacc-${version}";
+-  version = "20180525";
++  version = "20180609";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.invisible-island.net/byacc/${name}.tgz"
+       "https://invisible-mirror.net/archives/byacc/${name}.tgz"
+     ];
+-    sha256 = "1ridghk1xprxfg2k8ls87wjc00i4a7f39x2fkswfqb2wwf5qv6qj";
++    sha256 = "173l9yai5yndbyn8nzdl6q11wv4x959bd0w392i82nfsqcz0pfsv";
+   };
+ 
+   doCheck = true;
