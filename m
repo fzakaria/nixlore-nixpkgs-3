@@ -1,34 +1,56 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/users: Allow mutable shells for declarative users
-Date: Thu, 14 Jun 2018 05:45:46 +0000
-Message-ID: <41966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/users: Allow mutable shells for declarative users
+Date: Thu, 14 Jun 2018 05:45:47 +0000
+Message-ID: <41966.patch.a709b1a373b4@nixpkgs.nixlore.dev>
+In-Reply-To: <41966@nixpkgs.nixlore.dev>
+References: <41966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41966/commits/a709b1a373b4d6c183c72da1294f5cad53a4f80d
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 I want to manage users centrally via declarativeUsers,
 but allow users to change their shell as they please,
 similar to how they can change passwords at will
 if none of the password-related NixOS settings are set for their user.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41966
-base-commit: e8462b799c17eac566964318c83820a8c28848a6
+ nixos/modules/config/update-users-groups.pl | 9 +++++++++
+ nixos/modules/config/users-groups.nix       | 2 +-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
+index ef5e6346f02e..57ed9b95be21 100644
+--- a/nixos/modules/config/update-users-groups.pl
++++ b/nixos/modules/config/update-users-groups.pl
+@@ -228,6 +228,15 @@ foreach my $u (@{$spec->{users}}) {
+         $u->{hashedPassword} = hashPassword($u->{password});
+     }
+ 
++    if (!defined $u->{shell}) {
++        if (defined $existing) {
++            $u->{shell} = $existing->{shell};
++        } else {
++            warn "warning: no declarative or previous shell for ‘$name’, setting shell to nologin\n";
++            $u->{shell} = "/run/current-system/sw/bin/nologin";
++        }
++    }
++
+     $u->{fakePassword} = $existing->{fakePassword} // "x";
+     $usersOut{$name} = $u;
+ 
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index c3f228c9bcc4..c50b9829d6da 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -119,7 +119,7 @@ let
+       };
+ 
+       shell = mkOption {
+-        type = types.either types.shellPackage types.path;
++        type = types.nullOr (types.either types.shellPackage types.path);
+         default = pkgs.shadow;
+         defaultText = "pkgs.shadow";
+         example = literalExample "pkgs.bashInteractive";
