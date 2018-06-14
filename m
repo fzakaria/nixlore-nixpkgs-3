@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable using klaus with uwsgi
-Date: Thu, 14 Jun 2018 07:14:19 +0000
-Message-ID: <41968.merged.1528960459@nixpkgs.nixlore.dev>
-In-Reply-To: <41968@nixpkgs.nixlore.dev>
-References: <41968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: be Python version agnostic
+Date: Thu, 14 Jun 2018 07:30:04 +0000
+Message-ID: <41976.c397199458@nixpkgs.nixlore.dev>
+In-Reply-To: <41976@nixpkgs.nixlore.dev>
+References: <41976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41968
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41976#issuecomment-397199458
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f784a8d925ba02ce8972db7eaeb844eb15d624ab.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41976&attempt_id=e473ec09-295c-40f6-98ad-597e70386e7e)
+
+Attempted: salt
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/salt-master'...
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/spm'...
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/salt-call'...
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/salt-proxy'...
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/salt-syndic'...
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/salt-cloud'...
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/salt-key'...
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/salt-cp'...
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/salt'...
+wrapping `/nix/store/y8db7fwxd068j8z2bsg5yzg00652whjh-salt-2018.3.0/bin/salt-unity'...
+```
