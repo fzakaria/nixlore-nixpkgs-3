@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: 1.20.2 -> 1.20.3
-Date: Thu, 14 Jun 2018 13:25:21 +0000
-Message-ID: <41999.c397294920@nixpkgs.nixlore.dev>
-In-Reply-To: <41999@nixpkgs.nixlore.dev>
-References: <41999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skydive: init at 0.17.0
+Date: Thu, 14 Jun 2018 13:30:02 +0000
+Message-ID: <42010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41999#issuecomment-397294920
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42010
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41999&attempt_id=85e0530f-3f6a-4807-b1d9-9849c9aeb5d7)
+###### Motivation for this change
+Just to bring Skydive into nixpkgs
 
-Attempted: libuv
+###### Things done
 
-Partial log (click to expand)
-```
- /nix/store/aakxm64qycs3m71akmbbdy4sjill8jza-coreutils-8.29/bin/install -c -m 644 libuv.pc '/nix/store/2f44li9zzspjhmcsq5p3vv5v8k90g1l0-libuv-1.20.3/lib/pkgconfig'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2f44li9zzspjhmcsq5p3vv5v8k90g1l0-libuv-1.20.3
-shrinking /nix/store/2f44li9zzspjhmcsq5p3vv5v8k90g1l0-libuv-1.20.3/lib/libuv.so.1.0.0
-strip is /nix/store/9izld2rdcq40lvlf6vjvyf2ps9vsn6bp-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2f44li9zzspjhmcsq5p3vv5v8k90g1l0-libuv-1.20.3/lib
-patching script interpreter paths in /nix/store/2f44li9zzspjhmcsq5p3vv5v8k90g1l0-libuv-1.20.3
-checking for references to /build in /nix/store/2f44li9zzspjhmcsq5p3vv5v8k90g1l0-libuv-1.20.3...
-/nix/store/2f44li9zzspjhmcsq5p3vv5v8k90g1l0-libuv-1.20.3
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42010
+base-commit: a63cf9a2db803c402ae0dbab8f9801f4e437828a
