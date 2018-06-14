@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: 1.10.2 -> 1.10.3
-Date: Thu, 14 Jun 2018 14:59:15 +0000
-Message-ID: <42018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: 1.10.2 -> 1.10.3
+Date: Thu, 14 Jun 2018 14:59:16 +0000
+Message-ID: <42018.patch.fce5759f241d@nixpkgs.nixlore.dev>
+In-Reply-To: <42018@nixpkgs.nixlore.dev>
+References: <42018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42018/commits/fce5759f241da7fd7a843274b25cbe3d7a853097
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,27 @@ These checks were done:
 - found 1.10.3 with grep in /nix/store/sz746n0jm0n8dnv47d7cqvwny8ncfbi4-go-1.10.3
 - directory tree listing: https://gist.github.com/499abd38cfb9318ba6bbcd885951c6b8
 - du listing: https://gist.github.com/04fbe15eac23c814fa6b313c8e543e4c
-
-
-meta.description for go is: '"The Go Programming language"'.
-
-cc @cstrahan @orivej @velovix @mic92 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout fce5759f241da7fd7a843274b25cbe3d7a853097 && nix-shell --pure -I nixpkgs=. -p go
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42018
-base-commit: cebda2ffd0a1216f26585746b14f06467af69cfd
+ pkgs/development/compilers/go/1.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.10.nix b/pkgs/development/compilers/go/1.10.nix
+index 23e7ec222a63..6f5a65bd03c6 100644
+--- a/pkgs/development/compilers/go/1.10.nix
++++ b/pkgs/development/compilers/go/1.10.nix
+@@ -25,13 +25,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "go-${version}";
+-  version = "1.10.2";
++  version = "1.10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "go";
+     rev = "go${version}";
+-    sha256 = "1lbxnlj5l9i8k1dg33dh8ndx9vspk9dkpcbg06jbbswy6kadmx6f";
++    sha256 = "0i89298dgnmpmam3ifkm0ax266vvbq1yz7wfw8wwrcma0szrbrnb";
+   };
+ 
+   # perl is used for testing go vet
