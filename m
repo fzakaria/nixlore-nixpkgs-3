@@ -1,24 +1,31 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: android-studio requires KVM?
-Date: Thu, 14 Jun 2018 16:05:25 +0000
-Message-ID: <41703.c397349157@nixpkgs.nixlore.dev>
-In-Reply-To: <41703@nixpkgs.nixlore.dev>
-References: <41703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcms: 1.0.5 -> 1.2.1
+Date: Thu, 14 Jun 2018 16:07:56 +0000
+Message-ID: <42024.c397349943@nixpkgs.nixlore.dev>
+In-Reply-To: <42024@nixpkgs.nixlore.dev>
+References: <42024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41703#issuecomment-397349157
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42024#issuecomment-397349943
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, right. I forgot about that. So now I'm having this weird issue where inside the android-studio console, none of the normal executeables can be found. So I have to run it like 
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42024&attempt_id=7ba11bfa-db1a-4946-92b9-3f7c7280af73)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: cppcms
+
+Partial log (click to expand)
 ```
-/run/current-system/sw/bin/strace ~/Android/Sdk/tools/bin/avdmanager
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
-
-But then I get the error `/usr/bin/env: ‘sh’: No such file or directory`
-
-Which I think is just again the same issue of none of the normal executables can be found.
-
-EDIT: Whoops. I'm being silly, I just had to add `/run/current-system/sw/bin` to `$PATH` for some reason I thought it was already there.
