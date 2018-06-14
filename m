@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] closurecompiler: 20180506 -> 20180610
-Date: Thu, 14 Jun 2018 15:30:38 +0000
-Message-ID: <42021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] closurecompiler: 20180506 -> 20180610
+Date: Thu, 14 Jun 2018 15:30:39 +0000
+Message-ID: <42021.patch.2b9e2f5ade47@nixpkgs.nixlore.dev>
+In-Reply-To: <42021@nixpkgs.nixlore.dev>
+References: <42021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42021/commits/2b9e2f5ade47c9953ec8ac8156818318f7ab7655
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,25 @@ These checks were done:
 - found 20180610 with grep in /nix/store/7mbi0qnqknb3z96a4af1p8wyyi0jf2q5-closure-compiler-20180610
 - directory tree listing: https://gist.github.com/2841b8a1c31feea2745c98e5234d70c3
 - du listing: https://gist.github.com/e36999cb96d2e1b1366f7bd1c3804cad
-
-
-meta.description for closurecompiler is: '"A tool for making JavaScript download and run faster"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2b9e2f5ade47c9953ec8ac8156818318f7ab7655 && nix-shell --pure -I nixpkgs=. -p closurecompiler
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42021
-base-commit: a87b177be9aeb74f1b893a8aff98edda5320e119
+ pkgs/development/compilers/closure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
+index 0dfa10f28a12..516268e0efd5 100644
+--- a/pkgs/development/compilers/closure/default.nix
++++ b/pkgs/development/compilers/closure/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "closure-compiler-${version}";
+-  version = "20180506";
++  version = "20180610";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/closure-compiler/compiler-${version}.tar.gz";
+-    sha256 = "10w9vs61fs14k8g3wlng0ifj0knfm0xfc4rsnd2c75464hkdxvr9";
++    sha256 = "1qg9a1whmrkrifqrsb9m541cgr3rf1nnkqlv4q7rq30m8bdilvk5";
+   };
+ 
+   sourceRoot = ".";
