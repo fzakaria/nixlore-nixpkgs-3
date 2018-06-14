@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch: 0.26.2 -> 0.27
-Date: Thu, 14 Jun 2018 09:37:47 +0000
-Message-ID: <41986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch: 0.26.2 -> 0.27
+Date: Thu, 14 Jun 2018 09:37:48 +0000
+Message-ID: <41986.patch.e1a62d443827@nixpkgs.nixlore.dev>
+In-Reply-To: <41986@nixpkgs.nixlore.dev>
+References: <41986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41986/commits/e1a62d443827d2cf137a6604dc0bf1361f9b94e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,29 @@ These checks were done:
 - found 0.27 with grep in /nix/store/fc0y8jb20kfm3v4yy3zzc6ipidc1ks1c-notmuch-0.27
 - directory tree listing: https://gist.github.com/2a14e6349ea43a555857f9e30bf328ff
 - du listing: https://gist.github.com/d08317825ff4ade027455942eb367fdb
-
-
-meta.description for notmuch is: '"Mail indexer"'.
-
-cc @chaoflow @flokli @garbas @the-kenny for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e1a62d443827d2cf137a6604dc0bf1361f9b94e0 && nix-shell --pure -I nixpkgs=. -p notmuch
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41986
-base-commit: 25f97f901fe87d268b0d812d051589c0fd7bcc16
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index 13add2690db3..401eb755896f 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -12,7 +12,7 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.26.2";
++  version = "0.27";
+   name = "notmuch-${version}";
+ 
+   passthru = {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://notmuchmail.org/releases/${name}.tar.gz";
+-    sha256 = "0fqf6wwvqlccq9qdnd0mky7fx0kbkczd28blf045s0vsvdjii70h";
++    sha256 = "0xh8vq2sa7r07xb3n13drc6gdiqhcgl0pj0za5xj43qkiwpikls0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
