@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cppcheck: 1.83 -> 1.84
-Date: Thu, 14 Jun 2018 15:25:43 +0000
-Message-ID: <42020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cppcheck: 1.83 -> 1.84
+Date: Thu, 14 Jun 2018 15:25:44 +0000
+Message-ID: <42020.patch.101304a746ca@nixpkgs.nixlore.dev>
+In-Reply-To: <42020@nixpkgs.nixlore.dev>
+References: <42020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42020/commits/101304a746cadc3937e5236dd282f05d0fac346f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,25 +34,26 @@ These checks were done:
 - found 1.84 with grep in /nix/store/59sw6pav9ij3f3y94pw66r8g5z96gr3a-cppcheck-1.84
 - directory tree listing: https://gist.github.com/a464c9319c013b54fa8dad97171e724d
 - du listing: https://gist.github.com/11c40551fbcd2a67342269599eecbb76
-
-
-meta.description for cppcheck is: '"A static analysis tool for C/C++ code"'.
-
-cc @joachifm for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 101304a746cadc3937e5236dd282f05d0fac346f && nix-shell --pure -I nixpkgs=. -p cppcheck
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42020
-base-commit: a87b177be9aeb74f1b893a8aff98edda5320e119
+ pkgs/development/tools/analysis/cppcheck/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/cppcheck/default.nix b/pkgs/development/tools/analysis/cppcheck/default.nix
+index 6019235c47b9..5a095c8b6a0e 100644
+--- a/pkgs/development/tools/analysis/cppcheck/default.nix
++++ b/pkgs/development/tools/analysis/cppcheck/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cppcheck";
+-  version = "1.83";
++  version = "1.84";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${name}.tar.bz2";
+-    sha256 = "14d4afjz0jshwpqryvwvzrs3rrqnd7cgg3x19awgy116591ibd83";
++    sha256 = "1rp8j0akxzcpvr2na5zchz8zxq5ldngiwj7f6sibjq5p3dcyn2w5";
+   };
+ 
+   buildInputs = [ pcre ];
