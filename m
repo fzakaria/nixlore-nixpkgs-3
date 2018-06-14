@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iproute: 4.16.0 -> 4.17.0
-Date: Thu, 14 Jun 2018 13:22:12 +0000
-Message-ID: <42009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute: 4.16.0 -> 4.17.0
+Date: Thu, 14 Jun 2018 13:22:13 +0000
+Message-ID: <42009.patch.1fa83ff8bc1e@nixpkgs.nixlore.dev>
+In-Reply-To: <42009@nixpkgs.nixlore.dev>
+References: <42009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42009/commits/1fa83ff8bc1e7c7a3256f5dc39d72236c0e8ac07
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,25 +41,25 @@ These checks were done:
 - found 4.17.0 with grep in /nix/store/fzsnlnw6b604as63f8pc7z5hbp9m6ypp-iproute2-4.17.0
 - directory tree listing: https://gist.github.com/034a57ce83d6f871566054eab222cf18
 - du listing: https://gist.github.com/19da8b14a2528b5fc8dca94a8f14216e
-
-
-meta.description for iproute is: '"A collection of utilities for controlling TCP/IP networking and traffic control in Linux"'.
-
-cc @edolstra @wkennington @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 1fa83ff8bc1e7c7a3256f5dc39d72236c0e8ac07 && nix-shell --pure -I nixpkgs=. -p iproute
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42009
-base-commit: cebda2ffd0a1216f26585746b14f06467af69cfd
+ pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 8ccb0c203803..3f5ed788bb23 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iproute2-${version}";
+-  version = "4.16.0";
++  version = "4.17.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/iproute2/${name}.tar.xz";
+-    sha256 = "02pfalg319jpbjz273ph725br8dnkzpfvi98azi9yd6p1w128p0c";
++    sha256 = "0vmynikcamfhakvwyk5dsffy0ymgi5mdqiwybdvqfn1ijaq93abg";
+   };
+ 
+   preConfigure = ''
