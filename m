@@ -1,31 +1,36 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libinput: 1.10.3 -> 1.11.0
-Date: Thu, 14 Jun 2018 06:16:59 +0000
-Message-ID: <41974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libinput: 1.10.3 -> 1.11.0
+Date: Thu, 14 Jun 2018 06:17:00 +0000
+Message-ID: <41974.patch.c78414f23e65@nixpkgs.nixlore.dev>
+In-Reply-To: <41974@nixpkgs.nixlore.dev>
+References: <41974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41974/commits/c78414f23e656e2b18979639aa36fcbaa299e945
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/41974
-base-commit: 6d31412b58f89cb4a2b243d59d2f297bc0c2e471
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index 6773b7c1b1f1..3b4e3233d554 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -16,11 +16,11 @@ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libinput-${version}";
+-  version = "1.10.3";
++  version = "1.11.0";
+ 
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/libinput/${name}.tar.xz";
+-    sha256 = "0002xk9cqzpqrlhgav1wp8nimsbp9d2w8rd8mgygczq2hjar0lhd";
++    sha256 = "04mwl1v51b785h7q3v23hahr0qzr48qq1jzj7d3msjvgh97nr8v4";
+   };
+ 
+   outputs = [ "out" "dev" ];
