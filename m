@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speedtest-cli: 2.0.1 -> 2.0.2
-Date: Thu, 14 Jun 2018 03:50:13 +0000
-Message-ID: <41957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speedtest-cli: 2.0.1 -> 2.0.2
+Date: Thu, 14 Jun 2018 03:50:14 +0000
+Message-ID: <41957.patch.3c5b4c0ceee5@nixpkgs.nixlore.dev>
+In-Reply-To: <41957@nixpkgs.nixlore.dev>
+References: <41957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41957/commits/3c5b4c0ceee5ae8dd9218410c2b40feb90a34df1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,27 @@ These checks were done:
 - found 2.0.2 with grep in /nix/store/a4chlrm6z1ar1q81dxnyza2caw326mba-speedtest-cli-2.0.2
 - directory tree listing: https://gist.github.com/6b0bc77e82e32f36a5b79985ecdfc141
 - du listing: https://gist.github.com/d6c4b589c95fcdaad30bc0b4e265e6e6
-
-
-meta.description for speedtest-cli is: '"Command line interface for testing internet bandwidth using speedtest.net"'.
-
-cc @domenkozar @ndowens for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3c5b4c0ceee5ae8dd9218410c2b40feb90a34df1 && nix-shell --pure -I nixpkgs=. -p speedtest-cli
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/41957
-base-commit: 3e3a9e661d7ef83f9dfc26d948a12f8ee1334f6d
+ pkgs/tools/networking/speedtest-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/speedtest-cli/default.nix b/pkgs/tools/networking/speedtest-cli/default.nix
+index ff0441c40787..623081fbb4ef 100644
+--- a/pkgs/tools/networking/speedtest-cli/default.nix
++++ b/pkgs/tools/networking/speedtest-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   name = "speedtest-cli-${version}";
+-  version = "2.0.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sivel";
+     repo = "speedtest-cli";
+     rev = "v${version}";
+-    sha256 = "0d3av50qm7bahsdg0k7hp04r9ripsafn95yqcgsy5h5y9yj4rsvf";
++    sha256 = "0vv2z37g2kgm2dzkfa4bhri92hs0d1acxi8z66gznsl5148q7sdi";
+   };
+ 
+   meta = with stdenv.lib; {
