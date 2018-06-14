@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] libgcrypt: 1.8.2 -> 1.8.3
-Date: Thu, 14 Jun 2018 21:48:23 +0000
-Message-ID: <42046.c397448960@nixpkgs.nixlore.dev>
-In-Reply-To: <42046@nixpkgs.nixlore.dev>
-References: <42046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.python-forecastio: init at 1.4.0
+Date: Thu, 14 Jun 2018 21:50:10 +0000
+Message-ID: <42052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42046#issuecomment-397448960
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42052
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42046&attempt_id=d2ad6f42-22ed-434b-8dd3-0bce8d863d9f)
+###### Motivation for this change
 
-Attempted: libgcrypt
+add the python package to get the darksky home-assistant module to work.
 
-Partial log (click to expand)
-```
-strip is /nix/store/ppn001bfygzlqx4h50n9zgxc3kqv2d6k-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6skdis09nz5038shnkiwf6rs0vb5flbm-libgcrypt-1.8.3-dev/bin
-patching script interpreter paths in /nix/store/6skdis09nz5038shnkiwf6rs0vb5flbm-libgcrypt-1.8.3-dev
-/nix/store/6skdis09nz5038shnkiwf6rs0vb5flbm-libgcrypt-1.8.3-dev/bin/libgcrypt-config: interpreter directive changed from "/bin/sh" to "/nix/store/1gk1g42x90yp3avlz3grxv917ppvqf5s-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/6skdis09nz5038shnkiwf6rs0vb5flbm-libgcrypt-1.8.3-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hd9jihqdy5m7g5w0bl7yywpgs4jqqw6d-libgcrypt-1.8.3-info
-strip is /nix/store/ppn001bfygzlqx4h50n9zgxc3kqv2d6k-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/hd9jihqdy5m7g5w0bl7yywpgs4jqqw6d-libgcrypt-1.8.3-info
-checking for references to /build in /nix/store/hd9jihqdy5m7g5w0bl7yywpgs4jqqw6d-libgcrypt-1.8.3-info...
-/nix/store/llkqragsii47x4c9mc1mgbsiwc3d0qxs-libgcrypt-1.8.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`) - works with home-assistant
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42052
+base-commit: 6c0427e8ec94b23243c71f60cd4b92af470c0697
