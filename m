@@ -1,18 +1,33 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/openssh: default to post-quantum key exchange and ECDSA host keys
-Date: Mon, 14 Dec 2026 12:45:10 +0000
-Message-ID: <602306.rc4913158344@nixpkgs.nixlore.dev>
-In-Reply-To: <602306.patch.e544ae4d1c47@nixpkgs.nixlore.dev>
-References: <602306@nixpkgs.nixlore.dev> <602306.patch.e544ae4d1c47@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm 6: Fix libcxxabi impurity and darwin sanitizers
+Date: Thu, 14 Jun 2018 23:17:19 +0000
+Message-ID: <42056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602306#discussion_r4913158344
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42056
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214124510.hSvp2nwmi_bmJxxGMXbooe_mUkLMSqdt9jRARWAPQYU@z>
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+###### Motivation for this change
 
-FWIW when the next OpenSSH version is released, I'd switch this to `ssh-mldsa87-p384`, [added recently to master](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94).
+Pulled out of https://github.com/NixOS/nixpkgs/pull/42048
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42056
+base-commit: 4821a073708ee6ca0cae06ff51322a785b3983db
