@@ -1,42 +1,31 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghc8.4.3: add gmp available check
-Date: Thu, 14 Jun 2018 19:55:15 +0000
-Message-ID: <42037.patch.7bc2024fb7cd@nixpkgs.nixlore.dev>
-In-Reply-To: <42037@nixpkgs.nixlore.dev>
-References: <42037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-blosc: 1.11.3 -> 1.14.3
+Date: Thu, 14 Jun 2018 19:55:20 +0000
+Message-ID: <42036.c397418770@nixpkgs.nixlore.dev>
+In-Reply-To: <42036@nixpkgs.nixlore.dev>
+References: <42036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42037/commits/7bc2024fb7cd10bef588db721005f175bfe54c2a
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42036#issuecomment-397418770
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was left out in 812decd5c1abe497d44d7752fb295b69d6eed100 & should
-be therer.
----
- pkgs/development/compilers/ghc/8.4.3.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42036&attempt_id=298e632f-c901-478f-8113-00b1c02d4f9c)
 
-diff --git a/pkgs/development/compilers/ghc/8.4.3.nix b/pkgs/development/compilers/ghc/8.4.3.nix
-index 0fecb1d29622..385c33c22ef8 100644
---- a/pkgs/development/compilers/ghc/8.4.3.nix
-+++ b/pkgs/development/compilers/ghc/8.4.3.nix
-@@ -15,7 +15,7 @@
- 
- , # If enabled, GHC will be built with the GPL-free but slower integer-simple
-   # library instead of the faster but GPLed integer-gmp library.
--  enableIntegerSimple ? false, gmp ? null
-+  enableIntegerSimple ? !(gmp.meta.available or false), gmp
- 
- , # If enabled, use -fPIC when compiling static libs.
-   enableRelocatedStaticLibs ? targetPlatform != hostPlatform
-@@ -32,8 +32,6 @@
-   ghcFlavour ? stdenv.lib.optionalString (targetPlatform != hostPlatform) "perf-cross"
- }:
- 
--assert !enableIntegerSimple -> gmp != null;
--
- let
-   inherit (bootPkgs) ghc;
- 
+Attempted: c-blosc
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/f9ndmkqp9kyrn4cghaalk0j6wnrm9zs1-c-blosc-1.14.3/lib/libblosc.so
+-- Installing: /nix/store/f9ndmkqp9kyrn4cghaalk0j6wnrm9zs1-c-blosc-1.14.3/lib/libblosc.a
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/f9ndmkqp9kyrn4cghaalk0j6wnrm9zs1-c-blosc-1.14.3
+shrinking /nix/store/f9ndmkqp9kyrn4cghaalk0j6wnrm9zs1-c-blosc-1.14.3/lib/libblosc.so.1.14.3
+strip is /nix/store/qg2agrqkf240s656d207zqhipl0bc2id-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f9ndmkqp9kyrn4cghaalk0j6wnrm9zs1-c-blosc-1.14.3/lib
+patching script interpreter paths in /nix/store/f9ndmkqp9kyrn4cghaalk0j6wnrm9zs1-c-blosc-1.14.3
+checking for references to /build in /nix/store/f9ndmkqp9kyrn4cghaalk0j6wnrm9zs1-c-blosc-1.14.3...
+/nix/store/f9ndmkqp9kyrn4cghaalk0j6wnrm9zs1-c-blosc-1.14.3
+```
