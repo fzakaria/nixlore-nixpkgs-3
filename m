@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcompris: 0.90 -> 0.91
-Date: Thu, 14 Jun 2018 14:21:35 +0000
-Message-ID: <42013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcompris: 0.90 -> 0.91
+Date: Thu, 14 Jun 2018 14:21:36 +0000
+Message-ID: <42013.patch.a7937612bf8d@nixpkgs.nixlore.dev>
+In-Reply-To: <42013@nixpkgs.nixlore.dev>
+References: <42013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42013/commits/a7937612bf8d21e568c24ca52166f0a5e50ec8b3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,26 @@ These checks were done:
 - found 0.91 with grep in /nix/store/di4sm1nsx7zshk1n6njvnd07m0abj6cc-gcompris-0.91
 - directory tree listing: https://gist.github.com/0ac8ed77cca8102d4b32b9b9361464f4
 - du listing: https://gist.github.com/5f6daf6f26bdc5d5e1c4f4f4359ae0fa
-
-
-meta.description for gcompris is: '"A high quality educational software suite, including a large number of activities for children aged 2 to 10"'.
-
-cc @guibou for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a7937612bf8d21e568c24ca52166f0a5e50ec8b3 && nix-shell --pure -I nixpkgs=. -p gcompris
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42013
-base-commit: a87b177be9aeb74f1b893a8aff98edda5320e119
+ pkgs/games/gcompris/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
+index 89b9fca06eab..e4f8c4fd8b3c 100644
+--- a/pkgs/games/gcompris/default.nix
++++ b/pkgs/games/gcompris/default.nix
+@@ -2,12 +2,12 @@
+   gst_all_1, ninja
+ }:
+ stdenv.mkDerivation rec {
+-  version = "0.90";
++  version = "0.91";
+   name = "gcompris-${version}";
+ 
+   src = fetchurl {
+     url = "http://gcompris.net/download/qt/src/gcompris-qt-${version}.tar.xz";
+-    sha256 = "1i5adxnhig849qxwi3c4v7r84q6agx1zxkd69fh4y7lcmq2qiaza";
++    sha256 = "09h098w9q79hnzla1pcpqlnnr6dbafm4q6zmdp7wlk11ym8n9kvg";
+   };
+ 
+   cmakeFlags = "-DQML_BOX2D_LIBRARY=${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.0";
