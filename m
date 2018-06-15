@@ -1,31 +1,68 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "erosennin" <erosennin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pythonix: 0.1.0 -> 0.1.1
-Date: Fri, 15 Jun 2018 15:25:09 +0000
-Message-ID: <42065.c397656719@nixpkgs.nixlore.dev>
-In-Reply-To: <42065@nixpkgs.nixlore.dev>
-References: <42065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ktorrent: fix build with Qt 5.11
+Date: Fri, 15 Jun 2018 15:53:58 +0000
+Message-ID: <42071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42065#issuecomment-397656719
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42071
+X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42065&attempt_id=faf14a98-fb1a-475d-85fb-fff5c850c00e)
+###### Motivation for this change
 
-Attempted: python3.pkgs.pythonix
+KTorrent fails to build with Qt 5.11 because of missing includes:
+```
+[ 90%] Building CXX object ktorrent/CMakeFiles/ktorrent_app.dir/dialogs/pastedialog.cpp.o
+/build/ktorrent-5.1.0/ktorrent/groups/groupviewmodel.cpp: In member function 'void kt::GroupViewModel::groupRemoved(kt::Group*)':
+/build/ktorrent-5.1.0/ktorrent/groups/groupviewmodel.cpp:186:21: warning: variable 'idx' set but not used [-Wunused-but-set-variable]
+         QModelIndex idx = findGroup(g).parent();
+                     ^~~
+/build/ktorrent-5.1.0/ktorrent/groups/groupview.cpp: In constructor 'kt::GroupView::GroupView(kt::GroupManager*, kt::View*, kt::Core*, kt::GUI*, QWidget*)':
+/build/ktorrent-5.1.0/ktorrent/groups/groupview.cpp:63:17: error: invalid use of incomplete type 'class QHeaderView'
+         header()->hide();
+                 ^~
+In file included from /nix/store/ni5sy11fvw9yj5i8bihbvxprm2cy6d3q-qtbase-5.11.0-dev/include/QtWidgets/qtreewidget.h:44:0,
+                 from /nix/store/ni5sy11fvw9yj5i8bihbvxprm2cy6d3q-qtbase-5.11.0-dev/include/QtWidgets/QTreeWidget:1,
+                 from /build/ktorrent-5.1.0/ktorrent/groups/groupview.h:24,
+                 from /build/ktorrent-5.1.0/ktorrent/groups/groupview.cpp:21:
+/nix/store/ni5sy11fvw9yj5i8bihbvxprm2cy6d3q-qtbase-5.11.0-dev/include/QtWidgets/qtreeview.h:53:7: note: forward declaration of 'class QHeaderView'
+ class QHeaderView;
+       ^~~~~~~~~~~
+/build/ktorrent-5.1.0/ktorrent/groups/groupview.cpp:63:19: error: invalid use of incomplete type 'class QHeaderView'
+         header()->hide();
+                   ^~~~
+In file included from /nix/store/ni5sy11fvw9yj5i8bihbvxprm2cy6d3q-qtbase-5.11.0-dev/include/QtWidgets/qtreewidget.h:44:0,
+                 from /nix/store/ni5sy11fvw9yj5i8bihbvxprm2cy6d3q-qtbase-5.11.0-dev/include/QtWidgets/QTreeWidget:1,
+                 from /build/ktorrent-5.1.0/ktorrent/groups/groupview.h:24,
+                 from /build/ktorrent-5.1.0/ktorrent/groups/groupview.cpp:21:
+/nix/store/ni5sy11fvw9yj5i8bihbvxprm2cy6d3q-qtbase-5.11.0-dev/include/QtWidgets/qtreeview.h:53:7: note: forward declaration of 'class QHeaderView'
+ class QHeaderView;
+       ^~~~~~~~~~~
+make[2]: *** [ktorrent/CMakeFiles/ktorrent_app.dir/build.make:328: ktorrent/CMakeFiles/ktorrent_app.dir/groups/groupview.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:2011: ktorrent/CMakeFiles/ktorrent_app.dir/all] Error 2
+make: *** [Makefile:141: all] Error 2
+builder for '/nix/store/v1n3hzqmcaxbljmrg6d8c6ilqf4lzxfh-ktorrent-5.1.0.drv' failed with exit code 2
+error: build of '/nix/store/v1n3hzqmcaxbljmrg6d8c6ilqf4lzxfh-ktorrent-5.1.0.drv' failed
+```
+This PR backports a fix from upstream.
 
-Partial log (click to expand)
-```
-checking for log10l declaration... yes
-checking for log10l... yes
-checking for modfl declaration... yes
-building of '/nix/store/hn4paqrba4nmdxs215wwilr90828fihh-gfortran-7.3.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/vxqvnfah56hdlapa3d6yq7g4krnrxivw-gfortran-wrapper-7.3.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/3h10vn97c5088fcd0a98f1gpbg657ib0-openblas-0.3.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/w2mlrdd2wkyjibkvn65wdabv0l8fs1f6-python3.6-numpy-1.14.3.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/mnj6zb5zyk85gh2f9a5lp6yym3a12l8s-boost-1.67_0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7cyfzmid5w0mwhp8v1vf1cwdvk153w49-pythonix-0.1.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/7cyfzmid5w0mwhp8v1vf1cwdvk153w49-pythonix-0.1.2.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42071
+base-commit: 54ea1cd58aefde76f7ab2f63e955b9c622c70d1f
