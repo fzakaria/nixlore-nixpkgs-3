@@ -1,32 +1,35 @@
-From: "Ruud van Asseldonk" <dev@veniogames.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libressl: 2.7.3 -> 2.7.4
-Date: Fri, 15 Jun 2018 23:06:37 +0000
-Message-ID: <42081.patch.f906c0a7ed3e@nixpkgs.nixlore.dev>
-In-Reply-To: <42081@nixpkgs.nixlore.dev>
-References: <42081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slic3r-prusa3d: 1.39.2 -> 1.40.0
+Date: Fri, 15 Jun 2018 23:47:43 +0000
+Message-ID: <42082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42081/commits/f906c0a7ed3e1a40f2b6c4504595b5d6de1b2602
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42082
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libressl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Don't understand why PERL_VENDORARCH and PERL_VENDORLIB need replacing now.
 
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 2dad8dd345ca..8eda081957bb 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -45,7 +45,7 @@ in {
-   };
- 
-   libressl_2_7 = generic {
--    version = "2.7.3";
--    sha256 = "1597kj9jy3jyw52ys19sd4blg2gkam5q0rqdxbnrnvnyw67hviqn";
-+    version = "2.7.4";
-+    sha256 = "19kxa5i97q7p6rrps9qm0nd8zqhdjvzx02j72400c73cl2nryfhy";
-   };
- }
+###### Motivation for this change
+
+update
+
+###### Things done
+
+- [ x ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42082
+base-commit: 07d23845c319a260f101ee825ed9402ff117e87e
