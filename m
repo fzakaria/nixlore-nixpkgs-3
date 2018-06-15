@@ -1,23 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elisa: 0.1 -> 0.1.80
-Date: Fri, 15 Jun 2018 18:42:52 +0000
-Message-ID: <42062.rc195831042@nixpkgs.nixlore.dev>
-In-Reply-To: <42062.rc195829001@nixpkgs.nixlore.dev>
-References: <42062@nixpkgs.nixlore.dev> <42062.rc195829001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] WIP: anbox: Init
+Date: Fri, 15 Jun 2018 18:45:46 +0000
+Message-ID: <42076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42062#discussion_r195831042
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42076
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/elisa/default.nix b/pkgs/applications/audio/elisa/default.nix
-> @@ -12,7 +12,7 @@ mkDerivation rec {
->    src = fetchFromGitHub {
->      owner  = "KDE";
->      repo   = "elisa";
-> -    rev    = version;
-> +    rev    = "v${version}";
+###### Motivation for this change
 
-Hmm, I was building locally and It failed with 404 without this. I also noticed that this builds fine without any of the recent KDE upgrades...
+Based on the work of @volth and @Mic92.
+
+Currently its missing networking support. I would like to integrate that before merging this pull request.
+I'm open for feedback.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42076
+base-commit: 54ea1cd58aefde76f7ab2f63e955b9c622c70d1f
