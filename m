@@ -1,49 +1,32 @@
-From: "Chen Yu" <chenyyuio@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix the problem of it not compling in macOS
-Date: Fri, 15 Jun 2018 18:04:53 +0000
-Message-ID: <42074.patch.dd7af301b45e@nixpkgs.nixlore.dev>
-In-Reply-To: <42074@nixpkgs.nixlore.dev>
-References: <42074@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] lutris: init at 0.4.18
+Date: Fri, 15 Jun 2018 18:19:12 +0000
+Message-ID: <42075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42074/commits/dd7af301b45e8d59127eba75dfbd0979ef3499f1
-X-GitHub-Login: cwhy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kiwisolver/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Steam-like program for keeping games in order and easily accessible.
 
-diff --git a/pkgs/development/python-modules/kiwisolver/default.nix b/pkgs/development/python-modules/kiwisolver/default.nix
-index 6ee732a06cb1..c0c3b09e7b4b 100644
---- a/pkgs/development/python-modules/kiwisolver/default.nix
-+++ b/pkgs/development/python-modules/kiwisolver/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, stdenv
-+, libcxx
- }:
- 
- buildPythonPackage rec {
-@@ -11,7 +13,9 @@ buildPythonPackage rec {
-     inherit pname version;
-     sha256 = "ce3be5d520b4d2c3e5eeb4cd2ef62b9b9ab8ac6b6fedbaa0e39cdb6f50644278";
-   };
--
-+  
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
-+  
-   # Does not include tests
-   doCheck = false;
- 
-@@ -21,4 +25,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-   };
- 
--}
-\ No newline at end of file
-+}
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42075
+base-commit: caccc40ad01c4159a5a627b17d3db12ac67fa252
