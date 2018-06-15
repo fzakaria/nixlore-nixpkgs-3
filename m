@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] elisa: 0.1 -> 0.1.80
-Date: Fri, 15 Jun 2018 19:26:27 +0000
-Message-ID: <42062.c397719874@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jun 2018 19:43:27 +0000
+Message-ID: <42062.merged.1529091807@nixpkgs.nixlore.dev>
 In-Reply-To: <42062@nixpkgs.nixlore.dev>
 References: <42062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42062#issuecomment-397719874
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42062
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess it builds then. Hopefully no breakages :crossed_fingers:
+Merged into master as 07d23845c319a260f101ee825ed9402ff117e87e.
