@@ -1,23 +1,29 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-forecastio: init at 1.4.0
-Date: Fri, 15 Jun 2018 16:13:00 +0000
-Message-ID: <42052.rc195791023@nixpkgs.nixlore.dev>
-In-Reply-To: <42052.rc195627125@nixpkgs.nixlore.dev>
-References: <42052@nixpkgs.nixlore.dev> <42052.rc195627125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-hardkernel: Init at 4.14.47-139
+Date: Fri, 15 Jun 2018 16:34:56 +0000
+Message-ID: <41782.rc195798397@nixpkgs.nixlore.dev>
+In-Reply-To: <41782.rc195743339@nixpkgs.nixlore.dev>
+References: <41782@nixpkgs.nixlore.dev> <41782.rc195743339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42052#discussion_r195791023
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41782#discussion_r195798397
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -766,7 +766,7 @@
->      "sensor.cups" = ps: with ps; [ pycups ];
->      "sensor.currencylayer" = ps: with ps; [  ];
->      "sensor.daikin" = ps: with ps; [  ];
-> -    "sensor.darksky" = ps: with ps; [  ];
-> +    "sensor.darksky" = ps: with ps; [ python-forecastio ];
+> diff --git a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +
+> +  # modDirVersion needs to be x.y.z.
+> +  modDirVersion = "4.14.47";
+> +
+> +  # branchVersion needs to be x.y. 
+> +  extraMeta.branch = "4.14";
+> +
+> +  src = fetchurl {
 
-cc @peterhoeg @dotlambda
+Ugh, is nothing sacred!! I assumed GitHub's tarballs at least would be deterministic.
+
+Will fix. Thanks for looking!
