@@ -1,15 +1,33 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for compilers and build tools in profiles
-Date: Fri, 15 Jun 2018 09:26:14 +0000
-Message-ID: <42059.c397565822@nixpkgs.nixlore.dev>
-In-Reply-To: <42059@nixpkgs.nixlore.dev>
-References: <42059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.pythonix: 0.1.0 -> 0.1.1
+Date: Fri, 15 Jun 2018 10:53:54 +0000
+Message-ID: <42065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42059#issuecomment-397565822
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42065
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either the default compilers will work (`gcc`, `clang`), or people will discover the new compilers (e.g. `clang-env`) in the list of packages, in Nixpkgs issues, on the wiki, on IRC etc.
+also fix the build
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42065
+base-commit: 8ba598fe564b07e00a14998ffba6563402a3824a
