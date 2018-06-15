@@ -1,19 +1,15 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] lutris: init at 0.4.18
-Date: Fri, 15 Jun 2018 18:28:17 +0000
-Message-ID: <42075.r129274609@nixpkgs.nixlore.dev>
+Date: Fri, 15 Jun 2018 18:31:35 +0000
+Message-ID: <42075.c397706661@nixpkgs.nixlore.dev>
 In-Reply-To: <42075@nixpkgs.nixlore.dev>
 References: <42075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075#pullrequestreview-129274609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075#issuecomment-397706661
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: lukateras <lukateras@users.noreply.github.com>
+This should work for the most part, although native Steam client won't be accessible.
