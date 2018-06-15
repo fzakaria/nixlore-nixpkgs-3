@@ -1,15 +1,35 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pythonix: 0.1.0 -> 0.1.1
-Date: Fri, 15 Jun 2018 11:40:47 +0000
-Message-ID: <42065.merged.1529062847@nixpkgs.nixlore.dev>
-In-Reply-To: <42065@nixpkgs.nixlore.dev>
-References: <42065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.03] python3.pkgs.pythonix: 0.1.0 -> 0.1.4
+Date: Fri, 15 Jun 2018 11:43:33 +0000
+Message-ID: <42066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42066
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35b9df79e21754139e88ae3c95dc97191403e81e.
+also fix the build
+
+(cherry picked from commit 3f9d48168b305ff13d716ed3cc13217757c9f96d)
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42066
+base-commit: f3c913d466f1994192f758002a6bbb796bda05ef
