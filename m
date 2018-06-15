@@ -1,61 +1,31 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etherape: 0.9.17 -> 0.9.18
-Date: Fri, 15 Jun 2018 13:17:13 +0000
-Message-ID: <42068.patch.cb907b5d5124@nixpkgs.nixlore.dev>
-In-Reply-To: <42068@nixpkgs.nixlore.dev>
-References: <42068@nixpkgs.nixlore.dev>
+Subject: haskell: All boot libraries get added to pkgdb
+Date: Fri, 15 Jun 2018 13:23:54 +0000
+Message-ID: <42069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42068/commits/cb907b5d5124cf12b97ef0846b29f6930db37815
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42069
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/sniffers/etherape/default.nix         | 12 ++++++------
- pkgs/top-level/all-packages.nix                      |  4 +---
- 2 files changed, 7 insertions(+), 9 deletions(-)
+I believe, this issue was introduced in #40996.
 
-diff --git a/pkgs/applications/networking/sniffers/etherape/default.nix b/pkgs/applications/networking/sniffers/etherape/default.nix
-index 9c27139c66d2..81c48cff4a01 100644
---- a/pkgs/applications/networking/sniffers/etherape/default.nix
-+++ b/pkgs/applications/networking/sniffers/etherape/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchurl, pkgconfig, libtool, gtk2, libpcap, libglade,
--libgnomecanvas, popt, itstool }:
-+{ stdenv, fetchurl, pkgconfig, libtool, gtk3, libpcap, goocanvas2,
-+popt, itstool, libxml2 }:
- 
- stdenv.mkDerivation rec {
--  name = "etherape-0.9.17";
-+  name = "etherape-0.9.18";
-   src = fetchurl {
-     url = "mirror://sourceforge/etherape/${name}.tar.gz";
--    sha256 = "1n66dw9nsl7zz0qfkb74ncgch3lzms2ssw8dq2bzbk3q1ilad3p6";
-+    sha256 = "0y9cfc5iv5zy82j165i9agf45n1ixka064ykdvpdhb07sr3lzhmv";
-   };
- 
--  nativeBuildInputs = [ itstool pkgconfig ];
-+  nativeBuildInputs = [ itstool pkgconfig (stdenv.lib.getBin libxml2) ];
-   buildInputs = [
--    libtool gtk2 libpcap libglade libgnomecanvas popt
-+    libtool gtk3 libpcap goocanvas2 popt
-   ];
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d652824d8b9c..f21f7ca1a5ae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15750,9 +15750,7 @@ with pkgs;
- 
-   eterm = callPackage ../applications/misc/eterm { };
- 
--  etherape = callPackage ../applications/networking/sniffers/etherape {
--    inherit (gnome2) libgnomecanvas libglade;
--  };
-+  etherape = callPackage ../applications/networking/sniffers/etherape { };
- 
-   evilvte = callPackage ../applications/misc/evilvte {
-     configH = config.evilvte.config or "";
+The essence of the issue is that when `setupHaskellDepends` is non-empty [this code](https://github.com/NixOS/nixpkgs/blob/95a8cb3ade1ad0e2649f0f3128e90c53964af5e1/pkgs/development/haskell-modules/generic-builder.nix#L281) kicks in and, unfortunately, `ghc` is sitting in `pkgsBuildBuild`. Its `package.conf.d` directory has configs for all boot libraries and they all get copied, resulting essentially in all those boot libraries being added to the pkgdb when this was not intended.
+
+One way to get around this would be to fix #39646 (sorry that I bring this up! 🤷‍♂️). Another would be to be more careful when copying things from `pkgsBuildBuild` and make sure to iterate only over Haskell dependencies (well, since `ghc` is a Haskell package as well, it is not that easy to tell the difference).
+
+@angerman @Ericson2314 @peti (most likely this affects stackage2nix as well, so @4e6 FYI)
+
+--------------
+
+Now some motivation. I discovered this while debugging strange version conflicts in a package built with [nixage](https://github.com/kirelagin/nixage) (product placement!). In my specific case the problem was the following:
+
+1. One of the boot packages is overridden with a newer version.
+2. When you do this, you have to override all boot packages depending on it so that they see the new version. I work this around by overriding them with the same versions that are shipped with ghc, but take them from Hackage.
+3. Those boot packages from point 2 end up being added to the pkgdb twice: first from `ghc`, second from my override.
+4. Now there are two instances of the same package in pkgdb with equal version. I don’t know how Cabal chooses which one to use, but in my case it is choosing the one that comes with `ghc`, meaning that it will depend on the boot version of the package from point 1, which eventually leads to an error, because everyone else uses the newer version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42069
