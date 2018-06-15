@@ -1,32 +1,30 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Frank Doepper" <fd@taz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: mount AFTER import
-Date: Fri, 15 Jun 2018 19:01:40 +0000
-Message-ID: <42077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs: mount AFTER import
+Date: Fri, 15 Jun 2018 19:01:41 +0000
+Message-ID: <42077.patch.673ecfcbaa0e@nixpkgs.nixlore.dev>
+In-Reply-To: <42077@nixpkgs.nixlore.dev>
+References: <42077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42077/commits/673ecfcbaa0e0a2e64ec06f6f51c7e6234e512ef
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-zfs-mount was started before zfs-import was complete and could not mount anything. This commit fixes this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/filesystems/zfs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42077
-base-commit: 54ea1cd58aefde76f7ab2f63e955b9c622c70d1f
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index c54cfd4e1aa6..b8a420b7d745 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -431,6 +431,7 @@ in
+           {
+             requires = services;
+             after = services;
++            wantedBy = [ "zfs.target" ];
+           };
+ 
+       systemd.targets."zfs".wantedBy = [ "multi-user.target" ];
