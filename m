@@ -1,54 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliases: add old aliases Nixpkgs version
-Date: Fri, 15 Jun 2018 03:12:33 +0000
-Message-ID: <42061.patch.1bf3208b98ac@nixpkgs.nixlore.dev>
-In-Reply-To: <42061@nixpkgs.nixlore.dev>
-References: <42061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] elisa: 0.1 -> 0.1.80
+Date: Fri, 15 Jun 2018 03:35:15 +0000
+Message-ID: <42062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42061/commits/1bf3208b98ac5a9cc35aa844351f2f9d9d809208
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42062
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is adapted from my post:  https://matthewbauer.us/blog/channel-changing.html.
+###### Motivation for this change
+Update
 
-I am still undecided whether this is a good idea but I definitely
-think it’s cool. This adds some top-level attributes for old releases
-of NixOS/Nixpkgs. With them you can combine old versions of stuff in
-one package, fairly easily:
+###### Things done
 
-{ pkgs }:
-pkgs.impala.stdenv.mkDerivation {
-  name = "hello";
-  src = pkgs.impala.fetchurl { ... };
-  buildInput = [ pkgs.gorilla.firefox
-                 pkgs.emu.libedit ];
-}
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/aliases.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+cc @peterhoeg
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f310fd156c33..a1deb42ef42e 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -349,4 +349,16 @@ mapAliases (rec {
-   ocaml_4_02   = ocamlPackages_4_02.ocaml;
-   ocaml_4_03   = ocamlPackages_4_03.ocaml;
-   ocaml        = ocamlPackages.ocaml;
--}))
-+}) // # Old versions of Nixpkgs for convenience
-+  self.lib.mapAttrs (n: v: import (builtins.fetchTarball
-+      "https://nixos.org/channels/nixos-${v}/nixexprs.tar.xz") {}) {
-+    aardvark    = "13.10";
-+    baboon      = "14.04";
-+    caterpillar = "14.12";
-+    dingo       = "15.09";
-+    emu         = "16.03";
-+    flounder    = "16.09";
-+    gorilla     = "17.03";
-+    hummingbird = "17.09";
-+    impala      = "18.03";
-+})
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42062
+base-commit: 63d364483cf477a9e8be430be455c9db8d6d71e2
