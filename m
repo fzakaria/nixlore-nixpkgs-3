@@ -1,31 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] elisa: correct rev
-Date: Fri, 15 Jun 2018 03:35:17 +0000
-Message-ID: <42062.patch.af507b6569f6@nixpkgs.nixlore.dev>
-In-Reply-To: <42062@nixpkgs.nixlore.dev>
-References: <42062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Udiskie appindicator
+Date: Fri, 15 Jun 2018 03:48:13 +0000
+Message-ID: <42063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42062/commits/af507b6569f65172d703ecb83e3f285df22e0972
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42063
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/elisa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Getting appindicator support working for udiskie
 
-diff --git a/pkgs/applications/audio/elisa/default.nix b/pkgs/applications/audio/elisa/default.nix
-index 92ffc0daf7e8..bda9d3b54bb8 100644
---- a/pkgs/applications/audio/elisa/default.nix
-+++ b/pkgs/applications/audio/elisa/default.nix
-@@ -12,7 +12,7 @@ mkDerivation rec {
-   src = fetchFromGitHub {
-     owner  = "KDE";
-     repo   = "elisa";
--    rev    = version;
-+    rev    = "v${version}";
-     sha256 = "1kyvdxbsfi692zazw8vjy6mwyy0sa4r1cim8gsiv9pphfh5bpxb1";
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42063
+base-commit: 63d364483cf477a9e8be430be455c9db8d6d71e2
