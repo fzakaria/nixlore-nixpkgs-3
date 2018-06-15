@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: 1.8.2 -> 1.8.3
-Date: Fri, 15 Jun 2018 12:56:27 +0000
-Message-ID: <42044.c397611828@nixpkgs.nixlore.dev>
-In-Reply-To: <42044@nixpkgs.nixlore.dev>
-References: <42044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawpile: init at 2.0.10
+Date: Fri, 15 Jun 2018 13:05:57 +0000
+Message-ID: <41920.c397614041@nixpkgs.nixlore.dev>
+In-Reply-To: <41920@nixpkgs.nixlore.dev>
+References: <41920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42044#issuecomment-397611828
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41920#issuecomment-397614041
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~15k rebuilds?  I thought it was less.  Perhaps I ran the script wrongly locally?~~  Hmm, no, I just remembered incorrectly.
+The build failure is related to cmake 3.11. I opened an issue upstream: https://github.com/drawpile/Drawpile/issues/625
