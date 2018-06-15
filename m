@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-terminal: new windows doesn't inherit working directory of current terminal
-Date: Fri, 15 Jun 2018 15:55:23 +0000
-Message-ID: <40878.c397665156@nixpkgs.nixlore.dev>
-In-Reply-To: <40878@nixpkgs.nixlore.dev>
-References: <40878@nixpkgs.nixlore.dev>
+Subject: Re: Broken cmake file with Qt5.10 full
+Date: Fri, 15 Jun 2018 20:01:04 +0000
+Message-ID: <40706.c397727291@nixpkgs.nixlore.dev>
+In-Reply-To: <40706@nixpkgs.nixlore.dev>
+References: <40706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40878#issuecomment-397665156
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40706#issuecomment-397727291
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason the above snippet doesn't "initialize" for me. I have to manually run ```source "${pkgs.gnome3.vte}/etc/profile.d/vte.sh"```. Weird. I even added some manual trace and see that vte.sh _is_ sourced. But still it doesn't work. I'm using bash, but perhaps I have some untracked stuff in .bashrc that is interfering? I'm currently unable to debug using the NixOS VM. ```nixos-rebuild build-vm && QEMU_OPTS="-m 4096" ./result/bin/run-*-vm``` stops in stage-1 at "mke2fs 1.44.1 (24-Mar-2018)".
+I'm seeing the same problem with qt59 on NixOS 18.03.
 
-EDIT: typo
+The problem could perhaps be fixed by patching `lib/cmake/Qt5Gui/Qt5Gui_QICNSPlugin.cmake` after install. I do not know what QICNSPlugin is for. Perhaps a workaround is to disable it.
