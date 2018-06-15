@@ -1,25 +1,22 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-forecastio: init at 1.4.0
-Date: Fri, 15 Jun 2018 08:22:51 +0000
-Message-ID: <42052.rc195663334@nixpkgs.nixlore.dev>
-In-Reply-To: <42052.rc195627125@nixpkgs.nixlore.dev>
-References: <42052@nixpkgs.nixlore.dev> <42052.rc195627125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage-run: init
+Date: Fri, 15 Jun 2018 08:48:40 +0000
+Message-ID: <41762.c397556294@nixpkgs.nixlore.dev>
+In-Reply-To: <41762@nixpkgs.nixlore.dev>
+References: <41762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42052#discussion_r195663334
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41762#issuecomment-397556294
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -766,7 +766,7 @@
->      "sensor.cups" = ps: with ps; [ pycups ];
->      "sensor.currencylayer" = ps: with ps; [  ];
->      "sensor.daikin" = ps: with ps; [  ];
-> -    "sensor.darksky" = ps: with ps; [  ];
-> +    "sensor.darksky" = ps: with ps; [ python-forecastio ];
+@dtzWill Thanks for testing! I mostly ran the Patchwork, Patchbay, and HexoEditor AppImages (and Subsurface didn't work) with it.
 
-I ran the command, however it was unable to detect the new dependency. now sure what to touch to make it work.
-The package is called python-forecastio and will be installed with `pip install python-forecastio`. (see https://github.com/ZeevG/python-forecast.io )
-can you check the parse-requirements.py package what went wrong there?
+## Cutter
+
+This error is because Python uses `PATH` to determine `sys.executable`. In our case, it will return an empty string, which causes the current directory to be opened.
+
+This can be fixed by `export PATH="$PATH:$PWD/usr/bin"` just before executing AppRun.
+I don't know if this is the AppImages task, or mine, but since this is a compatibility hack anyway... I'll just set it.
