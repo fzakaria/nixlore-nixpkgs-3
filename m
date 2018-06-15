@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3.webkitgtk: 2.20.2 -> 2.20.3
-Date: Fri, 15 Jun 2018 09:02:27 +0000
-Message-ID: <41937.c397559827@nixpkgs.nixlore.dev>
-In-Reply-To: <41937@nixpkgs.nixlore.dev>
-References: <41937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage-run: init
+Date: Fri, 15 Jun 2018 09:05:00 +0000
+Message-ID: <41762.c397560471@nixpkgs.nixlore.dev>
+In-Reply-To: <41762@nixpkgs.nixlore.dev>
+References: <41762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41937#issuecomment-397559827
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41762#issuecomment-397560471
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's why I suggested to mark it as broken on Darwin, not remove it from platforms.
+I also switched from extracting to a `mktemp` dir, to extracting into `$XDG_CACHE_HOME/appimage-run/<sha256 of appimage>`. Opinions?
