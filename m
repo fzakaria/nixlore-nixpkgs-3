@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elisa: 0.1 -> 0.1.80
-Date: Fri, 15 Jun 2018 13:03:57 +0000
-Message-ID: <42062.c397613601@nixpkgs.nixlore.dev>
-In-Reply-To: <42062@nixpkgs.nixlore.dev>
-References: <42062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] etherape: 0.9.17 -> 0.9.18
+Date: Fri, 15 Jun 2018 13:17:12 +0000
+Message-ID: <42068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42062#issuecomment-397613601
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42068
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42062&attempt_id=488da40a-ca02-4d0e-bcdd-caff1d4f59c9)
+###### Motivation for this change
 
-Attempted: elisa
+update, and https://github.com/NixOS/nixpkgs/issues/39976
 
-Partial log (click to expand)
-```
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/aqyidx9c5frbx18bj0ks5wxqhirw1gww-kinit-5.46.0/lib
-patching script interpreter paths in /nix/store/aqyidx9c5frbx18bj0ks5wxqhirw1gww-kinit-5.46.0
-checking for references to /build in /nix/store/aqyidx9c5frbx18bj0ks5wxqhirw1gww-kinit-5.46.0...
-Moving /nix/store/aqyidx9c5frbx18bj0ks5wxqhirw1gww-kinit-5.46.0/lib/libexec/kf5/start_kdeinit to /nix/store/g5pymk03fkdawyvg6z5mk8d0lq3ma0y7-kinit-5.46.0-bin/lib/libexec/kf5/start_kdeinit
-rmdir: failed to remove '/nix/store/aqyidx9c5frbx18bj0ks5wxqhirw1gww-kinit-5.46.0/lib/libexec/kf5': Directory not empty
-postPatchMkspecs
-postPatchMkspecs
-cannot build derivation '/nix/store/1aq58zcwlx2ikvqangk7hjb8py8kqajj-elisa-0.1.80.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1aq58zcwlx2ikvqangk7hjb8py8kqajj-elisa-0.1.80.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42068
+base-commit: d6d3ae2b12a2eb4feaf1ad9bc5c82ac18e1d4223
