@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pythonix: 0.1.0 -> 0.1.1
-Date: Fri, 15 Jun 2018 17:08:29 +0000
-Message-ID: <42065.c397684990@nixpkgs.nixlore.dev>
-In-Reply-To: <42065@nixpkgs.nixlore.dev>
-References: <42065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elisa: 0.1 -> 0.1.80
+Date: Fri, 15 Jun 2018 17:33:30 +0000
+Message-ID: <42062.c397691316@nixpkgs.nixlore.dev>
+In-Reply-To: <42062@nixpkgs.nixlore.dev>
+References: <42062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42065#issuecomment-397684990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42062#issuecomment-397691316
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42065&attempt_id=07d618ce-f2ca-408d-94d4-06b6766619c1)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42062&attempt_id=a9ba63ff-eef7-4ae7-9385-4c68dc4646cc)
 
-Attempted: python3.pkgs.pythonix
+Attempted: elisa
 
 Partial log (click to expand)
 ```
-checking for references to /build in /nix/store/bmkkva7b86zn7sk84k5dmchf0jiaqh09-python2.7-setuptools-39.0.1...
-building '/nix/store/xixyqrz7zpi1aj9ivsv32mqnvciakwvw-source.drv'...
-
-trying https://github.com/Mic92/pythonix/archive/v0.1.1.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   122    0   122    0     0   1184      0 --:--:-- --:--:-- --:--:--  1184
-100  6647    0  6647    0     0  31060      0 --:--:-- --:--:-- --:--:-- 31060
-unpacking source archive /build/v0.1.1.tar.gz
-/nix/store/qak1sm4q2nn38mlp5zildplilqk4l01w-pythonix-0.1.1
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rs71nq5s980fpvk6wn2s7z07d9gzbawr-kinit-5.46.0/lib
+patching script interpreter paths in /nix/store/rs71nq5s980fpvk6wn2s7z07d9gzbawr-kinit-5.46.0
+checking for references to /build in /nix/store/rs71nq5s980fpvk6wn2s7z07d9gzbawr-kinit-5.46.0...
+Moving /nix/store/rs71nq5s980fpvk6wn2s7z07d9gzbawr-kinit-5.46.0/lib/libexec/kf5/start_kdeinit to /nix/store/q8f2yas4zc66ahsrkfa44prj8fdc1h67-kinit-5.46.0-bin/lib/libexec/kf5/start_kdeinit
+rmdir: failed to remove '/nix/store/rs71nq5s980fpvk6wn2s7z07d9gzbawr-kinit-5.46.0/lib/libexec/kf5': Directory not empty
+postPatchMkspecs
+postPatchMkspecs
+cannot build derivation '/nix/store/mlzxiwmpqp0cciz4i7xa56lc5bl77diz-elisa-0.1.80.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/mlzxiwmpqp0cciz4i7xa56lc5bl77diz-elisa-0.1.80.drv' failed
 ```
