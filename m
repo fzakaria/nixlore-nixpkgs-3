@@ -1,24 +1,33 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix the problem of kiwisolver not compling in macOS
-Date: Fri, 15 Jun 2018 21:33:23 +0000
-Message-ID: <42074.rc195866881@nixpkgs.nixlore.dev>
-In-Reply-To: <42074.patch.dd7af301b45e@nixpkgs.nixlore.dev>
-References: <42074@nixpkgs.nixlore.dev> <42074.patch.dd7af301b45e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ycmd: 2017-11-05 -> 2018-06-14
+Date: Fri, 15 Jun 2018 22:04:24 +0000
+Message-ID: <42080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42074#discussion_r195866881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42080
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kiwisolver/default.nix b/pkgs/development/python-modules/kiwisolver/default.nix
-> @@ -11,7 +13,9 @@ buildPythonPackage rec {
->      inherit pname version;
->      sha256 = "ce3be5d520b4d2c3e5eeb4cd2ef62b9b9ab8ac6b6fedbaa0e39cdb6f50644278";
->    };
-> -
-> +  
-> +  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+Fixes build with boost 1.67
 
-I'll have to look into why this doesn't work by default, thought we fixed that. We shouldn't have to fix this in every python package that uses c++.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested with vim/youcompleteme
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42080
+base-commit: 07d23845c319a260f101ee825ed9402ff117e87e
