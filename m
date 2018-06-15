@@ -1,46 +1,61 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] lutris: minor nitpicks
-Date: Fri, 15 Jun 2018 18:19:14 +0000
-Message-ID: <42075.patch.fac4ea0787e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] lutris: Add more dependencies
+Date: Fri, 15 Jun 2018 18:19:15 +0000
+Message-ID: <42075.patch.46c5bf8f12e4@nixpkgs.nixlore.dev>
 In-Reply-To: <42075@nixpkgs.nixlore.dev>
 References: <42075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075/commits/fac4ea0787e26bba2d4266707f9dfd46c5d2a757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075/commits/46c5bf8f12e4a040be68cca20a23e03e819b71dd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/lutris/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/lutris/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-index e1892b706366..13b721fad921 100644
+index 13b721fad921..9dac4ea14243 100644
 --- a/pkgs/applications/misc/lutris/default.nix
 +++ b/pkgs/applications/misc/lutris/default.nix
-@@ -7,13 +7,14 @@ let
+@@ -1,5 +1,5 @@
+ { stdenv, buildFHSUserEnv, makeDesktopItem, fetchFromGitHub, python3, gtk3
+-, gobjectIntrospection, wrapGAppsHook, xterm, xrandr }:
++, gobjectIntrospection, wrapGAppsHook, xterm }:
+ 
+ let
+   inherit (python3.pkgs) buildPythonApplication pyyaml pygobject3 pyxdg evdev;
+@@ -7,7 +7,6 @@ let
    lutris = buildPythonApplication rec {
      name = "lutris-${version}";
      version = "v0.4.18";
-+
+-
      enableParallelBuilding = true;
      nativeBuildInputs = [ wrapGAppsHook ];
  
-     src = fetchFromGitHub {
-       owner = "lutris";
-       repo = "lutris";
--      rev = "${version}";
-+      rev = version;
-       sha256 = "1pgvk3qaaph1dlkrc5cq2jifr3yqlhnqsfa0wkaqzssh9acd5q9b";
-     };
- 
-@@ -53,6 +54,7 @@ let
+@@ -53,15 +52,17 @@ let
+     categories = "Network;Game;Emulator;";
      startupNotify = "false";
    };
- in
-+
- buildFHSUserEnv rec {
+-in
+-
+-buildFHSUserEnv rec {
++in buildFHSUserEnv rec {
    name = "lutris";
-   targetPkgs = pkgs: with pkgs; [ lutris xrandr xterm wine ];
+-  targetPkgs = pkgs: with pkgs; [ lutris xrandr xterm wine ];
+   runScript = "lutris";
+ 
++  targetPkgs = pkgs: with pkgs; with xorg; [
++    lutris wine xrandr xterm libX11 libXrandr libGL gtk2 gdk_pixbuf cairo pango
++    glib libxml2 SDL alsaLib dbus pulseaudio zlib harfbuzz freetype psmisc
++  ];
++
+   extraInstallCommands = ''
+-    mkdir -p "$out/share/applications"
+-    cp "${desktopItem}/share/applications/"* $out/share/applications
++    mkdir -p $out/share/applications
++    cp ${desktopItem}/share/applications/* $out/share/applications
+   '';
+ }
