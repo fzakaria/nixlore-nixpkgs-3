@@ -1,12 +1,12 @@
-From: "R. RyanTM" <ryantm+bot@ryantm.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] linuxPackages.wireguard: 0.0.20180413 -> 0.0.20180420
-Date: Sat, 16 Jun 2018 12:55:16 +0000
-Message-ID: <42101.patch.e9b9e344fb97@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] linuxPackages.wireguard: 0.0.20180420 -> 0.0.20180514 (#40631)
+Date: Sat, 16 Jun 2018 12:55:17 +0000
+Message-ID: <42101.patch.f40961ffb854@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/e9b9e344fb975053e1d51c83c63cb630f8777458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/f40961ffb8541e97fbb7ca026c8041508f311f49
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,29 +19,32 @@ This update was made based on information from https://repology.org/metapackage/
 These checks were done:
 
 - built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- directory tree listing: https://gist.github.com/62dbb660d0b10010e5638c9be376d68b
 
-(cherry picked from commit 751aa3dff2ad43b1cc872f33b859c62cd671812e)
+- 0 of 0 passed binary check by having a zero exit code.
+- 0 of 0 passed binary check by having the new version present in output.
+- directory tree listing: https://gist.github.com/ed69b3dfb89cc9d82136b356d54d21bb
+- du listing: https://gist.github.com/0f8c8caf71b9d18efa2341ce03a212f1
+
+(cherry picked from commit 2355a7f0e401043bcc83b4baf6c7142adcc2b0fe)
 ---
  pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index b88646424be5..6e3e444240ac 100644
+index 6e3e444240ac..c5daaabd5be8 100644
 --- a/pkgs/os-specific/linux/wireguard/default.nix
 +++ b/pkgs/os-specific/linux/wireguard/default.nix
 @@ -6,11 +6,11 @@ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.10";
  let
    name = "wireguard-${version}";
  
--  version = "0.0.20180413";
-+  version = "0.0.20180420";
+-  version = "0.0.20180420";
++  version = "0.0.20180514";
  
    src = fetchurl {
      url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "0lbjx62ihc8prqfhvmi0v1xq1q3ayzj5rfy2p5149nr9qx3z37j1";
-+    sha256 = "05nsn5pkzvkfsc8z0mm4fdb1znklpmb00v608j8gxlz8z6nd535m";
+-    sha256 = "05nsn5pkzvkfsc8z0mm4fdb1znklpmb00v608j8gxlz8z6nd535m";
++    sha256 = "1nk6yj1gdmpar99zzw39n1v795m6fxsrilg37d02jm780rgbd5g8";
    };
  
    meta = with stdenv.lib; {
