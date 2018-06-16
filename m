@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsdist: init
-Date: Wed, 13 Jun 2018 11:59:09 +0000
-Message-ID: <39767.closed.1528891149@nixpkgs.nixlore.dev>
-In-Reply-To: <39767@nixpkgs.nixlore.dev>
-References: <39767@nixpkgs.nixlore.dev>
+Subject: Re: clementine: misses gstreamer plugins to play flac.
+Date: Sat, 16 Jun 2018 00:56:27 +0000
+Message-ID: <39960.c397774805@nixpkgs.nixlore.dev>
+In-Reply-To: <39960@nixpkgs.nixlore.dev>
+References: <39960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39767
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39960#issuecomment-397774805
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Clementine was able to play music until fairly recently.  Alas, I can't say for sure exactly when it stopped working as I recently made a hardware change that makes older versions of my system unbootable.
