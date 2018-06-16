@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "dje4321" <dje4321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherape: 0.9.17 -> 0.9.18
-Date: Sat, 16 Jun 2018 20:26:38 +0000
-Message-ID: <42068.merged.1529180798@nixpkgs.nixlore.dev>
-In-Reply-To: <42068@nixpkgs.nixlore.dev>
-References: <42068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brightnessctl: init at 0.3.2
+Date: Sat, 16 Jun 2018 20:30:34 +0000
+Message-ID: <42102.r129372290@nixpkgs.nixlore.dev>
+In-Reply-To: <42102@nixpkgs.nixlore.dev>
+References: <42102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42068
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42102#pullrequestreview-129372290
+X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2cfb6c57a7620bce94f883a04675d68be64ed7f.
+Changes Submitted
