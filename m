@@ -1,35 +1,40 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] kafka: 1.0.0 -> 1.0.1
-Date: Sat, 16 Jun 2018 12:54:40 +0000
-Message-ID: <42101.patch.eab067fd9e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] minio: 2018-02-09T22-40-05Z -> 2018-03-19T19-22-06Z
+Date: Sat, 16 Jun 2018 12:54:41 +0000
+Message-ID: <42101.patch.aa156590bb2f@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/eab067fd9e18ddd5a3e8e38144f06e83ac8eb0f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/aa156590bb2fc23f67eaf59216664975cc2ae130
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c65686c7f9aa3a8540ae21215d9ee130e3c3b5df)
+(cherry picked from commit a76a8cc59434e8906806330ca0615efa1a385378)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/servers/apache-kafka/default.nix | 4 ++--
+ pkgs/servers/minio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index 152e60455746..10e9489833e7 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -19,9 +19,9 @@ let
-       sha256 = "1wj639h95aq5n132fq1rbyzqh5rsa4mlhbg3c5mszqglnzdz4xn7";
-     };
-     "1.0" = {
--      kafkaVersion = "1.0.0";
-+      kafkaVersion = "1.0.1";
-       scalaVersion = "2.12";
--      sha256 = "1cs4nmp39m99gqjpy5klsffqksc0h9pz514jkq99qb95a83x1cfm";
-+      sha256 = "1fxn6i0kanwksj1dhcnlni0cn542k50wdg8jkwhfmf4qq8yfl90m";
-     };
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index ea77b32a8666..90a959872673 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -3,13 +3,13 @@
+ buildGoPackage rec {
+   name = "minio-${version}";
+ 
+-  version = "2018-02-09T22-40-05Z";
++  version = "2018-03-19T19-22-06Z";
+ 
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    sha256 = "0qxrzmkm5hza5xbx9dkrgadwjg3hykwf79hix3s0laqyksmpj9mk";
++    sha256 = "0cqvam7i8caqlb0jdn89s1k18gfy4yndsszj7d81qg2sns0p5zgm";
    };
- in
+ 
+   goPackagePath = "github.com/minio/minio";
