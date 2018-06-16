@@ -1,39 +1,36 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] nixos/tests/mesos: wait for all services and ports
-Date: Sat, 16 Jun 2018 12:54:36 +0000
-Message-ID: <42101.patch.345f14e30472@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] nixos/mesos-slave: start after docker
+Date: Sat, 16 Jun 2018 12:54:37 +0000
+Message-ID: <42101.patch.ec1ee660c995@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/345f14e304723de1abe398e50d42cd49633863f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/ec1ee660c995fa7c0b30227145211eff94db1d87
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to be available before sending requests.
-Avoids non-deterministic test failure.
+If docker is enabled, start mesos-slave.service after docker.service
+to avoid a race condition that could result in mesos-slave to fail
+with "Failed to create docker: Timed out getting docker version"
 
-(cherry picked from commit 0d2a4ed49c81a0cda44b406d454dc58637e94c3a)
+(cherry picked from commit ec00b6fbb3669e1852f537a8b624c6102f3eeb32)
 ---
- nixos/tests/mesos.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/services/misc/mesos-slave.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/mesos.nix b/nixos/tests/mesos.nix
-index 34671df047c8..007d7ac21603 100644
---- a/nixos/tests/mesos.nix
-+++ b/nixos/tests/mesos.nix
-@@ -66,9 +66,11 @@ import ./make-test.nix ({ pkgs, ...} : rec {
-   testScript =
-     ''
-       startAll;
-+      $master->waitForUnit("zookeeper.service");
-       $master->waitForUnit("mesos-master.service");
-+      $slave->waitForUnit("docker.service");
-       $slave->waitForUnit("mesos-slave.service");
--
-+      $master->waitForOpenPort(2181);
-       $master->waitForOpenPort(5050);
-       $slave->waitForOpenPort(5051);
- 
+diff --git a/nixos/modules/services/misc/mesos-slave.nix b/nixos/modules/services/misc/mesos-slave.nix
+index 47be10274d3b..b6dc104fa0c6 100644
+--- a/nixos/modules/services/misc/mesos-slave.nix
++++ b/nixos/modules/services/misc/mesos-slave.nix
+@@ -187,7 +187,7 @@ in {
+     systemd.services.mesos-slave = {
+       description = "Mesos Slave";
+       wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" ];
++      after = [ "network.target" ] ++ optionals cfg.withDocker [ "docker.service" ] ;
+       path = [ pkgs.stdenv.shellPackage ];
+       serviceConfig = {
+         ExecStart = ''
