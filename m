@@ -1,15 +1,49 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "superbobry" <superbobry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `haskell.lib.justStaticExecutables` doesn't seem to reduce closure size
-Date: Sat, 16 Jun 2018 11:12:08 +0000
-Message-ID: <42095.c397805215@nixpkgs.nixlore.dev>
-In-Reply-To: <42095@nixpkgs.nixlore.dev>
-References: <42095@nixpkgs.nixlore.dev>
+Subject: cutegram missing QtQuick
+Date: Sat, 16 Jun 2018 11:16:55 +0000
+Message-ID: <42096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42095#issuecomment-397805215
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42096
+X-GitHub-Login: superbobry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried this with `scotty` and `hakyll` and in that case it does seem to reduce the closure size. Maybe this is something `pandoc` specific?
+## Issue description
+
+I wonder if this is a packaging or a configuration issue?
+
+```
+QQmlComponent: Component is not ready
+"file:///nix/store/yd466g5s8gn6ihjirxdwpw2akj8xqc3x-cutegram-2.7.1/share/cutegram/themes//Abrisham.qml:3 module \"QtQuick\" is not installed\n"
+qrc:/qml/Cutegram/main.qml:5:1: module "QtGraphicalEffects" is not installed
+qrc:/qml/Cutegram/main.qml:4:1: module "QtQuick.Controls" is not installed
+qrc:/qml/Cutegram/main.qml:1:1: module "QtQuick" is not installed
+qrc:/qml/Cutegram/main.qml:5:1: module "QtGraphicalEffects" is not installed
+qrc:/qml/Cutegram/main.qml:4:1: module "QtQuick.Controls" is not installed
+qrc:/qml/Cutegram/main.qml:1:1: module "QtQuick" is not installed
+qrc:/qml/Cutegram/main.qml:5:1: module "QtGraphicalEffects" is not installed
+qrc:/qml/Cutegram/main.qml:4:1: module "QtQuick.Controls" is not installed
+qrc:/qml/Cutegram/main.qml:1:1: module "QtQuick" is not installed
+```
+
+### Steps to reproduce
+
+```
+nix-env -i cutegram && cutegram
+``` 
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.48, NixOS, 18.03.132646.08d245eb31a (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(superbobry): `""`
+ - channels(root): `"nixos-18.03.132646.08d245eb31a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42096
