@@ -1,15 +1,37 @@
-From: "dje4321" <dje4321@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_027/100]_Merge_pull_request_#40561_from_ElvishJerricco/b?= =?utf-8?q?ackport-18.03-fix-over=E2=80=A6?=
-Date: Sat, 16 Jun 2018 12:54:29 +0000
-Message-ID: <42101.patch.56f199b4822b@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] linux: 4.4.131 -> 4.4.132
+Date: Sat, 16 Jun 2018 12:54:30 +0000
+Message-ID: <42101.patch.30016b387aa3@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/56f199b4822b2d5e5352723fb7a6fbed69fcd502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/30016b387aa32760bfefb8fec9a5af3de6389a6a
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 56f199b4822b2d5e5352723fb7a6fbed69fcd502 is a merge and has no patch of its own.]
+(cherry picked from commit 56beb9b9fd6a08223946296f3fb560bd8dedb949)
+---
+ pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+index 725f3385a80c..dd946c281316 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.4.131";
++  version = "4.4.132";
+   extraMeta.branch = "4.4";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "02f7sx20l0ljkgffac0yqav1kk7x1gl6026icslcsnn46pfpl4k5";
++    sha256 = "0d06dv7maspgv33dlc6r8cb8pkpg4q2vxbpzz6285n0ah4fb05f4";
+   };
+ } // (args.argsOverride or {}))
