@@ -1,45 +1,77 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] pythonPackages.cx_oracle: 6.2.1 -> 6.3.1
-Date: Sat, 16 Jun 2018 12:54:52 +0000
-Message-ID: <42101.patch.b6bf5bccc6fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] pythonPackages.cx_oracle: fix dlopen
+Date: Sat, 16 Jun 2018 12:54:53 +0000
+Message-ID: <42101.patch.311c44c03b78@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/b6bf5bccc6fc87297d0926b37797ac2ea8749ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/311c44c03b78e9e126c957d56a7db14894f78a72
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a88354d99f8298a45a2e5e3632fb793a83f2b940)
----
- pkgs/development/python-modules/cx_oracle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+previously, $ORACLE_HOME had to be set for each python script using this
+library.
 
+We now patch odpi to load libclntsh.so from oracle-instantclient if
+$ORACLE_HOME was not provided.
+
+(cherry picked from commit 639f7952be31f89d22512bf661d03a4fe2b075a2)
+---
+ ...-dpiOci.c-nixify-libclntsh.so-dlopen.patch | 27 +++++++++++++++++++
+ .../python-modules/cx_oracle/default.nix      |  6 +++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cx_oracle/0001-odpi-src-dpiOci.c-nixify-libclntsh.so-dlopen.patch
+
+diff --git a/pkgs/development/python-modules/cx_oracle/0001-odpi-src-dpiOci.c-nixify-libclntsh.so-dlopen.patch b/pkgs/development/python-modules/cx_oracle/0001-odpi-src-dpiOci.c-nixify-libclntsh.so-dlopen.patch
+new file mode 100644
+index 000000000000..a2de7b248531
+--- /dev/null
++++ b/pkgs/development/python-modules/cx_oracle/0001-odpi-src-dpiOci.c-nixify-libclntsh.so-dlopen.patch
+@@ -0,0 +1,27 @@
++From 355b9d812efdfbd041e14b365258b69c81689981 Mon Sep 17 00:00:00 2001
++From: Florian Klink <flokli@flokli.de>
++Date: Thu, 17 May 2018 18:37:40 +0200
++Subject: [PATCH] odpi/src/dpiOci.c: nixify libclntsh.so dlopen
++
++---
++ odpi/src/dpiOci.c | 4 ++++
++ 1 file changed, 4 insertions(+)
++
++diff --git a/odpi/src/dpiOci.c b/odpi/src/dpiOci.c
++index 76b9867..22c2987 100644
++--- a/odpi/src/dpiOci.c
+++++ b/odpi/src/dpiOci.c
++@@ -1575,6 +1575,10 @@ static int dpiOci__loadLib(dpiError *error)
++             }
++         }
++     }
+++    if(!dpiOciLibHandle) {
+++        dpiOciLibHandle = dlopen("@libclntsh@", RTLD_LAZY);
+++    }
+++
++ #endif
++ 
++     if (!dpiOciLibHandle) {
++-- 
++2.16.3
++
 diff --git a/pkgs/development/python-modules/cx_oracle/default.nix b/pkgs/development/python-modules/cx_oracle/default.nix
-index f2e10caad726..637518b1969b 100644
+index 637518b1969b..717faf1128f0 100644
 --- a/pkgs/development/python-modules/cx_oracle/default.nix
 +++ b/pkgs/development/python-modules/cx_oracle/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonPackage rec {
-   pname = "cx_Oracle";
--  version = "6.2.1";
-+  version = "6.3.1";
- 
-   buildInputs = [
-     oracle-instantclient
-@@ -10,10 +10,10 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "01970bc843b3c699a7fd98af19e0401fe69abfbd2acdf464e0bf2ae06ea372b9";
-+    sha256 = "0200j6jh80rpgzxmvgcxmkshaj4zadq32g2i97nlwiq3f7q374l7";
+@@ -13,6 +13,12 @@ buildPythonPackage rec {
+     sha256 = "0200j6jh80rpgzxmvgcxmkshaj4zadq32g2i97nlwiq3f7q374l7";
    };
  
--  # Check need an Oracle database to run  
-+  # Check need an Oracle database to run
++  patches = [ ./0001-odpi-src-dpiOci.c-nixify-libclntsh.so-dlopen.patch ];
++
++  postPatch = ''
++    substituteInPlace odpi/src/dpiOci.c --replace @libclntsh@ "${oracle-instantclient}/lib/libclntsh.so";
++  '';
++
+   # Check need an Oracle database to run
    doCheck = false;
  
-   meta = with stdenv.lib; {
