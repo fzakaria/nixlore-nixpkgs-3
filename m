@@ -1,113 +1,33 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNUTls not building
-Date: Sat, 16 Jun 2018 18:51:28 +0000
-Message-ID: <42092.c397832135@nixpkgs.nixlore.dev>
-In-Reply-To: <42092@nixpkgs.nixlore.dev>
-References: <42092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightning: 2.1.0 -> 2.1.2
+Date: Sat, 16 Jun 2018 19:14:20 +0000
+Message-ID: <42109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42092#issuecomment-397832135
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42109
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no idea how that links help. I'm currently booted into kexec and I try to install nixos but I get that error.
+###### Motivation for this change
 
-```
-{ config, pkgs, ... }:
+Update minor version of GNU Lightning
 
-{
-    imports =
-        [ # Include the results of the hardware scan.
-        ./hardware-configuration.nix
-        ];
+###### Things done
 
-    # Add more filesystems
-    boot.supportedFilesystems = [ "zfs" ];
-    boot.zfs.enableUnstable = true;
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    # Use the GRUB 2 boot loader.
-    boot.loader.grub.enable = true;
-    boot.loader.grub.version = 2;
-    boot.loader.grub.zfsSupport = true;
-    boot.loader.grub.device = "/dev/sda"; # or "nodev" for efi only
+---
 
-    boot.kernelParams = [ "net.ifnames=0" ];
-
-    boot.initrd.network = {
-        enable = true;
-        ssh = {
-            enable = true;
-            port = 2222;
-            hostECDSAKey = /root/.nixos/initrd-ssh-key;
-            authorizedKeys = [
-                "ssh-rsa xxx"
-                "ssh-rsa yyy"
-             ];
-        };
-        postCommands = ''
-            echo "zfs load-key -a; killall zfs" >> /root/.profile
-        '';
-    };
-    boot.initrd.kernelModules = [ "igb" ];
-
-    # Trust hydra. Needed for one-click installations.
-    nix.trustedBinaryCaches = [ "http://hydra.nixos.org" ];
-
-    # Setup networking
-    networking = {
-        hostName = "freshNixos"; # Define your hostname.
-        hostId = "bac8c473";
-        #  enable = true;  # Enables wireless. Disable when using network manager
-        useDHCP = true;
-    };
-    # Select internationalisation properties.
-    i18n = {
-        consoleFont = "Lat2-Terminus16";
-        consoleKeyMap = "sg-latin1";
-        defaultLocale = "en_US.UTF-8";
-    };
-
-    # Enable the OpenSSH daemon.
-    services.openssh = {
-        enable = true;
-        permitRootLogin = "yes";
-    };
-
-    # Enable ntp or rather timesyncd
-    services.timesyncd = {
-        enable = true;
-        servers = [ "0.ch.pool.ntp.org" "1.ch.pool.ntp.org" "2.ch.pool.ntp.org" "3.ch.pool.ntp.org" ];
-    };
-
-    # Time.
-    time.timeZone = "Europe/Zurich";
-
-    # Add the NixOS Manual on virtual console 8
-    services.nixosManual.showManual = true;
-
-    # Setup nano
-    programs.nano.nanorc = ''
-        set nowrap
-        set tabstospaces
-        set tabsize 4
-        set const
-        # include /usr/share/nano/sh.nanorc
-    '';
-
-    # The NixOS release to be compatible with for stateful data such as databases.
-    system.stateVersion = "18.09";
-
-    nixpkgs.config.allowUnfree = true;
-
-    # List packages installed in system profile.
-    environment.systemPackages = with pkgs; [
-        cryptsetup
-        curl
-        git
-        htop
-        tmux
-    ];
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42109
+base-commit: 180ad2c1b01e9e09bfb2499cf17660e989a7fd2d
