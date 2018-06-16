@@ -1,25 +1,15 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lice: init at 0.4
-Date: Sat, 16 Jun 2018 22:11:13 +0000
-Message-ID: <42108.rc195913254@nixpkgs.nixlore.dev>
-In-Reply-To: <42108.rc195910765@nixpkgs.nixlore.dev>
-References: <42108@nixpkgs.nixlore.dev> <42108.rc195910765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brightnessctl: init at 0.3.2
+Date: Sat, 16 Jun 2018 22:15:43 +0000
+Message-ID: <42102.merged.1529187343@nixpkgs.nixlore.dev>
+In-Reply-To: <42102@nixpkgs.nixlore.dev>
+References: <42102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42108#discussion_r195913254
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42102
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lice/default.nix b/pkgs/tools/misc/lice/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchFromGitHub, python3Packages }:
-> +
-> +python3Packages.buildPythonPackage rec {
-> +
-> +  package = "lice";
-> +  version = "0.4";
-> +  name = "${package}-${version}";
-
-cargo-culted from a default.nix for personal project.  Will be fixed.
+Merged into master as 1b7ce4c6d5f5f3882326b71f89803af5bf1f5053.
