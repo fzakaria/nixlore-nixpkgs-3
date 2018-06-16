@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherape: 0.9.17 -> 0.9.18
-Date: Sat, 16 Jun 2018 12:14:33 +0000
-Message-ID: <42068.c397808346@nixpkgs.nixlore.dev>
-In-Reply-To: <42068@nixpkgs.nixlore.dev>
-References: <42068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] looking-glass-client: a10 -> a11
+Date: Sat, 16 Jun 2018 12:16:10 +0000
+Message-ID: <42098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42068#issuecomment-397808346
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42098
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42068&attempt_id=3976a2ad-53a7-4a85-a892-6502bccd2c35)
+Requires new dependencies libconfig and nettle.
 
-Attempted: etherape
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/etherape-0.9.18'
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fwd0va0yq72lnjhhs7yw6g1scii4bjbc-etherape-0.9.18
-shrinking /nix/store/fwd0va0yq72lnjhhs7yw6g1scii4bjbc-etherape-0.9.18/bin/etherape
-gzipping man pages under /nix/store/fwd0va0yq72lnjhhs7yw6g1scii4bjbc-etherape-0.9.18/share/man/
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fwd0va0yq72lnjhhs7yw6g1scii4bjbc-etherape-0.9.18/bin
-patching script interpreter paths in /nix/store/fwd0va0yq72lnjhhs7yw6g1scii4bjbc-etherape-0.9.18
-checking for references to /build in /nix/store/fwd0va0yq72lnjhhs7yw6g1scii4bjbc-etherape-0.9.18...
-```
+https://github.com/gnif/LookingGlass/releases/tag/a11
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42098
+base-commit: 3c77ea78ec3d581bd40a29de34c30c0b54a2c722
