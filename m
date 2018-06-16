@@ -1,36 +1,53 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] firefox: 60.0 -> 60.0.1
-Date: Sat, 16 Jun 2018 12:54:58 +0000
-Message-ID: <42101.patch.11e29685297f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] firefox-esr: 60.0esr -> 60.0.1esr
+Date: Sat, 16 Jun 2018 12:54:59 +0000
+Message-ID: <42101.patch.69de43c1b8ea@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/11e29685297fc8dad0e4f6edd3edf59576aa289d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/69de43c1b8ea2ac151927a2cd14d24a160d3be0f
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2b3cdd9502e535e203fcd8adbe9a817453d21c6)
+(cherry picked from commit 2f076b403adceb7133ad312b23bdcd3438fbfbcf)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/networking/browsers/firefox/packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 5082ae78b4f8..365eb79c20dd 100644
+index 365eb79c20dd..0712f90c881d 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -24,10 +24,10 @@ rec {
+@@ -68,17 +68,17 @@ rec {
+       description = "A web browser built from Firefox Extended Support Release source tree";
+     };
+     updateScript = callPackage ./update.nix {
+-      attrPath = "firefox-esr-unwrapped";
++      attrPath = "firefox-esr-52-unwrapped";
+       versionSuffix = "esr";
+     };
+   } {};
  
-   firefox = common rec {
-     pname = "firefox";
--    version = "60.0";
-+    version = "60.0.1";
+   firefox-esr-60 = common rec {
+     pname = "firefox-esr";
+-    version = "60.0esr";
++    version = "60.0.1esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "3ya0rq50cwryza7d56mm3g2h7kayh17vry565qvaq7wsi9gcd4cbjk4z7a1s4bdka0xsxg2l7v0zkaj666nbllky2462svbi8imdhb3";
-+      sha512 = "083bhfh32dy1cz4c4wn92i2lnl9mqikkd9dlkwd5i6clyjb9pc6d5g87kvb8si0n6jll4alyhw792j56a7gmzny3d93068hr4zyh3qn";
+-      sha512 = "20whvk4spdi4yb3alb492c1jca60p4p70mgj2bypa7r8fgjqn57pyh9rcvnci61asar0zvmlihq46ywzrijm1804iw8c4wmlv7qy8dv";
++      sha512 = "2kswaf2d8qbhx1ry4ai7y2hr8cprpm00wwdr9qwpdr31m7w0jzndh0fn7jn1f57s42j6jk0jg78d34x10p2rvdii8hrbbr9q9sw8v4b";
      };
  
      patches = nixpkgsPatches ++ [
+@@ -89,7 +89,7 @@ rec {
+       description = "A web browser built from Firefox Extended Support Release source tree";
+     };
+     updateScript = callPackage ./update.nix {
+-      attrPath = "firefox-esr-unwrapped";
++      attrPath = "firefox-esr-60-unwrapped";
+       versionSuffix = "esr";
+     };
+   } {};
