@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update libressl
-Date: Sat, 16 Jun 2018 00:24:51 +0000
-Message-ID: <42081.c397772363@nixpkgs.nixlore.dev>
-In-Reply-To: <42081@nixpkgs.nixlore.dev>
-References: <42081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix the problem of kiwisolver not compling in macOS
+Date: Sat, 16 Jun 2018 00:25:22 +0000
+Message-ID: <42074.c397772410@nixpkgs.nixlore.dev>
+In-Reply-To: <42074@nixpkgs.nixlore.dev>
+References: <42074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42081#issuecomment-397772363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42074#issuecomment-397772410
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42081&attempt_id=97bb968d-7aac-40a8-b199-60e1bbde96b0)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42074&attempt_id=26cc515b-5e83-4ed4-b248-9ac085a09af4)
 
-Attempted: libressl_2_6, libressl_2_7
+Attempted: python.pkgs.kiwisolver, python3.pkgs.kiwisolver
 
 Partial log (click to expand)
 ```
+Installing collected packages: kiwisolver
+Successfully installed kiwisolver-1.0.1
+/build/kiwisolver-1.0.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8askmg5b9dbfgxvkp7jzq1jj61m74svm-python2.7-kiwisolver-1.0.1
+shrinking /nix/store/8askmg5b9dbfgxvkp7jzq1jj61m74svm-python2.7-kiwisolver-1.0.1/lib/python2.7/site-packages/kiwisolver.so
 strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/i2whgzigrznfpdh3j1b4isyzq5ar9mfr-libressl-2.7.4-man
-checking for references to /build in /nix/store/i2whgzigrznfpdh3j1b4isyzq5ar9mfr-libressl-2.7.4-man...
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-Moving /nix/store/2sj5bh1lwzls0vc31v2fhxaw648n0i9v-libressl-2.7.4-bin/bin/nc to /nix/store/b7s2kahz7zzm1qvaxxfxb3a5lxf00sv4-libressl-2.7.4-nc/bin/nc
-rmdir: failed to remove '/nix/store/2sj5bh1lwzls0vc31v2fhxaw648n0i9v-libressl-2.7.4-bin/bin': Directory not empty
-Moving /nix/store/i2whgzigrznfpdh3j1b4isyzq5ar9mfr-libressl-2.7.4-man/share/man/man1/nc.1.gz to /nix/store/b7s2kahz7zzm1qvaxxfxb3a5lxf00sv4-libressl-2.7.4-nc/share/man/man1/nc.1.gz
-rmdir: failed to remove '/nix/store/i2whgzigrznfpdh3j1b4isyzq5ar9mfr-libressl-2.7.4-man/share/man/man1': Directory not empty
-/nix/store/mwlvyfcsvsk7zkn8zsp0adnliqd88ix5-libressl-2.6.5-bin
-/nix/store/2sj5bh1lwzls0vc31v2fhxaw648n0i9v-libressl-2.7.4-bin
+stripping (with command strip and flags -S) in /nix/store/8askmg5b9dbfgxvkp7jzq1jj61m74svm-python2.7-kiwisolver-1.0.1/lib
+patching script interpreter paths in /nix/store/8askmg5b9dbfgxvkp7jzq1jj61m74svm-python2.7-kiwisolver-1.0.1
+checking for references to /build in /nix/store/8askmg5b9dbfgxvkp7jzq1jj61m74svm-python2.7-kiwisolver-1.0.1...
 ```
