@@ -1,21 +1,31 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "tenten8401" <tenten8401@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Improve import handling
-Date: Sat, 16 Jun 2018 16:32:49 +0000
-Message-ID: <42087.c397823952@nixpkgs.nixlore.dev>
-In-Reply-To: <42087@nixpkgs.nixlore.dev>
-References: <42087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] lutris: init at 0.4.18
+Date: Sat, 16 Jun 2018 16:38:22 +0000
+Message-ID: <42075.c397824293@nixpkgs.nixlore.dev>
+In-Reply-To: <42075@nixpkgs.nixlore.dev>
+References: <42075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42087#issuecomment-397823952
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075#issuecomment-397824293
+X-GitHub-Login: tenten8401
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does "Started udev Wait for Complete Device Initialization." appear before or after "Starting Import ZFS pool" in your system log?
+Got my system back up and running. Didn't loose basically anything.
 
-Before, almost instantly after kernel initialization. That just runs `udevadm settle`, which waits for the kernel and udev to finish setting up all devices that the system knows about *at that time*.
+I'll see if I can make a VM and see if I can reproduce that again.
 
-It doesn't work for HDDs, since many HDDs won't even try connecting to the bus until they've finished spinning up and initializing themselves. It's that process which takes ten seconds, and there's no way to know up-front how many such devices we're waiting for. For some larger systems it can take minutes, though in that case *hopefully* during POST -- it has been for every case I've seen.
+On Sat, Jun 16, 2018, 9:40 AM チルノ <notifications@github.com> wrote:
 
-The only way to improve on this would be to bake in a list of HDDs we should wait for, based on the zpool output at the time we build these scripts, and I'm hesitant to call that an improvement. For one thing, it'd fail if one of those HDDs has failed. The approach I implemented, though brute-force in a sense, should also count as robust.
+> Yeah, I'm worried about that too.
+> Rather, I didn't know that was even possible on Nix.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/42075#issuecomment-397812924>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AF42hxhSwQXXEoEHDX2PTU6rmwvA0NoTks5t9QrTgaJpZM4Up9vv>
+> .
+>
