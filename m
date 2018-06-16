@@ -1,35 +1,52 @@
-From: "kliu128" <kliu128@users.noreply.github.com>
+From: "Kevin Liu" <kevin@potatofrom.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] looking-glass-client: a10 -> a11
-Date: Sat, 16 Jun 2018 12:16:10 +0000
-Message-ID: <42098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] looking-glass-client: a10 -> a11
+Date: Sat, 16 Jun 2018 12:16:11 +0000
+Message-ID: <42098.patch.7940fe198297@nixpkgs.nixlore.dev>
+In-Reply-To: <42098@nixpkgs.nixlore.dev>
+References: <42098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42098/commits/7940fe198297fb201a5d384470ccfcd4896d7190
 X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Requires new dependencies libconfig and nettle.
-
-###### Motivation for this change
-
-https://github.com/gnif/LookingGlass/releases/tag/a11
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../virtualization/looking-glass-client/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42098
-base-commit: 3c77ea78ec3d581bd40a29de34c30c0b54a2c722
+diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+index bd014dd60d37..36d8e1ca70a5 100644
+--- a/pkgs/applications/virtualization/looking-glass-client/default.nix
++++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
+@@ -1,24 +1,24 @@
+ { stdenv, fetchFromGitHub
+ , pkgconfig, SDL2, SDL, SDL2_ttf, openssl, spice-protocol, fontconfig
+-, libX11, freefont_ttf
++, libX11, freefont_ttf, nettle, libconfig
+ }:
+ 
+ stdenv.mkDerivation rec {
+   name = "looking-glass-client-${version}";
+-  version = "a10";
++  version = "a11";
+ 
+   src = fetchFromGitHub {
+     owner = "gnif";
+     repo = "LookingGlass";
+     rev = version;
+-    sha256 = "10jxnkrvskjzkg86iz3hnb5v91ykzx6pvcnpy1v4436g5f2d62wn";
++    sha256 = "0q4isn86pl5wddf6h8qd62fw3577ns2sd2myzw969sbl796bwcil";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+   buildInputs = [
+     SDL SDL2 SDL2_ttf openssl spice-protocol fontconfig
+-    libX11 freefont_ttf
++    libX11 freefont_ttf nettle libconfig
+   ];
+ 
+   enableParallelBuilding = true;
