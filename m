@@ -1,17 +1,113 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm 6: Fix libcxxabi impurity and darwin sanitizers
-Date: Sat, 16 Jun 2018 18:24:57 +0000
-Message-ID: <42056.c397830640@nixpkgs.nixlore.dev>
-In-Reply-To: <42056@nixpkgs.nixlore.dev>
-References: <42056@nixpkgs.nixlore.dev>
+Subject: Re: GNUTls not building
+Date: Sat, 16 Jun 2018 18:51:28 +0000
+Message-ID: <42092.c397832135@nixpkgs.nixlore.dev>
+In-Reply-To: <42092@nixpkgs.nixlore.dev>
+References: <42092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42056#issuecomment-397830640
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42092#issuecomment-397832135
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this fixed them:
+no idea how that links help. I'm currently booted into kexec and I try to install nixos but I get that error.
 
-https://hydra.nixos.org/build/75432711
+```
+{ config, pkgs, ... }:
+
+{
+    imports =
+        [ # Include the results of the hardware scan.
+        ./hardware-configuration.nix
+        ];
+
+    # Add more filesystems
+    boot.supportedFilesystems = [ "zfs" ];
+    boot.zfs.enableUnstable = true;
+
+    # Use the GRUB 2 boot loader.
+    boot.loader.grub.enable = true;
+    boot.loader.grub.version = 2;
+    boot.loader.grub.zfsSupport = true;
+    boot.loader.grub.device = "/dev/sda"; # or "nodev" for efi only
+
+    boot.kernelParams = [ "net.ifnames=0" ];
+
+    boot.initrd.network = {
+        enable = true;
+        ssh = {
+            enable = true;
+            port = 2222;
+            hostECDSAKey = /root/.nixos/initrd-ssh-key;
+            authorizedKeys = [
+                "ssh-rsa xxx"
+                "ssh-rsa yyy"
+             ];
+        };
+        postCommands = ''
+            echo "zfs load-key -a; killall zfs" >> /root/.profile
+        '';
+    };
+    boot.initrd.kernelModules = [ "igb" ];
+
+    # Trust hydra. Needed for one-click installations.
+    nix.trustedBinaryCaches = [ "http://hydra.nixos.org" ];
+
+    # Setup networking
+    networking = {
+        hostName = "freshNixos"; # Define your hostname.
+        hostId = "bac8c473";
+        #  enable = true;  # Enables wireless. Disable when using network manager
+        useDHCP = true;
+    };
+    # Select internationalisation properties.
+    i18n = {
+        consoleFont = "Lat2-Terminus16";
+        consoleKeyMap = "sg-latin1";
+        defaultLocale = "en_US.UTF-8";
+    };
+
+    # Enable the OpenSSH daemon.
+    services.openssh = {
+        enable = true;
+        permitRootLogin = "yes";
+    };
+
+    # Enable ntp or rather timesyncd
+    services.timesyncd = {
+        enable = true;
+        servers = [ "0.ch.pool.ntp.org" "1.ch.pool.ntp.org" "2.ch.pool.ntp.org" "3.ch.pool.ntp.org" ];
+    };
+
+    # Time.
+    time.timeZone = "Europe/Zurich";
+
+    # Add the NixOS Manual on virtual console 8
+    services.nixosManual.showManual = true;
+
+    # Setup nano
+    programs.nano.nanorc = ''
+        set nowrap
+        set tabstospaces
+        set tabsize 4
+        set const
+        # include /usr/share/nano/sh.nanorc
+    '';
+
+    # The NixOS release to be compatible with for stateful data such as databases.
+    system.stateVersion = "18.09";
+
+    nixpkgs.config.allowUnfree = true;
+
+    # List packages installed in system profile.
+    environment.systemPackages = with pkgs; [
+        cryptsetup
+        curl
+        git
+        htop
+        tmux
+    ];
+}
+```
