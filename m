@@ -1,59 +1,31 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam not starting [steam not found] (18.03)
-Date: Sat, 16 Jun 2018 21:29:51 +0000
-Message-ID: <42114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lf: 4 -> 5
+Date: Sat, 16 Jun 2018 21:30:04 +0000
+Message-ID: <42112.c397839870@nixpkgs.nixlore.dev>
+In-Reply-To: <42112@nixpkgs.nixlore.dev>
+References: <42112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42114
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42112#issuecomment-397839870
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When trying to start steam, steam does not start with the following message:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42112&attempt_id=ba0c79f5-fc1d-46ce-b053-a16c25047bd5)
 
-```
-cp: cannot create regular file '/home/user/Desktop/steam.desktop': Permission denied
-Running Steam on nixos 18.03.132645.43c77db3aa5 64-bit
-STEAM_RUNTIME has been set by the user to: /steamrt
-/home/user/.local/share/Steam/steam.sh: line 755: /home/user/.local/share/Steam/ubuntu12_32/steam: No such file or directory
-```
+Attempted: lf
 
-### Steps to reproduce
+Partial log (click to expand)
 ```
-$ rm -rf .steam .local/share/Steam
-$ nix-env -e steam
-$ sudo nix-channel --update
-$ nix-env -iA nixos.steam
-$ steam
-Setting up Steam content in /home/user/.local/share/Steam
-cp: cannot create regular file '/home/user/Desktop/steam.desktop': Permission denied
-Running Steam on nixos 18.03.132645.43c77db3aa5 64-bit
-STEAM_RUNTIME has been set by the user to: /steamrt
-/home/user/.local/share/Steam/steam.sh: line 755: /home/user/.local/share/Steam/ubuntu12_32/steam: No such file or directory
+stripping (with command strip and flags -S) in /nix/store/cpwc95j47vm5phjxxxipdrbbm5awkzd6-lf-5-bin/bin
+patching script interpreter paths in /nix/store/cpwc95j47vm5phjxxxipdrbbm5awkzd6-lf-5-bin
+checking for references to /build in /nix/store/cpwc95j47vm5phjxxxipdrbbm5awkzd6-lf-5-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/assbygryjiyanw17m0xshpflzq3kkvi2-lf-5
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/assbygryjiyanw17m0xshpflzq3kkvi2-lf-5
+/nix/store/assbygryjiyanw17m0xshpflzq3kkvi2-lf-5/share/go/src/github.com/gokcehan/lf/gen/docstring.sh: interpreter directive changed from "/bin/sh" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/sh"
+/nix/store/assbygryjiyanw17m0xshpflzq3kkvi2-lf-5/share/go/src/github.com/gokcehan/lf/gen/xbuild.sh: interpreter directive changed from "/bin/sh" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/assbygryjiyanw17m0xshpflzq3kkvi2-lf-5...
+/nix/store/cpwc95j47vm5phjxxxipdrbbm5awkzd6-lf-5-bin
 ```
-
-```
-$ ls -al /home/user/.local/share/Steam/ubuntu12_32/steam
--rwx------ 1 user users 4554470 Nov 17  2015 /home/user/.local/share/Steam/ubuntu12_32/steam
-$  pwd
-/home/user/.local/share/Steam
-$  ls -a
-.  ..  bootstrap.tar.xz  linux32  steamdeps.txt  steam_install_agreement.txt  steam.sh  ubuntu12_32
-```
-
-## Technical details
-
- nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.4.136, NixOS, 18.03.132645.43c77db3aa5 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(user): `""`
- - channels(root): `"nixos-18.03.132684.f3c913d466f, nixos-unstable-18.09pre142796.4b649a99d84"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42114
