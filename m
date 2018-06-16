@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update libressl
-Date: Sat, 16 Jun 2018 00:31:50 +0000
-Message-ID: <42081.c397772915@nixpkgs.nixlore.dev>
-In-Reply-To: <42081@nixpkgs.nixlore.dev>
-References: <42081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] micropolis: remove
+Date: Sat, 16 Jun 2018 00:34:11 +0000
+Message-ID: <42084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42081#issuecomment-397772915
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42084
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42081&attempt_id=45bc13da-c1fe-4210-a98a-4a6c1d4d03e2)
+Old package without maintainer that no longer compiles.
 
-Attempted: libressl_2_6, libressl_2_7
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/zld7xf4hprm9n8vb7axg38ha8ij7mm3i-libressl-2.6.5-man
-checking for references to /build in /nix/store/zld7xf4hprm9n8vb7axg38ha8ij7mm3i-libressl-2.6.5-man...
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-Moving /nix/store/f1nwvrsfsy75f59sqjivn2j6ip42xxw2-libressl-2.6.5-bin/bin/nc to /nix/store/95b28zac67yjsf2cva3917smc3qvyrq9-libressl-2.6.5-nc/bin/nc
-rmdir: failed to remove '/nix/store/f1nwvrsfsy75f59sqjivn2j6ip42xxw2-libressl-2.6.5-bin/bin': Directory not empty
-Moving /nix/store/zld7xf4hprm9n8vb7axg38ha8ij7mm3i-libressl-2.6.5-man/share/man/man1/nc.1.gz to /nix/store/95b28zac67yjsf2cva3917smc3qvyrq9-libressl-2.6.5-nc/share/man/man1/nc.1.gz
-rmdir: failed to remove '/nix/store/zld7xf4hprm9n8vb7axg38ha8ij7mm3i-libressl-2.6.5-man/share/man/man1': Directory not empty
-/nix/store/f1nwvrsfsy75f59sqjivn2j6ip42xxw2-libressl-2.6.5-bin
-/nix/store/89mjr18rszw8lxkw6wv87vzzgvxkvis0-libressl-2.7.4-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42084
+base-commit: 5e29c28549eeeab730b8590bb04cf10d53422432
