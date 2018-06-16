@@ -1,36 +1,33 @@
 From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] colm: 0.13.0.5 -> 0.13.0.6
-Date: Sat, 16 Jun 2018 12:55:41 +0000
-Message-ID: <42101.patch.2522b7b1bced@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] ragel: 7.0.0.10 -> 7.0.0.11
+Date: Sat, 16 Jun 2018 12:55:42 +0000
+Message-ID: <42101.patch.1ae2d600b465@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/2522b7b1bcedb785656ac7ac85cc6f4a4d208e6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/1ae2d600b465fd7b9a18b746c4f9d4f3c7621086
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/colm/default.nix | 4 ++--
+ pkgs/development/tools/parsing/ragel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/colm/default.nix b/pkgs/development/compilers/colm/default.nix
-index 06c4b62e2946..ffbe3c5a62f4 100644
---- a/pkgs/development/compilers/colm/default.nix
-+++ b/pkgs/development/compilers/colm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "colm-${version}";
--  version = "0.13.0.5";
-+  version = "0.13.0.6";
- 
-   src = fetchurl {
-     url = "http://www.colm.net/files/colm/${name}.tar.gz";
--    sha256 = "1320bx96ycd1xwww137cixrb983838wnrgkfsym8x5bnf5kj9rik";
-+    sha256 = "0jd3qmqdm8yszy0yysbp3syk7pcbxvwzv9mibdwz7v9bv1nrai26";
+diff --git a/pkgs/development/tools/parsing/ragel/default.nix b/pkgs/development/tools/parsing/ragel/default.nix
+index 6b497e456300..cd1cb0efd123 100644
+--- a/pkgs/development/tools/parsing/ragel/default.nix
++++ b/pkgs/development/tools/parsing/ragel/default.nix
+@@ -43,8 +43,8 @@ in
    };
  
-   nativeBuildInputs = [ makeWrapper asciidoc ];
+   ragelDev = generic {
+-    version = "7.0.0.10";
+-    sha256 = "1v4ddzxal4gf8l8nkn32qabba6nbpd2mg8sphgmdn8kaqv52nmj0";
++    version = "7.0.0.11";
++    sha256 = "0h2k9bfz9i7x9mvr9rbsrzz8fk17756zwwrkf3fppvm9ivzwdfh8";
+     license = stdenv.lib.licenses.mit;
+   };
+ }
