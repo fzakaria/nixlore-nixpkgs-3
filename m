@@ -1,10 +1,12 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helm: 2.9.0 -> 2.9.1
-Date: Sat, 16 Jun 2018 21:23:03 +0000
-Message-ID: <42113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helm: 2.9.0 -> 2.9.1
+Date: Sat, 16 Jun 2018 21:23:04 +0000
+Message-ID: <42113.patch.d92b7837b156@nixpkgs.nixlore.dev>
+In-Reply-To: <42113@nixpkgs.nixlore.dev>
+References: <42113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42113/commits/d92b7837b156a26cea611c35433a7ec3f3534fe5
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,33 @@ These checks were done:
 - found 2.9.1 with grep in /nix/store/clpdnyjaysh2i2h1xjilxryzzb5ywp7y-helm-2.9.1
 - directory tree listing: https://gist.github.com/ed779ecaf62619059b08a121472e6a96
 - du listing: https://gist.github.com/2621c9acfcbf3fa34c093d8bbd9d0292
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/helm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42113
-base-commit: 3f9ea23556e45f0c313c1b192d1cdd9170fbc6b1
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index ae9dc3bbc34a..d09e65a4caae 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -5,10 +5,10 @@ let
+          then "linux-amd64"
+          else "darwin-amd64";
+   checksum = if isLinux
+-             then "0bnjpiivhsxhl45ab32vzf6crv4z8nbq5kcjkvlbcbswdbgp0pq6"
+-             else "0smwhj4pmd4k7csz82akbkrkb0j2jxnmb33ifhkqw7n33jhl3aqp";
++             then "1fk6w6sajdi6iphxrzi9r7xfyaf923nxcqnl01s6x3f611fjvbjn"
++             else "1jzgy641hm3khj0bakfbr5wd5zl3s7w5jb622fjv2jxwmnv7dxiv";
+   pname = "helm";
+-  version = "2.9.0";
++  version = "2.9.1";
+ in
+ stdenv.mkDerivation {
+   name = "${pname}-${version}";
+@@ -45,6 +45,6 @@ stdenv.mkDerivation {
+     description = "A package manager for kubernetes";
+     license = licenses.asl20;
+     maintainers = [ maintainers.rlupton20 ];
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = [ "x86_64-linux" ] ++ platforms.darwin;
+   };
+ }
