@@ -1,44 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: inkscape fails with argument list too long
-Date: Sat, 16 Jun 2018 10:11:52 +0000
-Message-ID: <42093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dropbox: 40.4.46 -> 52.3.56
+Date: Sat, 16 Jun 2018 10:15:03 +0000
+Message-ID: <42094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42093
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42094
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-This is blocking nixpkgs-unstable, all jobs that are part of unstable should probably also have a maintainer.
+Hopefully fix #35303 (and #41034).
 
-/cc @matthewbauer
+###### Things done
 
-```
-[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/splivarot.cpp.o
-[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/viewbox.cpp.o
-[ 89%] Linking CXX shared library ../lib/libinkscape_base.dylib
-/nix/store/jpwsh1pzwnizdzqk2l266526j9ap1r5j-clang-wrapper-5.0.2/bin/clang++: line 183: /nix/store/zq6w7nl1fgkm2449ip0f5rbjbczn8lb7-clang-5.0.2/bin/clang++: Argument list too long
-make[2]: *** [src/CMakeFiles/inkscape_base.dir/build.make:10488: lib/libinkscape_base.dylib] Error 126
-make[1]: *** [CMakeFiles/Makefile2:695: src/CMakeFiles/inkscape_base.dir/all] Error 2
-make: *** [Makefile:130: all] Error 2
-builder for '/nix/store/xq31kqr6k7rhnvplil8i54b310cbh7ql-inkscape-0.92.3.drv' failed with exit code 2
-```
-
-### Steps to reproduce
-
-https://hydra.nixos.org/build/75956995
-
-```sh
-nix-build pkgs/top-level/release.nix -A inkscape.x86_64-darwin
-```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42093
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42094
+base-commit: 556f670c15b13aec3ef5e72623adfbb7cdbe57fc
