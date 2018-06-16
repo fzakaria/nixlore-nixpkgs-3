@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: 1.2.0-rcgit.24 -> 1.2.30.1
-Date: Sat, 16 Jun 2018 17:17:55 +0000
-Message-ID: <42106.c397826936@nixpkgs.nixlore.dev>
-In-Reply-To: <42106@nixpkgs.nixlore.dev>
-References: <42106@nixpkgs.nixlore.dev>
+Subject: Duplicates in NIX_LDFLAGS on Darwin
+Date: Sat, 16 Jun 2018 17:57:09 +0000
+Message-ID: <42107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42106#issuecomment-397826936
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42107
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should be backported into 18.03 because the current version of Remmina has stopped working with up-to-date Windows 10 hosts.
+## Issue description
+
+Tried finding the root of the issue but no luck yet. Currently we have duplicates in NIX_LDFLAGS:
+
+```
+$ nix-shell . -A hello --run 'echo $NIX_LDFLAGS'
+-L/nix/store/j9wm8cmpszcyfcl8lsbn0j3zw1cxjx09-libc++-5.0.2/lib -L/nix/store/j9wm8cmpszcyfcl8lsbn0j3zw1cxjx09-libc++-5.0.2/lib
+```
+
+Not sure where these are coming from but it is probably the bintools-wrapper stuff. Probably causing #42093.
+
+/cc @lnl7 @Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42107
