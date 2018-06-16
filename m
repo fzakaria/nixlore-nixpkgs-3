@@ -1,39 +1,37 @@
-From: "Thomas Tuegel" <ttuegel@secure.mailbox.org>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] Merge #37636: wrapFirefox: update icon location
-Date: Sat, 16 Jun 2018 12:55:05 +0000
-Message-ID: <42101.patch.eb5a7a5bf978@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] linux: 4.9.100 -> 4.9.101
+Date: Sat, 16 Jun 2018 12:55:06 +0000
+Message-ID: <42101.patch.b39f0102bb47@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/eb5a7a5bf978091e3f5875c7281a34333e70d911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/b39f0102bb478f4be2ef217e83fc4d3efc003a73
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ca5577699da47e8b9eabd7218be53d651bf543d)
-Fixes #38536.
+(cherry picked from commit 61fe3e86f65ec74b1710d1e63710c08250e4acc4)
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 8d08eceb1692..cf5405a4a071 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -130,9 +130,11 @@ let
-             mkdir -p "$out/share"
-             ln -s "${browser}/share/icons" "$out/share/icons"
-         else
--            mkdir -p "$out/share/icons/hicolor/128x128/apps"
--            ln -s "${browser}/lib/${browserName}-"*"/browser/icons/mozicon128.png" \
--                "$out/share/icons/hicolor/128x128/apps/${browserName}.png"
-+            for res in 16 32 48 64 128; do
-+            mkdir -p "$out/share/icons/hicolor/''${res}x''${res}/apps"
-+            ln -s "${browser}/lib/${browserName}/browser/chrome/icons/default/default''${res}.png" \
-+                "$out/share/icons/hicolor/''${res}x''${res}/apps/${browserName}.png"
-+            done
-         fi
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 3a7dc9353f8b..15a8d63651d5 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
  
-         install -D -t $out/share/applications $desktopItem/share/applications/*
+ buildLinux (args // rec {
+-  version = "4.9.100";
++  version = "4.9.101";
+   extraMeta.branch = "4.9";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0z572csacfwn3kl3yaz4wpd7wkzabm42p2z4ysx5rq0kf4x6zfy5";
++    sha256 = "005awyjylyp7di8cy269923j7wsvv74s42k7955fq0790wmx15dg";
+   };
+ } // (args.argsOverride or {}))
