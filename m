@@ -1,27 +1,44 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Improve import handling
-Date: Sat, 16 Jun 2018 09:01:38 +0000
-Message-ID: <42087.rc195898520@nixpkgs.nixlore.dev>
-In-Reply-To: <42087.patch.312e3bad86e0@nixpkgs.nixlore.dev>
-References: <42087@nixpkgs.nixlore.dev> <42087.patch.312e3bad86e0@nixpkgs.nixlore.dev>
+Subject: inkscape fails with argument list too long
+Date: Sat, 16 Jun 2018 10:11:52 +0000
+Message-ID: <42093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42087#discussion_r195898520
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42093
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -393,7 +393,13 @@ in
-> [...]
-> -              ("$zpool_cmd" list "${pool}" >/dev/null) || "$zpool_cmd" import -d ${cfgZfs.devNodes} -N ${optionalString cfgZfs.forceImportAll "-f"} "${pool}"
-> +              echo -n "importing ZFS pool \"${pool}\"..."
-> +              "$zpool_cmd" list "${pool}" >/dev/null 2>/dev/null && exit
-> +              for trial in `seq 1 60`; do
-> +                "$zpool_cmd" import -d ${cfgZfs.devNodes} -N ${optionalString cfgZfs.forceImportAll "-f"} "${pool}" && break
-> +                sleep 1
-> +              done
-> +              echo "Successfully imported ${pool}"
+## Issue description
 
-It will print "Successfully" even if the import fails :)
+This is blocking nixpkgs-unstable, all jobs that are part of unstable should probably also have a maintainer.
+
+/cc @matthewbauer
+
+```
+[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/splivarot.cpp.o
+[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/viewbox.cpp.o
+[ 89%] Linking CXX shared library ../lib/libinkscape_base.dylib
+/nix/store/jpwsh1pzwnizdzqk2l266526j9ap1r5j-clang-wrapper-5.0.2/bin/clang++: line 183: /nix/store/zq6w7nl1fgkm2449ip0f5rbjbczn8lb7-clang-5.0.2/bin/clang++: Argument list too long
+make[2]: *** [src/CMakeFiles/inkscape_base.dir/build.make:10488: lib/libinkscape_base.dylib] Error 126
+make[1]: *** [CMakeFiles/Makefile2:695: src/CMakeFiles/inkscape_base.dir/all] Error 2
+make: *** [Makefile:130: all] Error 2
+builder for '/nix/store/xq31kqr6k7rhnvplil8i54b310cbh7ql-inkscape-0.92.3.drv' failed with exit code 2
+```
+
+### Steps to reproduce
+
+https://hydra.nixos.org/build/75956995
+
+```sh
+nix-build pkgs/top-level/release.nix -A inkscape.x86_64-darwin
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42093
