@@ -1,85 +1,33 @@
-From: "Okina Matara" <okinan@chiru.no>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbga: 0.6.1 -> 0.6.3
-Date: Sat, 16 Jun 2018 03:25:50 +0000
-Message-ID: <42090.patch.605827cd4d8d@nixpkgs.nixlore.dev>
-In-Reply-To: <42090@nixpkgs.nixlore.dev>
-References: <42090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update libressl
+Date: Sat, 16 Jun 2018 03:42:31 +0000
+Message-ID: <42081.c397783676@nixpkgs.nixlore.dev>
+In-Reply-To: <42081@nixpkgs.nixlore.dev>
+References: <42081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42090/commits/605827cd4d8d3b24b05c2591aea886b465f5d991
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42081#issuecomment-397783676
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/mgba/default.nix | 34 +++++++++++++---------------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42081&attempt_id=18f013bf-2856-4fa6-b02f-d85f36add376)
 
-diff --git a/pkgs/misc/emulators/mgba/default.nix b/pkgs/misc/emulators/mgba/default.nix
-index 64e29f59a186..755e2a2d72ba 100644
---- a/pkgs/misc/emulators/mgba/default.nix
-+++ b/pkgs/misc/emulators/mgba/default.nix
-@@ -1,37 +1,34 @@
--{ stdenv, fetchFromGitHub, fetchpatch
--, pkgconfig, cmake, libzip, epoxy, ffmpeg, imagemagick, SDL2
--, qtbase, qtmultimedia }:
-+{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, cmake, libzip, epoxy, ffmpeg
-+, imagemagick, SDL2, qtbase, qtmultimedia, qttools, libedit, minizip }:
- 
- stdenv.mkDerivation rec {
-   name = "mgba-${version}";
--  version = "0.6.1";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "mgba-emu";
-     repo = "mgba";
-     rev = version;
--    sha256 = "1fgxn3j6wc5mcgb81sc6fzy5m4saz02jz4zlms51dgycvy0flbz7";
-+    sha256 = "0m1pkxa6i94gq95cankv390wsbp88b3x41c7hf415rp9rkfq25vk";
-   };
- 
-+  enableParallelBuilding = true;
-   nativeBuildInputs = [ pkgconfig cmake ];
- 
--  buildInputs = [ libzip epoxy ffmpeg imagemagick SDL2 qtbase qtmultimedia ];
--
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/mgba-emu/mgba/commit/e31373560535203d826687044290a4994706c2dd.patch";
--      sha256 = "07582vj0fqgsgryx28pnshiwri9dn88l1rr4vkraib7bzx7cs4f9";
--    })
--
--    (fetchpatch {
--      url = "https://github.com/mgba-emu/mgba/commit/baabe0090bb1fd5997e531fd9568c2de09b5fc21.patch";
--      sha256 = "1kv9dxxna35s050q9af9nzskplz2x1aq8avg0ihbznhxjl8vmxz9";
--    })
-+  buildInputs = [
-+    libzip epoxy ffmpeg imagemagick SDL2 qtbase qtmultimedia libedit minizip
-+    qttools
-   ];
- 
-+  patches = [(fetchpatch {
-+      url = "https://github.com/mgba-emu/mgba/commit/7f41dd354176b720c8e3310553c6b772278b9dca.patch";
-+      sha256 = "0j334v8wf594kg8s1hngmh58wv1pi003z8avy6fjhj5qpjmbbavh";
-+  })];
-+
-   meta = with stdenv.lib; {
-     homepage = https://mgba.io;
-     description = "A modern GBA emulator with a focus on accuracy";
-+
-     longDescription = ''
-       mGBA is a new Game Boy Advance emulator written in C.
- 
-@@ -47,8 +44,9 @@ stdenv.mkDerivation rec {
-       for tool-assist runners, and a modern feature set for emulators
-       that older emulators may not support.
-     '';
-+
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ MP2E AndersonTorres ];
--    platforms = with platforms; linux;
-+    platforms = platforms.linux;
-   };
- }
+Attempted: tests.buildbot, tests.hibernate
+
+The following builds were skipped because they don't evaluate on aarch64-linux: tests.statsd
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/djysy4f343m5fxr854ggf32jgqfkk3ip-nixos-test-driver-buildbot.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/qmrawpz877pkw7mckib1n296gzzd5kba-vm-test-run-buildbot.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/6i1z1ij8rpqrj81sgl645szcwki3h3m9-etc.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/fz7sqhpgrxsmjk963wb6ny1rnm0fn2z0-nixos-system-machine-18.09.git.0e0002c.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/4p27629297aal7qc6i5d6718nn1rr44k-closure-info.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/6glp014mjs3xg6jxkj5v1yi59vnvb2c4-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/mdklw0i0nazi5qwvivgkw0cqjlpxd8va-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/zxckxq59yjsxb0yafg96xr7yxnf1h76x-nixos-test-driver-hibernate.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/6w2k50a38c917vr6mpqhyv80kjv735bh-vm-test-run-hibernate.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/6w2k50a38c917vr6mpqhyv80kjv735bh-vm-test-run-hibernate.drv', '/nix/store/qmrawpz877pkw7mckib1n296gzzd5kba-vm-test-run-buildbot.drv' failed
+```
