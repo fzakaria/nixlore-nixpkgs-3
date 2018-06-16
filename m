@@ -1,50 +1,100 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vsenv, vs90wrapper: delete
-Date: Sat, 16 Jun 2018 02:26:39 +0000
-Message-ID: <42088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vsenv, vs90wrapper: delete
+Date: Sat, 16 Jun 2018 02:26:40 +0000
+Message-ID: <42088.patch.cbae3d171ba8@nixpkgs.nixlore.dev>
+In-Reply-To: <42088@nixpkgs.nixlore.dev>
+References: <42088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42088/commits/cbae3d171ba81af4c383f0f6f7f068c1cb11911c
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Two ancient "packages" which were experimental from @svanderburg in 2010. If you accidentally install visual-studio-9.0 thinking it was vscode, you'd have a bad time because it breaks build-env:
-
-```
-grahamc@Morbo> nix-env -i visual-studio-9.0
-warning: there are multiple derivations named 'visual-studio-9.0'; using the first one
-installing 'visual-studio-9.0'
-these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/clkjwx5vcdv2vx6gfy6j8jzm9syr9i8x-visual-studio-9.0
-copying path '/nix/store/clkjwx5vcdv2vx6gfy6j8jzm9syr9i8x-visual-studio-9.0' from 'https://cache.nixos.org'...
-building '/nix/store/m7l5nkq570mfdx42h1jmi3c2v748vx0z-user-environment.drv'...
-created 1 symlinks in user environment
-
-grahamc@Morbo> nix-env -iA nixos.elinks
-warning: name collision in input Nix expressions, skipping '/home/grahamc/.nix-defexpr/channels_root/nixos'
-installing 'elinks-0.12pre6'
-...
-error: getting status of '/nix/store/clkjwx5vcdv2vx6gfy6j8jzm9syr9i8x-visual-studio-9.0/bin/vcbuild.exe': No such file or directory
-builder for '/nix/store/z37fy73whp6njv9k5k126ifk8117fxgb-user-environment.drv' failed with exit code 1
-error: build of '/nix/store/z37fy73whp6njv9k5k126ifk8117fxgb-user-environment.drv' failed
-```
-
-because indeed:
-
-```
-[130] grahamc@Morbo> ldd /nix/store/clkjwx5vcdv2vx6gfy6j8jzm9syr9i8x-visual-studio-9.0/bin/vcbuild.exe
-ldd: /nix/store/clkjwx5vcdv2vx6gfy6j8jzm9syr9i8x-visual-studio-9.0/bin/vcbuild.exe: No such file or directory
-
-[1] grahamc@Morbo> file /nix/store/clkjwx5vcdv2vx6gfy6j8jzm9syr9i8x-visual-studio-9.0/bin/vcbuild.exe
-/nix/store/clkjwx5vcdv2vx6gfy6j8jzm9syr9i8x-visual-studio-9.0/bin/vcbuild.exe: broken symbolic link to /cygdrive/c/Program Files/Microsoft Visual Studio 9.0/VC/vcpackages/vcbuild.exe
-```
-
-anyway, I'm thinking @svanderburg doesn't need this anymore, or have /cygdrive on his laptop anymore :)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42088
-base-commit: 53a75e3a2af7fc3788287e13bcc86f43fff48d3f
+ pkgs/build-support/vsenv/build-solution.nix    | 18 ------------------
+ pkgs/build-support/vsenv/default.nix           |  7 -------
+ .../compilers/vs90wrapper/default.nix          |  9 ---------
+ pkgs/top-level/all-packages.nix                |  6 ------
+ 4 files changed, 40 deletions(-)
+ delete mode 100644 pkgs/build-support/vsenv/build-solution.nix
+ delete mode 100644 pkgs/build-support/vsenv/default.nix
+ delete mode 100644 pkgs/development/compilers/vs90wrapper/default.nix
+
+diff --git a/pkgs/build-support/vsenv/build-solution.nix b/pkgs/build-support/vsenv/build-solution.nix
+deleted file mode 100644
+index 32dd06abfaf3..000000000000
+--- a/pkgs/build-support/vsenv/build-solution.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{stdenv, vs}:
+-{ name
+-, src
+-, slnFile
+-, baseDir ? "."
+-, extraBuildInputs ? []
+-}:
+-
+-stdenv.mkDerivation {
+-  inherit name src;
+-  installPhase = ''
+-    cd ${baseDir}
+-    vcbuild.exe /rebuild ${slnFile}
+-    mkdir -p $out
+-    cp Debug/* $out
+-  '';
+-  buildInputs = [ vs ] ++ extraBuildInputs;
+-}
+diff --git a/pkgs/build-support/vsenv/default.nix b/pkgs/build-support/vsenv/default.nix
+deleted file mode 100644
+index 689762535197..000000000000
+--- a/pkgs/build-support/vsenv/default.nix
++++ /dev/null
+@@ -1,7 +0,0 @@
+-{stdenv, vs}:
+-
+-{
+-  buildSolution = import ./build-solution.nix {
+-    inherit stdenv vs;
+-  };  
+-}
+diff --git a/pkgs/development/compilers/vs90wrapper/default.nix b/pkgs/development/compilers/vs90wrapper/default.nix
+deleted file mode 100644
+index 341833fdf472..000000000000
+--- a/pkgs/development/compilers/vs90wrapper/default.nix
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{stdenv}:
+-
+-stdenv.mkDerivation {
+-  name = "visual-studio-9.0";
+-  buildCommand = ''
+-    mkdir -p $out/bin
+-    ln -s "/cygdrive/c/Program Files/Microsoft Visual Studio 9.0/VC/vcpackages/vcbuild.exe" $out/bin/vcbuild.exe
+-  '';
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6a15909b01e7..0c9de1d9bec3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -150,10 +150,6 @@ with pkgs;
+ 
+   ebook2cw = callPackage ../applications/misc/ebook2cw { };
+ 
+-  vsenv = callPackage ../build-support/vsenv {
+-    vs = vs90wrapper;
+-  };
+-
+   fetchbower = callPackage ../build-support/fetchbower {
+     inherit (nodePackages) bower2nix;
+   };
+@@ -7070,8 +7066,6 @@ with pkgs;
+ 
+   valadoc = callPackage ../development/tools/valadoc { };
+ 
+-  vs90wrapper = callPackage ../development/compilers/vs90wrapper { };
+-
+   wla-dx = callPackage ../development/compilers/wla-dx { };
+ 
+   wrapCCWith =
