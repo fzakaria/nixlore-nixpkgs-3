@@ -1,15 +1,15 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When /boot is full, system rebuilds fail
-Date: Sat, 05 May 2018 05:17:31 +0000
-Message-ID: <23926.c386780346@nixpkgs.nixlore.dev>
-In-Reply-To: <23926@nixpkgs.nixlore.dev>
-References: <23926@nixpkgs.nixlore.dev>
+Subject: Re: Updating GRUB menu [?] takes far longer on 17.09ish (on EC2) than I remember
+Date: Sat, 16 Jun 2018 23:35:39 +0000
+Message-ID: <23878.c397844674@nixpkgs.nixlore.dev>
+In-Reply-To: <23878@nixpkgs.nixlore.dev>
+References: <23878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23926#issuecomment-386780346
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23878#issuecomment-397844674
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gnidorah I’m personally using efi-stub, which grub does not support.
+Is this still an issue with 18.03?
