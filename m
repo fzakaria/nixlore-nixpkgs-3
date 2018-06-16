@@ -1,36 +1,39 @@
-From: "xeji" <36407913+xeji@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@secure.mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] nixos/cjdns: fix service for i686 (#40740)
-Date: Sat, 16 Jun 2018 12:55:04 +0000
-Message-ID: <42101.patch.7dac24446c10@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] Merge #37636: wrapFirefox: update icon location
+Date: Sat, 16 Jun 2018 12:55:05 +0000
+Message-ID: <42101.patch.eb5a7a5bf978@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/7dac24446c106dfdbfbdcd46e8e9b9a25da560ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/eb5a7a5bf978091e3f5875c7281a34333e70d911
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-service failed to start because of MemoryDenyWriteExecute = true,
-which seems not to work on i686
-
-(cherry picked from commit f4ec18aaaca9e46b4f304d2a7f5f06bd6222c0e5)
+(cherry picked from commit 6ca5577699da47e8b9eabd7218be53d651bf543d)
+Fixes #38536.
 ---
- nixos/modules/services/networking/cjdns.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
-index 12c2677c3368..39b62bdc7094 100644
---- a/nixos/modules/services/networking/cjdns.nix
-+++ b/nixos/modules/services/networking/cjdns.nix
-@@ -260,7 +260,8 @@ in
-         RestartSec = 1;
-         CapabilityBoundingSet = "CAP_NET_ADMIN CAP_NET_RAW CAP_SETUID";
-         ProtectSystem = true;
--        MemoryDenyWriteExecute = true;
-+        # Doesn't work on i686, causing service to fail
-+        MemoryDenyWriteExecute = !pkgs.stdenv.isi686;
-         ProtectHome = true;
-         PrivateTmp = true;
-       };
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 8d08eceb1692..cf5405a4a071 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -130,9 +130,11 @@ let
+             mkdir -p "$out/share"
+             ln -s "${browser}/share/icons" "$out/share/icons"
+         else
+-            mkdir -p "$out/share/icons/hicolor/128x128/apps"
+-            ln -s "${browser}/lib/${browserName}-"*"/browser/icons/mozicon128.png" \
+-                "$out/share/icons/hicolor/128x128/apps/${browserName}.png"
++            for res in 16 32 48 64 128; do
++            mkdir -p "$out/share/icons/hicolor/''${res}x''${res}/apps"
++            ln -s "${browser}/lib/${browserName}/browser/chrome/icons/default/default''${res}.png" \
++                "$out/share/icons/hicolor/''${res}x''${res}/apps/${browserName}.png"
++            done
+         fi
+ 
+         install -D -t $out/share/applications $desktopItem/share/applications/*
