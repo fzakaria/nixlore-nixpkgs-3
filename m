@@ -1,27 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Duplicates in NIX_LDFLAGS on Darwin
-Date: Sat, 16 Jun 2018 17:57:09 +0000
-Message-ID: <42107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lice: init at 0.4
+Date: Sat, 16 Jun 2018 18:17:46 +0000
+Message-ID: <42108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42107
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42108
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Tried finding the root of the issue but no luck yet. Currently we have duplicates in NIX_LDFLAGS:
+The `lice` utility is useful in development to automatically generate `LICENSE` files.
 
-```
-$ nix-shell . -A hello --run 'echo $NIX_LDFLAGS'
--L/nix/store/j9wm8cmpszcyfcl8lsbn0j3zw1cxjx09-libc++-5.0.2/lib -L/nix/store/j9wm8cmpszcyfcl8lsbn0j3zw1cxjx09-libc++-5.0.2/lib
-```
+###### Things done
 
-Not sure where these are coming from but it is probably the bintools-wrapper stuff. Probably causing #42093.
-
-/cc @lnl7 @Ericson2314
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42107
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42108
+base-commit: 180ad2c1b01e9e09bfb2499cf17660e989a7fd2d
