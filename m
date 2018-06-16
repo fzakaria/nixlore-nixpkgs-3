@@ -1,13 +1,13 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snes9x-gtk: 1.54.1 -> 1.56.1
-Date: Sat, 16 Jun 2018 00:53:22 +0000
-Message-ID: <42085.rc195888701@nixpkgs.nixlore.dev>
-In-Reply-To: <42085.patch.51403b242632@nixpkgs.nixlore.dev>
-References: <42085@nixpkgs.nixlore.dev> <42085.patch.51403b242632@nixpkgs.nixlore.dev>
+Date: Sat, 16 Jun 2018 00:57:33 +0000
+Message-ID: <42085.rc195888851@nixpkgs.nixlore.dev>
+In-Reply-To: <42085.rc195888701@nixpkgs.nixlore.dev>
+References: <42085@nixpkgs.nixlore.dev> <42085.rc195888701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42085#discussion_r195888701
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42085#discussion_r195888851
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  version = "1.56.1";
 > +  enableParallelBuilding = true;
 
-Previous attribute grouping made more sense.
+Did it? I always found them being scattered like that to be less readable.
+I'll change it back.
