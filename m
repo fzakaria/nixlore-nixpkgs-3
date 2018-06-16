@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawpile: init at 2.0.10
-Date: Sat, 16 Jun 2018 07:37:21 +0000
-Message-ID: <41920.c397794454@nixpkgs.nixlore.dev>
-In-Reply-To: <41920@nixpkgs.nixlore.dev>
-References: <41920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Crystal: 0.24.2 -> 0.25.0
+Date: Sat, 16 Jun 2018 08:11:53 +0000
+Message-ID: <41834.c397796245@nixpkgs.nixlore.dev>
+In-Reply-To: <41834@nixpkgs.nixlore.dev>
+References: <41834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41920#issuecomment-397794454
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41834#issuecomment-397796245
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you try with `cmake_2_8` (which is available in nixpkgs)?
+@sifmelcara should all be working now
