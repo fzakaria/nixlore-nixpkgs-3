@@ -1,35 +1,35 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] linux-copperhead: 4.16.7.a -> 4.16.9.a
-Date: Sat, 16 Jun 2018 12:54:39 +0000
-Message-ID: <42101.patch.14f84df3ab3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] kafka: 1.0.0 -> 1.0.1
+Date: Sat, 16 Jun 2018 12:54:40 +0000
+Message-ID: <42101.patch.eab067fd9e18@nixpkgs.nixlore.dev>
 In-Reply-To: <42101@nixpkgs.nixlore.dev>
 References: <42101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/14f84df3ab3ce962e3d2f9016f81eebb939ed319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42101/commits/eab067fd9e18ddd5a3e8e38144f06e83ac8eb0f2
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1006c8c8d29cc70f9ed0c168449a92e3dc5fe69b)
+(cherry picked from commit c65686c7f9aa3a8540ae21215d9ee130e3c3b5df)
 ---
- pkgs/os-specific/linux/kernel/linux-copperhead-stable.nix | 4 ++--
+ pkgs/servers/apache-kafka/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-copperhead-stable.nix b/pkgs/os-specific/linux/kernel/linux-copperhead-stable.nix
-index 9d4b729060ae..5c65f2064b42 100644
---- a/pkgs/os-specific/linux/kernel/linux-copperhead-stable.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-copperhead-stable.nix
-@@ -3,9 +3,9 @@
- with stdenv.lib;
- 
- let
--  version = "4.16.7";
-+  version = "4.16.9";
-   revision = "a";
--  sha256 = "1kdy3sqrn161hm5avhk3nd75p07a21ja0rzar3ybibh1bl2mc6zq";
-+  sha256 = "1g1924whb79cflh4wcqpyq9d7nfxdsvsjh2mv5ps85fsg2109kpl";
- 
-   # modVersion needs to be x.y.z, will automatically add .0 if needed
-   modVersion = concatStrings (intersperse "." (take 3 (splitString "." "${version}.0")));
+diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
+index 152e60455746..10e9489833e7 100644
+--- a/pkgs/servers/apache-kafka/default.nix
++++ b/pkgs/servers/apache-kafka/default.nix
+@@ -19,9 +19,9 @@ let
+       sha256 = "1wj639h95aq5n132fq1rbyzqh5rsa4mlhbg3c5mszqglnzdz4xn7";
+     };
+     "1.0" = {
+-      kafkaVersion = "1.0.0";
++      kafkaVersion = "1.0.1";
+       scalaVersion = "2.12";
+-      sha256 = "1cs4nmp39m99gqjpy5klsffqksc0h9pz514jkq99qb95a83x1cfm";
++      sha256 = "1fxn6i0kanwksj1dhcnlni0cn542k50wdg8jkwhfmf4qq8yfl90m";
+     };
+   };
+ in
