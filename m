@@ -1,31 +1,34 @@
-From: "mupfdev" <mupfdev@users.noreply.github.com>
+From: "Michael Fitzmayer" <mail@michael-fitzmayer.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add mupf to maintainer-list.nix
-Date: Sat, 16 Jun 2018 20:34:53 +0000
-Message-ID: <42111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add mupf to maintainer-list.nix
+Date: Sat, 16 Jun 2018 20:34:54 +0000
+Message-ID: <42111.patch.374fe24c2103@nixpkgs.nixlore.dev>
+In-Reply-To: <42111@nixpkgs.nixlore.dev>
+References: <42111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42111/commits/374fe24c210375cc25677c91e694880909fe4e8d
 X-GitHub-Login: mupfdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42111
-base-commit: c2cfb6c57a7620bce94f883a04675d68be64ed7f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 246a6d06cec2..16d223d97b46 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2690,6 +2690,11 @@
+     github = "muflax";
+     name = "Stefan Dorn";
+   };
++  mupf = {
++    email = "mail@michael-fitzmayer.de";
++    github = "mupfelofen-de";
++    name = "Michael Fitzmayer";
++  };
+   myrl = {
+     email = "myrl.0xf@gmail.com";
+     github = "myrl";
