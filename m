@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lutris: init at 0.4.18
-Date: Sun, 17 Jun 2018 18:35:27 +0000
-Message-ID: <42075.c397897629@nixpkgs.nixlore.dev>
-In-Reply-To: <42075@nixpkgs.nixlore.dev>
-References: <42075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.40.3 -> 0.42.1
+Date: Sun, 17 Jun 2018 18:49:05 +0000
+Message-ID: <42115.merged.1529261345@nixpkgs.nixlore.dev>
+In-Reply-To: <42115@nixpkgs.nixlore.dev>
+References: <42115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075#issuecomment-397897629
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42115
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to add the current system's libraries and executables to the FHS environment?
-That would massively simplify this.
+Merged into master as c89467a3521342d600df6ed40f0b3ec3a66f8000.
