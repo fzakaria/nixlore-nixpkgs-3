@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "michaelmalonenz" <michaelmalonenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP/RFC: stdenv: deprecate passing a string for configureFlags
-Date: Fri, 18 May 2018 19:27:22 +0000
-Message-ID: <15799.c390308879@nixpkgs.nixlore.dev>
-In-Reply-To: <15799@nixpkgs.nixlore.dev>
-References: <15799@nixpkgs.nixlore.dev>
+Subject: Re: Gnome 3: US alt-intl and altgr-intl keyboard layouts not available
+Date: Sun, 17 Jun 2018 07:47:55 +0000
+Message-ID: <15923.c397861247@nixpkgs.nixlore.dev>
+In-Reply-To: <15923@nixpkgs.nixlore.dev>
+References: <15923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15799#issuecomment-390308879
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15923#issuecomment-397861247
+X-GitHub-Login: michaelmalonenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think if we rebase a lot of this will shrink dramatically. That's what I remember from my `configurePlatforms` implementation.
+But it has helped me to figure out the exact same thing 2 years later - thanks for posting the solution!
