@@ -1,49 +1,27 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pencil : fix udev dependency
-Date: Sun, 17 Jun 2018 23:03:49 +0000
-Message-ID: <42147.patch.f623aa72f3ab@nixpkgs.nixlore.dev>
-In-Reply-To: <42147@nixpkgs.nixlore.dev>
-References: <42147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Skribilo: New Package(s)
+Date: Sun, 17 Jun 2018 23:04:22 +0000
+Message-ID: <42122.rc195944444@nixpkgs.nixlore.dev>
+In-Reply-To: <42122.rc195944344@nixpkgs.nixlore.dev>
+References: <42122@nixpkgs.nixlore.dev> <42122.rc195944344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42147/commits/f623aa72f3abaf78cb226c754ae85df40716b5b1
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42122#discussion_r195944444
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/pencil/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/guile-modules/guile-reader/default.nix b/pkgs/development/guile-modules/guile-reader/default.nix
+> @@ -13,7 +13,15 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  patches = [ ./0001-fix-prototypes.diff ];
+> +
+> +
+> +
+> +
+> +  patches = [
+> +     fetchurl {
 
-diff --git a/pkgs/applications/graphics/pencil/default.nix b/pkgs/applications/graphics/pencil/default.nix
-index 0e52190af420..de7582710048 100644
---- a/pkgs/applications/graphics/pencil/default.nix
-+++ b/pkgs/applications/graphics/pencil/default.nix
-@@ -2,7 +2,7 @@
-   # build dependencies
-   alsaLib, atk, cairo, cups, dbus, expat, fontconfig,
-   freetype, gdk_pixbuf, glib, gnome2, nspr, nss, xorg,
--  glibc, udev
-+  glibc, systemd
- }:
- 
- stdenv.mkDerivation rec {
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     ar p "$src" data.tar.xz | tar xJ
-   '';
- 
--  buildPhase = ":";
-+  dontBuild = true;
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-@@ -89,7 +89,7 @@ stdenv.mkDerivation rec {
-     chmod a+x $out/opt/Pencil/libffmpeg.so
- 
-     # fix missing libudev
--    ln -s ${udev}/lib/systemd/libsystemd-shared.so $out/opt/Pencil/libudev.so.1
-+    ln -s ${systemd.lib}/lib/libudev.so.1 $out/opt/Pencil/libudev.so.1
-     wrapProgram $out/opt/Pencil/pencil \
-       --prefix LD_LIBRARY_PATH : $out/opt/Pencil
-   '';
+ok!
