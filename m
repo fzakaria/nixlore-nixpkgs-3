@@ -1,33 +1,49 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "Ingolf Wagner" <contact@ingolf-wagner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pencil : fix udev dependency
-Date: Sun, 17 Jun 2018 23:03:48 +0000
-Message-ID: <42147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pencil : fix udev dependency
+Date: Sun, 17 Jun 2018 23:03:49 +0000
+Message-ID: <42147.patch.f623aa72f3ab@nixpkgs.nixlore.dev>
+In-Reply-To: <42147@nixpkgs.nixlore.dev>
+References: <42147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42147/commits/f623aa72f3abaf78cb226c754ae85df40716b5b1
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-because of changes in the udev package the package was not working anymore
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/pencil/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42147
-base-commit: 54f50e6e2524dc29732c6d1a47e61c72e0f4dd55
+diff --git a/pkgs/applications/graphics/pencil/default.nix b/pkgs/applications/graphics/pencil/default.nix
+index 0e52190af420..de7582710048 100644
+--- a/pkgs/applications/graphics/pencil/default.nix
++++ b/pkgs/applications/graphics/pencil/default.nix
+@@ -2,7 +2,7 @@
+   # build dependencies
+   alsaLib, atk, cairo, cups, dbus, expat, fontconfig,
+   freetype, gdk_pixbuf, glib, gnome2, nspr, nss, xorg,
+-  glibc, udev
++  glibc, systemd
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     ar p "$src" data.tar.xz | tar xJ
+   '';
+ 
+-  buildPhase = ":";
++  dontBuild = true;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -89,7 +89,7 @@ stdenv.mkDerivation rec {
+     chmod a+x $out/opt/Pencil/libffmpeg.so
+ 
+     # fix missing libudev
+-    ln -s ${udev}/lib/systemd/libsystemd-shared.so $out/opt/Pencil/libudev.so.1
++    ln -s ${systemd.lib}/lib/libudev.so.1 $out/opt/Pencil/libudev.so.1
+     wrapProgram $out/opt/Pencil/pencil \
+       --prefix LD_LIBRARY_PATH : $out/opt/Pencil
+   '';
