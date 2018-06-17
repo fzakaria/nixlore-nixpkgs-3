@@ -1,27 +1,31 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skribilo: New Package(s)
-Date: Sun, 17 Jun 2018 12:44:36 +0000
-Message-ID: <42122.rc195928625@nixpkgs.nixlore.dev>
-In-Reply-To: <42122.rc195925161@nixpkgs.nixlore.dev>
-References: <42122@nixpkgs.nixlore.dev> <42122.rc195925161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: 1.2.0-rcgit.24 -> 1.2.30.1
+Date: Sun, 17 Jun 2018 13:21:09 +0000
+Message-ID: <42106.c397878707@nixpkgs.nixlore.dev>
+In-Reply-To: <42106@nixpkgs.nixlore.dev>
+References: <42106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42122#discussion_r195928625
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42106#issuecomment-397878707
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-reader/default.nix b/pkgs/development/guile-modules/guile-reader/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  GUILE_SITE="${guile-lib}/share/guile/site";
-> +
-> +  preConfigure = ''
-> +    configureFlags="$configureFlags --with-guilemoduledir=$out/share/guile/site"
-> +  '';
-> +
-> +  doCheck = false;
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42106&attempt_id=1c07ac5b-ca3a-42f3-9de9-744aa215db43)
 
-With the new release of Lightning, they are working fine. I will update the code accordingly.
+The following builds were skipped because they don't evaluate on x86_64-darwin: remmina
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
