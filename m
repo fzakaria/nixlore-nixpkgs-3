@@ -1,15 +1,15 @@
-From: "tpanum" <tpanum@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: cannot download flash_player_ppapi_linux.x86_64.tar.gz from any mirror
-Date: Tue, 12 Jun 2018 12:45:02 +0000
-Message-ID: <21119.c396576135@nixpkgs.nixlore.dev>
-In-Reply-To: <21119@nixpkgs.nixlore.dev>
-References: <21119@nixpkgs.nixlore.dev>
+Subject: Re: Packagekit not compiling with Nix-backend enabled
+Date: Sun, 17 Jun 2018 01:18:04 +0000
+Message-ID: <21230.c397848089@nixpkgs.nixlore.dev>
+In-Reply-To: <21230@nixpkgs.nixlore.dev>
+References: <21230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21119#issuecomment-396576135
-X-GitHub-Login: tpanum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21230#issuecomment-397848089
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and it's back again :cry:
+Would anyone else like to adopt maintainership of PackageKit? I have authored https://github.com/hughsie/PackageKit/commit/f31ab6e8636b991e867a6adcd5dc5cda521f0830 which should fix this (although it's not extensively tested). It will hopefully be released soon. Ideally someone could integrate the new ```nix search``` & its JSON db here, but I haven't looked at it.
