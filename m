@@ -1,27 +1,15 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ical2org: init at v.1.1.5
-Date: Sun, 17 Jun 2018 21:47:27 +0000
-Message-ID: <42141.rc195942414@nixpkgs.nixlore.dev>
-In-Reply-To: <42141.rc195942264@nixpkgs.nixlore.dev>
-References: <42141@nixpkgs.nixlore.dev> <42141.rc195942264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ycmd: 2017-11-05 -> 2018-06-14
+Date: Sun, 17 Jun 2018 22:00:58 +0000
+Message-ID: <42080.c397909418@nixpkgs.nixlore.dev>
+In-Reply-To: <42080@nixpkgs.nixlore.dev>
+References: <42080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42141#discussion_r195942414
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42080#issuecomment-397909418
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ical2org/default.nix b/pkgs/tools/misc/ical2org/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Convert an iCal file to org agenda format, optionally deduplicating entries.";
-> +    homepage = https://github.com/rjhorniii/ical2org;
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ swflint ];
-> +    platforms = platforms.unix;
-> +  }
-
-Fixed.
+@GrahamcOfBorg  build vimPlugins.youcompleteme
