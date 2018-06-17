@@ -1,31 +1,31 @@
-From: "Tim Cuthbertson" <tim@gfxmonk.net>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch-git: fix output `fetchSubmodules` property
-Date: Sun, 17 Jun 2018 11:39:39 +0000
-Message-ID: <42129.patch.c5454933a1be@nixpkgs.nixlore.dev>
-In-Reply-To: <42129@nixpkgs.nixlore.dev>
-References: <42129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: Fixes build with fribidi version 1.0
+Date: Sun, 17 Jun 2018 11:45:36 +0000
+Message-ID: <42130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42129/commits/c5454933a1be9fc42baf0646e216826522d38275
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42130
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgit/nix-prefetch-git | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index 1d993dcc1094..3cf4ecc280fe 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -356,7 +356,7 @@ print_results() {
-   "rev": "$(json_escape "$fullRev")",
-   "date": "$(json_escape "$commitDateStrict8601")",
-   "$(json_escape "$hashType")": "$(json_escape "$hash")",
--  "fetchSubmodules": $([[ -n "fetchSubmodules" ]] && echo true || echo false)
-+  "fetchSubmodules": $([[ -n "$fetchSubmodules" ]] && echo true || echo false)
- }
- EOF
-     fi
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42130
+base-commit: dfed2a13236c0cc20081729bed898ce26d2cb0ac
