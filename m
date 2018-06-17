@@ -1,41 +1,27 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 5.1.0 -> 5.1.1
-Date: Sun, 17 Jun 2018 22:31:24 +0000
-Message-ID: <42145.patch.e4ee062acd87@nixpkgs.nixlore.dev>
-In-Reply-To: <42145@nixpkgs.nixlore.dev>
-References: <42145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Skribilo: New Package(s)
+Date: Sun, 17 Jun 2018 22:59:46 +0000
+Message-ID: <42122.rc195944344@nixpkgs.nixlore.dev>
+In-Reply-To: <42122.patch.49008f9c71ac@nixpkgs.nixlore.dev>
+References: <42122@nixpkgs.nixlore.dev> <42122.patch.49008f9c71ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42145/commits/e4ee062acd87a458ba0024c256a7d6fb75cbc78d
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42122#discussion_r195944344
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65f16a5818939a4fc971ab11b7736ac52b545fe8)
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/guile-modules/guile-reader/default.nix b/pkgs/development/guile-modules/guile-reader/default.nix
+> @@ -13,7 +13,15 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  patches = [ ./0001-fix-prototypes.diff ];
+> +
+> +
+> +
+> +
+> +  patches = [
+> +     fetchurl {
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 84150a4c32c6..36aca5e17295 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.1.0";
-+  version = "5.1.1";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "041wqlipkwk4xp3qa4rrwyw6rgsn1ppv25qb4h2mkhrsjcjagqhj";
-+    sha256 = "1ll1q585b7yca9jrgg7iw7i6xhyy1wc9q8hjqj1g3gzdagbrf396";
-   };
- 
-   installPhase = ''
+You will need to wrap it in parentheses: see https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/pkgs/games/holdingnuts/default.nix#L19-L22
