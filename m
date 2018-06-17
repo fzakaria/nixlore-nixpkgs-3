@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.llvm-hs_6_2_0: fix build
-Date: Sun, 17 Jun 2018 19:04:33 +0000
-Message-ID: <41994.merged.1529262273@nixpkgs.nixlore.dev>
-In-Reply-To: <41994@nixpkgs.nixlore.dev>
-References: <41994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix dockertools.pullImage on darwin
+Date: Sun, 17 Jun 2018 19:43:59 +0000
+Message-ID: <41908.c397901658@nixpkgs.nixlore.dev>
+In-Reply-To: <41908@nixpkgs.nixlore.dev>
+References: <41908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41994
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41908#issuecomment-397901658
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 713f57af40a6b19c9d984fbbb9e510f65e092d17.
+@GrahamcOfBorg  test docker-tools
