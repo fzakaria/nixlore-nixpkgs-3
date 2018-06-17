@@ -1,31 +1,60 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "4e6" <4e6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: drop compiler version 8.4.2; we prefer 8.4.3
-Date: Sun, 17 Jun 2018 09:24:07 +0000
-Message-ID: <42123.c397866078@nixpkgs.nixlore.dev>
-In-Reply-To: <42123@nixpkgs.nixlore.dev>
-References: <42123@nixpkgs.nixlore.dev>
+Subject: Error using haskellPackages.shellFor with overrideAttrs
+Date: Sun, 17 Jun 2018 09:50:25 +0000
+Message-ID: <42125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42123#issuecomment-397866078
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42125
+X-GitHub-Login: 4e6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42123&attempt_id=dd688688-3854-49c8-b92c-16b2c55145d6)
+## Issue description
 
-Attempted: haskell.compiler.ghcjs84
+I got an error when trying to use `hakskellPackages.shellFor` with `overrideAttrs`
+```
+error: attribute 'overrideAttrs' missing, at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/lib/customisation.nix:82:34
+```
+### Steps to reproduce
 
-Partial log (click to expand)
+I need to add `requiredSystemFeatures` attribute to a Haskell package. Minimal example below:
+```bash
+$ cat shell.nix
+let
+  pkgs = import <nixpkgs> {};
+  overrides = self: super: {
+    text = super.text.overrideAttrs (_: {
+      requiredSystemFeatures = [ "big-parallel" ];
+    });
+  };
+  haskellPackages = pkgs.haskellPackages.override { inherit overrides; };
+in haskellPackages.shellFor {
+  packages = ps: [ ps.text ];
+}
 ```
-    Binding
-Warning: Check: could not find link destinations for:
-    pmcheck pmcheckGuards pmcheckHd
-Warning: Match: could not find link destinations for:
-    MatchId
-building of '/nix/store/z8cikyx1rjd6ibcfw9v9fikhfc4lmbrm-ghc-api-ghcjs-8.4.0.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/55di0zy4s25xs7i8v26p0zvqqqnqdi2a-haddock-api-ghcjs-2.20.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/xlgvcim9lip9i3crmjic41l2wb29pihf-ghcjs-8.4.0.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/zbfg7abk1j3xli0c7m4dlzqz23kr2c4k-ghcjs-8.4.0.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/zbfg7abk1j3xli0c7m4dlzqz23kr2c4k-ghcjs-8.4.0.1.drv' failed
+`nix-shell` gives following error:
+```bash
+$ nix-shell --show-trace
+error: while evaluating the attribute 'buildInputs' of the derivation 'ghc-shell-for-packages' at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:148:11:
+while evaluating 'chooseDevOutputs' at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/lib/attrsets.nix:460:22, called from undefined position:
+while evaluating 'concatMap' at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/lib/lists.nix:102:18, called from /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/pkgs/development/haskell-modules/make-package-set.nix:236:24:
+while evaluating anonymous function at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/pkgs/development/haskell-modules/make-package-set.nix:236:44, called from undefined position:
+while evaluating anonymous function at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/pkgs/development/haskell-modules/make-package-set.nix:231:39, called from undefined position:
+while evaluating 'override' at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/lib/customisation.nix:78:20, called from /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/pkgs/development/haskell-modules/make-package-set.nix:231:42:
+while evaluating 'makeOverridable' at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/lib/customisation.nix:72:24, called from /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/lib/customisation.nix:78:29:
+while evaluating anonymous function at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/lib/customisation.nix:82:28, called from /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/lib/customisation.nix:74:12:
+attribute 'overrideAttrs' missing, at /nix/store/99kyl7gd37325j7qa9pvbgfmqvclmlfk-nixpkgs-18.03.132684.f3c913d466f/nixpkgs/lib/customisation.nix:82:34
 ```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.16.13-2-ARCH, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(dbushev): `"nixpkgs-18.03.132684.f3c913d466f"`
+ - nixpkgs: `/home/dbushev/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42125
