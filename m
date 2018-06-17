@@ -1,33 +1,85 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "Samuel W. Flint" <swflint@flintfam.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ical2org: init at v.1.1.5
-Date: Sun, 17 Jun 2018 20:56:48 +0000
-Message-ID: <42141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ical2org: init at v.1.1.5
+Date: Sun, 17 Jun 2018 20:56:49 +0000
+Message-ID: <42141.patch.1824d10a12e9@nixpkgs.nixlore.dev>
+In-Reply-To: <42141@nixpkgs.nixlore.dev>
+References: <42141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42141/commits/1824d10a12e93bb60351359dbd8acd0764eaa07f
 X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`ical2org` is a package that allows users to pull ical files and convert them to org-mode format for use with the org-mode agenda.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/ical2org/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/tools/misc/ical2org/deps.nix    | 11 +++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 3 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/misc/ical2org/default.nix
+ create mode 100644 pkgs/tools/misc/ical2org/deps.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42141
-base-commit: 176380dbbbbf53434c0833f0120fff52c9e0902c
+diff --git a/pkgs/tools/misc/ical2org/default.nix b/pkgs/tools/misc/ical2org/default.nix
+new file mode 100644
+index 000000000000..51509e7448b4
+--- /dev/null
++++ b/pkgs/tools/misc/ical2org/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, buildGoPackage}:
++
++buildGoPackage rec {
++  name = "ical2org-${version}";
++  version="v.1.1.5";
++
++  goPackagePath = "github.com/rjhorniii/ical2org";
++
++  src = fetchFromGitHub {
++    owner = "rjhorniii";
++    repo = "ical2org";
++    rev = "${version}";
++    sha256 = "0hdx2j2innjh0z4kxcfzwdl2d54nv0g9ai9fyacfiagjhnzgf7cm";
++    fetchSubmodules = true;
++  };
++
++  goDeps = ./deps.nix;
++
++  meta = with stdenv.lib; {
++    description = "Convert an iCal file to org agenda format, optionally deduplicating entries.";
++    homepage = https://github.com/rjhorniii/ical2org;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ swflint ];
++    platforms = platforms.unix;
++  }
++  
++}
+diff --git a/pkgs/tools/misc/ical2org/deps.nix b/pkgs/tools/misc/ical2org/deps.nix
+new file mode 100644
+index 000000000000..b948fac3d116
+--- /dev/null
++++ b/pkgs/tools/misc/ical2org/deps.nix
+@@ -0,0 +1,11 @@
++[
++  {
++    goPackagePath = "github.com/rjhorniii/ics-golang";
++    fetch = {
++      type = "git";
++      url = "https://github.com/rjhorniii/ics-golang";
++      rev = "da66d6f502fac65073773ea3779cae2959545cb2";
++      sha256 = "1mm5rssvyjk29n1gq4l5xw26gm8bhvbzrs5c059i41zh9af121px";
++    };
++  }
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6a3bbc772ed1..dfd570d832e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -396,6 +396,8 @@ with pkgs;
+ 
+   useOldCXXAbi = makeSetupHook { } ../build-support/setup-hooks/use-old-cxx-abi.sh;
+ 
++  ical2org = callPackage ../tools/misc/ical2org {};
++
+   iconConvTools = callPackage ../build-support/icon-conv-tools {};
+ 
+ 
