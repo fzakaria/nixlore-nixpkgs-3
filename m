@@ -1,21 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skribilo: New Package(s)
-Date: Sun, 17 Jun 2018 23:02:04 +0000
-Message-ID: <42122.rc195944393@nixpkgs.nixlore.dev>
-In-Reply-To: <42122.rc195938362@nixpkgs.nixlore.dev>
-References: <42122@nixpkgs.nixlore.dev> <42122.rc195938362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pencil : fix udev dependency
+Date: Sun, 17 Jun 2018 23:03:48 +0000
+Message-ID: <42147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42122#discussion_r195944393
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42147
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-reader/0001-fix-prototypes.diff b/pkgs/development/guile-modules/guile-reader/0001-fix-prototypes.diff
-> @@ -0,0 +1,26 @@
-> +diff --git a/src/reader.c b/src/reader.c
+###### Motivation for this change
 
-I have tried but the script fails with the '&id=...' part of the url. Anyway I have changed it accordingly.
+because of changes in the udev package the package was not working anymore
 
-P.S.: is it needed to download the patch? I particularly prefer the patch locally, in order to edit it if necessary.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42147
+base-commit: 54f50e6e2524dc29732c6d1a47e61c72e0f4dd55
