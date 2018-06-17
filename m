@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgcrypt: disable tests w/musl, seems to hang
-Date: Sun, 17 Jun 2018 23:00:24 +0000
-Message-ID: <42146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgcrypt: disable tests w/musl, seems to hang
+Date: Sun, 17 Jun 2018 23:00:25 +0000
+Message-ID: <42146.patch.f3b1dab2d8aa@nixpkgs.nixlore.dev>
+In-Reply-To: <42146@nixpkgs.nixlore.dev>
+References: <42146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42146/commits/f3b1dab2d8aa7d67fb03be0d124f03f0fc66084d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,22 +30,20 @@ From gdb:
 > #10 0x00007ffff7a456a3 in _gcry_vcontrol (cmd=<optimized out>, arg_ptr=<optimized out>) at global.c:652
 > #11 0x00007ffff7a41689 in gcry_control (cmd=cmd@entry=GCRYCTL_PRINT_CONFIG) at visibility.c:79
 > #12 0x0000000000400ec3 in main (argc=<optimized out>, argv=<optimized out>) at version.c:160
-
-Planning to cherry-pick this onto 18.03 as well
-(like was done for the Darwin fix).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgcrypt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42146
-base-commit: bf6974648ecb0ef7d81eed2a38766ba008996abb
+diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+index de657bc9c346..be230cc33642 100644
+--- a/pkgs/development/libraries/libgcrypt/default.nix
++++ b/pkgs/development/libraries/libgcrypt/default.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   # TODO: reenable with next update?
+-  doCheck = !stdenv.isDarwin;
++  doCheck = !stdenv.isDarwin && !stdenv.hostPlatform.isMusl;
+ 
+   meta = with stdenv.lib; {
+     homepage = https://www.gnu.org/software/libgcrypt/;
