@@ -1,15 +1,19 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Firefox: do not crash on print dialog.
-Date: Sat, 05 May 2018 08:39:49 +0000
-Message-ID: <30242.c386790190@nixpkgs.nixlore.dev>
-In-Reply-To: <30242@nixpkgs.nixlore.dev>
-References: <30242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2: set zfsSupport false by default
+Date: Sun, 17 Jun 2018 21:36:20 +0000
+Message-ID: <30192.c397908166@nixpkgs.nixlore.dev>
+In-Reply-To: <30192@nixpkgs.nixlore.dev>
+References: <30192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30242#issuecomment-386790190
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30192#issuecomment-397908166
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Ah, I completely forgot about that one. Thanks for solving and closing :-D.
+Success on x86_64-linux
+
+Attempted: tests.installer
+
+No partial log is available.
