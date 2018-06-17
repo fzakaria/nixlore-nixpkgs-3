@@ -1,35 +1,33 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] not-detected: use lib.mkDefault
-Date: Sun, 17 Jun 2018 20:28:22 +0000
-Message-ID: <42136.patch.6d5cb130affc@nixpkgs.nixlore.dev>
-In-Reply-To: <42136@nixpkgs.nixlore.dev>
-References: <42136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins: updates
+Date: Sun, 17 Jun 2018 20:29:09 +0000
+Message-ID: <42137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42136/commits/6d5cb130affc6754d4006ed6130bee863bac8e86
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42137
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/scan/not-detected.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/installer/scan/not-detected.nix b/nixos/modules/installer/scan/not-detected.nix
-index 903933e2df02..baa068c08dbf 100644
---- a/nixos/modules/installer/scan/not-detected.nix
-+++ b/nixos/modules/installer/scan/not-detected.nix
-@@ -1,9 +1,6 @@
--# List all devices which are _not_ detected by nixos-generate-config.
--# Common devices are enabled by default.
--{ config, lib, pkgs, ... }:
--
--with lib;
-+# Enables non-free firmware on devices not recognized by `nixos-generate-config`.
-+{ lib, ... }:
- 
- {
--  hardware.enableRedistributableFirmware = true;
-+  hardware.enableRedistributableFirmware = lib.mkDefault true;
- }
+Removed vimshell.vim from the list since the generated expression isn't valid.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42137
+base-commit: 176380dbbbbf53434c0833f0120fff52c9e0902c
