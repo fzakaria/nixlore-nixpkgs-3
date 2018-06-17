@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: disable tests w/musl, seems to hang
-Date: Sun, 17 Jun 2018 23:29:34 +0000
-Message-ID: <42146.c397913664@nixpkgs.nixlore.dev>
-In-Reply-To: <42146@nixpkgs.nixlore.dev>
-References: <42146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nifskope: 1.1.3 -> 2.0.dev7
+Date: Sun, 17 Jun 2018 23:34:08 +0000
+Message-ID: <42143.c397913898@nixpkgs.nixlore.dev>
+In-Reply-To: <42143@nixpkgs.nixlore.dev>
+References: <42143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42146#issuecomment-397913664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42143#issuecomment-397913898
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42146&attempt_id=87516dbb-ab6d-4f71-8f80-45278f8f6f68)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42143&attempt_id=80fd7d60-9725-4334-a313-d20ac27ef02f)
 
-Attempted: libgcrypt
+Attempted: nifskope
 
 Partial log (click to expand)
 ```
-these paths will be fetched (0.45 MiB download, 1.44 MiB unpacked):
-  /nix/store/15djki9fy45azrpnf3cxyy2jmrjymr7p-libgcrypt-1.8.3
-  /nix/store/jfrrwb33bs6il3xdm79w8jl2frqnnl8z-libgpg-error-1.28
-copying path '/nix/store/jfrrwb33bs6il3xdm79w8jl2frqnnl8z-libgpg-error-1.28' from 'https://cache.nixos.org'...
-copying path '/nix/store/15djki9fy45azrpnf3cxyy2jmrjymr7p-libgcrypt-1.8.3' from 'https://cache.nixos.org'...
-/nix/store/15djki9fy45azrpnf3cxyy2jmrjymr7p-libgcrypt-1.8.3
+         got = write(state->fd, strm->next_in, strm->avail_in);
+               ^~~~~
+               fwrite
+lib/zlib/gzwrite.c: In function 'gzclose_w':
+lib/zlib/gzwrite.c:573:9: warning: implicit declaration of function 'close'; did you mean 'pclose'? [-Wimplicit-function-declaration]
+     if (close(state->fd) == -1)
+         ^~~~~
+         pclose
+builder for '/nix/store/cr27zj02sa96v27158gy69dxym9ri1f2-nifskope-2.0.dev7.drv' failed with exit code 2
+error: build of '/nix/store/cr27zj02sa96v27158gy69dxym9ri1f2-nifskope-2.0.dev7.drv' failed
 ```
