@@ -1,37 +1,64 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "Vincent Ambo" <mail@tazj.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add package & NixOS module for journaldriver
-Date: Sun, 17 Jun 2018 19:22:59 +0000
-Message-ID: <42134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] journaldriver: init at 1.0.0
+Date: Sun, 17 Jun 2018 19:23:00 +0000
+Message-ID: <42134.patch.1b08966db94d@nixpkgs.nixlore.dev>
+In-Reply-To: <42134@nixpkgs.nixlore.dev>
+References: <42134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42134/commits/1b08966db94df553d282d8f5eee2e27e0e212dd3
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add support for the [journaldriver](https://github.com/aprilabank/journaldriver) log forwarding agent, primarily for use on Google Cloud Platform instances.
-
-This PR adds a derivation for building `journaldriver`, as well as a NixOS module that configures a user and service for running the log forwarder.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/journaldriver/default.nix | 25 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/misc/journaldriver/default.nix
 
-We have deployed this module on a bunch of machines in our test environments (both on Google Cloud machines and VMs hosted elsewhere) and it works as expected.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42134
-base-commit: 42a88a43c969b12a9b2577a0eb8737b71eedf903
+diff --git a/pkgs/tools/misc/journaldriver/default.nix b/pkgs/tools/misc/journaldriver/default.nix
+new file mode 100644
+index 000000000000..58c9ee770b7f
+--- /dev/null
++++ b/pkgs/tools/misc/journaldriver/default.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchFromGitHub, rustPlatform, pkgconfig, openssl, systemd }:
++
++rustPlatform.buildRustPackage rec {
++  name        = "journaldriver-${version}";
++  version     = "1.0.0";
++  cargoSha256 = "04llhriwsrjqnkbjgd22nhci6zmhadclnd8r2bw5092gwdamf49k";
++
++  src = fetchFromGitHub {
++    owner  = "aprilabank";
++    repo   = "journaldriver";
++    rev    = "v${version}";
++    sha256 = "1163ghf7dxxchyawdaa7zdi8ly2pxmc005c2k549larbirjjbmgc";
++  };
++
++  buildInputs       = [ openssl systemd ];
++  nativeBuildInputs = [ pkgconfig ];
++
++  meta = with lib; {
++    description = "Log forwarder from journald to Stackdriver Logging";
++    homepage    = "https://github.com/aprilabank/journaldriver";
++    license     = licenses.gpl3;
++    maintainers = [ maintainers.tazjin ];
++    platforms   = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6a3bbc772ed1..2e175c1a2a2f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3225,6 +3225,8 @@ with pkgs;
+ 
+   journalbeat = callPackage ../tools/system/journalbeat { };
+ 
++  journaldriver = callPackage ../tools/misc/journaldriver { };
++
+   jp = callPackage ../development/tools/jp { };
+ 
+   jp2a = callPackage ../applications/misc/jp2a { };
