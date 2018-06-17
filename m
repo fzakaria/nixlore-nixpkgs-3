@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Pijul 0.8.0 -> 0.10.0
-Date: Sun, 17 Jun 2018 17:32:04 +0000
-Message-ID: <40622.c397893907@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jun 2018 17:36:07 +0000
+Message-ID: <40622.c397894152@nixpkgs.nixlore.dev>
 In-Reply-To: <40622@nixpkgs.nixlore.dev>
 References: <40622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40622#issuecomment-397893907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40622#issuecomment-397894152
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40622&attempt_id=37efd05f-24fe-44f9-ad61-e1c265b2d8b6)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40622&attempt_id=56648bf5-42ba-4b31-8298-06cda502e4fb)
 
 Attempted: pijul
 
@@ -26,6 +26,6 @@ configuring
 building
 Running cargo build --release
 error: the lock file needs to be updated but --frozen was passed to prevent this
-builder for '/nix/store/a6p2s7vz0rdshbnhx8vh67h6g2x7s1rg-pijul-0.10.0.drv' failed with exit code 101
-error: build of '/nix/store/a6p2s7vz0rdshbnhx8vh67h6g2x7s1rg-pijul-0.10.0.drv' failed
+builder for '/nix/store/a7cc6x79av56zkh3x7mjxz5dq9b26c1h-pijul-0.10.0.drv' failed with exit code 101
+error: build of '/nix/store/a7cc6x79av56zkh3x7mjxz5dq9b26c1h-pijul-0.10.0.drv' failed
 ```
