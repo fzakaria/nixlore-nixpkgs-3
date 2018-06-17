@@ -1,21 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skribilo: New Package(s)
-Date: Sun, 17 Jun 2018 23:13:18 +0000
-Message-ID: <42122.rc195944645@nixpkgs.nixlore.dev>
-In-Reply-To: <42122.rc195938362@nixpkgs.nixlore.dev>
-References: <42122@nixpkgs.nixlore.dev> <42122.rc195938362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: disable tests w/musl, seems to hang
+Date: Sun, 17 Jun 2018 23:29:19 +0000
+Message-ID: <42146.c397913646@nixpkgs.nixlore.dev>
+In-Reply-To: <42146@nixpkgs.nixlore.dev>
+References: <42146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42122#discussion_r195944645
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42146#issuecomment-397913646
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-reader/0001-fix-prototypes.diff b/pkgs/development/guile-modules/guile-reader/0001-fix-prototypes.diff
-> @@ -0,0 +1,26 @@
-> +diff --git a/src/reader.c b/src/reader.c
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42146&attempt_id=6678bd95-bd3f-4db8-8104-7c133b26877f)
 
-Yes, the id is necessary for immutable file (it is a commit hash).
+Attempted: libgcrypt
 
-Patches other than ones specific to Nix have no business being in Nixpkgs. Fixes should always go to upstream and patch obtained from there. Temporarily, we can use patches from other downstreams but the patch needs to be sent upstream eventually.
+Partial log (click to expand)
+```
+/nix/store/q9j7ky21scd3lxxjj5yr5n3jpsyd2bj7-libgcrypt-1.8.3
+```
