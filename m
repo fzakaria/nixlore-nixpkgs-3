@@ -1,33 +1,31 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vlc: Fixes build with fribidi version 1.0
-Date: Sun, 17 Jun 2018 11:45:37 +0000
-Message-ID: <42130.patch.7b8f5e2b8aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <42130@nixpkgs.nixlore.dev>
-References: <42130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lyx: Fixes building with Qt5.11
+Date: Sun, 17 Jun 2018 12:00:16 +0000
+Message-ID: <42126.c397874054@nixpkgs.nixlore.dev>
+In-Reply-To: <42126@nixpkgs.nixlore.dev>
+References: <42126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42130/commits/7b8f5e2b8aa73751cf1aa501b056b1a1e6be3a04
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42126#issuecomment-397874054
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vlc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42126&attempt_id=65cdb1d9-860c-43b5-826b-c4c12d20c275)
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index c3665daad9de..d9bc2ed18b1a 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -58,6 +58,10 @@ stdenv.mkDerivation rec {
-       url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/vlc-qt5.11.patch?h=packages/vlc";
-       sha256 = "0yh65bhhaz876cazhagnafs1dr61184lpj3y0m3y7k37bswykj8p";
-     })
-+    (fetchpatch {
-+      url = "https://github.com/videolan/vlc/commit/26e2d3906658c30f2f88f4b1bc9630ec43bf5525.patch";
-+      sha256 = "0sm73cbzxva8sww526bh5yin1k2pdkvj826wdlmqnj7xf0f3mki4";
-+    })
-   ];
- 
-   postPatch = ''
+Attempted: lyx
+
+Partial log (click to expand)
+```
+/nix/store/k812i07sma3jxzz7i6girw251dd67c5r-lyx-2.3.0/share/lyx/scripts/listerrors: interpreter directive changed from "/usr/bin/env python" to "/nix/store/nk1fsyn21g4pmchac1y9skmxryha7m64-python-2.7.15/bin/python"
+/nix/store/k812i07sma3jxzz7i6girw251dd67c5r-lyx-2.3.0/share/lyx/scripts/gnuplot2pdf.py: interpreter directive changed from "/usr/bin/python" to "/nix/store/nk1fsyn21g4pmchac1y9skmxryha7m64-python-2.7.15/bin/python"
+/nix/store/k812i07sma3jxzz7i6girw251dd67c5r-lyx-2.3.0/share/lyx/scripts/svg2pstex.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/nk1fsyn21g4pmchac1y9skmxryha7m64-python-2.7.15/bin/python"
+/nix/store/k812i07sma3jxzz7i6girw251dd67c5r-lyx-2.3.0/share/lyx/scripts/svg2pdftex.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/nk1fsyn21g4pmchac1y9skmxryha7m64-python-2.7.15/bin/python"
+/nix/store/k812i07sma3jxzz7i6girw251dd67c5r-lyx-2.3.0/share/lyx/configure.py: interpreter directive changed from " /usr/bin/env python" to "/nix/store/nk1fsyn21g4pmchac1y9skmxryha7m64-python-2.7.15/bin/python"
+/nix/store/k812i07sma3jxzz7i6girw251dd67c5r-lyx-2.3.0/share/lyx/lyx2lyx/lyx2lyx: interpreter directive changed from " /usr/bin/env python" to "/nix/store/nk1fsyn21g4pmchac1y9skmxryha7m64-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/k812i07sma3jxzz7i6girw251dd67c5r-lyx-2.3.0...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/k812i07sma3jxzz7i6girw251dd67c5r-lyx-2.3.0
+```
