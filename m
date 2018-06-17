@@ -1,80 +1,31 @@
-From: "simendsjo" <simendsjo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs NIX_PATH issue?
-Date: Sun, 17 Jun 2018 14:17:28 +0000
-Message-ID: <42131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: 1.2.0-rcgit.24 -> 1.2.30.1
+Date: Sun, 17 Jun 2018 15:34:45 +0000
+Message-ID: <42106.c397886837@nixpkgs.nixlore.dev>
+In-Reply-To: <42106@nixpkgs.nixlore.dev>
+References: <42106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42131
-X-GitHub-Login: simendsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42106#issuecomment-397886837
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems `emacs` is modifying my nix environment in some way, causing
-problems for (at least) the haskell stack tool. Of course, it might be
-something entirely different
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42106&attempt_id=895788ee-ad45-4b68-b91c-f51024ec1ef6)
 
-``` example
-$ realpath $(which emacs)
-/nix/store/31aw9v9bkrl6686lb83jad1iii2gjr08-emacs-25.3/bin/emacs
+Attempted: remmina
+
+Partial log (click to expand)
 ```
-
-From within emacs:
-
-``` example
-$ stack path --project-root
-warning: Nix search path entry 'nixpkgs' does not exist, ignoring
-error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I), at (string):1:14
+[1764/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Plugins/Netscape/NetscapePluginNone.cpp.o
+[1765/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Storage/ServiceWorkerClientFetch.cpp.o
+[1766/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Storage/WebSWClientConnection.cpp.o
+[1767/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Storage/WebServiceWorkerProvider.cpp.o
+[1768/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/Platform/IPC/StringReference.cpp.o
+[1769/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/InjectedBundle/API/c/WKBundleScriptWorld.cpp.o
+[1770/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Storage/WebServiceWorkerFetchTaskClient.cpp.o
+building of '/nix/store/3h87065rc5zncavf6k95qizvp1snx69v-webkitgtk-2.20.3.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/qjxi7513g0rb36yb76532hp83dxgdx05-remmina-1.2.30.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/qjxi7513g0rb36yb76532hp83dxgdx05-remmina-1.2.30.1.drv' failed
 ```
-
-``` example
-$ echo $NIX_PATH
-nixpkgs
-```
-
-From my shell
-
-``` example
-$ stack path --project-root
-/home/simendsjo/code/tmp/aoeu
-```
-
-``` example
-$ echo $NIX_PATH
-nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels
-```
-
-I haven't overridden any emacs stuff in my configuration. My
-configuration file is pretty much (although with more packages)
-
-``` example
-environment.systemPackages = with pkgs; [
-  emacs
-];
-```
-
-I've tried removing all custom channels, without any luck:
-
-``` example
-$ nix-channel --list
-$ sudo nix-channel --list
-nixos https://nixos.org/channels/nixos-18.03
-```
-
-``` example
-nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.01 MiB download, 0.04 MiB unpacked):
-  /nix/store/l3nz0167a4xhb78ldcjns5p4dwvlm1cw-stdenv
-copying path '/nix/store/l3nz0167a4xhb78ldcjns5p4dwvlm1cw-stdenv' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.49, NixOS, 18.03.132687.14c248a4ab7 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(simendsjo): `""`
- - channels(root): `"nixos-18.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42131
