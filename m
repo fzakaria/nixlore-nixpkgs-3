@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "sellout" <sellout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Pijul 0.8.0 -> 0.10.0
-Date: Sun, 17 Jun 2018 17:40:56 +0000
-Message-ID: <40622.c397894423@nixpkgs.nixlore.dev>
+Date: Sun, 17 Jun 2018 21:57:52 +0000
+Message-ID: <40622.c397909255@nixpkgs.nixlore.dev>
 In-Reply-To: <40622@nixpkgs.nixlore.dev>
 References: <40622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40622#issuecomment-397894423
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40622#issuecomment-397909255
+X-GitHub-Login: sellout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails, please fix.
+This looks like the same failure @drostron ran into earlier.
