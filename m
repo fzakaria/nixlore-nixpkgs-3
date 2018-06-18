@@ -1,23 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pencil : fix udev dependency
-Date: Mon, 18 Jun 2018 15:13:56 +0000
-Message-ID: <42147.rc196116281@nixpkgs.nixlore.dev>
-In-Reply-To: <42147.rc196015564@nixpkgs.nixlore.dev>
-References: <42147@nixpkgs.nixlore.dev> <42147.rc196015564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: 3.2.2 -> 3.2.8
+Date: Mon, 18 Jun 2018 15:15:49 +0000
+Message-ID: <42164.c398090029@nixpkgs.nixlore.dev>
+In-Reply-To: <42164@nixpkgs.nixlore.dev>
+References: <42164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42147#discussion_r196116281
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42164#issuecomment-398090029
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/pencil/default.nix b/pkgs/applications/graphics/pencil/default.nix
-> @@ -89,7 +89,7 @@ stdenv.mkDerivation rec {
->      chmod a+x $out/opt/Pencil/libffmpeg.so
->  
->      # fix missing libudev
-> -    ln -s ${udev}/lib/systemd/libsystemd-shared.so $out/opt/Pencil/libudev.so.1
-> +    ln -s ${eudev}/lib/libudev.so.1 $out/opt/Pencil/libudev.so.1
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42164&attempt_id=b3b5e73f-c1e7-4a1e-ae5b-c767591284e3)
 
-`eudev` is the gentoo-maintained `udev` fork while `systemd` is the canonical `udev` upstream.
+The following builds were skipped because they don't evaluate on aarch64-linux: osquery
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
