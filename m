@@ -1,27 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm 5: split out compiler-rt and remove libcxxabi dep
-Date: Mon, 18 Jun 2018 19:56:34 +0000
-Message-ID: <42048.rc196204471@nixpkgs.nixlore.dev>
-In-Reply-To: <42048.rc195575464@nixpkgs.nixlore.dev>
-References: <42048@nixpkgs.nixlore.dev> <42048.rc195575464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] multiple-outputs: always build static libraries
+Date: Mon, 18 Jun 2018 19:56:48 +0000
+Message-ID: <41935.c398175768@nixpkgs.nixlore.dev>
+In-Reply-To: <41935@nixpkgs.nixlore.dev>
+References: <41935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42048#discussion_r196204471
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41935#issuecomment-398175768
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -280,12 +282,14 @@ in rec {
-> [...]
-> -        tools = super.llvmPackages_5.tools.extend (_: _: {
-> -          llvm = llvmPackages_5.llvm.override { inherit libcxxabi; };
-> -          clang-unwrapped = llvmPackages_5.clang-unwrapped.override { llvm = self.llvmPackages_5.llvm; };
-> +        tools = super.llvmPackages_5.tools.extend (llvmSelf: _: {
-> +          inherit (llvmPackages_5) llvm;
-> +          # The .override that was here before had the side affect of removing
-> +          # the hacked-in "man" output.
-> +          clang-unwrapped = builtins.removeAttrs llvmPackages_5.clang-unwrapped [ "man" ];
-
-Thanks!
+Yes. Which do you prefer? I think enableStatic is the ideal one because it maps well to the very common --enable-static configure flag. The thing is we probably need a corresponding "enableShared" flag so that we can avoid having both in the closure.
