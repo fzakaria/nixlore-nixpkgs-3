@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slic3r-prusa3d: 1.39.2 -> 1.40.0-beta
-Date: Mon, 18 Jun 2018 17:35:59 +0000
-Message-ID: <41151.closed.1529343359@nixpkgs.nixlore.dev>
-In-Reply-To: <41151@nixpkgs.nixlore.dev>
-References: <41151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract: make tessdata a fixed output derivation
+Date: Mon, 18 Jun 2018 21:38:08 +0000
+Message-ID: <41227.c398204091@nixpkgs.nixlore.dev>
+In-Reply-To: <41227@nixpkgs.nixlore.dev>
+References: <41227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41151
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41227#issuecomment-398204091
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build tesseract
