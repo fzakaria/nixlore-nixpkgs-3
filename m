@@ -1,21 +1,26 @@
 From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pcsx2: GS plugin failed to open
-Date: Mon, 18 Jun 2018 10:55:53 +0000
-Message-ID: <40834.c398017035@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jun 2018 11:07:49 +0000
+Message-ID: <40834.c398019493@nixpkgs.nixlore.dev>
 In-Reply-To: <40834@nixpkgs.nixlore.dev>
 References: <40834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40834#issuecomment-398017035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40834#issuecomment-398019493
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@va1entin 
+Hi @kuamit5516!
 
-Have you changed the login path to a non changing path as I suggested above? This should make the debug window go away.
+This repo is about NixOS & nix, a package manager, package repo and operating system. It looks like you're not a nix/NixOS user and have downloaded PCSX2 from their official website. We are not related to PCSX2 at all other than packaging their application for our OS. This is therefore the wrong place to ask for help.
 
-The UI problems as well as all log errors in you first post `…GDK_IS_PIXBUF…` are all non PCSX2/NixOS related. They occur because you have not setup your GTK2 theme & engines. I assume that you use KDE. It might have setup GTK3 themes for you, but not or only partially GTK2. There are many examples online how to do this. KDE might help with this too. Usually you have to install a GTK2 theming engine (through nix) and a GTK2 theme that makes use of the installed engine. Further make sure that hicolor_icon_theme is installed, this might explain the missing icons.
+The correct repo for PCSX2 is https://github.com/PCSX2/pcsx2
 
-GTK2 is really dated now, it isn't that well supported by WMs any more and has many issues like being unable to work correctly with HIDPI screens. I always struggle with these applications as well…
+However I think it's best to try to solve this yourself before posting there or alternatively ask on their forums and not on github. It looks like the only problem you have is that you are missing needed libraries. PCSX2 is 32bit only, when your OS is a 64bit installation you need to install all of these libraries in their 32bit version.
+
+The PCSX2 project explains how this is done in this document:
+https://github.com/PCSX2/pcsx2/wiki/Installing-on-Linux#32-bit-libraries-on-x86_64
+
+Since everyone who wants to use PCSX2 has to install these libraries you will find many examples and tutorials online on how to do this for your OS—in case the above link does not help.
