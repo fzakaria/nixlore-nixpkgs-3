@@ -1,22 +1,36 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nautilus segfaults with deja-dup installed
-Date: Mon, 18 Jun 2018 19:49:12 +0000
-Message-ID: <42176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deja-dup: fix nautilus extension breaking nautilus
+Date: Mon, 18 Jun 2018 19:50:06 +0000
+Message-ID: <42177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42177
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `deja-dup` is in `environment.systemPackages`, Nautilus does not start because of missing deja-dup GSettings schemas. One possible solution is hard-coding the schema path akin to the [GNOME extensions](https://github.com/NixOS/nixpkgs/pull/36410). Personally, I like this since it will allow us to get rid of the wrappers, but it makes the expressions less clean and maintainable.
+###### Motivation for this change
+When deja-dup is installed, Nautilus segfaults on start due to the missing gsettings schemas.
 
-The problem also occurs with other plug-ins and extensions or even other GTK applications so we should converge on a solution.
+This commit hard-codes path to the compiled schemas file to the extension.
 
-Eventually, we might want to lobby with GLib crowd for less global system state (or at least a single function so the patches could be simpler).
+Discuss the solutions in https://github.com/NixOS/nixpkgs/issues/42176
 
-cc @hedning, @tiramiseb, @yegortimoshenko
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42176
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42177
+base-commit: 30913cc998d568684670deb3a45f6a855f0742f8
