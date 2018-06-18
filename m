@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs: 6.14.2 -> 6.14.3, 8.11.2 -> 8.11.3, 9.11.1 -> 9.11.2
-Date: Mon, 18 Jun 2018 09:48:30 +0000
-Message-ID: <42089.merged.1529315310@nixpkgs.nixlore.dev>
-In-Reply-To: <42089@nixpkgs.nixlore.dev>
-References: <42089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: Fixes build with fribidi version 1.0
+Date: Mon, 18 Jun 2018 10:01:31 +0000
+Message-ID: <42130.c398004495@nixpkgs.nixlore.dev>
+In-Reply-To: <42130@nixpkgs.nixlore.dev>
+References: <42130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42089
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42130#issuecomment-398004495
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 375939d88380ac13787f798953a036a7c6ded542.
+@GrahamcOfBorg build vlc
