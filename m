@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: fix interaction with dovecot-2.3.1
-Date: Mon, 18 Jun 2018 10:02:59 +0000
-Message-ID: <42139.c398004898@nixpkgs.nixlore.dev>
-In-Reply-To: <42139@nixpkgs.nixlore.dev>
-References: <42139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brightnessctl: fix permissions
+Date: Mon, 18 Jun 2018 10:08:08 +0000
+Message-ID: <42157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42139#issuecomment-398004898
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42157
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A 6.0.3p1 backport should be fine.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42157
+base-commit: 375939d88380ac13787f798953a036a7c6ded542
