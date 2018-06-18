@@ -1,22 +1,21 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: /dev/root is not created under some circumstances and prevents profile switching
-Date: Mon, 18 Jun 2018 09:48:03 +0000
-Message-ID: <32406.c398001008@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jun 2018 10:10:21 +0000
+Message-ID: <32406.c398006714@nixpkgs.nixlore.dev>
 In-Reply-To: <32406@nixpkgs.nixlore.dev>
 References: <32406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32406#issuecomment-398001008
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32406#issuecomment-398006714
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got the same, not using /dev/root however:
+I patched nixops and my VMs to create the symlink instead.
 ```
-lucifer> updating GRUB 2 menu...
-lucifer> Failed to get blkid info (returned 512) for / on /dev/disk/by-label/nixos at /nix/store/w0rzdivvrf2ydrwi7jzk5bnrxm75zyzc-install-grub.pl line 185.
-lucifer> error: unable to activate new configuration
+  boot.postBootCommands = ''
+    ln -s /dev/sda1 /dev/root
+  '';
 ```
-
-I'm not sure if you should rely on /dev/root existing BTW.
+I am not sure anymore what could be a clean patch. Closing this.
