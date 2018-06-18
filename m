@@ -1,145 +1,31 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patchwork-classic : init at 2.12.0
-Date: Mon, 18 Jun 2018 00:26:20 +0000
-Message-ID: <42151.patch.a669574a9085@nixpkgs.nixlore.dev>
-In-Reply-To: <42151@nixpkgs.nixlore.dev>
-References: <42151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libgcrypt: fix bad locking behavior introduced in update
+Date: Mon, 18 Jun 2018 00:39:14 +0000
+Message-ID: <42150.c397917577@nixpkgs.nixlore.dev>
+In-Reply-To: <42150@nixpkgs.nixlore.dev>
+References: <42150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42151/commits/a669574a908561737eeac2ba7eb05c505bc02a79
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42150#issuecomment-397917577
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ssb/patchwork-classic/default.nix         | 106 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 108 insertions(+)
- create mode 100644 pkgs/applications/networking/ssb/patchwork-classic/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42150&attempt_id=55086337-7077-40b6-aca8-93e302ec1243)
 
-diff --git a/pkgs/applications/networking/ssb/patchwork-classic/default.nix b/pkgs/applications/networking/ssb/patchwork-classic/default.nix
-new file mode 100644
-index 000000000000..361aac4f122c
---- /dev/null
-+++ b/pkgs/applications/networking/ssb/patchwork-classic/default.nix
-@@ -0,0 +1,106 @@
-+{ stdenv, fetchurl, lib, makeWrapper,
-+  # build dependencies
-+  alsaLib, atk, cairo, cups, dbus, expat, fontconfig,
-+  freetype, gdk_pixbuf, glib, gnome2, nspr, nss, xorg,
-+  glibc, systemd
-+}:
-+
-+stdenv.mkDerivation rec {
-+
-+  version = "2.12.0";
-+
-+  name = "patchwork-clasic-${version}";
-+
-+  src = fetchurl {
-+    url    = "https://github.com/ssbc/patchwork-classic-electron/releases/download/v2.12.0/ssb-patchwork-electron_2.12.0_linux-amd64.deb";
-+    sha256 = "1rvp07cgqwv7ac319p0qwpfxd7l8f53m1rlvvig7qf7q23fnmbsj";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  unpackCmd = ''
-+    ar p "$src" data.tar.xz | tar xJ
-+  '';
-+
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -R usr/share opt $out/
-+
-+    # fix the path in the desktop file
-+    substituteInPlace \
-+      $out/share/applications/ssb-patchwork-electron.desktop \
-+      --replace /opt/ $out/opt/
-+
-+    # symlink the binary to bin/
-+    ln -s $out/opt/ssb-patchwork-electron/ssb-patchwork-electron $out/bin/patchwork-classic
-+  '';
-+
-+
-+  preFixup = let
-+    packages = [
-+      alsaLib
-+      atk
-+      cairo
-+      cups
-+      dbus
-+      expat
-+      fontconfig
-+      freetype
-+      gdk_pixbuf
-+      glib
-+      gnome2.GConf
-+      gnome2.gtk
-+      gnome2.pango
-+      nspr
-+      nss
-+      xorg.libX11
-+      xorg.libXScrnSaver
-+      xorg.libXcomposite
-+      xorg.libXcursor
-+      xorg.libXdamage
-+      xorg.libXext
-+      xorg.libXfixes
-+      xorg.libXi
-+      xorg.libXrandr
-+      xorg.libXrender
-+      xorg.libXtst
-+      stdenv.cc.cc.lib
-+      stdenv.cc.cc
-+      glibc
-+    ];
-+    libPathNative = lib.makeLibraryPath packages;
-+    libPath64 = lib.makeSearchPathOutput "lib" "lib64" packages;
-+    libPath = "${libPathNative}:${libPath64}";
-+  in ''
-+    # patch executable
-+    patchelf \
-+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+      --set-rpath "${libPath}:$out/opt/ssb-patchwork-electron" \
-+      $out/opt/ssb-patchwork-electron/ssb-patchwork-electron
-+
-+    # patch libnode
-+    patchelf \
-+      --set-rpath "${libPath}" \
-+      $out/opt/ssb-patchwork-electron/libnode.so
-+
-+    # libffmpeg is for some reason  not executable
-+    chmod a+x $out/opt/ssb-patchwork-electron/libffmpeg.so
-+
-+    # fix missing libudev
-+    ln -s ${systemd.lib}/lib/libudev.so.1 $out/opt/ssb-patchwork-electron/libudev.so.1
-+    wrapProgram $out/opt/ssb-patchwork-electron/ssb-patchwork-electron \
-+      --prefix LD_LIBRARY_PATH : $out/opt/ssb-patchwork-electron
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Electron wrapper for Patchwork Classic: run as a desktop app outside the browser";
-+    homepage    = "https://github.com/ssbc/patchwork-classic-electron";
-+    license     = licenses.gpl3; 
-+    maintainers = with maintainers; [ mrVanDalo ];
-+    platforms   = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37acfa65025f..11d996d38ee6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4365,6 +4365,8 @@ with pkgs;
- 
-   patchage = callPackage ../applications/audio/patchage { };
- 
-+  patchwork-classic = callPackage ../applications/networking/ssb/patchwork-classic { };
-+
-   pcapfix = callPackage ../tools/networking/pcapfix { };
- 
-   pbzip2 = callPackage ../tools/compression/pbzip2 { };
+Attempted: libgcrypt
+
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/3va9pm15z9cwry79kkr9bbpjs1032rnk-libgcrypt-1.8.3-dev/share/man/
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3va9pm15z9cwry79kkr9bbpjs1032rnk-libgcrypt-1.8.3-dev/bin
+patching script interpreter paths in /nix/store/3va9pm15z9cwry79kkr9bbpjs1032rnk-libgcrypt-1.8.3-dev
+/nix/store/3va9pm15z9cwry79kkr9bbpjs1032rnk-libgcrypt-1.8.3-dev/bin/libgcrypt-config: interpreter directive changed from "/bin/sh" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/3va9pm15z9cwry79kkr9bbpjs1032rnk-libgcrypt-1.8.3-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/niybrgfwyxk57qmvazrrhiwj41czb0lq-libgcrypt-1.8.3-info
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/niybrgfwyxk57qmvazrrhiwj41czb0lq-libgcrypt-1.8.3-info
+checking for references to /build in /nix/store/niybrgfwyxk57qmvazrrhiwj41czb0lq-libgcrypt-1.8.3-info...
+```
