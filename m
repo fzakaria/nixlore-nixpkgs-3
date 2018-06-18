@@ -1,58 +1,37 @@
-From: "qoli" <qoli@protonmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Cryptsetup: 1.7.5 -> 2.0.3. Also, support libressl-2.7.
-Date: Mon, 18 Jun 2018 00:14:05 +0000
-Message-ID: <42148.patch.d6422c667371@nixpkgs.nixlore.dev>
-In-Reply-To: <42148@nixpkgs.nixlore.dev>
-References: <42148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openspace: init at 0.11.1
+Date: Mon, 18 Jun 2018 00:18:58 +0000
+Message-ID: <42149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42148/commits/d6422c667371dcad6eae43e6e7ac6c50f1f923f5
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42149
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/cryptsetup/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+Hi :)
 
-diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-index ef8c55853a39..651e21db90bf 100644
---- a/pkgs/os-specific/linux/cryptsetup/default.nix
-+++ b/pkgs/os-specific/linux/cryptsetup/default.nix
-@@ -1,22 +1,30 @@
--{ stdenv, fetchurl, devicemapper, openssl, libuuid, pkgconfig, popt
-+{ stdenv, fetchurl, fetchpatch, devicemapper, openssl, libuuid, pkgconfig, popt, json_c
- , enablePython ? false, python2 ? null
- }:
- 
- assert enablePython -> python2 != null;
- 
- stdenv.mkDerivation rec {
--  name = "cryptsetup-1.7.5";
-+  name = "cryptsetup-2.0.3";
- 
-   src = fetchurl {
--    url = "mirror://kernel/linux/utils/cryptsetup/v1.7/${name}.tar.xz";
--    sha256 = "1gail831j826lmpdx2gsc83lp3br6wfnwh3vqwxaa1nn1lfwsc1b";
-+    url = "mirror://kernel/linux/utils/cryptsetup/v2.0/${name}.tar.xz";
-+    sha256 = "1m01wl8njjraz69fsk97l3nqfc32nbpr1la5s1l4mzzmq42clv2d";
-   };
- 
-+  patches = [
-+    # NOTE: Patch to support LibreSSL-2.7. It is from upstream, and can be removed when cryptsetup is next updated.
-+    (fetchpatch {
-+      url = "https://gitlab.com/cryptsetup/cryptsetup/commit/5fcf430c8105fbeeb07a8cacbae84f941d2a3d55.patch";
-+      sha256 = "1d3ycsqszq0frlv9r7kmfdfmnk4qa4b4mv25iivmayvpgc8yja7m";
-+    })
-+  ];
-+
-   configureFlags = [ "--enable-cryptsetup-reencrypt" "--with-crypto_backend=openssl" ]
-                 ++ stdenv.lib.optional enablePython "--enable-python";
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ devicemapper openssl libuuid popt ]
-+  buildInputs = [ devicemapper openssl libuuid popt json_c ]
-              ++ stdenv.lib.optional enablePython python2;
- 
-   meta = {
+###### Motivation for this change
+
+This adds a new package: [OpenSpace](https://www.openspaceproject.com/), an open source astrovisualization project, and one of its dependencies: [SOIL](https://www.lonesock.net/soil.html) (Simple OpenGL Image Library).
+
+This kind of works for me, but please note that this build is not very usable for now. This is a first attempt. Also, Linux doesn't seem to be well supported upstream, hence the various patches (I will open an issue upstream to discuss them).
+
+This PR was successfully built against `release-18.03` and `nixos-unstable`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] **(except for `meta.maintainers`)** Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42149
+base-commit: 14ca8dd8ae15abdde3786e65de2d1b8ed8700c8f
