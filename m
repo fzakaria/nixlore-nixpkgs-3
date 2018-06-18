@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 5.1.0 -> 5.1.1
-Date: Mon, 18 Jun 2018 07:49:32 +0000
-Message-ID: <42144.c397969905@nixpkgs.nixlore.dev>
-In-Reply-To: <42144@nixpkgs.nixlore.dev>
-References: <42144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyq: 3.3.1 -> 3.5.0
+Date: Mon, 18 Jun 2018 07:50:03 +0000
+Message-ID: <42100.c397970039@nixpkgs.nixlore.dev>
+In-Reply-To: <42100@nixpkgs.nixlore.dev>
+References: <42100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42144#issuecomment-397969905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42100#issuecomment-397970039
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42144&attempt_id=48824e49-08d8-4c35-8505-9daa454ffc7f)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42100&attempt_id=8dbc4563-72b1-47e2-be01-92ed85209c23)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: dbeaver
+The following builds were skipped because they don't evaluate on x86_64-darwin: copyq
 
 Partial log (click to expand)
 ```
