@@ -1,13 +1,13 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cryptsetup: 1.7.5 -> 2.0.2
-Date: Mon, 18 Jun 2018 13:34:26 +0000
-Message-ID: <38382.rc196078676@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jun 2018 13:39:36 +0000
+Message-ID: <38382.rc196080440@nixpkgs.nixlore.dev>
 In-Reply-To: <38382.rc196074001@nixpkgs.nixlore.dev>
 References: <38382@nixpkgs.nixlore.dev> <38382.rc196074001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38382#discussion_r196078676
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38382#discussion_r196080440
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  configureFlags = [
 > +    "--disable-kernel_crypto"
 
-It likely will hurt performance. I agree that adding missing modules to `initrd` would be preferable.
+I would suggest to merge this now anyway, observe the effects and optimize later if needed. What do you think?
