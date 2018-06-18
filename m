@@ -1,29 +1,27 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add package & NixOS module for journaldriver
-Date: Mon, 18 Jun 2018 16:36:50 +0000
-Message-ID: <42134.rc196145149@nixpkgs.nixlore.dev>
-In-Reply-To: <42134.rc196126019@nixpkgs.nixlore.dev>
-References: <42134@nixpkgs.nixlore.dev> <42134.rc196126019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspace: init at 0.11.1
+Date: Mon, 18 Jun 2018 16:37:36 +0000
+Message-ID: <42149.rc196145374@nixpkgs.nixlore.dev>
+In-Reply-To: <42149.rc196083587@nixpkgs.nixlore.dev>
+References: <42149@nixpkgs.nixlore.dev> <42149.rc196083587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42134#discussion_r196145149
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42149#discussion_r196145374
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/journaldriver.nix b/nixos/modules/services/logging/journaldriver.nix
-> @@ -0,0 +1,117 @@
+> diff --git a/pkgs/applications/science/astronomy/openspace/default.nix b/pkgs/applications/science/astronomy/openspace/default.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +        set on GCP instances.
-> +      '';
-> +    };
-> +  };
+> +  
+> +  buildInputs = [
+> +    makeWrapper cmake
+> +    curl boost gdal glew soil
+> +    libX11 libXi libXxf86vm libXcursor libXrandr libXinerama
+> +  ];
 > +
-> +  config = mkIf cfg.enable {
-> +    users.extraUsers.journaldriver = {
-> +      isSystemUser = true;
+> +  patches = [
 
-The comment at the top of `ids.nix` sounds to me like the preferred way is to not hardcode an ID unless necessary.
-
-It may be possible to use the `DynamicUser=` option in systemd. Journaldriver needs to have a persistent file to store its cursor position in, this should be possible to achieve with `StateDirectory=` in systemd - it's not obvious how to grant the dynamic user membership in the journal access group though.
+thanks for the tip, I will try
