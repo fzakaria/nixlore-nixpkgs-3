@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osquery: 3.2.2 -> 3.2.8
-Date: Mon, 18 Jun 2018 15:15:49 +0000
-Message-ID: <42164.c398090029@nixpkgs.nixlore.dev>
-In-Reply-To: <42164@nixpkgs.nixlore.dev>
-References: <42164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspace: init at 0.11.1
+Date: Mon, 18 Jun 2018 15:19:33 +0000
+Message-ID: <42149.rc196118410@nixpkgs.nixlore.dev>
+In-Reply-To: <42149.rc196083587@nixpkgs.nixlore.dev>
+References: <42149@nixpkgs.nixlore.dev> <42149.rc196083587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42164#issuecomment-398090029
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42149#discussion_r196118410
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42164&attempt_id=b3b5e73f-c1e7-4a1e-ae5b-c767591284e3)
+> diff --git a/pkgs/applications/science/astronomy/openspace/default.nix b/pkgs/applications/science/astronomy/openspace/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  
+> +  buildInputs = [
+> +    makeWrapper cmake
+> +    curl boost gdal glew soil
+> +    libX11 libXi libXxf86vm libXcursor libXrandr libXinerama
+> +  ];
+> +
+> +  patches = [
 
-The following builds were skipped because they don't evaluate on aarch64-linux: osquery
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+`fetchpatch` takes an optional argument `extraPrefix`. Are you sure this is not good enough?
