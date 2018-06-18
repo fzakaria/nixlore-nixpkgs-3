@@ -1,19 +1,35 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add package & NixOS module for journaldriver
-Date: Mon, 18 Jun 2018 17:35:57 +0000
-Message-ID: <42134.r129663514@nixpkgs.nixlore.dev>
-In-Reply-To: <42134@nixpkgs.nixlore.dev>
-References: <42134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] connect: works on darwin
+Date: Mon, 18 Jun 2018 17:39:01 +0000
+Message-ID: <42172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42134#pullrequestreview-129663514
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42172
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Nice! Another thing I'm unsure about is `network.target` vs `network-online.target`. I'd think that most services would require `network-online.target`, but there are vastly more services actually using `network.target`. I suspect that's just because of confusion regarding those two, `network-online.target` seems to be the right one here.
+connect is disabled for darwin, yet compiles and runs just fine.
 
-One last thing to change and then this is looking good to me :)
+It appears it was simply added for gnu only when added, but happens to work on darwin, just nobody checked.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42172
+base-commit: e0e505de429f0d69bf1d923cb35638f5c2ae179e
