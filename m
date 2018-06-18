@@ -1,34 +1,34 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Victor Shlein" <kisik21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/stage-1, nixos/f2fs: added F2FS resizing
-Date: Mon, 18 Jun 2018 22:27:30 +0000
-Message-ID: <42183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/stage-1: added F2FS resizing
+Date: Mon, 18 Jun 2018 22:27:31 +0000
+Message-ID: <42183.patch.c24e91732598@nixpkgs.nixlore.dev>
+In-Reply-To: <42183@nixpkgs.nixlore.dev>
+References: <42183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183/commits/c24e91732598f088acdb49129002fa437ec33192
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding F2FS resize support like with ext* filesystems in stage1.
-
-###### Motivation for this change
 F2FS is used on Raspberry Pi-like devices to enhance SD card performance. Allowing F2FS resizing would help in automatic deploying of SD card images without a Linux box to resize the file system offline.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/stage-1-init.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42183
-base-commit: 06ab7d8e5981eb33f7c4b4197420a9ea8f72c3d1
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index de8451bbe31b..227ab4500025 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -336,6 +336,10 @@ mountFS() {
+                 echo "resizing $device..."
+                 e2fsck -fp "$device"
+                 resize2fs "$device"
++            else [ "$fsType" = f2fs ]; then
++                echo "resizing $device..."
++                fsck.f2fs -fp "$device"
++                resize.f2fs "$device" 
+             fi
+             ;;
+     esac
