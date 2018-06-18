@@ -1,39 +1,27 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.4.1 -> 1.4.2
-Date: Mon, 18 Jun 2018 16:30:42 +0000
-Message-ID: <42169.patch.106bde413e42@nixpkgs.nixlore.dev>
-In-Reply-To: <42169@nixpkgs.nixlore.dev>
-References: <42169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package & NixOS module for journaldriver
+Date: Mon, 18 Jun 2018 16:30:56 +0000
+Message-ID: <42134.rc196143446@nixpkgs.nixlore.dev>
+In-Reply-To: <42134.rc196125043@nixpkgs.nixlore.dev>
+References: <42134@nixpkgs.nixlore.dev> <42134.rc196125043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42169/commits/106bde413e424137ef7fa9797fc02fa5a549e948
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42134#discussion_r196143446
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not much of a changelog: https://github.com/go-gitea/gitea/releases/tag/v1.4.2
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/journaldriver/default.nix b/pkgs/tools/misc/journaldriver/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    owner  = "aprilabank";
+> +    repo   = "journaldriver";
+> +    rev    = "v${version}";
+> +    sha256 = "19vb6hk65cvf4401hjg52q8ihkhcykrx72llv7m08bwpz59rycs2";
+> +  };
+> +
+> +  # Disable tests in nixpkgs
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 71b59ed4aef7..917deac6daa3 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   name = "gitea-${version}";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "1mid67c4021m7mi4ablx1w5v43831gzn8xpg8n30a4zmr70781wm";
-+    sha256 = "15iqvfvijg46444pybi7vg7xhl2x0pr5p1416qlc2nakkn3drpi1";
-   };
- 
-   patches = [ ./static-root-path.patch ];
+:+1: Updating with tests enabled.
