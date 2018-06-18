@@ -1,63 +1,59 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensmtpd module: allow changing the package
-Date: Mon, 18 Jun 2018 08:01:56 +0000
-Message-ID: <42153.patch.bb08686f1e3c@nixpkgs.nixlore.dev>
-In-Reply-To: <42153@nixpkgs.nixlore.dev>
-References: <42153@nixpkgs.nixlore.dev>
+Subject: Re: GNUTls not building
+Date: Mon, 18 Jun 2018 08:20:28 +0000
+Message-ID: <42092.c397977558@nixpkgs.nixlore.dev>
+In-Reply-To: <42092@nixpkgs.nixlore.dev>
+References: <42092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42153/commits/bb08686f1e3c274979f842e8d405e381b1e41658
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42092#issuecomment-397977558
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/opensmtpd.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Still in kexec environement:
 
-diff --git a/nixos/modules/services/mail/opensmtpd.nix b/nixos/modules/services/mail/opensmtpd.nix
-index 53acdba42457..f9b890532ceb 100644
---- a/nixos/modules/services/mail/opensmtpd.nix
-+++ b/nixos/modules/services/mail/opensmtpd.nix
-@@ -10,7 +10,7 @@ let
- 
-   sendmail = pkgs.runCommand "opensmtpd-sendmail" {} ''
-     mkdir -p $out/bin
--    ln -s ${pkgs.opensmtpd}/sbin/smtpctl $out/bin/sendmail
-+    ln -s ${cfg.package}/sbin/smtpctl $out/bin/sendmail
-   '';
- 
- in {
-@@ -27,6 +27,13 @@ in {
-         description = "Whether to enable the OpenSMTPD server.";
-       };
- 
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.opensmtpd;
-+        defaultText = "pkgs.opensmtpd";
-+        description = "The OpenSMTPD package to use.";
-+      };
-+
-       addSendmailToSystemPath = mkOption {
-         type = types.bool;
-         default = true;
-@@ -97,7 +104,7 @@ in {
-     systemd.services.opensmtpd = let
-       procEnv = pkgs.buildEnv {
-         name = "opensmtpd-procs";
--        paths = [ pkgs.opensmtpd ] ++ cfg.procPackages;
-+        paths = [ cfg.package ] ++ cfg.procPackages;
-         pathsToLink = [ "/libexec/opensmtpd" ];
-       };
-     in {
-@@ -115,7 +122,7 @@ in {
-         chown smtpq.root /var/spool/smtpd/purge
-         chmod 700 /var/spool/smtpd/purge
-       '';
--      serviceConfig.ExecStart = "${pkgs.opensmtpd}/sbin/smtpd -d -f ${conf} ${args}";
-+      serviceConfig.ExecStart = "${cfg.package}/sbin/smtpd -d -f ${conf} ${args}";
-       environment.OPENSMTPD_PROC_PATH = "${procEnv}/libexec/opensmtpd";
-     };
- 
+```
+[root@kexec:~]# nix-channel --add https://nixos.org/channels/nixos-unstable-small nixos                                                                                                                                                      
+
+
+[root@kexec:~]# nix-channel --list                                                                                                                                                                                                           
+nixos https://nixos.org/channels/nixos-unstable-small                                                                                                                                                                                        
+
+
+[root@kexec:~]# nixos-install                                                                                                                                                                                                                
+building the configuration in /mnt/etc/nixos/configuration.nix...                                                                                                                                                                            
+builder for '/nix/store/s3g7f46zhf8y6g0k75b21w7qvxk7nv0s-gnutls-3.6.1.drv' failed with exit code 2; last 10 log lines:                                                                                                                       
+  See fuzz/test-suite.log                                                                                                                                                                                                                    
+  Please report to bugs@gnutls.org                                                                                                                                                                                                           
+  ============================================================================                                                                                                                                                               
+  make[3]: *** [Makefile:2048: test-suite.log] Error 1                                                                                                                                                                                       
+  make[3]: Leaving directory '/build/gnutls-3.6.1/fuzz'                                                                                                                                                                                      
+  make[2]: *** [Makefile:2156: check-TESTS] Error 2                                                                                                                                                                                          
+  make[2]: Leaving directory '/build/gnutls-3.6.1/fuzz'                                                                                                                                                                                      
+  make[1]: *** [Makefile:2356: check-am] Error 2                                                                                                                                                                                             
+  make[1]: Leaving directory '/build/gnutls-3.6.1/fuzz'                                                                                                                                                                                      
+  make: *** [Makefile:1461: check-recursive] Error 1                                                                                                                                                                                         
+cannot build derivation '/nix/store/idi5s6v9fdc94rq6p640mz78gxccazsl-libmicrohttpd-0.9.58.drv': 1 dependencies couldn't be built                                                                                                             
+cannot build derivation '/nix/store/4hc96wfjnrbji219hhfjg0qiwlms03mp-systemd-237.drv': 1 dependencies couldn't be built                                                                                                                      
+cannot build derivation '/nix/store/vzl9ba74ppjhwcg4dylljg234qa9pfl4-dbus-1.10.24.drv': 1 dependencies couldn't be built                                                                                                                     
+cannot build derivation '/nix/store/7nsk49538lb8xf715h2986g81w2hvfgc-dhcpcd.exit-hook.drv': 1 dependencies couldn't be built                                                                                                                 
+cannot build derivation '/nix/store/kybhhq1cdxvvcik7snj7v2wdl49h570z-etc-nixos.conf.drv': 1 dependencies couldn't be built                                                                                                                   
+cannot build derivation '/nix/store/lwrfsaw1z892lc9xbsgla8rk1krzfplg-etc-resolvconf.conf.drv': 1 dependencies couldn't be built                                                                                                              
+cannot build derivation '/nix/store/1lvwdp6jyss1ci9a0img1y08rmgskwnd-extra-utils.drv': 1 dependencies couldn't be built                                                                                                                      
+cannot build derivation '/nix/store/jnvpx9ydvwi0mnibvy50agnnja6ndn2h-hwdb.bin.drv': 1 dependencies couldn't be built                                                                                                                         
+cannot build derivation '/nix/store/s1arjxrg6prayzn83wjm8lxwywzgipv1-login.pam.drv': 1 dependencies couldn't be built                                                                                                                        
+cannot build derivation '/nix/store/xdgjkd9xa1v2c4mnaac07nz3qsgxd2ac-sshd.pam.drv': 1 dependencies couldn't be built                                                                                                                         
+cannot build derivation '/nix/store/bjl911fm3jpinl53jc7hlvj3r6g2jdcl-system-path.drv': 1 dependencies couldn't be built                                                                                                                      
+cannot build derivation '/nix/store/f1mv92lxnddk1g3x1j402ysspk1y2jrk-system-units.drv': 1 dependencies couldn't be built                                                                                                                     
+cannot build derivation '/nix/store/xkn4dpiqp713fcpvcj75clgzpfv9x3jj-systemd-user.pam.drv': 1 dependencies couldn't be built                                                                                                                 
+cannot build derivation '/nix/store/0zsk98c6csxkaskidngvxf7hiszzc3ih-udev-rules.drv': 1 dependencies couldn't be built                                                                                                                       
+cannot build derivation '/nix/store/9irnkf49xv8h5ds5vpgfkbyxlszn7mp0-udev-rules.drv': 1 dependencies couldn't be built                                                                                                                       
+cannot build derivation '/nix/store/qvv1aslarymjnmvp1wbyisgsmbpfmbc1-udisks-2.1.6.drv': 1 dependencies couldn't be built                                                                                                                     
+cannot build derivation '/nix/store/pnd86cccgrpcnh7983abc36aj4i6jxhz-user-units.drv': 1 dependencies couldn't be built                                                                                                                       
+cannot build derivation '/nix/store/4h64fn01nz26f9pha47229qpdwcd7cq1-util-linux-2.31.1.drv': 1 dependencies couldn't be built                                                                                                                
+cannot build derivation '/nix/store/wjpxg2k6ps4m781qv0lqigj6zbnl41y8-nixos-system-freshNixos-18.09pre131017.eae4965117a.drv': 1 dependencies couldn't be built                                                                               
+[1 built (1 failed), 0.0 MiB DL]                                                                                                                                                                                                             
+error: build of '/nix/store/wjpxg2k6ps4m781qv0lqigj6zbnl41y8-nixos-system-freshNixos-18.09pre131017.eae4965117a.drv' failed    
+```
