@@ -1,15 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: provide multiple src url mirrors
-Date: Mon, 18 Jun 2018 23:07:19 +0000
-Message-ID: <41871.c398222913@nixpkgs.nixlore.dev>
-In-Reply-To: <41871@nixpkgs.nixlore.dev>
-References: <41871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-hardkernel: Init at 4.14.47-139
+Date: Mon, 18 Jun 2018 23:35:34 +0000
+Message-ID: <41782.c398227880@nixpkgs.nixlore.dev>
+In-Reply-To: <41782@nixpkgs.nixlore.dev>
+References: <41782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41871#issuecomment-398222913
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41782#issuecomment-398227880
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, should we merge this as-is, or would you like me to delete some of the connector-c mirrors and just leave 1 HTTPS one?
+Alright, done. It wasn't hanging after all, just taking ages.
+
+Seems to work for me.
