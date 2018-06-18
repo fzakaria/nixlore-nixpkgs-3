@@ -1,17 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nautilus segfaults with deja-dup installed
-Date: Mon, 18 Jun 2018 20:37:44 +0000
-Message-ID: <42176.c398187475@nixpkgs.nixlore.dev>
-In-Reply-To: <42176@nixpkgs.nixlore.dev>
-References: <42176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multi-ghc-travis: db63eb7f2ea -> 05926968f17
+Date: Mon, 18 Jun 2018 20:38:08 +0000
+Message-ID: <42171.merged.1529354288@nixpkgs.nixlore.dev>
+In-Reply-To: <42171@nixpkgs.nixlore.dev>
+References: <42171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42176#issuecomment-398187475
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42171
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I probably misunderstand the issue, can't this be resolved similarly to `giDiscoverSelf`?
-
-https://github.com/NixOS/nixpkgs/blob/804285f589ded484b530750dd1ec03b9052bcdac/pkgs/development/libraries/gobject-introspection/setup-hook.sh#L15-L19
+Merged into master as f8cef0d06e39728497f4109855f46b8cc6d4f7db.
