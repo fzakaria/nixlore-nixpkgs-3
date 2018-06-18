@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma-workspace: pinned apps to taskmanager, when launched, have an additional launcher
-Date: Wed, 13 Jun 2018 22:32:25 +0000
-Message-ID: <38987.c397109116@nixpkgs.nixlore.dev>
-In-Reply-To: <38987@nixpkgs.nixlore.dev>
-References: <38987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
+Date: Mon, 18 Jun 2018 20:33:46 +0000
+Message-ID: <38767.c398186281@nixpkgs.nixlore.dev>
+In-Reply-To: <38767@nixpkgs.nixlore.dev>
+References: <38767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38987#issuecomment-397109116
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#issuecomment-398186281
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Um these were specific to latte-dock, at ~/.config/latte/${something}
+This is now working great for me. Thank you very much!
