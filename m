@@ -1,33 +1,61 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libreoffice-fresh: 6.0.3.2 -> 6.0.4.2 and don't use system xmlsec
-Date: Mon, 18 Jun 2018 08:51:11 +0000
-Message-ID: <42156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libreoffice-fresh: 6.0.3.2 -> 6.0.4.2
+Date: Mon, 18 Jun 2018 08:51:12 +0000
+Message-ID: <42156.patch.fa9674d54440@nixpkgs.nixlore.dev>
+In-Reply-To: <42156@nixpkgs.nixlore.dev>
+References: <42156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42156/commits/fa9674d54440b88f32349716d2bf6f3aa93336c8
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I have upgraded libreoffice-fresh to its latest upstream version and noticed that some tests have started to break. NixOS uses apparently a new version of xmlsec and LibreOffice is incompatible with it. As such, the second commit disables it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/libreoffice/default-primary-src.nix | 4 ++--
+ pkgs/applications/office/libreoffice/default.nix             | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42156
-base-commit: 2f907d5ba194063d7648bd606f0ca45b4df883cc
+diff --git a/pkgs/applications/office/libreoffice/default-primary-src.nix b/pkgs/applications/office/libreoffice/default-primary-src.nix
+index 436558283e05..ded099632460 100644
+--- a/pkgs/applications/office/libreoffice/default-primary-src.nix
++++ b/pkgs/applications/office/libreoffice/default-primary-src.nix
+@@ -3,7 +3,7 @@
+ rec {
+   major = "6";
+   minor = "0";
+-  patch = "3";
++  patch = "4";
+   tweak = "2";
+ 
+   subdir = "${major}.${minor}.${patch}";
+@@ -12,6 +12,6 @@ rec {
+ 
+   src = fetchurl {
+     url = "https://download.documentfoundation.org/libreoffice/src/${subdir}/libreoffice-${version}.tar.xz";
+-    sha256 = "16w5f8jbicby9jgsrpaj7g9c0wzymcmk1qk1fqdxaykrgpss5f0j";
++    sha256 = "1xqh4l1nrvgara4ni9zk8pqywz3gbq4a8sw9v0ggxsch409zp0ch";
+   };
+ }
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index c8897c87bd3c..0d682bb02819 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -42,14 +42,14 @@ let
+ 
+     translations = fetchSrc {
+       name = "translations";
+-      sha256 = "1cx537akvil4ci4lc9gnz83xmhxyjjrpv9xcibkif6vhdck539la";
++      sha256 = "0bjl3hdckd5bcgskh46xqna1hpxjjx0ycgpnilyk7j8l6407hpw6";
+     };
+ 
+     # TODO: dictionaries
+ 
+     help = fetchSrc {
+       name = "help";
+-      sha256 = "00a7iqknww28z0ifcjrx529p2nxqsa4gjavk75rwykvcfyn9x686";
++      sha256 = "1z21bk5lwd5gxsyjdwh0fmgkys4lhnx7flbjd6dbn9d99paz1w6f";
+     };
+ 
+   };
