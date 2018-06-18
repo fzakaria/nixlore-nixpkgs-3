@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libgcrypt: fix bad locking behavior introduced in update
-Date: Mon, 18 Jun 2018 01:14:33 +0000
-Message-ID: <42150.c397920121@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jun 2018 01:38:36 +0000
+Message-ID: <42150.c397922269@nixpkgs.nixlore.dev>
 In-Reply-To: <42150@nixpkgs.nixlore.dev>
 References: <42150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42150#issuecomment-397920121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42150#issuecomment-397922269
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42150&attempt_id=8f03add0-c47f-4c64-bdfe-0372d266bd04)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42150&attempt_id=96369791-a635-41e1-a818-30e7aa5332c5)
 
 Attempted: libgcrypt
 
 Partial log (click to expand)
 ```
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h5xq3dzza2rxd3b8b15ggzmd8x120qyp-libgcrypt-1.8.3-dev/bin
-patching script interpreter paths in /nix/store/h5xq3dzza2rxd3b8b15ggzmd8x120qyp-libgcrypt-1.8.3-dev
-/nix/store/h5xq3dzza2rxd3b8b15ggzmd8x120qyp-libgcrypt-1.8.3-dev/bin/libgcrypt-config: interpreter directive changed from "/bin/sh" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/sh"
-checking for references to /build in /nix/store/h5xq3dzza2rxd3b8b15ggzmd8x120qyp-libgcrypt-1.8.3-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/6nrplz41qa9p24yvybglvb705wnqxsnj-libgcrypt-1.8.3-info
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/6nrplz41qa9p24yvybglvb705wnqxsnj-libgcrypt-1.8.3-info
-checking for references to /build in /nix/store/6nrplz41qa9p24yvybglvb705wnqxsnj-libgcrypt-1.8.3-info...
-/nix/store/inqf3mh54khjnh1m3lj6vdcy5fm2wf0h-libgcrypt-1.8.3
+/nix/store/q9j7ky21scd3lxxjj5yr5n3jpsyd2bj7-libgcrypt-1.8.3
 ```
