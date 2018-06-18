@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libndp: 1.6 -> 1.7
-Date: Mon, 18 Jun 2018 21:11:58 +0000
-Message-ID: <42003.merged.1529356318@nixpkgs.nixlore.dev>
-In-Reply-To: <42003@nixpkgs.nixlore.dev>
-References: <42003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] multiple-outputs: always build static libraries
+Date: Mon, 18 Jun 2018 21:22:46 +0000
+Message-ID: <41935.c398200178@nixpkgs.nixlore.dev>
+In-Reply-To: <41935@nixpkgs.nixlore.dev>
+References: <41935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42003
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41935#issuecomment-398200178
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fce64047333b5d51fd3746d328cc82c154e791d3.
+The configure flags probably aren't exclusive (in standard autotools packaging), but for our flags it seems to make more sense, at least if we go this way of preferring to separate the static and shared builds...
