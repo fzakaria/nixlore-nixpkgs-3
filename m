@@ -1,13 +1,13 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpd: add NixOS tests
-Date: Mon, 18 Jun 2018 21:56:18 +0000
-Message-ID: <42118.rc196238282@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jun 2018 21:57:21 +0000
+Message-ID: <42118.rc196238522@nixpkgs.nixlore.dev>
 In-Reply-To: <42118.rc196235768@nixpkgs.nixlore.dev>
 References: <42118@nixpkgs.nixlore.dev> <42118.rc196235768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42118#discussion_r196238282
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42118#discussion_r196238522
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "Blue_Wave_Theory-Skyhawk_Beach.mp3";
 > +      url = https://freemusicarchive.org/music/download/c7f57c4f783d3226610aaa41c5c2f0c7cbbb2958;
 
-Yes, that's the polkit issue I mentioned (or something that's affecting polkit). I'll just rebase this unto the current nixos-unstable branch. It will run there.
+Ohh right, sorry
