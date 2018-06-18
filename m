@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm 6: Fix libcxxabi impurity and darwin sanitizers
-Date: Mon, 18 Jun 2018 19:08:30 +0000
-Message-ID: <42056.c398162501@nixpkgs.nixlore.dev>
-In-Reply-To: <42056@nixpkgs.nixlore.dev>
-References: <42056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multi-ghc-travis: db63eb7f2ea -> 05926968f17
+Date: Mon, 18 Jun 2018 19:18:22 +0000
+Message-ID: <42171.r129701616@nixpkgs.nixlore.dev>
+In-Reply-To: <42171@nixpkgs.nixlore.dev>
+References: <42171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42056#issuecomment-398162501
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42171#pullrequestreview-129701616
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed with https://github.com/NixOS/nixpkgs/pull/42175
+Approved.
+
+👍
+
+Reviewed-by: jb55 <jb55@users.noreply.github.com>
