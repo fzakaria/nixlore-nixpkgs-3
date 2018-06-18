@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm 6: Fix libcxxabi impurity and darwin sanitizers
-Date: Mon, 18 Jun 2018 19:00:05 +0000
-Message-ID: <42056.c398160119@nixpkgs.nixlore.dev>
-In-Reply-To: <42056@nixpkgs.nixlore.dev>
-References: <42056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin stdenv: Put back "man" attribute on clang and llvm
+Date: Mon, 18 Jun 2018 19:07:49 +0000
+Message-ID: <42174.merged.1529348869@nixpkgs.nixlore.dev>
+In-Reply-To: <42174@nixpkgs.nixlore.dev>
+References: <42174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42056#issuecomment-398160119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42174
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh good catch I only fixed clang. Didn't attempt GCC.
+Merged into master as e09c6e47f1a526f185f2e3318d0da4cc97c36129.
