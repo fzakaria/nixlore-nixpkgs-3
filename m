@@ -1,38 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-18.03/pgbackup: Fix bug in postgresql-backup module that causes to fail
-Date: Mon, 18 Jun 2018 22:12:42 +0000
-Message-ID: <42182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-18.03/pgbackup: Fix bug in postgresql-backup module that causes pg_dump to fail
+Date: Mon, 18 Jun 2018 22:12:43 +0000
+Message-ID: <42182.patch.508477f076b2@nixpkgs.nixlore.dev>
+In-Reply-To: <42182@nixpkgs.nixlore.dev>
+References: <42182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42182/commits/508477f076b23a7d332e91f899b61e035b473b54
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `postgresqlBackup` module fails to backup the database.
-User `root` is ignored and pg_dump does not create a backup (at least in newer postgres version?).
+Run pg_dump as postgres super user instead of root.
 See https://github.com/NixOS/nixpkgs/issues/41388
-
-This is a hotfix for 18.03. See https://github.com/NixOS/nixpkgs/pull/42133 for a more thorough
-refactoring of the `postgresqlBackup` module.
-
-###### Things done
-Run pg_dump as postgres super user instead of root. Otherwise
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/backup/postgresql-backup.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42182
-base-commit: 4f9f2cbb40d37f975fd71693941973b36c1569ca
+diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
+index 4a5ebebc682e..978eeccd3573 100644
+--- a/nixos/modules/services/backup/postgresql-backup.nix
++++ b/nixos/modules/services/backup/postgresql-backup.nix
+@@ -9,7 +9,7 @@ let
+ 
+   postgresqlBackupCron = db:
+     ''
+-      ${config.services.postgresqlBackup.period} root ${config.services.postgresql.package}/bin/pg_dump ${db} | ${gzip}/bin/gzip -c > ${location}/${db}.gz
++      ${config.services.postgresqlBackup.period} root ${config.services.postgresql.package}/bin/pg_dump ${db} -U postgres | ${gzip}/bin/gzip -c > ${location}/${db}.gz
+     '';
+ 
+ in
