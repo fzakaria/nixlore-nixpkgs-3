@@ -1,27 +1,27 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchwork-classic : add 2.12.0
-Date: Mon, 18 Jun 2018 16:01:58 +0000
-Message-ID: <42151.rc196133966@nixpkgs.nixlore.dev>
-In-Reply-To: <42151.rc196012195@nixpkgs.nixlore.dev>
-References: <42151@nixpkgs.nixlore.dev> <42151.rc196012195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package & NixOS module for journaldriver
+Date: Mon, 18 Jun 2018 16:02:25 +0000
+Message-ID: <42134.rc196134113@nixpkgs.nixlore.dev>
+In-Reply-To: <42134.rc196128301@nixpkgs.nixlore.dev>
+References: <42134@nixpkgs.nixlore.dev> <42134.rc196128301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42151#discussion_r196133966
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42134#discussion_r196134113
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ssb/patchwork-classic/default.nix b/pkgs/applications/networking/ssb/patchwork-classic/default.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/nixos/modules/services/logging/journaldriver.nix b/nixos/modules/services/logging/journaldriver.nix
+> @@ -0,0 +1,117 @@
 > [...]
+> +        Whether to enable journaldriver to forward journald logs to
+> +        Stackdriver Logging.
+> +      '';
+> +    };
 > +
-> +  sourceRoot = ".";
-> +
-> +  unpackCmd = ''
-> +    ar p "$src" data.tar.xz | tar xJ
-> +  '';
-> +
-> +  buildPhase = ":";
+> +    logLevel = mkOption {
+> +      type = types.string;
+> +      default = "info";
 
-@pSub Done
+The values aren't constrained by an enum in this case, Rust's logging library accepts pretty complex configuration via this environment variable (for example one could enable trace logging for the HTTP client used within while not touching the log-level of the rest of the service).
