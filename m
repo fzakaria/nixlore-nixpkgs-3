@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "CharlesHD" <CharlesHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nexus: allow overriding the package
-Date: Mon, 18 Jun 2018 08:07:44 +0000
-Message-ID: <41909.merged.1529309264@nixpkgs.nixlore.dev>
-In-Reply-To: <41909@nixpkgs.nixlore.dev>
-References: <41909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dozenal: init at version v12010904
+Date: Mon, 18 Jun 2018 08:40:33 +0000
+Message-ID: <41989.c397982723@nixpkgs.nixlore.dev>
+In-Reply-To: <41989@nixpkgs.nixlore.dev>
+References: <41989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41909
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41989#issuecomment-397982723
+X-GitHub-Login: CharlesHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a61c728e5c74b413d20110ae1ea629bf451ea27.
+@GrahamcOfBorg build hdate dozenal
