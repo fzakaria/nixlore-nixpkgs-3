@@ -1,15 +1,27 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add package & NixOS module for journaldriver
-Date: Mon, 18 Jun 2018 17:13:11 +0000
-Message-ID: <42134.c398128054@nixpkgs.nixlore.dev>
-In-Reply-To: <42134@nixpkgs.nixlore.dev>
-References: <42134@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jun 2018 17:24:40 +0000
+Message-ID: <42134.rc196159619@nixpkgs.nixlore.dev>
+In-Reply-To: <42134.rc196126019@nixpkgs.nixlore.dev>
+References: <42134@nixpkgs.nixlore.dev> <42134.rc196126019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42134#issuecomment-398128054
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42134#discussion_r196159619
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactored to use the `DynamicUser` feature in systemd instead of allocating a user explicitly.
+> diff --git a/nixos/modules/services/logging/journaldriver.nix b/nixos/modules/services/logging/journaldriver.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +        set on GCP instances.
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    users.extraUsers.journaldriver = {
+> +      isSystemUser = true;
+
+Very nice! I didn't know of that :o
