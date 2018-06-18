@@ -1,45 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Investigate new meson shared libraries patch
-Date: Mon, 18 Jun 2018 08:50:50 +0000
-Message-ID: <42155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libreoffice-fresh: 6.0.3.2 -> 6.0.4.2 and don't use system xmlsec
+Date: Mon, 18 Jun 2018 08:51:11 +0000
+Message-ID: <42156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42155
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42156
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-https://github.com/mesonbuild/meson/commit/e3757e3d3cf24327c89dd3fc40f6cc933510f676 might be a better fix for https://github.com/NixOS/nixpkgs/issues/31222
+###### Motivation for this change
 
-Will need to check for non-pkgconfig dependencies and other things.
+I have upgraded libreoffice-fresh to its latest upstream version and noticed that some tests have started to break. NixOS uses apparently a new version of xmlsec and LibreOffice is incompatible with it. As such, the second commit disables it.
 
-```patch
-diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index f14f6adf5fe..381a8fc37c0 100644
---- a/pkgs/development/tools/build-managers/meson/default.nix
-+++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3Packages, stdenv, ninja, pkgconfig, targetPlatform, writeTextDir, substituteAll }: let
-+{ lib, fetchpatch, python3Packages, stdenv, ninja, pkgconfig, targetPlatform, writeTextDir, substituteAll }: let
-   targetPrefix = lib.optionalString stdenv.isCross
-                    (targetPlatform.config + "-");
- in python3Packages.buildPythonApplication rec {
-@@ -38,9 +38,9 @@ in python3Packages.buildPythonApplication rec {
-     # are not as predictable, therefore we need to keep them in the RPATH.
-     # At the moment we are keeping the paths starting with /nix/store.
-     # https://github.com/NixOS/nixpkgs/issues/31222#issuecomment-365811634
--    (substituteAll {
--      src = ./fix-rpath.patch;
--      inherit (builtins) storeDir;
-+    (fetchpatch {
-+      url = https://github.com/mesonbuild/meson/commit/e3757e3d3cf24327c89dd3fc40f6cc933510f676.patch;
-+      sha256 = "0iiwp2vvf0rlfibd9wyq59c3ln4akzr4sz3smq1bwwaq5yszlgi7";
-     })
-   ];
- 
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42155
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42156
+base-commit: 2f907d5ba194063d7648bd606f0ca45b4df883cc
