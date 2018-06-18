@@ -1,33 +1,31 @@
-From: "Victor Shlein" <kisik21@users.noreply.github.com>
+From: "kisik21" <kisik21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/stage-1: added f2fs-tools' tools for resizing
-Date: Mon, 18 Jun 2018 22:27:32 +0000
-Message-ID: <42183.patch.b44d3045421b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/stage-1: fixed if-else block
+Date: Mon, 18 Jun 2018 22:27:33 +0000
+Message-ID: <42183.patch.0b9b7be5bfb8@nixpkgs.nixlore.dev>
 In-Reply-To: <42183@nixpkgs.nixlore.dev>
 References: <42183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183/commits/b44d3045421bfd9857a4cecae4250e88a973f015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183/commits/0b9b7be5bfb85fc549146a36130cdd874a2381af
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/stage-1.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/modules/system/boot/stage-1-init.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 55bb6d3449c5..21f2fdb41582 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -126,6 +126,10 @@ let
-       ${optionalString (any (fs: fs.autoResize) fileSystems) ''
-         # We need mke2fs in the initrd.
-         copy_bin_and_libs ${pkgs.e2fsprogs}/sbin/resize2fs
-+        # Copy also f2fs-tools' fsck and resize
-+        # TODO: separate these in case no f2fs fs are present
-+        copy_bin_and_libs ${pkgs.f2fs-tools}/sbin/fsck.f2fs
-+        copy_bin_and_libs ${pkgs.f2fs-tools}/sbin/resize.f2fs
-       ''}
- 
-       # Copy secrets if needed.
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index 227ab4500025..f2084842db8c 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -336,7 +336,7 @@ mountFS() {
+                 echo "resizing $device..."
+                 e2fsck -fp "$device"
+                 resize2fs "$device"
+-            else [ "$fsType" = f2fs ]; then
++            elif [ "$fsType" = f2fs ]; then
+                 echo "resizing $device..."
+                 fsck.f2fs -fp "$device"
+                 resize.f2fs "$device" 
