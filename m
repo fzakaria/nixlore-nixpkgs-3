@@ -1,15 +1,15 @@
-From: "CharlesHD" <CharlesHD@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dozenal: init at version v12010904
-Date: Mon, 18 Jun 2018 08:40:33 +0000
-Message-ID: <41989.c397982723@nixpkgs.nixlore.dev>
-In-Reply-To: <41989@nixpkgs.nixlore.dev>
-References: <41989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Crystal: 0.24.2 -> 0.25.0
+Date: Mon, 18 Jun 2018 09:10:17 +0000
+Message-ID: <41834.merged.1529313017@nixpkgs.nixlore.dev>
+In-Reply-To: <41834@nixpkgs.nixlore.dev>
+References: <41834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41989#issuecomment-397982723
-X-GitHub-Login: CharlesHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41834
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build hdate dozenal
+Merged into master as 0eee2f746f73a0a46faec9f0e6ff14c06359a9af.
