@@ -1,27 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] range-v3: 0.3.5 -> 0.3.6
-Date: Mon, 18 Jun 2018 23:43:29 +0000
-Message-ID: <42188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] range-v3: 0.3.5 -> 0.3.6
+Date: Mon, 18 Jun 2018 23:43:30 +0000
+Message-ID: <42188.patch.e8acdccfb167@nixpkgs.nixlore.dev>
+In-Reply-To: <42188@nixpkgs.nixlore.dev>
+References: <42188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42188/commits/e8acdccfb16734319b07e3b8abb2daf38d240b2c
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/range-v3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42188
-base-commit: 1f8f89d309eeebfe00b25c30cc9dca103f3d8b47
+diff --git a/pkgs/development/libraries/range-v3/default.nix b/pkgs/development/libraries/range-v3/default.nix
+index bddda1dff552..cd981f8947aa 100644
+--- a/pkgs/development/libraries/range-v3/default.nix
++++ b/pkgs/development/libraries/range-v3/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "range-v3-${version}";
+-  version = "0.3.5";
++  version = "0.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "ericniebler";
+     repo = "range-v3";
+     rev = version;
+-    sha256 = "00bwm7n3wyf49xpr7zjhm08dzwx3lwibgafi6isvfls3dhk1m4kp";
++    sha256 = "050h9pa57kd57l73njxpjb331snybddl29x2vpy5ycygvqiw8kcp";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
