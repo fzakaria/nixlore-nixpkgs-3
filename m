@@ -1,33 +1,34 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-18.03/pgbackup: Fix bug in postgresql-backup module that causes pg_dump to fail
-Date: Mon, 18 Jun 2018 22:12:43 +0000
-Message-ID: <42182.patch.508477f076b2@nixpkgs.nixlore.dev>
-In-Reply-To: <42182@nixpkgs.nixlore.dev>
-References: <42182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/stage-1, nixos/f2fs: added F2FS resizing
+Date: Mon, 18 Jun 2018 22:27:30 +0000
+Message-ID: <42183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42182/commits/508477f076b23a7d332e91f899b61e035b473b54
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run pg_dump as postgres super user instead of root.
-See https://github.com/NixOS/nixpkgs/issues/41388
----
- nixos/modules/services/backup/postgresql-backup.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Adding F2FS resize support like with ext* filesystems in stage1.
 
-diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-index 4a5ebebc682e..978eeccd3573 100644
---- a/nixos/modules/services/backup/postgresql-backup.nix
-+++ b/nixos/modules/services/backup/postgresql-backup.nix
-@@ -9,7 +9,7 @@ let
- 
-   postgresqlBackupCron = db:
-     ''
--      ${config.services.postgresqlBackup.period} root ${config.services.postgresql.package}/bin/pg_dump ${db} | ${gzip}/bin/gzip -c > ${location}/${db}.gz
-+      ${config.services.postgresqlBackup.period} root ${config.services.postgresql.package}/bin/pg_dump ${db} -U postgres | ${gzip}/bin/gzip -c > ${location}/${db}.gz
-     '';
- 
- in
+###### Motivation for this change
+F2FS is used on Raspberry Pi-like devices to enhance SD card performance. Allowing F2FS resizing would help in automatic deploying of SD card images without a Linux box to resize the file system offline.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42183
+base-commit: 06ab7d8e5981eb33f7c4b4197420a9ea8f72c3d1
