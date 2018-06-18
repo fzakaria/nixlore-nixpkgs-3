@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC] linux: translate config to structured config
-Date: Mon, 18 Jun 2018 08:15:50 +0000
-Message-ID: <41393.c397976360@nixpkgs.nixlore.dev>
+Date: Mon, 18 Jun 2018 08:55:05 +0000
+Message-ID: <41393.c397986519@nixpkgs.nixlore.dev>
 In-Reply-To: <41393@nixpkgs.nixlore.dev>
 References: <41393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41393#issuecomment-397976360
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41393#issuecomment-397986519
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41393&attempt_id=7a9fd5bb-882c-4fcf-9026-0b85360c582d)
-
-Attempted: linux
-
-Partial log (click to expand)
-```
-/nix/store/cv3cfq0axhlcqg0khw1lrxddxsg03nyb-linux-4.14.50
-```
+I've updated common-config to reflect all the changes since copumpkin PRs and was able to compile 4.17. I updated the initial message too, removing out of scope changes. It should be ready for review (apart from the messy history)
