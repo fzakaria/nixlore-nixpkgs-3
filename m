@@ -1,15 +1,33 @@
-From: "stepcut" <stepcut@users.noreply.github.com>
+From: "dje4321" <dje4321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcWithPackages fail with ghcjs-ng because it can't write to /nix/store
-Date: Mon, 18 Jun 2018 03:43:28 +0000
-Message-ID: <42070.c397934638@nixpkgs.nixlore.dev>
-In-Reply-To: <42070@nixpkgs.nixlore.dev>
-References: <42070@nixpkgs.nixlore.dev>
+Subject: Grub Default only supports signed integers
+Date: Mon, 18 Jun 2018 06:38:08 +0000
+Message-ID: <42152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42070#issuecomment-397934638
-X-GitHub-Login: stepcut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42152
+X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the root cause of this problem is that the libraries like `time, base, pretty`, etc are being installed in `libexec` but the extra packages added by `ghcWithPackages` are being installed in `lib` and the `package.conf.d` is only looking in one of those locations. I have a work-around hack which I will post when I get a chance.
+## Issue description
+boot.loader.grub.default only supports signed integers. Using "saved" inplace of the integer is supported by grub to boot the previously booted OS
+http://www.gnu.org/software/grub/manual/grub/grub.html#Simple-configuration
+
+### Steps to reproduce
+Set `boot.loader.grub.default = "saved";` in your nixos config
+
+## Technical details
+
+Output of `nix-shell -p nix-info --run "nix-info -m"`
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.48, NixOS, 18.09pre142796.4b649a99d84 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42152
