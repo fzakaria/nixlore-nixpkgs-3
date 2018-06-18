@@ -1,74 +1,27 @@
-From: "Jamey Sharp" <jamey@minilop.net>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjdk: fix build for !enableGnome2
-Date: Mon, 18 Jun 2018 23:07:34 +0000
-Message-ID: <42187.patch.f1c3a610b240@nixpkgs.nixlore.dev>
-In-Reply-To: <42187@nixpkgs.nixlore.dev>
-References: <42187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] range-v3: 0.3.5 -> 0.3.6
+Date: Mon, 18 Jun 2018 23:43:29 +0000
+Message-ID: <42188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42187/commits/f1c3a610b2404bf00e9a2ff86b63001b781d816b
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42188
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This OpenJDK packaging has a headless build configuration controlled by
-the `minimal` flag, which is regularly build-tested by Hydra, and a
-non-headless configuration based on pure Xlib libraries without Gnome
-features, which is not normally tested.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Sometime before OpenJDK 8, the !enableGnome2 case broke, because it
-needs to link against libXrandr but that wasn't included in the
-buildInputs.
-
-If this patch is backported to NixOS 18.03 or earlier, the same fix
-needs to be applied to OpenJDK 9.
-
-I have tested OpenJDK versions 8, 9, and 10, but not any other versions.
 ---
- pkgs/development/compilers/openjdk/10.nix | 4 ++--
- pkgs/development/compilers/openjdk/8.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/10.nix b/pkgs/development/compilers/openjdk/10.nix
-index 7882fa49b07e..2c76d59512b6 100644
---- a/pkgs/development/compilers/openjdk/10.nix
-+++ b/pkgs/development/compilers/openjdk/10.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchurl, bash, cpio, pkgconfig, file, which, unzip, zip, cups, freetype
- , alsaLib, bootjdk, cacert, perl, liberation_ttf, fontconfig, zlib, lndir
--, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama, libXcursor
-+, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama, libXcursor, libXrandr
- , libjpeg, giflib
- , setJavaClassPath
- , minimal ? false
-@@ -36,7 +36,7 @@ let
-     buildInputs = [
-       cpio file which unzip zip perl bootjdk zlib cups freetype alsaLib
-       libjpeg giflib libX11 libICE libXext libXrender libXtst libXt libXtst
--      libXi libXinerama libXcursor lndir fontconfig
-+      libXi libXinerama libXcursor libXrandr lndir fontconfig
-     ] ++ lib.optionals (!minimal && enableGnome2) [
-       gtk3 gnome_vfs GConf glib
-     ];
-diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
-index 9db5e8ba23c9..57771e383279 100644
---- a/pkgs/development/compilers/openjdk/8.nix
-+++ b/pkgs/development/compilers/openjdk/8.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchurl, bash, cpio, pkgconfig, file, which, unzip, zip, cups, freetype
- , alsaLib, bootjdk, cacert, perl, liberation_ttf, fontconfig, zlib, lndir
--, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama, libXcursor
-+, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama, libXcursor, libXrandr
- , libjpeg, giflib
- , setJavaClassPath
- , minimal ? false
-@@ -70,7 +70,7 @@ let
-     buildInputs = [
-       cpio file which unzip zip perl bootjdk zlib cups freetype alsaLib
-       libjpeg giflib libX11 libICE libXext libXrender libXtst libXt libXtst
--      libXi libXinerama libXcursor lndir fontconfig
-+      libXi libXinerama libXcursor libXrandr lndir fontconfig
-     ] ++ lib.optionals (!minimal && enableGnome2) [
-       gtk2 gnome_vfs GConf glib
-     ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42188
+base-commit: 1f8f89d309eeebfe00b25c30cc9dca103f3d8b47
