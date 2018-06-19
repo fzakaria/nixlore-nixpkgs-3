@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.caja-extensions: 1.20.0 -> 1.20.1
-Date: Tue, 19 Jun 2018 23:28:47 +0000
-Message-ID: <42284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.caja-extensions: 1.20.0 -> 1.20.1
+Date: Tue, 19 Jun 2018 23:28:48 +0000
+Message-ID: <42284.patch.54aec3054bbe@nixpkgs.nixlore.dev>
+In-Reply-To: <42284@nixpkgs.nixlore.dev>
+References: <42284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42284/commits/54aec3054bbe425bcf6d4e2c07fb16ad35330613
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/1m1zknl4rxcnkkbqhd0ks341bh2ghl0y-caja-extensions-1.20.1
 - directory tree listing: https://gist.github.com/6344a0c82a50b4091f71ada2afdffb14
 - du listing: https://gist.github.com/e7f39d01f373332636f3b0e47953fb4c
-
-
-meta.description for mate.caja-extensions is: '"Set of extensions for Caja file manager"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 54aec3054bbe425bcf6d4e2c07fb16ad35330613 && nix-shell --pure -I nixpkgs=. -p mate.caja-extensions
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42284
-base-commit: 98eefba1906e8333d17f537d2b059362027f6660
+ pkgs/desktops/mate/caja-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/caja-extensions/default.nix b/pkgs/desktops/mate/caja-extensions/default.nix
+index 3383847f16c6..cd47f7b62b4f 100644
+--- a/pkgs/desktops/mate/caja-extensions/default.nix
++++ b/pkgs/desktops/mate/caja-extensions/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "caja-extensions-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1abi7s31mx7v8x0f747bmb3s8hrv8fv007pflv2n545yvn0m1dpj";
++    sha256 = "01k7c3gw6rfd7vlch61zig22bvz40wlnalc5p3rz4d9i98fr643n";
+   };
+ 
+   nativeBuildInputs = [
