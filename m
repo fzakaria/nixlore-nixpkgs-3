@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcmidi: 2018.05.02 -> 2018.06.13
-Date: Tue, 19 Jun 2018 23:24:50 +0000
-Message-ID: <42283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcmidi: 2018.05.02 -> 2018.06.13
+Date: Tue, 19 Jun 2018 23:24:51 +0000
+Message-ID: <42283.patch.48ef02ac9936@nixpkgs.nixlore.dev>
+In-Reply-To: <42283@nixpkgs.nixlore.dev>
+References: <42283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42283/commits/48ef02ac9936e612d8b71aca1a4b459fda21b230
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,25 @@ These checks were done:
 - 0 of 7 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/1bacbc0e094f32d6579ecca45ec92dc1
 - du listing: https://gist.github.com/8b31f54a9e4b0cda7274d402fe6eda18
-
-
-meta.description for abcmidi is: '"Utilities for converting between abc and MIDI"'.
-
-cc @dotlambda for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 48ef02ac9936e612d8b71aca1a4b459fda21b230 && nix-shell --pure -I nixpkgs=. -p abcmidi
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42283
-base-commit: 98eefba1906e8333d17f537d2b059362027f6660
+ pkgs/tools/audio/abcmidi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
+index a0e7b1f906c9..46b4ada3d573 100644
+--- a/pkgs/tools/audio/abcmidi/default.nix
++++ b/pkgs/tools/audio/abcmidi/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "abcMIDI-${version}";
+-  version = "2018.05.02";
++  version = "2018.06.13";
+ 
+   src = fetchzip {
+     url = "http://ifdo.ca/~seymour/runabc/${name}.zip";
+-    sha256 = "0pva0kwkwdrq4mfgiz389dhaqv66csqjaddirzxmhvvi6qji5d24";
++    sha256 = "0mmr0wfdwx9vfz17gp0arspv835l5gka78hm5hkri4h3cvxpflfy";
+   };
+ 
+   # There is also a file called "makefile" which seems to be preferred by the standard build phase
