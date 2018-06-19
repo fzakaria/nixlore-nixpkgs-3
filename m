@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fnotifystat: 0.02.00 -> 0.02.01
-Date: Tue, 19 Jun 2018 20:17:36 +0000
-Message-ID: <42271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fnotifystat: 0.02.00 -> 0.02.01
+Date: Tue, 19 Jun 2018 20:17:37 +0000
+Message-ID: <42271.patch.cb1fcff6a0c0@nixpkgs.nixlore.dev>
+In-Reply-To: <42271@nixpkgs.nixlore.dev>
+References: <42271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42271/commits/cb1fcff6a0c05842e2a99babbf392e6a6f76e5b3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,24 @@ These checks were done:
 - found 0.02.01 with grep in /nix/store/bhgmqgb2378111cih2i66xxw8hs437cg-fnotifystat-0.02.01
 - directory tree listing: https://gist.github.com/403bc6fa2fa6447782c088789925dbfa
 - du listing: https://gist.github.com/a24a28895d12487f43e6b23117868c75
-
-
-meta.description for fnotifystat is: '"File activity monitoring tool"'.
-
-cc @womfoo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout cb1fcff6a0c05842e2a99babbf392e6a6f76e5b3 && nix-shell --pure -I nixpkgs=. -p fnotifystat
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42271
-base-commit: 912e60f9294f263d3bfa3847cc33be86cbd58b1f
+ pkgs/os-specific/linux/fnotifystat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/fnotifystat/default.nix b/pkgs/os-specific/linux/fnotifystat/default.nix
+index d49d01158229..eb87d8aa7251 100644
+--- a/pkgs/os-specific/linux/fnotifystat/default.nix
++++ b/pkgs/os-specific/linux/fnotifystat/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fnotifystat-${version}";
+-  version = "0.02.00";
++  version = "0.02.01";
+   src = fetchurl {
+     url = "http://kernel.ubuntu.com/~cking/tarballs/fnotifystat/fnotifystat-${version}.tar.gz";
+-    sha256 = "0sfzmggfhhhp3vxn1s61b5bacr2hz6r7y699n3nysdciaa2scgdq";
++    sha256 = "18p6rqb3bhs2ih6mnp57j0cyawjm0iwky6y3ays54alkxqaz8gmx";
+   };
+   installFlags = [ "DESTDIR=$(out)" ];
+   postInstall = ''
