@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasso: 2.5.1 -> 2.6.0
-Date: Tue, 19 Jun 2018 18:05:02 +0000
-Message-ID: <42252.c398491990@nixpkgs.nixlore.dev>
-In-Reply-To: <42252@nixpkgs.nixlore.dev>
-References: <42252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcgi: 0.10.5 -> 0.10.6
+Date: Tue, 19 Jun 2018 18:11:05 +0000
+Message-ID: <42251.c398493770@nixpkgs.nixlore.dev>
+In-Reply-To: <42251@nixpkgs.nixlore.dev>
+References: <42251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42252#issuecomment-398491990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42251#issuecomment-398493770
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42252&attempt_id=0b3abec1-d165-4a8d-b8cc-d82dee75303b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42251&attempt_id=3b6d628b-c92b-4d8f-9126-32a6fe897640)
 
-Attempted: lasso
+Attempted: kcgi
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/build/lasso-2.6.0'
-make[1]: Leaving directory '/build/lasso-2.6.0'
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0
-shrinking /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0/lib/liblasso.so.3.13.0
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0/lib
-patching script interpreter paths in /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0
-checking for references to /build in /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0...
+/nix/store/zfgvy8w6832756z0mybwrpxznnr39pqg-kcgi-0.10.6
 ```
