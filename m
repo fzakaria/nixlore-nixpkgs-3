@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libodfgen: 0.1.6 -> 0.1.7
-Date: Tue, 19 Jun 2018 14:58:15 +0000
-Message-ID: <42246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libodfgen: 0.1.6 -> 0.1.7
+Date: Tue, 19 Jun 2018 14:58:16 +0000
+Message-ID: <42246.patch.d52b4db7be92@nixpkgs.nixlore.dev>
+In-Reply-To: <42246@nixpkgs.nixlore.dev>
+References: <42246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42246/commits/d52b4db7be926336cc123c62f19c62145d290f2f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.1.7 with grep in /nix/store/9ngbm7b2sd2zvagliqnlgvx892ay7wm9-libodfgen-0.1.7
 - directory tree listing: https://gist.github.com/6a8d890d4d5134b3b823c052014dfbd6
 - du listing: https://gist.github.com/294321ff72a9aa97f89b6941ab62412d
-
-
-meta.description for libodfgen is: '"A base library for generating ODF documents"'.
-
-cc @7c6f434c for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d52b4db7be926336cc123c62f19c62145d290f2f && nix-shell --pure -I nixpkgs=. -p libodfgen
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42246
-base-commit: 0f22d08e4f360b2a84411277512c458e4e34734b
+ pkgs/development/libraries/libodfgen/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libodfgen/default.nix b/pkgs/development/libraries/libodfgen/default.nix
+index 8a3e22ef31f7..54f1d2617287 100644
+--- a/pkgs/development/libraries/libodfgen/default.nix
++++ b/pkgs/development/libraries/libodfgen/default.nix
+@@ -3,11 +3,11 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="libodfgen";
+-    version="0.1.6";
++    version="0.1.7";
+     name="${baseName}-${version}";
+-    hash="1sdr42f0bigip14zhs51m0zdwwzzl1mwmk882l4khpph8jmi1ch3";
+-    url="mirror://sourceforge/project/libwpd/libodfgen/libodfgen-0.1.6/libodfgen-0.1.6.tar.xz";
+-    sha256="1sdr42f0bigip14zhs51m0zdwwzzl1mwmk882l4khpph8jmi1ch3";
++    hash="0cdq48wlpp8m0qmndybv64r0m4vh0qsqx69cn6ms533cjlgljgij";
++    url="mirror://sourceforge/project/libwpd/libodfgen/libodfgen-0.1.7/libodfgen-0.1.7.tar.xz";
++    sha256="0cdq48wlpp8m0qmndybv64r0m4vh0qsqx69cn6ms533cjlgljgij";
+   };
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
