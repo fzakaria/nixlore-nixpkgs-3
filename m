@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] facter: 3.11.1 -> 3.11.2
-Date: Tue, 19 Jun 2018 20:25:32 +0000
-Message-ID: <42273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] facter: 3.11.1 -> 3.11.2
+Date: Tue, 19 Jun 2018 20:25:33 +0000
+Message-ID: <42273.patch.069fcac8e97f@nixpkgs.nixlore.dev>
+In-Reply-To: <42273@nixpkgs.nixlore.dev>
+References: <42273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42273/commits/069fcac8e97f850abd8ac1eab7415f653909f63d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,24 @@ These checks were done:
 - found 3.11.2 with grep in /nix/store/43wfvrm16zbavj23qayzi4606j7wh9nn-facter-3.11.2
 - directory tree listing: https://gist.github.com/07d089dc58aa8bd7724d6a0ad86a2e47
 - du listing: https://gist.github.com/29155cb587017ccf8205dbc6856e6c2a
-
-
-meta.description for facter is: '"A system inventory tool"'.
-
-cc @womfoo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 069fcac8e97f850abd8ac1eab7415f653909f63d && nix-shell --pure -I nixpkgs=. -p facter
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42273
-base-commit: dc6484e366021b515207a61fc1517359be872bca
+ pkgs/tools/system/facter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/facter/default.nix b/pkgs/tools/system/facter/default.nix
+index 22c25bfd567a..a88cca41fa63 100644
+--- a/pkgs/tools/system/facter/default.nix
++++ b/pkgs/tools/system/facter/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "facter-${version}";
+-  version = "3.11.1";
++  version = "3.11.2";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "10ai59vyx1ssb3jyfwnmi4y5kchlnbi7vn7wbax36pa90l1j7jqk";
++    sha256 = "0sxxd05r7ika2m4p76kld1xclyi8yf4b79gb86084m1rcv692ap1";
+     rev = version;
+     repo = "facter";
+     owner = "puppetlabs";
