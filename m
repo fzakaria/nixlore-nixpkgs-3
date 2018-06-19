@@ -1,55 +1,31 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nethack cannot open file perm
-Date: Tue, 19 Jun 2018 20:19:26 +0000
-Message-ID: <42272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Platformio: 3.5.2 -> 3.5.3 and fix for click dependency
+Date: Tue, 19 Jun 2018 20:21:02 +0000
+Message-ID: <42254.c398532185@nixpkgs.nixlore.dev>
+In-Reply-To: <42254@nixpkgs.nixlore.dev>
+References: <42254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42272
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42254#issuecomment-398532185
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42254&attempt_id=4a52be40-f4da-4ff8-a463-c76196390ec6)
 
-When starting nethack, I'm greeted by:
+Attempted: platformio
 
+Partial log (click to expand)
 ```
-NetHack, Copyright 1985-2015
-         By Stichting Mathematisch Centrum and M. Stephenson.
-         Version 3.6.0 Unix, built Apr  8 16:04:14 2018.
-         See license for details.
-Cannot open file perm. This is a program bug.
-Waiting for release of fcntl lock on perm. (9 retries left).
-Waiting for release of fcntl lock on perm. (8 retries left).
-Waiting for release of fcntl lock on perm. (7 retries left).
-Waiting for release of fcntl lock on perm. (6 retries left).
-Waiting for release of fcntl lock on perm. (5 retries left).
-Waiting for release of fcntl lock on perm. (4 retries left).
-Waiting for release of fcntl lock on perm. (3 retries left).
-Waiting for release of fcntl lock on perm. (2 retries left).
-Waiting for release of fcntl lock on perm. (1 retries left).
-Waiting for release of fcntl lock on perm. (0 retries left).
-I give up.  Sorry.
-Some other process has an unnatural grip on perm.
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
 
-Hit space to continue: 
+OK
+building '/nix/store/scwsavig4w0x63ca87myl8inlzgy4vqh-platformio-usr-multi.drv'...
+created 933 symlinks in user environment
+building '/nix/store/7v73qvr29m8akfm40wds88f80frkihjd-platformio-fhs.drv'...
+building '/nix/store/b6mx6bj0frhfw9b4a3vqcmrd04laqiqm-platformio-init.drv'...
+building '/nix/store/ly1v1f0v62s912fj41zwlqmcb1q2z5hw-platformio.drv'...
+/nix/store/gs07j3180fvhahz49i0hr8ygh2c1574v-platformio
 ```
-
-### Steps to reproduce
-
-`nix-shell -p nethack --run nethack`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.48, NixOS, 18.09pre142796.4b649a99d84 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(philipp): `"nixpkgs-18.09pre140731.c29d2fde74d"`
- - channels(root): `"nixos"`
- - nixpkgs: `/home/philipp/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42272
