@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] toot: 0.17.1 -> 0.18.0
-Date: Tue, 19 Jun 2018 04:32:12 +0000
-Message-ID: <42203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] toot: 0.17.1 -> 0.18.0
+Date: Tue, 19 Jun 2018 04:32:13 +0000
+Message-ID: <42203.patch.34a442229adf@nixpkgs.nixlore.dev>
+In-Reply-To: <42203@nixpkgs.nixlore.dev>
+References: <42203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42203/commits/34a442229adfba6c93b286bf7717f432a9d4e2dc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +26,28 @@ These checks were done:
 - found 0.18.0 with grep in /nix/store/bhs5n438kn33h9v1r27m27zb27z0pvmw-toot-0.18.0
 - directory tree listing: https://gist.github.com/a202deb57487abab3f68139efcdf7e07
 - du listing: https://gist.github.com/fffb680bbb26f7e0ff4956e000c89985
-
-
-meta.description for toot is: '"Mastodon CLI interface"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 34a442229adfba6c93b286bf7717f432a9d4e2dc && nix-shell --pure -I nixpkgs=. -p toot
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42203
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/applications/misc/toot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/toot/default.nix b/pkgs/applications/misc/toot/default.nix
+index e282e752b318..0fa0495cedac 100644
+--- a/pkgs/applications/misc/toot/default.nix
++++ b/pkgs/applications/misc/toot/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, python3Packages }:
+ 
+ python3Packages.buildPythonApplication rec {
+-  version = "0.17.1";
++  version = "0.18.0";
+   name    = "toot-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "ihabunek";
+     repo   = "toot";
+     rev    = "${version}";
+-    sha256 = "05fzsakm089bn03z8gip6yp4xfmwa054v40x2f3gqpl04r504gis";
++    sha256 = "0snvxn7ifbkrdnml66pdna7vny3qa0s6gcjjz69s7scc0razwrh8";
+   };
+ 
+   checkInputs = with python3Packages; [ pytest ];
