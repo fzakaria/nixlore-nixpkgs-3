@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.marco: 1.20.1 -> 1.20.2
-Date: Tue, 19 Jun 2018 11:52:47 +0000
-Message-ID: <42229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.marco: 1.20.1 -> 1.20.2
+Date: Tue, 19 Jun 2018 11:52:48 +0000
+Message-ID: <42229.patch.75dc4a5b67c4@nixpkgs.nixlore.dev>
+In-Reply-To: <42229@nixpkgs.nixlore.dev>
+References: <42229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42229/commits/75dc4a5b67c4cecc75f99c5f26bcac3d4958c4c3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,25 +32,25 @@ These checks were done:
 - found 1.20.2 with grep in /nix/store/3d7i93si0k0hw4rnizj1wbfxc05p0rib-marco-1.20.2
 - directory tree listing: https://gist.github.com/5f84e537102f55b7305fa05523d6ae45
 - du listing: https://gist.github.com/0c776c9cc3cd0b81c377dca02c0ce516
-
-
-meta.description for mate.marco is: '"MATE default window manager"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 75dc4a5b67c4cecc75f99c5f26bcac3d4958c4c3 && nix-shell --pure -I nixpkgs=. -p mate.marco
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42229
-base-commit: 9424664a91c42719ac62539fefe0cf5c2f843806
+ pkgs/desktops/mate/marco/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
+index 42c74aa1173d..c1c6d96688ba 100644
+--- a/pkgs/desktops/mate/marco/default.nix
++++ b/pkgs/desktops/mate/marco/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "marco-${version}";
+-  version = "1.20.1";
++  version = "1.20.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1qnx47aibvl00qaf1jik457cwncxb71pf5pd1m3gdg7ky61ljkm4";
++    sha256 = "1fn0yfqjp44gr4kly96qjsd73x06z1xyw6bpyhh09kdqwd80rgiy";
+   };
+ 
+   nativeBuildInputs = [
