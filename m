@@ -1,24 +1,31 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Improve import handling
-Date: Tue, 19 Jun 2018 20:41:22 +0000
-Message-ID: <42269.rc196570792@nixpkgs.nixlore.dev>
-In-Reply-To: <42269.rc196559406@nixpkgs.nixlore.dev>
-References: <42269@nixpkgs.nixlore.dev> <42269.rc196559406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventstat: 0.04.03 -> 0.04.04
+Date: Tue, 19 Jun 2018 20:43:10 +0000
+Message-ID: <42270.c398538843@nixpkgs.nixlore.dev>
+In-Reply-To: <42270@nixpkgs.nixlore.dev>
+References: <42270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42269#discussion_r196570792
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42270#issuecomment-398538843
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -58,6 +58,26 @@ let
->  
->    snapshotNames = [ "frequent" "hourly" "daily" "weekly" "monthly" ];
->  
-> +  importLib = {pool, cfgZfs}: ''
-> +    zpool_cmd="${packages.zfsUser}/sbin/zpool"
-> +    awk_cmd="${pkgs.gawk}/bin/awk"
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42270&attempt_id=c21387e6-d7f6-4819-9b01-0fb7484efc50)
 
-...false, again. I'll get back to this when I'm more awake, but it happens independently of the awk selection.
+Attempted: eventstat
+
+Partial log (click to expand)
+```
+cp eventstat.8.gz /nix/store/xfvwn0yf0mpld989r1812nnym48ly9ls-eventstat-0.04.04/usr/share/man/man8
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xfvwn0yf0mpld989r1812nnym48ly9ls-eventstat-0.04.04
+shrinking /nix/store/xfvwn0yf0mpld989r1812nnym48ly9ls-eventstat-0.04.04/bin/eventstat
+gzipping man pages under /nix/store/xfvwn0yf0mpld989r1812nnym48ly9ls-eventstat-0.04.04/share/man/
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xfvwn0yf0mpld989r1812nnym48ly9ls-eventstat-0.04.04/bin
+patching script interpreter paths in /nix/store/xfvwn0yf0mpld989r1812nnym48ly9ls-eventstat-0.04.04
+checking for references to /build in /nix/store/xfvwn0yf0mpld989r1812nnym48ly9ls-eventstat-0.04.04...
+/nix/store/xfvwn0yf0mpld989r1812nnym48ly9ls-eventstat-0.04.04
+```
