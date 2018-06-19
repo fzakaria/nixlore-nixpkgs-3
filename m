@@ -1,31 +1,55 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eventstat: 0.04.03 -> 0.04.04
-Date: Tue, 19 Jun 2018 20:43:21 +0000
-Message-ID: <42270.c398538905@nixpkgs.nixlore.dev>
-In-Reply-To: <42270@nixpkgs.nixlore.dev>
-References: <42270@nixpkgs.nixlore.dev>
+Subject: webpack CLI requires webpack-cli
+Date: Tue, 19 Jun 2018 20:45:13 +0000
+Message-ID: <42275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42270#issuecomment-398538905
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42275
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42270&attempt_id=48b92167-374d-43a2-8e8f-20d1ffbe56d6)
+## Issue description
 
-Attempted: eventstat
+I can't use `nodePackages.webpack`, as the CLI is split into `webpack-cli`, which is not available in nixpkgs.
 
-Partial log (click to expand)
+### Steps to reproduce
+
 ```
-cp eventstat.8.gz /nix/store/8maki50gwqm08fzrrw4nnnfr6alvqzr8-eventstat-0.04.04/usr/share/man/man8
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8maki50gwqm08fzrrw4nnnfr6alvqzr8-eventstat-0.04.04
-shrinking /nix/store/8maki50gwqm08fzrrw4nnnfr6alvqzr8-eventstat-0.04.04/bin/eventstat
-gzipping man pages under /nix/store/8maki50gwqm08fzrrw4nnnfr6alvqzr8-eventstat-0.04.04/share/man/
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8maki50gwqm08fzrrw4nnnfr6alvqzr8-eventstat-0.04.04/bin
-patching script interpreter paths in /nix/store/8maki50gwqm08fzrrw4nnnfr6alvqzr8-eventstat-0.04.04
-checking for references to /build in /nix/store/8maki50gwqm08fzrrw4nnnfr6alvqzr8-eventstat-0.04.04...
-/nix/store/8maki50gwqm08fzrrw4nnnfr6alvqzr8-eventstat-0.04.04
+> nix run nixpkgs.nodePackages.webpack nixpkgs.nodePackages.npm
+$ webpack
+$ webpack 
+The CLI moved into a separate package: webpack-cli
+Would you like to install webpack-cli? (That will run npm install -D webpack-cli) (yes/NO)yes
+npm WARN awesome-typescript-loader@5.1.1 requires a peer of typescript@^2.7 but none is installed. You must install peer dependencies yourself.
+npm WARN webpack-cli@3.0.8 requires a peer of webpack@^4.x.x but none is installed. You must install peer dependencies yourself.
+npm WARN react-nodes@0.0.1 No repository field.
+
++ webpack-cli@3.0.8
+added 76 packages from 32 contributors in 9.471s
+[+] no known vulnerabilities found [1180 packages audited]
+
+{ Error: Cannot find module 'webpack-cli'
+    at Function.Module._resolveFilename (module.js:476:15)
+    at Function.Module._load (module.js:424:25)
+    at Module.require (module.js:504:17)
+    at require (internal/module.js:20:19)
+    at runCommand.then.result (/nix/store/x96639940sdbv2cpky54pf4xby51jvnl-node-webpack-4.8.3/lib/node_modules/webpack/bin/webpack.js:62:14)
+    at process._tickCallback (internal/process/next_tick.js:109:7) code: 'MODULE_NOT_FOUND' }
+
 ```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.42, NixOS, 18.09pre140682.5da85431fb1 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(root): `"nixos-18.09pre142796.4b649a99d84"`
+ - channels(kai): `"nixos-18.09pre139651.6db7f92cc2a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42275
