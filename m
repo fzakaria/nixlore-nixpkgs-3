@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adapta-gtk-theme: 3.93.1.18 -> 3.93.1.22
-Date: Tue, 19 Jun 2018 23:36:11 +0000
-Message-ID: <42285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adapta-gtk-theme: 3.93.1.18 -> 3.93.1.22
+Date: Tue, 19 Jun 2018 23:36:12 +0000
+Message-ID: <42285.patch.39f01c1a8bc1@nixpkgs.nixlore.dev>
+In-Reply-To: <42285@nixpkgs.nixlore.dev>
+References: <42285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42285/commits/39f01c1a8bc1ea4c78f3bf1f97159d245b393f61
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,27 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/e6801ef270b37b8b69012340d257786e
 - du listing: https://gist.github.com/50a1c6c1c9f0e79a349f8b5a83d10300
-
-
-meta.description for adapta-gtk-theme is: '"An adaptive Gtk+ theme based on Material Design Guidelines"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 39f01c1a8bc1ea4c78f3bf1f97159d245b393f61 && nix-shell --pure -I nixpkgs=. -p adapta-gtk-theme
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42285
-base-commit: 98eefba1906e8333d17f537d2b059362027f6660
+ pkgs/misc/themes/adapta/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
+index 372efec785d3..c7033bba4b67 100644
+--- a/pkgs/misc/themes/adapta/default.nix
++++ b/pkgs/misc/themes/adapta/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "adapta-gtk-theme-${version}";
+-  version = "3.93.1.18";
++  version = "3.93.1.22";
+ 
+   src = fetchFromGitHub {
+     owner = "adapta-project";
+     repo = "adapta-gtk-theme";
+     rev = version;
+-    sha256 = "1jaayfj2h0miaalmgk0i26py4b6750iq3kis2jnm54g2gxyw3ipw";
++    sha256 = "1i74vpf7fv1r6074lv8f9515hzrhcbi2wg069vmc10ihwpml391r";
+   };
+ 
+   preferLocalBuild = true;
