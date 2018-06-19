@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doclifter: 2.17 -> 2.18
-Date: Tue, 19 Jun 2018 21:26:58 +0000
-Message-ID: <42277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doclifter: 2.17 -> 2.18
+Date: Tue, 19 Jun 2018 21:26:59 +0000
+Message-ID: <42277.patch.3a873fb3016d@nixpkgs.nixlore.dev>
+In-Reply-To: <42277@nixpkgs.nixlore.dev>
+References: <42277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42277/commits/3a873fb3016de74cbb05ea75ba570aef49396102
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +26,25 @@ These checks were done:
 - found 2.18 with grep in /nix/store/qzimyzp6c58i4jmqkmijzicyxzbn3j0x-doclifter-2.18
 - directory tree listing: https://gist.github.com/5f26018de7c8c2bbf86953b19997143a
 - du listing: https://gist.github.com/b556716e68094c4f1457bbbbe6467d55
-
-
-meta.description for doclifter is: '"Lift documents in nroff markups to XML-DocBook"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3a873fb3016de74cbb05ea75ba570aef49396102 && nix-shell --pure -I nixpkgs=. -p doclifter
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42277
-base-commit: 7283740218a5178185a8c1bf0ecfa861f5f9f0f7
+ pkgs/development/tools/misc/doclifter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/doclifter/default.nix b/pkgs/development/tools/misc/doclifter/default.nix
+index 928f12602909..9b35d2960a4d 100644
+--- a/pkgs/development/tools/misc/doclifter/default.nix
++++ b/pkgs/development/tools/misc/doclifter/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, fetchurl, python}:
+ 
+ stdenv.mkDerivation {
+-  name = "doclifter-2.17";
++  name = "doclifter-2.18";
+   src = fetchurl {
+-    url = http://www.catb.org/~esr/doclifter/doclifter-2.17.tar.gz;
+-    sha256 = "1m8yfjbl8wzcml9q4k7m1crwid0a14r07fqf33bmmgx1zpjk8kmv";
++    url = http://www.catb.org/~esr/doclifter/doclifter-2.18.tar.gz;
++    sha256 = "0g39lbml7dclm2nb20j4ffzhq28226qiwxq1w37p7mpqijm7x3hw";
+   };
+   buildInputs = [ python ];
+   
