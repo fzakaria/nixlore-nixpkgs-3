@@ -1,35 +1,45 @@
-From: "dje4321" <dje4321@users.noreply.github.com>
+From: "Emily Ann Ediger" <dje4321@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Grub: default is signed int. Fixes #42152
-Date: Tue, 19 Jun 2018 06:15:05 +0000
-Message-ID: <42211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Grub: default is signed int. Fixes #42152
+Date: Tue, 19 Jun 2018 06:15:06 +0000
+Message-ID: <42211.patch.08691d0515a4@nixpkgs.nixlore.dev>
+In-Reply-To: <42211@nixpkgs.nixlore.dev>
+References: <42211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42211/commits/08691d0515a44097fcaf27f59d002805afd0e105
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-grub.default is type signed int but grub supports passing "saved" as the default option to boot the previous os. 
-
-Breaks compatibility with exsisting nixos configs but just requires changing the option from int to str.  
-
-###### Things done
-set boot.loader.grub.default to type.str and set install-grub.pl to use str
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) tested against `boot.nix boot-stage1.nix`
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [N/A] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/loader/grub/grub.nix        | 2 +-
+ nixos/modules/system/boot/loader/grub/install-grub.pl | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42211
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index 2e497ff9f2c4..ee07d8657efd 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -386,7 +386,7 @@ in
+ 
+       default = mkOption {
+         default = 0;
+-        type = types.int;
++        type = types.str;
+         description = ''
+           Index of the default menu item to be booted.
+         '';
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index 872261d0edfa..d1ff6e6bf525 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -54,7 +54,7 @@ my $splashImage = get("splashImage");
+ my $configurationLimit = int(get("configurationLimit"));
+ my $copyKernels = get("copyKernels") eq "true";
+ my $timeout = int(get("timeout"));
+-my $defaultEntry = int(get("default"));
++my $defaultEntry = get("default");
+ my $fsIdentifier = get("fsIdentifier");
+ my $grubEfi = get("grubEfi");
+ my $grubTargetEfi = get("grubTargetEfi");
