@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clex: 4.6.patch6 -> 4.6.patch9
-Date: Tue, 19 Jun 2018 21:31:29 +0000
-Message-ID: <42278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clex: 4.6.patch6 -> 4.6.patch9
+Date: Tue, 19 Jun 2018 21:31:30 +0000
+Message-ID: <42278.patch.2b534c6e7ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <42278@nixpkgs.nixlore.dev>
+References: <42278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42278/commits/2b534c6e7ed07385d90c8c5188173785963bf675
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,23 +27,24 @@ These checks were done:
 - found 4.6.patch9 with grep in /nix/store/qkxwkwy5z5spp4i1s47sxa4yp5fn74ih-clex-4.6.patch9
 - directory tree listing: https://gist.github.com/2c328494e947f31dde0f4b4e11ae16cc
 - du listing: https://gist.github.com/34e5287c0403e2308608877e577ca373
-
-
-meta.description for clex is: '"File manager with full-screen terminal interface"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2b534c6e7ed07385d90c8c5188173785963bf675 && nix-shell --pure -I nixpkgs=. -p clex
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42278
-base-commit: 7283740218a5178185a8c1bf0ecfa861f5f9f0f7
+ pkgs/tools/misc/clex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/clex/default.nix b/pkgs/tools/misc/clex/default.nix
+index 2f442a7a9c10..54a6fac17a3c 100644
+--- a/pkgs/tools/misc/clex/default.nix
++++ b/pkgs/tools/misc/clex/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "clex-${version}";
+-  version = "4.6.patch6";
++  version = "4.6.patch9";
+ 
+   src = fetchurl {
+-    sha256 = "0bqa2hc9721d62cfsy5c7a5pzgh9b4px7g4q60xlybkwll19qbbp";
++    sha256 = "1qj5yp8k90wag5sb3zrm2pn90qqx3zbrgf2gqpqpdqmlgffnv1jc";
+     url = "${meta.homepage}/download/${name}.tar.gz";
+   };
+ 
