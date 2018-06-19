@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kcgi: 0.10.5 -> 0.10.6
-Date: Tue, 19 Jun 2018 15:47:18 +0000
-Message-ID: <42251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kcgi: 0.10.5 -> 0.10.6
+Date: Tue, 19 Jun 2018 15:47:19 +0000
+Message-ID: <42251.patch.c5ed92560ab3@nixpkgs.nixlore.dev>
+In-Reply-To: <42251@nixpkgs.nixlore.dev>
+References: <42251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42251/commits/c5ed92560ab36d7d2194d2a1776eeae44f456ec3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,29 @@ These checks were done:
 - 0 of 1 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/e0524d16c83a499d44fe13e543d45b8d
 - du listing: https://gist.github.com/67464d0f35874e292aa1c006a7ab50f1
-
-
-meta.description for kcgi is: '"Minimal CGI and FastCGI library for C/C++"'.
-
-cc @leenaars for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c5ed92560ab36d7d2194d2a1776eeae44f456ec3 && nix-shell --pure -I nixpkgs=. -p kcgi
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42251
-base-commit: b75e083c69b9f403706bb4388811abf798d77332
+ pkgs/development/web/kcgi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/kcgi/default.nix b/pkgs/development/web/kcgi/default.nix
+index 6d91007e4860..4b04f70a2c2e 100644
+--- a/pkgs/development/web/kcgi/default.nix
++++ b/pkgs/development/web/kcgi/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kcgi";
+-  version = "0.10.5";
++  version = "0.10.6";
+   underscoreVersion = stdenv.lib.replaceChars ["."] ["_"] version;
+   name = "${pname}-${version}";
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner = "kristapsdz";
+     repo = pname;
+     rev = "VERSION_${underscoreVersion}";
+-    sha256 = "0ksdjqibkj7h1a99i84i6y0949c0vwx789q0sslzdkkgqvjnw3xw";
++    sha256 = "0vaqz7krlvkjlc0189pkcj1al1p5ic577dn6bb4ivca1bss1i3m2";
+   };
+   patchPhase = ''substituteInPlace configure \
+     --replace /usr/local /
