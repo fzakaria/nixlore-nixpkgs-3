@@ -1,17 +1,15 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-hardkernel: Init at 4.14.47-139
-Date: Mon, 18 Jun 2018 23:35:34 +0000
-Message-ID: <41782.c398227880@nixpkgs.nixlore.dev>
-In-Reply-To: <41782@nixpkgs.nixlore.dev>
-References: <41782@nixpkgs.nixlore.dev>
+Subject: Re: ghcWithPackages fails for ghcjs-ng
+Date: Tue, 19 Jun 2018 01:55:05 +0000
+Message-ID: <42032.c398249419@nixpkgs.nixlore.dev>
+In-Reply-To: <42032@nixpkgs.nixlore.dev>
+References: <42032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41782#issuecomment-398227880
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42032#issuecomment-398249419
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, done. It wasn't hanging after all, just taking ages.
-
-Seems to work for me.
+Can you confirm that #42191 fixes this for you?
