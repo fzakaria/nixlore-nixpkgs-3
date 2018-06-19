@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-power-manager: 1.20.1 -> 1.20.2
-Date: Tue, 19 Jun 2018 12:57:00 +0000
-Message-ID: <42233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-power-manager: 1.20.1 -> 1.20.2
+Date: Tue, 19 Jun 2018 12:57:01 +0000
+Message-ID: <42233.patch.3cf548bd90c4@nixpkgs.nixlore.dev>
+In-Reply-To: <42233@nixpkgs.nixlore.dev>
+References: <42233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42233/commits/3cf548bd90c4e6663bb7f37e833b6ad3091a40be
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,25 +31,25 @@ These checks were done:
 - found 1.20.2 with grep in /nix/store/8hng11y2bqq66g844xwpfa0a977wn10p-mate-power-manager-1.20.2
 - directory tree listing: https://gist.github.com/f8d3fda03f4b6da87bde96d8dd1e974e
 - du listing: https://gist.github.com/8b7bb5497d6d6ab20df5efb10ba50b19
-
-
-meta.description for mate.mate-power-manager is: '"The MATE Power Manager"'.
-
-cc @romildo @chpatrick for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3cf548bd90c4e6663bb7f37e833b6ad3091a40be && nix-shell --pure -I nixpkgs=. -p mate.mate-power-manager
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42233
-base-commit: 56b867ca99c6d837a6d9128c8e93a56512e17cac
+ pkgs/desktops/mate/mate-power-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-power-manager/default.nix b/pkgs/desktops/mate/mate-power-manager/default.nix
+index c056b1f62fbd..e2b50127b89b 100644
+--- a/pkgs/desktops/mate/mate-power-manager/default.nix
++++ b/pkgs/desktops/mate/mate-power-manager/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-power-manager-${version}";
+-  version = "1.20.1";
++  version = "1.20.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1s46jvjcrai6xb2k0dy7i121b9ihfl5h3y5809fg9fzrbvw6bafn";
++    sha256 = "1z754jxnwashwxxfg3cxb9ifbqyjxgavzzwy2mjnzl6z7k95hvjh";
+   };
+ 
+   buildInputs = [
