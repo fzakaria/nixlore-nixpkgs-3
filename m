@@ -1,15 +1,31 @@
-From: "chisui" <chisui@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.pandoc-include-code doesn't build due to failed tests
-Date: Tue, 19 Jun 2018 16:26:00 +0000
-Message-ID: <42073.c398460964@nixpkgs.nixlore.dev>
-In-Reply-To: <42073@nixpkgs.nixlore.dev>
-References: <42073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl: 2.7.3 -> 2.7.4
+Date: Tue, 19 Jun 2018 16:27:06 +0000
+Message-ID: <42250.c398461295@nixpkgs.nixlore.dev>
+In-Reply-To: <42250@nixpkgs.nixlore.dev>
+References: <42250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42073#issuecomment-398460964
-X-GitHub-Login: chisui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42250#issuecomment-398461295
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are in the `test` directory which is listed in `hs-source-dirs` for the `filter-tests` suite. Isn't that enough?
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42250&attempt_id=db953ca6-b46e-46d8-91c3-d958030720cb)
+
+Attempted: libressl
+
+Partial log (click to expand)
+```
+strip is /nix/store/8q05v40n0f7amgw70pk6bkb23r7hrzgn-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4rzmxn7q3ihccsqlg8qqizbpcsybbm1j-libressl-2.7.4/lib
+patching script interpreter paths in /nix/store/4rzmxn7q3ihccsqlg8qqizbpcsybbm1j-libressl-2.7.4
+strip is /nix/store/8q05v40n0f7amgw70pk6bkb23r7hrzgn-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/yxpp0ak6af05rxx8l5mnbvdc03pw77ma-libressl-2.7.4-man
+strip is /nix/store/8q05v40n0f7amgw70pk6bkb23r7hrzgn-cctools-binutils-darwin/bin/strip
+Moving /nix/store/m5x8ss2ip6y0k55cqds1pd8nflpc3k93-libressl-2.7.4-bin/bin/nc to /nix/store/xwj7b81i8raqbk2wkb32z1sl63klcj7c-libressl-2.7.4-nc/bin/nc
+rmdir: failed to remove '/nix/store/m5x8ss2ip6y0k55cqds1pd8nflpc3k93-libressl-2.7.4-bin/bin': Directory not empty
+Moving /nix/store/yxpp0ak6af05rxx8l5mnbvdc03pw77ma-libressl-2.7.4-man/share/man/man1/nc.1 to /nix/store/xwj7b81i8raqbk2wkb32z1sl63klcj7c-libressl-2.7.4-nc/share/man/man1/nc.1
+rmdir: failed to remove '/nix/store/yxpp0ak6af05rxx8l5mnbvdc03pw77ma-libressl-2.7.4-man/share/man/man1': Directory not empty
+```
