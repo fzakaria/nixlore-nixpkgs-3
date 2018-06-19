@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zerotierone: 1.2.8 -> 1.2.10
-Date: Tue, 19 Jun 2018 01:18:03 +0000
-Message-ID: <42196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zerotierone: 1.2.8 -> 1.2.10
+Date: Tue, 19 Jun 2018 01:18:04 +0000
+Message-ID: <42196.patch.e7d3dee45b00@nixpkgs.nixlore.dev>
+In-Reply-To: <42196@nixpkgs.nixlore.dev>
+References: <42196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42196/commits/e7d3dee45b0068844c3dec351bfa5e30d9bae69b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,26 @@ These checks were done:
 - 2 of 3 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/87164b4a118f54881debe8986fa9d125
 - du listing: https://gist.github.com/d1842159ba2f6272856b4451d5860bf7
-
-
-meta.description for zerotierone is: '"Create flat virtual Ethernet networks of almost unlimited size"'.
-
-cc @sjmackenzie @zimbatm @obadz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e7d3dee45b0068844c3dec351bfa5e30d9bae69b && nix-shell --pure -I nixpkgs=. -p zerotierone
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42196
-base-commit: 14ca8dd8ae15abdde3786e65de2d1b8ed8700c8f
+ pkgs/tools/networking/zerotierone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
+index 43aa44809ed8..bc8b1a5e0cdf 100644
+--- a/pkgs/tools/networking/zerotierone/default.nix
++++ b/pkgs/tools/networking/zerotierone/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, openssl, lzo, zlib, iproute, which, ronn }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.2.8";
++  version = "1.2.10";
+   name = "zerotierone-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/zerotier/ZeroTierOne/archive/${version}.tar.gz";
+-    sha256 = "0iwaaicf3wa1xi20k2w18q01d0dlmf5w9akf227bcsqdalsdzqh8";
++    sha256 = "0mqckh51xj79z468n2683liczqracip36jvhfyd0fr3pwrbyqy8w";
+   };
+ 
+   preConfigure = ''
