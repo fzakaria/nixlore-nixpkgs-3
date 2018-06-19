@@ -1,33 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tectonic: 0.1.7 -> 0.1.8
-Date: Tue, 19 Jun 2018 09:11:59 +0000
-Message-ID: <42215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tectonic: 0.1.7 -> 0.1.8
+Date: Tue, 19 Jun 2018 09:12:00 +0000
+Message-ID: <42215.patch.fd2043588d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <42215@nixpkgs.nixlore.dev>
+References: <42215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42215/commits/fd2043588d0fa4fcf4c7b74315b004add16d0e1e
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes: https://github.com/NixOS/nixpkgs/issues/42142
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tectonic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42215
-base-commit: c89b6f47a739f02f08a9441bd3628463fde3f4e2
+diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
+index f3f0a60b4802..8ce2a6b0aa3c 100644
+--- a/pkgs/tools/typesetting/tectonic/default.nix
++++ b/pkgs/tools/typesetting/tectonic/default.nix
+@@ -3,16 +3,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "tectonic-${version}";
+-  version = "0.1.7";
++  version = "0.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "tectonic-typesetting";
+     repo = "tectonic";
+     rev = "v${version}";
+-    sha256 = "007l0l9xnyayiqiap22zlsp8l9afdw803064cj8inr3q7ckzfcpb";
++    sha256 = "1bm3s2zkyy44xrc804c65hrbc6ixzcr95na671b0dannjrikrx1x";
+   };
+ 
+-  cargoSha256 = "0kjy9zrjlrlkr2il62nz35hm1nndyym9dbnas43hzz7y8hdf859k";
++  cargoSha256 = "1pyaw72h85ydq794mpgfjfq7dcq3a1dg4infh770swfaycyll6h6";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
