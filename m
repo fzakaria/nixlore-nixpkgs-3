@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spectrojack: 0.4 -> 0.4.1
-Date: Tue, 19 Jun 2018 05:26:20 +0000
-Message-ID: <42205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spectrojack: 0.4 -> 0.4.1
+Date: Tue, 19 Jun 2018 05:26:21 +0000
+Message-ID: <42205.patch.21a7a98fa603@nixpkgs.nixlore.dev>
+In-Reply-To: <42205@nixpkgs.nixlore.dev>
+References: <42205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42205/commits/21a7a98fa603ffa3ff203f99b182d8b80403b8a0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.4.1 with grep in /nix/store/vc60bssjlz3xpkd8mv3pvq6ymnida0d3-spectrojack-0.4.1
 - directory tree listing: https://gist.github.com/edadad9b5269d1184d20fd2bc9796eb7
 - du listing: https://gist.github.com/481859872810a39dd7668a81c4162d6e
-
-
-meta.description for spectrojack is: '"A little spectrogram/audiogram/sonogram/whatever for JACK"'.
-
-cc @sleexyz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 21a7a98fa603ffa3ff203f99b182d8b80403b8a0 && nix-shell --pure -I nixpkgs=. -p spectrojack
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42205
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/applications/audio/spectrojack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/spectrojack/default.nix b/pkgs/applications/audio/spectrojack/default.nix
+index 86eefc395569..6614e3702247 100644
+--- a/pkgs/applications/audio/spectrojack/default.nix
++++ b/pkgs/applications/audio/spectrojack/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "spectrojack-${version}";
+-  version = "0.4";
++  version = "0.4.1";
+ 
+   src = fetchurl {
+     url = "http://sed.free.fr/spectrojack/${name}.tar.gz";
+-    sha256 = "0p5aa55hnazv5djw0431mza068h7mjkb9pnglxfpqkx5z0czisdx";
++    sha256 = "1kiwx0kag7kq7rhg0bvckfm8r7pqmbk76ppa39cq2980jb5v8rfp";
+   };
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ libjack2 fftwFloat gtk2 ];
