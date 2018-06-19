@@ -1,37 +1,42 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell generic-builder: Yet more cross fixes
-Date: Tue, 19 Jun 2018 15:05:39 +0000
-Message-ID: <42247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell generic-buider: nativeGhc should be a depsBuildBuild
+Date: Tue, 19 Jun 2018 15:05:40 +0000
+Message-ID: <42247.patch.d21653f465f5@nixpkgs.nixlore.dev>
+In-Reply-To: <42247@nixpkgs.nixlore.dev>
+References: <42247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42247/commits/d21653f465f5a9d9123ac4126fd0560cf74ab0cd
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1. `nativeGhc` targets the build platform so it should be a `depsBuildBuild`. This is more important because GHC propagates some dependencies, and we want those to be propagated properly.
-
-2. The `--extra-*` flags are only for host dependencies. They *ought* to be harmless when given others as the linker can just skip, but we ran into some issue indicating otherwise. Best to preemptively fix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It targets the build platform.
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-CC @kirelagin @angerman
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42247
-base-commit: 0f22d08e4f360b2a84411277512c458e4e34734b
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 7f3ddc48103b..52df573d222e 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -179,7 +179,8 @@ let
+   allPkgconfigDepends = pkgconfigDepends ++ libraryPkgconfigDepends ++ executablePkgconfigDepends ++
+                         optionals doCheck testPkgconfigDepends ++ optionals doBenchmark benchmarkPkgconfigDepends;
+ 
+-  nativeBuildInputs = [ ghc nativeGhc removeReferencesTo ] ++ optional (allPkgconfigDepends != []) pkgconfig ++
++  depsBuildBuild = [ nativeGhc ];
++  nativeBuildInputs = [ ghc removeReferencesTo ] ++ optional (allPkgconfigDepends != []) pkgconfig ++
+                       setupHaskellDepends ++
+                       buildTools ++ libraryToolDepends ++ executableToolDepends;
+   propagatedBuildInputs = buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends ++ libraryFrameworkDepends;
+@@ -242,7 +243,7 @@ stdenv.mkDerivation ({
+ 
+   inherit src;
+ 
+-  inherit nativeBuildInputs;
++  inherit depsBuildBuild nativeBuildInputs;
+   buildInputs = otherBuildInputs ++ optionals (!hasActiveLibrary) propagatedBuildInputs;
+   propagatedBuildInputs = optionals hasActiveLibrary propagatedBuildInputs;
+ 
