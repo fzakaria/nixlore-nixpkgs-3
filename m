@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: 3.922 -> 3.924
-Date: Tue, 19 Jun 2018 04:43:14 +0000
-Message-ID: <42202.c398272542@nixpkgs.nixlore.dev>
-In-Reply-To: <42202@nixpkgs.nixlore.dev>
-References: <42202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.6.3 -> 8.6.4
+Date: Tue, 19 Jun 2018 04:43:45 +0000
+Message-ID: <42201.c398272597@nixpkgs.nixlore.dev>
+In-Reply-To: <42201@nixpkgs.nixlore.dev>
+References: <42201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42202#issuecomment-398272542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42201#issuecomment-398272597
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42202&attempt_id=481cad19-be0b-418e-920e-3269acaead25)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42201&attempt_id=32ba0e02-98bb-4d5a-ad63-f3176d99aa7a)
 
-Attempted: verilator
+Attempted: vips
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/8gfpdcqsb14lpjyxkw27qj5y6lccp93z-verilator-3.924/bin/verilator_bin
-gzipping man pages under /nix/store/8gfpdcqsb14lpjyxkw27qj5y6lccp93z-verilator-3.924/share/man/
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8gfpdcqsb14lpjyxkw27qj5y6lccp93z-verilator-3.924/bin
-patching script interpreter paths in /nix/store/8gfpdcqsb14lpjyxkw27qj5y6lccp93z-verilator-3.924
-/nix/store/8gfpdcqsb14lpjyxkw27qj5y6lccp93z-verilator-3.924/bin/verilator_profcfunc: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/ffzbcnc5yc57sqzkznfb5f9dixqvkxkv-perl-5.24.3/bin/perl"
-/nix/store/8gfpdcqsb14lpjyxkw27qj5y6lccp93z-verilator-3.924/bin/verilator_coverage: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/ffzbcnc5yc57sqzkznfb5f9dixqvkxkv-perl-5.24.3/bin/perl"
-/nix/store/8gfpdcqsb14lpjyxkw27qj5y6lccp93z-verilator-3.924/bin/verilator: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/ffzbcnc5yc57sqzkznfb5f9dixqvkxkv-perl-5.24.3/bin/perl"
-checking for references to /build in /nix/store/8gfpdcqsb14lpjyxkw27qj5y6lccp93z-verilator-3.924...
-/nix/store/8gfpdcqsb14lpjyxkw27qj5y6lccp93z-verilator-3.924
+patching script interpreter paths in /nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4
+/nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4/bin/vips-8.6: interpreter directive changed from "/bin/bash" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/bash"
+/nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4/bin/vipsprofile: interpreter directive changed from "/usr/bin/python2" to "/nix/store/nk1fsyn21g4pmchac1y9skmxryha7m64-python-2.7.15/bin/python2"
+/nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4/bin/batch_crop: interpreter directive changed from "/bin/sh" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/sh"
+/nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4/bin/batch_rubber_sheet: interpreter directive changed from "/bin/sh" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/sh"
+/nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4/bin/batch_image_convert: interpreter directive changed from "/bin/sh" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/sh"
+/nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4/bin/shrink_width: interpreter directive changed from "/bin/sh" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/sh"
+/nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4/bin/light_correct: interpreter directive changed from "/bin/sh" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/sh"
+checking for references to /build in /nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4...
+/nix/store/h33b98hjz5dhb5rq9ziahi96cmrwf5wl-vips-8.6.4
 ```
