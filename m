@@ -1,29 +1,38 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "Tim Cuthbertson" <tim@gfxmonk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-update-source: 0.5.0 -> 0.6.3
-Date: Tue, 19 Jun 2018 10:14:35 +0000
-Message-ID: <42220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-update-source: 0.5.0 -> 0.6.3
+Date: Tue, 19 Jun 2018 10:14:36 +0000
+Message-ID: <42220.patch.e905a3a417ba@nixpkgs.nixlore.dev>
+In-Reply-To: <42220@nixpkgs.nixlore.dev>
+References: <42220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42220/commits/e905a3a417baff1aa7b25c61886cce38b99221f1
 X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix-update-source/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42220
-base-commit: 81eaa7ab1bb4fda0a29fb125cc529d8a333218cd
+diff --git a/pkgs/tools/package-management/nix-update-source/default.nix b/pkgs/tools/package-management/nix-update-source/default.nix
+index fe3cf33b46c8..e7eb497b4b9f 100644
+--- a/pkgs/tools/package-management/nix-update-source/default.nix
++++ b/pkgs/tools/package-management/nix-update-source/default.nix
+@@ -1,12 +1,12 @@
+ { lib, pkgs, fetchFromGitHub, python3Packages, nix-prefetch-scripts }:
+ python3Packages.buildPythonApplication rec {
+-  version = "0.5.0";
++  version = "0.6.3";
+   name = "nix-update-source-${version}";
+   src = fetchFromGitHub {
+     owner = "timbertson";
+     repo = "nix-update-source";
+-    rev = "version-0.5.0";
+-    sha256 = "13icwk249frddsmn9albasikwp8asmgvp3jf9xj9adzh63wzh1i7";
++    rev = "version-0.6.3";
++    sha256 = "157wvv9vnaszzwbj68jpdc0imcm1hdab3z760bx2axbsgfpqqilz";
+   };
+   propagatedBuildInputs = [ nix-prefetch-scripts ];
+   passthru = {
