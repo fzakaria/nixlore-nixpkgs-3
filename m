@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcgi: 0.10.5 -> 0.10.6
-Date: Tue, 19 Jun 2018 17:22:07 +0000
-Message-ID: <42251.c398478472@nixpkgs.nixlore.dev>
-In-Reply-To: <42251@nixpkgs.nixlore.dev>
-References: <42251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasso: 2.5.1 -> 2.6.0
+Date: Tue, 19 Jun 2018 17:22:48 +0000
+Message-ID: <42252.c398478676@nixpkgs.nixlore.dev>
+In-Reply-To: <42252@nixpkgs.nixlore.dev>
+References: <42252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42251#issuecomment-398478472
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42252#issuecomment-398478676
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42251&attempt_id=6f1ac6ed-c8f3-4baa-b64e-139a1bd239e0)
-
-Attempted: kcgi
-
-Partial log (click to expand)
-```
-  SC_ALLOW(select),
-  ^~~~~~~~
-sandbox-seccomp-filter.c:174:2: warning: missing initializer for field 'k' of 'const struct sock_filter' [-Wmissing-field-initializers]
-In file included from sandbox-seccomp-filter.c:46:0:
-/nix/store/csqjc2aycrin72amhc1xn49wwmcijddc-glibc-2.27-dev/include/linux/filter.h:28:8: note: 'k' declared here
-  __u32 k;      /* Generic multiuse field */
-        ^
-make: *** [<builtin>: sandbox-seccomp-filter.o] Error 1
-builder for '/nix/store/jhpw0i5adqkdwmjv6sfr8qca4lqgq1pr-kcgi-0.10.6.drv' failed with exit code 2
-error: build of '/nix/store/jhpw0i5adqkdwmjv6sfr8qca4lqgq1pr-kcgi-0.10.6.drv' failed
-```
+@GrahamcOfBorg eval
