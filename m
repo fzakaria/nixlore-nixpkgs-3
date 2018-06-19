@@ -1,13 +1,13 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/stage-1, nixos/f2fs: added F2FS resizing
-Date: Tue, 19 Jun 2018 11:22:16 +0000
-Message-ID: <42183.rc196384882@nixpkgs.nixlore.dev>
-In-Reply-To: <42183.rc196384233@nixpkgs.nixlore.dev>
-References: <42183@nixpkgs.nixlore.dev> <42183.rc196384233@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jun 2018 11:22:20 +0000
+Message-ID: <42183.rc196384907@nixpkgs.nixlore.dev>
+In-Reply-To: <42183.rc196383601@nixpkgs.nixlore.dev>
+References: <42183@nixpkgs.nixlore.dev> <42183.rc196383601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183#discussion_r196384882
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183#discussion_r196384907
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,7 +16,9 @@ Content-Transfer-Encoding: 8bit
 > @@ -128,6 +128,13 @@ let
 >          copy_bin_and_libs ${pkgs.e2fsprogs}/sbin/resize2fs
 >        ''}
+>  
+> +      # Copy f2fs-tools' fsck and resize if needed
+> +      ${optionalString (any (fs: fs.autoResize) (filter (x: x.fsType == "f2fs") fileSystems)) ''
 
-I think ext3 supports resizing too, and for ext2 to not support it would be illogical, as it is a common feature. Many filesystems support it.
-
-I'll include your conditional in the next commit.
+If you are at it, please also move this code to: modules/tasks/filesystems/f2fs.nix
+There we already have an f2fs check anyway...
