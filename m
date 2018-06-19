@@ -1,32 +1,31 @@
-From: "Emily Ann Ediger" <dje4321@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] added suggestion to support both str and int
-Date: Tue, 19 Jun 2018 06:15:08 +0000
-Message-ID: <42211.patch.ac0136509ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <42211@nixpkgs.nixlore.dev>
-References: <42211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiften: 4.0 -> 4.0.2
+Date: Tue, 19 Jun 2018 06:22:43 +0000
+Message-ID: <42206.c398287642@nixpkgs.nixlore.dev>
+In-Reply-To: <42206@nixpkgs.nixlore.dev>
+References: <42206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42211/commits/ac0136509ce775b5d14bd2de0cf010f6c1bdc47e
-X-GitHub-Login: dje4321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42206#issuecomment-398287642
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/loader/grub/grub.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42206&attempt_id=45475f68-97cd-4b17-a338-58b81616017d)
 
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index f1da2f41b5c1..42da65857221 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -386,7 +386,8 @@ in
- 
-       default = mkOption {
-         default = "0";
--        type = types.str;
-+        type = types.either types.int types.str;
-+        apply = toString;
-         description = ''
-           Index of the default menu item to be booted.
-         '';
+Attempted: swiften
+
+Partial log (click to expand)
+```
+scons: done building targets.
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/giapk5vvj3v1m2kasfv2kp4szzq7d94g-swiften-4.0.2
+shrinking /nix/store/giapk5vvj3v1m2kasfv2kp4szzq7d94g-swiften-4.0.2/bin/swiften-config
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/giapk5vvj3v1m2kasfv2kp4szzq7d94g-swiften-4.0.2/lib  /nix/store/giapk5vvj3v1m2kasfv2kp4szzq7d94g-swiften-4.0.2/bin
+patching script interpreter paths in /nix/store/giapk5vvj3v1m2kasfv2kp4szzq7d94g-swiften-4.0.2
+checking for references to /build in /nix/store/giapk5vvj3v1m2kasfv2kp4szzq7d94g-swiften-4.0.2...
+/nix/store/giapk5vvj3v1m2kasfv2kp4szzq7d94g-swiften-4.0.2
+```
