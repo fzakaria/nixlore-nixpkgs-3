@@ -1,29 +1,50 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmraid: fix w/musl (missing includes, -D_GNU_SOURCE)
-Date: Tue, 19 Jun 2018 01:44:20 +0000
-Message-ID: <42198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmraid: fix w/musl (missing includes, -D_GNU_SOURCE)
+Date: Tue, 19 Jun 2018 01:44:21 +0000
+Message-ID: <42198.patch.59eca689ccc5@nixpkgs.nixlore.dev>
+In-Reply-To: <42198@nixpkgs.nixlore.dev>
+References: <42198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42198/commits/59eca689ccc58861fb0937bcafcf6299d7cd4acb
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires patching systemd to work w/musl to test on master, but still good to fix.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/dmraid/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42198
-base-commit: 14ca8dd8ae15abdde3786e65de2d1b8ed8700c8f
+diff --git a/pkgs/os-specific/linux/dmraid/default.nix b/pkgs/os-specific/linux/dmraid/default.nix
+index d39cadf41993..73ae6801bc2b 100644
+--- a/pkgs/os-specific/linux/dmraid/default.nix
++++ b/pkgs/os-specific/linux/dmraid/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, devicemapper }:
++{ stdenv, fetchurl, fetchpatch, devicemapper }:
+ 
+ stdenv.mkDerivation rec {
+   name = "dmraid-1.0.0.rc16";
+@@ -8,10 +8,20 @@ stdenv.mkDerivation rec {
+     sha256 = "0m92971gyqp61darxbiri6a48jz3wq3gkp8r2k39320z0i6w8jgq";
+   };
+ 
+-  patches = [ ./hardening-format.patch ];
++  patches = [ ./hardening-format.patch ]
++    ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
++      (fetchpatch {
++        url = "https://raw.githubusercontent.com/void-linux/void-packages/fceed4b8e96b3c1da07babf6f67b6ed1588a28b2/srcpkgs/dmraid/patches/006-musl-libc.patch";
++        sha256 = "1j8xda0fpz8lxjxnqdidy7qb866qrzwpbca56yjdg6vf4x21hx6w";
++        stripLen = 2;
++        extraPrefix = "1.0.0.rc16/";
++      })
++    ];
+ 
+   postPatch = ''
+     sed -i 's/\[\[[^]]*\]\]/[ "''$''${n##*.}" = "so" ]/' */lib/Makefile.in
++  '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
++    NIX_CFLAGS_COMPILE+=" -D_GNU_SOURCE"
+   '';
+ 
+   preConfigure = "cd */";
