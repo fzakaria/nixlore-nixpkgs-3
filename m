@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: 3.0.2 -> 3.0.3
-Date: Tue, 19 Jun 2018 19:19:00 +0000
-Message-ID: <42258.c398514141@nixpkgs.nixlore.dev>
-In-Reply-To: <42258@nixpkgs.nixlore.dev>
-References: <42258@nixpkgs.nixlore.dev>
+Subject: inkscape fails to build on nixos-unstable-small
+Date: Tue, 19 Jun 2018 19:22:57 +0000
+Message-ID: <42266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42258#issuecomment-398514141
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42266
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42258&attempt_id=07ca2f0f-b8d6-4af2-9832-27938dbe1828)
+## Issue description
+Inkscape fails on its build with the new commit (1f8f89d309eeebfe00b25c30cc9dca103f3d8b47) in nixos-unstable-small. However, it builds after I revert it.
 
-Attempted: godot
+https://pastebin.com/raw/0VnnPYRg contains the output which looks similar to https://hydra.nixos.org/build/76145336/nixlog/1.
 
-Partial log (click to expand)
+
+### Steps to reproduce
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/vbm5hm5h09kc2b5aws2jslrsc3dzvzi3-godot-3.0.3-dev
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/vbm5hm5h09kc2b5aws2jslrsc3dzvzi3-godot-3.0.3-dev
-checking for references to /build in /nix/store/vbm5hm5h09kc2b5aws2jslrsc3dzvzi3-godot-3.0.3-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/8pzlnj586h371xqklddq6nvrs6vxpzhv-godot-3.0.3-man
-gzipping man pages under /nix/store/8pzlnj586h371xqklddq6nvrs6vxpzhv-godot-3.0.3-man/share/man/
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/8pzlnj586h371xqklddq6nvrs6vxpzhv-godot-3.0.3-man
-checking for references to /build in /nix/store/8pzlnj586h371xqklddq6nvrs6vxpzhv-godot-3.0.3-man...
-/nix/store/4hkbcbl0sgbd9npxsdf1qyn46k7npxgg-godot-3.0.3
+git clone https://github.com/NixOS/nixpkgs.git tmp
+cd tmp
+git checkout a5cd4b26851
+nix-build -A inkscape
 ```
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.49, NixOS, 18.09.git.b348421 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.09pre143553.a5cd4b26851"`
+ - channels(yin): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42266
