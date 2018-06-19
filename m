@@ -1,30 +1,46 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: 5.1.3 -> 5.1.4
-Date: Tue, 19 Jun 2018 13:31:29 +0000
-Message-ID: <42239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: 5.1.3 -> 5.1.4
+Date: Tue, 19 Jun 2018 13:31:30 +0000
+Message-ID: <42239.patch.f6af93f44e06@nixpkgs.nixlore.dev>
+In-Reply-To: <42239@nixpkgs.nixlore.dev>
+References: <42239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42239/commits/f6af93f44e06ea45d78c560012beb57653427580
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Important security fix](https://github.com/grafana/grafana/releases/tag/v5.1.4)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42239
-base-commit: a5cd4b26851734a6d49b097d8d4da69b9b51d4a0
+ pkgs/servers/monitoring/grafana/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 646401ce02f9..5e3d118b2f3d 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
+ 
+ buildGoPackage rec {
+-  version = "5.1.3";
++  version = "5.1.4";
+   name = "grafana-${version}";
+   goPackagePath = "github.com/grafana/grafana";
+ 
+@@ -9,12 +9,12 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "09q4xrh4j02b8nrkskndahs039rhmcs8hrcgvnnpg36qqyvs1x0g";
++    sha256 = "09bpijjm7cm4p5ci04ihq55fy5zwpdcld791vdpk6m91ixpab2zc";
+   };
+ 
+   srcStatic = fetchurl {
+     url = "https://grafana-releases.s3.amazonaws.com/release/grafana-${version}.linux-x64.tar.gz";
+-    sha256 = "131dxpjnzhsjh6c0fp48jhxf5piy6wh287pfm2s7pm4ywq9m0q46";
++    sha256 = "0ygfq4my3bdqs942l31w0695a6rwyrwq7jr23g0vgaqadamgbgkg";
+   };
+ 
+   preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
