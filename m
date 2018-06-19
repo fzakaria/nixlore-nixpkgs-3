@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] entr: 4.0 -> 4.1
-Date: Tue, 19 Jun 2018 18:48:01 +0000
-Message-ID: <42260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] entr: 4.0 -> 4.1
+Date: Tue, 19 Jun 2018 18:48:02 +0000
+Message-ID: <42260.patch.56b6771e09a0@nixpkgs.nixlore.dev>
+In-Reply-To: <42260@nixpkgs.nixlore.dev>
+References: <42260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42260/commits/56b6771e09a013759ac45fbaaf20b6462dc68bc7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 4.1 with grep in /nix/store/10c98102g693y06k81q97z6akq0a87i8-entr-4.1
 - directory tree listing: https://gist.github.com/fd156bc7a5f670e3b90073b60678bee9
 - du listing: https://gist.github.com/3a2e6fc964562e2a7d597aeb4c95b46d
-
-
-meta.description for entr is: '"Run arbitrary commands when files change"'.
-
-cc @pSub for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 56b6771e09a013759ac45fbaaf20b6462dc68bc7 && nix-shell --pure -I nixpkgs=. -p entr
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42260
-base-commit: d2c633f55dc0ebb1186ff8e391ab1b82c3df3433
+ pkgs/tools/misc/entr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
+index b8791f5f32a2..9301ce12a055 100644
+--- a/pkgs/tools/misc/entr/default.nix
++++ b/pkgs/tools/misc/entr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "entr-${version}";
+-  version = "4.0";
++  version = "4.1";
+ 
+   src = fetchurl {
+     url = "http://entrproject.org/code/${name}.tar.gz";
+-    sha256 = "12vc3xp0z0abmsy5kbix0wmn0sca39c8miyga6cijydi128zxm2a";
++    sha256 = "0y7gvyf0iykpf3gfw09m21hy51m6qn4cpkbrm4nnn7pwrwycj0y5";
+   };
+ 
+   postPatch = ''
