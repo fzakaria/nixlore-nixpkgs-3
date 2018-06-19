@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-power-manager: 1.20.1 -> 1.20.2
-Date: Tue, 19 Jun 2018 13:29:54 +0000
-Message-ID: <42233.c398399201@nixpkgs.nixlore.dev>
-In-Reply-To: <42233@nixpkgs.nixlore.dev>
-References: <42233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wakatime: 10.1.0 -> 10.2.1
+Date: Tue, 19 Jun 2018 13:30:48 +0000
+Message-ID: <42238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42233#issuecomment-398399201
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42238
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42233&attempt_id=20df701c-4fab-4b3b-b794-683175de816b)
+###### Motivation for this change
+Suppress update from `vscode-extensions.WakaTime.vscode-wakatime`.
 
-Attempted: mate.mate-power-manager
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2/bin/.mate-power-manager-wrapped
-shrinking /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2/bin/.mate-power-preferences-wrapped
-shrinking /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2/bin/.mate-power-statistics-wrapped
-gzipping man pages under /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2/share/man/
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2/libexec  /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2/bin  /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2/sbin
-patching script interpreter paths in /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2
-checking for references to /build in /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2...
-moving /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2/sbin/* to /nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2/bin
-/nix/store/8ra46wvz00dy8aazkfkmiilhx0r5aw14-mate-power-manager-1.20.2
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42238
+base-commit: 0f22d08e4f360b2a84411277512c458e4e34734b
