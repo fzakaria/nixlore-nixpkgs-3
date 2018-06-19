@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasso: 2.5.1 -> 2.6.0
-Date: Tue, 19 Jun 2018 17:47:37 +0000
-Message-ID: <42252.c398486357@nixpkgs.nixlore.dev>
-In-Reply-To: <42252@nixpkgs.nixlore.dev>
-References: <42252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] WIP: Log stage-{1,2} output to secondary consoles
+Date: Tue, 19 Jun 2018 17:48:57 +0000
+Message-ID: <42255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42252#issuecomment-398486357
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42255
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42252&attempt_id=a8670789-f620-4d84-86c7-c3bbe3f0bda8)
+Currently, if you pass multiple consoles to the kernel (e.g.`console=ttyS0 console=tty0`) you only get stage-1 and stage-2 output on the primary console (the last one specified on the command line). This change redirects them to the secondary consoles as well.
 
-Attempted: lasso
+systemd's output is still only on the primary console. Need to look into that next.
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/lasso-2.6.0'
-make[1]: Leaving directory '/build/lasso-2.6.0'
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0
-shrinking /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0/lib/liblasso.so.3.13.0
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0/lib
-patching script interpreter paths in /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0
-checking for references to /build in /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0...
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42255
+base-commit: d2c633f55dc0ebb1186ff8e391ab1b82c3df3433
