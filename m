@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cython fails to build on current master
-Date: Tue, 19 Jun 2018 07:53:55 +0000
-Message-ID: <42181.c398308693@nixpkgs.nixlore.dev>
-In-Reply-To: <42181@nixpkgs.nixlore.dev>
-References: <42181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vym: 2.2.4 -> 2.6.11
+Date: Tue, 19 Jun 2018 08:03:56 +0000
+Message-ID: <42186.c398311418@nixpkgs.nixlore.dev>
+In-Reply-To: <42186@nixpkgs.nixlore.dev>
+References: <42186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42181#issuecomment-398308693
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42186#issuecomment-398311418
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, on staging fce640473 it succeeds for me locally.
+@GrahamcOfBorg build vym
