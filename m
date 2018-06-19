@@ -1,27 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openspace: init at 0.11.1
-Date: Tue, 19 Jun 2018 01:30:28 +0000
-Message-ID: <42149.rc196272196@nixpkgs.nixlore.dev>
-In-Reply-To: <42149.rc196083587@nixpkgs.nixlore.dev>
-References: <42149@nixpkgs.nixlore.dev> <42149.rc196083587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.2.8 -> 1.2.10
+Date: Tue, 19 Jun 2018 01:30:47 +0000
+Message-ID: <42196.c398245729@nixpkgs.nixlore.dev>
+In-Reply-To: <42196@nixpkgs.nixlore.dev>
+References: <42196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42149#discussion_r196272196
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42196#issuecomment-398245729
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/openspace/default.nix b/pkgs/applications/science/astronomy/openspace/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  
-> +  buildInputs = [
-> +    makeWrapper cmake
-> +    curl boost gdal glew soil
-> +    libX11 libXi libXxf86vm libXcursor libXrandr libXinerama
-> +  ];
-> +
-> +  patches = [
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42196&attempt_id=34f267d4-44fa-4e1e-8a87-036e238fd329)
 
-Done with `fetchurl`. I tried the `fetchpatch` method but it did not succeed because the commit patch was not applicable (the version of the file before the commit and the version of the source tree one did not match).
+The following builds were skipped because they don't evaluate on x86_64-darwin: zerotierone
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
