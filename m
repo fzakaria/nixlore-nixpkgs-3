@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lf: available on the other UNIX-like platforms
-Date: Tue, 19 Jun 2018 13:03:08 +0000
-Message-ID: <42232.merged.1529413388@nixpkgs.nixlore.dev>
-In-Reply-To: <42232@nixpkgs.nixlore.dev>
-References: <42232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/stage-1, nixos/f2fs: added F2FS resizing
+Date: Tue, 19 Jun 2018 13:03:47 +0000
+Message-ID: <42183.c398391134@nixpkgs.nixlore.dev>
+In-Reply-To: <42183@nixpkgs.nixlore.dev>
+References: <42183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42232
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183#issuecomment-398391134
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e786a5a6ca772601a04967749111fdfcd2d93b8.
+@Mic92 means I didn't broke anything? does it test f2fs? I didn't write any tests for this code.
