@@ -1,26 +1,31 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Improve import handling
-Date: Tue, 19 Jun 2018 20:09:02 +0000
-Message-ID: <42269.rc196561119@nixpkgs.nixlore.dev>
-In-Reply-To: <42269.rc196559406@nixpkgs.nixlore.dev>
-References: <42269@nixpkgs.nixlore.dev> <42269.rc196559406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fldigi: 4.0.16 -> 4.0.17
+Date: Tue, 19 Jun 2018 20:09:05 +0000
+Message-ID: <42267.c398528612@nixpkgs.nixlore.dev>
+In-Reply-To: <42267@nixpkgs.nixlore.dev>
+References: <42267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42269#discussion_r196561119
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42267#issuecomment-398528612
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -58,6 +58,26 @@ let
->  
->    snapshotNames = [ "frequent" "hourly" "daily" "weekly" "monthly" ];
->  
-> +  importLib = {pool, cfgZfs}: ''
-> +    zpool_cmd="${packages.zfsUser}/sbin/zpool"
-> +    awk_cmd="${pkgs.gawk}/bin/awk"
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42267&attempt_id=2bb31fa4-add8-44d5-b454-eaeb9a19f62b)
 
-Now there's an idea.
+Attempted: fldigi
 
-Well, it worked, but it didn't affect the closure size. I'm starting to wonder if there's a spurious dependency from the scripting, somehow.
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/fldigi-4.0.17'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/87mml563vxqamznb9i9kfyi1pz9ldkxj-fldigi-4.0.17
+shrinking /nix/store/87mml563vxqamznb9i9kfyi1pz9ldkxj-fldigi-4.0.17/bin/fldigi
+shrinking /nix/store/87mml563vxqamznb9i9kfyi1pz9ldkxj-fldigi-4.0.17/bin/flarq
+gzipping man pages under /nix/store/87mml563vxqamznb9i9kfyi1pz9ldkxj-fldigi-4.0.17/share/man/
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/87mml563vxqamznb9i9kfyi1pz9ldkxj-fldigi-4.0.17/bin
+patching script interpreter paths in /nix/store/87mml563vxqamznb9i9kfyi1pz9ldkxj-fldigi-4.0.17
+checking for references to /build in /nix/store/87mml563vxqamznb9i9kfyi1pz9ldkxj-fldigi-4.0.17...
+```
