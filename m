@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: All boot libraries get added to pkgdb
-Date: Tue, 19 Jun 2018 03:21:50 +0000
-Message-ID: <42069.c398262163@nixpkgs.nixlore.dev>
-In-Reply-To: <42069@nixpkgs.nixlore.dev>
-References: <42069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.14.2 -> 1.14.3
+Date: Tue, 19 Jun 2018 03:23:07 +0000
+Message-ID: <42195.c398262323@nixpkgs.nixlore.dev>
+In-Reply-To: <42195@nixpkgs.nixlore.dev>
+References: <42195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42069#issuecomment-398262163
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42195#issuecomment-398262323
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think boot libraries are the root of almost all build systems evil. I'm very eager to get rid of them.
+It was previously failing on darwin.
