@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lasso: 2.5.1 -> 2.6.0
-Date: Tue, 19 Jun 2018 15:59:30 +0000
-Message-ID: <42252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lasso: 2.5.1 -> 2.6.0
+Date: Tue, 19 Jun 2018 15:59:31 +0000
+Message-ID: <42252.patch.cf19770e714e@nixpkgs.nixlore.dev>
+In-Reply-To: <42252@nixpkgs.nixlore.dev>
+References: <42252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42252/commits/cf19770e714e28318a35ce9ca17d4d3542fd5815
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 2.6.0 with grep in /nix/store/2l3v2ybw0d8i93jw1prz6gy8286sgk4h-lasso-2.6.0
 - directory tree listing: https://gist.github.com/9c856166c934c662528486068343a94b
 - du listing: https://gist.github.com/30bc3e59b3d6dd6dd2d45e467b955e1a
-
-
-meta.description for lasso is: '"Liberty Alliance Single Sign-On library"'.
-
-cc @womfoo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout cf19770e714e28318a35ce9ca17d4d3542fd5815 && nix-shell --pure -I nixpkgs=. -p lasso
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42252
-base-commit: b75e083c69b9f403706bb4388811abf798d77332
+ pkgs/development/libraries/lasso/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/lasso/default.nix b/pkgs/development/libraries/lasso/default.nix
+index acd0d35a5f08..873ccc5665df 100644
+--- a/pkgs/development/libraries/lasso/default.nix
++++ b/pkgs/development/libraries/lasso/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+ 
+   name = "lasso-${version}";
+-  version = "2.5.1";
++  version = "2.6.0";
+ 
+   src = fetchurl {
+     url = "https://dev.entrouvert.org/lasso/lasso-${version}.tar.gz";
+-    sha256 = "0n10zjjw84303c9vfy9bqhyzdl01459akbwy86cbgphd826mq45y";
++    sha256 = "1kqagm63a4mv5sw5qc3y0qlky7r9qg5lccq0c3cnfr0n4mxgysql";
+ 
+   };
+ 
