@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tesseract: make tessdata a fixed output derivation
-Date: Mon, 18 Jun 2018 22:03:49 +0000
-Message-ID: <41227.merged.1529359429@nixpkgs.nixlore.dev>
-In-Reply-To: <41227@nixpkgs.nixlore.dev>
-References: <41227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] haskell generic-builder: Use strictDeps always
+Date: Tue, 19 Jun 2018 04:16:49 +0000
+Message-ID: <41420.c398269302@nixpkgs.nixlore.dev>
+In-Reply-To: <41420@nixpkgs.nixlore.dev>
+References: <41420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41227
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41420#issuecomment-398269302
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b30d52905e618c6ae3e5ef0cea41777ee72be835.
+https://hydra.nixos.org/eval/1464500
