@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmrig: 2.6.2 -> 2.6.3
-Date: Tue, 19 Jun 2018 00:16:55 +0000
-Message-ID: <42190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmrig: 2.6.2 -> 2.6.3
+Date: Tue, 19 Jun 2018 00:16:56 +0000
+Message-ID: <42190.patch.56504a170869@nixpkgs.nixlore.dev>
+In-Reply-To: <42190@nixpkgs.nixlore.dev>
+References: <42190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42190/commits/56504a1708692866f26d7ff6049fb5023b3385af
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 2.6.3 with grep in /nix/store/w1a5vy74br4nz0p05jimq922pa2fblzv-xmrig-2.6.3
 - directory tree listing: https://gist.github.com/8d0234214a0cf3238a4ade56f8360473
 - du listing: https://gist.github.com/f30a550fad50a97aaf4c55ac97c5dc86
-
-
-meta.description for xmrig is: '"Monero (XMR) CPU miner"'.
-
-cc @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 56504a1708692866f26d7ff6049fb5023b3385af && nix-shell --pure -I nixpkgs=. -p xmrig
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42190
-base-commit: 1f8f89d309eeebfe00b25c30cc9dca103f3d8b47
+ pkgs/applications/misc/xmrig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmrig/default.nix b/pkgs/applications/misc/xmrig/default.nix
+index 91fdb37432ea..340d84fd2aaf 100644
+--- a/pkgs/applications/misc/xmrig/default.nix
++++ b/pkgs/applications/misc/xmrig/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xmrig-${version}";
+-  version = "2.6.2";
++  version = "2.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "xmrig";
+     repo = "xmrig";
+     rev = "v${version}";
+-    sha256 = "09dcjvnm74j1d26mvdiz0sl1qwns5xfkdwx46nqd4xlgvg9x4rpx";
++    sha256 = "1ssiq2yv8b3xg4kfp2cfzl41m5apjw2r2k74lh3fz0g0ix3cq55b";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
