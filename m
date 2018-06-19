@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wesnoth: 1.14.2 -> 1.14.3
-Date: Tue, 19 Jun 2018 01:15:10 +0000
-Message-ID: <42195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wesnoth: 1.14.2 -> 1.14.3
+Date: Tue, 19 Jun 2018 01:15:11 +0000
+Message-ID: <42195.patch.2900276da031@nixpkgs.nixlore.dev>
+In-Reply-To: <42195@nixpkgs.nixlore.dev>
+References: <42195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42195/commits/2900276da031bb688142b5fbb1a34d375e9342ea
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 1.14.3 with grep in /nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3
 - directory tree listing: https://gist.github.com/9351b04837d1676afb41d7e22c1a33a6
 - du listing: https://gist.github.com/79acee7515e8eed5ad998b89fd898112
-
-
-meta.description for wesnoth is: '"The Battle for Wesnoth, a free, turn-based strategy game with a fantasy theme"'.
-
-cc @abbradar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2900276da031bb688142b5fbb1a34d375e9342ea && nix-shell --pure -I nixpkgs=. -p wesnoth
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42195
-base-commit: 14ca8dd8ae15abdde3786e65de2d1b8ed8700c8f
+ pkgs/games/wesnoth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+index 12fb0bd60b0b..45b4e5a5891e 100644
+--- a/pkgs/games/wesnoth/default.nix
++++ b/pkgs/games/wesnoth/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wesnoth";
+-  version = "1.14.2";
++  version = "1.14.3";
+ 
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/sourceforge/${pname}/${name}.tar.bz2";
+-    sha256 = "1xhnhxjc8zjv89xmrbffa54fa4ybw6x0p34k14n9lrz1y18vaar8";
++    sha256 = "06648041nr77sgzr7jpmcn37cma3hp41qynp50xzddx28l17zwg9";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
