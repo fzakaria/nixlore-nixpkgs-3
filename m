@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ethtool: 4.16 -> 4.17
-Date: Tue, 19 Jun 2018 18:40:04 +0000
-Message-ID: <42259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ethtool: 4.16 -> 4.17
+Date: Tue, 19 Jun 2018 18:40:05 +0000
+Message-ID: <42259.patch.3c86c78cf195@nixpkgs.nixlore.dev>
+In-Reply-To: <42259@nixpkgs.nixlore.dev>
+References: <42259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42259/commits/3c86c78cf195d24f778bd11cd5ad666f3e1a2248
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 4.17 with grep in /nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17
 - directory tree listing: https://gist.github.com/1861fff97928fe0b6cb81079b3266156
 - du listing: https://gist.github.com/65766ebe5f7022f5c96f6f8266a93c78
-
-
-meta.description for ethtool is: '"Utility for controlling network drivers and hardware"'.
-
-cc @bjornfor for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3c86c78cf195d24f778bd11cd5ad666f3e1a2248 && nix-shell --pure -I nixpkgs=. -p ethtool
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42259
-base-commit: f991a2b11cc4dc4d17269c047c18b8bd7c0e4042
+ pkgs/tools/misc/ethtool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/ethtool/default.nix b/pkgs/tools/misc/ethtool/default.nix
+index 62c782b26fec..0e0bc37ad537 100644
+--- a/pkgs/tools/misc/ethtool/default.nix
++++ b/pkgs/tools/misc/ethtool/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ethtool-${version}";
+-  version = "4.16";
++  version = "4.17";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/software/network/ethtool/${name}.tar.xz";
+-    sha256 = "00ss07jc7p276d83f6jpafgwyc9yiribciyqcgx9j86v49kpm5py";
++    sha256 = "11f5503mgcwjn1q4dvhjiqwnw3zmp2gbhirjvgfr71y72ys1wsy4";
+   };
+ 
+   meta = with stdenv.lib; {
