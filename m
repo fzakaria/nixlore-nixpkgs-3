@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spice-vdagent: 0.17.0 -> 0.18.0
-Date: Tue, 19 Jun 2018 04:40:44 +0000
-Message-ID: <42204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spice-vdagent: 0.17.0 -> 0.18.0
+Date: Tue, 19 Jun 2018 04:40:45 +0000
+Message-ID: <42204.patch.f0c3deef2c02@nixpkgs.nixlore.dev>
+In-Reply-To: <42204@nixpkgs.nixlore.dev>
+References: <42204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42204/commits/f0c3deef2c024cc5c4a81780325f64935d96c860
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,24 @@ These checks were done:
 - found 0.18.0 with grep in /nix/store/jn5icaw3pkbvyh2j34lqnx8w1ikqj7k2-spice-vdagent-0.18.0
 - directory tree listing: https://gist.github.com/b66bf12f870f109e97e063ee890be440
 - du listing: https://gist.github.com/6bd67c42fafb9c4b45a004edcf1807fb
-
-
-meta.description for spice-vdagent is: '"Enhanced SPICE integration for linux QEMU guest"'.
-
-cc @aboseley for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f0c3deef2c024cc5c4a81780325f64935d96c860 && nix-shell --pure -I nixpkgs=. -p spice-vdagent
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42204
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/applications/virtualization/spice-vdagent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/spice-vdagent/default.nix b/pkgs/applications/virtualization/spice-vdagent/default.nix
+index 15ae244b3291..9c16733e4a07 100644
+--- a/pkgs/applications/virtualization/spice-vdagent/default.nix
++++ b/pkgs/applications/virtualization/spice-vdagent/default.nix
+@@ -2,10 +2,10 @@
+  libpciaccess, libxcb, libXrandr, libXinerama, libXfixes, dbus,
+  systemd}:
+ stdenv.mkDerivation rec {
+-  name = "spice-vdagent-0.17.0";
++  name = "spice-vdagent-0.18.0";
+   src = fetchurl {
+     url = "http://www.spice-space.org/download/releases/${name}.tar.bz2";
+-    sha256 = "0gdkyylyg1hksg0i0anvznqfli2q39335fnrmcd6847frpc8njpi";
++    sha256 = "1bmyvapwj1x0m6y8q0r1df2q37vsnb04qkgnnrfbnzf1qzipxvl0";
+   };
+   postPatch = ''
+     substituteInPlace data/spice-vdagent.desktop --replace /usr $out
