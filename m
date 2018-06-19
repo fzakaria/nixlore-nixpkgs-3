@@ -1,23 +1,23 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/stage-1, nixos/f2fs: added F2FS resizing
-Date: Tue, 19 Jun 2018 11:37:10 +0000
-Message-ID: <42183.rc196388765@nixpkgs.nixlore.dev>
-In-Reply-To: <42183.rc196383601@nixpkgs.nixlore.dev>
-References: <42183@nixpkgs.nixlore.dev> <42183.rc196383601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Skribilo: New Package(s)
+Date: Tue, 19 Jun 2018 11:44:29 +0000
+Message-ID: <42122.rc196390578@nixpkgs.nixlore.dev>
+In-Reply-To: <42122.rc195938362@nixpkgs.nixlore.dev>
+References: <42122@nixpkgs.nixlore.dev> <42122.rc195938362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183#discussion_r196388765
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42122#discussion_r196390578
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -128,6 +128,13 @@ let
->          copy_bin_and_libs ${pkgs.e2fsprogs}/sbin/resize2fs
->        ''}
->  
-> +      # Copy f2fs-tools' fsck and resize if needed
-> +      ${optionalString (any (fs: fs.autoResize) (filter (x: x.fsType == "f2fs") fileSystems)) ''
+> diff --git a/pkgs/development/guile-modules/guile-reader/0001-fix-prototypes.diff b/pkgs/development/guile-modules/guile-reader/0001-fix-prototypes.diff
+> @@ -0,0 +1,26 @@
+> +diff --git a/src/reader.c b/src/reader.c
 
-@Mic92 moved to nixos/f2fs module.
+No, double quotes like regular string.
+
+Edit: Actually, it should not be needed:
+
+https://github.com/NixOS/nixpkgs/blob/9424664a91c42719ac62539fefe0cf5c2f843806/pkgs/desktops/deepin/deepin-terminal/default.nix#L15-L20
