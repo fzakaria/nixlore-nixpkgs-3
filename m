@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libressl: 2.7.3 -> 2.7.4
-Date: Tue, 19 Jun 2018 15:41:33 +0000
-Message-ID: <42250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libressl: 2.7.3 -> 2.7.4
+Date: Tue, 19 Jun 2018 15:41:34 +0000
+Message-ID: <42250.patch.c47aacc7ea7a@nixpkgs.nixlore.dev>
+In-Reply-To: <42250@nixpkgs.nixlore.dev>
+References: <42250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42250/commits/c47aacc7ea7a61f04cd19d27093b1f592e41906c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,21 @@ These checks were done:
 - found 2.7.4 with grep in /nix/store/2sj5bh1lwzls0vc31v2fhxaw648n0i9v-libressl-2.7.4-bin
 - directory tree listing: https://gist.github.com/e28b9d47b987d9408427c7ec06e3b9fb
 - du listing: https://gist.github.com/0d61c26c272780f10c5ce5359fb79bc7
-
-
-meta.description for libressl is: '"Free TLS/SSL implementation"'.
-
-cc @thoughtpolice @wkennington @fpletz @globin for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c47aacc7ea7a61f04cd19d27093b1f592e41906c && nix-shell --pure -I nixpkgs=. -p libressl
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42250
-base-commit: b75e083c69b9f403706bb4388811abf798d77332
+ pkgs/development/libraries/libressl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index 5dfb61f172ff..6fccc918c3c7 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -45,7 +45,7 @@ in {
+   };
+ 
+   libressl_2_7 = generic {
+-    version = "2.7.3";
+-    sha256 = "1597kj9jy3jyw52ys19sd4blg2gkam5q0rqdxbnrnvnyw67hviqn";
++    version = "2.7.4";
++    sha256 = "19kxa5i97q7p6rrps9qm0nd8zqhdjvzx02j72400c73cl2nryfhy";
+   };
+ }
