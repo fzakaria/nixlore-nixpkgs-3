@@ -1,42 +1,31 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chromium: Fail build on wrong gn args
-Date: Tue, 19 Jun 2018 00:12:03 +0000
-Message-ID: <42189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] range-v3: 0.3.5 -> 0.3.6
+Date: Tue, 19 Jun 2018 00:16:29 +0000
+Message-ID: <42188.c398234691@nixpkgs.nixlore.dev>
+In-Reply-To: <42188@nixpkgs.nixlore.dev>
+References: <42188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42189
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42188#issuecomment-398234691
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42188&attempt_id=9a0ef03c-0306-412c-bfec-e788f8fb95d5)
 
-When building chromium with `gn` args like this
+Attempted: range-v3
 
-https://github.com/NixOS/nixpkgs/blob/4f9f2cbb40d37f975fd71693941973b36c1569ca/pkgs/applications/networking/browsers/chromium/common.nix#L218-L219
-
-and the gn args aren't known/accepted by chromium (like the above one actually is that is still given incorrectly in 18.03), it will print:
+Partial log (click to expand)
 ```
-WARNING at build arg file (use "gn args <out_dir>" to edit):22:13: Build argument has no effect.
-use_gconf = false
-            ^----
+-- Installing: /nix/store/hpa18ff626z243pw4ywxnsr44vzag7fh-range-v3-0.3.6/include/range/v3/action/drop.hpp
+-- Installing: /nix/store/hpa18ff626z243pw4ywxnsr44vzag7fh-range-v3-0.3.6/include/range/v3/action/stable_sort.hpp
+-- Installing: /nix/store/hpa18ff626z243pw4ywxnsr44vzag7fh-range-v3-0.3.6/include/range/v3/action/reverse.hpp
+-- Installing: /nix/store/hpa18ff626z243pw4ywxnsr44vzag7fh-range-v3-0.3.6/include/range/v3/action/take_while.hpp
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/hpa18ff626z243pw4ywxnsr44vzag7fh-range-v3-0.3.6
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hpa18ff626z243pw4ywxnsr44vzag7fh-range-v3-0.3.6/lib
+patching script interpreter paths in /nix/store/hpa18ff626z243pw4ywxnsr44vzag7fh-range-v3-0.3.6
+checking for references to /build in /nix/store/hpa18ff626z243pw4ywxnsr44vzag7fh-range-v3-0.3.6...
 ```
-but continue to build anyway, which can be super surprising when your build doesn't do what you expect.
-
-We should catch that when building.
-
-Unfortunately `gn` doesn't seem to have a feature to warn.
-
-But we can run `gn check DIR buildtarget` to see the `WARNING` in stdout and grep for it:
-```
-gn check out/Release/ chrome
-WARNING at build arg file (use "gn args <out_dir>" to edit):22:13: Build argument has no effect.
-use_gconf = false
-```
-I have confirmed that `gn check` only seems to work that way when giving a build target, like `chrome`.
-
-CC @bendlas
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42189
