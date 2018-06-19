@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smcroute: 2.4.0 -> 2.4.1
-Date: Tue, 19 Jun 2018 06:11:11 +0000
-Message-ID: <42209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smcroute: 2.4.0 -> 2.4.1
+Date: Tue, 19 Jun 2018 06:11:12 +0000
+Message-ID: <42209.patch.41ac43afd19c@nixpkgs.nixlore.dev>
+In-Reply-To: <42209@nixpkgs.nixlore.dev>
+References: <42209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42209/commits/41ac43afd19cf6c72fc9377b39c5fa3e8b8630ec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 2.4.1 with grep in /nix/store/919h9vn683b5whq3229sl3f907m1jsik-smcroute-2.4.1
 - directory tree listing: https://gist.github.com/f35692e1d0eaf5b66e1203fcdc9cdf6d
 - du listing: https://gist.github.com/6170a85a1ce970d7ef1388b28005dfee
-
-
-meta.description for smcroute is: '"Static multicast routing daemon"'.
-
-cc @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 41ac43afd19cf6c72fc9377b39c5fa3e8b8630ec && nix-shell --pure -I nixpkgs=. -p smcroute
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42209
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/servers/smcroute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/smcroute/default.nix b/pkgs/servers/smcroute/default.nix
+index 40472c59a873..241ed17d2a11 100644
+--- a/pkgs/servers/smcroute/default.nix
++++ b/pkgs/servers/smcroute/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "smcroute-${version}";
+-  version = "2.4.0";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "troglobit";
+     repo = "smcroute";
+     rev = version;
+-    sha256 = "12xwdwvl9h269armwak7grm4g944j2c89srha4lqx2zndx1ycg1r";
++    sha256 = "0wh7c15lglcgiap9pplqpd5abnxhfx3vh0nqjzvfnl82hwhnld1z";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
