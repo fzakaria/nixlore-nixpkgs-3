@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cutecom: 0.40.0 -> 0.45.0
-Date: Tue, 19 Jun 2018 21:41:12 +0000
-Message-ID: <42279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cutecom: 0.40.0 -> 0.45.0
+Date: Tue, 19 Jun 2018 21:41:13 +0000
+Message-ID: <42279.patch.911948612cbb@nixpkgs.nixlore.dev>
+In-Reply-To: <42279@nixpkgs.nixlore.dev>
+References: <42279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42279/commits/911948612cbb2aa8d9ba6fd8acb04776c6aeb131
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,26 @@ These checks were done:
 - found 0.45.0 with grep in /nix/store/m2h4yn3nfhq124h1w0x1x02n077rn9v1-cutecom-0.45.0
 - directory tree listing: https://gist.github.com/80c65075700b5b1fd11b437dcc0e864c
 - du listing: https://gist.github.com/bf6f87cab3a3306b11350bd6f5ab295e
-
-
-meta.description for cutecom is: '"A graphical serial terminal"'.
-
-cc @bennofs for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 911948612cbb2aa8d9ba6fd8acb04776c6aeb131 && nix-shell --pure -I nixpkgs=. -p cutecom
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42279
-base-commit: 7283740218a5178185a8c1bf0ecfa861f5f9f0f7
+ pkgs/tools/misc/cutecom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/cutecom/default.nix b/pkgs/tools/misc/cutecom/default.nix
+index b20e493a5855..3d6d2328da1e 100644
+--- a/pkgs/tools/misc/cutecom/default.nix
++++ b/pkgs/tools/misc/cutecom/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cutecom-${version}";
+-  version = "0.40.0";
++  version = "0.45.0";
+   src = fetchFromGitHub {
+     owner = "neundorf";
+     repo = "CuteCom";
+     rev = "v${version}";
+-    sha256 = "1bn6vndqlvn73riq6p0nanmcl35ja9gsil5hvfpf509r7i8gx4ds";
++    sha256 = "07h1r7bcz86fvcvxq6g5zyh7fsginx27jbp81a7hjhhhn6v0dsmh";
+   };
+ 
+   preConfigure = ''
