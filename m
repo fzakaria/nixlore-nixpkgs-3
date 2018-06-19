@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uptimed: 0.4.0 -> 0.4.1
-Date: Tue, 19 Jun 2018 05:44:23 +0000
-Message-ID: <42207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uptimed: 0.4.0 -> 0.4.1
+Date: Tue, 19 Jun 2018 05:44:24 +0000
+Message-ID: <42207.patch.a597c0de0698@nixpkgs.nixlore.dev>
+In-Reply-To: <42207@nixpkgs.nixlore.dev>
+References: <42207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42207/commits/a597c0de06985ae25216535d085391ed85855a08
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +26,24 @@ These checks were done:
 - found 0.4.1 with grep in /nix/store/3g4ks4j5qpbmaz77h94cq00rb09bw4nx-uptimed-0.4.1
 - directory tree listing: https://gist.github.com/e0050389ab1f978da6cea6fdba7a6c1b
 - du listing: https://gist.github.com/8ad3f0b88db5b50f78bfff19c91cee6b
-
-
-meta.description for uptimed is: '"Uptime record daemon"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a597c0de06985ae25216535d085391ed85855a08 && nix-shell --pure -I nixpkgs=. -p uptimed
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42207
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/tools/system/uptimed/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/uptimed/default.nix b/pkgs/tools/system/uptimed/default.nix
+index 58e194d38b94..849baa7159ae 100644
+--- a/pkgs/tools/system/uptimed/default.nix
++++ b/pkgs/tools/system/uptimed/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "uptimed-${version}";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0h3192angfiv01bjk3f3nd2fmjic37cl72pvmr556n0wy3cfybas";
++    sha256 = "0hqs7n3agayckwdgwadzw5shpdh4h1inqgvp4zr5fi324pj5x80j";
+     rev = "v${version}";
+     repo = "uptimed";
+     owner = "rpodgorny";
