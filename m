@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdigidoc: 3.10.1.1212 -> 3.10.4.1218
-Date: Tue, 19 Jun 2018 14:34:43 +0000
-Message-ID: <42243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdigidoc: 3.10.1.1212 -> 3.10.4.1218
+Date: Tue, 19 Jun 2018 14:34:44 +0000
+Message-ID: <42243.patch.324e131ce659@nixpkgs.nixlore.dev>
+In-Reply-To: <42243@nixpkgs.nixlore.dev>
+References: <42243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42243/commits/324e131ce659e9396e92b8f0c82445d300eba2e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 3.10.4.1218 with grep in /nix/store/f5wgsfl12is3pb9ddhv4q2dn3ahw84jp-libdigidoc-3.10.4.1218
 - directory tree listing: https://gist.github.com/5bd114480b7daa809018ac9f20262489
 - du listing: https://gist.github.com/fcbf0dc4c83bc38e0282e8d4fffd7730
-
-
-meta.description for libdigidoc is: '"Library for creating DigiDoc signature files"'.
-
-cc @jagajaga for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 324e131ce659e9396e92b8f0c82445d300eba2e0 && nix-shell --pure -I nixpkgs=. -p libdigidoc
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42243
-base-commit: 0f22d08e4f360b2a84411277512c458e4e34734b
+ pkgs/development/libraries/libdigidoc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libdigidoc/default.nix b/pkgs/development/libraries/libdigidoc/default.nix
+index f8d896bda376..a87b7416cbf7 100644
+--- a/pkgs/development/libraries/libdigidoc/default.nix
++++ b/pkgs/development/libraries/libdigidoc/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+ 
+-  version = "3.10.1.1212";
++  version = "3.10.4.1218";
+   name = "libdigidoc-${version}";
+   
+   src = fetchurl {
+-    url = "https://installer.id.ee/media/ubuntu/pool/main/libd/libdigidoc/libdigidoc_3.10.1.1212.orig.tar.xz";
+-    sha256 = "ad5e0603aea2e02977f17318cc93a53c3a19a815e57b2347d97136d11c110807";
++    url = "https://installer.id.ee/media/ubuntu/pool/main/libd/libdigidoc/libdigidoc_3.10.4.1218.orig.tar.xz";
++    sha256 = "0nq9z7sq2f6f8h8scirh2djafzb44l37p6h87nvs4a92yv1z4pjr";
+   };
+ 
+   unpackPhase = ''
