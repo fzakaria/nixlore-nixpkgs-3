@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] limesuite: 18.04.1 -> 18.06.0
-Date: Tue, 19 Jun 2018 15:21:29 +0000
-Message-ID: <42248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limesuite: 18.04.1 -> 18.06.0
+Date: Tue, 19 Jun 2018 15:21:30 +0000
+Message-ID: <42248.patch.af832d9f38b9@nixpkgs.nixlore.dev>
+In-Reply-To: <42248@nixpkgs.nixlore.dev>
+References: <42248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42248/commits/af832d9f38b91ef65a33ab6240149e0653f0422d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,29 @@ These checks were done:
 - found 18.06.0 with grep in /nix/store/7sh0p0mcw1v6f1r83i7wr7389lv5vm34-limesuite-18.06.0
 - directory tree listing: https://gist.github.com/3cfd23841be1388c02a3464057c0aa82
 - du listing: https://gist.github.com/59c4481c8e54971db6beff9cee37c760
-
-
-meta.description for limesuite is: '"Driver and GUI for LMS7002M-based SDR platforms"'.
-
-cc @markuskowa for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout af832d9f38b91ef65a33ab6240149e0653f0422d && nix-shell --pure -I nixpkgs=. -p limesuite
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42248
-base-commit: b75e083c69b9f403706bb4388811abf798d77332
+ pkgs/applications/misc/limesuite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/limesuite/default.nix b/pkgs/applications/misc/limesuite/default.nix
+index 4599fab0c6d6..070073ea3e2c 100644
+--- a/pkgs/applications/misc/limesuite/default.nix
++++ b/pkgs/applications/misc/limesuite/default.nix
+@@ -4,7 +4,7 @@
+ } :
+ 
+ let
+-  version = "18.04.1";
++  version = "18.06.0";
+ 
+ in stdenv.mkDerivation {
+   name = "limesuite-${version}";
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
+     owner = "myriadrf";
+     repo = "LimeSuite";
+     rev = "v${version}";
+-    sha256 = "1aaqnwif1j045hvj011k5dyqxgxx72h33r4al74h5f8al81zvzj9";
++    sha256 = "0j6mxlvij2k6ib1d9jwzvilmqgm1h0q7wy9sf8a6bvidwlphvy25";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
