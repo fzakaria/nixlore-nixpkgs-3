@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-menus: 1.20.0 -> 1.20.1
-Date: Tue, 19 Jun 2018 13:04:14 +0000
-Message-ID: <42234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-menus: 1.20.0 -> 1.20.1
+Date: Tue, 19 Jun 2018 13:04:15 +0000
+Message-ID: <42234.patch.85ef610da01f@nixpkgs.nixlore.dev>
+In-Reply-To: <42234@nixpkgs.nixlore.dev>
+References: <42234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42234/commits/85ef610da01f1e800e14019f2df4c4f168eef458
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/9hfl9953if9wmc6y8zyw5wmx61ngi9lh-mate-menus-1.20.1
 - directory tree listing: https://gist.github.com/c04722d4564c89227f336ed797444a78
 - du listing: https://gist.github.com/9a8dc65709b3969980df3dc3b8ffcc4b
-
-
-meta.description for mate.mate-menus is: '"Menu system for MATE"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 85ef610da01f1e800e14019f2df4c4f168eef458 && nix-shell --pure -I nixpkgs=. -p mate.mate-menus
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42234
-base-commit: a5cd4b26851734a6d49b097d8d4da69b9b51d4a0
+ pkgs/desktops/mate/mate-menus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-menus/default.nix b/pkgs/desktops/mate/mate-menus/default.nix
+index 51263f0d74e7..9815952c5405 100644
+--- a/pkgs/desktops/mate/mate-menus/default.nix
++++ b/pkgs/desktops/mate/mate-menus/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-menus-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1w1k6kdabmabhpqvkizk1si6ri4rmspsbj0252ki834ml0dxpnhg";
++    sha256 = "1p8pkw6aby2hq2liqrnsf3lvyn2jqamfbs83fv6q7clw5w179sy6";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
