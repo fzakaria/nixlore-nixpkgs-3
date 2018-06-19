@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kcgi: 0.10.5 -> 0.10.6
-Date: Tue, 19 Jun 2018 17:58:53 +0000
-Message-ID: <42251.c398490018@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jun 2018 17:59:21 +0000
+Message-ID: <42251.c398490177@nixpkgs.nixlore.dev>
 In-Reply-To: <42251@nixpkgs.nixlore.dev>
 References: <42251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42251#issuecomment-398490018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42251#issuecomment-398490177
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42251&attempt_id=4cf0dd2b-40db-439a-bf9d-1682dbe4f275)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42251&attempt_id=ac177012-c665-4a8a-96a1-beb41d065645)
 
 Attempted: kcgi
 
 Partial log (click to expand)
 ```
-/nix/store/ccbaxip2mgn7wk1lbqbxnh4x6cmrj3xv-kcgi-0.10.6
+  SC_ALLOW(select),
+  ^~~~~~~~
+sandbox-seccomp-filter.c:174:2: warning: missing initializer for field 'k' of 'const struct sock_filter' [-Wmissing-field-initializers]
+In file included from sandbox-seccomp-filter.c:46:0:
+/nix/store/csqjc2aycrin72amhc1xn49wwmcijddc-glibc-2.27-dev/include/linux/filter.h:28:8: note: 'k' declared here
+  __u32 k;      /* Generic multiuse field */
+        ^
+make: *** [<builtin>: sandbox-seccomp-filter.o] Error 1
+builder for '/nix/store/jhpw0i5adqkdwmjv6sfr8qca4lqgq1pr-kcgi-0.10.6.drv' failed with exit code 2
+error: build of '/nix/store/jhpw0i5adqkdwmjv6sfr8qca4lqgq1pr-kcgi-0.10.6.drv' failed
 ```
