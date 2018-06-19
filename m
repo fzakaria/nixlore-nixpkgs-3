@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdbm: 1.14.1 -> 1.15
-Date: Tue, 19 Jun 2018 18:58:39 +0000
-Message-ID: <42263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdbm: 1.14.1 -> 1.15
+Date: Tue, 19 Jun 2018 18:58:40 +0000
+Message-ID: <42263.patch.c1f242e58e57@nixpkgs.nixlore.dev>
+In-Reply-To: <42263@nixpkgs.nixlore.dev>
+References: <42263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42263/commits/c1f242e58e5714e5ca27d8eed0401289adc21d4b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,25 @@ These checks were done:
 - found 1.15 with grep in /nix/store/gs61jjz7j3gii2zqm8f65qxpy4k9mybq-gdbm-1.15
 - directory tree listing: https://gist.github.com/6bd11a4334992f4b8f19331113c0daa3
 - du listing: https://gist.github.com/14f6008edc7f1045329c1205500d1a1a
-
-
-meta.description for gdbm is: '"GNU dbm key/value database library"'.
-
-cc @vrthra for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c1f242e58e5714e5ca27d8eed0401289adc21d4b && nix-shell --pure -I nixpkgs=. -p gdbm
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42263
-base-commit: f991a2b11cc4dc4d17269c047c18b8bd7c0e4042
+ pkgs/development/libraries/gdbm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdbm/default.nix b/pkgs/development/libraries/gdbm/default.nix
+index 3fd0bb082440..a1980d62490a 100644
+--- a/pkgs/development/libraries/gdbm/default.nix
++++ b/pkgs/development/libraries/gdbm/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, lib, buildPlatform, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gdbm-1.14.1";
++  name = "gdbm-1.15";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gdbm/${name}.tar.gz";
+-    sha256 = "0pxwz3jlwvglq2mrbxvrjgr8pa0aj73p3v9sxmdlj570zw0gzknd";
++    sha256 = "03nwsbixdp3nx3fzn3gjy0n7rcppmkkxb2nxbmd8mvb7gwhf7zgr";
+   };
+ 
+   doCheck = true; # not cross;
