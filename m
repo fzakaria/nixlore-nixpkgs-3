@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fldigi: 4.0.16 -> 4.0.17
-Date: Tue, 19 Jun 2018 19:33:55 +0000
-Message-ID: <42267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fldigi: 4.0.16 -> 4.0.17
+Date: Tue, 19 Jun 2018 19:33:56 +0000
+Message-ID: <42267.patch.cc9d1d8b6d8f@nixpkgs.nixlore.dev>
+In-Reply-To: <42267@nixpkgs.nixlore.dev>
+References: <42267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42267/commits/cc9d1d8b6d8f9d7f0098a8384305cf954c820941
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 4.0.17 with grep in /nix/store/87mml563vxqamznb9i9kfyi1pz9ldkxj-fldigi-4.0.17
 - directory tree listing: https://gist.github.com/fa90913d77a29b869e48c2c455710bd7
 - du listing: https://gist.github.com/9172dd2cacb00accaffafe285aacea29
-
-
-meta.description for fldigi is: '"Digital modem program"'.
-
-cc @relrod @ftrvxmtrx for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout cc9d1d8b6d8f9d7f0098a8384305cf954c820941 && nix-shell --pure -I nixpkgs=. -p fldigi
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42267
-base-commit: 5fce881f60a475f113270ba5f7d721ae8fb35f34
+ pkgs/applications/audio/fldigi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/fldigi/default.nix b/pkgs/applications/audio/fldigi/default.nix
+index 246e02c53c72..fc01a543e285 100644
+--- a/pkgs/applications/audio/fldigi/default.nix
++++ b/pkgs/applications/audio/fldigi/default.nix
+@@ -2,13 +2,13 @@
+   libsamplerate, libpulseaudio, libXinerama, gettext, pkgconfig, alsaLib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.0.16";
++  version = "4.0.17";
+   pname = "fldigi";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${name}.tar.gz";
+-    sha256 = "1gcahm1lv3yfscaxanrx6q7dydxjznw98vdc0f8zgdb15na3f0g7";
++    sha256 = "1z8w0dxfc2nm1iy1vv18s5s88ys9vvbqawjvhsymxj56jqjzzp4q";
+   };
+ 
+   buildInputs = [ libXinerama gettext hamlib fltk13 libjpeg libpng portaudio
