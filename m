@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vips: 8.6.3 -> 8.6.4
-Date: Tue, 19 Jun 2018 04:08:56 +0000
-Message-ID: <42201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vips: 8.6.3 -> 8.6.4
+Date: Tue, 19 Jun 2018 04:08:57 +0000
+Message-ID: <42201.patch.d316ca55a8f8@nixpkgs.nixlore.dev>
+In-Reply-To: <42201@nixpkgs.nixlore.dev>
+References: <42201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42201/commits/d316ca55a8f8af0e3c55d76d1ab9f62ac9885c10
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,25 +35,25 @@ These checks were done:
 - found 8.6.4 with grep in /nix/store/cffal7h8l17axil62hrsmx2lhja9fpmm-vips-8.6.4
 - directory tree listing: https://gist.github.com/3d47ce9f75e2a1d701b3089ffa679618
 - du listing: https://gist.github.com/b6aa67c89ec9bb55f45e21ae98e82fdc
-
-
-meta.description for vips is: '"Image processing system for large images"'.
-
-cc @kovirobi for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d316ca55a8f8af0e3c55d76d1ab9f62ac9885c10 && nix-shell --pure -I nixpkgs=. -p vips
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42201
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/tools/graphics/vips/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
+index d1dfe7afbf84..da63cb58a55f 100644
+--- a/pkgs/tools/graphics/vips/default.nix
++++ b/pkgs/tools/graphics/vips/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "vips-${version}";
+-  version = "8.6.3";
++  version = "8.6.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/jcupitt/libvips/releases/download/v${version}/${name}.tar.gz";
+-    sha256 = "14h9w61gaimldmqaym0zhf9fkxjj1pkd5lhglhs6pxphynwxnnpq";
++    sha256 = "1x4ai997yfl4155r4k3m5fa5hj3030c4abi5g49kfarbr60a0ca6";
+   };
+ 
+   buildInputs =
