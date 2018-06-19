@@ -1,29 +1,31 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mbedtls: cmake&ninja, threading, clean-up; hiawatha: options, Nix mbedtls
-Date: Tue, 19 Jun 2018 17:04:36 +0000
-Message-ID: <41722.rc196505588@nixpkgs.nixlore.dev>
-In-Reply-To: <41722.rc194234410@nixpkgs.nixlore.dev>
-References: <41722@nixpkgs.nixlore.dev> <41722.rc194234410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpfm: 4.9.0 -> 4.10.0
+Date: Tue, 19 Jun 2018 17:19:51 +0000
+Message-ID: <42004.c398477789@nixpkgs.nixlore.dev>
+In-Reply-To: <42004@nixpkgs.nixlore.dev>
+References: <42004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#discussion_r196505588
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42004#issuecomment-398477789
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
-> @@ -10,47 +19,19 @@ stdenv.mkDerivation rec {
-> [...]
-> -  ];
-> -
-> -  installFlags = [
-> -    "DESTDIR=\${out}"
-> -  ];
-> -
-> -  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-> -    install_name_tool -change libmbedcrypto.dylib $out/lib/libmbedcrypto.dylib $out/lib/libmbedtls.dylib
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42004&attempt_id=1c62e6cc-fa5c-4f8f-bcd2-db8a6a39873e)
 
-My addition was the `DLEXT=dylib` part only. If extension is `.so`, some programs cannot find library on darwin. So I added it.
+The following builds were skipped because they don't evaluate on x86_64-darwin: libpfm
 
-The contents of `postInstall` was I think added in  #20940.
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
