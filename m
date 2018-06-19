@@ -1,36 +1,31 @@
-From: "Scalavision" <scalavision@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] updated mill version
-Date: Tue, 19 Jun 2018 13:47:59 +0000
-Message-ID: <42240.patch.44abf52303be@nixpkgs.nixlore.dev>
-In-Reply-To: <42240@nixpkgs.nixlore.dev>
-References: <42240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-menus: 1.20.0 -> 1.20.1
+Date: Tue, 19 Jun 2018 13:52:32 +0000
+Message-ID: <42234.c398406589@nixpkgs.nixlore.dev>
+In-Reply-To: <42234@nixpkgs.nixlore.dev>
+References: <42234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42240/commits/44abf52303be296c1d758d23a6d0f8bd6e3274bf
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42234#issuecomment-398406589
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/mill/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42234&attempt_id=286f8774-ada4-4cd5-89b8-a0eb6282eaa4)
 
-diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-index 10b38f7df29d..1f75357c1937 100644
---- a/pkgs/development/tools/build-managers/mill/default.nix
-+++ b/pkgs/development/tools/build-managers/mill/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "mill-${version}";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-    src = fetchurl {
-      url = "https://github.com/lihaoyi/mill/releases/download/${version}/${version}";
--     sha256 = "15fssc1d8vdwm6hnd74zdf98mg3f8yfba19ji83vwpgv7vynwkqi";
-+     sha256 = "15rrfnsrabq2gk5f33dviq1g2ydg1f61x9w5s5wgahvphwpxaik9";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+Attempted: mate.mate-menus
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/9hfl9953if9wmc6y8zyw5wmx61ngi9lh-mate-menus-1.20.1
+shrinking /nix/store/9hfl9953if9wmc6y8zyw5wmx61ngi9lh-mate-menus-1.20.1/lib/libmate-menu.so.2.4.9
+shrinking /nix/store/9hfl9953if9wmc6y8zyw5wmx61ngi9lh-mate-menus-1.20.1/lib/python2.7/site-packages/matemenu.so
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9hfl9953if9wmc6y8zyw5wmx61ngi9lh-mate-menus-1.20.1/lib
+patching script interpreter paths in /nix/store/9hfl9953if9wmc6y8zyw5wmx61ngi9lh-mate-menus-1.20.1
+checking for references to /build in /nix/store/9hfl9953if9wmc6y8zyw5wmx61ngi9lh-mate-menus-1.20.1...
+/nix/store/9hfl9953if9wmc6y8zyw5wmx61ngi9lh-mate-menus-1.20.1
+```
