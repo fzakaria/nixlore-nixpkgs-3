@@ -1,52 +1,27 @@
-From: "Okina Matara" <okinan@chiru.no>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snes9x-gtk: Install normally
-Date: Tue, 19 Jun 2018 06:54:14 +0000
-Message-ID: <42213.patch.49eae144e673@nixpkgs.nixlore.dev>
-In-Reply-To: <42213@nixpkgs.nixlore.dev>
-References: <42213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.WakaTime.vscode-wakatime: init at 1.2.3
+Date: Tue, 19 Jun 2018 06:55:28 +0000
+Message-ID: <42162.rc196311807@nixpkgs.nixlore.dev>
+In-Reply-To: <42162.patch.f7b05cafff6e@nixpkgs.nixlore.dev>
+References: <42162@nixpkgs.nixlore.dev> <42162.patch.f7b05cafff6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42213/commits/49eae144e6735cdeb23aa227bcfb2e7af59cfeb0
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42162#discussion_r196311807
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/snes9x-gtk/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +let
+> +  inherit (vscode-utils) buildVscodeMarketplaceExtension;
+> +
+> +  cliVer = "10.2.1";
+> +  commandLineInterface = stdenv.mkDerivation {
+> +    name = "wakatime-${cliVer}";
+> +
+> +    src = fetchgit {
 
-diff --git a/pkgs/misc/emulators/snes9x-gtk/default.nix b/pkgs/misc/emulators/snes9x-gtk/default.nix
-index e76271306296..09e3fb913243 100644
---- a/pkgs/misc/emulators/snes9x-gtk/default.nix
-+++ b/pkgs/misc/emulators/snes9x-gtk/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, intltool, pkgconfig, SDL2, zlib
--, gtk3, libxml2, libXv, epoxy, minizip, portaudio }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, wrapGAppsHook, intltool, pkgconfig
-+, SDL2, zlib, gtk3, libxml2, libXv, epoxy, minizip, portaudio }:
- 
- stdenv.mkDerivation rec {
-   name = "snes9x-gtk-${version}";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   enableParallelBuilding = true;
--  nativeBuildInputs = [ autoreconfHook intltool pkgconfig ];
-+  nativeBuildInputs = [ autoreconfHook wrapGAppsHook intltool pkgconfig ];
-   buildInputs = [ SDL2 zlib gtk3 libxml2 libXv epoxy minizip portaudio ];
- 
-   preAutoreconf = ''
-@@ -21,11 +21,9 @@ stdenv.mkDerivation rec {
-     intltoolize
-   '';
- 
--  installPhase = "install -Dt $out/bin snes9x-gtk";
--
-   meta = with stdenv.lib; {
-     homepage = "http://www.snes9x.com";
--    description = "A portable, freeware Super Nintendo Entertainment System (SNES) emulator";
-+    description = "Super Nintendo Entertainment System (SNES) emulator";
- 
-     longDescription = ''
-       Snes9x is a portable, freeware Super Nintendo Entertainment System (SNES)
+Unless this repository uses git submodules, please use `fetchFromGitHub`.
