@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brial: 1.2.3 -> 1.2.4
-Date: Tue, 19 Jun 2018 23:52:28 +0000
-Message-ID: <42286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brial: 1.2.3 -> 1.2.4
+Date: Tue, 19 Jun 2018 23:52:29 +0000
+Message-ID: <42286.patch.12a554dc318a@nixpkgs.nixlore.dev>
+In-Reply-To: <42286@nixpkgs.nixlore.dev>
+References: <42286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42286/commits/12a554dc318a98ef4d3856ce49003fd35d21904d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,28 @@ These checks were done:
 - found 1.2.4 with grep in /nix/store/d80z046q8l3rhi7zwbcxzaydfrqxvzq9-brial-1.2.4
 - directory tree listing: https://gist.github.com/73a4fe4d778faacdf1c17f40a83e3884
 - du listing: https://gist.github.com/23202c35b020ea0976f7c4ff9e23ca2c
-
-
-meta.description for brial is: '"Legacy version of PolyBoRi maintained by sagemath developers"'.
-
-cc @timokau for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 12a554dc318a98ef4d3856ce49003fd35d21904d && nix-shell --pure -I nixpkgs=. -p brial
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42286
-base-commit: 98eefba1906e8333d17f537d2b059362027f6660
+ pkgs/development/libraries/science/math/brial/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/brial/default.nix b/pkgs/development/libraries/science/math/brial/default.nix
+index 0c0332f13662..38b77781867d 100644
+--- a/pkgs/development/libraries/science/math/brial/default.nix
++++ b/pkgs/development/libraries/science/math/brial/default.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.2.3";
++  version = "1.2.4";
+   name = "brial-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "BRiAl";
+     repo = "BRiAl";
+     rev = version;
+-    sha256 = "0qy4cwy7qrk4zg151cmws5cglaa866z461cnj9wdnalabs7v7qbg";
++    sha256 = "08skgmwz190mvpkh0ddx92ilva6bxidxwh1qg16ipi768x92193s";
+   };
+ 
+   # FIXME package boost-test and enable checks
