@@ -1,50 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmraid: fix w/musl (missing includes, -D_GNU_SOURCE)
-Date: Tue, 19 Jun 2018 01:44:21 +0000
-Message-ID: <42198.patch.59eca689ccc5@nixpkgs.nixlore.dev>
-In-Reply-To: <42198@nixpkgs.nixlore.dev>
-References: <42198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.14.2 -> 1.14.3
+Date: Tue, 19 Jun 2018 01:50:34 +0000
+Message-ID: <42195.c398248723@nixpkgs.nixlore.dev>
+In-Reply-To: <42195@nixpkgs.nixlore.dev>
+References: <42195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42198/commits/59eca689ccc58861fb0937bcafcf6299d7cd4acb
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42195#issuecomment-398248723
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dmraid/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42195&attempt_id=87cd5328-d920-479f-b749-3021eaee23e3)
 
-diff --git a/pkgs/os-specific/linux/dmraid/default.nix b/pkgs/os-specific/linux/dmraid/default.nix
-index d39cadf41993..73ae6801bc2b 100644
---- a/pkgs/os-specific/linux/dmraid/default.nix
-+++ b/pkgs/os-specific/linux/dmraid/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, devicemapper }:
-+{ stdenv, fetchurl, fetchpatch, devicemapper }:
- 
- stdenv.mkDerivation rec {
-   name = "dmraid-1.0.0.rc16";
-@@ -8,10 +8,20 @@ stdenv.mkDerivation rec {
-     sha256 = "0m92971gyqp61darxbiri6a48jz3wq3gkp8r2k39320z0i6w8jgq";
-   };
- 
--  patches = [ ./hardening-format.patch ];
-+  patches = [ ./hardening-format.patch ]
-+    ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/void-linux/void-packages/fceed4b8e96b3c1da07babf6f67b6ed1588a28b2/srcpkgs/dmraid/patches/006-musl-libc.patch";
-+        sha256 = "1j8xda0fpz8lxjxnqdidy7qb866qrzwpbca56yjdg6vf4x21hx6w";
-+        stripLen = 2;
-+        extraPrefix = "1.0.0.rc16/";
-+      })
-+    ];
- 
-   postPatch = ''
-     sed -i 's/\[\[[^]]*\]\]/[ "''$''${n##*.}" = "so" ]/' */lib/Makefile.in
-+  '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-+    NIX_CFLAGS_COMPILE+=" -D_GNU_SOURCE"
-   '';
- 
-   preConfigure = "cd */";
+Attempted: wesnoth
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3
+shrinking /nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3/bin/wesnoth
+shrinking /nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3/bin/wesnothd
+gzipping man pages under /nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3/share/man/
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3/bin
+patching script interpreter paths in /nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3
+/nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3/share/wesnoth/data/tools/unit_tree/update-wmlunits: interpreter directive changed from "/bin/bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3...
+/nix/store/jxj3diij8daxbrqhjay3yfbcapcmgjpq-wesnoth-1.14.3
+```
