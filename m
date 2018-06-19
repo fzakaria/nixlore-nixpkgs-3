@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] efivar: 35 -> 36
-Date: Tue, 19 Jun 2018 22:43:51 +0000
-Message-ID: <42282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] efivar: 35 -> 36
+Date: Tue, 19 Jun 2018 22:43:52 +0000
+Message-ID: <42282.patch.7083c8fb46e1@nixpkgs.nixlore.dev>
+In-Reply-To: <42282@nixpkgs.nixlore.dev>
+References: <42282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42282/commits/7083c8fb46e1d46c0895a2333bcf5ae5dc41e4e3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,29 @@ These checks were done:
 - found 36 with grep in /nix/store/9id78fkv7cf4bd6rwv06a0pz2dnr5ip3-efivar-36-bin
 - directory tree listing: https://gist.github.com/f6b2229b6bfb146aa1c4be22eae3162b
 - du listing: https://gist.github.com/e6239ef936ac1f133d5f4ccc6bc653f4
-
-
-meta.description for efivar is: '"Tools and library to manipulate EFI variables"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7083c8fb46e1d46c0895a2333bcf5ae5dc41e4e3 && nix-shell --pure -I nixpkgs=. -p efivar
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42282
-base-commit: 5d0780193830ffff29ff7b4b522f919cafbd496d
+ pkgs/tools/system/efivar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/efivar/default.nix b/pkgs/tools/system/efivar/default.nix
+index 6c0bcb406218..8f1367d3fdce 100644
+--- a/pkgs/tools/system/efivar/default.nix
++++ b/pkgs/tools/system/efivar/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "efivar-${version}";
+-  version = "35";
++  version = "36";
+ 
+   outputs = [ "bin" "out" "dev" "man" ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner = "rhinstaller";
+     repo = "efivar";
+     rev = version;
+-    sha256 = "0hc7l5z0hw5472bm6p4d9n24bbggv9lgw7px1hqrdkfjghqfnlxh";
++    sha256 = "0r39kx6sqgpk8rz19g1sil4dp7r82d5g1wlkbw1czwas95s50y7n";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
