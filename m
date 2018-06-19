@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ethtool: 4.16 -> 4.17
-Date: Tue, 19 Jun 2018 19:01:12 +0000
-Message-ID: <42259.c398509226@nixpkgs.nixlore.dev>
+Date: Tue, 19 Jun 2018 19:01:20 +0000
+Message-ID: <42259.c398509259@nixpkgs.nixlore.dev>
 In-Reply-To: <42259@nixpkgs.nixlore.dev>
 References: <42259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42259#issuecomment-398509226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42259#issuecomment-398509259
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42259&attempt_id=e19bf7f5-4b5e-428c-9926-7e30fa90102a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42259&attempt_id=2302510f-b280-4b25-9d66-4ebd52b31bb5)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: ethtool
+Attempted: ethtool
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17
+shrinking /nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17/sbin/ethtool
+gzipping man pages under /nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17/share/man/
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17/sbin
+patching script interpreter paths in /nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17
+checking for references to /build in /nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17...
+moving /nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17/sbin/* to /nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17/bin
+/nix/store/l6vkhh88xfbdfjaqm9wmnlvm1q6qqg7i-ethtool-4.17
 ```
