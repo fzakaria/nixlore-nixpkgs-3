@@ -1,22 +1,31 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: add NixOS tests
-Date: Tue, 19 Jun 2018 19:25:47 +0000
-Message-ID: <42118.rc196549026@nixpkgs.nixlore.dev>
-In-Reply-To: <42118.rc196498054@nixpkgs.nixlore.dev>
-References: <42118@nixpkgs.nixlore.dev> <42118.rc196498054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdbm: 1.14.1 -> 1.15
+Date: Tue, 19 Jun 2018 19:28:23 +0000
+Message-ID: <42263.c398517058@nixpkgs.nixlore.dev>
+In-Reply-To: <42263@nixpkgs.nixlore.dev>
+References: <42263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42118#discussion_r196549026
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42263#issuecomment-398517058
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -166,6 +166,7 @@ in {
->        preStart = ''
->          mkdir -p "${cfg.dataDir}" && chown -R ${cfg.user}:${cfg.group} "${cfg.dataDir}"
->          mkdir -p "${cfg.playlistDirectory}" && chown -R ${cfg.user}:${cfg.group} "${cfg.playlistDirectory}"
-> +        mkdir -p "${cfg.musicDirectory}" && chown -R ${cfg.user}:${cfg.group} "${cfg.musicDirectory}"
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42263&attempt_id=acddbcd6-57e5-4f4a-b95b-1b257751868b)
 
-Excellent. Keep the feedback coming :)
+Attempted: gdbm
+
+Partial log (click to expand)
+```
+shrinking /nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15/bin/gdbm_load
+shrinking /nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15/bin/gdbmtool
+shrinking /nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15/lib/libgdbm_compat.so.4.0.0
+shrinking /nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15/lib/libgdbm.so.6.0.0
+gzipping man pages under /nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15/share/man/
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15/lib  /nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15/bin
+patching script interpreter paths in /nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15
+checking for references to /build in /nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15...
+/nix/store/b53lvkixz2rlb8whd1dz3mvh4bscq1n9-gdbm-1.15
+```
