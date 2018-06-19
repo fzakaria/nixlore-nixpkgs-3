@@ -1,44 +1,22 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: inkscape fails to build on nixos-unstable-small
-Date: Tue, 19 Jun 2018 19:22:57 +0000
-Message-ID: <42266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: add NixOS tests
+Date: Tue, 19 Jun 2018 19:25:47 +0000
+Message-ID: <42118.rc196549026@nixpkgs.nixlore.dev>
+In-Reply-To: <42118.rc196498054@nixpkgs.nixlore.dev>
+References: <42118@nixpkgs.nixlore.dev> <42118.rc196498054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42266
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42118#discussion_r196549026
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Inkscape fails on its build with the new commit (1f8f89d309eeebfe00b25c30cc9dca103f3d8b47) in nixos-unstable-small. However, it builds after I revert it.
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -166,6 +166,7 @@ in {
+>        preStart = ''
+>          mkdir -p "${cfg.dataDir}" && chown -R ${cfg.user}:${cfg.group} "${cfg.dataDir}"
+>          mkdir -p "${cfg.playlistDirectory}" && chown -R ${cfg.user}:${cfg.group} "${cfg.playlistDirectory}"
+> +        mkdir -p "${cfg.musicDirectory}" && chown -R ${cfg.user}:${cfg.group} "${cfg.musicDirectory}"
 
-https://pastebin.com/raw/0VnnPYRg contains the output which looks similar to https://hydra.nixos.org/build/76145336/nixlog/1.
-
-
-### Steps to reproduce
-```
-git clone https://github.com/NixOS/nixpkgs.git tmp
-cd tmp
-git checkout a5cd4b26851
-nix-build -A inkscape
-```
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.49, NixOS, 18.09.git.b348421 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.09pre143553.a5cd4b26851"`
- - channels(yin): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42266
+Excellent. Keep the feedback coming :)
