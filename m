@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: 4.0.9 -> 4.0.10
-Date: Tue, 19 Jun 2018 06:13:17 +0000
-Message-ID: <42210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 4.0.9 -> 4.0.10
+Date: Tue, 19 Jun 2018 06:13:18 +0000
+Message-ID: <42210.patch.2db31b6b6601@nixpkgs.nixlore.dev>
+In-Reply-To: <42210@nixpkgs.nixlore.dev>
+References: <42210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42210/commits/2db31b6b660191c85eb9eda1841815879cbe9151
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,26 @@ These checks were done:
 - found 4.0.10 with grep in /nix/store/q6zp97d0xgxf7xa4gswy0jgqdnkrrxi4-redis-4.0.10
 - directory tree listing: https://gist.github.com/a3e7b3964e29e1b8f0cfe9feca21635a
 - du listing: https://gist.github.com/be5306dea5e04998bf4b962ab9c0de8d
-
-
-meta.description for redis is: '"An open source, advanced key-value store"'.
-
-cc @berdario for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2db31b6b660191c85eb9eda1841815879cbe9151 && nix-shell --pure -I nixpkgs=. -p redis
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42210
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 07489b627288..4980a6fb2bfd 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, lua }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.0.9";
++  version = "4.0.10";
+   name = "redis-${version}";
+ 
+   src = fetchurl {
+     url = "http://download.redis.io/releases/${name}.tar.gz";
+-    sha256 = "0465bv6yxnwmas3wzg07vmrprv2pxhnr56hn5pxrybwf66y76kyz";
++    sha256 = "194cydhv3hf4v95ifvjvsqrs4jn3ffrkg5lvxj5d3y04lwsp9dhx";
+   };
+ 
+   buildInputs = [ lua ];
