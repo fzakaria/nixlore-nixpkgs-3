@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-control-center: 1.20.2 -> 1.20.3
-Date: Tue, 19 Jun 2018 11:28:49 +0000
-Message-ID: <42226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-control-center: 1.20.2 -> 1.20.3
+Date: Tue, 19 Jun 2018 11:28:50 +0000
+Message-ID: <42226.patch.36d44cfdd42b@nixpkgs.nixlore.dev>
+In-Reply-To: <42226@nixpkgs.nixlore.dev>
+References: <42226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42226/commits/36d44cfdd42bf1c90366606c094ba509e7d4689e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -49,25 +51,25 @@ These checks were done:
 - found 1.20.3 with grep in /nix/store/9pj65djh4jdx8xc2c9m2s4jsji9g27fz-mate-control-center-1.20.3
 - directory tree listing: https://gist.github.com/d7dcbedb8c3ee980f47de7113356f554
 - du listing: https://gist.github.com/eef8b0a5e0fc4b435fe0dcafa40e1e75
-
-
-meta.description for mate.mate-control-center is: '"Utilities to configure the MATE desktop"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 36d44cfdd42bf1c90366606c094ba509e7d4689e && nix-shell --pure -I nixpkgs=. -p mate.mate-control-center
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42226
-base-commit: 2325ca95c9893c36dde62367ceab5b45e64efc76
+ pkgs/desktops/mate/mate-control-center/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-control-center/default.nix b/pkgs/desktops/mate/mate-control-center/default.nix
+index 6bde7d7a0172..bc7538b6306f 100644
+--- a/pkgs/desktops/mate/mate-control-center/default.nix
++++ b/pkgs/desktops/mate/mate-control-center/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-control-center-${version}";
+-  version = "1.20.2";
++  version = "1.20.3";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1x40gxrz1hrzbdfl8vbag231g08h45vaky5z827k44qwl6pjd6nl";
++    sha256 = "0wpi8b3zz10xd5i7ir7nd737a9vl4q17rc5nh8vfrqpyrcilqzkd";
+   };
+ 
+   nativeBuildInputs = [
