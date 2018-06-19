@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eventstat: 0.04.03 -> 0.04.04
-Date: Tue, 19 Jun 2018 20:05:22 +0000
-Message-ID: <42270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eventstat: 0.04.03 -> 0.04.04
+Date: Tue, 19 Jun 2018 20:05:23 +0000
+Message-ID: <42270.patch.bbef10b3b951@nixpkgs.nixlore.dev>
+In-Reply-To: <42270@nixpkgs.nixlore.dev>
+References: <42270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42270/commits/bbef10b3b95183ae4b0dde17bd9c029c9cef97e3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,24 @@ These checks were done:
 - found 0.04.04 with grep in /nix/store/8maki50gwqm08fzrrw4nnnfr6alvqzr8-eventstat-0.04.04
 - directory tree listing: https://gist.github.com/5ed1c395b9ebbda292b165652d1666cf
 - du listing: https://gist.github.com/83aba0c7903134aa17a6215a3a9b0b9f
-
-
-meta.description for eventstat is: '"Simple monitoring of system events"'.
-
-cc @cstrahan for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout bbef10b3b95183ae4b0dde17bd9c029c9cef97e3 && nix-shell --pure -I nixpkgs=. -p eventstat
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42270
-base-commit: 912e60f9294f263d3bfa3847cc33be86cbd58b1f
+ pkgs/os-specific/linux/eventstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/eventstat/default.nix b/pkgs/os-specific/linux/eventstat/default.nix
+index e2647112f1b2..8d96a503c766 100644
+--- a/pkgs/os-specific/linux/eventstat/default.nix
++++ b/pkgs/os-specific/linux/eventstat/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "eventstat-${version}";
+-  version = "0.04.03";
++  version = "0.04.04";
+   src = fetchzip {
+     url = "http://kernel.ubuntu.com/~cking/tarballs/eventstat/eventstat-${version}.tar.gz";
+-    sha256 = "0yv7rpdg07rihw8iilvigib963nxf16mn26hzlb6qd1wv54k6dbr";
++    sha256 = "034xpdr3ip4w9k713wjc45x66k3nz6wg9wkzmchrjifxk4dldbd8";
+   };
+   buildInputs = [ ncurses ];
+   installFlags = [ "DESTDIR=$(out)" ];
