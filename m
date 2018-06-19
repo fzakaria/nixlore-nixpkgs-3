@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfortivpn: 1.7.0 -> 1.7.1
-Date: Tue, 19 Jun 2018 10:48:05 +0000
-Message-ID: <42222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfortivpn: 1.7.0 -> 1.7.1
+Date: Tue, 19 Jun 2018 10:48:06 +0000
+Message-ID: <42222.patch.591e8de248b4@nixpkgs.nixlore.dev>
+In-Reply-To: <42222@nixpkgs.nixlore.dev>
+References: <42222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42222/commits/591e8de248b47b0a056a3b3ed14a1c7e29c2b30c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,29 @@ These checks were done:
 - found 1.7.1 with grep in /nix/store/qn1hzzhcv20cyk6q58wlgjar03dbqbqv-openfortivpn-1.7.1
 - directory tree listing: https://gist.github.com/8d202ae1f27f632d9f02045900200b02
 - du listing: https://gist.github.com/809d7d83e583187909b98ed31fae9fab
-
-
-meta.description for openfortivpn is: '"Client for PPP+SSL VPN tunnel services"'.
-
-cc @madjar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 591e8de248b47b0a056a3b3ed14a1c7e29c2b30c && nix-shell --pure -I nixpkgs=. -p openfortivpn
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42222
-base-commit: 81eaa7ab1bb4fda0a29fb125cc529d8a333218cd
+ pkgs/tools/networking/openfortivpn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
+index b265cdb4c326..5512db9fe760 100644
+--- a/pkgs/tools/networking/openfortivpn/default.nix
++++ b/pkgs/tools/networking/openfortivpn/default.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ let repo = "openfortivpn";
+-    version = "1.7.0";
++    version = "1.7.1";
+ 
+ in stdenv.mkDerivation {
+   name = "${repo}-${version}";
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation {
+     owner = "adrienverge";
+     inherit repo;
+     rev = "v${version}";
+-    sha256 = "1qfz5igry7fhrkz5iyzqpffldhpdvcw98k06yb6acwc1jyv87nh0";
++    sha256 = "01nsgmmh72qk0aq2zdjh8qqn256mmvz1w2gl0wi7g29d82y2hdfm";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
