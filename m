@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neo4j: 3.4.0 -> 3.4.1
-Date: Tue, 19 Jun 2018 11:49:16 +0000
-Message-ID: <42228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neo4j: 3.4.0 -> 3.4.1
+Date: Tue, 19 Jun 2018 11:49:17 +0000
+Message-ID: <42228.patch.d4ae96135092@nixpkgs.nixlore.dev>
+In-Reply-To: <42228@nixpkgs.nixlore.dev>
+References: <42228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42228/commits/d4ae961350924b1cad0abfa586edff4b21609dbe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,25 @@ These checks were done:
 - found 3.4.1 with grep in /nix/store/cmnl1i2dr77i6rs6kvk2y5pml713zpp6-neo4j-3.4.1
 - directory tree listing: https://gist.github.com/89bcc22704e3395637aebe7490b1c372
 - du listing: https://gist.github.com/28e23479c8d4173c73887b835e0d2ada
-
-
-meta.description for neo4j is: '"A highly scalable, robust (fully ACID) native graph database"'.
-
-cc @offlinehacker for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d4ae961350924b1cad0abfa586edff4b21609dbe && nix-shell --pure -I nixpkgs=. -p neo4j
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42228
-base-commit: 9424664a91c42719ac62539fefe0cf5c2f843806
+ pkgs/servers/nosql/neo4j/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+index 022a1a9ba10f..fe4d285713f6 100644
+--- a/pkgs/servers/nosql/neo4j/default.nix
++++ b/pkgs/servers/nosql/neo4j/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "neo4j-${version}";
+-  version = "3.4.0";
++  version = "3.4.1";
+ 
+   src = fetchurl {
+     url = "https://neo4j.com/artifact.php?name=neo4j-community-${version}-unix.tar.gz";
+-    sha256 = "1pccw3av72qqpyfsdyz72ab1lvc7fqraw14vi3hq67n96rsj017a";
++    sha256 = "1hgpgkmz0rgdppk1rl41017369qp9lfbrdk7j3qc5dq54x8rxbjp";
+   };
+ 
+   buildInputs = [ makeWrapper jre8 which gawk ];
