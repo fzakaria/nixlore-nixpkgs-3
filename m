@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.libmatekbd: 1.20.1 -> 1.20.2
-Date: Tue, 19 Jun 2018 15:34:20 +0000
-Message-ID: <42249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.libmatekbd: 1.20.1 -> 1.20.2
+Date: Tue, 19 Jun 2018 15:34:21 +0000
+Message-ID: <42249.patch.b1fee32f7260@nixpkgs.nixlore.dev>
+In-Reply-To: <42249@nixpkgs.nixlore.dev>
+References: <42249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42249/commits/b1fee32f7260aa527ef69ad571e798b388980582
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.20.2 with grep in /nix/store/kpfg7m5x8b5w3iydb551k94gphgymfg5-libmatekbd-1.20.2
 - directory tree listing: https://gist.github.com/6ce63d695062dd787500dd9e477d0fcc
 - du listing: https://gist.github.com/e78f643a66509ed04601bc722d01d2f2
-
-
-meta.description for mate.libmatekbd is: '"Keyboard management library for MATE"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b1fee32f7260aa527ef69ad571e798b388980582 && nix-shell --pure -I nixpkgs=. -p mate.libmatekbd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42249
-base-commit: b75e083c69b9f403706bb4388811abf798d77332
+ pkgs/desktops/mate/libmatekbd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/libmatekbd/default.nix b/pkgs/desktops/mate/libmatekbd/default.nix
+index fb7a8308ee5f..15b81a628863 100644
+--- a/pkgs/desktops/mate/libmatekbd/default.nix
++++ b/pkgs/desktops/mate/libmatekbd/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libmatekbd-${version}";
+-  version = "1.20.1";
++  version = "1.20.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1d80xnbb8w51cv9cziybdxca037lksqkc5bd8wqlyb2p79z77426";
++    sha256 = "1l1zbphs4snswf4bkrwkk6gsmb44bdhymcfgaaspzbrcmw3y7hr1";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
