@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smemstat: 0.01.18 -> 0.02.00
-Date: Tue, 19 Jun 2018 05:47:23 +0000
-Message-ID: <42208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smemstat: 0.01.18 -> 0.02.00
+Date: Tue, 19 Jun 2018 05:47:24 +0000
+Message-ID: <42208.patch.8e4150c33492@nixpkgs.nixlore.dev>
+In-Reply-To: <42208@nixpkgs.nixlore.dev>
+References: <42208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42208/commits/8e4150c3349276d52f025b8cf11b82902ebdddb6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,24 @@ These checks were done:
 - found 0.02.00 with grep in /nix/store/sqv8c803pzfpnjy3rr3y5qnvndn5nl06-smemstat-0.02.00
 - directory tree listing: https://gist.github.com/971de5e67f10d56a2a96584ed31b802f
 - du listing: https://gist.github.com/e9f98980121442807178a5e57550ff0e
-
-
-meta.description for smemstat is: '"Memory usage monitoring tool"'.
-
-cc @womfoo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8e4150c3349276d52f025b8cf11b82902ebdddb6 && nix-shell --pure -I nixpkgs=. -p smemstat
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42208
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/os-specific/linux/smemstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/smemstat/default.nix b/pkgs/os-specific/linux/smemstat/default.nix
+index b4b8606197e8..c4d699c395e4 100644
+--- a/pkgs/os-specific/linux/smemstat/default.nix
++++ b/pkgs/os-specific/linux/smemstat/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "smemstat-${version}";
+-  version = "0.01.18";
++  version = "0.02.00";
+   src = fetchurl {
+     url = "http://kernel.ubuntu.com/~cking/tarballs/smemstat/smemstat-${version}.tar.gz";
+-    sha256 = "0g262gilj2jk365wj4yl93ifppgvc9rx7dmlw6ychbv72v2pbv6w";
++    sha256 = "16in8bzsrrcz7mc5qvyvjkxgpzz4bnq8zvkb7vsv6qfgyd3xr1dp";
+   };
+   buildInputs = [ ncurses ];
+   installFlags = [ "DESTDIR=$(out)" ];
