@@ -1,12 +1,12 @@
 From: "Scalavision" <scalavision@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] added basic configuration for mill
-Date: Tue, 19 Jun 2018 13:47:56 +0000
-Message-ID: <42240.patch.fda0dd9ac08e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] added basic configuration for mill
+Date: Tue, 19 Jun 2018 13:47:57 +0000
+Message-ID: <42240.patch.59f5a3efb489@nixpkgs.nixlore.dev>
 In-Reply-To: <42240@nixpkgs.nixlore.dev>
 References: <42240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42240/commits/fda0dd9ac08eb34d1b1e8f523584c825d7c17df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42240/commits/59f5a3efb4895b5e0ce2109ba6fa71b5f38e5f11
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -58,10 +58,10 @@ index 000000000000..10b38f7df29d
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 807f7b03ce6c..f8b095da110f 100644
+index fd778deea95d..953d182eb465 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8325,6 +8325,8 @@ with pkgs;
+@@ -8399,6 +8399,8 @@ with pkgs;
  
    sbt-extras = callPackage ../development/tools/build-managers/sbt-extras { };
  
