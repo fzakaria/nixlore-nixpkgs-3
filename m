@@ -1,10 +1,12 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "Philip Potter" <philip.g.potter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhall-json_1_2_0: fix dependencies
-Date: Tue, 19 Jun 2018 19:13:58 +0000
-Message-ID: <42265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhall-json_1_2_0: fix dependencies
+Date: Tue, 19 Jun 2018 19:13:59 +0000
+Message-ID: <42265.patch.120e1b7607bd@nixpkgs.nixlore.dev>
+In-Reply-To: <42265@nixpkgs.nixlore.dev>
+References: <42265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42265/commits/120e1b7607bd3d8a48b33a14ad2f9cc267ac34c3
 X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,34 @@ Content-Transfer-Encoding: 8bit
 dhall-json 1.2.0 requires dhall's version to be at least 1.14.0 and less
 than 1.15.0.  The package wasn't building for me because `dhall` is at
 version 1.11.1; pinning to `dhall_1_14_0` fixed it.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/hackage-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42265
-base-commit: 5fce881f60a475f113270ba5f7d721ae8fb35f34
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 6042f24771f7..f3c8cd665590 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -60917,7 +60917,7 @@ self: {
+      }) {};
+ 
+   "dhall-json_1_2_0" = callPackage
+-    ({ mkDerivation, aeson, aeson-pretty, base, bytestring, dhall
++    ({ mkDerivation, aeson, aeson-pretty, base, bytestring, dhall_1_14_0
+      , insert-ordered-containers, optparse-applicative, text
+      , unordered-containers, yaml
+      }:
+@@ -60928,11 +60928,11 @@ self: {
+        isLibrary = true;
+        isExecutable = true;
+        libraryHaskellDepends = [
+-         aeson base dhall insert-ordered-containers optparse-applicative
++         aeson base dhall_1_14_0 insert-ordered-containers optparse-applicative
+          text unordered-containers
+        ];
+        executableHaskellDepends = [
+-         aeson aeson-pretty base bytestring dhall optparse-applicative text
++         aeson aeson-pretty base bytestring dhall_1_14_0 optparse-applicative text
+          yaml
+        ];
+        description = "Compile Dhall to JSON or YAML";
