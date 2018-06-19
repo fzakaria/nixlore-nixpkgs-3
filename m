@@ -1,48 +1,31 @@
-From: "Philip Potter" <philip.g.potter@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhall-json_1_2_0: fix dependencies
-Date: Tue, 19 Jun 2018 19:13:59 +0000
-Message-ID: <42265.patch.120e1b7607bd@nixpkgs.nixlore.dev>
-In-Reply-To: <42265@nixpkgs.nixlore.dev>
-References: <42265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entr: 4.0 -> 4.1
+Date: Tue, 19 Jun 2018 19:14:23 +0000
+Message-ID: <42260.c398512905@nixpkgs.nixlore.dev>
+In-Reply-To: <42260@nixpkgs.nixlore.dev>
+References: <42260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42265/commits/120e1b7607bd3d8a48b33a14ad2f9cc267ac34c3
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42260#issuecomment-398512905
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dhall-json 1.2.0 requires dhall's version to be at least 1.14.0 and less
-than 1.15.0.  The package wasn't building for me because `dhall` is at
-version 1.11.1; pinning to `dhall_1_14_0` fixed it.
----
- pkgs/development/haskell-modules/hackage-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42260&attempt_id=dc1a15f3-bd68-4509-9953-70bc09eccfae)
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 6042f24771f7..f3c8cd665590 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -60917,7 +60917,7 @@ self: {
-      }) {};
- 
-   "dhall-json_1_2_0" = callPackage
--    ({ mkDerivation, aeson, aeson-pretty, base, bytestring, dhall
-+    ({ mkDerivation, aeson, aeson-pretty, base, bytestring, dhall_1_14_0
-      , insert-ordered-containers, optparse-applicative, text
-      , unordered-containers, yaml
-      }:
-@@ -60928,11 +60928,11 @@ self: {
-        isLibrary = true;
-        isExecutable = true;
-        libraryHaskellDepends = [
--         aeson base dhall insert-ordered-containers optparse-applicative
-+         aeson base dhall_1_14_0 insert-ordered-containers optparse-applicative
-          text unordered-containers
-        ];
-        executableHaskellDepends = [
--         aeson aeson-pretty base bytestring dhall optparse-applicative text
-+         aeson aeson-pretty base bytestring dhall_1_14_0 optparse-applicative text
-          yaml
-        ];
-        description = "Compile Dhall to JSON or YAML";
+Attempted: entr
+
+Partial log (click to expand)
+```
+install -m 644 entr.1 /nix/store/kmhfbqdvd2wqrix2px5vrqvnsgfi38is-entr-4.1/share/man/man1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/kmhfbqdvd2wqrix2px5vrqvnsgfi38is-entr-4.1
+shrinking /nix/store/kmhfbqdvd2wqrix2px5vrqvnsgfi38is-entr-4.1/bin/entr
+gzipping man pages under /nix/store/kmhfbqdvd2wqrix2px5vrqvnsgfi38is-entr-4.1/share/man/
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kmhfbqdvd2wqrix2px5vrqvnsgfi38is-entr-4.1/bin
+patching script interpreter paths in /nix/store/kmhfbqdvd2wqrix2px5vrqvnsgfi38is-entr-4.1
+checking for references to /build in /nix/store/kmhfbqdvd2wqrix2px5vrqvnsgfi38is-entr-4.1...
+/nix/store/kmhfbqdvd2wqrix2px5vrqvnsgfi38is-entr-4.1
+```
