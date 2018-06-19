@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.libmateweather: 1.20.0 -> 1.20.1
-Date: Tue, 19 Jun 2018 14:20:31 +0000
-Message-ID: <42241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.libmateweather: 1.20.0 -> 1.20.1
+Date: Tue, 19 Jun 2018 14:20:32 +0000
+Message-ID: <42241.patch.c22558d1449e@nixpkgs.nixlore.dev>
+In-Reply-To: <42241@nixpkgs.nixlore.dev>
+References: <42241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42241/commits/c22558d1449ed177c8b98f38c76f8675deb85f86
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/h4792zpbkmkj75gzl056h8in9mwg651z-libmateweather-1.20.1
 - directory tree listing: https://gist.github.com/3e9e247094f13369303bf230a02f3abe
 - du listing: https://gist.github.com/a77cc48fd92236a8bb9c82f2f8c54a9b
-
-
-meta.description for mate.libmateweather is: '"Library to access weather information from online services for MATE"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c22558d1449ed177c8b98f38c76f8675deb85f86 && nix-shell --pure -I nixpkgs=. -p mate.libmateweather
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42241
-base-commit: 0f22d08e4f360b2a84411277512c458e4e34734b
+ pkgs/desktops/mate/libmateweather/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/libmateweather/default.nix b/pkgs/desktops/mate/libmateweather/default.nix
+index 7efad3a5e3ae..9a7ba4f006f7 100644
+--- a/pkgs/desktops/mate/libmateweather/default.nix
++++ b/pkgs/desktops/mate/libmateweather/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libmateweather-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1c8mvydb0h7z3zn0qahwlp15z5wl6nrv24q4z7ldhm340jnxsvh7";
++    sha256 = "0bp1nn3b5gf5nqrdwl43fxbb82j74s3x8jkmp40ilv2qpc2mxwr1";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
