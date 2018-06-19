@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verilator: 3.922 -> 3.924
-Date: Tue, 19 Jun 2018 04:16:33 +0000
-Message-ID: <42202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verilator: 3.922 -> 3.924
+Date: Tue, 19 Jun 2018 04:16:34 +0000
+Message-ID: <42202.patch.411a944d60cd@nixpkgs.nixlore.dev>
+In-Reply-To: <42202@nixpkgs.nixlore.dev>
+References: <42202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42202/commits/411a944d60cd5877b9d34a992f3f971eab9734a9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,25 @@ These checks were done:
 - found 3.924 with grep in /nix/store/gnmapahqvab762fi885bwhlfhxvpfs81-verilator-3.924
 - directory tree listing: https://gist.github.com/eebd214973454154b716fc6a9556b922
 - du listing: https://gist.github.com/cb78abec038b5abdae8004ea1edcefc0
-
-
-meta.description for verilator is: '"Fast and robust (System)Verilog simulator/compiler"'.
-
-cc @thoughtpolice for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 411a944d60cd5877b9d34a992f3f971eab9734a9 && nix-shell --pure -I nixpkgs=. -p verilator
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42202
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/applications/science/electronics/verilator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
+index 75e99dcf6594..205d56f3fc87 100644
+--- a/pkgs/applications/science/electronics/verilator/default.nix
++++ b/pkgs/applications/science/electronics/verilator/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "verilator-${version}";
+-  version = "3.922";
++  version = "3.924";
+ 
+   src = fetchurl {
+     url    = "http://www.veripool.org/ftp/${name}.tgz";
+-    sha256 = "1srv8d1w3mwblfydznl3frswg98i3dkylx8x18c4807wsjk8vflg";
++    sha256 = "0xarifraycmdzjxs0lscpwvrwr59z84p8g8dkyjssc463dqikjvx";
+   };
+ 
+   enableParallelBuilding = true;
