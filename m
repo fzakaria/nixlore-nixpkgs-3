@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gsl: 2.4 -> 2.5
-Date: Tue, 19 Jun 2018 18:04:19 +0000
-Message-ID: <42256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gsl: 2.4 -> 2.5
+Date: Tue, 19 Jun 2018 18:04:20 +0000
+Message-ID: <42256.patch.0733e46c7844@nixpkgs.nixlore.dev>
+In-Reply-To: <42256@nixpkgs.nixlore.dev>
+References: <42256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42256/commits/0733e46c7844d9566cab4588499ffedbf8fe8361
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,23 +27,25 @@ These checks were done:
 - found 2.5 with grep in /nix/store/cams8w74kvh5b7bx2jykap5yh469qzap-gsl-2.5
 - directory tree listing: https://gist.github.com/70df8117b02b4102425b4cd0219498cb
 - du listing: https://gist.github.com/67a7925931ba8738deb32c46fbf5d919
-
-
-meta.description for gsl is: '"The GNU Scientific Library, a large numerical library"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 0733e46c7844d9566cab4588499ffedbf8fe8361 && nix-shell --pure -I nixpkgs=. -p gsl
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42256
-base-commit: d2c633f55dc0ebb1186ff8e391ab1b82c3df3433
+ pkgs/development/libraries/gsl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gsl/default.nix b/pkgs/development/libraries/gsl/default.nix
+index f1eed726eb2b..4f952359f711 100644
+--- a/pkgs/development/libraries/gsl/default.nix
++++ b/pkgs/development/libraries/gsl/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, fetchpatch, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gsl-2.4";
++  name = "gsl-2.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gsl/${name}.tar.gz";
+-    sha256 = "16yfs5n444s03np1naj6yp1fsysd42kdscxzkg0k2yvfjixx0ijd";
++    sha256 = "1395y9hlhqadn5g9j8q22224fds5sd92jxi9czfavjj24myasq04";
+   };
+ 
+   patches = [
