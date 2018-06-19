@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.eom: 1.20.0 -> 1.20.1
-Date: Tue, 19 Jun 2018 19:38:56 +0000
-Message-ID: <42262.c398520052@nixpkgs.nixlore.dev>
-In-Reply-To: <42262@nixpkgs.nixlore.dev>
-References: <42262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-secret: 0.2.3 -> 0.2.4
+Date: Tue, 19 Jun 2018 19:39:55 +0000
+Message-ID: <42264.c398520334@nixpkgs.nixlore.dev>
+In-Reply-To: <42264@nixpkgs.nixlore.dev>
+References: <42264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42262#issuecomment-398520052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42264#issuecomment-398520334
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42262&attempt_id=d24f8c5e-35f5-4aae-82f3-0abc202c6910)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42264&attempt_id=06559d5b-a699-45a4-8fdd-640b445ea9d4)
 
-Attempted: mate.eom
+Attempted: git-secret
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/lib/eom/plugins/libstatusbar-date.so
-shrinking /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/lib/eom/plugins/libreload.so
-shrinking /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/lib/eom/plugins/libfullscreen.so
-shrinking /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/bin/.eom-wrapped
-gzipping man pages under /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/share/man/
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/lib  /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/bin
-patching script interpreter paths in /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1
-checking for references to /build in /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1...
-/nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/rhxzf1mc0jz2m3rp0rg5wqn81ykfshay-git-secret-0.2.4
+gzipping man pages under /nix/store/rhxzf1mc0jz2m3rp0rg5wqn81ykfshay-git-secret-0.2.4/share/man/
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rhxzf1mc0jz2m3rp0rg5wqn81ykfshay-git-secret-0.2.4/bin
+patching script interpreter paths in /nix/store/rhxzf1mc0jz2m3rp0rg5wqn81ykfshay-git-secret-0.2.4
+/nix/store/rhxzf1mc0jz2m3rp0rg5wqn81ykfshay-git-secret-0.2.4/bin/.git-secret-wrapped: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/rhxzf1mc0jz2m3rp0rg5wqn81ykfshay-git-secret-0.2.4...
+/nix/store/rhxzf1mc0jz2m3rp0rg5wqn81ykfshay-git-secret-0.2.4
 ```
