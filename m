@@ -1,23 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/stage-1, nixos/f2fs: added F2FS resizing
-Date: Tue, 19 Jun 2018 08:50:59 +0000
-Message-ID: <42183.rc196342402@nixpkgs.nixlore.dev>
-In-Reply-To: <42183.patch.4fa88fcecb4c@nixpkgs.nixlore.dev>
-References: <42183@nixpkgs.nixlore.dev> <42183.patch.4fa88fcecb4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-18.03/pgbackup: Fix bug in postgresql-backup module that causes to fail
+Date: Tue, 19 Jun 2018 09:01:24 +0000
+Message-ID: <42182.merged.1529398884@nixpkgs.nixlore.dev>
+In-Reply-To: <42182@nixpkgs.nixlore.dev>
+References: <42182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183#discussion_r196342402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42182
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -126,6 +126,10 @@ let
->        ${optionalString (any (fs: fs.autoResize) fileSystems) ''
->          # We need mke2fs in the initrd.
->          copy_bin_and_libs ${pkgs.e2fsprogs}/sbin/resize2fs
-> +        # Copy also f2fs-tools' fsck and resize
-> +        # TODO: separate these in case no f2fs fs are present
-
-Can you add this check?
+Merged into release-18.03 as 43d3e539c5cd3b0ce0d08ca1b17831146da81a5f.
