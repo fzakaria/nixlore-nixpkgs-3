@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grails: 3.3.5 -> 3.3.6
-Date: Tue, 19 Jun 2018 16:54:26 +0000
-Message-ID: <42253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grails: 3.3.5 -> 3.3.6
+Date: Tue, 19 Jun 2018 16:54:27 +0000
+Message-ID: <42253.patch.6a49048b44d8@nixpkgs.nixlore.dev>
+In-Reply-To: <42253@nixpkgs.nixlore.dev>
+References: <42253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42253/commits/6a49048b44d87eeaac3b33c15d8f52605e08f56f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 3.3.6 with grep in /nix/store/sp0w4frknlgjhmw18j8rsj5sgaf95zhm-grails-3.3.6
 - directory tree listing: https://gist.github.com/8278e7c1c9d28a8983fdaf23975bb930
 - du listing: https://gist.github.com/10a146e1e865583f68e892f13c310026
-
-
-meta.description for grails is: '"Full stack, web application framework for the JVM"'.
-
-cc @bjornfor for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6a49048b44d87eeaac3b33c15d8f52605e08f56f && nix-shell --pure -I nixpkgs=. -p grails
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42253
-base-commit: bcc60fad866f749c3d399aab58af316637485fe4
+ pkgs/development/web/grails/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
+index a0d8a0b84bac..e5e6f639b95d 100644
+--- a/pkgs/development/web/grails/default.nix
++++ b/pkgs/development/web/grails/default.nix
+@@ -11,11 +11,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "grails-${version}";
+-  version = "3.3.5";
++  version = "3.3.6";
+ 
+   src = fetchurl {
+     url = "https://github.com/grails/grails-core/releases/download/v${version}/grails-${version}.zip";
+-    sha256 = "0796jbcblr3vxdf6sngzcfs1m24d1ra1n8jc7cnfrfxpf8r0z15m";
++    sha256 = "0q3rbz47lp2zh2794aycf85vnic77dg3sclrqbizfpdijma87iy7";
+   };
+ 
+   buildInputs = [ unzip ];
