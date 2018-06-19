@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-secret: 0.2.3 -> 0.2.4
-Date: Tue, 19 Jun 2018 19:01:47 +0000
-Message-ID: <42264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-secret: 0.2.3 -> 0.2.4
+Date: Tue, 19 Jun 2018 19:01:48 +0000
+Message-ID: <42264.patch.802ea37863d7@nixpkgs.nixlore.dev>
+In-Reply-To: <42264@nixpkgs.nixlore.dev>
+References: <42264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42264/commits/802ea37863d7b62f83b502212c6bb2a0671e6df1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,29 @@ These checks were done:
 - found 0.2.4 with grep in /nix/store/rhxzf1mc0jz2m3rp0rg5wqn81ykfshay-git-secret-0.2.4
 - directory tree listing: https://gist.github.com/d460daac78bbcef226d1fff7918d150d
 - du listing: https://gist.github.com/ea683543c922a9c179a97faf441a1797
-
-
-meta.description for git-secret is: '"A bash-tool to store your private data inside a git repository"'.
-
-cc @lo1tuma for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 802ea37863d7b62f83b502212c6bb2a0671e6df1 && nix-shell --pure -I nixpkgs=. -p git-secret
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42264
-base-commit: d2c633f55dc0ebb1186ff8e391ab1b82c3df3433
+ .../version-management/git-and-tools/git-secret/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-secret/default.nix b/pkgs/applications/version-management/git-and-tools/git-secret/default.nix
+index 02dc7f86fb3f..4993910634af 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-secret/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-secret/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, makeWrapper, git, gnupg }:
+ 
+ let
+-  version = "0.2.3";
++  version = "0.2.4";
+   repo = "git-secret";
+ 
+ in stdenv.mkDerivation {
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
+     inherit repo;
+     owner = "sobolevn";
+     rev = "v${version}";
+-    sha256 = "1swgw91zzs9n582500a34cppyngrqrqrnl80d1vd7i93xx1lkmv6";
++    sha256 = "0lx2rjyhy3xh6ik755lbbl40v7a7ayyqk68jj8mnv42f2vhd66xl";
+   };
+ 
+   buildInputs = [ makeWrapper ];
