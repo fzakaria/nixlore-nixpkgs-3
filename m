@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiften: 4.0 -> 4.0.2
-Date: Tue, 19 Jun 2018 05:43:25 +0000
-Message-ID: <42206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiften: 4.0 -> 4.0.2
+Date: Tue, 19 Jun 2018 05:43:26 +0000
+Message-ID: <42206.patch.ccef1351f5cb@nixpkgs.nixlore.dev>
+In-Reply-To: <42206@nixpkgs.nixlore.dev>
+References: <42206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42206/commits/ccef1351f5cbb1229d3d12bf92431be69890b1b3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,28 @@ These checks were done:
 - found 4.0.2 with grep in /nix/store/giapk5vvj3v1m2kasfv2kp4szzq7d94g-swiften-4.0.2
 - directory tree listing: https://gist.github.com/75d0af72222c1cdc335015eb99eb5942
 - du listing: https://gist.github.com/9cbe0ae9cece0db0c82522cdcc28a7fd
-
-
-meta.description for swiften is: '"An XMPP library for C++, used by the Swift client"'.
-
-cc @twey for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ccef1351f5cbb1229d3d12bf92431be69890b1b3 && nix-shell --pure -I nixpkgs=. -p swiften
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42206
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ pkgs/development/libraries/swiften/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/swiften/default.nix b/pkgs/development/libraries/swiften/default.nix
+index 272967fcb996..810420fe6b76 100644
+--- a/pkgs/development/libraries/swiften/default.nix
++++ b/pkgs/development/libraries/swiften/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, python, fetchurl, openssl, boost }:
+ stdenv.mkDerivation rec {
+   name    = "swiften-${version}";
+-  version = "4.0";
++  version = "4.0.2";
+ 
+   buildInputs           = [ python ];
+   propagatedBuildInputs = [ openssl boost ];
+ 
+   src = fetchurl {
+     url    = "http://swift.im/downloads/releases/swift-${version}/swift-${version}.tar.gz";
+-    sha256 = "06bk45hxqmny8z7x78ycrfrazq6xdzv5c28i8x0lgc85j03b5dsh";
++    sha256 = "0w0aiszjd58ynxpacwcgf052zpmbpcym4dhci64vbfgch6wryz0w";
+   };
+   
+   buildPhase = ''
