@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcgi: 0.10.5 -> 0.10.6
-Date: Tue, 19 Jun 2018 17:42:14 +0000
-Message-ID: <42251.c398484714@nixpkgs.nixlore.dev>
-In-Reply-To: <42251@nixpkgs.nixlore.dev>
-References: <42251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasso: 2.5.1 -> 2.6.0
+Date: Tue, 19 Jun 2018 17:46:31 +0000
+Message-ID: <42252.c398486008@nixpkgs.nixlore.dev>
+In-Reply-To: <42252@nixpkgs.nixlore.dev>
+References: <42252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42251#issuecomment-398484714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42252#issuecomment-398486008
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42251&attempt_id=0c05b161-5d28-4759-8ace-16db07b8ff3b)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42252&attempt_id=c38d208c-9359-4c29-9f62-79019fc1e592)
 
-Attempted: kcgi
+The following builds were skipped because they don't evaluate on x86_64-darwin: lasso
 
 Partial log (click to expand)
 ```
-  SC_ALLOW(select),
-  ^~~~~~~~
-sandbox-seccomp-filter.c:174:2: warning: missing initializer for field 'k' of 'const struct sock_filter' [-Wmissing-field-initializers]
-In file included from sandbox-seccomp-filter.c:46:0:
-/nix/store/csqjc2aycrin72amhc1xn49wwmcijddc-glibc-2.27-dev/include/linux/filter.h:28:8: note: 'k' declared here
-  __u32 k;      /* Generic multiuse field */
-        ^
-make: *** [<builtin>: sandbox-seccomp-filter.o] Error 1
-builder for '/nix/store/jhpw0i5adqkdwmjv6sfr8qca4lqgq1pr-kcgi-0.10.6.drv' failed with exit code 2
-error: build of '/nix/store/jhpw0i5adqkdwmjv6sfr8qca4lqgq1pr-kcgi-0.10.6.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
