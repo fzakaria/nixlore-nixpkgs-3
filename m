@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fwup: 1.1.0 -> 1.2.1
-Date: Tue, 19 Jun 2018 20:30:01 +0000
-Message-ID: <42274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fwup: 1.1.0 -> 1.2.1
+Date: Tue, 19 Jun 2018 20:30:02 +0000
+Message-ID: <42274.patch.ff0ea571bd37@nixpkgs.nixlore.dev>
+In-Reply-To: <42274@nixpkgs.nixlore.dev>
+References: <42274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42274/commits/ff0ea571bd37c53cc4aae52883eb5bb74cd4b6e3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 1.2.1 with grep in /nix/store/3s224sym5k1x127cdw3325viz8ra5ayk-fwup-1.2.1
 - directory tree listing: https://gist.github.com/1a05338ae9e6c25b9b4629c585534efa
 - du listing: https://gist.github.com/aa6a7bc6b62cc7b0c47ce36dc0173a5f
-
-
-meta.description for fwup is: '"Configurable embedded Linux firmware update creator and runner"'.
-
-cc @georgewhewell for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ff0ea571bd37c53cc4aae52883eb5bb74cd4b6e3 && nix-shell --pure -I nixpkgs=. -p fwup
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42274
-base-commit: f9ad1cae78b5fc27a5bf2f17b3f9ebf7b239b3ca
+ pkgs/tools/misc/fwup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
+index 3903fde3302e..77ec5bcb86bb 100644
+--- a/pkgs/tools/misc/fwup/default.nix
++++ b/pkgs/tools/misc/fwup/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fwup-${version}";
+-  version = "1.1.0";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fhunleth";
+     repo = "fwup";
+     rev = "v${version}";
+-    sha256 = "1jhl50yj5h6wl3fx1hcqi4vb7633srmbbcpsgajprc5fxscjgapm";
++    sha256 = "14a3bd84bnnxdrf1x80w860mhm3x4cy9jp9sf9643svq4bky4i41";
+   };
+ 
+   doCheck = true;
