@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] riot-web: 0.15.4 -> 0.15.5
-Date: Tue, 19 Jun 2018 06:30:27 +0000
-Message-ID: <42212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] riot-web: 0.15.4 -> 0.15.5
+Date: Tue, 19 Jun 2018 06:30:28 +0000
+Message-ID: <42212.patch.eb196922ced7@nixpkgs.nixlore.dev>
+In-Reply-To: <42212@nixpkgs.nixlore.dev>
+References: <42212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42212/commits/eb196922ced75b20db933e52ef8deb36003e92e1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.15.5 with grep in /nix/store/p5phic74phlnz8zyrfdvkq6qyacbjfdh-riot-web-0.15.5
 - directory tree listing: https://gist.github.com/2dfaa31736d9687934c557f92066d007
 - du listing: https://gist.github.com/f769d44c305628e76a52b8d63351b060
-
-
-meta.description for riot-web is: '"A glossy Matrix collaboration client for the web"'.
-
-cc @bachp for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout eb196922ced75b20db933e52ef8deb36003e92e1 && nix-shell --pure -I nixpkgs=. -p riot-web
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42212
-base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
+ .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+index 822080df10b9..9111fa59c293 100644
+--- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
++++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
+@@ -3,11 +3,11 @@
+ let configFile = writeText "riot-config.json" conf; in
+ stdenv.mkDerivation rec {
+   name= "riot-web-${version}";
+-  version = "0.15.4";
++  version = "0.15.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "1c0b9717xmzvzzxj006hqxafvcpvnnrsifxjnbxxla58jmnwr9v5";
++    sha256 = "04sij99njkiiwc1q23gwa8z6h4z0riw6yb9z3ds7v2qiyi4sshdz";
+   };
+ 
+   installPhase = ''
