@@ -1,23 +1,36 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: All boot libraries get added to pkgdb
-Date: Tue, 19 Jun 2018 03:44:06 +0000
-Message-ID: <42069.c398265102@nixpkgs.nixlore.dev>
-In-Reply-To: <42069@nixpkgs.nixlore.dev>
-References: <42069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Cryptsetup: 2.0.2 -> 2.0.3. Also, add upstream libressl-2.7 patch.
+Date: Tue, 19 Jun 2018 03:51:32 +0000
+Message-ID: <42200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42069#issuecomment-398265102
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42200
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a quick note: we currently can *not* replace all libraries that GHC ships with. Some are non-reinstallable. Ideally GHC would just be a loose set of dependencies where each one can be swapped out. This sadly won't work completely and there are some package which simply must come from the set of shipped packages.  Cabal maintains a list here:
+###### Motivation for this change
+[Let's try this again, now that #38382 is merged!]
 
-https://github.com/haskell/cabal/blob/a655942bdbfb4e5e0f4eba1bf23d400f5e2a617a/cabal-install/Distribution/Solver/Modular/Solver.hs#L136-L147
+Update Cryptsetup from 2.0.2 to 2.0.3.
 
-There are some nasty issues with reinstalling dependencies of those, as you end up with duplicate packages in your dependencies by then.  So what you really want is to blacklist the packages mentioned above together with their transitive closure.
+Also, apply [an upstream patch](https://gitlab.com/cryptsetup/cryptsetup/commit/5fcf430c8105fbeeb07a8cacbae84f941d2a3d55) to support building against LibreSSL-2.7.
 
-I use some similar, but rather crude hack in my stackage package set generator:
+###### Things done
 
-https://github.com/angerman/stackage.nix/blob/bfe36ce019846af7899c05e350bd8f92ee2d9136/package-set.nix#L10-L12
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42200
+base-commit: 5b09fe1098f47dbf661b4ec21a5b0abef8808794
