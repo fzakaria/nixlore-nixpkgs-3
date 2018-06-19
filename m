@@ -1,34 +1,31 @@
-From: "Philip Potter" <philip.g.potter@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhall-json_1_2_0: fix dependencies
-Date: Tue, 19 Jun 2018 19:35:23 +0000
-Message-ID: <42268.patch.5a2e2db7b27c@nixpkgs.nixlore.dev>
-In-Reply-To: <42268@nixpkgs.nixlore.dev>
-References: <42268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.eom: 1.20.0 -> 1.20.1
+Date: Tue, 19 Jun 2018 19:38:56 +0000
+Message-ID: <42262.c398520052@nixpkgs.nixlore.dev>
+In-Reply-To: <42262@nixpkgs.nixlore.dev>
+References: <42262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42268/commits/5a2e2db7b27c1dd7892d746164fa31c997d8ee8c
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42262#issuecomment-398520052
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dhall-json 1.2.0 requires dhall's version to be at least 1.14.0 and less
-than 1.15.0.  The package wasn't building for me because `dhall` is at
-version 1.11.1; pinning to `dhall_1_14_0` fixed it.
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42262&attempt_id=d24f8c5e-35f5-4aae-82f3-0abc202c6910)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index eb55be69188d..69d98f761bdd 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1051,6 +1051,8 @@ self: super: {
-     strictDeps = true;
-   });
- 
-+  # dhall-json requires a very particular dhall version
-+  dhall-json_1_2_0 = super.dhall-json_1_2_0.override { dhall = self.dhall_1_14_0; };
- }
- 
- //
+Attempted: mate.eom
+
+Partial log (click to expand)
+```
+shrinking /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/lib/eom/plugins/libstatusbar-date.so
+shrinking /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/lib/eom/plugins/libreload.so
+shrinking /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/lib/eom/plugins/libfullscreen.so
+shrinking /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/bin/.eom-wrapped
+gzipping man pages under /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/share/man/
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/lib  /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1/bin
+patching script interpreter paths in /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1
+checking for references to /build in /nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1...
+/nix/store/v8lydyzc5gz1mddbjhxs3dx7qji273zj-eom-1.20.1
+```
