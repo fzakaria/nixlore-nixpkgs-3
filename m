@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.engrampa: 1.20.0 -> 1.20.1
-Date: Tue, 19 Jun 2018 21:46:17 +0000
-Message-ID: <42281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.engrampa: 1.20.0 -> 1.20.1
+Date: Tue, 19 Jun 2018 21:46:18 +0000
+Message-ID: <42281.patch.4a0f25a62b28@nixpkgs.nixlore.dev>
+In-Reply-To: <42281@nixpkgs.nixlore.dev>
+References: <42281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42281/commits/4a0f25a62b2851be1fa845d5c6597b4d6adacc7e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/fk4bvvss8ciiw13halc37x6a4dpji36y-engrampa-1.20.1
 - directory tree listing: https://gist.github.com/b73375db196ecf4ade754cfc0ce3b7c8
 - du listing: https://gist.github.com/ff5ea27db0db941cee563d428c065f42
-
-
-meta.description for mate.engrampa is: '"Archive Manager for MATE"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 4a0f25a62b2851be1fa845d5c6597b4d6adacc7e && nix-shell --pure -I nixpkgs=. -p mate.engrampa
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42281
-base-commit: 7283740218a5178185a8c1bf0ecfa861f5f9f0f7
+ pkgs/desktops/mate/engrampa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/engrampa/default.nix b/pkgs/desktops/mate/engrampa/default.nix
+index 74d32ce1f216..57e4ed100a02 100644
+--- a/pkgs/desktops/mate/engrampa/default.nix
++++ b/pkgs/desktops/mate/engrampa/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "engrampa-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1pk053i14a0r5s9qkipwnp4qjg76b763203z64ymnpkslrrarnnm";
++    sha256 = "09p9jaljaihc723zp17la6lw7h7q16ysk7q0fr0al0k11ss16w6f";
+   };
+ 
+   nativeBuildInputs = [
