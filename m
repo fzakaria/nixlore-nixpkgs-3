@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pagemon: 0.01.12 -> 0.01.13
-Date: Tue, 19 Jun 2018 11:23:20 +0000
-Message-ID: <42225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pagemon: 0.01.12 -> 0.01.13
+Date: Tue, 19 Jun 2018 11:23:21 +0000
+Message-ID: <42225.patch.0733d945b2e6@nixpkgs.nixlore.dev>
+In-Reply-To: <42225@nixpkgs.nixlore.dev>
+References: <42225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42225/commits/0733d945b2e604d4f1f17d61fe1d73a50db1c2b8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,24 @@ These checks were done:
 - found 0.01.13 with grep in /nix/store/i6bq7x5lbw83spjs8irjihvrr09ygkif-pagemon-0.01.13
 - directory tree listing: https://gist.github.com/b7b92de7a71b30515369214111f387e0
 - du listing: https://gist.github.com/257db82673b5cf4032834d2d9a93b431
-
-
-meta.description for pagemon is: '"Interactive memory/page monitor for Linux"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 0733d945b2e604d4f1f17d61fe1d73a50db1c2b8 && nix-shell --pure -I nixpkgs=. -p pagemon
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42225
-base-commit: 2325ca95c9893c36dde62367ceab5b45e64efc76
+ pkgs/os-specific/linux/pagemon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pagemon/default.nix b/pkgs/os-specific/linux/pagemon/default.nix
+index 99caa813b2ea..6429c19f2b5c 100644
+--- a/pkgs/os-specific/linux/pagemon/default.nix
++++ b/pkgs/os-specific/linux/pagemon/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pagemon-${version}";
+-  version = "0.01.12";
++  version = "0.01.13";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0bddn22daf33dbghwfjxxgsn4gmr5knr6h9sbqhs7g7p85dla6wa";
++    sha256 = "055qniys5xv0ivdvdws5vwdgfyj6iyq02v5nn945l1x59rwnb541";
+     rev = "V${version}";
+     repo = "pagemon";
+     owner = "ColinIanKing";
