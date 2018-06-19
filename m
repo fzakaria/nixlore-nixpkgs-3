@@ -1,17 +1,31 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: fix build for !enableGnome2
-Date: Tue, 19 Jun 2018 19:14:37 +0000
-Message-ID: <42187.c398512956@nixpkgs.nixlore.dev>
-In-Reply-To: <42187@nixpkgs.nixlore.dev>
-References: <42187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entr: 4.0 -> 4.1
+Date: Tue, 19 Jun 2018 19:14:40 +0000
+Message-ID: <42260.c398512970@nixpkgs.nixlore.dev>
+In-Reply-To: <42260@nixpkgs.nixlore.dev>
+References: <42260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42187#issuecomment-398512956
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42260#issuecomment-398512970
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't understand what the `rebuild-*` tags meant before. Should this PR go through staging as well?
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42260&attempt_id=07914941-0cb1-420e-bbf3-9569317f2e46)
 
-It's kind of unfortunate to rebuild everything since this change shouldn't make any difference whatsoever for any packages that were building successfully before, but so it goes, I guess...
+Attempted: entr
+
+Partial log (click to expand)
+```
+install -m 644 entr.1 /nix/store/10c98102g693y06k81q97z6akq0a87i8-entr-4.1/share/man/man1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/10c98102g693y06k81q97z6akq0a87i8-entr-4.1
+shrinking /nix/store/10c98102g693y06k81q97z6akq0a87i8-entr-4.1/bin/entr
+gzipping man pages under /nix/store/10c98102g693y06k81q97z6akq0a87i8-entr-4.1/share/man/
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/10c98102g693y06k81q97z6akq0a87i8-entr-4.1/bin
+patching script interpreter paths in /nix/store/10c98102g693y06k81q97z6akq0a87i8-entr-4.1
+checking for references to /build in /nix/store/10c98102g693y06k81q97z6akq0a87i8-entr-4.1...
+/nix/store/10c98102g693y06k81q97z6akq0a87i8-entr-4.1
+```
