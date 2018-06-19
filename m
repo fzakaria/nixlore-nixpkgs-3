@@ -1,33 +1,31 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lf: available on the other UNIX-like platforms
-Date: Tue, 19 Jun 2018 12:51:19 +0000
-Message-ID: <42232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lf: available on the other UNIX-like platforms
+Date: Tue, 19 Jun 2018 12:51:20 +0000
+Message-ID: <42232.patch.8dcb7c713dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <42232@nixpkgs.nixlore.dev>
+References: <42232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42232/commits/8dcb7c713dfd57e4f5f05c3ac031002b3394c7e1
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed at least on Darwin.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/lf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42232
-base-commit: 56b867ca99c6d837a6d9128c8e93a56512e17cac
+diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
+index 11759cc6d408..3089d6cace90 100644
+--- a/pkgs/tools/misc/lf/default.nix
++++ b/pkgs/tools/misc/lf/default.nix
+@@ -38,7 +38,7 @@ buildGoPackage rec {
+     '';
+     homepage = https://godoc.org/github.com/gokcehan/lf;
+     license = licenses.mit;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ primeos ];
+   };
+ }
