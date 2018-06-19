@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] offlineimap: 7.2.0 -> 7.2.1
-Date: Tue, 19 Jun 2018 10:53:31 +0000
-Message-ID: <42223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] offlineimap: 7.2.0 -> 7.2.1
+Date: Tue, 19 Jun 2018 10:53:32 +0000
+Message-ID: <42223.patch.efd91a0a5851@nixpkgs.nixlore.dev>
+In-Reply-To: <42223@nixpkgs.nixlore.dev>
+References: <42223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42223/commits/efd91a0a5851e8361b01dd28f2a4b9e23790f35f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,29 @@ These checks were done:
 - found 7.2.1 with grep in /nix/store/i64ljqy7csw76jqan3d4r1ayqmdbpgiq-offlineimap-7.2.1
 - directory tree listing: https://gist.github.com/db353c3cafac9aac9a95c6c5e39c8d32
 - du listing: https://gist.github.com/87553df2ee20c8d6f60e17381d46f676
-
-
-meta.description for offlineimap is: '"Synchronize emails between two repositories, so that you can read the same mailbox from multiple computers"'.
-
-cc @garbas for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout efd91a0a5851e8361b01dd28f2a4b9e23790f35f && nix-shell --pure -I nixpkgs=. -p offlineimap
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42223
-base-commit: 81eaa7ab1bb4fda0a29fb125cc529d8a333218cd
+ pkgs/tools/networking/offlineimap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/offlineimap/default.nix b/pkgs/tools/networking/offlineimap/default.nix
+index c1d00dba2b46..c7d153186986 100644
+--- a/pkgs/tools/networking/offlineimap/default.nix
++++ b/pkgs/tools/networking/offlineimap/default.nix
+@@ -2,7 +2,7 @@
+   asciidoc, libxml2, libxslt, docbook_xml_xslt }:
+ 
+ pythonPackages.buildPythonApplication rec {
+-  version = "7.2.0";
++  version = "7.2.1";
+   name = "offlineimap-${version}";
+   namePrefix = "";
+ 
+@@ -10,7 +10,7 @@ pythonPackages.buildPythonApplication rec {
+     owner = "OfflineIMAP";
+     repo = "offlineimap";
+     rev = "v${version}";
+-    sha256 = "0xyvqgy36n0bb41c4ffldyrcnaja5gpwx2ngbnk3qs22ldb2n1sb";
++    sha256 = "1m5i74baazwazqp98ssma968rnwzfl1nywb7icf0swc8447ps97q";
+   };
+ 
+   postPatch = ''
