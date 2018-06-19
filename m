@@ -1,31 +1,54 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwup: 1.1.0 -> 1.2.1
-Date: Tue, 19 Jun 2018 21:10:57 +0000
-Message-ID: <42274.c398547243@nixpkgs.nixlore.dev>
-In-Reply-To: <42274@nixpkgs.nixlore.dev>
-References: <42274@nixpkgs.nixlore.dev>
+Subject: stage-1.nix fails to be built on nixos-unstable-small
+Date: Tue, 19 Jun 2018 21:16:56 +0000
+Message-ID: <42276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42274#issuecomment-398547243
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42276
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42274&attempt_id=ae27eb42-703d-4d07-974c-846a7f219329)
+## Issue description
+Called it `stage-1.nix` because I don't really know what package it is and that it looked similar to https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-1.nix.
 
-Attempted: fwup
+Don't really know why it fails to build though the questionable output to me `not an ELF executable`, `Couldn't satisfy dependency ld-linux-x86-64.so.2`, and `libssl.so.1.0.0: cannot open shared object file: No such file or directory`.
 
-Partial log (click to expand)
+Output: https://pastebin.com/raw/Tizv6j7d
+`debec6d` is the commit SHA after reverting so that I could isolate the logs.
 ```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/w074zwcz118g2jc1n1kn3srawf3g6xvk-fwup-1.2.1
-shrinking /nix/store/w074zwcz118g2jc1n1kn3srawf3g6xvk-fwup-1.2.1/bin/fwup
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w074zwcz118g2jc1n1kn3srawf3g6xvk-fwup-1.2.1/bin
-patching script interpreter paths in /nix/store/w074zwcz118g2jc1n1kn3srawf3g6xvk-fwup-1.2.1
-/nix/store/w074zwcz118g2jc1n1kn3srawf3g6xvk-fwup-1.2.1/bin/img2fwup: interpreter directive changed from "/bin/bash" to "/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/bash"
-checking for references to /build in /nix/store/w074zwcz118g2jc1n1kn3srawf3g6xvk-fwup-1.2.1...
-/nix/store/w074zwcz118g2jc1n1kn3srawf3g6xvk-fwup-1.2.1
+debec6dd117fa8de91535c3b426abd02cfa2ddf8 Revert "inkscape: work around ARGMAX limit"
+a5cd4b26851734a6d49b097d8d4da69b9b51d4a0 deepin.deepin-terminal: 2.9.2 → 3.0.0
+8e786a5a6ca772601a04967749111fdfcd2d93b8 Merge pull request #42232 from mnacamura/lf-darwin
 ```
+
+
+### Steps to reproduce
+```
+git clone https://github.com/NixOS/nixpkgs.git tmp
+cd tmp
+git checkout a5cd4b26851
+git revert 1f8f89d
+nixos-rebuild -I nixpkgs=. test
+```
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.49, NixOS, 18.09.git.b348421 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.09pre143553.a5cd4b26851"`
+ - channels(yin): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42276
