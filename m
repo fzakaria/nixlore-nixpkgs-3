@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-pin: 0.3.1 -> 0.3.4
-Date: Tue, 19 Jun 2018 11:14:28 +0000
-Message-ID: <42219.c398363085@nixpkgs.nixlore.dev>
-In-Reply-To: <42219@nixpkgs.nixlore.dev>
-References: <42219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/stage-1, nixos/f2fs: added F2FS resizing
+Date: Tue, 19 Jun 2018 11:17:02 +0000
+Message-ID: <42183.rc196383601@nixpkgs.nixlore.dev>
+In-Reply-To: <42183.patch.4fa88fcecb4c@nixpkgs.nixlore.dev>
+References: <42183@nixpkgs.nixlore.dev> <42183.patch.4fa88fcecb4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42219#issuecomment-398363085
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42183#discussion_r196383601
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42219&attempt_id=2d6555c4-b287-4a62-8473-921e18d27df2)
+> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+> @@ -128,6 +128,13 @@ let
+>          copy_bin_and_libs ${pkgs.e2fsprogs}/sbin/resize2fs
+>        ''}
+>  
+> +      # Copy f2fs-tools' fsck and resize if needed
+> +      ${optionalString (any (fs: fs.autoResize) (filter (x: x.fsType == "f2fs") fileSystems)) ''
 
-Attempted: nix-pin
+I would say:
 
-Partial log (click to expand)
 ```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/g076vng9mnz2zm9c3yn3n4pw8dzynpjx-nix-pin-0.3.4
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g076vng9mnz2zm9c3yn3n4pw8dzynpjx-nix-pin-0.3.4/bin
-patching script interpreter paths in /nix/store/g076vng9mnz2zm9c3yn3n4pw8dzynpjx-nix-pin-0.3.4
-/nix/store/g076vng9mnz2zm9c3yn3n4pw8dzynpjx-nix-pin-0.3.4/bin/.nix-pin-wrapped: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/yxzy33fw61kj9ljk30i5qyjrv3pax0kc-python3-3.6.5/bin/python3"
-checking for references to /build in /nix/store/g076vng9mnz2zm9c3yn3n4pw8dzynpjx-nix-pin-0.3.4...
-/nix/store/g076vng9mnz2zm9c3yn3n4pw8dzynpjx-nix-pin-0.3.4
+${optionalString (any (fs: fs.autoResize && fs.fsType = "f2f2") fileSystems)
 ```
