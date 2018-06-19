@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godot: 3.0.2 -> 3.0.3
-Date: Tue, 19 Jun 2018 18:32:25 +0000
-Message-ID: <42258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot: 3.0.2 -> 3.0.3
+Date: Tue, 19 Jun 2018 18:32:26 +0000
+Message-ID: <42258.patch.013c414e648a@nixpkgs.nixlore.dev>
+In-Reply-To: <42258@nixpkgs.nixlore.dev>
+References: <42258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42258/commits/013c414e648a69a30be03961bc784778d094fffa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 3.0.3 with grep in /nix/store/4hkbcbl0sgbd9npxsdf1qyn46k7npxgg-godot-3.0.3
 - directory tree listing: https://gist.github.com/ed73ee8e6d32a2bca8e7187447417b7e
 - du listing: https://gist.github.com/25aba4f04e5002d49d3e5b12c3eed088
-
-
-meta.description for godot is: '"Free and Open Source 2D and 3D game engine"'.
-
-cc @twey for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 013c414e648a69a30be03961bc784778d094fffa && nix-shell --pure -I nixpkgs=. -p godot
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42258
-base-commit: d2c633f55dc0ebb1186ff8e391ab1b82c3df3433
+ pkgs/development/tools/godot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+index 88ea499d28cf..ec5809b85aa8 100644
+--- a/pkgs/development/tools/godot/default.nix
++++ b/pkgs/development/tools/godot/default.nix
+@@ -10,13 +10,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   name    = "godot-${version}";
+-  version = "3.0.2";
++  version = "3.0.3";
+ 
+   src = fetchFromGitHub {
+     owner  = "godotengine";
+     repo   = "godot";
+     rev    = "${version}-stable";
+-    sha256 = "1ca1zznb7qqn4vf2nfwb8nww5x0k8fc4lwjvgydr6nr2mn70xka4";
++    sha256 = "060jb5jip1si32a0sm1mmkvy3nldl1cjb82kjh5wihzllph93sxd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
