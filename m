@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.libmatemixer: 1.20.0 -> 1.20.1
-Date: Tue, 19 Jun 2018 14:56:00 +0000
-Message-ID: <42244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.libmatemixer: 1.20.0 -> 1.20.1
+Date: Tue, 19 Jun 2018 14:56:01 +0000
+Message-ID: <42244.patch.169678df561c@nixpkgs.nixlore.dev>
+In-Reply-To: <42244@nixpkgs.nixlore.dev>
+References: <42244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42244/commits/169678df561cd49e828f98aaa1665716df60c91a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/11ay5byrlalp3z70d2nn3byf9i99m12p-libmatemixer-1.20.1
 - directory tree listing: https://gist.github.com/6de4fa8f22cf5e05683ba4f03784a1f0
 - du listing: https://gist.github.com/f63fa290542df670f00cabe5c6a7c5ca
-
-
-meta.description for mate.libmatemixer is: '"Mixer library for MATE"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 169678df561cd49e828f98aaa1665716df60c91a && nix-shell --pure -I nixpkgs=. -p mate.libmatemixer
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42244
-base-commit: 0f22d08e4f360b2a84411277512c458e4e34734b
+ pkgs/desktops/mate/libmatemixer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/libmatemixer/default.nix b/pkgs/desktops/mate/libmatemixer/default.nix
+index 10a690546f76..8bf0d9bec18c 100644
+--- a/pkgs/desktops/mate/libmatemixer/default.nix
++++ b/pkgs/desktops/mate/libmatemixer/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libmatemixer-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0jpfaqbspn2mjv6ysgzdmzhb07gx61yiiiwmrw94qymld2igrzb5";
++    sha256 = "00p67mi0flsbgn15qpwq60rzf917s5islbmhirbvz6npcvv0d493";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
