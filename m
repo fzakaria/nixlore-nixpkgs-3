@@ -1,33 +1,52 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snes9x-gtk: Install normally
-Date: Tue, 19 Jun 2018 06:54:13 +0000
-Message-ID: <42213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snes9x-gtk: Install normally
+Date: Tue, 19 Jun 2018 06:54:14 +0000
+Message-ID: <42213.patch.49eae144e673@nixpkgs.nixlore.dev>
+In-Reply-To: <42213@nixpkgs.nixlore.dev>
+References: <42213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42213/commits/49eae144e6735cdeb23aa227bcfb2e7af59cfeb0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-/share was not installed before, thus missing the desktop file.
-Added `wrapGAppsHook` so the executable will know how to handle certain GTK things.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/snes9x-gtk/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42213
-base-commit: 718e4f5e5e4cfdac0f9d3d41e79393674338fdcb
+diff --git a/pkgs/misc/emulators/snes9x-gtk/default.nix b/pkgs/misc/emulators/snes9x-gtk/default.nix
+index e76271306296..09e3fb913243 100644
+--- a/pkgs/misc/emulators/snes9x-gtk/default.nix
++++ b/pkgs/misc/emulators/snes9x-gtk/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, intltool, pkgconfig, SDL2, zlib
+-, gtk3, libxml2, libXv, epoxy, minizip, portaudio }:
++{ stdenv, fetchFromGitHub, autoreconfHook, wrapGAppsHook, intltool, pkgconfig
++, SDL2, zlib, gtk3, libxml2, libXv, epoxy, minizip, portaudio }:
+ 
+ stdenv.mkDerivation rec {
+   name = "snes9x-gtk-${version}";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   enableParallelBuilding = true;
+-  nativeBuildInputs = [ autoreconfHook intltool pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook wrapGAppsHook intltool pkgconfig ];
+   buildInputs = [ SDL2 zlib gtk3 libxml2 libXv epoxy minizip portaudio ];
+ 
+   preAutoreconf = ''
+@@ -21,11 +21,9 @@ stdenv.mkDerivation rec {
+     intltoolize
+   '';
+ 
+-  installPhase = "install -Dt $out/bin snes9x-gtk";
+-
+   meta = with stdenv.lib; {
+     homepage = "http://www.snes9x.com";
+-    description = "A portable, freeware Super Nintendo Entertainment System (SNES) emulator";
++    description = "Super Nintendo Entertainment System (SNES) emulator";
+ 
+     longDescription = ''
+       Snes9x is a portable, freeware Super Nintendo Entertainment System (SNES)
