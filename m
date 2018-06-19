@@ -1,37 +1,72 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "Scalavision" <scalavision@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Adding mill build tool
-Date: Tue, 19 Jun 2018 13:47:55 +0000
-Message-ID: <42240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] added basic configuration for mill
+Date: Tue, 19 Jun 2018 13:47:56 +0000
+Message-ID: <42240.patch.fda0dd9ac08e@nixpkgs.nixlore.dev>
+In-Reply-To: <42240@nixpkgs.nixlore.dev>
+References: <42240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42240/commits/fda0dd9ac08eb34d1b1e8f523584c825d7c17df6
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Mill is a very nice tool for building java and scala projects. It is easier to learn than sbt, maven and gradle for beginners in Scala.
-
-I lack a maintainer. I guess it needs to be one of the main contributors to the nixpkgs or can I put myself in there ? I could be a maintainer on bioinformatic tools and scala tools if you need one, depending a bit on how much work such an effort would require, in addition to skillset. I am more into development than operations.
-
-I have used mill locally for a while on my Nixos 18.03 distribution. It seems to work very well!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/mill/default.nix     | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/mill/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42240
-base-commit: 0f22d08e4f360b2a84411277512c458e4e34734b
+diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
+new file mode 100644
+index 000000000000..10b38f7df29d
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/mill/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, lib, fetchurl, makeWrapper, jre, gnused }:
++
++stdenv.mkDerivation rec {
++  name = "mill-${version}";
++  version = "0.2.2";
++
++   src = fetchurl {
++     url = "https://github.com/lihaoyi/mill/releases/download/${version}/${version}";
++     sha256 = "15fssc1d8vdwm6hnd74zdf98mg3f8yfba19ji83vwpgv7vynwkqi";
++  };
++
++  propagatedBuildInputs = [ jre ] ;
++  buildInputs = [ makeWrapper gnused ] ;
++
++  phases = "installPhase";
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ${src} $out/bin/mill
++    chmod +x $out/bin/mill
++    ${gnused}/bin/sed -i '0,/java/{s|java|${jre}/bin/java|}' $out/bin/mill
++    ${gnused}/bin/sed -i '0,/mill.MillMain/{s|mill.MillMain|mill.MillMain --no-remote-logging|}' $out/bin/mill
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://www.lihaoyi.com/mill;
++    license = licenses.mit;
++    description = "A build tool for Scala, Java and more";
++    maintainers = with maintainers; [ ];
++    platforms = platforms.unix;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 807f7b03ce6c..f8b095da110f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8325,6 +8325,8 @@ with pkgs;
+ 
+   sbt-extras = callPackage ../development/tools/build-managers/sbt-extras { };
+ 
++  mill = callPackage ../development/tools/build-managers/mill { };
++
+   shallot = callPackage ../tools/misc/shallot { };
+ 
+   shards = callPackage ../development/tools/build-managers/shards { };
