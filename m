@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: 3.0.2 -> 3.0.3
-Date: Tue, 19 Jun 2018 19:10:58 +0000
-Message-ID: <42258.c398511969@nixpkgs.nixlore.dev>
-In-Reply-To: <42258@nixpkgs.nixlore.dev>
-References: <42258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dhall-json_1_2_0: fix dependencies
+Date: Tue, 19 Jun 2018 19:13:58 +0000
+Message-ID: <42265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42258#issuecomment-398511969
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42265
+X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42258&attempt_id=f504ae93-3dd2-48b0-8595-f53d8a5bd894)
+dhall-json 1.2.0 requires dhall's version to be at least 1.14.0 and less
+than 1.15.0.  The package wasn't building for me because `dhall` is at
+version 1.11.1; pinning to `dhall_1_14_0` fixed it.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: godot
+###### Motivation for this change
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42265
+base-commit: 5fce881f60a475f113270ba5f7d721ae8fb35f34
