@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc 8.4.3 is broken in master
-Date: Tue, 19 Jun 2018 04:33:41 +0000
-Message-ID: <42033.c398271369@nixpkgs.nixlore.dev>
-In-Reply-To: <42033@nixpkgs.nixlore.dev>
-References: <42033@nixpkgs.nixlore.dev>
+Subject: Re: ghcWithPackages fails for ghcjs-ng
+Date: Tue, 19 Jun 2018 05:43:53 +0000
+Message-ID: <42032.c398280941@nixpkgs.nixlore.dev>
+In-Reply-To: <42032@nixpkgs.nixlore.dev>
+References: <42032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42033#issuecomment-398271369
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42032#issuecomment-398280941
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's hope! Thanks for pinging me.
+I can confirm that this fixes the error but `ghcWithPackages` still doesn’t behave correctly:
+
+If I run ` nix-shell -p 'with import <nixpkgs> {}; haskell.packages.ghcjs84.ghcWithPackages (pkgs: [pkgs.dlist])' --command "ghcjs-pkg list"` I don’t see `dlist` and if I try to compile a file that imports `Data.DList` in that shell using `ghcjs` I get an error about missing modules.
