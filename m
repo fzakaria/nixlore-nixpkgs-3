@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mattermost: fix JoinsNamespaceOf config location
-Date: Wed, 20 Jun 2018 08:57:25 +0000
-Message-ID: <42287.c398676195@nixpkgs.nixlore.dev>
-In-Reply-To: <42287@nixpkgs.nixlore.dev>
-References: <42287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Platformio: 3.5.2 -> 3.5.3 and fix for click dependency
+Date: Wed, 20 Jun 2018 08:58:58 +0000
+Message-ID: <42254.merged.1529485138@nixpkgs.nixlore.dev>
+In-Reply-To: <42254@nixpkgs.nixlore.dev>
+References: <42254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42287#issuecomment-398676195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42254
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is a backport required?
+Merged into master as 7afab16eba0209986750f62bbf4346d5752ad37a.
