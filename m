@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC] linux: translate config to structured config
-Date: Wed, 20 Jun 2018 05:03:18 +0000
-Message-ID: <41393.c398625026@nixpkgs.nixlore.dev>
-In-Reply-To: <41393@nixpkgs.nixlore.dev>
-References: <41393@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jun 2018 16:39:31 +0000
+Message-ID: <41393.rc196854175@nixpkgs.nixlore.dev>
+In-Reply-To: <41393.patch.e0662372ae58@nixpkgs.nixlore.dev>
+References: <41393@nixpkgs.nixlore.dev> <41393.patch.e0662372ae58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41393#issuecomment-398625026
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41393#discussion_r196854175
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41393&attempt_id=8f9e50e3-b274-4b3b-9df6-1efa29dd7a5f)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -1,726 +1,704 @@
+> [...]
+> +
+> +    debug = {
+> +      DEBUG_INFO                = if (features.debug or false) then yes else no;
+> +      DEBUG_KERNEL              = yes;
+> +      DEBUG_DEVRES              = no;
+> +      TIMER_STATS               = whenOlder "4.11" yes;
+> +      DEBUG_NX_TEST             = whenOlder "4.11" no;
+> +      CPU_NOTIFIER_ERROR_INJECT = whenOlder "4.4" (option no);
 
-Attempted: linux
-
-Partial log (click to expand)
-```
-  CC [M]  drivers/staging/speakup/fakekey.o
-  CC [M]  drivers/staging/speakup/main.o
-  CC [M]  drivers/staging/rtl8723bs/os_dep/ioctl_cfg80211.o
-  CC [M]  drivers/staging/rtlwifi/halmac/halmac_88xx/halmac_api_88xx_usb.o
-  CC [M]  drivers/staging/rtlwifi/halmac/halmac_88xx/halmac_api_88xx_sdio.o
-  CC [M]  drivers/staging/rtl8723bs/os_dep/ioctl_linux.o
-  CC [M]  drivers/staging/speakup/keyhelp.o
-  CC [M]  drivers/staging/speakup/kobjects.o
-building of '/nix/store/24plzvpzg33v84pmfd7miq69imcyd8ff-linux-4.14.50.drv' timed out after 1800 seconds
-error: build of '/nix/store/24plzvpzg33v84pmfd7miq69imcyd8ff-linux-4.14.50.drv' failed
-```
+Since there are no kernels <4.4, should we maybe just remove all the options for really old kernels?
+And things such as `whenAtLeast "3.4" yes` may as well just be `yes`
