@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.93.1.18 -> 3.93.1.22
-Date: Wed, 20 Jun 2018 00:54:20 +0000
-Message-ID: <42285.c398590212@nixpkgs.nixlore.dev>
-In-Reply-To: <42285@nixpkgs.nixlore.dev>
-References: <42285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brial: 1.2.3 -> 1.2.4
+Date: Wed, 20 Jun 2018 00:59:59 +0000
+Message-ID: <42286.c398591117@nixpkgs.nixlore.dev>
+In-Reply-To: <42286@nixpkgs.nixlore.dev>
+References: <42286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42285#issuecomment-398590212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42286#issuecomment-398591117
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42285&attempt_id=ee2a959c-4b21-4d0b-b364-80101e68f7fe)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42286&attempt_id=5451492d-fb63-4533-b2a3-0bc433924bfd)
 
-Attempted: adapta-gtk-theme
+Attempted: brial
 
 Partial log (click to expand)
 ```
-[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/text-editing.cpp.o
-[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/text-chemistry.cpp.o
-[ 90%] Building CXX object src/CMakeFiles/inkscape_base.dir/svg-view.cpp.o
-[ 90%] Building CXX object src/CMakeFiles/inkscape_base.dir/transf_mat_3x4.cpp.o
-[ 90%] Building CXX object src/CMakeFiles/inkscape_base.dir/svg-view-widget.cpp.o
-[ 90%] Building CXX object src/CMakeFiles/inkscape_base.dir/style.cpp.o
-[ 90%] Building CXX object src/CMakeFiles/inkscape_base.dir/style-internal.cpp.o
-building of '/nix/store/n5h5ijmmgra73a8kyr6f59vcp61akhz0-inkscape-0.92.3.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/1dccbm1406n7q3v7nfarn9pjsq0fl6z0-adapta-gtk-theme-3.93.1.22.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1dccbm1406n7q3v7nfarn9pjsq0fl6z0-adapta-gtk-theme-3.93.1.22.drv' failed
+make[1]: Leaving directory '/build/source/tests'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/lqs8rhzx4yh3ibhdhw44m9draksdx2f0-brial-1.2.4
+shrinking /nix/store/lqs8rhzx4yh3ibhdhw44m9draksdx2f0-brial-1.2.4/lib/libbrial_groebner.so.3.0.1
+shrinking /nix/store/lqs8rhzx4yh3ibhdhw44m9draksdx2f0-brial-1.2.4/lib/libbrial.so.3.0.1
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lqs8rhzx4yh3ibhdhw44m9draksdx2f0-brial-1.2.4/lib
+patching script interpreter paths in /nix/store/lqs8rhzx4yh3ibhdhw44m9draksdx2f0-brial-1.2.4
+checking for references to /build in /nix/store/lqs8rhzx4yh3ibhdhw44m9draksdx2f0-brial-1.2.4...
+/nix/store/lqs8rhzx4yh3ibhdhw44m9draksdx2f0-brial-1.2.4
 ```
