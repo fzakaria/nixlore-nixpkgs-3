@@ -1,56 +1,37 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: =?utf-8?q?Dawid_Ci=C4=99=C5=BCarkiewicz?= <dpc@dpc.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3: Allow disabling gnome-keyring
-Date: Wed, 20 Jun 2018 06:56:57 +0000
-Message-ID: <42293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3: Allow disabling gnome-keyring
+Date: Wed, 20 Jun 2018 06:56:58 +0000
+Message-ID: <42293.patch.1903bfc07b30@nixpkgs.nixlore.dev>
+In-Reply-To: <42293@nixpkgs.nixlore.dev>
+References: <42293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42293/commits/1903bfc07b300685ad4f7da9553a396d964e835e
 X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Gnome keyring sets `SSH_AUTH_SOCK` on start of gnome session. This
+breaks a lot of internal Nix scripts. Also `gnome-keyring-daemon`
+is generally problematic (eg. it doesn't support smartcards for gpg).
 
-Allow workaround for #42291 
-
-###### Things done
-
-I actually wasn't able to test it, because 
-
-
-```
-sudo nixos-rebuild switch -I nixpkgs=(pwd)
-(...)
-patching /nix/store/lnpnpabyc557g3qzdlww5s7djqjc0gwh-extra-utils/bin/cryptsetup-askpass...
-not an ELF executable
-testing patched programs...
-hello world
-238
-mdadm - v4.0 - 2017-01-09
-btrfs-progs v4.15.1
-/nix/store/lnpnpabyc557g3qzdlww5s7djqjc0gwh-extra-utils/bin/cryptsetup: error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
-builder for '/nix/store/g1xy82aw9byq7yvvi4xqx3kf3xz8fqsi-extra-utils.drv' failed with exit code 127
-cannot build derivation '/nix/store/9jrd9xsagyimg9l83mjbg3z38b3axf3n-stage-1-init.sh.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/s1ifmwplfgywvdrl99qbwl8p2i3z28p1-initrd.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/knqa113rwkpkyb8qiv78h1lmkjzs2y8g-nixos-system-futex.dpc.pw-18.09.git.1903bfc.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/knqa113rwkpkyb8qiv78h1lmkjzs2y8g-nixos-system-futex.dpc.pw-18.09.git.1903bfc.drv' failed
-```
-
-with or without this change. And I'm a noob, so it will take me a while to understand what's wrong.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+After this change it should be possible to disable gnome-keyring
+explicitly while still using full gnome3 session.
 ---
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42293
-base-commit: 6916565510f013fe86eb44013fe196d3f5e8ff9a
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 27b62df7097c..3b1d8f4288c4 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -100,7 +100,7 @@ in {
+     services.gnome3.evolution-data-server.enable = true;
+     services.gnome3.gnome-disks.enable = mkDefault true;
+     services.gnome3.gnome-documents.enable = mkDefault true;
+-    services.gnome3.gnome-keyring.enable = true;
++    services.gnome3.gnome-keyring.enable = mkDefault true;
+     services.gnome3.gnome-online-accounts.enable = mkDefault true;
+     services.gnome3.gnome-terminal-server.enable = mkDefault true;
+     services.gnome3.gnome-user-share.enable = mkDefault true;
