@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libgcrypt: fix bad locking behavior introduced in update
-Date: Wed, 20 Jun 2018 20:58:26 +0000
-Message-ID: <42150.merged.1529528306@nixpkgs.nixlore.dev>
-In-Reply-To: <42150@nixpkgs.nixlore.dev>
-References: <42150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: 1.7.1 -> 1.8.1
+Date: Wed, 20 Jun 2018 21:03:58 +0000
+Message-ID: <42299.merged.1529528638@nixpkgs.nixlore.dev>
+In-Reply-To: <42299@nixpkgs.nixlore.dev>
+References: <42299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42150
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42299
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1a1fdaa9d296af19c054883d00eaf9ec1fc28836.
+Merged into master as ecd47deb85fe6ad967bd15c97b6eff5992934c9f.
