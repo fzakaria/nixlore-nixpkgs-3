@@ -1,15 +1,15 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome3 on Wayland sets `SSH_AUTH_SOCK` which breaks stuff
-Date: Wed, 20 Jun 2018 16:09:24 +0000
-Message-ID: <42291.c398807020@nixpkgs.nixlore.dev>
-In-Reply-To: <42291@nixpkgs.nixlore.dev>
-References: <42291@nixpkgs.nixlore.dev>
+Subject: Re: stage-1.nix fails to be built on nixos-unstable-small
+Date: Wed, 20 Jun 2018 16:15:38 +0000
+Message-ID: <42276.c398808883@nixpkgs.nixlore.dev>
+In-Reply-To: <42276@nixpkgs.nixlore.dev>
+References: <42276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42291#issuecomment-398807020
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42276#issuecomment-398808883
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. I wasn't aware of `mkForce`. I'll give it a shot.
+Works for me.
