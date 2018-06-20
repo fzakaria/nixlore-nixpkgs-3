@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] altcoins.bitcoin: 0.16.0 -> 0.16.1
-Date: Wed, 20 Jun 2018 00:15:31 +0000
-Message-ID: <42288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] altcoins.bitcoin: 0.16.0 -> 0.16.1
+Date: Wed, 20 Jun 2018 00:15:32 +0000
+Message-ID: <42288.patch.77f3ac7b7638@nixpkgs.nixlore.dev>
+In-Reply-To: <42288@nixpkgs.nixlore.dev>
+References: <42288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42288/commits/77f3ac7b7638b33ab198330eaabbd6e0a2e751a9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,25 +31,27 @@ These checks were done:
 - found 0.16.1 with grep in /nix/store/5fjv944ikyak1s83624ay8i9h4gbs2c0-bitcoin-0.16.1
 - directory tree listing: https://gist.github.com/a5e5d745910497ae913d4577342deba5
 - du listing: https://gist.github.com/5f62bec50f6ab977a25c8ee0f118cb10
-
-
-meta.description for altcoins.bitcoin is: '"Peer-to-peer electronic cash system"'.
-
-cc @roconnor @AndersonTorres for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 77f3ac7b7638b33ab198330eaabbd6e0a2e751a9 && nix-shell --pure -I nixpkgs=. -p altcoins.bitcoin
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42288
-base-commit: 142a2289ff72af59220d6a47a85c6fae81848984
+ pkgs/applications/altcoins/bitcoin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
+index 30bbcb2c8393..25f223d57441 100644
+--- a/pkgs/applications/altcoins/bitcoin.nix
++++ b/pkgs/applications/altcoins/bitcoin.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec{
+   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-" + version;
+-  version = "0.16.0";
++  version = "0.16.1";
+ 
+   src = fetchurl {
+     urls = [ "https://bitcoincore.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
+              "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
+            ];
+-    sha256 = "0h7flgsfjzbqajwv8ih686yyxxljhf8krhm8jxranb4kglww1glc";
++    sha256 = "1zkqp93yircd3pbxczxfnibkpq0sgcv5r7wg6d196b9pwgr9zd39";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
