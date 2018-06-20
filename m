@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Improve import handling
-Date: Wed, 20 Jun 2018 21:27:05 +0000
-Message-ID: <42269.rc196948219@nixpkgs.nixlore.dev>
-In-Reply-To: <42269.rc196706546@nixpkgs.nixlore.dev>
-References: <42269@nixpkgs.nixlore.dev> <42269.rc196706546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tasknc: fix
+Date: Wed, 20 Jun 2018 21:27:31 +0000
+Message-ID: <42309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42269#discussion_r196948219
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42309
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -391,9 +414,24 @@ in
-> [...]
-> +              imported && exit
-> +              echo -n "importing ZFS pool \"${pool}\"..."
-> +              # Loop across the import until it succeeds, because the devices needed may not be discovered yet.
-> +              for trial in `seq 1 60`; do
-> +                ready && import && break
-> +                sleep 1
-> +              done
-> +              imported || import  # Try one last time, e.g. to import a degraded pool.
+###### Motivation for this change
+Was broken on master since https://github.com/NixOS/nixpkgs/pull/34477 which updated ncurses to 6.1. Switching to version 5 makes it work again.
 
-Also that it waits for devices to become visible, before the pool is imported the first time.
+Ping @dtzWill
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42309
+base-commit: d63cb0695f6708f88d15a17e770db5abef8f45fc
