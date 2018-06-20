@@ -1,24 +1,28 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 18.06.02 -> 18.05.08
-Date: Wed, 20 Jun 2018 14:16:53 +0000
-Message-ID: <42300.rc196796492@nixpkgs.nixlore.dev>
-In-Reply-To: <42300.rc196781363@nixpkgs.nixlore.dev>
-References: <42300@nixpkgs.nixlore.dev> <42300.rc196781363@nixpkgs.nixlore.dev>
+Subject: "nixos-rebuild boot" is broken in master: cryptsetup: error while loading shared libraries: libssl.so.1.0.0:
+Date: Wed, 20 Jun 2018 14:19:07 +0000
+Message-ID: <42301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42300#discussion_r196796492
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42301
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-> @@ -34,6 +35,13 @@ stdenv.mkDerivation rec {
->      sed "s_/usr/bin/nice_''${NICE}_" -i src/jobs/meltjob.cpp src/jobs/ffmpegjob.cpp
->    '';
->  
-> +  patchFlags = "-p0";
-> +  patches = [ (fetchpatch {
-> +    url = https://github.com/mltframework/shotcut/files/2075592/shotcut-18.06.02-qt.patch.txt;
+In current versions of `master` @ d91c70171fb96ee42f10b2d447430b8a9cc576a8, attempts to build a system fail:
 
-Don't know. Changed it.
+~~~
+$ nix-build --no-out-link nixos -A system 
+[...]
+testing patched programs...
+hello world
+238
+mdadm - v4.0 - 2017-01-09
+/nix/store/lg53x3h518y1mn1k1l73agnkq77vc7pi-extra-utils/bin/cryptsetup: error while loading shared libraries: libssl.so.1.0.0: cannot open shared object file: No such file or directory
+builder for '/nix/store/2bsasb69iigc1pqii597x4vx73b5qh67-extra-utils.drv' failed with exit code 127
+cannot build derivation '/nix/store/gv7wldlvj7d485422j473avqiqpan1lv-stage-1-init.sh.drv': 1 dependencies couldn't be built
+~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42301
