@@ -1,15 +1,31 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: All boot libraries get added to pkgdb
-Date: Wed, 20 Jun 2018 12:25:54 +0000
-Message-ID: <42069.c398730557@nixpkgs.nixlore.dev>
-In-Reply-To: <42069@nixpkgs.nixlore.dev>
-References: <42069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shotcut: 18.06.02 -> 18.05.08
+Date: Wed, 20 Jun 2018 12:28:14 +0000
+Message-ID: <42300.c398731146@nixpkgs.nixlore.dev>
+In-Reply-To: <42300@nixpkgs.nixlore.dev>
+References: <42300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42069#issuecomment-398730557
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42300#issuecomment-398731146
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirelagin that will most certainly work. You could even take the archives/shared libs/.hi files out of ghc, and place them into separate packages (multiple-outputs?). As long as you retain the path's in the config files, you can install those in any package-db you like.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42300&attempt_id=ca94b89a-3afd-4ef7-8ed5-fd568deaf974)
+
+Attempted: shotcut
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/18r8cd7bj53ya6livggqv1pq6sa3xgdb-shotcut-18.06.02
+shrinking /nix/store/18r8cd7bj53ya6livggqv1pq6sa3xgdb-shotcut-18.06.02/bin/.shotcut-wrapped
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/18r8cd7bj53ya6livggqv1pq6sa3xgdb-shotcut-18.06.02/bin
+patching script interpreter paths in /nix/store/18r8cd7bj53ya6livggqv1pq6sa3xgdb-shotcut-18.06.02
+checking for references to /build in /nix/store/18r8cd7bj53ya6livggqv1pq6sa3xgdb-shotcut-18.06.02...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/18r8cd7bj53ya6livggqv1pq6sa3xgdb-shotcut-18.06.02
+```
