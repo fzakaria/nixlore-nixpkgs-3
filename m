@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libgcrypt: fix bad locking behavior introduced in update
-Date: Wed, 20 Jun 2018 19:14:26 +0000
-Message-ID: <42150.c398864504@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jun 2018 19:15:34 +0000
+Message-ID: <42150.r130550947@nixpkgs.nixlore.dev>
 In-Reply-To: <42150@nixpkgs.nixlore.dev>
 References: <42150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42150#issuecomment-398864504
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42150#pullrequestreview-130550947
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting staging now, think this is good to go?
+Approved.
+
+LGTM if ofborg agrees.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
