@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cryptsetup: 2.0.2 -> 2.0.3. Also, add upstream libressl-2.7 patch.
-Date: Wed, 20 Jun 2018 13:41:20 +0000
-Message-ID: <42200.c398752334@nixpkgs.nixlore.dev>
-In-Reply-To: <42200@nixpkgs.nixlore.dev>
-References: <42200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shotcut: 18.06.02 -> 18.05.08
+Date: Wed, 20 Jun 2018 13:42:43 +0000
+Message-ID: <42300.rc196781363@nixpkgs.nixlore.dev>
+In-Reply-To: <42300.patch.0127c4295f98@nixpkgs.nixlore.dev>
+References: <42300@nixpkgs.nixlore.dev> <42300.patch.0127c4295f98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42200#issuecomment-398752334
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42300#discussion_r196781363
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42200&attempt_id=2301b432-6c71-438a-b11e-fc0553066034)
+> diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+> @@ -34,6 +35,13 @@ stdenv.mkDerivation rec {
+>      sed "s_/usr/bin/nice_''${NICE}_" -i src/jobs/meltjob.cpp src/jobs/ffmpegjob.cpp
+>    '';
+>  
+> +  patchFlags = "-p0";
+> +  patches = [ (fetchpatch {
+> +    url = https://github.com/mltframework/shotcut/files/2075592/shotcut-18.06.02-qt.patch.txt;
 
-Attempted: cryptsetup
-
-Partial log (click to expand)
-```
-shrinking /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3/sbin/veritysetup
-shrinking /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3/sbin/cryptsetup
-shrinking /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3/lib/libcryptsetup.so.12.3.0
-gzipping man pages under /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3/share/man/
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3/lib  /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3/sbin
-patching script interpreter paths in /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3
-checking for references to /build in /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3...
-moving /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3/sbin/* to /nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3/bin
-/nix/store/y1f3wvipdh9ic0x0c9dkbbqsgaxa0g28-cryptsetup-2.0.3
-```
+This url is stable (does not change its content)? Is `2075592` a tag or something similar?
