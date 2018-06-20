@@ -1,31 +1,30 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.RcppEigen: fix Darwin build
-Date: Wed, 20 Jun 2018 01:40:46 +0000
-Message-ID: <42289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.RcppEigen: fix Darwin build
+Date: Wed, 20 Jun 2018 01:40:47 +0000
+Message-ID: <42289.patch.dada18527a96@nixpkgs.nixlore.dev>
+In-Reply-To: <42289@nixpkgs.nixlore.dev>
+References: <42289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42289/commits/dada18527a9699f80c005a4e20190dd1521eb0af
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42289
-base-commit: 142a2289ff72af59220d6a47a85c6fae81848984
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 35822fa78bd4..25019f0d8a53 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -397,6 +397,7 @@ let
+     RPushbullet = [ pkgs.which ];
+     qtpaint = [ pkgs.cmake ];
+     qtbase = [ pkgs.cmake pkgs.perl ];
++    RcppEigen = [ pkgs.libiconv ];
+     RCurl = [ pkgs.curl.dev ];
+     R2SWF = [ pkgs.pkgconfig ];
+     rggobi = [ pkgs.pkgconfig ];
