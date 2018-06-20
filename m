@@ -1,36 +1,31 @@
-From: "Frank Doepper" <fd@taz.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shotcut: nicer patch url
-Date: Wed, 20 Jun 2018 12:03:40 +0000
-Message-ID: <42300.patch.0127c4295f98@nixpkgs.nixlore.dev>
-In-Reply-To: <42300@nixpkgs.nixlore.dev>
-References: <42300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: 1.7.1 -> 1.8.1
+Date: Wed, 20 Jun 2018 12:10:21 +0000
+Message-ID: <42299.c398726680@nixpkgs.nixlore.dev>
+In-Reply-To: <42299@nixpkgs.nixlore.dev>
+References: <42299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42300/commits/0127c4295f985515ebd6381d42210118632455b9
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42299#issuecomment-398726680
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/shotcut/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42299&attempt_id=2a3b62f4-f9dd-4c0c-bf8a-22f69dca1715)
 
-diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-index 710510144c80..0df5d42ee0ea 100644
---- a/pkgs/applications/video/shotcut/default.nix
-+++ b/pkgs/applications/video/shotcut/default.nix
-@@ -35,11 +35,10 @@ stdenv.mkDerivation rec {
-     sed "s_/usr/bin/nice_''${NICE}_" -i src/jobs/meltjob.cpp src/jobs/ffmpegjob.cpp
-   '';
- 
--  patchFlags = "-p0";
-   patches = [ (fetchpatch {
--    url = https://github.com/mltframework/shotcut/files/2075592/shotcut-18.06.02-qt.patch.txt;
-+    url = https://github.com/mltframework/shotcut/commit/f304b7403cc7beb57b1610afd9c5c8173749e80b.patch;
-     name = "qt511.patch";
--    sha256 = "0kxpj2724zm2ka4y1yhfkjglri3p0ck459g93i814pv0j5wqs590";
-+    sha256 = "1ynvyjchcb33a33x4w1ddnah2gyzmnm125ailgg6xy60lqsnsmp9";
-     } ) ];
- 
-   postInstall = ''
+Attempted: gopass
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/bqp9426yf7zi7l48xf69sw6ryfy56snb-gopass-1.8.1-bin/bin
+patching script interpreter paths in /nix/store/bqp9426yf7zi7l48xf69sw6ryfy56snb-gopass-1.8.1-bin
+checking for references to /build in /nix/store/bqp9426yf7zi7l48xf69sw6ryfy56snb-gopass-1.8.1-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ichl12fczl3ln3lxadmfz2qnsc4hq453-gopass-1.8.1
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/ichl12fczl3ln3lxadmfz2qnsc4hq453-gopass-1.8.1
+/nix/store/ichl12fczl3ln3lxadmfz2qnsc4hq453-gopass-1.8.1/share/go/src/github.com/gopasspw/gopass/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
+/nix/store/ichl12fczl3ln3lxadmfz2qnsc4hq453-gopass-1.8.1/share/go/src/github.com/gopasspw/gopass/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/ichl12fczl3ln3lxadmfz2qnsc4hq453-gopass-1.8.1...
+/nix/store/bqp9426yf7zi7l48xf69sw6ryfy56snb-gopass-1.8.1-bin
+```
