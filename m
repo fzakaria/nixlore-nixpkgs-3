@@ -1,31 +1,49 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "Florian Engel" <florianengel39@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monetdb: 11.29.3 -> 11.29.7
-Date: Wed, 20 Jun 2018 14:46:41 +0000
-Message-ID: <42302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monetdb: 11.29.3 -> 11.29.7
+Date: Wed, 20 Jun 2018 14:46:42 +0000
+Message-ID: <42302.patch.a4133a96ca13@nixpkgs.nixlore.dev>
+In-Reply-To: <42302@nixpkgs.nixlore.dev>
+References: <42302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42302/commits/a4133a96ca13d2d18aa6665973b7d0d084396f30
 X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/monetdb/default.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/servers/sql/monetdb/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42302
-base-commit: b717ca8e45a6ba6925e00d7782baf5fb1ce5674b
+diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
+new file mode 100644
+index 000000000000..e8858db04e4e
+--- /dev/null
++++ b/pkgs/servers/sql/monetdb/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, pkgconfig, bison, openssl }:
++
++let
++  version = "11.29.7";
++in stdenv.mkDerivation rec {
++
++  name = "monetdb-${version}";
++
++  src = fetchurl {
++    url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
++    sha256 = "19f9zfg94k8hr9qc7jp1iwl8av08mibzgmid0gbqplyhf6x1j0r7";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ bison openssl ];
++
++  meta = with stdenv.lib; {
++    description = "An open source database system";
++    homepage = https://www.monetdb.org/;
++    license = licenses.mpl20;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.StillerHarpo ];
++  };
++}
