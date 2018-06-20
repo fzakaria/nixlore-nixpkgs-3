@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 18.06.02 -> 18.05.08
-Date: Wed, 20 Jun 2018 12:36:07 +0000
-Message-ID: <42300.c398733250@nixpkgs.nixlore.dev>
-In-Reply-To: <42300@nixpkgs.nixlore.dev>
-References: <42300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3: Allow disabling gnome-keyring
+Date: Wed, 20 Jun 2018 12:41:22 +0000
+Message-ID: <42293.c398734590@nixpkgs.nixlore.dev>
+In-Reply-To: <42293@nixpkgs.nixlore.dev>
+References: <42293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42300#issuecomment-398733250
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42293#issuecomment-398734590
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42300&attempt_id=1f55cf0c-99c6-40ac-9404-026d80c1f440)
+I am actually not sure why some services use `mkDefault` and others not. Maybe it is a distinction between critical and optional services – for example, libsecret requires some keyring provider to be installed, so disabling GNOME Keyring might break your system, thus the need for explicit use of `mkForce`.
 
-Attempted: shotcut
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pf1asi255gk3g2i8yp947nyji2ma6bd1-shotcut-18.06.02
-shrinking /nix/store/pf1asi255gk3g2i8yp947nyji2ma6bd1-shotcut-18.06.02/bin/.shotcut-wrapped
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pf1asi255gk3g2i8yp947nyji2ma6bd1-shotcut-18.06.02/bin
-patching script interpreter paths in /nix/store/pf1asi255gk3g2i8yp947nyji2ma6bd1-shotcut-18.06.02
-checking for references to /build in /nix/store/pf1asi255gk3g2i8yp947nyji2ma6bd1-shotcut-18.06.02...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/pf1asi255gk3g2i8yp947nyji2ma6bd1-shotcut-18.06.02
-```
+Unfortunately, Nix cannot really capture the package's dependencies on systemd services, which are global by nature.
