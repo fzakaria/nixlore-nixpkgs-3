@@ -1,22 +1,31 @@
 From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.RcppEigen: fix Darwin build
-Date: Wed, 20 Jun 2018 02:04:34 +0000
-Message-ID: <42289.rc196629815@nixpkgs.nixlore.dev>
-In-Reply-To: <42289.rc196628040@nixpkgs.nixlore.dev>
-References: <42289@nixpkgs.nixlore.dev> <42289.rc196628040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.igraph: fix Darwin build
+Date: Wed, 20 Jun 2018 02:09:59 +0000
+Message-ID: <42290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42289#discussion_r196629815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42290
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -397,6 +397,7 @@ let
->      RPushbullet = [ pkgs.which ];
->      qtpaint = [ pkgs.cmake ];
->      qtbase = [ pkgs.cmake pkgs.perl ];
-> +    RcppEigen = lib.optionals stdenv.isDarwin [ pkgs.libiconv ];
+###### Motivation for this change
 
-Okay, I see.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42290
+base-commit: 142a2289ff72af59220d6a47a85c6fae81848984
