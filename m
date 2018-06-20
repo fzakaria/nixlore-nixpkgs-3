@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lxqt.pavucontrol-qt: fix build
-Date: Wed, 20 Jun 2018 22:09:00 +0000
-Message-ID: <42310.c398913545@nixpkgs.nixlore.dev>
+Date: Wed, 20 Jun 2018 22:09:55 +0000
+Message-ID: <42310.c398913752@nixpkgs.nixlore.dev>
 In-Reply-To: <42310@nixpkgs.nixlore.dev>
 References: <42310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42310#issuecomment-398913545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42310#issuecomment-398913752
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42310&attempt_id=c8607ae2-9d8b-4534-b953-9a6729baad35)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42310&attempt_id=4446ace1-829c-4832-b045-77e1aca6ad44)
 
 Attempted: lxqt.pavucontrol-qt
 
 Partial log (click to expand)
 ```
-  A required package was not found
-Call Stack (most recent call first):
-  /nix/store/s9kqfwycz18hk37127ynj2azx4vf537a-cmake-3.11.2/share/cmake-3.11/Modules/FindPkgConfig.cmake:585 (_pkg_check_modules_internal)
-  CMakeLists.txt:37 (pkg_check_modules)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-pavucontrol-qt-0.4.0.drv-0/source/build/CMakeFiles/CMakeOutput.log".
-builder for '/nix/store/x3hilm0wdshck3qln614a47hl5743ig9-pavucontrol-qt-0.4.0.drv' failed with exit code 1
-error: build of '/nix/store/x3hilm0wdshck3qln614a47hl5743ig9-pavucontrol-qt-0.4.0.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0
+shrinking /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0/bin/pavucontrol-qt
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0/bin
+patching script interpreter paths in /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0
+checking for references to /build in /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0
 ```
