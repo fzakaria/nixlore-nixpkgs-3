@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml: 4.07.0+beta2 -> 4.07.0+rc1
-Date: Wed, 20 Jun 2018 05:46:41 +0000
-Message-ID: <42257.c398631262@nixpkgs.nixlore.dev>
-In-Reply-To: <42257@nixpkgs.nixlore.dev>
-References: <42257@nixpkgs.nixlore.dev>
+Subject: Gnome3 on Wayland sets `SSH_AUTH_SOCK` which breaks stuff
+Date: Wed, 20 Jun 2018 05:50:17 +0000
+Message-ID: <42291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42257#issuecomment-398631262
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42291
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42257&attempt_id=31e05af8-7e6a-441a-9e78-7e02e1bd3c2a)
+## Issue description
 
-Attempted: ocaml-ng.ocamlPackages_4_07.ocaml
+Gnome3 on Wayland sets `SSH_AUTH_SOCK` to `/run/user/1000/keyring/ssh` for no good reason:
 
-Partial log (click to expand)
-```
-gzipping man pages under /nix/store/7fiiyfx5lcz2fmald3hk5s1wclxx90r0-ocaml-4.07.0+rc1/share/man/
-patching script interpreter paths in /nix/store/7fiiyfx5lcz2fmald3hk5s1wclxx90r0-ocaml-4.07.0+rc1
-/nix/store/7fiiyfx5lcz2fmald3hk5s1wclxx90r0-ocaml-4.07.0+rc1/bin/ocaml-instr-graph: interpreter directive changed from "/bin/bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
-/nix/store/7fiiyfx5lcz2fmald3hk5s1wclxx90r0-ocaml-4.07.0+rc1/bin/ocaml-instr-report: interpreter directive changed from "/bin/awk -f" to "/nix/store/78pbbplc43fd9nax9b02xxfhb9rzmfy9-gawk-4.2.1/bin/awk -f"
-checking for references to /build in /nix/store/7fiiyfx5lcz2fmald3hk5s1wclxx90r0-ocaml-4.07.0+rc1...
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-```
+https://unix.stackexchange.com/questions/315004/where-does-gnome-keyring-set-ssh-auth-sock
+https://github.com/GNOME/gnome-session/commit/a8896ccad65583885735a04205351f48a42f29ae
+
+Couple of places in Nixos relies on `SSH_AUTH_SOCK` being initially empty:
+
+https://github.com/NixOS/nixpkgs/search?q=SSH_AUTH_SOCK&unscoped_q=SSH_AUTH_SOCK
+
+
+### Steps to reproduce
+
+Use Gnome3 on Wayland.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.48, NixOS, 18.09pre142796.4b649a99d84 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos"`
+ - channels(dpc): `"nixpkgs-18.09pre137243.31effc1d7d5"`
+ - nixpkgs: `/home/dpc/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42291
