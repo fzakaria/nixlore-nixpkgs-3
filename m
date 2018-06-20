@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxqt.pavucontrol-qt: fix build
-Date: Wed, 20 Jun 2018 22:09:55 +0000
-Message-ID: <42310.c398913752@nixpkgs.nixlore.dev>
-In-Reply-To: <42310@nixpkgs.nixlore.dev>
-References: <42310@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_haskell:_make_generic_builder_follow_compiler?= =?utf-8?q?=E2=80=99s_shared_config?=
+Date: Wed, 20 Jun 2018 22:11:33 +0000
+Message-ID: <42311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42310#issuecomment-398913752
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42311
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42310&attempt_id=4446ace1-829c-4832-b045-77e1aca6ad44)
+enableShared in generic-builder.nix should default to what the GHC
+compiler was compiled with. Add a passthru to all of the GHC compilers
+to hold the value of enableShared. If enableShared is not set in the
+GHC we just use false as the default value for enableSharedLibraries.
 
-Attempted: lxqt.pavucontrol-qt
+Note: I may have missed some compilers. Only GHC & GHCJS are covered
+by this commit but this shouldn’t break evaluation of anything else.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0
-shrinking /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0/bin/pavucontrol-qt
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0/bin
-patching script interpreter paths in /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0
-checking for references to /build in /nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/q7wgp6r6j1xa97dxyp5da5ilqrwm7php-pavucontrol-qt-0.4.0
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42311
+base-commit: 8ecd16db43889db9ba133c01e036cff0e51f6650
