@@ -1,42 +1,143 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Lib-prefixed to multioutput: ffado
-Date: Wed, 20 Jun 2018 07:04:35 +0000
-Message-ID: <42294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libffado: refactor lib-prefixed package
+Date: Wed, 20 Jun 2018 07:04:36 +0000
+Message-ID: <42294.patch.eea4d338fe09@nixpkgs.nixlore.dev>
+In-Reply-To: <42294@nixpkgs.nixlore.dev>
+References: <42294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42294/commits/eea4d338fe0976ae8b2aa95b0bc63ce8f706b5ee
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Say "farewell" to long-lived ad-hoc hack, when we had two derivations for one package -- one for library-only version, second one with mixer built.
-
-This PR contain finalized ffado rework, factored out of #38494
-(because it hard to maintain so long live branch, which cause significant local rebuild)
-
-ffado itself splitted into two derivations: `ffado` and `ffado-mixer` (latter contain some qt/dbus based mixer). This was needed to avoid build dependency loop.
-
-See #14693 for problem history and details.
-
-PS. Would be nice, if someone who have actual ffado backed hardware to test
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We can't say final farewell for it, due ffado-mixer, which give us
+nice build-loop, so postpone it until I (or someone other) write
+separate derivation for mixer-only (because is just python script,
+with dependencies in PyQT/PyDbus)
 ---
+ pkgs/os-specific/linux/ffado/default.nix | 60 +++++++++++++-----------
+ pkgs/top-level/all-packages.nix          |  1 -
+ 2 files changed, 33 insertions(+), 28 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42294
-base-commit: c5fb293a1dd1d03c3a99f78896d445e0ea5763ae
+diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
+index 4e3e373d244c..dc6be48cabf6 100644
+--- a/pkgs/os-specific/linux/ffado/default.nix
++++ b/pkgs/os-specific/linux/ffado/default.nix
+@@ -1,30 +1,42 @@
+ { stdenv, fetchurl, scons, pkgconfig, which, makeWrapper, python
+-, expat, libraw1394, libconfig, libavc1394, libiec61883, libxmlxx, glibmm
++, expat, libraw1394, libconfig, libavc1394, libiec61883, libxmlxx
++, alsaLib, dbus, dbus_cplusplus
+ 
+ # Optional dependencies
+-, libjack2 ? null, dbus ? null, dbus_cplusplus ? null, alsaLib ? null
+ , pyqt4 ? null, dbus-python ? null, xdg_utils ? null
+ 
+ # Other Flags
+-, prefix ? ""
++, libOnly ? false
+ }:
+ 
+ let
+ 
+   shouldUsePkg = pkg: if pkg != null && pkg.meta.available then pkg else null;
+ 
+-  libOnly = prefix == "lib";
+-
+-  optLibjack2 = shouldUsePkg libjack2;
+-  optDbus = shouldUsePkg dbus;
+-  optDbus_cplusplus = shouldUsePkg dbus_cplusplus;
+-  optAlsaLib = shouldUsePkg alsaLib;
++# Mixer/tools dependencies
++# FIXME: can we build mixer separately? Then we can farewell `libOnly` mode
++# (otherwise we have perfect loop via qt -> pulseaudio -> jack -> ffado -> qt)
++# FIXME: it should work with pyqt5 as well (so we can farewell `qt4` sometimes)
+   optPyqt4 = shouldUsePkg pyqt4;
+   optPythonDBus = shouldUsePkg dbus-python;
+   optXdg_utils = shouldUsePkg xdg_utils;
++
++  PYDIR="$out/lib/${python.libPrefix}/site-packages";
++  SCONS_OPTIONS = ''
++      PREFIX=$out \
++      PYPKGDIR=${PYDIR} \
++      DEBUG=False \
++      ENABLE_ALL=True \
++      SERIALIZE_USE_EXPAT=True \
++      BUILD_TESTS=False \
++      UDEVDIR=$out/lib/udev/rules.d \
++      BINDIR=$bin/bin \
++      INCLUDEDIR=$dev/include \
++      BUILD_MIXER=${if libOnly then "False" else "True"} \
++  '';
+ in
+ stdenv.mkDerivation rec {
+-  name = "${prefix}ffado-${version}";
++  name = "ffado-${version}";
+   version = "2.4.0";
+ 
+   src = fetchurl {
+@@ -32,13 +44,14 @@ stdenv.mkDerivation rec {
+     sha256 = "14rprlcd0gpvg9kljh0zzjzd2rc9hbqqpjidshxxjvvfh4r00f4f";
+   };
+ 
++  outputs = [ "out" "bin" "dev" ];
++
+   nativeBuildInputs = [ scons pkgconfig which makeWrapper python ];
+ 
+   buildInputs = [
+-    expat libraw1394 libconfig libavc1394 libiec61883
++    expat libraw1394 libconfig libavc1394 libiec61883 dbus dbus_cplusplus libxmlxx
+   ] ++ stdenv.lib.optionals (!libOnly) [
+-    optLibjack2 optDbus optDbus_cplusplus optAlsaLib optPyqt4
+-    optXdg_utils libxmlxx glibmm
++    optXdg_utils
+   ];
+ 
+   postPatch = ''
+@@ -62,25 +75,18 @@ stdenv.mkDerivation rec {
+ 
+   # TODO fix ffado-diag, it doesn't seem to use PYPKGDIR
+   buildPhase = ''
+-    export PYDIR=$out/lib/${python.libPrefix}/site-packages
+-
+-    scons PYPKGDIR=$PYDIR DEBUG=False \
+-      ENABLE_ALL=True \
+-      SERIALIZE_USE_EXPAT=True \
++    scons ${SCONS_OPTIONS}
+   '';
+ 
+-  installPhase = if libOnly then ''
+-    scons PREFIX=$TMPDIR UDEVDIR=$TMPDIR \
+-      LIBDIR=$out/lib INCLUDEDIR=$out/include install
+-  '' else ''
+-    scons PREFIX=$out PYPKGDIR=$PYDIR UDEVDIR=$out/lib/udev/rules.d install
+-  '' + stdenv.lib.optionalString (optPyqt4 != null && optPythonDBus != null) ''
++  installPhase = ''
++    scons ${SCONS_OPTIONS} install
++  '' + stdenv.lib.optionalString (!libOnly && optPyqt4 != null && optPythonDBus != null) ''
+     wrapProgram $out/bin/ffado-mixer --prefix PYTHONPATH : \
+-      $PYTHONPATH:$PYDIR:${optPyqt4}/$LIBSUFFIX:${optPythonDBus}/$LIBSUFFIX:
++      $PYTHONPATH:${PYDIR}:${optPyqt4}/$LIBSUFFIX:${optPythonDBus}/$LIBSUFFIX:
+ 
+     wrapProgram $out/bin/ffado-diag --prefix PYTHONPATH : \
+-      $PYTHONPATH:$PYDIR:$out/share/libffado/python:${optPyqt4}/$LIBSUFFIX:${optPythonDBus}/$LIBSUFFIX:
+-  '';
++      $PYTHONPATH:${PYDIR}:$out/share/libffado/python:${optPyqt4}/$LIBSUFFIX:${optPythonDBus}/$LIBSUFFIX:
++   '';
+ 
+   meta = with stdenv.lib; {
+     homepage = http://www.ffado.org;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd778deea95d..1d99c138972c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13375,7 +13375,6 @@ with pkgs;
+   ffado = callPackage ../os-specific/linux/ffado {
+     inherit (python2Packages) python pyqt4 dbus-python;
+   };
+-  libffado = ffado.override { prefix = "lib"; };
+ 
+   fbterm = callPackage ../os-specific/linux/fbterm { };
+ 
