@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.RcppEigen: fix Darwin build
-Date: Wed, 20 Jun 2018 17:44:58 +0000
-Message-ID: <42289.c398837463@nixpkgs.nixlore.dev>
-In-Reply-To: <42289@nixpkgs.nixlore.dev>
-References: <42289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.igraph: fix Darwin build
+Date: Wed, 20 Jun 2018 17:45:20 +0000
+Message-ID: <42290.c398837575@nixpkgs.nixlore.dev>
+In-Reply-To: <42290@nixpkgs.nixlore.dev>
+References: <42290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42289#issuecomment-398837463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42290#issuecomment-398837575
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42289&attempt_id=e79f72bb-3772-4b0e-b8be-70408be681ad)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42290&attempt_id=d12350d4-0c52-41b7-88cc-76f49dea184a)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: rPackages.RcppEigen
+The following builds were skipped because they don't evaluate on aarch64-linux: rPackages.igraph
 
 Partial log (click to expand)
 ```
