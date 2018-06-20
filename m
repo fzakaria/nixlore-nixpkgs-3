@@ -1,15 +1,32 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome3 on Wayland sets `SSH_AUTH_SOCK` which breaks stuff
-Date: Wed, 20 Jun 2018 06:12:36 +0000
-Message-ID: <42291.c398635709@nixpkgs.nixlore.dev>
-In-Reply-To: <42291@nixpkgs.nixlore.dev>
-References: <42291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] direnv: 2.15.1 -> 2.17.0
+Date: Wed, 20 Jun 2018 06:13:46 +0000
+Message-ID: <42292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42291#issuecomment-398635709
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42292
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could it be: https://github.com/NixOS/nixpkgs/blob/9cd3c7a12ee6d131c9ea545c2c75b412b7506673/nixos/modules/services/x11/desktop-managers/gnome3.nix#L103 that unconditionally enabled keyring and thus breaks other stuff?
+https://github.com/direnv/direnv/blob/master/CHANGELOG.md#2170--2018-06-17
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @zimbatm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42292
+base-commit: 142a2289ff72af59220d6a47a85c6fae81848984
