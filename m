@@ -1,57 +1,54 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] moka-icon-theme: 5.3.6 -> 5.4.0
-Date: Wed, 20 Jun 2018 20:00:26 +0000
-Message-ID: <42308.patch.ce1a58e5ac1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] faba-icon-theme: 2016-09-13 -> 4.3
+Date: Wed, 20 Jun 2018 20:00:27 +0000
+Message-ID: <42308.patch.fba3a1076c07@nixpkgs.nixlore.dev>
 In-Reply-To: <42308@nixpkgs.nixlore.dev>
 References: <42308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308/commits/ce1a58e5ac1e7069758d8ab77f95f6c0a01a205f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308/commits/fba3a1076c070f41faffccc911207932370cf502
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update to version 5.4.0
-- Build with meson
-- Remove explicitly building of the icon cache, as it is built
-automatically now
 ---
- pkgs/data/icons/moka-icon-theme/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/data/icons/faba-icon-theme/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/data/icons/moka-icon-theme/default.nix b/pkgs/data/icons/moka-icon-theme/default.nix
-index f3180db54dcf..e9d5e6fb063b 100644
---- a/pkgs/data/icons/moka-icon-theme/default.nix
-+++ b/pkgs/data/icons/moka-icon-theme/default.nix
+diff --git a/pkgs/data/icons/faba-icon-theme/default.nix b/pkgs/data/icons/faba-icon-theme/default.nix
+index fdad4f0f46da..e9d9efcfcb02 100644
+--- a/pkgs/data/icons/faba-icon-theme/default.nix
++++ b/pkgs/data/icons/faba-icon-theme/default.nix
 @@ -1,25 +1,23 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, faba-icon-theme, gtk3 }:
-+{ stdenv, fetchFromGitHub, meson, ninja, gtk3, faba-icon-theme }:
+-{ stdenv, fetchFromGitHub, autoreconfHook, elementary-icon-theme, gtk3 }:
++{ stdenv, fetchFromGitHub, meson, ninja, gtk3, elementary-icon-theme }:
  
  stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "moka-icon-theme";
--  version = "5.3.6";
-+  version = "5.4.0";
+   name = "${package-name}-${version}";
+   package-name = "faba-icon-theme";
+-  version = "2016-09-13";
++  version = "4.3";
  
    src = fetchFromGitHub {
-     owner = "snwh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "17f8k8z8xvib4hkxq0cw9j7bhdpqpv5frrkyc4sbyildcbavzzbr";
-+    sha256 = "015l02im4mha5z91dbchxf6xkp66d346bg3xskwg0rh3lglhjsrd";
+     owner = "moka-project";
+     repo = package-name;
+-    rev = "00431894bce5fb1b8caccaee064788996be228a7";
+-    sha256 = "0hif030pd4w3s851k0s65w0mf2pik10ha25ycpsv91gpbgarqcns";
++    rev = "v${version}";
++    sha256 = "0xh6ppr73p76z60ym49b4d0liwdc96w41cc5p07d48hxjsa6qd6n";
    };
  
--  nativeBuildInputs = [ autoreconfHook faba-icon-theme gtk3 ];
-+  nativeBuildInputs = [ meson ninja gtk3 faba-icon-theme ];
+-  nativeBuildInputs = [ autoreconfHook elementary-icon-theme gtk3 ];
++  nativeBuildInputs = [ meson ninja gtk3 elementary-icon-theme ];
  
    postPatch = ''
 -    substituteInPlace Makefile.am --replace '$(DESTDIR)'/usr $out
 +    patchShebangs meson/post_install.py
    '';
  
--  postFixup = "gtk-update-icon-cache $out/share/icons/Moka";
+-  postFixup = "gtk-update-icon-cache $out/share/icons/Faba";
 -
    meta = with stdenv.lib; {
-     description = "An icon theme designed with a minimal flat style using simple geometry and bright colours";
+     description = "A sexy and modern icon theme with Tango influences";
      homepage = https://snwh.org/moka;
