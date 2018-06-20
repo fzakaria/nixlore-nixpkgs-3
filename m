@@ -1,15 +1,17 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Lib-prefixed to multioutput: ffado
-Date: Wed, 20 Jun 2018 10:27:22 +0000
-Message-ID: <42294.c398702051@nixpkgs.nixlore.dev>
-In-Reply-To: <42294@nixpkgs.nixlore.dev>
-References: <42294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esh: init at 0.1.1
+Date: Wed, 20 Jun 2018 11:02:47 +0000
+Message-ID: <42236.r130341121@nixpkgs.nixlore.dev>
+In-Reply-To: <42236@nixpkgs.nixlore.dev>
+References: <42236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42294#issuecomment-398702051
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42236#pullrequestreview-130341121
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built yesterday on top of 56b867ca99c6d837a6d9128c8e93a56512e17cac alongside with other my WIP commits
+Approved.
+
+Reviewed-by: pSub <pSub@users.noreply.github.com>
