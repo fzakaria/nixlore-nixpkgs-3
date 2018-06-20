@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libgcrypt: fix bad locking behavior introduced in update
-Date: Wed, 20 Jun 2018 19:19:12 +0000
-Message-ID: <42150.c398865813@nixpkgs.nixlore.dev>
-In-Reply-To: <42150@nixpkgs.nixlore.dev>
-References: <42150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 4.10.0 -> 5.0.0
+Date: Wed, 20 Jun 2018 19:23:16 +0000
+Message-ID: <42306.c398866863@nixpkgs.nixlore.dev>
+In-Reply-To: <42306@nixpkgs.nixlore.dev>
+References: <42306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42150#issuecomment-398865813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42306#issuecomment-398866863
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42150&attempt_id=17ceab0b-7b29-4645-af38-7e9b6c5261ff)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42306&attempt_id=367bc211-849d-4047-9f8a-7e359dd20a20)
 
-Attempted: libgcrypt
+Attempted: mattermost
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/knyrrfcdfknrwshzp05cannibq8lx3h4-libgcrypt-1.8.3/lib
-patching script interpreter paths in /nix/store/knyrrfcdfknrwshzp05cannibq8lx3h4-libgcrypt-1.8.3
-gzipping man pages under /nix/store/k96080m4yf9gz4n2ywwhhc6nsj4srb2r-libgcrypt-1.8.3-dev/share/man/
-strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k96080m4yf9gz4n2ywwhhc6nsj4srb2r-libgcrypt-1.8.3-dev/bin
-patching script interpreter paths in /nix/store/k96080m4yf9gz4n2ywwhhc6nsj4srb2r-libgcrypt-1.8.3-dev
-/nix/store/k96080m4yf9gz4n2ywwhhc6nsj4srb2r-libgcrypt-1.8.3-dev/bin/libgcrypt-config: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
-strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/0igbvk5s4kvimsy7qs3hkic3fr6acvg3-libgcrypt-1.8.3-info
-/nix/store/knyrrfcdfknrwshzp05cannibq8lx3h4-libgcrypt-1.8.3
+/nix/store/bv1lb61yyw2qrszplzm8wi4zz20f8i9i-mattermost-server-5.0.0/share/go/src/github.com/mattermost/mattermost-server/vendor/github.com/pelletier/go-toml/test.sh: interpreter directive changed from "/bin/bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
+/nix/store/bv1lb61yyw2qrszplzm8wi4zz20f8i9i-mattermost-server-5.0.0/share/go/src/github.com/mattermost/mattermost-server/vendor/github.com/pelletier/go-toml/fuzz.sh: interpreter directive changed from " /bin/sh" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/sh"
+/nix/store/bv1lb61yyw2qrszplzm8wi4zz20f8i9i-mattermost-server-5.0.0/share/go/src/github.com/mattermost/mattermost-server/vendor/github.com/lib/pq/.travis.sh: interpreter directive changed from "/bin/bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
+/nix/store/bv1lb61yyw2qrszplzm8wi4zz20f8i9i-mattermost-server-5.0.0/share/go/src/github.com/mattermost/mattermost-server/vendor/github.com/mattermost/gorp/test_all.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash -e"
+/nix/store/bv1lb61yyw2qrszplzm8wi4zz20f8i9i-mattermost-server-5.0.0/share/go/src/github.com/mattermost/mattermost-server/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
+/nix/store/bv1lb61yyw2qrszplzm8wi4zz20f8i9i-mattermost-server-5.0.0/share/go/src/github.com/mattermost/mattermost-server/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/0aa1ngxygf1iqanfbpdb10klc7r343c0-bash-4.4-p19/bin/bash"
+checking for references to /build in /nix/store/bv1lb61yyw2qrszplzm8wi4zz20f8i9i-mattermost-server-5.0.0...
+building '/nix/store/0hh839j8dqii0jkhgxzxikqvzhxkcwzn-mattermost-5.0.0.drv'...
+created 6 symlinks in user environment
+/nix/store/vzr7h9s973jkrz0h9s8m1qgwdly02rzk-mattermost-5.0.0
 ```
