@@ -1,30 +1,19 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "aerusso" <aerusso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.igraph: fix Darwin build
-Date: Wed, 20 Jun 2018 02:10:00 +0000
-Message-ID: <42290.patch.f972a30f16b8@nixpkgs.nixlore.dev>
-In-Reply-To: <42290@nixpkgs.nixlore.dev>
-References: <42290@nixpkgs.nixlore.dev>
+Subject: Re: Correctly importing ZFS pools, and nixos-generate-config perl-ness
+Date: Wed, 20 Jun 2018 02:35:23 +0000
+Message-ID: <42178.c398605493@nixpkgs.nixlore.dev>
+In-Reply-To: <42178@nixpkgs.nixlore.dev>
+References: <42178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42290/commits/f972a30f16b860cccaf4330d228ebcd5e0277e5b
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42178#issuecomment-398605493
+X-GitHub-Login: aerusso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I noticed this referenced in zfsonlinux/zfs#4943, and I wanted to point to `zfs-import.target` merged in zfsonlinux/zfs#6764 (and the yet to be merged integration of this target into zfs dracut integration, zfsonlinux/zfs#6964).
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 35822fa78bd4..b09f76cee032 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -438,6 +438,7 @@ let
-     nlme = [ pkgs.libiconv ];
-     Matrix = [ pkgs.libiconv ];
-     mgcv = [ pkgs.libiconv ];
-+    igraph = [ pkgs.libiconv ];
-   };
- 
-   packagesRequireingX = [
+I was actually unaware of some of the complexities of getting all devices to become available---`udevadm settle` has always been sufficient in the cases I've seen. Ideally, all this wait logic should be hidden behind `zfs-import.target` (and possibly later `zfs-import@`*pool*`.service`). However, at the moment I don't believe it addresses your concerns over partially available pools.
+
+I've rebased the zready patch, and half-integrated it with the zfs-mount-generator, but there were many comments in that PR that need to be addressed. The zready patch would allow for much faster boots on systems that have nonessential pools that take a long time to import, so merging it would certainly be preferred.
