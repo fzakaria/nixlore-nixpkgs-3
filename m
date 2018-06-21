@@ -1,27 +1,22 @@
 From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Libprefixed to multioutput/heimdal
-Date: Thu, 21 Jun 2018 00:29:30 +0000
-Message-ID: <42295.rc196981363@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jun 2018 00:32:40 +0000
+Message-ID: <42295.rc196981716@nixpkgs.nixlore.dev>
 In-Reply-To: <42295.patch.5a59d5e13143@nixpkgs.nixlore.dev>
 References: <42295@nixpkgs.nixlore.dev> <42295.patch.5a59d5e13143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42295#discussion_r196981363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42295#discussion_r196981716
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
-> @@ -21,53 +16,48 @@ stdenv.mkDerivation rec {
-> [...]
-> -    (cd tools; make -j $NIX_BUILD_CORES install)
-> -    (cd include/hcrypto; make -j $NIX_BUILD_CORES install)
-> -    (cd lib/hcrypto; make -j $NIX_BUILD_CORES install)
-> -    rm -rf $out/{libexec,sbin,share}
-> -    find $out/bin -type f | grep -v 'krb5-config' | xargs rm
-> +  preConfigure = ''
-> +    configureFlagsArray+=(
-> +      "--bindir=$out/bin" # Put binaries to $out, then move them to $bin,
+> @@ -76,14 +66,27 @@ stdenv.mkDerivation rec {
+>      (cd lib/hcrypto; make -j $NIX_BUILD_CORES)
+>    '';
+>  
+> +  # FIXME: share/info hits $bin, IDK why, but I decide is to minor to block
 
-Are you sure what you're doing is safe then?
+You can add an `info` output for the info pages.
