@@ -1,13 +1,13 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
-Date: Thu, 21 Jun 2018 10:57:48 +0000
-Message-ID: <38767.rc197092015@nixpkgs.nixlore.dev>
-In-Reply-To: <38767.patch.2ebfa1e6e805@nixpkgs.nixlore.dev>
-References: <38767@nixpkgs.nixlore.dev> <38767.patch.2ebfa1e6e805@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jun 2018 13:27:32 +0000
+Message-ID: <38767.rc197131592@nixpkgs.nixlore.dev>
+In-Reply-To: <38767.rc197092015@nixpkgs.nixlore.dev>
+References: <38767@nixpkgs.nixlore.dev> <38767.rc197092015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#discussion_r197092015
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#discussion_r197131592
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > -    done
 > +buildFHSUserEnv {
 
-Why use buildFHSUserEnv instead of patching a few binaries, doesn't this make accessing media way more complicated then it should be?
+That makes Plex plugins usable.
+
+I believe that FHS containers are better for pre-built binaries than patchelf because that means original binary doesn't have to be refetched on every major rebuild. That's especially important when there are redistribution restrictions on the binary. Also, that allows programs to download additional executables at run time.
+
+Also that doesn't break self-checksumming executables. Generally, this is less prone to break over time.
+
+More importantly, though, is that it seems like a more proper separation of concerns.
