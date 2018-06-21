@@ -1,17 +1,27 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Gnome-latex: init at 3.28.1
-Date: Thu, 21 Jun 2018 12:36:07 +0000
-Message-ID: <42325.c399088409@nixpkgs.nixlore.dev>
-In-Reply-To: <42325@nixpkgs.nixlore.dev>
-References: <42325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks slimming
+Date: Thu, 21 Jun 2018 12:38:55 +0000
+Message-ID: <42324.rc197116585@nixpkgs.nixlore.dev>
+In-Reply-To: <42324@nixpkgs.nixlore.dev>
+References: <42324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42325#issuecomment-399088409
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#discussion_r197116585
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already discussed in with @Mic92 about the issue of finding `mklatex`, but it seems like a common thing to leave providing that binary to the user, since we don't want to decide for them which latex distribution they want to use.
+> diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
+> @@ -5,10 +5,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  outputs = [ "bin" "out" "dev" "doc" "man" ];
+> +
+>    src = fetchurl {
+> -    # This URL changes in unpredictable ways, so it is not sensible
+> -    # to put a version variable in there.
+> -    url = "https://pcsclite.apdu.fr/files/pcsc-lite-1.8.23.tar.bz2";
+> +    url = "https://pcsclite.apdu.fr/files/pcsc-lite-${version}.tar.bz2";
 
-Some other packages provide a `texLive` argument where you can pass it in, but since we don't actually need it for building it seemed overkill.
+This was done in 4d5565e87e134ccdb9e245c1753b086e2b0a20e7. Could you rebase?
