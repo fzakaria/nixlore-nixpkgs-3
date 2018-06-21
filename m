@@ -1,46 +1,29 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clementine: add gst_plugins to buildInputs so setup hooks work
-Date: Thu, 21 Jun 2018 01:00:05 +0000
-Message-ID: <42314.patch.6fcee4e1dde5@nixpkgs.nixlore.dev>
-In-Reply-To: <42314@nixpkgs.nixlore.dev>
-References: <42314@nixpkgs.nixlore.dev>
+Subject: nixos/tests/plasma5: cannot match username due to sddm changes
+Date: Thu, 21 Jun 2018 01:04:11 +0000
+Message-ID: <42315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42314/commits/6fcee4e1dde50336a7f1874dc63ec8e52b6254d9
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42315
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when the build was refactored in ef5e212d, this was lost.  a4ba8c65
-got most of it back, but missed the addition of gst_plugins to
-buildInputs.
+Recent changes to sddm theming in plasma5 make detecting the username nonfunctional, despite being more visually appealing.
+Any reasonable way to improve contrast would hopefully make the detection work.
+@samueldr suggested perhaps using a different sddm theme with better contrast.
+And perhaps the blur could be interfering also.
 
-fixes #39960
+Here is sddm before the 5.13 release:
+![sddm-before](https://hydra.nixos.org/build/75776249/download/1/sddm.png)
+
+Here is after:
+![screenshot_20180620_202409](https://user-images.githubusercontent.com/28888242/41691715-046b03a0-74ca-11e8-8aba-db5f1feafc06.png)
+
+cc @fpletz @globin @bkchr @ttuegel 
+
+Also thanks to @grahamc for IRC hand holding.
+
 ---
- pkgs/applications/audio/clementine/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
-index 6379975e951c..a18622e8bafc 100644
---- a/pkgs/applications/audio/clementine/default.nix
-+++ b/pkgs/applications/audio/clementine/default.nix
-@@ -72,7 +72,8 @@ let
-     name = "clementine-free-${version}";
-     inherit src patches nativeBuildInputs postPatch;
- 
--    buildInputs = buildInputs ++ [ makeWrapper ];
-+    # gst_plugins needed for setup-hooks
-+    buildInputs = buildInputs ++ [ makeWrapper gst_plugins ];
- 
-     cmakeFlags = [ "-DUSE_SYSTEM_PROJECTM=ON" ];
- 
-@@ -104,7 +105,7 @@ let
-       ./clementine-spotify-blob.patch
-     ];
- 
--    buildInputs = buildInputs ++ [ libspotify makeWrapper gst_plugins ];
-+    buildInputs = buildInputs ++ [ libspotify makeWrapper ];
-     # Only build and install the Spotify blob
-     preBuild = ''
-       cd ext/clementine-spotifyblob
+GitHub: https://github.com/NixOS/nixpkgs/issues/42315
