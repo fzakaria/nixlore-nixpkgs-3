@@ -1,24 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.thumbor: 6.4.2 -> 6.5.1
-Date: Thu, 21 Jun 2018 22:09:50 +0000
-Message-ID: <42350.c399259216@nixpkgs.nixlore.dev>
-In-Reply-To: <42350@nixpkgs.nixlore.dev>
-References: <42350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.plasma5: Fixes OCR in sddm by providing a custom theme
+Date: Thu, 21 Jun 2018 22:10:10 +0000
+Message-ID: <42327.c399259297@nixpkgs.nixlore.dev>
+In-Reply-To: <42327@nixpkgs.nixlore.dev>
+References: <42327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42350#issuecomment-399259216
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42327#issuecomment-399259297
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nox-review` is still in progress and it seems to take a while locally, I'll update the PR as soon as its ready %)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42327&attempt_id=fe8fb567-8a47-485d-b03c-965d12527ae4)
 
-EDIT: `nox-review` seems fine:
+Attempted: tests.plasma5
 
+Partial log (click to expand)
 ```
-lrwxrwxrwx 1 ma27 users 67 Jun 22 00:27 result -> /nix/store/hcbb7hrf25s6w9lqjbfg863rfhfhylcz-python2.7-thumbor-6.5.1
-lrwxrwxrwx 1 ma27 users 75 Jun 22 00:27 result-2 -> /nix/store/839g2pd0h2x4lhdbrf73109k3yhbxvn7-gwyddion-18.09.git.136f1c47066M
-lrwxrwxrwx 1 ma27 users 73 Jun 22 00:27 result-3 -> /nix/store/18qvak7x67whijkbhk5fpdwjf41smrk6-ripser-18.09.git.136f1c47066M
-lrwxrwxrwx 1 ma27 users 57 Jun 22 00:27 result-4 -> /nix/store/2vnh08v8znar6lzc0qb4snavmk8zxrzc-osquery-3.2.8
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 119.12s
+cleaning up
+killing machine (pid 593)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/vmynkx6wbnbg0jss9sx3f6fpmwyq5msk-vm-test-run-plasma5
 ```
