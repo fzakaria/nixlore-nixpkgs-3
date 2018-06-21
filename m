@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] udisks slimming
-Date: Thu, 21 Jun 2018 12:38:55 +0000
-Message-ID: <42324.rc197116585@nixpkgs.nixlore.dev>
-In-Reply-To: <42324@nixpkgs.nixlore.dev>
-References: <42324@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jun 2018 12:40:33 +0000
+Message-ID: <42324.rc197117102@nixpkgs.nixlore.dev>
+In-Reply-To: <42324.rc197116585@nixpkgs.nixlore.dev>
+References: <42324@nixpkgs.nixlore.dev> <42324.rc197116585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#discussion_r197116585
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#discussion_r197117102
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    url = "https://pcsclite.apdu.fr/files/pcsc-lite-1.8.23.tar.bz2";
 > +    url = "https://pcsclite.apdu.fr/files/pcsc-lite-${version}.tar.bz2";
 
-This was done in 4d5565e87e134ccdb9e245c1753b086e2b0a20e7. Could you rebase?
+Does it matter? It should still merge cleanly.
