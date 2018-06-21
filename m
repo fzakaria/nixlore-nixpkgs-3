@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
-Date: Thu, 21 Jun 2018 08:48:43 +0000
-Message-ID: <41723.c399025768@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jun 2018 09:15:54 +0000
+Message-ID: <41723.c399033851@nixpkgs.nixlore.dev>
 In-Reply-To: <41723@nixpkgs.nixlore.dev>
 References: <41723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-399025768
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-399033851
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the larger things here will likely be present on a desktop anyway, which brought me to why we actually enable `udisks2` service by default on _all_ systems 18a7ce76fcf.  Maybe we could reconsider this or add some light udisks version for headless machines.
+Didn't take a look at the exact dependency graphs, but one possible way to minimize size and dependencies could be to strip some of the applications [inside the makeBinPath](https://github.com/NixOS/nixpkgs/pull/41723/files#diff-41442c66ecdb73bc35ec99e2717288e2R36), depending on a feature flag. However, this could possibly mean there'll be two variants of udisk on desktop systems present, and the slimmed-down variant will just fail on some filesystem and partitioning-related actions.
+
+Not enabling udisks2 service by default on headless systems seems to be the more sane approach IMHO.
