@@ -1,15 +1,34 @@
-From: "ben0x539" <ben0x539@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jekyll doesn't seem to work
-Date: Thu, 21 Jun 2018 21:45:53 +0000
-Message-ID: <42116.c399253728@nixpkgs.nixlore.dev>
-In-Reply-To: <42116@nixpkgs.nixlore.dev>
-References: <42116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: 1.26.2 -> 1.27.0
+Date: Thu, 21 Jun 2018 21:47:01 +0000
+Message-ID: <42347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42116#issuecomment-399253728
-X-GitHub-Login: ben0x539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42347
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I don't really know my way around either ruby packaging or how to model it in nixpkgs. This is mostly a drive-by bug report as I'm unlikely to be able to invest much time in jekyll for the time being.
+###### Motivation for this change
+
+testing & building in progress
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42347
+base-commit: ec2ea29716b3b00e21eb317ab5a3fe9d4ef62736
