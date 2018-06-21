@@ -1,25 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] udisks slimming
-Date: Thu, 21 Jun 2018 16:03:41 +0000
-Message-ID: <42324.c399156525@nixpkgs.nixlore.dev>
+Date: Thu, 21 Jun 2018 16:04:07 +0000
+Message-ID: <42324.c399156663@nixpkgs.nixlore.dev>
 In-Reply-To: <42324@nixpkgs.nixlore.dev>
 References: <42324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-399156525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-399156663
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42324&attempt_id=dcd1af2a-b406-4412-b95c-ad16266d6435)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42324&attempt_id=7cc656ab-417d-4ea2-b599-1b2d4341f323)
 
 Attempted: libselinux, libsepol, pcsclite, volume_key
 
 Partial log (click to expand)
 ```
-/nix/store/2vbkkc8giw88w54sajkvv9nqkbm7riz8-libselinux-2.7-bin
-/nix/store/d24d56hda2y0s3rv226whq2cs9065f2n-libsepol-2.7-bin
-/nix/store/jjqnfp91rrnm43cahvpslgqkfk10llmw-pcsclite-1.8.23-bin
-/nix/store/4k6wn9vrd3zv60xgyr20jgxa6xy6kzma-volume_key-0.3.10
+/nix/store/kiw81q3sgb9any3da0zzmg411xc3945j-libselinux-2.7-bin
+/nix/store/jhz5wla94wmk4blwzfgxjdpv0fq3ihbj-libsepol-2.7-bin
+/nix/store/fzqsm1d7hv8c31chyy3cy7qbgpxwjvjf-pcsclite-1.8.23-bin
+/nix/store/gc70slmykpx5w2aymg35k5qfg8b4ljsj-volume_key-0.3.10
 ```
