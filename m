@@ -1,15 +1,27 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Opensmtpd dovecot fix backport
-Date: Thu, 21 Jun 2018 14:14:41 +0000
-Message-ID: <42168.c399118562@nixpkgs.nixlore.dev>
-In-Reply-To: <42168@nixpkgs.nixlore.dev>
-References: <42168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Improve import handling
+Date: Thu, 21 Jun 2018 14:20:27 +0000
+Message-ID: <42269.rc197151285@nixpkgs.nixlore.dev>
+In-Reply-To: <42269.rc196706546@nixpkgs.nixlore.dev>
+References: <42269@nixpkgs.nixlore.dev> <42269.rc196706546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42168#issuecomment-399118562
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42269#discussion_r197151285
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cheers
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -391,9 +414,24 @@ in
+> [...]
+> +              imported && exit
+> +              echo -n "importing ZFS pool \"${pool}\"..."
+> +              # Loop across the import until it succeeds, because the devices needed may not be discovered yet.
+> +              for trial in `seq 1 60`; do
+> +                ready && import && break
+> +                sleep 1
+> +              done
+> +              imported || import  # Try one last time, e.g. to import a degraded pool.
+
+Done.
