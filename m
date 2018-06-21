@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.26.2 -> 1.27.0
-Date: Thu, 21 Jun 2018 22:15:14 +0000
-Message-ID: <42348.c399260391@nixpkgs.nixlore.dev>
-In-Reply-To: <42348@nixpkgs.nixlore.dev>
-References: <42348@nixpkgs.nixlore.dev>
+Subject: Re: Quassel fails to build with Qt 5.11
+Date: Thu, 21 Jun 2018 22:17:46 +0000
+Message-ID: <42352.c399260927@nixpkgs.nixlore.dev>
+In-Reply-To: <42352@nixpkgs.nixlore.dev>
+References: <42352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42348#issuecomment-399260391
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42352#issuecomment-399260927
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42348&attempt_id=af22e24a-b854-4e75-8033-25642e1204f5)
-
-Attempted: rustc
-
-Partial log (click to expand)
-```
-applying patch /nix/store/fn8kr2ybfkaakdsc0vhzpvi31m3wq6js-net-tcp-disable-tests.patch
-patching file src/libstd/net/tcp.rs
-Hunk #8 succeeded at 1518 (offset 90 lines).
-applying patch /nix/store/bfk7gzpbnm5lndagwmvnv6ymg00vq0yx-stdsimd-disable-doctest.patch
-patching file src/stdsimd/coresimd/x86/mod.rs
-Hunk #1 FAILED at 279.
-Hunk #2 FAILED at 301.
-2 out of 2 hunks FAILED -- saving rejects to file src/stdsimd/coresimd/x86/mod.rs.rej
-builder for '/nix/store/v5wrrvvax1ad3zncy6688ymwyc2cfr6v-rustc-1.27.0.drv' failed with exit code 1
-error: build of '/nix/store/v5wrrvvax1ad3zncy6688ymwyc2cfr6v-rustc-1.27.0.drv' failed
-```
+Unlikely that #42351 gets merged fast, but an upgrade to 5.11.1 would also fix this issue, because qt5_use_modules was reintroduced.
