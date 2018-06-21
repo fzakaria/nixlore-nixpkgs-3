@@ -1,24 +1,27 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Gnome-latex: init at 3.28.1
-Date: Thu, 21 Jun 2018 12:42:27 +0000
-Message-ID: <42325.c399090105@nixpkgs.nixlore.dev>
-In-Reply-To: <42325@nixpkgs.nixlore.dev>
-References: <42325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks slimming
+Date: Thu, 21 Jun 2018 12:46:41 +0000
+Message-ID: <42324.rc197118750@nixpkgs.nixlore.dev>
+In-Reply-To: <42324.rc197116585@nixpkgs.nixlore.dev>
+References: <42324@nixpkgs.nixlore.dev> <42324.rc197116585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42325#issuecomment-399090105
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#discussion_r197118750
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-two more things that worry me are these warnings:
+> diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
+> @@ -5,10 +5,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  outputs = [ "bin" "out" "dev" "doc" "man" ];
+> +
+>    src = fetchurl {
+> -    # This URL changes in unpredictable ways, so it is not sensible
+> -    # to put a version variable in there.
+> -    url = "https://pcsclite.apdu.fr/files/pcsc-lite-1.8.23.tar.bz2";
+> +    url = "https://pcsclite.apdu.fr/files/pcsc-lite-${version}.tar.bz2";
 
-```
-(gnome-latex:26858): Gtk-WARNING **: 14:41:48.496: Locale not supported by C library.
-	Using the fallback 'C' locale.
-
-(gnome-latex:26858): dconf-WARNING **: 14:41:48.524: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files
-```
-
-Any idea what that means?
+Not much; it only makes history and blame view a bit confusing.
