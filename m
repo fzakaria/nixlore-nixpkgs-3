@@ -1,22 +1,32 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Libprefixed to multioutput/heimdal
-Date: Thu, 21 Jun 2018 00:32:40 +0000
-Message-ID: <42295.rc196981716@nixpkgs.nixlore.dev>
-In-Reply-To: <42295.patch.5a59d5e13143@nixpkgs.nixlore.dev>
-References: <42295@nixpkgs.nixlore.dev> <42295.patch.5a59d5e13143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadowfox-updater: init at 1.5.2
+Date: Thu, 21 Jun 2018 00:41:23 +0000
+Message-ID: <42313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42295#discussion_r196981716
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42313
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
-> @@ -76,14 +66,27 @@ stdenv.mkDerivation rec {
->      (cd lib/hcrypto; make -j $NIX_BUILD_CORES)
->    '';
->  
-> +  # FIXME: share/info hits $bin, IDK why, but I decide is to minor to block
+###### Motivation for this change
+This adds the ShadowFox updater, which is used to install ShadowFox: https://github.com/overdodactyl/ShadowFox/, a full black theme for firefox.
 
-You can add an `info` output for the info pages.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42313
+base-commit: 98c1ad879a34954944972ac7465343d325f7156b
