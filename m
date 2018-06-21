@@ -1,33 +1,32 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: 10.4.1 -> 10.5.0
-Date: Thu, 21 Jun 2018 13:05:54 +0000
-Message-ID: <42328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: 10.4.1 -> 10.5.0
+Date: Thu, 21 Jun 2018 13:05:55 +0000
+Message-ID: <42328.patch.7e7f286fe6af@nixpkgs.nixlore.dev>
+In-Reply-To: <42328@nixpkgs.nixlore.dev>
+References: <42328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42328/commits/7e7f286fe6af870acb793b02ea5b36d2fb133ace
 X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Release Notes](https://nodejs.org/en/blog/release/v10.5.0/)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/v10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42328
-base-commit: 599e3aa7a0bb95028cd916f63a6ff585c0320efd
+diff --git a/pkgs/development/web/nodejs/v10.nix b/pkgs/development/web/nodejs/v10.nix
+index 07f8e3b60002..8997dbda7284 100644
+--- a/pkgs/development/web/nodejs/v10.nix
++++ b/pkgs/development/web/nodejs/v10.nix
+@@ -5,7 +5,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "10.4.1";
+-    sha256 = "0i40mn8g71z7wildhnjp64j7fnlld32dibyq677bd4pra95migx5";
++    version = "10.5.0";
++    sha256 = "1g1kdcrhahdsrkazfl9wj25abgjvkncgwwcm2ppgj3avfi1wam3v";
+     patches = lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ./no-xcodebuild.patch ];
+   }
