@@ -1,63 +1,19 @@
-From: "Sander Hollaar" <git@humilis.net>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] 18.03-google-authenticator-failed-to-use-libqrencode - use libqrencode 4 and update both qrencode and google-authenticator
-Date: Thu, 21 Jun 2018 18:57:56 +0000
-Message-ID: <42339.patch.eaa6c3d4de82@nixpkgs.nixlore.dev>
-In-Reply-To: <42339@nixpkgs.nixlore.dev>
-References: <42339@nixpkgs.nixlore.dev>
+Subject: Re: Correctly importing ZFS pools, and nixos-generate-config perl-ness
+Date: Thu, 21 Jun 2018 19:03:50 +0000
+Message-ID: <42178.c399210111@nixpkgs.nixlore.dev>
+In-Reply-To: <42178@nixpkgs.nixlore.dev>
+References: <42178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42339/commits/eaa6c3d4de82c680c49266ad5b97bcd4e9ee590a
-X-GitHub-Login: ookhoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42178#issuecomment-399210111
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/google-authenticator/default.nix | 6 +++---
- pkgs/tools/graphics/qrencode/default.nix                | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+The 'big hammer' I've got in #42269 is a better approach than requiring static configuration of the pool members, I think; it's only slightly slower than having the correct systemd dependencies would be, so we can wait for upstream.
 
-diff --git a/pkgs/os-specific/linux/google-authenticator/default.nix b/pkgs/os-specific/linux/google-authenticator/default.nix
-index 1494d9f06a8a..4e04c16d70bd 100644
---- a/pkgs/os-specific/linux/google-authenticator/default.nix
-+++ b/pkgs/os-specific/linux/google-authenticator/default.nix
-@@ -2,18 +2,18 @@
- 
- stdenv.mkDerivation rec {
-   name = "google-authenticator-libpam-${version}";
--  version = "1.03";
-+  version = "1.05";
- 
-   src = fetchurl {
-     url = "https://github.com/google/google-authenticator-libpam/archive/${version}.tar.gz";
--    sha256 = "0wb95z5v1w4sk0p7y9pbn4v95w9hrbf80vw9k2z2sgs0156ljkb7";
-+    sha256 = "026vljmddi0zqcb3c0vdpabmi4r17kahc00mh6fs3qbyjbb14946";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ pam ];
- 
-   preConfigure = ''
--    sed -i "s|libqrencode.so.3|${qrencode}/lib/libqrencode.so.3|" src/google-authenticator.c
-+    sed -i "s|libqrencode.so.4|${qrencode}/lib/libqrencode.so.4|" src/google-authenticator.c
-   '';
- 
-   installPhase = ''
-diff --git a/pkgs/tools/graphics/qrencode/default.nix b/pkgs/tools/graphics/qrencode/default.nix
-index a83e38e577dd..8e186399d638 100644
---- a/pkgs/tools/graphics/qrencode/default.nix
-+++ b/pkgs/tools/graphics/qrencode/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libpng, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  name = "qrencode-4.0.0";
-+  name = "qrencode-4.0.2";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/${name}.tar.bz2";
--    sha256 = "02vx69fl52jbcrmnydsaxcmy6nxqm9jyxzd7hr07s491d7hka069";
-+    sha256 = "1d2q5d3v8g3hsi3h5jq4n177bjhf3kawms09immw7p187f6jgjy9";
-   };
- 
-   buildInputs = [ libpng ];
+I'm still going to try to rewrite nixos-generate-config, on the principle that probably more people can contribute if it isn't Perl. There are other changes I might like to make to it, but for now I'll be sticking to a 1:1 rewrite.
+
+We'll see how the community feels about that in the corresponding PR, I suppose.
