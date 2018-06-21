@@ -1,31 +1,48 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pandaman64" <pandaman64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: init at 0.6rc1
-Date: Thu, 21 Jun 2018 03:10:45 +0000
-Message-ID: <42318.c398962442@nixpkgs.nixlore.dev>
-In-Reply-To: <42318@nixpkgs.nixlore.dev>
-References: <42318@nixpkgs.nixlore.dev>
+Subject: nix-env -i fails due to "unsupported builtin function 'buildenv'"
+Date: Thu, 21 Jun 2018 03:18:26 +0000
+Message-ID: <42319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42318#issuecomment-398962442
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42319
+X-GitHub-Login: pandaman64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42318&attempt_id=94a3aac3-07a1-4107-852f-fae75de45e47)
+## Issue description
+I cannot install any packages because building user environment fails each time.
+The same error occurs when I try to `nix-channel --update`
 
-Attempted: clightning
+### Steps to reproduce
+```
+$ nix-env -iA nixpkgs.hello
+installing 'hello-2.10'
+these paths will be fetched (0.04 MiB download, 0.19 MiB unpacked):
+  /nix/store/6mab2znnw7j96k3vsdw9vyckady29r46-hello-2.10
+copying path '/nix/store/6mab2znnw7j96k3vsdw9vyckady29r46-hello-2.10' from 'https://cache.nixos.org'...
+building '/nix/store/7i606nrnh2hyrpri4xmqvs6jnyn67qph-user-environment.drv'...
+error: unsupported builtin function 'buildenv'
+builder for '/nix/store/7i606nrnh2hyrpri4xmqvs6jnyn67qph-user-environment.drv' failed with exit code 1
+error: build of '/nix/store/7i606nrnh2hyrpri4xmqvs6jnyn67qph-user-environment.drv' failed
+```
 
-Partial log (click to expand)
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
 ```
-gcc -DBINTOPKGLIBEXECDIR='"'../libexec/c-lightning'"' -Werror -Wall -Wundef -Wmissing-prototypes -Wmissing-declarations -Wstrict-prototypes -Wold-style-definition -std=gnu11 -g -fstack-protector -I ccan -I external/libsodium/src/libsodium/include -I external/libwally-core/include/ -I external/libwally-core/src/secp256k1/include/ -I external/jsmn/ -I external/libbase58/ -I external/libbacktrace/ -I external/libbacktrace-build -I . -I/usr/local/include    -DSHACHAIN_BITS=48 -DJSMN_PARENT_LINKS  -DCOMPAT_V052=1 -c -o ccan-timer.o ccan/ccan/timer/timer.c
-tools/generate-wire.py hsmd/gen_hsm_client_wire.h hsm_client_wire_type< hsmd/hsm_client_wire_csv > hsmd/gen_hsm_client_wire.c
-tools/generate-wire.py common/gen_status_wire.h status < common/status_wire.csv > common/gen_status_wire.c
-/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/bash: tools/generate-wire.py: /usr/bin/env: bad interpreter: No such file or directory
-/nix/store/23kq49wszxq7k41dqfk82q5vqwlq5sww-bash-4.4-p19/bin/bash: tools/generate-wire.py: /usr/bin/env: bad interpreter: No such file or directory
-make: *** [hsmd/Makefile:64: hsmd/gen_hsm_client_wire.c] Error 126
-make: *** Waiting for unfinished jobs....
-make: *** [common/Makefile:75: common/gen_status_wire.c] Error 126
-builder for '/nix/store/hi6lph1rfwpqlxd0fngrclimjnhjknjg-clightning-0.6rc1.drv' failed with exit code 2
-error: build of '/nix/store/hi6lph1rfwpqlxd0fngrclimjnhjknjg-clightning-0.6rc1.drv' failed
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.43, NixOS, 18.09pre140920.5b468ea6b1d (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1pre6148_a4aac7f`
+ - channels(pan): `"nixpkgs-18.09pre140731.c29d2fde74d"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/home/pan/.nix-defexpr/channels/nixpkgs`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42319
