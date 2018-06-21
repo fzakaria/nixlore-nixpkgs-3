@@ -1,79 +1,24 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.hub: remove go compiler from runtime closure
-Date: Thu, 21 Jun 2018 22:35:19 +0000
-Message-ID: <42354.patch.6906e5c1494b@nixpkgs.nixlore.dev>
-In-Reply-To: <42354@nixpkgs.nixlore.dev>
-References: <42354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.26.2 -> 1.27.0
+Date: Thu, 21 Jun 2018 22:39:25 +0000
+Message-ID: <42348.c399265254@nixpkgs.nixlore.dev>
+In-Reply-To: <42348@nixpkgs.nixlore.dev>
+References: <42348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42354/commits/6906e5c1494b0134748dc73ebb7a02e0ab2c7ff6
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42348#issuecomment-399265254
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/hub/default.nix             | 39 +++++++++----------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42348&attempt_id=9f1c7c2f-59c3-4081-9ff5-2b9779deec74)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
-index 1a6e8bc56f40..c9f666390b55 100644
---- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
-@@ -1,38 +1,35 @@
--{ stdenv, fetchgit, go, ronn, groff, utillinux, Security }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, go, ronn, ruby, groff, Security, utillinux }:
- 
--stdenv.mkDerivation rec {
-+buildGoPackage rec {
-   name = "hub-${version}";
-   version = "2.4.0";
- 
--  src = fetchgit {
--    url = https://github.com/github/hub.git;
--    rev = "refs/tags/v${version}";
-+  goPackagePath = "github.com/github/hub";
-+
-+  src = fetchFromGitHub {
-+    owner = "github";
-+    repo = "hub";
-+    rev = "v${version}";
-     sha256 = "1lr6vg0zhg2air9bnzcl811g97jraxq05l3cs46wqqflwy57xpz2";
-   };
- 
-+  buildInputs = [ groff ronn ruby utillinux ] ++
-+    stdenv.lib.optional stdenv.isDarwin Security;
- 
--  buildInputs = [ go ronn groff utillinux ]
--    ++ stdenv.lib.optional stdenv.isDarwin Security;
--
--  buildPhase = ''
-+  postPatch = ''
-     mkdir bin
-     ln -s ${ronn}/bin/ronn bin/ronn
--
-     patchShebangs .
--    make all man-pages
-   '';
- 
--  installPhase = ''
--    prefix=$out sh -x < script/install.sh
--
--    mkdir -p "$out/share/zsh/site-functions"
--    cp "etc/hub.zsh_completion" "$out/share/zsh/site-functions/_hub"
--
--    mkdir -p "$out/etc/bash_completion.d"
--    cp "etc/hub.bash_completion.sh" "$out/etc/bash_completion.d/"
-+  postInstall = ''
-+    cd go/src/${goPackagePath}
-+    install -D etc/hub.zsh_completion "$bin/share/zsh/site-functions/_hub"
-+    install -D etc/hub.bash_completion.sh "$bin/etc/bash_completion.d/hub.bash_completion.sh"
-+    install -D etc/hub.fish_completion  "$bin/share/fish/vendor_completions.d/hub.fish"
- 
--    # Should we also install provided git-hooks?
--    # And fish completion?
-+    make man-pages
-+    cp -r share/man $bin/share/man
-   '';
- 
-   meta = with stdenv.lib; {
+The following builds were skipped because they don't evaluate on x86_64-darwin: rustc
+
+Partial log (click to expand)
+```
+Cannot nix-instantiate `rustc' because:
+[31;1merror:[0m access to path '/private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/default.nix' is forbidden in restricted mode
+
+```
