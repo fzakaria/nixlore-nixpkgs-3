@@ -1,30 +1,27 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gmp: fix on android prebuilt
-Date: Thu, 21 Jun 2018 00:13:59 +0000
-Message-ID: <42312.patch.6572cb595c56@nixpkgs.nixlore.dev>
-In-Reply-To: <42312@nixpkgs.nixlore.dev>
-References: <42312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Libprefixed to multioutput/heimdal
+Date: Thu, 21 Jun 2018 00:29:30 +0000
+Message-ID: <42295.rc196981363@nixpkgs.nixlore.dev>
+In-Reply-To: <42295.patch.5a59d5e13143@nixpkgs.nixlore.dev>
+References: <42295@nixpkgs.nixlore.dev> <42295.patch.5a59d5e13143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42312/commits/6572cb595c568351d04632e9bc10748bbbb88396
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42295#discussion_r196981363
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gmp/6.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
+> @@ -21,53 +16,48 @@ stdenv.mkDerivation rec {
+> [...]
+> -    (cd tools; make -j $NIX_BUILD_CORES install)
+> -    (cd include/hcrypto; make -j $NIX_BUILD_CORES install)
+> -    (cd lib/hcrypto; make -j $NIX_BUILD_CORES install)
+> -    rm -rf $out/{libexec,sbin,share}
+> -    find $out/bin -type f | grep -v 'krb5-config' | xargs rm
+> +  preConfigure = ''
+> +    configureFlagsArray+=(
+> +      "--bindir=$out/bin" # Put binaries to $out, then move them to $bin,
 
-diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
-index cb2c3f15da82..f62883529fc9 100644
---- a/pkgs/development/libraries/gmp/6.x.nix
-+++ b/pkgs/development/libraries/gmp/6.x.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, m4, cxx ? true
--, buildPackages
-+{ stdenv, fetchurl, m4, cxx ? !hostPlatform.useAndroidPrebuilt
-+, buildPackages, hostPlatform
- , withStatic ? false }:
- 
- let inherit (stdenv.lib) optional optionalString; in
+Are you sure what you're doing is safe then?
