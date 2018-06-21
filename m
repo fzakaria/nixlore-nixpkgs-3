@@ -1,15 +1,31 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Switch to schedutil governor
-Date: Thu, 21 Jun 2018 16:11:19 +0000
-Message-ID: <42330.c399159036@nixpkgs.nixlore.dev>
-In-Reply-To: <42330@nixpkgs.nixlore.dev>
-References: <42330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm_6: add patch to fix missing header
+Date: Thu, 21 Jun 2018 16:11:28 +0000
+Message-ID: <42332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42330#issuecomment-399159036
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42332
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is a fairly new scheduler, is it a good idea to make it the default? What do the kernel developers recommend? What do other distributions do?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42332
+base-commit: f769004e5b00627527351e92cf90f97e85dcf412
