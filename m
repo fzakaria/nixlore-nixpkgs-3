@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] udisks slimming
-Date: Thu, 21 Jun 2018 11:24:16 +0000
-Message-ID: <42324.c399070516@nixpkgs.nixlore.dev>
-In-Reply-To: <42324@nixpkgs.nixlore.dev>
-References: <42324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Gnome-latex: init at 3.28.1
+Date: Thu, 21 Jun 2018 11:36:13 +0000
+Message-ID: <42325.rc197100847@nixpkgs.nixlore.dev>
+In-Reply-To: <42325.patch.6f831a7ab486@nixpkgs.nixlore.dev>
+References: <42325@nixpkgs.nixlore.dev> <42325.patch.6f831a7ab486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-399070516
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42325#discussion_r197100847
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42324&attempt_id=2c492d37-0333-42d6-832a-bf37db712c2c)
+> diff --git a/pkgs/development/libraries/amtk/default.nix b/pkgs/development/libraries/amtk/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, autoconf, autoconf-archive, automake, intltool, gnome2, pkgconfig
+> +, libtool, gobjectIntrospection, gnome3 }:
+> +let
+> +  version = "4.99.1";
+> +in stdenv.mkDerivation {
+> +  name = "amtk-${version}";
+> +  src = fetchTarball {
+> +    url = "https://gitlab.gnome.org/GNOME/amtk/-/archive/${version}/amtk-${version}.tar.bz2";
 
-Attempted: libselinux, libsepol, pcsclite, volume_key
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/g4hpgs3iv5hbiqw6ypl326nl101xkm2l-volume_key-0.3.10-py
-shrinking /nix/store/g4hpgs3iv5hbiqw6ypl326nl101xkm2l-volume_key-0.3.10-py/lib/python2.7/site-packages/_volume_key.so
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g4hpgs3iv5hbiqw6ypl326nl101xkm2l-volume_key-0.3.10-py/lib
-patching script interpreter paths in /nix/store/g4hpgs3iv5hbiqw6ypl326nl101xkm2l-volume_key-0.3.10-py
-checking for references to /build in /nix/store/g4hpgs3iv5hbiqw6ypl326nl101xkm2l-volume_key-0.3.10-py...
-/nix/store/kiw81q3sgb9any3da0zzmg411xc3945j-libselinux-2.7-bin
-/nix/store/jhz5wla94wmk4blwzfgxjdpv0fq3ihbj-libsepol-2.7-bin
-/nix/store/fzqsm1d7hv8c31chyy3cy7qbgpxwjvjf-pcsclite-1.8.23-bin
-/nix/store/gc70slmykpx5w2aymg35k5qfg8b4ljsj-volume_key-0.3.10
-```
+You should probably use `mirror://gnome/sources/amtk/${gnome3.versionBranch version}/${name}.tar.xz`, since it will be served by geographically distributed mirrors.
