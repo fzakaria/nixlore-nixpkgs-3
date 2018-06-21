@@ -1,27 +1,27 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Improve import handling
-Date: Thu, 21 Jun 2018 14:20:27 +0000
-Message-ID: <42269.rc197151285@nixpkgs.nixlore.dev>
-In-Reply-To: <42269.rc196706546@nixpkgs.nixlore.dev>
-References: <42269@nixpkgs.nixlore.dev> <42269.rc196706546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Gnome-latex: init at 3.28.1
+Date: Thu, 21 Jun 2018 14:32:18 +0000
+Message-ID: <42325.rc197155878@nixpkgs.nixlore.dev>
+In-Reply-To: <42325.rc197141203@nixpkgs.nixlore.dev>
+References: <42325@nixpkgs.nixlore.dev> <42325.rc197141203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42269#discussion_r197151285
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42325#discussion_r197155878
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -391,9 +414,24 @@ in
+> diff --git a/pkgs/development/libraries/tepl/default.nix b/pkgs/development/libraries/tepl/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +              imported && exit
-> +              echo -n "importing ZFS pool \"${pool}\"..."
-> +              # Loop across the import until it succeeds, because the devices needed may not be discovered yet.
-> +              for trial in `seq 1 60`; do
-> +                ready && import && break
-> +                sleep 1
-> +              done
-> +              imported || import  # Try one last time, e.g. to import a degraded pool.
+> +    url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${pname}-${version}.tar.xz";
+> +    sha256 = "13kflywpc6iyfpc9baaa54in5vzn4p7i3dh9pr2ival2nkxfnkp2";
+> +  };
+> +
+> +  passthru.updateScript = gnome3.updateScript { packageName = pname; };
+> +
+> +  nativeBuildInputs = [
+> +    amtk
 
-Done.
+I really don't know the difference between `buildInputs` and `nativeBuildInputs`... i can try shuffling them around but it seems to build either way.
