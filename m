@@ -1,10 +1,12 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clightning: init at 0.6rc1
-Date: Thu, 21 Jun 2018 02:56:54 +0000
-Message-ID: <42318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clightning: init at 0.6rc1
+Date: Thu, 21 Jun 2018 02:56:55 +0000
+Message-ID: <42318.patch.d2208034cbc9@nixpkgs.nixlore.dev>
+In-Reply-To: <42318@nixpkgs.nixlore.dev>
+References: <42318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42318/commits/d2208034cbc91885d5a6417ffa1e45e53abfd0b9
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,96 @@ c-lightning is a standard compliant implementation of the Lightning
 Network protocol. The Lightning Network is a scalability solution for
 Bitcoin, enabling secure and instant transfer of funds between any two
 parties for any amount.
-
-###### Motivation for this change
-
-c-lightning is a bit more stable now, figured it was a good time to package
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/clightning.nix | 53 +++++++++++++++++++++++
+ pkgs/applications/altcoins/default.nix    |  1 +
+ pkgs/top-level/all-packages.nix           |  3 ++
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/applications/altcoins/clightning.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42318
-base-commit: 5fc06030f93175bc54fdf52d15727d16c70b5a3e
+diff --git a/pkgs/applications/altcoins/clightning.nix b/pkgs/applications/altcoins/clightning.nix
+new file mode 100644
+index 000000000000..7b81d0754359
+--- /dev/null
++++ b/pkgs/applications/altcoins/clightning.nix
+@@ -0,0 +1,53 @@
++{ stdenv, fetchpatch, python3, pkgconfig, which, libtool, autoconf, automake,
++  autogen, git, sqlite, gmp, zlib, fetchFromGitHub }:
++
++with stdenv.lib;
++stdenv.mkDerivation rec {
++  name = "clightning-${version}";
++  version = "0.6rc1";
++
++  src = fetchFromGitHub {
++    fetchSubmodules = true;
++    owner = "ElementsProject";
++    repo = "lightning";
++    rev = "v${version}";
++    sha256 = "12ki7x4aydch6clhxd34lrn8cxzyfad7nd29hl86sws1rd9bj72b";
++  };
++
++  enableParallelBuilding = true;
++
++  buildInputs = [ which sqlite gmp zlib autoconf libtool automake autogen python3 pkgconfig ];
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  configurePhase = ''
++    ./configure --prefix=$out --disable-developer --disable-valgrind
++  '';
++
++  # remove on 0.6 release
++  patches = [ "${fetchpatch { url = https://github.com/ElementsProject/lightning/commit/d7aa0528b879447653f69a6eed372a6bd667aa6a.patch;
++                              sha256 = "0rkb25imlnw3a82mdpg0486mxmhspzcayn8wr3mkzd38z7di50nf";
++                            }}"
++            ];
++
++  postPatch = ''
++    echo "" > tools/refresh-submodules.sh
++    patchShebangs tools/generate-wire.py
++  '';
++
++  doCheck = false;
++
++  meta = {
++    description = "A Bitcoin Lightning Network implementation in C";
++    longDescription= ''
++      c-lightning is a standard compliant implementation of the Lightning
++      Network protocol. The Lightning Network is a scalability solution for
++      Bitcoin, enabling secure and instant transfer of funds between any two
++      parties for any amount.
++    '';
++    homepage = https://github.com/ElementsProject/lightning;
++    maintainers = with maintainers; [ jb55 ];
++    license = licenses.mit;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index 1a0e77dc12f1..385e9e53522d 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -6,6 +6,7 @@ rec {
+ 
+   bitcoin  = libsForQt5.callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = true; };
+   bitcoind = callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = false; };
++  clightning = callPackage ./clightning.nix { };
+ 
+   bitcoin-abc  = libsForQt5.callPackage ./bitcoin-abc.nix { boost = boost165; withGui = true; };
+   bitcoind-abc = callPackage ./bitcoin-abc.nix { boost = boost165; withGui = false; };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c1c73cd8d999..57488110a4a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15012,7 +15012,10 @@ with pkgs;
+   schismtracker = callPackage ../applications/audio/schismtracker { };
+ 
+   altcoins = recurseIntoAttrs ( callPackage ../applications/altcoins { } );
++
+   bitcoin = altcoins.bitcoin;
++  clightning = altcoins.clightning;
++
+   bitcoin-xt = altcoins.bitcoin-xt;
+   cryptop = altcoins.cryptop;
+ 
