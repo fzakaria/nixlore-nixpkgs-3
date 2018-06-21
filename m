@@ -1,153 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensmtpd package and module: add nixos test
-Date: Thu, 21 Jun 2018 11:10:57 +0000
-Message-ID: <42326.patch.b6eeeb111c67@nixpkgs.nixlore.dev>
-In-Reply-To: <42326@nixpkgs.nixlore.dev>
-References: <42326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks slimming
+Date: Thu, 21 Jun 2018 11:13:28 +0000
+Message-ID: <42324.c399066877@nixpkgs.nixlore.dev>
+In-Reply-To: <42324@nixpkgs.nixlore.dev>
+References: <42324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42326/commits/b6eeeb111c6704c9f0f15f072351330c5af261b1
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-399066877
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/release.nix         |   1 +
- nixos/tests/opensmtpd.nix | 115 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 116 insertions(+)
- create mode 100644 nixos/tests/opensmtpd.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42324&attempt_id=7ba69e9e-f13d-4a3b-bc6c-921fa876f9e7)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 9b4aa4b0399d..52358b986c4a 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -331,6 +331,7 @@ in rec {
-   tests.nsd = callTest tests/nsd.nix {};
-   tests.openssh = callTest tests/openssh.nix {};
-   tests.openldap = callTest tests/openldap.nix {};
-+  tests.opensmtpd = callTest tests/opensmtpd.nix {};
-   tests.owncloud = callTest tests/owncloud.nix {};
-   tests.pam-oath-login = callTest tests/pam-oath-login.nix {};
-   #tests.panamax = callTestOnMatchingSystems ["x86_64-linux"] tests/panamax.nix {};
-diff --git a/nixos/tests/opensmtpd.nix b/nixos/tests/opensmtpd.nix
-new file mode 100644
-index 000000000000..5079779f35b4
---- /dev/null
-+++ b/nixos/tests/opensmtpd.nix
-@@ -0,0 +1,115 @@
-+import ./make-test.nix {
-+  name = "opensmtpd";
-+
-+  nodes = {
-+    smtp1 = { pkgs, ... }: {
-+      imports = [ common/user-account.nix ];
-+      networking = {
-+        firewall.allowedTCPPorts = [ 25 ];
-+        useDHCP = false;
-+        interfaces.eth1.ipv4.addresses = pkgs.lib.mkOverride 0 [
-+          { address = "192.168.1.1"; prefixLength = 24; }
-+        ];
-+      };
-+      environment.systemPackages = [ pkgs.opensmtpd ];
-+      services.opensmtpd = {
-+        enable = true;
-+        extraServerArgs = [ "-v" ];
-+        serverConfiguration = ''
-+          listen on 0.0.0.0
-+          # DO NOT DO THIS IN PRODUCTION!
-+          # Setting up authentication requires a certificate which is painful in
-+          # a test environment, but THIS WOULD BE DANGEROUS OUTSIDE OF A
-+          # WELL-CONTROLLED ENVIRONMENT!
-+          accept from any for any relay
-+        '';
-+      };
-+    };
-+
-+    smtp2 = { pkgs, ... }: {
-+      imports = [ common/user-account.nix ];
-+      networking = {
-+        firewall.allowedTCPPorts = [ 25 143 ];
-+        useDHCP = false;
-+        interfaces.eth1.ipv4.addresses = pkgs.lib.mkOverride 0 [
-+          { address = "192.168.1.2"; prefixLength = 24; }
-+        ];
-+      };
-+      environment.systemPackages = [ pkgs.opensmtpd ];
-+      services.opensmtpd = {
-+        enable = true;
-+        extraServerArgs = [ "-v" ];
-+        serverConfiguration = ''
-+          listen on 0.0.0.0
-+          accept from any for local deliver to mda \
-+            "${pkgs.dovecot}/libexec/dovecot/deliver -d %{user.username}"
-+        '';
-+      };
-+      services.dovecot2 = {
-+        enable = true;
-+        enableImap = true;
-+        mailLocation = "maildir:~/mail";
-+        protocols = [ "imap" ];
-+      };
-+    };
-+
-+    client = { pkgs, ... }: {
-+      networking = {
-+        useDHCP = false;
-+        interfaces.eth1.ipv4.addresses = pkgs.lib.mkOverride 0 [
-+          { address = "192.168.1.3"; prefixLength = 24; }
-+        ];
-+      };
-+      environment.systemPackages = let
-+        sendTestMail = pkgs.writeScriptBin "send-a-test-mail" ''
-+          #!${pkgs.python3.interpreter}
-+          import smtplib, sys
-+
-+          with smtplib.SMTP('192.168.1.1') as smtp:
-+            smtp.sendmail('alice@[192.168.1.1]', 'bob@[192.168.1.2]', """
-+              From: alice@smtp1
-+              To: bob@smtp2
-+              Subject: Test
-+
-+              Hello World
-+            """)
-+        '';
-+
-+        checkMailLanded = pkgs.writeScriptBin "check-mail-landed" ''
-+          #!${pkgs.python3.interpreter}
-+          import imaplib
-+
-+          with imaplib.IMAP4('192.168.1.2', 143) as imap:
-+            imap.login('bob', 'foobar')
-+            imap.select()
-+            status, refs = imap.search(None, 'ALL')
-+            assert status == 'OK'
-+            assert len(refs) == 1
-+            status, msg = imap.fetch(refs[0], 'BODY[TEXT]')
-+            assert status == 'OK'
-+            content = msg[0][1]
-+            print("===> content:", content)
-+            split = content.split(b'\r\n')
-+            print("===> split:", split)
-+            lastline = split[-3]
-+            print("===> lastline:", lastline)
-+            assert lastline.strip() == b'Hello World'
-+        '';
-+      in [ sendTestMail checkMailLanded ];
-+    };
-+  };
-+
-+  testScript = ''
-+    startAll;
-+
-+    $client->waitForUnit("network.target");
-+    $smtp1->waitForUnit('opensmtpd');
-+    $smtp2->waitForUnit('opensmtpd');
-+    $smtp2->waitForUnit('dovecot2');
-+
-+    $client->succeed('send-a-test-mail');
-+    $smtp1->waitUntilFails('smtpctl show queue | egrep .');
-+    $smtp2->waitUntilFails('smtpctl show queue | egrep .');
-+    $client->succeed('check-mail-landed >&2');
-+  '';
-+}
+Attempted: libselinux, libsepol, pcsclite, volume_key
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/p6hl1d6ps38794l5c8bnhlki2ksildcr-volume_key-0.3.10-py
+shrinking /nix/store/p6hl1d6ps38794l5c8bnhlki2ksildcr-volume_key-0.3.10-py/lib/python2.7/site-packages/_volume_key.so
+strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p6hl1d6ps38794l5c8bnhlki2ksildcr-volume_key-0.3.10-py/lib
+patching script interpreter paths in /nix/store/p6hl1d6ps38794l5c8bnhlki2ksildcr-volume_key-0.3.10-py
+checking for references to /build in /nix/store/p6hl1d6ps38794l5c8bnhlki2ksildcr-volume_key-0.3.10-py...
+/nix/store/2vbkkc8giw88w54sajkvv9nqkbm7riz8-libselinux-2.7-bin
+/nix/store/d24d56hda2y0s3rv226whq2cs9065f2n-libsepol-2.7-bin
+/nix/store/jjqnfp91rrnm43cahvpslgqkfk10llmw-pcsclite-1.8.23-bin
+/nix/store/4k6wn9vrd3zv60xgyr20jgxa6xy6kzma-volume_key-0.3.10
+```
