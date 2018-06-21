@@ -1,89 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rancher-compose: remove
-Date: Thu, 21 Jun 2018 10:12:43 +0000
-Message-ID: <42323.patch.9da836dd0391@nixpkgs.nixlore.dev>
-In-Reply-To: <42323@nixpkgs.nixlore.dev>
-References: <42323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Opensmtpd backport fix
+Date: Thu, 21 Jun 2018 10:23:59 +0000
+Message-ID: <42322.c399053195@nixpkgs.nixlore.dev>
+In-Reply-To: <42322@nixpkgs.nixlore.dev>
+References: <42322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42323/commits/9da836dd039195f0c2682adbd97fe1997644e895
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42322#issuecomment-399053195
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer use rancher and can test this derivation.
-Also rancher-compose should have the same version as the rancher cluster
-used. So it is better to be build by the user using it rather having a
-random version in nixpkgs.
----
- .../rancher-compose/default.nix               | 44 -------------------
- pkgs/top-level/all-packages.nix               |  4 --
- 2 files changed, 48 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/rancher-compose/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42322&attempt_id=65e95261-a99d-4898-9170-fe585df8f20d)
 
-diff --git a/pkgs/applications/virtualization/rancher-compose/default.nix b/pkgs/applications/virtualization/rancher-compose/default.nix
-deleted file mode 100644
-index 57aa6809d6c1..000000000000
---- a/pkgs/applications/virtualization/rancher-compose/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
--
--let
--  generic = { version, sha256 }: buildGoPackage rec {
--    name = "rancher-compose-${version}";
--
--    goPackagePath = "github.com/rancher/rancher-compose";
--
--    src = fetchFromGitHub {
--      owner = "rancher";
--      repo = "rancher-compose";
--      rev = "v${version}";
--      inherit sha256;
--    };
--
--    buildFlagsArray = ''
--      -ldflags=
--          -X github.com/rancher/rancher-compose/version.VERSION=${version}
--    '';
--
--    excludedPackages = "scripts";
--
--    meta = with lib; {
--      description = "Docker compose compatible client to deploy to Rancher";
--      homepage = https://docs.rancher.com/rancher/rancher-compose/;
--      license = licenses.asl20;
--      platforms = platforms.unix;
--      maintainers = [maintainers.mic92];
--    };
--  };
--in {
--  # should point to a version compatible
--  # with the latest stable release of rancher
--  rancher-compose = generic {
--    version = "0.9.2";
--    sha256 = "1wlsdjaa4j2b3c034hb6zci5h900b1msimmshz5h4g5hiaqb3khq";
--  };
--
--  # for rancher v1.2.0-pre3+
--  rancher-compose_0_10 = generic {
--    version = "0.10.0";
--    sha256 = "17f3ya4qq0dzk4wvhgxp0lh9p8c87kpq7hmh3g21ashzqwmcflxl";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1c73cd8d999..e667e6d6843c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17786,10 +17786,6 @@ with pkgs;
-     fltk = fltk13;
-   };
- 
--  inherit (callPackage ../applications/virtualization/rancher-compose {})
--    rancher-compose
--    rancher-compose_0_10;
--
-   renoise = callPackage ../applications/audio/renoise {};
- 
-   radiotray-ng = callPackage ../applications/audio/radiotray-ng {
+Attempted: opensmtpd
+
+Partial log (click to expand)
+```
+shrinking /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/libexec/opensmtpd/encrypt
+shrinking /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/libexec/opensmtpd/mail.local
+shrinking /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/sbin/smtpctl
+shrinking /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/sbin/smtpd
+gzipping man pages under /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/share/man/
+strip is /nix/store/b0zlxla7dmy1iwc3g459rjznx59797xy-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/libexec  /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/bin  /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/sbin
+patching script interpreter paths in /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1
+checking for references to /build in /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1...
+moving /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/sbin/* to /nix/store/gh8wihnmczln0zly5d4609mp1m8yzhi7-opensmtpd-6.0.2p1/bin
+```
