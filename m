@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
-Date: Thu, 21 Jun 2018 10:51:13 +0000
-Message-ID: <41723.c399059934@nixpkgs.nixlore.dev>
-In-Reply-To: <41723@nixpkgs.nixlore.dev>
-References: <41723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set: major updates
+Date: Thu, 21 Jun 2018 15:54:59 +0000
+Message-ID: <41894.c399153414@nixpkgs.nixlore.dev>
+In-Reply-To: <41894@nixpkgs.nixlore.dev>
+References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-399059934
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-399153414
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing `python2` got it down to 297M, see https://github.com/NixOS/nixpkgs/pull/42324
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41894&attempt_id=4fcf6eb4-ee0a-4f91-b241-98a5113b1c76)
+
+Attempted: python
+
+Partial log (click to expand)
+```
+/nix/store/d3aa78jf7pm9lk6ad67x4f21a068dxn6-python-2.7.15
+```
