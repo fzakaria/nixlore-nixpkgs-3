@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] init androidenv.buildGradleApp
-Date: Thu, 21 Jun 2018 21:45:24 +0000
-Message-ID: <41855.merged.1529617524@nixpkgs.nixlore.dev>
-In-Reply-To: <41855@nixpkgs.nixlore.dev>
-References: <41855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add pykerberos, requests-kerberos, exchangelib
+Date: Thu, 21 Jun 2018 22:09:07 +0000
+Message-ID: <41892.c399259045@nixpkgs.nixlore.dev>
+In-Reply-To: <41892@nixpkgs.nixlore.dev>
+References: <41892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41855
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41892#issuecomment-399259045
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec2ea29716b3b00e21eb317ab5a3fe9d4ef62736.
+Ping on this? I made the changes you asked for
