@@ -1,10 +1,12 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clementine: add gst_plugins to buildInputs so setup hooks work
-Date: Thu, 21 Jun 2018 01:00:04 +0000
-Message-ID: <42314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clementine: add gst_plugins to buildInputs so setup hooks work
+Date: Thu, 21 Jun 2018 01:00:05 +0000
+Message-ID: <42314.patch.6fcee4e1dde5@nixpkgs.nixlore.dev>
+In-Reply-To: <42314@nixpkgs.nixlore.dev>
+References: <42314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42314/commits/6fcee4e1dde50336a7f1874dc63ec8e52b6254d9
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,30 @@ got most of it back, but missed the addition of gst_plugins to
 buildInputs.
 
 fixes #39960
-
-cc @Ma27 @peterhoeg
-
-I don't claim to really understand what's going on in the setup-hooks that makes this necessary, I'm just glad the comment was there in the parent of ef5e212d :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42314
-base-commit: b77a57b78b62a8111bd76560a45c33a5cb6c1d01
+ pkgs/applications/audio/clementine/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+index 6379975e951c..a18622e8bafc 100644
+--- a/pkgs/applications/audio/clementine/default.nix
++++ b/pkgs/applications/audio/clementine/default.nix
+@@ -72,7 +72,8 @@ let
+     name = "clementine-free-${version}";
+     inherit src patches nativeBuildInputs postPatch;
+ 
+-    buildInputs = buildInputs ++ [ makeWrapper ];
++    # gst_plugins needed for setup-hooks
++    buildInputs = buildInputs ++ [ makeWrapper gst_plugins ];
+ 
+     cmakeFlags = [ "-DUSE_SYSTEM_PROJECTM=ON" ];
+ 
+@@ -104,7 +105,7 @@ let
+       ./clementine-spotify-blob.patch
+     ];
+ 
+-    buildInputs = buildInputs ++ [ libspotify makeWrapper gst_plugins ];
++    buildInputs = buildInputs ++ [ libspotify makeWrapper ];
+     # Only build and install the Spotify blob
+     preBuild = ''
+       cd ext/clementine-spotifyblob
