@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 10.4.1 -> 10.5.0
-Date: Thu, 21 Jun 2018 13:24:22 +0000
-Message-ID: <42328.c399102178@nixpkgs.nixlore.dev>
-In-Reply-To: <42328@nixpkgs.nixlore.dev>
-References: <42328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: add gst_plugins to buildInputs so setup hooks work
+Date: Thu, 21 Jun 2018 13:39:24 +0000
+Message-ID: <42314.rc197136016@nixpkgs.nixlore.dev>
+In-Reply-To: <42314.patch.6fcee4e1dde5@nixpkgs.nixlore.dev>
+References: <42314@nixpkgs.nixlore.dev> <42314.patch.6fcee4e1dde5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42328#issuecomment-399102178
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42314#discussion_r197136016
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42328&attempt_id=05c03911-b6ea-4ae6-915e-64339da972d2)
+> diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+> @@ -72,7 +72,8 @@ let
+>      name = "clementine-free-${version}";
+>      inherit src patches nativeBuildInputs postPatch;
+>  
+> -    buildInputs = buildInputs ++ [ makeWrapper ];
+> +    # gst_plugins needed for setup-hooks
+> +    buildInputs = buildInputs ++ [ makeWrapper gst_plugins ];
 
-Attempted: nodejs-10_x
-
-Partial log (click to expand)
-```
-│              Try running with sudo or get access              │
-│             to the local update config store via              │
-│ sudo chown -R $USER:$(id -gn $USER) /homeless-shelter/.config │
-└───────────────────────────────────────────────────────────────┘
-post-installation fixup
-gzipping man pages under /nix/store/y91pl2rkkrdvjnyxkpv7d1yhv1fbhfb0-nodejs-10.5.0/share/man/
-strip is /nix/store/8q05v40n0f7amgw70pk6bkb23r7hrzgn-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y91pl2rkkrdvjnyxkpv7d1yhv1fbhfb0-nodejs-10.5.0/lib  /nix/store/y91pl2rkkrdvjnyxkpv7d1yhv1fbhfb0-nodejs-10.5.0/bin
-patching script interpreter paths in /nix/store/y91pl2rkkrdvjnyxkpv7d1yhv1fbhfb0-nodejs-10.5.0
-/nix/store/y91pl2rkkrdvjnyxkpv7d1yhv1fbhfb0-nodejs-10.5.0
-```
+shouldn't this be in the `buildInputs` array defined in the `let` block? Now `gst_plugins` is only used in the free derivation, but not in the unfree one
