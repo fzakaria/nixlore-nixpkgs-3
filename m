@@ -1,59 +1,38 @@
-From: "ben0x539" <ben0x539@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: on darwin, curl uses system root certs
-Date: Thu, 21 Jun 2018 02:32:00 +0000
-Message-ID: <42317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightning: init at 0.6rc1
+Date: Thu, 21 Jun 2018 02:56:54 +0000
+Message-ID: <42318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42317
-X-GitHub-Login: ben0x539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42318
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+c-lightning is a standard compliant implementation of the Lightning
+Network protocol. The Lightning Network is a scalability solution for
+Bitcoin, enabling secure and instant transfer of funds between any two
+parties for any amount.
 
-nixpkgs's `curl` relies on `/etc/ssl/cert.pem` instead of using `NIX_SSL_CERT_FILE`.
+###### Motivation for this change
 
-Looks like `curl`'s configure script tries a bunch of locations, finds a file at `/etc/ssl/cert.pem` and then hardwires that in preference to whatever logic involving `NIX_SSL_CERT_FILE`. If I rebuild `curl` locally without letting it see `/etc/ssl/cert.pem`, the resulting binary behaves as expected.
+c-lightning is a bit more stable now, figured it was a good time to package
 
-I suspect OSX started actually shipping that file at some point and the behavior of our builds silently changed, but I don't really know how OSX works. https://curl.haxx.se/mail/lib-2017-11/0070.html suggests we should pass `--without-ca-bundle --without-ca-path` to the configure script..
+###### Things done
 
-### Steps to reproduce
-
-```
-$ env | grep SSL
-NIX_SSL_CERT_FILE=/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt
-
-$ readlink $(which curl)
-/nix/store/6s7vvjdsrw24mf16rm1mzcz4dycqpj9g-curl-7.60.0-bin/bin/curl
-
-# this works:
-$ curl -Ss https://google.com >/dev/null
-
-# this shouldn't work, but does:
-$ NIX_SSL_CERT_FILE=/dev/null curl -Ss https://google.com >/dev/null
-
-$ sudo rm -f /etc/ssl/cert.pem
-
-# this should work, but doesn't:
-$ curl https://google.com
-curl: (77) error setting certificate verify locations:
-  CAfile: /etc/ssl/cert.pem
-  CApath: none
-
-# this works I guess:
-$ SSL_CERT_FILE=$NIX_SSL_CERT_FILE curl -Ss https://google.com >/dev/null
-```
-
-## Technical details
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 16.7.0, macOS 10.12.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.1`
- - channels(root): `"nixpkgs-18.09pre142966.91ca88b3e6b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42317
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42318
+base-commit: 5fc06030f93175bc54fdf52d15727d16c70b5a3e
