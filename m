@@ -1,19 +1,38 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Correctly importing ZFS pools, and nixos-generate-config perl-ness
-Date: Thu, 21 Jun 2018 19:03:50 +0000
-Message-ID: <42178.c399210111@nixpkgs.nixlore.dev>
-In-Reply-To: <42178@nixpkgs.nixlore.dev>
-References: <42178@nixpkgs.nixlore.dev>
+Subject: dirOf should work with relative paths
+Date: Thu, 21 Jun 2018 19:27:05 +0000
+Message-ID: <42340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42178#issuecomment-399210111
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42340
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 'big hammer' I've got in #42269 is a better approach than requiring static configuration of the pool members, I think; it's only slightly slower than having the correct systemd dependencies would be, so we can wait for upstream.
+## Issue description
 
-I'm still going to try to rewrite nixos-generate-config, on the principle that probably more people can contribute if it isn't Perl. There are other changes I might like to make to it, but for now I'll be sticking to a 1:1 rewrite.
+nix's built-in function `dirOf` only works for strings which are absolute paths, for some reason. This looks like a completely arbitrary (and quite unfortunate) restriction, and the documentation doesn't mention it.
 
-We'll see how the community feels about that in the corresponding PR, I suppose.
+The related function `baseNameOf` does work for all kinds of strings.
+
+### Steps to reproduce
+
+```
+nix-instantiate --eval --expr 'dirOf "dir/abc.txt"'                                                        ~
+error: string 'dir/abc.txt' doesn't represent an absolute path, at (string):1:1
+```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.49, NixOS, 18.03.132687.14c248a4ab7 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(paul): `""`
+ - channels(root): `"nixos-18.03.132687.14c248a4ab7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42340
