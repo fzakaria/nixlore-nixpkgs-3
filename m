@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.cc: use libc++ as default c++ standard library on darwin
-Date: Tue, 19 Jun 2018 04:26:12 +0000
-Message-ID: <41589.c398270429@nixpkgs.nixlore.dev>
-In-Reply-To: <41589@nixpkgs.nixlore.dev>
-References: <41589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documentation: add sub-section for the nixpkgs manual Haskell section
+Date: Thu, 21 Jun 2018 20:05:45 +0000
+Message-ID: <41600.c399226079@nixpkgs.nixlore.dev>
+In-Reply-To: <41600@nixpkgs.nixlore.dev>
+References: <41600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41589#issuecomment-398270429
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41600#issuecomment-399226079
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pkg-config wrapper would use pkg-config where possible to get the `-isystem` and `-L` flags. Then libc++ needs no special support: we give it a pkg-config file with two `-isystem` entries.
+Thanks @chris-martin for the notes and thanks for your patience on my reply.
 
-Two different clangs is fine, yes.
+1. I added the note that `developPackage` could be used as a simplified stack.yaml replacement.
+2. Yes, I made the correction, that is right (`++` instead of `//`).
+3. I tried to explain the rationale for when you would need to override the derivation returned from `developPackage` to add `buildInputs` (when your package directly depends on those buildInputs, not just transitively).
