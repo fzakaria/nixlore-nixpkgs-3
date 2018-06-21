@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: in nix-shell, 'pipenv install' etc. fail with "ModuleNotFoundError: No module named 'pip._internal'"
-Date: Wed, 20 Jun 2018 16:35:39 +0000
-Message-ID: <39558.c398815201@nixpkgs.nixlore.dev>
-In-Reply-To: <39558@nixpkgs.nixlore.dev>
-References: <39558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundler: 1.14.6 -> 1.16.1
+Date: Thu, 21 Jun 2018 20:42:39 +0000
+Message-ID: <39597.c399237017@nixpkgs.nixlore.dev>
+In-Reply-To: <39597@nixpkgs.nixlore.dev>
+References: <39597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39558#issuecomment-398815201
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39597#issuecomment-399237017
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just pushed 7a7463d0a3fe6d39a7fc499a0fd9756a3c671e62 and pipenv works for me now, can you give it a shot?
+Will this be merged into 18.03?
