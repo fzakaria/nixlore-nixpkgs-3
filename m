@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: init at 0.6rc1
-Date: Thu, 21 Jun 2018 13:40:31 +0000
-Message-ID: <42318.c399107169@nixpkgs.nixlore.dev>
-In-Reply-To: <42318@nixpkgs.nixlore.dev>
-References: <42318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rancher-compose: remove
+Date: Thu, 21 Jun 2018 13:40:50 +0000
+Message-ID: <42323.merged.1529588450@nixpkgs.nixlore.dev>
+In-Reply-To: <42323@nixpkgs.nixlore.dev>
+References: <42323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42318#issuecomment-399107169
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42323
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42318&attempt_id=676f8d80-a5f0-4716-a485-71b3c641f1f9)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: clightning
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as c62bd11d7b2d6f97bdaa15a12be3d5afbcec25ff.
