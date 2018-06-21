@@ -1,51 +1,25 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Confusing prompt when sourcing env-vars
-Date: Thu, 21 Jun 2018 16:00:38 +0000
-Message-ID: <42331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks slimming
+Date: Thu, 21 Jun 2018 16:03:41 +0000
+Message-ID: <42324.c399156525@nixpkgs.nixlore.dev>
+In-Reply-To: <42324@nixpkgs.nixlore.dev>
+References: <42324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42331
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-399156525
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42324&attempt_id=dcd1af2a-b406-4412-b95c-ad16266d6435)
 
-I'm confused by this (on 18.03):
+Attempted: libselinux, libsepol, pcsclite, volume_key
 
+Partial log (click to expand)
 ```
-note: keeping build directory '/tmp/nix-build-chromium-67.0.3396.87.drv-0'
-builder for '/nix/store/lm75yx635ad87s85x7jb69ara9cpvhqx-chromium-67.0.3396.87.drv' failed with exit code 2
-cannot build derivation '/nix/store/wn3izifdhp6725cx64pjhg06mx1gqc1l-chromium-osmesa.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/wn3izifdhp6725cx64pjhg06mx1gqc1l-chromium-osmesa.drv' failed
-
-[root@builder:~]# cd /tmp/nix-build-chromium-67.0.3396.87.drv-0
-
-[root@builder:/tmp/nix-build-chromium-67.0.3396.87.drv-0]# ls
-chromium-67.0.3396.87  env-vars
-
-[root@builder:/tmp/nix-build-chromium-67.0.3396.87.drv-0]# source env-vars 
-
-[root@builder:/tmp/nix-build-chromium-67.0.3396.87.drv-0/chromium-67.0.3396.87]# ls
-chromium-67.0.3396.87  env-vars
-
-[root@builder:/tmp/nix-build-chromium-67.0.3396.87.drv-0/chromium-67.0.3396.87]# cd chromium-67.0.3396.87/
-
-[root@builder:/tmp/nix-build-chromium-67.0.3396.87.drv-0/chromium-67.0.3396.87]# ls
-android_webview  build_overrides  cloud_print          DEPS                google_update  LICENSE.chromium_os  out                      printing   storage      WATCHLISTS
-apps             buildtools       CODE_OF_CONDUCT.md   device              gpu            mash                 out_bootstrap            README.md  styleguide   webrunner
-ash              cc               codereview.settings  docs                headless       media                OWNERS                   remoting   testing
-AUTHORS          chrome           components           ENG_REVIEW_OWNERS   infra          mojo                 pdf                      rlz        third_party
-base             chromecast       content              extensions          ios            native_client        ppapi                    sandbox    tools
-blink            chrome_cleaner   courgette            gin                 ipc            native_client_sdk    PRESUBMIT.py             services   ui
-build            chrome_elf       crypto               gn-gen-outputs.txt  jingle         net                  PRESUBMIT_test_mocks.py  skia       url
-BUILD.gn         chromeos         dbus                 google_apis         LICENSE        notification_helper  PRESUBMIT_test.py        sql        v8
+/nix/store/2vbkkc8giw88w54sajkvv9nqkbm7riz8-libselinux-2.7-bin
+/nix/store/d24d56hda2y0s3rv226whq2cs9065f2n-libsepol-2.7-bin
+/nix/store/jjqnfp91rrnm43cahvpslgqkfk10llmw-pcsclite-1.8.23-bin
+/nix/store/4k6wn9vrd3zv60xgyr20jgxa6xy6kzma-volume_key-0.3.10
 ```
-
-Why after `source env-vars` is the directory in the shell prompt changed, but the apparent location isn't? And after the `cd`, the apparent location changes but the shell prompt doesnt?
-
-Is this expected, or a bug?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42331
