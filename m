@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.26.2 -> 1.27.0
-Date: Thu, 21 Jun 2018 22:27:17 +0000
-Message-ID: <42348.rc197295859@nixpkgs.nixlore.dev>
-In-Reply-To: <42348.patch.cbdd14bdc8ac@nixpkgs.nixlore.dev>
-References: <42348@nixpkgs.nixlore.dev> <42348.patch.cbdd14bdc8ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python-prctl: init at 1.7
+Date: Thu, 21 Jun 2018 22:33:50 +0000
+Message-ID: <42353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42348#discussion_r197295859
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42353
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-> @@ -6,19 +6,22 @@
-> [...]
->      inherit stdenv llvm targets targetPatches targetToolchains rustPlatform version src;
->  
->      patches = [
->        ./patches/net-tcp-disable-tests.patch
-> -      ./patches/stdsimd-disable-doctest.patch
-> +
-> +      # Re-evaluate if this we need to disable this one
-> +      #./patches/stdsimd-disable-doctest.patch
+###### Motivation for this change
 
-@LnL7 I suppose those will still fail on macOS, can you check this? If this is the case, we need to expand the existing patch, since it now contains more examples.
+I want to use this package.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42353
+base-commit: 46c9669878ec5df73b7ba11fdc92cdc3edc5804a
