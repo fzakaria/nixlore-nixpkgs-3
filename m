@@ -1,26 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
-Date: Fri, 22 Jun 2018 15:48:54 +0000
-Message-ID: <42371.c399488060@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jun 2018 15:49:08 +0000
+Message-ID: <42371.c399488143@nixpkgs.nixlore.dev>
 In-Reply-To: <42371@nixpkgs.nixlore.dev>
 References: <42371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-399488060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-399488143
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42371&attempt_id=eb385424-a1aa-4227-b285-7f2ef28b46cb)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42371&attempt_id=1dcbcc15-f36d-48ab-a7b2-77ea6acc413d)
 
 Attempted: breakpointHook, cntr
 
 Partial log (click to expand)
 ```
-these derivations will be built:
-  /nix/store/cpr7gk7j3282lyvrkyirg5jscabimifz-hook.drv
-building '/nix/store/cpr7gk7j3282lyvrkyirg5jscabimifz-hook.drv'...
-/nix/store/cl03pc511w33wmrjaj08da5r7v532s2n-hook
-/nix/store/9vax8m1g8p085phynq8a2yl3nc7h74pq-cntr-1.2.0
+              found type `*mut i8`
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0308`.
+error: Could not compile `cntr-nix`.
+
+To learn more, run the command again with --verbose.
+builder for '/nix/store/l3w9qhri50a6lq0mhilyl12an5ccm1f7-cntr-1.2.0.drv' failed with exit code 101
+error: build of '/nix/store/l3w9qhri50a6lq0mhilyl12an5ccm1f7-cntr-1.2.0.drv' failed
 ```
