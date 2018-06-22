@@ -1,63 +1,82 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cntr: init at 1.2.0
-Date: Fri, 22 Jun 2018 13:09:54 +0000
-Message-ID: <42371.patch.84e915a779b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] breakpointHook: add for debugging failing builds
+Date: Fri, 22 Jun 2018 13:09:55 +0000
+Message-ID: <42371.patch.f10b935f84d0@nixpkgs.nixlore.dev>
 In-Reply-To: <42371@nixpkgs.nixlore.dev>
 References: <42371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371/commits/84e915a779b456b51a5368d6b0ec8d095ffedeb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371/commits/f10b935f84d068f616f335ad75a99f13af35337a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/cntr/default.nix           | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/virtualization/cntr/default.nix
+Usuage: Add breakpointHook to your `buildInputs` like this:
 
-diff --git a/pkgs/applications/virtualization/cntr/default.nix b/pkgs/applications/virtualization/cntr/default.nix
+  stdenv.mkDerivation rec {
+    # ...
+    buildInputs = [ breakpointHook ];
+  });
+
+When the build fails as show in this example:
+
+  pkgs.hello.overrideAttrs (old: {
+    buildInputs = [ breakpointHook ];
+    postPatch = ''
+      false
+    '';
+  });
+
+It will halt execution printing the following message:
+
+build failed in patchPhase with exit code 1
+To attach to this build run the following command as root:
+
+   cntr attach -t command cntr-/nix/store/ynyb4n82x2r7sldd58pbb405jdqh5f00-hello-2.10
+
+Installing cntr and running the command will provide shell access to the
+build sandbox of failed build:
+
+sudo cntr attach -t command cntr-/nix/store/ynyb4n82x2r7sldd58pbb405jdqh5f00-hello-2.10
+WARNING: bad ownership on /nix/var/nix/profiles/per-user/root, should be 1000
+[nixbld@localhost:/var/lib/cntr]$
+
+At /var/lib/cntr the sandbox filesystem is mounted. All commands and
+files of the system are still accessible within the shell.
+To execute commands from the sandbox use the `cntr exec` subcommand.
+---
+ pkgs/build-support/setup-hooks/breakpoint-hook.sh | 9 +++++++++
+ pkgs/top-level/all-packages.nix                   | 3 +++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/breakpoint-hook.sh
+
+diff --git a/pkgs/build-support/setup-hooks/breakpoint-hook.sh b/pkgs/build-support/setup-hooks/breakpoint-hook.sh
 new file mode 100644
-index 000000000000..79dbddfab550
+index 000000000000..6bef786ac3ac
 --- /dev/null
-+++ b/pkgs/applications/virtualization/cntr/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, rustPlatform, fetchFromGitHub }:
++++ b/pkgs/build-support/setup-hooks/breakpoint-hook.sh
+@@ -0,0 +1,9 @@
++breakpointHook() {
++    local red='\033[0;31m'
++    local no_color='\033[0m'
 +
-+rustPlatform.buildRustPackage rec {
-+  name = "cntr-${version}";
-+  version = "1.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Mic92";
-+    repo = "cntr";
-+    rev = version;
-+    sha256 = "0lmbsnjia44h4rskqkv9yc7xb6f3qjgbg8kcr9zqnr7ivr5fjcxg";
-+  };
-+
-+  cargoSha256 = "0gainr5gfy0bbhr6078zvgx0kzp53slxjp37d3da091ikgzgfn51";
-+
-+  meta = with stdenv.lib; {
-+    description = "A container debugging tool based on FUSE";
-+    homepage = https://github.com/Mic92/cntr;
-+    license = licenses.mit;
-+    # aarch64 support will be fixed soon
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = [ maintainers.mic92 ];
-+  };
++    echo -e "${red}build failed in ${curPhase} with exit code ${exitCode}${no_color}"
++    printf "To attach install cntr and run the following command as root:\n\n"
++    sh -c "echo '   cntr attach -t command cntr-${out}'; while true; do sleep 99999999; done"
 +}
++failureHooks+=(breakpointHook)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 07068cc29173..1175915d6f98 100644
+index 1175915d6f98..5a3454077058 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15994,6 +15994,8 @@ with pkgs;
-   cni = callPackage ../applications/networking/cluster/cni {};
-   cni-plugins = callPackage ../applications/networking/cluster/cni/plugins.nix {};
+@@ -977,6 +977,9 @@ with pkgs;
  
-+  cntr = callPackage ../applications/virtualization/cntr { };
+   bruteforce-luks = callPackage ../tools/security/bruteforce-luks { };
+ 
++  breakpointHook = assert stdenv.isLinux;
++    makeSetupHook { } ../build-support/setup-hooks/breakpoint-hook.sh;
 +
-   communi = libsForQt5.callPackage ../applications/networking/irc/communi { };
+   bsod = callPackage ../misc/emulators/bsod { };
  
-   confclerk = callPackage ../applications/misc/confclerk { };
+   btrfs-progs = callPackage ../tools/filesystems/btrfs-progs { };
