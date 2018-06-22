@@ -1,27 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libtorrentRasterbar: won't build
-Date: Fri, 22 Jun 2018 20:28:17 +0000
-Message-ID: <42396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] androidndk: cleanups
+Date: Fri, 22 Jun 2018 20:33:56 +0000
+Message-ID: <42397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42396
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42397
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libtorrentRasterbar won't build.
-Here's the build log on [hydra](https://hydra.nixos.org/build/76007920/nixlog/2)
-I can reproduce this locally as well.
+###### Motivation for this change
+These are some more android fixups. Hopefully these are all good changes.
 
- 
-- system: `"x86_64-linux"`
- - host os: `Linux 4.14.48, NixOS, 18.09pre142796.4b649a99d84 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+/cc @bkchr
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42396
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42397
+base-commit: 5ac6ab091a4883385e68571425fb7fef4d74c207
