@@ -1,40 +1,34 @@
-From: "Victor Palma" <palma.victor@gmail.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] font-awesome-5: update to version 5.1.0
-Date: Fri, 22 Jun 2018 18:34:31 +0000
-Message-ID: <42388.patch.d9659c158046@nixpkgs.nixlore.dev>
-In-Reply-To: <42388@nixpkgs.nixlore.dev>
-References: <42388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] imapnotify: added in all-packages.nix
+Date: Fri, 22 Jun 2018 18:38:03 +0000
+Message-ID: <42389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42388/commits/d9659c158046701a95176372a352b83018f527cd
-X-GitHub-Login: devx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42389
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/font-awesome-5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/font-awesome-5/default.nix b/pkgs/data/fonts/font-awesome-5/default.nix
-index 6bb175f1ecac..77c2ed4d780c 100644
---- a/pkgs/data/fonts/font-awesome-5/default.nix
-+++ b/pkgs/data/fonts/font-awesome-5/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchzip }:
- 
- let
--  version = "5.0.6";
-+  version = "5.1.0";
- in fetchzip rec {
-   name = "font-awesome-${version}";
- 
-@@ -14,7 +14,7 @@ in fetchzip rec {
-     unzip -j $downloadedFile "Font-Awesome-${version}/use-on-desktop/Font Awesome 5 Free-Solid-900.otf" -d $out/share/fonts/opentype
-   '';
- 
--  sha256 = "1p7xb8s371r62rx0akcnlkk4mspjid6y0s9h04gakx83ymgjlfg4";
-+  sha256 = "12m35bk61d8pddhybg2jpl5xv16dclz1qacdmk05m11nzshd3nz1";
- 
-   meta = with stdenv.lib; {
-     description = "Font Awesome - OTF font";
+`imapnotify` is a program, not a library, so there is no reason not to include it all-packages.nix. That way, it will be possible to search for imapnotify, while before it was hard to find it as it is a nodePackage.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42389
+base-commit: 876598a2ddf88c51c67f5a9e3a67beb00c3a6c62
