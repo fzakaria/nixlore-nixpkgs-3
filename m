@@ -1,15 +1,27 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.3.2 -> 1.3.3
-Date: Fri, 22 Jun 2018 14:17:03 +0000
-Message-ID: <42364.c399457659@nixpkgs.nixlore.dev>
-In-Reply-To: <42364@nixpkgs.nixlore.dev>
-References: <42364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
+Date: Fri, 22 Jun 2018 14:23:33 +0000
+Message-ID: <42371.rc197461464@nixpkgs.nixlore.dev>
+In-Reply-To: <42371.patch.f10b935f84d0@nixpkgs.nixlore.dev>
+References: <42371@nixpkgs.nixlore.dev> <42371.patch.f10b935f84d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42364#issuecomment-399457659
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#discussion_r197461464
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed to `release-18.03` as 91b286c8935b8c5df4a99302715200d3bd561977
+> diff --git a/pkgs/build-support/setup-hooks/breakpoint-hook.sh b/pkgs/build-support/setup-hooks/breakpoint-hook.sh
+> @@ -0,0 +1,9 @@
+> [...]
+> +    local red='\033[0;31m'
+> +    local no_color='\033[0m'
+> +
+> +    echo -e "${red}build failed in ${curPhase} with exit code ${exitCode}${no_color}"
+> +    printf "To attach install cntr into your profile and run the following command as root:\n\n"
+> +    sh -c "echo '   cntr attach -t command cntr-${out}'; while true; do sleep 99999999; done"
+> +}
+> +failureHooks+=(breakpointHook)
+
+Maybe this should also add an exitHook that fails the build to avoid accidental inclusion in a pr?
