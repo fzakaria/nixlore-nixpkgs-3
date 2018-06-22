@@ -1,38 +1,46 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "Claas Augner" <github@caugner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: add imagick + mailparse support
-Date: Fri, 22 Jun 2018 09:52:45 +0000
-Message-ID: <42363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: add imagick + mailparse support
+Date: Fri, 22 Jun 2018 09:52:46 +0000
+Message-ID: <42363.patch.ef3d06823673@nixpkgs.nixlore.dev>
+In-Reply-To: <42363@nixpkgs.nixlore.dev>
+References: <42363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42363/commits/ef3d06823673e57d6f26fb61450c5e98dfad75f5
 X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I have project in which I use the php PECL extensions [imagick](https://php.net/manual/en/book.imagick.php) and [mailparse](https://secure.php.net/manual/en/book.mailparse.php).
-
-Even though these are already available as packages `phpPackages.imagick` and `phpPackages.mailparse`, they cannot be used yet, because they require php to be compiled with the `--enable-imagick` and `--enable-mailparse` flags.
-
-This PR adds those flags.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/php/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42363
-base-commit: 9af0ed346d710afbaa37b44b651199381c37543a
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index a669d71036a8..1076f499551c 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -230,6 +230,14 @@ let
+           configureFlags = ["--with-sodium=${libsodium.dev}"];
+           buildInputs = [libsodium];
+         };
++
++        imagick = {
++          configureFlags = ["--enable-imagick"];
++        };
++
++        mailparse = {
++          configureFlags = ["--enable-mailparse"];
++        };
+       };
+ 
+       cfg = {
+@@ -270,6 +278,8 @@ let
+         ztsSupport = config.php.zts or false;
+         calendarSupport = config.php.calendar or true;
+         sodiumSupport = (lib.versionAtLeast version "7.2") && config.php.sodium or true;
++        imagickSupport = config.php.imagick or true;
++        mailparseSupport = config.php.mailparse or true;
+       };
+ 
+       hardeningDisable = [ "bindnow" ];
