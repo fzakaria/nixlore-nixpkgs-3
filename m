@@ -1,10 +1,12 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: =?utf-8?b?TmV0aXggKEVzcGluZXQgRnJhbmPMp29pcyk=?= <dev.espinetfrancois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeradius : added service to module-list
-Date: Fri, 22 Jun 2018 20:23:30 +0000
-Message-ID: <42394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeradius : added service to module-list
+Date: Fri, 22 Jun 2018 20:23:31 +0000
+Message-ID: <42394.patch.4ea4073c465f@nixpkgs.nixlore.dev>
+In-Reply-To: <42394@nixpkgs.nixlore.dev>
+References: <42394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42394/commits/4ea4073c465f4bd821f2c608179f27154a54e576
 X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,21 @@ Content-Transfer-Encoding: 8bit
 The freeradius service was merged with #34587
 but the module was not added to module-list.
 
-###### Motivation for this change
 This commit fixes that and enables the use of
 services.freeradius in nixos configuration.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42394
-base-commit: 5ac6ab091a4883385e68571425fb7fef4d74c207
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 193ef0d1c961..9114eae97f26 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -486,6 +486,7 @@
+   ./services/networking/flannel.nix
+   ./services/networking/flashpolicyd.nix
+   ./services/networking/freenet.nix
++  ./services/networking/freeradius.nix
+   ./services/networking/gale.nix
+   ./services/networking/gateone.nix
+   ./services/networking/gdomap.nix
