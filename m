@@ -1,25 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb: supports darwin
-Date: Fri, 22 Jun 2018 06:11:11 +0000
-Message-ID: <42360.c399331297@nixpkgs.nixlore.dev>
-In-Reply-To: <42360@nixpkgs.nixlore.dev>
-References: <42360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.26.2 -> 1.27.0
+Date: Fri, 22 Jun 2018 06:16:20 +0000
+Message-ID: <42348.c399332409@nixpkgs.nixlore.dev>
+In-Reply-To: <42348@nixpkgs.nixlore.dev>
+References: <42348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42360#issuecomment-399331297
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42348#issuecomment-399332409
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42360&attempt_id=d02cfb2d-3a08-46c9-8c87-b8c005d96964)
-
-Attempted: influxdb
-
-Partial log (click to expand)
-```
-these paths will be fetched (11.61 MiB download, 54.79 MiB unpacked):
-  /nix/store/4p4ran5135yz8xj6ax6pg9sw7lw1rdhp-influxdb-1.4.1-bin
-copying path '/nix/store/4p4ran5135yz8xj6ax6pg9sw7lw1rdhp-influxdb-1.4.1-bin' from 'https://cache.nixos.org'...
-/nix/store/4p4ran5135yz8xj6ax6pg9sw7lw1rdhp-influxdb-1.4.1-bin
-```
+The aarch64 build is fine.
