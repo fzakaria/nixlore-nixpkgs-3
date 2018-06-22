@@ -1,24 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Fri, 22 Jun 2018 11:12:49 +0000
-Message-ID: <41894.c399408159@nixpkgs.nixlore.dev>
-In-Reply-To: <41894@nixpkgs.nixlore.dev>
-References: <41894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
+Date: Fri, 22 Jun 2018 11:13:41 +0000
+Message-ID: <41723.c399408335@nixpkgs.nixlore.dev>
+In-Reply-To: <41723@nixpkgs.nixlore.dev>
+References: <41723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-399408159
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-399408335
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41894&attempt_id=a38d6c53-b009-414d-825b-ea2c013ef477)
+Splitting the packages gets us rid of python (50M) for free. More drastic modifications (`udisksMinimal`) got it down to 126M, but I am not sure we want that, it makes the expressions pretty ugly and I am not sure which functionality can we remove safely.
 
-Attempted: jrnl, pirate-get, python
+We could use `udisks1` in the installer but it unsupported and might be insecure.
 
-Partial log (click to expand)
-```
-/nix/store/1sjd7v708brclzmvs1g2pqn4vfz6svcx-jrnl-1.9.8
-/nix/store/x64xnj2wvh795m3fq7b0afbh94lzx3m8-pirate-get-0.3.1
-/nix/store/d3aa78jf7pm9lk6ad67x4f21a068dxn6-python-2.7.15
-```
+Alternately, we could switch to a lighter solution on the installer, for  example `pmount` (already packaged) or [`usbmount`](https://github.com/rbrito/usbmount).
