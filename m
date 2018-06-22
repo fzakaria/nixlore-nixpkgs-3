@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
-Date: Fri, 22 Jun 2018 15:49:08 +0000
-Message-ID: <42371.c399488143@nixpkgs.nixlore.dev>
-In-Reply-To: <42371@nixpkgs.nixlore.dev>
-References: <42371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxml2: add enableStatic argument
+Date: Fri, 22 Jun 2018 15:51:09 +0000
+Message-ID: <42380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-399488143
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42380
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42371&attempt_id=1dcbcc15-f36d-48ab-a7b2-77ea6acc413d)
+libxml2Static is built by overriding the enableStatic attribute of
+libxml2.
 
-Attempted: breakpointHook, cntr
+###### Motivation for this change
+Bring static version
 
-Partial log (click to expand)
-```
-              found type `*mut i8`
+###### Things done
 
-error: aborting due to 3 previous errors
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For more information about this error, try `rustc --explain E0308`.
-error: Could not compile `cntr-nix`.
+---
 
-To learn more, run the command again with --verbose.
-builder for '/nix/store/l3w9qhri50a6lq0mhilyl12an5ccm1f7-cntr-1.2.0.drv' failed with exit code 101
-error: build of '/nix/store/l3w9qhri50a6lq0mhilyl12an5ccm1f7-cntr-1.2.0.drv' failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42380
+base-commit: 6c17928d525306e565024ffadc2409d3c274eef3
