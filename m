@@ -1,28 +1,28 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Fri, 22 Jun 2018 12:30:46 +0000
-Message-ID: <41894.c399426553@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jun 2018 12:30:47 +0000
+Message-ID: <41894.c399426558@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-399426553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-399426558
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41894&attempt_id=661cd1b7-cad3-45ae-8650-be4ae8c891b3)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41894&attempt_id=164c089d-fdf7-4fd8-b889-3bf29d8b632e)
 
 Attempted: jrnl, pirate-get, python
 
 Partial log (click to expand)
 ```
+  /nix/store/dl5mz51h61gdbriasjj0yv62jykv40vv-gobject-introspection-1.56.0.drv
+  /nix/store/9wnnh7vznnm8a6j1sz5clvxaj3immqig-python3.6-pygobject-3.26.1.drv
   /nix/store/iwqyqsp3z7wridns8pby6xjfd47my5z1-python3.6-dbus-python-1.2.4.drv
   /nix/store/ryb2xycfarb54wbzlaw4z3kdyh19vh37-python3.6-secretstorage-2.3.1.drv
   /nix/store/iaj2rprwq2l5bzpp47fw8yvs0xzfxhgp-python3.6-keyring-12.2.1.drv
-  /nix/store/xqxhymjb0vkby6jy6gnf6v5b5vwx3shz-python3.6-parsedatetime-2.3.drv
-  /nix/store/z6rmcvis5knh9ggm9c3lh1226av4hmhb-python3.6-pycrypto-3.6.2.drv
   /nix/store/axryqplacnqd1rkn7sby9hdp53infvrj-jrnl-1.9.8.drv
 waiting for locks or build slots...
 /nix/store/d8zf7jjg3jnizh6swjwd30mcfi7vsxyz-jrnl-1.9.8
