@@ -1,36 +1,33 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] x2goclient: 4.1.1.1 -> 4.1.2.0
-Date: Fri, 22 Jun 2018 16:02:27 +0000
-Message-ID: <42382.patch.8e81c7c7a695@nixpkgs.nixlore.dev>
-In-Reply-To: <42382@nixpkgs.nixlore.dev>
-References: <42382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rstudio: fix build to use compatible boost version
+Date: Fri, 22 Jun 2018 16:06:12 +0000
+Message-ID: <42383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42382/commits/8e81c7c7a6953ef585a6c31f23402302adbc188f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42383
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/x2goclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This fixes compile errors, currently hidden until a compatible qt5 version (5.11.1) is used (which is not the case in master yet: #42351 ).
 
-diff --git a/pkgs/applications/networking/remote/x2goclient/default.nix b/pkgs/applications/networking/remote/x2goclient/default.nix
-index f160dabc56c6..a1a1f12a8c1c 100644
---- a/pkgs/applications/networking/remote/x2goclient/default.nix
-+++ b/pkgs/applications/networking/remote/x2goclient/default.nix
-@@ -3,11 +3,11 @@ makeWrapper, qtbase, qtsvg, qtx11extras, qttools, phonon }:
- 
- stdenv.mkDerivation rec {
-   name = "x2goclient-${version}";
--  version = "4.1.1.1";
-+  version = "4.1.2.0";
- 
-   src = fetchurl {
-     url = "http://code.x2go.org/releases/source/x2goclient/${name}.tar.gz";
--    sha256 = "0jzlwn0v8b123h5l7hrhs35x2z6mb98zg1s0shqb4yfp2g641yp3";
-+    sha256 = "1x1iiyszz6mbrnsqacxzclyx172djq865bw3y83ya7lc9j8a71zn";
-   };
- 
-   buildInputs = [ cups libssh libXpm nxproxy openldap openssh
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42383
+base-commit: a4c9492217b5b7f14b4c8015e782cf4d12acadc4
