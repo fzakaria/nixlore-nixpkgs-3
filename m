@@ -1,19 +1,17 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs is broken on kernel 4.16
-Date: Fri, 22 Jun 2018 08:06:33 +0000
-Message-ID: <39225.c399358907@nixpkgs.nixlore.dev>
-In-Reply-To: <39225@nixpkgs.nixlore.dev>
-References: <39225@nixpkgs.nixlore.dev>
+Subject: Re: hslua broken on i686
+Date: Fri, 22 Jun 2018 08:55:07 +0000
+Message-ID: <39470.c399372280@nixpkgs.nixlore.dev>
+In-Reply-To: <39470@nixpkgs.nixlore.dev>
+References: <39470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225#issuecomment-399358907
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39470#issuecomment-399372280
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally! https://github.com/clefru/nixpkgs/commit/07b543cb6612c281bc5755c5dff4be74ec8498e9 has a fix for release-18.03. I'll open a proper PR against master.
+Bisecting shows, it was at first broken at 9f30660e02102af6ca2976048d2ecea3a3e35639, which was a rather big hackage update.
 
-[2bc2f688fdf8808de4f36be563ccdb0bde7c0c54](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2bc2f688fdf8808de4f36be563ccdb0bde7c0c54) changed the way gcc-x86_64-has-stack-protector.sh is used in the kernel Makefile. This script to my preliminary analysis gives two different results, when run in the kernel compilation, and then when it is run when compiling spl/zfs. The difference is that the kernel cflags are slightly different in that: `-DCONFIG_CC_STACKPROTECTOR` is present for the kernel and is not for the spl/zfs compilation run. (That was hard to spot in a wall of text)
-
-My fix above just forces the stack-protector detection script to always answer "y", because we know exactly which GCC we are compiling against. I should probably look into why the script answers differently, but for the moment that's good enough.
+I found further that it appeared to be fixed around 30ff9ca1958 and ab6d08132daea7cfc8437027f156d6bf9f64941a, which are python and python-cffi upgrades, and the new breakage was introduced by 47c09dff6232fe7e4f418fe649ec4483915c1609, which is a sqlite update, but I have repeated this bisect and removed the impurity of using build result from a non-NixOS builder and now all those recent builds fail. But I had a working build with 18.03 at Jun 06, so there must be a hidden impurity when cross-compiling from 64bit to 32bit or when compiling on a non-NixOS host.
