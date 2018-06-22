@@ -1,19 +1,31 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nautilus segfaults with deja-dup installed
-Date: Fri, 22 Jun 2018 09:42:31 +0000
-Message-ID: <42176.c399386269@nixpkgs.nixlore.dev>
-In-Reply-To: <42176@nixpkgs.nixlore.dev>
-References: <42176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks slimming
+Date: Fri, 22 Jun 2018 09:49:24 +0000
+Message-ID: <42324.c399388151@nixpkgs.nixlore.dev>
+In-Reply-To: <42324@nixpkgs.nixlore.dev>
+References: <42324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42176#issuecomment-399386269
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-399388151
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, so stepping back a bit and trying to understand the situation. What's the rationale for installing schemas in a non-standard location (which seems to be the underlying issue we keep bumping into)?
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42324&attempt_id=39cf7926-71a1-49cb-af0f-7574eb7c7705)
 
-Wouldn't it be easier to install the `.xml` files to `share/glib-2.0/schemas/` and deal with `gschemas.compiled` the same way we deal with eg. `icons-theme.cache`?
+Attempted: libblockdev, libselinux, libsepol, lvm2, ntfs3g, parted, pcsclite, udisksMinimal, volume_key
 
-I'm guessing the trouble is user installs, where https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/system-path.nix#L133 isn't run? Though the fix for that would seem to be to run those hooks when creating user profiles.
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/vpw241wr2vqw8i1wcnh9vbfm5ir817nd-udisks-2.7.6-devdoc...
+/nix/store/fqh3bmhzcji8h1b2vcbyw75l8rsi2d26-libblockdev-2.18
+/nix/store/kiw81q3sgb9any3da0zzmg411xc3945j-libselinux-2.7-bin
+/nix/store/jhz5wla94wmk4blwzfgxjdpv0fq3ihbj-libsepol-2.7-bin
+/nix/store/jn3xsgzwrvjdkr794zxqgmxsm20ilr8b-lvm2-2.02.177
+/nix/store/sigih1bq1mjcf0mmg45xyk74drabya8a-ntfs3g-2017.3.23
+/nix/store/1hvcs32yrp1fkf7w6f3cgm2jq89angib-parted-3.2
+/nix/store/fzqsm1d7hv8c31chyy3cy7qbgpxwjvjf-pcsclite-1.8.23-bin
+/nix/store/jisykra5k8r61m8n7b785cas67d837gq-udisks-2.7.6
+/nix/store/qcw410x37v90vpj3jb8va24lq694p2wd-volume_key-0.3.10
+```
