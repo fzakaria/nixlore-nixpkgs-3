@@ -1,19 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] git: 2.17.1 -> 2.18.0
-Date: Fri, 22 Jun 2018 22:03:15 +0000
-Message-ID: <42376.r131359537@nixpkgs.nixlore.dev>
-In-Reply-To: <42376@nixpkgs.nixlore.dev>
-References: <42376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: 0.9.0.2018-03-31 -> 0.9.0.2018-06-22
+Date: Fri, 22 Jun 2018 22:07:24 +0000
+Message-ID: <42403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376#pullrequestreview-131359537
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42403
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-darwin build looks good
+Update as there have been a few fixes and it is not clear when the next stable version will come out.
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42403
+base-commit: e1e9b197f9749b28b31cbb1e79465700dd89baaa
