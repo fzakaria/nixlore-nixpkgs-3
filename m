@@ -1,36 +1,42 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtorrentRasterbar: fix build with boost167
-Date: Fri, 22 Jun 2018 22:24:01 +0000
-Message-ID: <42405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtorrentRasterbar: fix build with boost167
+Date: Fri, 22 Jun 2018 22:24:02 +0000
+Message-ID: <42405.patch.dfa078951fb5@nixpkgs.nixlore.dev>
+In-Reply-To: <42405@nixpkgs.nixlore.dev>
+References: <42405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42405/commits/dfa078951fb505cf78f8bf3503c130685a17b8c2
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-libtorrentRasterbar fails to build with boost167.
-This patch from upstream makes it build with boost167.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/42396
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/libtorrent-rasterbar/default.nix           | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42405
-base-commit: e1e9b197f9749b28b31cbb1e79465700dd89baaa
+diff --git a/pkgs/development/libraries/libtorrent-rasterbar/default.nix b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
+index 335400b80efc..5323b757b2bc 100644
+--- a/pkgs/development/libraries/libtorrent-rasterbar/default.nix
++++ b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, automake, autoconf, boost, openssl, lib, libtool, pkgconfig, zlib, python, libiconv, geoip, ... }:
++{ stdenv, fetchurl, fetchpatch, automake, autoconf, boost, openssl, lib, libtool, pkgconfig, zlib, python, libiconv, geoip, ... }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libtorrent-rasterbar-${version}";
+@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
+       sha256 = "0vbw7wcw8x9787rq5fwaibpvvspm3237l8ahbf20gjpzxhn4yfwc";
+     };
+ 
++patches = [
++  (fetchpatch {
++    url = "https://github.com/arvidn/libtorrent/commit/64d6b4900448097b0157abb328621dd211e2947d.patch";
++    sha256 = "0d4h0g129rsgm8xikybxypgv6nnya7ap7kskl7q78p4h6y2a0fhc";
++  })
++];
++
+   nativeBuildInputs = [ automake autoconf libtool pkgconfig ];
+   buildInputs = [ boost openssl zlib python libiconv geoip ];
+ 
