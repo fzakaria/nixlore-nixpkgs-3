@@ -1,19 +1,38 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell:_make_generic_builder_follow_compiler?= =?utf-8?q?=E2=80=99s_shared_config?=
-Date: Fri, 22 Jun 2018 15:10:51 +0000
-Message-ID: <42311.c399475606@nixpkgs.nixlore.dev>
-In-Reply-To: <42311@nixpkgs.nixlore.dev>
-References: <42311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] git: 2.17.1 -> 2.18.0
+Date: Fri, 22 Jun 2018 15:16:08 +0000
+Message-ID: <42376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42311#issuecomment-399475606
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah we can revert this in the interim, but let me continue to argue for this approach.
+New release! :)
 
-@peti so first of all, are you OK with us adding the cross exceptions to the generic builder default? If we do, then the default becomes a verbose condition that doesn't to me express a policy other than "build shared libraries where possible". (Any other interpretation would strike me as an "overfit" one.) If we don't, then users must manually instruct generic-builder even when they don't actually care and just want working builds.
+Release notes: https://github.com/git/git/blob/master/Documentation/RelNotes/2.18.0.txt
 
-And even in the leave-as-is case, I still read the default that way. It makes no sense that below a certain version most people just don't want shared libraries. It makes far more sense that most people always want shared libraries, but also have static libraries than none at all. This PR exactly formalizies that second generalization of people's desires with the new default.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  * Before: 215181576
+  * After:  218954256
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Not unsuited for merging but I had to disable a number of tests that were failing,
+and would appreciate help investigating them further in case they indicate
+problems that really should be fixed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42376
+base-commit: 25ee8e0f70d510c8a828678ae6a0a9782215d0e8
