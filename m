@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] git: 2.17.1 -> 2.18.0
-Date: Fri, 22 Jun 2018 15:39:25 +0000
-Message-ID: <42376.c399484692@nixpkgs.nixlore.dev>
-In-Reply-To: <42376@nixpkgs.nixlore.dev>
-References: <42376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
+Date: Fri, 22 Jun 2018 15:48:52 +0000
+Message-ID: <42371.c399488053@nixpkgs.nixlore.dev>
+In-Reply-To: <42371@nixpkgs.nixlore.dev>
+References: <42371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376#issuecomment-399484692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-399488053
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42376&attempt_id=b7ac91cb-05f6-42df-b603-942e33d70735)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42371&attempt_id=82b2a385-57c2-4c60-a8e0-4b3c5b7c1aba)
 
-Attempted: git
+The following builds were skipped because they don't evaluate on x86_64-darwin: breakpointHook, cntr
 
 Partial log (click to expand)
 ```
-All tests successful.
-Files=815, Tests=19066, 492 wallclock secs ( 4.72 usr  0.96 sys + 271.54 cusr 269.48 csys = 546.70 CPU)
-Result: PASS
-make clean-except-prove-cache
-make[2]: Entering directory '/build/git-2.18.0/t'
-rm -f -r 'trash directory'.* 'test-results'
-rm -f -r valgrind/bin
-make[2]: Leaving directory '/build/git-2.18.0/t'
-make[1]: Leaving directory '/build/git-2.18.0/t'
-/nix/store/lnd7m264dhckk7bp3h196n1vwg8j5mvp-git-2.18.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
