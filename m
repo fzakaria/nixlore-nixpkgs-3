@@ -1,27 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] init androidenv.buildGradleApp
-Date: Fri, 22 Jun 2018 01:36:43 +0000
-Message-ID: <41855.rc197320193@nixpkgs.nixlore.dev>
-In-Reply-To: <41855.rc197253183@nixpkgs.nixlore.dev>
-References: <41855@nixpkgs.nixlore.dev> <41855.rc197253183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set: major updates
+Date: Fri, 22 Jun 2018 06:46:02 +0000
+Message-ID: <41894.c399338833@nixpkgs.nixlore.dev>
+In-Reply-To: <41894@nixpkgs.nixlore.dev>
+References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41855#discussion_r197320193
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-399338833
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/build-gradle-app.nix b/pkgs/development/mobile/androidenv/build-gradle-app.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    mv ${buildDirectory}/build/outputs/apk/*.apk $out
-> +
-> +    mkdir -p $out/nix-support
-> +    echo "file binary-dist \"$(echo $out/*.apk)\"" > $out/nix-support/hydra-build-products
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41894&attempt_id=c9db4290-ada2-4cb5-8714-3e42e9917431)
 
-No idea what this does
+The following builds were skipped because they don't evaluate on x86_64-darwin: pirate-get, python
+
+Partial log (click to expand)
+```
+Cannot nix-instantiate `pirate-get' because:
+[31;1merror:[0m access to path '/private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/default.nix' is forbidden in restricted mode
+
+Cannot nix-instantiate `python' because:
+[31;1merror:[0m access to path '/private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/default.nix' is forbidden in restricted mode
+
+```
