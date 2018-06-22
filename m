@@ -1,34 +1,38 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "Armijn Hemel" <armijn@tjaldur.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netpbm: update to 10.82.01
-Date: Fri, 22 Jun 2018 18:39:38 +0000
-Message-ID: <42390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netpbm: update to 10.82.01
+Date: Fri, 22 Jun 2018 18:39:39 +0000
+Message-ID: <42390.patch.eb0e26101e4b@nixpkgs.nixlore.dev>
+In-Reply-To: <42390@nixpkgs.nixlore.dev>
+References: <42390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42390/commits/eb0e26101e4bd16f626129d35f04df9d39df54e5
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update to new version of netpbm
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/netpbm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42390
-base-commit: 876598a2ddf88c51c67f5a9e3a67beb00c3a6c62
+diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
+index fcd347182ec4..05aa7b866360 100644
+--- a/pkgs/tools/graphics/netpbm/default.nix
++++ b/pkgs/tools/graphics/netpbm/default.nix
+@@ -5,12 +5,12 @@
+ stdenv.mkDerivation rec {
+   # Determine version and revision from:
+   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
+-  name = "netpbm-10.77.02";
++  name = "netpbm-10.82.01";
+ 
+   src = fetchsvn {
+     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
+-    rev = 2883;
+-    sha256 = "1lxa5gasmqrwgihkk8ij7vb9kgdw3d5mp25kydkrf6x4wibg1w5f";
++    rev = 3264;
++    sha256 = "17fmyjbxp1l18rma7gb0m8wd9kx2iwhqs8dd6fpalsn2cr8mf8hf";
+   };
+ 
+   postPatch = /* CVE-2005-2471, from Arch */ ''
