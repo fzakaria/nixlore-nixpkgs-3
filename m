@@ -1,33 +1,31 @@
-From: "Claas Augner" <github@caugner.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpPackages.apcu40: 4.0.7 -> 4.0.11
-Date: Fri, 22 Jun 2018 16:19:27 +0000
-Message-ID: <42385.patch.1f396441a682@nixpkgs.nixlore.dev>
-In-Reply-To: <42385@nixpkgs.nixlore.dev>
-References: <42385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: add enableStatic argument
+Date: Fri, 22 Jun 2018 16:22:12 +0000
+Message-ID: <42380.c399499421@nixpkgs.nixlore.dev>
+In-Reply-To: <42380@nixpkgs.nixlore.dev>
+References: <42380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42385/commits/1f396441a6823e0af0ed40aa74dab435a95519c8
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42380#issuecomment-399499421
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42380&attempt_id=37a72845-e6df-4a4f-a4c4-92d1ba3d5f21)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index dd362bf5956f..8767742f5d0b 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -12,8 +12,8 @@ let
-   apcu = if isPhp7 then apcu51 else apcu40;
- 
-   apcu40 = assert !isPhp7; buildPecl {
--    name = "apcu-4.0.7";
--    sha256 = "1mhbz56mbnq7dryf2d64l84lj3fpr5ilmg2424glans3wcg772hp";
-+    name = "apcu-4.0.11";
-+    sha256 = "002d1gklkf0z170wkbhmm2z1p9p5ghhq3q1r9k54fq1sq4p30ks5";
-     buildInputs = [ pkgs.pcre ];
-   };
- 
+Attempted: libxml2Static
+
+Partial log (click to expand)
+```
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+Moving /nix/store/zf7fhr3jib8g3jy2vwkxk7d6jh0f9vhy-libxml2-2.9.8-bin/bin/xml2-config to /nix/store/14n9ywkwm1k3bd31c59ck8nax66by5h1-libxml2-2.9.8-dev/bin/xml2-config
+rmdir: failed to remove '/nix/store/zf7fhr3jib8g3jy2vwkxk7d6jh0f9vhy-libxml2-2.9.8-bin/bin': Directory not empty
+Moving /nix/store/q1w8gd9kyz4rw17580gv2bxa24866bm3-libxml2-2.9.8/lib/xml2Conf.sh to /nix/store/14n9ywkwm1k3bd31c59ck8nax66by5h1-libxml2-2.9.8-dev/lib/xml2Conf.sh
+rmdir: failed to remove '/nix/store/q1w8gd9kyz4rw17580gv2bxa24866bm3-libxml2-2.9.8/lib': Directory not empty
+Moving /nix/store/6aycjaz1yh4v17z2gn522dwqg861n4yw-libxml2-2.9.8-man/share/man/man1 to /nix/store/zf7fhr3jib8g3jy2vwkxk7d6jh0f9vhy-libxml2-2.9.8-bin/share/man/man1
+rmdir: failed to remove '/nix/store/6aycjaz1yh4v17z2gn522dwqg861n4yw-libxml2-2.9.8-man/share/man': Directory not empty
+Moving /nix/store/q1w8gd9kyz4rw17580gv2bxa24866bm3-libxml2-2.9.8/lib/libxml2.a to /nix/store/hswwq0im1v9m2fk4h41c4q9km9iwhrvy-libxml2-2.9.8-static/lib/libxml2.a
+rmdir: failed to remove '/nix/store/q1w8gd9kyz4rw17580gv2bxa24866bm3-libxml2-2.9.8/lib': Directory not empty
+/nix/store/zf7fhr3jib8g3jy2vwkxk7d6jh0f9vhy-libxml2-2.9.8-bin
+```
