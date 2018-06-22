@@ -1,31 +1,47 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.3.2 -> 1.3.3
-Date: Fri, 22 Jun 2018 11:29:05 +0000
-Message-ID: <42364.c399411532@nixpkgs.nixlore.dev>
-In-Reply-To: <42364@nixpkgs.nixlore.dev>
-References: <42364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: add imagick + mailparse support
+Date: Fri, 22 Jun 2018 11:40:21 +0000
+Message-ID: <42363.c399414040@nixpkgs.nixlore.dev>
+In-Reply-To: <42363@nixpkgs.nixlore.dev>
+References: <42363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42364#issuecomment-399411532
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42363#issuecomment-399414040
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42364&attempt_id=ea9376e1-1ca4-4d12-8bba-3996a85d36a6)
+Okay, since `nix-shell -p nox --run "nox-review wip"` is still running (for over an hour now), I tried to recreate this in my `/etc/nixos/configuration.nix`:
 
-Attempted: qutebrowser
+```nix
+# ...
 
-Partial log (click to expand)
+nixpkgs.config.packageOverrides = pkgs: {
+  phpCustom = (pkgs.php.merge ({
+    name = "php-custom";
+    configurateFlags = ["--enable-imagick" "--enable-mailparse"];
+  }));
+
+# ...
+}
 ```
-[6769/16620] CXX obj/third_party/webrtc/modules/rtp_rtcp/rtp_rtcp/flexfec_header_reader_writer.o
-[6770/16620] CXX obj/third_party/webrtc/modules/video_coding/video_coding/nack_module.o
-[6771/16620] CXX obj/third_party/webrtc/modules/congestion_controller/estimators/trendline_estimator.o
-[6772/16620] CXX obj/third_party/webrtc/modules/pacing/pacing/packet_queue2.o
-[6773/16620] CXX obj/third_party/webrtc/modules/rtp_rtcp/rtp_rtcp/rtp_sender_video.o
-[6774/16620] CXX obj/third_party/webrtc/modules/remote_bitrate_estimator/remote_bitrate_estimator/remote_estimator_proxy.o
-building of '/nix/store/v1jmzby10v585sg6sn8gqxpzyqwidgar-qtwebengine-5.11.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/pc7ys1mmz518nmgbx8fcc9yap7nv6kdd-python3.6-PyQt-5.10.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/p8g1wrvzrzgb67qj7p3lq37l549q6jjq-qutebrowser-1.3.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/p8g1wrvzrzgb67qj7p3lq37l549q6jjq-qutebrowser-1.3.3.drv' failed
+
+Unfortunately, this did not yield the expected result, i.e. `php -m` still doesn't list `imagick` and `mailparse` as PHP extensions. I suppose I have to add those to the `php.ini` somehow, but I'm not quite sure yet how that works.
+
+**Update**:
+
+This did the trick:
+
+```nix
+# ...
+
+environment.etc."php.d/custom.ini".text = ''
+  extension = ${pkgs.phpPackages.imagick}/lib/php/extensions/imagick.so
+  extension = ${pkgs.phpPackages.mailparse}/lib/php/extensions/mailparse.so
+'';
+
+# ...
 ```
+
+So I think this can be considered tested now.
