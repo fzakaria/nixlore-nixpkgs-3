@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] git: 2.17.1 -> 2.18.0
-Date: Fri, 22 Jun 2018 16:52:52 +0000
-Message-ID: <42376.c399509257@nixpkgs.nixlore.dev>
-In-Reply-To: <42376@nixpkgs.nixlore.dev>
-References: <42376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-prctl: init at 1.7
+Date: Fri, 22 Jun 2018 17:02:32 +0000
+Message-ID: <42353.c399512017@nixpkgs.nixlore.dev>
+In-Reply-To: <42353@nixpkgs.nixlore.dev>
+References: <42353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376#issuecomment-399509257
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42353#issuecomment-399512017
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42376&attempt_id=b89cd5a1-1dd5-48f9-8441-16c6740cee97)
-
-Attempted: git
-
-Partial log (click to expand)
-```
-t3701-add-interactive.sh ........................... ok
-t3702-add-edit.sh .................................. ok
-t3703-add-magic-pathspec.sh ........................ ok
-t3800-mktag.sh ..................................... ok
-t3900-i18n-commit.sh ............................... ok
-t3901-i18n-patch.sh ................................ ok
-t3902-quoted.sh .................................... ok
-t3903-stash.sh ..................................... ok
-building of '/nix/store/l0xnd6673k7sa7nwar6hihk3wsh9iczw-git-2.18.0.drv' timed out after 1800 seconds
-[31;1merror:[0m build of '/nix/store/l0xnd6673k7sa7nwar6hihk3wsh9iczw-git-2.18.0.drv' failed
-```
+Sorry, typo'd in the commit message and PR name
