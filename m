@@ -1,38 +1,27 @@
-From: "Armijn Hemel" <armijn@tjaldur.nl>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netpbm: update to 10.82.01
-Date: Fri, 22 Jun 2018 18:39:39 +0000
-Message-ID: <42390.patch.eb0e26101e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <42390@nixpkgs.nixlore.dev>
-References: <42390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
+Date: Fri, 22 Jun 2018 18:43:49 +0000
+Message-ID: <42371.rc197535666@nixpkgs.nixlore.dev>
+In-Reply-To: <42371.rc197461464@nixpkgs.nixlore.dev>
+References: <42371@nixpkgs.nixlore.dev> <42371.rc197461464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42390/commits/eb0e26101e4bd16f626129d35f04df9d39df54e5
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#discussion_r197535666
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/netpbm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/setup-hooks/breakpoint-hook.sh b/pkgs/build-support/setup-hooks/breakpoint-hook.sh
+> @@ -0,0 +1,9 @@
+> [...]
+> +    local red='\033[0;31m'
+> +    local no_color='\033[0m'
+> +
+> +    echo -e "${red}build failed in ${curPhase} with exit code ${exitCode}${no_color}"
+> +    printf "To attach install cntr into your profile and run the following command as root:\n\n"
+> +    sh -c "echo '   cntr attach -t command cntr-${out}'; while true; do sleep 99999999; done"
+> +}
+> +failureHooks+=(breakpointHook)
 
-diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
-index fcd347182ec4..05aa7b866360 100644
---- a/pkgs/tools/graphics/netpbm/default.nix
-+++ b/pkgs/tools/graphics/netpbm/default.nix
-@@ -5,12 +5,12 @@
- stdenv.mkDerivation rec {
-   # Determine version and revision from:
-   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
--  name = "netpbm-10.77.02";
-+  name = "netpbm-10.82.01";
- 
-   src = fetchsvn {
-     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
--    rev = 2883;
--    sha256 = "1lxa5gasmqrwgihkk8ij7vb9kgdw3d5mp25kydkrf6x4wibg1w5f";
-+    rev = 3264;
-+    sha256 = "17fmyjbxp1l18rma7gb0m8wd9kx2iwhqs8dd6fpalsn2cr8mf8hf";
-   };
- 
-   postPatch = /* CVE-2005-2471, from Arch */ ''
+right, nevermind then
