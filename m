@@ -1,33 +1,56 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] x2goclient: fix build with qt 5.11
-Date: Fri, 22 Jun 2018 16:02:25 +0000
-Message-ID: <42382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] x2goclient: fix build with qt 5.11
+Date: Fri, 22 Jun 2018 16:02:26 +0000
+Message-ID: <42382.patch.67e13d60c4de@nixpkgs.nixlore.dev>
+In-Reply-To: <42382@nixpkgs.nixlore.dev>
+References: <42382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42382/commits/67e13d60c4de9464a48bb537479534e778a65751
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #42298. Also upgrade to latest version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/remote/x2goclient/default.nix      |  4 +++-
+ .../networking/remote/x2goclient/qt511.patch      | 15 +++++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/networking/remote/x2goclient/qt511.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42382
-base-commit: 5c80983e75a749b8e90feb9e0b676ff04daa4776
+diff --git a/pkgs/applications/networking/remote/x2goclient/default.nix b/pkgs/applications/networking/remote/x2goclient/default.nix
+index a4d2e85a9119..f160dabc56c6 100644
+--- a/pkgs/applications/networking/remote/x2goclient/default.nix
++++ b/pkgs/applications/networking/remote/x2goclient/default.nix
+@@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
+                   qtbase qtsvg qtx11extras qttools phonon ];
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  patchPhase = ''
++  patches = [ ./qt511.patch ];
++
++  postPatch = ''
+      substituteInPlace Makefile \
+        --replace "SHELL=/bin/bash" "SHELL=$SHELL" \
+        --replace "lrelease-qt4" "${qttools.dev}/bin/lrelease" \
+diff --git a/pkgs/applications/networking/remote/x2goclient/qt511.patch b/pkgs/applications/networking/remote/x2goclient/qt511.patch
+new file mode 100644
+index 000000000000..8f02cd62277d
+--- /dev/null
++++ b/pkgs/applications/networking/remote/x2goclient/qt511.patch
+@@ -0,0 +1,15 @@
++diff --git a/src/printwidget.cpp b/src/printwidget.cpp
++index 58a8af7..131d340 100644
++--- a/src/printwidget.cpp
+++++ b/src/printwidget.cpp
++@@ -23,6 +23,7 @@
++ #include "x2gosettings.h"
++ #include "x2gologdebug.h"
++ #include <QDir>
+++#include <QButtonGroup>
++ #ifdef Q_OS_WIN
++ #include "wapi.h"
++ #endif
++-- 
++2.17.1
++
