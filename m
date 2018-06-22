@@ -1,27 +1,24 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.monty: init at 1.0.2
-Date: Fri, 22 Jun 2018 13:47:33 +0000
-Message-ID: <42367.rc197450445@nixpkgs.nixlore.dev>
-In-Reply-To: <42367.rc197427868@nixpkgs.nixlore.dev>
-References: <42367@nixpkgs.nixlore.dev> <42367.rc197427868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
+Date: Fri, 22 Jun 2018 13:47:39 +0000
+Message-ID: <42371.rc197450475@nixpkgs.nixlore.dev>
+In-Reply-To: <42371.patch.f10b935f84d0@nixpkgs.nixlore.dev>
+References: <42371@nixpkgs.nixlore.dev> <42371.patch.f10b935f84d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42367#discussion_r197450445
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#discussion_r197450475
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/monty/default.nix b/pkgs/development/python-modules/monty/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +      --replace 'def test_which(self):' '#' \
-> +      --replace 'py = which("python")' '#' \
-> +      --replace 'self.assertEqual(os.path.basename(py), "python")' '#' \
-> +      --replace 'self.assertEqual("/usr/bin/find", which("/usr/bin/find"))' '#' \
-> +      --replace 'self.assertIs(which("non_existent_exe"), None)' '#' \
-> +  '';
+> diff --git a/pkgs/build-support/setup-hooks/breakpoint-hook.sh b/pkgs/build-support/setup-hooks/breakpoint-hook.sh
+> @@ -0,0 +1,9 @@
+> +breakpointHook() {
+> +    local red='\033[0;31m'
+> +    local no_color='\033[0m'
 > +
-> +  meta = with stdenv.lib; {
+> +    echo -e "${red}build failed in ${curPhase} with exit code ${exitCode}${no_color}"
+> +    printf "To attach install cntr into your profile and run the following command as root:\n\n"
 
-@pSub  Done.
+"into your profile" is not necessary.
