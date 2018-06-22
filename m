@@ -1,34 +1,31 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "Leo Colisson" <leo.colisson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] imapnotify: added in all-packages.nix
-Date: Fri, 22 Jun 2018 18:38:03 +0000
-Message-ID: <42389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] imapnotify: added in all-packages.nix
+Date: Fri, 22 Jun 2018 18:38:04 +0000
+Message-ID: <42389.patch.94bfc2cdc356@nixpkgs.nixlore.dev>
+In-Reply-To: <42389@nixpkgs.nixlore.dev>
+References: <42389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42389/commits/94bfc2cdc35658b071c02773d397d19377707d2c
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`imapnotify` is a program, not a library, so there is no reason not to include it all-packages.nix. That way, it will be possible to search for imapnotify, while before it was hard to find it as it is a nodePackage.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42389
-base-commit: 876598a2ddf88c51c67f5a9e3a67beb00c3a6c62
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d63580c89c1..6ea10e35b8d0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16559,6 +16559,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+   });
+ 
++  imapnotify = nodePackages.imapnotify;
++  
+   # Impressive, formerly known as "KeyJNote".
+   impressive = callPackage ../applications/office/impressive { };
+ 
