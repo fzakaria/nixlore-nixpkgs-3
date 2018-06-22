@@ -1,22 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: add enableStatic argument
-Date: Fri, 22 Jun 2018 16:09:26 +0000
-Message-ID: <42380.rc197494702@nixpkgs.nixlore.dev>
-In-Reply-To: <42380.rc197491296@nixpkgs.nixlore.dev>
-References: <42380@nixpkgs.nixlore.dev> <42380.rc197491296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.thumbor: 6.4.2 -> 6.5.1
+Date: Fri, 22 Jun 2018 16:12:04 +0000
+Message-ID: <42350.merged.1529683924@nixpkgs.nixlore.dev>
+In-Reply-To: <42350@nixpkgs.nixlore.dev>
+References: <42350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42380#discussion_r197494702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42350
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10708,6 +10708,10 @@ with pkgs;
->      '';
->    };
->  
-> +  libxml2Static = appendToName "static" (libxml2.override {
-
-Indeed, we typically build only a single version of a package.
+Merged into master as b7487779e1c59ba9eec8afd9305e842e3e70fc37.
