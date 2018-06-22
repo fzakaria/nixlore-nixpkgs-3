@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] some overrideDerivation cleanups
-Date: Fri, 22 Jun 2018 19:37:00 +0000
-Message-ID: <41732.rc197548873@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jun 2018 19:38:16 +0000
+Message-ID: <41732.rc197549186@nixpkgs.nixlore.dev>
 In-Reply-To: <41732.rc197548396@nixpkgs.nixlore.dev>
 References: <41732@nixpkgs.nixlore.dev> <41732.rc197548396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41732#discussion_r197548873
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41732#discussion_r197549186
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    meta = with stdenv.lib; {
 
-Does indeed work, the main reason I'm doing this PR is to have `meta.position` available. All other meta attributes work as well.
+Ok looks good then.
