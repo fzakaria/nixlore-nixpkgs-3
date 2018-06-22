@@ -1,33 +1,34 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rstudio: fix build by using compatible boost version
-Date: Fri, 22 Jun 2018 16:06:13 +0000
-Message-ID: <42383.patch.cc292807ff4a@nixpkgs.nixlore.dev>
-In-Reply-To: <42383@nixpkgs.nixlore.dev>
-References: <42383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.imagick: 3.4.3RC1 -> 3.4.3
+Date: Fri, 22 Jun 2018 16:06:49 +0000
+Message-ID: <42384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42383/commits/cc292807ff4a3919555e0b4d504ae998aa3b7a17
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42384
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67700200d975..1b4cece5500d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17979,7 +17979,9 @@ with pkgs;
- 
-   rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 { };
- 
--  rstudio = libsForQt5.callPackage ../applications/editors/rstudio { };
-+  rstudio = libsForQt5.callPackage ../applications/editors/rstudio {
-+    boost = boost166;
-+  };
- 
-   rsync = callPackage ../applications/networking/sync/rsync {
-     enableACLs = !(stdenv.isDarwin || stdenv.isSunOS || stdenv.isFreeBSD);
+This version of the PHP extension is out of RC status.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42384
+base-commit: 5c80983e75a749b8e90feb9e0b676ff04daa4776
