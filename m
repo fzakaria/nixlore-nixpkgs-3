@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] git: 2.17.1 -> 2.18.0
-Date: Fri, 22 Jun 2018 16:23:19 +0000
-Message-ID: <42376.c399499763@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jun 2018 16:52:52 +0000
+Message-ID: <42376.c399509257@nixpkgs.nixlore.dev>
 In-Reply-To: <42376@nixpkgs.nixlore.dev>
 References: <42376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376#issuecomment-399499763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376#issuecomment-399509257
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42376&attempt_id=c975dfa6-70c2-4640-ba64-c38c9be14af9)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42376&attempt_id=b89cd5a1-1dd5-48f9-8441-16c6740cee97)
 
 Attempted: git
 
 Partial log (click to expand)
 ```
-/nix/store/cqpsjhwrib24hm6fbdgdhlh67l2dj01f-git-2.18.0
+t3701-add-interactive.sh ........................... ok
+t3702-add-edit.sh .................................. ok
+t3703-add-magic-pathspec.sh ........................ ok
+t3800-mktag.sh ..................................... ok
+t3900-i18n-commit.sh ............................... ok
+t3901-i18n-patch.sh ................................ ok
+t3902-quoted.sh .................................... ok
+t3903-stash.sh ..................................... ok
+building of '/nix/store/l0xnd6673k7sa7nwar6hihk3wsh9iczw-git-2.18.0.drv' timed out after 1800 seconds
+[31;1merror:[0m build of '/nix/store/l0xnd6673k7sa7nwar6hihk3wsh9iczw-git-2.18.0.drv' failed
 ```
