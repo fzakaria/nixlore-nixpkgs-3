@@ -1,58 +1,33 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepassxc: fix build with qt 5.11
-Date: Fri, 22 Jun 2018 16:01:18 +0000
-Message-ID: <42381.patch.ec1d4fad989e@nixpkgs.nixlore.dev>
-In-Reply-To: <42381@nixpkgs.nixlore.dev>
-References: <42381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] x2goclient: fix build with qt 5.11
+Date: Fri, 22 Jun 2018 16:02:25 +0000
+Message-ID: <42382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42381/commits/ec1d4fad989ec9b75aa7ae02bee5276df58c78bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42382
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/keepassx/community.nix |  6 +++++-
- pkgs/applications/misc/keepassx/qt511.patch   | 15 +++++++++++++++
- 2 files changed, 20 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/misc/keepassx/qt511.patch
+###### Motivation for this change
+Fixes #42298. Also upgrade to latest version.
 
-diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
-index 6b37f9b9145d..5c5769db1b46 100644
---- a/pkgs/applications/misc/keepassx/community.nix
-+++ b/pkgs/applications/misc/keepassx/community.nix
-@@ -47,7 +47,11 @@ stdenv.mkDerivation rec {
-       --replace "/usr/local/share/man" "../share/man"
-   '';
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-rpath ${libargon2}/lib";
--  patches = [ ./darwin.patch ];
-+
-+  patches = [
-+    ./darwin.patch
-+    ./qt511.patch
-+  ];
- 
-   cmakeFlags = [
-     "-DKEEPASSXC_BUILD_TYPE=Release"
-diff --git a/pkgs/applications/misc/keepassx/qt511.patch b/pkgs/applications/misc/keepassx/qt511.patch
-new file mode 100644
-index 000000000000..b4d312c8c263
---- /dev/null
-+++ b/pkgs/applications/misc/keepassx/qt511.patch
-@@ -0,0 +1,15 @@
-+diff --git a/src/gui/entry/EditEntryWidget.cpp b/src/gui/entry/EditEntryWidget.cpp
-+index 6fd65c1a..e99275b0 100644
-+--- a/src/gui/entry/EditEntryWidget.cpp
-++++ b/src/gui/entry/EditEntryWidget.cpp
-+@@ -29,6 +29,7 @@
-+ #include <QMenu>
-+ #include <QSortFilterProxyModel>
-+ #include <QTemporaryFile>
-++#include <QButtonGroup>
-+ #include <QMimeData>
-+ #include <QEvent>
-+ #include <QColorDialog>
-+-- 
-+2.17.1
-+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42382
+base-commit: 5c80983e75a749b8e90feb9e0b676ff04daa4776
