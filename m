@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Fri, 22 Jun 2018 10:30:23 +0000
-Message-ID: <41894.c399398871@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jun 2018 10:54:54 +0000
+Message-ID: <41894.c399404420@nixpkgs.nixlore.dev>
 In-Reply-To: <41894@nixpkgs.nixlore.dev>
 References: <41894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-399398871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-399404420
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41894&attempt_id=770c2f3c-f813-4a10-848f-253d60df8280)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41894&attempt_id=f577c302-b160-4425-8f0f-b1d5c123c326)
 
 Attempted: jrnl, pirate-get, python
 
