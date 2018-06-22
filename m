@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] udisks slimming
-Date: Fri, 22 Jun 2018 07:34:29 +0000
-Message-ID: <42324.c399350365@nixpkgs.nixlore.dev>
-In-Reply-To: <42324@nixpkgs.nixlore.dev>
-References: <42324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabar: fix build
+Date: Fri, 22 Jun 2018 07:47:06 +0000
+Message-ID: <42346.merged.1529653626@nixpkgs.nixlore.dev>
+In-Reply-To: <42346@nixpkgs.nixlore.dev>
+References: <42346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-399350365
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42346
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, since when are we using `eudev` in NixOS?
+Merged into master as 11a0d130ff6d50fbda4db7369c20c5add869ad59.
