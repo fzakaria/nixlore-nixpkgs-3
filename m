@@ -1,20 +1,15 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default firewall drops Chromecast packets
-Date: Sat, 31 Mar 2018 19:17:12 +0000
-Message-ID: <3107.c377716548@nixpkgs.nixlore.dev>
-In-Reply-To: <3107@nixpkgs.nixlore.dev>
-References: <3107@nixpkgs.nixlore.dev>
+Subject: Re: GHC Static linking does not work
+Date: Fri, 22 Jun 2018 14:31:41 +0000
+Message-ID: <3193.c399462685@nixpkgs.nixlore.dev>
+In-Reply-To: <3193@nixpkgs.nixlore.dev>
+References: <3193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3107#issuecomment-377716548
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3193#issuecomment-399462685
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The port range 32768:61000 doesn't work for me anymore.
-The following works though: 
-
-       iptables -I INPUT -p udp -m udp -s 192.168.0.0/16 --match multiport --dports 1900,5353 -j ACCEPT 
-
-The ports are listed here: https://productforums.google.com/d/msg/chromecast/G3E2ENn-YZI/s7Xoz6ICCwAJ
+To link fully statically (using musl libc instead of glibc), see https://github.com/nh2/static-haskell-nix/ for an example.
