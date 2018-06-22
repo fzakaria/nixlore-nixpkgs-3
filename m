@@ -1,30 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] git: 2.17.1 -> 2.18.0
-Date: Fri, 22 Jun 2018 15:38:33 +0000
-Message-ID: <42376.c399484398@nixpkgs.nixlore.dev>
+Date: Fri, 22 Jun 2018 15:39:25 +0000
+Message-ID: <42376.c399484692@nixpkgs.nixlore.dev>
 In-Reply-To: <42376@nixpkgs.nixlore.dev>
 References: <42376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376#issuecomment-399484398
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376#issuecomment-399484692
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests newly failing (perhaps didn't exist previously, haven't checked):
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42376&attempt_id=b7ac91cb-05f6-42df-b603-942e33d70735)
 
-#### t9902-completion
- "sourcing the completion script clears cached --options" -- I'm seeing this in the logs which seems likely to be related but I'm not sure:
+Attempted: git
+
+Partial log (click to expand)
 ```
-/build/git-2.18.0/t/../contrib/completion/git-completion.bash: line 354: compgen: command not found
+All tests successful.
+Files=815, Tests=19066, 492 wallclock secs ( 4.72 usr  0.96 sys + 271.54 cusr 269.48 csys = 546.70 CPU)
+Result: PASS
+make clean-except-prove-cache
+make[2]: Entering directory '/build/git-2.18.0/t'
+rm -f -r 'trash directory'.* 'test-results'
+rm -f -r valgrind/bin
+make[2]: Leaving directory '/build/git-2.18.0/t'
+make[1]: Leaving directory '/build/git-2.18.0/t'
+/nix/store/lnd7m264dhckk7bp3h196n1vwg8j5mvp-git-2.18.0
 ```
-This is printed even when the failing sub-test is disabled, but may be worth checking anyway.
-
-#### editor with a space
-
-Not sure why these fail, perhaps tests end up using the sandbox shell instead of bash? Might be good to double-check the installed result manually re:ensuring this behavior isn't broken.
-
-#### split-index
-
-Still fails, still unsure what's going on here :(.
