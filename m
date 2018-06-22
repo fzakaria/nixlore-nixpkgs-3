@@ -1,31 +1,34 @@
-From: "Leo Colisson" <leo.colisson@gmail.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imapnotify: inherit inside all-packages
-Date: Fri, 22 Jun 2018 18:38:05 +0000
-Message-ID: <42389.patch.4509fdba3f78@nixpkgs.nixlore.dev>
-In-Reply-To: <42389@nixpkgs.nixlore.dev>
-References: <42389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netpbm: update to 10.82.01
+Date: Fri, 22 Jun 2018 18:39:38 +0000
+Message-ID: <42390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42389/commits/4509fdba3f786818a2e3b9bc848d84a33f5b0ab3
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42390
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6ea10e35b8d0..866e1cfbd4a3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16559,7 +16559,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-   });
- 
--  imapnotify = nodePackages.imapnotify;
-+  inherit (nodePackages) imapnotify;
-   
-   # Impressive, formerly known as "KeyJNote".
-   impressive = callPackage ../applications/office/impressive { };
+update to new version of netpbm
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42390
+base-commit: 876598a2ddf88c51c67f5a9e3a67beb00c3a6c62
