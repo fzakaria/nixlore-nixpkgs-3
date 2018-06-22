@@ -1,62 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stellarium: 0.16.1 -> 0.18.0
-Date: Fri, 22 Jun 2018 00:26:41 +0000
-Message-ID: <42357.patch.9a0e11d5a9f6@nixpkgs.nixlore.dev>
-In-Reply-To: <42357@nixpkgs.nixlore.dev>
-References: <42357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks slimming
+Date: Fri, 22 Jun 2018 00:48:09 +0000
+Message-ID: <42324.c399286702@nixpkgs.nixlore.dev>
+In-Reply-To: <42324@nixpkgs.nixlore.dev>
+References: <42324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42357/commits/9a0e11d5a9f6ef8f238edbf35edc3c3d71274115
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-399286702
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/astronomy/stellarium/default.nix  | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42324&attempt_id=a3ce4cfa-567c-4d4e-aa3c-0dbc5972a7c4)
 
-diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
-index 3c7af809b884..945294c556f4 100644
---- a/pkgs/applications/science/astronomy/stellarium/default.nix
-+++ b/pkgs/applications/science/astronomy/stellarium/default.nix
-@@ -1,25 +1,32 @@
--{ mkDerivation, lib, fetchurl
-+{ mkDerivation, lib, fetchFromGitHub
- , cmake, freetype, libpng, libGLU_combined, gettext, openssl, perl, libiconv
- , qtscript, qtserialport, qttools
--, qtmultimedia, qtlocation
-+, qtmultimedia, qtlocation, makeWrapper, qtbase
- }:
- 
- mkDerivation rec {
-   name = "stellarium-${version}";
--  version = "0.16.1";
-+  version = "0.18.0";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/stellarium/${name}.tar.gz";
--    sha256 = "087x6mbcn2yj8d3qi382vfkzgdwmanxzqi5l1x3iranxmx9c40dh";
-+  src = fetchFromGitHub {
-+    owner = "Stellarium";
-+    repo = "stellarium";
-+    rev = "v${version}";
-+    sha256 = "11rh4gan8bhqb2n6a94g773drbq4ffii7aqjwxv97r036579azb2";
-   };
- 
-   nativeBuildInputs = [ cmake perl ];
- 
-   buildInputs = [
-     freetype libpng libGLU_combined openssl libiconv qtscript qtserialport qttools
--    qtmultimedia qtlocation
-+    qtmultimedia qtlocation qtbase makeWrapper
-   ];
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/stellarium \
-+      --prefix QT_PLUGIN_PATH : "${qtbase}/lib/qt-5.${lib.versions.minor qtbase.version}/plugins"
-+  '';
-+
-   meta = with lib; {
-     description = "Free open-source planetarium";
-     homepage = http://stellarium.org/;
+The following builds were skipped because they don't evaluate on x86_64-darwin: libblockdev, libselinux, libsepol, lvm2, ntfs3g, parted, pcsclite, udisksMinimal, volume_key
+
+Partial log (click to expand)
+```
+
+Cannot nix-instantiate `pcsclite' because:
+[31;1merror:[0m access to path '/private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/default.nix' is forbidden in restricted mode
+
+Cannot nix-instantiate `udisksMinimal' because:
+[31;1merror:[0m access to path '/private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/default.nix' is forbidden in restricted mode
+
+Cannot nix-instantiate `volume_key' because:
+[31;1merror:[0m access to path '/private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/default.nix' is forbidden in restricted mode
+
+```
