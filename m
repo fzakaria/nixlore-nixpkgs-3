@@ -1,20 +1,29 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure on GHC cross compiler for armv7a-android-prebuilt
-Date: Fri, 22 Jun 2018 04:23:20 +0000
-Message-ID: <42333.c399316595@nixpkgs.nixlore.dev>
-In-Reply-To: <42333@nixpkgs.nixlore.dev>
-References: <42333@nixpkgs.nixlore.dev>
+Subject: Re: nix-env -i fails due to "unsupported builtin function 'buildenv'"
+Date: Fri, 22 Jun 2018 05:02:11 +0000
+Message-ID: <42319.c399321444@nixpkgs.nixlore.dev>
+In-Reply-To: <42319@nixpkgs.nixlore.dev>
+References: <42319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42333#issuecomment-399316595
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42319#issuecomment-399321444
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my experience:
-- don’t use gold, unless you must
-- don’t link dynamic, unless you must
-- adding triples to the llvm-targets is fine, I did however think we had armv7 in there already
+@matthewbauer Only `nix-env` seem to have problem. I still can use `nix-shell` and `nixos-rebuild`. Should I open a new issue?
 
-Lastly this is apparently caused by passing `-r` to the linker.  I do remember having somebodies with that as well, but can’t remember the details anymore.
+~~~~
+[wizzup@ ~]$ nix-shell -p hello
+
+[nix-shell:~]$ which hello
+/nix/store/84sxm540ssjq9k98xdcwc6hw6mrx972k-hello-2.10/bin/hello
+
+[nix-shell:~]$ exit
+[wizzup@ ~]$ nix-env -i hello
+error: attribute 'callPackage' missing, at /nix/store/d2nk7k1rr1rv5ai9hwzssvy6gkxsknmn-nixos/nixos/pkgs/applications/altcoins/default.nix:76:11
+
+[wizzup@ ~]$ nix-build '<nixpkgs>' -A hello
+/nix/store/84sxm540ssjq9k98xdcwc6hw6mrx972k-hello-2.10
+~~~~
