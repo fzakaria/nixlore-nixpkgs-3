@@ -1,24 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntpd: Add patch to allow getpid syscall in seccomp filter.
-Date: Fri, 08 Jun 2018 07:12:20 +0000
-Message-ID: <24573.rc193970565@nixpkgs.nixlore.dev>
-In-Reply-To: <24573.rc109319490@nixpkgs.nixlore.dev>
-References: <24573@nixpkgs.nixlore.dev> <24573.rc109319490@nixpkgs.nixlore.dev>
+Subject: Re: busybox in bootstrap-tools doesn't work in WSL
+Date: Fri, 22 Jun 2018 10:56:10 +0000
+Message-ID: <24954.c399404656@nixpkgs.nixlore.dev>
+In-Reply-To: <24954@nixpkgs.nixlore.dev>
+References: <24954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24573#discussion_r193970565
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24954#issuecomment-399404656
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
-> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
->      sha256 = "0whbyf82lrczbri4adbsa4hg1ppfa6c7qcj7nhjwdfp1g1vjh95p";
->    };
->  
-> +  # The hardcoded list of allowed system calls for seccomp is
-> +  # insufficient for NixOS, add more to make it work (issue #21136).
-> +  patches = [ ./seccomp.patch ];
+@dtzWill thank you, I had the same problem as @hsenag and using busybox from `x86_64-musl.nix` worked for me.
+```
+Changes in 0e49a63^..0e49a63
+1 file changed, 3 insertions(+), 2 deletions(-)
+pkgs/stdenv/linux/bootstrap-files/x86_64.nix | 5 +++--
 
-I still think a blacklist is better. There is a whole class of *at system calls that might be used instead of their pendants by libc.
+modified   pkgs/stdenv/linux/bootstrap-files/x86_64.nix
+@@ -1,5 +1,6 @@
+-# Use busybox for i686-linux since it works on x86_64-linux as well.
+-(import ./i686.nix) //
++# i686 doesn't work on WSL right now.  Use the x86_64 busybox from x86_64-musl instead.
++# See https://github.com/NixOS/nixpkgs/issues/24954#issuecomment-370871154
++(import ./x86_64-musl.nix) //
+
+ {
+   bootstrapTools = import <nix/fetchurl.nix> {
+```
+I wonder if the default should be changed.
