@@ -1,132 +1,67 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnirehtet: init at 2.2.1
-Date: Fri, 22 Jun 2018 13:51:50 +0000
-Message-ID: <42373.patch.f5307941ccc8@nixpkgs.nixlore.dev>
-In-Reply-To: <42373@nixpkgs.nixlore.dev>
-References: <42373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] singularity: add checkPhase
+Date: Fri, 22 Jun 2018 13:59:31 +0000
+Message-ID: <42374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42373/commits/f5307941ccc8936510afd8e1517049e190c0200a
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42374
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gnirehtet/default.nix | 50 +++++++++++++++++++++
- pkgs/tools/networking/gnirehtet/paths.patch | 35 +++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 3 files changed, 87 insertions(+)
- create mode 100644 pkgs/tools/networking/gnirehtet/default.nix
- create mode 100644 pkgs/tools/networking/gnirehtet/paths.patch
+added correct checkPhase, but fails to run correctly in nixpkgs
 
-diff --git a/pkgs/tools/networking/gnirehtet/default.nix b/pkgs/tools/networking/gnirehtet/default.nix
-new file mode 100644
-index 000000000000..8a2d32e543b0
---- /dev/null
-+++ b/pkgs/tools/networking/gnirehtet/default.nix
-@@ -0,0 +1,50 @@
-+{stdenv, rustPlatform, fetchFromGitHub, fetchzip, androidenv, substituteAll}:
-+let
-+version = "2.2.1";
-+apk = stdenv.mkDerivation {
-+  name = "gnirehtet.apk-${version}";
-+  src = fetchzip {
-+    url = "https://github.com/Genymobile/gnirehtet/releases/download/v${version}/gnirehtet-rust-linux64-v${version}.zip";
-+    sha256 = "1rz2wdjc1y7n8fhskmki1nj0ak80ylxspcsrcdnjkk9r7jbq0kan";
-+  };
-+  installPhase = ''
-+    mkdir $out
-+    mv gnirehtet.apk $out
-+  '';
-+};
-+in
-+rustPlatform.buildRustPackage rec {
-+  name = "gnirehtet-${version}";
-+
-+  src = fetchFromGitHub {
-+      owner = "Genymobile";
-+      repo = "gnirehtet";
-+      rev = "v${version}";
-+      sha256 = "1mv8nq4422k2d766qjqqnqp47qzzbbvlwhdni0k6w4nmd3m5cnd9";
-+  };
-+  sourceRoot = "source/relay-rust";
-+  cargoSha256 = "11qf9n6h6akvb0rbmsgdlfmypkbnas8ss1cs7i8w19mh7524n0v5";
-+
-+  patchFlags = [ "-p2" ];
-+  patches = [
-+    (substituteAll {
-+      src = ./paths.patch;
-+      adb = "${androidenv.platformTools}/bin/adb";
-+      inherit apk;
-+    })
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Reverse tethering over adb for Android";
-+    longDescription = ''
-+      This project provides reverse tethering over adb for Android: it allows devices to use the internet connection of the computer they are plugged on. It does not require any root access (neither on the device nor on the computer).
-+
-+      This relies on adb, make sure you have the required permissions/udev rules.
-+    '';
-+    homepage = https://github.com/Genymobile/gnirehtet;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ symphorien ];
-+    platforms = platforms.unix;
-+  };
-+}
-+
-diff --git a/pkgs/tools/networking/gnirehtet/paths.patch b/pkgs/tools/networking/gnirehtet/paths.patch
-new file mode 100644
-index 000000000000..72a8445d83b9
---- /dev/null
-+++ b/pkgs/tools/networking/gnirehtet/paths.patch
-@@ -0,0 +1,35 @@
-+diff --git a/relay-rust/src/main.rs b/relay-rust/src/main.rs
-+index 4f1be53..96d2e78 100644
-+--- a/relay-rust/src/main.rs
-++++ b/relay-rust/src/main.rs
-+@@ -299,7 +299,7 @@ impl Command for RelayCommand {
-+ 
-+ fn cmd_install(serial: Option<&String>) -> Result<(), CommandExecutionError> {
-+     info!(target: TAG, "Installing gnirehtet client...");
-+-    exec_adb(serial, vec!["install", "-r", "gnirehtet.apk"])
-++    exec_adb(serial, vec!["install", "-r", "@apk@/gnirehtet.apk"])
-+ }
-+ 
-+ fn cmd_uninstall(serial: Option<&String>) -> Result<(), CommandExecutionError> {
-+@@ -467,8 +467,8 @@ fn exec_adb<S: Into<String>>(
-+     args: Vec<S>,
-+ ) -> Result<(), CommandExecutionError> {
-+     let adb_args = create_adb_args(serial, args);
-+-    debug!(target: TAG, "Execute: adb {:?}", adb_args);
-+-    match process::Command::new("adb").args(&adb_args[..]).status() {
-++    debug!(target: TAG, "Execute: @adb@ {:?}", adb_args);
-++    match process::Command::new("@adb@").args(&adb_args[..]).status() {
-+         Ok(exit_status) => {
-+             if exit_status.success() {
-+                 Ok(())
-+@@ -490,8 +490,8 @@ fn must_install_client(serial: Option<&String>) -> Result<bool, CommandExecution
-+         serial,
-+         vec!["shell", "dumpsys", "package", "com.genymobile.gnirehtet"],
-+     );
-+-    debug!(target: TAG, "Execute: adb {:?}", args);
-+-    match process::Command::new("adb").args(&args[..]).output() {
-++    debug!(target: TAG, "Execute: @adb@ {:?}", args);
-++    match process::Command::new("@adb@").args(&args[..]).output() {
-+         Ok(output) => {
-+             if output.status.success() {
-+                 // the "regex" crate makes the binary far bigger, so just parse the versionCode
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d63580c89c1..288f4a5885a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2656,6 +2656,8 @@ with pkgs;
-     stdenv = overrideCC stdenv gcc49;
-   };
- 
-+  gnirehtet = callPackage ../tools/networking/gnirehtet { };
-+
-   gnome15 = callPackage ../applications/misc/gnome15 {
-     inherit (gnome2) gnome_python gnome_python_desktop;
-   };
+###### Motivation for this change
+
+Currently singularity checks aren't run when `doCheck=true` is specified since we need to run `make test`, and because some aspects of singularity require many system tools, SUID, etc, it will be good to test.
+
+###### Things done
+
+Currently, there is an issue; when `checkPhase` is run, it appears to be trying to look into a directory in the `/nix/store` that may not exist yet. Can I have confirmation on if this is the likely problem, and suggestions for possible workarounds? It may require fixes on the Singularity code base, but i'll try to get them in.
+```
+nix-build -I nixpkgs=/home/brandon/workspace/nixpkgs -E '(import <nixpkgs>{}).singularity.overrideAttrs (oldAttrs: { doCheck=true; })' --pure
+```
+eventually resulted in:
+```
+ -Wl,-rpath -Wl,/nix/store/fjwqxfxqjnva7880vwisd3780vnaaz5n-singularity-2.5.1/lib -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/start-suid 
+start_suid-start.o util/start_suid-util.o util/start_suid-file.o util/start_suid-registry.o util/start_suid-privilege.o util/start_sui
+d-sessiondir.o util/start_suid-suid.o util/start_suid-cleanupd.o util/start_suid-fork.o util/start_suid-daemon.o util/start_suid-signa
+l.o util/start_suid-mount.o  lib/image/.libs/libsingularity-image.so lib/runtime/.libs/libsingularity-runtime.so action-lib/.libs/libi
+nternal.a -Wl,-rpath -Wl,/nix/store/fjwqxfxqjnva7880vwisd3780vnaaz5n-singularity-2.5.1/lib/singularity                               
+libtool: link: gcc -Wall -fpie -fPIC -g -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -fstack-protector --param ssp-buffer-size=4
+ -Wl,-rpath -Wl,/nix/store/fjwqxfxqjnva7880vwisd3780vnaaz5n-singularity-2.5.1/lib -Wl,-z -Wl,relro -Wl,-z -Wl,now -o .libs/mount-suid 
+mount_suid-mount.o util/mount_suid-util.o util/mount_suid-file.o util/mount_suid-registry.o util/mount_suid-suid.o util/mount_suid-pri
+vilege.o util/mount_suid-mount.o  lib/image/.libs/libsingularity-image.so lib/runtime/.libs/libsingularity-runtime.so -Wl,-rpath -Wl,/
+nix/store/fjwqxfxqjnva7880vwisd3780vnaaz5n-singularity-2.5.1/lib/singularity                                                         
+make[3]: Leaving directory '/tmp/nix-build-singularity-2.5.1.drv-0/source/src'
+make[2]: Leaving directory '/tmp/nix-build-singularity-2.5.1.drv-0/source/src'
+make[1]: Leaving directory '/tmp/nix-build-singularity-2.5.1.drv-0/source/src'
+make[1]: Entering directory '/tmp/nix-build-singularity-2.5.1.drv-0/source'
+make[1]: Nothing to be done for 'all-am'.
+make[1]: Leaving directory '/tmp/nix-build-singularity-2.5.1.drv-0/source'
+running tests
+sh ./test.sh
+Building/Installing Singularity to temporary directory
+Reinvoking in a clean shell
+ERROR: Could not locate singularity program at: /nix/store/fjwqxfxqjnva7880vwisd3780vnaaz5n-singularity-2.5.1/bin/singularity
+make: *** [Makefile:832: test] Error 1
+builder for '/nix/store/wy87hm0vrfzh20gv0ai5pz24n5alxqxv-singularity-2.5.1.drv' failed with exit code 2
+error: build of '/nix/store/wy87hm0vrfzh20gv0ai5pz24n5alxqxv-singularity-2.5.1.drv' failed
+```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42374
+base-commit: 5ac6ab091a4883385e68571425fb7fef4d74c207
