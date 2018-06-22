@@ -1,33 +1,19 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
-Date: Thu, 21 Jun 2018 13:27:32 +0000
-Message-ID: <38767.rc197131592@nixpkgs.nixlore.dev>
-In-Reply-To: <38767.rc197092015@nixpkgs.nixlore.dev>
-References: <38767@nixpkgs.nixlore.dev> <38767.rc197092015@nixpkgs.nixlore.dev>
+Subject: Re: Refactor Eclipse
+Date: Fri, 22 Jun 2018 02:06:08 +0000
+Message-ID: <38972.c399298265@nixpkgs.nixlore.dev>
+In-Reply-To: <38972@nixpkgs.nixlore.dev>
+References: <38972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#discussion_r197131592
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38972#issuecomment-399298265
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-> @@ -1,81 +1,52 @@
-> [...]
-> -               "Plex Relay"                     \
-> -               "Plex Script Host"               \
-> -               "Plex Transcoder"                \
-> -               "Plex Tuner Service"             ; do
-> -      patchelf --set-interpreter "${glibc.out}/lib/ld-linux-x86-64.so.2" "$out/usr/lib/plexmediaserver/$bin"
-> -      patchelf --set-rpath "$out/usr/lib/plexmediaserver" "$out/usr/lib/plexmediaserver/$bin"
-> -    done
-> +buildFHSUserEnv {
+Sorry for the radio silence here.  I am interested in these kinds of high-level improvements to the eclipse expressions in nixpkgs, but I have to admit that i haven't had the time to grok your approach yet.
 
-That makes Plex plugins usable.
+Is there a way you can move the existing eclipse expressions in this direction incrementally?  Those kinds of changes are easier to build PRs around, easier for reviewers to digest, etc.
 
-I believe that FHS containers are better for pre-built binaries than patchelf because that means original binary doesn't have to be refetched on every major rebuild. That's especially important when there are redistribution restrictions on the binary. Also, that allows programs to download additional executables at run time.
-
-Also that doesn't break self-checksumming executables. Generally, this is less prone to break over time.
-
-More importantly, though, is that it seems like a more proper separation of concerns.
+Thanks for contributing these ideas in any case!  :)
