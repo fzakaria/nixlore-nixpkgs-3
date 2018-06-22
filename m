@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] udisks slimming
-Date: Fri, 22 Jun 2018 09:49:24 +0000
-Message-ID: <42324.c399388151@nixpkgs.nixlore.dev>
-In-Reply-To: <42324@nixpkgs.nixlore.dev>
-References: <42324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: add imagick + mailparse support
+Date: Fri, 22 Jun 2018 09:52:45 +0000
+Message-ID: <42363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-399388151
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42363
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42324&attempt_id=39cf7926-71a1-49cb-af0f-7574eb7c7705)
+###### Motivation for this change
 
-Attempted: libblockdev, libselinux, libsepol, lvm2, ntfs3g, parted, pcsclite, udisksMinimal, volume_key
+I have project in which I use the php PECL extensions [imagick](https://php.net/manual/en/book.imagick.php) and [mailparse](https://secure.php.net/manual/en/book.mailparse.php).
 
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/vpw241wr2vqw8i1wcnh9vbfm5ir817nd-udisks-2.7.6-devdoc...
-/nix/store/fqh3bmhzcji8h1b2vcbyw75l8rsi2d26-libblockdev-2.18
-/nix/store/kiw81q3sgb9any3da0zzmg411xc3945j-libselinux-2.7-bin
-/nix/store/jhz5wla94wmk4blwzfgxjdpv0fq3ihbj-libsepol-2.7-bin
-/nix/store/jn3xsgzwrvjdkr794zxqgmxsm20ilr8b-lvm2-2.02.177
-/nix/store/sigih1bq1mjcf0mmg45xyk74drabya8a-ntfs3g-2017.3.23
-/nix/store/1hvcs32yrp1fkf7w6f3cgm2jq89angib-parted-3.2
-/nix/store/fzqsm1d7hv8c31chyy3cy7qbgpxwjvjf-pcsclite-1.8.23-bin
-/nix/store/jisykra5k8r61m8n7b785cas67d837gq-udisks-2.7.6
-/nix/store/qcw410x37v90vpj3jb8va24lq694p2wd-volume_key-0.3.10
-```
+Even though these are already available as packages `phpPackages.imagick` and `phpPackages.mailparse`, they cannot be used yet, because they require php to be compiled with the `--enable-imagick` and `--enable-mailparse` flags.
+
+This PR adds those flags.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42363
+base-commit: 9af0ed346d710afbaa37b44b651199381c37543a
