@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
-Date: Fri, 22 Jun 2018 13:47:57 +0000
-Message-ID: <42371.c399448394@nixpkgs.nixlore.dev>
-In-Reply-To: <42371@nixpkgs.nixlore.dev>
-References: <42371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnirehtet: init at 2.2.1
+Date: Fri, 22 Jun 2018 13:51:49 +0000
+Message-ID: <42373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-399448394
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42373
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42371&attempt_id=9b0c835e-294a-42bb-bcd3-ae68d862f53a)
+###### Motivation for this change
 
-Attempted: breakpointHook, cntr
+Fixes https://github.com/NixOS/nixpkgs/issues/35515
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9vax8m1g8p085phynq8a2yl3nc7h74pq-cntr-1.2.0
-shrinking /nix/store/9vax8m1g8p085phynq8a2yl3nc7h74pq-cntr-1.2.0/bin/cntr
-strip is /nix/store/4mf2xm9p32lzrim927yk92xhx35yaz62-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9vax8m1g8p085phynq8a2yl3nc7h74pq-cntr-1.2.0/bin
-patching script interpreter paths in /nix/store/9vax8m1g8p085phynq8a2yl3nc7h74pq-cntr-1.2.0
-checking for references to /build in /nix/store/9vax8m1g8p085phynq8a2yl3nc7h74pq-cntr-1.2.0...
-/nix/store/k8y02g8iby243h420sh6wqsz9x2w3hnq-hook
-/nix/store/9vax8m1g8p085phynq8a2yl3nc7h74pq-cntr-1.2.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42373
+base-commit: b7487779e1c59ba9eec8afd9305e842e3e70fc37
