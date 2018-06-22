@@ -1,34 +1,33 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "Judson" <nyarly@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] (tiny_tds): adding configuration gem
-Date: Fri, 22 Jun 2018 23:53:29 +0000
-Message-ID: <42406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Adding config for the tiny_tds gem
+Date: Fri, 22 Jun 2018 23:53:30 +0000
+Message-ID: <42406.patch.0d0f0343e78c@nixpkgs.nixlore.dev>
+In-Reply-To: <42406@nixpkgs.nixlore.dev>
+References: <42406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42406/commits/0d0f0343e78c311ef84605c2d0ab3eb570994e19
 X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Under Ruby 2.3, tiny_tds is a requirement of many Rails apps, but the gem requires pkgconfig and openssl to build.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42406
-base-commit: 37aab4cbb5552bf021b20cf05d64e8ded6f3538a
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 60697e72d724..48b63e284aa8 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -323,6 +323,10 @@ in
+     buildInputs = [ kerberos ];
+   };
+ 
++  tiny_tds = attrs: {
++    nativeBuildInputs = [ pkgconfig openssl ];
++  };
++
+   therubyracer = attrs: {
+     buildFlags = [
+       "--with-v8-dir=${v8}"
