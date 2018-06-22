@@ -1,141 +1,73 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] android: add ndkVer to resolve ndk ambiguity
-Date: Fri, 22 Jun 2018 15:34:50 +0000
-Message-ID: <42378.patch.c8fd285c8d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <42378@nixpkgs.nixlore.dev>
-References: <42378@nixpkgs.nixlore.dev>
+Subject: stack overflow (possible infinite recursion) depending on type of git checkout
+Date: Fri, 22 Jun 2018 15:35:35 +0000
+Message-ID: <42379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42378/commits/c8fd285c8d9f307c02baa0da0c3fab0182bdc6ea
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42379
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It wasn’t exactly clear which NDK you were using previously. This adds
-an attribute to system that handles what version of the NDK we should
-use when building things.
+## Issue description
 
-/cc @Ericson2314
+I'm able to provoke an
+```
+error: stack overflow (possible infinite recursion)
+```
+based on wether I checked out my branch or checked out the current commit of that branch in my Nixpkgs fork. The Nix expressions do not change, but the error is magically very stable.
+
+### Steps to reproduce
+
+My setup is, that I manage my patches ontop of `nixos-18.03` in a branch called `custom-18.03`. Git staging area is empty. As this is my working system, it is sort of complex, but not fancy enough to explain any behaviour like this one. The patches I maintain are basically version bumps and some backports of packages only available on `nixos-unstable`.
+
+I can reliably cycle (like 10 times in a row) between failure and success with this sequence:
+```
+[justin@maschine:~/nixpkgs]$ git checkout custom-18.03
+Already on 'custom-18.03'
+Your branch is up to date with 'ele/custom-18.03'.
+
+[justin@maschine:~/nixpkgs]$ nixos-rebuild build -I nixos-config=/home/justin/git/infra/maschine/configuration.nix -I nixpkgs=/home/justin/nixpkgs/ --show-trace
+building Nix...
+building the system configuration...
+error: stack overflow (possible infinite recursion)
+
+[justin@maschine:~/nixpkgs]$ git checkout $(git rev-parse HEAD)
+Note: checking out '0939751d7ee721ed9fd1e6fd4ae45abb1841f82b'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by performing another checkout.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -b with the checkout command again. Example:
+
+  git checkout -b <new-branch-name>
+
+HEAD is now at 0939751d7ee youtube-dl: use toPythonApplication (#40831)
+
+[justin@maschine:~/nixpkgs]$ nixos-rebuild build -I nixos-config=/home/justin/git/infra/maschine/configuration.nix -I nixpkgs=/home/justin/nixpkgs/ --show-trace
+building Nix...
+building the system configuration...
+
+[justin@maschine:~/nixpkgs]$
+... start from the beginning
+```
+As you can see, my system evaluates without error, as long I don't checkout my branch, but its commit.
+
+I understand that this is not a good starting point for debugging and I would be glad to provide an instruction being better reproducible. But as this error appears to be absolutely magically to me, I have no idea where to start symplifying the error. I do not even know, wether this is Nix or Nixpkgs related.
+
+Would be glad if anyone could provide me with a hint where to start.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.51, NixOS, 18.03 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/home/justin/nixpkgs`
+
 ---
- lib/systems/examples.nix                             |  5 ++++-
- .../mobile/androidenv/androidndk-pkgs.nix            |  2 +-
- pkgs/development/mobile/androidenv/default.nix       | 12 +++++++-----
- pkgs/stdenv/cross/default.nix                        |  2 +-
- pkgs/top-level/all-packages.nix                      |  2 +-
- 5 files changed, 14 insertions(+), 9 deletions(-)
-
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 2d77a57fbe31..108996206a7d 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -31,7 +31,8 @@ rec {
- 
-   armv5te-android-prebuilt = rec {
-     config = "armv5tel-unknown-linux-androideabi";
--    sdkVer = "24";
-+    sdkVer = "21";
-+    ndkVer = "10e";
-     platform = platforms.armv5te-android;
-     useAndroidPrebuilt = true;
-   };
-@@ -39,6 +40,7 @@ rec {
-   armv7a-android-prebuilt = rec {
-     config = "armv7a-unknown-linux-androideabi";
-     sdkVer = "24";
-+    ndkVer = "17";
-     platform = platforms.armv7a-android;
-     useAndroidPrebuilt = true;
-   };
-@@ -46,6 +48,7 @@ rec {
-   aarch64-android-prebuilt = rec {
-     config = "aarch64-unknown-linux-android";
-     sdkVer = "24";
-+    ndkVer = "17";
-     platform = platforms.aarch64-multiplatform;
-     useAndroidPrebuilt = true;
-   };
-diff --git a/pkgs/development/mobile/androidenv/androidndk-pkgs.nix b/pkgs/development/mobile/androidenv/androidndk-pkgs.nix
-index a0f684d37cc7..5c42f7bc3289 100644
---- a/pkgs/development/mobile/androidenv/androidndk-pkgs.nix
-+++ b/pkgs/development/mobile/androidenv/androidndk-pkgs.nix
-@@ -18,7 +18,7 @@ let
-     "armv5tel-unknown-linux-androideabi" = {
-       arch = "arm";
-       triple = "arm-linux-androideabi";
--      gccVer = "4.9";
-+      gccVer = "4.8";
-     };
-     "armv7a-unknown-linux-androideabi" = {
-       arch = "arm";
-diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
-index d6d6b8a0cadc..3e1f00d6ad5a 100644
---- a/pkgs/development/mobile/androidenv/default.nix
-+++ b/pkgs/development/mobile/androidenv/default.nix
-@@ -246,7 +246,7 @@ rec {
-     sha256 = "00frcnvpcsngv00p6l2vxj4cwi2mwcm9lnjvm3zv4wrp6pss9pmw";
-   };
- 
--  androidndk = import ./androidndk.nix {
-+  androidndk_17 = import ./androidndk.nix {
-     inherit (buildPackages)
-       p7zip makeWrapper;
-     inherit (pkgs)
-@@ -256,6 +256,7 @@ rec {
-     version = "17";
-     sha256 = "1jj3zy958zsidywqd5nwdyrnr72rf9zhippkl8rbqxfy8wxq2gds";
-   };
-+  androidndk = androidndk_17;
- 
-   androidndk_r8e = import ./androidndk_r8e.nix {
-     inherit (buildPackages)
-@@ -276,7 +277,7 @@ rec {
-     inherit androidsdk;
-   };
- 
--  androidndkPkgs = import ./androidndk-pkgs.nix {
-+  androidndkPkgs_17 = import ./androidndk-pkgs.nix {
-     inherit (buildPackages)
-       makeWrapper;
-     inherit (pkgs)
-@@ -286,10 +287,11 @@ rec {
-     # but for splicing messing up on infinite recursion for the variants we
-     # *dont't* use. Using this workaround, but also making a test to ensure
-     # these two really are the same.
--    buildAndroidndk = buildPackages.buildPackages.androidenv.androidndk;
--    inherit androidndk;
--    targetAndroidndkPkgs = targetPackages.androidenv.androidndkPkgs;
-+    buildAndroidndk = buildPackages.buildPackages.androidenv.androidndk_17;
-+    androidndk = androidndk_17;
-+    targetAndroidndkPkgs = targetPackages.androidenv.androidndkPkgs_17;
-   };
-+  androidndkPkgs = androidndkPkgs_17;
- 
-   androidndkPkgs_10e = import ./androidndk-pkgs.nix {
-     inherit (buildPackages)
-diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index 973be9831861..ab42dd319a62 100644
---- a/pkgs/stdenv/cross/default.nix
-+++ b/pkgs/stdenv/cross/default.nix
-@@ -42,7 +42,7 @@ in lib.init bootStages ++ [
-       cc = if crossSystem.useiOSPrebuilt or false
-              then buildPackages.darwin.iosSdkPkgs.clang
-            else if crossSystem.useAndroidPrebuilt
--             then buildPackages.androidenv.androidndkPkgs.gcc
-+             then buildPackages.androidenv."androidndkPkgs_${crossSystem.ndkVer}".gcc
-            else buildPackages.gcc;
-     };
-   })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47c8f1e58724..837995fb61a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8695,7 +8695,7 @@ with pkgs;
- 
-   # TODO(@Ericson2314): Build bionic libc from source
-   bionic = assert hostPlatform.useAndroidPrebuilt;
--    androidenv.androidndkPkgs.libraries;
-+    androidenv."androidndkPkgs_${hostPlatform.ndkVer}".libraries;
- 
-   bobcat = callPackage ../development/libraries/bobcat { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/42379
