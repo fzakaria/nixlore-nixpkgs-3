@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Even more android fixes
-Date: Sat, 23 Jun 2018 02:22:45 +0000
-Message-ID: <42412.c399623537@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jun 2018 02:22:47 +0000
+Message-ID: <42412.c399623538@nixpkgs.nixlore.dev>
 In-Reply-To: <42412@nixpkgs.nixlore.dev>
 References: <42412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-399623537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-399623538
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=914daa46-d54c-4d30-bc05-a449ea9d84e1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=0d3f9eec-f9dd-4f1a-91d2-9dafba428b12)
 
 Attempted: libiconv
 
 Partial log (click to expand)
 ```
-/nix/store/jcs8jiz94na13d960b8hd8b05j58i80x-glibc-iconv-2.27
+/nix/store/bbg8p1v9qhjfr0ghlzi8bn3f23wlj4rx-glibc-iconv-2.27
 ```
