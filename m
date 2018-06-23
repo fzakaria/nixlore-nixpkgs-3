@@ -1,35 +1,33 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxinator: 0.10.1 -> 0.11.3
-Date: Sat, 23 Jun 2018 12:13:14 +0000
-Message-ID: <42428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxinator: 0.10.1 -> 0.11.3
+Date: Sat, 23 Jun 2018 12:13:15 +0000
+Message-ID: <42428.patch.03bab5dfb459@nixpkgs.nixlore.dev>
+In-Reply-To: <42428@nixpkgs.nixlore.dev>
+References: <42428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42428/commits/03bab5dfb45997c129f2b4fe5bef8df8641270ca
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The current version complains that it does not support our version of tmux (2.7) as it is too new.
-
-No changes to dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/tmuxinator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42428
-base-commit: cdd5b90b02500d83f050932ac2bc3f080ef7381d
+diff --git a/pkgs/tools/misc/tmuxinator/default.nix b/pkgs/tools/misc/tmuxinator/default.nix
+index 938092c23872..1f50eef0ed00 100644
+--- a/pkgs/tools/misc/tmuxinator/default.nix
++++ b/pkgs/tools/misc/tmuxinator/default.nix
+@@ -8,8 +8,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "tmuxinator";
+-  version = "0.10.1";
+-  source.sha256 = "0rjy2glqwbz07ci0snycq19myfczd2pry2iw4g0nqsw37wclm1vi";
++  version = "0.11.3";
++  source.sha256 = "1l9pnfmfxjrszzqbw8w2r6akdi7g52q9iga01bxmy2nm27mbv2q1";
+ 
+   erubis = buildRubyGem rec {
+     inherit ruby;
