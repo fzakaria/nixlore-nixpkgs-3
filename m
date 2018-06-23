@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmrig-proxy: 2.6.2 -> 2.6.3
-Date: Sat, 23 Jun 2018 15:51:34 +0000
-Message-ID: <42441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmrig-proxy: 2.6.2 -> 2.6.3
+Date: Sat, 23 Jun 2018 15:51:35 +0000
+Message-ID: <42441.patch.e10d9926a64a@nixpkgs.nixlore.dev>
+In-Reply-To: <42441@nixpkgs.nixlore.dev>
+References: <42441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42441/commits/e10d9926a64a051805e1f30f627630ca5a7bb5d3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 2.6.3 with grep in /nix/store/k1idzxpsfjlsr4c5i678ynh74f1jrrwy-xmrig-proxy-2.6.3
 - directory tree listing: https://gist.github.com/e757aa0e91898406fb36c67c7c4b10de
 - du listing: https://gist.github.com/0ab8983343e5e98dce43eb7f14f6b84e
-
-
-meta.description for xmrig-proxy is: '"Monero (XMR) Stratum protocol proxy"'.
-
-cc @aij for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e10d9926a64a051805e1f30f627630ca5a7bb5d3 && nix-shell --pure -I nixpkgs=. -p xmrig-proxy
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42441
-base-commit: 19ef534fbb044f2b95e0043c6e0f8b582d94952b
+ pkgs/applications/misc/xmrig/proxy.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmrig/proxy.nix b/pkgs/applications/misc/xmrig/proxy.nix
+index 4e1e505e035e..aacf71e17b6c 100644
+--- a/pkgs/applications/misc/xmrig/proxy.nix
++++ b/pkgs/applications/misc/xmrig/proxy.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xmrig-proxy-${version}";
+-  version = "2.6.2";
++  version = "2.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "xmrig";
+     repo = "xmrig-proxy";
+     rev = "v${version}";
+-    sha256 = "1yfbdgyd37r5vb2g8jz4i92hxang3hbiig5y4507v9hr75jvfivh";
++    sha256 = "1f573shf0qv1kh0sb9sljagpb2q1rn8h7qc1hxlb5nlchs9qcnnn";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
