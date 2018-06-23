@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: NixOS:extend NixOS
+Subject: Re: wiki: Setup Mesos
 Date: Sat, 23 Jun 2018 19:03:22 +0000
-Message-ID: <13337.closed.1529780602@nixpkgs.nixlore.dev>
-In-Reply-To: <13337@nixpkgs.nixlore.dev>
-References: <13337@nixpkgs.nixlore.dev>
+Message-ID: <13341.closed.1529780602@nixpkgs.nixlore.dev>
+In-Reply-To: <13341@nixpkgs.nixlore.dev>
+References: <13341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13341
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
