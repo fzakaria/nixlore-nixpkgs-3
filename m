@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig-proxy: 2.6.2 -> 2.6.3
-Date: Sat, 23 Jun 2018 17:38:39 +0000
-Message-ID: <42441.c399696021@nixpkgs.nixlore.dev>
-In-Reply-To: <42441@nixpkgs.nixlore.dev>
-References: <42441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: 2018_U4 -> 2018_U5
+Date: Sat, 23 Jun 2018 17:38:46 +0000
+Message-ID: <42447.c399696029@nixpkgs.nixlore.dev>
+In-Reply-To: <42447@nixpkgs.nixlore.dev>
+References: <42447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42441#issuecomment-399696021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42447#issuecomment-399696029
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42441&attempt_id=b953602a-2622-491c-8a4b-92c20240b522)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42447&attempt_id=1846cb21-a2c8-4f41-83a7-7f9854c5d0a6)
 
-Attempted: xmrig-proxy
+Attempted: tbb
 
 Partial log (click to expand)
 ```
-/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash: fork: retry: Resource temporarily unavailable
-/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash: fork: Resource temporarily unavailable
-make[2]: *** [Makefile:415: all-recursive] Error 254
-make[2]: Leaving directory '/private/tmp/nix-build-libmicrohttpd-0.9.59.drv-0/libmicrohttpd-0.9.59/src'
-make[1]: *** [Makefile:546: all-recursive] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-libmicrohttpd-0.9.59.drv-0/libmicrohttpd-0.9.59'
-make: *** [Makefile:451: all] Error 2
-builder for '/nix/store/zhxivwz1sys7r3y40nywhsmi8wjdy139-libmicrohttpd-0.9.59.drv' failed with exit code 2
-cannot build derivation '/nix/store/fng5v4iq59ad8dlx7brwvdq6d26s163j-xmrig-proxy-2.6.3.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/fng5v4iq59ad8dlx7brwvdq6d26s163j-xmrig-proxy-2.6.3.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jcsn6p14w830xjfqi45gafwsm89dmm4y-tbb-2018_U5
+shrinking /nix/store/jcsn6p14w830xjfqi45gafwsm89dmm4y-tbb-2018_U5/lib/libtbbmalloc_proxy.so.2
+shrinking /nix/store/jcsn6p14w830xjfqi45gafwsm89dmm4y-tbb-2018_U5/lib/libtbbmalloc.so.2
+shrinking /nix/store/jcsn6p14w830xjfqi45gafwsm89dmm4y-tbb-2018_U5/lib/libtbb.so.2
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jcsn6p14w830xjfqi45gafwsm89dmm4y-tbb-2018_U5/lib
+patching script interpreter paths in /nix/store/jcsn6p14w830xjfqi45gafwsm89dmm4y-tbb-2018_U5
+checking for references to /build in /nix/store/jcsn6p14w830xjfqi45gafwsm89dmm4y-tbb-2018_U5...
+/nix/store/jcsn6p14w830xjfqi45gafwsm89dmm4y-tbb-2018_U5
 ```
