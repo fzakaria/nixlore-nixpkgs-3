@@ -1,15 +1,15 @@
-From: "coverme76" <coverme76@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Harden(ed) NixOS
-Date: Wed, 25 Apr 2018 04:55:07 +0000
-Message-ID: <7220.c384160454@nixpkgs.nixlore.dev>
-In-Reply-To: <7220@nixpkgs.nixlore.dev>
-References: <7220@nixpkgs.nixlore.dev>
+Subject: Re: Can't create iso for offline installation
+Date: Sat, 23 Jun 2018 19:30:16 +0000
+Message-ID: <7059.c399702805@nixpkgs.nixlore.dev>
+In-Reply-To: <7059@nixpkgs.nixlore.dev>
+References: <7059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7220#issuecomment-384160454
-X-GitHub-Login: coverme76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7059#issuecomment-399702805
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be re-opened!
+triage: does this still occur?
