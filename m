@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging firefox extensions
-Date: Sat, 05 May 2018 20:05:14 +0000
-Message-ID: <15959.c386831303@nixpkgs.nixlore.dev>
-In-Reply-To: <15959@nixpkgs.nixlore.dev>
-References: <15959@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-install` doesn't work within a `nix-shell`
+Date: Sat, 23 Jun 2018 22:52:39 +0000
+Message-ID: <16015.c399715656@nixpkgs.nixlore.dev>
+In-Reply-To: <16015@nixpkgs.nixlore.dev>
+References: <16015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15959#issuecomment-386831303
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16015#issuecomment-399715656
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leo60228 the pasted example above works as-is now. Due to lack of interest I've had little motivation to pursue it further.
+triage: can you still reproduce this?
