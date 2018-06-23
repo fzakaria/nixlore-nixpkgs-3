@@ -1,39 +1,37 @@
 From: "Benjamin Andresen" <bandresen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emacsPackages.cask: 0.8.1 -> 0.8.4
-Date: Sat, 23 Jun 2018 11:09:10 +0000
-Message-ID: <42419.patch.076a8f10ca66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cask: fix incorrect exec
+Date: Sat, 23 Jun 2018 11:09:11 +0000
+Message-ID: <42419.patch.b26755c14fcf@nixpkgs.nixlore.dev>
 In-Reply-To: <42419@nixpkgs.nixlore.dev>
 References: <42419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42419/commits/076a8f10ca669cfbf6f7716d6e2fcdf957bab055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42419/commits/b26755c14fcf4cc58a2b6a4aace36a8c8eec22a8
 X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/emacs-modes/cask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/build-managers/cask/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/cask/default.nix b/pkgs/applications/editors/emacs-modes/cask/default.nix
-index 673b590f56eb..aed976051f20 100644
---- a/pkgs/applications/editors/emacs-modes/cask/default.nix
-+++ b/pkgs/applications/editors/emacs-modes/cask/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, emacs, python }:
+diff --git a/pkgs/development/tools/build-managers/cask/default.nix b/pkgs/development/tools/build-managers/cask/default.nix
+index 234dab99c03c..3a100f3bd824 100644
+--- a/pkgs/development/tools/build-managers/cask/default.nix
++++ b/pkgs/development/tools/build-managers/cask/default.nix
+@@ -1,11 +1,10 @@
+-{ emacsPackagesNg, writeScriptBin }:
++{ emacsPackages, writeScriptBin }:
+ let
  
- stdenv.mkDerivation rec {
--  version = "0.8.1";
-+  version = "0.8.4";
-   name = "cask-${version}";
+-  emacs = emacsPackagesNg.emacsWithPackages (epkgs: [ epkgs.cask-package-toolset ]);
+-  cpt = emacsPackagesNg.cask-package-toolset;
++  cask = emacsPackages.cask;
  
-   src = fetchFromGitHub {
-     owner = "cask";
-     repo = "cask";
-     rev = "v${version}";
--    sha256 = "1sl094adnchjvf189c3l1njawrj5ww1sv5vvjr9hb1ng2rw20z7b";
-+    sha256 = "1p37lq8xpyq0rc7phxgsw3b73h8vf9rkpa5959rb5k46w6ps9686";
-   };
+ in writeScriptBin "cask" ''
+ #!/bin/sh
  
-   buildInputs = [ emacs python ];
+-exec ${emacs}/bin/emacs --script ${cpt}/share/emacs/site-lisp/elpa/cask-package-toolset-${cpt.version}/cask-package-toolset.el -- "$@"
++exec ${cask}/bin/cask $@
+ ''
