@@ -1,19 +1,15 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixuser: declarative user environments
-Date: Mon, 04 Jun 2018 21:09:26 +0000
-Message-ID: <9250.c394500366@nixpkgs.nixlore.dev>
-In-Reply-To: <9250@nixpkgs.nixlore.dev>
-References: <9250@nixpkgs.nixlore.dev>
+Subject: Re: RethinkDB 2.2.4 Build Failure Darwin
+Date: Sat, 23 Jun 2018 18:21:12 +0000
+Message-ID: <9216.c399698704@nixpkgs.nixlore.dev>
+In-Reply-To: <9216@nixpkgs.nixlore.dev>
+References: <9216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-394500366
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9216#issuecomment-399698704
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a reason this has remained unmerged after nearly three years? The author's work is going to waste--it already needs another rebase and forward-porting effort now. It would be nice to at least hear from the Nix maintainers whether there are plans to integrate similar functionality.
-
-> I personally think home-manager would be a better basis for this, as it is more featureful and actively developped
-
-It would still be nice to hear something official from the maintainers, so that users of whichever system (be it nixup or homemanager) know which one is likely to be maintained and usable moving forward.
+@wmertens What’s the status? I suggest you should open a new issue if it’s still broken.
