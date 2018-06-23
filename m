@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syslogng: 3.15.1 -> 3.16.1
-Date: Sat, 23 Jun 2018 16:22:27 +0000
-Message-ID: <42443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syslogng: 3.15.1 -> 3.16.1
+Date: Sat, 23 Jun 2018 16:22:28 +0000
+Message-ID: <42443.patch.a97f7374ad0a@nixpkgs.nixlore.dev>
+In-Reply-To: <42443@nixpkgs.nixlore.dev>
+References: <42443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42443/commits/a97f7374ad0a148d14e9e2da6893a6be195b3bd9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,25 +31,25 @@ These checks were done:
 - found 3.16.1 with grep in /nix/store/dghgyvlqdpivkna2279lfxk0d8glfdsh-syslog-ng-3.16.1
 - directory tree listing: https://gist.github.com/ed406706c709053314ab9a6310e41305
 - du listing: https://gist.github.com/b4169023a3dfac48de24327d80565e86
-
-
-meta.description for syslogng is: '"Next-generation syslogd with advanced networking and filtering capabilities"'.
-
-cc @rickynils @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a97f7374ad0a148d14e9e2da6893a6be195b3bd9 && nix-shell --pure -I nixpkgs=. -p syslogng
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42443
-base-commit: 904114fdb85df99e5e9472c9f6fd6432dc4f9d74
+ pkgs/tools/system/syslog-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/syslog-ng/default.nix b/pkgs/tools/system/syslog-ng/default.nix
+index b47f5c98c4d2..4f3795cf54c9 100644
+--- a/pkgs/tools/system/syslog-ng/default.nix
++++ b/pkgs/tools/system/syslog-ng/default.nix
+@@ -11,11 +11,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+-  version = "3.15.1";
++  version = "3.16.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/balabit/${pname}/releases/download/${name}/${name}.tar.gz";
+-    sha256 = "1vzrg6s30wc2as2s42h7a1qvyxqx26nq895r9y75aasfcwlbvnm2";
++    sha256 = "0a9snxvs3fsv0gm5q9xkrcg0hwgs3c8q1rb434cnzn4qbqfnzvn7";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig which ];
