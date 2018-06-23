@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snes9x-gtk: 1.56.1 -> 1.56.2
-Date: Sat, 23 Jun 2018 17:42:07 +0000
-Message-ID: <42446.c399696231@nixpkgs.nixlore.dev>
-In-Reply-To: <42446@nixpkgs.nixlore.dev>
-References: <42446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: 2018_U4 -> 2018_U5
+Date: Sat, 23 Jun 2018 17:43:14 +0000
+Message-ID: <42447.c399696299@nixpkgs.nixlore.dev>
+In-Reply-To: <42447@nixpkgs.nixlore.dev>
+References: <42447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42446#issuecomment-399696231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42447#issuecomment-399696299
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42446&attempt_id=50689fd4-edbc-47ba-8d43-84814998c562)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42447&attempt_id=f15cb7a3-9770-4adb-b991-8c36f8414240)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: snes9x-gtk
+Attempted: tbb
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+clang++ -c -MMD -g -O2 -DUSE_PTHREAD -DDO_ITT_NOTIFY -stdlib=libc++ -m64 -mrtm  -Wall   -Wno-non-virtual-dtor -Wno-dangling-else -fPIC  -D__TBBMALLOC_BUILD=1 -I../../src -I../../src/rml/include -I../../include -I../../src/tbbmalloc -I../../src/tbbmalloc ../../src/tbbmalloc/proxy.cpp
+clang++ -c -MMD -g -O2 -DUSE_PTHREAD -DDO_ITT_NOTIFY -stdlib=libc++ -m64 -mrtm  -Wall   -Wno-non-virtual-dtor -Wno-dangling-else -fPIC  -D__TBBMALLOC_BUILD=1 -I../../src -I../../src/rml/include -I../../include -I../../src/tbbmalloc -I../../src/tbbmalloc ../../src/tbbmalloc/tbb_function_replacement.cpp
+clang++ -fPIC -o libtbbmalloc_proxy.dylib proxy.o tbb_function_replacement.o  -ldl -lpthread libtbbmalloc.dylib -dynamiclib -install_name @rpath/libtbbmalloc_proxy.dylib -stdlib=libc++ -m64
+make[1]: Leaving directory '/private/tmp/nix-build-tbb-2018_U5.drv-0/source/build/macos_intel64_clang_cc5.0.2_os10.13.5_release'
+installing
+post-installation fixup
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3vjcw80yji2wqw97hyxlf5mswkl3fpms-tbb-2018_U5/lib
+patching script interpreter paths in /nix/store/3vjcw80yji2wqw97hyxlf5mswkl3fpms-tbb-2018_U5
+/nix/store/3vjcw80yji2wqw97hyxlf5mswkl3fpms-tbb-2018_U5
 ```
