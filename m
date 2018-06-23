@@ -1,27 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcode: add xcodeVer to system
-Date: Sat, 23 Jun 2018 16:58:12 +0000
-Message-ID: <42399.rc197617357@nixpkgs.nixlore.dev>
-In-Reply-To: <42399.rc197616183@nixpkgs.nixlore.dev>
-References: <42399@nixpkgs.nixlore.dev> <42399.rc197616183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shards: 0.8.0 -> 0.8.1
+Date: Sat, 23 Jun 2018 16:58:32 +0000
+Message-ID: <42444.c399693040@nixpkgs.nixlore.dev>
+In-Reply-To: <42444@nixpkgs.nixlore.dev>
+References: <42444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42399#discussion_r197617357
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42444#issuecomment-399693040
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
-> @@ -40,11 +40,11 @@ let requireXcode = version: sha256:
-> [...]
->    xcode_8_1 = requireXcode "8.1" "18xjvfipwzia66gm3r9p770xdd4r375vak7chw5vgqnv9yyjiq2n";
->    xcode_8_2 = requireXcode "8.2" "13nd1zsfqcp9hwp15hndr0rsbb8rgprrz7zr2ablj4697qca06m2";
->    xcode_9_1 = requireXcode "9.1" "0ab1403wy84ys3yn26fj78cazhpnslmh3nzzp1wxib3mr1afjvic";
->    xcode_9_2 = requireXcode "9.2" "1bgfgdp266cbbqf2axcflz92frzvhi0qw0jdkcw6r85kdpc8dj4c";
->    xcode_9_4 = requireXcode "9.4" "6731381785075602a52489f7ea47ece8f6daf225007ba3ffae1fd59b1c0b5f01";
-> -  xcode = xcode_9_4;
-> -}
-> +  xcode = self."xcode_${lib.replaceStrings ["."] ["_"] (if hostPlatform.useiOSPrebuilt then hostPlatform.xcodeVer else "9.4")}";
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42444&attempt_id=89b8a927-bfce-4782-a780-05798020ce8c)
 
-I’ll try to debug what’s happening but I think it’s because hostPlatform is not iOS yet. Does that make sense?
+The following builds were skipped because they don't evaluate on aarch64-linux: shards
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
