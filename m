@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xawtv: 3.104 -> 3.105
-Date: Sat, 23 Jun 2018 16:27:26 +0000
-Message-ID: <42440.c399690766@nixpkgs.nixlore.dev>
-In-Reply-To: <42440@nixpkgs.nixlore.dev>
-References: <42440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.sklearn-deap: init at 0.2.2
+Date: Sat, 23 Jun 2018 16:31:39 +0000
+Message-ID: <42372.c399691092@nixpkgs.nixlore.dev>
+In-Reply-To: <42372@nixpkgs.nixlore.dev>
+References: <42372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42440#issuecomment-399690766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42372#issuecomment-399691092
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42440&attempt_id=8de366b5-4594-4bc0-b9f2-c23cb0f6344f)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42372&attempt_id=1f440255-33e0-4d09-aabd-1d8b0823857a)
 
-Attempted: xawtv
+Attempted: python3Packages.sklearn-deap
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105/bin/showriff
-shrinking /nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105/bin/record
-shrinking /nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105/bin/dump-mixers
-gzipping man pages under /nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105/lib  /nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105/bin
-patching script interpreter paths in /nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105
-/nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105/bin/subtitles: interpreter directive changed from " /bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105...
-/nix/store/winnh8n5jgwzbsp5c8i3y5882fxjnvh5-xawtv-3.105
+building of '/nix/store/xhm9zglcyc8z69fcdg15f3ly544qzkvx-gfortran-7.3.0.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/bjzi95hl25maf7bkmfdr0jv64k41rnwb-gfortran-wrapper-7.3.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/lxixi44dg5xhmw63dkb9lbn76434s15i-openblas-0.3.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/w91zmi3f6927kfjlbpwp3lhf578pz860-python3.6-numpy-1.14.5.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/8irjda5zw2mzgm4ngncaya2zci6vh2ai-python3.6-matplotlib-2.2.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/icg3i8p8l9jd5bj1yimmnf8hhfwsskls-python3.6-scipy-1.1.0.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/ifn95ja5war3k2zrqrkdq0fdxdm29yns-python3.6-deap-1.2.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/m7vk6dn9z29wqncvcf0nzyxlzb4v7f7h-python3.6-scikit-learn-0.19.1.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/bs9ib09j495vgrg52r9q62h2mihjx9fy-python3.6-sklearn-deap-0.2.2.drv': 4 dependencies couldn't be built
+error: build of '/nix/store/bs9ib09j495vgrg52r9q62h2mihjx9fy-python3.6-sklearn-deap-0.2.2.drv' failed
 ```
