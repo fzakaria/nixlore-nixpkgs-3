@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.1.0 -> 2.1.1
-Date: Sat, 23 Jun 2018 16:06:59 +0000
-Message-ID: <42437.c399689367@nixpkgs.nixlore.dev>
-In-Reply-To: <42437@nixpkgs.nixlore.dev>
-References: <42437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.seekpath: init at 1.8.1
+Date: Sat, 23 Jun 2018 16:07:07 +0000
+Message-ID: <42335.c399689384@nixpkgs.nixlore.dev>
+In-Reply-To: <42335@nixpkgs.nixlore.dev>
+References: <42335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42437#issuecomment-399689367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42335#issuecomment-399689384
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42437&attempt_id=62be3480-5b76-4ca0-8b97-8d81fb42f34a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42335&attempt_id=81732d7f-494d-4f71-9735-1fdd5f722b4f)
 
-Attempted: urh
+Attempted: python2.pkgs.seekpath, python3.pkgs.seekpath
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/nbs8qb7pzaxqgj0w2pn93x770vi8wfzs-urh-2.1.1/lib/python3.6/site-packages/urh/cythonext/signalFunctions.cpython-36m-x86_64-linux-gnu.so
-shrinking /nix/store/nbs8qb7pzaxqgj0w2pn93x770vi8wfzs-urh-2.1.1/lib/python3.6/site-packages/urh/dev/native/lib/hackrf.cpython-36m-x86_64-linux-gnu.so
-shrinking /nix/store/nbs8qb7pzaxqgj0w2pn93x770vi8wfzs-urh-2.1.1/lib/python3.6/site-packages/urh/dev/native/lib/rtlsdr.cpython-36m-x86_64-linux-gnu.so
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nbs8qb7pzaxqgj0w2pn93x770vi8wfzs-urh-2.1.1/lib  /nix/store/nbs8qb7pzaxqgj0w2pn93x770vi8wfzs-urh-2.1.1/bin
-patching script interpreter paths in /nix/store/nbs8qb7pzaxqgj0w2pn93x770vi8wfzs-urh-2.1.1
-checking for references to /build in /nix/store/nbs8qb7pzaxqgj0w2pn93x770vi8wfzs-urh-2.1.1...
-wrapping `/nix/store/nbs8qb7pzaxqgj0w2pn93x770vi8wfzs-urh-2.1.1/bin/urh_cli'...
-wrapping `/nix/store/nbs8qb7pzaxqgj0w2pn93x770vi8wfzs-urh-2.1.1/bin/urh'...
-postPatchMkspecs
+test_oF_second (seekpath.test_paths_hpkot.TestPaths3D_HPKOT_EdgeCases) ... ok
+test_oI_bc (seekpath.test_paths_hpkot.TestPaths3D_HPKOT_EdgeCases) ... ok
+test_tI (seekpath.test_paths_hpkot.TestPaths3D_HPKOT_EdgeCases) ... ok
+test_supercell (seekpath.test_paths_hpkot.TestPaths3D_HPKOT_Supercell) ... ok
+test_symprec (seekpath.test_paths_hpkot.TestSpglibSymprec) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 0.212s
+
+OK (skipped=2)
 ```
