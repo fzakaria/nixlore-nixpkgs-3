@@ -1,23 +1,87 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Even more android fixes
-Date: Sat, 23 Jun 2018 02:00:32 +0000
-Message-ID: <42412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] libiconv: add "enableShared" option
+Date: Sat, 23 Jun 2018 02:00:33 +0000
+Message-ID: <42412.patch.73e2f608377a@nixpkgs.nixlore.dev>
+In-Reply-To: <42412@nixpkgs.nixlore.dev>
+References: <42412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412/commits/73e2f608377a81b7ad3ff94c3e5586bded36ac71
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+When false, shared libraries will be disabled.
 
-This is a collection of tweaks for handling android. dc261f6896106deab2efd6329479d536d3e9c255 is the commit that solves my original problem & definitely should be merged if possible as it isn't a mass rebuild.
-
-On the other hand, 62024d280eb7ecd1f49d80406193a65901317bcb, may not be that useful but it seems like a safe thing to just disable stripping & patchelf in cross drvs. Interested in feedback on whether this is a good idea.
-
-It doesn't seem like 25e54c53a25f673f2ada852ae143f17dd1280842 should be needed but it fixed a non-fatal warning I was getting & might give us trouble if we don't properly set up the rpath.
-
+also adds patch to *really* disable shared libiconv.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42412
-base-commit: 6946361408333f6f39ab767d07031cd32b31dca1
+ pkgs/development/libraries/libiconv/default.nix    |  9 +++++++--
+ .../apple-source-releases/libiconv/default.nix     | 14 +++++++++-----
+ 2 files changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
+index 169a4d38bb53..0e900ca9db64 100644
+--- a/pkgs/development/libraries/libiconv/default.nix
++++ b/pkgs/development/libraries/libiconv/default.nix
+@@ -1,6 +1,7 @@
+ { fetchurl, stdenv, lib
+ , buildPlatform, hostPlatform
+ , enableStatic ? stdenv.hostPlatform.useAndroidPrebuilt
++, enableShared ? !stdenv.hostPlatform.useAndroidPrebuilt
+ }:
+ 
+ # assert !stdenv.isLinux || hostPlatform != buildPlatform; # TODO: improve on cross
+@@ -23,10 +24,14 @@ stdenv.mkDerivation rec {
+     lib.optionalString ((hostPlatform != buildPlatform && hostPlatform.libc == "msvcrt") || stdenv.cc.nativeLibc)
+       ''
+         sed '/^_GL_WARN_ON_USE (gets/d' -i srclib/stdio.in.h
+-      '';
++      ''
++    + lib.optionalString (!enableShared) ''
++      sed -i -e '/preload/d' Makefile.in
++    '';
+ 
+   configureFlags = lib.optional stdenv.isFreeBSD "--with-pic"
+-    ++ lib.optional enableStatic "--enable-static";
++    ++ lib.optional enableStatic "--enable-static"
++    ++ lib.optional (!enableShared) "--disable-shared";
+ 
+   meta = {
+     description = "An iconv(3) implementation";
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
+index bb9e4fa755db..369556fd5a1c 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
+@@ -1,15 +1,19 @@
+-{ stdenv, appleDerivation, autoreconfHook, targetPlatform, enableStatic ? targetPlatform.isiOS }:
++{ stdenv, appleDerivation, lib, autoreconfHook, targetPlatform
++, enableStatic ? targetPlatform.isiOS
++, enableShared ? !targetPlatform.isiOS
++}:
+ 
+ appleDerivation {
+   postUnpack = "sourceRoot=$sourceRoot/libiconv";
+ 
+-  preConfigure = stdenv.lib.optionalString stdenv.hostPlatform.isiOS ''
++  preConfigure = lib.optionalString stdenv.hostPlatform.isiOS ''
+     sed -i 's/darwin\*/ios\*/g' configure libcharset/configure
+   '';
+ 
+-  configureFlags = stdenv.lib.optionals enableStatic [ "--enable-static" "--disable-shared" ];
++  configureFlags = lib.optional enableStatic "--enable-static"
++                ++ lib.optional (!enableShared) "--disable-shared";
+ 
+-  postInstall = stdenv.lib.optionalString (!enableStatic) ''
++  postInstall = lib.optionalString (!enableStatic) ''
+     mv $out/lib/libiconv.dylib $out/lib/libiconv-nocharset.dylib
+     ${stdenv.cc.bintools.targetPrefix}install_name_tool -id $out/lib/libiconv-nocharset.dylib $out/lib/libiconv-nocharset.dylib
+ 
+@@ -26,6 +30,6 @@ appleDerivation {
+   ];
+ 
+   meta = {
+-    platforms = stdenv.lib.platforms.darwin;
++    platforms = lib.platforms.darwin;
+   };
+ }
