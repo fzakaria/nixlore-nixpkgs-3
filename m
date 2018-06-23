@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: QEMU
+Subject: Re: wiki: Quassel
 Date: Sat, 23 Jun 2018 19:03:16 +0000
-Message-ID: <13283.closed.1529780596@nixpkgs.nixlore.dev>
-In-Reply-To: <13283@nixpkgs.nixlore.dev>
-References: <13283@nixpkgs.nixlore.dev>
+Message-ID: <13284.closed.1529780596@nixpkgs.nixlore.dev>
+In-Reply-To: <13284@nixpkgs.nixlore.dev>
+References: <13284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13284
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
