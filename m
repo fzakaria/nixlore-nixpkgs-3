@@ -1,28 +1,22 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome3 on Wayland sets `SSH_AUTH_SOCK` which breaks stuff
-Date: Sat, 23 Jun 2018 04:34:48 +0000
-Message-ID: <42291.c399630199@nixpkgs.nixlore.dev>
-In-Reply-To: <42291@nixpkgs.nixlore.dev>
-References: <42291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Even more android fixes
+Date: Sat, 23 Jun 2018 04:50:09 +0000
+Message-ID: <42412.c399630831@nixpkgs.nixlore.dev>
+In-Reply-To: <42412@nixpkgs.nixlore.dev>
+References: <42412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42291#issuecomment-399630199
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-399630831
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is what I have to do to disable Gnome's SSH_AUTH_SOCK behavior:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=bc566457-ee74-4227-b6c1-e64ee84ec1a1)
 
-```nix
-    # Prevent clobbering SSH_AUTH_SOCK
-    home.sessionVariables.GSM_SKIP_SSH_AGENT_WORKAROUND = "1";
+Attempted: libiconv
 
-    # Disable gnome-keyring ssh-agent
-    xdg.configFile."autostart/gnome-keyring-ssh.desktop".text = ''
-      ${lib.fileContents "${pkgs.gnome3.gnome-keyring}/etc/xdg/autostart/gnome-keyring-ssh.desktop"}
-      Hidden=true
-    '';
+Partial log (click to expand)
 ```
-
-Note this is in a home-manager config.
+/nix/store/znlnr5p1n53n07d2mci10d2byl43gl2p-libiconv-osx-10.11.6
+```
