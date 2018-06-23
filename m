@@ -1,31 +1,53 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] llvm_38: always apply sigaltstack patch
-Date: Sat, 23 Jun 2018 17:25:23 +0000
-Message-ID: <42452.patch.4ef4e0f44b4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] llvm_38: musl patches + options
+Date: Sat, 23 Jun 2018 17:25:24 +0000
+Message-ID: <42452.patch.68351290ad70@nixpkgs.nixlore.dev>
 In-Reply-To: <42452@nixpkgs.nixlore.dev>
 References: <42452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42452/commits/4ef4e0f44b4a4ed7d0cb6082ef24f2ce25d556b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42452/commits/68351290ad701dd655311a9fb557266993362d00
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Same as those added to llvm_39 a few commits ago.
 ---
- pkgs/development/compilers/llvm/3.8/llvm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/llvm/3.8/llvm.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/3.8/llvm.nix b/pkgs/development/compilers/llvm/3.8/llvm.nix
-index 2c65234b6a47..30d40a84b4e7 100644
+index 30d40a84b4e7..b847a67e7e3f 100644
 --- a/pkgs/development/compilers/llvm/3.8/llvm.nix
 +++ b/pkgs/development/compilers/llvm/3.8/llvm.nix
-@@ -49,7 +49,7 @@ in stdenv.mkDerivation rec {
-       --replace 'set(CMAKE_INSTALL_NAME_DIR "@rpath")' "set(CMAKE_INSTALL_NAME_DIR "$out/lib")" \
-       --replace 'set(CMAKE_INSTALL_RPATH "@executable_path/../lib")' ""
-   ''
--  + stdenv.lib.optionalString (stdenv ? glibc) ''
-+  + ''
-     (
-       cd projects/compiler-rt
-       patch -p1 < ${
+@@ -36,8 +36,12 @@ in stdenv.mkDerivation rec {
+ 
+   # Fix a segfault in llc
+   # See http://lists.llvm.org/pipermail/llvm-dev/2016-October/106500.html
+-  patches = [ ./D17533-1.patch ] ++
+-    stdenv.lib.optionals (!stdenv.isDarwin) [./fix-llvm-config.patch];
++  patches = [ ./D17533-1.patch ]
++   ++ stdenv.lib.optional (!stdenv.isDarwin) ./fix-llvm-config.patch
++   ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
++     ../TLI-musl.patch
++     ../dynamiclibrary-musl.patch
++   ];
+ 
+   # hacky fix: New LLVM releases require a newer macOS SDK than
+   # 10.9. This is a temporary measure until nixpkgs darwin support is
+@@ -81,6 +85,14 @@ in stdenv.mkDerivation rec {
+     ++ stdenv.lib.optionals ( isDarwin) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
++  ] ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
++    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
++    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    # Not yet supported
++    "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
++    "-DCOMPILER_RT_BUILD_XRAY=OFF"
++
+   ];
+ 
+   postBuild = ''
