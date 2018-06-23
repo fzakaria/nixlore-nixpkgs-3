@@ -1,15 +1,17 @@
-From: "luke-clifton" <luke-clifton@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not install texlive-full from nixpkgs
-Date: Wed, 06 Jun 2018 22:27:41 +0000
-Message-ID: <16876.c395233899@nixpkgs.nixlore.dev>
-In-Reply-To: <16876@nixpkgs.nixlore.dev>
-References: <16876@nixpkgs.nixlore.dev>
+Subject: Re: Proposal: improve triaging workflow
+Date: Sat, 23 Jun 2018 22:13:33 +0000
+Message-ID: <16635.c399714029@nixpkgs.nixlore.dev>
+In-Reply-To: <16635@nixpkgs.nixlore.dev>
+References: <16635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16876#issuecomment-395233899
-X-GitHub-Login: luke-clifton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16635#issuecomment-399714029
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At this point we should just close this.
+triage: is this still a problem?
+
+:smiley:
