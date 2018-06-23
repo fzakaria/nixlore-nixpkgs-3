@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard: 0.0.20180613 -> 0.0.20180620
-Date: Sat, 23 Jun 2018 15:41:10 +0000
-Message-ID: <42438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard: 0.0.20180613 -> 0.0.20180620
+Date: Sat, 23 Jun 2018 15:41:11 +0000
+Message-ID: <42438.patch.a1475bdbee76@nixpkgs.nixlore.dev>
+In-Reply-To: <42438@nixpkgs.nixlore.dev>
+References: <42438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42438/commits/a1475bdbee76a21e91133b03f1e41b1d718f5543
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 0.0.20180620 with grep in /nix/store/m3m6820z1xds9lklk05mgkvjp3ph3lfa-wireguard-tools-0.0.20180620
 - directory tree listing: https://gist.github.com/11b19e7512ffb9e993884566e5e5034c
 - du listing: https://gist.github.com/b94ff53f434492e59c9fd7a4dd9812c7
-
-
-meta.description for wireguard is: '"Tools for the WireGuard secure network tunnel"'.
-
-cc @ericsagnes @mic92 @zx2c4 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a1475bdbee76a21e91133b03f1e41b1d718f5543 && nix-shell --pure -I nixpkgs=. -p wireguard
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42438
-base-commit: 19ef534fbb044f2b95e0043c6e0f8b582d94952b
+ pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+index e8f8b4258721..66cbc7fd80ff 100644
+--- a/pkgs/tools/networking/wireguard-tools/default.nix
++++ b/pkgs/tools/networking/wireguard-tools/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "wireguard-tools-${version}";
+-  version = "0.0.20180613";
++  version = "0.0.20180620";
+ 
+   src = fetchzip {
+     url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "0xndf5qxc4s0gsidzm0v4ivara6k2shjbr74xfcdpc0apfgyk2fz";
++    sha256 = "0cb1abd4l64dkrl1145m04x558gz2m9nl4qy9isghsjfks3mlkfy";
+   };
+ 
+   sourceRoot = "source/src/tools";
