@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmlsec: 1.2.25 -> 1.2.26
-Date: Sat, 23 Jun 2018 15:42:45 +0000
-Message-ID: <42439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmlsec: 1.2.25 -> 1.2.26
+Date: Sat, 23 Jun 2018 15:42:46 +0000
+Message-ID: <42439.patch.99ed01e10421@nixpkgs.nixlore.dev>
+In-Reply-To: <42439@nixpkgs.nixlore.dev>
+References: <42439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42439/commits/99ed01e1042116b430a5074f76ea9e1bbd458217
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +26,28 @@ These checks were done:
 - found 1.2.26 with grep in /nix/store/abvl1x7fq46597zs54989mzlbfs7fq6i-xmlsec-1.2.26
 - directory tree listing: https://gist.github.com/e9e137ae925e9687577596baffb336c3
 - du listing: https://gist.github.com/dda9ad69863fe80d1ea4126315585b0c
-
-
-meta.description for xmlsec is: '"XML Security Library in C based on libxml2"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 99ed01e1042116b430a5074f76ea9e1bbd458217 && nix-shell --pure -I nixpkgs=. -p xmlsec
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42439
-base-commit: 19ef534fbb044f2b95e0043c6e0f8b582d94952b
+ pkgs/development/libraries/xmlsec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/xmlsec/default.nix b/pkgs/development/libraries/xmlsec/default.nix
+index 32ce856eddd3..e17ac6d15075 100644
+--- a/pkgs/development/libraries/xmlsec/default.nix
++++ b/pkgs/development/libraries/xmlsec/default.nix
+@@ -2,14 +2,14 @@
+ , openssl, nss, makeWrapper }:
+ 
+ let
+-  version = "1.2.25";
++  version = "1.2.26";
+ in
+ stdenv.mkDerivation rec {
+   name = "xmlsec-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.aleksey.com/xmlsec/download/xmlsec1-${version}.tar.gz";
+-    sha256 = "1lpwj8dxwhha54sby0v5axjk79h56jnhjjiwiasbbk15vwzahz4n";
++    sha256 = "0l1dk344rn3j2vnj13daz72xd8j1msvzhg82n2il5ji0qz4pd0ld";
+   };
+ 
+   outputs = [ "out" "dev" ];
