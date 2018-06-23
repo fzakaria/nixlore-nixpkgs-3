@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: fix build
-Date: Sat, 23 Jun 2018 16:03:12 +0000
-Message-ID: <42345.c399689092@nixpkgs.nixlore.dev>
-In-Reply-To: <42345@nixpkgs.nixlore.dev>
-References: <42345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Even more android fixes
+Date: Sat, 23 Jun 2018 16:03:27 +0000
+Message-ID: <42412.rc197616028@nixpkgs.nixlore.dev>
+In-Reply-To: <42412.patch.5000cc555eb3@nixpkgs.nixlore.dev>
+References: <42412@nixpkgs.nixlore.dev> <42412.patch.5000cc555eb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42345#issuecomment-399689092
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#discussion_r197616028
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42345&attempt_id=a2bcbeea-14f8-4b3e-bc7d-371e64cfe460)
+> diff --git a/pkgs/development/mobile/androidenv/androidndk-pkgs.nix b/pkgs/development/mobile/androidenv/androidndk-pkgs.nix
+> @@ -84,6 +84,7 @@ rec {
+>            $out/bin/${targetPlatform.config}-g++ \
+>            -e '130i    extraBefore+=(-Wl,--fix-cortex-a8)' \
+>            -e 's|^(extraBefore=)\(\)$|\1(${builtins.toString flags})|'
+> +        echo "-no-pie" >> $out/nix-support/cc-cflags
 
-Attempted: python3Packages.git-annex-adapter
-
-Partial log (click to expand)
-```
-./nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/lib/python3.6/subprocess.py:766: ResourceWarning: subprocess 1767 is still running
-  ResourceWarning, source=self)
-./nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/lib/python3.6/subprocess.py:766: ResourceWarning: subprocess 1954 is still running
-  ResourceWarning, source=self)
-................
-----------------------------------------------------------------------
-Ran 27 tests in 2.752s
-
-OK
-/nix/store/jp3lnqz8rfqwiw8s57kkxqpjs905439b-python3.6-git-annex-adapter-0.2.0
-```
+/cc @Ericson2314 Is this okay to do globally?
