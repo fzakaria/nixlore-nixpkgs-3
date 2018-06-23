@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Update Geary to 0.12.2 from master
-Date: Fri, 22 Jun 2018 20:50:19 +0000
-Message-ID: <40845.closed.1529700619@nixpkgs.nixlore.dev>
-In-Reply-To: <40845@nixpkgs.nixlore.dev>
-References: <40845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.clustershell: init at 1.8
+Date: Sat, 23 Jun 2018 16:05:58 +0000
+Message-ID: <40959.c399689280@nixpkgs.nixlore.dev>
+In-Reply-To: <40959@nixpkgs.nixlore.dev>
+References: <40959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40845
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40959#issuecomment-399689280
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build python2.pkgs.clustershell python3.pkgs.clustershell
