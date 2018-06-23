@@ -1,36 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cross jobs failing on Hydra
-Date: Sat, 23 Jun 2018 01:11:13 +0000
-Message-ID: <42407@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] libtorrent-rasterbar: 1.1.7 -> 2018-06-19 (Temporary)
+Date: Sat, 23 Jun 2018 01:23:05 +0000
+Message-ID: <42408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42407
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42408
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a meta-issue for tracking failing cross compilation jobs on Hydra. Please help us out and investigate causes and find potential solutions! We want to 18.09 to have great cross compilation support.
+###### Motivation for this change
+9c0ebbe7a36d7296e81d97c85cba35aee7bd8334 did not update the sha256 hash. (properly?)
+Also fails to build anyway when updated.
+Thus why I am opting for a temporary unstable version to take the place of 1.1.7
 
-- [x] [aarch64-musl.nixUnstable.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/aarch64-musl.nixUnstable.x86_64-linux)
-- [ ] [android64.nix.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/android64.nix.x86_64-linux)
-- [ ] [android64.nixUnstable.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/android64.nixUnstable.x86_64-linux)
-- [ ] [crossMingw32.haskell.packages.ghc822.hello.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/crossMingw32.haskell.packages.ghc822.hello.x86_64-linux)
-- [ ] [crossMingw32.haskell.packages.ghcHEAD.hello.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/crossMingw32.haskell.packages.ghcHEAD.hello.x86_64-linux)
-- [x] [crossMingw32.libunistring.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/crossMingw32.libunistring.x86_64-linux)
-- [ ] [crossMingw32.windows.wxMSW.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/crossMingw32.windows.wxMSW.x86_64-linux)
-- [ ] [crossMingwW64.haskell.packages.ghc822.hello.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/crossMingwW64.haskell.packages.ghc822.hello.x86_64-linux)
-- [ ] [crossMingwW64.haskell.packages.ghcHEAD.hello.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/crossMingwW64.haskell.packages.ghcHEAD.hello.x86_64-linux)
-- [x] [crossMingwW64.libunistring.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/crossMingwW64.libunistring.x86_64-linux)
-- [ ] [crossMingwW64.windows.wxMSW.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/crossMingwW64.windows.wxMSW.x86_64-linux)
-- [x] [rpi-musl.haskell.packages.ghcHEAD.hello.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/rpi-musl.haskell.packages.ghcHEAD.hello.x86_64-linux)
-- [x] [rpi-musl.nixUnstable.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/rpi-musl.nixUnstable.x86_64-linux)
-- [x] [rpi.haskell.packages.ghcHEAD.hello.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/rpi.haskell.packages.ghcHEAD.hello.x86_64-linux)
-- [x] [rpi.nixUnstable.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/rpi.nixUnstable.x86_64-linux)
-- [x] [x86_64-musl.haskell.packages.ghc822.hello.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/x86_64-musl.haskell.packages.ghc822.hello.x86_64-linux)
-- [x] [x86_64-musl.haskell.packages.ghcHEAD.hello.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/cross-trunk/x86_64-musl.haskell.packages.ghcHEAD.hello.x86_64-linux)
+###### Things done
 
-The file that lists these is pkgs/top-level/release-cross.nix
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42407
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42408
+base-commit: 9c0ebbe7a36d7296e81d97c85cba35aee7bd8334
