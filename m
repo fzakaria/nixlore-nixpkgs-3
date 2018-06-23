@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tbb: 2018_U4 -> 2018_U5
-Date: Sat, 23 Jun 2018 16:46:56 +0000
-Message-ID: <42447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tbb: 2018_U4 -> 2018_U5
+Date: Sat, 23 Jun 2018 16:46:57 +0000
+Message-ID: <42447.patch.bfe2dfb0f270@nixpkgs.nixlore.dev>
+In-Reply-To: <42447@nixpkgs.nixlore.dev>
+References: <42447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42447/commits/bfe2dfb0f27012086e545b019cfec2c924978db9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 2018_U5 with grep in /nix/store/xhqkrh6rrs3ji21v1rdicm3f50j1ildx-tbb-2018_U5
 - directory tree listing: https://gist.github.com/cfe37285702751a390a4ccdcf83b000e
 - du listing: https://gist.github.com/ef220dc185b398311333a7d43930787a
-
-
-meta.description for tbb is: '"Intel Thread Building Blocks C++ Library"'.
-
-cc @peti @thoughtpolice @dizfer for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout bfe2dfb0f27012086e545b019cfec2c924978db9 && nix-shell --pure -I nixpkgs=. -p tbb
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42447
-base-commit: fc4ab420d98662cf93edeb4bf460c90c1feb7ec8
+ pkgs/development/libraries/tbb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+index b9fba467457e..a7b7f5243fb0 100644
+--- a/pkgs/development/libraries/tbb/default.nix
++++ b/pkgs/development/libraries/tbb/default.nix
+@@ -2,13 +2,13 @@
+ 
+ with stdenv.lib; stdenv.mkDerivation rec {
+   name = "tbb-${version}";
+-  version = "2018_U4";
++  version = "2018_U5";
+ 
+   src = fetchFromGitHub {
+     owner = "01org";
+     repo = "tbb";
+     rev = version;
+-    sha256 = "00y7b4x0blkn0cymnrbh6fw7kp4xcdp4bi14rj33sl1lypawa1j6";
++    sha256 = "080df8h2whnly6n9pslpg07dc9vr0p45gqgy9qijpjvxkjwfkdkp";
+   };
+ 
+   makeFlags = concatStringsSep " " (
