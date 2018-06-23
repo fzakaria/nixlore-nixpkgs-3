@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skribilo: New Package(s)
-Date: Sat, 23 Jun 2018 17:32:53 +0000
-Message-ID: <42122.c399695701@nixpkgs.nixlore.dev>
-In-Reply-To: <42122@nixpkgs.nixlore.dev>
-References: <42122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: fix build
+Date: Sat, 23 Jun 2018 17:37:16 +0000
+Message-ID: <42345.c399695950@nixpkgs.nixlore.dev>
+In-Reply-To: <42345@nixpkgs.nixlore.dev>
+References: <42345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42122#issuecomment-399695701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42345#issuecomment-399695950
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42122&attempt_id=a7f79659-42f5-4518-be90-c58afd35ab30)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42345&attempt_id=a408f57b-9596-44c2-8494-1fe552082423)
 
-Attempted: guile-reader, skribilo
+Attempted: python3Packages.git-annex-adapter
 
 Partial log (click to expand)
 ```
-'+fp' is not a recognized feature for this target (ignoring feature)
-'+fp' is not a recognized feature for this target (ignoring feature)
-'+fp' is not a recognized feature for this target (ignoring feature)
-'+fp' is not a recognized feature for this target (ignoring feature)
-building of '/nix/store/dg2pvfrix309y9a0g7s3c6b73bbr7cfn-rustc-1.26.2.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/ah31wymnqi4ay1hii5qzjixv3dsgxbxg-cargo-1.26.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/f2z65102789iiwnj4m491dz836ap3sn0-librsvg-2.42.4.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/izvnbsbffp20cq9qs2swn8pq74m04nmb-imagemagick-6.9.9-34.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/9i9n5bangdv79h06l7p3dqa7n15k89i3-skribilo-0.9.4.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/9i9n5bangdv79h06l7p3dqa7n15k89i3-skribilo-0.9.4.drv', '/nix/store/y6d11m2y8qdx6rwybhrshkc6kdc1lqs8-guile-reader-0.6.2.drv' failed
+patching script interpreter paths in /nix/store/zxbqqy2h13fwgmk8dns4r69kmmr83xqy-zip-archive-0.3.2.5
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/ssc292z3phz326yky2dzr129pf9zcg2h-zip-archive-0.3.2.5-doc
+cannot build derivation '/nix/store/40klwmlaga0cv78jiwix9ic23ws4riqk-pandoc-2.1.2.drv': 4 dependencies couldn't be built
+building '/nix/store/3l3rxplf34fr5fvxnkvha0d7ig1hvdwy-utillinux-compat-1003.1-2008.drv'...
+cannot build derivation '/nix/store/2zabn04m00inivdpxj81cqvwk9hlw8i9-bup-0.29.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/r2waz58pi2mjzsv5chnqjfn2jbz3fn5i-git-annex-6.20180529.drv': 35 dependencies couldn't be built
+created 10 symlinks in user environment
+cannot build derivation '/nix/store/ynbwpy0rghxzmfjz24980cnkk2ajq9nx-python3.6-git-annex-adapter-0.2.0.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/ynbwpy0rghxzmfjz24980cnkk2ajq9nx-python3.6-git-annex-adapter-0.2.0.drv' failed
 ```
