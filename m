@@ -1,15 +1,15 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: crontab not able to read a user crontab from a file
-Date: Thu, 26 Apr 2018 10:20:09 +0000
-Message-ID: <7730.c384589262@nixpkgs.nixlore.dev>
-In-Reply-To: <7730@nixpkgs.nixlore.dev>
-References: <7730@nixpkgs.nixlore.dev>
+Subject: Re: openvpn service waits a long time and fails
+Date: Sat, 23 Jun 2018 22:41:23 +0000
+Message-ID: <7703.c399715209@nixpkgs.nixlore.dev>
+In-Reply-To: <7703@nixpkgs.nixlore.dev>
+References: <7703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7730#issuecomment-384589262
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7703#issuecomment-399715209
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is that if `crontab` does not find the `EDITOR` env var, it falls back to `vi` (that's hard coded in the `crontab` binary)
+triage: still a problem?
