@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Xaw3d: 1.6.2 -> 1.6.3
-Date: Sat, 23 Jun 2018 11:15:46 +0000
-Message-ID: <42417.c399667148@nixpkgs.nixlore.dev>
-In-Reply-To: <42417@nixpkgs.nixlore.dev>
-References: <42417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/npm: add `npm` to the system closure by default
+Date: Sat, 23 Jun 2018 11:16:32 +0000
+Message-ID: <42420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42417#issuecomment-399667148
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42420
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42417&attempt_id=93b82ce3-a1b7-4ed3-bb4e-fc532389a07f)
+###### Motivation for this change
 
-Attempted: Xaw3d
+Similar to #42410, when I enable a program I want to have it available globally.
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/libXaw3d-1.6.3'
-make[1]: Leaving directory '/build/libXaw3d-1.6.3'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wfm24n8yw1q4l51crsvyavxa9gh8s1q4-Xaw3d-1.6.3
-shrinking /nix/store/wfm24n8yw1q4l51crsvyavxa9gh8s1q4-Xaw3d-1.6.3/lib/libXaw3d.so.8.0.0
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wfm24n8yw1q4l51crsvyavxa9gh8s1q4-Xaw3d-1.6.3/lib
-patching script interpreter paths in /nix/store/wfm24n8yw1q4l51crsvyavxa9gh8s1q4-Xaw3d-1.6.3
-checking for references to /build in /nix/store/wfm24n8yw1q4l51crsvyavxa9gh8s1q4-Xaw3d-1.6.3...
-/nix/store/wfm24n8yw1q4l51crsvyavxa9gh8s1q4-Xaw3d-1.6.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42420
+base-commit: 59daa4fd629f7e6547bdff047d9759c353f29067
