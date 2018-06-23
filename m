@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document GTK3 app dependencies
-Date: Thu, 22 Mar 2018 17:16:16 +0000
-Message-ID: <4369.closed.1521738976@nixpkgs.nixlore.dev>
-In-Reply-To: <4369@nixpkgs.nixlore.dev>
-References: <4369@nixpkgs.nixlore.dev>
+Subject: Re: libdbus calls the wrong dbus-launch binary (was gnome-keyring-daemon[1898]: couldn't connect to dbus session bus)
+Date: Sat, 23 Jun 2018 18:21:35 +0000
+Message-ID: <4414.c399698720@nixpkgs.nixlore.dev>
+In-Reply-To: <4414@nixpkgs.nixlore.dev>
+References: <4414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4369
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4414#issuecomment-399698720
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+triage: what’s the status of this?
