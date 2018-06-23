@@ -1,27 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Even more android fixes
-Date: Sat, 23 Jun 2018 17:43:21 +0000
-Message-ID: <42412.rc197618450@nixpkgs.nixlore.dev>
-In-Reply-To: <42412.rc197616929@nixpkgs.nixlore.dev>
-References: <42412@nixpkgs.nixlore.dev> <42412.rc197616929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] llvmPackages_{38,39}: musl compat, minor cleanup
+Date: Sat, 23 Jun 2018 17:43:49 +0000
+Message-ID: <42452.rc197618464@nixpkgs.nixlore.dev>
+In-Reply-To: <42452.rc197618119@nixpkgs.nixlore.dev>
+References: <42452@nixpkgs.nixlore.dev> <42452.rc197618119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#discussion_r197618450
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42452#discussion_r197618464
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
-> @@ -1,15 +1,18 @@
-> [...]
->  
-> -  preConfigure = stdenv.lib.optionalString stdenv.hostPlatform.isiOS ''
-> +  preConfigure = lib.optionalString stdenv.hostPlatform.isiOS ''
->      sed -i 's/darwin\*/ios\*/g' configure libcharset/configure
->    '';
->  
-> -  configureFlags = stdenv.lib.optionals enableStatic [ "--enable-static" "--disable-shared" ];
-> +  configureFlags = lib.optional enableStatic "--enable-static"
+> diff --git a/pkgs/development/compilers/llvm/3.8/llvm.nix b/pkgs/development/compilers/llvm/3.8/llvm.nix
+> @@ -81,6 +85,14 @@ in stdenv.mkDerivation rec {
+>      ++ stdenv.lib.optionals ( isDarwin) [
+>      "-DLLVM_ENABLE_LIBCXX=ON"
+>      "-DCAN_TARGET_i386=false"
+> +  ] ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
+> +    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
 
-Sounds good
+I would too -- but previously was asked to keep them musl-only for now so I was following along here.  How about I make a new PR doing this across LLVM versions containing this?
