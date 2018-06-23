@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtorrentRasterbar: fix build, restructure
-Date: Sat, 23 Jun 2018 18:19:31 +0000
-Message-ID: <42409.c399698597@nixpkgs.nixlore.dev>
-In-Reply-To: <42409@nixpkgs.nixlore.dev>
-References: <42409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snes9x-gtk: 1.56.1 -> 1.56.2
+Date: Sat, 23 Jun 2018 18:20:36 +0000
+Message-ID: <42446.c399698661@nixpkgs.nixlore.dev>
+In-Reply-To: <42446@nixpkgs.nixlore.dev>
+References: <42446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42409#issuecomment-399698597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42446#issuecomment-399698661
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42409&attempt_id=9f5fe031-81ce-4dd6-ab4c-071f1f19247d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42446&attempt_id=8ff8dc12-2bdc-47af-af65-1310ab9479d1)
 
-Attempted: libtorrentRasterbar
+Attempted: snes9x-gtk
 
 Partial log (click to expand)
 ```
-vc_status=1
-vc_variable=AUTOMAKE
-found
-./autotool.sh: fork: Resource temporarily unavailable
- Checking for libtool >= ...
-   testing libtoolize...  not found.
-  testing glibtoolize...  not found.
-***Error***: libtool >=  not found.
-builder for '/nix/store/2i2h0pc15dxkzxpzzkhi5wfxbyj7l65x-libtorrent-rasterbar-1.1.7.drv' failed with exit code 1
-[31;1merror:[0m build of '/nix/store/2i2h0pc15dxkzxpzzkhi5wfxbyj7l65x-libtorrent-rasterbar-1.1.7.drv' failed
+glibPreFixupPhase
+post-installation fixup
+Wrapping program /nix/store/dwkaz8igww0j8mvlvbmmia9dqn1zfi4r-snes9x-gtk-1.56.2/bin/snes9x-gtk
+shrinking RPATHs of ELF executables and libraries in /nix/store/dwkaz8igww0j8mvlvbmmia9dqn1zfi4r-snes9x-gtk-1.56.2
+shrinking /nix/store/dwkaz8igww0j8mvlvbmmia9dqn1zfi4r-snes9x-gtk-1.56.2/bin/.snes9x-gtk-wrapped
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dwkaz8igww0j8mvlvbmmia9dqn1zfi4r-snes9x-gtk-1.56.2/bin
+patching script interpreter paths in /nix/store/dwkaz8igww0j8mvlvbmmia9dqn1zfi4r-snes9x-gtk-1.56.2
+checking for references to /build in /nix/store/dwkaz8igww0j8mvlvbmmia9dqn1zfi4r-snes9x-gtk-1.56.2...
+/nix/store/dwkaz8igww0j8mvlvbmmia9dqn1zfi4r-snes9x-gtk-1.56.2
 ```
