@@ -1,36 +1,37 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "python: jupyterlab_launcher: 0.10.5 -> 0.11.0"
-Date: Sat, 23 Jun 2018 15:55:47 +0000
-Message-ID: <42442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python: jupyterlab_launcher: 0.10.5 -> 0.11.0"
+Date: Sat, 23 Jun 2018 15:55:48 +0000
+Message-ID: <42442.patch.06932b25f366@nixpkgs.nixlore.dev>
+In-Reply-To: <42442@nixpkgs.nixlore.dev>
+References: <42442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42442/commits/06932b25f366c8ba23a1f4edeb3e5e96bb3fbe42
 X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reverts commit a4404adbcb15403b480070118809cad486398577.
-
-###### Motivation for this change
-
-Upgrade was part of the mass-upgrade in #41894 but this launcher version is not compatible with the latest released jupyterlab.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jupyterlab_launcher/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42442
-base-commit: 19ef534fbb044f2b95e0043c6e0f8b582d94952b
+diff --git a/pkgs/development/python-modules/jupyterlab_launcher/default.nix b/pkgs/development/python-modules/jupyterlab_launcher/default.nix
+index 5bbc36f53dfe..f316fe10563d 100644
+--- a/pkgs/development/python-modules/jupyterlab_launcher/default.nix
++++ b/pkgs/development/python-modules/jupyterlab_launcher/default.nix
+@@ -1,11 +1,11 @@
+ { lib, buildPythonPackage, fetchPypi, jsonschema, notebook }:
+ buildPythonPackage rec {
+   pname = "jupyterlab_launcher";
+-  version = "0.11.0";
++  version = "0.10.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2eea0cc95b312e136e6e5abc64e2e62baaeca493cd32f553c2205f79e01c0423";
++    sha256 = "1v1ir182zm2dl14lqvqjhx2x40wnp0i32n6rldxnm1allfpld1n7";
+   };
+ 
+   propagatedBuildInputs = [
