@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: fix build
-Date: Sat, 23 Jun 2018 17:37:16 +0000
-Message-ID: <42345.c399695950@nixpkgs.nixlore.dev>
-In-Reply-To: <42345@nixpkgs.nixlore.dev>
-References: <42345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig-proxy: 2.6.2 -> 2.6.3
+Date: Sat, 23 Jun 2018 17:38:39 +0000
+Message-ID: <42441.c399696021@nixpkgs.nixlore.dev>
+In-Reply-To: <42441@nixpkgs.nixlore.dev>
+References: <42441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42345#issuecomment-399695950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42441#issuecomment-399696021
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42345&attempt_id=a408f57b-9596-44c2-8494-1fe552082423)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42441&attempt_id=b953602a-2622-491c-8a4b-92c20240b522)
 
-Attempted: python3Packages.git-annex-adapter
+Attempted: xmrig-proxy
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/zxbqqy2h13fwgmk8dns4r69kmmr83xqy-zip-archive-0.3.2.5
-strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/ssc292z3phz326yky2dzr129pf9zcg2h-zip-archive-0.3.2.5-doc
-cannot build derivation '/nix/store/40klwmlaga0cv78jiwix9ic23ws4riqk-pandoc-2.1.2.drv': 4 dependencies couldn't be built
-building '/nix/store/3l3rxplf34fr5fvxnkvha0d7ig1hvdwy-utillinux-compat-1003.1-2008.drv'...
-cannot build derivation '/nix/store/2zabn04m00inivdpxj81cqvwk9hlw8i9-bup-0.29.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/r2waz58pi2mjzsv5chnqjfn2jbz3fn5i-git-annex-6.20180529.drv': 35 dependencies couldn't be built
-created 10 symlinks in user environment
-cannot build derivation '/nix/store/ynbwpy0rghxzmfjz24980cnkk2ajq9nx-python3.6-git-annex-adapter-0.2.0.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/ynbwpy0rghxzmfjz24980cnkk2ajq9nx-python3.6-git-annex-adapter-0.2.0.drv' failed
+/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash: fork: retry: Resource temporarily unavailable
+/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash: fork: Resource temporarily unavailable
+make[2]: *** [Makefile:415: all-recursive] Error 254
+make[2]: Leaving directory '/private/tmp/nix-build-libmicrohttpd-0.9.59.drv-0/libmicrohttpd-0.9.59/src'
+make[1]: *** [Makefile:546: all-recursive] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-libmicrohttpd-0.9.59.drv-0/libmicrohttpd-0.9.59'
+make: *** [Makefile:451: all] Error 2
+builder for '/nix/store/zhxivwz1sys7r3y40nywhsmi8wjdy139-libmicrohttpd-0.9.59.drv' failed with exit code 2
+cannot build derivation '/nix/store/fng5v4iq59ad8dlx7brwvdq6d26s163j-xmrig-proxy-2.6.3.drv': 1 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/fng5v4iq59ad8dlx7brwvdq6d26s163j-xmrig-proxy-2.6.3.drv' failed
 ```
