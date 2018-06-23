@@ -1,46 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm4: unconditionally set triples, not just on musl.
-Date: Sat, 23 Jun 2018 19:12:07 +0000
-Message-ID: <42456.patch.0ac09be2959c@nixpkgs.nixlore.dev>
-In-Reply-To: <42456@nixpkgs.nixlore.dev>
-References: <42456@nixpkgs.nixlore.dev>
+Subject: Re: Cross jobs failing on Hydra
+Date: Sat, 23 Jun 2018 19:14:15 +0000
+Message-ID: <42407.c399701994@nixpkgs.nixlore.dev>
+In-Reply-To: <42407@nixpkgs.nixlore.dev>
+References: <42407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42456/commits/0ac09be2959c7c9c12d799be8d5a19f6132b8464
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42407#issuecomment-399701994
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split off from #42454 as requested.
----
- pkgs/development/compilers/llvm/4/llvm.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Also @Ericson2314 do you think we could add at least 1 cross compiled NixOS to release-cross.nix? It would add a little bit of cost but it is the ultimate test of whether our cross toolchain actually works.
 
-diff --git a/pkgs/development/compilers/llvm/4/llvm.nix b/pkgs/development/compilers/llvm/4/llvm.nix
-index a371296db326..eb1b3db4023c 100644
---- a/pkgs/development/compilers/llvm/4/llvm.nix
-+++ b/pkgs/development/compilers/llvm/4/llvm.nix
-@@ -100,6 +100,10 @@ in stdenv.mkDerivation (rec {
-     "-DLLVM_ENABLE_FFI=ON"
-     "-DLLVM_ENABLE_RTTI=ON"
-     "-DCOMPILER_RT_INCLUDE_TESTS=OFF" # FIXME: requires clang source code
-+
-+    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
-+    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
-+    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
-   ]
-   ++ stdenv.lib.optional enableSharedLibraries
-     "-DLLVM_LINK_LLVM_DYLIB=ON"
-@@ -115,11 +119,6 @@ in stdenv.mkDerivation (rec {
-   ++ stdenv.lib.optionals (isDarwin) [
-     "-DLLVM_ENABLE_LIBCXX=ON"
-     "-DCAN_TARGET_i386=false"
--  ]
--  ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
--    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
--    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
-   ];
- 
-   postBuild = ''
+I also want to merge release-cross.nix into release.nix so that we can hold up the channel when someone accidentally cross break cross but that first requires it to work in the first place.
