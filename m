@@ -1,21 +1,18 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-du: 0.1.2 -> 0.2.0
-Date: Sat, 23 Jun 2018 13:49:22 +0000
-Message-ID: <42395.c399679782@nixpkgs.nixlore.dev>
-In-Reply-To: <42395@nixpkgs.nixlore.dev>
-References: <42395@nixpkgs.nixlore.dev>
+Subject: Re: Cross jobs failing on Hydra
+Date: Sat, 23 Jun 2018 13:50:38 +0000
+Message-ID: <42407.c399679853@nixpkgs.nixlore.dev>
+In-Reply-To: <42407@nixpkgs.nixlore.dev>
+References: <42407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42395#issuecomment-399679782
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42407#issuecomment-399679853
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error is the following:
-```
-error: reading from file: No such process
-```
-I fixed it in https://github.com/NixOS/nix/pull/2223 and https://github.com/NixOS/nix/pull/2234
-I had only encountered it when building on travis, so I thought this would be fine. Apparently I was wrong...
-I see two ways out: overriding nix with the patches of this PR just for nix-du like this https://github.com/symphorien/nix-du/blob/4d59d8105a7526c25c4b1ce383741384674c5f8b/test.nix#L2-L16, or advancing nixUnstable to current master and building nix-du with this nix. What do you think ?
+The nixUnstable fails on armv7l (muslpi) and aarch64:
+* same error building against glibc vs musl
+* I guess there's no support for fcontext (boost context asm bits) on these platforms? Or maybe there is but it fails to recognize our triples or something?
+* We may be able to build with BOOST_USE_UCONTEXT as a workaround, although that's known slower (and perhaps might have other implications, I'm not sure).  I don't know if there's a good way for these flags to be neatly propagated-- so downstream users automagically use the same flags used to build boost...?
