@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcircuit: 3.9.73 -> 3.10.10
-Date: Sat, 23 Jun 2018 11:04:18 +0000
-Message-ID: <42418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcircuit: 3.9.73 -> 3.10.10
+Date: Sat, 23 Jun 2018 11:04:19 +0000
+Message-ID: <42418.patch.184f754fb92f@nixpkgs.nixlore.dev>
+In-Reply-To: <42418@nixpkgs.nixlore.dev>
+References: <42418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42418/commits/184f754fb92f5fb890c3addc6260908d1c073364
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,29 @@ These checks were done:
 - found 3.10.10 with grep in /nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10
 - directory tree listing: https://gist.github.com/1f8753adc5ffc9a253cb223072cffcd2
 - du listing: https://gist.github.com/50dbec8988a1f5476256dfab53d165cd
-
-
-meta.description for xcircuit is: '"Generic drawing program tailored to circuit diagrams"'.
-
-cc @spacefrogg for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 184f754fb92f5fb890c3addc6260908d1c073364 && nix-shell --pure -I nixpkgs=. -p xcircuit
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42418
-base-commit: 59daa4fd629f7e6547bdff047d9759c353f29067
+ pkgs/applications/science/electronics/xcircuit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/xcircuit/default.nix b/pkgs/applications/science/electronics/xcircuit/default.nix
+index ba2a170e6255..f376fc818c6f 100644
+--- a/pkgs/applications/science/electronics/xcircuit/default.nix
++++ b/pkgs/applications/science/electronics/xcircuit/default.nix
+@@ -2,7 +2,7 @@
+ , cairo, ghostscript, ngspice, tcl, tk, xorg, zlib }:
+ 
+ let
+-  version = "3.9.73";
++  version = "3.10.10";
+   name = "xcircuit-${version}";
+   inherit (stdenv.lib) getBin;
+ 
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://opencircuitdesign.com/xcircuit/archive/${name}.tgz";
+-    sha256 = "1kj9hayipplzm4960kx48vxddqj154qnxkccaqj9cnkp62b7q3jg";
++    sha256 = "0fd5ycrlnk7jq34hlanhjs1pj2skd4qmm0shidigcrw0q5gc39pa";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook automake pkgconfig ];
