@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-forecastio: init at 1.4.0
-Date: Sat, 23 Jun 2018 16:03:48 +0000
-Message-ID: <42052.r131398872@nixpkgs.nixlore.dev>
-In-Reply-To: <42052@nixpkgs.nixlore.dev>
-References: <42052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] meguca: 2018-05-26 -> 2018-06-11
+Date: Sat, 23 Jun 2018 20:13:53 +0000
+Message-ID: <41823.c399705781@nixpkgs.nixlore.dev>
+In-Reply-To: <41823@nixpkgs.nixlore.dev>
+References: <41823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42052#pullrequestreview-131398872
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41823#issuecomment-399705781
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+cc @matthewbauer @Mic92 @yegortimoshenko
