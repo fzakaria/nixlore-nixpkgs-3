@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skribilo: New Package(s)
-Date: Sat, 23 Jun 2018 14:01:57 +0000
-Message-ID: <42122.r131395419@nixpkgs.nixlore.dev>
-In-Reply-To: <42122@nixpkgs.nixlore.dev>
-References: <42122@nixpkgs.nixlore.dev>
+Subject: Re: Cross jobs failing on Hydra
+Date: Sat, 23 Jun 2018 14:02:07 +0000
+Message-ID: <42407.c399680510@nixpkgs.nixlore.dev>
+In-Reply-To: <42407@nixpkgs.nixlore.dev>
+References: <42407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42122#pullrequestreview-131395419
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42407#issuecomment-399680510
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+update: for some reason the "toolset" argument isn't evaluating the way we expect it to-- it defaults to "if <usingclang> then "clang" else <if cross and using gcc> then "gcc-cross" else null", but it seems to be null anyway--in fact inserting a trace shows it doesn't get evaluated anyway?
 
-LGTM, just minor style nits
+Perhaps due to the way things are chained from the other files into `generic.nix`?
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+No idea what happens if we set "toolset=gcc-cross" as this looks like we intend to do, but seems like a good place to start investigating.... :)
