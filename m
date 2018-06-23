@@ -1,86 +1,68 @@
 From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] lutris: Add more dependencies, minor improvements
-Date: Sat, 23 Jun 2018 01:23:09 +0000
-Message-ID: <42408.patch.8a63b5faccef@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] dumb: init at 2.0.3
+Date: Sat, 23 Jun 2018 01:23:10 +0000
+Message-ID: <42408.patch.e34cfa826b87@nixpkgs.nixlore.dev>
 In-Reply-To: <42408@nixpkgs.nixlore.dev>
 References: <42408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42408/commits/8a63b5faccefc84aeb02cca7ba16743bd53311fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42408/commits/e34cfa826b8781bfba80d83b9d3c9b2b12224d28
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/lutris/default.nix | 37 ++++++++++++-----------
- 1 file changed, 19 insertions(+), 18 deletions(-)
+ pkgs/misc/dumb/default.nix      | 29 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/misc/dumb/default.nix
 
-diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-index 9dac4ea14243..8f50e52ff106 100644
---- a/pkgs/applications/misc/lutris/default.nix
-+++ b/pkgs/applications/misc/lutris/default.nix
-@@ -1,14 +1,28 @@
--{ stdenv, buildFHSUserEnv, makeDesktopItem, fetchFromGitHub, python3, gtk3
--, gobjectIntrospection, wrapGAppsHook, xterm }:
-+{ stdenv, pkgs, buildFHSUserEnv, makeDesktopItem, fetchFromGitHub
-+, wrapGAppsHook, python3 }:
- 
- let
--  inherit (python3.pkgs) buildPythonApplication pyyaml pygobject3 pyxdg evdev;
-+  inherit (python3.pkgs) buildPythonApplication evdev pyyaml pyxdg pygobject3
-+    dbus-python;
+diff --git a/pkgs/misc/dumb/default.nix b/pkgs/misc/dumb/default.nix
+new file mode 100644
+index 000000000000..36f6ca5b8c0c
+--- /dev/null
++++ b/pkgs/misc/dumb/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, cmake, allegro, SDL2 }:
 +
-+  deps = with pkgs; with xorg; [
-+    stdenv.cc.cc gtk2 gtk3 gobjectIntrospection gdk_pixbuf cairo glib pango zlib
-+    openssl python3 polkit wine desktop-file-utils hicolor-icon-theme cabextract
-+    evdev pyxdg pyyaml pygobject3 dbus-python sqlite xrandr xterm libX11 libGL
-+    libXrandr libxml2 SDL alsaLib dbus pulseaudio harfbuzz freetype psmisc atk
-+    bluez ffmpeg libao libGLU_combined pcre gettext libpthreadstubs libXext
-+    libXxf86vm libXinerama libSM readline openal libXdmcp portaudio libusb
-+    libevdev curl qt5.qtbase vulkan-loader libpulseaudio graphite2 libsndfile
++stdenv.mkDerivation rec {
++  name = "dumb-${version}";
++  version = "2.0.3";
++  enableParallelBuilding = true;
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ allegro SDL2 ];
++
++  src = fetchFromGitHub {
++    owner = "kode54";
++    repo = "dumb";
++    rev = version;
++    sha256 = "1cnq6rb14d4yllr0yi32p9jmcig8avs3f43bvdjrx4r1mpawspi6";
++  };
++
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE='Release'"
++    "-DBUILD_EXAMPLES='OFF'"
 +  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/kode54/dumb";
++    description = "Module/tracker based music format parser and player library";
++    license = licenses.free;  # Derivative of GPL
++    maintainers = with maintainers; [ chiiruno ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5064c671e7bf..80a26b9cc7d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20815,6 +20815,8 @@ with pkgs;
  
-   lutris = buildPythonApplication rec {
-     name = "lutris-${version}";
-     version = "v0.4.18";
-     enableParallelBuilding = true;
-     nativeBuildInputs = [ wrapGAppsHook ];
-+    propagatedBuildInputs = deps;
-+    fullPath = stdenv.lib.makeLibraryPath deps;
-+    preConfigure = "export HOME=$PWD";
+   dpkg = callPackage ../tools/package-management/dpkg { };
  
-     src = fetchFromGitHub {
-       owner = "lutris";
-@@ -17,17 +31,8 @@ let
-       sha256 = "1pgvk3qaaph1dlkrc5cq2jifr3yqlhnqsfa0wkaqzssh9acd5q9b";
-     };
++  dumb = callPackage ../misc/dumb { };
++
+   ekiga = newScope pkgs.gnome2 ../applications/networking/instant-messengers/ekiga { };
  
--    propagatedBuildInputs = [
--      pyyaml pygobject3 pyxdg evdev gtk3 gobjectIntrospection xterm
--    ];
--
--    postConfigure = ''
--      export HOME=$PWD
--      sed -i "/import traceback/a import gi\ngi.require_version('Gtk', '3.0')" \
--        lutris/util/system.py
--    '';
--
-     makeWrapperArgs = [
-+      "--prefix LD_LIBRARY_PATH : ${fullPath}:$out/lib"
-       "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
-       "--prefix XDG_DATA_DIRS : $out/share"
-       "--suffix XDG_DATA_DIRS : $XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-@@ -55,11 +60,7 @@ let
- in buildFHSUserEnv rec {
-   name = "lutris";
-   runScript = "lutris";
--
--  targetPkgs = pkgs: with pkgs; with xorg; [
--    lutris wine xrandr xterm libX11 libXrandr libGL gtk2 gdk_pixbuf cairo pango
--    glib libxml2 SDL alsaLib dbus pulseaudio zlib harfbuzz freetype psmisc
--  ];
-+  targetPkgs = pkgs: [ lutris ];
- 
-   extraInstallCommands = ''
-     mkdir -p $out/share/applications
+   emulationstation = callPackage ../misc/emulators/emulationstation {
