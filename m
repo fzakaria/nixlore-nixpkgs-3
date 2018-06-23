@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libtorrentRasterbar: fix build, restructure
-Date: Sat, 23 Jun 2018 05:34:10 +0000
-Message-ID: <42409.c399634233@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jun 2018 05:35:30 +0000
+Message-ID: <42409.r131385552@nixpkgs.nixlore.dev>
 In-Reply-To: <42409@nixpkgs.nixlore.dev>
 References: <42409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42409#issuecomment-399634233
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42409#pullrequestreview-131385552
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42409&attempt_id=1d376127-6e43-4149-bee1-717479ac5141)
+Changes requested.
 
-Attempted: libtorrentRasterbar
+Thank you for working on this!
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7
-shrinking /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7/lib/python2.7/site-packages/libtorrent.so
-shrinking /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7/lib/libtorrent-rasterbar.so.9.0.0
-strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7/lib
-patching script interpreter paths in /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7
-checking for references to /build in /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7...
-/nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7
-```
+There are a few nitpicks from my side:
+
+- Please split the build fix and the change in structure (formattedVersion moved, fetchFromGitHub, …) into separated commits
+- Change the commit format so it does follow our guidelines. The messages (for this package) should start with `libtorrentRasterbar` since that is the name within `all-packages.nix`.
