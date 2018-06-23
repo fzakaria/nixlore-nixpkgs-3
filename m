@@ -1,146 +1,60 @@
 From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] lutris: Add more dependencies, restructure
-Date: Sat, 23 Jun 2018 01:23:11 +0000
-Message-ID: <42408.patch.b72a72733930@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] sndio: init at 1.2.0
+Date: Sat, 23 Jun 2018 01:23:12 +0000
+Message-ID: <42408.patch.19d70bffc053@nixpkgs.nixlore.dev>
 In-Reply-To: <42408@nixpkgs.nixlore.dev>
 References: <42408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42408/commits/b72a72733930fefc1a4f2193ad5c615b751ce9eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42408/commits/19d70bffc05315a05df59a875feb147a6b2cf2a0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/lutris/default.nix | 91 +++++++++++++++++------
- 1 file changed, 69 insertions(+), 22 deletions(-)
+ pkgs/misc/sndio/default.nix     | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/misc/sndio/default.nix
 
-diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-index 8f50e52ff106..3903fcbec01c 100644
---- a/pkgs/applications/misc/lutris/default.nix
-+++ b/pkgs/applications/misc/lutris/default.nix
-@@ -1,28 +1,56 @@
--{ stdenv, pkgs, buildFHSUserEnv, makeDesktopItem, fetchFromGitHub
--, wrapGAppsHook, python3 }:
-+{ stdenv, pkgs, buildFHSUserEnv, makeDesktopItem, fetchFromGitHub, fetchpatch
-+, wrapGAppsHook, python2Packages, python3Packages }:
+diff --git a/pkgs/misc/sndio/default.nix b/pkgs/misc/sndio/default.nix
+new file mode 100644
+index 000000000000..957acbaa4068
+--- /dev/null
++++ b/pkgs/misc/sndio/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, alsaLib }:
++
++stdenv.mkDerivation rec {
++  name = "sndio-${version}";
++  version = "1.2.0";
++  enableParallelBuilding = true;
++  buildInputs = [ alsaLib ];
++
++  src = fetchurl {
++    url = "http://www.sndio.org/sndio-${version}.tar.gz";
++    sha256 = "1p3cw7s6ylmvafbf9a5w5bkh3cy4s1d73hdh0i24m441jhc8x05r";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = "http://www.sndio.org";
++    description = "Small audio and MIDI framework part of the OpenBSD project";
++    license = licenses.isc;
++    maintainers = with maintainers; [ chiiruno ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 80a26b9cc7d4..3bbb71441115 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21121,6 +21121,8 @@ with pkgs;
  
- let
--  inherit (python3.pkgs) buildPythonApplication evdev pyyaml pyxdg pygobject3
--    dbus-python;
--
--  deps = with pkgs; with xorg; [
--    stdenv.cc.cc gtk2 gtk3 gobjectIntrospection gdk_pixbuf cairo glib pango zlib
--    openssl python3 polkit wine desktop-file-utils hicolor-icon-theme cabextract
--    evdev pyxdg pyyaml pygobject3 dbus-python sqlite xrandr xterm libX11 libGL
--    libXrandr libxml2 SDL alsaLib dbus pulseaudio harfbuzz freetype psmisc atk
--    bluez ffmpeg libao libGLU_combined pcre gettext libpthreadstubs libXext
--    libXxf86vm libXinerama libSM readline openal libXdmcp portaudio libusb
--    libevdev curl qt5.qtbase vulkan-loader libpulseaudio graphite2 libsndfile
-+  qt5Deps = with pkgs; with qt5; [ qtbase qtmultimedia ];
-+  gnome2Deps = with pkgs; with gnome2; [ libglade gtkglext ];
-+  gnome3Deps = with pkgs; with gnome3; [ zenity ];
-+  python2Deps = with pkgs; with python2Packages; [ pygtk ];
-+
-+  python3Deps = with pkgs; with python3Packages; [
-+    evdev pyyaml pyxdg pygobject3 pyqt5 dbus-python
-+  ];
-+
-+  xorgDeps = with pkgs; with xorg; [
-+    libX11 libXrender libXrandr libxcb libXmu libpthreadstubs libXext libXdmcp
-+    libXxf86vm libXinerama libSM xrandr
-   ];
+   sam-ba = callPackage ../tools/misc/sam-ba { };
  
--  lutris = buildPythonApplication rec {
-+  deps = with pkgs; [
-+    # Common
-+    libGL libGLU_combined libsndfile libtheora libogg libvorbis libopus libGLU
-+    libpcap libpulseaudio libao libusb libevdev libudev libgcrypt libxml2 libusb
-+    zlib alsaLib glib zziplib keyutils bash cabextract freetype curl unzip dbus
-+    coreutils readline SDL SDL2 graphite2 gtk2 gtk3
++  sndio = callPackage ../misc/sndio { };
 +
-+    # Lutris
-+    gobjectIntrospection gdk_pixbuf pango openssl sqlite xterm
-+
-+    # Adventure Game Studio
-+    allegro dumb
-+
-+    # Desmume
-+    lua agg soundtouch openal desktop-file-utils pangox_compat atk
-+
-+    # DGen
-+    # TODO: libarchive is broken
-+
-+    # Dolphin
-+    bluez ffmpeg gettext portaudio wxGTK30 miniupnpc mbedtls lzo sfml gsm
-+    wavpack gnutls-kdh orc nettle gmp pcre vulkan-loader
-+
-+    # WINE
-+    wine perl which p7zip gnused gnugrep
-+  ] ++ qt5Deps
-+    ++ gnome2Deps
-+    ++ gnome3Deps
-+    ++ python2Deps
-+    ++ python3Deps
-+    ++ xorgDeps;
-+
-+  lutris = python3Packages.buildPythonApplication rec {
-     name = "lutris-${version}";
-     version = "v0.4.18";
--    enableParallelBuilding = true;
--    nativeBuildInputs = [ wrapGAppsHook ];
--    propagatedBuildInputs = deps;
--    fullPath = stdenv.lib.makeLibraryPath deps;
--    preConfigure = "export HOME=$PWD";
+   opkg = callPackage ../tools/package-management/opkg { };
  
-     src = fetchFromGitHub {
-       owner = "lutris";
-@@ -31,6 +59,18 @@ let
-       sha256 = "1pgvk3qaaph1dlkrc5cq2jifr3yqlhnqsfa0wkaqzssh9acd5q9b";
-     };
- 
-+    patches = [(fetchpatch {
-+      url = "https://github.com/lutris/lutris/commit/403a83e18690511cb723f883254c86081870f050.patch";
-+      sha256 = "1zc45jgaqvpqgr6f9mkqzcwx48lffrjkp7zfk0fz4l2a05jim6hm";
-+    })];
-+
-+    enableParallelBuilding = true;
-+    nativeBuildInputs = [ wrapGAppsHook ];
-+    propagatedBuildInputs = deps;
-+    python2Path = python2Deps;
-+    fullPath = stdenv.lib.makeLibraryPath deps;
-+    preConfigure = "export HOME=$PWD";
-+
-     makeWrapperArgs = [
-       "--prefix LD_LIBRARY_PATH : ${fullPath}:$out/lib"
-       "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
-@@ -38,6 +78,12 @@ let
-       "--suffix XDG_DATA_DIRS : $XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-     ];
- 
-+    postInstall = ''
-+      mkdir -p $out/lib
-+      ln -sf ${pkgs.gsm}/lib/libgsm.so $out/lib/libgsm.so.1
-+      mv $out/bin/lutris $out/bin/lutris-${version}
-+    '';
-+
-     meta = with stdenv.lib; {
-       homepage = "https://lutris.net";
-       description = "Open Source gaming platform for GNU/Linux";
-@@ -59,11 +105,12 @@ let
-   };
- in buildFHSUserEnv rec {
-   name = "lutris";
--  runScript = "lutris";
-+  runScript = "lutris-${lutris.version}";
-   targetPkgs = pkgs: [ lutris ];
- 
-   extraInstallCommands = ''
--    mkdir -p $out/share/applications
--    cp ${desktopItem}/share/applications/* $out/share/applications
-+    mkdir -p $out/share
-+    cp -r ${desktopItem}/share/applications $out/share
-+    ln -sf ${lutris}/share/icons $out/share
-   '';
- }
+   opkg-utils = callPackage ../tools/package-management/opkg-utils { };
