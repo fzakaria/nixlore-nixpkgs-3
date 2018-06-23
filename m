@@ -1,23 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-forecastio: init at 1.4.0
-Date: Sat, 23 Jun 2018 21:43:58 +0000
-Message-ID: <42052.rc197623236@nixpkgs.nixlore.dev>
-In-Reply-To: <42052.rc197616037@nixpkgs.nixlore.dev>
-References: <42052@nixpkgs.nixlore.dev> <42052.rc197616037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: bundle kvm2 driver
+Date: Sat, 23 Jun 2018 23:02:55 +0000
+Message-ID: <41644.c399716163@nixpkgs.nixlore.dev>
+In-Reply-To: <41644@nixpkgs.nixlore.dev>
+References: <41644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42052#discussion_r197623236
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41644#issuecomment-399716163
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -766,7 +766,7 @@
->      "sensor.cups" = ps: with ps; [ pycups ];
->      "sensor.currencylayer" = ps: with ps; [  ];
->      "sensor.daikin" = ps: with ps; [  ];
-> -    "sensor.darksky" = ps: with ps; [  ];
-> +    "sensor.darksky" = ps: with ps; [ python-forecastio ];
-
-as discussed above, this should be done somehow automatically by the update script but it doesn't for some reason
+@nlewo @andir Updated, thanks!
