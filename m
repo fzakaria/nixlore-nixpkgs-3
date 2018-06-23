@@ -1,43 +1,117 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Tycho Grouwstra" <tychogrouwstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oh-my-fish: init at 6
-Date: Sat, 23 Jun 2018 19:53:45 +0000
-Message-ID: <42458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oh-my-fish: init at 6
+Date: Sat, 23 Jun 2018 19:53:46 +0000
+Message-ID: <42458.patch.4dd34f34ff53@nixpkgs.nixlore.dev>
+In-Reply-To: <42458@nixpkgs.nixlore.dev>
+References: <42458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42458/commits/4dd34f34ff53241a23f79eb5be19d9e61c5aa989
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-more packages!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] ~~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~~
-- [ ] ~~Tested execution of all binary files (usually in `./result/bin/`)~~
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix         |  7 +++-
+ pkgs/shells/fish/oh-my-fish/default.nix | 52 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 3 files changed, 60 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/shells/fish/oh-my-fish/default.nix
 
-This is my first package, and I looked at `oh-my-zsh` for inspiration.
-
-However, I'm not quite content at similarly handling the `~/.config` dotfiles the way I did now.
-I'd appreciate pointers on a more idiomatic approach there.
-
-Right now, I'm not sure when `longDescription` prints, because for me it didn't on install.
-
-I'm unhappy about the `fish` line as well, as it looks like it should be run afterwards as well, though I'd prefer to minimize manual involvement...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42458
-base-commit: 7e3db3490ed73b4180cc26c59ba695ce14bfa0d7
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 246a6d06cec2..6e99f48c7e01 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -571,7 +571,7 @@
+     email = "brandon.barker@gmail.com";
+     github = "bbarker";
+     name = "Brandon Elam Barker";
+-  };  
++  };
+   bcarrell = {
+     email = "brandoncarrell@gmail.com";
+     github = "bcarrell";
+@@ -3960,6 +3960,11 @@
+     github = "twey";
+     name = "James ‘Twey’ Kay";
+   };
++  tycho01 = {
++    email = "tychogrouwstra@gmail.com";
++    github = "tycho01";
++    name = "Tycho Grouwstra";
++  };
+   typetetris = {
+     email = "ericwolf42@mail.com";
+     github = "typetetris";
+diff --git a/pkgs/shells/fish/oh-my-fish/default.nix b/pkgs/shells/fish/oh-my-fish/default.nix
+new file mode 100644
+index 000000000000..3b251433f9d8
+--- /dev/null
++++ b/pkgs/shells/fish/oh-my-fish/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, fetchFromGitHub, fish }:
++
++stdenv.mkDerivation rec {
++  version = "6";
++  name = "oh-my-fish-${version}";
++
++  src = fetchFromGitHub {
++    owner = "oh-my-fish";
++    repo = "oh-my-fish";
++    rev = "v${version}";
++    sha256 = "1fb8827hm1fngydnh3qkww7dy2p0sdzcvn0hzpg8czhazrl72kls";
++  };
++
++  buildInputs = [ fish ];
++
++  installPhase = ''
++  outdir=$out/share/oh-my-fish
++  mkdir -p $outdir
++  cp -r $src/* $outdir
++  '';
++
++  meta = with stdenv.lib; {
++  description     = "The Fishshell Framework";
++  longDescription = ''
++  Oh My Fish provides core infrastructure to allow you to install
++  packages which extend or modify the look of your shell.
++  It's fast, extensible and easy to use.
++
++  To copy the Oh My Fish configuration to your home directory, run:
++
++    # make directories
++    $ mkdir -p ~/.config/omf
++    $ mkdir -p ~/.config/fish/conf.d
++
++    $ cd ~/.config/omf && echo "stable" > channel && echo "default" > theme && echo "theme default" > bundle
++
++    # set fish file
++    $ cat > ~/.config/fish/conf.d/omf.fish <<EOF
++    # Path to Oh My Fish install.
++    set -gx OMF_PATH "$(nix-env -q --out-path oh-my-fish | cut -d' ' -f3)/share/oh-my-fish"
++    # Load Oh My Fish configuration.
++    source \$OMF_PATH/init.fish
++    >EOF
++
++    $ fish -c "omf install"
++  '';
++  homepage        = "https://github.com/oh-my-fish/oh-my-fish";
++  license         = licenses.mit;
++  platforms       = platforms.all;
++  maintainers     = with maintainers; [ tycho01 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e66fa339ef3c..673dfccd3384 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4163,6 +4163,8 @@ with pkgs;
+ 
+   offlineimap = callPackage ../tools/networking/offlineimap { };
+ 
++  oh-my-fish = callPackage ../shells/fish/oh-my-fish { };
++
+   oh-my-zsh = callPackage ../shells/zsh/oh-my-zsh { };
+ 
+   ola = callPackage ../applications/misc/ola { };
