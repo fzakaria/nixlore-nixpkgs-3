@@ -1,39 +1,31 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libtorrentRasterbar: fix build, restructure
-Date: Sat, 23 Jun 2018 05:32:54 +0000
-Message-ID: <42409.rc197603345@nixpkgs.nixlore.dev>
-In-Reply-To: <42409.patch.10c4d7d05ee9@nixpkgs.nixlore.dev>
-References: <42409@nixpkgs.nixlore.dev> <42409.patch.10c4d7d05ee9@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jun 2018 05:34:10 +0000
+Message-ID: <42409.c399634233@nixpkgs.nixlore.dev>
+In-Reply-To: <42409@nixpkgs.nixlore.dev>
+References: <42409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42409#discussion_r197603345
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42409#issuecomment-399634233
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtorrent-rasterbar/default.nix b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-> @@ -1,26 +1,32 @@
-> -{ stdenv, fetchurl, fetchpatch, automake, autoconf, boost, openssl, lib, libtool, pkgconfig, zlib, python, libiconv, geoip, ... }:
-> +{ stdenv, lib, fetchFromGitHub, fetchpatch, pkgconfig, automake, autoconf, zlib
-> +, boost, openssl, libtool, python, libiconv, geoip }:
->  
->  stdenv.mkDerivation rec {
->    name = "libtorrent-rasterbar-${version}";
->    version = "1.1.7";
-> +  formattedVersion = lib.replaceChars ["."] ["_"] version;
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42409&attempt_id=1d376127-6e43-4149-bee1-717479ac5141)
 
-I am (almost always) a fan of having less (garbage/temporary) attributes inside the actual `mkDerivation` attrset. While we are already touching the expression in some parts. How about you change it to something like:
+Attempted: libtorrentRasterbar
 
-```nix
-{…}:
-let # the `let` expression is always recursive per default
-  version = "1.1.7";
-  formattedVersion = lib.replaceChars ["."] ["_"] version;
-in
-stdenv.mkDerivation { # note the missing `rec` here
-  name = "libtorrent-rasterbar-${version}";
-  src = fetchFromGitHub { … };
-  …
-}
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7
+shrinking /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7/lib/python2.7/site-packages/libtorrent.so
+shrinking /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7/lib/libtorrent-rasterbar.so.9.0.0
+strip is /nix/store/min150lkigznaayzpwvf8d4jdl1dqvx6-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7/lib
+patching script interpreter paths in /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7
+checking for references to /build in /nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7...
+/nix/store/3f76r4vka9sbvnlb3vl70fjjp0wy43d8-libtorrent-rasterbar-1.1.7
 ```
