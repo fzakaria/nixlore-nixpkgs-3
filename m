@@ -1,23 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.python-forecastio: init at 1.4.0
-Date: Sat, 23 Jun 2018 16:03:44 +0000
-Message-ID: <42052.rc197616037@nixpkgs.nixlore.dev>
-In-Reply-To: <42052.patch.5db01c52434e@nixpkgs.nixlore.dev>
-References: <42052@nixpkgs.nixlore.dev> <42052.patch.5db01c52434e@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jun 2018 16:03:48 +0000
+Message-ID: <42052.r131398872@nixpkgs.nixlore.dev>
+In-Reply-To: <42052@nixpkgs.nixlore.dev>
+References: <42052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42052#discussion_r197616037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42052#pullrequestreview-131398872
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -766,7 +766,7 @@
->      "sensor.cups" = ps: with ps; [ pycups ];
->      "sensor.currencylayer" = ps: with ps; [  ];
->      "sensor.daikin" = ps: with ps; [  ];
-> -    "sensor.darksky" = ps: with ps; [  ];
-> +    "sensor.darksky" = ps: with ps; [ python-forecastio ];
-
-This needs to be a separate commit.
+Changes requested.
