@@ -1,20 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc-{8.2.2,8.4.3}: "useLLVM" when target is musl as well
-Date: Sat, 23 Jun 2018 18:39:30 +0000
-Message-ID: <42455.c399699844@nixpkgs.nixlore.dev>
-In-Reply-To: <42455@nixpkgs.nixlore.dev>
-References: <42455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] llvmPackages_{38,39}: musl compat, minor cleanup
+Date: Sat, 23 Jun 2018 18:39:37 +0000
+Message-ID: <42452.c399699854@nixpkgs.nixlore.dev>
+In-Reply-To: <42452@nixpkgs.nixlore.dev>
+References: <42452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42455#issuecomment-399699844
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42452#issuecomment-399699854
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building packages (including "hello") seems to run into problems,
-but this is a start!
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42452&attempt_id=af1c3c3d-f36b-4464-bd45-fac0f3ffcf8f)
 
-Here's the error when trying to build "hello": https://gist.github.com/09a713cf27a317a9667831a95e4a1483
+Attempted: clang_38, clang_39, llvm_38, llvm_39, llvm_4
 
-Oh! ghc843 doesn't have the fixes introduced with https://github.com/NixOS/nixpkgs/pull/37598 .  Let's see how 822 does...
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/znayzw0hsmdr5qgds9z8ggdwvfafdbb3-clang-wrapper-3.8.1
+patching script interpreter paths in /nix/store/znayzw0hsmdr5qgds9z8ggdwvfafdbb3-clang-wrapper-3.8.1
+checking for references to /build in /nix/store/znayzw0hsmdr5qgds9z8ggdwvfafdbb3-clang-wrapper-3.8.1...
+/nix/store/znayzw0hsmdr5qgds9z8ggdwvfafdbb3-clang-wrapper-3.8.1
+/nix/store/nzsfsbnn6ilyxfprq587pqncw7r53m4q-clang-wrapper-3.9.1
+/nix/store/ijnfv6wrrpzmj8fffxdn0ff6rhsh5qdr-llvm-3.8.1
+/nix/store/gf59y603jpc05rmyr9vg5wm8fi4aibdz-llvm-3.9.1
+/nix/store/a83nrj2ra2aj4pvc2551v4cdscwxphv8-llvm-4.0.1
+```
