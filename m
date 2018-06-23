@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm-{5,6}: unconditionally set triples
-Date: Sat, 23 Jun 2018 17:52:26 +0000
-Message-ID: <42454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm-{5,6}: unconditionally set triples
+Date: Sat, 23 Jun 2018 17:52:27 +0000
+Message-ID: <42454.patch.708848922334@nixpkgs.nixlore.dev>
+In-Reply-To: <42454@nixpkgs.nixlore.dev>
+References: <42454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42454/commits/708848922334379382cfd072b1a24dd10dd128c2
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,25 +20,64 @@ Same should be done for changes in #42452,
 I'll add a follow-up commit doing so in the PR containing this
 or wherever makes sense-- depending on how review/merging of that goes.
 
-Sending to staging since these later LLVM versions are used in many
-places, in particular are the basis of Darwin stdenv :).
-
-Building/testing still underway, help appreciated since this is fairly
-wide-reaching and I can only test so much (and can't test Darwin at all).
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Sending similar changes for LLVM 4 to master, as suggested.
 ---
+ pkgs/development/compilers/llvm/5/llvm.nix |  9 ++++-----
+ pkgs/development/compilers/llvm/6/llvm.nix | 10 +++++-----
+ 2 files changed, 9 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42454
-base-commit: ced21f5e1a1479e3b6ae5c218818790596f5a16f
+diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
+index 8809859b5905..31750e2d0da8 100644
+--- a/pkgs/development/compilers/llvm/5/llvm.nix
++++ b/pkgs/development/compilers/llvm/5/llvm.nix
+@@ -80,6 +80,10 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_BUILD_TESTS=ON"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_ENABLE_RTTI=ON"
++
++    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
++    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
+   ]
+   ++ stdenv.lib.optional enableSharedLibraries
+     "-DLLVM_LINK_LLVM_DYLIB=ON"
+@@ -95,11 +99,6 @@ in stdenv.mkDerivation (rec {
+   ++ stdenv.lib.optionals (isDarwin) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ]
+-  ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
+-    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+-    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+-    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
+   ];
+ 
+   postBuild = ''
+diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
+index 9cae65ef1030..e33fc5bd4a60 100644
+--- a/pkgs/development/compilers/llvm/6/llvm.nix
++++ b/pkgs/development/compilers/llvm/6/llvm.nix
+@@ -76,6 +76,10 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_BUILD_TESTS=ON"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_ENABLE_RTTI=ON"
++
++    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
++    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
+   ]
+   ++ stdenv.lib.optional enableSharedLibraries
+     "-DLLVM_LINK_LLVM_DYLIB=ON"
+@@ -92,11 +96,7 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+   ]
+-  ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
+-    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+-    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+-    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
+-  ] ++ stdenv.lib.optional enableWasm
++  ++ stdenv.lib.optional enableWasm
+    "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
+   ;
+ 
