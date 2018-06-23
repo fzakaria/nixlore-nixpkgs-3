@@ -1,22 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Even more android fixes
-Date: Sat, 23 Jun 2018 05:38:41 +0000
-Message-ID: <42412.c399634642@nixpkgs.nixlore.dev>
-In-Reply-To: <42412@nixpkgs.nixlore.dev>
-References: <42412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorrentRasterbar: fix build, restructure
+Date: Sat, 23 Jun 2018 05:39:44 +0000
+Message-ID: <42409.rc197603449@nixpkgs.nixlore.dev>
+In-Reply-To: <42409.patch.10c4d7d05ee9@nixpkgs.nixlore.dev>
+References: <42409@nixpkgs.nixlore.dev> <42409.patch.10c4d7d05ee9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-399634642
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42409#discussion_r197603449
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=f029fe24-4c09-415e-80ac-bedc2a59adf5)
+> diff --git a/pkgs/development/libraries/libtorrent-rasterbar/default.nix b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
+> @@ -1,26 +1,32 @@
+> [...]
+>  
+> -  src =
+> -    let formattedVersion = lib.replaceChars ["."] ["_"] version;
+> -    in fetchurl {
+> -      url = "https://github.com/arvidn/libtorrent/archive/libtorrent-${formattedVersion}.tar.gz";
+> -      sha256 = "0vbw7wcw8x9787rq5fwaibpvvspm3237l8ahbf20gjpzxhn4yfwc";
+> -    };
+> +  src = fetchFromGitHub {
 
-Attempted: libiconv
-
-Partial log (click to expand)
-```
-/nix/store/jcs8jiz94na13d960b8hd8b05j58i80x-glibc-iconv-2.27
-```
+Thanks for changing this to `fetchFromGitHub`
+It was very ugly before.
