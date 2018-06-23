@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Yubico U2F
-Date: Sat, 23 Jun 2018 20:15:13 +0000
-Message-ID: <10382.closed.1529784913@nixpkgs.nixlore.dev>
-In-Reply-To: <10382@nixpkgs.nixlore.dev>
-References: <10382@nixpkgs.nixlore.dev>
+Subject: Re: WINE configuration?
+Date: Sat, 23 Jun 2018 20:16:32 +0000
+Message-ID: <10165.c399706264@nixpkgs.nixlore.dev>
+In-Reply-To: <10165@nixpkgs.nixlore.dev>
+References: <10165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10165#issuecomment-399706264
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think the question was answered, feel free to reopen otherwise.
