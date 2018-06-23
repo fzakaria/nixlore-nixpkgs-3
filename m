@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_52: 52.8.0 -> 52.8.1
-Date: Sat, 23 Jun 2018 18:18:43 +0000
-Message-ID: <42449.c399698561@nixpkgs.nixlore.dev>
-In-Reply-To: <42449@nixpkgs.nixlore.dev>
-References: <42449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorrentRasterbar: fix build, restructure
+Date: Sat, 23 Jun 2018 18:19:06 +0000
+Message-ID: <42409.c399698582@nixpkgs.nixlore.dev>
+In-Reply-To: <42409@nixpkgs.nixlore.dev>
+References: <42409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42449#issuecomment-399698561
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42409#issuecomment-399698582
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42449&attempt_id=4311f98e-933b-4648-9715-3e73d0b7fee6)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: spidermonkey_52
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@grahamcofborg build libtorrentRasterbar
