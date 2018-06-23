@@ -1,48 +1,43 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] impure.nix: fix handling of localSystem
-Date: Sat, 23 Jun 2018 02:00:38 +0000
-Message-ID: <42412.patch.31eac6fd0088@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_7/7]_ghc843:_don=E2=80=99t_apply_stripping_in_android?=
+Date: Sat, 23 Jun 2018 02:00:39 +0000
+Message-ID: <42412.patch.69cad91b5c34@nixpkgs.nixlore.dev>
 In-Reply-To: <42412@nixpkgs.nixlore.dev>
 References: <42412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412/commits/31eac6fd0088710c193efebb632f1c97ef3045a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412/commits/69cad91b5c34b9ff474e973d39dd114cd91e6e82
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we passed a localSystem in, we don’t want the current system to
-override it. Now we check for localSystem first to avoid getting
-"mixed" localSystem values from commands like this:
-
-  nix-build --arg localSystem '{config="x86_64-unknown-linux-musl";}' -A hello
-
-Which would eventually evaluate localSystem to this:
-
-{
-  config = "x86_64-unknown-linux-musl";
-  system = "x86_64-darwin";
-}
-
-& Nix would not be able to run it correctly.
-
-Fixes #41599
-
-/cc @Ericson2314
+This breaks some library symbols apparently. ARM symbols must be
+incorrectly stripped. Also some very weird issues with patchelf.
 ---
- pkgs/top-level/impure.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/8.4.3.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
-index df462665dd16..dafa351c4e41 100644
---- a/pkgs/top-level/impure.nix
-+++ b/pkgs/top-level/impure.nix
-@@ -83,5 +83,6 @@ import ./. (builtins.removeAttrs args [ "system" "platform" ] // {
-   inherit config overlays crossSystem;
-   # Fallback: Assume we are building packages on the current (build, in GNU
-   # Autotools parlance) system.
--  localSystem = { system = builtins.currentSystem; } // localSystem;
-+  localSystem = (if args ? localSystem then {}
-+                 else { system = builtins.currentSystem; }) // localSystem;
- })
+diff --git a/pkgs/development/compilers/ghc/8.4.3.nix b/pkgs/development/compilers/ghc/8.4.3.nix
+index 702bf1cf9b96..0f5a43d57eda 100644
+--- a/pkgs/development/compilers/ghc/8.4.3.nix
++++ b/pkgs/development/compilers/ghc/8.4.3.nix
+@@ -75,7 +75,7 @@ let
+   targetCC = builtins.head toolsForTarget;
+ 
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (rec {
+   version = "8.4.3";
+   name = "${targetPrefix}ghc-${version}";
+ 
+@@ -209,4 +209,8 @@ stdenv.mkDerivation rec {
+     inherit (ghc.meta) license platforms;
+   };
+ 
+-}
++} // stdenv.lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
++  dontStrip = true;
++  dontPatchELF = true;
++  noAuditTmpdir = true;
++})
