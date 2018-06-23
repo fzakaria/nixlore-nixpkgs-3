@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.qtermwidget: 0.8.0 -> 0.9.0
-Date: Sat, 23 Jun 2018 19:47:38 +0000
-Message-ID: <42457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.qtermwidget: 0.8.0 -> 0.9.0
+Date: Sat, 23 Jun 2018 19:47:39 +0000
+Message-ID: <42457.patch.6fe8c62c8fb3@nixpkgs.nixlore.dev>
+In-Reply-To: <42457@nixpkgs.nixlore.dev>
+References: <42457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42457/commits/6fe8c62c8fb394dc218d5f394302b385221fe7fb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.9.0 with grep in /nix/store/3xrdwiihv6005a89hg2yz049dwj1yvjk-qtermwidget-0.9.0
 - directory tree listing: https://gist.github.com/32846676d9b32d68c711e46efb4b2822
 - du listing: https://gist.github.com/08616a507ab3f444a6710fbb666e20dc
-
-
-meta.description for lxqt.qtermwidget is: '"A terminal emulator widget for Qt 5"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6fe8c62c8fb394dc218d5f394302b385221fe7fb && nix-shell --pure -I nixpkgs=. -p lxqt.qtermwidget
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42457
-base-commit: 798ad38c35cabd845241d120553b9cdf2c150b41
+ pkgs/desktops/lxqt/core/qtermwidget/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/core/qtermwidget/default.nix b/pkgs/desktops/lxqt/core/qtermwidget/default.nix
+index f882088d07b8..56c42cb28532 100644
+--- a/pkgs/desktops/lxqt/core/qtermwidget/default.nix
++++ b/pkgs/desktops/lxqt/core/qtermwidget/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "qtermwidget";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "14yjz6b1l2yd7sfsxjv26yg5153fpyq23443kswkgkd9jh32gxj4";
++    sha256 = "05gbdjzgmcr3ljs9ba3qvh7a3v6yn6vakwfy8avld9gy5bdd76rg";
+   };
+ 
+   nativeBuildInputs = [ cmake lxqt.lxqt-build-tools ];
