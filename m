@@ -1,41 +1,33 @@
-From: "Kevin Liu" <kevin@potatofrom.space>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_mpage:_fix_urls_from_mesa_=E2=86=92_glu_transition?=
-Date: Sat, 23 Jun 2018 17:21:22 +0000
-Message-ID: <42450.patch.85ec74d68068@nixpkgs.nixlore.dev>
-In-Reply-To: <42450@nixpkgs.nixlore.dev>
-References: <42450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lollypop: 0.9.514 -> 0.9.516
+Date: Sat, 23 Jun 2018 17:22:28 +0000
+Message-ID: <42451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42450/commits/85ec74d680680abc8ed22ca9a4a94e53ec7c86a2
-X-GitHub-Login: kliu128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42451
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Find/replace error in 0acec7e984ff38b7a296a459ba4b539a3b719c1b.
----
- pkgs/tools/text/mpage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+package bump
 
-diff --git a/pkgs/tools/text/mpage/default.nix b/pkgs/tools/text/mpage/default.nix
-index 47e6766d21fa..4ebe62ef9a5f 100644
---- a/pkgs/tools/text/mpage/default.nix
-+++ b/pkgs/tools/text/mpage/default.nix
-@@ -3,7 +3,7 @@
- stdenv.mkDerivation rec {
-   name = "mpage-2.5.6";
-   src = fetchurl {
--    url = "http://www.libGLU_combined.nl/pub/mpage/${name}.tgz";
-+    url = "http://www.mesa.nl/pub/mpage/${name}.tgz";
-     sha256 = "016w9sm06sn1d2lim4p8fzl6wbmad3wigxhflsybzi7p4zy6vrjg";
-   };
- 
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     '';
- 
-     license = "liberal";  # a non-copyleft license, see `Copyright' file
--    homepage = http://www.libGLU_combined.nl/pub/mpage/;
-+    homepage = http://www.mesa.nl/pub/mpage/;
-     platforms = stdenv.lib.platforms.linux;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42451
+base-commit: 779d64f43d664392e057e4591c5c85d5ad4a5c94
