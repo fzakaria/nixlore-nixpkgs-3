@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Vagrant
+Subject: Re: wiki: Wireshark
 Date: Sat, 23 Jun 2018 19:03:18 +0000
-Message-ID: <13292.closed.1529780598@nixpkgs.nixlore.dev>
-In-Reply-To: <13292@nixpkgs.nixlore.dev>
-References: <13292@nixpkgs.nixlore.dev>
+Message-ID: <13295.closed.1529780598@nixpkgs.nixlore.dev>
+In-Reply-To: <13295@nixpkgs.nixlore.dev>
+References: <13295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13295
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
