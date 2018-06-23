@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Xaw3d: 1.6.2 -> 1.6.3
-Date: Sat, 23 Jun 2018 11:00:20 +0000
-Message-ID: <42417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Xaw3d: 1.6.2 -> 1.6.3
+Date: Sat, 23 Jun 2018 11:00:21 +0000
+Message-ID: <42417.patch.a95a09fa290f@nixpkgs.nixlore.dev>
+In-Reply-To: <42417@nixpkgs.nixlore.dev>
+References: <42417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42417/commits/a95a09fa290fc638caeddcee22db9dd6ef33e101
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,25 @@ These checks were done:
 - found 1.6.3 with grep in /nix/store/p7q0v9qpcijqpb6qq0zpw1aqxfxirb4n-Xaw3d-1.6.3
 - directory tree listing: https://gist.github.com/27b4fc05ea0d4751eb7c7dadc48953a9
 - du listing: https://gist.github.com/1eaddadb1913f4473d1335eaa0d7fc4d
-
-
-meta.description for Xaw3d is: '"3D widget set based on the Athena Widget set"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a95a09fa290fc638caeddcee22db9dd6ef33e101 && nix-shell --pure -I nixpkgs=. -p Xaw3d
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42417
-base-commit: 59daa4fd629f7e6547bdff047d9759c353f29067
+ pkgs/development/libraries/Xaw3d/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/Xaw3d/default.nix b/pkgs/development/libraries/Xaw3d/default.nix
+index f28ab55010b6..0a71186cd4c7 100644
+--- a/pkgs/development/libraries/Xaw3d/default.nix
++++ b/pkgs/development/libraries/Xaw3d/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, fetchurl, xlibsWrapper, imake, gccmakedep, libXmu, libXpm, libXp, bison, flex, pkgconfig}:
+ 
+ stdenv.mkDerivation {
+-  name = "Xaw3d-1.6.2";
++  name = "Xaw3d-1.6.3";
+   src = fetchurl {
+-    url = https://www.x.org/releases/individual/lib/libXaw3d-1.6.2.tar.bz2;
+-    sha256 = "0awplv1nf53ywv01yxphga3v6dcniwqnxgnb0cn4khb121l12kxp";
++    url = https://www.x.org/releases/individual/lib/libXaw3d-1.6.3.tar.bz2;
++    sha256 = "0i653s8g25cc0mimkwid9366bqkbyhdyjhckx7bw77j20hzrkfid";
+   };
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [imake gccmakedep libXpm libXp bison flex];
