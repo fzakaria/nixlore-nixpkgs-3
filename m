@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: NixOS on Hetzner
+Subject: Re: wiki: NixOS vs other distributions
 Date: Sat, 23 Jun 2018 19:03:21 +0000
-Message-ID: <13327.closed.1529780601@nixpkgs.nixlore.dev>
-In-Reply-To: <13327@nixpkgs.nixlore.dev>
-References: <13327@nixpkgs.nixlore.dev>
+Message-ID: <13329.closed.1529780601@nixpkgs.nixlore.dev>
+In-Reply-To: <13329@nixpkgs.nixlore.dev>
+References: <13329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13329
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
