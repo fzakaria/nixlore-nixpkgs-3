@@ -1,15 +1,15 @@
-From: "coot" <coot@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build master on NixOS
-Date: Fri, 22 Jun 2018 06:56:33 +0000
-Message-ID: <5335.c399341113@nixpkgs.nixlore.dev>
-In-Reply-To: <5335@nixpkgs.nixlore.dev>
-References: <5335@nixpkgs.nixlore.dev>
+Subject: Re: Stripping in stdenv should not ignore errors
+Date: Sat, 23 Jun 2018 20:45:43 +0000
+Message-ID: <5447.c399709663@nixpkgs.nixlore.dev>
+In-Reply-To: <5447@nixpkgs.nixlore.dev>
+References: <5447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5335#issuecomment-399341113
-X-GitHub-Login: coot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5447#issuecomment-399709663
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `glibc-2.26-r7` (on gentoo), running `nscd` does not solve the issue.  Some other people also have a problem with this issue: #1536
+triage: it looks like this hasn’t been fixed yet?
