@@ -1,33 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvm-3.8: don't set triples a second time on musl
-Date: Sat, 23 Jun 2018 21:59:32 +0000
-Message-ID: <42463.patch.632624691d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <42463@nixpkgs.nixlore.dev>
-References: <42463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: add installCheckTarget and installCheckFlags to manual
+Date: Sat, 23 Jun 2018 22:03:36 +0000
+Message-ID: <42464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42463/commits/632624691d2d0310d894329c44be4534059ac45e
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42464
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have "moved" the flags instead of "copying" them earlier :).
----
- pkgs/development/compilers/llvm/3.8/llvm.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Fixes #42393
 
-diff --git a/pkgs/development/compilers/llvm/3.8/llvm.nix b/pkgs/development/compilers/llvm/3.8/llvm.nix
-index 835a5008ef58..a6fb61198176 100644
---- a/pkgs/development/compilers/llvm/3.8/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.8/llvm.nix
-@@ -90,9 +90,6 @@ in stdenv.mkDerivation rec {
-     "-DLLVM_ENABLE_LIBCXX=ON"
-     "-DCAN_TARGET_i386=false"
-   ] ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl [
--    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
--    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
-     # Not yet supported
-     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
-     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42464
+base-commit: 680957d8b27de04d04a6502ef06f1a7ac7a930c4
