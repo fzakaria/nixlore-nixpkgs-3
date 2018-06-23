@@ -1,17 +1,19 @@
-From: "timclassic" <timclassic@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 3 Support
-Date: Sat, 23 Jun 2018 13:32:35 +0000
-Message-ID: <22014.c399678806@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jun 2018 22:54:50 +0000
+Message-ID: <22014.c399715748@nixpkgs.nixlore.dev>
 In-Reply-To: <22014@nixpkgs.nixlore.dev>
 References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-399678806
-X-GitHub-Login: timclassic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-399715748
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qolii I took the cowards way out and decided to wait until the upstream kernel supported more 3B+ features.  I happen to have a couple of 3Bs that I'm using in the meantime.  From reading other threads, I realized that I'd likely have network trouble next even if I got one my 3B+s to boot with the upstream kernel.
+~~Ok, for the early bird testers, here's a image based on kernel v4.18-rc1 which should have RPi 3B+ support (untested though): http://cs.helsinki.fi/u/tmtynkky/sd-image-aarch64-with-kernel-4.18-rc1.img~~
 
-I'm sorry I don't have better news :(
+~~Note that this means using `linuxPackages_testing` is required with RPi 3B+ until Linux 4.18 is released and hits the channel.~~
+
+Edit: As kernel v4.18 is released, there is no need for this workaround for RPi 3B+ anymore.
