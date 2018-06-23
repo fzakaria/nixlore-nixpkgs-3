@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xcircuit: 3.9.73 -> 3.10.10
-Date: Sat, 23 Jun 2018 11:29:09 +0000
-Message-ID: <42418.c399668521@nixpkgs.nixlore.dev>
+Date: Sat, 23 Jun 2018 11:31:07 +0000
+Message-ID: <42418.c399668752@nixpkgs.nixlore.dev>
 In-Reply-To: <42418@nixpkgs.nixlore.dev>
 References: <42418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42418#issuecomment-399668521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42418#issuecomment-399668752
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42418&attempt_id=9b519fdf-1fd2-4fa7-860e-9b0beb92dc82)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42418&attempt_id=a56a7a35-d68a-4212-9491-53d026a303b3)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: xcircuit
+Attempted: xcircuit
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10/lib/xcircuit-3.10/xcircuit.so
+shrinking /nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10/lib/xcircuit-3.10/xcircexec
+shrinking /nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10/lib/xcircuit-3.10/xcircdnull
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10/lib  /nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10/bin
+patching script interpreter paths in /nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10
+/nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10
+/nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10/lib/xcircuit-3.10/tkcon.tcl: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+/nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10/bin/xcircuit: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/rl0z1s01yhpymjwwi5w2gh9550cc6qai-xcircuit-3.10.10...
 ```
