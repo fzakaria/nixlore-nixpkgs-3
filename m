@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osinfo-db-tools: 1.1.0 -> 1.2.0
-Date: Sat, 23 Jun 2018 20:48:51 +0000
-Message-ID: <42462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osinfo-db-tools: 1.1.0 -> 1.2.0
+Date: Sat, 23 Jun 2018 20:48:52 +0000
+Message-ID: <42462.patch.0e3d6154ae87@nixpkgs.nixlore.dev>
+In-Reply-To: <42462@nixpkgs.nixlore.dev>
+References: <42462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42462/commits/0e3d6154ae876e9b47673352af802993db8a350e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,25 @@ These checks were done:
 - found 1.2.0 with grep in /nix/store/m0gzbmf3n18xip9y64iwqmy7a0yfa51j-osinfo-db-tools-1.2.0
 - directory tree listing: https://gist.github.com/9181decaf4161cfbaa99ab2b20bb161a
 - du listing: https://gist.github.com/bbf02890ab226a162c6cbc90e54f0f4f
-
-
-meta.description for osinfo-db-tools is: '"Tools for managing the osinfo database"'.
-
-cc @bjornfor for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 0e3d6154ae876e9b47673352af802993db8a350e && nix-shell --pure -I nixpkgs=. -p osinfo-db-tools
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42462
-base-commit: 75a006c32e76c147cd85969b28a173beacf788ec
+ pkgs/tools/misc/osinfo-db-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/osinfo-db-tools/default.nix b/pkgs/tools/misc/osinfo-db-tools/default.nix
+index 3464a92fa110..10aa5d1ae99b 100644
+--- a/pkgs/tools/misc/osinfo-db-tools/default.nix
++++ b/pkgs/tools/misc/osinfo-db-tools/default.nix
+@@ -3,11 +3,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "osinfo-db-tools-1.1.0";
++  name = "osinfo-db-tools-1.2.0";
+ 
+   src = fetchurl {
+     url = "https://releases.pagure.org/libosinfo/${name}.tar.gz";
+-    sha256 = "0sslzrbhpb2js1vn48c11s5p0bic3yqzdnxm054dhc3wq0pwshd1";
++    sha256 = "07zqbwsmdgnzqah2smm4zri04c0qm82z1jn8kzz1bnsqbfg84l1v";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
