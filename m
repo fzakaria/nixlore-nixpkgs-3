@@ -1,15 +1,15 @@
-From: "michaelmalonenz" <michaelmalonenz@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome 3: US alt-intl and altgr-intl keyboard layouts not available
-Date: Sun, 17 Jun 2018 07:47:55 +0000
-Message-ID: <15923.c397861247@nixpkgs.nixlore.dev>
-In-Reply-To: <15923@nixpkgs.nixlore.dev>
-References: <15923@nixpkgs.nixlore.dev>
+Subject: Re: bareos (15.2.1): assorted build issues?
+Date: Sat, 23 Jun 2018 21:32:22 +0000
+Message-ID: <15913.c399711925@nixpkgs.nixlore.dev>
+In-Reply-To: <15913@nixpkgs.nixlore.dev>
+References: <15913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15923#issuecomment-397861247
-X-GitHub-Login: michaelmalonenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15913#issuecomment-399711925
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it has helped me to figure out the exact same thing 2 years later - thanks for posting the solution!
+Sorry that there wasn’t any reply, were you successful?
