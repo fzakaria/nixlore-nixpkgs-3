@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: 7.2.6 -> 7.2.7
-Date: Sat, 23 Jun 2018 20:42:19 +0000
-Message-ID: <42461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: 7.2.6 -> 7.2.7
+Date: Sat, 23 Jun 2018 20:42:20 +0000
+Message-ID: <42461.patch.ae20146089e5@nixpkgs.nixlore.dev>
+In-Reply-To: <42461@nixpkgs.nixlore.dev>
+References: <42461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42461/commits/ae20146089e5278af18147339c172fdb06632b3b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,25 +33,21 @@ These checks were done:
 - found 7.2.7 with grep in /nix/store/n62w6pi30bkz1i08h1wr1icrabkky794-php-7.2.7
 - directory tree listing: https://gist.github.com/6ecb6c21e261466b865908a41564ca3e
 - du listing: https://gist.github.com/2ca1dc05af5d5240a6b63fadd59ee0d0
-
-
-meta.description for php is: '"An HTML-embedded scripting language"'.
-
-cc @globin @etu for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ae20146089e5278af18147339c172fdb06632b3b && nix-shell --pure -I nixpkgs=. -p php
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42461
-base-commit: 75a006c32e76c147cd85969b28a173beacf788ec
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index a669d71036a8..cede1b67475b 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -353,7 +353,7 @@ in {
+   };
+ 
+   php72 = generic {
+-    version = "7.2.6";
+-    sha256 = "1hzj1z6v1ij4f4zjl1giix9qinf20wyn9gf8s29x5fc0va53wpdf";
++    version = "7.2.7";
++    sha256 = "18ymjqy8vpmwlzzfrxvaz2nsn8n66rmg40pwiy6x2kdgjrd6g0fc";
+   };
+ }
