@@ -1,37 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: disable default CA bundle
-Date: Sat, 23 Jun 2018 10:19:36 +0000
-Message-ID: <42415.patch.288939ce22a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: disable default CA bundle
+Date: Sat, 23 Jun 2018 10:34:34 +0000
+Message-ID: <42415.c399663627@nixpkgs.nixlore.dev>
 In-Reply-To: <42415@nixpkgs.nixlore.dev>
 References: <42415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42415/commits/288939ce22a8d63077e888db227289d9e36d41e5
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42415#issuecomment-399663627
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this curl might detect /etc/ssl/cert.pem at build time on macOS,
-causing curl to ignore NIX_SSL_CERT_FILE.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42415&attempt_id=d46c5499-4309-4cda-9fc0-2fdda2a3c3ba)
 
-Fixes #42317
----
- pkgs/tools/networking/curl/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Attempted: curl
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 3d8cdd2653b7..4a476a6ba137 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -63,6 +63,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   configureFlags = [
-+      # Disable default CA bundle, use NIX_SSL_CERT_FILE or fallback
-+      # to nss-cacert from the default profile.
-+      "--without-ca-bundle"
-+      "--without-ca-path"
-       "--with-ca-fallback"
-       "--disable-manual"
-       ( if sslSupport then "--with-ssl=${openssl.dev}" else "--without-ssl" )
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/w5cbwngadjv4l06z42r569jqmqw0bjin-curl-7.60.0-man
+checking for references to /build in /nix/store/w5cbwngadjv4l06z42r569jqmqw0bjin-curl-7.60.0-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/3515syg5aidgl1krph715lqa7nl7qyaw-curl-7.60.0-devdoc
+gzipping man pages under /nix/store/3515syg5aidgl1krph715lqa7nl7qyaw-curl-7.60.0-devdoc/share/man/
+patching script interpreter paths in /nix/store/3515syg5aidgl1krph715lqa7nl7qyaw-curl-7.60.0-devdoc
+checking for references to /build in /nix/store/3515syg5aidgl1krph715lqa7nl7qyaw-curl-7.60.0-devdoc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/2bl4kq3h5b4ivdas762jdyk5vvmairdn-curl-7.60.0-debug
+patching script interpreter paths in /nix/store/2bl4kq3h5b4ivdas762jdyk5vvmairdn-curl-7.60.0-debug
+checking for references to /build in /nix/store/2bl4kq3h5b4ivdas762jdyk5vvmairdn-curl-7.60.0-debug...
+/nix/store/9vbr9jzwm8953p3qj8jxc2cvhyn48cab-curl-7.60.0-bin
+```
