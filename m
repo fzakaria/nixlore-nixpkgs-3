@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: WICD
+Subject: Re: wiki: NixOps:Deploying From Non-Linux OS
 Date: Sat, 23 Jun 2018 19:03:22 +0000
-Message-ID: <13345.closed.1529780602@nixpkgs.nixlore.dev>
-In-Reply-To: <13345@nixpkgs.nixlore.dev>
-References: <13345@nixpkgs.nixlore.dev>
+Message-ID: <13346.closed.1529780602@nixpkgs.nixlore.dev>
+In-Reply-To: <13346@nixpkgs.nixlore.dev>
+References: <13346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13346
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
