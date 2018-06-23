@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] llvmPackages_{38,39}: musl compat, minor cleanup
-Date: Sat, 23 Jun 2018 18:30:34 +0000
-Message-ID: <42452.c399699324@nixpkgs.nixlore.dev>
-In-Reply-To: <42452@nixpkgs.nixlore.dev>
-References: <42452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snes9x-gtk: 1.56.1 -> 1.56.2
+Date: Sat, 23 Jun 2018 18:33:45 +0000
+Message-ID: <42446.c399699498@nixpkgs.nixlore.dev>
+In-Reply-To: <42446@nixpkgs.nixlore.dev>
+References: <42446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42452#issuecomment-399699324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42446#issuecomment-399699498
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42452&attempt_id=6e7abba5-d5fe-4ecf-bf3f-aa88758b55ec)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42446&attempt_id=74ee6a0e-206a-4d05-b7b0-43d9d09057e9)
 
-Attempted: clang_38, clang_39, llvm_38, llvm_39, llvm_4
+Attempted: snes9x-gtk
 
 Partial log (click to expand)
 ```
-  CMakeLists.txt:48 (project)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-llvm-3.9.1.drv-0/llvm/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-llvm-3.9.1.drv-0/llvm/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/mflqk43986xdn3c21dcsn9wx26b6c5qz-llvm-3.9.1.drv' failed with exit code 1
-cannot build derivation '/nix/store/917kzx7zd4xm3jxih6rgx313zwlv61qj-clang-3.9.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bb5zj3949pxgz9z7m1x3vpsvz3d6slw2-clang-wrapper-3.9.1.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/bb5zj3949pxgz9z7m1x3vpsvz3d6slw2-clang-wrapper-3.9.1.drv', '/nix/store/dqqfyg36dbbskd1y4j1nsmcpw3m8x8ci-llvm-3.8.1.drv', '/nix/store/l5w5i276lacivkdhngh55jyqndg8m0hs-clang-wrapper-3.8.1.drv', '/nix/store/mflqk43986xdn3c21dcsn9wx26b6c5qz-llvm-3.9.1.drv' failed
+'+fp' is not a recognized feature for this target (ignoring feature)
+'+fp' is not a recognized feature for this target (ignoring feature)
+'+fp' is not a recognized feature for this target (ignoring feature)
+'+fp' is not a recognized feature for this target (ignoring feature)
+building of '/nix/store/dg2pvfrix309y9a0g7s3c6b73bbr7cfn-rustc-1.26.2.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/ah31wymnqi4ay1hii5qzjixv3dsgxbxg-cargo-1.26.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/f2z65102789iiwnj4m491dz836ap3sn0-librsvg-2.42.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/h6f0cb9gaz1kixydgbbac8an6njc3k0l-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/xpxackkpl2pz75n24f2y0wv4pfjihnkk-snes9x-gtk-1.56.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/xpxackkpl2pz75n24f2y0wv4pfjihnkk-snes9x-gtk-1.56.2.drv' failed
 ```
