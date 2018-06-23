@@ -1,15 +1,15 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odroid xu4: kernel + uboot + platform (should also work on xu3)
-Date: Fri, 22 Jun 2018 14:54:15 +0000
-Message-ID: <11633.c399470233@nixpkgs.nixlore.dev>
-In-Reply-To: <11633@nixpkgs.nixlore.dev>
-References: <11633@nixpkgs.nixlore.dev>
+Subject: Re: Benchmark NixOS configurations against CIS guidelines
+Date: Sat, 23 Jun 2018 18:02:07 +0000
+Message-ID: <11790.c399697527@nixpkgs.nixlore.dev>
+In-Reply-To: <11790@nixpkgs.nixlore.dev>
+References: <11790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11633#issuecomment-399470233
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11790#issuecomment-399697527
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, what needs to be done to merge this?
+triage: what’s the status?
