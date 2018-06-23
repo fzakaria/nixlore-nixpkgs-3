@@ -1,37 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/npm: add `npm` to the system closure by default
-Date: Sat, 23 Jun 2018 11:16:33 +0000
-Message-ID: <42420.patch.c35353f93fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <42420@nixpkgs.nixlore.dev>
-References: <42420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python-periphery: init at 1.1.1
+Date: Sat, 23 Jun 2018 11:20:44 +0000
+Message-ID: <42421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42420/commits/c35353f93fa04d98e72f269b6211293aaa5d570d
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42421
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/npm.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Library needed for a undervolting service I use
 
-diff --git a/nixos/modules/programs/npm.nix b/nixos/modules/programs/npm.nix
-index 7ef172355c1f..5fdd4fa841a1 100644
---- a/nixos/modules/programs/npm.nix
-+++ b/nixos/modules/programs/npm.nix
-@@ -1,4 +1,4 @@
--{ config, lib, ... }:
-+{ config, lib, pkgs, ... }:
- 
- with lib;
- 
-@@ -39,6 +39,8 @@ in
-     environment.etc."npmrc".text = cfg.npmrc;
- 
-     environment.variables.NPM_CONFIG_GLOBALCONFIG = "/etc/npmrc";
-+
-+    environment.systemPackages = [ pkgs.nodePackages.npm ];
-   };
- 
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42421
+base-commit: 59daa4fd629f7e6547bdff047d9759c353f29067
