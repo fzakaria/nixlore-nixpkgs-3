@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xawtv: 3.104 -> 3.105
-Date: Sat, 23 Jun 2018 15:43:54 +0000
-Message-ID: <42440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xawtv: 3.104 -> 3.105
+Date: Sat, 23 Jun 2018 15:43:55 +0000
+Message-ID: <42440.patch.3d5724005971@nixpkgs.nixlore.dev>
+In-Reply-To: <42440@nixpkgs.nixlore.dev>
+References: <42440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42440/commits/3d572400597168e0f4b38d9e00669e62886c32ed
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,25 +43,24 @@ These checks were done:
 - found 3.105 with grep in /nix/store/d0pgc474npiji8c9c53ibadnslzg71n5-xawtv-3.105
 - directory tree listing: https://gist.github.com/bf46f9a8cef05d15444437714a61ee53
 - du listing: https://gist.github.com/f06cb4b7e2c2edb287ad507b0144af3e
-
-
-meta.description for xawtv is: '"TV application for Linux with apps and tools such as a teletext browser"'.
-
-cc @domenkozar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3d572400597168e0f4b38d9e00669e62886c32ed && nix-shell --pure -I nixpkgs=. -p xawtv
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42440
-base-commit: 19ef534fbb044f2b95e0043c6e0f8b582d94952b
+ pkgs/applications/video/xawtv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/xawtv/default.nix b/pkgs/applications/video/xawtv/default.nix
+index 9fcb88c2aaa0..eb04efd27253 100644
+--- a/pkgs/applications/video/xawtv/default.nix
++++ b/pkgs/applications/video/xawtv/default.nix
+@@ -2,10 +2,10 @@
+ , libFS, fontsproto, libXaw, libXpm, libXext, libSM, libICE, perl, xextproto, linux}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "xawtv-3.104";
++  name = "xawtv-3.105";
+   src = fetchurl {
+     url = "http://linuxtv.org/downloads/xawtv/${name}.tar.bz2";
+-    sha256 = "0jnvbahxmx9jw8g2519wmc1dq9afnlqcrzc876fcbf2x1iz39qxr";
++    sha256 = "03v4k0dychjz1kj890d9pc7v8jh084m01g71x1clmmvc6vc9kn1b";
+   };
+ 
+   preConfigure = ''
