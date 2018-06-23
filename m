@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] llvmPackages_{38,39}: musl compat, minor cleanup
-Date: Sat, 23 Jun 2018 21:35:40 +0000
-Message-ID: <42452.c399712161@nixpkgs.nixlore.dev>
-In-Reply-To: <42452@nixpkgs.nixlore.dev>
-References: <42452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvm_{38,39}: unconditionally set triples, not just w/musl
+Date: Sat, 23 Jun 2018 21:59:30 +0000
+Message-ID: <42463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42452#issuecomment-399712161
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42463
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42452&attempt_id=abbf1540-451d-41c9-91be-3472f9d16b01)
+Follow-on to same changes made to other versions:
+See #42454, #42456.
 
-Attempted: clang_38, clang_39, llvm_38, llvm_39, llvm_4
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/znayzw0hsmdr5qgds9z8ggdwvfafdbb3-clang-wrapper-3.8.1
-patching script interpreter paths in /nix/store/znayzw0hsmdr5qgds9z8ggdwvfafdbb3-clang-wrapper-3.8.1
-checking for references to /build in /nix/store/znayzw0hsmdr5qgds9z8ggdwvfafdbb3-clang-wrapper-3.8.1...
-/nix/store/znayzw0hsmdr5qgds9z8ggdwvfafdbb3-clang-wrapper-3.8.1
-/nix/store/nzsfsbnn6ilyxfprq587pqncw7r53m4q-clang-wrapper-3.9.1
-/nix/store/ijnfv6wrrpzmj8fffxdn0ff6rhsh5qdr-llvm-3.8.1
-/nix/store/gf59y603jpc05rmyr9vg5wm8fi4aibdz-llvm-3.9.1
-/nix/store/a83nrj2ra2aj4pvc2551v4cdscwxphv8-llvm-4.0.1
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42463
+base-commit: 680957d8b27de04d04a6502ef06f1a7ac7a930c4
