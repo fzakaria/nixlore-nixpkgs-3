@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Add and debug nix packages
-Date: Sat, 23 Jun 2018 18:48:51 +0000
-Message-ID: <13179.closed.1529779731@nixpkgs.nixlore.dev>
-In-Reply-To: <13179@nixpkgs.nixlore.dev>
-References: <13179@nixpkgs.nixlore.dev>
+Subject: Re: LightTable console error
+Date: Sat, 23 Jun 2018 18:55:31 +0000
+Message-ID: <13067.c399701002@nixpkgs.nixlore.dev>
+In-Reply-To: <13067@nixpkgs.nixlore.dev>
+References: <13067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13067#issuecomment-399701002
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+triage: still an issue?
