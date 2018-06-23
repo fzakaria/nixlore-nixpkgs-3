@@ -1,37 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm4: unconditionally set triples, not just on musl.
-Date: Sat, 23 Jun 2018 19:12:06 +0000
-Message-ID: <42456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 2.0.0.5163 -> 2.0.0.5225
+Date: Sat, 23 Jun 2018 19:12:07 +0000
+Message-ID: <42448.c399701885@nixpkgs.nixlore.dev>
+In-Reply-To: <42448@nixpkgs.nixlore.dev>
+References: <42448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42456
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42448#issuecomment-399701885
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split off from #42454 as requested.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42448&attempt_id=25205f6a-a682-41a5-8f24-e1e7c763359d)
 
-Boxes I've checked below aren't actually for this exact commit,
-but the original I sent to master and actually the one I tested on
-a slightly older master before moving to staging.
-Basically these really should apply but who can say :).
+Attempted: sonarr
 
-Build in-flight anyway :).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42456
-base-commit: 798ad38c35cabd845241d120553b9cdf2c150b41
+Partial log (click to expand)
+```
+monitor.c:472:22: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  mono_gchandle_free ((guint32)mon->data);
+                      ^
+monitor.c: In function 'mono_monitor_get_object_monitor_gchandle':
+monitor.c:1122:10: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+   return (guint32)mon->data;
+          ^
+building of '/nix/store/g8zzsircmw4q790n036n9xr71dfvr53z-mono-5.8.0.108.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/mp1b31vyvhnacx3ra0yvg3fqq6i1fsgy-sonarr-2.0.0.5225.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/mp1b31vyvhnacx3ra0yvg3fqq6i1fsgy-sonarr-2.0.0.5225.drv' failed
+```
