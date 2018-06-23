@@ -1,27 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
-Date: Sat, 23 Jun 2018 18:08:05 +0000
-Message-ID: <42060.rc197619037@nixpkgs.nixlore.dev>
-In-Reply-To: <42060.rc195732867@nixpkgs.nixlore.dev>
-References: <42060@nixpkgs.nixlore.dev> <42060.rc195732867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_52: 52.8.0 -> 52.8.1
+Date: Sat, 23 Jun 2018 18:18:43 +0000
+Message-ID: <42449.c399698561@nixpkgs.nixlore.dev>
+In-Reply-To: <42449@nixpkgs.nixlore.dev>
+References: <42449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#discussion_r197619037
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42449#issuecomment-399698561
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -320,6 +320,23 @@ mapAliases (rec {
-> [...]
-> +  gcc-arm-embedded-4_9 = pkgsCross.armv7l-hf-multiplatform.buildPackages.gcc49;
-> +  gcc-arm-embedded-5 = pkgsCross.armv7l-hf-multiplatform.buildPackages.gcc5;
-> +  gcc-arm-embedded-6 = pkgsCross.armv7l-hf-multiplatform.buildPackages.gcc6;
-> +  gcc-arm-embedded = pkgsCross.armv7l-hf-multiplatform.buildPackages.gcc;
-> +
-> +  avrgcclibc = throw "avrgcclibs are now separate packages, install avrbinutils, avrgcc and avrlibc";
-> +  avrbinutils = pkgsCross.avr-atmel.buildPackages.binutils;
-> +  avrgcc = pkgsCross.avr-atmel.buildPackages.gcc;
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42449&attempt_id=4311f98e-933b-4648-9715-3e73d0b7fee6)
 
-Actually, maybe we can disable hardening for certain target platforms?
+The following builds were skipped because they don't evaluate on x86_64-darwin: spidermonkey_52
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
