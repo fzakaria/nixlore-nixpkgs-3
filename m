@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: have dynamic linker warn when loading library outside of nix store
-Date: Sat, 23 Jun 2018 22:05:39 +0000
-Message-ID: <1731.closed.1529791539@nixpkgs.nixlore.dev>
-In-Reply-To: <1731@nixpkgs.nixlore.dev>
-References: <1731@nixpkgs.nixlore.dev>
+Subject: Re: Xorg fails to run by default when run under KVM
+Date: Sat, 23 Jun 2018 23:17:13 +0000
+Message-ID: <1994.closed.1529795833@nixpkgs.nixlore.dev>
+In-Reply-To: <1994@nixpkgs.nixlore.dev>
+References: <1994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1994
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
