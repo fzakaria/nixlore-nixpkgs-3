@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sklearn-deap: init at 0.2.2
-Date: Sat, 23 Jun 2018 16:53:48 +0000
-Message-ID: <42372.c399692720@nixpkgs.nixlore.dev>
-In-Reply-To: <42372@nixpkgs.nixlore.dev>
-References: <42372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcode: add xcodeVer to system
+Date: Sat, 23 Jun 2018 16:58:12 +0000
+Message-ID: <42399.rc197617357@nixpkgs.nixlore.dev>
+In-Reply-To: <42399.rc197616183@nixpkgs.nixlore.dev>
+References: <42399@nixpkgs.nixlore.dev> <42399.rc197616183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42372#issuecomment-399692720
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42399#discussion_r197617357
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42372&attempt_id=327629e5-439c-4227-a01a-d5383d40858c)
+> diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
+> @@ -40,11 +40,11 @@ let requireXcode = version: sha256:
+> [...]
+>    xcode_8_1 = requireXcode "8.1" "18xjvfipwzia66gm3r9p770xdd4r375vak7chw5vgqnv9yyjiq2n";
+>    xcode_8_2 = requireXcode "8.2" "13nd1zsfqcp9hwp15hndr0rsbb8rgprrz7zr2ablj4697qca06m2";
+>    xcode_9_1 = requireXcode "9.1" "0ab1403wy84ys3yn26fj78cazhpnslmh3nzzp1wxib3mr1afjvic";
+>    xcode_9_2 = requireXcode "9.2" "1bgfgdp266cbbqf2axcflz92frzvhi0qw0jdkcw6r85kdpc8dj4c";
+>    xcode_9_4 = requireXcode "9.4" "6731381785075602a52489f7ea47ece8f6daf225007ba3ffae1fd59b1c0b5f01";
+> -  xcode = xcode_9_4;
+> -}
+> +  xcode = self."xcode_${lib.replaceStrings ["."] ["_"] (if hostPlatform.useiOSPrebuilt then hostPlatform.xcodeVer else "9.4")}";
 
-Attempted: python3Packages.sklearn-deap
-
-Partial log (click to expand)
-```
->>  raise self.failureException('0 != 1')
-
-
-----------------------------------------------------------------------
-Ran 8229 tests in 1791.864s
-
-FAILED (SKIP=62, failures=2)
-builder for '/nix/store/g5manl9d5m55vf5c11f3qz3sn6avbkca-python3.6-scikit-learn-0.19.1.drv' failed with exit code 1
-cannot build derivation '/nix/store/g5rz9my3qw9kw5ffqwb9jj16mjclz9np-python3.6-sklearn-deap-0.2.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/g5rz9my3qw9kw5ffqwb9jj16mjclz9np-python3.6-sklearn-deap-0.2.2.drv' failed
-```
+I’ll try to debug what’s happening but I think it’s because hostPlatform is not iOS yet. Does that make sense?
