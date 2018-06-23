@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pony-stable: 0.1.3 -> 0.1.4
-Date: Sat, 23 Jun 2018 20:11:49 +0000
-Message-ID: <42459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pony-stable: 0.1.3 -> 0.1.4
+Date: Sat, 23 Jun 2018 20:11:50 +0000
+Message-ID: <42459.patch.771de50389e9@nixpkgs.nixlore.dev>
+In-Reply-To: <42459@nixpkgs.nixlore.dev>
+References: <42459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42459/commits/771de50389e9d6fee1cb6b2f02b5570fefee017c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.1.4 with grep in /nix/store/lb8ipik1qmjzhjnj04iv92as8k763cpd-pony-stable-0.1.4
 - directory tree listing: https://gist.github.com/3550bd75a6690902598b047ba7dba1a9
 - du listing: https://gist.github.com/3f202ed132af36d390ed59ab7da008a6
-
-
-meta.description for pony-stable is: '"A simple dependency manager for the Pony language."'.
-
-cc @dipinhora @kamilchm @patternspandemic for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 771de50389e9d6fee1cb6b2f02b5570fefee017c && nix-shell --pure -I nixpkgs=. -p pony-stable
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42459
-base-commit: 75a006c32e76c147cd85969b28a173beacf788ec
+ pkgs/development/compilers/ponyc/pony-stable.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ponyc/pony-stable.nix b/pkgs/development/compilers/ponyc/pony-stable.nix
+index 6a0965360f68..f27147d9743a 100644
+--- a/pkgs/development/compilers/ponyc/pony-stable.nix
++++ b/pkgs/development/compilers/ponyc/pony-stable.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pony-stable-${version}";
+-  version = "0.1.3";
++  version = "0.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ponylang";
+     repo = "pony-stable";
+     rev = version;
+-    sha256 = "0dnj9d35fa0iaka2lsc7cvn9d2qbasknn1c3gbxdyc9drf9vv6kf";
++    sha256 = "18ncxdk37r9sp2wnrgqj29nvqljqq9m154pkdv8b6b5k9knpradx";
+   };
+ 
+   buildInputs = [ ponyc ];
