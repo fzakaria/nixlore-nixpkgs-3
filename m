@@ -1,39 +1,41 @@
-From: "kliu128" <kliu128@users.noreply.github.com>
+From: "Kevin Liu" <kevin@potatofrom.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] multimc: fix build with Qt 5.11, fix desktop icon
-Date: Sat, 23 Jun 2018 13:41:13 +0000
-Message-ID: <42432@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_multimc:_0.6.2_=E2=86=92_unstable-2018-06-04?=
+Date: Sat, 23 Jun 2018 13:41:14 +0000
+Message-ID: <42432.patch.28ff1f7565df@nixpkgs.nixlore.dev>
+In-Reply-To: <42432@nixpkgs.nixlore.dev>
+References: <42432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42432/commits/28ff1f7565df70785321b56ae72c2985bfae2ffa
 X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-MultiMC build has been broken since the upgrade to Qt 5.11 (see #42387). As mentioned in that issue, the desktop icon is also broken.
-
-MultiMC had a [patch upstream](https://github.com/MultiMC/MultiMC5/commit/4d68c1b509cd289e9f02cbf258e69f2539349029) to fix build with Qt 5.11, but it hasn't hit a stable release yet, and applying the patch on top of 0.6.2 fails (see, again, discussion in #42387).
-
-###### Things done
-
-* Updated MultiMC temporarily to the latest commit from MultiMC's `develop` branch, where the Qt 5.11 fix has been applied.
-* Created a compatibility symlink from `MultiMC` → `multimc` to fix the desktop icon.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #42387. See also #42351 for information on Qt breakage.
 ---
+ pkgs/games/multimc/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42432
-base-commit: 19ef534fbb044f2b95e0043c6e0f8b582d94952b
+diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
+index c6697f5806d4..a497cf3b13cf 100644
+--- a/pkgs/games/multimc/default.nix
++++ b/pkgs/games/multimc/default.nix
+@@ -4,12 +4,14 @@ let
+   libpath = with xorg; stdenv.lib.makeLibraryPath [ libX11 libXext libXcursor libXrandr libXxf86vm libpulseaudio ];
+ in stdenv.mkDerivation rec {
+   name = "multimc-${version}";
+-  version = "0.6.2";
++  # Current release as of 2018-06-23 (v0.6.2) breaks under Qt 5.11—see
++  # https://github.com/NixOS/nixpkgs/issues/42387
++  version = "unstable-2018-06-04";
+   src = fetchFromGitHub {
+     owner = "MultiMC";
+     repo = "MultiMC5";
+-    rev = version;
+-    sha256 = "07jrr6si8nzfqwf073zhgw47y6snib23ad3imh1ik1nn5r7wqy3c";
++    rev = "19bb50b872da2702b8e0b65f3f7b6b54c1c5b071";
++    sha256 = "01frkk2klm1axr7ywnj23ikxn5pkgj8q6w8vqbslsvmh8bni8rk0";
+     fetchSubmodules = true;
+   };
+   nativeBuildInputs = [ cmake file makeWrapper ];
