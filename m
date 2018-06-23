@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shards: 0.8.0 -> 0.8.1
-Date: Sat, 23 Jun 2018 16:39:16 +0000
-Message-ID: <42444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shards: 0.8.0 -> 0.8.1
+Date: Sat, 23 Jun 2018 16:39:17 +0000
+Message-ID: <42444.patch.2197ad7ab709@nixpkgs.nixlore.dev>
+In-Reply-To: <42444@nixpkgs.nixlore.dev>
+References: <42444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42444/commits/2197ad7ab709b6885095bac2d2674451e17a1340
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.8.1 with grep in /nix/store/b67b2aq0jfy3mmvb3nvz40jx1ngkkg5c-shards-0.8.1
 - directory tree listing: https://gist.github.com/a3f46fb5f7b8b4f3120256553c24abd7
 - du listing: https://gist.github.com/65b9cb67bb536055ff79ee577f5ec3dc
-
-
-meta.description for shards is: '"Dependency manager for the Crystal language"'.
-
-cc @sifmelcara for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2197ad7ab709b6885095bac2d2674451e17a1340 && nix-shell --pure -I nixpkgs=. -p shards
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42444
-base-commit: fc4ab420d98662cf93edeb4bf460c90c1feb7ec8
+ pkgs/development/tools/build-managers/shards/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/shards/default.nix b/pkgs/development/tools/build-managers/shards/default.nix
+index 286190436bff..9fb7c0e64b80 100644
+--- a/pkgs/development/tools/build-managers/shards/default.nix
++++ b/pkgs/development/tools/build-managers/shards/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "shards-${version}";
+-  version = "0.8.0";
++  version = "0.8.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/crystal-lang/shards/archive/v${version}.tar.gz";
+-    sha256 = "02v69xl7x6sn0ddn29mjx3srwk4fyz0hz2pwaqa25fwwyhxvyn3p";
++    sha256 = "198768izbsqqp063847r2x9ddcf4qfxx7vx7c6gwbmgjmjv4mivm";
+   };
+ 
+   buildInputs = [ crystal libyaml which ];
