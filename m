@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snes9x-gtk: 1.56.1 -> 1.56.2
-Date: Sat, 23 Jun 2018 16:43:58 +0000
-Message-ID: <42446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snes9x-gtk: 1.56.1 -> 1.56.2
+Date: Sat, 23 Jun 2018 16:43:59 +0000
+Message-ID: <42446.patch.c7b1f146c8df@nixpkgs.nixlore.dev>
+In-Reply-To: <42446@nixpkgs.nixlore.dev>
+References: <42446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42446/commits/c7b1f146c8df7edb7ff56727c15ea1b054a80511
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 1.56.2 with grep in /nix/store/dwkaz8igww0j8mvlvbmmia9dqn1zfi4r-snes9x-gtk-1.56.2
 - directory tree listing: https://gist.github.com/9099159d34f80ca08f46e16de03222b7
 - du listing: https://gist.github.com/089002406d67da563ace4b09e11494ab
-
-
-meta.description for snes9x-gtk is: '"Super Nintendo Entertainment System (SNES) emulator"'.
-
-cc @qknight for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c7b1f146c8df7edb7ff56727c15ea1b054a80511 && nix-shell --pure -I nixpkgs=. -p snes9x-gtk
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42446
-base-commit: fc4ab420d98662cf93edeb4bf460c90c1feb7ec8
+ pkgs/misc/emulators/snes9x-gtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/emulators/snes9x-gtk/default.nix b/pkgs/misc/emulators/snes9x-gtk/default.nix
+index 09e3fb913243..79832227a142 100644
+--- a/pkgs/misc/emulators/snes9x-gtk/default.nix
++++ b/pkgs/misc/emulators/snes9x-gtk/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "snes9x-gtk-${version}";
+-  version = "1.56.1";
++  version = "1.56.2";
+ 
+   src = fetchFromGitHub {
+     owner = "snes9xgit";
+     repo = "snes9x";
+     rev = version;
+-    sha256 = "1zj67fkv0l20k8gn8svarsm8zmznh7jmqkk7nxbdf68xmcxzhr38";
++    sha256 = "0cbv95799gpagf6bxs1fmwmxvz5qs9g2rmmf5fsdd1cb4lryaijr";
+   };
+ 
+   enableParallelBuilding = true;
