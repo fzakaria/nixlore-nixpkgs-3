@@ -1,24 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opengl:/run/opengl-driver/lib/dri directory not generated
-Date: Fri, 22 Jun 2018 23:51:11 +0000
-Message-ID: <41392.c399611854@nixpkgs.nixlore.dev>
-In-Reply-To: <41392@nixpkgs.nixlore.dev>
-References: <41392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] haskell generic-builder: Use strictDeps always
+Date: Sat, 23 Jun 2018 00:42:12 +0000
+Message-ID: <41420.c399616743@nixpkgs.nixlore.dev>
+In-Reply-To: <41420@nixpkgs.nixlore.dev>
+References: <41420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41392#issuecomment-399611854
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41420#issuecomment-399616743
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However if in `/nix/store` i do
-```
-echo **/swrast_dri.so           
-3nv0699k6d9rgx6qd4dabq6sxjg7qkca-mesa-noglu-17.3.6-drivers/lib/dri/swrast_dri.so
-```
-but
-```
-echo **/i1965_dri.so 
-zsh: no matches found: **/i1965_dri.so
-```
+OK fixed this build, reevaluating. We'll see what fails.
