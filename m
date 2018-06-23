@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonarr: 2.0.0.5163 -> 2.0.0.5225
-Date: Sat, 23 Jun 2018 17:00:15 +0000
-Message-ID: <42448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonarr: 2.0.0.5163 -> 2.0.0.5225
+Date: Sat, 23 Jun 2018 17:00:16 +0000
+Message-ID: <42448.patch.21c7a314435e@nixpkgs.nixlore.dev>
+In-Reply-To: <42448@nixpkgs.nixlore.dev>
+References: <42448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42448/commits/21c7a314435ea8afe843ded50227f1bfbd5a62b8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -190,25 +192,25 @@ These checks were done:
 - found 2.0.0.5225 with grep in /nix/store/cx71s3jfxzxjll7xrh8rgmw7xppgyvbv-sonarr-2.0.0.5225
 - directory tree listing: https://gist.github.com/8e57bf67151e6c046b9b2c4410af1830
 - du listing: https://gist.github.com/8ff3d7fbcffb105f44164afd42db305b
-
-
-meta.description for sonarr is: '"Smart PVR for newsgroup and bittorrent users"'.
-
-cc @fadenb for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 21c7a314435ea8afe843ded50227f1bfbd5a62b8 && nix-shell --pure -I nixpkgs=. -p sonarr
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42448
-base-commit: fc4ab420d98662cf93edeb4bf460c90c1feb7ec8
+ pkgs/servers/sonarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
+index e7114b957dcb..77d1c49f4037 100644
+--- a/pkgs/servers/sonarr/default.nix
++++ b/pkgs/servers/sonarr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sonarr-${version}";
+-  version = "2.0.0.5163";
++  version = "2.0.0.5225";
+ 
+   src = fetchurl {
+     url = "http://download.sonarr.tv/v2/master/mono/NzbDrone.master.${version}.mono.tar.gz";
+-    sha256 = "037rs0cb7dfiblfy02x2l4amv9dmx1wiz5pa97vpczfgk5gq99y3";
++    sha256 = "0fl4d5fkmdjwviz8af27n8qzxx03qjc0nsb3633rldy0xpfwg2l5";
+   };
+ 
+   buildInputs = [
