@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neofetch: 4.0.2 -> 5.0.0
-Date: Sun, 24 Jun 2018 02:50:45 +0000
-Message-ID: <42477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neofetch: 4.0.2 -> 5.0.0
+Date: Sun, 24 Jun 2018 02:50:46 +0000
+Message-ID: <42477.patch.9b40386b20a5@nixpkgs.nixlore.dev>
+In-Reply-To: <42477@nixpkgs.nixlore.dev>
+References: <42477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42477/commits/9b40386b20a53206fc3a519f72726751cfeda06a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,26 @@ These checks were done:
 - found 5.0.0 with grep in /nix/store/s43pf19xk5iimnmddlwya810k9ah543v-neofetch-5.0.0
 - directory tree listing: https://gist.github.com/791916ab0ef95175e54b789ccd7be2e5
 - du listing: https://gist.github.com/87e9057b70214b92a7a70e87f2d1ce9e
-
-
-meta.description for neofetch is: '"A fast, highly customizable system info script"'.
-
-cc @alibabzo @konimex for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 9b40386b20a53206fc3a519f72726751cfeda06a && nix-shell --pure -I nixpkgs=. -p neofetch
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42477
-base-commit: 99e12fcf83dc8944a738878541ec916d7acaa07b
+ pkgs/tools/misc/neofetch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/neofetch/default.nix b/pkgs/tools/misc/neofetch/default.nix
+index af6c17433f11..7dbfc90fa125 100644
+--- a/pkgs/tools/misc/neofetch/default.nix
++++ b/pkgs/tools/misc/neofetch/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "neofetch-${version}";
+-  version = "4.0.2";
++  version = "5.0.0";
+   src = fetchFromGitHub {
+     owner = "dylanaraps";
+     repo = "neofetch";
+     rev = version;
+-    sha256 = "0c0x05ca8lp74928nix4pvd243l95lav35r21mpkbagf72z284d2";
++    sha256 = "0yzyi2p0d8xp576lxyv5m9h60dl1d5dmrn40aad307872835b9rr";
+   };
+ 
+   dontBuild = true;
