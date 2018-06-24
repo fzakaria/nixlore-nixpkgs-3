@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-terminal: 1.20.0 -> 1.20.1
-Date: Sun, 24 Jun 2018 03:40:51 +0000
-Message-ID: <42485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-terminal: 1.20.0 -> 1.20.1
+Date: Sun, 24 Jun 2018 03:40:52 +0000
+Message-ID: <42485.patch.27db993ea2ed@nixpkgs.nixlore.dev>
+In-Reply-To: <42485@nixpkgs.nixlore.dev>
+References: <42485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42485/commits/27db993ea2ed6fe1a576edf561eff5357b9b0d9c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,23 +28,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/d64r6l493bv3f6xyxxfw41w1r765lk2q-mate-terminal-1.20.1
 - directory tree listing: https://gist.github.com/5e7716c45202939e7965bf76c7f86be7
 - du listing: https://gist.github.com/b84bea1f0cc9eb94683e90ab7f4c30d2
-
-
-meta.description for mate.mate-terminal is: '"The MATE Terminal Emulator"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 27db993ea2ed6fe1a576edf561eff5357b9b0d9c && nix-shell --pure -I nixpkgs=. -p mate.mate-terminal
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42485
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/mate/mate-terminal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-terminal/default.nix b/pkgs/desktops/mate/mate-terminal/default.nix
+index b90211ae0611..036f996da6aa 100644
+--- a/pkgs/desktops/mate/mate-terminal/default.nix
++++ b/pkgs/desktops/mate/mate-terminal/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-terminal-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "03366hs7mxazn6m6y53ppkb1din4jywljg0lx8zw101qg6car0az";
++    sha256 = "0yfr857mpxy35zzdmicvd7mpwka8s1h0rqagfjqc2p1gv4a7ka97";
+   };
+ 
+   buildInputs = [
