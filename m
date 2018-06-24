@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: fix build to use compatible boost version
-Date: Sun, 24 Jun 2018 17:53:25 +0000
-Message-ID: <42383.c399774623@nixpkgs.nixlore.dev>
-In-Reply-To: <42383@nixpkgs.nixlore.dev>
-References: <42383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: fix build with qt 5.11
+Date: Sun, 24 Jun 2018 17:53:40 +0000
+Message-ID: <42381.c399774642@nixpkgs.nixlore.dev>
+In-Reply-To: <42381@nixpkgs.nixlore.dev>
+References: <42381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42383#issuecomment-399774623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42381#issuecomment-399774642
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42383&attempt_id=0640bb96-f6c4-4c15-9032-f59a4a555cdf)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42381&attempt_id=4bf3c95c-5c46-4c57-a419-489aa1ba0bb3)
 
-Attempted: rstudio
+Attempted: keepassxc
 
 Partial log (click to expand)
 ```
-
-CMake Error at src/cpp/desktop/CMakeLists.txt:328 (qt5_use_modules):
-  Unknown CMake command "qt5_use_modules".
-
-
--- Configuring incomplete, errors occurred!
-See also "/build/source/build/CMakeFiles/CMakeOutput.log".
-See also "/build/source/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/vl95nlnlcwb8q813i4gcci87g7xyig52-RStudio-1.1.442.drv' failed with exit code 1
-error: build of '/nix/store/vl95nlnlcwb8q813i4gcci87g7xyig52-RStudio-1.1.442.drv' failed
+shrinking /nix/store/98gxl8sw1y9vqi6cjr0jnb0j72yq9c1k-keepassxc-2.3.3/bin/keepassxc-cli
+shrinking /nix/store/98gxl8sw1y9vqi6cjr0jnb0j72yq9c1k-keepassxc-2.3.3/bin/keepassxc-proxy
+shrinking /nix/store/98gxl8sw1y9vqi6cjr0jnb0j72yq9c1k-keepassxc-2.3.3/bin/keepassxc
+gzipping man pages under /nix/store/98gxl8sw1y9vqi6cjr0jnb0j72yq9c1k-keepassxc-2.3.3/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/98gxl8sw1y9vqi6cjr0jnb0j72yq9c1k-keepassxc-2.3.3/lib  /nix/store/98gxl8sw1y9vqi6cjr0jnb0j72yq9c1k-keepassxc-2.3.3/bin
+patching script interpreter paths in /nix/store/98gxl8sw1y9vqi6cjr0jnb0j72yq9c1k-keepassxc-2.3.3
+checking for references to /build in /nix/store/98gxl8sw1y9vqi6cjr0jnb0j72yq9c1k-keepassxc-2.3.3...
+postPatchMkspecs
+postPatchMkspecs
 ```
