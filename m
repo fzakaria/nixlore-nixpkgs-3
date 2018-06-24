@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guitarix: 0.37.0 -> 0.37.1
-Date: Sun, 24 Jun 2018 06:53:25 +0000
-Message-ID: <42502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guitarix: 0.37.0 -> 0.37.1
+Date: Sun, 24 Jun 2018 06:53:26 +0000
+Message-ID: <42502.patch.6cf87da34eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <42502@nixpkgs.nixlore.dev>
+References: <42502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42502/commits/6cf87da34eb9f5adb1698f15813abb4b1d05841d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 0.37.1 with grep in /nix/store/75d02i1k7n87j0qb3sd10kxf4v70sdsc-guitarix-0.37.1
 - directory tree listing: https://gist.github.com/85b2e7786143f42e961c06cbde8de90b
 - du listing: https://gist.github.com/6ef7508c8fd678e37bed9c76a4e00f34
-
-
-meta.description for guitarix is: '"A virtual guitar amplifier for Linux running with JACK"'.
-
-cc @astsmtl @cillianderoiste for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6cf87da34eb9f5adb1698f15813abb4b1d05841d && nix-shell --pure -I nixpkgs=. -p guitarix
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42502
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/applications/audio/guitarix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/guitarix/default.nix b/pkgs/applications/audio/guitarix/default.nix
+index 62bc2fa6f36f..5c34293e7f9f 100644
+--- a/pkgs/applications/audio/guitarix/default.nix
++++ b/pkgs/applications/audio/guitarix/default.nix
+@@ -12,11 +12,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "guitarix-${version}";
+-  version = "0.37.0";
++  version = "0.37.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/guitarix/guitarix2-${version}.tar.xz";
+-    sha256 = "17dsd32yd92l7xq1x0b8jsws5yif2pk4zbfjbc560hgarym6r8x6";
++    sha256 = "064k0jzxqgx9gwf8za6jziansabzrwzjaim3qx1743ify5g3gaai";
+   };
+ 
+   nativeBuildInputs = [ gettext intltool wrapGAppsHook pkgconfig python2 ];
