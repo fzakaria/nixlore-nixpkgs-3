@@ -1,28 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mariadb: provide multiple src url mirrors
-Date: Sun, 24 Jun 2018 19:07:40 +0000
-Message-ID: <41871.c399779774@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jun 2018 19:14:36 +0000
+Message-ID: <41871.c399780255@nixpkgs.nixlore.dev>
 In-Reply-To: <41871@nixpkgs.nixlore.dev>
 References: <41871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41871#issuecomment-399779774
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41871#issuecomment-399780255
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41871&attempt_id=8299b8d0-b78b-4b35-a032-10d904712064)
+> After all the source is only downloaded once and then cached until the hash changes...
 
-Attempted: mariadb, mariadb.connector-c
+@xeji this is true for anyone using the hydra binary cache, but it's not true for users who aren't -- either because they have a non-root installation in a non-standard store path, or they prefer to build from source to avoid trusting third-party binaries.  For these users, fragile source urls are somewhat of an annoyance, because they more frequently rely on them.  
 
-Partial log (click to expand)
-```
-these paths will be fetched (29.09 MiB download, 220.60 MiB unpacked):
-  /nix/store/32ks8vmhfml55nf435hd48pm9158a3cs-judy-1.0.5
-  /nix/store/zj35a34b9xq2223zvalzydnjx1x5rkqc-mariadb-10.2.15
-copying path '/nix/store/32ks8vmhfml55nf435hd48pm9158a3cs-judy-1.0.5' from 'https://cache.nixos.org'...
-copying path '/nix/store/zj35a34b9xq2223zvalzydnjx1x5rkqc-mariadb-10.2.15' from 'https://cache.nixos.org'...
-/nix/store/zj35a34b9xq2223zvalzydnjx1x5rkqc-mariadb-10.2.15
-/nix/store/4vv9kk7358maklx6dckvbgh2k6i2bkb6-mariadb-connector-c-2.3.6
-```
+It looks like the content-addressed tarballs.nixos.org mirror doesn't automatically mirror source tarballs as they're added, since they're often missing. I see some maintainers perl scripts for mirroring, so I assume it's a manual process?  
+
+At any rate, when upstream gives us N equivalent mirror sites, it's somewhat nice to allow swapping between them, as we do in [mirrors.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/mirrors.nix).  If nothing else, preferring an HTTPS one over FTP when possible is nice :)
