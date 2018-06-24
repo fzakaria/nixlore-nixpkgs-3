@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdbm: 1.14.1 -> 1.15
-Date: Sun, 24 Jun 2018 17:23:37 +0000
-Message-ID: <42263.c399772617@nixpkgs.nixlore.dev>
-In-Reply-To: <42263@nixpkgs.nixlore.dev>
-References: <42263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shards: 0.8.0 -> 0.8.1
+Date: Sun, 24 Jun 2018 17:26:09 +0000
+Message-ID: <42444.c399772786@nixpkgs.nixlore.dev>
+In-Reply-To: <42444@nixpkgs.nixlore.dev>
+References: <42444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42263#issuecomment-399772617
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42444#issuecomment-399772786
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42263&attempt_id=f893d70b-e0d2-412a-8e1c-9d451794ed28)
-
-Attempted: gdbm
-
-Partial log (click to expand)
-```
-shrinking /nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15/bin/gdbm_load
-shrinking /nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15/bin/gdbmtool
-shrinking /nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15/lib/libgdbm_compat.so.4.0.0
-shrinking /nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15/lib/libgdbm.so.6.0.0
-gzipping man pages under /nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15/lib  /nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15/bin
-patching script interpreter paths in /nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15
-checking for references to /build in /nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15...
-/nix/store/x63g1g270p984m0grcayy8kfzlnblczb-gdbm-1.15
-```
+Let's merge anyway and see what happens on Hydra.
