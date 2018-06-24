@@ -1,15 +1,17 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable JNI for secp256k1
-Date: Sun, 24 Jun 2018 11:47:49 +0000
-Message-ID: <18638.c399750548@nixpkgs.nixlore.dev>
-In-Reply-To: <18638@nixpkgs.nixlore.dev>
-References: <18638@nixpkgs.nixlore.dev>
+Subject: Re: nixos successfully activate broken systemd timer
+Date: Sun, 24 Jun 2018 11:50:35 +0000
+Message-ID: <18593.c399750701@nixpkgs.nixlore.dev>
+In-Reply-To: <18593@nixpkgs.nixlore.dev>
+References: <18593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18638#issuecomment-399750548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18593#issuecomment-399750701
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) any progress?
+systemd ignores malformed entries in unit files. This is intended functionality, to “improve boot stability” as the systemd devs say. So this is a wontfix by upstream. 
+
+As I mentioned in https://github.com/NixOS/nixpkgs/issues/18594#issuecomment-399750489 we cannot easily check the files at build time, regrettably.
