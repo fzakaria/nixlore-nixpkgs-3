@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: 0.9.0.2018-03-31 -> 0.9.0.2018-06-22
-Date: Sun, 24 Jun 2018 23:18:18 +0000
-Message-ID: <42403.c399796750@nixpkgs.nixlore.dev>
-In-Reply-To: <42403@nixpkgs.nixlore.dev>
-References: <42403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] casync: init at 2-152-ge4a3c5e
+Date: Sun, 24 Jun 2018 23:21:31 +0000
+Message-ID: <42541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42403#issuecomment-399796750
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42541
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42403&attempt_id=80224d43-4b1f-438d-b7c1-c14912cd9bdd)
+###### Motivation for this change
+This adds casync to nixpkgs, with their tests.
 
-Attempted: i3status-rust
+###### Things done
 
-Partial log (click to expand)
-```
-   |                     ^^^^^^^ Could not find `statvfs` in `sys`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-error: aborting due to previous error
+---
 
-For more information about this error, try `rustc --explain E0432`.
-error: Could not compile `i3status-rs`.
-
-To learn more, run the command again with --verbose.
-builder for '/nix/store/6bq72ha4zjygmhrsr946i7wv2w42gp27-i3status-rust-0.9.0.2018-06-22.drv' failed with exit code 101
-error: build of '/nix/store/6bq72ha4zjygmhrsr946i7wv2w42gp27-i3status-rust-0.9.0.2018-06-22.drv' failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42541
+base-commit: 779d64f43d664392e057e4591c5c85d5ad4a5c94
