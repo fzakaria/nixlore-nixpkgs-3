@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-system-monitor: 1.20.0 -> 1.20.1
-Date: Sun, 24 Jun 2018 04:23:24 +0000
-Message-ID: <42490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-system-monitor: 1.20.0 -> 1.20.1
+Date: Sun, 24 Jun 2018 04:23:25 +0000
+Message-ID: <42490.patch.3d2c33ba8973@nixpkgs.nixlore.dev>
+In-Reply-To: <42490@nixpkgs.nixlore.dev>
+References: <42490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42490/commits/3d2c33ba897352228de6691d1ec9988759db65e5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/x5i2inxsxs4jcjqhsn3mv94lsdxmr3g7-mate-system-monitor-1.20.1
 - directory tree listing: https://gist.github.com/a4cdb9b1bfcf5b27047a4f9635faa789
 - du listing: https://gist.github.com/1a05da069ac7049838de573c089699de
-
-
-meta.description for mate.mate-system-monitor is: '"System monitor for the MATE desktop"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3d2c33ba897352228de6691d1ec9988759db65e5 && nix-shell --pure -I nixpkgs=. -p mate.mate-system-monitor
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42490
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/mate/mate-system-monitor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-system-monitor/default.nix b/pkgs/desktops/mate/mate-system-monitor/default.nix
+index 8c67044a4220..0dc21f276732 100644
+--- a/pkgs/desktops/mate/mate-system-monitor/default.nix
++++ b/pkgs/desktops/mate/mate-system-monitor/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-system-monitor-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "059aryj0gz4sic719nsmckhkjl4yhqxmyplvh78clf5khh4apwn5";
++    sha256 = "1a68il7pbch5028fm2caxyjkfrdc6ixhqnaspbwfziw6y8p9bscn";
+   };
+ 
+   nativeBuildInputs = [
