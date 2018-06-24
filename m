@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpodder: 3.10.2 -> 3.10.3
-Date: Sun, 24 Jun 2018 08:23:54 +0000
-Message-ID: <42508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpodder: 3.10.2 -> 3.10.3
+Date: Sun, 24 Jun 2018 08:23:55 +0000
+Message-ID: <42508.patch.8055c91f9d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <42508@nixpkgs.nixlore.dev>
+References: <42508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42508/commits/8055c91f9d0f89c7afb3f1273107d7a18dd56b91
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,25 +33,29 @@ These checks were done:
 - found 3.10.3 with grep in /nix/store/8rqasrwlljygffj6i4nf8v8v75bhc255-gpodder-3.10.3
 - directory tree listing: https://gist.github.com/40569f5fea3ccd68574abaead2e57c56
 - du listing: https://gist.github.com/7491af6e9fa6d0fbe76c75499dba579b
-
-
-meta.description for gpodder is: '"A podcatcher written in python"'.
-
-cc @svenkeidel @mic92 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8055c91f9d0f89c7afb3f1273107d7a18dd56b91 && nix-shell --pure -I nixpkgs=. -p gpodder
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42508
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/applications/audio/gpodder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/gpodder/default.nix b/pkgs/applications/audio/gpodder/default.nix
+index 68315373a023..678ea529dc44 100644
+--- a/pkgs/applications/audio/gpodder/default.nix
++++ b/pkgs/applications/audio/gpodder/default.nix
+@@ -5,7 +5,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "gpodder-${version}";
+-  version = "3.10.2";
++  version = "3.10.3";
+ 
+   format = "other";
+ 
+@@ -13,7 +13,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "gpodder";
+     repo = "gpodder";
+     rev = version;
+-    sha256 = "0nbhyh44cympslcf4miwc2n1gccm5ghjf9slg0r8xnpvg921jv04";
++    sha256 = "0j0amjq1wvr5p10vckg900a8xfnxw6z028qw72ayh58216m5jb5l";
+   };
+ 
+   postPatch = with stdenv.lib; ''
