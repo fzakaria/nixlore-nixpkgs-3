@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick7: 7.0.7-35 -> 7.0.8-2
-Date: Sun, 24 Jun 2018 04:55:03 +0000
-Message-ID: <42494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick7: 7.0.7-35 -> 7.0.8-2
+Date: Sun, 24 Jun 2018 04:55:04 +0000
+Message-ID: <42494.patch.298014d4e3ea@nixpkgs.nixlore.dev>
+In-Reply-To: <42494@nixpkgs.nixlore.dev>
+References: <42494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42494/commits/298014d4e3ea6095910e22343149dd2cc5ac1bc1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,25 +37,22 @@ These checks were done:
 - found 7.0.8-2 with grep in /nix/store/x4mcjcryj5q7mm7bcmr1shyx1rvazpw1-imagemagick-7.0.8-2
 - directory tree listing: https://gist.github.com/de6e213f2639e6aea0a5c353ee83f68b
 - du listing: https://gist.github.com/936da3ad90cfeb17b4597d3a305dbffb
-
-
-meta.description for imagemagick7 is: '"A software suite to create, edit, compose, or convert bitmap images"'.
-
-cc @the-kenny @wkennington for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 298014d4e3ea6095910e22343149dd2cc5ac1bc1 && nix-shell --pure -I nixpkgs=. -p imagemagick7
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42494
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index 9e97a1d755aa..fb390c0995e0 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -14,8 +14,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
+ 
+   cfg = {
+-    version = "7.0.7-35";
+-    sha256 = "1gn4frzxa1v712pcwwkmi0m2a6gbrg2564dbxxr7130zc66licpz";
++    version = "7.0.8-2";
++    sha256 = "06cpvvv8xikw5jm1pa2xxxlnsy743ham67yshpndn2x3fyf48267";
+     patches = [];
+   };
+ in
