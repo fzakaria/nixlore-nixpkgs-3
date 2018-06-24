@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guake: 3.2.2 -> 3.3.0
-Date: Sun, 24 Jun 2018 06:47:06 +0000
-Message-ID: <42501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guake: 3.2.2 -> 3.3.0
+Date: Sun, 24 Jun 2018 06:47:07 +0000
+Message-ID: <42501.patch.f8bd92be32f1@nixpkgs.nixlore.dev>
+In-Reply-To: <42501@nixpkgs.nixlore.dev>
+References: <42501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42501/commits/f8bd92be32f13056e91ead20010f20b48bbd9690
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,29 @@ These checks were done:
 - found 3.3.0 with grep in /nix/store/69i8y52xjknpcnijqhw1gq8c7r5fj1yb-guake-3.3.0
 - directory tree listing: https://gist.github.com/08e53f1dab9dd720370787fafe8d0c02
 - du listing: https://gist.github.com/aeb429d5b911c7b6b6ffdf25824eb7bd
-
-
-meta.description for guake is: '"Drop-down terminal for GNOME"'.
-
-cc @msteen for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f8bd92be32f13056e91ead20010f20b48bbd9690 && nix-shell --pure -I nixpkgs=. -p guake
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42501
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/applications/misc/guake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/guake/default.nix b/pkgs/applications/misc/guake/default.nix
+index dc9b0c29aa10..57dc68263ac4 100644
+--- a/pkgs/applications/misc/guake/default.nix
++++ b/pkgs/applications/misc/guake/default.nix
+@@ -2,7 +2,7 @@
+ , gtk3, keybinder3, libnotify, libutempter, vte }:
+ 
+ let
+-  version = "3.2.2";
++  version = "3.3.0";
+ in python3.pkgs.buildPythonApplication rec {
+   name = "guake-${version}";
+   format = "other";
+@@ -11,7 +11,7 @@ in python3.pkgs.buildPythonApplication rec {
+     owner = "Guake";
+     repo = "guake";
+     rev = version;
+-    sha256 = "1wx8vghn0h52xryyn6cf9z1lbwsk766lhff162szbaxlxyl6xsc0";
++    sha256 = "1wckzz18rpgacnkynh4rknhhki52agd76i2p80kk9rlrdifqs788";
+   };
+ 
+   nativeBuildInputs = [ gettext gobjectIntrospection wrapGAppsHook python3.pkgs.pip glibcLocales ];
