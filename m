@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flow crashes on OS X
-Date: Sun, 24 Jun 2018 11:43:39 +0000
-Message-ID: <16060.closed.1529840619@nixpkgs.nixlore.dev>
-In-Reply-To: <16060@nixpkgs.nixlore.dev>
-References: <16060@nixpkgs.nixlore.dev>
+Subject: Re: urxvtc sometimes stops working
+Date: Sun, 24 Jun 2018 12:28:12 +0000
+Message-ID: <16115.closed.1529843292@nixpkgs.nixlore.dev>
+In-Reply-To: <16115@nixpkgs.nixlore.dev>
+References: <16115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16115
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
