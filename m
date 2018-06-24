@@ -1,40 +1,31 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongswan-swanctl: adapt options to strongswan-5.6.3
-Date: Sun, 24 Jun 2018 09:36:33 +0000
-Message-ID: <42518.patch.401370287a9b@nixpkgs.nixlore.dev>
-In-Reply-To: <42518@nixpkgs.nixlore.dev>
-References: <42518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpodder: 3.10.2 -> 3.10.3
+Date: Sun, 24 Jun 2018 09:48:44 +0000
+Message-ID: <42508.c399743699@nixpkgs.nixlore.dev>
+In-Reply-To: <42508@nixpkgs.nixlore.dev>
+References: <42508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42518/commits/401370287a9b74fc18539fe9c0bdc7ac9df9cf22
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42508#issuecomment-399743699
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This time there was only one change between 5.6.2..5.6.3:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42508&attempt_id=ec0e2b3e-67fe-4917-a3f7-d746ca6323c2)
 
-https://github.com/strongswan/strongswan/commit/2c7a4b07045786ee493021020e2ad5bd6bb4d045
----
- .../networking/strongswan-swanctl/swanctl-params.nix       | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Attempted: gpodder
 
-diff --git a/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix b/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
-index ad211f41eef0..e65616332640 100644
---- a/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
-+++ b/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix
-@@ -938,9 +938,12 @@ in {
-         protection.
-       '';
- 
--      hw_offload = mkYesNoParam no ''
-+      hw_offload = mkEnumParam ["yes" "no" "auto"] "no" ''
-         Enable hardware offload for this CHILD_SA, if supported by the IPsec
--        implementation.
-+        implementation. The value <literal>yes</literal> enforces offloading
-+        and the installation will fail if it's not supported by either kernel or
-+        device. The value <literal>auto<literal> enables offloading, if it's
-+        supported, but the installation does not fail otherwise.
-       '';
- 
-       start_action = mkEnumParam ["none" "trap" "start"] "none" ''
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bgv17kvs6457qg956l793hgm0r0lxg49-python3.6-dbus-python-1.2.4/lib
+patching script interpreter paths in /nix/store/bgv17kvs6457qg956l793hgm0r0lxg49-python3.6-dbus-python-1.2.4
+running install tests
+installcheck flags: SHELL=/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash installcheck
+make: Nothing to be done for 'installcheck'.
+cannot build derivation '/nix/store/h7kmj3pfcwzvrazc0hrj9da2dfsnykxq-gpodder-3.10.3.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/h7kmj3pfcwzvrazc0hrj9da2dfsnykxq-gpodder-3.10.3.drv' failed
+```
