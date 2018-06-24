@@ -1,15 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Preserve generation inputs
-Date: Sat, 23 Jun 2018 23:22:29 +0000
-Message-ID: <3646.c399717114@nixpkgs.nixlore.dev>
-In-Reply-To: <3646@nixpkgs.nixlore.dev>
-References: <3646@nixpkgs.nixlore.dev>
+Subject: Re: Enabling persistent user instance systemd
+Date: Sun, 24 Jun 2018 13:08:31 +0000
+Message-ID: <3702.c399755387@nixpkgs.nixlore.dev>
+In-Reply-To: <3702@nixpkgs.nixlore.dev>
+References: <3702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3646#issuecomment-399717114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3702#issuecomment-399755387
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) any progress?
+(triage) what’s the status?
