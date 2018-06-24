@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove libgsystem
-Date: Sun, 24 Jun 2018 14:13:34 +0000
-Message-ID: <40923.merged.1529849614@nixpkgs.nixlore.dev>
-In-Reply-To: <40923@nixpkgs.nixlore.dev>
-References: <40923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmailieer: 0.6 -> 0.8
+Date: Sun, 24 Jun 2018 18:14:24 +0000
+Message-ID: <40997.c399776035@nixpkgs.nixlore.dev>
+In-Reply-To: <40997@nixpkgs.nixlore.dev>
+References: <40997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40923
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40997#issuecomment-399776035
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5222f3699397d2a7e9598f6eec17e61d92e15609.
+closing in favor of  #42506
