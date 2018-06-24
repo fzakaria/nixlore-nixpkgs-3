@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-session-manager: 1.20.0 -> 1.20.1
-Date: Sun, 24 Jun 2018 03:24:10 +0000
-Message-ID: <42481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-session-manager: 1.20.0 -> 1.20.1
+Date: Sun, 24 Jun 2018 03:24:11 +0000
+Message-ID: <42481.patch.ee554b51f4b2@nixpkgs.nixlore.dev>
+In-Reply-To: <42481@nixpkgs.nixlore.dev>
+References: <42481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42481/commits/ee554b51f4b297743ac293a5a87275bdc1857dde
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,25 +34,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/wbgh5848w72f7cvsh7ks2vj7f9i0ylnz-mate-session-manager-1.20.1
 - directory tree listing: https://gist.github.com/f036604f75bea4aed0093a9ca8eb6f0a
 - du listing: https://gist.github.com/1083d12fd4033f9091a0ce334f09c1e4
-
-
-meta.description for mate.mate-session-manager is: '"MATE Desktop session manager"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ee554b51f4b297743ac293a5a87275bdc1857dde && nix-shell --pure -I nixpkgs=. -p mate.mate-session-manager
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42481
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/mate/mate-session-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-session-manager/default.nix b/pkgs/desktops/mate/mate-session-manager/default.nix
+index 97c80cdc2e4e..47657375bbab 100644
+--- a/pkgs/desktops/mate/mate-session-manager/default.nix
++++ b/pkgs/desktops/mate/mate-session-manager/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-session-manager-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0vzr6y9shw4zb3ddfrj0nn7yqggpq9sv6h33p0xxdx71ydl40p2g";
++    sha256 = "0gdxa46ps0fxspri08kpp99vzx06faw6x30k6vbjg5m7x1xfq7i5";
+   };
+ 
+   nativeBuildInputs = [
