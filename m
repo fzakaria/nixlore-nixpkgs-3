@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openlibm: 0.5.5 -> 0.6.0
-Date: Sun, 24 Jun 2018 01:48:23 +0000
-Message-ID: <42471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openlibm: 0.5.5 -> 0.6.0
+Date: Sun, 24 Jun 2018 01:48:24 +0000
+Message-ID: <42471.patch.b9137d6bce39@nixpkgs.nixlore.dev>
+In-Reply-To: <42471@nixpkgs.nixlore.dev>
+References: <42471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42471/commits/b9137d6bce397e6b6f88367abdc60705409fd670
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,24 @@ These checks were done:
 - found 0.6.0 with grep in /nix/store/crnh2jiksr0b3sq5v6fc9x7zrrsjgirg-openlibm-0.6.0
 - directory tree listing: https://gist.github.com/c287196625881e2d6c72af761704718e
 - du listing: https://gist.github.com/ac9a45900fb2ba4ff48120c343677dec
-
-
-meta.description for openlibm is: '"High quality system independent, portable, open source libm implementation"'.
-
-cc @ttuegel for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b9137d6bce397e6b6f88367abdc60705409fd670 && nix-shell --pure -I nixpkgs=. -p openlibm
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42471
-base-commit: 9c1edbddeefaa73513da566f02a0913f36d5bf22
+ pkgs/development/libraries/science/math/openlibm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/openlibm/default.nix b/pkgs/development/libraries/science/math/openlibm/default.nix
+index 195b90c86e1a..3e8524b40140 100644
+--- a/pkgs/development/libraries/science/math/openlibm/default.nix
++++ b/pkgs/development/libraries/science/math/openlibm/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "openlibm-${version}";
+-  version = "0.5.5";
++  version = "0.6.0";
+   src = fetchurl {
+     url = "https://github.com/JuliaLang/openlibm/archive/v${version}.tar.gz";
+-    sha256 = "1z8cj5q8ca8kmrakwkpjxf8svi81waw0c568cx8v8pv9kvswbp07";
++    sha256 = "0a5fpm8nra5ldhjk0cqd2rx1qh32wiarkxmcqcm5xl8z7l4kjm6l";
+   };
+ 
+   makeFlags = [ "prefix=$(out)" ];
