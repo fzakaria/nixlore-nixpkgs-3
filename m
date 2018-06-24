@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-sensors-applet: 1.20.1 -> 1.20.2
-Date: Sun, 24 Jun 2018 04:15:29 +0000
-Message-ID: <42488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-sensors-applet: 1.20.1 -> 1.20.2
+Date: Sun, 24 Jun 2018 04:15:30 +0000
+Message-ID: <42488.patch.e9b71faf3d2f@nixpkgs.nixlore.dev>
+In-Reply-To: <42488@nixpkgs.nixlore.dev>
+References: <42488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42488/commits/e9b71faf3d2fe767059d71596837265b2d7f4c3f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.20.2 with grep in /nix/store/57vzc483bg7wbf8kx7xacsfyd2pa7d81-mate-sensors-applet-1.20.2
 - directory tree listing: https://gist.github.com/b87e08ecd1269611cfc12caee03ec0a8
 - du listing: https://gist.github.com/7ea36f0bc246d7aa8601097266a844c2
-
-
-meta.description for mate.mate-sensors-applet is: '"MATE panel applet for hardware sensors"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e9b71faf3d2fe767059d71596837265b2d7f4c3f && nix-shell --pure -I nixpkgs=. -p mate.mate-sensors-applet
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42488
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/mate/mate-sensors-applet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-sensors-applet/default.nix b/pkgs/desktops/mate/mate-sensors-applet/default.nix
+index d82cd4b073a2..b108a20d5f06 100644
+--- a/pkgs/desktops/mate/mate-sensors-applet/default.nix
++++ b/pkgs/desktops/mate/mate-sensors-applet/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-sensors-applet-${version}";
+-  version = "1.20.1";
++  version = "1.20.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0lnr3jjq30zw1i2rv5n69dhsa3x39lc91xcgbj4vyj1rxj9ff05x";
++    sha256 = "0khxzwjjf2gp9ma6ji0ynvvqlw6hhr8j4gff9klkrn60xbg5h16b";
+   };
+ 
+   nativeBuildInputs = [
