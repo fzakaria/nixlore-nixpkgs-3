@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes: 1.10.4 -> 1.10.5
-Date: Sun, 24 Jun 2018 15:46:34 +0000
-Message-ID: <42498.c399766101@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jun 2018 15:52:30 +0000
+Message-ID: <42498.c399766512@nixpkgs.nixlore.dev>
 In-Reply-To: <42498@nixpkgs.nixlore.dev>
 References: <42498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42498#issuecomment-399766101
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42498#issuecomment-399766512
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johanot i tried that on another PR and wasn't able to produce any useful test result with ofborg :/
+@andir Tried that with other PR's as well. As mentioned, we should look into making the kubernetes tests better. But can confirm that `nix-build nixos/tests/kubernetes/dns.nix` and `nix-build nixos/tests/kubernetes/rbac.nix` passes locally on my machine. As far as I'm concerned, this can be merged.
