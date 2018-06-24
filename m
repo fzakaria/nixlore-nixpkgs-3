@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptsetup: 2.0.2 -> 2.0.3
-Date: Sun, 24 Jun 2018 08:56:45 +0000
-Message-ID: <42515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptsetup: 2.0.2 -> 2.0.3
+Date: Sun, 24 Jun 2018 08:56:46 +0000
+Message-ID: <42515.patch.0dd026063306@nixpkgs.nixlore.dev>
+In-Reply-To: <42515@nixpkgs.nixlore.dev>
+References: <42515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42515/commits/0dd026063306ac9b44da114560d6502071615e95
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,25 @@ These checks were done:
 - found 2.0.3 with grep in /nix/store/70z2r0mpn4wqxqbdfpmirab79ayfyj26-cryptsetup-2.0.3
 - directory tree listing: https://gist.github.com/a06c691ff37de583ab920b0103d702ae
 - du listing: https://gist.github.com/fa7e1582a376a025acbcad670d19999e
-
-
-meta.description for cryptsetup is: '"LUKS for dm-crypt"'.
-
-cc @viric @chaoflow for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 0dd026063306ac9b44da114560d6502071615e95 && nix-shell --pure -I nixpkgs=. -p cryptsetup
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42515
-base-commit: 7bf378ce7fecf1c467bf2b49c47376306e795260
+ pkgs/os-specific/linux/cryptsetup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+index 4a64154b585d..a8bb06bc30da 100644
+--- a/pkgs/os-specific/linux/cryptsetup/default.nix
++++ b/pkgs/os-specific/linux/cryptsetup/default.nix
+@@ -4,11 +4,11 @@
+ assert enablePython -> python2 != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "cryptsetup-2.0.2";
++  name = "cryptsetup-2.0.3";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/cryptsetup/v2.0/${name}.tar.xz";
+-    sha256 = "15wyjfgcqjf0wy5gxnmjj8aah33csv5v6n1hv9c8sxdzygbhb0ag";
++    sha256 = "1m01wl8njjraz69fsk97l3nqfc32nbpr1la5s1l4mzzmq42clv2d";
+   };
+ 
+   NIX_LDFLAGS = "-lgcc_s";
