@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.libfm-qt: 0.12.0 -> 0.13.1
-Date: Sun, 24 Jun 2018 05:02:13 +0000
-Message-ID: <42495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.libfm-qt: 0.12.0 -> 0.13.1
+Date: Sun, 24 Jun 2018 05:02:14 +0000
+Message-ID: <42495.patch.b3663555d8f5@nixpkgs.nixlore.dev>
+In-Reply-To: <42495@nixpkgs.nixlore.dev>
+References: <42495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42495/commits/b3663555d8f55a5c55be12f0c2661836046b85c4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.13.1 with grep in /nix/store/j3k46ff4i767vxiajc1dy41fd5smdqid-libfm-qt-0.13.1
 - directory tree listing: https://gist.github.com/f8d05638960a752c27ada529e3d8922e
 - du listing: https://gist.github.com/9a3529479e5f3453a388a2bdadff58aa
-
-
-meta.description for lxqt.libfm-qt is: '"Core library of PCManFM-Qt (Qt binding for libfm)"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b3663555d8f55a5c55be12f0c2661836046b85c4 && nix-shell --pure -I nixpkgs=. -p lxqt.libfm-qt
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42495
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/lxqt/core/libfm-qt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/core/libfm-qt/default.nix b/pkgs/desktops/lxqt/core/libfm-qt/default.nix
+index 612fbeafe199..f3a50814d638 100644
+--- a/pkgs/desktops/lxqt/core/libfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/core/libfm-qt/default.nix
+@@ -7,13 +7,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "libfm-qt";
+-  version = "0.12.0";
++  version = "0.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "0932yl098pc5rwgy9irrc3ys47jx64m3wm702dvs8yy15alv6x4i";
++    sha256 = "1g8j1lw74qvagqhqsx45b290fjwh3jfl3i0366m0w4la03v0rw5j";
+   };
+ 
+   nativeBuildInputs = [
