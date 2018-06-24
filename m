@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audit: 2.8.3 -> 2.8.4
-Date: Sun, 24 Jun 2018 13:26:30 +0000
-Message-ID: <42527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audit: 2.8.3 -> 2.8.4
+Date: Sun, 24 Jun 2018 13:26:31 +0000
+Message-ID: <42527.patch.a9547c90ea6e@nixpkgs.nixlore.dev>
+In-Reply-To: <42527@nixpkgs.nixlore.dev>
+References: <42527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42527/commits/a9547c90ea6e59f28c3d859eb5287245b5dba295
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,25 +36,25 @@ These checks were done:
 - found 2.8.4 with grep in /nix/store/z8k58mpjfb5yrmcscbz3ym983chbqmsn-audit-2.8.4-bin
 - directory tree listing: https://gist.github.com/8d6dcaf4f506959d1a86eef7beb7a558
 - du listing: https://gist.github.com/c275dcc78169bdf2e405337bca948365
-
-
-meta.description for audit is: '"Audit Library"'.
-
-cc @fuuzetsu for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a9547c90ea6e59f28c3d859eb5287245b5dba295 && nix-shell --pure -I nixpkgs=. -p audit
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42527
-base-commit: f8b0f68fd5256d1e1c9ee77f1d12fbfed7b3572f
+ pkgs/os-specific/linux/audit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
+index 7e14983a6d2b..ea54ed0b68e8 100644
+--- a/pkgs/os-specific/linux/audit/default.nix
++++ b/pkgs/os-specific/linux/audit/default.nix
+@@ -6,11 +6,11 @@
+ assert enablePython -> python != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "audit-2.8.3";
++  name = "audit-2.8.4";
+ 
+   src = fetchurl {
+     url = "http://people.redhat.com/sgrubb/audit/${name}.tar.gz";
+-    sha256 = "06lacv9zjn0sf076dydwmvjhdmik3xzhdjvyrkq75917xv54ajbl";
++    sha256 = "0f4ci6ffznnmgblwgv7ich9mjfk3p6y5l6m6h3chhmzw156nj454";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" ];
