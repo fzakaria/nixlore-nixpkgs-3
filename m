@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcouchbase: 2.9.0 -> 2.9.2
-Date: Sun, 24 Jun 2018 04:47:50 +0000
-Message-ID: <42493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcouchbase: 2.9.0 -> 2.9.2
+Date: Sun, 24 Jun 2018 04:47:51 +0000
+Message-ID: <42493.patch.6e99d679495b@nixpkgs.nixlore.dev>
+In-Reply-To: <42493@nixpkgs.nixlore.dev>
+References: <42493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42493/commits/6e99d679495b57559ec693e8937148eac0beb483
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -57,23 +59,27 @@ These checks were done:
 - found 2.9.2 with grep in /nix/store/j1xjdfglp6b50r4qdl2mw7iqkgm5wanc-libcouchbase-2.9.2
 - directory tree listing: https://gist.github.com/f787ea76774579a3e9fed49a266f79fd
 - du listing: https://gist.github.com/0dc50f692e5aeeeb2645507f07fc3294
-
-
-meta.description for libcouchbase is: '"C client library for Couchbase"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6e99d679495b57559ec693e8937148eac0beb483 && nix-shell --pure -I nixpkgs=. -p libcouchbase
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42493
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/development/libraries/libcouchbase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcouchbase/default.nix b/pkgs/development/libraries/libcouchbase/default.nix
+index 8474b387d851..6531a4cd9ed4 100644
+--- a/pkgs/development/libraries/libcouchbase/default.nix
++++ b/pkgs/development/libraries/libcouchbase/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libcouchbase-${version}";
+-  version = "2.9.0";
++  version = "2.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "couchbase";
+     repo = "libcouchbase";
+     rev = version;
+-    sha256 = "12s2iw4akil3hlvsccns7qw2c90yw5h67zj3wq03q938w8xcw0d0";
++    sha256 = "1ca3jp1nr5dk2w35wwyhsf96pblbw6n6n7a3ja264ivc9nhpkz4z";
+   };
+ 
+   cmakeFlags = "-DLCB_NO_MOCK=ON";
