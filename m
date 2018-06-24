@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rpcs3: 0.0.4-8032 -> 0.0.5-6980
-Date: Sun, 24 Jun 2018 16:59:50 +0000
-Message-ID: <41414.c399771013@nixpkgs.nixlore.dev>
-In-Reply-To: <41414@nixpkgs.nixlore.dev>
-References: <41414@nixpkgs.nixlore.dev>
+Subject: Re: Move from GitHub long-term
+Date: Sun, 24 Jun 2018 19:46:02 +0000
+Message-ID: <41448.c399782394@nixpkgs.nixlore.dev>
+In-Reply-To: <41448@nixpkgs.nixlore.dev>
+References: <41448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41414#issuecomment-399771013
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-399782394
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41414&attempt_id=b1a56e83-ac5b-4f2f-9eac-9446a99ff872)
+@jb55 You're welcome :)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rpcs3
+@ ALL
 
-Partial log (click to expand)
-```
+Btw, meanwhile GitHub Staff fixed the "off-topic" message rendering and id-hash-linking bugs (kudos to me for reporting, kudos to them for fixing :]), so now is the good time to go back and read all of those "off-topic" messages if you haven't got the original notification and haven't read them via the source view yet.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+In particular, let me remind you that we still don't have a backup (and, hence, an index) of anything...
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+As an experiment I poked my head into several PRs since my last message to this thread and posted some links to related work from my index, but that's clearly unmanageable at scale, and I'm missing a bunch of early stuff in my index (and almost everything was invented already in the first 6000 PRs and issues, and I'm missing a bunch of those).
 
-
-```
+Can anybody with "Member" of the NixOS org check if they can perform https://developer.github.com/changes/2018-05-24-user-migration-api/ ? Maybe it doesn't actually need the "root" access.
