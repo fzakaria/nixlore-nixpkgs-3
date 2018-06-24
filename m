@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecs-agent: 1.14.0 -> 1.18.0-1
-Date: Sun, 24 Jun 2018 19:31:37 +0000
-Message-ID: <42359.c399781351@nixpkgs.nixlore.dev>
-In-Reply-To: <42359@nixpkgs.nixlore.dev>
-References: <42359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 0.12.1 -> 0.13.0
+Date: Sun, 24 Jun 2018 19:31:40 +0000
+Message-ID: <42336.c399781360@nixpkgs.nixlore.dev>
+In-Reply-To: <42336@nixpkgs.nixlore.dev>
+References: <42336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42359#issuecomment-399781351
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42336#issuecomment-399781360
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ecs-agent
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42336&attempt_id=ebce4d3e-3b8c-4b67-8738-59ddaf38a21e)
+
+Attempted: streamlink
+
+Partial log (click to expand)
+```
+TypeError: freeze_time() expected None, a string, date instance, or datetime instance, but got type <class 'function'>.
+
+----------------------------------------------------------------------
+Ran 517 tests in 10.710s
+
+FAILED (errors=1, skipped=20)
+Test failed: <unittest.runner.TextTestResult run=517 errors=1 failures=0>
+error: Test failed: <unittest.runner.TextTestResult run=517 errors=1 failures=0>
+builder for '/nix/store/fr0ly6d31vhapk646ryr6kyyddqqm223-streamlink-0.13.0.drv' failed with exit code 1
+error: build of '/nix/store/fr0ly6d31vhapk646ryr6kyyddqqm223-streamlink-0.13.0.drv' failed
+```
