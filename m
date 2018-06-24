@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-user-guide: 1.20.0 -> 1.20.1
-Date: Sun, 24 Jun 2018 03:18:43 +0000
-Message-ID: <42480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-user-guide: 1.20.0 -> 1.20.1
+Date: Sun, 24 Jun 2018 03:18:44 +0000
+Message-ID: <42480.patch.85ad4464930b@nixpkgs.nixlore.dev>
+In-Reply-To: <42480@nixpkgs.nixlore.dev>
+References: <42480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42480/commits/85ad4464930b21cc438c20940aba69750b2eddf9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,25 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/69230e142f75a0bf18525c97d28a5fae
 - du listing: https://gist.github.com/82fdc8e01e8e7a7c1fc4250a582e480a
-
-
-meta.description for mate.mate-user-guide is: '"MATE User Guide"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 85ad4464930b21cc438c20940aba69750b2eddf9 && nix-shell --pure -I nixpkgs=. -p mate.mate-user-guide
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42480
-base-commit: 99e12fcf83dc8944a738878541ec916d7acaa07b
+ pkgs/desktops/mate/mate-user-guide/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-user-guide/default.nix b/pkgs/desktops/mate/mate-user-guide/default.nix
+index 55cd82eecdc7..4d878e224967 100644
+--- a/pkgs/desktops/mate/mate-user-guide/default.nix
++++ b/pkgs/desktops/mate/mate-user-guide/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-user-guide-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1n1rlvymz8k7vvjmd9qkv26wz3770w1ywsa41kbisbfp9x7mr0w2";
++    sha256 = "1k99cjg54wlipy5bfiv6v6za6gdzmilfvlvb0ingv4p51jp4iddr";
+   };
+ 
+   nativeBuildInputs = [ itstool intltool libxml2 ];
