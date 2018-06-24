@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS sshd_config and/or PAM(?) breaks this config
-Date: Sat, 09 Jun 2018 13:33:40 +0000
-Message-ID: <18503.c395969789@nixpkgs.nixlore.dev>
-In-Reply-To: <18503@nixpkgs.nixlore.dev>
-References: <18503@nixpkgs.nixlore.dev>
+Subject: Re: Move key-binder, bars, compositors and alike out of window-managers
+Date: Sun, 24 Jun 2018 00:37:57 +0000
+Message-ID: <18180.c399720250@nixpkgs.nixlore.dev>
+In-Reply-To: <18180@nixpkgs.nixlore.dev>
+References: <18180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18503#issuecomment-395969789
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18180#issuecomment-399720250
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No update here :-/ How to debug this further?
+Would you like to prepare a patch? Otherwise I’m gonna close.
