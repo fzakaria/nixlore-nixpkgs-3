@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwts: 18.05.00 -> 18.06.02
-Date: Sun, 24 Jun 2018 07:57:06 +0000
-Message-ID: <42503.c399737541@nixpkgs.nixlore.dev>
-In-Reply-To: <42503@nixpkgs.nixlore.dev>
-References: <42503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2018.06.11.00 -> 2018.06.18.00
+Date: Sun, 24 Jun 2018 07:59:38 +0000
+Message-ID: <42505.c399737665@nixpkgs.nixlore.dev>
+In-Reply-To: <42505@nixpkgs.nixlore.dev>
+References: <42505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42503#issuecomment-399737541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42505#issuecomment-399737665
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42503&attempt_id=eb687f74-9329-4b1b-ae9a-e36070cfe9ec)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42505&attempt_id=33f04621-1c70-4a8f-8998-aeb395d571ed)
 
-Attempted: fwts
+The following builds were skipped because they don't evaluate on x86_64-darwin: folly
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02/bin/fwts
-shrinking /nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02/lib/fwts/libfwtsacpica.so.1.0.0
-shrinking /nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02/lib/fwts/libfwts.so.1.0.0
-shrinking /nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02/lib/fwts/libfwtsiasl.so.1.0.0
-gzipping man pages under /nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02/lib  /nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02/bin
-patching script interpreter paths in /nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02
-checking for references to /build in /nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02...
-/nix/store/7vi7cl0r2xhmf95d3f30kpsq1rizmgpa-fwts-18.06.02
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
