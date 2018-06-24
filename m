@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hwinfo: 21.53 -> 21.55
-Date: Sun, 24 Jun 2018 04:29:56 +0000
-Message-ID: <42491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwinfo: 21.53 -> 21.55
+Date: Sun, 24 Jun 2018 04:29:57 +0000
+Message-ID: <42491.patch.cfc27388c560@nixpkgs.nixlore.dev>
+In-Reply-To: <42491@nixpkgs.nixlore.dev>
+References: <42491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42491/commits/cfc27388c56035a935e83eeed50e7179139f0aaf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,27 @@ These checks were done:
 - found 21.55 with grep in /nix/store/hl1s37xgnvmc7i9qixpfpmib9h1xb9m5-hwinfo-21.55
 - directory tree listing: https://gist.github.com/75d50331352f1d07e8c3bb5ed608c696
 - du listing: https://gist.github.com/91d956e9c9e9765872e9d3c7f33d72f0
-
-
-meta.description for hwinfo is: '"Hardware detection tool from openSUSE"'.
-
-cc @bobvanderlinden @ndowens for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout cfc27388c56035a935e83eeed50e7179139f0aaf && nix-shell --pure -I nixpkgs=. -p hwinfo
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42491
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/tools/system/hwinfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/hwinfo/default.nix b/pkgs/tools/system/hwinfo/default.nix
+index 839be268b5b4..73adb0828028 100644
+--- a/pkgs/tools/system/hwinfo/default.nix
++++ b/pkgs/tools/system/hwinfo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "hwinfo-${version}";
+-  version = "21.53";
++  version = "21.55";
+ 
+   src = fetchFromGitHub {
+     owner = "opensuse";
+     repo = "hwinfo";
+     rev = "${version}";
+-    sha256 = "1hrazksr95pxl5p0r0x3cdph1ps98cls2v9avg0qs0qf9y18hady";
++    sha256 = "005xf5j2bbalsi6z2j9q9r4zf80a04f7mz0bd2jyb8rh3lnac6w8";
+   };
+ 
+   patchPhase = ''
