@@ -1,19 +1,26 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-fish: init at 6
-Date: Sun, 24 Jun 2018 14:37:35 +0000
-Message-ID: <42458.c399761285@nixpkgs.nixlore.dev>
-In-Reply-To: <42458@nixpkgs.nixlore.dev>
-References: <42458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfortran: fix darwin build on hydra
+Date: Sun, 24 Jun 2018 14:39:18 +0000
+Message-ID: <42523.c399761400@nixpkgs.nixlore.dev>
+In-Reply-To: <42523@nixpkgs.nixlore.dev>
+References: <42523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42458#issuecomment-399761285
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42523#issuecomment-399761400
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil: Thank you for your feedback!
-I've adjusted it to use `fetchFromGitHub` and ditch `pathsToLink` / `phases`.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42523&attempt_id=f4ae6aa4-637a-4071-843a-3df0122d3c30)
 
-The OMF install script copies / backs up some dotfiles, which (in my limited experience) seemed problematic given install phase `$HOME` pointed to `/homeless_shelter`.
-Any ideas on that?
+Attempted: gfortran
+
+Partial log (click to expand)
+```
+these derivations will be built:
+  /nix/store/j4sqvcpz13v8anrygg16rpklhx7njsj7-gfortran-7.3.0.drv
+  /nix/store/j3f77md132hvwnsm6kfw732p8i5w8y7j-gfortran-wrapper-7.3.0.drv
+waiting for locks or build slots...
+/nix/store/1amqnm1g8088dj1nn349x75pdbwff99h-gfortran-wrapper-7.3.0
+```
