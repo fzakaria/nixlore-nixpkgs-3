@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cfr: 0.128 -> 0.130
-Date: Sun, 24 Jun 2018 13:32:03 +0000
-Message-ID: <42528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cfr: 0.128 -> 0.130
+Date: Sun, 24 Jun 2018 13:32:04 +0000
+Message-ID: <42528.patch.91203cced5ba@nixpkgs.nixlore.dev>
+In-Reply-To: <42528@nixpkgs.nixlore.dev>
+References: <42528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42528/commits/91203cced5ba0a81d36f6b7eda28a703ecb4f276
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,25 @@ These checks were done:
 - found 0.130 with grep in /nix/store/qfb3yaadxcg1jgkb1fqacki5sfkpkgil-cfr-0.130
 - directory tree listing: https://gist.github.com/99807c8d52305df534377a48b6961987
 - du listing: https://gist.github.com/b8349cb82a3ec2d338d78686d712e87f
-
-
-meta.description for cfr is: '"Another java decompiler"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 91203cced5ba0a81d36f6b7eda28a703ecb4f276 && nix-shell --pure -I nixpkgs=. -p cfr
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42528
-base-commit: 4cd108043ccc75fe2ae363b1bb4068916e95df71
+ pkgs/development/tools/java/cfr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/java/cfr/default.nix b/pkgs/development/tools/java/cfr/default.nix
+index 39677ba719e2..4beef3de2723 100644
+--- a/pkgs/development/tools/java/cfr/default.nix
++++ b/pkgs/development/tools/java/cfr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cfr-${version}";
+-  version = "0.128";
++  version = "0.130";
+ 
+   src = fetchurl {
+     url = "http://www.benf.org/other/cfr/cfr_${version}.jar";
+-    sha256 = "09mx1f6d1p57q5r05nvgm1xrhqv34n7v7rwq875whb441h1dnsix";
++    sha256 = "0zy63jxl05f0wm9s344y846hzqn0zk34w6qpbf48a98si5ciwsmn";
+   };
+ 
+   buildInputs = [ makeWrapper ];
