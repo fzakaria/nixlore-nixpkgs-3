@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-screensaver: 1.20.0 -> 1.20.1
-Date: Sun, 24 Jun 2018 04:18:12 +0000
-Message-ID: <42483.c399727782@nixpkgs.nixlore.dev>
-In-Reply-To: <42483@nixpkgs.nixlore.dev>
-References: <42483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.libsysstat: 0.4.0 -> 0.4.1
+Date: Sun, 24 Jun 2018 04:22:52 +0000
+Message-ID: <42486.c399727910@nixpkgs.nixlore.dev>
+In-Reply-To: <42486@nixpkgs.nixlore.dev>
+References: <42486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42483#issuecomment-399727782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42486#issuecomment-399727910
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42483&attempt_id=8cbf37f1-3b03-45da-a8b4-dea289ba6d45)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42486&attempt_id=a0e0b274-0fef-4d1d-8920-a01974b18d09)
 
-Attempted: mate.mate-screensaver
+Attempted: lxqt.libsysstat
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1/libexec/mate-screensaver/.slideshow-wrapped
-shrinking /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1/bin/.mate-screensaver-wrapped
-shrinking /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1/bin/.mate-screensaver-command-wrapped
-shrinking /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1/bin/.mate-screensaver-preferences-wrapped
-gzipping man pages under /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1/lib  /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1/libexec  /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1/bin
-patching script interpreter paths in /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1
-checking for references to /build in /nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1...
-/nix/store/hcdqnlsw5y04wav2d60k84spf1bmap30-mate-screensaver-1.20.1
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/n6dins6prgmhp4jb1x7iih366ln6bygb-libsysstat-0.4.1
+shrinking /nix/store/n6dins6prgmhp4jb1x7iih366ln6bygb-libsysstat-0.4.1/lib/libsysstat-qt5.so.0.4.1
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n6dins6prgmhp4jb1x7iih366ln6bygb-libsysstat-0.4.1/lib
+patching script interpreter paths in /nix/store/n6dins6prgmhp4jb1x7iih366ln6bygb-libsysstat-0.4.1
+checking for references to /build in /nix/store/n6dins6prgmhp4jb1x7iih366ln6bygb-libsysstat-0.4.1...
+postPatchMkspecs
+/nix/store/n6dins6prgmhp4jb1x7iih366ln6bygb-libsysstat-0.4.1
 ```
