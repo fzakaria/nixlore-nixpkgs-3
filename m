@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: 1.10.4 -> 1.10.5
-Date: Sun, 24 Jun 2018 05:57:48 +0000
-Message-ID: <42498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: 1.10.4 -> 1.10.5
+Date: Sun, 24 Jun 2018 05:57:49 +0000
+Message-ID: <42498.patch.5e4f9b61fbc6@nixpkgs.nixlore.dev>
+In-Reply-To: <42498@nixpkgs.nixlore.dev>
+References: <42498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42498/commits/5e4f9b61fbc6845abf159920b4315c2398d43257
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -42,25 +44,27 @@ These checks were done:
 - found 1.10.5 with grep in /nix/store/wvgp2pcmxsvzxvbl0a4w0qmwgkw2nifq-kubernetes-1.10.5
 - directory tree listing: https://gist.github.com/f66eb35eb29445af12d98c6605753493
 - du listing: https://gist.github.com/30b38d2640ef11a2252df16c7bfd6063
-
-
-meta.description for kubernetes is: '"Production-Grade Container Scheduling and Management"'.
-
-cc @johanot @offlinehacker for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 5e4f9b61fbc6845abf159920b4315c2398d43257 && nix-shell --pure -I nixpkgs=. -p kubernetes
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42498
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index 59b3ab7e8b4c..6bd7ba3eac2c 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -16,13 +16,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "kubernetes-${version}";
+-  version = "1.10.4";
++  version = "1.10.5";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     rev = "v${version}";
+-    sha256 = "0q1llnqy83fkx3vhcfjyl3frd41h7g1cvl38lfhsz1z1v9av3bpd";
++    sha256 = "1k6ayb43l68l0qw31cc4k1pwvm8aks3l2xm0gdxdxbbww1mnzix2";
+   };
+ 
+   # Build using golang v1.9 in accordance with https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.10.md#external-dependencies
