@@ -1,17 +1,34 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] git: 2.17.1 -> 2.18.0
-Date: Sun, 24 Jun 2018 21:30:53 +0000
-Message-ID: <42376.c399789096@nixpkgs.nixlore.dev>
-In-Reply-To: <42376@nixpkgs.nixlore.dev>
-References: <42376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agedu: init at 20180522.5b12791
+Date: Sun, 24 Jun 2018 21:33:06 +0000
+Message-ID: <42538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376#issuecomment-399789096
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42538
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill this appears to break `fetchgit` in some cases, see https://github.com/NixOS/nixpkgs/pull/41414#issuecomment-399787300
+###### Motivation for this change
 
-Edit: same error in #42432
+packaging https://www.chiark.greenend.org.uk/~sgtatham/agedu/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42538
+base-commit: bbe8321a29a2a091c955ff7be49e4d67de4bdf7e
