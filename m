@@ -1,17 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System switching overwrites user-set autorepeat
-Date: Sun, 24 Jun 2018 13:02:21 +0000
-Message-ID: <9364.c399755037@nixpkgs.nixlore.dev>
-In-Reply-To: <9364@nixpkgs.nixlore.dev>
-References: <9364@nixpkgs.nixlore.dev>
+Subject: Re: Spacemacs packaging (incl. layer support)
+Date: Sun, 24 Jun 2018 13:42:49 +0000
+Message-ID: <9068.c399757669@nixpkgs.nixlore.dev>
+In-Reply-To: <9068@nixpkgs.nixlore.dev>
+References: <9068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9364#issuecomment-399755037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9068#issuecomment-399757669
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) this still happens
-
-On the bright side you immediately notice that your switch was successful. :P
+Personally I don’t think I’ll pursue this any further. Emacs is a strange beast, and Spacemacs is a moving target, so it’s hard enough to keep everything working when following upstream in a local `emacs.d`.
