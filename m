@@ -1,19 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 3 Support
-Date: Sat, 23 Jun 2018 22:54:50 +0000
-Message-ID: <22014.c399715748@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jun 2018 01:59:31 +0000
+Message-ID: <22014.c399723075@nixpkgs.nixlore.dev>
 In-Reply-To: <22014@nixpkgs.nixlore.dev>
 References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-399715748
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-399723075
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Ok, for the early bird testers, here's a image based on kernel v4.18-rc1 which should have RPi 3B+ support (untested though): http://cs.helsinki.fi/u/tmtynkky/sd-image-aarch64-with-kernel-4.18-rc1.img~~
+@mestaritonttu, that looks really interesting, thanks. I have not tried it, nope. But I'll look at that.
 
-~~Note that this means using `linuxPackages_testing` is required with RPi 3B+ until Linux 4.18 is released and hits the channel.~~
+@timclassic, hehe, that's exactly what I would have done :)
 
-Edit: As kernel v4.18 is released, there is no need for this workaround for RPi 3B+ anymore.
+@dezgeg, you are a total hero! Works perfectly. Network is great, not seen any problems yet.
