@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: fix build to use compatible boost version
-Date: Sun, 24 Jun 2018 17:48:24 +0000
-Message-ID: <42383.c399774294@nixpkgs.nixlore.dev>
-In-Reply-To: <42383@nixpkgs.nixlore.dev>
-References: <42383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: fix build with qt 5.11
+Date: Sun, 24 Jun 2018 17:48:35 +0000
+Message-ID: <42381.c399774306@nixpkgs.nixlore.dev>
+In-Reply-To: <42381@nixpkgs.nixlore.dev>
+References: <42381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42383#issuecomment-399774294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42381#issuecomment-399774306
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42383&attempt_id=51324e6d-ba58-4051-8849-ecd7cc0fefca)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42381&attempt_id=83c9b5ad-ad67-46d8-8cee-2c602d229270)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: rstudio
+Attempted: keepassxc
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/9q3ffr5lyakf23hbvrrh4hm6sy5wsksh-keepassxc-2.3.3/bin/keepassxc-proxy
+shrinking /nix/store/9q3ffr5lyakf23hbvrrh4hm6sy5wsksh-keepassxc-2.3.3/bin/keepassxc-cli
+shrinking /nix/store/9q3ffr5lyakf23hbvrrh4hm6sy5wsksh-keepassxc-2.3.3/lib/keepassxc/libkeepassx-autotype-xcb.so
+gzipping man pages under /nix/store/9q3ffr5lyakf23hbvrrh4hm6sy5wsksh-keepassxc-2.3.3/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9q3ffr5lyakf23hbvrrh4hm6sy5wsksh-keepassxc-2.3.3/lib  /nix/store/9q3ffr5lyakf23hbvrrh4hm6sy5wsksh-keepassxc-2.3.3/bin
+patching script interpreter paths in /nix/store/9q3ffr5lyakf23hbvrrh4hm6sy5wsksh-keepassxc-2.3.3
+checking for references to /build in /nix/store/9q3ffr5lyakf23hbvrrh4hm6sy5wsksh-keepassxc-2.3.3...
+postPatchMkspecs
+postPatchMkspecs
 ```
