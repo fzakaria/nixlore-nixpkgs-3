@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-terminal: 1.20.0 -> 1.20.1
-Date: Sun, 24 Jun 2018 04:52:35 +0000
-Message-ID: <42485.c399729168@nixpkgs.nixlore.dev>
-In-Reply-To: <42485@nixpkgs.nixlore.dev>
-References: <42485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.lxqt-themes: 0.12.0 -> 0.13.0
+Date: Sun, 24 Jun 2018 04:52:52 +0000
+Message-ID: <42487.c399729188@nixpkgs.nixlore.dev>
+In-Reply-To: <42487@nixpkgs.nixlore.dev>
+References: <42487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42485#issuecomment-399729168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42487#issuecomment-399729188
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42485&attempt_id=981bb6e3-3ea2-4427-8732-722fc5be08a5)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42487&attempt_id=3f971510-ae29-4d3c-9085-4bd5f9170af3)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mate.mate-terminal
+Attempted: lxqt.lxqt-themes
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+-- Installing: /nix/store/qsm9j15wfb2m8ayydgd04ki6765g1mx3-lxqt-themes-0.13.0/share/lxqt/themes/./system/spacer-plugin/spacer-line.svg
+-- Installing: /nix/store/qsm9j15wfb2m8ayydgd04ki6765g1mx3-lxqt-themes-0.13.0/share/icons/hicolor
+-- Installing: /nix/store/qsm9j15wfb2m8ayydgd04ki6765g1mx3-lxqt-themes-0.13.0/share/icons/hicolor/scalable
+-- Installing: /nix/store/qsm9j15wfb2m8ayydgd04ki6765g1mx3-lxqt-themes-0.13.0/share/icons/hicolor/scalable/apps
+-- Installing: /nix/store/qsm9j15wfb2m8ayydgd04ki6765g1mx3-lxqt-themes-0.13.0/share/icons/hicolor/scalable/apps/lxqt.svg
+-- Installing: /nix/store/qsm9j15wfb2m8ayydgd04ki6765g1mx3-lxqt-themes-0.13.0/share/icons/hicolor/scalable/places
+-- Installing: /nix/store/qsm9j15wfb2m8ayydgd04ki6765g1mx3-lxqt-themes-0.13.0/share/icons/hicolor/scalable/places/start-here-lxqt.svg
+post-installation fixup
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/qsm9j15wfb2m8ayydgd04ki6765g1mx3-lxqt-themes-0.13.0
 ```
