@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debootstrap: 1.0.102 -> 1.0.103
-Date: Sun, 24 Jun 2018 09:50:59 +0000
-Message-ID: <42514.c399743833@nixpkgs.nixlore.dev>
-In-Reply-To: <42514@nixpkgs.nixlore.dev>
-References: <42514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cherry-pick strongswan-5.6.3 on release-18.03
+Date: Sun, 24 Jun 2018 09:54:27 +0000
+Message-ID: <42519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42514#issuecomment-399743833
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42519
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42514&attempt_id=5dbf2c18-43b1-45e5-91c7-3e4949926062)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: debootstrap
+`strongswan-5.6.3` [contains a number of security fixes](https://wiki.strongswan.org/versions/69) which would be good to have on `release-18.03`.
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42519
+base-commit: 91b286c8935b8c5df4a99302715200d3bd561977
