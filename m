@@ -1,34 +1,31 @@
-From: "Michishige Kaito" <me@mkaito.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: point pkgconfig at $drivers
-Date: Sun, 24 Jun 2018 14:11:58 +0000
-Message-ID: <42529.patch.722dd05b1405@nixpkgs.nixlore.dev>
-In-Reply-To: <42529@nixpkgs.nixlore.dev>
-References: <42529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.65 -> 1.4.70
+Date: Sun, 24 Jun 2018 14:12:49 +0000
+Message-ID: <42522.c399759620@nixpkgs.nixlore.dev>
+In-Reply-To: <42522@nixpkgs.nixlore.dev>
+References: <42522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42529/commits/722dd05b140504eb2727e55054485b4f003872d0
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42522#issuecomment-399759620
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42522&attempt_id=6220c67c-cd57-44f1-8645-cea71710432d)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index f8152bea2cc1..87a4833b7788 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -205,6 +205,11 @@ let self = stdenv.mkDerivation {
-     for js in $drivers/share/glvnd/egl_vendor.d/*.json; do
-       substituteInPlace "$js" --replace '"libEGL_' '"'"$drivers/lib/libEGL_"
-     done
-+
-+    # Update search path used by pkg-config
-+    for pc in $dev/lib/pkgconfig/*.pc; do
-+      substituteInPlace "$pc" --replace $out $drivers
-+    done
-   '' + optionalString (vulkanDrivers != []) ''
-     # Update search path used by Vulkan (it's pointing to $out but
-     # drivers are in $drivers)
+Attempted: aws-sdk-cpp
+
+Partial log (click to expand)
+```
+shrinking /nix/store/az7vd5kvng3vgvdgn2ayk75and1gz4ll-aws-sdk-cpp-1.4.70/lib/libtesting-resources.so
+patching script interpreter paths in /nix/store/az7vd5kvng3vgvdgn2ayk75and1gz4ll-aws-sdk-cpp-1.4.70
+checking for references to /build in /nix/store/az7vd5kvng3vgvdgn2ayk75and1gz4ll-aws-sdk-cpp-1.4.70...
+shrinking RPATHs of ELF executables and libraries in /nix/store/v8k8x8zdjan5sspwc0xvl44l0y8r0aqc-aws-sdk-cpp-1.4.70-dev
+patching script interpreter paths in /nix/store/v8k8x8zdjan5sspwc0xvl44l0y8r0aqc-aws-sdk-cpp-1.4.70-dev
+checking for references to /build in /nix/store/v8k8x8zdjan5sspwc0xvl44l0y8r0aqc-aws-sdk-cpp-1.4.70-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/7xa48rpmag103qfgrn1i0ki5msmrr8d4-aws-sdk-cpp-1.4.70-debug
+patching script interpreter paths in /nix/store/7xa48rpmag103qfgrn1i0ki5msmrr8d4-aws-sdk-cpp-1.4.70-debug
+checking for references to /build in /nix/store/7xa48rpmag103qfgrn1i0ki5msmrr8d4-aws-sdk-cpp-1.4.70-debug...
+/nix/store/az7vd5kvng3vgvdgn2ayk75and1gz4ll-aws-sdk-cpp-1.4.70
+```
