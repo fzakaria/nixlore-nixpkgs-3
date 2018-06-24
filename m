@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move from GitHub long-term
-Date: Sun, 24 Jun 2018 21:01:18 +0000
-Message-ID: <41448.c399787328@nixpkgs.nixlore.dev>
-In-Reply-To: <41448@nixpkgs.nixlore.dev>
-References: <41448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rpcs3: 0.0.4-8032 -> 0.0.5-6980
+Date: Sun, 24 Jun 2018 21:03:41 +0000
+Message-ID: <41414.c399787502@nixpkgs.nixlore.dev>
+In-Reply-To: <41414@nixpkgs.nixlore.dev>
+References: <41414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-399787328
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41414#issuecomment-399787502
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we have any member that sees all the teams inside NixOS org without being an owner? (I am almost sure I do not)
+Still doesn't build.
