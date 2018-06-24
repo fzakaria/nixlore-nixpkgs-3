@@ -1,35 +1,60 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] init targetcli and dependencies for lio iscsi target management
-Date: Sun, 24 Jun 2018 23:34:04 +0000
-Message-ID: <42543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python.pkgs.rtslib: init at 2.1.fb69
+Date: Sun, 24 Jun 2018 23:34:05 +0000
+Message-ID: <42543.patch.f7cff0fee3dc@nixpkgs.nixlore.dev>
+In-Reply-To: <42543@nixpkgs.nixlore.dev>
+References: <42543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42543/commits/f7cff0fee3dc2d919dff65138442070f654cc502
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The LIO iscsi target is (relatively) widely used and packaged in a lot of distributions. That and I happen to use it, myself.
-
-It might be noteworthy, that these packages all use the "-fb" branch, meaning the open-iscsi version and not the old, seemingly unmaintained versions. Some distributions still append this suffix, for some reason.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/rtslib/default.nix         | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rtslib/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42543
-base-commit: 00a51b4012ba43f0eda39b5c2b4e5b35d2070fe9
+diff --git a/pkgs/development/python-modules/rtslib/default.nix b/pkgs/development/python-modules/rtslib/default.nix
+new file mode 100644
+index 000000000000..5453541e2de5
+--- /dev/null
++++ b/pkgs/development/python-modules/rtslib/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchFromGitHub, buildPythonPackage, six, pyudev, pygobject3 }:
++
++buildPythonPackage rec {
++  pname = "rtslib";
++  version = "2.1.fb69";
++
++  src = fetchFromGitHub {
++    owner = "open-iscsi";
++    repo ="${pname}-fb";
++    rev = "v${version}";
++    sha256 = "17rlcrd9757nq91pa8xjr7147k7mxxp8zdka7arhlgsp3kcnbsfd";
++  };
++
++  propagatedBuildInputs = [ six pyudev pygobject3 ];
++
++  meta = with stdenv.lib; {
++    description = "A Python object API for managing the Linux LIO kernel target";
++    homepage = https://github.com/open-iscsi/rtslib-fb;
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b1e38959a8be..f5dbf37ba239 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3783,6 +3783,8 @@ in {
+ 
+   rpy2 = callPackage ../development/python-modules/rpy2 {};
+ 
++  rtslib = callPackage ../development/python-modules/rtslib {};
++
+   Rtree = callPackage ../development/python-modules/Rtree { inherit (pkgs) libspatialindex; };
+ 
+   typing = callPackage ../development/python-modules/typing { };
