@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sdk-cpp: 1.4.65 -> 1.4.70
-Date: Sun, 24 Jun 2018 12:58:58 +0000
-Message-ID: <42522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sdk-cpp: 1.4.65 -> 1.4.70
+Date: Sun, 24 Jun 2018 12:58:59 +0000
+Message-ID: <42522.patch.c5a37a494a43@nixpkgs.nixlore.dev>
+In-Reply-To: <42522@nixpkgs.nixlore.dev>
+References: <42522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42522/commits/c5a37a494a43f2f0226480daf723895bfd3d509c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 1.4.70 with grep in /nix/store/az7vd5kvng3vgvdgn2ayk75and1gz4ll-aws-sdk-cpp-1.4.70
 - directory tree listing: https://gist.github.com/d3c4e72fb9bc640c6c78344c7b6630b6
 - du listing: https://gist.github.com/63d41f84084209f15d11cb23e00e5c3c
-
-
-meta.description for aws-sdk-cpp is: '"A C++ interface for Amazon Web Services"'.
-
-cc @edolstra for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c5a37a494a43f2f0226480daf723895bfd3d509c && nix-shell --pure -I nixpkgs=. -p aws-sdk-cpp
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42522
-base-commit: 4cd108043ccc75fe2ae363b1bb4068916e95df71
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index 034e8c961be0..523d3e7ba63f 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -15,13 +15,13 @@ let
+         else throw "Unsupported system!";
+ in stdenv.mkDerivation rec {
+   name = "aws-sdk-cpp-${version}";
+-  version = "1.4.65";
++  version = "1.4.70";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-sdk-cpp";
+     rev = version;
+-    sha256 = "0266d2gar9wi0p4plapcp4bms93nn61rdvpd8ik5h6hgqvdb3fl2";
++    sha256 = "09yybp1nh3w6m3cychx44vvplsy27rxjs948g5gs5qdcgdyx0yx0";
+   };
+ 
+   # FIXME: might be nice to put different APIs in different outputs
