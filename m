@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfst: 1.6.7 -> 1.6.8
-Date: Sun, 24 Jun 2018 02:08:50 +0000
-Message-ID: <42472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfst: 1.6.7 -> 1.6.8
+Date: Sun, 24 Jun 2018 02:08:51 +0000
+Message-ID: <42472.patch.acaf1c8416db@nixpkgs.nixlore.dev>
+In-Reply-To: <42472@nixpkgs.nixlore.dev>
+References: <42472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42472/commits/acaf1c8416db20fa745b885b421ce2789a4ce35b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -59,25 +61,25 @@ These checks were done:
 - found 1.6.8 with grep in /nix/store/wsx1ziwkccvj1mk0b647cc0syfkzpinf-openfst-1.6.8
 - directory tree listing: https://gist.github.com/12e73cab8efbc1c63a2ba5e087454914
 - du listing: https://gist.github.com/0fad2edab1e90571b66bb61e3fe3b01e
-
-
-meta.description for openfst is: '"Library for working with finite-state transducers"'.
-
-cc @dfordivam for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout acaf1c8416db20fa745b885b421ce2789a4ce35b && nix-shell --pure -I nixpkgs=. -p openfst
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42472
-base-commit: 9c1edbddeefaa73513da566f02a0913f36d5bf22
+ pkgs/development/libraries/openfst/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openfst/default.nix b/pkgs/development/libraries/openfst/default.nix
+index 1ab6661db5bb..05370ad4a0bd 100644
+--- a/pkgs/development/libraries/openfst/default.nix
++++ b/pkgs/development/libraries/openfst/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "openfst";
+-  version = "1.6.7";
++  version = "1.6.8";
+ 
+   src = fetchurl {
+     url = "http://www.openfst.org/twiki/pub/FST/FstDownload/${name}.tar.gz";
+-    sha256 = "1xqpc1qlvghprwih99immsjh3ba08lg754cf5icnmpkwh9nlh6p2";
++    sha256 = "1ngak7qwanf8n1gqghh7snjl4lsp6xhks4y00b16isrm4rk3cnms";
+   };
+   meta = {
+     description = "Library for working with finite-state transducers";
