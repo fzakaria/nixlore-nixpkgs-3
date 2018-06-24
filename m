@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lollypop: 0.9.514 -> 0.9.516
-Date: Sun, 24 Jun 2018 18:24:31 +0000
-Message-ID: <42451.c399776770@nixpkgs.nixlore.dev>
-In-Reply-To: <42451@nixpkgs.nixlore.dev>
-References: <42451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepassxc: use qt5.9 instead of latest qt5
+Date: Sun, 24 Jun 2018 18:26:16 +0000
+Message-ID: <42533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42451#issuecomment-399776770
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42533
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42451&attempt_id=01adfcb4-e527-4f6f-b2f7-3a9f69d552a0)
+###### Motivation for this change
+Broke with #41095
 
-Attempted: lollypop
+###### Things done
 
-Partial log (click to expand)
-```
-Receiving objects: 100% (204/204), 399.49 KiB | 1.30 MiB/s, done.
-Resolving deltas: 100% (52/52), done.
-From https://gitlab.gnome.org/World/lollypop
- * tag               0.9.515    -> FETCH_HEAD
-Switched to a new branch 'fetchgit'
-Submodule 'subprojects/po' (https://gitlab.gnome.org/gnumdk/lollypop-po) registered for path 'subprojects/po'
-error: key does not contain a section: .url
-builder for '/nix/store/q87y0i9q8833pnv6m2ylna2vn60mgkva-lollypop.drv' failed with exit code 1
-cannot build derivation '/nix/store/7c42x4188k7mwws1i9yf53ih0nfimjrl-lollypop-0.9.515.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/7c42x4188k7mwws1i9yf53ih0nfimjrl-lollypop-0.9.515.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42533
+base-commit: 49f20e7c1ee0419a8dd6876e5a2d2de47cc21f77
