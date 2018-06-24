@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt.libsysstat: 0.4.0 -> 0.4.1
-Date: Sun, 24 Jun 2018 04:33:55 +0000
-Message-ID: <42486.c399728306@nixpkgs.nixlore.dev>
-In-Reply-To: <42486@nixpkgs.nixlore.dev>
-References: <42486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-user-guide: 1.20.0 -> 1.20.1
+Date: Sun, 24 Jun 2018 04:34:04 +0000
+Message-ID: <42480.c399728309@nixpkgs.nixlore.dev>
+In-Reply-To: <42480@nixpkgs.nixlore.dev>
+References: <42480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42486#issuecomment-399728306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42480#issuecomment-399728309
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42486&attempt_id=2b41d8c8-2002-4e05-81ef-bf804cbb39cf)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42480&attempt_id=254e74bf-e311-4c53-9a5c-fa0545920893)
 
-Attempted: lxqt.libsysstat
+Attempted: mate.mate-user-guide
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qymnahpdfh4gs5z3q6is650ba54ik0kw-libsysstat-0.4.1
-shrinking /nix/store/qymnahpdfh4gs5z3q6is650ba54ik0kw-libsysstat-0.4.1/lib/libsysstat-qt5.so.0.4.1
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qymnahpdfh4gs5z3q6is650ba54ik0kw-libsysstat-0.4.1/lib
-patching script interpreter paths in /nix/store/qymnahpdfh4gs5z3q6is650ba54ik0kw-libsysstat-0.4.1
-checking for references to /build in /nix/store/qymnahpdfh4gs5z3q6is650ba54ik0kw-libsysstat-0.4.1...
-postPatchMkspecs
-/nix/store/qymnahpdfh4gs5z3q6is650ba54ik0kw-libsysstat-0.4.1
+[1744/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/InjectedBundle/InjectedBundleDOMWindowExtension.cpp.o
+[1745/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/InjectedBundle/InjectedBundlePageFormClient.cpp.o
+[1746/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/Shared/WebPlatformTouchPoint.cpp.o
+[1747/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/InjectedBundle/InjectedBundlePageLoaderClient.cpp.o
+[1748/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/InjectedBundle/DOM/InjectedBundleFileHandle.cpp.o
+[1749/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/FullScreen/WebFullScreenManager.cpp.o
+building of '/nix/store/k89cdp455jvgza4vhknls7qa1zh3vh13-webkitgtk-2.20.3.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/wabnj5wjaqm7ap1jcn9nnjdwf7ylssb0-yelp-3.28.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/2gw5xjq37304ciiimymzyax85mdn1jfa-mate-user-guide-1.20.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/2gw5xjq37304ciiimymzyax85mdn1jfa-mate-user-guide-1.20.1.drv' failed
 ```
