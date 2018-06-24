@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.lxqt-themes: 0.12.0 -> 0.13.0
-Date: Sun, 24 Jun 2018 03:58:21 +0000
-Message-ID: <42487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.lxqt-themes: 0.12.0 -> 0.13.0
+Date: Sun, 24 Jun 2018 03:58:22 +0000
+Message-ID: <42487.patch.6ac2ab2f3212@nixpkgs.nixlore.dev>
+In-Reply-To: <42487@nixpkgs.nixlore.dev>
+References: <42487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42487/commits/6ac2ab2f3212a7f2d5be18c6ead2e0c6cadc7c52
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.13.0 with grep in /nix/store/fs36lbzyd10wzif3mk70hwjqwin8bv7f-lxqt-themes-0.13.0
 - directory tree listing: https://gist.github.com/ba1226aef8f1c4dfc1ae26d7a55031f3
 - du listing: https://gist.github.com/99abafab17751529577df2cd7d2a12d9
-
-
-meta.description for lxqt.lxqt-themes is: '"Themes, graphics and icons for LXQt"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6ac2ab2f3212a7f2d5be18c6ead2e0c6cadc7c52 && nix-shell --pure -I nixpkgs=. -p lxqt.lxqt-themes
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42487
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/lxqt/core/lxqt-themes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/core/lxqt-themes/default.nix b/pkgs/desktops/lxqt/core/lxqt-themes/default.nix
+index 6251667430b2..5f996c78643d 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-themes/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-themes/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "lxqt-themes";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "0f7bipkxkl741lpb2cziw9wlqy05514nqqrppsz5g4y8bmzw910n";
++    sha256 = "026hbblxdbq48n9691b1z1xiak99khsk3wf09vn4iaj5zi7dwhw5";
+   };
+ 
+   nativeBuildInputs = [
