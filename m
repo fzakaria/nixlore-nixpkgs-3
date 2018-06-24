@@ -1,38 +1,31 @@
-From: "Igor Pashev" <pashev.igor@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] No mutable SSH keys by default for immutable users
-Date: Sun, 24 Jun 2018 13:18:58 +0000
-Message-ID: <42526.patch.74f0263b335d@nixpkgs.nixlore.dev>
-In-Reply-To: <42526@nixpkgs.nixlore.dev>
-References: <42526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 20180611 -> 20180614
+Date: Sun, 24 Jun 2018 13:25:21 +0000
+Message-ID: <42525.c399756325@nixpkgs.nixlore.dev>
+In-Reply-To: <42525@nixpkgs.nixlore.dev>
+References: <42525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42526/commits/74f0263b335d379d3e56f036a066f7ebd566cfec
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42525#issuecomment-399756325
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are security concerns: someone could upload a new SSH key,
-and we will never know. This still can be extended or overridden.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42525&attempt_id=4e4d2e09-4b4d-4ecb-8127-d3a4a5090efc)
 
-The %h placeholder is added to fit both sshd_config and
-pam_ssh_agent_auth.
----
- nixos/modules/services/networking/ssh/sshd.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Attempted: chirp
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 961e72b2b810..5880339ffc9f 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -405,7 +405,9 @@ in
-       };
- 
-     services.openssh.authorizedKeysFiles =
--      [ ".ssh/authorized_keys" ".ssh/authorized_keys2" "/etc/ssh/authorized_keys.d/%u" ];
-+      [ "/etc/ssh/authorized_keys.d/%u" ]
-+      ++ lib.optionals config.users.mutableUsers
-+      [ "%h/.ssh/authorized_keys" "%h/.ssh/authorized_keys2" ];
- 
-     services.openssh.extraConfig = mkOrder 0
-       ''
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gfgi7c2ps023ga27vx6s38y4gkgx1c54-chirp-daily-20180614
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gfgi7c2ps023ga27vx6s38y4gkgx1c54-chirp-daily-20180614/bin
+patching script interpreter paths in /nix/store/gfgi7c2ps023ga27vx6s38y4gkgx1c54-chirp-daily-20180614
+/nix/store/gfgi7c2ps023ga27vx6s38y4gkgx1c54-chirp-daily-20180614/share/chirp/chirpw: interpreter directive changed from "/usr/bin/env python" to "/nix/store/d3aa78jf7pm9lk6ad67x4f21a068dxn6-python-2.7.15/bin/python"
+/nix/store/gfgi7c2ps023ga27vx6s38y4gkgx1c54-chirp-daily-20180614/share/chirp/rpttool: interpreter directive changed from "/usr/bin/env python" to "/nix/store/d3aa78jf7pm9lk6ad67x4f21a068dxn6-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/gfgi7c2ps023ga27vx6s38y4gkgx1c54-chirp-daily-20180614...
+/nix/store/gfgi7c2ps023ga27vx6s38y4gkgx1c54-chirp-daily-20180614
+```
