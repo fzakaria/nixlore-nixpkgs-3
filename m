@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.compton-conf: 0.3.0 -> 0.4.0
-Date: Sun, 24 Jun 2018 08:42:28 +0000
-Message-ID: <42513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.compton-conf: 0.3.0 -> 0.4.0
+Date: Sun, 24 Jun 2018 08:42:29 +0000
+Message-ID: <42513.patch.2f1356f5bd51@nixpkgs.nixlore.dev>
+In-Reply-To: <42513@nixpkgs.nixlore.dev>
+References: <42513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42513/commits/2f1356f5bd51a5f86dbda2eff64cafb3339b9dda
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.4.0 with grep in /nix/store/j1vd9mci1qp5r9fy89q6c2g5kyb3kqbw-compton-conf-0.4.0
 - directory tree listing: https://gist.github.com/43e23d6682f82d552941a48813aa5a63
 - du listing: https://gist.github.com/d7be6d6901ffe37ae24eab147225104f
-
-
-meta.description for lxqt.compton-conf is: '"GUI configuration tool for compton X composite manager"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2f1356f5bd51a5f86dbda2eff64cafb3339b9dda && nix-shell --pure -I nixpkgs=. -p lxqt.compton-conf
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42513
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/lxqt/optional/compton-conf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/optional/compton-conf/default.nix b/pkgs/desktops/lxqt/optional/compton-conf/default.nix
+index 253f8112f5b2..1c2ade5938e0 100644
+--- a/pkgs/desktops/lxqt/optional/compton-conf/default.nix
++++ b/pkgs/desktops/lxqt/optional/compton-conf/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "compton-conf";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "1p1y7g5psczx1dgh6gd1h5iga8rylvczkwlfirzrh0rfl45dajgb";
++    sha256 = "1r187fx1vivzq1gcwwawax36mnlmfig5j1ba4s4wfdi3q2wcq7mw";
+   };
+ 
+   nativeBuildInputs = [
