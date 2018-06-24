@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbedtls: 2.10.0 -> 2.11.0
-Date: Sun, 24 Jun 2018 03:28:42 +0000
-Message-ID: <42482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbedtls: 2.10.0 -> 2.11.0
+Date: Sun, 24 Jun 2018 03:28:43 +0000
+Message-ID: <42482.patch.fd00132d2afd@nixpkgs.nixlore.dev>
+In-Reply-To: <42482@nixpkgs.nixlore.dev>
+References: <42482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42482/commits/fd00132d2afd30fea7e8a591dc42b876be2e4740
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -71,25 +73,27 @@ These checks were done:
 - found 2.11.0 with grep in /nix/store/7v9kbq1jdq2w3qkcilfm90dahminzbwc-mbedtls-2.11.0
 - directory tree listing: https://gist.github.com/aa4a5579dd8630c216d23b51528753ad
 - du listing: https://gist.github.com/022699304f915faf3305f8c7f25eb452
-
-
-meta.description for mbedtls is: '"Portable cryptographic and SSL/TLS library, aka polarssl"'.
-
-cc @wkennington @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout fd00132d2afd30fea7e8a591dc42b876be2e4740 && nix-shell --pure -I nixpkgs=. -p mbedtls
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42482
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/development/libraries/mbedtls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
+index ed1052ce40a0..152d7bdc37b3 100644
+--- a/pkgs/development/libraries/mbedtls/default.nix
++++ b/pkgs/development/libraries/mbedtls/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, perl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "mbedtls-2.10.0";
++  name = "mbedtls-2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ARMmbed";
+     repo = "mbedtls";
+     rev = name;
+-    sha256 = "0im83kqf7a64ywxh6dnv0by3gwxww93zx5wpdqglr6xp7b8yg4xk";
++    sha256 = "1d4a0jc08q3h051amv8hhh3hmqp4f1rk5z7ffyfs2g8dassm78ir";
+   };
+ 
+   nativeBuildInputs = [ perl ];
