@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotlin: 1.2.41 -> 1.2.50
-Date: Sun, 24 Jun 2018 05:18:47 +0000
-Message-ID: <42497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kotlin: 1.2.41 -> 1.2.50
+Date: Sun, 24 Jun 2018 05:18:48 +0000
+Message-ID: <42497.patch.ed68e533b55c@nixpkgs.nixlore.dev>
+In-Reply-To: <42497@nixpkgs.nixlore.dev>
+References: <42497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42497/commits/ed68e533b55c86ee32c8275044c405eec8c51ffd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,25 +34,28 @@ These checks were done:
 - found 1.2.50 with grep in /nix/store/1kjxxx12sxgrggmqggadviahxjhngv4p-kotlin-1.2.50
 - directory tree listing: https://gist.github.com/7d95bbd681ebe9729db46873f969f4fc
 - du listing: https://gist.github.com/3802b96fcef5fe86923e965fb53fc6b0
-
-
-meta.description for kotlin is: '"General purpose programming language"'.
-
-cc @nequissimus for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ed68e533b55c86ee32c8275044c405eec8c51ffd && nix-shell --pure -I nixpkgs=. -p kotlin
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42497
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/development/compilers/kotlin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
+index 76f29eeaa0c0..342051230030 100644
+--- a/pkgs/development/compilers/kotlin/default.nix
++++ b/pkgs/development/compilers/kotlin/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, makeWrapper, jre, unzip }:
+ 
+ let
+-  version = "1.2.41";
++  version = "1.2.50";
+ in stdenv.mkDerivation rec {
+   inherit version;
+   name = "kotlin-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
+-    sha256 = "0p16xl2qhm7913abd06vvmsx956ny51jjfr6knkmrnk8y9r2g1xg";
++    sha256 = "1abis73ij334vfwn9k4s9rsa1va7h31a9g97g84i2rrp7cq2q1mw";
+   };
+ 
+   propagatedBuildInputs = [ jre ] ;
