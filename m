@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib, nixos: fix module aliases in presence of defaults
-Date: Sun, 24 Jun 2018 19:57:03 +0000
-Message-ID: <40418.c399783107@nixpkgs.nixlore.dev>
-In-Reply-To: <40418@nixpkgs.nixlore.dev>
-References: <40418@nixpkgs.nixlore.dev>
+Subject: Re: pgmanage docs "installed as" incorrect (minor)
+Date: Sun, 24 Jun 2018 20:28:15 +0000
+Message-ID: <40247.closed.1529872095@nixpkgs.nixlore.dev>
+In-Reply-To: <40247@nixpkgs.nixlore.dev>
+References: <40247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40418#issuecomment-399783107
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40247
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp ping ping!
+Closed.
