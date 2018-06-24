@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: 0.8.1070 -> 0.8.1138
-Date: Sun, 24 Jun 2018 04:36:11 +0000
-Message-ID: <42492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.8.1070 -> 0.8.1138
+Date: Sun, 24 Jun 2018 04:36:12 +0000
+Message-ID: <42492.patch.e52ac55e9ca9@nixpkgs.nixlore.dev>
+In-Reply-To: <42492@nixpkgs.nixlore.dev>
+References: <42492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42492/commits/e52ac55e9ca9487319e97f98d529bfbe4562bd97
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.8.1138 with grep in /nix/store/qrcg5rrhydf0622l7s9m8n87x2w2az2j-jackett-0.8.1138
 - directory tree listing: https://gist.github.com/59f09486090429273b9aa0822ca9440e
 - du listing: https://gist.github.com/d25094cef4e9313932610108d54d6128
-
-
-meta.description for jackett is: '"API Support for your favorite torrent trackers."'.
-
-cc @edwtjo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e52ac55e9ca9487319e97f98d529bfbe4562bd97 && nix-shell --pure -I nixpkgs=. -p jackett
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42492
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index 2190ae1afa26..f2ed31072eea 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jackett-${version}";
+-  version = "0.8.1070";
++  version = "0.8.1138";
+ 
+   src = fetchurl {
+     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
+-    sha256 = "1xdmf1nvs1y8jhivmc0sw8cip925xrj8hg66z0awcymri6qnp6s9";
++    sha256 = "0f6n6n2cxbw1gj905kilifsxid4nskk849hzafl6lqxk5nz4fs18";
+   };
+ 
+   buildInputs = [ makeWrapper ];
