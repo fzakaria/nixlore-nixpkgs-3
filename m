@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpPackages.apcu: {4.0.7,5.1.8} -> {4.0.7,5.1.11}
-Date: Sun, 24 Jun 2018 20:33:57 +0000
-Message-ID: <42385.c399785582@nixpkgs.nixlore.dev>
-In-Reply-To: <42385@nixpkgs.nixlore.dev>
-References: <42385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 0.12.1 -> 0.13.0
+Date: Sun, 24 Jun 2018 20:34:08 +0000
+Message-ID: <42336.c399785598@nixpkgs.nixlore.dev>
+In-Reply-To: <42336@nixpkgs.nixlore.dev>
+References: <42336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42385#issuecomment-399785582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42336#issuecomment-399785598
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42385&attempt_id=66ae7d44-990a-4244-ac70-d806f96b5daf)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42336&attempt_id=d09604f2-246a-4ab7-b3b5-7e4e4cb4466a)
 
-Attempted: phpPackages.apcu, phpPackages.apcu51, php56Packages.apcu40
+The following builds were skipped because they don't evaluate on x86_64-darwin: streamlink
 
 Partial log (click to expand)
 ```
-mkdir: cannot create directory '/nix/store/af0x9c3inyz2h8n3ich5kvv10cv7gdhp-php-7.2.7-dev/include/php/ext/apcu': Permission denied
-mkdir: cannot create directory '/nix/store/af0x9c3inyz2h8n3ich5kvv10cv7gdhp-php-7.2.7-dev/include/php/ext/apcu': Permission denied
-make: [Makefile:97: install-headers] Error 1 (ignored)
-post-installation fixup
-strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/31g0yrirpa7rkw8f4yz3xvy2a4hvdm9g-php-apcu-5.1.11/lib
-patching script interpreter paths in /nix/store/31g0yrirpa7rkw8f4yz3xvy2a4hvdm9g-php-apcu-5.1.11
-/nix/store/31g0yrirpa7rkw8f4yz3xvy2a4hvdm9g-php-apcu-5.1.11
-/nix/store/31g0yrirpa7rkw8f4yz3xvy2a4hvdm9g-php-apcu-5.1.11
-/nix/store/0giybms6yzlh8rrhjzmlk0a0hnwakpbh-php-apcu-4.0.11
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
