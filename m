@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.lxqt-l10n: 0.12.0 -> 0.13.0
-Date: Sun, 24 Jun 2018 03:37:18 +0000
-Message-ID: <42484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.lxqt-l10n: 0.12.0 -> 0.13.0
+Date: Sun, 24 Jun 2018 03:37:19 +0000
+Message-ID: <42484.patch.dc24ee429a4b@nixpkgs.nixlore.dev>
+In-Reply-To: <42484@nixpkgs.nixlore.dev>
+References: <42484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42484/commits/dc24ee429a4b2340ca6cc85d19d9be1f81d8f56d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,27 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/583bf7b46d9b7d60406ab44e9f06eb42
 - du listing: https://gist.github.com/26da5523d884e68e9a772af08be299cf
-
-
-meta.description for lxqt.lxqt-l10n is: '"Translations of LXQt"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout dc24ee429a4b2340ca6cc85d19d9be1f81d8f56d && nix-shell --pure -I nixpkgs=. -p lxqt.lxqt-l10n
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42484
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/lxqt/core/lxqt-l10n/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/core/lxqt-l10n/default.nix b/pkgs/desktops/lxqt/core/lxqt-l10n/default.nix
+index 10b767aedac0..8324cdc3dff0 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-l10n/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-l10n/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lxqt-l10n-${version}";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = "lxqt-l10n";
+     rev = version;
+-    sha256 = "025zg5y9f286p74rab4yxyz4cqlh4hqjq43xxpi76ma2fy2s03a4";
++    sha256 = "0q1hzj6sa4wc8sgqqqsqfldjpnvihacfq73agvc2li3q6qi5rr0k";
+   };
+ 
+   nativeBuildInputs = [
