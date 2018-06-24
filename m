@@ -1,17 +1,31 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: 18.0.3 -> 18.1.2
-Date: Sun, 24 Jun 2018 14:08:59 +0000
-Message-ID: <42467.c399759370@nixpkgs.nixlore.dev>
-In-Reply-To: <42467@nixpkgs.nixlore.dev>
-References: <42467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfr: 0.128 -> 0.130
+Date: Sun, 24 Jun 2018 14:11:46 +0000
+Message-ID: <42528.c399759543@nixpkgs.nixlore.dev>
+In-Reply-To: <42528@nixpkgs.nixlore.dev>
+References: <42528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42467#issuecomment-399759370
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42528#issuecomment-399759543
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got another PR coming up for mesa that fixes pkgconfig paths for some things. Maybe merge them together to avoid doing the massive rebuild twice.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42528&attempt_id=a3edb8b4-3388-4916-8437-dd26d06fb725)
 
-Edit: #42529
+The following builds were skipped because they don't evaluate on aarch64-linux: cfr
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
