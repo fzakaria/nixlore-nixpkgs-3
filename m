@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpodder: 3.10.2 -> 3.10.3
-Date: Sun, 24 Jun 2018 09:48:44 +0000
-Message-ID: <42508.c399743699@nixpkgs.nixlore.dev>
-In-Reply-To: <42508@nixpkgs.nixlore.dev>
-References: <42508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_compose: 1.20.1 -> 1.21.2
+Date: Sun, 24 Jun 2018 09:49:22 +0000
+Message-ID: <42511.c399743726@nixpkgs.nixlore.dev>
+In-Reply-To: <42511@nixpkgs.nixlore.dev>
+References: <42511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42508#issuecomment-399743699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42511#issuecomment-399743726
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42508&attempt_id=ec0e2b3e-67fe-4917-a3f7-d746ca6323c2)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42511&attempt_id=bfa50f61-cbde-44d7-a833-8e1f1c2479c2)
 
-Attempted: gpodder
+Attempted: docker_compose
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
+  The script docker-compose is installed in '/nix/store/050x4d62bip30qpi16brzxhdb3qcnlpc-docker-compose-1.21.2/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed docker-compose-1.21.2
+/private/tmp/nix-build-docker-compose-1.21.2.drv-0/docker-compose-1.21.2
 post-installation fixup
 strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bgv17kvs6457qg956l793hgm0r0lxg49-python3.6-dbus-python-1.2.4/lib
-patching script interpreter paths in /nix/store/bgv17kvs6457qg956l793hgm0r0lxg49-python3.6-dbus-python-1.2.4
-running install tests
-installcheck flags: SHELL=/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash installcheck
-make: Nothing to be done for 'installcheck'.
-cannot build derivation '/nix/store/h7kmj3pfcwzvrazc0hrj9da2dfsnykxq-gpodder-3.10.3.drv': 2 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/h7kmj3pfcwzvrazc0hrj9da2dfsnykxq-gpodder-3.10.3.drv' failed
+stripping (with command strip and flags -S) in /nix/store/050x4d62bip30qpi16brzxhdb3qcnlpc-docker-compose-1.21.2/lib  /nix/store/050x4d62bip30qpi16brzxhdb3qcnlpc-docker-compose-1.21.2/bin
+patching script interpreter paths in /nix/store/050x4d62bip30qpi16brzxhdb3qcnlpc-docker-compose-1.21.2
+wrapping `/nix/store/050x4d62bip30qpi16brzxhdb3qcnlpc-docker-compose-1.21.2/bin/docker-compose'...
+/nix/store/050x4d62bip30qpi16brzxhdb3qcnlpc-docker-compose-1.21.2
 ```
