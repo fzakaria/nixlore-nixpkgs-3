@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpfm: 4.10.0 -> 4.10.1
-Date: Sun, 24 Jun 2018 04:53:00 +0000
-Message-ID: <42489.c399729202@nixpkgs.nixlore.dev>
-In-Reply-To: <42489@nixpkgs.nixlore.dev>
-References: <42489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-sensors-applet: 1.20.1 -> 1.20.2
+Date: Sun, 24 Jun 2018 04:53:09 +0000
+Message-ID: <42488.c399729211@nixpkgs.nixlore.dev>
+In-Reply-To: <42488@nixpkgs.nixlore.dev>
+References: <42488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42489#issuecomment-399729202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42488#issuecomment-399729211
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42489&attempt_id=d8d61eea-2969-4f46-b31a-5c47a39aa16e)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42488&attempt_id=d8df626e-e932-4bff-af09-26d8403c6b0e)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: libpfm
+The following builds were skipped because they don't evaluate on x86_64-darwin: mate.mate-sensors-applet
 
 Partial log (click to expand)
 ```
