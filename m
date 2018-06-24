@@ -1,22 +1,27 @@
-From: "Andrei-Pozolotin" <Andrei-Pozolotin@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Refactor Eclipse
-Date: Sat, 23 Jun 2018 02:11:13 +0000
-Message-ID: <38972.c399622919@nixpkgs.nixlore.dev>
-In-Reply-To: <38972@nixpkgs.nixlore.dev>
-References: <38972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
+Date: Sun, 24 Jun 2018 13:52:20 +0000
+Message-ID: <38767.rc197640689@nixpkgs.nixlore.dev>
+In-Reply-To: <38767.rc197092015@nixpkgs.nixlore.dev>
+References: <38767@nixpkgs.nixlore.dev> <38767.rc197092015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38972#issuecomment-399622919
-X-GitHub-Login: Andrei-Pozolotin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#discussion_r197640689
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666 Matt:
-1. re: `haven't had the time to grok` - please take you time
-2. re: `move in this direction incrementally` - I do not think so
-3. I've used https://github.com/random-nixor/nixpkgs-eclipse for 3 months, 
-and I am happy so far:
-* managed to adapt it to many complex eclipse setups, 
-* new layout seems feature complete
-* needs final cleanup and review
+> diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
+> @@ -1,81 +1,52 @@
+> [...]
+> -               "Plex Relay"                     \
+> -               "Plex Script Host"               \
+> -               "Plex Transcoder"                \
+> -               "Plex Tuner Service"             ; do
+> -      patchelf --set-interpreter "${glibc.out}/lib/ld-linux-x86-64.so.2" "$out/usr/lib/plexmediaserver/$bin"
+> -      patchelf --set-rpath "$out/usr/lib/plexmediaserver" "$out/usr/lib/plexmediaserver/$bin"
+> -    done
+> +buildFHSUserEnv {
+
+Because you can't patch binaries that Plex downloads at runtime.
