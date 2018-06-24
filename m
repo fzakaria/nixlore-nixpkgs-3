@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-terminal: 1.20.0 -> 1.20.1
-Date: Sun, 24 Jun 2018 17:36:39 +0000
-Message-ID: <42485.merged.1529861799@nixpkgs.nixlore.dev>
-In-Reply-To: <42485@nixpkgs.nixlore.dev>
-References: <42485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlsec: 1.2.25 -> 1.2.26
+Date: Sun, 24 Jun 2018 17:36:43 +0000
+Message-ID: <42439.c399773496@nixpkgs.nixlore.dev>
+In-Reply-To: <42439@nixpkgs.nixlore.dev>
+References: <42439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42485
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42439#issuecomment-399773496
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92f66343d95fe0cf9fb12dcb5151507aa56b033f.
+I think since then we untied LibreOffice from the global `xmlsec`
