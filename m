@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmailieer: 0.6 -> 0.9
-Date: Sun, 24 Jun 2018 07:35:25 +0000
-Message-ID: <42506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmailieer: 0.6 -> 0.9
+Date: Sun, 24 Jun 2018 07:35:26 +0000
+Message-ID: <42506.patch.a350cabf98c5@nixpkgs.nixlore.dev>
+In-Reply-To: <42506@nixpkgs.nixlore.dev>
+References: <42506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42506/commits/a350cabf98c5042b47d817136507e22a5162cb23
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 0.9 with grep in /nix/store/lxb0r3f9b3x3ciwwrlgryiw9x7mva5zd-gmailieer-0.9
 - directory tree listing: https://gist.github.com/fbddf9ea6ad63fe7033a867a1d9f7c43
 - du listing: https://gist.github.com/53e43ad67f9d4f480369c2c29949134c
-
-
-meta.description for gmailieer is: '"Fast email-fetching and two-way tag synchronization between notmuch and GMail"'.
-
-cc @kaiha for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a350cabf98c5042b47d817136507e22a5162cb23 && nix-shell --pure -I nixpkgs=. -p gmailieer
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42506
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/applications/networking/gmailieer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/gmailieer/default.nix b/pkgs/applications/networking/gmailieer/default.nix
+index 9b738fe3863f..6d134708a5eb 100644
+--- a/pkgs/applications/networking/gmailieer/default.nix
++++ b/pkgs/applications/networking/gmailieer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "gmailieer-${version}";
+-  version = "0.6";
++  version = "0.9";
+ 
+   src = fetchFromGitHub {
+     owner = "gauteh";
+     repo = "gmailieer";
+     rev = "v${version}";
+-    sha256 = "1z7r78ck81l8xdpjynjv8dfm4j0p6a1cbzgdckp41id27sq1vc76";
++    sha256 = "1ixs5hip37hzcxwi2gsxp34r914f1wrl4r3swxqmzln3a15kngsk";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
