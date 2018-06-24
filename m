@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.libsysstat: 0.4.0 -> 0.4.1
-Date: Sun, 24 Jun 2018 03:46:39 +0000
-Message-ID: <42486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.libsysstat: 0.4.0 -> 0.4.1
+Date: Sun, 24 Jun 2018 03:46:40 +0000
+Message-ID: <42486.patch.81ea1d58d192@nixpkgs.nixlore.dev>
+In-Reply-To: <42486@nixpkgs.nixlore.dev>
+References: <42486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42486/commits/81ea1d58d1928c2512fdc2cda241dca7022d6da8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.4.1 with grep in /nix/store/n6dins6prgmhp4jb1x7iih366ln6bygb-libsysstat-0.4.1
 - directory tree listing: https://gist.github.com/e91bc96d4c04d612f32bde806fdb822a
 - du listing: https://gist.github.com/55928df59585ba9de34d7ac2e1e0cc50
-
-
-meta.description for lxqt.libsysstat is: '"Library used to query system info and statistics"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 81ea1d58d1928c2512fdc2cda241dca7022d6da8 && nix-shell --pure -I nixpkgs=. -p lxqt.libsysstat
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42486
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/lxqt/base/libsysstat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/base/libsysstat/default.nix b/pkgs/desktops/lxqt/base/libsysstat/default.nix
+index b5013f5ac1aa..409afe6d7729 100644
+--- a/pkgs/desktops/lxqt/base/libsysstat/default.nix
++++ b/pkgs/desktops/lxqt/base/libsysstat/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libsysstat-${version}";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = "libsysstat";
+     rev = version;
+-    sha256 = "0yl20dj553z1ijkfxl9n45qvkzxyl9rqw12vb4v6zj3ch6hzbzsx";
++    sha256 = "0ad5pcr5lq1hvrfijvddvz2fvsmh1phb54wb0f756av0kyiwq0gb";
+   };
+ 
+   nativeBuildInputs = [ cmake lxqt.lxqt-build-tools ];
