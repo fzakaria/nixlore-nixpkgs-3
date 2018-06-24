@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: bundle kvm2 driver
-Date: Sun, 24 Jun 2018 00:25:20 +0000
-Message-ID: <41644.c399719526@nixpkgs.nixlore.dev>
-In-Reply-To: <41644@nixpkgs.nixlore.dev>
-References: <41644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rambox: 0.5.13 -> 0.5.17
+Date: Sun, 24 Jun 2018 03:57:09 +0000
+Message-ID: <41777.c399727105@nixpkgs.nixlore.dev>
+In-Reply-To: <41777@nixpkgs.nixlore.dev>
+References: <41777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41644#issuecomment-399719526
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41777#issuecomment-399727105
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41644&attempt_id=f2c242aa-bbea-4815-abf0-d7abef54813b)
+Ruhroh! Well I can confirm that link is dead, lame that it's so short-lived. New url (from https://www.sencha.com/products/extjs/cmd-download/ under Linux 64bit no-jre)) appears to be:
 
-Attempted: minikube
+http://cdn.sencha.com/cmd/6.5.3.6/no-jre/SenchaCmd-6.5.3.6-linux-amd64.sh.zip
 
-Partial log (click to expand)
-```
-  CC      ppcemb-softmmu/tcg/tcg-op-gvec.o
-  CC      ppcemb-softmmu/tcg/tcg-common.o
-  CC      ppcemb-softmmu/tcg/optimize.o
-  CC      ppcemb-softmmu/fpu/softfloat.o
-  CC      ppcemb-softmmu/disas.o
-  GEN     ppcemb-softmmu/gdbstub-xml.c
-  CC      ppc64-softmmu/tcg/tcg-op.o
-building of '/nix/store/454xw6f26wpxv725hfjx4jwjxgx6kyl2-qemu-2.12.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/x7d8rryi5ngyy8dvf3569xyjj380mh2d-minikube-0.27.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/x7d8rryi5ngyy8dvf3569xyjj380mh2d-minikube-0.27.0.drv' failed
-```
+And of course sha256 will need to be fixed. And at least basic testing done to ensure everything still works but TBH I would very much expect it will.
+
+I am AFK (sending from phone) and won't be able to put together a PR for this until tomorrow at the earliest (sorry!).  Hopefully this is enough information to workaround the problem or for someone else to submit a PR with the fix. Hope this helps, bug me if this isn't fixed soon. Thanks!
