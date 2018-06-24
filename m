@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gromacs: 2018.1 -> 2018.2
-Date: Sun, 24 Jun 2018 07:17:26 +0000
-Message-ID: <42504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gromacs: 2018.1 -> 2018.2
+Date: Sun, 24 Jun 2018 07:17:27 +0000
+Message-ID: <42504.patch.1815db24b616@nixpkgs.nixlore.dev>
+In-Reply-To: <42504@nixpkgs.nixlore.dev>
+References: <42504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42504/commits/1815db24b616974faed9d9d4d349215e37629585
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,23 +33,26 @@ These checks were done:
 - found 2018.2 with grep in /nix/store/illh3rp28ipz35z0wipsfc18z4m03sah-gromacs-2018.2
 - directory tree listing: https://gist.github.com/1679f0362dfcc7299a6d5b8d9e76c14e
 - du listing: https://gist.github.com/2f848bb0fe181676c17b61a9d5a94953
-
-
-meta.description for gromacs is: '"Molecular dynamics software package"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 1815db24b616974faed9d9d4d349215e37629585 && nix-shell --pure -I nixpkgs=. -p gromacs
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42504
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ .../science/molecular-dynamics/gromacs/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+index 11087846e05c..295e726c679d 100644
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+@@ -8,11 +8,11 @@
+ 
+ 
+ stdenv.mkDerivation {
+-  name = "gromacs-2018.1";
++  name = "gromacs-2018.2";
+ 
+   src = fetchurl {
+-    url = "ftp://ftp.gromacs.org/pub/gromacs/gromacs-2018.1.tar.gz";
+-    sha256 = "1k85sz0b9rmq00g58v22y9v671gsa512sjivx3n3yclr0hs36dad";
++    url = "ftp://ftp.gromacs.org/pub/gromacs/gromacs-2018.2.tar.gz";
++    sha256 = "0mvqsg2j4h529a0vvvgpa4cb3p8zan18zcdlmx1na2si1h9fipab";
+   };
+ 
+   buildInputs = [cmake fftw]
