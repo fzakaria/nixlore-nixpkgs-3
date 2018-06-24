@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.obconf-qt: 0.12.0 -> 0.13.0
-Date: Sun, 24 Jun 2018 02:43:17 +0000
-Message-ID: <42475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.obconf-qt: 0.12.0 -> 0.13.0
+Date: Sun, 24 Jun 2018 02:43:18 +0000
+Message-ID: <42475.patch.7c0afcd7c4b8@nixpkgs.nixlore.dev>
+In-Reply-To: <42475@nixpkgs.nixlore.dev>
+References: <42475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42475/commits/7c0afcd7c4b8b41bd51f5bb83b526b90a8e2156c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.13.0 with grep in /nix/store/8sixxrkxdsqd1x37m32jlraa3193ahl6-obconf-qt-0.13.0
 - directory tree listing: https://gist.github.com/db1190dab0d515449974bf0da5486e41
 - du listing: https://gist.github.com/8ad4a03d3203c3dd52b7172d3e5432d6
-
-
-meta.description for lxqt.obconf-qt is: '"The Qt port of obconf, the Openbox configuration tool"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7c0afcd7c4b8b41bd51f5bb83b526b90a8e2156c && nix-shell --pure -I nixpkgs=. -p lxqt.obconf-qt
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42475
-base-commit: 99e12fcf83dc8944a738878541ec916d7acaa07b
+ pkgs/desktops/lxqt/optional/obconf-qt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/optional/obconf-qt/default.nix b/pkgs/desktops/lxqt/optional/obconf-qt/default.nix
+index c40b9c4e9f94..cd3b91f4cbdf 100644
+--- a/pkgs/desktops/lxqt/optional/obconf-qt/default.nix
++++ b/pkgs/desktops/lxqt/optional/obconf-qt/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "obconf-qt";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "1vwza1516z7f18s5vfnhzsiyxs6afb1hgr3yqkr7qhplmq5wjma5";
++    sha256 = "0mixf35p7b563f77vnikk9b1wqhbdawp723sd30rfql76gkjwjcn";
+   };
+ 
+   nativeBuildInputs = [
