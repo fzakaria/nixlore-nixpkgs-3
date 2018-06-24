@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-screensaver: 1.20.0 -> 1.20.1
-Date: Sun, 24 Jun 2018 03:34:46 +0000
-Message-ID: <42483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-screensaver: 1.20.0 -> 1.20.1
+Date: Sun, 24 Jun 2018 03:34:47 +0000
+Message-ID: <42483.patch.ed60f92b0bd9@nixpkgs.nixlore.dev>
+In-Reply-To: <42483@nixpkgs.nixlore.dev>
+References: <42483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42483/commits/ed60f92b0bd9639191051a078d3412d15fa5b1aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/yl7p098lzcb2vs4hl4sxwgb0d37agvyd-mate-screensaver-1.20.1
 - directory tree listing: https://gist.github.com/b700040ccf6edd3df78a2613f8827d45
 - du listing: https://gist.github.com/cb5e756e8dc86af9c065a3b8545355f6
-
-
-meta.description for mate.mate-screensaver is: '"Screen saver and locker for the MATE desktop"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ed60f92b0bd9639191051a078d3412d15fa5b1aa && nix-shell --pure -I nixpkgs=. -p mate.mate-screensaver
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42483
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/desktops/mate/mate-screensaver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-screensaver/default.nix b/pkgs/desktops/mate/mate-screensaver/default.nix
+index 3b5d303816ba..3289ff5081b5 100644
+--- a/pkgs/desktops/mate/mate-screensaver/default.nix
++++ b/pkgs/desktops/mate/mate-screensaver/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-screensaver-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1698608m6kf4dn91xdwy7l809yagz02h1k594smj75wvnhr7x4k9";
++    sha256 = "1mcr2915wymwjy55m2z0l6b9dszabbv0my0xxsa1fb8xkr4hk4qh";
+   };
+ 
+   nativeBuildInputs = [
