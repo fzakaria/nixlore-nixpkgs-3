@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 0.12.1 -> 0.13.0
-Date: Sun, 24 Jun 2018 21:01:25 +0000
-Message-ID: <42336.c399787329@nixpkgs.nixlore.dev>
-In-Reply-To: <42336@nixpkgs.nixlore.dev>
-References: <42336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.plaid-python: init at 2.3.0
+Date: Sun, 24 Jun 2018 21:05:55 +0000
+Message-ID: <42530.c399787653@nixpkgs.nixlore.dev>
+In-Reply-To: <42530@nixpkgs.nixlore.dev>
+References: <42530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42336#issuecomment-399787329
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42530#issuecomment-399787653
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you get the streamlink update to work without updating freezegun?
+Ah, I see there's even a section about `py.test` in the the `python.section.md` portion of the manual.  I was able to get the unit tests running with this!  Thanks!
