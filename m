@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker_compose: 1.20.1 -> 1.21.2
-Date: Sun, 24 Jun 2018 08:30:58 +0000
-Message-ID: <42511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker_compose: 1.20.1 -> 1.21.2
+Date: Sun, 24 Jun 2018 08:30:59 +0000
+Message-ID: <42511.patch.8cbc9fd8dafe@nixpkgs.nixlore.dev>
+In-Reply-To: <42511@nixpkgs.nixlore.dev>
+References: <42511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42511/commits/8cbc9fd8dafea35cb6dfec24dcf90a6360a0c619
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,26 @@ These checks were done:
 - found 1.21.2 with grep in /nix/store/z6xj749vplzm2x4hv93l34b41cb049kb-docker-compose-1.21.2
 - directory tree listing: https://gist.github.com/6a7d68b839f5f57301d1c477e48ce88c
 - du listing: https://gist.github.com/d1fd19f768c67e0cc36e885228ca138a
-
-
-meta.description for docker_compose is: '"Multi-container orchestration for Docker"'.
-
-cc @jgeerds for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8cbc9fd8dafea35cb6dfec24dcf90a6360a0c619 && nix-shell --pure -I nixpkgs=. -p docker_compose
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42511
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/development/python-modules/docker_compose/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/docker_compose/default.nix b/pkgs/development/python-modules/docker_compose/default.nix
+index a739c341b62d..80a3a6d949c6 100644
+--- a/pkgs/development/python-modules/docker_compose/default.nix
++++ b/pkgs/development/python-modules/docker_compose/default.nix
+@@ -6,12 +6,12 @@
+ , enum34, functools32,
+ }:
+ buildPythonApplication rec {
+-  version = "1.20.1";
++  version = "1.21.2";
+   pname = "docker-compose";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "34c043ebd4c23e4b864812c16b41dad25cec6b675557b180ced52d372e1a9e66";
++    sha256 = "0b0wihlyk89y6n0mly2vbljzqai1hhs6yzplskwdah2lfn9p3c38";
+   };
+ 
+   # lots of networking and other fails
