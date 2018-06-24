@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debootstrap: 1.0.102 -> 1.0.103
-Date: Sun, 24 Jun 2018 09:33:39 +0000
-Message-ID: <42514.c399742879@nixpkgs.nixlore.dev>
-In-Reply-To: <42514@nixpkgs.nixlore.dev>
-References: <42514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strongswan-swanctl: adapt options to strongswan-5.6.3
+Date: Sun, 24 Jun 2018 09:36:32 +0000
+Message-ID: <42518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42514#issuecomment-399742879
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42518
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42514&attempt_id=a150396a-aea8-420a-88c6-139d6b94a910)
+###### Motivation for this change
 
-Attempted: debootstrap
+`strongswan-5.6.3` is now in nixpkgs. This updates the `strongswan-swanctl` module to the changes in options for that release. This time there was only [one change](https://github.com/strongswan/strongswan/commit/2c7a4b07045786ee493021020e2ad5bd6bb4d045
+) between 5.6.2..5.6.3.
 
-Partial log (click to expand)
-```
-/nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103/bin/debootstrap: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103/share/debootstrap/debootstrap: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103/share/debootstrap/debian/tests/fake/schroot-proposed: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103/share/debootstrap/debian/tests/fake/schroot-1.6.10-3: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103/share/debootstrap/debian/tests/fake/pbuilder-proposed: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103/share/debootstrap/debian/tests/fake/pbuilder-0.228.4-1: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103/share/debootstrap/debian/tests/debian-testing: interpreter directive changed from "/usr/bin/perl" to "/nix/store/9g5v9c8dkwm6w9jjc89xabxsmsya9hx2-perl-5.24.3/bin/perl"
-/nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103/share/debootstrap/debian/rules: interpreter directive changed from " /usr/bin/make -f" to "/nix/store/skhln4h6pr33j3n38c75icd0qki2xlxd-gnumake-4.2.1/bin/make -f"
-checking for references to /build in /nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103...
-/nix/store/c5pl7aa2jwsf0q4l8lzdn3b99xznyhhv-debootstrap-1.0.103
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42518
+base-commit: 7bf378ce7fecf1c467bf2b49c47376306e795260
