@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.0.2 -> 2.0.3
-Date: Sun, 24 Jun 2018 09:26:58 +0000
-Message-ID: <42515.c399742520@nixpkgs.nixlore.dev>
-In-Reply-To: <42515@nixpkgs.nixlore.dev>
-References: <42515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debootstrap: 1.0.102 -> 1.0.103
+Date: Sun, 24 Jun 2018 09:33:30 +0000
+Message-ID: <42514.c399742867@nixpkgs.nixlore.dev>
+In-Reply-To: <42514@nixpkgs.nixlore.dev>
+References: <42514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42515#issuecomment-399742520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42514#issuecomment-399742867
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42515&attempt_id=19a19940-398e-4e46-86dd-92b0e1b0e491)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42514&attempt_id=1b5e3328-0bb5-4388-bc22-2530ddd16307)
 
-Attempted: cryptsetup
+Attempted: debootstrap
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3/sbin/veritysetup
-shrinking /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3/sbin/cryptsetup
-shrinking /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3/lib/libcryptsetup.so.12.3.0
-gzipping man pages under /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3/lib  /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3/sbin
-patching script interpreter paths in /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3
-checking for references to /build in /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3...
-moving /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3/sbin/* to /nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3/bin
-/nix/store/4rpcykzln1gxphpy4205ngcil2ylahfg-cryptsetup-2.0.3
+/nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103/share/debootstrap/debian/rules: interpreter directive changed from " /usr/bin/make -f" to "/nix/store/30770skb6wniwr8k2x29h2nkxsn6hknv-gnumake-4.2.1/bin/make -f"
+/nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103/share/debootstrap/debian/tests/debian-testing: interpreter directive changed from "/usr/bin/perl" to "/nix/store/vawc9a89l53mf05yq0k1910q7dakd99w-perl-5.24.3/bin/perl"
+/nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103/share/debootstrap/debian/tests/fake/pbuilder-0.228.4-1: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+/nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103/share/debootstrap/debian/tests/fake/pbuilder-proposed: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+/nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103/share/debootstrap/debian/tests/fake/schroot-1.6.10-3: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+/nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103/share/debootstrap/debian/tests/fake/schroot-proposed: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+/nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103/share/debootstrap/debootstrap: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+/nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103/bin/debootstrap: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103...
+/nix/store/ysxn2fpiivgri65bcqf9z2ys794vv7xk-debootstrap-1.0.103
 ```
