@@ -1,23 +1,18 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotier module: add option to join network and open port
-Date: Fri, 22 Jun 2018 07:45:50 +0000
-Message-ID: <37949.rc197364769@nixpkgs.nixlore.dev>
-In-Reply-To: <37949.rc192686531@nixpkgs.nixlore.dev>
-References: <37949@nixpkgs.nixlore.dev> <37949.rc192686531@nixpkgs.nixlore.dev>
+Subject: Re: ibus no longer works in firefox or chromium with gnome 3.28
+Date: Sun, 24 Jun 2018 20:12:18 +0000
+Message-ID: <37853.c399784115@nixpkgs.nixlore.dev>
+In-Reply-To: <37853@nixpkgs.nixlore.dev>
+References: <37853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37949#discussion_r197364769
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37853#issuecomment-399784115
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
-> @@ -38,6 +49,9 @@ in
->      # ZeroTier does not issue DHCP leases, but some strangers might...
->      networking.dhcpcd.denyInterfaces = [ "zt0" ];
->  
-> +    # ZeroTier receives UDP transmissions on port 9993 by default
-> +    networking.firewall.allowedUDPPorts = [ 9993 ];
+@eqyiel
+> gnome 3.28
 
-The ZeroTier service should have a parameter for port, so `networking.firewall.allowedUDPPorts` could be used at a higher level when really needed.
+I thought in master that's still at [`3.26`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/default.nix#L22)?
