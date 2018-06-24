@@ -1,58 +1,37 @@
-From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zerotier: added option to customise the port used
-Date: Sun, 24 Jun 2018 01:09:02 +0000
-Message-ID: <42469.patch.5b66ddb94333@nixpkgs.nixlore.dev>
-In-Reply-To: <42469@nixpkgs.nixlore.dev>
-References: <42469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dmraid: patch to fix users of dmraid when using musl
+Date: Sun, 24 Jun 2018 01:46:32 +0000
+Message-ID: <42470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42469/commits/5b66ddb94333fe6f67bd33e0150045e547416ac7
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42470
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/zerotierone.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+I hoped that setting -D_GNU_SOURCE in the build would avoid
+the need for this patch -- but that only fixes the build itself,
+this patch adds the define so headers work elsewhere.
 
-diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
-index cd1617b8e2ba..833c8ec32813 100644
---- a/nixos/modules/services/networking/zerotierone.nix
-+++ b/nixos/modules/services/networking/zerotierone.nix
-@@ -17,6 +17,15 @@ in
-     '';
-   };
- 
-+  options.services.zerotierone.port = mkOption {
-+    default = 9993;
-+    example = 9993;
-+    type = types.int;
-+    description = ''
-+      Network port used by ZeroTier.
-+    '';
-+  };
-+
-   options.services.zerotierone.package = mkOption {
-     default = pkgs.zerotierone;
-     defaultText = "pkgs.zerotierone";
-@@ -40,7 +49,7 @@ in
-         touch "/var/lib/zerotier-one/networks.d/${netId}.conf"
-       '') cfg.joinNetworks);
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/zerotier-one";
-+        ExecStart = "${cfg.package}/bin/zerotier-one -p${toString cfg.port}";
-         Restart = "always";
-         KillMode = "process";
-       };
-@@ -49,8 +58,8 @@ in
-     # ZeroTier does not issue DHCP leases, but some strangers might...
-     networking.dhcpcd.denyInterfaces = [ "zt0" ];
- 
--    # ZeroTier receives UDP transmissions on port 9993 by default
--    networking.firewall.allowedUDPPorts = [ 9993 ];
-+    # ZeroTier receives UDP transmissions
-+    networking.firewall.allowedUDPPorts = [ cfg.port ];
- 
-     environment.systemPackages = [ cfg.package ];
-   };
+Particularly, this fixes libblockdev w/musl -- before this change
+it fails to "detect" headers for dmraid.h since it doesn't compile.
+
+Follow-on to more completely fix what was started in #42198.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42470
+base-commit: 9c1edbddeefaa73513da566f02a0913f36d5bf22
