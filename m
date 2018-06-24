@@ -1,17 +1,22 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slurm: 17.11.5 -> 17.11.7, pyslurm: 20180427 -> 20180604
-Date: Sun, 24 Jun 2018 20:55:42 +0000
-Message-ID: <42536.c399786992@nixpkgs.nixlore.dev>
-In-Reply-To: <42536@nixpkgs.nixlore.dev>
-References: <42536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Even more android fixes
+Date: Sun, 24 Jun 2018 20:56:35 +0000
+Message-ID: <42412.c399787040@nixpkgs.nixlore.dev>
+In-Reply-To: <42412@nixpkgs.nixlore.dev>
+References: <42412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42536#issuecomment-399786992
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-399787040
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW it looks like `pyslurm` isn't running its test cases in the nix build with `setup.py`.  It looks like upstream ships a [./pyslurm/scripts/run_tests.sh](https://github.com/PySlurm/pyslurm/blob/master/.travis.yml#L94) that we could maybe invoke instead of the standard test run?
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=15d04087-58ad-4708-ac4c-a3888cbdc0d3)
 
-EDIT: Give me a minute, I'll see if I can get it running with a custom `checkPhase`.
+Attempted: libiconv
+
+Partial log (click to expand)
+```
+/nix/store/y0b2y33wzmlijsq81x831k3cy00v2vx4-libiconv-osx-10.11.6
+```
