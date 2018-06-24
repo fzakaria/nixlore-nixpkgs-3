@@ -1,43 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dukzcry" <lomka@gero.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-x11: pass kernel.modDirVersion
-Date: Sun, 24 Jun 2018 08:59:41 +0000
-Message-ID: <42516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-x11: pass kernel.modDirVersion
+Date: Sun, 24 Jun 2018 08:59:42 +0000
+Message-ID: <42516.patch.9645c867a36c@nixpkgs.nixlore.dev>
+In-Reply-To: <42516@nixpkgs.nixlore.dev>
+References: <42516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42516/commits/9645c867a36c6803b17bcfaa965f20273498f13c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Don't figure modules directory in builder, pass it as variable from nix expression instead.
-
-We need this for nvidia optimus script to work on non-NixOS:
-https://nixos.wiki/wiki/nvidia#Nvidia_PRIME
-https://github.com/dukzcry/crap/issues/3#issuecomment-399548689
-
-We override nix packages in script so modules could be built against kernel on non-NixOS:
-https://github.com/dukzcry/crap/blob/master/primerun/primerun.sh#L187
-
-cast @crzyBrown (script user), @vcunat (nvidia package maintainer)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nvidia-x11/builder.sh  | 1 -
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42516
-base-commit: 7bf378ce7fecf1c467bf2b49c47376306e795260
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index cd7733f43a48..15c3e10e1199 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -17,7 +17,6 @@ buildPhase() {
+         # Create the module.
+         echo "Building linux driver against kernel: $kernel";
+         cd kernel
+-        kernelVersion=$(cd $kernel/lib/modules && ls)
+         sysSrc=$(echo $kernel/lib/modules/$kernelVersion/source)
+         sysOut=$(echo $kernel/lib/modules/$kernelVersion/build)
+         unset src # used by the nv makefile
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index 13e5d1b76ea6..0fe0f3d92c92 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -55,6 +55,7 @@ let
+     outputDev = if libsOnly then null else "bin";
+ 
+     kernel = if libsOnly then null else kernel.dev;
++    kernelVersion = if libsOnly then null else kernel.modDirVersion;
+ 
+     hardeningDisable = [ "pic" "format" ];
+ 
