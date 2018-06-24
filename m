@@ -1,19 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-fish: init at 6
-Date: Sun, 24 Jun 2018 10:44:57 +0000
-Message-ID: <42458.c399747086@nixpkgs.nixlore.dev>
-In-Reply-To: <42458@nixpkgs.nixlore.dev>
-References: <42458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] kubernetes: 1.9.1 -> 1.9.8
+Date: Sun, 24 Jun 2018 10:45:44 +0000
+Message-ID: <42520.c399747124@nixpkgs.nixlore.dev>
+In-Reply-To: <42520@nixpkgs.nixlore.dev>
+References: <42520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42458#issuecomment-399747086
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42520#issuecomment-399747124
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What your current derivation does is just copy the oh-my-fish source into the output, which doesn't work very well if anybody wants to actually use it.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42520&attempt_id=01497f38-99e1-4e03-95b8-ee7937085f47)
 
-Reading the [oh-my-fish Readme](https://github.com/oh-my-fish/oh-my-fish#installation) I see there's an install script in `bin/install` which has an offline mode. I think wrapping this script with the `--offline` flag and the env vars for it to work would be best fit for nixpkgs, or maybe just set the env var to point to the package source, so non-offline mode still works. This wrapped install script should then be named something like `oh-my-fish-install` and put into `$out/bin` so that it is available on installation of the package. All the files oh-my-fish needs should also be in $out for it to find.
+Attempted: kubernetes
 
-And some pointers on the current code: Use `fetchFromGitHub`, `pathsToLink` doesn't do anything in derivations, don't assign `phases` directly, the long description isn't a place to put installation instructions but rather thought for a description of the package.
+Partial log (click to expand)
+```
+strip is /nix/store/ppn001bfygzlqx4h50n9zgxc3kqv2d6k-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/2n5jc97b74yd6mraq010m6xfiyfpafg6-kubernetes-1.9.8-man
+checking for references to /build in /nix/store/2n5jc97b74yd6mraq010m6xfiyfpafg6-kubernetes-1.9.8-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/chd0dwvi7xsq0hr8lvp3262mxsg67746-kubernetes-1.9.8-pause
+shrinking /nix/store/chd0dwvi7xsq0hr8lvp3262mxsg67746-kubernetes-1.9.8-pause/bin/pause
+strip is /nix/store/ppn001bfygzlqx4h50n9zgxc3kqv2d6k-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/chd0dwvi7xsq0hr8lvp3262mxsg67746-kubernetes-1.9.8-pause/bin
+patching script interpreter paths in /nix/store/chd0dwvi7xsq0hr8lvp3262mxsg67746-kubernetes-1.9.8-pause
+checking for references to /build in /nix/store/chd0dwvi7xsq0hr8lvp3262mxsg67746-kubernetes-1.9.8-pause...
+/nix/store/7yhcw1r6xlj1wg7hab4m5qqdh9rykadf-kubernetes-1.9.8
+```
