@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "elmarx" <elmarx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.10.4 -> 1.10.5
-Date: Sun, 24 Jun 2018 06:39:13 +0000
-Message-ID: <42498.c399733573@nixpkgs.nixlore.dev>
-In-Reply-To: <42498@nixpkgs.nixlore.dev>
-References: <42498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hcloud: 1.4.0 -> 1.5.0
+Date: Sun, 24 Jun 2018 06:39:37 +0000
+Message-ID: <42500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42498#issuecomment-399733573
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42500
+X-GitHub-Login: elmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42498&attempt_id=28c118ea-0415-48f1-880d-10d9c49bcf61)
+###### Motivation for this change
 
-Attempted: kubernetes
+update hcloud: 1.4.0 -> 1.5.0
 
-Partial log (click to expand)
-```
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/cnlwqwban1ja12ydvl1h4qbhazlpzvid-kubernetes-1.10.5-man
-checking for references to /build in /nix/store/cnlwqwban1ja12ydvl1h4qbhazlpzvid-kubernetes-1.10.5-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/a4iljhgzqhybl085xiykpd7rx38lkm1w-kubernetes-1.10.5-pause
-shrinking /nix/store/a4iljhgzqhybl085xiykpd7rx38lkm1w-kubernetes-1.10.5-pause/bin/pause
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a4iljhgzqhybl085xiykpd7rx38lkm1w-kubernetes-1.10.5-pause/bin
-patching script interpreter paths in /nix/store/a4iljhgzqhybl085xiykpd7rx38lkm1w-kubernetes-1.10.5-pause
-checking for references to /build in /nix/store/a4iljhgzqhybl085xiykpd7rx38lkm1w-kubernetes-1.10.5-pause...
-/nix/store/qqyk09zn0l6fri7b9nfimriv62paczvk-kubernetes-1.10.5
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42500
+base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
