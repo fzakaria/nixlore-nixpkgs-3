@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ezyang" <ezyang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivan: 052 -> 053
-Date: Sun, 24 Jun 2018 22:12:55 +0000
-Message-ID: <42413.merged.1529878375@nixpkgs.nixlore.dev>
-In-Reply-To: <42413@nixpkgs.nixlore.dev>
-References: <42413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell builder: Use $abi/$libname as --libsubdir
+Date: Sun, 24 Jun 2018 22:14:28 +0000
+Message-ID: <42224.c399791588@nixpkgs.nixlore.dev>
+In-Reply-To: <42224@nixpkgs.nixlore.dev>
+References: <42224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42413
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42224#issuecomment-399791588
+X-GitHub-Login: ezyang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3428b44610cc270a1985fdb09169146c4eba18a3.
+@alexbiehl Does the change work? :) Naively I'd expect this *could* cause more thrashing in Nix, because the default generated values for these are not very stable.
