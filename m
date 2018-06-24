@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Bazel 0.13
-Date: Sun, 24 Jun 2018 16:59:39 +0000
-Message-ID: <40525.c399770999@nixpkgs.nixlore.dev>
+Date: Sun, 24 Jun 2018 17:10:40 +0000
+Message-ID: <40525.c399771776@nixpkgs.nixlore.dev>
 In-Reply-To: <40525@nixpkgs.nixlore.dev>
 References: <40525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525#issuecomment-399770999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40525#issuecomment-399771776
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40525&attempt_id=17e8a5dd-e242-48a1-bc4e-8c61ac40f4ed)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40525&attempt_id=13676d4b-504c-4fb3-965d-9a7b5c04b6b8)
 
 Attempted: bazel
 
 Partial log (click to expand)
 ```
-./tools/test/collect_coverage.sh: interpreter directive changed from "/bin/bash -x" to "/nix/store/46y32j94pm0cz6ygywb3wxxj0fdbqj13-bash/bin/bash -x"
-./tools/test/test-setup.sh: interpreter directive changed from "/bin/bash" to "/nix/store/46y32j94pm0cz6ygywb3wxxj0fdbqj13-bash/bin/bash"
-configuring
-no configure script, doing nothing
-building
-Building Bazel from scratch....../usr/bin/xcrun clang -fobjc-arc -framework CoreServices -framework Foundation -o /tmp/bazel_jHWExtEd/archive/_embedded_binaries/xcode-locator tools/osx/xcode_locator.m
-xcode-select: error: no developer tools were found at '/Applications/Xcode.app', and no install could be requested (perhaps no UI is present), please install manually from 'developer.apple.com'.
-/nix/store/7amnc2662p390bgzj6c0snylj19vxmj2-stdenv-darwin/setup: line 1291: ./output/bazel: No such file or directory
-builder for '/nix/store/skpwcblpi077b7zw26mm0jqmlznsw8d9-bazel-0.13.0.drv' failed with exit code 127
-[31;1merror:[0m build of '/nix/store/skpwcblpi077b7zw26mm0jqmlznsw8d9-bazel-0.13.0.drv' failed
+//examples/cpp:hello-success_test                                        PASSED in 0.0s
+//examples/java-native/src/test/java/com/example/myproject:hello         PASSED in 0.2s
+
+Executed 2 out of 2 tests: 2 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+installing
+post-installation fixup
+patching script interpreter paths in /nix/store/jh7xc1qbf4by5cqnqxgiafvwfwqbyish-bazel-0.13.0
+checking for references to /tmp in /nix/store/jh7xc1qbf4by5cqnqxgiafvwfwqbyish-bazel-0.13.0...
+/nix/store/jh7xc1qbf4by5cqnqxgiafvwfwqbyish-bazel-0.13.0
 ```
