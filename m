@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leatherman: 1.4.1 -> 1.4.2
-Date: Sun, 24 Jun 2018 05:11:41 +0000
-Message-ID: <42496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leatherman: 1.4.1 -> 1.4.2
+Date: Sun, 24 Jun 2018 05:11:42 +0000
+Message-ID: <42496.patch.a7b3c2eeade9@nixpkgs.nixlore.dev>
+In-Reply-To: <42496@nixpkgs.nixlore.dev>
+References: <42496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42496/commits/a7b3c2eeade955febdd0dcffd1f0773aa2413dc4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,24 @@ These checks were done:
 - found 1.4.2 with grep in /nix/store/r5pgnnj5j1n4p59xa4zr2nm4pjbwcwhq-leatherman-1.4.2
 - directory tree listing: https://gist.github.com/c901957b585910ac947b083d026a7598
 - du listing: https://gist.github.com/77c6bc02640505c537f0bd7cd13c79a6
-
-
-meta.description for leatherman is: '"A collection of C++ and CMake utility libraries"'.
-
-cc @womfoo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a7b3c2eeade955febdd0dcffd1f0773aa2413dc4 && nix-shell --pure -I nixpkgs=. -p leatherman
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42496
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/development/libraries/leatherman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
+index 7b6834166d8c..a269069fb048 100644
+--- a/pkgs/development/libraries/leatherman/default.nix
++++ b/pkgs/development/libraries/leatherman/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "leatherman-${version}";
+-  version = "1.4.1";
++  version = "1.4.2";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0n516gqv501ymj99bickbr2cbhr109azh9hc1hn7flbcjzz3aljc";
++    sha256 = "0lhdncwg2xbd3gy65rx8w2qcxvcwfirzkl762zdwqxf6bj6p2hvb";
+     rev = version;
+     repo = "leatherman";
+     owner = "puppetlabs";
