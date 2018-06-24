@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flyway: 5.1.1 -> 5.1.3
-Date: Sun, 24 Jun 2018 08:26:00 +0000
-Message-ID: <42509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flyway: 5.1.1 -> 5.1.3
+Date: Sun, 24 Jun 2018 08:26:01 +0000
+Message-ID: <42509.patch.e48aac54fd15@nixpkgs.nixlore.dev>
+In-Reply-To: <42509@nixpkgs.nixlore.dev>
+References: <42509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42509/commits/e48aac54fd159a91ecf732f090921b8346360c28
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 5.1.3 with grep in /nix/store/iw4rl4pi38wjywnvw123qbr3y2nvq2b3-flyway-5.1.3
 - directory tree listing: https://gist.github.com/106acf9a49f47aca074952bf0cc79dc7
 - du listing: https://gist.github.com/51bdf3dc1d3334b3be4b67b14ea31955
-
-
-meta.description for flyway is: '"Evolve your Database Schema easily and reliably across all your instances"'.
-
-cc @cmcdragonkai for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e48aac54fd159a91ecf732f090921b8346360c28 && nix-shell --pure -I nixpkgs=. -p flyway
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42509
-base-commit: 49a16a290e68ebb1ef5acadf25cf149d0d530d05
+ pkgs/development/tools/flyway/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
+index 924dde91acc5..866366353345 100644
+--- a/pkgs/development/tools/flyway/default.nix
++++ b/pkgs/development/tools/flyway/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, jre_headless, makeWrapper }:
+   let
+-    version = "5.1.1";
++    version = "5.1.3";
+   in
+     stdenv.mkDerivation {
+       name = "flyway-${version}";
+       src = fetchurl {
+-        url = "https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/5.1.1/flyway-commandline-${version}.tar.gz";
+-        sha256 = "0kdi7m5rwlik0d2rn9s3siqmc83xfkhhsdxw3g7r1mvk2ivscb7f";
++        url = "https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/5.1.3/flyway-commandline-${version}.tar.gz";
++        sha256 = "08nrjrpcb56f2mhghgjbvl7bfzvlgc81ykxzghq3kpslx5d560lm";
+       };
+       buildInputs = [ makeWrapper ];
+       dontBuild = true;
