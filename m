@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-sensors-applet: 1.20.1 -> 1.20.2
-Date: Sun, 24 Jun 2018 04:52:01 +0000
-Message-ID: <42488.c399729123@nixpkgs.nixlore.dev>
-In-Reply-To: <42488@nixpkgs.nixlore.dev>
-References: <42488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.libsysstat: 0.4.0 -> 0.4.1
+Date: Sun, 24 Jun 2018 04:52:26 +0000
+Message-ID: <42486.c399729161@nixpkgs.nixlore.dev>
+In-Reply-To: <42486@nixpkgs.nixlore.dev>
+References: <42486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42488#issuecomment-399729123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42486#issuecomment-399729161
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42488&attempt_id=8e820419-5e8b-4373-bd1d-e712bacffec4)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42486&attempt_id=3b6d04ab-d6f1-44c8-a130-a8e9937ad206)
 
-Attempted: mate.mate-sensors-applet
+Attempted: lxqt.libsysstat
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2/lib/mate-sensors-applet/plugins/libi8k.so
-shrinking /nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2/lib/mate-sensors-applet/plugins/libhddtemp.so
-shrinking /nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2/lib/mate-sensors-applet/plugins/libacpi.so
-shrinking /nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2/lib/libmate-sensors-applet-plugin.so.0.0.0
-shrinking /nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2/libexec/.mate-sensors-applet-wrapped
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2/lib  /nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2/libexec
-patching script interpreter paths in /nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2
-checking for references to /build in /nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2...
-/nix/store/8s72n87c8syp1mywgczyfnk15hswzf6x-mate-sensors-applet-1.20.2
+[ 75%] Building CXX object CMakeFiles/sysstat-qt5.dir/netstat.cpp.o
+[ 87%] Building CXX object CMakeFiles/sysstat-qt5.dir/sysstat-qt5_autogen/mocs_compilation.cpp.o
+[100%] Linking CXX shared library libsysstat-qt5.dylib
+ld: unknown option: --no-undefined
+clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+make[2]: *** [CMakeFiles/sysstat-qt5.dir/build.make:160: libsysstat-qt5.0.4.1.dylib] Error 1
+make[1]: *** [CMakeFiles/Makefile2:68: CMakeFiles/sysstat-qt5.dir/all] Error 2
+make: *** [Makefile:130: all] Error 2
+builder for '/nix/store/iwj7sfcyvs5hr6w6zfphjp6sy9g659fl-libsysstat-0.4.1.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/iwj7sfcyvs5hr6w6zfphjp6sy9g659fl-libsysstat-0.4.1.drv' failed
 ```
