@@ -1,34 +1,36 @@
-From: "tim put" <tim@timput.com>
+From: "TimPut" <TimPut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add timput to maintainers
-Date: Mon, 25 Jun 2018 22:27:42 +0000
-Message-ID: <42589.patch.2c766d8765c8@nixpkgs.nixlore.dev>
-In-Reply-To: <42589@nixpkgs.nixlore.dev>
-References: <42589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmvs: build with CGAL 4.12
+Date: Mon, 25 Jun 2018 22:40:31 +0000
+Message-ID: <42590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42589/commits/2c766d8765c8522d053cf7f1a4aa7ba0f407296d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42590
 X-GitHub-Login: TimPut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
+Changes to the folder structure of new versions of CGAL broke building of this package.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d99ce88d61ef..8a075ba35b60 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3871,6 +3871,11 @@
-     github = "timor";
-     name = "timor";
-   };
-+  timput = {
-+    email = "tim@timput.com";
-+    github = "TimPut";
-+    name = "Tim Put";
-+  };
-   tiramiseb = {
-     email = "sebastien@maccagnoni.eu";
-     github = "tiramiseb";
+###### Things done
+added explicit CMAKE declaration of CGAL library location.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+~~NOTE: This fixes the building of the package, but in order to run the binaries I needed to manually append the location of the openMVS .so files in the nix/store/ to my LD_LIBRARY_PATH environment variable. This is clearly not a complete solution. I'd appreciate it if anyone can direct me towards the correct way to fix the binaries.~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42590
+base-commit: 978397d358ba94791bef736f19d3171a13bc03dc
