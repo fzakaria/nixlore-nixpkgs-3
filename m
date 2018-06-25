@@ -1,27 +1,22 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dwarf-fortress: 0.44.10 -> 0.44.11
-Date: Mon, 25 Jun 2018 08:44:31 +0000
-Message-ID: <42554.rc197719509@nixpkgs.nixlore.dev>
-In-Reply-To: <42554.patch.dcea2110848c@nixpkgs.nixlore.dev>
-References: <42554@nixpkgs.nixlore.dev> <42554.patch.dcea2110848c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygtkglext: init at 1.1.0
+Date: Mon, 25 Jun 2018 09:02:42 +0000
+Message-ID: <42555.rc197724883@nixpkgs.nixlore.dev>
+In-Reply-To: <42555.patch.f058c710a0ea@nixpkgs.nixlore.dev>
+References: <42555@nixpkgs.nixlore.dev> <42555.patch.f058c710a0ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42554#discussion_r197719509
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42555#discussion_r197724883
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
-> @@ -41,7 +43,11 @@ in
-> [...]
->    name = "dwarf-fortress-${dwarf-fortress-original.dfVersion}";
->  
-> -  compatible = lib.all (x: assert (x.dfVersion == dwarf-fortress-original.dfVersion); true) pkgs;
-> +  compatible = lib.all (x: x.dfVersion == dwarf-fortress-original.dfVersion) [
-> +    dwarf-fortress-original
-> +    dwarf-fortress-unfuck
-> +    dfhack
-> +  ];
+> diff --git a/pkgs/development/python-modules/pygtkglext/default.nix b/pkgs/development/python-modules/pygtkglext/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchurl, buildPythonPackage, pkgconfig, gtk2, pygtk, gtkglext, pygobject2
+> +, libglade ? null, libGLU, xorg, isPy3k }:
+> +
+> +stdenv.mkDerivation rec {
 
-Not sure if this is right but it was complaining about not being to find dfVersion in all of the arguments
+`buildPythonPackage` and pass `format = "other";`
