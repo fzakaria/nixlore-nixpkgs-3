@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udisks2: revive musl patching
-Date: Mon, 25 Jun 2018 14:38:20 +0000
-Message-ID: <42568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udisks2: revive musl patching
+Date: Mon, 25 Jun 2018 14:38:21 +0000
+Message-ID: <42568.patch.d94d3b39b997@nixpkgs.nixlore.dev>
+In-Reply-To: <42568@nixpkgs.nixlore.dev>
+References: <42568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42568/commits/d94d3b39b997a7f83ab5757f919be8abe1e891ff
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,22 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 I believe we discussed this and believed this wasn't necessary,
 but without it the build breaks w/musl so re-add it.
-
-Fix udisks2 build w/musl after update to 2.7.6 :).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/udisks/2-default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42568
-base-commit: 01847b7c5f961d869e6823e54bbfe19eab077034
+diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
+index 6bb12c2c792a..0c0aa84a6bd3 100644
+--- a/pkgs/os-specific/linux/udisks/2-default.nix
++++ b/pkgs/os-specific/linux/udisks/2-default.nix
+@@ -42,6 +42,12 @@ in stdenv.mkDerivation rec {
+     gtk-doc libxslt docbook_xml_dtd_412 docbook_xml_dtd_43 docbook_xsl
+   ];
+ 
++  postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
++      substituteInPlace udisks/udisksclient.c \
++        --replace 'defined( __GNUC_PREREQ)' 1 \
++        --replace '__GNUC_PREREQ(4,6)' 1
++  '';
++
+   buildInputs = [
+     expat libgudev libblockdev acl systemd glib libatasmart polkit
+   ];
