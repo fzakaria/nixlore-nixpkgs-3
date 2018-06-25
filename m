@@ -1,33 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Even more android fixes
-Date: Mon, 25 Jun 2018 18:00:25 +0000
-Message-ID: <42412.c400041465@nixpkgs.nixlore.dev>
-In-Reply-To: <42412@nixpkgs.nixlore.dev>
-References: <42412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 1password: fix sha256 hash
+Date: Mon, 25 Jun 2018 18:01:44 +0000
+Message-ID: <42539.c400041898@nixpkgs.nixlore.dev>
+In-Reply-To: <42539@nixpkgs.nixlore.dev>
+References: <42539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-400041465
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42539#issuecomment-400041898
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=3a5ee45b-5b08-4f61-a269-a3c0168c1668)
-
-Attempted: libiconv
-
-The following builds were skipped because they don't evaluate on aarch64-linux: ghc
-
-Partial log (click to expand)
-```
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-/nix/store/yhv02gycgbl4zrvpa8kjgxl7b1wh8c2x-glibc-iconv-2.27
-```
+@jb55 checking code signatures manually before merging would be a pain since each tarball needs to be unpacked first. It makes more sense to check the signature automatically during build. 
+I give that a try in  #42580.
