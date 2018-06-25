@@ -1,17 +1,38 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse not configurable on plasma 5.13
-Date: Mon, 25 Jun 2018 08:36:06 +0000
-Message-ID: <42548.c399875353@nixpkgs.nixlore.dev>
-In-Reply-To: <42548@nixpkgs.nixlore.dev>
-References: <42548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dwarf-fortress: 0.44.10 -> 0.44.11
+Date: Mon, 25 Jun 2018 08:40:30 +0000
+Message-ID: <42554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42548#issuecomment-399875353
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42554
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't get any error while opening the mouse dialog.
+Update everything, including dfhack and dwarf-therapist.
 
-I have: `services.xserver.libinput.enable = true;`. Does this maybe fixes the problem? If yes, we need to activate that automatically, if you enable plasma5.
+###### Motivation for this change
+
+New Dwarf Fortress version: http://www.bay12games.com/dwarves/index.html#2018-06-23
+
+Note that this is my first nixpkgs pull request, let me know if I did anything terribly wrong.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42554
+base-commit: 060a98e9f4ad879492e48d63e887b0b6db26299e
