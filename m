@@ -1,33 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Even more android fixes
-Date: Mon, 25 Jun 2018 19:09:16 +0000
-Message-ID: <42412.c400062696@nixpkgs.nixlore.dev>
-In-Reply-To: <42412@nixpkgs.nixlore.dev>
-References: <42412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
+Date: Mon, 25 Jun 2018 19:16:36 +0000
+Message-ID: <42060.c400064711@nixpkgs.nixlore.dev>
+In-Reply-To: <42060@nixpkgs.nixlore.dev>
+References: <42060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-400062696
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-400064711
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=d964c231-4779-4651-bc7b-5be57c57e66c)
-
-Attempted: libiconv
-
-The following builds were skipped because they don't evaluate on aarch64-linux: ghc
-
-Partial log (click to expand)
-```
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-/nix/store/yhv02gycgbl4zrvpa8kjgxl7b1wh8c2x-glibc-iconv-2.27
-```
+@GrahamcOfBorg build pkgsCross.avr-atmel.stdenv.cc.cc arm-frc-linux-gnueabi-gcc xbursttools
