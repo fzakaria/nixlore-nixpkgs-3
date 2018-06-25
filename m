@@ -1,34 +1,58 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radare2-cutter: 1.3 -> 1.4
-Date: Mon, 25 Jun 2018 15:21:31 +0000
-Message-ID: <42572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radare2-cutter: 1.3 -> 1.4
+Date: Mon, 25 Jun 2018 15:21:32 +0000
+Message-ID: <42572.patch.9147ccc1c947@nixpkgs.nixlore.dev>
+In-Reply-To: <42572@nixpkgs.nixlore.dev>
+References: <42572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42572/commits/9147ccc1c94754d3cef98f70aff5af17b79e5f84
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Added new required deps, minor org touchup.
-
-WIP because it seems to crash on startup, I haven't determined why.
-It may need to use its internally pinned r2 version
-instead of the "system" (currently 2.6.0) version we build against.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/radare2-cutter/default.nix   | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42572
-base-commit: 39e95d1c0c06bd149a1dea5fb3cefec210477847
+diff --git a/pkgs/development/tools/analysis/radare2-cutter/default.nix b/pkgs/development/tools/analysis/radare2-cutter/default.nix
+index d1ff712be2d3..a516e6e2a395 100644
+--- a/pkgs/development/tools/analysis/radare2-cutter/default.nix
++++ b/pkgs/development/tools/analysis/radare2-cutter/default.nix
+@@ -1,23 +1,28 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, qmake, pkgconfig, qtbase, qtsvg, radare2 }:
++{ stdenv, fetchFromGitHub
++# nativeBuildInputs
++, qmake, pkgconfig
++# Qt
++, qtbase, qtsvg, qtwebengine
++# buildInputs
++, radare2
++, python3 }:
+ 
+ 
+ stdenv.mkDerivation rec {
+   name = "radare2-cutter-${version}";
+-  version = "1.3";
++  version = "1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "radareorg";
+     repo = "cutter";
+     rev = "v${version}";
+-    sha256 = "1z76yz2i9k8mxjk85k2agdj941szdbl2gi66p3dh50878zqavfrr";
++    sha256 = "0wsxb6jfpsmgsigmbnh08j99779bsjz02v6aasqcwl6hwjx0mjfk";
+   };
+ 
+   postUnpack = "export sourceRoot=$sourceRoot/src";
+ 
+-  patchFlags = [ "-p2" ];
+-
+   nativeBuildInputs = [ qmake pkgconfig ];
+-  buildInputs = [ qtbase qtsvg radare2 ];
++  buildInputs = [ qtbase qtsvg qtwebengine radare2 python3 ];
+ 
+   enableParallelBuilding = true;
+ 
