@@ -1,34 +1,15 @@
 From: "gavinrogers" <gavinrogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Merge pull request #1 from NixOS/master
-Date: Mon, 25 Jun 2018 20:06:36 +0000
-Message-ID: <42583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Merge pull request #1 from NixOS/master
+Date: Mon, 25 Jun 2018 20:06:37 +0000
+Message-ID: <42583.patch.c839723f1fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <42583@nixpkgs.nixlore.dev>
+References: <42583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42583/commits/c839723f1fd4a665253db7ffef5ffd803b2eada1
 X-GitHub-Login: gavinrogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42583
-base-commit: 68bf1063f02d7c1e6b2caa7cf725b884f1865296
+[nixlore: commit c839723f1fd4a665253db7ffef5ffd803b2eada1 is a merge and has no patch of its own.]
