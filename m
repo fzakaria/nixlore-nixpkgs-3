@@ -1,34 +1,51 @@
-From: "krav" <krav@users.noreply.github.com>
+From: =?utf-8?q?Kristoffer_Th=C3=B8mt_Ravneberg?= <ktra@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/ceph: ensure services are started, allow osd to access devices
-Date: Mon, 25 Jun 2018 11:27:33 +0000
-Message-ID: <42560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/ceph: ensure services are started, allow osd to access devices
+Date: Mon, 25 Jun 2018 11:27:34 +0000
+Message-ID: <42560.patch.38a1ce1e1c47@nixpkgs.nixlore.dev>
+In-Reply-To: <42560@nixpkgs.nixlore.dev>
+References: <42560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42560/commits/38a1ce1e1c4735d444030c06730eb02879d76de0
 X-GitHub-Login: krav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ceph daemons are not started on boot, additionally `osd` needs access to disks. This sets systemd dependencies and disables `privateDevices` for `osd`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/network-filesystems/ceph.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42560
-base-commit: 104194f641abcf3087a1c8800ec261d361e8b8ca
+diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
+index 5de8ae79a246..24f991adcee5 100644
+--- a/nixos/modules/services/network-filesystems/ceph.nix
++++ b/nixos/modules/services/network-filesystems/ceph.nix
+@@ -52,6 +52,7 @@ let
+         description = "Ceph target allowing to start/stop all ceph-${daemonType} services at once";
+         partOf = [ "ceph.target" ];
+         before = [ "ceph.target" ];
++        wantedBy = [ "ceph.target" ];
+       };
+     }
+   );
+@@ -347,7 +348,7 @@ in
+       services = [] 
+         ++ optional cfg.mon.enable (generateDaemonList "mon" cfg.mon.daemons { RestartSec = "10"; }) 
+         ++ optional cfg.mds.enable (generateDaemonList "mds" cfg.mds.daemons { StartLimitBurst = "3"; })
+-        ++ optional cfg.osd.enable (generateDaemonList "osd" cfg.osd.daemons { StartLimitBurst = "30"; RestartSec = "20s"; })
++        ++ optional cfg.osd.enable (generateDaemonList "osd" cfg.osd.daemons { StartLimitBurst = "30"; RestartSec = "20s"; PrivateDevices = "no"; })
+         ++ optional cfg.rgw.enable (generateDaemonList "rgw" cfg.rgw.daemons { })
+         ++ optional cfg.mgr.enable (generateDaemonList "mgr" cfg.mgr.daemons { StartLimitBurst = "3"; });
+       in 
+@@ -355,7 +356,10 @@ in
+ 
+     systemd.targets = let
+       targets = [
+-        { "ceph" = { description = "Ceph target allowing to start/stop all ceph service instances at once"; }; }
++        { "ceph" = {
++                     description = "Ceph target allowing to start/stop all ceph service instances at once";
++                     wantedBy = [ "multi-user.target" ];
++                   }; }
+       ] ++ optional cfg.mon.enable (generateTargetFile "mon")
+         ++ optional cfg.mds.enable (generateTargetFile "mds")
+         ++ optional cfg.osd.enable (generateTargetFile "osd")
