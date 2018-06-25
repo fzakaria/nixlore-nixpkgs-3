@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alexbiehl" <alexbiehl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init targetcli and dependencies for lio iscsi target management
-Date: Mon, 25 Jun 2018 07:15:57 +0000
-Message-ID: <42543.r131489467@nixpkgs.nixlore.dev>
-In-Reply-To: <42543@nixpkgs.nixlore.dev>
-References: <42543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell builder: Use $abi/$libname as --libsubdir
+Date: Mon, 25 Jun 2018 07:16:25 +0000
+Message-ID: <42224.c399855315@nixpkgs.nixlore.dev>
+In-Reply-To: <42224@nixpkgs.nixlore.dev>
+References: <42224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42543#pullrequestreview-131489467
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42224#issuecomment-399855315
+X-GitHub-Login: alexbiehl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ezyang Yes it works! It will definitely trash the haskell libs in your nix store the first time you use it. But I haven't experience any others yet.
