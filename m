@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] casync: init at 2-152-ge4a3c5e
-Date: Mon, 25 Jun 2018 01:37:31 +0000
-Message-ID: <42541.c399807129@nixpkgs.nixlore.dev>
-In-Reply-To: <42541@nixpkgs.nixlore.dev>
-References: <42541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: add u2f support
+Date: Mon, 25 Jun 2018 01:56:55 +0000
+Message-ID: <42547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42541#issuecomment-399807129
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42547
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42541&attempt_id=8f1fe5c0-4506-452b-b356-0aff4df614b5)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/34747
 
-Attempted: casync
+Firefox uses pkg-config to locate `libudev`, silently failing to enable U2F support if it is not available.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lg3vk14pk7kwcw44qfz09xb9lkarq3jd-casync-2-152-ge4a3c5e
-shrinking /nix/store/lg3vk14pk7kwcw44qfz09xb9lkarq3jd-casync-2-152-ge4a3c5e/lib/casync/protocols/casync-http
-shrinking /nix/store/lg3vk14pk7kwcw44qfz09xb9lkarq3jd-casync-2-152-ge4a3c5e/bin/casync
-gzipping man pages under /nix/store/lg3vk14pk7kwcw44qfz09xb9lkarq3jd-casync-2-152-ge4a3c5e/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lg3vk14pk7kwcw44qfz09xb9lkarq3jd-casync-2-152-ge4a3c5e/lib  /nix/store/lg3vk14pk7kwcw44qfz09xb9lkarq3jd-casync-2-152-ge4a3c5e/bin
-patching script interpreter paths in /nix/store/lg3vk14pk7kwcw44qfz09xb9lkarq3jd-casync-2-152-ge4a3c5e
-checking for references to /build in /nix/store/lg3vk14pk7kwcw44qfz09xb9lkarq3jd-casync-2-152-ge4a3c5e...
-/nix/store/lg3vk14pk7kwcw44qfz09xb9lkarq3jd-casync-2-152-ge4a3c5e
-```
+This makes `libudev` always available via the wrapper script.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42547
+base-commit: 779d64f43d664392e057e4591c5c85d5ad4a5c94
