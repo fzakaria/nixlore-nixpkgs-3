@@ -1,34 +1,74 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php71: 7.1.18 -> 7.1.19
-Date: Mon, 25 Jun 2018 10:14:15 +0000
-Message-ID: <42558.patch.910cb27384b8@nixpkgs.nixlore.dev>
-In-Reply-To: <42558@nixpkgs.nixlore.dev>
-References: <42558@nixpkgs.nixlore.dev>
+Subject: "Setup: configure script not found." Error when building haskell package from ghc822
+Date: Mon, 25 Jun 2018 10:29:34 +0000
+Message-ID: <42559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42558/commits/910cb27384b8c26a77f668dde237916ee535077a
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42559
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://secure.php.net/ChangeLog-7.php#7.1.19
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+I tried to implement `servant` and `servant-auth` for my pet project. So I want to use the new version of both packages.
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index cede1b67475b..3032b5e4c2a1 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -348,8 +348,8 @@ in {
-   };
- 
-   php71 = generic {
--    version = "7.1.18";
--    sha256 = "13mz8baknpydswjgqzfqqqjv426x4pnc04rfv2k33s7d2makf3jq";
-+    version = "7.1.19";
-+    sha256 = "1wvhsxzmb78pcr36ginz93iv7rcrxp3p01rb34zxa2h4wdxkxi0k";
-   };
- 
-   php72 = generic {
+When I am building it, I keep adding the dependencies it needed and so far it works fine (still manageable). Howere, whin it comes to `network` packages, I got 
+
+
+### Steps to reproduce
+
+Due to to many codes involved, I posted in [this gist](https://gist.github.com/Rizary/9fdb9e91b4f111a2d7b098a102eb3df8) (note: if you want for me to put here please let me know.)
+
+Just use the above gist. For nixpkgs this is how to obtain it:
+1. Use this code in here https://nixos.wiki/wiki/How_to_fetch_Nixpkgs_with_an_empty_NIX_PATH
+2. Obtain the `nixpkgs` packages from `nixpkgs-channel` repo and pointing it to version `18.03`
+
+For each downloaded packages, it is basically pointing to `head` on each repo and using `callCabal2nix`. For an example is:
+
+**network.nix**
+```
+let
+  fetchPkgs   = import ./nixpkgs.nix;
+  initialPkgs = import fetchPkgs {};
+
+  sources = rec {
+    network-pinned-github = initialPkgs.pkgs.lib.importJSON ./network.json;
+    network = initialPkgs.pkgs.fetchFromGitHub {
+      owner = "haskell";
+      repo  = "network";
+      inherit (network-pinned-github) rev sha256;
+    };
+  };
+in
+  sources.network
+```
+
+**network.json**
+
+```
+{
+  "url": "https://github.com/haskell/network",
+  "rev": "fe2d96ac140e0af6c6156b49c1905d6a499fbbc2",
+  "date": "2018-05-29T14:03:25+09:00",
+  "sha256": "0lpcw93ncsgb6n8i0c9w44kndvqz23yjfln3xrlps0yrcbnmnx0k",
+  "fetchSubmodules": true
+}
+```
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.49, NixOS, 18.03.132684.f3c913d466f (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.132684.f3c913d466f"`
+ - channels(rizilab): `"nixosUnstable-18.09pre142796.4b649a99d84, nixosUnstableSmall-18.09pre142840.e701948f5a3"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42559
