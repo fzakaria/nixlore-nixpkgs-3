@@ -1,15 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "iimog" <iimog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fac: 1.1.0 -> 2.0.0
-Date: Mon, 25 Jun 2018 14:58:46 +0000
-Message-ID: <42566.merged.1529938726@nixpkgs.nixlore.dev>
-In-Reply-To: <42566@nixpkgs.nixlore.dev>
-References: <42566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hmmer: init at 3.1b2
+Date: Mon, 25 Jun 2018 15:02:17 +0000
+Message-ID: <42571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42566
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42571
+X-GitHub-Login: iimog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e54bcb1139096ca120a9c86a38f7cce72ae89ba8.
+###### Motivation for this change
+
+Add a package for hmmer: a tool for biological sequence analysis with hidden markov models.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42571
+base-commit: eee50238c750d265ade122a61918ecb006dcc4bb
