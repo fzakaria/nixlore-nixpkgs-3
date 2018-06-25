@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glib: patch to fix w/musl, static ctor order assumptions (quark/gobject)
-Date: Mon, 25 Jun 2018 15:18:46 +0000
-Message-ID: <42570.c399989272@nixpkgs.nixlore.dev>
-In-Reply-To: <42570@nixpkgs.nixlore.dev>
-References: <42570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udisks2: revive musl patching
+Date: Mon, 25 Jun 2018 15:20:42 +0000
+Message-ID: <42568.c399990019@nixpkgs.nixlore.dev>
+In-Reply-To: <42568@nixpkgs.nixlore.dev>
+References: <42568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42570#issuecomment-399989272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42568#issuecomment-399990019
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42570&attempt_id=1eed7310-da48-4d4a-aa50-3ca9cc26a59f)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42568&attempt_id=c1f5302b-cadb-4873-aaed-137ade4a1ec2)
 
-Attempted: glib
+Attempted: udisks2
 
 Partial log (click to expand)
 ```
-/nix/store/fp3prj7glhag7c2bginvfcwx8c85fd75-glib-2.56.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/sir88p55qjs62j3rihi4ma714i7ahjls-udisks-2.7.6-dev
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sir88p55qjs62j3rihi4ma714i7ahjls-udisks-2.7.6-dev/lib
+patching script interpreter paths in /nix/store/sir88p55qjs62j3rihi4ma714i7ahjls-udisks-2.7.6-dev
+checking for references to /build in /nix/store/sir88p55qjs62j3rihi4ma714i7ahjls-udisks-2.7.6-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/siyq4z6hkj31l2kiw4l8djxz71sn530b-udisks-2.7.6-devdoc
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/siyq4z6hkj31l2kiw4l8djxz71sn530b-udisks-2.7.6-devdoc
+checking for references to /build in /nix/store/siyq4z6hkj31l2kiw4l8djxz71sn530b-udisks-2.7.6-devdoc...
+/nix/store/mq5hrzsc7v314yckbz79f4ijmysyf4il-udisks-2.7.6
 ```
