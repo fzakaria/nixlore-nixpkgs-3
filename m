@@ -1,16 +1,25 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 1password: fix sha256 hash
-Date: Mon, 25 Jun 2018 18:01:44 +0000
-Message-ID: <42539.c400041898@nixpkgs.nixlore.dev>
-In-Reply-To: <42539@nixpkgs.nixlore.dev>
-References: <42539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
+Date: Mon, 25 Jun 2018 18:02:02 +0000
+Message-ID: <42060.rc197888550@nixpkgs.nixlore.dev>
+In-Reply-To: <42060.rc195875845@nixpkgs.nixlore.dev>
+References: <42060@nixpkgs.nixlore.dev> <42060.rc195875845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42539#issuecomment-400041898
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#discussion_r197888550
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jb55 checking code signatures manually before merging would be a pain since each tarball needs to be unpacked first. It makes more sense to check the signature automatically during build. 
-I give that a try in  #42580.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31,6 +31,11 @@ with pkgs;
+>      then pkgsi686Linux.callPackage
+>      else throw "callPackage_i686 not supported on system '${stdenv.system}'";
+>  
+> +  # Useful attribute of systems to cross compile to.
+> +  pkgsCross = lib.mapAttrs (n: crossSystem:
+> +              nixpkgsFun { inherit crossSystem; })
+> +              lib.systems.examples;
+
+Sounds good
