@@ -1,39 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mouse not configurable on plasma 5.13
-Date: Mon, 25 Jun 2018 02:55:29 +0000
-Message-ID: <42548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Even more android fixes
+Date: Mon, 25 Jun 2018 03:31:18 +0000
+Message-ID: <42412.c399820847@nixpkgs.nixlore.dev>
+In-Reply-To: <42412@nixpkgs.nixlore.dev>
+References: <42412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42548
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-399820847
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=ed761863-22c7-4d7b-aa75-bd586e51d668)
 
-1. Open ```systemsettings5```
-2. Go to Input -> Hardware Devices -> Mouse
-3. Error message: "The shared library was not found."
+Attempted: ghc, libiconv
 
-Presumably this has to do with the kde mouse functionality now needing libinput - from the plasma 5.13 announcement:
-
+Partial log (click to expand)
 ```
-The Mouse System Settings page has been rewritten for libinput support on X and Wayland.
+/nix/store/i2d6l6w99qlwhz6gbz4hxl4d9238drfj-ghc-8.2.2
+/nix/store/nbiacn62k38saz9mb108b13gp9zcmrzc-glibc-iconv-2.27
 ```
-
-Cc: @bkchr who has done great work on KDE!
-
-Fix (found by @bkchr) - run ```kbuildsycoca5```, ref https://github.com/NixOS/nixpkgs/issues/42548#issuecomment-402115723
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.2, NixOS, 18.09.git.02ea3cd39d9M (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03pre121670.4cbbecc85db"`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42548
