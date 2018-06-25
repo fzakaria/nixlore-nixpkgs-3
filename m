@@ -1,23 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Even more android fixes
-Date: Mon, 25 Jun 2018 18:00:18 +0000
-Message-ID: <42412.c400041435@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jun 2018 18:00:25 +0000
+Message-ID: <42412.c400041465@nixpkgs.nixlore.dev>
 In-Reply-To: <42412@nixpkgs.nixlore.dev>
 References: <42412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-400041435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-400041465
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=32a68a41-3280-49b5-8413-140364bd98e6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=3a5ee45b-5b08-4f61-a269-a3c0168c1668)
 
-Attempted: ghc, libiconv
+Attempted: libiconv
+
+The following builds were skipped because they don't evaluate on aarch64-linux: ghc
 
 Partial log (click to expand)
 ```
-/nix/store/i2d6l6w99qlwhz6gbz4hxl4d9238drfj-ghc-8.2.2
-/nix/store/nbiacn62k38saz9mb108b13gp9zcmrzc-glibc-iconv-2.27
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+/nix/store/yhv02gycgbl4zrvpa8kjgxl7b1wh8c2x-glibc-iconv-2.27
 ```
