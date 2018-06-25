@@ -1,33 +1,57 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvirt: enable (optional) support for iscsi storage
-Date: Mon, 25 Jun 2018 00:21:37 +0000
-Message-ID: <42545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirt: enable (optional) support for iscsi storage
+Date: Mon, 25 Jun 2018 00:21:38 +0000
+Message-ID: <42545.patch.3c38ae9d8870@nixpkgs.nixlore.dev>
+In-Reply-To: <42545@nixpkgs.nixlore.dev>
+References: <42545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42545/commits/3c38ae9d887028a6b0c07405216049c5713bb49b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I use this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libvirt/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42545
-base-commit: 779d64f43d664392e057e4591c5c85d5ad4a5c94
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index cb81aa262e92..49c1b054b77a 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -6,6 +6,7 @@
+ , dnsmasq, libnl, libpcap, libxslt, xhtml1, numad, numactl, perlPackages
+ , curl, libiconv, gmp, zfs, parted, bridge-utils, dmidecode
+ , enableXen ? false, xen ? null
++, enableIscsi ? false, openiscsi
+ }:
+ 
+ with stdenv.lib;
+@@ -42,6 +43,8 @@ in stdenv.mkDerivation rec {
+     libapparmor libcap_ng numactl attr parted
+   ] ++ optionals (enableXen && stdenv.isLinux && stdenv.isx86_64) [
+     xen
++  ] ++ optionals enableIscsi [
++    openiscsi
+   ] ++ optionals stdenv.isDarwin [
+     libiconv gmp
+   ];
+@@ -49,7 +52,7 @@ in stdenv.mkDerivation rec {
+   preConfigure = ''
+     ${ optionalString (!buildFromTarball) "./bootstrap --no-git --gnulib-srcdir=$(pwd)/.gnulib" }
+ 
+-    PATH=${stdenv.lib.makeBinPath ([ dnsmasq ] ++ optionals stdenv.isLinux [ iproute iptables ebtables lvm2 systemd numad ])}:$PATH
++    PATH=${stdenv.lib.makeBinPath ([ dnsmasq ] ++ optionals stdenv.isLinux [ iproute iptables ebtables lvm2 systemd numad ] ++ optionals enableIscsi [ openiscsi ])}:$PATH
+ 
+     # the path to qemu-kvm will be stored in VM's .xml and .save files
+     # do not use "''${qemu_kvm}/bin/qemu-kvm" to avoid bound VMs to particular qemu derivations
+@@ -79,6 +82,8 @@ in stdenv.mkDerivation rec {
+     "--with-storage-disk"
+   ] ++ optionals (stdenv.isLinux && zfs != null) [
+     "--with-storage-zfs"
++  ] ++ optionals enableIscsi [
++    "--with-storage-iscsi"
+   ] ++ optionals stdenv.isDarwin [
+     "--with-init-script=none"
+   ];
