@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fac: 1.1.0 -> 2.0.0
-Date: Mon, 25 Jun 2018 14:46:04 +0000
-Message-ID: <42566.c399977799@nixpkgs.nixlore.dev>
-In-Reply-To: <42566@nixpkgs.nixlore.dev>
-References: <42566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glib: patch to fix w/musl, static ctor order assumptions (quark/gobject)
+Date: Mon, 25 Jun 2018 14:49:49 +0000
+Message-ID: <42570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42566#issuecomment-399977799
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42570
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42566&attempt_id=1c1f8e35-aafd-47f1-bbc5-e24ce5ab9749)
+From [1] with prefix added, using local copy to avoid dep on fetchpatch.
 
-Attempted: fac
+[1] https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/glib/patches/quark_init_on_demand.patch
 
-Partial log (click to expand)
-```
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yc3imhypnm2zc0pw5cg5bz9fyzkz8aac-fac-2.0.0-bin/bin
-patching script interpreter paths in /nix/store/yc3imhypnm2zc0pw5cg5bz9fyzkz8aac-fac-2.0.0-bin
-checking for references to /build in /nix/store/yc3imhypnm2zc0pw5cg5bz9fyzkz8aac-fac-2.0.0-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/33lqv1bjb839ipfna7vzi9xhsfd846hb-fac-2.0.0
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/33lqv1bjb839ipfna7vzi9xhsfd846hb-fac-2.0.0
-/nix/store/33lqv1bjb839ipfna7vzi9xhsfd846hb-fac-2.0.0/share/go/src/github.com/mkchoi212/fac/assets/doc/convert-to-man: interpreter directive changed from "/bin/sh -e" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh -e"
-checking for references to /build in /nix/store/33lqv1bjb839ipfna7vzi9xhsfd846hb-fac-2.0.0...
-/nix/store/yc3imhypnm2zc0pw5cg5bz9fyzkz8aac-fac-2.0.0-bin
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42570
+base-commit: 01847b7c5f961d869e6823e54bbfe19eab077034
