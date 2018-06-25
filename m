@@ -1,15 +1,20 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
-Date: Mon, 25 Jun 2018 18:41:31 +0000
-Message-ID: <42060.c400053968@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jun 2018 18:41:42 +0000
+Message-ID: <42060.c400054010@nixpkgs.nixlore.dev>
 In-Reply-To: <42060@nixpkgs.nixlore.dev>
 References: <42060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-400053968
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-400054010
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build pkgsCross.avr-atmel.stdenv.cc.cc arm-frc-linux-gnueabi-gcc
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42060&attempt_id=b611399c-63cb-4f07-b8cf-3852161fad79)
+
+Partial log (click to expand)
+```
+Merge failed
+```
