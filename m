@@ -1,23 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Even more android fixes
-Date: Mon, 25 Jun 2018 14:00:49 +0000
-Message-ID: <42412.c399962085@nixpkgs.nixlore.dev>
-In-Reply-To: <42412@nixpkgs.nixlore.dev>
-References: <42412@nixpkgs.nixlore.dev>
+Subject: Re: Mouse not configurable on plasma 5.13
+Date: Mon, 25 Jun 2018 14:17:11 +0000
+Message-ID: <42548.c399967807@nixpkgs.nixlore.dev>
+In-Reply-To: <42548@nixpkgs.nixlore.dev>
+References: <42548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-399962085
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42548#issuecomment-399967807
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=f834e0f4-078a-40b5-9022-c23cbc27fd53)
-
-Attempted: ghc, libiconv
-
-Partial log (click to expand)
-```
-/nix/store/i2d6l6w99qlwhz6gbz4hxl4d9238drfj-ghc-8.2.2
-/nix/store/nbiacn62k38saz9mb108b13gp9zcmrzc-glibc-iconv-2.27
-```
+On my other PC, I also do not get this error...
