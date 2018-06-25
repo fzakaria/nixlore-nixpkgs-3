@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross jobs failing on Hydra
-Date: Mon, 25 Jun 2018 13:32:17 +0000
-Message-ID: <42407.c399952821@nixpkgs.nixlore.dev>
-In-Reply-To: <42407@nixpkgs.nixlore.dev>
-References: <42407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 5.1.1 -> 5.1.3
+Date: Mon, 25 Jun 2018 13:36:34 +0000
+Message-ID: <42509.merged.1529933794@nixpkgs.nixlore.dev>
+In-Reply-To: <42509@nixpkgs.nixlore.dev>
+References: <42509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42407#issuecomment-399952821
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42509
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we're looking to get all of these passing (great goal!) it may make sense to entirely disable the i686-musl bits for now.
+Merged into master as b13fe97f162927c1ee0104a9b05800bfeedbb9fe.
