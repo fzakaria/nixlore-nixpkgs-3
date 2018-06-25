@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
-Date: Mon, 25 Jun 2018 18:41:42 +0000
-Message-ID: <42060.c400054010@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jun 2018 18:42:01 +0000
+Message-ID: <42060.c400054085@nixpkgs.nixlore.dev>
 In-Reply-To: <42060@nixpkgs.nixlore.dev>
 References: <42060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-400054010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-400054085
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42060&attempt_id=b611399c-63cb-4f07-b8cf-3852161fad79)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42060&attempt_id=057aac8b-fb53-4285-b13a-9642d824e637)
 
 Partial log (click to expand)
 ```
