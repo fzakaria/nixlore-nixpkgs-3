@@ -1,24 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lollypop: 0.9.514 -> 0.9.516
-Date: Mon, 25 Jun 2018 01:32:02 +0000
-Message-ID: <42451.c399806598@nixpkgs.nixlore.dev>
-In-Reply-To: <42451@nixpkgs.nixlore.dev>
-References: <42451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] casync: init at 2-152-ge4a3c5e
+Date: Mon, 25 Jun 2018 01:36:05 +0000
+Message-ID: <42541.c399806982@nixpkgs.nixlore.dev>
+In-Reply-To: <42541@nixpkgs.nixlore.dev>
+References: <42541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42451#issuecomment-399806598
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42541#issuecomment-399806982
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edit: This package recieved an update again today. I changed the pr to apply this.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42541&attempt_id=7f63c328-7706-453e-b740-bce82ec80323)
 
-As for the build failure, it fails when trying to get the translations submodule
-```
-Submodule 'subprojects/po' (https://gitlab.gnome.org/gnumdk/lollypop-po) registered for path 'subprojects/po'
-error: key does not contain a section: .url
+The following builds were skipped because they don't evaluate on x86_64-darwin: casync
+
+Partial log (click to expand)
 ```
 
-I don't get this error because I'm not familar with how fetchgit works.
-@xeji Any suggestions?
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
