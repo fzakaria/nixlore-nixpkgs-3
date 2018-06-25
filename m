@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix android prebuilt ghc [Fixes #40194]
-Date: Mon, 25 Jun 2018 18:10:08 +0000
-Message-ID: <40210.rc197891020@nixpkgs.nixlore.dev>
-In-Reply-To: <40210.patch.9dadb9e3cb20@nixpkgs.nixlore.dev>
-References: <40210@nixpkgs.nixlore.dev> <40210.patch.9dadb9e3cb20@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jun 2018 23:55:51 +0000
+Message-ID: <40210.rc197977180@nixpkgs.nixlore.dev>
+In-Reply-To: <40210.rc197891020@nixpkgs.nixlore.dev>
+References: <40210@nixpkgs.nixlore.dev> <40210.rc197891020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40210#discussion_r197891020
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40210#discussion_r197977180
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  enableShared ? true
 > +  enableShared ? !targetPlatform.useAndroidPrebuilt
 
-Did you ever get this to build a valid .apk? I think we need shared here for the Haskell activity stuff to link. Maybe it worked for you though?
+I believe the old stuff from `reflex-platform` used this and successfully built APKs. I did not try it with this branch though.
