@@ -1,27 +1,17 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Use a NixOS module for generating the gdk-pixbuf loaders cache.
-Date: Mon, 25 Jun 2018 13:12:26 +0000
-Message-ID: <42562.rc197789961@nixpkgs.nixlore.dev>
-In-Reply-To: <42562.patch.d9fa88dfe86b@nixpkgs.nixlore.dev>
-References: <42562@nixpkgs.nixlore.dev> <42562.patch.d9fa88dfe86b@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jun 2018 13:15:14 +0000
+Message-ID: <42562.r131597125@nixpkgs.nixlore.dev>
+In-Reply-To: <42562@nixpkgs.nixlore.dev>
+References: <42562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42562#discussion_r197789961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42562#pullrequestreview-131597125
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/gdk-pixbuf.nix b/nixos/modules/services/x11/gdk-pixbuf.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  effectivePackages = unique ([pkgs.gdk_pixbuf] ++ cfg.modulePackages);
-> +
-> +  # Generate the cache file by running gdk-pixbuf-query-loaders for each
-> +  # package and concateating the results.
-> +  loadersCache = pkgs.runCommand "gdk-pixbuf-loaders.cache" {} ''
-> +    (
-> +      for package_dir in ${concatStringsSep " " effectivePackages}; do
-> +        GDK_PIXBUF_MODULEDIR="$package_dir/lib/gdk-pixbuf-2.0/2.10.0/loaders" \
+This is definitely nicer than the current solution.
 
-Possibly add a warning when the loaders directory does not exist.
+In the future, we might want to consider something like https://github.com/NixOS/nixpkgs/issues/42176#issuecomment-399386269, though that would require patching `gdk-pixbuf` to support multiple files in the environment variable.
