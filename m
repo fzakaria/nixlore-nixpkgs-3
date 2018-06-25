@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neofetch: 4.0.2 -> 5.0.0
-Date: Mon, 25 Jun 2018 13:52:54 +0000
-Message-ID: <42477.merged.1529934774@nixpkgs.nixlore.dev>
-In-Reply-To: <42477@nixpkgs.nixlore.dev>
-References: <42477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Even more android fixes
+Date: Mon, 25 Jun 2018 14:00:34 +0000
+Message-ID: <42412.c399962004@nixpkgs.nixlore.dev>
+In-Reply-To: <42412@nixpkgs.nixlore.dev>
+References: <42412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42477
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-399962004
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01847b7c5f961d869e6823e54bbfe19eab077034.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=abc7e1ba-8dd4-4529-a861-bda2489694c0)
+
+Attempted: ghc, libiconv
+
+Partial log (click to expand)
+```
+/nix/store/bdvs7h7zirrfjrk7nn2cm2w8cnivyvdh-ghc-8.2.2
+/nix/store/y0b2y33wzmlijsq81x831k3cy00v2vx4-libiconv-osx-10.11.6
+```
