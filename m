@@ -1,55 +1,34 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] 1password: use verifySignatureHook
-Date: Mon, 25 Jun 2018 18:00:22 +0000
-Message-ID: <42580.patch.aa4bfd212764@nixpkgs.nixlore.dev>
-In-Reply-To: <42580@nixpkgs.nixlore.dev>
-References: <42580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc-8.4.3: minor fixes for cross-musl, same as used with 8.2.2
+Date: Mon, 25 Jun 2018 18:21:28 +0000
+Message-ID: <42581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42580/commits/aa4bfd212764c5152a032d84390b4a40a43b5768
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42581
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/1password/default.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+Patches are no longer needed, seem to be more or less upstreamed.
 
-diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
-index 290097da1e59..90bd59037f28 100644
---- a/pkgs/applications/misc/1password/default.nix
-+++ b/pkgs/applications/misc/1password/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchzip, gnupg, fetchpgpkey }:
-+{ stdenv, fetchzip, fetchpgpkey, verifySignatureHook }:
- 
- stdenv.mkDerivation rec {
-   name = "1password-${version}";
-@@ -24,9 +24,9 @@ stdenv.mkDerivation rec {
-       }
-     else throw "Architecture not supported";
- 
--  nativeBuildInputs = [ gnupg ];
-+  nativeBuildInputs = [ verifySignatureHook ];
- 
--  key = fetchpgpkey {
-+  publicKey = fetchpgpkey {
-     url = https://keybase.io/1password/pgp_keys.asc;
-     fingerprint = "3FEF9748469ADBE15DA7CA80AC2D62742012EA22";
-     sha256 = "1v9gic59a3qim3fcffq77jrswycww4m1rd885lk5xgwr0qnqr019";
-@@ -34,13 +34,7 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
-   checkPhase = ''
--    export GNUPGHOME=.gnupgtmp
--    rm -rf $GNUPGHOME # make sure it's a fresh empty dir
--    mkdir -p -m 700 $GNUPGHOME
--    # import upstream public key
--    cat ${key} | gpg --import -q
--    # check binary signature with upstream signing key
--    gpgv --keyring pubring.kbx op.sig op
-+    verifySignature op.sig op
-   '';
- 
-   installPhase = ''
+Fixes at least x86_64 cross-compilation to musl!
+
+cc #37598
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42581
+base-commit: 656dc516662d29221ea228857892fa78cbe4b1eb
