@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lief: init at 0.9.0
-Date: Mon, 25 Jun 2018 14:28:36 +0000
-Message-ID: <42565.c399971832@nixpkgs.nixlore.dev>
-In-Reply-To: <42565@nixpkgs.nixlore.dev>
-References: <42565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.psmt2-frontend: init at 0.1
+Date: Mon, 25 Jun 2018 14:29:11 +0000
+Message-ID: <42567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42565#issuecomment-399971832
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42567
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42565&attempt_id=bb8694fc-b08a-4259-867b-4989af497fe3)
+###### Motivation for this change
 
-Attempted: lief
+Dependency of alt-ergo-2.
 
-Partial log (click to expand)
-```
-  /nix/store/rm39429kmg19h1cd8y5gc9gxbb7lmzxs-source.drv
-building '/nix/store/rm39429kmg19h1cd8y5gc9gxbb7lmzxs-source.drv'...
+###### Things done
 
-trying https://github.com/lief-project/LIEF/releases/download/0.9.0/LIEF-0.9.0-Linux.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   613    0   613    0     0   5522      0 --:--:-- --:--:-- --:--:--  5522
-100 5279k  100 5279k    0     0  6682k      0 --:--:-- --:--:-- --:--:-- 14.6M
-unpacking source archive /build/LIEF-0.9.0-Linux.tar.gz
-/nix/store/yilal8dqcmlf2dh3m4qvkncbm45iwm3p-source
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42567
+base-commit: 01847b7c5f961d869e6823e54bbfe19eab077034
