@@ -1,31 +1,31 @@
 From: "Oyren" <m.scheuren@oyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] Write from Styluslabs (new package)
-Date: Mon, 25 Jun 2018 15:31:21 +0000
-Message-ID: <42574.patch.3d9305d4abec@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] replace it with an immutable url
+Date: Mon, 25 Jun 2018 15:31:22 +0000
+Message-ID: <42574.patch.2f8d63ee3e90@nixpkgs.nixlore.dev>
 In-Reply-To: <42574@nixpkgs.nixlore.dev>
 References: <42574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42574/commits/3d9305d4abec9bc28131d2f1e3242484ca43d66b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42574/commits/2f8d63ee3e903d2798f9c7b7e2dc51693bfa5745
 X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/graphics/write_stylus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0bc2589c7538..8fae64a46ecb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18718,6 +18718,8 @@ with pkgs;
-   wings = callPackage ../applications/graphics/wings {
-     erlang = erlangR18;
+diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
+index d3fac0eddbb6..c180997858a7 100644
+--- a/pkgs/applications/graphics/write_stylus/default.nix
++++ b/pkgs/applications/graphics/write_stylus/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
    };
-+  
-+  write_stylus = callPackage ../applications/office/write_stylus { };
  
-   alsamixer.app = callPackage ../applications/window-managers/windowmaker/dockapps/alsamixer.app.nix { };
- 
+   src = fetchurl {
+-    url = "http://www.styluslabs.com/download/write-tgz";
++    url = "http://www.styluslabs.com/write/write209.tar.gz";
+     sha256 = "1p6glp4vdpwl8hmhypayc4cvs3j9jfmjfhhrgqm2xkgl5bfbv2qd";
+   };
+   sourceRoot = ".";
