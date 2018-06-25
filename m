@@ -1,10 +1,12 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pygtkglext: init at 1.1.0
-Date: Mon, 25 Jun 2018 08:43:01 +0000
-Message-ID: <42555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pygtkglext: init at 1.1.0
+Date: Mon, 25 Jun 2018 08:43:02 +0000
+Message-ID: <42555.patch.f058c710a0ea@nixpkgs.nixlore.dev>
+In-Reply-To: <42555@nixpkgs.nixlore.dev>
+References: <42555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42555/commits/f058c710a0ea4e50e197a255941bd44fe0ad6dc9
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,28 +14,77 @@ Content-Transfer-Encoding: 8bit
 
 This is a rather old library that is a dependency of the xpra client.
 If it's not provided, the xpra client warns you.
-
-###### Motivation for this change
-
-This library was missing and xpra was warning me.
-
-This is my first new derivation, let me know if anything looks unnecessary. This package's setup.py doesn't even work, so I had to use the standard build process. Is there a way that the site-packages folder can automatically be added to Python's module search directories? I'm not sure it's totally functional at this point.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  5 ++++
+ .../python-modules/pygtkglext/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++
+ 3 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pygtkglext/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42555
-base-commit: abb22860169f9afe165174d397ff217278c71f5e
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d99ce88d61ef..fa225f17c6d2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2839,6 +2839,11 @@
+     github = "nthorne";
+     name = "Niklas Thörne";
+   };
++  numinit = {
++    email = "me@numin.it";
++    github = "numinit";
++    name = "Morgan Jones";
++  };
+   nyanloutre = {
+     email = "paul@nyanlout.re";
+     github = "nyanloutre";
+diff --git a/pkgs/development/python-modules/pygtkglext/default.nix b/pkgs/development/python-modules/pygtkglext/default.nix
+new file mode 100644
+index 000000000000..314e2f53fe10
+--- /dev/null
++++ b/pkgs/development/python-modules/pygtkglext/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, buildPythonPackage, pkgconfig, gtk2, pygtk, gtkglext, pygobject2
++, libglade ? null, libGLU, xorg, isPy3k }:
++
++buildPythonPackage rec {
++  pname = "pygtkglext";
++  version = "1.1.0";
++  format = "other";
++
++  disabled = isPy3k;
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/1.1/${pname}-${version}.tar.gz";
++    sha256 = "18vq07f65rgxdnplc59sh3mc55800ir6cshcbv8ffvmzc16c04lp";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  propagatedBuildInputs = [
++    pygtk pygobject2 gtk2 gtkglext
++    libGLU xorg.libXmu
++  ];
++  configureFlags = "--disable-gtkglext-test";
++
++  meta = {
++    description = "Python GTK GL extension bindings";
++    homepage = https://projects-old.gnome.org/gtkglext/index.html ;
++    license = stdenv.lib.licenses.gpl2;
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.numinit ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a47c17a5a87a..6cf366254633 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -384,6 +384,10 @@ in {
+   pygtail = callPackage ../development/python-modules/pygtail { };
+ 
+   pygtk = callPackage ../development/python-modules/pygtk { libglade = null; };
++  pygtkglext = callPackage ../development/python-modules/pygtkglext {
++    libglade = pkgs.gnome2.libglade;
++    gtkglext = pkgs.gnome2.gtkglext;
++  };
+ 
+   pygtksourceview = callPackage ../development/python-modules/pygtksourceview { };
+ 
