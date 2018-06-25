@@ -1,17 +1,16 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] consul-alerts: 0.3.3 -> 0.5.0
-Date: Mon, 25 Jun 2018 14:52:18 +0000
-Message-ID: <42542.c399980049@nixpkgs.nixlore.dev>
-In-Reply-To: <42542@nixpkgs.nixlore.dev>
-References: <42542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvm_{38,39}: unconditionally set triples, not just w/musl
+Date: Mon, 25 Jun 2018 14:54:51 +0000
+Message-ID: <42463.c399981031@nixpkgs.nixlore.dev>
+In-Reply-To: <42463@nixpkgs.nixlore.dev>
+References: <42463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42542#issuecomment-399980049
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42463#issuecomment-399981031
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @nh2 I know this is out of this PR, but it would be nice to add the meta attribute. Would you like to become the maintener of this package? In this case, could you add yourself in the meta of this package?
-
-@nlewo OK, I'm happy to take on maintainer role for this package at least for a while; I've pushed a commit to add a `meta` that reflects that.
+This (and same changes to other versions) was requested to be made more general than musl,
+will be merging this first since these (I think) have the smallest "impact".
