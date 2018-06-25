@@ -1,68 +1,55 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] build-support/setup-hooks: add verifySignatureHook
-Date: Mon, 25 Jun 2018 18:00:21 +0000
-Message-ID: <42580.patch.a534826e2aff@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] 1password: use verifySignatureHook
+Date: Mon, 25 Jun 2018 18:00:22 +0000
+Message-ID: <42580.patch.aa4bfd212764@nixpkgs.nixlore.dev>
 In-Reply-To: <42580@nixpkgs.nixlore.dev>
 References: <42580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42580/commits/a534826e2aff259edc36e88bd117b2c4acec28c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42580/commits/aa4bfd212764c5152a032d84390b4a40a43b5768
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/verify-signature.sh           | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/build-support/setup-hooks/verify-signature.sh
+ pkgs/applications/misc/1password/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/verify-signature.sh b/pkgs/build-support/setup-hooks/verify-signature.sh
-new file mode 100644
-index 000000000000..3d0f7b37c91e
---- /dev/null
-+++ b/pkgs/build-support/setup-hooks/verify-signature.sh
-@@ -0,0 +1,27 @@
-+# Helper functions for verifying php signatures
-+
-+# importPublicKey
-+# Add PGP public key contained in ${publicKey} to the keyring.
-+# All imported keys will be trusted by verifySig
-+_importPublicKey() {
-+  if [ -z "${publicKey}" ]; then
-+    echo "error: publicKey must be defined when using verifySignatureHook" >&2
-+    exit 1
-+  fi
-+  gpg -q --import "${publicKey}"
-+}
-+
-+
-+# verifySignature SIGFILE DATAFILE
-+# verify the signature SIGFILE for the file DATAFILE
-+# if DATAFILE is omitted, it is derived from SIGFILE by dropping the .asc or .sig suffix
-+verifySignature() {
-+  gpgv --keyring pubring.kbx "$1" "$2" || exit 1
-+}
-+
-+# create temporary gpg homedir
-+export GNUPGHOME=$(readlink -f .gnupgtmp)
-+rm -rf $GNUPGHOME # make sure it's a fresh empty dir
-+mkdir -p -m 700 $GNUPGHOME
-+
-+preUnpackHooks+=(_importPublicKey)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c7f7f47f338..56bc0d906523 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -102,6 +102,10 @@ with pkgs;
-     { substitutions = { gnu_config = gnu-config;}; }
-     ../build-support/setup-hooks/update-autotools-gnu-config-scripts.sh;
+diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+index 290097da1e59..90bd59037f28 100644
+--- a/pkgs/applications/misc/1password/default.nix
++++ b/pkgs/applications/misc/1password/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchzip, gnupg, fetchpgpkey }:
++{ stdenv, fetchzip, fetchpgpkey, verifySignatureHook }:
  
-+  verifySignatureHook = makeSetupHook
-+    { name = "verify-signature-hook"; deps = [ gnupg ]; }
-+    ../build-support/setup-hooks/verify-signature.sh;
-+
-   gogUnpackHook = makeSetupHook {
-     name = "gog-unpack-hook";
-     deps = [ innoextract file-rename ]; }
+ stdenv.mkDerivation rec {
+   name = "1password-${version}";
+@@ -24,9 +24,9 @@ stdenv.mkDerivation rec {
+       }
+     else throw "Architecture not supported";
+ 
+-  nativeBuildInputs = [ gnupg ];
++  nativeBuildInputs = [ verifySignatureHook ];
+ 
+-  key = fetchpgpkey {
++  publicKey = fetchpgpkey {
+     url = https://keybase.io/1password/pgp_keys.asc;
+     fingerprint = "3FEF9748469ADBE15DA7CA80AC2D62742012EA22";
+     sha256 = "1v9gic59a3qim3fcffq77jrswycww4m1rd885lk5xgwr0qnqr019";
+@@ -34,13 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+   checkPhase = ''
+-    export GNUPGHOME=.gnupgtmp
+-    rm -rf $GNUPGHOME # make sure it's a fresh empty dir
+-    mkdir -p -m 700 $GNUPGHOME
+-    # import upstream public key
+-    cat ${key} | gpg --import -q
+-    # check binary signature with upstream signing key
+-    gpgv --keyring pubring.kbx op.sig op
++    verifySignature op.sig op
+   '';
+ 
+   installPhase = ''
