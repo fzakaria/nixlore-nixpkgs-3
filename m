@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: Multi-package development environments
-Date: Mon, 25 Jun 2018 02:56:36 +0000
-Message-ID: <10902.c399816809@nixpkgs.nixlore.dev>
-In-Reply-To: <10902@nixpkgs.nixlore.dev>
-References: <10902@nixpkgs.nixlore.dev>
+Subject: Re: services.mysql.package needs to be set, but does not appear in man configuration.nix
+Date: Mon, 25 Jun 2018 05:44:06 +0000
+Message-ID: <10917.c399838142@nixpkgs.nixlore.dev>
+In-Reply-To: <10917@nixpkgs.nixlore.dev>
+References: <10917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10902#issuecomment-399816809
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10917#issuecomment-399838142
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elvishjerricco's `shellFor` has perfectly solved the common case where the packages under development immediately, rather than transitively, depend on each other.
+@layus would you be willing to prepare a patch?
