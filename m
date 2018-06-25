@@ -1,141 +1,107 @@
-From: "Morgan Jones" <me@numin.it>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Patch dwarf-fortress-unfuck to build in debug (pending upstream fix)
-Date: Mon, 25 Jun 2018 08:40:33 +0000
-Message-ID: <42554.patch.8d5b5fa68e7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dwarf-fortress: cleanup
+Date: Mon, 25 Jun 2018 08:40:34 +0000
+Message-ID: <42554.patch.dcea2110848c@nixpkgs.nixlore.dev>
 In-Reply-To: <42554@nixpkgs.nixlore.dev>
 References: <42554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42554/commits/8d5b5fa68e7d4679cf7fd0f122507a4ef1880908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42554/commits/dcea2110848c742e59b5bb6964637b65f945d2a0
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/dwarf-fortress/default.nix             |  2 +-
- pkgs/games/dwarf-fortress/dfhack/default.nix      |  2 +-
- .../dwarf-fortress/dwarf-therapist/default.nix    |  4 ++--
- pkgs/games/dwarf-fortress/game.nix                |  1 +
- pkgs/games/dwarf-fortress/unfuck.nix              | 15 +++++++++++++++
- pkgs/games/dwarf-fortress/wrapper/default.nix     |  3 ++-
- pkgs/games/dwarf-fortress/wrapper/dfhack.in       |  5 +++--
- 7 files changed, 25 insertions(+), 7 deletions(-)
+ pkgs/games/dwarf-fortress/game.nix            |  3 +--
+ pkgs/games/dwarf-fortress/unfuck.nix          |  3 +--
+ pkgs/games/dwarf-fortress/wrapper/default.nix | 11 ++---------
+ pkgs/games/dwarf-fortress/wrapper/dfhack.in   |  5 ++---
+ 4 files changed, 6 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
-index f1d4b1c3747c..b2ded4c7ac73 100644
---- a/pkgs/games/dwarf-fortress/default.nix
-+++ b/pkgs/games/dwarf-fortress/default.nix
-@@ -15,7 +15,7 @@ let
- 
-     # unfuck is linux-only right now, we will just use it there
-     dwarf-fortress-unfuck = if stdenv.isLinux then callPackage ./unfuck.nix { }
--                                              else null;
-+                                 else null;
- 
-     dwarf-fortress = callPackage ./wrapper {
-       inherit themes;
-diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
-index a15acdc267f7..a6430fa3c260 100644
---- a/pkgs/games/dwarf-fortress/dfhack/default.nix
-+++ b/pkgs/games/dwarf-fortress/dfhack/default.nix
-@@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "DFHack";
-     repo = "dfhack";
--    sha256 = "16ypcl9378xxnq7ngzh93pmx2haf2i32xgxs2p1q4bvvafdxvirz";
-+    sha256 = "1vzrpdw0pn18calayf9dwqpyg37cb7wkzkvskxjx9nak5ilxzywm";
-     rev = version;
-     fetchSubmodules = true;
-   };
-diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
-index d8270c6000a5..bd63e3eae91f 100644
---- a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
-+++ b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
-@@ -20,8 +20,8 @@ stdenv.mkDerivation rec {
-   '' else null;
- 
-   meta = with stdenv.lib; {
--    description = "Tool to manage dwarves in in a running game of Dwarf Fortress";
--    maintainers = with maintainers; [ the-kenny abbradar bendlas ];
-+    description = "Tool to manage dwarves in a running game of Dwarf Fortress";
-+    maintainers = with maintainers; [ the-kenny abbradar bendlas numinit ];
-     license = licenses.mit;
-     platforms = platforms.unix;
-     homepage = https://github.com/Dwarf-Therapist/Dwarf-Therapist;
 diff --git a/pkgs/games/dwarf-fortress/game.nix b/pkgs/games/dwarf-fortress/game.nix
-index 0812ffde0660..b3ef6154d9af 100644
+index b3ef6154d9af..97a94c940cd4 100644
 --- a/pkgs/games/dwarf-fortress/game.nix
 +++ b/pkgs/games/dwarf-fortress/game.nix
-@@ -91,3 +91,4 @@ stdenv.mkDerivation {
+@@ -29,7 +29,7 @@ let
+     };
+     "x86_64-darwin" = fetchurl {
+       url = "${homepage}df_${baseVersion}_${patchVersion}_osx.tar.bz2";
+-      sha256 = "1cxckszjh5fi9czywr1kl5kj9zxzaszhqdal5gd8ww0ihcbl7fcd";
++      sha256 = "073hmcj7bm323m3xqi42605rkvmgmv83bnxz1byymgs8aqyfykkx";
+     };
+   };
+ 
+@@ -91,4 +91,3 @@ stdenv.mkDerivation {
      maintainers = with maintainers; [ a1russell robbinch roconnor the-kenny abbradar numinit ];
    };
  }
-+
+-
 diff --git a/pkgs/games/dwarf-fortress/unfuck.nix b/pkgs/games/dwarf-fortress/unfuck.nix
-index 2aa69d7623f3..e5bd7930f038 100644
+index e5bd7930f038..b9887fe4cfc0 100644
 --- a/pkgs/games/dwarf-fortress/unfuck.nix
 +++ b/pkgs/games/dwarf-fortress/unfuck.nix
-@@ -20,12 +20,26 @@ stdenv.mkDerivation {
-     "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2.out}/lib/gtk-2.0/include"
-   ];
- 
-+  makeFlags = [
-+    ''CFLAGS="-fkeep-inline-functions"''
-+    ''CXXFLAGS="-fkeep-inline-functions"''
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [
-     libSM SDL SDL_image SDL_ttf glew openalSoft
+@@ -31,7 +31,7 @@ stdenv.mkDerivation {
      ncurses gtk2 libsndfile zlib libGL
    ];
  
-+  patchPhase = ''
-+    substituteInPlace CMakeLists.txt --replace \
-+      'set(CMAKE_BUILD_TYPE Release)' \
-+      'set(CMAKE_BUILD_TYPE Debug)'
-+  '';
-+
-+  # Don't strip unused symbols; dfhack hooks into some of them.
-+  dontStrip = true;
-+
-   installPhase = ''
-     install -D -m755 ../build/libgraphics.so $out/lib/libgraphics.so
-   '';
-@@ -45,3 +59,4 @@ stdenv.mkDerivation {
+-  patchPhase = ''
++  postPatch = ''
+     substituteInPlace CMakeLists.txt --replace \
+       'set(CMAKE_BUILD_TYPE Release)' \
+       'set(CMAKE_BUILD_TYPE Debug)'
+@@ -59,4 +59,3 @@ stdenv.mkDerivation {
      maintainers = with maintainers; [ abbradar ];
    };
  }
-+
+-
 diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
-index e6e17533d213..1ed58a892745 100644
+index 1ed58a892745..99625abd99d2 100644
 --- a/pkgs/games/dwarf-fortress/wrapper/default.nix
 +++ b/pkgs/games/dwarf-fortress/wrapper/default.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     src = ./dwarf-fortress-init.in;
-     inherit env;
-     exe = if stdenv.isLinux then "libs/Dwarf_Fortress"
--                             else "dwarfort.exe";
-+                            else "dwarfort.exe";
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildEnv, dwarf-fortress-original, dwarf-fortress-unfuck, substituteAll
++{ stdenv, lib, buildEnv, dwarf-fortress-original, substituteAll
+ , enableDFHack ? false, dfhack
+ , enableSoundSense ? false, soundSense, jdk
+ , enableStoneSense ? false
+@@ -11,8 +11,6 @@ let
+     inherit enableStoneSense;
    };
  
-   runDF = ./dwarf-fortress.in;
-@@ -83,3 +83,4 @@ stdenv.mkDerivation rec {
+-  dfVersion = dwarf-fortress-original.dfVersion;
+-
+   ptheme =
+     if builtins.isString theme
+     then builtins.getAttr theme themes
+@@ -43,11 +41,7 @@ in
+ stdenv.mkDerivation rec {
+   name = "dwarf-fortress-${dwarf-fortress-original.dfVersion}";
+ 
+-  compatible = lib.all (x: x.dfVersion == dwarf-fortress-original.dfVersion) [
+-    dwarf-fortress-original
+-    dwarf-fortress-unfuck
+-    dfhack
+-  ];
++  compatible = lib.all (x: assert (x.dfVersion == dwarf-fortress-original.dfVersion); true) pkgs;
+ 
+   dfInit = substituteAll {
+     name = "dwarf-fortress-init";
+@@ -83,4 +77,3 @@ stdenv.mkDerivation rec {
  
    preferLocalBuild = true;
  }
-+
+-
 diff --git a/pkgs/games/dwarf-fortress/wrapper/dfhack.in b/pkgs/games/dwarf-fortress/wrapper/dfhack.in
-index 4cf884ebed2c..910d75ad8e15 100644
+index 910d75ad8e15..4cf884ebed2c 100644
 --- a/pkgs/games/dwarf-fortress/wrapper/dfhack.in
 +++ b/pkgs/games/dwarf-fortress/wrapper/dfhack.in
-@@ -7,5 +7,6 @@ for i in dfhack.init-example dfhack-config/default hack/* stonesense/*; do
+@@ -7,6 +7,5 @@ for i in dfhack.init-example dfhack-config/default hack/* stonesense/*; do
  done
  
  cd "$DF_DIR"
--LD_LIBRARY_PATH="$env_dir/hack/libs:$env_dir/hack:$LD_LIBRARY_PATH" \
--  LD_PRELOAD="$env_dir/hack/libdfhack.so:$LD_PRELOAD" exec $env_dir/libs/Dwarf_Fortress "$@"
-+export LD_LIBRARY_PATH="$env_dir/hack/libs:$env_dir/hack:$LD_LIBRARY_PATH"
-+export LD_PRELOAD="$env_dir/hack/libdfhack.so:$LD_PRELOAD"
-+exec "$env_dir/libs/Dwarf_Fortress" "$@"
+-export LD_LIBRARY_PATH="$env_dir/hack/libs:$env_dir/hack:$LD_LIBRARY_PATH"
+-export LD_PRELOAD="$env_dir/hack/libdfhack.so:$LD_PRELOAD"
+-exec "$env_dir/libs/Dwarf_Fortress" "$@"
++LD_LIBRARY_PATH="$env_dir/hack/libs:$env_dir/hack:$LD_LIBRARY_PATH" \
++  LD_PRELOAD="$env_dir/hack/libdfhack.so:$LD_PRELOAD" exec $env_dir/libs/Dwarf_Fortress "$@"
