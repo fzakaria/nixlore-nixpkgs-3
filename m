@@ -1,23 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Even more android fixes
-Date: Mon, 25 Jun 2018 22:07:56 +0000
-Message-ID: <42412.c400111587@nixpkgs.nixlore.dev>
-In-Reply-To: <42412@nixpkgs.nixlore.dev>
-References: <42412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 0.16.36 -> 0.16.51
+Date: Mon, 25 Jun 2018 22:17:26 +0000
+Message-ID: <42453.merged.1529965046@nixpkgs.nixlore.dev>
+In-Reply-To: <42453@nixpkgs.nixlore.dev>
+References: <42453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-400111587
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42453
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=7249ea9d-07e3-45b6-b11a-23152cfb67a8)
-
-Attempted: ghc, libiconv
-
-Partial log (click to expand)
-```
-/nix/store/i2d6l6w99qlwhz6gbz4hxl4d9238drfj-ghc-8.2.2
-/nix/store/nbiacn62k38saz9mb108b13gp9zcmrzc-glibc-iconv-2.27
-```
+Merged into master as 889bb6873dfd8726fa76b148fb7ee3cf575ed645.
