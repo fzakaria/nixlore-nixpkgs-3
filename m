@@ -1,34 +1,30 @@
 From: "Oyren" <m.scheuren@oyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] add oyren as maintainer
-Date: Mon, 25 Jun 2018 15:31:24 +0000
-Message-ID: <42574.patch.0f0bc7474c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] changed maintainer to oyren
+Date: Mon, 25 Jun 2018 15:31:25 +0000
+Message-ID: <42574.patch.e97ca5a89ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <42574@nixpkgs.nixlore.dev>
 References: <42574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42574/commits/0f0bc7474c6c08fb0f317148dc285121a03dd8ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42574/commits/e97ca5a89ce8c9ba4a448addff697a4ba9bfc6ca
 X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/graphics/write_stylus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d99ce88d61ef..737bdd64a168 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2923,6 +2923,11 @@
-     github = "oxij";
-     name = "Jan Malakhovski";
+diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
+index 10bf3880b972..f8728c0b031a 100644
+--- a/pkgs/applications/graphics/write_stylus/default.nix
++++ b/pkgs/applications/graphics/write_stylus/default.nix
+@@ -49,6 +49,6 @@ stdenv.mkDerivation rec {
+     homepage = http://www.styluslabs.com/;
+     description = "Write is a word processor for handwriting.";
+     platforms = platforms.linux;
+-    maintainers = [ "m.scheuren@oyra.eu" ];
++    maintainers = [ oyren ];
    };
-+  oyren = {
-+    email = "m.scheuren@oyra.eu";
-+    github = "oyren";
-+    name = "Moritz Scheuren";
-+  };
-   pSub = {
-     email = "mail@pascal-wittmann.de";
-     github = "pSub";
+ }
