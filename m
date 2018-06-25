@@ -1,34 +1,41 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "laMudri" <lamudri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ibus: detail workaround for issue #11558
-Date: Mon, 25 Jun 2018 22:21:24 +0000
-Message-ID: <42588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ibus: detail workaround for issue #11558
+Date: Mon, 25 Jun 2018 22:21:25 +0000
+Message-ID: <42588.patch.1fe63c8ad119@nixpkgs.nixlore.dev>
+In-Reply-To: <42588@nixpkgs.nixlore.dev>
+References: <42588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42588/commits/1fe63c8ad119f3789d14fb208529ed83987bd356
 X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Translation of https://github.com/NixOS/nixpkgs/issues/11558#issuecomment-170702789 into the manual.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @Profpatsch
+ nixos/modules/i18n/input-method/default.xml | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42588
-base-commit: 889bb6873dfd8726fa76b148fb7ee3cf575ed645
+diff --git a/nixos/modules/i18n/input-method/default.xml b/nixos/modules/i18n/input-method/default.xml
+index 45d6daf068b3..c44105c8749f 100644
+--- a/nixos/modules/i18n/input-method/default.xml
++++ b/nixos/modules/i18n/input-method/default.xml
+@@ -68,6 +68,18 @@ ibus.engines = with pkgs.ibus-engines; [ table table-others ];
+ <para>To use any input method, the package must be added in the configuration,
+   as shown above, and also (after running <literal>nixos-rebuild</literal>) the
+   input method must be added from IBus' preference dialog.</para>
++
++<simplesect>
++  <title>Troubleshooting</title>
++  <para>If IBus works in some applications but not others, a likely cause of
++  this is that IBus is depending on a different version of
++  <literal>glib</literal> to what the applications are depending on. This can
++  be checked by running <literal>nix-store -q --requisites &lt;path&gt; | grep
++  glib</literal>, where <literal>&lt;path&gt;</literal> is the path of either
++  IBus or an application in the Nix store. The <literal>glib</literal>
++  packages must match exactly. If they do not, uninstalling and reinstalling
++  the application is a likely fix.</para>
++</simplesect>
+ </section>
+ 
+ <section><title>Fcitx</title>
