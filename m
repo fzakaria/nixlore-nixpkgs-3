@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: fix build
-Date: Mon, 25 Jun 2018 16:51:02 +0000
-Message-ID: <42577.c400020338@nixpkgs.nixlore.dev>
-In-Reply-To: <42577@nixpkgs.nixlore.dev>
-References: <42577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: patch to fix w/musl, static ctor order assumptions (quark/gobject)
+Date: Mon, 25 Jun 2018 16:55:08 +0000
+Message-ID: <42570.merged.1529945708@nixpkgs.nixlore.dev>
+In-Reply-To: <42570@nixpkgs.nixlore.dev>
+References: <42570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42577#issuecomment-400020338
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42570
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill yep, checked both x64 and i386 targets
+Merged into master as 656dc516662d29221ea228857892fa78cbe4b1eb.
