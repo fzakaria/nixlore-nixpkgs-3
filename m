@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Run patchShebangs function also in patchPhase
-Date: Sun, 24 Jun 2018 00:41:12 +0000
-Message-ID: <5368.c399720361@nixpkgs.nixlore.dev>
-In-Reply-To: <5368@nixpkgs.nixlore.dev>
-References: <5368@nixpkgs.nixlore.dev>
+Subject: Re: ALSA permission errors after update
+Date: Mon, 25 Jun 2018 00:08:57 +0000
+Message-ID: <5408.c399800050@nixpkgs.nixlore.dev>
+In-Reply-To: <5408@nixpkgs.nixlore.dev>
+References: <5408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5368#issuecomment-399720361
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5408#issuecomment-399800050
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, this is an old one. I don’t exactly understand the motivation of running it multiple times instead of only in the fixupPhase, which is the last phase.
+I haven't been using a machine with NixOS for a while so I can't confirm nor deny either way.
