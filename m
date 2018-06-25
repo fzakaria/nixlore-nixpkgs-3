@@ -1,15 +1,20 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: init at 0.6rc1
-Date: Mon, 25 Jun 2018 18:39:53 +0000
-Message-ID: <42318.c400053452@nixpkgs.nixlore.dev>
-In-Reply-To: <42318@nixpkgs.nixlore.dev>
-References: <42318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
+Date: Mon, 25 Jun 2018 18:40:20 +0000
+Message-ID: <42060.c400053610@nixpkgs.nixlore.dev>
+In-Reply-To: <42060@nixpkgs.nixlore.dev>
+References: <42060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42318#issuecomment-400053452
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-400053610
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closing since 0.6 is released now
+Okay giving up on gcc-arm-embedded for now because it definitely require more information than I originally thought. We now just remove:
+
+- mentor
+- avr
+
+and the arm-frc-linux-gnueabi stuff is already removed so we provide aliases for it too.
