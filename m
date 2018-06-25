@@ -1,25 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
-Date: Mon, 25 Jun 2018 18:02:02 +0000
-Message-ID: <42060.rc197888550@nixpkgs.nixlore.dev>
-In-Reply-To: <42060.rc195875845@nixpkgs.nixlore.dev>
-References: <42060@nixpkgs.nixlore.dev> <42060.rc195875845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Even more android fixes
+Date: Mon, 25 Jun 2018 18:25:23 +0000
+Message-ID: <42412.c400049074@nixpkgs.nixlore.dev>
+In-Reply-To: <42412@nixpkgs.nixlore.dev>
+References: <42412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#discussion_r197888550
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42412#issuecomment-400049074
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31,6 +31,11 @@ with pkgs;
->      then pkgsi686Linux.callPackage
->      else throw "callPackage_i686 not supported on system '${stdenv.system}'";
->  
-> +  # Useful attribute of systems to cross compile to.
-> +  pkgsCross = lib.mapAttrs (n: crossSystem:
-> +              nixpkgsFun { inherit crossSystem; })
-> +              lib.systems.examples;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42412&attempt_id=55f5594e-104d-47b9-93b5-eefe3a6aa0b3)
 
-Sounds good
+Attempted: ghc, libiconv
+
+Partial log (click to expand)
+```
+/nix/store/i2d6l6w99qlwhz6gbz4hxl4d9238drfj-ghc-8.2.2
+/nix/store/nbiacn62k38saz9mb108b13gp9zcmrzc-glibc-iconv-2.27
+```
