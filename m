@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rpcs3: 0.0.4-8032 -> 0.0.5-6980
-Date: Mon, 25 Jun 2018 09:18:21 +0000
-Message-ID: <41414.c399886973@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jun 2018 09:18:33 +0000
+Message-ID: <41414.c399887055@nixpkgs.nixlore.dev>
 In-Reply-To: <41414@nixpkgs.nixlore.dev>
 References: <41414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41414#issuecomment-399886973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41414#issuecomment-399887055
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41414&attempt_id=34e2d35b-0fb8-4a56-a981-4d4e8d3584e0)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41414&attempt_id=db20a53e-2392-4746-84f6-9a43456714c4)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rpcs3
+The following builds were skipped because they don't evaluate on aarch64-linux: rpcs3
 
 Partial log (click to expand)
 ```
