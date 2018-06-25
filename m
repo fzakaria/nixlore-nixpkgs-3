@@ -1,17 +1,25 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
-Date: Mon, 25 Jun 2018 17:37:09 +0000
-Message-ID: <42060.c400034180@nixpkgs.nixlore.dev>
-In-Reply-To: <42060@nixpkgs.nixlore.dev>
-References: <42060@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jun 2018 17:54:15 +0000
+Message-ID: <42060.rc197885950@nixpkgs.nixlore.dev>
+In-Reply-To: <42060.rc195875845@nixpkgs.nixlore.dev>
+References: <42060@nixpkgs.nixlore.dev> <42060.rc195875845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-400034180
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#discussion_r197885950
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, I would definitely like a "versatile" solution so that we don't need to do one for each possible permutation. Would pkgsLocal.musl64 be okay? We can also set up convenience aliases for muslPkgs if that's still desired.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31,6 +31,11 @@ with pkgs;
+>      then pkgsi686Linux.callPackage
+>      else throw "callPackage_i686 not supported on system '${stdenv.system}'";
+>  
+> +  # Useful attribute of systems to cross compile to.
+> +  pkgsCross = lib.mapAttrs (n: crossSystem:
+> +              nixpkgsFun { inherit crossSystem; })
+> +              lib.systems.examples;
 
-Either of these sound great to me! :grin:
+The main thing is that packages inside nixpkgs shouldn't depend on this. Maybe we can make it some sort of default overlay that the tarball job can disable?
