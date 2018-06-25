@@ -1,27 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krop: init -> 0.5.0
-Date: Mon, 25 Jun 2018 13:04:26 +0000
-Message-ID: <42535.rc197787459@nixpkgs.nixlore.dev>
-In-Reply-To: <42535.patch.6056c0672180@nixpkgs.nixlore.dev>
-References: <42535@nixpkgs.nixlore.dev> <42535.patch.6056c0672180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.plaid-python: init at 2.3.0
+Date: Mon, 25 Jun 2018 13:05:47 +0000
+Message-ID: <42530.merged.1529931947@nixpkgs.nixlore.dev>
+In-Reply-To: <42530@nixpkgs.nixlore.dev>
+References: <42530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42535#discussion_r197787459
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42530
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/krop/default.nix b/pkgs/applications/graphics/krop/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    homepage = http://arminstraub.com/software/krop;
-> +    description = "Graphical tool to crop the pages of PDF files";
-> +    longDescription = ''
-> +
-
-Nitpick: Maybe remove that empty line?
+Merged into master as 6e146c370013a177eb4e446c20cfe6895cb4d4d5.
