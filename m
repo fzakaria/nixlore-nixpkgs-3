@@ -1,28 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Guillaume Maudoux" <guillaume.maudoux@uclouvain.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git: 2.17.1 -> 2.18.0, round 2
-Date: Mon, 25 Jun 2018 16:05:38 +0000
-Message-ID: <42575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchgit: adapt regex to git 2.18.0
+Date: Mon, 25 Jun 2018 16:05:39 +0000
+Message-ID: <42575.patch.ea23a1ed4ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <42575@nixpkgs.nixlore.dev>
+References: <42575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42575/commits/ea23a1ed4ed30724f7d3a3665abbaf7215c60509
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchgit/nix-prefetch-git | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42575
-base-commit: 6f9a53c13c9a832aae7af5f80a8330fee06ca6be
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index 3cf4ecc280fe..34dfe67df4bd 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -185,7 +185,7 @@ init_submodules(){
+ 
+         # checkout each submodule
+         hash=$(echo "$l" | awk '{print $1}' | tr -d '-')
+-        dir=$(echo "$l" | sed -n 's/^ \{0,1\}[^ ]* \(.*\) ([^ ]*)$/\1/p')
++        dir=$(echo "$l" | sed -n 's/^.[0-9a-f]\+ \(.*[^)]*\)\( (.*)\)\?$/\1/p')
+         name=$(
+             git config -f .gitmodules --get-regexp submodule\..*\.path |
+             sed -n "s,^\(.*\)\.path $dir\$,\\1,p")
