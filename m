@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse not configurable on plasma 5.13
-Date: Mon, 25 Jun 2018 09:40:46 +0000
-Message-ID: <42548.c399893368@nixpkgs.nixlore.dev>
-In-Reply-To: <42548@nixpkgs.nixlore.dev>
-References: <42548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygtkglext: init at 1.1.0
+Date: Mon, 25 Jun 2018 09:43:20 +0000
+Message-ID: <42555.c399894053@nixpkgs.nixlore.dev>
+In-Reply-To: <42555@nixpkgs.nixlore.dev>
+References: <42555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42548#issuecomment-399893368
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42555#issuecomment-399894053
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already have ```services.xserver.libinput.enable = true;``` as well.
+It looks like there is new xpra (2.3.1) which should support GTK 3 and Python 3. This is therefore unnecessary if we update the package.
