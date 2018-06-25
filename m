@@ -1,19 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mistuke" <Mistuke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move from GitHub long-term
-Date: Mon, 25 Jun 2018 10:52:34 +0000
-Message-ID: <41448.c399911543@nixpkgs.nixlore.dev>
-In-Reply-To: <41448@nixpkgs.nixlore.dev>
-References: <41448@nixpkgs.nixlore.dev>
+Subject: Re: GCC fails because argument list created by nix is too long
+Date: Mon, 25 Jun 2018 17:24:22 +0000
+Message-ID: <41340.c400030440@nixpkgs.nixlore.dev>
+In-Reply-To: <41340@nixpkgs.nixlore.dev>
+References: <41340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-399911543
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-400030440
+X-GitHub-Login: Mistuke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had an impression that @rbvermaa and @domenkozar have access to the organization administration.
+@nh2 So I'm not sure it'll fix your particular problem.. It definitely adds the `-L` to a response file now. but it seems it also *still* expands them into `COLLECT_GCC_OPTIONS` which seems like a bug. 
 
-There is non-public data, for example some of the access levels.
-
-I am not sure there is a sane way to handle review comments; the main discussion is even sanely scrapable, if I look at the HTML code right.
+But also more annoyingly, `collect2` doesn't seem to pass them on in an response file when it calls `ld`. So it seems like the fix is too superficial.
