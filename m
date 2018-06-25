@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: add u2f support
-Date: Mon, 25 Jun 2018 10:20:11 +0000
-Message-ID: <42547.c399903890@nixpkgs.nixlore.dev>
-In-Reply-To: <42547@nixpkgs.nixlore.dev>
-References: <42547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.re: 1.7.1 -> 1.7.3
+Date: Mon, 25 Jun 2018 10:22:25 +0000
+Message-ID: <42551.c399904415@nixpkgs.nixlore.dev>
+In-Reply-To: <42551@nixpkgs.nixlore.dev>
+References: <42551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42547#issuecomment-399903890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42551#issuecomment-399904415
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42547&attempt_id=e4cda3ee-a807-481b-9758-b94e8154e819)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42551&attempt_id=db594ae6-717c-4e9e-99af-64156f5ab06b)
 
-Attempted: firefox-wrapper
+Attempted: ocamlPackages.re, ocamlPackages.bap, libbap
 
 Partial log (click to expand)
 ```
-  /nix/store/jd9xcgbly8rcy3yzzy4mhmahv265grbf-librsvg-2.42.4
-  /nix/store/vjq2h9ry2jc9rc064mabh2pfcr394k6h-firefox.desktop
-  /nix/store/wh1r5i7w9c2ygw8kh4an1igzg13l534n-firefox-unwrapped-60.0.2
-copying path '/nix/store/vjq2h9ry2jc9rc064mabh2pfcr394k6h-firefox.desktop' from 'https://cache.nixos.org'...
-copying path '/nix/store/2bqrxp8j4ax2ka5car249bb8jdnh3rvm-adwaita-icon-theme-3.28.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/2ryzkjf39xf3d9j6lxmgn859ai99lnwk-libcanberra-0.30' from 'https://cache.nixos.org'...
-copying path '/nix/store/jd9xcgbly8rcy3yzzy4mhmahv265grbf-librsvg-2.42.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/wh1r5i7w9c2ygw8kh4an1igzg13l534n-firefox-unwrapped-60.0.2' from 'https://cache.nixos.org'...
-building '/nix/store/pjhm66fslm6bb5vp0nxw6a9llbaa6l5g-firefox-60.0.2.drv'...
-/nix/store/r80i3l998wv8vs0ifp7h6fi4ajqwzpf1-firefox-60.0.2
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/29pmh1yrg335h3679ic94qgw1w7i75ma-libbap-master-2018-03-01
+shrinking /nix/store/29pmh1yrg335h3679ic94qgw1w7i75ma-libbap-master-2018-03-01/lib/libbap.so
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/29pmh1yrg335h3679ic94qgw1w7i75ma-libbap-master-2018-03-01/lib
+patching script interpreter paths in /nix/store/29pmh1yrg335h3679ic94qgw1w7i75ma-libbap-master-2018-03-01
+checking for references to /build in /nix/store/29pmh1yrg335h3679ic94qgw1w7i75ma-libbap-master-2018-03-01...
+/nix/store/96klkfzfqg20y2rj3pl69vs45ybhl1z5-ocaml4.05.0-re-1.7.3
+/nix/store/ywlkn5s650wj2mkabkmky56qkvi2q3vx-ocaml4.05.0-bap-1.4.0
+/nix/store/29pmh1yrg335h3679ic94qgw1w7i75ma-libbap-master-2018-03-01
 ```
