@@ -1,41 +1,31 @@
-From: "laMudri" <lamudri@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ibus: detail workaround for issue #11558
-Date: Mon, 25 Jun 2018 22:21:25 +0000
-Message-ID: <42588.patch.1fe63c8ad119@nixpkgs.nixlore.dev>
-In-Reply-To: <42588@nixpkgs.nixlore.dev>
-References: <42588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phonon-backend-vlc: use qt5 by default
+Date: Mon, 25 Jun 2018 22:26:14 +0000
+Message-ID: <42586.c400115546@nixpkgs.nixlore.dev>
+In-Reply-To: <42586@nixpkgs.nixlore.dev>
+References: <42586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42588/commits/1fe63c8ad119f3789d14fb208529ed83987bd356
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42586#issuecomment-400115546
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/i18n/input-method/default.xml | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42586&attempt_id=db093956-1b04-4fe6-be41-f72c49f38edc)
 
-diff --git a/nixos/modules/i18n/input-method/default.xml b/nixos/modules/i18n/input-method/default.xml
-index 45d6daf068b3..c44105c8749f 100644
---- a/nixos/modules/i18n/input-method/default.xml
-+++ b/nixos/modules/i18n/input-method/default.xml
-@@ -68,6 +68,18 @@ ibus.engines = with pkgs.ibus-engines; [ table table-others ];
- <para>To use any input method, the package must be added in the configuration,
-   as shown above, and also (after running <literal>nixos-rebuild</literal>) the
-   input method must be added from IBus' preference dialog.</para>
-+
-+<simplesect>
-+  <title>Troubleshooting</title>
-+  <para>If IBus works in some applications but not others, a likely cause of
-+  this is that IBus is depending on a different version of
-+  <literal>glib</literal> to what the applications are depending on. This can
-+  be checked by running <literal>nix-store -q --requisites &lt;path&gt; | grep
-+  glib</literal>, where <literal>&lt;path&gt;</literal> is the path of either
-+  IBus or an application in the Nix store. The <literal>glib</literal>
-+  packages must match exactly. If they do not, uninstalling and reinstalling
-+  the application is a likely fix.</para>
-+</simplesect>
- </section>
- 
- <section><title>Fcitx</title>
+Attempted: phonon-backend-vlc
+
+Partial log (click to expand)
+```
+copying path '/nix/store/xm5qr2fydvkgjjs6zjryjjb56bc1rfcy-qtsvg-5.11.0-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/f3vz5l631i5d25370v2rcdimny86d4hf-qtx11extras-5.11.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/6sc8isiky8jjf92xhimg1lxkazw6zhf4-qtsvg-5.11.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/zax3vyi4d0ay7sn5gxr0f46blf073ccr-qtx11extras-5.11.0-dev' from 'https://cache.nixos.org'...
+cannot build derivation '/nix/store/r2x9vpbk9xkvsjhx1n02ggnm04215qv4-vlc-3.0.3.drv': 1 dependencies couldn't be built
+copying path '/nix/store/jiqwxr6cgrjam0nbj7fwdqa6dyg8caxz-phonon-qt4-4.10.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/92b1k56fg7c04yp8n8vfgnz3j4irdiwk-qt-4.8.7-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/a43rjn46qvbcf1my04d562nslnpfybm0-phonon-qt4-4.10.1-dev' from 'https://cache.nixos.org'...
+cannot build derivation '/nix/store/bq7nbhky0izpd8sdk52q14skkm05flaw-phonon-backend-vlc-qt4-0.10.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/bq7nbhky0izpd8sdk52q14skkm05flaw-phonon-backend-vlc-qt4-0.10.1.drv' failed
+```
