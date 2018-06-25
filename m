@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Use a NixOS module for generating the gdk-pixbuf loaders cache.
-Date: Mon, 25 Jun 2018 13:04:46 +0000
-Message-ID: <42562.rc197787569@nixpkgs.nixlore.dev>
+Date: Mon, 25 Jun 2018 13:12:26 +0000
+Message-ID: <42562.rc197789961@nixpkgs.nixlore.dev>
 In-Reply-To: <42562.patch.d9fa88dfe86b@nixpkgs.nixlore.dev>
 References: <42562@nixpkgs.nixlore.dev> <42562.patch.d9fa88dfe86b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42562#discussion_r197787569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42562#discussion_r197789961
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      for package_dir in ${concatStringsSep " " effectivePackages}; do
 > +        GDK_PIXBUF_MODULEDIR="$package_dir/lib/gdk-pixbuf-2.0/2.10.0/loaders" \
 
-Replace the path with `$package/${gdk_pixbuf.moduleDir}`
+Possibly add a warning when the loaders directory does not exist.
