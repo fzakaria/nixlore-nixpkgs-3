@@ -1,22 +1,19 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krop: init -> 0.5.0
-Date: Mon, 25 Jun 2018 15:12:28 +0000
-Message-ID: <42535.c399987028@nixpkgs.nixlore.dev>
-In-Reply-To: <42535@nixpkgs.nixlore.dev>
-References: <42535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] git: 2.17.1 -> 2.18.0
+Date: Mon, 25 Jun 2018 15:18:50 +0000
+Message-ID: <42376.c399989290@nixpkgs.nixlore.dev>
+In-Reply-To: <42376@nixpkgs.nixlore.dev>
+References: <42376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42535#issuecomment-399987028
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42376#issuecomment-399989290
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Empty line removed as suggested. 
+Okay, so the issue comes from upstream (https://github.com/git/git/commit/0b5e2ea7cf3b0fd0f4339b7c8b69cb8c5853c0cd) that changed the output format of `git submodule status` to avoid printing `((null))` when the name is not known.
 
-The reason to disable tests is that there is an interference with different versions of Qt installed in the build profile. This leads to an error:
+I modified the regex to make this third part optional: https://github.com/dtzWill/nixpkgs/pull/1
 
-_qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem._
-
-Once installed, the application works exactly like it should.
+@dtzWill Just merge the PR, and test/resubmit ;-)
