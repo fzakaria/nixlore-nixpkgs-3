@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom, atom-beta: nicer fix for #42618
-Date: Tue, 26 Jun 2018 19:33:57 +0000
-Message-ID: <42628.c400435754@nixpkgs.nixlore.dev>
-In-Reply-To: <42628@nixpkgs.nixlore.dev>
-References: <42628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update configuration-common.nix
+Date: Tue, 26 Jun 2018 19:34:39 +0000
+Message-ID: <42629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42628#issuecomment-400435754
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42629
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42628&attempt_id=a637e607-dc95-4fab-b39c-0ebdba722f9f)
+`filecache` test suite won't pass in `osx` :
+see https://hydra.nixos.org/job/nixpkgs/trunk/haskellPackages.filecache.x86_64-darwin
+see https://github.com/bartavelle/filecache/issues/4
 
-Attempted: atom, atom-beta
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/nix/store/ijbqaiq6m18qv5qxv2cdlaa784flrsbs-atom-beta-1.29.0-beta0/share/atom-beta/resources/app/apm/node_modules/ajv/scripts/prepare-tests: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
-/nix/store/ijbqaiq6m18qv5qxv2cdlaa784flrsbs-atom-beta-1.29.0-beta0/share/atom-beta/resources/app/apm/node_modules/open/vendor/xdg-open: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
-/nix/store/ijbqaiq6m18qv5qxv2cdlaa784flrsbs-atom-beta-1.29.0-beta0/share/atom-beta/resources/app/apm/script/postinstall.sh: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
-/nix/store/ijbqaiq6m18qv5qxv2cdlaa784flrsbs-atom-beta-1.29.0-beta0/share/atom-beta/resources/app/atom.sh: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/ijbqaiq6m18qv5qxv2cdlaa784flrsbs-atom-beta-1.29.0-beta0...
-cannot find section .dynamic
-file /nix/store/ijbqaiq6m18qv5qxv2cdlaa784flrsbs-atom-beta-1.29.0-beta0/share/atom-beta/atom had a PT_GNU_STACK program header, converted
-file /nix/store/ijbqaiq6m18qv5qxv2cdlaa784flrsbs-atom-beta-1.29.0-beta0/share/atom-beta/resources/app/apm/bin/node had a PT_GNU_STACK program header, converted
-/nix/store/hcmsbkd1bj6y7047d8485sv00wpxiy5l-atom-1.28.0
-/nix/store/ijbqaiq6m18qv5qxv2cdlaa784flrsbs-atom-beta-1.29.0-beta0
-```
+This is required for https://github.com/NixOS/nixpkgs/pull/42612
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42629
+base-commit: 661c8f37c9a8f5ea9772c45ac53b1b11bb5c7ae2
