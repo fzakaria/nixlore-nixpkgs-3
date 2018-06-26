@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: ocserv
-Date: Mon, 25 Jun 2018 23:37:13 +0000
-Message-ID: <42594.c400128647@nixpkgs.nixlore.dev>
-In-Reply-To: <42594@nixpkgs.nixlore.dev>
-References: <42594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-bootstrap-tools-cross: remove broken i686-musl variant
+Date: Tue, 26 Jun 2018 00:07:56 +0000
+Message-ID: <42576.c400133764@nixpkgs.nixlore.dev>
+In-Reply-To: <42576@nixpkgs.nixlore.dev>
+References: <42576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42594#issuecomment-400128647
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42576#issuecomment-400133764
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this package looks quite interesting, as I'd like to try it out as well, I'll file a patch for this in the next time %)
+Yeah i think this is good to do.
