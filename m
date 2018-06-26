@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2-cutter: 1.3 -> 1.4
-Date: Tue, 26 Jun 2018 09:38:59 +0000
-Message-ID: <42572.c400246332@nixpkgs.nixlore.dev>
-In-Reply-To: <42572@nixpkgs.nixlore.dev>
-References: <42572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lief: init at 0.9.0
+Date: Tue, 26 Jun 2018 10:02:18 +0000
+Message-ID: <42565.rc198085892@nixpkgs.nixlore.dev>
+In-Reply-To: <42565.patch.7b4cf6b8e728@nixpkgs.nixlore.dev>
+References: <42565@nixpkgs.nixlore.dev> <42565.patch.7b4cf6b8e728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42572#issuecomment-400246332
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42565#discussion_r198085892
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where does it crash? It works well for me: https://dl.thalheim.io/1b4cmDvETvFNmda-kYkspQ/Screenshot_20180626_103810.png
+> diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
+> @@ -0,0 +1,14 @@
+> [...]
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Library to Instrument Executable Formats";
+> +    homepage = https://lief.quarkslab.com/;
+> +    license = [ licenses.asl20 ];
+> +    platforms = platforms.linux;
+> +    maintainers = [ maintainers.lassulus ];
+> +  };
+
+`meta` belongs outside the `fetchzip`, not in it.
