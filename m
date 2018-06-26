@@ -1,17 +1,17 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom, atom-beta: nicer fix for #42618
-Date: Tue, 26 Jun 2018 19:01:54 +0000
-Message-ID: <42628.r132161594@nixpkgs.nixlore.dev>
-In-Reply-To: <42628@nixpkgs.nixlore.dev>
-References: <42628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] configuration-hackage2nix: language-puppet
+Date: Tue, 26 Jun 2018 19:03:31 +0000
+Message-ID: <42612.r132162892@nixpkgs.nixlore.dev>
+In-Reply-To: <42612@nixpkgs.nixlore.dev>
+References: <42612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42628#pullrequestreview-132161594
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42612#pullrequestreview-132162892
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: Gerschtli <Gerschtli@users.noreply.github.com>
+I'll be happy to re-enable the Hydra builds once the package actually compiles.
