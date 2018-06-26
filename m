@@ -1,38 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esptool: 2.3.1 -> 2.4.1
-Date: Tue, 26 Jun 2018 22:21:04 +0000
-Message-ID: <42632.patch.1c2f3d7aad89@nixpkgs.nixlore.dev>
-In-Reply-To: <42632@nixpkgs.nixlore.dev>
-References: <42632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Firefox 61
+Date: Tue, 26 Jun 2018 22:31:32 +0000
+Message-ID: <42631.c400484029@nixpkgs.nixlore.dev>
+In-Reply-To: <42631@nixpkgs.nixlore.dev>
+References: <42631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42632/commits/1c2f3d7aad89858a60e86e1e472eb7cfbf9cfc38
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631#issuecomment-400484029
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esptool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42631&attempt_id=c3b841e9-8995-446d-a041-7f24ab13e7d5)
 
-diff --git a/pkgs/tools/misc/esptool/default.nix b/pkgs/tools/misc/esptool/default.nix
-index 1d7c47c2c9ab..729b4cef03a4 100644
---- a/pkgs/tools/misc/esptool/default.nix
-+++ b/pkgs/tools/misc/esptool/default.nix
-@@ -2,13 +2,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   name = "esptool-${version}";
--  version = "2.3.1";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "espressif";
-     repo = "esptool";
-     rev = "v${version}";
--    sha256 = "0gwnl6z5s2ax07l3n38h9hdyz71pn8lzn4fybcwyrii0bj2kapvc";
-+    sha256 = "1djlmqdvcyqjqbj225xkn4ix9qr01b8pmsdija2h4nizx77xjyng";
-   };
- 
-   checkInputs = with python3.pkgs; [ flake8 flake8-future-import flake8-import-order ];
+Attempted: nss
+
+Partial log (click to expand)
+```
+    fb 07 99 97
+moduleSpec configdir='' certPrefix='' keyPrefix='' secmod='' flags=noCertDB, noModDB
+Generate a DSA key pair ...
+Moving /nix/store/ahkjn00kzzxfk9kkz41cp31q2ljsmiyp-nss-3.38/bin to /nix/store/1j2fw3kchnmmmfcw9caxpbhz75bav936-nss-3.38-tools/bin
+rmdir: failed to remove '/nix/store/ahkjn00kzzxfk9kkz41cp31q2ljsmiyp-nss-3.38': Directory not empty
+Moving /nix/store/1j2fw3kchnmmmfcw9caxpbhz75bav936-nss-3.38-tools/bin/nss-config to /nix/store/wx4bkjkq70j91afl2hnbirvvqjp9cqi9-nss-3.38-dev/bin/nss-config
+rmdir: failed to remove '/nix/store/1j2fw3kchnmmmfcw9caxpbhz75bav936-nss-3.38-tools/bin': Directory not empty
+Moving /nix/store/ahkjn00kzzxfk9kkz41cp31q2ljsmiyp-nss-3.38/lib/libcrmf.a to /nix/store/wx4bkjkq70j91afl2hnbirvvqjp9cqi9-nss-3.38-dev/lib/libcrmf.a
+rmdir: failed to remove '/nix/store/ahkjn00kzzxfk9kkz41cp31q2ljsmiyp-nss-3.38/lib': Directory not empty
+/nix/store/ahkjn00kzzxfk9kkz41cp31q2ljsmiyp-nss-3.38
+```
