@@ -1,10 +1,12 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "Pi3r" <pierrer@pi3r.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update configuration-common.nix
-Date: Tue, 26 Jun 2018 19:34:39 +0000
-Message-ID: <42629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update configuration-common.nix
+Date: Tue, 26 Jun 2018 19:34:40 +0000
+Message-ID: <42629.patch.48ca5cf05b10@nixpkgs.nixlore.dev>
+In-Reply-To: <42629@nixpkgs.nixlore.dev>
+References: <42629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42629/commits/48ca5cf05b1018f971192d52492140a582244f3f
 X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,26 +15,19 @@ Content-Transfer-Encoding: 8bit
 `filecache` test suite won't pass in `osx` :
 see https://hydra.nixos.org/job/nixpkgs/trunk/haskellPackages.filecache.x86_64-darwin
 see https://github.com/bartavelle/filecache/issues/4
-
-###### Motivation for this change
-
-This is required for https://github.com/NixOS/nixpkgs/pull/42612
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42629
-base-commit: 661c8f37c9a8f5ea9772c45ac53b1b11bb5c7ae2
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b196b1a9ccd1..321b6fb944e3 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -919,6 +919,7 @@ self: super: {
+   # With ghc-8.2.x haddock would time out for unknown reason
+   # See https://github.com/haskell/haddock/issues/679
+   language-puppet = dontHaddock super.language-puppet;
++  filecache = dontCheck super.filecache;
+ 
+   # Missing FlexibleContexts in testsuite
+   # https://github.com/EduardSergeev/monad-memo/pull/4
