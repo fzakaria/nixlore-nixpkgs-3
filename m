@@ -1,17 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] 1password: check binary code signature during build
-Date: Tue, 26 Jun 2018 16:02:13 +0000
-Message-ID: <42580.c400366720@nixpkgs.nixlore.dev>
-In-Reply-To: <42580@nixpkgs.nixlore.dev>
-References: <42580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: remove unused 2.26 patch series
+Date: Tue, 26 Jun 2018 16:06:46 +0000
+Message-ID: <42616.c400368633@nixpkgs.nixlore.dev>
+In-Reply-To: <42616@nixpkgs.nixlore.dev>
+References: <42616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42580#issuecomment-400366720
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42616#issuecomment-400368633
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another question: should we be committing keys to the repo or fetching them? A large number of public keys may take up a decent amount of space over time?
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42616&attempt_id=93a9efca-bca2-476b-9c59-8e05b95fc1e2)
 
-Yes this is definitely a good concern. Also what security does the signature add that the sha256 doesn't have? For both we have to trust that the signature in Nixpkgs is valid & not been tampered with. We should just tell people to verify the signature before updating the sha256 hash in pull requests updating 1password.
+Attempted: glibc
+
+Partial log (click to expand)
+```
+/nix/store/83lrbvbmxrgv7iz49mgd42yvhi473xp6-glibc-2.27
+```
