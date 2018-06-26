@@ -1,15 +1,15 @@
-From: "tenten8401" <tenten8401@users.noreply.github.com>
+From: "pandaman64" <pandaman64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: ocserv
-Date: Tue, 26 Jun 2018 15:13:22 +0000
-Message-ID: <42594.c400346637@nixpkgs.nixlore.dev>
-In-Reply-To: <42594@nixpkgs.nixlore.dev>
-References: <42594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qiskit: fix build
+Date: Tue, 26 Jun 2018 15:15:13 +0000
+Message-ID: <42606.c400347249@nixpkgs.nixlore.dev>
+In-Reply-To: <42606@nixpkgs.nixlore.dev>
+References: <42606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42594#issuecomment-400346637
-X-GitHub-Login: tenten8401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42606#issuecomment-400347249
+X-GitHub-Login: pandaman64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll see if I can test the basic package when I get some free time.
+Not yet. Are there any documents that state Nixpkgs' single-version policy?
