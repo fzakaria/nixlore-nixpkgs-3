@@ -1,15 +1,36 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: atom-beta: broken build of 1.29.0-beta
-Date: Tue, 26 Jun 2018 18:22:16 +0000
-Message-ID: <42618.closed.1530037336@nixpkgs.nixlore.dev>
-In-Reply-To: <42618@nixpkgs.nixlore.dev>
-References: <42618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] albert: 0.14.15 -> 0.14.21
+Date: Tue, 26 Jun 2018 18:30:30 +0000
+Message-ID: <42626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42618
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42626
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+Albert has a new release including several extensions and bug fixes.
+Additionally, this upgrade solves current QT build issues. See
+https://albertlauncher.github.io/news/ for the full changelog.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42626
+base-commit: 352995d79b9fac78c7414a8c880662892ed495cc
