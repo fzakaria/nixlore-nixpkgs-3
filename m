@@ -1,31 +1,31 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to clone private repos at evaluation time?
-Date: Tue, 26 Jun 2018 11:31:41 +0000
-Message-ID: <42608.c400274790@nixpkgs.nixlore.dev>
-In-Reply-To: <42608@nixpkgs.nixlore.dev>
-References: <42608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phonon-backend-vlc: use qt5 by default
+Date: Tue, 26 Jun 2018 11:31:50 +0000
+Message-ID: <42586.c400274833@nixpkgs.nixlore.dev>
+In-Reply-To: <42586@nixpkgs.nixlore.dev>
+References: <42586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42608#issuecomment-400274790
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42586#issuecomment-400274833
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I found that `builtins.fetchGit` can do that at evaluation time; for example a file `test.nix`:
-```nix
-let
-  pkgs = import <nixpkgs> {};
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42586&attempt_id=ba9005c5-8d8e-4c17-bfff-73b95b1d503a)
 
-  my_private_repo_contents = (builtins.fetchGit {
-    url = ssh://git@github.com/nh2/test-private;
-    rev = "a6f338e0f9bedba33f74f605c298623ed19fb8e7";
-  });
-in
-  pkgs.writeText "mytext" "${toString my_private_repo_contents}"
+Attempted: libsForQt5.phonon-backend-vlc, minitube
+
+Partial log (click to expand)
 ```
-and I could build it with `nix-build test.nix`.
-
-Here I write a very boring package/derivation that just writes the path to the checked out repo to a file. But you could also use it in a real package that has e.g. `src = my_private_repo_contents;`.
-
-Note that for me, trying this the first time didn't work, it just hung forever. In `strace` I could see that it was hanging at a `git fetch` command into the `~/.cache/nix/git` directory. I solved this by just deleting this cache directory and running again.
+shrinking RPATHs of ELF executables and libraries in /nix/store/zs9ggs31332gam82wzpzvbn3rbcbciz7-minitube-2.9
+shrinking /nix/store/zs9ggs31332gam82wzpzvbn3rbcbciz7-minitube-2.9/bin/.minitube-wrapped
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zs9ggs31332gam82wzpzvbn3rbcbciz7-minitube-2.9/bin
+patching script interpreter paths in /nix/store/zs9ggs31332gam82wzpzvbn3rbcbciz7-minitube-2.9
+checking for references to /build in /nix/store/zs9ggs31332gam82wzpzvbn3rbcbciz7-minitube-2.9...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/2kas4yj93ff48yy4z1ix6pabhsvj8lf0-phonon-backend-vlc-qt5-0.10.1
+/nix/store/zs9ggs31332gam82wzpzvbn3rbcbciz7-minitube-2.9
+```
