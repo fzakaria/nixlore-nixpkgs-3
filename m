@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pasystray: add libappindicator-gtk3 for appindicator support
-Date: Tue, 26 Jun 2018 15:37:04 +0000
-Message-ID: <42184.c400355536@nixpkgs.nixlore.dev>
-In-Reply-To: <42184@nixpkgs.nixlore.dev>
-References: <42184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcircuit: 3.9.73 -> 3.10.10
+Date: Tue, 26 Jun 2018 16:05:46 +0000
+Message-ID: <42418.c400368195@nixpkgs.nixlore.dev>
+In-Reply-To: <42418@nixpkgs.nixlore.dev>
+References: <42418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42184#issuecomment-400355536
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42418#issuecomment-400368195
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This increases `pasystray` closure size from 256M to 396M on my machine. Among others, `libappindicator-gtk3` pulls in `python2` , `cups`, `linux-headers`.
+@ryantm If you can, blacklist every 3.10.* until further notice.
