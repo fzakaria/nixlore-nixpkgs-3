@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palp: fix runtime error introduced by #28029
-Date: Tue, 26 Jun 2018 23:40:43 +0000
-Message-ID: <42633.c400496628@nixpkgs.nixlore.dev>
-In-Reply-To: <42633@nixpkgs.nixlore.dev>
-References: <42633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Firefox 61
+Date: Tue, 26 Jun 2018 23:41:35 +0000
+Message-ID: <42631.c400496781@nixpkgs.nixlore.dev>
+In-Reply-To: <42631@nixpkgs.nixlore.dev>
+References: <42631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42633#issuecomment-400496628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631#issuecomment-400496781
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42633&attempt_id=dabff3d0-c977-43c5-97e1-1f08f9b68a26)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42631&attempt_id=897d6843-229f-4c7a-b486-478f75b06126)
 
-Attempted: palp
+Attempted: firefoxPackages.firefox
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/y4sh34q6qsk8d4yk8h66dsvp6zx02m2g-palp-6d-2.1/bin/mori-6d.x
-shrinking /nix/store/y4sh34q6qsk8d4yk8h66dsvp6zx02m2g-palp-6d-2.1/bin/nef-6d.x
-shrinking /nix/store/y4sh34q6qsk8d4yk8h66dsvp6zx02m2g-palp-6d-2.1/bin/cws-6d.x
-shrinking /nix/store/y4sh34q6qsk8d4yk8h66dsvp6zx02m2g-palp-6d-2.1/bin/class-6d.x
-shrinking /nix/store/y4sh34q6qsk8d4yk8h66dsvp6zx02m2g-palp-6d-2.1/bin/poly-6d.x
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y4sh34q6qsk8d4yk8h66dsvp6zx02m2g-palp-6d-2.1/bin
-patching script interpreter paths in /nix/store/y4sh34q6qsk8d4yk8h66dsvp6zx02m2g-palp-6d-2.1
-checking for references to /build in /nix/store/y4sh34q6qsk8d4yk8h66dsvp6zx02m2g-palp-6d-2.1...
-/nix/store/y4sh34q6qsk8d4yk8h66dsvp6zx02m2g-palp-6d-2.1
+Hunk #1 succeeded at 37 (offset 1 line).
+patching file toolkit/content/jar.mn
+Hunk #1 succeeded at 38 (offset -2 lines).
+applying patch /nix/store/hbznxg0w5nb08wdy9knvzlghd4l1im1h-aarch64-skia.patch
+patching file gfx/skia/skia/src/jumper/SkJumper_stages.cpp
+Hunk #1 FAILED at 666.
+Hunk #2 FAILED at 686.
+2 out of 2 hunks FAILED -- saving rejects to file gfx/skia/skia/src/jumper/SkJumper_stages.cpp.rej
+builder for '/nix/store/w19g9cksa4rbkran995hdmpysqxplmqq-firefox-unwrapped-61.0.drv' failed with exit code 1
+error: build of '/nix/store/w19g9cksa4rbkran995hdmpysqxplmqq-firefox-unwrapped-61.0.drv' failed
 ```
