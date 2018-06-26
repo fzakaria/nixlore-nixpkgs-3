@@ -1,25 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dunst: Also install dunstify
-Date: Tue, 26 Jun 2018 03:57:49 +0000
-Message-ID: <42579.rc198006689@nixpkgs.nixlore.dev>
-In-Reply-To: <42579.patch.599fe53255f7@nixpkgs.nixlore.dev>
-References: <42579@nixpkgs.nixlore.dev> <42579.patch.599fe53255f7@nixpkgs.nixlore.dev>
+Subject: Re: wrapCC should use buildPackages
+Date: Tue, 26 Jun 2018 05:28:29 +0000
+Message-ID: <42601.c400183316@nixpkgs.nixlore.dev>
+In-Reply-To: <42601@nixpkgs.nixlore.dev>
+References: <42601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42579#discussion_r198006689
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42601#issuecomment-400183316
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
-> @@ -31,7 +31,10 @@ stdenv.mkDerivation rec {
->      "SERVICEDIR_SYSTEMD=$(out)/lib/systemd/user"
->    ];
->  
-> +  buildFlags = [ "dunstify" ];
-> +
->    postInstall = ''
-> +    install -Dm755 dunstify $out/bin
+Right now, compilers and binutils are wrapped with libraries from the *next* stage (`targetPackages`), and `stdenv`s take all their tools from the previous stage (`buildPackages`). For the moment I think it's easiest to continue with that. But a super early cross attempt of mine https://github.com/NixOS/nixpkgs/pull/21268 put the wrapper in the middle stage instead.
 
-This binary should also be wrapped with `GDK_PIXBUF_MODULE_FILE`, no?
+Once `libc` is not special I was thinking it would be a good time to revisit such things.
