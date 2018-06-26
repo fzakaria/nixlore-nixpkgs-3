@@ -1,53 +1,31 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox: disable system hunspell for versions >= 61
-Date: Tue, 26 Jun 2018 21:57:14 +0000
-Message-ID: <42631.patch.538cbffcb4bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Firefox 61
+Date: Tue, 26 Jun 2018 22:16:54 +0000
+Message-ID: <42631.c400480773@nixpkgs.nixlore.dev>
 In-Reply-To: <42631@nixpkgs.nixlore.dev>
 References: <42631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631/commits/538cbffcb4bfb26ccc9d87bc06e30d3e5c246d3b
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631#issuecomment-400480773
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream dropped support for system hunspell
----
- pkgs/applications/networking/browsers/firefox/common.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42631&attempt_id=3cf2be14-fc05-4bc6-8d82-fa31da1b22e8)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 5dd5f37a5600..48afc98875c3 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -80,11 +80,11 @@ stdenv.mkDerivation (rec {
-     nspr libnotify xorg.pixman yasm libGLU_combined
-     xorg.libXScrnSaver xorg.scrnsaverproto
-     xorg.libXext xorg.xextproto sqlite unzip makeWrapper
--    hunspell libevent libstartup_notification libvpx /* cairo */
-+    libevent libstartup_notification libvpx /* cairo */
-     icu libpng jemalloc
-   ]
-   ++ lib.optionals (!isTorBrowserLike) [ nss ]
--
-+  ++ lib.optional (lib.versionOlder version "61") hunspell
-   ++ lib.optional  alsaSupport alsaLib
-   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
-   ++ lib.optionals ffmpegSupport [ gstreamer gst-plugins-base ]
-@@ -140,7 +140,6 @@ stdenv.mkDerivation (rec {
-     "--with-system-png" # needs APNG support
-     "--with-system-icu"
-     "--enable-system-ffi"
--    "--enable-system-hunspell"
-     "--enable-system-pixman"
-     "--enable-system-sqlite"
-     #"--enable-system-cairo"
-@@ -154,6 +153,7 @@ stdenv.mkDerivation (rec {
-     "--disable-gconf"
-     "--enable-default-toolkit=cairo-gtk${if gtk3Support then "3" else "2"}"
-   ]
-+  ++ lib.optional (lib.versionOlder version "61") "--enable-system-hunspell"
-   ++ lib.optionals (lib.versionAtLeast version "56" && !stdenv.hostPlatform.isi686) [
-     # on i686-linux: --with-libclang-path is not available in this configuration
-     "--with-libclang-path=${llvmPackages.libclang}/lib"
+Attempted: nss
+
+Partial log (click to expand)
+```
+    c7 ab 40 68
+moduleSpec configdir='' certPrefix='' keyPrefix='' secmod='' flags=noCertDB, noModDB
+Generate a DSA key pair ...
+Moving /nix/store/mvkh0yh09vwjac685c89309dmkpvkqk5-nss-3.38/bin to /nix/store/scyqzjph98kkgy1s8w00zxlidx1a4zg5-nss-3.38-tools/bin
+rmdir: failed to remove '/nix/store/mvkh0yh09vwjac685c89309dmkpvkqk5-nss-3.38': Directory not empty
+Moving /nix/store/scyqzjph98kkgy1s8w00zxlidx1a4zg5-nss-3.38-tools/bin/nss-config to /nix/store/8c7baa4rsh931m4344r8q345pjkvmaz8-nss-3.38-dev/bin/nss-config
+rmdir: failed to remove '/nix/store/scyqzjph98kkgy1s8w00zxlidx1a4zg5-nss-3.38-tools/bin': Directory not empty
+Moving /nix/store/mvkh0yh09vwjac685c89309dmkpvkqk5-nss-3.38/lib/libcrmf.a to /nix/store/8c7baa4rsh931m4344r8q345pjkvmaz8-nss-3.38-dev/lib/libcrmf.a
+rmdir: failed to remove '/nix/store/mvkh0yh09vwjac685c89309dmkpvkqk5-nss-3.38/lib': Directory not empty
+/nix/store/mvkh0yh09vwjac685c89309dmkpvkqk5-nss-3.38
+```
