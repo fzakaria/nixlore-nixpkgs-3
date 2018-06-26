@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom-beta: fix build
-Date: Tue, 26 Jun 2018 18:12:39 +0000
-Message-ID: <42622.c400411848@nixpkgs.nixlore.dev>
-In-Reply-To: <42622@nixpkgs.nixlore.dev>
-References: <42622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwm-status: 0.5.1 -> 1.0.0
+Date: Tue, 26 Jun 2018 18:14:13 +0000
+Message-ID: <42624.c400412289@nixpkgs.nixlore.dev>
+In-Reply-To: <42624@nixpkgs.nixlore.dev>
+References: <42624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42622#issuecomment-400411848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42624#issuecomment-400412289
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42622&attempt_id=4abf803f-8455-41b7-a60b-985fe4603bc4)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42624&attempt_id=30427816-a9e9-43e0-9b3f-f512d43de264)
 
-Attempted: atom, atom-beta
+Attempted: dwm-status
 
 Partial log (click to expand)
 ```
-/nix/store/sl9zydhs79kaf5vs2fas4ig571shcrx5-atom-beta-1.29.0-beta0/share/atom-beta/resources/app/apm/node_modules/open/vendor/xdg-open: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
-/nix/store/sl9zydhs79kaf5vs2fas4ig571shcrx5-atom-beta-1.29.0-beta0/share/atom-beta/resources/app/apm/node_modules/ajv/scripts/prepare-tests: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
-/nix/store/sl9zydhs79kaf5vs2fas4ig571shcrx5-atom-beta-1.29.0-beta0/share/atom-beta/resources/app/apm/node_modules/ajv/scripts/travis-gh-pages: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
-/nix/store/sl9zydhs79kaf5vs2fas4ig571shcrx5-atom-beta-1.29.0-beta0/bin/.atom-beta-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/sl9zydhs79kaf5vs2fas4ig571shcrx5-atom-beta-1.29.0-beta0...
-cannot find section .dynamic
-file /nix/store/sl9zydhs79kaf5vs2fas4ig571shcrx5-atom-beta-1.29.0-beta0/share/atom-beta/atom had a PT_GNU_STACK program header, converted
-file /nix/store/sl9zydhs79kaf5vs2fas4ig571shcrx5-atom-beta-1.29.0-beta0/share/atom-beta/resources/app/apm/bin/node had a PT_GNU_STACK program header, converted
-/nix/store/y2pi0nfg6rdda9w92pnh1c8nc1jf9vik-atom-1.28.0
-/nix/store/sl9zydhs79kaf5vs2fas4ig571shcrx5-atom-beta-1.29.0-beta0
+To use vendored sources, add this to your .cargo/config for this project:
+
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "/build/source/vendor"
+fixed-output derivation produced path '/nix/store/qdya4aplq7f4msfh1gzbfsk5k3srl43c-dwm-status-1.0.0-vendor' with sha256 hash '13ibcbk8shfajk200d8v2p6y3zfrz5dlvxqfw1zsm630s5dmy6qx' instead of the expected hash '0qr999hwrqn7a4n4kvbrpli7shxp9jchj8csxzsw951qmzq32qwv'
+cannot build derivation '/nix/store/w3xxfai2vsgy3g0p1i9p594lv2whlgb5-dwm-status-1.0.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/w3xxfai2vsgy3g0p1i9p594lv2whlgb5-dwm-status-1.0.0.drv' failed
 ```
