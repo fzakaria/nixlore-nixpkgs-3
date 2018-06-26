@@ -1,63 +1,39 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ksonnet: init at v0.11.0
-Date: Tue, 26 Jun 2018 01:15:30 +0000
-Message-ID: <42596.patch.cfdfec626630@nixpkgs.nixlore.dev>
-In-Reply-To: <42596@nixpkgs.nixlore.dev>
-References: <42596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] typora: don't set XDG_RUNTIME_DIR
+Date: Tue, 26 Jun 2018 01:19:21 +0000
+Message-ID: <42597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42596/commits/cfdfec626630427c5230583de0c9d2ff14383ae2
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42597
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/ksonnet/default.nix    | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/ksonnet/default.nix
+###### Motivation for this change
+I introduced
+https://github.com/NixOS/nixpkgs/blob/daf3220213163c1e45f56abb14f245f9e5e213b4/pkgs/applications/editors/typora/default.nix#L84
+in #41125 to fix the infamous gsettings error.
 
-diff --git a/pkgs/applications/networking/cluster/ksonnet/default.nix b/pkgs/applications/networking/cluster/ksonnet/default.nix
-new file mode 100644
-index 000000000000..aad58367363b
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/ksonnet/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildGoPackage, fetchFromGitHub, ... }:
-+
-+let version = "0.11.0"; in
-+
-+buildGoPackage {
-+  name = "ksonnet-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "ksonnet";
-+    repo = "ksonnet";
-+    rev = "v${version}";
-+    sha256 = "0z7gkgcsiclm72bznmzv5jcgx5rblndcsiqc0r2mwhxhmv19bs04";
-+  };
-+
-+  goPackagePath = "github.com/ksonnet/ksonnet";
-+
-+  meta = {
-+    description = "A CLI-supported framework that streamlines writing and deployment of Kubernetes configurations to multiple clusters. ";
-+    homepage = https://github.com/ksonnet/ksonnet;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ colemickens ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cae3fa291da..cc90e852fd75 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16774,6 +16774,8 @@ with pkgs;
- 
-   kubecfg = callPackage ../applications/networking/cluster/kubecfg { };
- 
-+  ksonnet = callPackage ../applications/networking/cluster/ksonnet { };
-+
-   kubernetes = callPackage ../applications/networking/cluster/kubernetes {  };
- 
-   kubectl = (kubernetes.override { components = [ "cmd/kubectl" ]; }).overrideAttrs(oldAttrs: {
+I discovered that this is not needed, and will make a `XDG_RUNTIME_DIR` in the current directory that it was executed in. I don't think this needs to be wrapped either.
+
+Other than that this pr includes a version bump to 0.9.53.
+[Release Notes](https://typora.io/windows/dev_release.html)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42597
+base-commit: b385d0469777f77907d365b61c0ef4a51769136e
