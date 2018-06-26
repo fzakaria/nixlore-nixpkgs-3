@@ -1,31 +1,31 @@
-From: "Pi3r" <pradermecker@yahoo.ca>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update configuration-common.nix
-Date: Tue, 26 Jun 2018 19:34:41 +0000
-Message-ID: <42629.patch.93c0f1c5c4cd@nixpkgs.nixlore.dev>
-In-Reply-To: <42629@nixpkgs.nixlore.dev>
-References: <42629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.14.15 -> 0.14.21
+Date: Tue, 26 Jun 2018 19:35:36 +0000
+Message-ID: <42626.c400436206@nixpkgs.nixlore.dev>
+In-Reply-To: <42626@nixpkgs.nixlore.dev>
+References: <42626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42629/commits/93c0f1c5c4cd210350ee238ae74a9714b32d3a3a
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42626#issuecomment-400436206
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42626&attempt_id=f439cbe7-97b8-4f0e-bef4-81ba27150b7b)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 321b6fb944e3..7baba5424f94 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -919,7 +919,7 @@ self: super: {
-   # With ghc-8.2.x haddock would time out for unknown reason
-   # See https://github.com/haskell/haddock/issues/679
-   language-puppet = dontHaddock super.language-puppet;
--  filecache = dontCheck super.filecache;
-+  filecache = overrideCabal super.filecache(drv: { doCheck = !pkgs.stdenv.isDarwin; });
- 
-   # Missing FlexibleContexts in testsuite
-   # https://github.com/EduardSergeev/monad-memo/pull/4
+Attempted: albert
+
+Partial log (click to expand)
+```
+shrinking /nix/store/kqqk7xf9qfks2867i7khgk15mbgcnzag-albert-0.14.21/libs/albert/libxdg.so
+shrinking /nix/store/kqqk7xf9qfks2867i7khgk15mbgcnzag-albert-0.14.21/libs/albert/libalbertcore.so
+shrinking /nix/store/kqqk7xf9qfks2867i7khgk15mbgcnzag-albert-0.14.21/bin/.albert-wrapped
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kqqk7xf9qfks2867i7khgk15mbgcnzag-albert-0.14.21/bin
+patching script interpreter paths in /nix/store/kqqk7xf9qfks2867i7khgk15mbgcnzag-albert-0.14.21
+checking for references to /build in /nix/store/kqqk7xf9qfks2867i7khgk15mbgcnzag-albert-0.14.21...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/kqqk7xf9qfks2867i7khgk15mbgcnzag-albert-0.14.21
+```
