@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error description is printed 3 times during nixos-rebuild
-Date: Sun, 24 Jun 2018 18:38:09 +0000
-Message-ID: <16453.c399777693@nixpkgs.nixlore.dev>
-In-Reply-To: <16453@nixpkgs.nixlore.dev>
-References: <16453@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.rpy2 doesn't install correctly
+Date: Tue, 26 Jun 2018 20:34:30 +0000
+Message-ID: <16485.c400452761@nixpkgs.nixlore.dev>
+In-Reply-To: <16485@nixpkgs.nixlore.dev>
+References: <16485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16453#issuecomment-399777693
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16485#issuecomment-400452761
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @nbp
+I don't think rpy2 is deprecated but I'm OK with closing the issue.
