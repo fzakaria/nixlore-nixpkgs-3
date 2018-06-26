@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipit-gtk3: init at 20180725
-Date: Tue, 26 Jun 2018 11:08:18 +0000
-Message-ID: <42598.c400269351@nixpkgs.nixlore.dev>
-In-Reply-To: <42598@nixpkgs.nixlore.dev>
-References: <42598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phonon-backend-vlc: use qt5 by default
+Date: Tue, 26 Jun 2018 11:28:28 +0000
+Message-ID: <42586.c400274044@nixpkgs.nixlore.dev>
+In-Reply-To: <42586@nixpkgs.nixlore.dev>
+References: <42586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42598#issuecomment-400269351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42586#issuecomment-400274044
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+@GrahamcOfBorg build libsForQt5.phonon-backend-vlc minitube
