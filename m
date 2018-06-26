@@ -1,15 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: generated/options-db.xml parse error
-Date: Tue, 26 Jun 2018 20:57:22 +0000
-Message-ID: <42578.c400459697@nixpkgs.nixlore.dev>
-In-Reply-To: <42578@nixpkgs.nixlore.dev>
-References: <42578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update configuration-common.nix
+Date: Tue, 26 Jun 2018 21:00:59 +0000
+Message-ID: <42629.c400460754@nixpkgs.nixlore.dev>
+In-Reply-To: <42629@nixpkgs.nixlore.dev>
+References: <42629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42578#issuecomment-400459697
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42629#issuecomment-400460754
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Chiiruno If it occurs again, I ended up working around it temporarily by setting `services.nixosManual.enable = false;`
+Yeah, either that's supposed to be `pkgs.stdenv.isDarwin or false` to handle a missing isDarwin attribute. Otherwise it's probably leftover from the previous condition.
