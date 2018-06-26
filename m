@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: 0.5.1 -> 1.0.0
-Date: Tue, 26 Jun 2018 18:14:13 +0000
-Message-ID: <42624.c400412289@nixpkgs.nixlore.dev>
-In-Reply-To: <42624@nixpkgs.nixlore.dev>
-References: <42624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 0.13.0 -> 0.14.2
+Date: Tue, 26 Jun 2018 18:16:07 +0000
+Message-ID: <42625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42624#issuecomment-400412289
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42625
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42624&attempt_id=30427816-a9e9-43e0-9b3f-f512d43de264)
+###### Motivation for this change
 
-Attempted: dwm-status
+Update
 
-Partial log (click to expand)
-```
-To use vendored sources, add this to your .cargo/config for this project:
+###### Things done
 
-[source.crates-io]
-replace-with = "vendored-sources"
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[source.vendored-sources]
-directory = "/build/source/vendor"
-fixed-output derivation produced path '/nix/store/qdya4aplq7f4msfh1gzbfsk5k3srl43c-dwm-status-1.0.0-vendor' with sha256 hash '13ibcbk8shfajk200d8v2p6y3zfrz5dlvxqfw1zsm630s5dmy6qx' instead of the expected hash '0qr999hwrqn7a4n4kvbrpli7shxp9jchj8csxzsw951qmzq32qwv'
-cannot build derivation '/nix/store/w3xxfai2vsgy3g0p1i9p594lv2whlgb5-dwm-status-1.0.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/w3xxfai2vsgy3g0p1i9p594lv2whlgb5-dwm-status-1.0.0.drv' failed
-```
+---
+
+cc @dezgeg @zraexy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42625
+base-commit: 180855a1fe71d406462a687531961ddf5a27fd42
