@@ -1,30 +1,30 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibc: remove unused 2.26 patch series
-Date: Tue, 26 Jun 2018 15:44:14 +0000
-Message-ID: <42616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glibc: remove unused 2.26 patch series
+Date: Tue, 26 Jun 2018 15:44:15 +0000
+Message-ID: <42616.patch.d5de4a2529ca@nixpkgs.nixlore.dev>
+In-Reply-To: <42616@nixpkgs.nixlore.dev>
+References: <42616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42616/commits/d5de4a2529ca90fb779f828d3d439b0701f1730b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-340K of gzipped patches, AFAICT entirely unused.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/glibc/2.26-115to131.diff.gz      | Bin 20022 -> 0 bytes
+ .../libraries/glibc/2.26-75.patch.gz           | Bin 289084 -> 0 bytes
+ .../libraries/glibc/2.26-75to115.diff.gz       | Bin 32865 -> 0 bytes
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+ delete mode 100644 pkgs/development/libraries/glibc/2.26-115to131.diff.gz
+ delete mode 100644 pkgs/development/libraries/glibc/2.26-75.patch.gz
+ delete mode 100644 pkgs/development/libraries/glibc/2.26-75to115.diff.gz
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42616
-base-commit: a627399a84f06251fc88030bde1b571f82121993
+[nixlore: this patch is 465241 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/libraries/glibc/2.26-115to131.diff.gz b/pkgs/development/libraries/glibc/2.26-115to131.diff.gz
+diff --git a/pkgs/development/libraries/glibc/2.26-75.patch.gz b/pkgs/development/libraries/glibc/2.26-75.patch.gz
+diff --git a/pkgs/development/libraries/glibc/2.26-75to115.diff.gz b/pkgs/development/libraries/glibc/2.26-75to115.diff.gz
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d5de4a2529ca90fb779f828d3d439b0701f1730b.patch
