@@ -1,40 +1,33 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: atom-beta: broken build of 1.29.0-beta
-Date: Tue, 26 Jun 2018 16:21:42 +0000
-Message-ID: <42618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.block-io: init at 1.1.8
+Date: Tue, 26 Jun 2018 16:21:47 +0000
+Message-ID: <42619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42618
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42619
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Block.io official python bindings and a missing dependancy (base58)
 
-The lines
+###### Things done
 
-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-        $out/share/atom/resources/app.asar.unpacked/node_modules/symbols-view/vendor/ctags-linux
-
-seem to be the problem. They were added recently (#41811). 
-
-cc @Gerschtli, as the author of the PR added those lines.
-
-### Steps to reproduce
-
-Try to build atom-1.29.1 on current master
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.0, NixOS, 18.09pre143771.a8c71037e04 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos"`
- - channels(synthetica): `"nixos-18.03pre119110.2ddcdcce26"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42618
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42619
+base-commit: 48abf865bc8f7a95143f7a95e2d62b0add243684
