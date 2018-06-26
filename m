@@ -1,23 +1,34 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phonon-backend-vlc: use qt5 by default
-Date: Tue, 26 Jun 2018 11:36:33 +0000
-Message-ID: <42586.rc198109883@nixpkgs.nixlore.dev>
-In-Reply-To: <42586.patch.d8560227926c@nixpkgs.nixlore.dev>
-References: <42586@nixpkgs.nixlore.dev> <42586.patch.d8560227926c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: fix darwin
+Date: Tue, 26 Jun 2018 11:45:20 +0000
+Message-ID: <42609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42586#discussion_r198109883
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42609
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tomahawk/default.nix b/pkgs/applications/audio/tomahawk/default.nix
-> @@ -51,5 +51,6 @@ stdenv.mkDerivation rec {
->      homepage = http://tomahawk-player.org/;
->      license = licenses.gpl3Plus;
->      platforms = platforms.all;
-> +    broken = true; # 2018-06-25
+###### Motivation for this change
 
-How is this related to phonon-backend-vlc ?
-Also, please put this in a separate commit for a clean history.
+When #40525 was merged darwin support was broken.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42609
+base-commit: b8ad7ec94b472afa146bfd8c707d60cab84e6dfd
