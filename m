@@ -1,10 +1,12 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trezord: 2.0.12 -> 2.0.14
-Date: Tue, 26 Jun 2018 18:32:57 +0000
-Message-ID: <42627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trezord: 2.0.12 -> 2.0.14
+Date: Tue, 26 Jun 2018 18:32:58 +0000
+Message-ID: <42627.patch.af9bd1f41b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <42627@nixpkgs.nixlore.dev>
+References: <42627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42627/commits/af9bd1f41b5d3cbecea21c0e96990492672f1897
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,22 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Tested-by: William Casarin <jb55@jb55.com>
 Signed-off-by: William Casarin <jb55@jb55.com>
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/trezord/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42627
-base-commit: 352995d79b9fac78c7414a8c880662892ed495cc
+diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+index a3c505646214..2db004d9000f 100644
+--- a/pkgs/servers/trezord/default.nix
++++ b/pkgs/servers/trezord/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "trezord-go-${version}";
+-  version = "2.0.12";
++  version = "2.0.14";
+ 
+   # Fixes Cgo related build failures (see https://github.com/NixOS/nixpkgs/issues/25959 )
+   hardeningDisable = [ "fortify" ];
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner  = "trezor";
+     repo   = "trezord-go";
+     rev    = "v${version}";
+-    sha256 = "03pz223jjfbd0g9gkk21q6d27jc8vd1bc1jz00i0f3dzvsyfx5g6";
++    sha256 = "1bnzib1cbs7cj6vdf015vr60vm5wgfgbqajcpqxcikfckwhjsykv";
+   };
+ 
+   meta = with stdenv.lib; {
