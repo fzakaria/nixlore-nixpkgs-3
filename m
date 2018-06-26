@@ -1,69 +1,31 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.block-io: init at 1.1.8
-Date: Tue, 26 Jun 2018 16:21:49 +0000
-Message-ID: <42619.patch.71a8aafbb8a2@nixpkgs.nixlore.dev>
-In-Reply-To: <42619@nixpkgs.nixlore.dev>
-References: <42619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] configuration-hackage2nix: language-puppet
+Date: Tue, 26 Jun 2018 16:23:12 +0000
+Message-ID: <42612.c400375264@nixpkgs.nixlore.dev>
+In-Reply-To: <42612@nixpkgs.nixlore.dev>
+References: <42612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42619/commits/71a8aafbb8a287fc6f8a7403d6b2847d14598f59
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42612#issuecomment-400375264
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/block-io/default.nix       | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/block-io/default.nix
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42612&attempt_id=3b7d7e0b-701f-49fc-8328-4cf23d46d17e)
 
-diff --git a/pkgs/development/python-modules/block-io/default.nix b/pkgs/development/python-modules/block-io/default.nix
-new file mode 100644
-index 000000000000..c0df26143ec3
---- /dev/null
-+++ b/pkgs/development/python-modules/block-io/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchPypi, fetchpatch, buildPythonPackage, base58, ecdsa, pycryptodome, requests, six }:
-+
-+buildPythonPackage rec {
-+  pname = "block-io";
-+  version = "1.1.8";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "15468pvpcp41ly7kjpmikpyi4av57d9zhf5j1v01j78r1xqqk56g";
-+  };
-+
-+  propagatedBuildInputs = [
-+    base58
-+    ecdsa
-+    pycryptodome
-+    requests
-+    six
-+  ];
-+
-+  # Tests needs a BlockIO API key to run properly
-+  # https://github.com/BlockIo/block_io-python/blob/79006bc8974544b70a2d8e9f19c759941d32648e/test.py#L18
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Integrate Bitcoin, Dogecoin and Litecoin in your Python applications using block.io";
-+    homepage = https://github.com/BlockIo/block_io-python;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ nyanloutre ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 940c832afa2c..4e488cfd2947 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1095,6 +1095,8 @@ in {
-   };
- 
-   blessed = callPackage ../development/python-modules/blessed {};
-+  
-+  block-io = callPackage ../development/python-modules/block-io {};
- 
-   # Build boost for this specific Python version
-   # TODO: use separate output for libboost_python.so
+Attempted: haskellPackages.language-puppet
+
+Partial log (click to expand)
+```
+Randomized with seed 403001713
+
+Finished in 0.2100 seconds
+6 examples, 2 failures
+Test suite simpletest: FAIL
+Test suite logged to: dist/test/filecache-0.3.2-simpletest.log
+0 of 1 test suites (0 of 1 test cases) passed.
+builder for '/nix/store/hljz51n2f6jj2d8pl386i4jb4mdlrn9n-filecache-0.3.2.drv' failed with exit code 1
+cannot build derivation '/nix/store/djvfpzzabi1qp15lz6laipzg5ql1z1x6-language-puppet-1.3.18.drv': 2 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/djvfpzzabi1qp15lz6laipzg5ql1z1x6-language-puppet-1.3.18.drv' failed
+```
