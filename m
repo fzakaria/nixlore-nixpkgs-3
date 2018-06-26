@@ -1,33 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phonon-backend-vlc: use qt5 by default
-Date: Tue, 26 Jun 2018 15:56:33 +0000
-Message-ID: <42586.c400364216@nixpkgs.nixlore.dev>
-In-Reply-To: <42586@nixpkgs.nixlore.dev>
-References: <42586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix darwin
+Date: Tue, 26 Jun 2018 15:59:18 +0000
+Message-ID: <42609.c400365512@nixpkgs.nixlore.dev>
+In-Reply-To: <42609@nixpkgs.nixlore.dev>
+References: <42609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42586#issuecomment-400364216
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42609#issuecomment-400365512
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42586&attempt_id=50b07816-c435-4aea-96fa-00f5973f5ec5)
+Oh that's not good. You're not allowed to use Command Line Tools in Nixpkgs due to licensing issues. We unfortunately do not have a good sandbox available to enforce this. (/cc @copumpkin @lnl7)
 
-Attempted: phonon-backend-vlc
-
-The following builds were skipped because they don't evaluate on x86_64-linux: tomahawk
-
-Partial log (click to expand)
-```
-  /nix/store/by6ig6vbh5mxi0c1vn0di8yzdbjw8cp1-phonon-qt4-4.10.1
-  /nix/store/hyzrxs72s2jm8yrv4s5b1vqh9xhz7xbg-qt-4.8.7
-  /nix/store/n24l6mq9sp8ihr74v50gcjwimbyc94dk-phonon-backend-vlc-qt4-0.10.1
-  /nix/store/q4rp5lgzhxwvh1bd43dvjpmlm0vmhnwa-gst-plugins-base-0.10.36
-copying path '/nix/store/05qw4g70cm9crmcjy40qx4kac5add2kb-gstreamer-0.10.36' from 'https://cache.nixos.org'...
-copying path '/nix/store/q4rp5lgzhxwvh1bd43dvjpmlm0vmhnwa-gst-plugins-base-0.10.36' from 'https://cache.nixos.org'...
-copying path '/nix/store/hyzrxs72s2jm8yrv4s5b1vqh9xhz7xbg-qt-4.8.7' from 'https://cache.nixos.org'...
-copying path '/nix/store/by6ig6vbh5mxi0c1vn0di8yzdbjw8cp1-phonon-qt4-4.10.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/n24l6mq9sp8ihr74v50gcjwimbyc94dk-phonon-backend-vlc-qt4-0.10.1' from 'https://cache.nixos.org'...
-/nix/store/n24l6mq9sp8ihr74v50gcjwimbyc94dk-phonon-backend-vlc-qt4-0.10.1
-```
+Can someone mark this as broken until we can figure out a pure solution? Bazel should let us build without an Xcode SDK, which would be very much preferred. If not possible, we should try passing in ```xcbuild``` which has the fake SDK that I made.
