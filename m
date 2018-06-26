@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcircuit: 3.9.73 -> 3.10.10
-Date: Tue, 26 Jun 2018 13:38:04 +0000
-Message-ID: <42418.c400311707@nixpkgs.nixlore.dev>
-In-Reply-To: <42418@nixpkgs.nixlore.dev>
-References: <42418@nixpkgs.nixlore.dev>
+Subject: Re: Systemd units associated with packages don't get picked up
+Date: Tue, 26 Jun 2018 13:39:55 +0000
+Message-ID: <42434.c400312300@nixpkgs.nixlore.dev>
+In-Reply-To: <42434@nixpkgs.nixlore.dev>
+References: <42434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42418#issuecomment-400311707
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42434#issuecomment-400312300
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a possible solution, I can just blacklist this package from automatic updates entirely. @spacefrogg Do you want me to do that?
+Related: https://github.com/NixOS/nixpkgs/issues/19110
