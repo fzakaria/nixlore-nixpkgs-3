@@ -1,75 +1,73 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] ocamlPackages.ocp-indent: remove at 1.5.2
-Date: Tue, 26 Jun 2018 20:24:58 +0000
-Message-ID: <42630.patch.ed1bbae4db88@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] ocamlPackages.cmdliner: remove at 0.9.8
+Date: Tue, 26 Jun 2018 20:24:59 +0000
+Message-ID: <42630.patch.c647ca818032@nixpkgs.nixlore.dev>
 In-Reply-To: <42630@nixpkgs.nixlore.dev>
 References: <42630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42630/commits/ed1bbae4db882ed42e349dd7a8a84de535493108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42630/commits/c647ca8180326f6c8687a6b1d7fde6bda8657184
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/ocaml/ocp-indent/1.5.2.nix          | 37 -------------------
- pkgs/top-level/ocaml-packages.nix             |  1 -
- 2 files changed, 38 deletions(-)
- delete mode 100644 pkgs/development/tools/ocaml/ocp-indent/1.5.2.nix
+ .../ocaml-modules/cmdliner/0.9.nix            | 34 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/cmdliner/0.9.nix
 
-diff --git a/pkgs/development/tools/ocaml/ocp-indent/1.5.2.nix b/pkgs/development/tools/ocaml/ocp-indent/1.5.2.nix
+diff --git a/pkgs/development/ocaml-modules/cmdliner/0.9.nix b/pkgs/development/ocaml-modules/cmdliner/0.9.nix
 deleted file mode 100644
-index 693ad70402f6..000000000000
---- a/pkgs/development/tools/ocaml/ocp-indent/1.5.2.nix
+index 345d56d21707..000000000000
+--- a/pkgs/development/ocaml-modules/cmdliner/0.9.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
--{ stdenv, fetchzip, ocaml, findlib, ocp-build, cmdliner }:
+@@ -1,34 +0,0 @@
+-{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opaline }:
 -
--let inherit (stdenv.lib) getVersion versionAtLeast; in
+-let
+-  pname = "cmdliner";
+-in
 -
--assert versionAtLeast (getVersion ocaml) "3.12.1";
--assert versionAtLeast (getVersion ocp-build) "1.99.6-beta";
--assert versionAtLeast "0.9.8" (getVersion cmdliner);
+-assert stdenv.lib.versionAtLeast ocaml.version "3.12";
 -
--stdenv.mkDerivation {
+-stdenv.mkDerivation rec {
 -
--  name = "ocp-indent-1.5.2";
+-  name = "ocaml-${pname}-${version}";
+-  version = "0.9.8";
 -
--  src = fetchzip {
--    url = "https://github.com/OCamlPro/ocp-indent/archive/1.5.2.tar.gz";
--    sha256 = "0ynv2yhm7akpvqp72pdabhddwr352s1k85q8m1khsvspgg1mkiqz";
+-  src = fetchurl {
+-    url = "http://erratique.ch/software/${pname}/releases/${pname}-${version}.tbz";
+-    sha256 = "0hdxlkgiwjml9dpaa80282a8350if7mc1m6yz2mrd7gci3fszykx";
 -  };
 -
--  nativeBuildInputs = [ ocp-build ];
+-  unpackCmd = "tar xjf $src";
+-  nativeBuildInputs = [ ocamlbuild opaline ];
+-  buildInputs = [ ocaml findlib ];
 -
--  buildInputs = [ ocaml findlib cmdliner ];
--
--  createFindlibDestdir = true;
--
--  preConfigure = "patchShebangs ./install.sh";
--
--  postInstall = ''
--    mv $out/lib/{ocp-indent,ocaml/${getVersion ocaml}/site-lib/}
--  '';
+-  configurePhase = "ocaml pkg/git.ml";
+-  buildPhase     = "ocaml pkg/build.ml native=true native-dynlink=true";
+-  installPhase   = "opaline -libdir $OCAMLFIND_DESTDIR";
 -
 -  meta = with stdenv.lib; {
--    homepage = http://typerex.ocamlpro.com/ocp-indent.html;
--    description = "A customizable tool to indent OCaml code";
--    license = licenses.gpl3;
+-    homepage = http://erratique.ch/software/cmdliner;
+-    description = "An OCaml module for the declarative definition of command line interfaces";
+-    license = licenses.bsd3;
 -    platforms = ocaml.meta.platforms or [];
--    maintainers = [ maintainers.jirkamarsik ];
+-    maintainers = [ maintainers.vbgl ];
 -  };
 -}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index c04b7e8e2f32..88aa7df63727 100644
+index 88aa7df63727..87e1cf907f52 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -497,7 +497,6 @@ let
-     ocp-build = callPackage ../development/tools/ocaml/ocp-build { };
+@@ -139,8 +139,6 @@ let
  
-     ocp-indent = callPackage ../development/tools/ocaml/ocp-indent { };
--    ocp-indent_1_5_2 = callPackage ../development/tools/ocaml/ocp-indent/1.5.2.nix { cmdliner = cmdliner_0_9; };
+     cil = callPackage ../development/ocaml-modules/cil { };
  
-     ocp-index = callPackage ../development/tools/ocaml/ocp-index { };
+-    cmdliner_0_9 = callPackage ../development/ocaml-modules/cmdliner/0.9.nix { };
+-
+     cmdliner = callPackage ../development/ocaml-modules/cmdliner { };
  
+     cohttp_p4 = callPackage ../development/ocaml-modules/cohttp/0.19.3.nix {
