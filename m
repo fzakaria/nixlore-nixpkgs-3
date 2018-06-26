@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atom-beta: fix build
-Date: Tue, 26 Jun 2018 18:11:07 +0000
-Message-ID: <42622.c400411391@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jun 2018 18:11:17 +0000
+Message-ID: <42622.c400411437@nixpkgs.nixlore.dev>
 In-Reply-To: <42622@nixpkgs.nixlore.dev>
 References: <42622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42622#issuecomment-400411391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42622#issuecomment-400411437
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42622&attempt_id=001d7247-2021-4847-b2e5-dd07c30d6d6a)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42622&attempt_id=ce04766b-5353-4565-a3db-015fc7992e69)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: atom, atom-beta
+The following builds were skipped because they don't evaluate on aarch64-linux: atom, atom-beta
 
 Partial log (click to expand)
 ```
