@@ -1,47 +1,31 @@
-From: "Jon Banafato" <jon@jonafato.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] albert: 0.14.15 -> 0.14.21
-Date: Tue, 26 Jun 2018 18:30:31 +0000
-Message-ID: <42626.patch.ecae5bf31c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <42626@nixpkgs.nixlore.dev>
-References: <42626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idrisPackages.bi: 2018-01-17 -> 2018-06-25
+Date: Tue, 26 Jun 2018 18:31:53 +0000
+Message-ID: <42621.c400417867@nixpkgs.nixlore.dev>
+In-Reply-To: <42621@nixpkgs.nixlore.dev>
+References: <42621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42626/commits/ecae5bf31c4d90492b9bc9a616cf3a139432d5cd
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42621#issuecomment-400417867
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Albert has a new release including several extensions and bug fixes.
-Additionally, this upgrade solves current QT build issues. See
-https://albertlauncher.github.io/news/ for the full changelog.
----
- pkgs/applications/misc/albert/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42621&attempt_id=ef0c4737-a994-417f-88eb-79e144ec3f29)
 
-diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index 250590d0d302..f16144f3befa 100644
---- a/pkgs/applications/misc/albert/default.nix
-+++ b/pkgs/applications/misc/albert/default.nix
-@@ -1,15 +1,18 @@
- { mkDerivation, lib, fetchFromGitHub, makeWrapper, qtbase,
-   qtdeclarative, qtsvg, qtx11extras, muparser, cmake, python3 }:
- 
-+let
-+  pname = "albert";
-+  version = "0.14.21";
-+in
- mkDerivation rec {
--  name    = "albert-${version}";
--  version = "0.14.15";
-+  name = "${pname}-${version}";
- 
-   src = fetchFromGitHub {
-     owner  = "albertlauncher";
-     repo   = "albert";
-     rev    = "v${version}";
--    sha256 = "1rjp0bmzs8b9blbxz3sfcanyhgmds882pf1g3jx5qp85y64j8507";
-+    sha256 = "16nk9krn1mwr0bh57viig9hizqyp3slna0qg7s5a736nsfxy226w";
-     fetchSubmodules = true;
-   };
- 
+Attempted: idrisPackages.bi
+
+Partial log (click to expand)
+```
+Installing Data/BizMod2/Bitwise/Pow2.ibc to /nix/store/741irmj04fwrhcc8rzzv1w03r4jj0pll-bi-2018-06-25/libs/bi/Data/BizMod2/Bitwise
+Installing Data/BizMod2/Bitwise/ZSExt.ibc to /nix/store/741irmj04fwrhcc8rzzv1w03r4jj0pll-bi-2018-06-25/libs/bi/Data/BizMod2/Bitwise
+Installing 00bi-idx.ibc to /nix/store/741irmj04fwrhcc8rzzv1w03r4jj0pll-bi-2018-06-25/libs/bi
+Leaving directory `./src'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/741irmj04fwrhcc8rzzv1w03r4jj0pll-bi-2018-06-25
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/741irmj04fwrhcc8rzzv1w03r4jj0pll-bi-2018-06-25
+checking for references to /build in /nix/store/741irmj04fwrhcc8rzzv1w03r4jj0pll-bi-2018-06-25...
+/nix/store/741irmj04fwrhcc8rzzv1w03r4jj0pll-bi-2018-06-25
+```
