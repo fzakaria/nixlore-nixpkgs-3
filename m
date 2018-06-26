@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: 0.5.1 -> 1.0.0
-Date: Tue, 26 Jun 2018 19:32:32 +0000
-Message-ID: <42624.c400435348@nixpkgs.nixlore.dev>
-In-Reply-To: <42624@nixpkgs.nixlore.dev>
-References: <42624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezord: 2.0.12 -> 2.0.14
+Date: Tue, 26 Jun 2018 19:32:42 +0000
+Message-ID: <42627.c400435399@nixpkgs.nixlore.dev>
+In-Reply-To: <42627@nixpkgs.nixlore.dev>
+References: <42627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42624#issuecomment-400435348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42627#issuecomment-400435399
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42624&attempt_id=cd5ca050-d0c0-4f88-8f53-c8422a6df10e)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42627&attempt_id=167abc66-a2b4-4c1b-8cf8-4f47d4d3aab9)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: dwm-status
+The following builds were skipped because they don't evaluate on x86_64-darwin: trezord
 
 Partial log (click to expand)
 ```
