@@ -1,41 +1,25 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idrisPackages.bi: 2018-01-17 -> 2018-06-25
-Date: Tue, 26 Jun 2018 16:41:47 +0000
-Message-ID: <42621.patch.9e322326d71a@nixpkgs.nixlore.dev>
-In-Reply-To: <42621@nixpkgs.nixlore.dev>
-References: <42621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix darwin
+Date: Tue, 26 Jun 2018 16:43:24 +0000
+Message-ID: <42609.c400383797@nixpkgs.nixlore.dev>
+In-Reply-To: <42609@nixpkgs.nixlore.dev>
+References: <42609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42621/commits/9e322326d71a3d398d3ec8f7615708a04ffffaca
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42609#issuecomment-400383797
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/idris-modules/bi.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Yes, it's only needed here though:
 
-diff --git a/pkgs/development/idris-modules/bi.nix b/pkgs/development/idris-modules/bi.nix
-index fb43fbf209bb..47a81a066769 100644
---- a/pkgs/development/idris-modules/bi.nix
-+++ b/pkgs/development/idris-modules/bi.nix
-@@ -8,15 +8,15 @@
- }:
- build-idris-package  {
-   name = "bi";
--  version = "2018-01-17";
-+  version = "2018-06-25";
- 
-   idrisDeps = [ prelude contrib pruviloj ];
- 
-   src = fetchFromGitHub {
-     owner = "sbp";
-     repo = "idris-bi";
--    rev = "8ab40bc482ca948ac0f6ffb5b4c545a73688dd3a";
--    sha256 = "1lra945q2d6anwzjs94srprqj867lrz66rsns08p8828vg55fv97";
-+    rev = "6bd90fb30b06ab02438efb5059e2fc699fdc7787";
-+    sha256 = "1px550spigl8k1m1r64mjrw7qjvipa43xy95kz1pb5ibmy84d6r3";
-   };
- 
-   meta = {
+https://github.com/bazelbuild/bazel/blob/dfa8dcde7388d0f57c2e2f21d96f388a566a4fb6/src/main/java/com/google/devtools/build/lib/exec/apple/XcodeLocalEnvProvider.java#L94
+
+conditional on the environment having an Xcode version override. Following the thread of that data through the code, I think it's originally set here:
+
+https://github.com/bazelbuild/bazel/blob/b0440164eda858fa0e14f623780a00b30e20ebf7/src/main/java/com/google/devtools/build/lib/rules/apple/AppleCommandLineOptions.java#L76
+
+so it's only necessary if you specify an Xcode version other than the currently selected default, and Bazel has to find where that Xcode is, so it runs the `xcode-locator` tool.
+
+So it's needed to run Bazel correctly in the general case, but it's not needed to run Bazel inside Nix, either during its own build and install phase or when used to build other derivations.
