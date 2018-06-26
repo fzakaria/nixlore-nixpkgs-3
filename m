@@ -1,27 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lief: init at 0.9.0
-Date: Tue, 26 Jun 2018 10:02:18 +0000
-Message-ID: <42565.rc198085892@nixpkgs.nixlore.dev>
-In-Reply-To: <42565.patch.7b4cf6b8e728@nixpkgs.nixlore.dev>
-References: <42565@nixpkgs.nixlore.dev> <42565.patch.7b4cf6b8e728@nixpkgs.nixlore.dev>
+Subject: Compile kernel modules with the same hardening settings as the kernel
+Date: Tue, 26 Jun 2018 10:18:26 +0000
+Message-ID: <42607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42565#discussion_r198085892
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42607
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
-> @@ -0,0 +1,14 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Library to Instrument Executable Formats";
-> +    homepage = https://lief.quarkslab.com/;
-> +    license = [ licenses.asl20 ];
-> +    platforms = platforms.linux;
-> +    maintainers = [ maintainers.lassulus ];
-> +  };
+In https://github.com/NixOS/nixpkgs/issues/39225 we saw a hard-to-trace ABI breakage between the kernel and an out-of-tree kernel module. The root cause was different hardeningDisable settings for the kernel and the out-of-tree module. I see no good reason for those hardening settings to be different.
 
-`meta` belongs outside the `fetchzip`, not in it.
+Other out-of-tree kernel modules also have wildly different hardening settings:
+```
+grep -r hardeningDisable /nix/nixpkgs/pkgs/os-specific-linux | handpicked-selection
+./acpi-call/default.nix:  hardeningDisable = [ "pic" ];
+./ati-drivers/default.nix:  hardeningDisable = [ "pic" "format" ];
+./beegfs/kernel-module.nix:  hardeningDisable = [ "fortify" "pic" "stackprotector" ];
+```                                                                         
+I don't want to see another weird ABI breaking in the future.
+
+We should unify all those hardening settings by inheriting from the kernel's hardening settings. We already do inherit stdenv from the kernel compilation run for module compilation, so the approach could be similar.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42607
