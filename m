@@ -1,16 +1,15 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update configuration-common.nix
-Date: Tue, 26 Jun 2018 20:48:39 +0000
-Message-ID: <42629.c400457126@nixpkgs.nixlore.dev>
-In-Reply-To: <42629@nixpkgs.nixlore.dev>
-References: <42629@nixpkgs.nixlore.dev>
+Subject: Re: generated/options-db.xml parse error
+Date: Tue, 26 Jun 2018 20:57:22 +0000
+Message-ID: <42578.c400459697@nixpkgs.nixlore.dev>
+In-Reply-To: <42578@nixpkgs.nixlore.dev>
+References: <42578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42629#issuecomment-400457126
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42578#issuecomment-400459697
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 Thanks! In the `shake`example, doCheck is always `false` isn't ? So I guess in my case it would be:
-`filecache = overrideCabal super.filecache(drv: { doCheck = !pkgs.stdenv.isDarwin; });`.
+@Chiiruno If it occurs again, I ended up working around it temporarily by setting `services.nixosManual.enable = false;`
