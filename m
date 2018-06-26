@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phonon-backend-vlc: use qt5 by default
-Date: Tue, 26 Jun 2018 11:30:06 +0000
-Message-ID: <42586.c400274426@nixpkgs.nixlore.dev>
-In-Reply-To: <42586@nixpkgs.nixlore.dev>
-References: <42586@nixpkgs.nixlore.dev>
+Subject: How to clone private repos at evaluation time?
+Date: Tue, 26 Jun 2018 11:31:07 +0000
+Message-ID: <42608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42586#issuecomment-400274426
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42608
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42586&attempt_id=7154e866-2d30-42a5-bc0b-50888c4d973a)
+This is a write-up of a question I had, I will answer it myself below.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: libsForQt5.phonon-backend-vlc, minitube
+Some articles (like [this one](https://www.mpscholten.de/nixos/2016/07/07/private-github-repositories-and-nixos.html)) describe how to use private source code repositories in nix, e.g. with `fetchgitPrivate`.
 
-Partial log (click to expand)
-```
+The problem with this approach is that you have to give the `nixbld*` nix-daemon unix users access to an SSH key with which they can clone the private repo.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+This doesn't work well if you just want to use your local user credentials (e.g. `ssh-agent`) to provide access to the repo.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+Is there a way to clone at evaluation time, so that the SSH-agent works nicely?
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42608
