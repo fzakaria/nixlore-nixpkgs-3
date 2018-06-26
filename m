@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezord: 2.0.12 -> 2.0.14
-Date: Tue, 26 Jun 2018 18:55:18 +0000
-Message-ID: <42627.c400424841@nixpkgs.nixlore.dev>
-In-Reply-To: <42627@nixpkgs.nixlore.dev>
-References: <42627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwm-status: 0.5.1 -> 1.0.0
+Date: Tue, 26 Jun 2018 18:55:22 +0000
+Message-ID: <42624.c400424859@nixpkgs.nixlore.dev>
+In-Reply-To: <42624@nixpkgs.nixlore.dev>
+References: <42624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42627#issuecomment-400424841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42624#issuecomment-400424859
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42627&attempt_id=f6558772-cc45-4df2-8e36-9be4094dbd9b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42624&attempt_id=390e298d-914e-4760-9254-c1235e49bd39)
 
-Attempted: trezord
+Attempted: dwm-status
 
 Partial log (click to expand)
 ```
+installing
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0
+shrinking /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0/bin/.dwm-status-wrapped
 strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/slqqw6ihy9ahcc4d0f2j6r1xhpxlhqh2-trezord-go-2.0.14
-/nix/store/slqqw6ihy9ahcc4d0f2j6r1xhpxlhqh2-trezord-go-2.0.14/share/go/src/github.com/trezor/trezord-go/release/linux/release.sh: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/slqqw6ihy9ahcc4d0f2j6r1xhpxlhqh2-trezord-go-2.0.14/share/go/src/github.com/trezor/trezord-go/release/macos/flat-install/install.pkg/scripts/postinstall: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/slqqw6ihy9ahcc4d0f2j6r1xhpxlhqh2-trezord-go-2.0.14/share/go/src/github.com/trezor/trezord-go/release/macos/flat-install/install.pkg/scripts/preinstall: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/slqqw6ihy9ahcc4d0f2j6r1xhpxlhqh2-trezord-go-2.0.14/share/go/src/github.com/trezor/trezord-go/release/macos/flat-uninstall/uninstall.pkg/scripts/postinstall: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/slqqw6ihy9ahcc4d0f2j6r1xhpxlhqh2-trezord-go-2.0.14/share/go/src/github.com/trezor/trezord-go/release/macos/release.sh: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/slqqw6ihy9ahcc4d0f2j6r1xhpxlhqh2-trezord-go-2.0.14/share/go/src/github.com/trezor/trezord-go/release/windows/release.sh: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/slqqw6ihy9ahcc4d0f2j6r1xhpxlhqh2-trezord-go-2.0.14...
-/nix/store/lybjmd4a3xi6m02k62ianl4jf3a328x3-trezord-go-2.0.14-bin
+stripping (with command strip and flags -S) in /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0/bin
+patching script interpreter paths in /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0
+checking for references to /build in /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0...
+/nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0
 ```
