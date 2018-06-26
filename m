@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmvg: 1.1 -> 1.3
-Date: Tue, 26 Jun 2018 05:32:03 +0000
-Message-ID: <42589.c400183920@nixpkgs.nixlore.dev>
-In-Reply-To: <42589@nixpkgs.nixlore.dev>
-References: <42589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resolvconf.conf: Remove forced NSCD service restart
+Date: Tue, 26 Jun 2018 05:33:11 +0000
+Message-ID: <42569.r131869365@nixpkgs.nixlore.dev>
+In-Reply-To: <42569@nixpkgs.nixlore.dev>
+References: <42569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42589#issuecomment-400183920
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42569#pullrequestreview-131869365
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42589&attempt_id=0d93ab8d-6c23-4c5a-b800-06f237a3428d)
+Approved.
 
-The following builds were skipped because they don't evaluate on x86_64-linux: openmvg
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
