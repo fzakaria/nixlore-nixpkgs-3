@@ -1,13 +1,13 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dwarf-fortress: 0.44.10 -> 0.44.11
-Date: Tue, 26 Jun 2018 01:06:04 +0000
-Message-ID: <42554.rc197986640@nixpkgs.nixlore.dev>
+Date: Tue, 26 Jun 2018 01:12:31 +0000
+Message-ID: <42554.rc197987478@nixpkgs.nixlore.dev>
 In-Reply-To: <42554.rc197968408@nixpkgs.nixlore.dev>
 References: <42554@nixpkgs.nixlore.dev> <42554.rc197968408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42554#discussion_r197986640
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42554#discussion_r197987478
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  dfVersion = "0.44.10";
 > +  dfVersion = "0.44.11";
 
-Good catch, was wondering why I needed to do that. Thought it was just assurance that all the versions are the same (which they aren't between now and the time dfhack gets updated)
+Oh nevermind it wouldn't effect the hash. I thought this was "version"
