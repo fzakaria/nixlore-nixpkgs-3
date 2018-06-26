@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: 0.5.1 -> 1.0.0
-Date: Tue, 26 Jun 2018 18:55:22 +0000
-Message-ID: <42624.c400424859@nixpkgs.nixlore.dev>
-In-Reply-To: <42624@nixpkgs.nixlore.dev>
-References: <42624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] atom, atom-beta: nicer fix for #42618
+Date: Tue, 26 Jun 2018 18:58:53 +0000
+Message-ID: <42628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42624#issuecomment-400424859
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42628
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42624&attempt_id=390e298d-914e-4760-9254-c1235e49bd39)
+###### Motivation for this change
 
-Attempted: dwm-status
+https://github.com/NixOS/nixpkgs/pull/42622#issuecomment-400421680
 
-Partial log (click to expand)
-```
-installing
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0
-shrinking /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0/bin/.dwm-status-wrapped
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0/bin
-patching script interpreter paths in /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0
-checking for references to /build in /nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0...
-/nix/store/zvjskfyr5y4mb38gan6567rjcsp2zycd-dwm-status-1.0.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42628
+base-commit: 352995d79b9fac78c7414a8c880662892ed495cc
