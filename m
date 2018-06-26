@@ -1,15 +1,24 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: fix darwin
-Date: Tue, 26 Jun 2018 11:47:25 +0000
-Message-ID: <42609.c400278404@nixpkgs.nixlore.dev>
-In-Reply-To: <42609@nixpkgs.nixlore.dev>
-References: <42609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add saml2aws package
+Date: Tue, 26 Jun 2018 11:50:24 +0000
+Message-ID: <42605.rc198113305@nixpkgs.nixlore.dev>
+In-Reply-To: <42605.patch.57183eef638c@nixpkgs.nixlore.dev>
+References: <42605@nixpkgs.nixlore.dev> <42605.patch.57183eef638c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42609#issuecomment-400278404
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42605#discussion_r198113305
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice to figure out why this isn't passing on CI so we could get it checked.
+> diff --git a/pkgs/tools/security/saml2aws/default.nix b/pkgs/tools/security/saml2aws/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+> +  name = "saml2aws-${version}";
+> +  version = "2.6.1";
+> +  rev = "v${version}";
+
+`rev` does not need to be an attribute of the derivation, only on the `src`.
