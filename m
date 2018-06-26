@@ -1,43 +1,80 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipit-gtk3: init at 20180725
-Date: Tue, 26 Jun 2018 02:04:20 +0000
-Message-ID: <42598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipit-gtk3: init at 20180725
+Date: Tue, 26 Jun 2018 02:04:21 +0000
+Message-ID: <42598.patch.f9a2f894b624@nixpkgs.nixlore.dev>
+In-Reply-To: <42598@nixpkgs.nixlore.dev>
+References: <42598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42598/commits/f9a2f894b624294a1baa879ef446595f5e77108d
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current version of clipit, hosted from
-
-https://github.com/CristianHenzel/ClipIt
-
-doesn't work with current versions of gtk3, which is why this is pointed to my fork.
-
-This seems to build without the maintainer statement from:
-
-https://github.com/NixOS/nixpkgs/pull/41876
-
-although it shoudl really depend on it.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS N/A
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/misc/clipit-gtk3/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/misc/clipit-gtk3/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42598
-base-commit: c16eb044257d10f979d9cd332eb979872471589e
+diff --git a/pkgs/applications/misc/clipit-gtk3/default.nix b/pkgs/applications/misc/clipit-gtk3/default.nix
+new file mode 100644
+index 000000000000..1c663b00da72
+--- /dev/null
++++ b/pkgs/applications/misc/clipit-gtk3/default.nix
+@@ -0,0 +1,41 @@
++{ fetchFromGitHub
++, autoconf
++, automake
++, stdenv
++, intltool
++, pkgconfig
++, gtk3
++, xdotool
++, hicolor-icon-theme
++, libappindicator-gtk3
++}:
++
++stdenv.mkDerivation rec {
++  name = "clipit-${version}";
++  version = "50d983514386029a1f133187902084b753458f32";
++
++  src = fetchFromGitHub {
++    owner = "IvanMalison";
++    repo = "ClipIt";
++    rev = version;
++    sha256 = "1d52zjnxmcp2kr4wvq2yn9fhr61v9scp91fxfvasvz5m7k1zagdn";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [
++      autoconf automake intltool gtk3 xdotool hicolor-icon-theme
++      libappindicator-gtk3
++    ];
++
++  preConfigure = "./autogen.sh";
++  configureFlags = ["--with-gtk3" "--enable-appindicator"];
++  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
++
++  meta = with stdenv.lib; {
++    description = "Lightweight GTK+ Clipboard Manager";
++    homepage    = "http://clipit.rspwn.com";
++    maintainers = with stdenv.lib.maintainers; [ imalison ];
++    license     = licenses.gpl3;
++    platforms   = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cae3fa291da..b606cb8bdfb7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15324,6 +15324,8 @@ with pkgs;
+ 
+   clipit = callPackage ../applications/misc/clipit { };
+ 
++  clipit-gtk3 = callPackage ../applications/misc/clipit-gtk3 { };
++
+   cloud-print-connector = callPackage ../servers/cloud-print-connector { };
+ 
+   clp = callPackage ../applications/science/math/clp { };
