@@ -1,34 +1,39 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pynac: 0.7.21 -> 0.7.22
-Date: Wed, 27 Jun 2018 12:18:32 +0000
-Message-ID: <42650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pynac: 0.7.21 -> 0.7.22
+Date: Wed, 27 Jun 2018 12:18:33 +0000
+Message-ID: <42650.patch.06609ca53b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <42650@nixpkgs.nixlore.dev>
+References: <42650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42650/commits/06609ca53b7f7a616d3f0a74bec2fb8f43cd572b
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor version bump.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/pynac/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42650
-base-commit: b97b0300f6b612640b3750811005d76ab313e79e
+diff --git a/pkgs/applications/science/math/pynac/default.nix b/pkgs/applications/science/math/pynac/default.nix
+index a3ff0d6d0f1e..1a059aeb1670 100644
+--- a/pkgs/applications/science/math/pynac/default.nix
++++ b/pkgs/applications/science/math/pynac/default.nix
+@@ -9,14 +9,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.21";
++  version = "0.7.22";
+   name = "pynac-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "pynac";
+     repo = "pynac";
+     rev = "pynac-${version}";
+-    sha256 = "072mdziyx52y0knxjf2hs6nab36bckkanp7g6ff6qiy4fm0v8q04";
++    sha256 = "1ribm5vpbgsja4hbca1ckw4ln9kjkv608aaqsvxxvbs4z76ys6yi";
+   };
+ 
+   buildInputs = [
