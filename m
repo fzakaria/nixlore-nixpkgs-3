@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redo: 1.2 -> 1.3
-Date: Wed, 27 Jun 2018 22:36:31 +0000
-Message-ID: <42681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redo: 1.2 -> 1.3
+Date: Wed, 27 Jun 2018 22:36:32 +0000
+Message-ID: <42681.patch.7735d92c2a64@nixpkgs.nixlore.dev>
+In-Reply-To: <42681@nixpkgs.nixlore.dev>
+References: <42681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42681/commits/7735d92c2a641e541a29831088b1a51f843a4490
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,24 @@ These checks were done:
 - found 1.3 with grep in /nix/store/vn68xm8zhynjkr2fwy9kqsl6018gdpxx-redo-1.3
 - directory tree listing: https://gist.github.com/84977503f6853a878440094f1cbc80bf
 - du listing: https://gist.github.com/d612673ea44c5055de7d93cbb8e63acc
-
-
-meta.description for redo is: '"A system for building target files from source files"'.
-
-cc @vrthra for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7735d92c2a641e541a29831088b1a51f843a4490 && nix-shell --pure -I nixpkgs=. -p redo
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42681
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/development/tools/build-managers/redo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/redo/default.nix b/pkgs/development/tools/build-managers/redo/default.nix
+index 8063b6747666..bd0562463fd7 100644
+--- a/pkgs/development/tools/build-managers/redo/default.nix
++++ b/pkgs/development/tools/build-managers/redo/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, fetchurl, perl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "redo-1.2";
++  name = "redo-1.3";
+   src = fetchurl {
+     url = "https://jdebp.eu./Repository/freebsd/${name}.tar.gz";
+-    sha256 = "0qr8plllxfn32r4rgnalzlhcs3b4l8a4ga8ig9v8i5iy1qnfhqnf";
++    sha256 = "1yx7nd59s01j096hr1zbnbx6mvd6ljzd4vgawh7p2l644jgwj70r";
+   };
+ 
+   nativeBuildInputs = [ perl /* for pod2man */ ];
