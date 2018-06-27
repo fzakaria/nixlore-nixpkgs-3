@@ -1,105 +1,36 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?IPFS:_cannot_change_owner_and_permissions_of_=E2=80=98/ipns?= =?utf-8?q?=E2=80=99?=
-Date: Wed, 27 Jun 2018 20:17:49 +0000
-Message-ID: <42672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cmrt, vaapi-intel-hybrid, vaapiIntel: init at 1.0.6, init at 1.0.2, add enableHybridCodec option
+Date: Wed, 27 Jun 2018 20:20:29 +0000
+Message-ID: <42673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42672
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42673
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-`nixos-rebuild switch --upgrade` ended with:
+Adds the Intel hybrid VAAPI driver to enable partially-accelerated VP9 decoding on Westmere through Skylake architectures.
 
->Job for ipfs-init.service failed because the control process exited with error code.
+Adds a flag to enable the hybrid driver to `vaapiIntel`, as the benefits are hardware-dependent.
 
-```
-warning: the following units failed: ipfs-init.service
+###### Things done
 
-● ipfs-init.service - IPFS Initializer
-   Loaded: loaded (/nix/store/v2m1iki7x7jsr5ahmw3zz1fhp5hj6bw2-unit-ipfs-init.service/ipfs-init.service; linked; vendor preset: enabled)
-   Active: failed (Result: exit-code) since Wed 2018-06-27 21:46:52 CEST; 1s ago
-  Process: 24718 ExecStartPre=/nix/store/qmfd1sr96f58lvssjs49j6pz4xd028fz-unit-script/bin/ipfs-init-pre-start (code=exited, status=1/FAILURE)
- Main PID: 928 (code=exited, status=0/SUCCESS)
-      CPU: 11ms
-
-Jun 27 21:46:52 nas systemd[1]: Starting IPFS Initializer...
-Jun 27 21:46:52 nas ipfs-init-pre-start[24718]: install: cannot change owner and permissions of ‘/ipns’: Transport endpoint is not connected
-Jun 27 21:46:52 nas systemd[1]: ipfs-init.service: Control process exited, code=exited status=1
-Jun 27 21:46:52 nas systemd[1]: ipfs-init.service: Failed with result 'exit-code'.
-Jun 27 21:46:52 nas systemd[1]: Failed to start IPFS Initializer.
-Jun 27 21:46:52 nas systemd[1]: ipfs-init.service: Consumed 11ms CPU time
-warning: error(s) occurred while switching to the new configuration
-```
-
-```
-[root@nas:~]# ll /
-ls: cannot access '/ipns': Transport endpoint is not connected
-total 68
-...
-d--x--x--x   1 root    root      0 Jun 27 22:00 ipfs
-d?????????   ? ?       ?         ?            ? ipns
-```
-
-(ipfs.service was sucessfully restarted and runs)
-
-I stopped ipfs.service and tried to delete /ipns
-
-```
-[root@nas:~]# rm -rf /ipns 
-rm: cannot remove '/ipns': Is a directory
-
-[root@nas:~]# rmdir /ipns 
-rmdir: failed to remove '/ipns': Device or resource busy
-
-umount -l /ipns
-```
-that worked in the end. permissions back normal:
-
-```
-[root@nas:~]# ll /
-total 76
-drwxr-xr-x   2 root    root   4096 Jun 27 21:46 bin
-drwx------   3 root    root   4096 Dec 13  2017 boot
-drwxr-xr-x   1 root    root     74 Jun 19  2017 data
-drwxr-xr-x  19 root    root   3760 May  8 06:32 dev
-drwxr-xr-x  20 root    root   4096 Jun 27 21:46 etc
-drwxr-xr-x   3 root    root   4096 Jun 18  2017 home
-drwxr-xr-x   2 ipfs    ipfs   4096 Nov 26  2017 ipfs
-drwxr-xr-x   2 ipfs    ipfs   4096 Nov 26  2017 ipns
-...
-```
-
-I can start IPFS again:
-
-```
-systemctl start ipfs-init.service
-systemctl start ipfs.service
-```
-
-maybe related to https://github.com/ipfs/go-ipfs/issues/5111
-
-had it on all (2) systems where i have ipfs running.
-
-cc @elitak @mguentner
-
-### Steps to reproduce
-
-1. have ipfs service configured
-2. `nixos-rebuild switch --upgrade`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.38, NixOS, 18.03.132768.94d80eb7247 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03.132768.94d80eb7247"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42672
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42673
+base-commit: fce8f26af6ef8209c7d282938e9457438746841b
