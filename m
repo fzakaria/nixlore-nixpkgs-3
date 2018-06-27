@@ -1,19 +1,24 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_IPFS:_cannot_change_owner_and_permissions_of_=E2=80=98/ipns?= =?utf-8?q?=E2=80=99?=
-Date: Wed, 27 Jun 2018 21:04:45 +0000
-Message-ID: <42672.c400828612@nixpkgs.nixlore.dev>
-In-Reply-To: <42672@nixpkgs.nixlore.dev>
-References: <42672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cmrt, vaapi-intel-hybrid, vaapiIntel: init at 1.0.6, init at 1.0.2, add enableHybridCodec option
+Date: Wed, 27 Jun 2018 21:05:44 +0000
+Message-ID: <42673.c400828875@nixpkgs.nixlore.dev>
+In-Reply-To: <42673@nixpkgs.nixlore.dev>
+References: <42673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42672#issuecomment-400828612
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42673#issuecomment-400828875
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see 2 fixes for this:
-  1. Move or otherwise make conditional the `install` lines in `pre-start`
-  2. Change the systemd unit dependencies to have `ipfs` stop before `ipfs-init` runs, the start up again after during a rebuild.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42673&attempt_id=c0cb5c1f-17ca-4ea2-aa13-eebf8289aae9)
 
-I'll have to review the docs on systemd unit deps.
+Attempted: cmrt, vaapi-intel-hybrid, vaapiIntel
+
+Partial log (click to expand)
+```
+/nix/store/qd8vrrsp14lqlydsmh0qnapsik8vlkdx-cmrt-1.0.6
+/nix/store/z926n3f2nlnbysdihzsl4cpx1c0w5x2w-intel-hybrid-driver-1.0.2
+/nix/store/3x9pcnv2nxipiigan0pk01f7khv6vnwj-intel-vaapi-driver-2.1.0
+```
