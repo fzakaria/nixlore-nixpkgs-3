@@ -1,21 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install any package: unexpected $undefined error
-Date: Wed, 27 Jun 2018 15:18:07 +0000
-Message-ID: <42642.c400712660@nixpkgs.nixlore.dev>
-In-Reply-To: <42642@nixpkgs.nixlore.dev>
-References: <42642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 5.1.4 -> 5.2.0, replace hard coded version
+Date: Wed, 27 Jun 2018 15:18:50 +0000
+Message-ID: <42653.merged.1530112730@nixpkgs.nixlore.dev>
+In-Reply-To: <42653@nixpkgs.nixlore.dev>
+References: <42653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42642#issuecomment-400712660
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42653
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixpkgs has a "minimum version" but that's currently set to "1.11" apparently.
-
-Not sure who to ping on this, so @NixOS/nix-core I suppose (sorry):
-* Should this be `1.11.14` (which might not be the precise version needed)
-* Should this be `2.0`?
-
-Anyway sorry for the problems @smaret hopefully we'll get a)you in a working state soon and/or b)start producing a more reasonable error message when trying to use a much-too-old Nix on recent Nixpkgs.
+Merged into master as 14ca98e51e41dfa919f27a550b44d323f2d9900b.
