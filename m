@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] safeeyes: 2.0.5 -> 2.0.6
-Date: Wed, 27 Jun 2018 20:11:13 +0000
-Message-ID: <42671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] safeeyes: 2.0.5 -> 2.0.6
+Date: Wed, 27 Jun 2018 20:11:14 +0000
+Message-ID: <42671.patch.a3a31fcb22f2@nixpkgs.nixlore.dev>
+In-Reply-To: <42671@nixpkgs.nixlore.dev>
+References: <42671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42671/commits/a3a31fcb22f2714ac517805897d55ffcfe7d47e8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,26 @@ These checks were done:
 - found 2.0.6 with grep in /nix/store/53h69rsf2wws7mdq1k7fq37crp4lx77y-safeeyes-2.0.6
 - directory tree listing: https://gist.github.com/505a88852b7a491f174c5ea908f29b0b
 - du listing: https://gist.github.com/84c95c9fa3f5e9999c04687baf8cdf77
-
-
-meta.description for safeeyes is: '"Protect your eyes from eye strain using this simple and beautiful, yet extensible break reminder. A Free and Open Source Linux alternative to EyeLeo"'.
-
-cc @srghma for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a3a31fcb22f2714ac517805897d55ffcfe7d47e8 && nix-shell --pure -I nixpkgs=. -p safeeyes
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42671
-base-commit: fd6830274156d6613ec053108fa4cc8ee8efead3
+ pkgs/applications/misc/safeeyes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/safeeyes/default.nix b/pkgs/applications/misc/safeeyes/default.nix
+index d216a695a3c5..e0c5946d564f 100644
+--- a/pkgs/applications/misc/safeeyes/default.nix
++++ b/pkgs/applications/misc/safeeyes/default.nix
+@@ -6,12 +6,12 @@ let inherit (python3Packages) python buildPythonApplication fetchPypi;
+ in buildPythonApplication rec {
+   name = "${pname}-${version}";
+   pname = "safeeyes";
+-  version = "2.0.5";
++  version = "2.0.6";
+   namePrefix = "";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1q52ncqn18wb3d42dzsm7lh301w6g053a685i1cnismvp86amvfl";
++    sha256 = "0s14pxicgq33srvhf6bvfq48wv3z4rlsmzkccz4ky9vh3gfx7zka";
+   };
+ 
+   buildInputs = [
