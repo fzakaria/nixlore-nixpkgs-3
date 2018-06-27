@@ -1,24 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmrt, vaapi-intel-hybrid, vaapiIntel: init at 1.0.6, init at 1.0.2, add enableHybridCodec option
-Date: Wed, 27 Jun 2018 21:05:44 +0000
-Message-ID: <42673.c400828875@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jun 2018 21:06:45 +0000
+Message-ID: <42673.c400829152@nixpkgs.nixlore.dev>
 In-Reply-To: <42673@nixpkgs.nixlore.dev>
 References: <42673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42673#issuecomment-400828875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42673#issuecomment-400829152
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42673&attempt_id=c0cb5c1f-17ca-4ea2-aa13-eebf8289aae9)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42673&attempt_id=85b6e307-24c8-4a9f-aeac-2d80c9b9d2c4)
 
-Attempted: cmrt, vaapi-intel-hybrid, vaapiIntel
+Attempted: cmrt, vaapi-intel-hybrid
+
+The following builds were skipped because they don't evaluate on aarch64-linux: vaapiIntel
 
 Partial log (click to expand)
 ```
-/nix/store/qd8vrrsp14lqlydsmh0qnapsik8vlkdx-cmrt-1.0.6
-/nix/store/z926n3f2nlnbysdihzsl4cpx1c0w5x2w-intel-hybrid-driver-1.0.2
-/nix/store/3x9pcnv2nxipiigan0pk01f7khv6vnwj-intel-vaapi-driver-2.1.0
+make[3]: *** [Makefile:851: libcmrt_la-debugger.lo] Error 1
+make[3]: Leaving directory '/build/cmrt-1.0.6/src'
+make[2]: *** [Makefile:1076: all-recursive] Error 1
+make[2]: Leaving directory '/build/cmrt-1.0.6/src'
+make[1]: *** [Makefile:591: all] Error 2
+make[1]: Leaving directory '/build/cmrt-1.0.6/src'
+make: *** [Makefile:433: all-recursive] Error 1
+builder for '/nix/store/v5a3f7pnfhc4bj7wraz0gdls92842dwv-cmrt-1.0.6.drv' failed with exit code 2
+cannot build derivation '/nix/store/kkr0nz8jj6cb7g9fmg26kvaaizygahxz-intel-hybrid-driver-1.0.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/kkr0nz8jj6cb7g9fmg26kvaaizygahxz-intel-hybrid-driver-1.0.2.drv', '/nix/store/v5a3f7pnfhc4bj7wraz0gdls92842dwv-cmrt-1.0.6.drv' failed
 ```
