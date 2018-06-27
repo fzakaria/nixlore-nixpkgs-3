@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pynac: 0.7.21 -> 0.7.22
-Date: Wed, 27 Jun 2018 12:42:42 +0000
-Message-ID: <42650.c400657978@nixpkgs.nixlore.dev>
-In-Reply-To: <42650@nixpkgs.nixlore.dev>
-References: <42650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] palp: restrict platforms to linux
+Date: Wed, 27 Jun 2018 12:50:16 +0000
+Message-ID: <42651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42650#issuecomment-400657978
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42651
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42650&attempt_id=2eb81afa-0005-483e-b8ff-e594ea9481f1)
+###### Motivation for this change
 
-Attempted: pynac
+The palp build fails on darwin (see https://github.com/NixOS/nixpkgs/pull/42633#issuecomment-400496270) and I don't own a darwin machine to debug it.
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22
-shrinking /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22/lib/libpynac.so.18.3.0
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22/lib
-patching script interpreter paths in /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22
-checking for references to /build in /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22...
-/nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42651
+base-commit: 75ce141a3587034b241253ea2c3b75c83e637790
