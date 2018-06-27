@@ -1,40 +1,45 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "timor" <timor.dd@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ceres-solver: clean up cmake configuration
-Date: Wed, 27 Jun 2018 16:16:30 +0000
-Message-ID: <42661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceres-solver: clean up cmake configuration
+Date: Wed, 27 Jun 2018 16:16:31 +0000
+Message-ID: <42661.patch.cf238303cf9f@nixpkgs.nixlore.dev>
+In-Reply-To: <42661@nixpkgs.nixlore.dev>
+References: <42661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42661/commits/cf238303cf9f2f1c5b353ea21a99e27f1c4b8117
 X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 No need to explicitely set cmakeFlags, specifying the eigen library in the
-build inputs should be enough.
-
-Also, packages that build against ceres-solver and also use the eigen library
-seem to be problematic.  For this reason, it should be propagated.
-
-###### Motivation for this change
-
-While writing a derivation for colmap, when pulling in eigen3_3 there, it complains about ceres-solver being built with a different version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+build inputs is enough.
 ---
+ pkgs/development/libraries/ceres-solver/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42661
-base-commit: b7c97e6267bbb382142d7b2c7ce149201bed576e
+diff --git a/pkgs/development/libraries/ceres-solver/default.nix b/pkgs/development/libraries/ceres-solver/default.nix
+index 1e2017ef0e7f..432e49c4354f 100644
+--- a/pkgs/development/libraries/ceres-solver/default.nix
++++ b/pkgs/development/libraries/ceres-solver/default.nix
+@@ -20,19 +20,13 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ glog ]
++  buildInputs = [ eigen glog ]
+     ++ stdenv.lib.optional (google-gflags != null) google-gflags;
+ 
+-  inherit eigen;
+-
+   doCheck = runTests;
+ 
+   checkTarget = "test";
+ 
+-  cmakeFlags = "
+-    -DEIGEN_INCLUDE_DIR=${eigen}/include/eigen3
+-  ";
+-
+   meta = with stdenv.lib; {
+     description = "C++ library for modeling and solving large, complicated optimization problems";
+     license = licenses.bsd3;
