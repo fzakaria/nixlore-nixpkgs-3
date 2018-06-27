@@ -1,15 +1,15 @@
-From: "imalsogreg" <imalsogreg@users.noreply.github.com>
+From: "jgillich" <jgillich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pHash: init at 0.9.4
-Date: Wed, 27 Jun 2018 15:14:00 +0000
-Message-ID: <42546.c400710911@nixpkgs.nixlore.dev>
-In-Reply-To: <42546@nixpkgs.nixlore.dev>
-References: <42546@nixpkgs.nixlore.dev>
+Subject: Re: sqlitebrowser not building
+Date: Wed, 27 Jun 2018 16:16:02 +0000
+Message-ID: <42320.c400736708@nixpkgs.nixlore.dev>
+In-Reply-To: <42320@nixpkgs.nixlore.dev>
+References: <42320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42546#issuecomment-400710911
-X-GitHub-Login: imalsogreg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42320#issuecomment-400736708
+X-GitHub-Login: jgillich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jb55 Hah, how embarrassing. I assumed the meta fields are checked by `nix build`, which is how I test locally before checking in. Fixed, and noted for next time!
+Until upstream fixes it we could probably patch around it: https://github.com/NixOS/nixpkgs/commit/05fd6a0c87b8e2dab3a36982a0ea2f06938446d6
