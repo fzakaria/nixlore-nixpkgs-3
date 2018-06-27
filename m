@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unvanquished-0.13.1 doesn't build
-Date: Sat, 23 Jun 2018 23:51:52 +0000
-Message-ID: <9781.closed.1529797912@nixpkgs.nixlore.dev>
-In-Reply-To: <9781@nixpkgs.nixlore.dev>
-References: <9781@nixpkgs.nixlore.dev>
+Subject: Re: Switch to systemd-networkd
+Date: Wed, 27 Jun 2018 20:36:35 +0000
+Message-ID: <10001.c400820603@nixpkgs.nixlore.dev>
+In-Reply-To: <10001@nixpkgs.nixlore.dev>
+References: <10001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9781
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10001#issuecomment-400820603
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@edolstra networkd supports wifi now
