@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pmd: 6.4.0 -> 6.5.0
-Date: Wed, 27 Jun 2018 23:34:11 +0000
-Message-ID: <42685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pmd: 6.4.0 -> 6.5.0
+Date: Wed, 27 Jun 2018 23:34:12 +0000
+Message-ID: <42685.patch.9091c0862052@nixpkgs.nixlore.dev>
+In-Reply-To: <42685@nixpkgs.nixlore.dev>
+References: <42685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42685/commits/9091c08620524676106a9397f4aa4d97e687ca7c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,23 +30,27 @@ These checks were done:
 - found 6.5.0 with grep in /nix/store/5h7bbvnfl6iqzpj4pqzv96x6xz349gch-pmd-6.5.0
 - directory tree listing: https://gist.github.com/1ef84c65860a67391267c809fcb5cc80
 - du listing: https://gist.github.com/309d9939074e63a6c6dcaf04f94312e9
-
-
-meta.description for pmd is: '"Scans Java source code and looks for potential problems"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 9091c08620524676106a9397f4aa4d97e687ca7c && nix-shell --pure -I nixpkgs=. -p pmd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42685
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/development/tools/analysis/pmd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/pmd/default.nix b/pkgs/development/tools/analysis/pmd/default.nix
+index e738d30543ed..78dd57789622 100644
+--- a/pkgs/development/tools/analysis/pmd/default.nix
++++ b/pkgs/development/tools/analysis/pmd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pmd-${version}";
+-  version = "6.4.0";
++  version = "6.5.0";
+ 
+   buildInputs = [ unzip ];
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pmd/pmd-bin-${version}.zip";
+-    sha256 = "17yjjmqcn1fy3bj73nh5i84yc7wappza612a0iwg0lqqn4yl7lyn";
++    sha256 = "10jdgps1ikx75ljp2gi76ff7payg28pmiy5y3vp17gg47mv991aw";
+   };
+ 
+   installPhase = ''
