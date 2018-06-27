@@ -1,34 +1,39 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml-top: 1.1.4 -> 1.1.5
-Date: Wed, 27 Jun 2018 18:31:29 +0000
-Message-ID: <42664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocaml-top: 1.1.4 -> 1.1.5
+Date: Wed, 27 Jun 2018 18:31:30 +0000
+Message-ID: <42664.patch.efc944a7411f@nixpkgs.nixlore.dev>
+In-Reply-To: <42664@nixpkgs.nixlore.dev>
+References: <42664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42664/commits/efc944a7411f34f8b339791f7e9d83fe297bd0df
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.06
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ocaml/ocaml-top/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42664
-base-commit: 249be1c56025e60af71397cd6e5d54626f89e98b
+diff --git a/pkgs/development/tools/ocaml/ocaml-top/default.nix b/pkgs/development/tools/ocaml/ocaml-top/default.nix
+index e7d8b163420c..744a136c9ef2 100644
+--- a/pkgs/development/tools/ocaml/ocaml-top/default.nix
++++ b/pkgs/development/tools/ocaml/ocaml-top/default.nix
+@@ -2,11 +2,12 @@
+ , ocamlPackages
+ , jbuilder }:
+ 
+-stdenv.mkDerivation {
+-  name = "ocaml-top-1.1.4";
++stdenv.mkDerivation rec {
++  version = "1.1.5";
++  name = "ocaml-top-${version}";
+   src = fetchzip {
+-    url = https://github.com/OCamlPro/ocaml-top/archive/1.1.4.tar.gz;
+-    sha256 = "1lmzjmnzsg8xdz0q5nm95zclihi9z80kzsalapg0s9wq0id8qm4j";
++    url = "https://github.com/OCamlPro/ocaml-top/archive/${version}.tar.gz";
++    sha256 = "1d4i6aanrafgrgk4mh154k6lkwk0b6mh66rykz33awlf5pfqd8yv";
+   };
+ 
+   buildInputs = [ ncurses jbuilder ]
