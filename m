@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tvbrowser-bin: init at 4.0.1
-Date: Wed, 27 Jun 2018 17:08:26 +0000
-Message-ID: <42620.c400759541@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jun 2018 17:27:45 +0000
+Message-ID: <42620.c400765495@nixpkgs.nixlore.dev>
 In-Reply-To: <42620@nixpkgs.nixlore.dev>
 References: <42620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42620#issuecomment-400759541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42620#issuecomment-400765495
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42620&attempt_id=7f6db33d-e7b7-4283-8dc6-6d05d9445d9e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42620&attempt_id=23daeb7e-1460-4ac7-bc64-db1c879ddef5)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tvbrowser-bin
+Attempted: tvbrowser-bin
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vcp38n0sq9yrxqwvrpd5p9jjv2sswna8-tvbrowser-bin-4.0.1
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vcp38n0sq9yrxqwvrpd5p9jjv2sswna8-tvbrowser-bin-4.0.1/bin
+patching script interpreter paths in /nix/store/vcp38n0sq9yrxqwvrpd5p9jjv2sswna8-tvbrowser-bin-4.0.1
+checking for references to /build in /nix/store/vcp38n0sq9yrxqwvrpd5p9jjv2sswna8-tvbrowser-bin-4.0.1...
+/nix/store/vcp38n0sq9yrxqwvrpd5p9jjv2sswna8-tvbrowser-bin-4.0.1
 ```
