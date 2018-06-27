@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pynac: 0.7.21 -> 0.7.22
-Date: Wed, 27 Jun 2018 12:39:39 +0000
-Message-ID: <42650.c400657197@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jun 2018 12:42:42 +0000
+Message-ID: <42650.c400657978@nixpkgs.nixlore.dev>
 In-Reply-To: <42650@nixpkgs.nixlore.dev>
 References: <42650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42650#issuecomment-400657197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42650#issuecomment-400657978
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42650&attempt_id=5ac9c654-7dab-41fe-a1f3-d13af3845870)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42650&attempt_id=2eb81afa-0005-483e-b8ff-e594ea9481f1)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: pynac
+Attempted: pynac
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22
+shrinking /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22/lib/libpynac.so.18.3.0
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22/lib
+patching script interpreter paths in /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22
+checking for references to /build in /nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22...
+/nix/store/4n8pfywfmhl5m5pmwk33xi4fji6gx17f-pynac-0.7.22
 ```
