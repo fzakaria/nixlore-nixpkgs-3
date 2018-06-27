@@ -1,86 +1,167 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] treewide: use killall
-Date: Wed, 27 Jun 2018 19:39:30 +0000
-Message-ID: <42669.patch.161414063fa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] generators: refactor toPLIST
+Date: Wed, 27 Jun 2018 19:39:31 +0000
+Message-ID: <42669.patch.d361371d236c@nixpkgs.nixlore.dev>
 In-Reply-To: <42669@nixpkgs.nixlore.dev>
 References: <42669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42669/commits/161414063fa9a87b61e5460c61ab1125c9e68e55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42669/commits/d361371d236c90bfb550e827124b5350deeadbda
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/syncthing-gtk/default.nix | 7 +++++--
- pkgs/servers/http/myserver/default.nix                 | 4 ++--
- pkgs/tools/misc/xfstests/default.nix                   | 9 ++++++---
- 3 files changed, 13 insertions(+), 7 deletions(-)
+ lib/generators.nix                           | 86 ++++++++++----------
+ pkgs/development/tools/xcbuild/platform.nix  | 10 +--
+ pkgs/development/tools/xcbuild/sdk.nix       |  4 +-
+ pkgs/development/tools/xcbuild/toolchain.nix |  2 +-
+ 4 files changed, 51 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/applications/networking/syncthing-gtk/default.nix b/pkgs/applications/networking/syncthing-gtk/default.nix
-index be574acc8c75..9d720bee05e7 100644
---- a/pkgs/applications/networking/syncthing-gtk/default.nix
-+++ b/pkgs/applications/networking/syncthing-gtk/default.nix
-@@ -1,4 +1,7 @@
--{ stdenv, fetchFromGitHub, fetchpatch, libnotify, librsvg, darwin, psmisc, gtk3, libappindicator-gtk3, substituteAll, syncthing, wrapGAppsHook, gnome3, buildPythonApplication, dateutil, pyinotify, pygobject3, bcrypt, gobjectIntrospection }:
-+{ stdenv, fetchFromGitHub, fetchpatch, libnotify, librsvg, killall
-+, gtk3, libappindicator-gtk3, substituteAll, syncthing, wrapGAppsHook
-+, gnome3, buildPythonApplication, dateutil, pyinotify, pygobject3
-+, bcrypt, gobjectIntrospection }:
+diff --git a/lib/generators.nix b/lib/generators.nix
+index aab4498f9c64..143329815837 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -176,51 +176,51 @@ rec {
+     else abort "toPretty: should never happen (v = ${v})";
  
- buildPythonApplication rec {
-   version = "0.9.4";
-@@ -35,7 +38,7 @@ buildPythonApplication rec {
-     })
-     (substituteAll {
-       src = ./paths.patch;
--      killall = "${if stdenv.isDarwin then darwin.shell_cmds else psmisc}/bin/killall";
-+      killall = "${killall}/bin/killall";
-       syncthing = "${syncthing}/bin/syncthing";
-     })
-   ];
-diff --git a/pkgs/servers/http/myserver/default.nix b/pkgs/servers/http/myserver/default.nix
-index fa3b57a0b22e..a18ac202a4a2 100644
---- a/pkgs/servers/http/myserver/default.nix
-+++ b/pkgs/servers/http/myserver/default.nix
-@@ -1,5 +1,5 @@
- { lib, fetchurl, stdenv, libgcrypt, libevent, libidn, gnutls
--, libxml2, zlib, guile, texinfo, cppunit, psmisc }:
-+, libxml2, zlib, guile, texinfo, cppunit, killall }:
+   # PLIST handling
+-
+-  toPLIST = x: ''
++  toPLIST = {}: v: let
++    pprExpr = ind: x: with builtins;
++      if isNull x then "" else
++      if isBool x then pprBool ind x else
++      if isInt x then pprInt ind x else
++      if isString x then pprStr ind x else
++      if isList x then pprList ind x else
++      if isAttrs x then pprAttrs ind x else
++      abort "pprExpr: should never happen (v = ${v})";
++
++    pprLiteral = ind: x: ind + x;
++
++    pprBool = ind: x: pprLiteral ind  (if x then "<true/>" else "<false/>");
++    pprInt = ind: x: pprLiteral ind "<integer>${toString x}</integer>";
++    pprStr = ind: x: pprLiteral ind "<string>${x}</string>";
++    pprKey = ind: x: pprLiteral ind "<key>${x}</key>";
++
++    pprIndent = ind: pprExpr "\t${ind}";
++
++    pprItem = ind: libStr.concatMapStringsSep "\n" (pprIndent ind);
++
++    pprList = ind: x: libStr.concatStringsSep "\n" [
++      (pprLiteral ind "<array>")
++      (pprItem ind x)
++      (pprLiteral ind "</array>")
++    ];
++
++    pprAttrs = ind: x: libStr.concatStringsSep "\n" [
++      (pprLiteral ind "<dict>")
++      (pprAttr ind x)
++      (pprLiteral ind "</dict>")
++    ];
++
++    pprAttr = let attrFilter = name: value: name != "_module" && value != null;
++    in ind: x: libStr.concatStringsSep "\n" (lib.flatten (lib.mapAttrsToList
++      (name: value: lib.optional (attrFilter name value) [
++      (pprKey "\t${ind}" name)
++      (pprExpr "\t${ind}" value)
++    ]) x));
++
++  in ''
+     <?xml version="1.0" encoding="UTF-8"?>
+     <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+     <plist version="1.0">
+-  '' + pprExpr "" x
+-     + "\n</plist>";
+-
+-  pprExpr = ind: x: with builtins;
+-    if isNull x then "" else
+-    if isBool x then pprBool ind x else
+-    if isInt x then pprInt ind x else
+-    if isString x then pprStr ind x else
+-    if isList x then pprList ind x else
+-    if isAttrs x then pprAttrs ind x else
+-    throw "invalid plist type";
+-
+-  pprLiteral = ind: x: ind + x;
+-
+-  pprBool = ind: x: pprLiteral ind  (if x then "<true/>" else "<false/>");
+-  pprInt = ind: x: pprLiteral ind "<integer>${toString x}</integer>";
+-  pprStr = ind: x: pprLiteral ind "<string>${x}</string>";
+-  pprKey = ind: x: pprLiteral ind "<key>${x}</key>";
+-
+-  pprIndent = ind: pprExpr "\t${ind}";
+-
+-  pprItem = ind: libStr.concatMapStringsSep "\n" (pprIndent ind);
+-
+-  pprList = ind: x: libStr.concatStringsSep "\n" [
+-    (pprLiteral ind "<array>")
+-    (pprItem ind x)
+-    (pprLiteral ind "</array>")
+-  ];
+-
+-  pprAttrs = ind: x: libStr.concatStringsSep "\n" [
+-    (pprLiteral ind "<dict>")
+-    (pprAttr ind x)
+-    (pprLiteral ind "</dict>")
+-  ];
+-
+-  attrFilter = name: value: name != "_module" && value != null;
+-
+-  pprAttr = ind: x: libStr.concatStringsSep "\n" (lib.flatten (lib.mapAttrsToList (name: value: lib.optional (attrFilter name value) [
+-    (pprKey "\t${ind}" name)
+-    (pprExpr "\t${ind}" value)
+-  ]) x));
++  ${pprExpr "" v}
++    </plist>'';
  
- let version = "0.11"; in
+ }
+diff --git a/pkgs/development/tools/xcbuild/platform.nix b/pkgs/development/tools/xcbuild/platform.nix
+index e3fb83edc674..502c3bcdbc87 100644
+--- a/pkgs/development/tools/xcbuild/platform.nix
++++ b/pkgs/development/tools/xcbuild/platform.nix
+@@ -286,11 +286,11 @@ let
+ in
  
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+ runCommand "MacOSX.platform" {} ''
+-  install -D ${writeText "Info.plist" (toPLIST Info)} $out/Info.plist
+-  install -D ${writeText "version.plist" (toPLIST Version)} $out/version.plist
+-  install -D ${writeText "Architectures.xcspec" (toPLIST Architectures)} $out/Developer/Library/Xcode/Specifications/Architectures.xcspec
+-  install -D ${writeText "PackageTypes.xcspec" (toPLIST PackageTypes)} $out/Developer/Library/Xcode/Specifications/PackageTypes.xcspec
+-  install -D ${writeText "ProductTypes.xcspec" (toPLIST ProductTypes)} $out/Developer/Library/Xcode/Specifications/ProductTypes.xcspec
++  install -D ${writeText "Info.plist" (toPLIST {} Info)} $out/Info.plist
++  install -D ${writeText "version.plist" (toPLIST {} Version)} $out/version.plist
++  install -D ${writeText "Architectures.xcspec" (toPLIST {} Architectures)} $out/Developer/Library/Xcode/Specifications/Architectures.xcspec
++  install -D ${writeText "PackageTypes.xcspec" (toPLIST {} PackageTypes)} $out/Developer/Library/Xcode/Specifications/PackageTypes.xcspec
++  install -D ${writeText "ProductTypes.xcspec" (toPLIST {} ProductTypes)} $out/Developer/Library/Xcode/Specifications/ProductTypes.xcspec
  
-   # On GNU/Linux the `test_suite' process sometimes stays around, so
-   # forcefully terminate it.
--  postCheck = lib.optionalString stdenv.isLinux "${psmisc}/bin/killall test_suite || true";
-+  postCheck = "${killall}/bin/killall test_suite || true";
+   mkdir -p $out/Developer/SDKs/
+   cd $out/Developer/SDKs/
+diff --git a/pkgs/development/tools/xcbuild/sdk.nix b/pkgs/development/tools/xcbuild/sdk.nix
+index 2d43347da03d..5fdfe5877228 100644
+--- a/pkgs/development/tools/xcbuild/sdk.nix
++++ b/pkgs/development/tools/xcbuild/sdk.nix
+@@ -24,6 +24,6 @@ in
+ runCommand "MacOSX${version}.sdk" {
+   inherit version;
+ } ''
+-  install -D ${writeText "SDKSettings.plist" (toPLIST SDKSettings)} $out/SDKSettings.plist
+-  install -D ${writeText "SystemVersion.plist" (toPLIST SystemVersion)} $out/System/Library/CoreServices/SystemVersion.plist
++  install -D ${writeText "SDKSettings.plist" (toPLIST {} SDKSettings)} $out/SDKSettings.plist
++  install -D ${writeText "SystemVersion.plist" (toPLIST {} SystemVersion)} $out/System/Library/CoreServices/SystemVersion.plist
+ ''
+diff --git a/pkgs/development/tools/xcbuild/toolchain.nix b/pkgs/development/tools/xcbuild/toolchain.nix
+index d8c80b53831c..ed5730abddf6 100644
+--- a/pkgs/development/tools/xcbuild/toolchain.nix
++++ b/pkgs/development/tools/xcbuild/toolchain.nix
+@@ -24,7 +24,7 @@ runCommand "nixpkgs.xctoolchain" {
+   nativeBuildInputs = [ makeWrapper ];
+ } (''
+   mkdir -p $out
+-  install -D ${writeText "ToolchainInfo.plist" (toPLIST ToolchainInfo)} $out/ToolchainInfo.plist
++  install -D ${writeText "ToolchainInfo.plist" (toPLIST {} ToolchainInfo)} $out/ToolchainInfo.plist
  
-   meta = {
-     description = "GNU MyServer, a powerful and easy to configure web server";
-diff --git a/pkgs/tools/misc/xfstests/default.nix b/pkgs/tools/misc/xfstests/default.nix
-index e6c67ddb9bb8..80a728747fef 100644
---- a/pkgs/tools/misc/xfstests/default.nix
-+++ b/pkgs/tools/misc/xfstests/default.nix
-@@ -1,5 +1,6 @@
--{ stdenv, acl, attr, autoconf, automake, bash, bc, coreutils, e2fsprogs, fetchgit, fio, gawk, keyutils
--, lib, libaio, libcap, libtool, libuuid, libxfs, lvm2, openssl, perl, procps, psmisc, quota, su
-+{ stdenv, acl, attr, autoconf, automake, bash, bc, coreutils, e2fsprogs
-+, fetchgit, fio, gawk, keyutils, killall, lib, libaio, libcap, libtool
-+, libuuid, libxfs, lvm2, openssl, perl, procps, quota, su
- , time, utillinux, which, writeScript, xfsprogs }:
- 
- stdenv.mkDerivation {
-@@ -90,7 +91,9 @@ stdenv.mkDerivation {
-       ln -s @out@/lib/xfstests/$f $f
-     done
- 
--    export PATH=${lib.makeBinPath [acl attr bc e2fsprogs fio gawk keyutils libcap lvm2 perl procps psmisc quota utillinux which xfsprogs]}:$PATH
-+    export PATH=${lib.makeBinPath [acl attr bc e2fsprogs fio gawk keyutils
-+                                   libcap lvm2 perl procps killall quota
-+                                   utillinux which xfsprogs]}:$PATH
-     exec ./check "$@"
-   '';
- 
+   mkdir -p $out/usr/include
+   mkdir -p $out/usr/lib
