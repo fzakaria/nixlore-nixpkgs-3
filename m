@@ -1,27 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
-Date: Wed, 27 Jun 2018 21:35:41 +0000
-Message-ID: <42060.rc198648885@nixpkgs.nixlore.dev>
-In-Reply-To: <42060.rc197905217@nixpkgs.nixlore.dev>
-References: <42060@nixpkgs.nixlore.dev> <42060.rc197905217@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jun 2018 21:44:00 +0000
+Message-ID: <42060.c400838881@nixpkgs.nixlore.dev>
+In-Reply-To: <42060@nixpkgs.nixlore.dev>
+References: <42060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#discussion_r198648885
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-400838881
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5855,14 +5838,7 @@ with pkgs;
-> [...]
-> -      let
-> -        pkgsCross = nixpkgsFun {
-> -          # Ben Nanonote system
-> -          crossSystem = lib.systems.examples.ben-nanonote;
-> -        };
-> -      in
-> -        pkgsCross.buildPackages.gccCrossStageStatic;
-> +    gccCross = pkgsCross.ben-nanonote.buildPackages.gcc;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42060&attempt_id=1f862a3c-3562-4f6e-b875-64973c836997)
 
-`gccCrossStageStatic`. No `libc` is needed.
+Attempted: gcc-arm-embedded
+
+Partial log (click to expand)
+```
+/nix/store/hp2cjb64xl9n7zgzd3972q9bwbz9gssc-gcc-arm-embedded-6-2017-q2-update
+```
