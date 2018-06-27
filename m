@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build cache is somehow invalidated when using a GitHub channel link
-Date: Mon, 25 Jun 2018 13:40:29 +0000
-Message-ID: <21124.closed.1529934029@nixpkgs.nixlore.dev>
+Date: Wed, 27 Jun 2018 00:14:34 +0000
+Message-ID: <21124.c400502349@nixpkgs.nixlore.dev>
 In-Reply-To: <21124@nixpkgs.nixlore.dev>
 References: <21124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21124
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21124#issuecomment-400502349
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I don't think this was resolved and it seems like a crazy heizenbug to me. I wouldn't close this yet.
