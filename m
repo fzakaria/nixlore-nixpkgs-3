@@ -1,88 +1,74 @@
 From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] shaderc: 2016-09-08 -> 2018-06-01
-Date: Wed, 27 Jun 2018 03:57:57 +0000
-Message-ID: <42638.patch.4e1a82c9609f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] glslang: 2018-02-05 -> 2018-06-21
+Date: Wed, 27 Jun 2018 03:57:58 +0000
+Message-ID: <42638.patch.2ebd32ab0ce0@nixpkgs.nixlore.dev>
 In-Reply-To: <42638@nixpkgs.nixlore.dev>
 References: <42638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42638/commits/4e1a82c9609fd59afea18f4c0a84819b10b0d13d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42638/commits/2ebd32ab0ce07386eb14ac3f4cd0c690872a72bf
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/shaderc/default.nix | 46 +++++++++++++------
- 1 file changed, 33 insertions(+), 13 deletions(-)
+ pkgs/development/compilers/glslang/default.nix |  8 +++-----
+ pkgs/development/tools/spirv-tools/default.nix | 10 +++++-----
+ 2 files changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
-index 9df718694913..1176d348d9d3 100644
---- a/pkgs/development/compilers/shaderc/default.nix
-+++ b/pkgs/development/compilers/shaderc/default.nix
-@@ -1,32 +1,52 @@
--{ stdenv, fetchFromGitHub, cmake, glslang, spirv-tools, python }:
-+{ stdenv, fetchFromGitHub, cmake, python }:
-+# Like many google projects, shaderc doesn't gracefully support separately compiled dependencies, so we can't easily use
-+# the versions of glslang and spirv-tools used by vulkan-loader. Exact revisions are taken from
-+# https://github.com/google/shaderc/blob/known-good/known_good.json
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index ca1e2f54df93..cc27d19781fe 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -2,15 +2,13 @@
  
--stdenv.mkDerivation rec {
-+# Future work: extract and fetch all revisions automatically based on a revision of shaderc's known-good branch.
-+let
-+  glslang = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "glslang";
-+    rev = "32d3ec319909fcad0b2b308fe1635198773e8316";
-+    sha256 = "1kmgjv5kbrjy6azpgwnjcn3cj8vg5i8hnyk3m969sc0gq2j1rbjj";
-+  };
-+  spirv-tools = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "SPIRV-Tools";
-+    rev = "fe2fbee294a8ad4434f828a8b4d99eafe9aac88c";
-+    sha256 = "03rq4ypwqnz34n8ip85n95a3b9rxb34j26azzm3b3invaqchv19x";
-+  };
-+  spirv-headers = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "SPIRV-Headers";
-+    rev = "3ce3e49d73b8abbf2ffe33f829f941fb2a40f552";
-+    sha256 = "0yk4bzqifdqpmdxkhvrxbdqhf5ngkga0ig1yyz7khr7rklqfz7wp";
-+  };
-+in stdenv.mkDerivation rec {
-   name = "shaderc-git-${version}";
--  version = "2016-09-08";
-+  version = "2018-06-01";
+ stdenv.mkDerivation rec {
+   name = "glslang-git-${version}";
+-  version = "2018-02-05";
++  version = "2018-06-21";
  
 -  # `vulkan-loader` requires a specific version of `glslang` as specified in
--  # `<vulkan-loader-repo>/glslang_revision`.
+-  # `<vulkan-loader-repo>/external_revisions/glslang_revision`.
    src = fetchFromGitHub {
-     owner = "google";
-     repo = "shaderc";
--    rev = "e17bb8ba3b8b0b9142b788d988612a40541c54ce";
--    sha256 = "17qfjqkz6j355qi130kixaz51svl09k9b5sfikksgnbmzglzcwki";
-+    rev = "be8e0879750303a1de09385465d6b20ecb8b380d";
-+    sha256 = "16p25ry2i4zrj00zihfpf210f8xd7g398ffbw25igvi9mbn4nbfd";
+     owner = "KhronosGroup";
+     repo = "glslang";
+-    rev = "2651ccaec8";
+-    sha256 = "0x5x5i07n9g809rzf5jgw70mmwck31ishdmxnmi0wxx737jjqwaq";
++    rev = "ef1f899b5d64a9628023f1bb129198674cba2b97";
++    sha256 = "052w6rahmy1wlphv533wz8nyn82icky28lprvl8w3acfq3831zg6";
    };
  
-   patchPhase = ''
--    cp -r ${spirv-tools.src} third_party/spirv-tools
--    chmod -R +w third_party/spirv-tools
--    ln -s ${spirv-tools.headers} third_party/spirv-tools/external/spirv-headers
-+    cp -r --no-preserve=mode ${glslang} third_party/glslang
-+    cp -r --no-preserve=mode ${spirv-tools} third_party/spirv-tools
-+    ln -s ${spirv-headers} third_party/spirv-tools/external/spirv-headers
-   '';
- 
--  buildInputs = [ cmake glslang python ];
-+  buildInputs = [ cmake python ];
-   enableParallelBuilding = true;
- 
--  cmakeFlags = [ "-DSHADERC_SKIP_TESTS=ON" "-DSHADERC_GLSLANG_DIR=${glslang.src}" ];
-+  cmakeFlags = [ "-DSHADERC_SKIP_TESTS=ON" ];
- 
-   meta = with stdenv.lib; {
-     inherit (src.meta) homepage;
-     description = "A collection of tools, libraries and tests for shader compilation.";
--    broken = true;
+   buildInputs = [ cmake bison jq ] ++ spirv-tools.buildInputs;
+diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
+index 35e0d276101b..cada8353866c 100644
+--- a/pkgs/development/tools/spirv-tools/default.nix
++++ b/pkgs/development/tools/spirv-tools/default.nix
+@@ -7,14 +7,14 @@ spirv_sources = {
+   tools = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Tools";
+-    rev = "9e19fc0f31ceaf1f6bc907dbf17dcfded85f2ce8";
+-    sha256 = "1zpwznq0fyvkzs5h9nnkr7g6svr0w8z6zx62xgnss17c2a5cz0lk";
++    rev = "f2c93c6e124836797311facb8449f9a0b76fefc2";
++    sha256 = "03w5xk2hjijj1rfbx5dw3lhy7vb9zrssfcwvp09q47f77vkgl105";
    };
- }
+   headers = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Headers";
+-    rev = "ce309203d7eceaf908bea8862c27f3e0749f7d00";
+-    sha256 = "1sv1iy2d46sg7r3xy591db6fn9h78wd079yvfa87vwmwsdkhiqhm";
++    rev = "12f8de9f04327336b699b1b80aa390ae7f9ddbf4";
++    sha256 = "0fswk5ndvkmy64har3dmhpkv09zmvb0p4knbqc4fdl4qiggz0fvf";
+   };
+ };
+ 
+@@ -22,7 +22,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "spirv-tools-${version}";
+-  version = "2018-02-05";
++  version = "2018-06-06";
+ 
+   src = spirv_sources.tools;
+   patchPhase = ''ln -sv ${spirv_sources.headers} external/spirv-headers'';
