@@ -1,19 +1,31 @@
-From: "stevenzeck" <stevenzeck@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: atom-beta: broken build of 1.29.0-beta
-Date: Wed, 27 Jun 2018 23:11:19 +0000
-Message-ID: <42618.c400858325@nixpkgs.nixlore.dev>
-In-Reply-To: <42618@nixpkgs.nixlore.dev>
-References: <42618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 8.0.2 -> 8.1.0
+Date: Wed, 27 Jun 2018 23:31:09 +0000
+Message-ID: <42684.c400862362@nixpkgs.nixlore.dev>
+In-Reply-To: <42684@nixpkgs.nixlore.dev>
+References: <42684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42618#issuecomment-400858325
-X-GitHub-Login: stevenzeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42684#issuecomment-400862362
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had issues since https://github.com/NixOS/nixpkgs/commit/2ad8e9a9782f8b208b4dc666b7e773e951f8d5e7
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42684&attempt_id=cc62a3aa-fab2-4905-a16f-7d6760dbd633)
 
-`/nix/store/sl9zydhs79kaf5vs2fas4ig571shcrx5-atom-beta-1.29.0-beta0/bin/.atom-beta-wrapped: line 130: /tmp/atom-build/Atom/atom: No such file or directory`
+Attempted: qpdf
 
-`/nix/store/y2pi0nfg6rdda9w92pnh1c8nc1jf9vik-atom-1.28.0/share/atom/atom: error while loading shared libraries: libgtk-3.so.0: cannot open shared object file: No such file or directory`
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0
+shrinking /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0/bin/qpdf
+shrinking /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0/bin/zlib-flate
+shrinking /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0/lib/libqpdf.so.21.1.0
+gzipping man pages under /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0/lib  /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0/bin
+patching script interpreter paths in /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0
+checking for references to /build in /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0...
+/nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0
+```
