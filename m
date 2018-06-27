@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qpdf: 8.0.2 -> 8.1.0
-Date: Wed, 27 Jun 2018 23:04:51 +0000
-Message-ID: <42684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qpdf: 8.0.2 -> 8.1.0
+Date: Wed, 27 Jun 2018 23:04:52 +0000
+Message-ID: <42684.patch.26735b72d9be@nixpkgs.nixlore.dev>
+In-Reply-To: <42684@nixpkgs.nixlore.dev>
+References: <42684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42684/commits/26735b72d9beb6235f2c5ddad21a5e119b0974c0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,27 @@ These checks were done:
 - found 8.1.0 with grep in /nix/store/razzvvhaim31v0qmv2f55y9w3659bdyy-qpdf-8.1.0
 - directory tree listing: https://gist.github.com/4bb6d8c7a59b4d3cfa1c78f0c45d9431
 - du listing: https://gist.github.com/388a30c9e73f5667c8a8bb7a2740175e
-
-
-meta.description for qpdf is: '"A C++ library and set of programs that inspect and manipulate the structure of PDF files"'.
-
-cc @abbradar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 26735b72d9beb6235f2c5ddad21a5e119b0974c0 && nix-shell --pure -I nixpkgs=. -p qpdf
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42684
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/development/libraries/qpdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
+index 7622254afd97..0aa39532325d 100644
+--- a/pkgs/development/libraries/qpdf/default.nix
++++ b/pkgs/development/libraries/qpdf/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, fetchpatch, libjpeg, zlib, perl }:
+ 
+-let version = "8.0.2";
++let version = "8.1.0";
+ in
+ stdenv.mkDerivation rec {
+   name = "qpdf-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qpdf/qpdf/${version}/${name}.tar.gz";
+-    sha256 = "1hf8jfjar8p7v288d7ccmr8w171mv9kb86b6hq1nk58mnlq1g7mh";
++    sha256 = "1m3hcgip6bzjx4gd7wq1328p8zi3pq5savzncdyln6l0lcklh7vx";
+   };
+ 
+   nativeBuildInputs = [ perl ];
