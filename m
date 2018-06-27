@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wolfssl: 3.15.0 -> 3.15.3
-Date: Wed, 27 Jun 2018 19:48:28 +0000
-Message-ID: <42670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wolfssl: 3.15.0 -> 3.15.3
+Date: Wed, 27 Jun 2018 19:48:29 +0000
+Message-ID: <42670.patch.889223acf520@nixpkgs.nixlore.dev>
+In-Reply-To: <42670@nixpkgs.nixlore.dev>
+References: <42670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42670/commits/889223acf52079c26b9ab69532396d2cea404185
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 3.15.3 in filename of file in /nix/store/64hjsmi2gzinf6qn0dfs16c3zzi4rfpx-wolfssl-3.15.3
 - directory tree listing: https://gist.github.com/f48303498f02ef2dc587368e1b17a323
 - du listing: https://gist.github.com/db2ab599e28e35132df0568d69c7f4c8
-
-
-meta.description for wolfssl is: '"A small, fast, portable implementation of TLS/SSL for embedded devices"'.
-
-cc @mcmtroffaes for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 889223acf52079c26b9ab69532396d2cea404185 && nix-shell --pure -I nixpkgs=. -p wolfssl
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42670
-base-commit: fd6830274156d6613ec053108fa4cc8ee8efead3
+ pkgs/development/libraries/wolfssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+index 47686451eee6..2b69f6283d60 100644
+--- a/pkgs/development/libraries/wolfssl/default.nix
++++ b/pkgs/development/libraries/wolfssl/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "wolfssl-${version}";
+-  version = "3.15.0";
++  version = "3.15.3";
+ 
+   src = fetchFromGitHub {
+     owner = "wolfSSL";
+     repo = "wolfssl";
+     rev = "v${version}-stable";
+-    sha256 = "1jqhq0dl2zxks7dm6g3dm1zvrl646ab073kgg8ypv19nkd5cvbdv";
++    sha256 = "00mpq1z8j37a873dbk9knb835m3qlwqnd1rslirqkc44hpz1i64j";
+   };
+ 
+   outputs = [ "out" "dev" "doc" "lib" ];
