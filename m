@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox 61
-Date: Wed, 27 Jun 2018 09:16:19 +0000
-Message-ID: <42631.c400602710@nixpkgs.nixlore.dev>
-In-Reply-To: <42631@nixpkgs.nixlore.dev>
-References: <42631@nixpkgs.nixlore.dev>
+Subject: Can't install any package: unexpected $undefined error
+Date: Wed, 27 Jun 2018 09:18:54 +0000
+Message-ID: <42642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631#issuecomment-400602710
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42642
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42631&attempt_id=a6ed5528-4666-44d9-8013-0343e9eb9fcf)
+## Issue description
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: firefox
+I can't install any package from the `nixpkgs` repository anymore. The culprit seems to be the `citrix-receiver` package.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
+### Steps to reproduce
 
 ```
+% git checkout b0181718cb5b3f4
+% cd nixpkgs/
+% nix-env -f . -i hello
+error: syntax error, unexpected $undefined, expecting IND_STR or DOLLAR_CURLY or IND_STRING_CLOSE, at /home/smaret/Dev/nixpkgs/pkgs/applications/networking/remote/citrix-receiver/default.nix:212:34
+```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 3.16.0-5-amd64, Debian GNU/Linux, 8 (jessie)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.2`
+ - nixpkgs: `/nix/store/x3amdcd8jcc1n0p0kf6w85f8hyyvsh51-ciment-channel/ciment-channel`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42642
