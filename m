@@ -1,16 +1,15 @@
-From: "CosmicToast" <CosmicToast@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXD should have more tools in its path
-Date: Fri, 15 Jun 2018 19:36:39 +0000
-Message-ID: <31117.c397722175@nixpkgs.nixlore.dev>
-In-Reply-To: <31117@nixpkgs.nixlore.dev>
-References: <31117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudnn*_cudatoolkit*: use public NVIDIA mirror
+Date: Wed, 27 Jun 2018 02:15:15 +0000
+Message-ID: <31551.c400520614@nixpkgs.nixlore.dev>
+In-Reply-To: <31551@nixpkgs.nixlore.dev>
+References: <31551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31117#issuecomment-397722175
-X-GitHub-Login: CosmicToast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31551#issuecomment-400520614
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably never, I stopped using nix since it ended up not fitting into my workflow very well, with relatively common annoying (to me) side effects (of the immutability bit).
-If there was work being done it would be availabe in a linked PR ;)
+@orivej @abbradar Are there any remaining issues? I just rebased and resolved the merge conflicts so it's still good to go afaik.
