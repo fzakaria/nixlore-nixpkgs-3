@@ -1,36 +1,42 @@
-From: "Kmeakin" <Kmeakin@users.noreply.github.com>
+From: "Karl Meakin" <Karlwfmeakin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/xsession: check for env vars
-Date: Wed, 27 Jun 2018 21:04:28 +0000
-Message-ID: <42677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/xsession: check for env vars
+Date: Wed, 27 Jun 2018 21:04:29 +0000
+Message-ID: <42677.patch.5ca8c5160cb0@nixpkgs.nixlore.dev>
+In-Reply-To: <42677@nixpkgs.nixlore.dev>
+References: <42677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42677/commits/5ca8c5160cb09d86fc28253eb986ec59aecede23
 X-GitHub-Login: Kmeakin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Read $XCOMPOSECACHE and $XDG_DATA_HOME environment variables when writing ~/.compose-cache and ~/.local/share, otherwise use default values.
-
-###### Motivation for this change
 Old script did not check for $XCOMPOSECACHE and $XDG_DATA_HOME
 environment variables.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/display-managers/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42677
-base-commit: 98c1ad879a34954944972ac7465343d325f7156b
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index 43ed21c95fee..ef11b516c6a8 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -110,12 +110,14 @@ let
+ 
+       # Speed up application start by 50-150ms according to
+       # http://kdemonkey.blogspot.nl/2008/04/magic-trick.html
+-      rm -rf "$HOME/.compose-cache"
+-      mkdir "$HOME/.compose-cache"
++      compose_cache="''${$XCOMPOSECACHE:-$HOME/.compose-cache}"
++      rm -rf "$compose_cache"
++      mkdir -p "$compose_cache"
+ 
+       # Work around KDE errors when a user first logs in and
+       # .local/share doesn't exist yet.
+-      mkdir -p "$HOME/.local/share"
++      xdg_data_home="''${XDG_DATA_HOME:-$HOME/.local/share}"
++      mkdir -p "$xdg_data_home"
+ 
+       unset _DID_SYSTEMD_CAT
+ 
