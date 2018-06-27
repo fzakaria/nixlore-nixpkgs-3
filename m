@@ -1,47 +1,23 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idrisPackages: Progress reporting
-Date: Wed, 27 Jun 2018 11:43:55 +0000
-Message-ID: <42647.patch.3323a30db918@nixpkgs.nixlore.dev>
-In-Reply-To: <42647@nixpkgs.nixlore.dev>
-References: <42647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Firefox 61
+Date: Wed, 27 Jun 2018 11:56:27 +0000
+Message-ID: <42631.c400645964@nixpkgs.nixlore.dev>
+In-Reply-To: <42631@nixpkgs.nixlore.dev>
+References: <42631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42647/commits/3323a30db9181f6ad0a1f4e962cd54bca40b5529
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631#issuecomment-400645964
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/idris-modules/build-idris-package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/idris-modules/build-idris-package.nix b/pkgs/development/idris-modules/build-idris-package.nix
-index 0416e76afa9e..b37fae808bc8 100644
---- a/pkgs/development/idris-modules/build-idris-package.nix
-+++ b/pkgs/development/idris-modules/build-idris-package.nix
-@@ -1,5 +1,5 @@
- # Build an idris package
--{ stdenv, idrisPackages, gmp }:
-+{ stdenv, idrisPackages, gmp, expect }:
-   { idrisDeps ? []
-   , name
-   , version
-@@ -27,7 +27,7 @@ stdenv.mkDerivation ({
-   '';
- 
-   buildPhase = ''
--    ${idris-with-packages}/bin/idris --build *.ipkg
-+    unbuffer ${idris-with-packages}/bin/idris --build *.ipkg
-   '';
- 
-   checkPhase = ''
-@@ -40,7 +40,7 @@ stdenv.mkDerivation ({
-     ${idris-with-packages}/bin/idris --install *.ipkg --ibcsubdir $out/libs
-   '';
- 
--  buildInputs = [ gmp ] ++ extraBuildInputs;
-+  buildInputs = [ gmp expect ] ++ extraBuildInputs;
- 
-   propagatedBuildInputs = idrisDeps;
- })
+```
+/nix/store/yz6kinf4ia19r1c14yirl6x4ciwgzk67-gcc-wrapper-7.3.0/bin/g++ -o Unified_cpp_widget_gtk2.o -c -I/build/firefox-61.0/obj-x86_64-pc-linux-gnu/dist/stl_wrappers -I/build/firefox-61.0/obj-x86_64-pc-linux-gnu/dist/system_wrappers -include /build/firefox-61.0/config/gcc_hidden.h -DNDEBUG=1 -DTRIMMED=1 -DOS_POSIX=1 -DOS_LINUX=1 -DCAIRO_GFX '-DMOZ_APP_NAME="firefox"' -DSTATIC_EXPORTABLE_JS_API -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -I/build/firefox-61.0/widget/gtk -I/build/firefox-61.0/obj-x86_64-pc-linux-gnu/widget/gtk -I/build/firefox-61.0/obj-x86_64-pc-linux-gnu/ipc/ipdl/_ipdlheaders -I/build/firefox-61.0/ipc/chromium/src -I/build/firefox-61.0/ipc/glue -I/build/firefox-61.0/layout/generic -I/build/firefox-61.0/layout/xul -I/build/firefox-61.0/other-licenses/atk-1.0 -I/build/firefox-61.0/widget -I/build/firefox-61.0/widget/headless -I/build/firefox-61.0/widget/x11 -I/build/firefox-61.0/obj-x86_64-pc-linux-gnu/dist/include -I/nix/store/ldf2jk9n7m90nmj23a5r09c1q15wcl2f-nspr-4.19-dev/include -I/nix/store/8c7baa4rsh931m4344r8q345pjkvmaz8-nss-3.38-dev/include/nss -I/nix/store/bdbnng4ss7s2imqrlaq62p8nsjdrj09b-pixman-0.34.0/include/pixman-1 -fPIC -DMOZILLA_CLIENT -include /build/firefox-61.0/obj-x86_64-pc-linux-gnu/mozilla-config.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wall -Wempty-body -Wignored-qualifiers -Woverloaded-virtual -Wpointer-arith -Wsign-compare -Wtype-limits -Wunreachable-code -Wwrite-strings -Wno-invalid-offsetof -Wc++1z-compat -Wduplicated-cond -Wimplicit-fallthrough -Wno-error=maybe-uninitialized -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wformat -Wformat-security -Wformat-overflow=2 -fno-sized-deallocation -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-exceptions -fno-strict-aliasing -fno-rtti -ffunction-sections -fdata-sections -fno-exceptions -fno-math-errno -pthread -pipe -I/nix/store/2s3dnj7m9ak0sdxx4hwvi5md11qskf0n-icu4c-59.1-dev/include -g -freorder-blocks -O2 -fomit-frame-pointer -I/nix/store/xvf830ng429ds6z66h9dlbzvyiyz45ma-libstartup-notification-0.12/include/startup-notification-1.0 -I/build/firefox-61.0/widget/gtk/compat-gtk3 -I/nix/store/hccq34ac0d7dd0c0wfilk9zr9g8y9ha5-glib-2.56.0-dev/include/glib-2.0 -I/nix/store/kcsi934n6paxnhzqh1hjir4glm9qbrc0-glib-2.56.0/lib/glib-2.0/include -I/nix/store/h89z2barm3f92cs6z4q05gn9r6f44xmv-cairo-1.15.12-dev/include/cairo -I/nix/store/s01150z6w6dbxgzqch3pms55sz8sqzqh-freetype-2.9-dev/include/freetype2 -I/nix/store/s01150z6w6dbxgzqch3pms55sz8sqzqh-freetype-2.9-dev/include -I/nix/store/2fjy2kf8cy4phf1fl3v2mc1vgk6gapf2-pango-1.40.14-dev/include/pango-1.0 -I/nix/store/kvpd70mcsspzkqy7znd1qam1l7yncp2k-gdk-pixbuf-2.36.12-dev/include/gdk-pixbuf-2.0 -I/nix/store/g8s8n4sw049rjkmqyc3mcjywwqdpz7ab-atk-2.28.1-dev/include/atk-1.0 -I/nix/store/kgdk9ajnvaxl9xa7nnqn9alv1adczvvg-gtk+3-3.22.30-dev/include/gtk-3.0/unix-print -I/nix/store/kgdk9ajnvaxl9xa7nnqn9alv1adczvvg-gtk+3-3.22.30-dev/include/gtk-3.0 -I/nix/store/hccq34ac0d7dd0c0wfilk9zr9g8y9ha5-glib-2.56.0-dev/include/glib-2.0 -I/nix/store/kcsi934n6paxnhzqh1hjir4glm9qbrc0-glib-2.56.0/lib/glib-2.0/include -I/nix/store/64rpri1x5j9zdw8k40s7ikqmrii995zv-dbus-1.12.8-dev/include/dbus-1.0 -I/nix/store/zsdc9z1vn8nhf3gb9j69r55qb1calqb6-dbus-1.12.8-lib/lib/dbus-1.0/include -I/nix/store/rsgwkq0k925lxs38ds45v2qv7lfg0f2q-dbus-glib-0.110-dev/include/dbus-1.0 -Wno-error=shadow  -MD -MP -MF .deps/Unified_cpp_widget_gtk2.o.pp   /build/firefox-61.0/obj-x86_64-pc-linux-gnu/widget/gtk/Unified_cpp_widget_gtk2.cpp
+In file included from /build/firefox-61.0/obj-x86_64-pc-linux-gnu/widget/gtk/Unified_cpp_widget_gtk2.cpp:20:0:
+/build/firefox-61.0/widget/gtk/nsPrintDialogGTK.cpp:36:10: fatal error: gio/gunixfdlist.h: No such file or directory
+ #include <gio/gunixfdlist.h>
+          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[3]: *** [/build/firefox-61.0/config/rules.mk:1030: Unified_cpp_widget_gtk2.o] Error 1
+```
