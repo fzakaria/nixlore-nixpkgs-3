@@ -1,46 +1,19 @@
-From: "Karl Meakin" <Karlwfmeakin@gmail.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Move sourcing of `~/.xprofile` towards start of xsession script
-Date: Wed, 27 Jun 2018 21:04:30 +0000
-Message-ID: <42677.patch.36f316e6bdd2@nixpkgs.nixlore.dev>
-In-Reply-To: <42677@nixpkgs.nixlore.dev>
-References: <42677@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_IPFS:_cannot_change_owner_and_permissions_of_=E2=80=98/ipns?= =?utf-8?q?=E2=80=99?=
+Date: Wed, 27 Jun 2018 21:04:45 +0000
+Message-ID: <42672.c400828612@nixpkgs.nixlore.dev>
+In-Reply-To: <42672@nixpkgs.nixlore.dev>
+References: <42672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42677/commits/36f316e6bdd227034505762681f836ce65434b59
-X-GitHub-Login: Kmeakin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42672#issuecomment-400828612
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/x11/display-managers/default.nix  | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+I see 2 fixes for this:
+  1. Move or otherwise make conditional the `install` lines in `pre-start`
+  2. Change the systemd unit dependencies to have `ipfs` stop before `ipfs-init` runs, the start up again after during a rebuild.
 
-diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index ef11b516c6a8..b2dfc3931ba6 100644
---- a/nixos/modules/services/x11/display-managers/default.nix
-+++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -62,6 +62,11 @@ let
-       . /etc/profile
-       cd "$HOME"
- 
-+      # Allow the user to execute commands at the beginning of the X session.
-+      if test -f ~/.xprofile; then
-+          source ~/.xprofile
-+      fi
-+
-       # The first argument of this script is the session type.
-       sessionType="$1"
-       if [ "$sessionType" = default ]; then sessionType=""; fi
-@@ -123,11 +128,6 @@ let
- 
-       ${cfg.displayManager.sessionCommands}
- 
--      # Allow the user to execute commands at the beginning of the X session.
--      if test -f ~/.xprofile; then
--          source ~/.xprofile
--      fi
--
-       # Start systemd user services for graphical sessions
-       ${config.systemd.package}/bin/systemctl --user start graphical-session.target
- 
+I'll have to review the docs on systemd unit deps.
