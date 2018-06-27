@@ -1,42 +1,49 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] haskell.lib.generateOptparseApplicativeCompletion: support zsh, fish
-Date: Wed, 27 Jun 2018 15:15:40 +0000
-Message-ID: <42657.patch.7b048d16bb64@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] stack: use generateOptparseApplicativeCompletions
+Date: Wed, 27 Jun 2018 15:15:41 +0000
+Message-ID: <42657.patch.7fc129f42a85@nixpkgs.nixlore.dev>
 In-Reply-To: <42657@nixpkgs.nixlore.dev>
 References: <42657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42657/commits/7b048d16bb648b8f70805c8cd406fe3e1e60f8ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42657/commits/7fc129f42a8522516a5dbc8e44ff729153602f6a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/lib.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ++-
+ pkgs/development/haskell-modules/hackage-packages.nix     | 5 -----
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index b143f9499c92..8357aac582e0 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -199,10 +199,16 @@ rec {
-   generateOptparseApplicativeCompletion = command: pkg:
-     overrideCabal pkg (old: {
-       postInstall = old.postInstall or "" + ''
--        echo "installing bash completion script for ${command}"
--        mkdir -p $out/share/bash-completion/completions
--        $out/bin/${command} --bash-completion-script $out/bin/${command} \
-+        echo "installing shell completion scripts for ${command}"
-+        mkdir -p $out/share/{bash-completion/completions,zsh/vendor-completions,fish/completions}
-+        exe="$out/bin/${command}"
-+        $exe --bash-completion-script $exe \
-           >$out/share/bash-completion/completions/${command}
-+        $exe --zsh-completion-script $exe \
-+          >$out/share/zsh/vendor-completions/_${command}
-+        $exe --fish-completion-script $exe \
-+          >$out/share/fish/completions/${command}.fish
-+
-         # Sanity check
-         grep -F ${command} <$out/share/bash-completion/completions/${command} >/dev/null || {
-           echo 'Could not find ${command} in completion script.'
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2387a76031ed..33bcc76026d9 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -885,7 +885,8 @@ self: super: {
+   });
+ 
+   # Needs newer versions than what we have in LTS-11.x at the moment.
+-  stack = super.stack.overrideScope (self: super: { hpack = self.hpack_0_28_2; });
++  stack = generateOptparseApplicativeCompletions ["stack"] (
++    super.stack.overrideScope (self: super: { hpack = self.hpack_0_28_2; }));
+ 
+   # These packages depend on each other, forming an infinite loop.
+   scalendar = markBroken (super.scalendar.override { SCalendar = null; });
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index ed76024770cf..825f1a5cc047 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -194243,11 +194243,6 @@ self: {
+        ];
+        doCheck = false;
+        preCheck = "export HOME=$TMPDIR";
+-       postInstall = ''
+-         exe=$out/bin/stack
+-         mkdir -p $out/share/bash-completion/completions
+-         $exe --bash-completion-script $exe >$out/share/bash-completion/completions/stack
+-       '';
+        description = "The Haskell Tool Stack";
+        license = stdenv.lib.licenses.bsd3;
+        maintainers = with stdenv.lib.maintainers; [ peti ];
