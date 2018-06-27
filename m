@@ -1,31 +1,45 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.41 -> 1.42
-Date: Wed, 27 Jun 2018 15:39:50 +0000
-Message-ID: <42652.c400722421@nixpkgs.nixlore.dev>
-In-Reply-To: <42652@nixpkgs.nixlore.dev>
-References: <42652@nixpkgs.nixlore.dev>
+Subject: sysdig: failure to build
+Date: Wed, 27 Jun 2018 16:05:12 +0000
+Message-ID: <42660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42652#issuecomment-400722421
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42660
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42652&attempt_id=a1f8c926-faf4-441d-88c6-77f56a8289ed)
-
-Attempted: rclone
-
-Partial log (click to expand)
+## Issue description
 ```
-/nix/store/wjn02pnvdvyzkhnl6khjk9ghdm5bvw4a-rclone-1.42/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/plan9/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/wjn02pnvdvyzkhnl6khjk9ghdm5bvw4a-rclone-1.42/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/plan9/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/wjn02pnvdvyzkhnl6khjk9ghdm5bvw4a-rclone-1.42/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/plan9/mksysnum_plan9.sh: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
-/nix/store/wjn02pnvdvyzkhnl6khjk9ghdm5bvw4a-rclone-1.42/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/unix/mkall.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/wjn02pnvdvyzkhnl6khjk9ghdm5bvw4a-rclone-1.42/share/go/src/github.com/ncw/rclone/vendor/golang.org/x/sys/unix/mkerrors.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/wjn02pnvdvyzkhnl6khjk9ghdm5bvw4a-rclone-1.42/share/go/src/github.com/ncw/rclone/vendor/google.golang.org/appengine/internal/regen.sh: interpreter directive changed from "/bin/bash -e" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash -e"
-gzipping man pages under /nix/store/hk47bl605850q6ga6yvd2x82y4y2w25v-rclone-1.42-man/share/man/
-strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/hk47bl605850q6ga6yvd2x82y4y2w25v-rclone-1.42-man
-/nix/store/k5nf9h037n2qld2jyd5va4czvjzb5sc4-rclone-1.42-bin
+builder for '/nix/store/wdy69i1ag6r62vmyjb1xc57x2mpvbvqc-sysdig-0.21.0.drv' failed with exit code 2; last 10 log lines:
+  In file included from /nix/store/abvgccgkmw76bdd8gx0nll94lfrzxic8-jsoncpp-1.8.4/include/json/json.h:11:0,
+                   from /build/source/userspace/libsinsp/event.h:20,
+                   from /build/source/userspace/libsinsp/sinsp.h:72,
+                   from /build/source/userspace/libsinsp/viewinfo.cpp:19:
+  /nix/store/abvgccgkmw76bdd8gx0nll94lfrzxic8-jsoncpp-1.8.4/include/json/reader.h:35:83: note: declared here
+   class JSONCPP_DEPRECATED("Use CharReader and CharReaderBuilder instead") JSON_API Reader {
+                                                                                     ^~~~~~
+  [ 93%] Linking CXX static library libsinsp.a
+  [ 93%] Built target sinsp
+  make: *** [Makefile:152: all] Error 2
+cannot build derivation '/nix/store/jk4yg7zlwmcnb81gy6nl36q99h5nj612-kernel-modules.drv': 1 dependencies couldn't be built
 ```
+
+
+### Steps to reproduce
+`nixos-rebuild switch`-ing my machine from Nixpkgs commit `94bdeac70b34428108166e061db58712b179b404` to `14ca98e51e41dfa919f27a550b44d323f2d9900b` (tip of `master` as of Jun 27).
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.2, NixOS, 18.03.git.94bdeac (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - channels(root): `"nixos-17.03.899.c87abfae79"`
+ - nixpkgs: `/home/deepfire/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42660
