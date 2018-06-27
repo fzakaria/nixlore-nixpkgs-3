@@ -1,33 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmrt, vaapi-intel-hybrid, vaapiIntel: init at 1.0.6, init at 1.0.2, add enableHybridCodec option
-Date: Wed, 27 Jun 2018 21:06:45 +0000
-Message-ID: <42673.c400829152@nixpkgs.nixlore.dev>
-In-Reply-To: <42673@nixpkgs.nixlore.dev>
-References: <42673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firebird-emu: init at 1.4
+Date: Wed, 27 Jun 2018 21:07:01 +0000
+Message-ID: <42663.c400829225@nixpkgs.nixlore.dev>
+In-Reply-To: <42663@nixpkgs.nixlore.dev>
+References: <42663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42673#issuecomment-400829152
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42663#issuecomment-400829225
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42673&attempt_id=85b6e307-24c8-4a9f-aeac-2d80c9b9d2c4)
-
-Attempted: cmrt, vaapi-intel-hybrid
-
-The following builds were skipped because they don't evaluate on aarch64-linux: vaapiIntel
-
-Partial log (click to expand)
 ```
-make[3]: *** [Makefile:851: libcmrt_la-debugger.lo] Error 1
-make[3]: Leaving directory '/build/cmrt-1.0.6/src'
-make[2]: *** [Makefile:1076: all-recursive] Error 1
-make[2]: Leaving directory '/build/cmrt-1.0.6/src'
-make[1]: *** [Makefile:591: all] Error 2
-make[1]: Leaving directory '/build/cmrt-1.0.6/src'
-make: *** [Makefile:433: all-recursive] Error 1
-builder for '/nix/store/v5a3f7pnfhc4bj7wraz0gdls92842dwv-cmrt-1.0.6.drv' failed with exit code 2
-cannot build derivation '/nix/store/kkr0nz8jj6cb7g9fmg26kvaaizygahxz-intel-hybrid-driver-1.0.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/kkr0nz8jj6cb7g9fmg26kvaaizygahxz-intel-hybrid-driver-1.0.2.drv', '/nix/store/v5a3f7pnfhc4bj7wraz0gdls92842dwv-cmrt-1.0.6.drv' failed
+ld: warning: ignoring file moc_emuthread.o, file was built for unsupported file format ( 0xDE 0xC0 0x17 0x0B 0x00 0x00 0x00 0x00 0x14 0x00 0x00 0x00 0xBC 0x95 0x06 0x00 ) which is not the architecture being linked (x86_64): moc_emuthread.o
+...
 ```
+
+Weird, is it not building for the correct architecture on Darwin? Anyway, not sure I can debug this without Mac hardware, so should I just set platforms to `linux` for the time being?
