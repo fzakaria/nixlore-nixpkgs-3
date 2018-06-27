@@ -1,51 +1,32 @@
-From: "tim put" <timput@gmail.com>
+From: "aespinosa" <aespinosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darktable: add opencl support
-Date: Wed, 27 Jun 2018 01:08:14 +0000
-Message-ID: <42635.patch.36e15996c4bb@nixpkgs.nixlore.dev>
-In-Reply-To: <42635@nixpkgs.nixlore.dev>
-References: <42635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nexus: 3.11.0 -> 3.12.1
+Date: Wed, 27 Jun 2018 01:38:42 +0000
+Message-ID: <42636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42635/commits/36e15996c4bb48939a9fad15b59b8f25e643a402
-X-GitHub-Login: TimPut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42636
+X-GitHub-Login: aespinosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/darktable/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/darktable/default.nix b/pkgs/applications/graphics/darktable/default.nix
-index ee35afb09237..ac44a1e875c0 100644
---- a/pkgs/applications/graphics/darktable/default.nix
-+++ b/pkgs/applications/graphics/darktable/default.nix
-@@ -3,6 +3,7 @@
- , ilmbase, gtk3, intltool, lcms2, lensfun, libX11, libexif, libgphoto2, libjpeg
- , libpng, librsvg, libtiff, openexr, osm-gps-map, pkgconfig, sqlite, libxslt
- , openjpeg, lua, pugixml, colord, colord-gtk, libwebp, libsecret, gnome3
-+, ocl-icd
- }:
- 
- stdenv.mkDerivation rec {
-@@ -21,9 +22,9 @@ stdenv.mkDerivation rec {
-     libgphoto2 libjpeg libpng librsvg libtiff openexr sqlite libxslt
-     libsoup graphicsmagick json-glib openjpeg lua pugixml
-     colord colord-gtk libwebp libsecret gnome3.adwaita-icon-theme
--    osm-gps-map
-+    osm-gps-map ocl-icd
-   ];
--
-+    
-   cmakeFlags = [
-     "-DBUILD_USERMANUAL=False"
-   ];
-@@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
-   # the wrappers:
-   preFixup = ''
-     gappsWrapperArgs+=(
--      --prefix LD_LIBRARY_PATH ":" "$out/lib/darktable"
-+      --prefix LD_LIBRARY_PATH ":" "$out/lib/darktable:${ocl-icd}/lib"
-     )
-   '';
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42636
+base-commit: 978397d358ba94791bef736f19d3171a13bc03dc
