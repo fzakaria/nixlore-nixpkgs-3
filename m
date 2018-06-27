@@ -1,28 +1,22 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Write: init at 2.0.9 from Styluslabs
-Date: Wed, 27 Jun 2018 21:25:07 +0000
-Message-ID: <42574.rc198646127@nixpkgs.nixlore.dev>
-In-Reply-To: <42574.rc198616486@nixpkgs.nixlore.dev>
-References: <42574@nixpkgs.nixlore.dev> <42574.rc198616486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Upstream PLIST handling
+Date: Wed, 27 Jun 2018 21:30:58 +0000
+Message-ID: <42669.c400835555@nixpkgs.nixlore.dev>
+In-Reply-To: <42669@nixpkgs.nixlore.dev>
+References: <42669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42574#discussion_r198646127
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42669#issuecomment-400835555
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  in ''
-> +    patchelf \
-> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> +      --set-rpath "${libPath}" \
-> +      $out/Write/Write
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42669&attempt_id=b6bda3ad-9b97-4188-a8af-46c75fe61566)
 
-I'm not sure here, would it be right to add "license = stdenv.lib.licenses.unfreeRedistributable;"?
-@symphorien
+Attempted: xcbuild
+
+Partial log (click to expand)
+```
+/nix/store/5ib31pwkvwykhybg2rc235ha6jix4irw-xcbuild-wrapper-0.1.2-pre
+```
