@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.rpy2: fix python2 compatibility
-Date: Wed, 27 Jun 2018 07:45:29 +0000
-Message-ID: <42634.c400575572@nixpkgs.nixlore.dev>
-In-Reply-To: <42634@nixpkgs.nixlore.dev>
-References: <42634@nixpkgs.nixlore.dev>
+Subject: libtorrent-rasterbar is broken
+Date: Wed, 27 Jun 2018 07:47:15 +0000
+Message-ID: <42640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42634#issuecomment-400575572
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42640
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42634&attempt_id=064ddecf-a8bb-4c0c-b24e-8708ba631027)
+## Issue description
+commit https://github.com/NixOS/nixpkgs/commit/587b1b77f23e39d10c70c8309291e18ed97d0a36 updated default boot to 1.67, but libtorrent 1.1.7 [cannot be built against boost 1.67](https://github.com/arvidn/libtorrent/issues/2927).
 
-Attempted: python27Packages.rpy2, python36Packages.rpy2
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/v6cmaqibkcza3jvbbwil8v3akys5jhrn-python2.7-rpy2-2.8.6
-shrinking /nix/store/v6cmaqibkcza3jvbbwil8v3akys5jhrn-python2.7-rpy2-2.8.6/lib/python2.7/site-packages/rpy2/rinterface/_rpy_device.so
-shrinking /nix/store/v6cmaqibkcza3jvbbwil8v3akys5jhrn-python2.7-rpy2-2.8.6/lib/python2.7/site-packages/rpy2/rinterface/_rinterface.so
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v6cmaqibkcza3jvbbwil8v3akys5jhrn-python2.7-rpy2-2.8.6/lib
-patching script interpreter paths in /nix/store/v6cmaqibkcza3jvbbwil8v3akys5jhrn-python2.7-rpy2-2.8.6
-checking for references to /build in /nix/store/v6cmaqibkcza3jvbbwil8v3akys5jhrn-python2.7-rpy2-2.8.6...
-/nix/store/v6cmaqibkcza3jvbbwil8v3akys5jhrn-python2.7-rpy2-2.8.6
-/nix/store/5r9k321bdsvbf7wdl209n1a5hq6b3ddl-python3.6-rpy2-2.9.3
-```
+### Steps to reproduce
+
+Try to build libtorrent.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.51, NixOS, 18.03.132768.94d80eb7247 (Impala)`
+ - multi-user?: `yes` 
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/gsqxmqmpbq40d62z0fnbyih00lgzx0ac-nixexprs.tar.xz`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42640
