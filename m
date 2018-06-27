@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smplayer: 18.5.0 -> 18.6.0
-Date: Wed, 27 Jun 2018 20:24:57 +0000
-Message-ID: <42674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smplayer: 18.5.0 -> 18.6.0
+Date: Wed, 27 Jun 2018 20:24:58 +0000
+Message-ID: <42674.patch.afc5d86b2a2c@nixpkgs.nixlore.dev>
+In-Reply-To: <42674@nixpkgs.nixlore.dev>
+References: <42674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42674/commits/afc5d86b2a2c4d0b162b1f0347e206d2bf07ae40
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +26,25 @@ These checks were done:
 - found 18.6.0 with grep in /nix/store/9qa6s45c82jpkwqaf32i423my6by5ynk-smplayer-18.6.0
 - directory tree listing: https://gist.github.com/8b3f0826d462c03465088136a4d84512
 - du listing: https://gist.github.com/f1d3e833d4b6317c73836b43e52e12fe
-
-
-meta.description for smplayer is: '"A complete front-end for MPlayer"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout afc5d86b2a2c4d0b162b1f0347e206d2bf07ae40 && nix-shell --pure -I nixpkgs=. -p smplayer
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42674
-base-commit: 98c1ad879a34954944972ac7465343d325f7156b
+ pkgs/applications/video/smplayer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
+index 75dbb06235b9..107939086325 100644
+--- a/pkgs/applications/video/smplayer/default.nix
++++ b/pkgs/applications/video/smplayer/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, qmake, qtscript }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "smplayer-18.5.0";
++  name = "smplayer-18.6.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/smplayer/${name}.tar.bz2";
+-    sha256 = "0fxd8zmp5dyk7y9yymjhj2i5218nfvfqb4830pgzzjqz1zdax8rn";
++    sha256 = "0pb862l175ycm6fm90nryzgbqy8kbwpv3i6cbn13h7jh1yrz8nqx";
+   };
+ 
+   buildInputs = [ qtscript ];
