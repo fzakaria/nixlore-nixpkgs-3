@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] units: 2.16 -> 2.17
-Date: Wed, 27 Jun 2018 19:03:32 +0000
-Message-ID: <42666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] units: 2.16 -> 2.17
+Date: Wed, 27 Jun 2018 19:03:33 +0000
+Message-ID: <42666.patch.f188b63b6a29@nixpkgs.nixlore.dev>
+In-Reply-To: <42666@nixpkgs.nixlore.dev>
+References: <42666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42666/commits/f188b63b6a295d627eb5bdea27fc462bc9c1b2c2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 2.17 with grep in /nix/store/31sfwbmnw4vpchikbc0fv88hwqa6j7pk-units-2.17
 - directory tree listing: https://gist.github.com/9398a46bc8272d0edd66c877ba0cd160
 - du listing: https://gist.github.com/d78a308aacca7211f8470bf140a8c773
-
-
-meta.description for units is: '"Unit conversion tool"'.
-
-cc @vrthra for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f188b63b6a295d627eb5bdea27fc462bc9c1b2c2 && nix-shell --pure -I nixpkgs=. -p units
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42666
-base-commit: b96c0e6d7b57cdc9caaf6f4fae8e1ab0dfec11cd
+ pkgs/tools/misc/units/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/units/default.nix b/pkgs/tools/misc/units/default.nix
+index f66f6c3642e7..23e28c3c286a 100644
+--- a/pkgs/tools/misc/units/default.nix
++++ b/pkgs/tools/misc/units/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "units-${version}";
+-  version = "2.16";
++  version = "2.17";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/units/${name}.tar.gz";
+-    sha256 = "11hnp3gcmcc5kci2caxw4hs6m08h2mhqs3xzqq7iafx1ha2ggwyw";
++    sha256 = "1n2xzpnxfn475zkd8rzs5gg58xszjbr4bdbgvk6hryzimvwwj0qz";
+   };
+ 
+   buildInputs = [ readline ];
