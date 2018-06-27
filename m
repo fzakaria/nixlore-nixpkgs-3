@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skribilo: New Package(s)
-Date: Wed, 27 Jun 2018 18:55:24 +0000
-Message-ID: <42122.c400792260@nixpkgs.nixlore.dev>
-In-Reply-To: <42122@nixpkgs.nixlore.dev>
-References: <42122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pHash: init at 0.9.4
+Date: Wed, 27 Jun 2018 20:15:23 +0000
+Message-ID: <42546.c400814429@nixpkgs.nixlore.dev>
+In-Reply-To: <42546@nixpkgs.nixlore.dev>
+References: <42546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42122#issuecomment-400792260
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42546#issuecomment-400814429
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42122&attempt_id=ba19716b-0bd7-46d4-b7b3-a7dcf71910a8)
-
-Attempted: guile-reader, skribilo
-
-Partial log (click to expand)
-```
-cannot find section .dynstr
-cannot find section .dynstr
-cannot find section .dynstr
-cannot find section .dynstr
-cannot find section .dynstr
-cannot find section .dynstr
-cannot find section .dynstr
-cannot find section .dynstr
-/nix/store/apnh399cgwg72j151k458j8rb9mwjczn-guile-reader-0.6.2
-/nix/store/fw84rl0krq774x06ikym2lvxj3ywqhfc-skribilo-0.9.4
-```
+@GrahamcOfBorg  build phash
