@@ -1,19 +1,21 @@
-From: "phisigma" <phisigma@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running pkexec without a graphical agent fails even with falling back onto pkttyagent - polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: No session for cookie
-Date: Mon, 25 Jun 2018 10:44:36 +0000
-Message-ID: <18012.c399909718@nixpkgs.nixlore.dev>
-In-Reply-To: <18012@nixpkgs.nixlore.dev>
-References: <18012@nixpkgs.nixlore.dev>
+Subject: Re: Missing "button" in services.xserver.libinput.scrollMethod
+Date: Wed, 27 Jun 2018 16:14:46 +0000
+Message-ID: <17840.c400736189@nixpkgs.nixlore.dev>
+In-Reply-To: <17840@nixpkgs.nixlore.dev>
+References: <17840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-399909718
-X-GitHub-Login: phisigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17840#issuecomment-400736189
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this related with [bugs.debian.org/cgi-bin/bugreport.cgi?bug=841878](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=841878)?
+@Profpatsch it should be as simple as:
 
-I use Ubuntu 18.04 with Mate and running `/usr/lib/x86_64-linux-gnu/polkit-mate/polkit-mate-authentication-agent-1` solves the problem, but only temporary. Furthermore, when you create another admin user and log into his account, he does not observe any errors.
-
-Perhaps there is a permanent solution for my account? (Besides adding above polkit command to startup programms.)
+```diff
+      scrollMethod = mkOption {
+-type = types.enum [ "twofinger" "edge" "none" ];
++type = types.enum [ "twofinger" "edge" "none" "button" ];
+```
