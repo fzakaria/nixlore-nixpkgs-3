@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.1.4 -> 5.2.0, replace hard coded version
-Date: Wed, 27 Jun 2018 15:12:05 +0000
-Message-ID: <42653.c400709981@nixpkgs.nixlore.dev>
-In-Reply-To: <42653@nixpkgs.nixlore.dev>
-References: <42653@nixpkgs.nixlore.dev>
+Subject: Re: Can't install any package: unexpected $undefined error
+Date: Wed, 27 Jun 2018 15:14:19 +0000
+Message-ID: <42642.c400711079@nixpkgs.nixlore.dev>
+In-Reply-To: <42642@nixpkgs.nixlore.dev>
+References: <42642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42653#issuecomment-400709981
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42642#issuecomment-400711079
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42653&attempt_id=c54b8995-e45e-452b-9971-abd160b5d70f)
+I'm surprised by this, but even so it seems likely to be fixed by updating your version of Nix!
 
-Attempted: tests.grafana
+Nixpkgs releases and current nix version on the corresponding channel:
 
-Partial log (click to expand)
-```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 24.12s
-cleaning up
-killing machine (pid 627)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/7ah97qyw50al6c969vk176n87gm8qd4s-vm-test-run-grafana
-```
+| Nixpkgs release | Nix Version |
+|---|---|
+| 17.09 | 1.11.16 |
+| 17.03 | 1.11.14 |
+| 16.09 | 1.11.8 |
+| 16.03 | 1.11.4 |
+
+1.11.2 is truly ancient! :innocent:
+
+Nix 2.0 has had a few growing pains but even moving to latest 1.11 would jump you ahead a few years of development!
