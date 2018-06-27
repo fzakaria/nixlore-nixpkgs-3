@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simgrid: 3.19.1 -> 3.20
-Date: Wed, 27 Jun 2018 22:30:17 +0000
-Message-ID: <42680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simgrid: 3.19.1 -> 3.20
+Date: Wed, 27 Jun 2018 22:30:18 +0000
+Message-ID: <42680.patch.bf6ddc14545b@nixpkgs.nixlore.dev>
+In-Reply-To: <42680@nixpkgs.nixlore.dev>
+References: <42680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42680/commits/bf6ddc14545b0e293c5f4caa9c746ce465eb826a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,25 +33,27 @@ These checks were done:
 - found 3.20 with grep in /nix/store/cvyi6hvgc9rvgrnp7c028xrlzbl7jzb9-simgrid-3.20
 - directory tree listing: https://gist.github.com/edefc2f1a2e81412484edc2e45986e03
 - du listing: https://gist.github.com/a44f7d57537e93152a8e6c569f8ed1ae
-
-
-meta.description for simgrid is: '"Framework for the simulation of distributed applications"'.
-
-cc @mickours for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout bf6ddc14545b0e293c5f4caa9c746ce465eb826a && nix-shell --pure -I nixpkgs=. -p simgrid
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42680
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/applications/science/misc/simgrid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
+index 17a1719ba1ed..110092f488cf 100644
+--- a/pkgs/applications/science/misc/simgrid/default.nix
++++ b/pkgs/applications/science/misc/simgrid/default.nix
+@@ -18,13 +18,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "simgrid-${version}";
+-  version = "3.19.1";
++  version = "3.20";
+ 
+   src = fetchFromGitHub {
+     owner = "simgrid";
+     repo = "simgrid";
+     rev = "v${version}";
+-    sha256 = "0vpgcp40xv20hcpslx5wz2mf2phaq41f7x8yr0bm7mknqd3zwxih";
++    sha256 = "0xb20qhvsah2dz2hvn850i3w9a5ghsbcx8vka2ap6xsdkxf593gy";
+   };
+ 
+   nativeBuildInputs = [ cmake perl elfutils python3 boost valgrind ]
