@@ -1,15 +1,27 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox 61
-Date: Wed, 27 Jun 2018 00:17:03 +0000
-Message-ID: <42631.c400502814@nixpkgs.nixlore.dev>
-In-Reply-To: <42631@nixpkgs.nixlore.dev>
-References: <42631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installer: Don't run graphical installer ISOs as root
+Date: Wed, 27 Jun 2018 00:30:15 +0000
+Message-ID: <42610.rc198336159@nixpkgs.nixlore.dev>
+In-Reply-To: <42610.patch.b48a82f5e7e5@nixpkgs.nixlore.dev>
+References: <42610@nixpkgs.nixlore.dev> <42610.patch.b48a82f5e7e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631#issuecomment-400502814
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42610#discussion_r198336159
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 firefox build errors seems relevant
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    });
+> +  '';
+> +
+> +  services.xserver = {
+> +    enable = true;
+> +
+> +    # Don't start the X server by default.
+> +    autorun = mkForce false;
+
+Drop this I think. This is a graphical media, I would expect it to just start.
