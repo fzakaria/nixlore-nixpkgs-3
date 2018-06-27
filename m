@@ -1,27 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Write: init at 2.0.9 from Styluslabs
-Date: Wed, 27 Jun 2018 19:39:25 +0000
-Message-ID: <42574.rc198616486@nixpkgs.nixlore.dev>
-In-Reply-To: <42574.patch.4d1818342147@nixpkgs.nixlore.dev>
-References: <42574@nixpkgs.nixlore.dev> <42574.patch.4d1818342147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Upstream PLIST handling
+Date: Wed, 27 Jun 2018 19:39:26 +0000
+Message-ID: <42669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42574#discussion_r198616486
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42669
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  in ''
-> +    patchelf \
-> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> +      --set-rpath "${libPath}" \
-> +      $out/Write/Write
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+###### Motivation for this change
+Need to make sure this is okay with @lnl7 first, but this is the plist generator from nix-darwin. Hopefully there is no problem with upstreaming it to Nixpkgs.
 
-Please mention the license, since Write is unfree.
+@3noch has some improvements for it that are needed by reflex-platform. I want to work with him to get this included in Nixpkgs as soon as possible (https://github.com/LnL7/nix-darwin/pull/78 still needs 
+some changes).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42669
+base-commit: 6eb81b805b8050924ce4c2b3d7e933dc5891a186
