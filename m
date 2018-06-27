@@ -1,15 +1,22 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flask-restful tests fail broken with aniso8601 >3.0
-Date: Wed, 27 Jun 2018 08:37:37 +0000
-Message-ID: <42641.c400590039@nixpkgs.nixlore.dev>
-In-Reply-To: <42641@nixpkgs.nixlore.dev>
-References: <42641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Firefox 61
+Date: Wed, 27 Jun 2018 09:03:43 +0000
+Message-ID: <42631.c400598911@nixpkgs.nixlore.dev>
+In-Reply-To: <42631@nixpkgs.nixlore.dev>
+References: <42631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42641#issuecomment-400590039
-X-GitHub-Login: xvapx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631#issuecomment-400598911
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @FRidh
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42631&attempt_id=24ae125e-7641-4dfd-8f13-95848baeb187)
+
+Attempted: nss
+
+Partial log (click to expand)
+```
+/nix/store/kwajd1226yz98lvpkrkn6cpiq07n8dql-nss-3.38
+```
