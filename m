@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: 3.2.0 -> 3.2.1
-Date: Thu, 28 Jun 2018 09:48:09 +0000
-Message-ID: <42718.c400978841@nixpkgs.nixlore.dev>
-In-Reply-To: <42718@nixpkgs.nixlore.dev>
-References: <42718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bison2: Fix Darwin runtime crash
+Date: Thu, 28 Jun 2018 09:59:12 +0000
+Message-ID: <42722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42718#issuecomment-400978841
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42722
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42718&attempt_id=f5a1dc79-f167-4a33-b6cf-d27b34a7f5d4)
+###### Motivation for this change
 
-Attempted: calamares
+Noticed bison2 crashes on startup on Darwin. Don't know if bison2 is significant any more.
 
-Partial log (click to expand)
+Before:
 ```
-[6876/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/bytebuffer.o
-[6877/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/bufferqueue.o
-[6878/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/copyonwritebuffer.o
-[6879/16620] CXX obj/third_party/webrtc/pc/rtc_pc_base/mediamonitor.o
-[6880/16620] CXX obj/third_party/webrtc/pc/peerconnection/rtpreceiver.o
-[6881/16620] CXX obj/third_party/webrtc/modules/video_processing/video_processing/skin_detection.o
-[6882/16620] CXX obj/third_party/webrtc/modules/video_coding/video_coding/video_sender.o
-building of '/nix/store/dpmlnvn2i8w2mw96can6k08pdbp4444c-qtwebengine-5.11.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/5bgj2y6ywkr13k7xkylmvngxrklnkvis-calamares-3.2.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/5bgj2y6ywkr13k7xkylmvngxrklnkvis-calamares-3.2.1.drv' failed
+$ nix-shell -I nixpkgs=channel:nixpkgs-unstable -p bison2 --run 'bison --version | head -1'
+.../nix-shell-21482-0/rc: line 1: 22036 Abort trap: 6           bison --version
 ```
+After:
+```
+$ nix-shell -I nixpkgs=. -p bison2 --run 'bison --version | head -1'
+bison (GNU Bison) 2.7
+```
+Similar change to the same underlying code that caused a similar problem with cvs: https://github.com/NixOS/nixpkgs/commit/e49f601b7f84e2bfe1b5c1487e132fcbb4284f91
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42722
+base-commit: f7781f52933ff4a83d1396f6255dfa91e727dc7c
