@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdcm: 2.8.6 -> 2.8.7
-Date: Thu, 28 Jun 2018 05:47:00 +0000
-Message-ID: <42708.c400917804@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jun 2018 05:51:01 +0000
+Message-ID: <42708.c400918479@nixpkgs.nixlore.dev>
 In-Reply-To: <42708@nixpkgs.nixlore.dev>
 References: <42708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42708#issuecomment-400917804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42708#issuecomment-400918479
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42708&attempt_id=6ff2dbe6-21e9-4a6b-900c-9376d7df175d)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42708&attempt_id=72c29d56-4fc8-410e-89c3-e8dc2870687e)
 
 Attempted: gdcm
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7/lib/libgdcmcharls.so.1.1
-shrinking /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7/lib/libgdcmopenjp2.so.2.1.1
-shrinking /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7/lib/libgdcmexpat.so.2.0.0
-shrinking /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7/lib/libgdcmjpeg16.so.2.8.7
-shrinking /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7/lib/libgdcmjpeg12.so.2.8.7
-shrinking /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7/lib/libgdcmjpeg8.so.2.8.7
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7/lib  /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7/bin
-patching script interpreter paths in /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7
-checking for references to /build in /nix/store/s68y1cc68qgd987v15wvcn40gwy9vgqa-gdcm-2.8.7...
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libgdcmjpeg12.2.8.7.dylib: fixing dylib
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libgdcmjpeg16.2.8.7.dylib: fixing dylib
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libgdcmjpeg8.2.8.7.dylib: fixing dylib
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libgdcmMEXD.2.8.7.dylib: fixing dylib
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libgdcmMSFF.2.8.7.dylib: fixing dylib
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libgdcmopenjp2.2.1.1.dylib: fixing dylib
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libgdcmuuid.2.8.7.dylib: fixing dylib
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libgdcmzlib.2.8.7.dylib: fixing dylib
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libsocketxx.1.2.0.dylib: fixing dylib
+/nix/store/1sqnbif33flz8wrj33pchnqi592nz142-gdcm-2.8.7/lib/libvtkgdcm.2.8.7.dylib: fixing dylib
 ```
