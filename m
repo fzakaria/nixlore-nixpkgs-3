@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librealsense: 2.12.0 -> 2.13.0
-Date: Thu, 28 Jun 2018 02:15:12 +0000
-Message-ID: <42698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librealsense: 2.12.0 -> 2.13.0
+Date: Thu, 28 Jun 2018 02:15:13 +0000
+Message-ID: <42698.patch.d3f15366f3ec@nixpkgs.nixlore.dev>
+In-Reply-To: <42698@nixpkgs.nixlore.dev>
+References: <42698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42698/commits/d3f15366f3ec11d572c7aedcdd0bd750850466d2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 2.13.0 with grep in /nix/store/mmmv9f9fczw7sqnpx7wpnrbxj7z285v0-librealsense-2.13.0
 - directory tree listing: https://gist.github.com/5d0b448eca0c4918bc99445ebc598b61
 - du listing: https://gist.github.com/76e36ff396b95b2f83cb1c462ea8d3be
-
-
-meta.description for librealsense is: '"A cross-platform library for Intel® RealSense™ depth cameras (D400 series and the SR300)"'.
-
-cc @brian-dawn for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d3f15366f3ec11d572c7aedcdd0bd750850466d2 && nix-shell --pure -I nixpkgs=. -p librealsense
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42698
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/development/libraries/librealsense/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
+index b6328a7354cf..464e702acabb 100644
+--- a/pkgs/development/libraries/librealsense/default.nix
++++ b/pkgs/development/libraries/librealsense/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "librealsense-${version}";
+-  version = "2.12.0";
++  version = "2.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "IntelRealSense";
+     repo = "librealsense";
+     rev = "v${version}";
+-    sha256 = "1hmrp39x6c8i1l5d0hla0c8k6mf70sdyfjrlnwiqyi2p4s6phyd2";
++    sha256 = "0rs7ic95kix173kl1ijb1riigjxnp7yqvps35hfxbhjqbjc2wfgn";
+   };
+ 
+   buildInputs = [
