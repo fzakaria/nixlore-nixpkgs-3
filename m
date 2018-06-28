@@ -1,30 +1,31 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: macOS 10.14 Mojave
-Date: Thu, 28 Jun 2018 08:35:32 +0000
-Message-ID: <42719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.0 -> 3.2.1
+Date: Thu, 28 Jun 2018 08:47:38 +0000
+Message-ID: <42718.c400960924@nixpkgs.nixlore.dev>
+In-Reply-To: <42718@nixpkgs.nixlore.dev>
+References: <42718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42719
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42718#issuecomment-400960924
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, here comes:
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42718&attempt_id=37992cc5-08ad-4ef4-a109-56b648d9bc38)
 
-```
-› nix
-dyld: Library not loaded: /usr/lib/system/libsystem_network.dylib
-  Referenced from: /nix/store/12yshvbpz9hjn7khzzf0ar67kaw6g7f7-Libsystem-osx-10.11.6/lib/libSystem.B.dylib
-  Reason: image not found
-zsh: abort      nix
+The following builds were skipped because they don't evaluate on x86_64-darwin: calamares
+
+Partial log (click to expand)
 ```
 
-As far as I can tell, this happens to any nix-built binary.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-I’ll try to look into it later today and will keep you updated.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
-@LnL7 @copumpkin @matthewbauer @dhess
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42719
+```
