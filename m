@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: http -> https sources
-Date: Thu, 28 Jun 2018 18:20:00 +0000
-Message-ID: <42676.c401127388@nixpkgs.nixlore.dev>
-In-Reply-To: <42676@nixpkgs.nixlore.dev>
-References: <42676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox, firefox-bin: 60.0.2 -> 61.0, firefox-esr: 52.8.1esr -> 52.9.0esr, 60.0.2esr -> 60.1.0esr, nss: 3.36.4 -> 3.38 [Critical security fixes]
+Date: Thu, 28 Jun 2018 18:21:46 +0000
+Message-ID: <42729.c401127962@nixpkgs.nixlore.dev>
+In-Reply-To: <42729@nixpkgs.nixlore.dev>
+References: <42729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42676#issuecomment-401127388
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42729#issuecomment-401127962
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42676&attempt_id=aa927c4e-bd5f-4b70-9e32-7f38779f218e)
-
-Attempted: buildtorrent
-
-Partial log (click to expand)
-```
-/nix/store/zx76nmj0lgzsv4ss8nh3jnj44v0bicb2-buildtorrent-0.8
-```
+The changes look good so far. For version >=61 you might want to remove system hunspell support (https://bugzilla.mozilla.org/show_bug.cgi?id=1460600).
