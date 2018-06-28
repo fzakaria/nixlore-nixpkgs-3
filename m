@@ -1,31 +1,45 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "patternspandemic" <patternspandemic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm6: 6.0.0 -> 6.0.1
-Date: Thu, 28 Jun 2018 23:36:10 +0000
-Message-ID: <42747.c401204214@nixpkgs.nixlore.dev>
-In-Reply-To: <42747@nixpkgs.nixlore.dev>
-References: <42747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
+Date: Thu, 28 Jun 2018 23:47:57 +0000
+Message-ID: <42748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42747#issuecomment-401204214
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748
+X-GitHub-Login: patternspandemic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42747&attempt_id=36adf6e2-703f-41a2-b10e-34d716f6c475)
+###### Motivation for this change
 
-Attempted: llvm_6, clang_6
+The nixos/neo4j service module was around a year out of date, and incompatible with recent releases of the neo4j package. This change updates the module into working order and adds a number of other useful options to the module.
 
-Partial log (click to expand)
-```
-[ 96%] Building CXX object unittests/IR/CMakeFiles/IRTests.dir/AttributesTest.cpp.o
-[ 96%] Building CXX object unittests/ADT/CMakeFiles/ADTTests.dir/SparseSetTest.cpp.o
-[ 96%] Building CXX object unittests/ADT/CMakeFiles/ADTTests.dir/StringExtrasTest.cpp.o
-[ 96%] Building CXX object unittests/IR/CMakeFiles/IRTests.dir/BasicBlockTest.cpp.o
-building of '/nix/store/dwzcx7bp27f5psldc6j2qnq4q3rn986i-llvm-6.0.1.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/rnbnvgbvnf8v5cp4p7l5z52wp1i3vr1k-clang-6.0.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/ah94w877822sbmx1ni8qs563wmq5597q-clang-manpages-6.0.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/jp0jj8y3w1gjr1jx73gw6j75b2hk98x7-compiler-rt-6.0.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/0plf439x1g71d8xs5sb9zd8kppbj5az2-clang-wrapper-6.0.1.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/0plf439x1g71d8xs5sb9zd8kppbj5az2-clang-wrapper-6.0.1.drv', '/nix/store/dwzcx7bp27f5psldc6j2qnq4q3rn986i-llvm-6.0.1.drv' failed
-```
+Some points:
+- Testing of most options was performed manually.
+- ~~Testing the building of doc strings still needs to occur, as xsltproc kept segfaulting during my attempts.~~
+[Performed]
+- ~~Options of the previous module version are not really compatible with how the server configs now, thus decided to remove existing renamed option, and not add any more.~~
+[Additions made to rename.nix]
+- ~~Not sure if adding 8 `mkRemovedOptionModule` for the older options makes sense.~~
+[Additions made to rename.nix]
+- ~~Maybe backport to 18.03 along with the neo4j package.~~ [Informed this doesn't occur]
+
+Cheers
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42748
+base-commit: 9bbb84f622e8c421419e6ca9949a5b55e25c4be8
