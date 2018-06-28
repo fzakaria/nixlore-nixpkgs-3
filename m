@@ -1,19 +1,15 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontin, fontinsans: init
-Date: Thu, 28 Jun 2018 06:35:53 +0000
-Message-ID: <42675.c400928113@nixpkgs.nixlore.dev>
-In-Reply-To: <42675@nixpkgs.nixlore.dev>
-References: <42675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: 3.7.0rc1 -> 3.7.0
+Date: Thu, 28 Jun 2018 06:39:52 +0000
+Message-ID: <42707.c400928913@nixpkgs.nixlore.dev>
+In-Reply-To: <42707@nixpkgs.nixlore.dev>
+References: <42707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42675#issuecomment-400928113
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42707#issuecomment-400928913
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, you are right: it does say
-
-> This font may not be distributed or sold -not online nor on any media- without my permission
-
-Let me ask permission :)
+Thanks. I just pushed https://github.com/NixOS/nixpkgs/commit/7261a66d713aabf30249535bfa53e5d205c4423e.
