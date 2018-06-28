@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calamares: 3.2.0 -> 3.2.1
-Date: Thu, 28 Jun 2018 08:25:13 +0000
-Message-ID: <42718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calamares: 3.2.0 -> 3.2.1
+Date: Thu, 28 Jun 2018 08:25:14 +0000
+Message-ID: <42718.patch.a793b31caa60@nixpkgs.nixlore.dev>
+In-Reply-To: <42718@nixpkgs.nixlore.dev>
+References: <42718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42718/commits/a793b31caa60493614b7e3f9860c1f936c8c0592
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,26 @@ These checks were done:
 - found 3.2.1 with grep in /nix/store/krqvinap3lgbn4ka1qnshi9mxvlj9syl-calamares-3.2.1
 - directory tree listing: https://gist.github.com/9765935d9d60806e75255e4a33bbba21
 - du listing: https://gist.github.com/c356abacb504a32f4376ca8fd2e58638
-
-
-meta.description for calamares is: '"Distribution-independent installer framework"'.
-
-cc @manveru for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a793b31caa60493614b7e3f9860c1f936c8c0592 && nix-shell --pure -I nixpkgs=. -p calamares
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42718
-base-commit: b7c97e6267bbb382142d7b2c7ce149201bed576e
+ pkgs/tools/misc/calamares/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+index 5dba7744d7b3..e154e217e951 100644
+--- a/pkgs/tools/misc/calamares/default.nix
++++ b/pkgs/tools/misc/calamares/default.nix
+@@ -7,12 +7,12 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "calamares";
+-  version = "3.2.0";
++  version = "3.2.1";
+ 
+   # release including submodule
+   src = fetchurl {
+     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${name}.tar.gz";
+-    sha256 = "1i5q3hffjqi1id9kv8sixhddxd90d5qqmbc7gf5vf9m3c54pln64";
++    sha256 = "06i1fivcdzdf6fzj4db3izqcgy5q4wwgsmlx24szi88rd2j6prx9";
+   };
+ 
+   buildInputs = [
