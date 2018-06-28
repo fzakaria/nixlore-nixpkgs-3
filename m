@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: 2.17.1 -> 2.18.0, round 2
-Date: Thu, 28 Jun 2018 12:35:09 +0000
-Message-ID: <42575.c401019244@nixpkgs.nixlore.dev>
-In-Reply-To: <42575@nixpkgs.nixlore.dev>
-References: <42575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bison: 2.7 -> 2.7.1
+Date: Thu, 28 Jun 2018 12:38:45 +0000
+Message-ID: <42726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42575#issuecomment-401019244
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42726
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42575&attempt_id=69793247-4876-4e71-95fe-a38e2a585840)
+https://lists.gnu.org/archive/html/info-gnu/2013-04/msg00007.html
 
-Attempted: git, gitFull
+Been available for a while (2013), but seems good idea to update.
 
-Partial log (click to expand)
-```
-Files=816, Tests=19219, 216 wallclock secs ( 5.06 usr  1.05 sys + 287.42 cusr 275.58 csys = 569.11 CPU)
-Result: PASS
-make clean-except-prove-cache
-make[2]: Entering directory '/build/git-2.18.0/t'
-rm -f -r 'trash directory'.* 'test-results'
-rm -f -r valgrind/bin
-make[2]: Leaving directory '/build/git-2.18.0/t'
-make[1]: Leaving directory '/build/git-2.18.0/t'
-/nix/store/7zqshcw39jn3cv8dk5a08rjgl4hl4zxg-git-2.18.0
-/nix/store/9c88lp6mwvakckpsf1alh5zp5qs8n7z1-git-2.18.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42726
+base-commit: 6f9a53c13c9a832aae7af5f80a8330fee06ca6be
