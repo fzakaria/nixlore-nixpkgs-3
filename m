@@ -1,27 +1,30 @@
-From: "tavianator" <tavianator@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfs 1.2.2
-Date: Thu, 28 Jun 2018 19:26:54 +0000
-Message-ID: <42662.rc198958241@nixpkgs.nixlore.dev>
-In-Reply-To: <42662.patch.e509375efe9f@nixpkgs.nixlore.dev>
-References: <42662@nixpkgs.nixlore.dev> <42662.patch.e509375efe9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Write: init at 2.0.9 from Styluslabs
+Date: Thu, 28 Jun 2018 19:28:50 +0000
+Message-ID: <42574.rc198958786@nixpkgs.nixlore.dev>
+In-Reply-To: <42574.rc198616486@nixpkgs.nixlore.dev>
+References: <42574@nixpkgs.nixlore.dev> <42574.rc198616486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42662#discussion_r198958241
-X-GitHub-Login: tavianator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42574#discussion_r198958786
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/bfs/default.nix b/pkgs/tools/system/bfs/default.nix
-> @@ -2,13 +2,13 @@
+> diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
->      repo = "bfs";
->      owner = "tavianator";
->      rev = version;
-> -    sha256 = "1dgc31l5d20i0v78c51xga4lr78b5x8dz6yzsvbhlgs0abi0nynx";
-> +    sha256 = "0a7zsipvndvg1kp2i35jrg9y9kncj7i6mp36dhpj8zjmkm5d5b8g";
->    };
->  
->    # Disable fstype test, tries to read /etc/mtab
+> +  in ''
+> +    patchelf \
+> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+> +      --set-rpath "${libPath}" \
+> +      $out/Write/Write
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
 
-This is probably not needed anymore
+The license does not look like redistributable: 
+> The LICENSEE may not reproduce or distribute the SOFTWARE PRODUCT.
+
+so just unfree, I guess.
