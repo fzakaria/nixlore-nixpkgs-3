@@ -1,27 +1,15 @@
-From: "tavianator" <tavianator@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfs 1.2.2
-Date: Thu, 28 Jun 2018 21:34:13 +0000
-Message-ID: <42662.rc198993642@nixpkgs.nixlore.dev>
-In-Reply-To: <42662.rc198958241@nixpkgs.nixlore.dev>
-References: <42662@nixpkgs.nixlore.dev> <42662.rc198958241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: 2.7 -> 2.7.1
+Date: Thu, 28 Jun 2018 21:34:32 +0000
+Message-ID: <42726.c401180545@nixpkgs.nixlore.dev>
+In-Reply-To: <42726@nixpkgs.nixlore.dev>
+References: <42726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42662#discussion_r198993642
-X-GitHub-Login: tavianator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42726#issuecomment-401180545
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/bfs/default.nix b/pkgs/tools/system/bfs/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->      repo = "bfs";
->      owner = "tavianator";
->      rev = version;
-> -    sha256 = "1dgc31l5d20i0v78c51xga4lr78b5x8dz6yzsvbhlgs0abi0nynx";
-> +    sha256 = "0a7zsipvndvg1kp2i35jrg9y9kncj7i6mp36dhpj8zjmkm5d5b8g";
->    };
->  
->    # Disable fstype test, tries to read /etc/mtab
-
-Disabling the fstype test
+darwin failure is a timeout in a dependency
