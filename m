@@ -1,16 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dolphinEmuMaster: 2018-06-22 -> 2018-06-27
-Date: Thu, 28 Jun 2018 00:07:44 +0000
-Message-ID: <42686.c400868770@nixpkgs.nixlore.dev>
-In-Reply-To: <42686@nixpkgs.nixlore.dev>
-References: <42686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceres-solver: clean up cmake configuration
+Date: Thu, 28 Jun 2018 00:12:31 +0000
+Message-ID: <42661.c400869582@nixpkgs.nixlore.dev>
+In-Reply-To: <42661@nixpkgs.nixlore.dev>
+References: <42661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42686#issuecomment-400868770
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42661#issuecomment-400869582
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a side note, I ran `nix path-info -S`, but I didn't really get any useful info.
-Exactly where am I supposed to run this?
+It seems that `ceres-solver` does not have to propagate `eigen3`, and this is not how Nixpkgs avoids version conflicts. Why does `colmap` pull in `eigen3_3`? If it does not build with eigen 3.2, then you need to write this in `all-packages.nix`:
+```
+colmap = callPackage … {
+  eigen = eigen3_3;
+  ceres-solver = ceres-solver.override {
+    eigen = eigen3_3;
+  };
+}
+```
+(or switch `ceres-solver` to `eigen3_3` globally, if that does not break anything).
