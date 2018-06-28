@@ -1,19 +1,38 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marp: 0.0.12 -> 0.0.13
-Date: Thu, 28 Jun 2018 10:01:59 +0000
-Message-ID: <42690.r132776032@nixpkgs.nixlore.dev>
-In-Reply-To: <42690@nixpkgs.nixlore.dev>
-References: <42690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elasticsearch5: Set classpath for elasticsearch-plugin
+Date: Thu, 28 Jun 2018 10:16:31 +0000
+Message-ID: <42723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42690#pullrequestreview-132776032
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42723
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Works great!
+In `elasticsearch5`, `elasticsearch-plugin` fails with the error message:
+```
+Error: Could not find or load main class org.elasticsearch.plugins.PluginCli
+```
+Since it forces the class path to `ES_HOME/lib/*`, and makes it difficult to override. This change makes the class path be specified by `ES_CLASSPATH`, like the main `elasticsearch` script, so the wrapper can set it to the correct path.
 
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42723
+base-commit: c5da007af5a33cbed927d3aff5553c82b6de0a08
