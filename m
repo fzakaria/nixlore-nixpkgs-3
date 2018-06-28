@@ -1,32 +1,31 @@
-From: "Yuxuan Shui" <yshuiv7@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libinput: add button to scrollMethod
-Date: Thu, 28 Jun 2018 11:14:49 +0000
-Message-ID: <42724.patch.a8ff4a073fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <42724@nixpkgs.nixlore.dev>
-References: <42724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tree: 0.18.0 -> 0.19.0
+Date: Thu, 28 Jun 2018 11:15:19 +0000
+Message-ID: <42720.c401000595@nixpkgs.nixlore.dev>
+In-Reply-To: <42720@nixpkgs.nixlore.dev>
+References: <42720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42724/commits/a8ff4a073fcb388b166efc613972668507b22637
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42720#issuecomment-401000595
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close #17840
----
- nixos/modules/services/x11/hardware/libinput.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42720&attempt_id=c3309854-3cd3-40ac-998d-355f5c84bd12)
 
-diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
-index d0a87f183b6f..072004d5dd91 100644
---- a/nixos/modules/services/x11/hardware/libinput.nix
-+++ b/nixos/modules/services/x11/hardware/libinput.nix
-@@ -116,7 +116,7 @@ in {
-       };
- 
-       scrollMethod = mkOption {
--        type = types.enum [ "twofinger" "edge" "none" ];
-+        type = types.enum [ "twofinger" "edge" "button" "none" ];
-         default = "twofinger";
-         example = "edge";
-         description =
+Attempted: cargo-tree
+
+Partial log (click to expand)
+```
+
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sqgbhl8mixc8y32lnz6b53hzbw00n3l3-cargo-tree-0.19.0
+shrinking /nix/store/sqgbhl8mixc8y32lnz6b53hzbw00n3l3-cargo-tree-0.19.0/bin/cargo-tree
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sqgbhl8mixc8y32lnz6b53hzbw00n3l3-cargo-tree-0.19.0/bin
+patching script interpreter paths in /nix/store/sqgbhl8mixc8y32lnz6b53hzbw00n3l3-cargo-tree-0.19.0
+checking for references to /build in /nix/store/sqgbhl8mixc8y32lnz6b53hzbw00n3l3-cargo-tree-0.19.0...
+/nix/store/sqgbhl8mixc8y32lnz6b53hzbw00n3l3-cargo-tree-0.19.0
+```
