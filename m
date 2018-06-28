@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lynis: 2.6.4 -> 2.6.5
-Date: Thu, 28 Jun 2018 01:03:50 +0000
-Message-ID: <42692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lynis: 2.6.4 -> 2.6.5
+Date: Thu, 28 Jun 2018 01:03:51 +0000
+Message-ID: <42692.patch.22087672bc69@nixpkgs.nixlore.dev>
+In-Reply-To: <42692@nixpkgs.nixlore.dev>
+References: <42692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42692/commits/22087672bc697365f75cb23c592bf167e4dede83
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,28 @@ These checks were done:
 - found 2.6.5 with grep in /nix/store/nbrk6fjsbanqgx89v0mwgq9x6cqkwx6p-lynis-2.6.5
 - directory tree listing: https://gist.github.com/4ec2eae2a408cbec08c7f34ea3d85e66
 - du listing: https://gist.github.com/f8d9c962be7ba2b02df3ad9111a622ae
-
-
-meta.description for lynis is: '"Security auditing tool for Linux, macOS, and UNIX-based systems"'.
-
-cc @ryneeverett for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 22087672bc697365f75cb23c592bf167e4dede83 && nix-shell --pure -I nixpkgs=. -p lynis
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42692
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/tools/security/lynis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/lynis/default.nix b/pkgs/tools/security/lynis/default.nix
+index 56a47ea38743..f241d5816072 100644
+--- a/pkgs/tools/security/lynis/default.nix
++++ b/pkgs/tools/security/lynis/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lynis";
+-  version = "2.6.4";
++  version = "2.6.5";
+   name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "CISOfy";
+     repo = "${pname}";
+     rev = "${version}";
+-    sha256 = "1p449gsackcavw5h9yn0ckk1fkakx9d55izi22gh8wfvijdfhw10";
++    sha256 = "0q8irq7hmb0nalmc8xn13d08j0qf6sxfiq2c9s7z1c0gd357gmh9";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper perl ];
