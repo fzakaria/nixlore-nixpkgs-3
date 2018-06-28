@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: 18.0.3 -> 18.1.2
-Date: Wed, 27 Jun 2018 23:44:17 +0000
-Message-ID: <42467.c400864842@nixpkgs.nixlore.dev>
-In-Reply-To: <42467@nixpkgs.nixlore.dev>
-References: <42467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
+Date: Thu, 28 Jun 2018 02:07:55 +0000
+Message-ID: <42060.c400887840@nixpkgs.nixlore.dev>
+In-Reply-To: <42060@nixpkgs.nixlore.dev>
+References: <42060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42467#issuecomment-400864842
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-400887840
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I've been running it for a few days now. Seems stable, and actually seems to improve performance on some games.
+pkgsLocal <3<3<3
 
-Mesa implements Vulkan right? Hopefully it'll fix that EFB problem I've been having with `dolphin-emu`.
+Brief pkgsCross testing of musl things looks good too (seems to work same, and have identical hashes, as the much more cumbersome `--arg crossSystem ...` previously needed (although often I ended up stashing that in a file)).  Anyway, woohoo!
