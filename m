@@ -1,32 +1,40 @@
-From: "dirn" <dirn@users.noreply.github.com>
+From: "Andy Dirnberger" <andy@dirnberger.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: 3.7.0rc1 -> 3.7.0
-Date: Thu, 28 Jun 2018 05:12:00 +0000
-Message-ID: <42707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: 3.7.0rc1 -> 3.7.0
+Date: Thu, 28 Jun 2018 05:12:01 +0000
+Message-ID: <42707.patch.882dea8638aa@nixpkgs.nixlore.dev>
+In-Reply-To: <42707@nixpkgs.nixlore.dev>
+References: <42707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42707/commits/882dea8638aa39658fb14c255b3a4f1f1758154e
 X-GitHub-Login: dirn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/cpython/3.7/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42707
-base-commit: b8b20774d1b63e59817453d29272ca8767569777
+diff --git a/pkgs/development/interpreters/python/cpython/3.7/default.nix b/pkgs/development/interpreters/python/cpython/3.7/default.nix
+index aae1041a224a..cab011b1c4c9 100644
+--- a/pkgs/development/interpreters/python/cpython/3.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.7/default.nix
+@@ -28,7 +28,7 @@ with stdenv.lib;
+ let
+   majorVersion = "3.7";
+   minorVersion = "0";
+-  minorVersionSuffix = "rc1";
++  minorVersionSuffix = "";
+   pythonVersion = majorVersion;
+   version = "${majorVersion}.${minorVersion}${minorVersionSuffix}";
+   libPrefix = "python${majorVersion}";
+@@ -48,7 +48,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.python.org/ftp/python/${majorVersion}.${minorVersion}/Python-${version}.tar.xz";
+-    sha256 = "1dqb1in7xlvq7959pvvxpm50nz5jk7ifxza2x4hfvqr31jvbkky9";
++    sha256 = "0382996d1ee6aafe59763426cf0139ffebe36984474d0ec4126dd1c40a8b3549";
+   };
+ 
+   NIX_LDFLAGS = optionalString stdenv.isLinux "-lgcc_s";
