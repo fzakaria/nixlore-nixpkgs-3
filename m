@@ -1,17 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "gavinrogers" <gavinrogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] init: holochain-go at 0.1.0-alpha
-Date: Thu, 28 Jun 2018 22:37:51 +0000
-Message-ID: <42725.r133046453@nixpkgs.nixlore.dev>
-In-Reply-To: <42725@nixpkgs.nixlore.dev>
-References: <42725@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jun 2018 22:38:17 +0000
+Message-ID: <42725.rc199008070@nixpkgs.nixlore.dev>
+In-Reply-To: <42725.rc198980281@nixpkgs.nixlore.dev>
+References: <42725@nixpkgs.nixlore.dev> <42725.rc198980281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42725#pullrequestreview-133046453
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42725#discussion_r199008070
+X-GitHub-Login: gavinrogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/holochain-go/default.nix b/pkgs/servers/holochain-go/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  goPackagePath = "github.com/holochain/holochain-proto";
+> +
+> +
+> +  src = fetchgit {
+> +    inherit rev;
+> +    url = "https://github.com/holochain/holochain-proto";
+> +    sha256 = "19l29jnr63ximmyn4i4llv2mdwh306c2mpzmx2anj9z12wjpach0";
 
-You made a mistake pushing the last changes.
+Yup, done
