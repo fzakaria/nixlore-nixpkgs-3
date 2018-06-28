@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libndctl: 60.3 -> 61.1
-Date: Thu, 28 Jun 2018 01:05:42 +0000
-Message-ID: <42693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libndctl: 60.3 -> 61.1
+Date: Thu, 28 Jun 2018 01:05:43 +0000
+Message-ID: <42693.patch.b885331e6eff@nixpkgs.nixlore.dev>
+In-Reply-To: <42693@nixpkgs.nixlore.dev>
+References: <42693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42693/commits/b885331e6eff140a7f5206ecc4347e08cabd8107
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +26,29 @@ These checks were done:
 - found 61.1 with grep in /nix/store/rii1gr6lwrvq5nq6ymgi68si4zyn898f-libndctl-61.1
 - directory tree listing: https://gist.github.com/7442fd9972afca1f270dae2b565ea76b
 - du listing: https://gist.github.com/9fad672e4b6018cf6b76447bb765e063
-
-
-meta.description for libndctl is: '"Utility library for managing the libnvdimm (non-volatile memory device) sub-system in the Linux kernel"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b885331e6eff140a7f5206ecc4347e08cabd8107 && nix-shell --pure -I nixpkgs=. -p libndctl
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42693
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/development/libraries/libndctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
+index fa48fc390aa0..0c7c02f80d47 100644
+--- a/pkgs/development/libraries/libndctl/default.nix
++++ b/pkgs/development/libraries/libndctl/default.nix
+@@ -2,7 +2,7 @@
+ }:
+ 
+ let
+-  version = "60.3";
++  version = "61.1";
+ in stdenv.mkDerivation rec {
+   name = "libndctl-${version}";
+ 
+@@ -10,7 +10,7 @@ in stdenv.mkDerivation rec {
+     owner = "pmem";
+     repo = "ndctl";
+     rev = "v${version}";
+-    sha256 = "0w19yh6f9skf5zy4bhdjlrn3wdx5xx9cq8j6h04cmw4nla6zj9ar";
++    sha256 = "1k996p757nwvkg86firx0yh39dsa9jx5w14rlfl4hlg2h9kkivnx";
+   };
+ 
+   outputs = [ "out" "man" "dev" ];
