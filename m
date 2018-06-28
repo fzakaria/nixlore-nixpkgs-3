@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpp-hocon: 0.1.6 -> 0.1.7
-Date: Thu, 28 Jun 2018 05:45:29 +0000
-Message-ID: <42710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpp-hocon: 0.1.6 -> 0.1.7
+Date: Thu, 28 Jun 2018 05:45:30 +0000
+Message-ID: <42710.patch.b9f4afa38ced@nixpkgs.nixlore.dev>
+In-Reply-To: <42710@nixpkgs.nixlore.dev>
+References: <42710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42710/commits/b9f4afa38cedaac1b426765e80f6b817e5ff357b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,24 @@ These checks were done:
 - found 0.1.7 with grep in /nix/store/xvra7ffhxjj2p4j80p253jwjxgwyp1rl-cpp-hocon-0.1.7
 - directory tree listing: https://gist.github.com/f58abd979d8b4e35bed032e929b39177
 - du listing: https://gist.github.com/361aabaa0ba139c553980b12090a1f95
-
-
-meta.description for cpp-hocon is: '" A C++ port of the Typesafe Config library"'.
-
-cc @womfoo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b9f4afa38cedaac1b426765e80f6b817e5ff357b && nix-shell --pure -I nixpkgs=. -p cpp-hocon
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42710
-base-commit: b8b20774d1b63e59817453d29272ca8767569777
+ pkgs/development/libraries/cpp-hocon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/cpp-hocon/default.nix b/pkgs/development/libraries/cpp-hocon/default.nix
+index 236d634a514b..1f4b43db16c3 100644
+--- a/pkgs/development/libraries/cpp-hocon/default.nix
++++ b/pkgs/development/libraries/cpp-hocon/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cpp-hocon-${version}";
+-  version = "0.1.6";
++  version = "0.1.7";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0qf2nqp28ahypnzjrr37f54i06ylni40y18q9kwp5s7i5cwbjqgc";
++    sha256 = "0mfpz349c3arihvngw1a1gfhwlcw6wiwyc44bghjx1q109w7wm1m";
+     rev = version;
+     repo = "cpp-hocon";
+     owner = "puppetlabs";
