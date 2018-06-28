@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libguestfs: 1.38.0 -> 1.38.2
-Date: Thu, 28 Jun 2018 01:54:51 +0000
-Message-ID: <42697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libguestfs: 1.38.0 -> 1.38.2
+Date: Thu, 28 Jun 2018 01:54:52 +0000
+Message-ID: <42697.patch.e8c940ff8706@nixpkgs.nixlore.dev>
+In-Reply-To: <42697@nixpkgs.nixlore.dev>
+References: <42697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42697/commits/e8c940ff8706c2266e240de2465492cbc734b174
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -94,25 +96,25 @@ These checks were done:
 - found 1.38.2 with grep in /nix/store/pmf2ffgaiicm4a6svl96iqxwsbym1hxj-libguestfs-1.38.2
 - directory tree listing: https://gist.github.com/6015d8610a76dff5d1c8f06d6434423d
 - du listing: https://gist.github.com/432a66e455c5c90bc295e87f22d1104a
-
-
-meta.description for libguestfs is: '"Tools for accessing and modifying virtual machine disk images"'.
-
-cc @offlinehacker for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e8c940ff8706c2266e240de2465492cbc734b174 && nix-shell --pure -I nixpkgs=. -p libguestfs
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42697
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/development/libraries/libguestfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libguestfs/default.nix b/pkgs/development/libraries/libguestfs/default.nix
+index 106de68d367a..7569f2613bbd 100644
+--- a/pkgs/development/libraries/libguestfs/default.nix
++++ b/pkgs/development/libraries/libguestfs/default.nix
+@@ -11,11 +11,11 @@ assert javaSupport -> jdk != null;
+ 
+ stdenv.mkDerivation rec {
+   name = "libguestfs-${version}";
+-  version = "1.38.0";
++  version = "1.38.2";
+ 
+   src = fetchurl {
+     url = "http://libguestfs.org/download/1.38-stable/libguestfs-${version}.tar.gz";
+-    sha256 = "0cgapiad3x5ggwm097mq62hng3bv91p5gmrikrb6adfaasr1l6m3";
++    sha256 = "16v2lpi9c0vnic2x0vpszmckh0x39bmf6x7y00vvzbwhszshxx3w";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
