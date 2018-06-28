@@ -1,27 +1,33 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfs 1.2.2
-Date: Thu, 28 Jun 2018 21:52:56 +0000
-Message-ID: <42662.rc198998209@nixpkgs.nixlore.dev>
-In-Reply-To: <42662.rc198958241@nixpkgs.nixlore.dev>
-References: <42662@nixpkgs.nixlore.dev> <42662.rc198958241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Manual fixes: users.extraUsers -> users.users
+Date: Thu, 28 Jun 2018 21:57:43 +0000
+Message-ID: <42746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42662#discussion_r198998209
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42746
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/bfs/default.nix b/pkgs/tools/system/bfs/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->      repo = "bfs";
->      owner = "tavianator";
->      rev = version;
-> -    sha256 = "1dgc31l5d20i0v78c51xga4lr78b5x8dz6yzsvbhlgs0abi0nynx";
-> +    sha256 = "0a7zsipvndvg1kp2i35jrg9y9kncj7i6mp36dhpj8zjmkm5d5b8g";
->    };
->  
->    # Disable fstype test, tries to read /etc/mtab
+###### Motivation for this change
+This fixes some oddities while reading through the NixOS manual.
 
-Just tried building it locally with all tests enabled. It works fine with the latest version. I'll try to remember removing it next time I update if no one else wants to. Thanks!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42746
+base-commit: 9f36618dca41e394470cfb58f2aaf1298f5d519d
