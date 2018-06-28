@@ -1,17 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Manual fixes: users.extraUsers -> users.users
-Date: Thu, 28 Jun 2018 22:08:20 +0000
-Message-ID: <42746.c401188208@nixpkgs.nixlore.dev>
-In-Reply-To: <42746@nixpkgs.nixlore.dev>
-References: <42746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] hmetis package
+Date: Thu, 28 Jun 2018 22:09:11 +0000
+Message-ID: <42745.rc199001758@nixpkgs.nixlore.dev>
+In-Reply-To: <42745.patch.f5a1cd535ee0@nixpkgs.nixlore.dev>
+References: <42745@nixpkgs.nixlore.dev> <42745.patch.f5a1cd535ee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42746#issuecomment-401188208
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42745#discussion_r199001758
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a lot of usages of`users.extraUsers`, which in theory should all be replaced to `users.users` - I wanted to start with docs first ;-)
+> diff --git a/pkgs/applications/science/math/hmetis/default.nix b/pkgs/applications/science/math/hmetis/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux.so.2 $out/bin/hmetis
+> +    patchelf --set-rpath ${stdenv.glibc}/lib $out/bin/hmetis
+> +    cp khmetis $out/bin/
+> +    patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux.so.2 $out/bin/khmetis
+> +    patchelf --set-rpath ${stdenv.glibc}/lib $out/bin/khmetis
+> +    cp shmetis $out/bin/
+> +    patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux.so.2 $out/bin/shmetis
+> +    patchelf --set-rpath ${stdenv.glibc}/lib $out/bin/shmetis
 
-I'm not sure about whether it's worth the effort to backport this to 18.03. Having not confusing docs might maybe be nice ;-)
+I'd think it would be more correct to put the patchelfing in `patchPhase`, then do only the moving (moving would be a bit faster than copying) to $out in `installPhase`. Also, you can use a for loop to not have to repeat yourself, and patchelf can take more flags at once:
+
+```bash
+for bin in hmetis khmetis shmetis; do
+  patchelf --set-interpreter ... \
+    --set-rpath ...
+done
+```
