@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feh: 2.26.3 -> 2.26.4
-Date: Thu, 28 Jun 2018 04:44:02 +0000
-Message-ID: <42705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feh: 2.26.3 -> 2.26.4
+Date: Thu, 28 Jun 2018 04:44:03 +0000
+Message-ID: <42705.patch.2579942661f9@nixpkgs.nixlore.dev>
+In-Reply-To: <42705@nixpkgs.nixlore.dev>
+References: <42705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42705/commits/2579942661f9a615808fc4e49fb5b8a2c2ad7725
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 2.26.4 with grep in /nix/store/81pgn9ww37hp996d45xrm9wbl6z8wfc3-feh-2.26.4
 - directory tree listing: https://gist.github.com/13a57ff84731135ece55fe0c99093a7d
 - du listing: https://gist.github.com/dda79019b9ca9069b6dd9dbb773bf602
-
-
-meta.description for feh is: '"A light-weight image viewer"'.
-
-cc @viric @willibutz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2579942661f9a615808fc4e49fb5b8a2c2ad7725 && nix-shell --pure -I nixpkgs=. -p feh
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42705
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/applications/graphics/feh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index eb7daf2797bf..dad378affbea 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -6,11 +6,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "feh-${version}";
+-  version = "2.26.3";
++  version = "2.26.4";
+ 
+   src = fetchurl {
+     url = "https://feh.finalrewind.org/${name}.tar.bz2";
+-    sha256 = "08aagymgajcvciagwy2zdxhicvdfnjmd2xyx9bqjy7l1n16ydwrz";
++    sha256 = "15a7hjg7xwj1hsw3c5k18psvvmbqgn4g79qq03bsvibzl4kqakq7";
+   };
+ 
+   outputs = [ "out" "man" "doc" ];
