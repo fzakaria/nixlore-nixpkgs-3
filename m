@@ -1,43 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brotli: 1.0.4 -> 1.0.5
-Date: Thu, 28 Jun 2018 02:50:29 +0000
-Message-ID: <42701.patch.c38872c702c1@nixpkgs.nixlore.dev>
-In-Reply-To: <42701@nixpkgs.nixlore.dev>
-References: <42701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iperf2: 2.0.11 -> 2.0.12
+Date: Thu, 28 Jun 2018 02:51:04 +0000
+Message-ID: <42700.c400894269@nixpkgs.nixlore.dev>
+In-Reply-To: <42700@nixpkgs.nixlore.dev>
+References: <42700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42701/commits/c38872c702c1053cbb723d7d3fc354f7c848a1af
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42700#issuecomment-400894269
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-https://github.com/google/brotli/releases/tag/v1.0.5
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42700&attempt_id=7118268a-8636-4a8f-9da4-5bdfa0ed76cd)
 
-Commits:
-https://github.com/google/brotli/compare/v1.0.4...v1.0.5
----
- pkgs/tools/compression/brotli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Attempted: iperf2
 
-diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
-index 1a42ba03d464..a63721466dbc 100644
---- a/pkgs/tools/compression/brotli/default.nix
-+++ b/pkgs/tools/compression/brotli/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "brotli-${version}";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "brotli";
-     rev = "v" + version;
--    sha256 = "0n5snycxgwqj2v8sgxiqxq4zqh5ydx70dr7qa4ygizs02ms69n1i";
-+    sha256 = "0ssj7mnhpdpk7qnwr49qfd4gxhkmvbli5mhs274pz55cx1xp7xja";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/iperf-2.0.12'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/c7p3b3b353pssma0cg1wg78pfs6x2is3-iperf-2.0.12
+shrinking /nix/store/c7p3b3b353pssma0cg1wg78pfs6x2is3-iperf-2.0.12/bin/iperf
+gzipping man pages under /nix/store/c7p3b3b353pssma0cg1wg78pfs6x2is3-iperf-2.0.12/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c7p3b3b353pssma0cg1wg78pfs6x2is3-iperf-2.0.12/bin
+patching script interpreter paths in /nix/store/c7p3b3b353pssma0cg1wg78pfs6x2is3-iperf-2.0.12
+checking for references to /build in /nix/store/c7p3b3b353pssma0cg1wg78pfs6x2is3-iperf-2.0.12...
+/nix/store/c7p3b3b353pssma0cg1wg78pfs6x2is3-iperf-2.0.12
+```
