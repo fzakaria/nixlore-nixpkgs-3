@@ -1,21 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Sage on nixos
-Date: Thu, 28 Jun 2018 17:17:34 +0000
-Message-ID: <39981.r132933148@nixpkgs.nixlore.dev>
-In-Reply-To: <39981@nixpkgs.nixlore.dev>
-References: <39981@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jun 2018 19:19:50 +0000
+Message-ID: <39981.rc198956330@nixpkgs.nixlore.dev>
+In-Reply-To: <39981.rc198915973@nixpkgs.nixlore.dev>
+References: <39981@nixpkgs.nixlore.dev> <39981.rc198915973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981#pullrequestreview-132933148
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981#discussion_r198956330
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's an impressive work! 
+> diff --git a/pkgs/applications/science/math/sage/sage-env.nix b/pkgs/applications/science/math/sage/sage-env.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +}:
+> +
+> +let
+> +  runtimepath = (lib.makeBinPath ([
+> +    "@sage-local@"
+> +    "@sage-local@/build"
+> +    pythonEnv
+> +    python3.buildEnv # empty env to clear PYTHONHOME
 
-I've left some comments. As it doesn't touch any of the existing Python package sets I have no objections.
+No, because then `wrapper.nix` won't be used and `PYTHONHOME` won't be re-set, see
+https://github.com/NixOS/nixpkgs/blob/57bccb3cb8f6b5dea5c315fcaabdb992498b9314/pkgs/development/interpreters/python/wrapper.nix#L35
 
-On a sidenote, considering you're using Python here a lot, and in various ways (packages, envs, ...) I am interested in knowing how you experienced the tooling. Any issues? Thinks you like to see different? Perhaps better to discuss is in another thread though.
+If I recall correctly that is important because sage calls the python3 binary from within python2. That means the python2 `PYTHONHOME` will be set and confuse python3.
 
-(FYI, I'll be away on holidays and won't be able to give further feedback)
+The comment isn't very helpful though, I'll add more clarification.
