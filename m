@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arangodb: 3.3.10 -> 3.3.11
-Date: Thu, 28 Jun 2018 08:14:42 +0000
-Message-ID: <42717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arangodb: 3.3.10 -> 3.3.11
+Date: Thu, 28 Jun 2018 08:14:43 +0000
+Message-ID: <42717.patch.092f4193cdea@nixpkgs.nixlore.dev>
+In-Reply-To: <42717@nixpkgs.nixlore.dev>
+References: <42717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42717/commits/092f4193cdeafad901f9dde60e0b81a9645a8966
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,25 +37,28 @@ These checks were done:
 - found 3.3.11 with grep in /nix/store/naj61i7k3knl6h4anl6ilar8rsb5q44c-arangodb-3.3.11
 - directory tree listing: https://gist.github.com/c85df63a5de699920581d43d50632b57
 - du listing: https://gist.github.com/14a76494487774fdcab46a1042b042c8
-
-
-meta.description for arangodb is: '"A native multi-model database with flexible data models for documents, graphs, and key-values"'.
-
-cc @flosse for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 092f4193cdeafad901f9dde60e0b81a9645a8966 && nix-shell --pure -I nixpkgs=. -p arangodb
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42717
-base-commit: b7c97e6267bbb382142d7b2c7ce149201bed576e
+ pkgs/servers/nosql/arangodb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
+index c330837cdbbe..347af1c4de9f 100644
+--- a/pkgs/servers/nosql/arangodb/default.nix
++++ b/pkgs/servers/nosql/arangodb/default.nix
+@@ -3,14 +3,14 @@
+ 
+ let
+ in stdenv.mkDerivation rec {
+-  version = "3.3.10";
++  version = "3.3.11";
+   name    = "arangodb-${version}";
+ 
+   src = fetchFromGitHub {
+     repo = "arangodb";
+     owner = "arangodb";
+     rev = "v${version}";
+-    sha256 = "0c0n681k2z73klb5inhfdy2qzkba681kzg01gwpc6qdnvya8mk9f";
++    sha256 = "0x1sq2gvag7adba5nsx913dax2b2259h73623r0b7gn4v01ivq21";
+   };
+ 
+   buildInputs = [
