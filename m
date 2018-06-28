@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marp: 0.0.12 -> 0.0.13
-Date: Thu, 28 Jun 2018 00:45:05 +0000
-Message-ID: <42690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marp: 0.0.12 -> 0.0.13
+Date: Thu, 28 Jun 2018 00:45:06 +0000
+Message-ID: <42690.patch.4ee926e1438e@nixpkgs.nixlore.dev>
+In-Reply-To: <42690@nixpkgs.nixlore.dev>
+References: <42690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42690/commits/4ee926e1438ebaeb615a76201b125700648e10c3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.0.13 with grep in /nix/store/xyisjivarv9zwlwh6nm0i55njfw7dkss-marp-0.0.13
 - directory tree listing: https://gist.github.com/d9ae780141c62a0f06dfa28225d45e9a
 - du listing: https://gist.github.com/2b208d562d59a7343631492d214dbfd1
-
-
-meta.description for marp is: '"Markdown presentation writer, powered by Electron"'.
-
-cc @puffnfresh for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 4ee926e1438ebaeb615a76201b125700648e10c3 && nix-shell --pure -I nixpkgs=. -p marp
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42690
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/applications/office/marp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/marp/default.nix b/pkgs/applications/office/marp/default.nix
+index 7f6d93a11ae2..6ff0cf1dfd05 100644
+--- a/pkgs/applications/office/marp/default.nix
++++ b/pkgs/applications/office/marp/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "marp-${version}";
+-  version = "0.0.12";
++  version = "0.0.13";
+ 
+   src = fetchurl {
+     url = "https://github.com/yhatt/marp/releases/download/v${version}/${version}-Marp-linux-x64.tar.gz";
+-    sha256 = "0pljjkis9vb819d0akqmqnyakwgnvc3qqyg20yr13xms9a5iqv32";
++    sha256 = "1120mbw4mf7v4qfmss3121gkgp5pn31alk9cssxbrmdcsdkaq5ld";
+   };
+   sourceRoot = ".";
+ 
