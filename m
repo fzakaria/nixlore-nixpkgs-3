@@ -1,261 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvm_6: refresh sanitizers-non-gnu patch
-Date: Thu, 28 Jun 2018 22:06:17 +0000
-Message-ID: <42747.patch.8cd268adf06f@nixpkgs.nixlore.dev>
-In-Reply-To: <42747@nixpkgs.nixlore.dev>
-References: <42747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.utop: 1.19.3 -> 2.1.0
+Date: Thu, 28 Jun 2018 22:06:27 +0000
+Message-ID: <42734.c401187807@nixpkgs.nixlore.dev>
+In-Reply-To: <42734@nixpkgs.nixlore.dev>
+References: <42734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42747/commits/8cd268adf06f3a418b6594ab380b4c47b6a242c4
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42734#issuecomment-401187807
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/6/sanitizers-nongnu.patch  | 120 ++++++++++++------
- 1 file changed, 78 insertions(+), 42 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42734&attempt_id=1f3727e6-42d4-49a4-a0ec-7024e7ef3d02)
 
-diff --git a/pkgs/development/compilers/llvm/6/sanitizers-nongnu.patch b/pkgs/development/compilers/llvm/6/sanitizers-nongnu.patch
-index 39a9bbbd207a..6266eb1958d1 100644
---- a/pkgs/development/compilers/llvm/6/sanitizers-nongnu.patch
-+++ b/pkgs/development/compilers/llvm/6/sanitizers-nongnu.patch
-@@ -1,6 +1,6 @@
--From 8c74f8274369f527f2ada3772f4a0b406cb481ec Mon Sep 17 00:00:00 2001
--From: "Jory A. Pratt" <anarchy@gentoo.org>
--Date: Sat, 9 Sep 2017 08:31:15 -0500
-+From 7b4b3333a2718628b1d510ec1d8438ad67308299 Mon Sep 17 00:00:00 2001
-+From: Will Dietz <w@wdtz.org>
-+Date: Fri, 29 Jun 2018 09:48:59 -0500
- Subject: [PATCH] Ported to 6.0, taken from gentoo-musl project.
- 
- ------
-@@ -11,18 +11,20 @@ Signed-off-by: Jory A. Pratt <anarchy@gentoo.org>
- 
- Taken from gentoo-musl project, with a few additional minor fixes.
- ---
-- lib/asan/asan_linux.cc                             |  4 +--
-- lib/interception/interception_linux.cc             |  2 +-
-- lib/interception/interception_linux.h              |  3 +-
-- lib/msan/msan_linux.cc                             |  2 +-
-- .../sanitizer_common_interceptors_ioctl.inc        |  4 +--
-- lib/sanitizer_common/sanitizer_common_syscalls.inc |  2 +-
-- lib/sanitizer_common/sanitizer_linux_libcdep.cc    | 10 +++---
-- lib/sanitizer_common/sanitizer_platform.h          |  6 ++++
-- .../sanitizer_platform_interceptors.h              |  4 +--
-- .../sanitizer_platform_limits_posix.cc             | 40 +++++++++++++---------
-- lib/tsan/rtl/tsan_platform_linux.cc                |  2 +-
-- 11 files changed, 46 insertions(+), 33 deletions(-)
-+ lib/asan/asan_linux.cc                        |  4 +-
-+ lib/interception/interception_linux.cc        |  2 +-
-+ lib/interception/interception_linux.h         |  3 +-
-+ lib/msan/msan_linux.cc                        |  2 +-
-+ lib/sanitizer_common/sanitizer_allocator.cc   |  2 +-
-+ .../sanitizer_common_interceptors_ioctl.inc   |  4 +-
-+ .../sanitizer_common_syscalls.inc             |  2 +-
-+ lib/sanitizer_common/sanitizer_linux.cc       |  8 +++-
-+ .../sanitizer_linux_libcdep.cc                | 10 ++---
-+ lib/sanitizer_common/sanitizer_platform.h     |  6 +++
-+ .../sanitizer_platform_interceptors.h         |  4 +-
-+ .../sanitizer_platform_limits_posix.cc        | 37 +++++++++++--------
-+ lib/tsan/rtl/tsan_platform_linux.cc           |  2 +-
-+ 13 files changed, 51 insertions(+), 35 deletions(-)
- 
- diff --git a/lib/asan/asan_linux.cc b/lib/asan/asan_linux.cc
- index 625f32d40..73cf77aca 100644
-@@ -86,6 +88,19 @@ index 4e6321fcb..4d50feb82 100644
-  
-  #include "msan.h"
-  #include "msan_thread.h"
-+diff --git a/lib/sanitizer_common/sanitizer_allocator.cc b/lib/sanitizer_common/sanitizer_allocator.cc
-+index fc4f7a75a..76cf4f769 100644
-+--- a/lib/sanitizer_common/sanitizer_allocator.cc
-++++ b/lib/sanitizer_common/sanitizer_allocator.cc
-+@@ -23,7 +23,7 @@ namespace __sanitizer {
-+ 
-+ // ThreadSanitizer for Go uses libc malloc/free.
-+ #if SANITIZER_GO || defined(SANITIZER_USE_MALLOC)
-+-# if SANITIZER_LINUX && !SANITIZER_ANDROID
-++# if SANITIZER_LINUX && !SANITIZER_ANDROID && !SANITIZER_NONGNU
-+ extern "C" void *__libc_malloc(uptr size);
-+ #  if !SANITIZER_GO
-+ extern "C" void *__libc_memalign(uptr alignment, uptr size);
- diff --git a/lib/sanitizer_common/sanitizer_common_interceptors_ioctl.inc b/lib/sanitizer_common/sanitizer_common_interceptors_ioctl.inc
- index 24e7548a5..20259b1d6 100644
- --- a/lib/sanitizer_common/sanitizer_common_interceptors_ioctl.inc
-@@ -121,6 +136,37 @@ index 469c8eb7e..24f87867d 100644
-  PRE_SYSCALL(prlimit64)(long pid, long resource, const void *new_rlim,
-                         void *old_rlim) {
-    if (new_rlim) PRE_READ(new_rlim, struct_rlimit64_sz);
-+diff --git a/lib/sanitizer_common/sanitizer_linux.cc b/lib/sanitizer_common/sanitizer_linux.cc
-+index 6c83e8db4..542c4fe64 100644
-+--- a/lib/sanitizer_common/sanitizer_linux.cc
-++++ b/lib/sanitizer_common/sanitizer_linux.cc
-+@@ -522,13 +522,13 @@ const char *GetEnv(const char *name) {
-+ #endif
-+ }
-+ 
-+-#if !SANITIZER_FREEBSD && !SANITIZER_NETBSD
-++#if !SANITIZER_FREEBSD && !SANITIZER_NETBSD && !SANITIZER_NONGNU
-+ extern "C" {
-+   SANITIZER_WEAK_ATTRIBUTE extern void *__libc_stack_end;
-+ }
-+ #endif
-+ 
-+-#if !SANITIZER_GO && !SANITIZER_FREEBSD && !SANITIZER_NETBSD
-++#if (!SANITIZER_GO || SANITIZER_NONGNU) && !SANITIZER_FREEBSD && !SANITIZER_NETBSD
-+ static void ReadNullSepFileToArray(const char *path, char ***arr,
-+                                    int arr_size) {
-+   char *buff;
-+@@ -569,6 +569,10 @@ static void GetArgsAndEnv(char ***argv, char ***envp) {
-+ #elif SANITIZER_NETBSD
-+   *argv = __ps_strings->ps_argvstr;
-+   *argv = __ps_strings->ps_envstr;
-++#elif SANITIZER_NONGNU
-++    static const int kMaxArgv = 2000, kMaxEnvp = 2000;
-++    ReadNullSepFileToArray("/proc/self/cmdline", argv, kMaxArgv);
-++    ReadNullSepFileToArray("/proc/self/environ", envp, kMaxEnvp);
-+ #else
-+ #if !SANITIZER_GO
-+   if (&__libc_stack_end) {
- diff --git a/lib/sanitizer_common/sanitizer_linux_libcdep.cc b/lib/sanitizer_common/sanitizer_linux_libcdep.cc
- index 56fdfc870..a932d5db1 100644
- --- a/lib/sanitizer_common/sanitizer_linux_libcdep.cc
-@@ -210,7 +256,7 @@ index b99ac4480..628d226a1 100644
-  #define SANITIZER_INTERCEPT_RANDOM_R SI_LINUX_NOT_ANDROID
-  #define SANITIZER_INTERCEPT_PTHREAD_ATTR_GET SI_POSIX
- diff --git a/lib/sanitizer_common/sanitizer_platform_limits_posix.cc b/lib/sanitizer_common/sanitizer_platform_limits_posix.cc
--index f12e8206a..8880197b0 100644
-+index feb7bad6f..4e89ab2a6 100644
- --- a/lib/sanitizer_common/sanitizer_platform_limits_posix.cc
- +++ b/lib/sanitizer_common/sanitizer_platform_limits_posix.cc
- @@ -14,6 +14,9 @@
-@@ -243,26 +289,16 @@ index f12e8206a..8880197b0 100644
-  #if HAVE_RPC_XDR_H
-  # include <rpc/xdr.h>
-  #elif HAVE_TIRPC_RPC_XDR_H
--@@ -159,7 +164,8 @@ typedef struct user_fpregs elf_fpregset_t;
-- # include <sys/procfs.h>
-- #endif
-- #include <sys/user.h>
---#include <sys/ustat.h>
--+// #include <sys/ustat.h>
--+#include <sys/statfs.h>
-- #include <linux/cyclades.h>
-- #include <linux/if_eql.h>
-- #include <linux/if_plip.h>
--@@ -252,7 +258,7 @@ namespace __sanitizer {
-+@@ -251,7 +256,7 @@ namespace __sanitizer {
-    unsigned struct_itimerspec_sz = sizeof(struct itimerspec);
-  #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
-  
- -#if SANITIZER_LINUX && !SANITIZER_ANDROID
- +#if SANITIZER_LINUX && !SANITIZER_ANDROID && !SANITIZER_NONGNU
--   unsigned struct_ustat_sz = sizeof(struct ustat);
--   unsigned struct_rlimit64_sz = sizeof(struct rlimit64);
--   unsigned struct_statvfs64_sz = sizeof(struct statvfs64);
--@@ -311,7 +317,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(ElfW(Phdr));
-+   // Use pre-computed size of struct ustat to avoid <sys/ustat.h> which
-+   // has been removed from glibc 2.28.
-+ #if defined(__aarch64__) || defined(__s390x__) || defined (__mips64) \
-+@@ -322,7 +327,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(ElfW(Phdr));
-  unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
-  #endif
-  
-@@ -271,7 +307,7 @@ index f12e8206a..8880197b0 100644
-    int glob_nomatch = GLOB_NOMATCH;
-    int glob_altdirfunc = GLOB_ALTDIRFUNC;
-  #endif
--@@ -405,7 +411,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
-+@@ -416,7 +421,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
-    unsigned struct_termios_sz = sizeof(struct termios);
-    unsigned struct_winsize_sz = sizeof(struct winsize);
-  
-@@ -280,7 +316,7 @@ index f12e8206a..8880197b0 100644
-    unsigned struct_arpreq_sz = sizeof(struct arpreq);
-    unsigned struct_cdrom_msf_sz = sizeof(struct cdrom_msf);
-    unsigned struct_cdrom_multisession_sz = sizeof(struct cdrom_multisession);
--@@ -455,7 +461,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
-+@@ -466,7 +471,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
-    unsigned struct_vt_mode_sz = sizeof(struct vt_mode);
-  #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
-  
-@@ -289,7 +325,7 @@ index f12e8206a..8880197b0 100644
-    unsigned struct_ax25_parms_struct_sz = sizeof(struct ax25_parms_struct);
-    unsigned struct_cyclades_monitor_sz = sizeof(struct cyclades_monitor);
-  #if EV_VERSION > (0x010000)
--@@ -823,7 +829,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
-+@@ -834,7 +839,7 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
-    unsigned IOCTL_VT_WAITACTIVE = VT_WAITACTIVE;
-  #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
-  
-@@ -298,7 +334,7 @@ index f12e8206a..8880197b0 100644
-    unsigned IOCTL_CYGETDEFTHRESH = CYGETDEFTHRESH;
-    unsigned IOCTL_CYGETDEFTIMEOUT = CYGETDEFTIMEOUT;
-    unsigned IOCTL_CYGETMON = CYGETMON;
--@@ -978,7 +984,7 @@ CHECK_SIZE_AND_OFFSET(dl_phdr_info, dlpi_phdr);
-+@@ -989,7 +994,7 @@ CHECK_SIZE_AND_OFFSET(dl_phdr_info, dlpi_phdr);
-  CHECK_SIZE_AND_OFFSET(dl_phdr_info, dlpi_phnum);
-  #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
-  
-@@ -307,7 +343,7 @@ index f12e8206a..8880197b0 100644
-  CHECK_TYPE_SIZE(glob_t);
-  CHECK_SIZE_AND_OFFSET(glob_t, gl_pathc);
-  CHECK_SIZE_AND_OFFSET(glob_t, gl_pathv);
--@@ -1012,6 +1018,7 @@ CHECK_TYPE_SIZE(iovec);
-+@@ -1023,6 +1028,7 @@ CHECK_TYPE_SIZE(iovec);
-  CHECK_SIZE_AND_OFFSET(iovec, iov_base);
-  CHECK_SIZE_AND_OFFSET(iovec, iov_len);
-  
-@@ -315,7 +351,7 @@ index f12e8206a..8880197b0 100644
-  CHECK_TYPE_SIZE(msghdr);
-  CHECK_SIZE_AND_OFFSET(msghdr, msg_name);
-  CHECK_SIZE_AND_OFFSET(msghdr, msg_namelen);
--@@ -1025,6 +1032,7 @@ CHECK_TYPE_SIZE(cmsghdr);
-+@@ -1036,6 +1042,7 @@ CHECK_TYPE_SIZE(cmsghdr);
-  CHECK_SIZE_AND_OFFSET(cmsghdr, cmsg_len);
-  CHECK_SIZE_AND_OFFSET(cmsghdr, cmsg_level);
-  CHECK_SIZE_AND_OFFSET(cmsghdr, cmsg_type);
-@@ -323,7 +359,7 @@ index f12e8206a..8880197b0 100644
-  
-  COMPILER_CHECK(sizeof(__sanitizer_dirent) <= sizeof(dirent));
-  CHECK_SIZE_AND_OFFSET(dirent, d_ino);
--@@ -1127,7 +1135,7 @@ CHECK_SIZE_AND_OFFSET(mntent, mnt_passno);
-+@@ -1138,7 +1145,7 @@ CHECK_SIZE_AND_OFFSET(mntent, mnt_passno);
-  
-  CHECK_TYPE_SIZE(ether_addr);
-  
-@@ -332,7 +368,7 @@ index f12e8206a..8880197b0 100644
-  CHECK_TYPE_SIZE(ipc_perm);
-  # if SANITIZER_FREEBSD
-  CHECK_SIZE_AND_OFFSET(ipc_perm, key);
--@@ -1188,7 +1196,7 @@ CHECK_SIZE_AND_OFFSET(ifaddrs, ifa_dstaddr);
-+@@ -1199,7 +1206,7 @@ CHECK_SIZE_AND_OFFSET(ifaddrs, ifa_dstaddr);
-  CHECK_SIZE_AND_OFFSET(ifaddrs, ifa_data);
-  #endif
-  
-@@ -341,7 +377,7 @@ index f12e8206a..8880197b0 100644
-  COMPILER_CHECK(sizeof(__sanitizer_mallinfo) == sizeof(struct mallinfo));
-  #endif
-  
--@@ -1238,7 +1246,7 @@ COMPILER_CHECK(__sanitizer_XDR_DECODE == XDR_DECODE);
-+@@ -1249,7 +1256,7 @@ COMPILER_CHECK(__sanitizer_XDR_DECODE == XDR_DECODE);
-  COMPILER_CHECK(__sanitizer_XDR_FREE == XDR_FREE);
-  #endif
-  
-@@ -350,7 +386,7 @@ index f12e8206a..8880197b0 100644
-  COMPILER_CHECK(sizeof(__sanitizer_FILE) <= sizeof(FILE));
-  CHECK_SIZE_AND_OFFSET(FILE, _flags);
-  CHECK_SIZE_AND_OFFSET(FILE, _IO_read_ptr);
--@@ -1257,7 +1265,7 @@ CHECK_SIZE_AND_OFFSET(FILE, _chain);
-+@@ -1268,7 +1275,7 @@ CHECK_SIZE_AND_OFFSET(FILE, _chain);
-  CHECK_SIZE_AND_OFFSET(FILE, _fileno);
-  #endif
-  
-@@ -373,5 +409,5 @@ index e14d5f575..389a3bc88 100644
-    struct __res_state *statp = (struct __res_state*)state;
-    for (int i = 0; i < MAXNS && cnt < nfd; i++) {
- -- 
--2.16.2
-+2.18.0
- 
+Attempted: libbap
+
+Partial log (click to expand)
+```
++ cc  -O2 -fno-strict-aliasing -fwrapv -D_FILE_OFFSET_BITS=64 -D_REENTRANT -Wl,-no_compact_unwind -o '_build/bap/libbap.so'   '-L/nix/store/ja15jf92c7m06k5vwnhb05qanm7gjf5g-ocaml4.05.0-base-0.9.4/lib/ocaml/4.05.0/site-lib/base/caml' '-L/nix/store/ja15jf92c7m06k5vwnhb05qanm7gjf5g-ocaml4.05.0-base-0.9.4/lib/ocaml/4.05.0/site-lib/base/shadow_stdlib' '-L/nix/store/jjvr8inm3a992ym3n05rv9piscjg0k75-ocaml4.05.0-sexplib-0.10.0/lib/ocaml/4.05.0/site-lib/sexplib/0' '-L/nix/store/ja15jf92c7m06k5vwnhb05qanm7gjf5g-ocaml4.05.0-base-0.9.4/lib/ocaml/4.05.0/site-lib/base' '-L/nix/store/xnkq8wys3a214l9d78sf2zvdhcwj2fd6-ocaml4.05.0-fieldslib-0.9.0/lib/ocaml/4.05.0/site-lib/fieldslib' '-L/nix/store/s9anw5m9jm7dvy0cdjshk5mczzpn52py-ocaml4.05.0-ppx_compare-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_compare/runtime-lib' '-L/nix/store/hwgc8fy5y5x6qf8x9ig02pkpfi2ll8ja-ocaml4.05.0-result-1.2/lib/ocaml/4.05.0/site-lib/result' '-L/nix/store/j6bcng1gb8jzv82dkr28snvv9d9wdzra-ocaml-ppx_deriving-4.2.1/lib/ocaml/4.05.0/site-lib/ppx_deriving' '-L/nix/store/jjvr8inm3a992ym3n05rv9piscjg0k75-ocaml4.05.0-sexplib-0.10.0/lib/ocaml/4.05.0/site-lib/sexplib' '-L/nix/store/z9a45k8mz28mqzjk1hjhwynfq28fszid-ocaml4.05.0-variantslib-0.9.0/lib/ocaml/4.05.0/site-lib/variantslib' '-L/nix/store/dykbydfrfwhvwccrkfw8b01ll31vsk0k-ocaml4.05.0-bin_prot-0.9.1/lib/ocaml/4.05.0/site-lib/bin_prot/shape' '-L/nix/store/dykbydfrfwhvwccrkfw8b01ll31vsk0k-ocaml4.05.0-bin_prot-0.9.1/lib/ocaml/4.05.0/site-lib/bin_prot' '-L/nix/store/yqgdm7gh2sa88bb0lzs6rbbzxl2b00si-ocaml4.05.0-ppx_assert-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_assert/runtime-lib' '-L/nix/store/lj7p7px4yrxdpj53bzfprjg97yj7zg51-ocaml4.05.0-ppx_bench-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_bench/runtime-lib' '-L/nix/store/0a2v189qn3rbmckri42ifp56wh8361d3-ocaml4.05.0-ppx_expect-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_expect/common' '-L/nix/store/0a2v189qn3rbmckri42ifp56wh8361d3-ocaml4.05.0-ppx_expect-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_expect/config' '-L/nix/store/cf9qz3cmbwm1k6jhs0bhisy7kxq993sp-ocaml4.05.0-ppx_inline_test-0.9.2/lib/ocaml/4.05.0/site-lib/ppx_inline_test/config' '-L/nix/store/cf9qz3cmbwm1k6jhs0bhisy7kxq993sp-ocaml4.05.0-ppx_inline_test-0.9.2/lib/ocaml/4.05.0/site-lib/ppx_inline_test/runtime-lib' '-L/nix/store/0a2v189qn3rbmckri42ifp56wh8361d3-ocaml4.05.0-ppx_expect-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_expect/collector' '-L/nix/store/jaka0ksrj0bn9w322yy4zvxljbhk8vly-ocaml4.05.0-ppx_hash-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_hash/runtime-lib' '-L/nix/store/fs47yw726bd4g0aabmfvq015cyfawkzr-ocaml4.05.0-typerep-0.9.0/lib/ocaml/4.05.0/site-lib/typerep' '-L/nix/store/s9w38zzy9v900xjlqs30ibcndi3g81gp-ocaml4.05.0-ppx_jane-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_jane' '-L/nix/store/1d8ns2k78xld0rqfl1n6qpkyd86v4zjl-ocaml4.05.0-core_kernel-0.9.0/lib/ocaml/4.05.0/site-lib/core_kernel/base_for_tests' '-L/nix/store/5g8l8hlcg6hz4jkxd2h4c642a9xlg1pc-ocaml4.05.0-jane-street-headers-0.9.0/lib/ocaml/4.05.0/site-lib/jane-street-headers' '-L/nix/store/ffa2gazls6s92hjbwjw48sm08q4mjmsf-ocaml-findlib-1.8.0/lib/ocaml/4.05.0/site-lib/num' '-L/nix/store/0ksjrkax6i57ns5yhc1nqs4v93wn0pas-ocaml4.05.0-stdio-0.9.1/lib/ocaml/4.05.0/site-lib/stdio' '-L/nix/store/1d8ns2k78xld0rqfl1n6qpkyd86v4zjl-ocaml4.05.0-core_kernel-0.9.0/lib/ocaml/4.05.0/site-lib/core_kernel' '-L/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/monads' '-L/nix/store/85cyii91z2gva05ckk6z0dvyzrrck8f3-zarith-1.4.1/lib/ocaml/4.05.0/site-lib/zarith' '-L/nix/store/ffa2gazls6s92hjbwjw48sm08q4mjmsf-ocaml-findlib-1.8.0/lib/ocaml/4.05.0/site-lib/bytes' '-L/nix/store/s7wksx99f6bpkrpf2836bhcwd0kfdb9k-uuidm-0.9.6/lib/ocaml/4.05.0/site-lib/uuidm' '-L/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/regular' '-L/nix/store/61damd7k4af33vqn5z4pxfd18p4c18kh-ocamlgraph-1.8.8/lib/ocaml/4.05.0/site-lib/ocamlgraph' '-L/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/graphlib' '-L/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/ogre' '-L/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap-future' '-L/nix/store/5k7c6xx3187nv0z0kh871wnr3fv6xav9-camlzip-1.07/lib/ocaml/4.05.0/site-lib/camlzip/../zip' '-L/nix/store/97zl4dwglafhilfh5z7cvibyqk9m65dh-ocaml4.05.0-fileutils-0.5.3/lib/ocaml/4.05.0/site-lib/fileutils' '-L/nix/store/gccg0f18p7gshq94ri9c4gyn4bql8r93-ocaml4.05.0-re-1.7.3/lib/ocaml/4.05.0/site-lib/re' '-L/nix/store/gccg0f18p7gshq94ri9c4gyn4bql8r93-ocaml4.05.0-re-1.7.3/lib/ocaml/4.05.0/site-lib/re/posix' '-L/nix/store/ms0l2wg842skp3qqj4k9krswy1a8y9g1-ocaml4.05.0-stringext-1.4.3/lib/ocaml/4.05.0/site-lib/stringext' '-L/nix/store/adi444vk2ka8r7yrabf50dfyw5610whl-ocaml4.05.0-uri-1.9.6/lib/ocaml/4.05.0/site-lib/uri' '-L/nix/store/z8zaqa472gvnvvp16axgra1cgrlvl3y8-ocaml-cmdliner-1.0.2/lib/ocaml/4.05.0/site-lib/cmdliner' '-L/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap' '-L/nix/store/1p16bgqhb54yy8cwv5x4pnzj7bljsm92-ocaml4.05.0-integers-0.2.2/lib/ocaml/4.05.0/site-lib/integers' '-L/nix/store/svc5yalfaz2iy0ah9k3v3fd5fvdsgbxn-ocaml-ctypes-0.13.1/lib/ocaml/4.05.0/site-lib/ctypes' '-L/nix/store/ffa2gazls6s92hjbwjw48sm08q4mjmsf-ocaml-findlib-1.8.0/lib/ocaml/4.05.0/site-lib/findlib' '-L/nix/store/nkpjkn35jd9j1grlpklxg1951n27s6gc-ocaml-4.05.0/lib/ocaml' -dynamiclib -I/nix/store/1p16bgqhb54yy8cwv5x4pnzj7bljsm92-ocaml4.05.0-integers-0.2.2/lib/ocaml/4.05.0/site-lib/integers -I/nix/store/1p16bgqhb54yy8cwv5x4pnzj7bljsm92-ocaml4.05.0-integers-0.2.2/lib/ocaml/4.05.0/site-lib/integers -I/nix/store/1p16bgqhb54yy8cwv5x4pnzj7bljsm92-ocaml4.05.0-integers-0.2.2/lib/ocaml/4.05.0/site-lib/integers -I/nix/store/1p16bgqhb54yy8cwv5x4pnzj7bljsm92-ocaml4.05.0-integers-0.2.2/lib/ocaml/4.05.0/site-lib/integers  '/private/tmp/nix-build-libbap-master-2018-03-01.drv-0/camlstartup4f3ed2.o' '/nix/store/nkpjkn35jd9j1grlpklxg1951n27s6gc-ocaml-4.05.0/lib/ocaml/std_exit.o' '_build/bap/lib/apply_bindings.o' '_build/bap/generated/bap_bindings.o' '_build/bap/lib/bindings.o' '/private/tmp/nix-build-libbap-master-2018-03-01.drv-0/findlib_initl084952.o' '/nix/store/ffa2gazls6s92hjbwjw48sm08q4mjmsf-ocaml-findlib-1.8.0/lib/ocaml/4.05.0/site-lib/findlib/findlib_dynload.a' '/nix/store/svc5yalfaz2iy0ah9k3v3fd5fvdsgbxn-ocaml-ctypes-0.13.1/lib/ocaml/4.05.0/site-lib/ctypes/ctypes-foreign-unthreaded.a' '/nix/store/svc5yalfaz2iy0ah9k3v3fd5fvdsgbxn-ocaml-ctypes-0.13.1/lib/ocaml/4.05.0/site-lib/ctypes/ctypes-foreign-base.a' '/nix/store/svc5yalfaz2iy0ah9k3v3fd5fvdsgbxn-ocaml-ctypes-0.13.1/lib/ocaml/4.05.0/site-lib/ctypes/cstubs.a' '/nix/store/nkpjkn35jd9j1grlpklxg1951n27s6gc-ocaml-4.05.0/lib/ocaml/str.a' '/nix/store/svc5yalfaz2iy0ah9k3v3fd5fvdsgbxn-ocaml-ctypes-0.13.1/lib/ocaml/4.05.0/site-lib/ctypes/ctypes.a' '/nix/store/1p16bgqhb54yy8cwv5x4pnzj7bljsm92-ocaml4.05.0-integers-0.2.2/lib/ocaml/4.05.0/site-lib/integers/integers.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap/bap.a' '/nix/store/z8zaqa472gvnvvp16axgra1cgrlvl3y8-ocaml-cmdliner-1.0.2/lib/ocaml/4.05.0/site-lib/cmdliner/cmdliner.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap/sema.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap/plugins.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap/bundle.a' '/nix/store/adi444vk2ka8r7yrabf50dfyw5610whl-ocaml4.05.0-uri-1.9.6/lib/ocaml/4.05.0/site-lib/uri/uri.a' '/nix/store/ms0l2wg842skp3qqj4k9krswy1a8y9g1-ocaml4.05.0-stringext-1.4.3/lib/ocaml/4.05.0/site-lib/stringext/stringext.a' '/nix/store/gccg0f18p7gshq94ri9c4gyn4bql8r93-ocaml4.05.0-re-1.7.3/lib/ocaml/4.05.0/site-lib/re/posix/re_posix.a' '/nix/store/gccg0f18p7gshq94ri9c4gyn4bql8r93-ocaml4.05.0-re-1.7.3/lib/ocaml/4.05.0/site-lib/re/re.a' '/nix/store/ffa2gazls6s92hjbwjw48sm08q4mjmsf-ocaml-findlib-1.8.0/lib/ocaml/4.05.0/site-lib/findlib/findlib.a' '/nix/store/97zl4dwglafhilfh5z7cvibyqk9m65dh-ocaml4.05.0-fileutils-0.5.3/lib/ocaml/4.05.0/site-lib/fileutils/fileutils.a' '/nix/store/nkpjkn35jd9j1grlpklxg1951n27s6gc-ocaml-4.05.0/lib/ocaml/dynlink.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap/disasm.a' '/nix/store/5k7c6xx3187nv0z0kh871wnr3fv6xav9-camlzip-1.07/lib/ocaml/4.05.0/site-lib/camlzip/../zip/zip.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap-future/bap_future.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap/bap_image.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap/types.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/ogre/ogre.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/graphlib/graphlib.a' '/nix/store/61damd7k4af33vqn5z4pxfd18p4c18kh-ocamlgraph-1.8.8/lib/ocaml/4.05.0/site-lib/ocamlgraph/graph.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/regular/regular.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/bap/config.a' '/nix/store/s7wksx99f6bpkrpf2836bhcwd0kfdb9k-uuidm-0.9.6/lib/ocaml/4.05.0/site-lib/uuidm/uuidm.a' '/nix/store/85cyii91z2gva05ckk6z0dvyzrrck8f3-zarith-1.4.1/lib/ocaml/4.05.0/site-lib/zarith/zarith.a' '/nix/store/5p7srp75cni2xapckaqmdjsg996l3xhz-ocaml4.05.0-bap-1.4.0/lib/ocaml/4.05.0/site-lib/monads/monads.a' '/nix/store/1d8ns2k78xld0rqfl1n6qpkyd86v4zjl-ocaml4.05.0-core_kernel-0.9.0/lib/ocaml/4.05.0/site-lib/core_kernel/core_kernel.a' '/nix/store/0ksjrkax6i57ns5yhc1nqs4v93wn0pas-ocaml4.05.0-stdio-0.9.1/lib/ocaml/4.05.0/site-lib/stdio/stdio.a' '/nix/store/nkpjkn35jd9j1grlpklxg1951n27s6gc-ocaml-4.05.0/lib/ocaml/nums.a' '/nix/store/5g8l8hlcg6hz4jkxd2h4c642a9xlg1pc-ocaml4.05.0-jane-street-headers-0.9.0/lib/ocaml/4.05.0/site-lib/jane-street-headers/jane_street_headers.a' '/nix/store/1d8ns2k78xld0rqfl1n6qpkyd86v4zjl-ocaml4.05.0-core_kernel-0.9.0/lib/ocaml/4.05.0/site-lib/core_kernel/base_for_tests/base_for_tests.a' '/nix/store/fs47yw726bd4g0aabmfvq015cyfawkzr-ocaml4.05.0-typerep-0.9.0/lib/ocaml/4.05.0/site-lib/typerep/typerep_lib.a' '/nix/store/jaka0ksrj0bn9w322yy4zvxljbhk8vly-ocaml4.05.0-ppx_hash-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_hash/runtime-lib/ppx_hash_lib.a' '/nix/store/0a2v189qn3rbmckri42ifp56wh8361d3-ocaml4.05.0-ppx_expect-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_expect/collector/expect_test_collector.a' '/nix/store/cf9qz3cmbwm1k6jhs0bhisy7kxq993sp-ocaml4.05.0-ppx_inline_test-0.9.2/lib/ocaml/4.05.0/site-lib/ppx_inline_test/runtime-lib/ppx_inline_test_lib.a' '/nix/store/cf9qz3cmbwm1k6jhs0bhisy7kxq993sp-ocaml4.05.0-ppx_inline_test-0.9.2/lib/ocaml/4.05.0/site-lib/ppx_inline_test/config/inline_test_config.a' '/nix/store/0a2v189qn3rbmckri42ifp56wh8361d3-ocaml4.05.0-ppx_expect-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_expect/config/expect_test_config.a' '/nix/store/0a2v189qn3rbmckri42ifp56wh8361d3-ocaml4.05.0-ppx_expect-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_expect/common/expect_test_common.a' '/nix/store/lj7p7px4yrxdpj53bzfprjg97yj7zg51-ocaml4.05.0-ppx_bench-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_bench/runtime-lib/ppx_bench_lib.a' '/nix/store/yqgdm7gh2sa88bb0lzs6rbbzxl2b00si-ocaml4.05.0-ppx_assert-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_assert/runtime-lib/ppx_assert_lib.a' '/nix/store/dykbydfrfwhvwccrkfw8b01ll31vsk0k-ocaml4.05.0-bin_prot-0.9.1/lib/ocaml/4.05.0/site-lib/bin_prot/bin_prot.a' '/nix/store/dykbydfrfwhvwccrkfw8b01ll31vsk0k-ocaml4.05.0-bin_prot-0.9.1/lib/ocaml/4.05.0/site-lib/bin_prot/shape/bin_shape_lib.a' '/nix/store/z9a45k8mz28mqzjk1hjhwynfq28fszid-ocaml4.05.0-variantslib-0.9.0/lib/ocaml/4.05.0/site-lib/variantslib/variantslib.a' '/nix/store/jjvr8inm3a992ym3n05rv9piscjg0k75-ocaml4.05.0-sexplib-0.10.0/lib/ocaml/4.05.0/site-lib/sexplib/sexplib.a' '/nix/store/j6bcng1gb8jzv82dkr28snvv9d9wdzra-ocaml-ppx_deriving-4.2.1/lib/ocaml/4.05.0/site-lib/ppx_deriving/ppx_deriving_runtime.a' '/nix/store/hwgc8fy5y5x6qf8x9ig02pkpfi2ll8ja-ocaml4.05.0-result-1.2/lib/ocaml/4.05.0/site-lib/result/result.a' '/nix/store/s9anw5m9jm7dvy0cdjshk5mczzpn52py-ocaml4.05.0-ppx_compare-0.9.0/lib/ocaml/4.05.0/site-lib/ppx_compare/runtime-lib/ppx_compare_lib.a' '/nix/store/xnkq8wys3a214l9d78sf2zvdhcwj2fd6-ocaml4.05.0-fieldslib-0.9.0/lib/ocaml/4.05.0/site-lib/fieldslib/fieldslib.a' '/nix/store/nkpjkn35jd9j1grlpklxg1951n27s6gc-ocaml-4.05.0/lib/ocaml/bigarray.a' '/nix/store/nkpjkn35jd9j1grlpklxg1951n27s6gc-ocaml-4.05.0/lib/ocaml/unix.a' '/nix/store/ja15jf92c7m06k5vwnhb05qanm7gjf5g-ocaml4.05.0-base-0.9.4/lib/ocaml/4.05.0/site-lib/base/base.a' '/nix/store/jjvr8inm3a992ym3n05rv9piscjg0k75-ocaml4.05.0-sexplib-0.10.0/lib/ocaml/4.05.0/site-lib/sexplib/0/sexplib0.a' '/nix/store/ja15jf92c7m06k5vwnhb05qanm7gjf5g-ocaml4.05.0-base-0.9.4/lib/ocaml/4.05.0/site-lib/base/shadow_stdlib/shadow_stdlib.a' '/nix/store/ja15jf92c7m06k5vwnhb05qanm7gjf5g-ocaml4.05.0-base-0.9.4/lib/ocaml/4.05.0/site-lib/base/caml/caml.a' '/nix/store/nkpjkn35jd9j1grlpklxg1951n27s6gc-ocaml-4.05.0/lib/ocaml/stdlib.a' '-L/nix/store/jl99ics721s9psf8asqq8v1ff1r6k5vb-libffi-3.2.1/lib' '-lffi' '-lctypes-foreign-base_stubs' '-L/nix/store/jl99ics721s9psf8asqq8v1ff1r6k5vb-libffi-3.2.1/lib' '-lffi' '-lcamlstr' '-lctypes_stubs' '-lintegers' '-lintegers' '-ldisasm_stubs' '-lstdc++' '-lcamlzip' '-lz' '-lzarith' '-lgmp' '-lcore_kernel_stubs' '-lnums' '-lexpect_test_collector_stubs' '-lbin_prot_stubs' '-lbigarray' '-lunix' '-lbase_stubs' '_build/bap/stub/init.o' '_build/bap/generated/bap.o' '/nix/store/nkpjkn35jd9j1grlpklxg1951n27s6gc-ocaml-4.05.0/lib/ocaml/libasmrun_pic.a'
+installing
+install flags: SHELL=/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash install
+install -m644 _build/bap/libbap.so /nix/store/6786rm3yv4alk53a131l3j8nvcf6vrn0-libbap-master-2018-03-01/lib/
+install -m644 _build/bap/generated/bap.h /nix/store/6786rm3yv4alk53a131l3j8nvcf6vrn0-libbap-master-2018-03-01/include/
+post-installation fixup
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6786rm3yv4alk53a131l3j8nvcf6vrn0-libbap-master-2018-03-01/lib
+patching script interpreter paths in /nix/store/6786rm3yv4alk53a131l3j8nvcf6vrn0-libbap-master-2018-03-01
+/nix/store/6786rm3yv4alk53a131l3j8nvcf6vrn0-libbap-master-2018-03-01
+```
