@@ -1,31 +1,22 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: atom-beta: broken build of 1.29.0-beta
-Date: Thu, 28 Jun 2018 14:35:10 +0000
-Message-ID: <42618.c401056612@nixpkgs.nixlore.dev>
-In-Reply-To: <42618@nixpkgs.nixlore.dev>
-References: <42618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: 2.7 -> 2.7.1
+Date: Thu, 28 Jun 2018 14:36:35 +0000
+Message-ID: <42726.c401057085@nixpkgs.nixlore.dev>
+In-Reply-To: <42726@nixpkgs.nixlore.dev>
+References: <42726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42618#issuecomment-401056612
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42726#issuecomment-401057085
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@szeck87 Ah, I see why that is happening. In atom.sh, there are the following lines:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42726&attempt_id=05f4a5d3-2810-44bb-ad28-ef5a4ae5378c)
 
-```
-case $(basename $0) in
-  atom-beta)
-    CHANNEL=beta
-    ;;
-  atom-dev)
-    CHANNEL=dev
-    ;;
-  *)
-    CHANNEL=stable
-    ;;
-esac
-```
+Attempted: bison
 
-These lines are normally fine, but since we use `wrapProgram`, we overwrite the name of the executable being called, so the channel defaults to `stabel`. This causes problems further down in the script. You should probably open a new issue for this tbh.
+Partial log (click to expand)
+```
+/nix/store/jcqwj84rbkdzdl0zkk4h0jsn3clldx9l-bison-3.0.5
+```
