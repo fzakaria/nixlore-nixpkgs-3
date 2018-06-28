@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphicsmagick: 1.3.29 -> 1.3.30
-Date: Thu, 28 Jun 2018 04:13:23 +0000
-Message-ID: <42704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphicsmagick: 1.3.29 -> 1.3.30
+Date: Thu, 28 Jun 2018 04:13:24 +0000
+Message-ID: <42704.patch.c74ff935f059@nixpkgs.nixlore.dev>
+In-Reply-To: <42704@nixpkgs.nixlore.dev>
+References: <42704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42704/commits/c74ff935f0592164d4288d0eed44f3ffe3628a4c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,23 +28,25 @@ These checks were done:
 - found 1.3.30 with grep in /nix/store/kws698xdnjfrl70gi5gvp4f90i00w35p-graphicsmagick-1.3.30
 - directory tree listing: https://gist.github.com/e51d94d9d1da3d8ccfb7359a7d6e7655
 - du listing: https://gist.github.com/e1a40fb5a980660ff689d25e98d20d18
-
-
-meta.description for graphicsmagick is: '"Swiss army knife of image processing"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c74ff935f0592164d4288d0eed44f3ffe3628a4c && nix-shell --pure -I nixpkgs=. -p graphicsmagick
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42704
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/applications/graphics/graphicsmagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/graphicsmagick/default.nix b/pkgs/applications/graphics/graphicsmagick/default.nix
+index 872afb39ec6f..2c322128c386 100644
+--- a/pkgs/applications/graphics/graphicsmagick/default.nix
++++ b/pkgs/applications/graphics/graphicsmagick/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "graphicsmagick-${version}";
+-  version = "1.3.29";
++  version = "1.3.30";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${version}.tar.xz";
+-    sha256 = "1m0cc6kpky06lpcipj7rfwc2jbw2igr0jk97zqmw3j1ld5mg93g1";
++    sha256 = "1warar0731xf94r4bn5x1km85rjabl4iq8r0dk3ywmczap3farfr";
+   };
+ 
+   patches = [
