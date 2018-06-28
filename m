@@ -1,15 +1,15 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inkscape fails with argument list too long
-Date: Thu, 28 Jun 2018 15:12:29 +0000
-Message-ID: <42093.c401069484@nixpkgs.nixlore.dev>
-In-Reply-To: <42093@nixpkgs.nixlore.dev>
-References: <42093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xawtv: 3.104 -> 3.105
+Date: Thu, 28 Jun 2018 18:48:54 +0000
+Message-ID: <42440.c401135872@nixpkgs.nixlore.dev>
+In-Reply-To: <42440@nixpkgs.nixlore.dev>
+References: <42440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42093#issuecomment-401069484
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42440#issuecomment-401135872
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointer to #41420. I'll take this over there.
+Closing because of merge conflict introduced by #42676
