@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnucash: 3.1-1 -> 3.2
-Date: Thu, 28 Jun 2018 04:58:00 +0000
-Message-ID: <42706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnucash: 3.1-1 -> 3.2
+Date: Thu, 28 Jun 2018 04:58:01 +0000
+Message-ID: <42706.patch.690b66e1ebb1@nixpkgs.nixlore.dev>
+In-Reply-To: <42706@nixpkgs.nixlore.dev>
+References: <42706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42706/commits/690b66e1ebb18db96c200160a73651dfd4f14e24
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,25 @@ These checks were done:
 - found 3.2 with grep in /nix/store/29l8ziil4znyr07dm7f8ki893bqfzqm5-gnucash-3.2
 - directory tree listing: https://gist.github.com/c6f09b837c81684d4febbc1c369ae53d
 - du listing: https://gist.github.com/f9960cc6c0b43d70986bb1b51c109a68
-
-
-meta.description for gnucash is: '"Personal and small-business financial-accounting application"'.
-
-cc @peti @domenkozar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 690b66e1ebb18db96c200160a73651dfd4f14e24 && nix-shell --pure -I nixpkgs=. -p gnucash
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42706
-base-commit: fbc670c65174d4a5d829c040f61aaa64bbdb0e44
+ pkgs/applications/office/gnucash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index c09d0b3aa39b..63fda1e0e8be 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -25,11 +25,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "gnucash-${version}";
+-  version = "3.1-1";
++  version = "3.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gnucash/${name}.tar.bz2";
+-    sha256 = "0qfjpmr6hnr0v7l2fi00rilnlyan4kqiyygyidxlpdxqqg76dvx1";
++    sha256 = "0li4b6pvlahgh5n9v91yxfgm972a1kky80xw3q1ggl4f2h6b1rb3";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper cmake gtest ];
