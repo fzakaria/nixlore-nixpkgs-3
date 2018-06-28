@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Upstream PLIST handling
-Date: Thu, 28 Jun 2018 15:35:28 +0000
-Message-ID: <42669.c401077350@nixpkgs.nixlore.dev>
-In-Reply-To: <42669@nixpkgs.nixlore.dev>
-References: <42669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Firefox 61
+Date: Thu, 28 Jun 2018 15:37:17 +0000
+Message-ID: <42631.c401077993@nixpkgs.nixlore.dev>
+In-Reply-To: <42631@nixpkgs.nixlore.dev>
+References: <42631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42669#issuecomment-401077350
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631#issuecomment-401077993
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42669&attempt_id=e2c48498-63ce-46d4-8e39-1357fc0dc1ec)
-
-Attempted: xcbuild
-
-Partial log (click to expand)
-```
-building '/nix/store/aagc2wppbsxg7bsjxxqbdfgzv97hhnw1-MacOSX.platform.drv'...
-building '/nix/store/j4fbrvihslh5v9jwdl0f60jrs1j3cc6n-xcbuild-wrapper-0.1.2-pre.drv'...
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y22l4jf6bj44ly61kzr3dqwh02y92v2g-xcbuild-wrapper-0.1.2-pre
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y22l4jf6bj44ly61kzr3dqwh02y92v2g-xcbuild-wrapper-0.1.2-pre/bin
-patching script interpreter paths in /nix/store/y22l4jf6bj44ly61kzr3dqwh02y92v2g-xcbuild-wrapper-0.1.2-pre
-checking for references to /build in /nix/store/y22l4jf6bj44ly61kzr3dqwh02y92v2g-xcbuild-wrapper-0.1.2-pre...
-/nix/store/y22l4jf6bj44ly61kzr3dqwh02y92v2g-xcbuild-wrapper-0.1.2-pre
-```
+Meanwhile, #42729.
