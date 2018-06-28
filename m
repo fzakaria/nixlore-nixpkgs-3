@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdcm: 2.8.6 -> 2.8.7
-Date: Thu, 28 Jun 2018 05:21:48 +0000
-Message-ID: <42708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdcm: 2.8.6 -> 2.8.7
+Date: Thu, 28 Jun 2018 05:21:49 +0000
+Message-ID: <42708.patch.723112c56cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <42708@nixpkgs.nixlore.dev>
+References: <42708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42708/commits/723112c56cfc24a20fd058360c2d336fbdb146dc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,23 +40,26 @@ These checks were done:
 - found 2.8.7 with grep in /nix/store/b5k2wcykj6s3j1rax851vpzyj6amqpvk-gdcm-2.8.7
 - directory tree listing: https://gist.github.com/d4d202ac57e29b5fe6d46f1e8b7b112b
 - du listing: https://gist.github.com/7244757ac1449adb1adde3c480e77c8d
-
-
-meta.description for gdcm is: '"The grassroots cross-platform DICOM implementation"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 723112c56cfc24a20fd058360c2d336fbdb146dc && nix-shell --pure -I nixpkgs=. -p gdcm
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42708
-base-commit: b8b20774d1b63e59817453d29272ca8767569777
+ pkgs/development/libraries/gdcm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+index dcdb6a2297b2..a4eab462046c 100644
+--- a/pkgs/development/libraries/gdcm/default.nix
++++ b/pkgs/development/libraries/gdcm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, cmake, vtk }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.8.6";
++  version = "2.8.7";
+   name = "gdcm-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gdcm/${name}.tar.bz2";
+-    sha256 = "07q7w2qvpknvncp3g6m5f6b3m1ld4pzns52bqah8da7pabgwspjy";
++    sha256 = "1psl4r0i3hfhjjm9y8q5ml9lnlal4212bm8df21087dddi9nfl62";
+   };
+ 
+   dontUseCmakeBuildDir = true;
