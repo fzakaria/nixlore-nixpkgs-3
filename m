@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: 2.17.1 -> 2.18.0, round 2
-Date: Thu, 28 Jun 2018 12:06:03 +0000
-Message-ID: <42575.c401012203@nixpkgs.nixlore.dev>
-In-Reply-To: <42575@nixpkgs.nixlore.dev>
-References: <42575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iperf2: 2.0.11 -> 2.0.12
+Date: Thu, 28 Jun 2018 12:07:26 +0000
+Message-ID: <42700.c401012488@nixpkgs.nixlore.dev>
+In-Reply-To: <42700@nixpkgs.nixlore.dev>
+References: <42700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42575#issuecomment-401012203
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42700#issuecomment-401012488
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What was causing the failures with the last major bump causing it to be reverted 3 times? Is it a reasonable risk here as well? Is it perhaps an idea to test it by building a smaller job?
+@ryantm It might be asking a lot --esp since I don't know that this information is provided by repology, but just in case it's more attainable than I think: any chance the update bot can include release notes or changelog information for the update? It's the first thing I always chase down and even partial support for this would help speed update processing I think. (And by "partial" I mean include it for some packages but not always being able to do so and instead saying "unknown, but here's a link to the homepage and/or git repo hope that helps" :P).
