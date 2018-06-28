@@ -1,31 +1,32 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add a note about placeholder expressions
-Date: Thu, 28 Jun 2018 21:08:43 +0000
-Message-ID: <42743.patch.228031b8553d@nixpkgs.nixlore.dev>
-In-Reply-To: <42743@nixpkgs.nixlore.dev>
-References: <42743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-review: 0.2.0 -> 0.3.0
+Date: Thu, 28 Jun 2018 21:08:47 +0000
+Message-ID: <42744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42743/commits/228031b8553de0cc25ba37a78613b6a9d1488149
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42744
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/thunderbolt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/thunderbolt/default.nix b/pkgs/os-specific/linux/thunderbolt/default.nix
-index e6da8233f8da..9d919aaaa938 100644
---- a/pkgs/os-specific/linux/thunderbolt/default.nix
-+++ b/pkgs/os-specific/linux/thunderbolt/default.nix
-@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
-   # These can't go in the normal nix cmakeFlags because $out needs to be
-   # expanded by the shell, not by cmake or nix.  $ENV{out} doesn't work right
-   # either; it results in /build/source/build//nix/store/blahblahblahblah/bin/
-+  # TODO: use ${placeholder "out"} when possible.
-+  #       See https://github.com/NixOS/nixpkgs/pull/37693
-   preConfigure = ''
-     cmakeFlags+=" -DUDEV_BIN_DIR=$out/bin"
-     cmakeFlags+=" -DUDEV_RULES_DIR=$out/etc/udev/rules.d"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using ~`nix-shell -p nox --run "nox-review wip"`~ `nix-review pr 42744`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42744
+base-commit: c876db629d2c05acb8adcf80feabc6d8758842f5
