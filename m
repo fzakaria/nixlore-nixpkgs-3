@@ -1,15 +1,16 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/zfs: load encryption keys for all pools
-Date: Thu, 28 Jun 2018 10:12:00 +0000
-Message-ID: <41846.c400985365@nixpkgs.nixlore.dev>
-In-Reply-To: <41846@nixpkgs.nixlore.dev>
-References: <41846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mbedtls: cmake&ninja, threading, clean-up; hiawatha: options, Nix mbedtls
+Date: Thu, 28 Jun 2018 10:24:16 +0000
+Message-ID: <41722.c400988432@nixpkgs.nixlore.dev>
+In-Reply-To: <41722@nixpkgs.nixlore.dev>
+References: <41722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41846#issuecomment-400985365
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41722#issuecomment-400988432
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Mic92 !
+@Mic92 
+Synced with upstream. Please run bot gain.
