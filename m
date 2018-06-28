@@ -1,36 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lit: 0.5.1 -> 0.6.0
-Date: Thu, 28 Jun 2018 12:58:09 +0000
-Message-ID: <42727.patch.f5d834e6bbc2@nixpkgs.nixlore.dev>
-In-Reply-To: <42727@nixpkgs.nixlore.dev>
-References: <42727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: 2.17.1 -> 2.18.0, round 2
+Date: Thu, 28 Jun 2018 13:12:24 +0000
+Message-ID: <42575.c401029541@nixpkgs.nixlore.dev>
+In-Reply-To: <42575@nixpkgs.nixlore.dev>
+References: <42575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42727/commits/f5d834e6bbc29c3c7a1bf2d4972e882c2bcc8f16
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42575#issuecomment-401029541
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/lit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42575&attempt_id=6badfca5-5ac9-49b1-9954-58b128edb123)
 
-diff --git a/pkgs/development/tools/misc/lit/default.nix b/pkgs/development/tools/misc/lit/default.nix
-index 42824d1a543e..60f256c2ddaf 100644
---- a/pkgs/development/tools/misc/lit/default.nix
-+++ b/pkgs/development/tools/misc/lit/default.nix
-@@ -2,11 +2,11 @@
- 
- python2.pkgs.buildPythonApplication rec {
-   pname = "lit";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
-   src = python2.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "0z651m3vkbk85y41larnsjxrszkbi58x9gzml3lb6ga7qwcrsg97";
-+    sha256 = "1png3jgbhrw8a602gy6rnzvjcrj8w2p2kk6szdg9lz42zr090lgb";
-   };
- 
-   # Non-standard test suite. Needs custom checkPhase.
+Attempted: git, gitFull
+
+Partial log (click to expand)
+```
+Files=816, Tests=19219, 285 wallclock secs (81.41 usr 17.18 sys + 2735.20 cusr 6858.77 csys = 9692.56 CPU)
+Result: PASS
+make clean-except-prove-cache
+make[2]: Entering directory '/build/git-2.18.0/t'
+rm -f -r 'trash directory'.* 'test-results'
+rm -f -r valgrind/bin
+make[2]: Leaving directory '/build/git-2.18.0/t'
+make[1]: Leaving directory '/build/git-2.18.0/t'
+/nix/store/lp7rciszywn3jmwmmfprd0g5rjx1bhyi-git-2.18.0
+/nix/store/7bs2p7dlq9vdnydsmwwy83hbgbrnj1r5-git-2.18.0
+```
