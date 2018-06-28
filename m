@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mozo: 1.20.0 -> 1.20.1
-Date: Thu, 28 Jun 2018 00:58:50 +0000
-Message-ID: <42691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mozo: 1.20.0 -> 1.20.1
+Date: Thu, 28 Jun 2018 00:58:51 +0000
+Message-ID: <42691.patch.28cc8e69d554@nixpkgs.nixlore.dev>
+In-Reply-To: <42691@nixpkgs.nixlore.dev>
+References: <42691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42691/commits/28cc8e69d5549f62f2707593a96cfaa919ae6a4e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/i8ksqdhh5n0sc85vywha6l85irpdhiai-mozo-1.20.1
 - directory tree listing: https://gist.github.com/8bf22748318bb6d4602593cba6558491
 - du listing: https://gist.github.com/00c4d9e916dce5eab7e6917ad856008d
-
-
-meta.description for mate.mozo is: '"MATE Desktop menu editor"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 28cc8e69d5549f62f2707593a96cfaa919ae6a4e && nix-shell --pure -I nixpkgs=. -p mate.mozo
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42691
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/desktops/mate/mozo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mozo/default.nix b/pkgs/desktops/mate/mozo/default.nix
+index e98d16d774e2..387df5d45b3d 100644
+--- a/pkgs/desktops/mate/mozo/default.nix
++++ b/pkgs/desktops/mate/mozo/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mozo-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1108avdappfjadd46ld7clhh5m9f4b5khl5y33l377m8ky9dy87g";
++    sha256 = "16rkwbq385i2acll0kcsnp4ghdyljylhp06bjdsvbwv6bjspyyrp";
+   };
+   
+   pythonPath = [ mate.mate-menus pythonPackages.pygobject3 ];
