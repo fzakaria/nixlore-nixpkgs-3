@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iperf2: 2.0.11 -> 2.0.12
-Date: Thu, 28 Jun 2018 02:38:13 +0000
-Message-ID: <42700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iperf2: 2.0.11 -> 2.0.12
+Date: Thu, 28 Jun 2018 02:38:14 +0000
+Message-ID: <42700.patch.db44f2614bee@nixpkgs.nixlore.dev>
+In-Reply-To: <42700@nixpkgs.nixlore.dev>
+References: <42700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42700/commits/db44f2614beed706af5460a9e589635d037ac5e9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,25 @@ These checks were done:
 - found 2.0.12 with grep in /nix/store/c7p3b3b353pssma0cg1wg78pfs6x2is3-iperf-2.0.12
 - directory tree listing: https://gist.github.com/457110ea6db3cd3dbd6c9bc7ff82477a
 - du listing: https://gist.github.com/86655ffd63846a5d3a473393af8e4da9
-
-
-meta.description for iperf2 is: '"Tool to measure IP bandwidth using UDP or TCP"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout db44f2614beed706af5460a9e589635d037ac5e9 && nix-shell --pure -I nixpkgs=. -p iperf2
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42700
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/tools/networking/iperf/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/iperf/2.nix b/pkgs/tools/networking/iperf/2.nix
+index 33e9841eb058..6d26cf591bae 100644
+--- a/pkgs/tools/networking/iperf/2.nix
++++ b/pkgs/tools/networking/iperf/2.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "iperf-2.0.11";
++  name = "iperf-2.0.12";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/iperf2/files/${name}.tar.gz";
+-    sha256 = "1lm5inayc8fkqncj55fvzl9611rkmkj212lknmby7c3bgk851mmp";
++    sha256 = "0ii6sgp62x9ly2gyk00w58dy9qwcw2kvhhcfa7v16jr6n4gnazrn";
+   };
+ 
+   hardeningDisable = [ "format" ];
