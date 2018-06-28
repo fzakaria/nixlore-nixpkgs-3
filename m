@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eccodes: 2.7.3 -> 2.8.0
-Date: Thu, 28 Jun 2018 06:12:11 +0000
-Message-ID: <42713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eccodes: 2.7.3 -> 2.8.0
+Date: Thu, 28 Jun 2018 06:12:12 +0000
+Message-ID: <42713.patch.d256445cfa8d@nixpkgs.nixlore.dev>
+In-Reply-To: <42713@nixpkgs.nixlore.dev>
+References: <42713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42713/commits/d256445cfa8d4dadd9d636514508509766e73fb6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -67,25 +69,25 @@ These checks were done:
 - found 2.8.0 with grep in /nix/store/jbapwbwcmj3j9z60f1gmi5nig6m7h54r-eccodes-2.8.0
 - directory tree listing: https://gist.github.com/7edf806095f4a820d000f95893532dca
 - du listing: https://gist.github.com/5742e612398104ad9b43d5604dd3c280
-
-
-meta.description for eccodes is: '"ECMWF library for reading and writing GRIB, BUFR and GTS abbreviated header"'.
-
-cc @knedlsepp for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d256445cfa8d4dadd9d636514508509766e73fb6 && nix-shell --pure -I nixpkgs=. -p eccodes
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42713
-base-commit: b8b20774d1b63e59817453d29272ca8767569777
+ pkgs/development/libraries/eccodes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
+index a453a70dcad7..5f70a7571bae 100644
+--- a/pkgs/development/libraries/eccodes/default.nix
++++ b/pkgs/development/libraries/eccodes/default.nix
+@@ -6,11 +6,11 @@
+ with stdenv.lib; 
+ stdenv.mkDerivation rec {
+   name = "eccodes-${version}";
+-  version = "2.7.3";
++  version = "2.8.0";
+ 
+   src = fetchurl {
+     url = "https://software.ecmwf.int/wiki/download/attachments/45757960/eccodes-${version}-Source.tar.gz";
+-    sha256 = "1nvip0cmbhzmgzyi65qw8406p460alw1842dw2r4nq1lpcyi9avg";
++    sha256 = "06rf6yzrszfqm74sq3485c7h6m0xjnz35sm31xkk70fxgk129fp0";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
