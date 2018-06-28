@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update simgrid 3.19.1 -> 3.20 + parallel tests + enable darwin
-Date: Thu, 28 Jun 2018 09:34:28 +0000
-Message-ID: <42721.c400974784@nixpkgs.nixlore.dev>
-In-Reply-To: <42721@nixpkgs.nixlore.dev>
-References: <42721@nixpkgs.nixlore.dev>
+Date: Thu, 28 Jun 2018 09:36:56 +0000
+Message-ID: <42721.rc198777716@nixpkgs.nixlore.dev>
+In-Reply-To: <42721.rc198771605@nixpkgs.nixlore.dev>
+References: <42721@nixpkgs.nixlore.dev> <42721.rc198771605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42721#issuecomment-400974784
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42721#discussion_r198777716
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42721&attempt_id=42c79f13-10f0-4cf3-b1fc-f0505699a6b9)
+> diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
+> @@ -83,13 +83,21 @@ stdenv.mkDerivation rec {
+> [...]
+> +    if [ "$enableParallelBuilding" = 1 ]; then
+> +      if [ ''${NIX_BUILD_CORES:-0} = 0 ]; then
+> +        NB_CORES="$(nproc)"
+> +      else
+> +        NB_CORES="$NIX_BUILD_CORES"
+> +      fi
+> +    fi
+> +    ctest -j $NB_CORES --output-on-failure -E smpi-replay-multiple
 
-Attempted: simgrid
-
-Partial log (click to expand)
-```
-
-Total Test time (real) = 100.29 sec
-
-The following tests FAILED:
-        519 - tesh-smpi-privatization-mmap-thread (Failed)
-        520 - tesh-smpi-privatization-mmap-raw (Failed)
-        521 - tesh-smpi-privatization-mmap-boost (Failed)
-Errors while running CTest
-builder for '/nix/store/ikc06nzamv2m4q0klrgg439ar00y2xvi-simgrid-3.20.drv' failed with exit code 8
-[31;1merror:[0m build of '/nix/store/ikc06nzamv2m4q0klrgg439ar00y2xvi-simgrid-3.20.drv' failed
-```
+I'm not sure, nothing is specified for "0" value in the ctest documentation (https://cmake.org/cmake/help/v3.0/manual/ctest.1.html), so I did it this way.
