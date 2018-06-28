@@ -1,27 +1,31 @@
-From: "mickours" <mickours@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update simgrid 3.19.1 -> 3.20 + parallel tests + enable darwin
-Date: Thu, 28 Jun 2018 09:36:56 +0000
-Message-ID: <42721.rc198777716@nixpkgs.nixlore.dev>
-In-Reply-To: <42721.rc198771605@nixpkgs.nixlore.dev>
-References: <42721@nixpkgs.nixlore.dev> <42721.rc198771605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.0 -> 3.2.1
+Date: Thu, 28 Jun 2018 09:48:09 +0000
+Message-ID: <42718.c400978841@nixpkgs.nixlore.dev>
+In-Reply-To: <42718@nixpkgs.nixlore.dev>
+References: <42718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42721#discussion_r198777716
-X-GitHub-Login: mickours
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42718#issuecomment-400978841
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
-> @@ -83,13 +83,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +    if [ "$enableParallelBuilding" = 1 ]; then
-> +      if [ ''${NIX_BUILD_CORES:-0} = 0 ]; then
-> +        NB_CORES="$(nproc)"
-> +      else
-> +        NB_CORES="$NIX_BUILD_CORES"
-> +      fi
-> +    fi
-> +    ctest -j $NB_CORES --output-on-failure -E smpi-replay-multiple
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42718&attempt_id=f5a1dc79-f167-4a33-b6cf-d27b34a7f5d4)
 
-I'm not sure, nothing is specified for "0" value in the ctest documentation (https://cmake.org/cmake/help/v3.0/manual/ctest.1.html), so I did it this way.
+Attempted: calamares
+
+Partial log (click to expand)
+```
+[6876/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/bytebuffer.o
+[6877/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/bufferqueue.o
+[6878/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/copyonwritebuffer.o
+[6879/16620] CXX obj/third_party/webrtc/pc/rtc_pc_base/mediamonitor.o
+[6880/16620] CXX obj/third_party/webrtc/pc/peerconnection/rtpreceiver.o
+[6881/16620] CXX obj/third_party/webrtc/modules/video_processing/video_processing/skin_detection.o
+[6882/16620] CXX obj/third_party/webrtc/modules/video_coding/video_coding/video_sender.o
+building of '/nix/store/dpmlnvn2i8w2mw96can6k08pdbp4444c-qtwebengine-5.11.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/5bgj2y6ywkr13k7xkylmvngxrklnkvis-calamares-3.2.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/5bgj2y6ywkr13k7xkylmvngxrklnkvis-calamares-3.2.1.drv' failed
+```
