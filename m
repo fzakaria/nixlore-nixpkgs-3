@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nftables: 0.8.5 -> 0.9.0
-Date: Thu, 28 Jun 2018 01:15:29 +0000
-Message-ID: <42694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nftables: 0.8.5 -> 0.9.0
+Date: Thu, 28 Jun 2018 01:15:30 +0000
+Message-ID: <42694.patch.e9d91ab5f36a@nixpkgs.nixlore.dev>
+In-Reply-To: <42694@nixpkgs.nixlore.dev>
+References: <42694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42694/commits/e9d91ab5f36a6c01146f8b74f16d20f6b4b83628
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,26 @@ These checks were done:
 - found 0.9.0 with grep in /nix/store/dsjhy8fws8j0awprkf894mrl2rz6a53q-nftables-0.9.0
 - directory tree listing: https://gist.github.com/2aa6bc0f10c5a26cd1ad6d17106daad5
 - du listing: https://gist.github.com/e87dd21c1ba327481635ea9b36b9aa67
-
-
-meta.description for nftables is: '"The project that aims to replace the existing {ip,ip6,arp,eb}tables framework"'.
-
-cc @wkennington for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e9d91ab5f36a6c01146f8b74f16d20f6b4b83628 && nix-shell --pure -I nixpkgs=. -p nftables
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42694
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/os-specific/linux/nftables/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index 63d389fdb1f8..8bb42dff0945 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -2,12 +2,12 @@
+ , flex, bison, libmnl, libnftnl, gmp, readline }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.8.5";
++  version = "0.9.0";
+   name = "nftables-${version}";
+ 
+   src = fetchurl {
+     url = "http://netfilter.org/projects/nftables/files/${name}.tar.bz2";
+-    sha256 = "08z3xaxdryi0i9gcfifs77c96xs8ljynkr2hbfgf3w67l60az6wf";
++    sha256 = "14bygs6vg2v448cw5r4pxqi8an29hw0m9vab8hpmgjmrzjsq30dd";
+   };
+ 
+   configureFlags = [
