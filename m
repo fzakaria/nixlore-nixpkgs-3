@@ -1,34 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.utop: 1.19.3 -> 2.1.0
-Date: Thu, 28 Jun 2018 16:06:22 +0000
-Message-ID: <42734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.lambdaTerm: remove spurious dependency to camlp4
+Date: Thu, 28 Jun 2018 16:06:23 +0000
+Message-ID: <42734.patch.1747ec308aaf@nixpkgs.nixlore.dev>
+In-Reply-To: <42734@nixpkgs.nixlore.dev>
+References: <42734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42734/commits/1747ec308aaf1c196a5e8941780b8e64c30059c8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.06
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/lambda-term/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42734
-base-commit: 9720833743f1040b7bc45f079e1a754d81dc8eb7
+diff --git a/pkgs/development/ocaml-modules/lambda-term/default.nix b/pkgs/development/ocaml-modules/lambda-term/default.nix
+index fdd30d28ed89..c1e268f686b0 100644
+--- a/pkgs/development/ocaml-modules/lambda-term/default.nix
++++ b/pkgs/development/ocaml-modules/lambda-term/default.nix
+@@ -1,10 +1,10 @@
+-{ stdenv, buildOcaml, fetchurl, libev, ocaml, findlib, jbuilder, zed, lwt_react }:
++{ stdenv, fetchurl, libev, ocaml, findlib, jbuilder, zed, lwt_react }:
+ 
+ assert stdenv.lib.versionAtLeast ocaml.version "4.02";
+ 
+-buildOcaml rec {
++stdenv.mkDerivation rec {
+   version = "1.12.0";
+-  name = "lambda-term";
++  name = "ocaml${ocaml.version}-lambda-term-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/diml/lambda-term/archive/${version}.tar.gz";
