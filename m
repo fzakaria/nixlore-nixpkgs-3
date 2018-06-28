@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arangodb: 3.3.10 -> 3.3.11
-Date: Thu, 28 Jun 2018 08:28:37 +0000
-Message-ID: <42717.c400955440@nixpkgs.nixlore.dev>
-In-Reply-To: <42717@nixpkgs.nixlore.dev>
-References: <42717@nixpkgs.nixlore.dev>
+Subject: macOS 10.14 Mojave
+Date: Thu, 28 Jun 2018 08:35:32 +0000
+Message-ID: <42719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42717#issuecomment-400955440
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42719
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42717&attempt_id=bead33d9-fe63-45b0-b88f-4873b8bc791f)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: arangodb
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
+Ok, here comes:
 
 ```
+› nix
+dyld: Library not loaded: /usr/lib/system/libsystem_network.dylib
+  Referenced from: /nix/store/12yshvbpz9hjn7khzzf0ar67kaw6g7f7-Libsystem-osx-10.11.6/lib/libSystem.B.dylib
+  Reason: image not found
+zsh: abort      nix
+```
+
+As far as I can tell, this happens to any nix-built binary.
+
+I’ll try to look into it later today and will keep you updated.
+
+@LnL7 @copumpkin @matthewbauer @dhess
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42719
