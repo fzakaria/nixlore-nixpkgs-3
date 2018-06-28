@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i2pd: 2.18.0 -> 2.19.0
-Date: Thu, 28 Jun 2018 03:48:57 +0000
-Message-ID: <42703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i2pd: 2.18.0 -> 2.19.0
+Date: Thu, 28 Jun 2018 03:48:58 +0000
+Message-ID: <42703.patch.56fe7646e01b@nixpkgs.nixlore.dev>
+In-Reply-To: <42703@nixpkgs.nixlore.dev>
+References: <42703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42703/commits/56fe7646e01b02a25f10259d4dee6a32869a5a01
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 2.19.0 with grep in /nix/store/gdklqhnf7wzbvishm0kg30sn2cnyyql6-i2pd-2.19.0
 - directory tree listing: https://gist.github.com/b368821dcfd8906bc0c04fc1f74bf93a
 - du listing: https://gist.github.com/360ed57afe937d2071c05ec6896aad89
-
-
-meta.description for i2pd is: '"Minimal I2P router written in C++"'.
-
-cc @edwtjo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 56fe7646e01b02a25f10259d4dee6a32869a5a01 && nix-shell --pure -I nixpkgs=. -p i2pd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42703
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/tools/networking/i2pd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
+index dad00cfd9ee1..c7d7b5ec6dfd 100644
+--- a/pkgs/tools/networking/i2pd/default.nix
++++ b/pkgs/tools/networking/i2pd/default.nix
+@@ -11,13 +11,13 @@ stdenv.mkDerivation rec {
+ 
+   name = pname + "-" + version;
+   pname = "i2pd";
+-  version = "2.18.0";
++  version = "2.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "PurpleI2P";
+     repo = pname;
+     rev = version;
+-    sha256 = "019psm86n4k7nzxhw7cnbw144gqni59sf35wiy58a6x6dabmvq8h";
++    sha256 = "1676dqa4j7vd18fyxgl65yp3ip6aivchicy6qj8rwp3dilqkiv10";
+   };
+ 
+   buildInputs = with stdenv.lib; [ boost zlib openssl ]
