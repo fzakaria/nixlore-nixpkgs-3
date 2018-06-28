@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox 61
-Date: Thu, 28 Jun 2018 07:18:13 +0000
-Message-ID: <42631.c400936904@nixpkgs.nixlore.dev>
-In-Reply-To: <42631@nixpkgs.nixlore.dev>
-References: <42631@nixpkgs.nixlore.dev>
+Subject: Re: Can't install any package: unexpected $undefined error
+Date: Thu, 28 Jun 2018 07:23:07 +0000
+Message-ID: <42642.c400938019@nixpkgs.nixlore.dev>
+In-Reply-To: <42642@nixpkgs.nixlore.dev>
+References: <42642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42631#issuecomment-400936904
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42642#issuecomment-400938019
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That could work although I wonder why that would make a difference? It also bothers me that such a trivial update causes such pain again. Looked at other distros diff's for the 60->61 transition it looked like expected 
-
-I'll probably give it another shot during the day.. As soon as I gained some motivation. :beach:
+Thanks for your answers. This explains why I don't get this error on Mac, which has nix `2.0`. The nix version on the Linux cluster is indeed fairly old. I'll ask the sys admin if it can be upgraded.
