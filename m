@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] languagetool: 4.1 -> 4.2
-Date: Thu, 28 Jun 2018 01:46:57 +0000
-Message-ID: <42696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] languagetool: 4.1 -> 4.2
+Date: Thu, 28 Jun 2018 01:46:58 +0000
+Message-ID: <42696.patch.59d8329e3345@nixpkgs.nixlore.dev>
+In-Reply-To: <42696@nixpkgs.nixlore.dev>
+References: <42696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42696/commits/59d8329e33455d9c6770f35b6f0fe1479ae7f764
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,25 @@ These checks were done:
 - found 4.2 with grep in /nix/store/hb9w134446nvgv5cahyy0a4rviy1k476-LanguageTool-4.2
 - directory tree listing: https://gist.github.com/00ec5ff03beb669055da48487c71c94f
 - du listing: https://gist.github.com/84c445db9956dee9c0415b091335cd53
-
-
-meta.description for languagetool is: '"A proofreading program for English, French German, Polish, and more"'.
-
-cc @edwtjo @jgeerds for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 59d8329e33455d9c6770f35b6f0fe1479ae7f764 && nix-shell --pure -I nixpkgs=. -p languagetool
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42696
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/tools/text/languagetool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
+index e60ead5bc8f5..42ba36adf310 100644
+--- a/pkgs/tools/text/languagetool/default.nix
++++ b/pkgs/tools/text/languagetool/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "LanguageTool-${version}";
+-  version = "4.1";
++  version = "4.2";
+ 
+   src = fetchzip {
+     url = "https://www.languagetool.org/download/${name}.zip";
+-    sha256 = "0qc4z5rl9239lqfi2jrggzmjkx4f33n0arlqm5xgfaqgi8wypz0l";
++    sha256 = "01iy3cq6rwkm8sflj2nwp4ib29hyykd23hfsnrmqxji9csj8pf71";
+   };
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ jre ];
