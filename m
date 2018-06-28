@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceres-solver: clean up cmake configuration
-Date: Thu, 28 Jun 2018 09:05:22 +0000
-Message-ID: <42661.c400966083@nixpkgs.nixlore.dev>
-In-Reply-To: <42661@nixpkgs.nixlore.dev>
-References: <42661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cheroot: fixed tests
+Date: Thu, 28 Jun 2018 09:05:48 +0000
+Message-ID: <42716.c400966218@nixpkgs.nixlore.dev>
+In-Reply-To: <42716@nixpkgs.nixlore.dev>
+References: <42716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42661#issuecomment-400966083
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42716#issuecomment-400966218
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have edited this PR and merged. Thanks!
+@FRidh It works, but cherrypy is missing ```backports_functools_lru_cache``` as a checkInput. 
+Adding backports_functools_lru_cache to cherrypy works, but it's still failing two tests, I'm looking at it.
+Should the changes to cherrypy be in a different PR?
+
+EDIT: Ok, cherrypy failed tests are due to missing requests_toolbelt too. Adding this seems to fix cherrypy.
