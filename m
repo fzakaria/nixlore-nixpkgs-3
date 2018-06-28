@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deadbeef-mpris2-plugin: 1.10 -> 1.11
-Date: Thu, 28 Jun 2018 06:04:41 +0000
-Message-ID: <42712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deadbeef-mpris2-plugin: 1.10 -> 1.11
+Date: Thu, 28 Jun 2018 06:04:42 +0000
+Message-ID: <42712.patch.5e885b005d12@nixpkgs.nixlore.dev>
+In-Reply-To: <42712@nixpkgs.nixlore.dev>
+References: <42712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42712/commits/5e885b005d12eeca0be89cebe50967d3e5ac91dc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.11 with grep in /nix/store/isa0i2bjry1xg3l8895k10w1zwd4ij9f-deadbeef-mpris2-plugin-1.11
 - directory tree listing: https://gist.github.com/020d669dc365b545d61d171c5566d03a
 - du listing: https://gist.github.com/9cd938a3d8215dbc4f00d62fe20ca4f5
-
-
-meta.description for deadbeef-mpris2-plugin is: '"MPRISv2 plugin for the DeaDBeeF music player"'.
-
-cc @abbradar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 5e885b005d12eeca0be89cebe50967d3e5ac91dc && nix-shell --pure -I nixpkgs=. -p deadbeef-mpris2-plugin
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42712
-base-commit: b8b20774d1b63e59817453d29272ca8767569777
+ pkgs/applications/audio/deadbeef/plugins/mpris2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/deadbeef/plugins/mpris2.nix b/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
+index c6509b5f460e..4e2e75953f35 100644
+--- a/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
++++ b/pkgs/applications/audio/deadbeef/plugins/mpris2.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "deadbeef-mpris2-plugin-${version}";
+-  version = "1.10";
++  version = "1.11";
+ 
+   src = fetchurl {
+     url = "https://github.com/Serranya/deadbeef-mpris2-plugin/releases/download/v${version}/${name}.tar.xz";
+-    sha256 = "083fbvi06y85khr8hdm4rl5alxdanjbbyphizyr4hi93d7a0jg75";
++    sha256 = "1j631z34rwxf6wdjpsf8c2f1saq6qas1qmkgsg63m6zzpwqyizw0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
