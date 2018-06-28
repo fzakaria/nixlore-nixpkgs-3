@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.utop: 1.19.3 -> 2.1.0
-Date: Thu, 28 Jun 2018 20:58:51 +0000
-Message-ID: <42734.c401171374@nixpkgs.nixlore.dev>
-In-Reply-To: <42734@nixpkgs.nixlore.dev>
-References: <42734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd: use WPA2 instead of WPA1 by default
+Date: Thu, 28 Jun 2018 20:59:08 +0000
+Message-ID: <42709.c401171434@nixpkgs.nixlore.dev>
+In-Reply-To: <42709@nixpkgs.nixlore.dev>
+References: <42709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42734#issuecomment-401171374
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42709#issuecomment-401171434
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libbap
+Also the risk is low, since wpa2 should be supported by the majority of devices these days.
