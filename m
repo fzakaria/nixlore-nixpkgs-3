@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpage: 2.5.6 -> 2.5.7
-Date: Thu, 28 Jun 2018 00:41:56 +0000
-Message-ID: <42689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpage: 2.5.6 -> 2.5.7
+Date: Thu, 28 Jun 2018 00:41:57 +0000
+Message-ID: <42689.patch.2575c4e5b414@nixpkgs.nixlore.dev>
+In-Reply-To: <42689@nixpkgs.nixlore.dev>
+References: <42689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42689/commits/2575c4e5b41407f47aae5451e19eaec55828cabb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,24 @@ These checks were done:
 - found 2.5.7 with grep in /nix/store/27fvqzw0vgbjadl2ngwggsz2gs3m4a15-mpage-2.5.7
 - directory tree listing: https://gist.github.com/7deed27eaf23f2578d5dfcb1005b1a0c
 - du listing: https://gist.github.com/e1cafa83fbe346375875854bf40a6057
-
-
-meta.description for mpage is: '"Many-to-one page printing utility"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2575c4e5b41407f47aae5451e19eaec55828cabb && nix-shell --pure -I nixpkgs=. -p mpage
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42689
-base-commit: 3688ab8f5d524cd54fd3f4e3d820d82f77f2940d
+ pkgs/tools/text/mpage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/mpage/default.nix b/pkgs/tools/text/mpage/default.nix
+index 4ebe62ef9a5f..6665b377ccf5 100644
+--- a/pkgs/tools/text/mpage/default.nix
++++ b/pkgs/tools/text/mpage/default.nix
+@@ -1,10 +1,10 @@
+ { fetchurl, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "mpage-2.5.6";
++  name = "mpage-2.5.7";
+   src = fetchurl {
+     url = "http://www.mesa.nl/pub/mpage/${name}.tgz";
+-    sha256 = "016w9sm06sn1d2lim4p8fzl6wbmad3wigxhflsybzi7p4zy6vrjg";
++    sha256 = "1zn37r5xrvjgjbw2bdkc0r7s6q8b1krmcryzj0yf0dyxbx79rasi";
+   };
+ 
+   patchPhase = ''
