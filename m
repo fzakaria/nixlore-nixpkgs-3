@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf2: 2.0.11 -> 2.0.12
-Date: Thu, 28 Jun 2018 02:51:50 +0000
-Message-ID: <42700.c400894390@nixpkgs.nixlore.dev>
-In-Reply-To: <42700@nixpkgs.nixlore.dev>
-References: <42700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brotli: 1.0.4 -> 1.0.5
+Date: Thu, 28 Jun 2018 03:03:39 +0000
+Message-ID: <42701.c400896036@nixpkgs.nixlore.dev>
+In-Reply-To: <42701@nixpkgs.nixlore.dev>
+References: <42701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42700#issuecomment-400894390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42701#issuecomment-400896036
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42700&attempt_id=50dd59e2-faf7-45ec-9fde-c21785dc15df)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42701&attempt_id=236862d0-9bfc-4261-bb6e-4c9fec33de93)
 
-Attempted: iperf2
+Attempted: brotli
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/iperf-2.0.12'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qb24vrlpx486n2lcacm9scisfq2f424b-iperf-2.0.12
-shrinking /nix/store/qb24vrlpx486n2lcacm9scisfq2f424b-iperf-2.0.12/bin/iperf
-gzipping man pages under /nix/store/qb24vrlpx486n2lcacm9scisfq2f424b-iperf-2.0.12/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qb24vrlpx486n2lcacm9scisfq2f424b-iperf-2.0.12/bin
-patching script interpreter paths in /nix/store/qb24vrlpx486n2lcacm9scisfq2f424b-iperf-2.0.12
-checking for references to /build in /nix/store/qb24vrlpx486n2lcacm9scisfq2f424b-iperf-2.0.12...
-/nix/store/qb24vrlpx486n2lcacm9scisfq2f424b-iperf-2.0.12
+checking for references to /build in /nix/store/7k6cxyiwhy6g4k9anm5vjshvw7w718k5-brotli-1.0.5-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/i3kr8qfkgcd8vbss9rjzm3vbqil0ahfh-brotli-1.0.5-lib
+shrinking /nix/store/i3kr8qfkgcd8vbss9rjzm3vbqil0ahfh-brotli-1.0.5-lib/lib/libbrotlicommon.so.1.0.5
+shrinking /nix/store/i3kr8qfkgcd8vbss9rjzm3vbqil0ahfh-brotli-1.0.5-lib/lib/libbrotlienc.so.1.0.5
+shrinking /nix/store/i3kr8qfkgcd8vbss9rjzm3vbqil0ahfh-brotli-1.0.5-lib/lib/libbrotlidec.so.1.0.5
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i3kr8qfkgcd8vbss9rjzm3vbqil0ahfh-brotli-1.0.5-lib/lib
+patching script interpreter paths in /nix/store/i3kr8qfkgcd8vbss9rjzm3vbqil0ahfh-brotli-1.0.5-lib
+checking for references to /build in /nix/store/i3kr8qfkgcd8vbss9rjzm3vbqil0ahfh-brotli-1.0.5-lib...
+/nix/store/ldkrlmdljjlagzqlx7r0hg2a40qwrpks-brotli-1.0.5
 ```
