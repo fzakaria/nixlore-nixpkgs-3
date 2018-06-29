@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mistuke" <Mistuke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hadoop: add hadoop module (hdfs, yarn)
-Date: Fri, 29 Jun 2018 14:35:45 +0000
-Message-ID: <41381.c401373479@nixpkgs.nixlore.dev>
-In-Reply-To: <41381@nixpkgs.nixlore.dev>
-References: <41381@nixpkgs.nixlore.dev>
+Subject: Re: GCC fails because argument list created by nix is too long
+Date: Fri, 29 Jun 2018 18:03:40 +0000
+Message-ID: <41340.c401430303@nixpkgs.nixlore.dev>
+In-Reply-To: <41340@nixpkgs.nixlore.dev>
+References: <41340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41381#issuecomment-401373479
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-401430303
+X-GitHub-Login: Mistuke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41381&attempt_id=4b8889f0-5d5d-4bb3-a97f-d6d61ef9da1a)
+I will re-open the ticket on Monday, but it would be helpful if you could
+then comment as well, especially mention that it's a problem on Linux too
+as I think that carries more weight than a Windows issue :)
 
-Attempted: tests.hadoop.yarn, tests.hadoop.hdfs
+On Thu, Jun 28, 2018 at 12:57 PM, Niklas Hambüchen <notifications@github.com
+> wrote:
 
-Partial log (click to expand)
-```
-namenode: exit status 1
-error: action timed out after -1 seconds at /nix/store/h0snxsanpvr5qcf91f3a6wfs31rcrcmy-nixos-test-driver/lib/perl5/site_perl/Machine.pm line 238, <__ANONIO__> line 3263.
-action timed out after -1 seconds at /nix/store/h0snxsanpvr5qcf91f3a6wfs31rcrcmy-nixos-test-driver/lib/perl5/site_perl/Machine.pm line 238, <__ANONIO__> line 3263.
-cleaning up
-killing datanode (pid 636)
-killing namenode (pid 593)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-builder for '/nix/store/782rqmafq438yibkilidb79g4649dwhg-vm-test-run-unnamed.drv' failed with exit code 255
-error: build of '/nix/store/782rqmafq438yibkilidb79g4649dwhg-vm-test-run-unnamed.drv' failed
-```
+> @Mistuke <https://github.com/Mistuke> Thanks for double-checking that for
+> us. Will you follow up with upstream GCC on your issue, or should I do that?
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-401010178>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/ABH3KY7zKNKCFQrVUzdiNuCD7ac-3fWMks5uBMS2gaJpZM4UVz4b>
+> .
+>
