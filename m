@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse not configurable on plasma 5.13
-Date: Fri, 29 Jun 2018 08:28:41 +0000
-Message-ID: <42548.c401286367@nixpkgs.nixlore.dev>
-In-Reply-To: <42548@nixpkgs.nixlore.dev>
-References: <42548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] I3-easyfocus
+Date: Fri, 29 Jun 2018 08:59:48 +0000
+Message-ID: <42361.c401294258@nixpkgs.nixlore.dev>
+In-Reply-To: <42361@nixpkgs.nixlore.dev>
+References: <42361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42548#issuecomment-401286367
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42361#issuecomment-401294258
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I haven't had time to try it out.
+@teto i didn't know about i3-easyfocus. definitely i was looking for something like this already in the past.
