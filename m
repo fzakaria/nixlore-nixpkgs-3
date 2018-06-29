@@ -1,71 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.bleach_1_5_0: remove
-Date: Fri, 29 Jun 2018 18:21:44 +0000
-Message-ID: <42783.patch.9a0ec5fcd9ba@nixpkgs.nixlore.dev>
-In-Reply-To: <42783@nixpkgs.nixlore.dev>
-References: <42783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix packages broken by python-dateutil bump
+Date: Fri, 29 Jun 2018 18:27:17 +0000
+Message-ID: <42782.c401436331@nixpkgs.nixlore.dev>
+In-Reply-To: <42782@nixpkgs.nixlore.dev>
+References: <42782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42783/commits/9a0ec5fcd9ba298f7e7d61d00b91e82361322229
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42782#issuecomment-401436331
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python.pkgs.html5lib_0_9999999 can now be removed as well
----
- pkgs/top-level/python-packages.nix | 35 ------------------------------
- 1 file changed, 35 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42782&attempt_id=80f13a52-2193-4074-a970-21f365d0319c)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1563176c39a0..5ce12743eb0c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1292,47 +1292,12 @@ in {
- 
-   blaze = callPackage ../development/python-modules/blaze { };
- 
--  # Needed for bleach 1.5.0
--  html5lib_0_9999999 = self.html5lib.overridePythonAttrs rec {
--    name = "html5lib-${version}";
--    disabled = isPy3k && pythonAtLeast "3.6";
--    buildInputs = with self; [ nose flake8 ];
--    propagatedBuildInputs = with self; [ six ];
--    checkPhase = ''
--      nosetests
--    '';
--
--    version = "0.9999999";
--    src = pkgs.fetchurl {
--      url = "https://github.com/html5lib/html5lib-python/archive/0.9999999.tar.gz";
--      sha256 = "1s6wdbrjzw5jhyfbskf4nj1i5bjpjqq9f89a7r1rl59rhpwmfhhq";
--    };
--  };
--
-   html5-parser = callPackage ../development/python-modules/html5-parser {};
- 
-   httpserver = callPackage ../development/python-modules/httpserver {};
- 
-   bleach = callPackage ../development/python-modules/bleach { };
- 
--  # needed for tensorflow-tensorboard
--  bleach_1_5_0 = self.bleach.overridePythonAttrs rec {
--    version = "1.5.0";
--    pname = "bleach";
--    name = "${pname}-${version}";
--
--    propagatedBuildInputs = with self; [ six html5lib_0_9999999 ];
--
--    preCheck = ''
--      sed -i 's,pytest==[0-9.]*,pytest,' setup.py
--    '';
--
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "0rdwb3piwwl30wfqg4ywm07276w7090xfq71lb5d6k5mk62pb3lp";
--    };
--  };
--
-   blinker = callPackage ../development/python-modules/blinker { };
- 
-   blockdiag = callPackage ../development/python-modules/blockdiag { };
+Attempted: khal, papis, radicale
+
+Partial log (click to expand)
+```
+  --vim       Vim based UI
+sync
+usage: papis sync [-h]
+
+optional arguments:
+  -h, --help  show this help message and exit
+zotero/test_zotero.sh
+/nix/store/x01ivbzkhxdk0ss80y234fc15h9w6m63-khal-0.9.9
+/nix/store/0i8d5j0w45jkrm5s8r7727gz1ygl0mnj-papis-0.5.3
+/nix/store/va2xvbngvbbjykkq73z851f3n2mx1msr-radicale-2.1.9
+```
