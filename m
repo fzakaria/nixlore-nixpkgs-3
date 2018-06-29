@@ -1,43 +1,32 @@
 From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tensorflow: 1.5.0 -> 1.8.0
-Date: Fri, 29 Jun 2018 08:57:30 +0000
-Message-ID: <40689.c401293724@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jun 2018 12:24:55 +0000
+Message-ID: <40689.c401338632@nixpkgs.nixlore.dev>
 In-Reply-To: <40689@nixpkgs.nixlore.dev>
 References: <40689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40689#issuecomment-401293724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40689#issuecomment-401338632
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-** Edit **
-I expected that it was a tensorflow-specific thing since I didn't see any reaction on `--action_env` (and didn't expect bazel designers to implement such a non-intuitive behavior). Probably I was wrong. By "cc actions" do you mean executing GCC? If so, than it may be exactly my case.
+No luck for now. New error is about numpy. Tensorflow passes `PYTHON_LIB_PATH` variable pointing to location which doesn't contain numpy (note, I am using nix-shell). This variable unfortunately doesn't support PATH-style colon-separation, so it is unclear how to pass both python core and numpy.
+```
+ (cd /run/user/1048/.cache/bazel/_bazel_mironov/ca2d6ccbae40c057e3bf9480a539f8c0/execroot/org_tensorflow && \
+  exec env - \
+    PATH=... \
+    PYTHON_BIN_PATH=/nix/store/ql9052zdcpx0a74d5g85d2qrnjw0hxmz-python3-3.6.5/bin/python3.6m \
+    PYTHON_LIB_PATH=/run/user/1048/site-packages \
+    TF_DOWNLOAD_CLANG=0 \
+    TF_NEED_CUDA=0 \
+    TF_NEED_OPENCL_SYCL=0 \
+  /nix/store/f2vw9r78fhaq15rcyvllzz2ayafd5n0z-bash/bin/bash ...
 
-I was able to overcome the `_FORTIFY_SOURCE redefined -Werror` problem with the following hand-made GCC wrapper
-```
-    gccnh = stdenv.mkDerivation {
-      name = "gccnh";
-      buildCommand = ''
-        . $stdenv/setup
-        mkdir -p $out/bin
+...
 
-        for prog in as  c++  cc  cpp  g++  ld  ld.bfd  ld.gold ; do
-          ln -s ${stdenv.cc}/bin/$prog $out/bin/$prog
-        done
-
-        cat >$out/bin/gcc <<"EOF"
-        #!/bin/sh
-        export hardeningDisable=all
-        exec "${stdenv.cc}/bin/gcc" "''${extraFlagsArray[@]}" "$@"
-        EOF
-        chmod +x $out/bin/gcc
-        '';
-    };
+  File "/run/user/1048/.cache/bazel/_bazel_mironov/ca2d6ccbae40c057e3bf9480a539f8c0/execroot/org_tensorflow/bazel-out/host/bin/tensorflow/tools/api/generator/create_python_api.runfiles/org_tensorflow/tensorflow/python/__init__.py", line 47, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
 ```
-I used this wrapper manually, inside nix-shell, as following:
-```
-$ CC="$gccnh/bin/gcc" bazel build $bazelTarget
-```
-Not sure if hardening was the only problem or not (bazel still works)
