@@ -1,27 +1,31 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Networking broken on EC2 t2 instances
-Date: Fri, 29 Jun 2018 07:17:28 +0000
-Message-ID: <42755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.block-io: init at 1.1.8
+Date: Fri, 29 Jun 2018 07:18:00 +0000
+Message-ID: <42619.c401269965@nixpkgs.nixlore.dev>
+In-Reply-To: <42619@nixpkgs.nixlore.dev>
+References: <42619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42755
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42619#issuecomment-401269965
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Network access works well on a new instance booted from the stable AMIs listed on the website, but after running `nixos-rebuild --upgrade switch` and rebooting the instance, it is broken. More specifically, the host can no longer send packets with an MSS larger than 3836.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42619&attempt_id=4935eefa-a1e7-4c09-9401-da255fb9a7a5)
 
-### Steps to reproduce
-1. Create two EC2 instances from one of the 18.03 AMIs in the same VPC
-2. Upgrade one of them latest stable with `nixos-rebuild --upgrade switch` and reboot
-3. Configure the security group to allow internal VPC communication
-4. Run `nix run nixpkgs.iperf -c iperf3 -s` on the host without the updates and `nix run nixpkgs.iperf -c iperf3 -c <ip of other host>` on the updated one
+Attempted: python.pkgs.block-io, python.pkgs.base58, python3.pkgs.block-io, python3.pkgs.base58
 
-### Fix
+Partial log (click to expand)
+```
+running build_ext
 
-As I was writing this, I dug a bit deeper and found out that this is a bug introduced in the 4.14.37 release of the kernel. It is fixed in master (commit 45c8184c1bed1ca8a7f02918552063a00b909bf5 and possibly cb257783c2927b73614b20f915a91ff78aa6f3e8.) Applying those patches to the 4.14.51 kernel in stable fixes this issue for me.
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42755
+OK
+/nix/store/335dg1jhjyfv9kga934v701lx4nxx2zz-python2.7-block-io-1.1.6
+/nix/store/91x6mbb9mlssfy6jl9q93fmz25y1szgi-python2.7-base58-1.0.0
+/nix/store/3l14aj37bgdng10j6965svk1hpa7hbk5-python3.6-block-io-1.1.6
+/nix/store/0m8pin56w3q2mk2b8p9mbm0f100bw22d-python3.6-base58-1.0.0
+```
