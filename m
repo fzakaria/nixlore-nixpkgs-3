@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 10.80 -> 11.01
-Date: Fri, 29 Jun 2018 08:28:01 +0000
-Message-ID: <42757.c401286221@nixpkgs.nixlore.dev>
-In-Reply-To: <42757@nixpkgs.nixlore.dev>
-References: <42757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqldeveloper: add desktop item
+Date: Fri, 29 Jun 2018 08:46:56 +0000
+Message-ID: <42758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42757#issuecomment-401286221
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42758
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42757&attempt_id=897ab270-322f-46f4-94b4-e4dc17cf093a)
+Backport of #39368 to 18.03
+###### Motivation for this change
+This adds the missing desktop item for sqldeveloper to 18.03.
 
-Attempted: exiftool
+###### Things done
 
-Partial log (click to expand)
-```
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qvx2kck8scnw2j3z52n8l7mqfy5yxpab-perl-Image-ExifTool-11.01/lib  /nix/store/qvx2kck8scnw2j3z52n8l7mqfy5yxpab-perl-Image-ExifTool-11.01/bin
-patching script interpreter paths in /nix/store/qvx2kck8scnw2j3z52n8l7mqfy5yxpab-perl-Image-ExifTool-11.01
-checking for references to /build in /nix/store/qvx2kck8scnw2j3z52n8l7mqfy5yxpab-perl-Image-ExifTool-11.01...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hsm2knh6qr02w1mx5iq80pvd1gx93519-perl-Image-ExifTool-11.01-devdoc
-gzipping man pages under /nix/store/hsm2knh6qr02w1mx5iq80pvd1gx93519-perl-Image-ExifTool-11.01-devdoc/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/hsm2knh6qr02w1mx5iq80pvd1gx93519-perl-Image-ExifTool-11.01-devdoc
-checking for references to /build in /nix/store/hsm2knh6qr02w1mx5iq80pvd1gx93519-perl-Image-ExifTool-11.01-devdoc...
-/nix/store/qvx2kck8scnw2j3z52n8l7mqfy5yxpab-perl-Image-ExifTool-11.01
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42758
+base-commit: a50a942b4ff3dde4b9ec777a986a841a2686f72d
