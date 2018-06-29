@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: 2.3.1 -> 2.3.2
-Date: Fri, 29 Jun 2018 22:53:23 +0000
-Message-ID: <42779.c401493155@nixpkgs.nixlore.dev>
-In-Reply-To: <42779@nixpkgs.nixlore.dev>
-References: <42779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: unstable 2018.02.02 -> stable v1.0.1
+Date: Fri, 29 Jun 2018 22:54:07 +0000
+Message-ID: <42756.c401493275@nixpkgs.nixlore.dev>
+In-Reply-To: <42756@nixpkgs.nixlore.dev>
+References: <42756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42779#issuecomment-401493155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42756#issuecomment-401493275
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42779&attempt_id=8436e866-58df-4cd6-96da-9ff9607836bf)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42756&attempt_id=bf22c653-6eed-4d26-b368-1b74868b5ebe)
 
-Attempted: tests.dovecot
+Attempted: lego
 
 Partial log (click to expand)
 ```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 33.76s
-cleaning up
-killing machine (pid 627)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/q6cxbj8hr3jcdkdgl5zbkxw08hn4p1j9-vm-test-run-dovecot
+shrinking /nix/store/0w3aqzgmhm14sg51myxg7ywwzbyfq6qk-lego-1.0.1-bin/bin/lego
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0w3aqzgmhm14sg51myxg7ywwzbyfq6qk-lego-1.0.1-bin/bin
+patching script interpreter paths in /nix/store/0w3aqzgmhm14sg51myxg7ywwzbyfq6qk-lego-1.0.1-bin
+checking for references to /build in /nix/store/0w3aqzgmhm14sg51myxg7ywwzbyfq6qk-lego-1.0.1-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/sm7sd85s6sy73k32mkk9vwx6zx84205p-lego-1.0.1
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/sm7sd85s6sy73k32mkk9vwx6zx84205p-lego-1.0.1
+checking for references to /build in /nix/store/sm7sd85s6sy73k32mkk9vwx6zx84205p-lego-1.0.1...
+/nix/store/0w3aqzgmhm14sg51myxg7ywwzbyfq6qk-lego-1.0.1-bin
 ```
