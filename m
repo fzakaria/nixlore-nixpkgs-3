@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix packages broken by python-dateutil bump
-Date: Fri, 29 Jun 2018 18:10:07 +0000
-Message-ID: <42782.c401431964@nixpkgs.nixlore.dev>
-In-Reply-To: <42782@nixpkgs.nixlore.dev>
-References: <42782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python.pkgs.tensorflow-tensorboard: 1.7.0 -> 1.9.0
+Date: Fri, 29 Jun 2018 18:21:42 +0000
+Message-ID: <42783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42782#issuecomment-401431964
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42783
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42782&attempt_id=db886f06-532d-4454-ae11-7f37a095a6a6)
+###### Motivation for this change
+Tensorboard now ships a vendored version of bleach, so we can get rid of `
+python.pkgs.bleach_1_5_0`: https://github.com/tensorflow/tensorboard/pull/1142
 
-Attempted: khal, papis, radicale
+###### Things done
 
-Partial log (click to expand)
-```
-  --vim       Vim based UI
-sync
-usage: papis sync [-h]
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-optional arguments:
-  -h, --help  show this help message and exit
-zotero/test_zotero.sh
-/nix/store/x01ivbzkhxdk0ss80y234fc15h9w6m63-khal-0.9.9
-/nix/store/qyvdlkjqg1fk2jy8sm7jjxw0nbyy0dpa-papis-0.5.3
-/nix/store/va2xvbngvbbjykkq73z851f3n2mx1msr-radicale-2.1.9
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42783
+base-commit: be1461fc0ab29c45c69e7b2c2097c887750e4fe0
