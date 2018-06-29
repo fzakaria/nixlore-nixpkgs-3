@@ -1,34 +1,40 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "Christian Theune" <ct@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Security update for git on 17.09: 2.15.0 -> 2.15.2
-Date: Fri, 29 Jun 2018 13:05:52 +0000
-Message-ID: <42767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update git: 2.15.0 -> 2.15.2
+Date: Fri, 29 Jun 2018 13:05:53 +0000
+Message-ID: <42767.patch.d3d3ce292283@nixpkgs.nixlore.dev>
+In-Reply-To: <42767@nixpkgs.nixlore.dev>
+References: <42767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42767/commits/d3d3ce292283b912ff4a2817f544ea0e8ae2b127
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Security update for git in 17.09 branch.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [/] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42767
-base-commit: 884d8c4d4b590925ef94bb746fac4f93dfa3bb15
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 6358a340bb6e..f5a6212bf3b6 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -13,7 +13,7 @@
+ }:
+ 
+ let
+-  version = "2.15.0";
++  version = "2.15.2";
+   svn = subversionClient.override { perlBindings = true; };
+ in
+ 
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "0siyxg1ppg6szjp8xp37zfq1fj97kbdxpigi3asmidqhkx41cw8h";
++    sha256 = "1y47y0vn0yh0f14qsiqsldv3yjnc4crwh24g1yssq15sr3h1p5ds";
+   };
+ 
+   hardeningDisable = [ "format" ];
