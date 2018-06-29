@@ -1,108 +1,36 @@
-From: "aszlig" <aszlig@nix.build>
+From: "telent" <telent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/installer: Fix grub2 pkgs in VM deps
-Date: Fri, 29 Jun 2018 23:27:11 +0000
-Message-ID: <42793.patch.6bc82f3f83c8@nixpkgs.nixlore.dev>
-In-Reply-To: <42793@nixpkgs.nixlore.dev>
-References: <42793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make-closure: needs build system mkdir and jq
+Date: Fri, 29 Jun 2018 23:30:39 +0000
+Message-ID: <42794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42793/commits/6bc82f3f83c8a847093810eaa719194eca4f3637
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42794
+X-GitHub-Login: telent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't have networking access within the test VMs, so with the change
-to default to grub2_light we now no longer simply add pkgs.grub2 and
-pkgs.grub2_efi to the closure, because the grub NixOS module overrides
-it like this (simplified):
+Make make-closure work when cross-compiling
 
-  grubReal = pkgs.grub2_light.override { zfsSupport = ...; };
-  grubEfi = grubReal.override { efiSupport = ...; };
+###### Motivation for this change
 
-So if we'd simply use [ pkgs.grub2_light pkgs.grub2_efi ] we would end
-up with the wrong derivation in EFI tests because pkgs.grub2_efi is
-actually an override of grub2 *with* ZFS but the actual installer test
-would use grub2 *without* ZFS and thus will try to rebuild grub.
+Without it, anything that calls make-closure (e.g. squashfs generation)  when cross-compiling dies because it tries to run a `mkdir` command built for the host system not the build system
 
-Tested against all the installer NixOS tests and all of them still
-succeed except the grub1 test (which already failed prior to the
-previous change).
+###### Things done
 
-Signed-off-by: aszlig <aszlig@nix.build>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/tests/installer.nix | 47 ++++++++++++++++++++++-----------------
- 1 file changed, 27 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 92f400937b97..6e78f2e2f17c 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -192,7 +192,8 @@ let
-     { createPartitions, preBootCommands ? "", extraConfig ? ""
-     , extraInstallerConfig ? {}
-     , bootLoader ? "grub" # either "grub" or "systemd-boot"
--    , grubVersion ? 2, grubDevice ? "/dev/vda", grubIdentifier ? "uuid", grubUseEfi ? false
-+    , grubVersion ? 2, grubDevice ? "/dev/vda", grubIdentifier ? "uuid"
-+    , grubUseEfi ? false, grubUseZfs ? false
-     , enableOCR ? false, meta ? {}
-     }:
-     makeTest {
-@@ -232,25 +233,29 @@ let
- 
-             # The test cannot access the network, so any packages we
-             # need must be included in the VM.
--            system.extraDependencies = with pkgs;
--              [ sudo
--                libxml2.bin
--                libxslt.bin
--                docbook5
--                docbook5_xsl
--                unionfs-fuse
--                ntp
--                nixos-artwork.wallpapers.gnome-dark
--                perlPackages.XMLLibXML
--                perlPackages.ListCompare
--                xorg.lndir
--
--                # add curl so that rather than seeing the test attempt to download
--                # curl's tarball, we see what it's trying to download
--                curl
--              ]
--              ++ optional (bootLoader == "grub" && grubVersion == 1) pkgs.grub
--              ++ optionals (bootLoader == "grub" && grubVersion == 2) [ pkgs.grub2 pkgs.grub2_efi ];
-+            system.extraDependencies = let
-+              # This is because the EFI version of grub overrides the base
-+              # version of GRUB 2, so we can't just use pkgs.grub2_efi here.
-+              grub2 = pkgs.grub2_light.override { zfsSupport = grubUseZfs; };
-+              grub2Efi = grub2.override { efiSupport = grubUseEfi; };
-+            in with pkgs; [
-+              sudo
-+              libxml2.bin
-+              libxslt.bin
-+              docbook5
-+              docbook5_xsl
-+              unionfs-fuse
-+              ntp
-+              nixos-artwork.wallpapers.gnome-dark
-+              perlPackages.XMLLibXML
-+              perlPackages.ListCompare
-+              xorg.lndir
-+
-+              # add curl so that rather than seeing the test attempt to download
-+              # curl's tarball, we see what it's trying to download
-+              curl
-+            ] ++ optional (bootLoader == "grub" && grubVersion == 1) pkgs.grub
-+              ++ optionals (bootLoader == "grub" && grubVersion == 2) [ grub2 grub2Efi ];
- 
-             services.udisks2.enable = mkDefault false;
- 
-@@ -417,6 +422,8 @@ in {
-               "udevadm settle"
-           );
-         '';
-+
-+      grubUseZfs = true;
-     };
- 
-   # Create two physical LVM partitions combined into one volume group
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42794
+base-commit: 9137f83880a209b9e2e308b1a27486026e8aac4f
