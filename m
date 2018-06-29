@@ -1,15 +1,15 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add pykerberos, requests-kerberos, exchangelib
-Date: Fri, 29 Jun 2018 13:25:58 +0000
-Message-ID: <41892.c401353423@nixpkgs.nixlore.dev>
-In-Reply-To: <41892@nixpkgs.nixlore.dev>
-References: <41892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs_1_8: Init at 1.8.0 (was: openafs: 1.6.22.3 -> 1.8.0)
+Date: Fri, 29 Jun 2018 15:20:40 +0000
+Message-ID: <41889.c401386989@nixpkgs.nixlore.dev>
+In-Reply-To: <41889@nixpkgs.nixlore.dev>
+References: <41889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41892#issuecomment-401353423
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41889#issuecomment-401386989
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping, the formatting is fixed.
+The bug is fixed. PR is ready to be merged.
