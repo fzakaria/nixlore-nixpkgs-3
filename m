@@ -1,40 +1,32 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmod-blacklist-ubuntu: Fix typo from commit "do not blacklist i2c_i801"
-Date: Fri, 29 Jun 2018 20:19:09 +0000
-Message-ID: <42787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmod-blacklist-ubuntu: Fix typo from commit "do not blacklist i2c_i801"
+Date: Fri, 29 Jun 2018 20:19:10 +0000
+Message-ID: <42787.patch.0ed43b564344@nixpkgs.nixlore.dev>
+In-Reply-To: <42787@nixpkgs.nixlore.dev>
+References: <42787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42787/commits/0ed43b564344381bc9f508f7557b05087c807d71
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 That commit did not actually accomplish its intent because it misspelled the module name.
-
-I did not verify that this fixes any real issue but I am sending this fix after noticing the mistake incidentally. I have verified that after this fix `/etc/modprobe.d/ubuntu.conf` does not have that blacklist line while it did before.
-
-Should probably be backported to 18.03.
-
-###### Motivation for this change
-
-Typo in module name.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42787
-base-commit: 95cb828b2797ab06437d07fabd827128e87199e7
+diff --git a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
+index 7137390ecabc..ee58d8b9c057 100644
+--- a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
++++ b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
+@@ -17,7 +17,7 @@ in stdenv.mkDerivation {
+       echo "''\n''\n## file: "`basename "$f"`"''\n''\n" >> "$out"/modprobe.conf
+       cat "$f" >> "$out"/modprobe.conf
+       # https://bugs.launchpad.net/ubuntu/+source/kmod/+bug/1475945
+-      sed -i '/^blacklist i2c_801/d' $out/modprobe.conf
++      sed -i '/^blacklist i2c_i801/d' $out/modprobe.conf
+     done
+ 
+     substituteInPlace "$out"/modprobe.conf \
