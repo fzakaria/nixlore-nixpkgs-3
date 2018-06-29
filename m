@@ -1,25 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubikey-manager: 0.4.0 -> 0.7.0
-Date: Fri, 29 Jun 2018 11:22:25 +0000
-Message-ID: <42728.rc199129984@nixpkgs.nixlore.dev>
-In-Reply-To: <42728.patch.97e30243764f@nixpkgs.nixlore.dev>
-References: <42728@nixpkgs.nixlore.dev> <42728.patch.97e30243764f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 5.2.0 -> 5.2.1
+Date: Fri, 29 Jun 2018 11:24:54 +0000
+Message-ID: <42763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42728#discussion_r199129984
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42763
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
-> @@ -0,0 +1,21 @@
-> +{ lib, buildPythonPackage, fetchFromGitHub, six, cryptography }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "fido2";
-> +  version = "0.3.0";
-> +
-> +  src = fetchFromGitHub {
+###### Motivation for this change
+[New release](https://github.com/grafana/grafana/releases/tag/v5.2.1) with a security fix and bug fixes in the latest patch release.
 
-Please use `fetchPypi`: https://pypi.org/project/fido2/
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42763
+base-commit: a4765957fd2735df5f8f559f7067c88b3b6d7755
