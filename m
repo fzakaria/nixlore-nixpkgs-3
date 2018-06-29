@@ -1,35 +1,33 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] manual: rename user added to networkmanager from "youruser" to "alice"
-Date: Fri, 29 Jun 2018 23:11:00 +0000
-Message-ID: <42792.patch.192179b875cf@nixpkgs.nixlore.dev>
-In-Reply-To: <42792@nixpkgs.nixlore.dev>
-References: <42792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Enable parallel building for rtaudio and rtmidi
+Date: Fri, 29 Jun 2018 23:11:55 +0000
+Message-ID: <42678.c401495746@nixpkgs.nixlore.dev>
+In-Reply-To: <42678@nixpkgs.nixlore.dev>
+References: <42678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42792/commits/192179b875cfa28b859e9df21b8a370bab2b3296
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42678#issuecomment-401495746
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to be consistent with the rest of the manual
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42678&attempt_id=f38745a0-e5a5-4c15-863e-62861cd8fabd)
 
-Reported-By: Cedric Shahabi <cedric.shahabi@gmail.com>
-(cherry picked from commit 329983f6c72bf5acf68cdfd29bf1a9dac7050968)
----
- nixos/doc/manual/configuration/network-manager.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Attempted: rtaudio, rtmidi
 
-diff --git a/nixos/doc/manual/configuration/network-manager.xml b/nixos/doc/manual/configuration/network-manager.xml
-index 0c5216006185..132fe9b87cee 100644
---- a/nixos/doc/manual/configuration/network-manager.xml
-+++ b/nixos/doc/manual/configuration/network-manager.xml
-@@ -19,7 +19,7 @@ networking.networkmanager.enable = true;
-   All users that should have permission to change network settings must belong
-   to the <code>networkmanager</code> group:
- <programlisting>
--users.users.youruser.extraGroups = [ "networkmanager" ];
-+users.users.alice.extraGroups = [ "networkmanager" ];
- </programlisting>
-  </para>
- 
+The following builds were skipped because they don't evaluate on aarch64-linux: i-score
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/source/tests'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/w7ncf7b7rnhmnacd15m3i8j51n0vc5al-rtaudio-5.0.0
+shrinking /nix/store/w7ncf7b7rnhmnacd15m3i8j51n0vc5al-rtaudio-5.0.0/lib/librtaudio.so.6.0.0
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w7ncf7b7rnhmnacd15m3i8j51n0vc5al-rtaudio-5.0.0/lib
+patching script interpreter paths in /nix/store/w7ncf7b7rnhmnacd15m3i8j51n0vc5al-rtaudio-5.0.0
+checking for references to /build in /nix/store/w7ncf7b7rnhmnacd15m3i8j51n0vc5al-rtaudio-5.0.0...
+/nix/store/w7ncf7b7rnhmnacd15m3i8j51n0vc5al-rtaudio-5.0.0
+/nix/store/1xlqzfxnpmqnr9vz7l3kv74hyd9w07yw-rtmidi-2.1.1
+```
