@@ -1,34 +1,31 @@
 From: "Luz" <luz666@daum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Add required default font file
-Date: Fri, 29 Jun 2018 20:15:43 +0000
-Message-ID: <42786.patch.624106b7d944@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Switch back to default Qt version
+Date: Fri, 29 Jun 2018 20:15:44 +0000
+Message-ID: <42786.patch.7aa94c92f67c@nixpkgs.nixlore.dev>
 In-Reply-To: <42786@nixpkgs.nixlore.dev>
 References: <42786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42786/commits/624106b7d944a6f4aeecfca4d984e0a3564458da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42786/commits/7aa94c92f67cc4073509ade605bbff2e971573aa
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/electronics/librepcb/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/electronics/librepcb/default.nix b/pkgs/applications/science/electronics/librepcb/default.nix
-index f862ccbe0d5e..48afb5bf9dc0 100644
---- a/pkgs/applications/science/electronics/librepcb/default.nix
-+++ b/pkgs/applications/science/electronics/librepcb/default.nix
-@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90212ded9d5f..5dd69afc5236 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20569,7 +20569,7 @@ with pkgs;
+     boost = boost160;
+   };
  
-   qmakeFlags = ["-r"];
+-  librepcb = libsForQt59.callPackage ../applications/science/electronics/librepcb { };
++  librepcb = libsForQt5.callPackage ../applications/science/electronics/librepcb { };
  
-+  postInstall = ''
-+      mkdir -p $out/share/librepcb/fontobene
-+      cp share/librepcb/fontobene/newstroke.bene $out/share/librepcb/fontobene/
-+    '';
-+
-   meta = with stdenv.lib; {
-     description = "A free EDA software to develop printed circuit boards";
-     homepage = http://librepcb.org/;
+   ngspice = callPackage ../applications/science/electronics/ngspice { };
+ 
