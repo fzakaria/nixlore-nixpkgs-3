@@ -1,25 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitea: Nix store paths are permanantly associated with repos + ssh keys
-Date: Fri, 29 Jun 2018 23:25:36 +0000
-Message-ID: <41436.c401497520@nixpkgs.nixlore.dev>
-In-Reply-To: <41436@nixpkgs.nixlore.dev>
-References: <41436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnuradio: 3.7.11.1 -> 3.7.13.3
+Date: Fri, 29 Jun 2018 23:59:29 +0000
+Message-ID: <41431.c401501254@nixpkgs.nixlore.dev>
+In-Reply-To: <41431@nixpkgs.nixlore.dev>
+References: <41431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41436#issuecomment-401497520
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41431#issuecomment-401501254
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't appear to be fixed on my machine. Is this not fixed in stable yet?
+@matthewbauer [It seems the changes I made to the src fetch broke the GR build.](https://hydra.nixos.org/build/76665175/nixlog/1/tail) I'm also seeing the cmake/clang argument list issue again on master. 
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.51, NixOS, 18.03.132768.94d80eb7247 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03.132768.94d80eb7247"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+I'll open a pr to fix the src but until the cmake -L explosion is fixed, I'll mark it as WIP since it won't build. 
 
-Thank you
+Sorry about that :/
