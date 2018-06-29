@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nethack: nethack-x11 package created
-Date: Fri, 29 Jun 2018 16:28:24 +0000
-Message-ID: <42766.rc199214362@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jun 2018 16:29:33 +0000
+Message-ID: <42766.rc199214626@nixpkgs.nixlore.dev>
 In-Reply-To: <42766.rc199174793@nixpkgs.nixlore.dev>
 References: <42766@nixpkgs.nixlore.dev> <42766.rc199174793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42766#discussion_r199214362
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42766#discussion_r199214626
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  nethack-x11 = nethack.override {
 
-I don't know how correct my approach is, but I used the **crawlTiles** and **crawl** packages as a sample. Everything is done exactly the same way there.
-
-What would you suggest to do in this case? Basically, I could make a separate nix expression for the x11 version and maintain it separately.
+No -  I definitely think it's good to reuse the nethack expression - I just don't want it to go in all-packages.nix.
