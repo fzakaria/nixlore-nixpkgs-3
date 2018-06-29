@@ -1,15 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use F2FS instead of ext4 in SD card images
-Date: Fri, 29 Jun 2018 16:39:36 +0000
-Message-ID: <42242.c401408975@nixpkgs.nixlore.dev>
-In-Reply-To: <42242@nixpkgs.nixlore.dev>
-References: <42242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moka-icon-theme: 5.3.6 -> 5.4.0, faba-icon-theme: 2016-09-13 -> 4.3
+Date: Fri, 29 Jun 2018 16:44:38 +0000
+Message-ID: <42308.c401410210@nixpkgs.nixlore.dev>
+In-Reply-To: <42308@nixpkgs.nixlore.dev>
+References: <42308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42242#issuecomment-401408975
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308#issuecomment-401410210
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#42751
+@GrahamcOfBorg build faba-icon-theme moka-icon-theme arc-icon-theme faba-mono-icons
