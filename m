@@ -1,40 +1,108 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/grub: light grub by default
-Date: Fri, 29 Jun 2018 23:27:10 +0000
-Message-ID: <42793.patch.75ca70a9398e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/installer: Fix grub2 pkgs in VM deps
+Date: Fri, 29 Jun 2018 23:27:11 +0000
+Message-ID: <42793.patch.6bc82f3f83c8@nixpkgs.nixlore.dev>
 In-Reply-To: <42793@nixpkgs.nixlore.dev>
 References: <42793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42793/commits/75ca70a9398e7a75bec572727b8f402955b46c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42793/commits/6bc82f3f83c8a847093810eaa719194eca4f3637
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the default grub2 package has ZFS enabled and this was the one
-that got used for NixOS and it's not being overridden, every NixOS user
-gets the ZFS dependencies, even when they're not using ZFS at all.
----
- nixos/modules/system/boot/loader/grub/grub.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We don't have networking access within the test VMs, so with the change
+to default to grub2_light we now no longer simply add pkgs.grub2 and
+pkgs.grub2_efi to the closure, because the grub NixOS module overrides
+it like this (simplified):
 
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index 42da65857221..fe7433b9b375 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -9,12 +9,12 @@ let
-   efi = config.boot.loader.efi;
+  grubReal = pkgs.grub2_light.override { zfsSupport = ...; };
+  grubEfi = grubReal.override { efiSupport = ...; };
+
+So if we'd simply use [ pkgs.grub2_light pkgs.grub2_efi ] we would end
+up with the wrong derivation in EFI tests because pkgs.grub2_efi is
+actually an override of grub2 *with* ZFS but the actual installer test
+would use grub2 *without* ZFS and thus will try to rebuild grub.
+
+Tested against all the installer NixOS tests and all of them still
+succeed except the grub1 test (which already failed prior to the
+previous change).
+
+Signed-off-by: aszlig <aszlig@nix.build>
+---
+ nixos/tests/installer.nix | 47 ++++++++++++++++++++++-----------------
+ 1 file changed, 27 insertions(+), 20 deletions(-)
+
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 92f400937b97..6e78f2e2f17c 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -192,7 +192,8 @@ let
+     { createPartitions, preBootCommands ? "", extraConfig ? ""
+     , extraInstallerConfig ? {}
+     , bootLoader ? "grub" # either "grub" or "systemd-boot"
+-    , grubVersion ? 2, grubDevice ? "/dev/vda", grubIdentifier ? "uuid", grubUseEfi ? false
++    , grubVersion ? 2, grubDevice ? "/dev/vda", grubIdentifier ? "uuid"
++    , grubUseEfi ? false, grubUseZfs ? false
+     , enableOCR ? false, meta ? {}
+     }:
+     makeTest {
+@@ -232,25 +233,29 @@ let
  
-   realGrub = if cfg.version == 1 then pkgs.grub
--    else if cfg.zfsSupport then pkgs.grub2.override { zfsSupport = true; }
-+    else if cfg.zfsSupport then pkgs.grub2_light.override { zfsSupport = true; }
-     else if cfg.trustedBoot.enable
-          then if cfg.trustedBoot.isHPLaptop
-               then pkgs.trustedGrub-for-HP
-               else pkgs.trustedGrub
--         else pkgs.grub2;
-+         else pkgs.grub2_light;
+             # The test cannot access the network, so any packages we
+             # need must be included in the VM.
+-            system.extraDependencies = with pkgs;
+-              [ sudo
+-                libxml2.bin
+-                libxslt.bin
+-                docbook5
+-                docbook5_xsl
+-                unionfs-fuse
+-                ntp
+-                nixos-artwork.wallpapers.gnome-dark
+-                perlPackages.XMLLibXML
+-                perlPackages.ListCompare
+-                xorg.lndir
+-
+-                # add curl so that rather than seeing the test attempt to download
+-                # curl's tarball, we see what it's trying to download
+-                curl
+-              ]
+-              ++ optional (bootLoader == "grub" && grubVersion == 1) pkgs.grub
+-              ++ optionals (bootLoader == "grub" && grubVersion == 2) [ pkgs.grub2 pkgs.grub2_efi ];
++            system.extraDependencies = let
++              # This is because the EFI version of grub overrides the base
++              # version of GRUB 2, so we can't just use pkgs.grub2_efi here.
++              grub2 = pkgs.grub2_light.override { zfsSupport = grubUseZfs; };
++              grub2Efi = grub2.override { efiSupport = grubUseEfi; };
++            in with pkgs; [
++              sudo
++              libxml2.bin
++              libxslt.bin
++              docbook5
++              docbook5_xsl
++              unionfs-fuse
++              ntp
++              nixos-artwork.wallpapers.gnome-dark
++              perlPackages.XMLLibXML
++              perlPackages.ListCompare
++              xorg.lndir
++
++              # add curl so that rather than seeing the test attempt to download
++              # curl's tarball, we see what it's trying to download
++              curl
++            ] ++ optional (bootLoader == "grub" && grubVersion == 1) pkgs.grub
++              ++ optionals (bootLoader == "grub" && grubVersion == 2) [ grub2 grub2Efi ];
  
-   grub =
-     # Don't include GRUB if we're only generating a GRUB menu (e.g.,
+             services.udisks2.enable = mkDefault false;
+ 
+@@ -417,6 +422,8 @@ in {
+               "udevadm settle"
+           );
+         '';
++
++      grubUseZfs = true;
+     };
+ 
+   # Create two physical LVM partitions combined into one volume group
