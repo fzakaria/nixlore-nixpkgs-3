@@ -1,33 +1,37 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] radicale: pin python-dateutil==2.6.1
-Date: Fri, 29 Jun 2018 17:36:30 +0000
-Message-ID: <42782.patch.184f8cc054ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] papis: pin python-dateutil==2.6.1
+Date: Fri, 29 Jun 2018 17:36:31 +0000
+Message-ID: <42782.patch.27d17b1bac5c@nixpkgs.nixlore.dev>
 In-Reply-To: <42782@nixpkgs.nixlore.dev>
 References: <42782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42782/commits/184f8cc054ca1244aa26819f44543b97c4e44faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42782/commits/27d17b1bac5c83e186ce59f567ca4faf1caac610
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/radicale/default.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/papis/default.nix | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/radicale/default.nix b/pkgs/servers/radicale/default.nix
-index 171fcc887d21..077192fbef0f 100644
---- a/pkgs/servers/radicale/default.nix
-+++ b/pkgs/servers/radicale/default.nix
-@@ -1,11 +1,26 @@
--{ stdenv, fetchFromGitHub, python3Packages }:
-+{ stdenv, fetchFromGitHub, python3 }:
+diff --git a/pkgs/tools/misc/papis/default.nix b/pkgs/tools/misc/papis/default.nix
+index 49c57ab8dc90..20fafff587c5 100644
+--- a/pkgs/tools/misc/papis/default.nix
++++ b/pkgs/tools/misc/papis/default.nix
+@@ -1,12 +1,24 @@
+ { buildPythonApplication, lib, fetchFromGitHub, bashInteractive
+-, argcomplete, arxiv2bib, beautifulsoup4, bibtexparser
+-, configparser, dmenu-python, habanero, papis-python-rofi
+-, pylibgen, prompt_toolkit, pyparser, pytest, python_magic
+-, pyyaml, requests, unidecode, urwid, vobject, tkinter
+-, vim
++, python3, vim
+ }:
  
- let
-   version = "2.1.9";
-   sha256 = "1sywxn7j9bq39qwq74h327crc44j9049cykai1alv44agx8s1nhz";
-+
+-buildPythonApplication rec {
++let
 +  python = python3.override {
 +    packageOverrides = self: super: {
 +
@@ -42,19 +46,26 @@ index 171fcc887d21..077192fbef0f 100644
 +
 +    };
 +  };
- in
++
++in python.pkgs.buildPythonApplication rec {
+   pname = "papis";
+   version = "0.5.3";
  
--python3Packages.buildPythonApplication {
-+python.pkgs.buildPythonApplication {
-   name = "radicale-${version}";
-   inherit version;
+@@ -23,7 +35,7 @@ buildPythonApplication rec {
+     patchShebangs tests
+   '';
  
-@@ -18,7 +33,7 @@ python3Packages.buildPythonApplication {
- 
-   doCheck = false;
- 
--  propagatedBuildInputs = with python3Packages; [
+-  propagatedBuildInputs = [
 +  propagatedBuildInputs = with python.pkgs; [
-     vobject
-     passlib
-     pytz
+     argcomplete arxiv2bib beautifulsoup4 bibtexparser
+     configparser dmenu-python habanero papis-python-rofi
+     pylibgen prompt_toolkit pyparser python_magic pyyaml
+@@ -31,7 +43,7 @@ buildPythonApplication rec {
+     vim
+   ];
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = with python.pkgs; [ pytest ];
+ 
+   # Papis tries to create the config folder under $HOME during the tests
+   checkPhase = ''
