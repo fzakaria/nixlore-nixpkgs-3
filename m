@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable parallel building for rtaudio and rtmidi
-Date: Fri, 29 Jun 2018 23:09:31 +0000
-Message-ID: <42678.c401495408@nixpkgs.nixlore.dev>
-In-Reply-To: <42678@nixpkgs.nixlore.dev>
-References: <42678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Manual fixes: users.extraUsers -> users.users (18.03)
+Date: Fri, 29 Jun 2018 23:10:58 +0000
+Message-ID: <42792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42678#issuecomment-401495408
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42792
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42678&attempt_id=8463d134-0198-40dc-a041-79cb2e2c872b)
+###### Motivation for this change
+Backport of #42746 to 18.03
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rtaudio, rtmidi, i-score
+###### Things done
 
-Partial log (click to expand)
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+---
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42792
+base-commit: dcf113cd46c43bb46be3ab56487d096a9b44ec57
