@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/4]_libical:_2.0.0_=E2=86=92_3.0.3?=
-Date: Fri, 29 Jun 2018 14:22:15 +0000
-Message-ID: <42762.c401369391@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jun 2018 14:25:14 +0000
+Message-ID: <42762.c401370263@nixpkgs.nixlore.dev>
 In-Reply-To: <42762@nixpkgs.nixlore.dev>
 References: <42762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42762#issuecomment-401369391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42762#issuecomment-401370263
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42762&attempt_id=6b5cbb9d-fb11-4fbc-ba12-3f291e477e2f)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42762&attempt_id=54c33b5c-4847-45a3-91ce-ed639f9cc8cc)
 
 Attempted: libical
 
@@ -20,14 +20,14 @@ The following builds were skipped because they don't evaluate on x86_64-darwin: 
 
 Partial log (click to expand)
 ```
- /nix/store/2q3ksv7l2al20jbkdi2zz1qnynwj9aff-coreutils-8.29/bin/install -c -m 644 gtkdoc/__init__.py gtkdoc/check.py gtkdoc/common.py gtkdoc/config.py gtkdoc/fixxref.py gtkdoc/md_to_db.py gtkdoc/mkdb.py gtkdoc/mkhtml.py gtkdoc/mkhtml2.py gtkdoc/mkman.py gtkdoc/mkpdf.py gtkdoc/rebase.py gtkdoc/scan.py gtkdoc/scangobj.py '/nix/store/k85iqingx8nx2zladyg5p0g31fbpkmay-gtk-doc-1.28/share/gtk-doc/python/gtkdoc'
-make[2]: Leaving directory '/private/tmp/nix-build-gtk-doc-1.28.drv-0/gtk-doc-1.28'
-make[1]: Leaving directory '/private/tmp/nix-build-gtk-doc-1.28.drv-0/gtk-doc-1.28'
-post-installation fixup
-strip is /nix/store/vq8pdc5zyjqzjscbqhl00raz2p2h86pm-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k85iqingx8nx2zladyg5p0g31fbpkmay-gtk-doc-1.28/lib  /nix/store/k85iqingx8nx2zladyg5p0g31fbpkmay-gtk-doc-1.28/bin
-patching script interpreter paths in /nix/store/k85iqingx8nx2zladyg5p0g31fbpkmay-gtk-doc-1.28
-/nix/store/k85iqingx8nx2zladyg5p0g31fbpkmay-gtk-doc-1.28/bin/gtkdocize: interpreter directive changed from "/bin/sh" to "/nix/store/7gn73pvcmk43mzrfri6f5rg8a6p4wgl4-bash-4.4-p23/bin/sh"
-cannot build derivation '/nix/store/ha0005fx18yck4vwgl63xq4dcsxkbxw5-libical-3.0.3.drv': 1 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/ha0005fx18yck4vwgl63xq4dcsxkbxw5-libical-3.0.3.drv' failed
+FAILED: src/libical/libical-3.0.3.gir
+cd /tmp/nix-build-libical-3.0.3.drv-0/source/build/src/libical && /nix/store/vx755rpgvn8y6bb0kd865872kif0mxml-cmake-3.11.2/bin/cmake -E env "CC='/nix/store/ckq71kkymh1ji2b44xn80wmr7fmi6wr5-clang-wrapper-5.0.2/bin/clang'" /nix/store/rjqyr9ckqkxmrwl2bhvz0ww1c28bpaww-gobject-introspection-1.56.0-dev/bin/g-ir-scanner -I/tmp/nix-build-libical-3.0.3.drv-0/source/src/libical /tmp/nix-build-libical-3.0.3.drv-0/source/build/src/libical/ical.h --namespace=libical --nsversion=3.0.3 --no-libtool --library=ical --include=GObject-2.0 -L/tmp/nix-build-libical-3.0.3.drv-0/source/build/lib --output /tmp/nix-build-libical-3.0.3.drv-0/source/build/src/libical/libical-3.0.3.gir --accept-unprefixed
+g-ir-scanner: link: /nix/store/ckq71kkymh1ji2b44xn80wmr7fmi6wr5-clang-wrapper-5.0.2/bin/clang -o /private/tmp/nix-build-libical-3.0.3.drv-0/source/build/src/libical/tmp-introspectJNpX_3/libical-3.0.3 /private/tmp/nix-build-libical-3.0.3.drv-0/source/build/src/libical/tmp-introspectJNpX_3/libical-3.0.3.o -L. -Wl,-rpath,. -lical -L/tmp/nix-build-libical-3.0.3.drv-0/source/build/lib -Wl,-rpath,/tmp/nix-build-libical-3.0.3.drv-0/source/build/lib -L/nix/store/wadfr3k5j0rpfw2kjrwci3hfac528dx2-glib-2.56.0/lib -lgio-2.0 -lgobject-2.0 -lgmodule-2.0 -lglib-2.0
+dyld: Library not loaded: libical.3.dylib
+  Referenced from: /private/tmp/nix-build-libical-3.0.3.drv-0/source/build/src/libical/tmp-introspectJNpX_3/libical-3.0.3
+  Reason: image not found
+Command '[u'/private/tmp/nix-build-libical-3.0.3.drv-0/source/build/src/libical/tmp-introspectJNpX_3/libical-3.0.3', u'--introspect-dump=/private/tmp/nix-build-libical-3.0.3.drv-0/source/build/src/libical/tmp-introspectJNpX_3/functions.txt,/private/tmp/nix-build-libical-3.0.3.drv-0/source/build/src/libical/tmp-introspectJNpX_3/dump.xml']' returned non-zero exit status -6
+ninja: build stopped: subcommand failed.
+builder for '/nix/store/qis9hn7n2n6zzmvllinqy33p48m4hzqr-libical-3.0.3.drv' failed with exit code 1
+[31;1merror:[0m build of '/nix/store/qis9hn7n2n6zzmvllinqy33p48m4hzqr-libical-3.0.3.drv' failed
 ```
