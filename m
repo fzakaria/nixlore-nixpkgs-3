@@ -1,59 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot: 2.3.1 -> 2.3.2, dovecot-pigeonhole: 0.5.1 -> 0.5.2
-Date: Fri, 29 Jun 2018 15:57:55 +0000
-Message-ID: <42779.patch.4dccb53aee84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: 2.3.1 -> 2.3.2
+Date: Fri, 29 Jun 2018 16:25:56 +0000
+Message-ID: <42779.c401405376@nixpkgs.nixlore.dev>
 In-Reply-To: <42779@nixpkgs.nixlore.dev>
 References: <42779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42779/commits/4dccb53aee84c1022c50e175ed0cd4d8db612754
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42779#issuecomment-401405376
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/dovecot/default.nix                    | 4 ++--
- pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42779&attempt_id=0042e2bf-f751-4ae7-87fb-980a9e5d8520)
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index 55070a48b7d0..70f2bf9d61ef 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -8,7 +8,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "dovecot-2.3.1";
-+  name = "dovecot-2.3.2";
- 
-   nativeBuildInputs = [ perl pkgconfig ];
-   buildInputs =
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dovecot.org/releases/2.3/${name}.tar.gz";
--    sha256 = "14zva4f8k64x86sm9n21cp2yvrpph6k6k52bm22a00pxjwdq50q8";
-+    sha256 = "14z3vbva1inck2lrrgdj5fbrpqhs7pls7c1m63q2g13nc3xg0j3f";
-   };
- 
-   preConfigure = ''
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index a393df3d8bda..1b744181096c 100644
---- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "dovecot-pigeonhole-${version}";
--  version = "0.5.1";
-+  version = "0.5.2";
- 
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/2.3/dovecot-2.3-pigeonhole-${version}.tar.gz";
--    sha256 = "0ivmaxic6cygfphvlrvy0xgggydm7j7kjv1ssfqbr08q4rcsmc73";
-+    sha256 = "0d95q2yj2f750jwg599jlizlglldcz9hs52y4mhrflwfqlaqw3lm";
-   };
- 
-   buildInputs = [ dovecot openssl ];
+Attempted: dovecot
+
+Partial log (click to expand)
+```
+shrinking /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/lib/dovecot/lib20_mail_log_plugin.so
+shrinking /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/lib/dovecot/lib20_expire_plugin.so
+shrinking /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/sbin/dovecot
+gzipping man pages under /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/lib  /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/libexec  /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/bin  /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/sbin
+patching script interpreter paths in /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2
+/nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/libexec/dovecot/decode2text.sh: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2...
+moving /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/sbin/* to /nix/store/yvc4mfld846x22nggxsafh3xqqpczb7j-dovecot-2.3.2/bin
+```
