@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parity: 1.10.7 -> 1.10.8
-Date: Fri, 29 Jun 2018 10:42:47 +0000
-Message-ID: <42760.c401318574@nixpkgs.nixlore.dev>
-In-Reply-To: <42760@nixpkgs.nixlore.dev>
-References: <42760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_libical:_2.0.0_=E2=86=92_3.0.3?=
+Date: Fri, 29 Jun 2018 11:03:04 +0000
+Message-ID: <42762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42760#issuecomment-401318574
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42762
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42760&attempt_id=e843e26c-0f2a-417f-8b1c-23673ebf4cf2)
+###### Motivation for this change
+Closes: https://github.com/NixOS/nixpkgs/issues/40156
 
-Attempted: parity
+###### Things done
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z3l2nca0v4l1dbyn69vnfnlzybmi0vad-parity-1.10.8
-shrinking /nix/store/z3l2nca0v4l1dbyn69vnfnlzybmi0vad-parity-1.10.8/bin/librlp_derive.so
-shrinking /nix/store/z3l2nca0v4l1dbyn69vnfnlzybmi0vad-parity-1.10.8/bin/parity
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z3l2nca0v4l1dbyn69vnfnlzybmi0vad-parity-1.10.8/bin
-patching script interpreter paths in /nix/store/z3l2nca0v4l1dbyn69vnfnlzybmi0vad-parity-1.10.8
-checking for references to /build in /nix/store/z3l2nca0v4l1dbyn69vnfnlzybmi0vad-parity-1.10.8...
-/nix/store/z3l2nca0v4l1dbyn69vnfnlzybmi0vad-parity-1.10.8
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42762
+base-commit: 10d0cc9a466253849305f4cf865a1ecbf5d1dfd3
