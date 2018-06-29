@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.salmon-mail: fix tests
-Date: Fri, 29 Jun 2018 06:51:45 +0000
-Message-ID: <42753.c401264798@nixpkgs.nixlore.dev>
-In-Reply-To: <42753@nixpkgs.nixlore.dev>
-References: <42753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.txtorcon: 0.20.0 -> 18.0.0
+Date: Fri, 29 Jun 2018 06:57:02 +0000
+Message-ID: <42754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42753#issuecomment-401264798
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42754
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42753&attempt_id=b5f525aa-de2f-4bb6-84c0-7ae9c656b9ea)
+###### Motivation for this change
 
-Attempted: pythonPackages.salmon-mail, python3Packages.salmon-mail
+Update txtorcon Python package.
 
-Partial log (click to expand)
-```
-salmon/utils.py                  72      7    90%
-salmon/view.py                   21      0   100%
--------------------------------------------------
-TOTAL                          1469     81    94%
-----------------------------------------------------------------------
-Ran 122 tests in 6.328s
+###### Things done
 
-OK
-/nix/store/4r80pbci14fza3w59ap8wqk3myn7fmi4-python2.7-salmon-mail-3.0.1
-/nix/store/ihnwc11vvmip9vvclrmwq0y2kjpb7z45-python3.6-salmon-mail-3.0.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42754
+base-commit: 52de7f7a03cd0e830b1dbc2d7715ec7d20f7c4b3
