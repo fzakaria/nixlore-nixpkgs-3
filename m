@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "mupfdev" <mupfdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd package and module: add nixos test
-Date: Fri, 29 Jun 2018 18:25:50 +0000
-Message-ID: <42326.c401435944@nixpkgs.nixlore.dev>
-In-Reply-To: <42326@nixpkgs.nixlore.dev>
-References: <42326@nixpkgs.nixlore.dev>
+Subject: Re: emscriptenPackages.libxml2 fails to build
+Date: Fri, 29 Jun 2018 20:49:50 +0000
+Message-ID: <42216.closed.1530305390@nixpkgs.nixlore.dev>
+In-Reply-To: <42216@nixpkgs.nixlore.dev>
+References: <42216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42326#issuecomment-401435944
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42216
+X-GitHub-Login: mupfdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very nice!
+Closed.
