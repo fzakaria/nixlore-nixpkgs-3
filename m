@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] moka-icon-theme: 5.3.6 -> 5.4.0, faba-icon-theme: 2016-09-13 -> 4.3
-Date: Fri, 29 Jun 2018 16:44:39 +0000
-Message-ID: <42308.c401410216@nixpkgs.nixlore.dev>
+Date: Fri, 29 Jun 2018 16:44:51 +0000
+Message-ID: <42308.c401410256@nixpkgs.nixlore.dev>
 In-Reply-To: <42308@nixpkgs.nixlore.dev>
 References: <42308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308#issuecomment-401410216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308#issuecomment-401410256
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42308&attempt_id=c50b14ec-ffe7-447a-8fae-7c0e05940196)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42308&attempt_id=9a8a46e5-fcf5-4191-89f6-8c5231377f8f)
 
 Attempted: faba-icon-theme
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: arc-icon-theme, faba-mono-icons, moka-icon-theme
+The following builds were skipped because they don't evaluate on x86_64-darwin: moka-icon-theme, arc-icon-theme, faba-mono-icons
 
 Partial log (click to expand)
 ```
