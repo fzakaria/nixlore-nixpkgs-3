@@ -1,15 +1,35 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ksshaskpass not working with emacs anymore
-Date: Fri, 29 Jun 2018 14:32:31 +0000
-Message-ID: <42774.c401372528@nixpkgs.nixlore.dev>
-In-Reply-To: <42774@nixpkgs.nixlore.dev>
-References: <42774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oauth2_proxy: add nginx vhost module
+Date: Fri, 29 Jun 2018 14:38:34 +0000
+Message-ID: <42775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42774#issuecomment-401372528
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42775
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It used to work with this version: 18.09.git.5da8543
+###### Motivation for this change
+This should have been in #39002
+
+This module makes it very easy to configure nginx to use oauth2_proxy
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42775
+base-commit: 140ad12d71c57716b3ee3b777d53c27b019360f0
