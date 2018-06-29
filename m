@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] I3-easyfocus
-Date: Fri, 29 Jun 2018 08:59:48 +0000
-Message-ID: <42361.c401294258@nixpkgs.nixlore.dev>
-In-Reply-To: <42361@nixpkgs.nixlore.dev>
-References: <42361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks slimming
+Date: Fri, 29 Jun 2018 09:02:32 +0000
+Message-ID: <42324.c401294988@nixpkgs.nixlore.dev>
+In-Reply-To: <42324@nixpkgs.nixlore.dev>
+References: <42324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42361#issuecomment-401294258
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324#issuecomment-401294988
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto i didn't know about i3-easyfocus. definitely i was looking for something like this already in the past.
+The Python part (84fc0622cf4bfa1660b83b0b65f02cd9e7a460d4..3784fd5e46064408c73701edc1bed34c3ba37838) is now in staging.
