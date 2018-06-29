@@ -1,31 +1,34 @@
 From: "Luz" <luz666@daum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Update libs also to qt5.9
-Date: Fri, 29 Jun 2018 20:15:42 +0000
-Message-ID: <42786.patch.41643b628929@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Add required default font file
+Date: Fri, 29 Jun 2018 20:15:43 +0000
+Message-ID: <42786.patch.624106b7d944@nixpkgs.nixlore.dev>
 In-Reply-To: <42786@nixpkgs.nixlore.dev>
 References: <42786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42786/commits/41643b628929d0f78d362e174a19c8c0da03ac72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42786/commits/624106b7d944a6f4aeecfca4d984e0a3564458da
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/science/electronics/librepcb/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5dd69afc5236..90212ded9d5f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20569,7 +20569,7 @@ with pkgs;
-     boost = boost160;
-   };
+diff --git a/pkgs/applications/science/electronics/librepcb/default.nix b/pkgs/applications/science/electronics/librepcb/default.nix
+index f862ccbe0d5e..48afb5bf9dc0 100644
+--- a/pkgs/applications/science/electronics/librepcb/default.nix
++++ b/pkgs/applications/science/electronics/librepcb/default.nix
+@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
  
--  librepcb = libsForQt5.callPackage ../applications/science/electronics/librepcb { };
-+  librepcb = libsForQt59.callPackage ../applications/science/electronics/librepcb { };
+   qmakeFlags = ["-r"];
  
-   ngspice = callPackage ../applications/science/electronics/ngspice { };
- 
++  postInstall = ''
++      mkdir -p $out/share/librepcb/fontobene
++      cp share/librepcb/fontobene/newstroke.bene $out/share/librepcb/fontobene/
++    '';
++
+   meta = with stdenv.lib; {
+     description = "A free EDA software to develop printed circuit boards";
+     homepage = http://librepcb.org/;
