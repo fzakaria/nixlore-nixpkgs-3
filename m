@@ -1,32 +1,40 @@
-From: "dirn" <dirn@users.noreply.github.com>
+From: "Andy Dirnberger" <andy@dirnberger.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python36: 3.6.5 -> 3.6.6
-Date: Fri, 29 Jun 2018 15:05:23 +0000
-Message-ID: <42776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python36: 3.6.5 -> 3.6.6
+Date: Fri, 29 Jun 2018 15:05:24 +0000
+Message-ID: <42776.patch.11f4fe08ed7b@nixpkgs.nixlore.dev>
+In-Reply-To: <42776@nixpkgs.nixlore.dev>
+References: <42776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42776/commits/11f4fe08ed7bb9a96e5b2b27ba5a952616442d6c
 X-GitHub-Login: dirn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/cpython/3.6/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42776
-base-commit: 8e78a9a68fea58147541444e9cd57d7043be3ee7
+diff --git a/pkgs/development/interpreters/python/cpython/3.6/default.nix b/pkgs/development/interpreters/python/cpython/3.6/default.nix
+index fc68aae1c045..e090b316034c 100644
+--- a/pkgs/development/interpreters/python/cpython/3.6/default.nix
++++ b/pkgs/development/interpreters/python/cpython/3.6/default.nix
+@@ -27,7 +27,7 @@ with stdenv.lib;
+ 
+ let
+   majorVersion = "3.6";
+-  minorVersion = "5";
++  minorVersion = "6";
+   minorVersionSuffix = "";
+   pythonVersion = majorVersion;
+   version = "${majorVersion}.${minorVersion}${minorVersionSuffix}";
+@@ -53,7 +53,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.python.org/ftp/python/${majorVersion}.${minorVersion}/Python-${version}.tar.xz";
+-    sha256 = "19l7inxm056jjw33zz97z0m02hsi7jnnx5kyb76abj5ml4xhad7l";
++    sha256 = "d79bc15d456e73a3173a2938f18a17e5149c850ebdedf84a78067f501ee6e16f";
+   };
+ 
+   NIX_LDFLAGS = optionalString stdenv.isLinux "-lgcc_s";
