@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs is broken on kernel 4.16
-Date: Tue, 26 Jun 2018 09:42:00 +0000
-Message-ID: <39225.closed.1530006120@nixpkgs.nixlore.dev>
-In-Reply-To: <39225@nixpkgs.nixlore.dev>
-References: <39225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: Add the kvm2 driver
+Date: Fri, 29 Jun 2018 11:47:33 +0000
+Message-ID: <39438.c401330832@nixpkgs.nixlore.dev>
+In-Reply-To: <39438@nixpkgs.nixlore.dev>
+References: <39438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39225
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39438#issuecomment-401330832
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+superseded by #41644 which got merged. @nlewo, close?
