@@ -1,59 +1,35 @@
-From: "Targuinia" <Targuinia@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot set Elvish shell as login shell
-Date: Fri, 29 Jun 2018 12:29:09 +0000
-Message-ID: <42764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] puddletag: install desktop entry and man page
+Date: Fri, 29 Jun 2018 12:41:40 +0000
+Message-ID: <42765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42764
-X-GitHub-Login: Targuinia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42765
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When setting the login shell to elvish in configuration.nix, I get the error: `error: /nix/store/fw7gq9fwhbj1kykhgykkpl64dizzllyf-elvish-0.11-bin is not a shell package`
+###### Motivation for this change
 
-Output with --show-trace
-```
-~/.git-configs
-❱ sudo nixos-rebuild --show-trace switch
-warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
-building Nix...
-warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
-warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
-warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
-building the system configuration...
-warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
-error: while evaluating the attribute 'activationScript' of the derivation 'nixos-system-rens-pc-nixos-18.09pre144558.b7c97e6267b' at /nix/store/7xqi0ahj5z666qqzjz7w41isasfk5clh-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:170:11:
-while evaluating the attribute 'system.activationScripts.script' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/activation-script.nix:62:9:
-while evaluating 'textClosureMap' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/strings-with-deps.nix:70:35, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/activation-script.nix:83:18:
-while evaluating 'id' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/trivial.nix:46:8, called from undefined position:
-while evaluating the attribute 'text' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/activation-script.nix:9:5:
-while evaluating the attribute 'text' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/strings-with-deps.nix:77:38:
-while evaluating the attribute 'text' of the derivation 'users-groups.json' at /nix/store/7xqi0ahj5z666qqzjz7w41isasfk5clh-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:170:11:
-while evaluating 'toShellPath' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/lib/utils.nix:21:17, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/config/users-groups.nix:389:17:
-/nix/store/fw7gq9fwhbj1kykhgykkpl64dizzllyf-elvish-0.11-bin is not a shell package
-Exception: sudo exited with 1
-[tty], line 1: sudo nixos-rebuild --show-trace switch
-```
-Normally, you can add `/bin/elvish` to `/etc/shells`, then `chsh -s /bin/elvish`, but this doesn't work in NixOS.
+While provided by upstream due to the deleted lines the desktop entry and man page were copied to the wrong location. I have no idea what the purpose of those lines is in the first place. Hope someone can take a look at this.
 
-### Steps to reproduce
-I set `users.users.<name>.shell = pkgs.elvish;`.
-Then do a rebuild `sudo nixos-rebuild switch`.
-With `pkgs.fish` or `pkgs.bash` this works fine.
+###### Things done
 
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.52, NixOS, 18.09pre144558.b7c97e6267b (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos"`
- - channels(rensk): `"nixos-18.09pre144558.b7c97e6267b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42764
+cc @peterhoeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42765
+base-commit: 4f3ba3b1f891c391f3a293564fe62a812b48766d
