@@ -1,15 +1,25 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 0.13.0 -> 0.14.2
-Date: Fri, 29 Jun 2018 20:26:53 +0000
-Message-ID: <42625.merged.1530304013@nixpkgs.nixlore.dev>
-In-Reply-To: <42625@nixpkgs.nixlore.dev>
-References: <42625@nixpkgs.nixlore.dev>
+Subject: AMD APU X-related issue
+Date: Fri, 29 Jun 2018 20:28:12 +0000
+Message-ID: <42788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42625
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42788
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 701ddacfb17e9c2f1c0577ef83059c34f81683ad.
+## Issue description
+![image](https://user-images.githubusercontent.com/30435868/42113418-d5019028-7bb0-11e8-964d-babdb3d9944b.png)
+
+Sorry, I couldn't get a whole lot more information.
+
+### Steps to reproduce
+Install NixOS on an AMD APU and attempt to launch X?
+
+## Technical details
+From what I could tell, he tried both stable and unstable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42788
