@@ -1,17 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "stevenzeck" <stevenzeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grub: light grub by default, 150MB closure size reduction
-Date: Sat, 30 Jun 2018 04:10:50 +0000
-Message-ID: <42793.r133414788@nixpkgs.nixlore.dev>
-In-Reply-To: <42793@nixpkgs.nixlore.dev>
-References: <42793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom, atom-beta: fixed #42730
+Date: Sat, 30 Jun 2018 04:20:14 +0000
+Message-ID: <42769.c401516039@nixpkgs.nixlore.dev>
+In-Reply-To: <42769@nixpkgs.nixlore.dev>
+References: <42769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42793#pullrequestreview-133414788
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42769#issuecomment-401516039
+X-GitHub-Login: stevenzeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+@Synthetica9 how do I add a channel to Nix pointing to this change to test out?
