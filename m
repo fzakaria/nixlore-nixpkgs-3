@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3.tracker update
-Date: Sat, 30 Jun 2018 00:54:38 +0000
-Message-ID: <42797.c401506268@nixpkgs.nixlore.dev>
-In-Reply-To: <42797@nixpkgs.nixlore.dev>
-References: <42797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tree-wide: users.extraUsers -> users.users, users.extraGroups -> users.groups
+Date: Sat, 30 Jun 2018 01:13:12 +0000
+Message-ID: <42798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42797#issuecomment-401506268
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42798
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42797&attempt_id=1e17590d-bda8-4a31-b4e2-2766ecf2dfd6)
+###### Motivation for this change
+Followup of #42746, now replacing usages of `users.extraUsers` and `users.extraGroups` with `users.users` and `users.groups`.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: gnome3.tracker, gnome3.tracker-miners
+This is more than a quick search/replace, as there's valid uses for `extraGroups` (either as option in other modules or as `users.users.<name?>.extraGroups`, so please have a very cautious look.
+I did run some tests on my machine, but can't run all.
 
-Partial log (click to expand)
-```
+/cc @volth, @xeji
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+###### Things done
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+---
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42798
+base-commit: 99d7805a6f0fe8920af412e750e249256a5d68ce
