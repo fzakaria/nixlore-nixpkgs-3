@@ -1,38 +1,99 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tree-wide: users.extraUsers -> users.users, users.extraGroups -> users.groups
-Date: Sat, 30 Jun 2018 01:13:12 +0000
-Message-ID: <42798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/modules/installer: users.extraUsers -> users.users
+Date: Sat, 30 Jun 2018 01:13:13 +0000
+Message-ID: <42798.patch.bd228c05b148@nixpkgs.nixlore.dev>
+In-Reply-To: <42798@nixpkgs.nixlore.dev>
+References: <42798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42798/commits/bd228c05b1483d5a587454220628625c7225ce99
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Followup of #42746, now replacing usages of `users.extraUsers` and `users.extraGroups` with `users.users` and `users.groups`.
-
-This is more than a quick search/replace, as there's valid uses for `extraGroups` (either as option in other modules or as `users.users.<name?>.extraGroups`, so please have a very cautious look.
-I did run some tests on my machine, but can't run all.
-
-/cc @volth, @xeji
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/cd-dvd/installation-cd-base.nix         | 2 +-
+ nixos/modules/installer/cd-dvd/sd-image-aarch64.nix             | 2 +-
+ .../modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix  | 2 +-
+ nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix         | 2 +-
+ nixos/modules/installer/netboot/netboot-base.nix                | 2 +-
+ nixos/modules/installer/virtualbox-demo.nix                     | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42798
-base-commit: 99d7805a6f0fe8920af412e750e249256a5d68ce
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+index 1ed56386e6e7..298b8d88bb59 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-base.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+@@ -30,7 +30,7 @@ with lib;
+   boot.loader.grub.memtest86.enable = true;
+ 
+   # Allow the user to log in as root without a password.
+-  users.extraUsers.root.initialHashedPassword = "";
++  users.users.root.initialHashedPassword = "";
+ 
+   system.nixos.stateVersion = mkDefault "18.03";
+ }
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
+index ddf91a5656c7..4eb28434e192 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
+@@ -34,7 +34,7 @@ in
+   boot.kernelParams = ["cma=32M" "console=ttyS0,115200n8" "console=ttyAMA0,115200n8" "console=tty0"];
+ 
+   # FIXME: this probably should be in installation-device.nix
+-  users.extraUsers.root.initialHashedPassword = "";
++  users.users.root.initialHashedPassword = "";
+ 
+   sdImage = {
+     populateBootCommands = let
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
+index 891923234dda..0d595503f193 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-armv7l-multiplatform.nix
+@@ -35,7 +35,7 @@ in
+   boot.kernelParams = ["console=ttyS0,115200n8" "console=ttymxc0,115200n8" "console=ttyAMA0,115200n8" "console=ttyO0,115200n8" "console=ttySAC2,115200n8" "console=tty0"];
+ 
+   # FIXME: this probably should be in installation-device.nix
+-  users.extraUsers.root.initialHashedPassword = "";
++  users.users.root.initialHashedPassword = "";
+ 
+   sdImage = {
+     populateBootCommands = let
+diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
+index fe6cc4161630..aa52844288ca 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi.nix
+@@ -28,7 +28,7 @@ in
+   boot.kernelPackages = pkgs.linuxPackages_rpi;
+ 
+   # FIXME: this probably should be in installation-device.nix
+-  users.extraUsers.root.initialHashedPassword = "";
++  users.users.root.initialHashedPassword = "";
+ 
+   sdImage = {
+     populateBootCommands = let
+diff --git a/nixos/modules/installer/netboot/netboot-base.nix b/nixos/modules/installer/netboot/netboot-base.nix
+index b12eaccf8707..5e8f7f93d92a 100644
+--- a/nixos/modules/installer/netboot/netboot-base.nix
++++ b/nixos/modules/installer/netboot/netboot-base.nix
+@@ -16,5 +16,5 @@ with lib;
+     ];
+ 
+   # Allow the user to log in as root without a password.
+-  users.extraUsers.root.initialHashedPassword = "";
++  users.users.root.initialHashedPassword = "";
+ }
+diff --git a/nixos/modules/installer/virtualbox-demo.nix b/nixos/modules/installer/virtualbox-demo.nix
+index c40e30354206..f58c36587801 100644
+--- a/nixos/modules/installer/virtualbox-demo.nix
++++ b/nixos/modules/installer/virtualbox-demo.nix
+@@ -14,7 +14,7 @@ with lib;
+   boot.loader.grub.fsIdentifier = "provided";
+ 
+   # Allow mounting of shared folders.
+-  users.extraUsers.demo.extraGroups = [ "vboxsf" ];
++  users.users.demo.extraGroups = [ "vboxsf" ];
+ 
+   # Add some more video drivers to give X11 a shot at working in
+   # VMware and QEMU.
