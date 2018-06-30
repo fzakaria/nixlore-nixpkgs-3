@@ -1,21 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm6: 6.0.0 -> 6.0.1 (18.03 edition)
-Date: Sat, 30 Jun 2018 19:30:48 +0000
-Message-ID: <42825.c401561507@nixpkgs.nixlore.dev>
-In-Reply-To: <42825@nixpkgs.nixlore.dev>
-References: <42825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] source-han-code-jp: init at 2.011R
+Date: Sat, 30 Jun 2018 19:40:53 +0000
+Message-ID: <42827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42825#issuecomment-401561507
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42827
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Has the hydra eval finished building stuff with 6.0.1 yet. Maybe take a quick look at that to make sure everything looks sane, but I don't see a problem with backporting this.
+###### Motivation for this change
 
-Not sure which job this would be--with cancels and such.  I think this one, assuming things aren't aborted?
+A font for coding with good Japanese character set support.
 
-https://hydra.nixos.org/eval/1466589
+###### Things done
 
-If so, it looks very much still underway.  If that's correct, then perhaps we should give this a day or two to sit first?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42827
+base-commit: 99d8edbc7dc877ddf5f6088e593b8c2e9bf33c9e
