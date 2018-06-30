@@ -1,19 +1,33 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS 10.14 Mojave
-Date: Sat, 30 Jun 2018 08:23:14 +0000
-Message-ID: <42719.c401526422@nixpkgs.nixlore.dev>
-In-Reply-To: <42719@nixpkgs.nixlore.dev>
-References: <42719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avocode: 3.0.0 -> 3.1.1
+Date: Sat, 30 Jun 2018 08:32:33 +0000
+Message-ID: <42808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42719#issuecomment-401526422
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42808
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You probably where not planning to rebuild the world
+###### Motivation for this change
+Upgrade avocode to 3.1.1
 
-Well I can’t say that I wasn’t, because as I was pressing the “Install” button I suspected that something like this could happen, so when it happened I was not too shocked 🤷‍♂️.
+###### Things done
 
-What’s the strategy for handling different versions of macOS without breaking compatibility? I think this deleted library is needed on Sierra, isn’t it?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42808
+base-commit: bcb416a07ebd962339ef343f3aa561de24952471
