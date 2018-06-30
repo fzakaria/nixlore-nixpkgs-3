@@ -1,13 +1,13 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python.pkgs.pybrowserid: move expression and 0.9.2 -> 0.14.0
-Date: Sat, 30 Jun 2018 12:17:05 +0000
-Message-ID: <42814.rc199321444@nixpkgs.nixlore.dev>
-In-Reply-To: <42814.patch.a7a646d828ce@nixpkgs.nixlore.dev>
-References: <42814@nixpkgs.nixlore.dev> <42814.patch.a7a646d828ce@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jun 2018 12:19:34 +0000
+Message-ID: <42814.rc199321483@nixpkgs.nixlore.dev>
+In-Reply-To: <42814.rc199321444@nixpkgs.nixlore.dev>
+References: <42814@nixpkgs.nixlore.dev> <42814.rc199321444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42814#discussion_r199321444
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42814#discussion_r199321483
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ mock ];
 
-Shouldn't this rather be `checkInputs` ?
+Ahh, yeah.
