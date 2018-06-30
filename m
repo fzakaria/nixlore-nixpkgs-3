@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eolie: 0.9.16 -> 0.9.35
-Date: Sat, 30 Jun 2018 12:50:46 +0000
-Message-ID: <42813.c401539309@nixpkgs.nixlore.dev>
-In-Reply-To: <42813@nixpkgs.nixlore.dev>
-References: <42813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.pybrowserid: move expression and 0.9.2 -> 0.14.0
+Date: Sat, 30 Jun 2018 12:55:49 +0000
+Message-ID: <42814.c401539541@nixpkgs.nixlore.dev>
+In-Reply-To: <42814@nixpkgs.nixlore.dev>
+References: <42814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42813#issuecomment-401539309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42814#issuecomment-401539541
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42813&attempt_id=2c212498-ef86-4287-b52f-8d8e4c54f492)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42814&attempt_id=261df406-db39-48d7-ad73-88cea0c685ca)
 
-Attempted: eolie
+Attempted: python27Packages.pybrowserid, python36Packages.pybrowserid
+
+The following builds were skipped because they don't evaluate on aarch64-linux: python27Packages.syncserver
 
 Partial log (click to expand)
 ```
-Wrapping program /nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35/bin/eolie
-Wrapping program /nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35/libexec/eolie-sp
-shrinking RPATHs of ELF executables and libraries in /nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35
-shrinking /nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35/lib/eolie/webkitextension/libpythonloader.so
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35/lib  /nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35/libexec  /nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35/bin
-patching script interpreter paths in /nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35
-checking for references to /build in /nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35...
-wrapping `/nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35/bin/.eolie-wrapped'...
-/nix/store/i7qi6ci11ij8zvbq0iyviajx7y269s9v-eolie-0.9.35
+test_loading_from_pem_data (browserid.tests.test_jwt.TestRS64KeyPair) ... ok
+test_loading_from_pem_data_filename (browserid.tests.test_jwt.TestRS64KeyPair) ... ok
+test_verification (browserid.tests.test_jwt.TestRS64KeyPair) ... ok
+
+----------------------------------------------------------------------
+Ran 111 tests in 37.485s
+
+OK (skipped=5)
+/nix/store/gpkdhnn5nc5qfk17m5fyqgf9cvbfr3dv-python2.7-PyBrowserID-0.14.0
+/nix/store/040xs7ca3xjwr37w8wl8bzknyjnhlcjp-python3.6-PyBrowserID-0.14.0
 ```
