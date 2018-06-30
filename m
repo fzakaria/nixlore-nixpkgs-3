@@ -1,80 +1,82 @@
 From: "Sergey Mironov" <grrwlf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.graphviz: 0.5.2 -> 0.8.1
-Date: Sat, 30 Jun 2018 08:19:06 +0000
-Message-ID: <42807.patch.c8ef849f6570@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.onnx: init at 1.2.2
+Date: Sat, 30 Jun 2018 08:19:07 +0000
+Message-ID: <42807.patch.cf8de8022ecc@nixpkgs.nixlore.dev>
 In-Reply-To: <42807@nixpkgs.nixlore.dev>
 References: <42807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807/commits/c8ef849f657007b1b2913ac440cb98cdd10513de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807/commits/cf8de8022ecc0d98df015173ac80b21487a1bb5d
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/graphviz/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 ++-----------
- 2 files changed, 27 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/graphviz/default.nix
+ .../python-modules/onnx/default.nix           | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/onnx/default.nix
 
-diff --git a/pkgs/development/python-modules/graphviz/default.nix b/pkgs/development/python-modules/graphviz/default.nix
+diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
 new file mode 100644
-index 000000000000..413a33410033
+index 000000000000..4828a41b6924
 --- /dev/null
-+++ b/pkgs/development/python-modules/graphviz/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/onnx/default.nix
+@@ -0,0 +1,43 @@
 +{ stdenv
 +, lib
-+, buildPythonPackage
 +, fetchPypi
-+, graphviz
++, buildPythonPackage
++, protobufc
++, protobuf
++, cmake
++, pytestrunner
++, numpy
++, typing
++, typing-extensions
 +}:
++
 +buildPythonPackage rec {
-+  pname = "graphviz";
-+  version = "0.8.1";
++  pname = "onnx";
++  version = "1.2.2";
++
++  # FIXME: Disable mypy suport due to build failures, see
++  # https://github.com/NixOS/nixpkgs/pull/42807 for details
++  CMAKE_ARGS="-DONNX_GEN_PB_TYPE_STUBS=Off";
++
++  # FIXME: mypy and typing-extensions are intended to produce typing stubs.
++  # Sadly, they dont go saying `Failed to generate mypy stubs: No module
++  # named 'google.protobuf.compiler'`
++  nativeBuildInputs = [ cmake protobufc pytestrunner ];
++  propagatedBuildInputs = [ protobuf numpy typing typing-extensions ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "00rzqsmq25b0say05vix5xivchdvsv83jl2i8pkryqd0nz4bxzvb";
++    sha256 = "1kyj0ivxdbi86mkq78wwm8hbgvl24xn5w8r1fvb5grd8md36xl4g";
 +  };
 +
-+  propagatedBuildInputs = [ graphviz ];
++  # FIXME: Workaround 'ERROR: file not found: onnx/examples'. Maybe one shold
++  # try `fetchgit` instead of `fetchPypi`.
++  doCheck = false;
 +
 +  meta = {
-+    description = "Simple Python interface for Graphviz";
-+    homepage = https://github.com/xflr6/graphviz;
++    homepage = https://onnx.ai;
++    description = "Open Neural Network Exchange";
 +    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ smironov ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 322f831b4b50..f8decde80a5a 100644
+index f8decde80a5a..ed72ffbd1bbb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7984,22 +7984,8 @@ in {
+@@ -1620,6 +1620,8 @@ in {
  
-   pyte = callPackage ../development/python-modules/pyte { };
+   onkyo-eiscp = callPackage ../development/python-modules/onkyo-eiscp { };
  
--  graphviz = buildPythonPackage rec {
--    name = "graphviz-${version}";
--    version = "0.5.2";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/graphviz/${name}.zip";
--      sha256 = "0jh31nlm0qbxwylhdkwnb69pcjlc5z03fcfbs0gvgzp3hfrngsk0";
--    };
--
--    propagatedBuildInputs = [ pkgs.graphviz ];
--
--    meta = {
--      description = "Simple Python interface for Graphviz";
--      homepage = https://github.com/xflr6/graphviz;
--      license = licenses.mit;
--    };
-+  graphviz = callPackage ../development/python-modules/graphviz {
-+    inherit (pkgs) graphviz;
-   };
++  onnx = callPackage ../development/python-modules/onnx { };
++
+   pyunifi = callPackage ../development/python-modules/pyunifi { };
  
-   pygraphviz = callPackage ../development/python-modules/pygraphviz { };
+   tablib = callPackage ../development/python-modules/tablib { };
