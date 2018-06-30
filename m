@@ -1,33 +1,40 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnome3.tracker update
-Date: Sat, 30 Jun 2018 00:32:23 +0000
-Message-ID: <42797@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_gnome3.tracker:_2.0.3_=E2=86=92_2.0.4?=
+Date: Sat, 30 Jun 2018 00:32:24 +0000
+Message-ID: <42797.patch.236d92af1147@nixpkgs.nixlore.dev>
+In-Reply-To: <42797@nixpkgs.nixlore.dev>
+References: <42797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42797/commits/236d92af1147cf73543c60af2d2ceed2231afec9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-An update that allows us to simplify the expressions.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/core/tracker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42797
-base-commit: 9137f83880a209b9e2e308b1a27486026e8aac4f
+diff --git a/pkgs/desktops/gnome-3/core/tracker/default.nix b/pkgs/desktops/gnome-3/core/tracker/default.nix
+index cbf16c6807ff..649960c0bf3f 100644
+--- a/pkgs/desktops/gnome-3/core/tracker/default.nix
++++ b/pkgs/desktops/gnome-3/core/tracker/default.nix
+@@ -4,7 +4,7 @@
+ 
+ let
+   pname = "tracker";
+-  version = "2.0.3";
++  version = "2.0.4";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
+-    sha256 = "1005w90vhk1cl8g6kxpy2vdzbskw2jskfjcl42lngv18q5sb4bss";
++    sha256 = "1mfc5lv820kr7ssi7hldn25gmshh65k19kh478qjsnb64sshsbyf";
+   };
+ 
+   enableParallelBuilding = true;
