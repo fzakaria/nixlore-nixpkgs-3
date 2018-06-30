@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to run 32 bit programs on NixOS
-Date: Sat, 30 Jun 2018 08:05:17 +0000
-Message-ID: <42804.c401525623@nixpkgs.nixlore.dev>
-In-Reply-To: <42804@nixpkgs.nixlore.dev>
-References: <42804@nixpkgs.nixlore.dev>
+Subject: Re: Need help packaging ppxlib
+Date: Sat, 30 Jun 2018 08:07:02 +0000
+Message-ID: <42738.c401525707@nixpkgs.nixlore.dev>
+In-Reply-To: <42738@nixpkgs.nixlore.dev>
+References: <42738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42804#issuecomment-401525623
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42738#issuecomment-401525707
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On many places you can switch via the `pkgsi686Linux` attribute or `--argstr system i686-linux`, but if you want a FHS-like environment, there's only the steam-related code so far AFAIK.
+The hash in the `src` attribute is wrong: you build a different library (`ppx_tools_versioned`).
+
+To build `ppxlib`, it seems that updating the JaneStreet libraries first to version 0.11.0 is required.
