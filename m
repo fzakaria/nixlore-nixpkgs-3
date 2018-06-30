@@ -1,27 +1,34 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Write: init at 2.0.9 from Styluslabs
-Date: Sat, 30 Jun 2018 14:03:09 +0000
-Message-ID: <42574.rc199323318@nixpkgs.nixlore.dev>
-In-Reply-To: <42574.rc198959871@nixpkgs.nixlore.dev>
-References: <42574@nixpkgs.nixlore.dev> <42574.rc198959871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] test ofborg stdenv eval
+Date: Sat, 30 Jun 2018 14:19:23 +0000
+Message-ID: <42820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42574#discussion_r199323318
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42820
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "http://www.styluslabs.com/write/write${version}.tar.gz";
-> +    sha256 = "1p6glp4vdpwl8hmhypayc4cvs3j9jfmjfhhrgqm2xkgl5bfbv2qd";
-> +  };
-> +  sourceRoot = ".";
-> +  unpackCmd = ''
-> +    tar xfz "$src"
-> +    '';
+###### Motivation for this change
 
-couldn't build it without sourceRoot. So i just removed unpackCmd.
+/cc @grahamc
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42820
+base-commit: 5974bb7c9c6a6fd4968516ebc6efa5370323fc8d
