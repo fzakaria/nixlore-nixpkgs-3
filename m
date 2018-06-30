@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eolie: 0.9.16 -> 0.9.35
-Date: Sat, 30 Jun 2018 13:22:28 +0000
-Message-ID: <42813.c401540977@nixpkgs.nixlore.dev>
-In-Reply-To: <42813@nixpkgs.nixlore.dev>
-References: <42813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] antibody: 3.5.0 -> 3.5.1
+Date: Sat, 30 Jun 2018 13:22:32 +0000
+Message-ID: <42818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42813#issuecomment-401540977
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42818
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42813&attempt_id=bcad844b-5939-4545-8cef-10429773c2bc)
+###### Motivation for this change
 
-Attempted: eolie
+###### Things done
+The usual
 
-Partial log (click to expand)
-```
-[1883/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/WebPage/FindController.cpp.o
-[1884/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/WebProcessProxyMessageReceiver.cpp.o
-[1885/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/WebPage/WebInspectorInterruptDispatcher.cpp.o
-[1886/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/WebNotificationManagerMessageReceiver.cpp.o
-[1887/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/DownloadProxyMessageReceiver.cpp.o
-[1888/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/__/__/DerivedSources/WebKit/WebAutomationSessionProxyMessageReceiver.cpp.o
-[1889/2152] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/WebPage/WebFrame.cpp.o
-building of '/nix/store/7ysq3i94m9abg6ck12hw5jc3vrqhv7dh-webkitgtk-2.20.3.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/b761xas2l8wmllazx5mhkrc22l31rriv-eolie-0.9.35.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/b761xas2l8wmllazx5mhkrc22l31rriv-eolie-0.9.35.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+31666408
+31684616
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42818
+base-commit: ab340f782913195bdcabcde257a7ecde0b598d1b
