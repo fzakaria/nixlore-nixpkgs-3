@@ -1,15 +1,15 @@
-From: "Ameliorate" <Ameliorate@users.noreply.github.com>
+From: "stevenzeck" <stevenzeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multimc does not create a system menu entry/.desktop file
-Date: Sat, 30 Jun 2018 23:04:33 +0000
-Message-ID: <42784.c401571704@nixpkgs.nixlore.dev>
-In-Reply-To: <42784@nixpkgs.nixlore.dev>
-References: <42784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom, atom-beta: fixed #42730
+Date: Sat, 30 Jun 2018 23:58:18 +0000
+Message-ID: <42769.c401573684@nixpkgs.nixlore.dev>
+In-Reply-To: <42769@nixpkgs.nixlore.dev>
+References: <42769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42784#issuecomment-401571704
-X-GitHub-Login: Ameliorate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42769#issuecomment-401573684
+X-GitHub-Login: stevenzeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that fixed it. I was using the stable version of multimc and only searched the issues for multimc.
+OK, I'm not sure if the problem is fixed, or if I didn't build it properly, or if there is some other cause of this error.  https://travis-ci.org/szeck87/atom-beautify/jobs/398692985
