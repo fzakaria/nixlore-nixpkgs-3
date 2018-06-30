@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nethack: nethack-x11 package created
-Date: Sat, 30 Jun 2018 16:18:14 +0000
-Message-ID: <42766.merged.1530375494@nixpkgs.nixlore.dev>
-In-Reply-To: <42766@nixpkgs.nixlore.dev>
-References: <42766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 2.2.123200.0405 -> 2.2.128100.0627
+Date: Sat, 30 Jun 2018 16:35:35 +0000
+Message-ID: <42742.c401551806@nixpkgs.nixlore.dev>
+In-Reply-To: <42742@nixpkgs.nixlore.dev>
+References: <42742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42766
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42742#issuecomment-401551806
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdb0b2db44f29937e285c975e0d47cbbd25708b8.
+@xeji It would have to be the latter, as this change removes all bundled libraries from the package.
