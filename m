@@ -1,36 +1,15 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: khal-0.9.9 fails to build
-Date: Sat, 30 Jun 2018 06:52:38 +0000
-Message-ID: <42805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: add option to use nix output hash as tag
+Date: Sat, 30 Jun 2018 06:53:50 +0000
+Message-ID: <42781.c401522213@nixpkgs.nixlore.dev>
+In-Reply-To: <42781@nixpkgs.nixlore.dev>
+References: <42781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42805
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42781#issuecomment-401522213
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-Processing ./khal-0.9.9-py3-none-any.whl
-Collecting python-dateutil<=2.6.1 (from khal==0.9.9)
-  Could not find a version that satisfies the requirement python-dateutil<=2.6.1 (from khal==0.9.9) (from versions: )
-No matching distribution found for python-dateutil<=2.6.1 (from khal==0.9.9)
-```
-### Steps to reproduce
-
-Just install khal.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.51, NixOS, 18.09pre143771.a8c71037e04 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(philipp): `"nixpkgs-18.09pre140731.c29d2fde74d"`
- - channels(root): `"nixos-18.09pre144567.e686bd27719"`
- - nixpkgs: `/home/philipp/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42805
+I think this could become the default value of `tag`. We could set `tag ? null`, if `tag` is null then the tag is the output hash otherwise, the user can explicitly set a tag value, such as `latest`. This also reduces the number of arguments and simplifies documentation.
