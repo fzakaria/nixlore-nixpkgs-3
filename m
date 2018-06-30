@@ -1,13 +1,13 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yubikey-manager: 0.4.0 -> 0.7.0
-Date: Sat, 30 Jun 2018 09:13:47 +0000
-Message-ID: <42728.rc199318063@nixpkgs.nixlore.dev>
+Date: Sat, 30 Jun 2018 09:16:05 +0000
+Message-ID: <42728.rc199318104@nixpkgs.nixlore.dev>
 In-Reply-To: <42728.rc199129984@nixpkgs.nixlore.dev>
 References: <42728@nixpkgs.nixlore.dev> <42728.rc199129984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42728#discussion_r199318063
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42728#discussion_r199318104
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub {
 
-Let's just leave `doCheck = false` in there instead of changing the source again.
+Then please sqash the last two commits. And it would be nice if there was a comment why `doCheck = false`.
