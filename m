@@ -1,64 +1,34 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Containers detached from bridge upon configuration update
-Date: Sat, 30 Jun 2018 20:50:24 +0000
-Message-ID: <42828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocaml-migrate-parsetree: 1.0.7 -> 1.0.11
+Date: Sat, 30 Jun 2018 21:07:03 +0000
+Message-ID: <42829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42828
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42829
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Containers attached to a declaratively-created bridge aren't re-attached when the bridge configuration is changed and `bridge-netdev.service` is restarted.
+#42738
 
-It is necessary to restart (not reload) containers manually to attach them back to the bridge and recover networking.
+###### Things done
 
-Automatic restart of the bridge service unit is also triggered by some automatic system updates for example.
-
-
-### Steps to reproduce
-
-* Declare a bridge:
-```
-  networking.bridges.br.interfaces = []; # veth are created and added upon container startup.
-                                         # declaration is necessary to set an IP address
-  networking.interfaces.br.ipv4.addresses = [ { address = "10.0.0.1"; prefixLength = 24; } ];
-```
-
-* Declare a container attached to the bridge:
-```
-  containers.test = {
-    autoStart = true;
-    privateNetwork = true;
-    hostBridge = "br";
-    localAddress = "10.0.0.2/24";
-  };
-```
-
-* Activate the new configuration: `# nixos-rebuild switch`
-
-* `# brctl show br`: __the veth of the container is listed in the bridged interfaces.__
-
-* Make any change causing `br-netdev.service` to be restarted (destroying and recreating the bridge).
-
-* `# brctl show br`: __the veth of the container isn't listed anymore in the bridged interfaces.__
-
-
-## Technical details
-
-```
-# nix-shell -p nix-info --run "nix-info -m"                                             
- - system: `"x86_64-linux"`                                                                                 
- - host os: `Linux 4.14.52, NixOS, 18.03.132803.2f06e04b74e (Impala)`                                       
- - multi-user?: `yes`                                                                                       
- - sandbox: `no`                                                                                            
- - version: `nix-env (Nix) 2.0.4`                                                                           
- - channels(root): `"nixos-18.03.132803.2f06e04b74e"`                                                       
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42828
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42829
+base-commit: 99d8edbc7dc877ddf5f6088e593b8c2e9bf33c9e
