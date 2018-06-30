@@ -1,35 +1,31 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnuradio: fix issues with last pr
-Date: Sat, 30 Jun 2018 01:25:41 +0000
-Message-ID: <42800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnuradio: fix hash for 3.7.13.3
+Date: Sat, 30 Jun 2018 01:25:42 +0000
+Message-ID: <42800.patch.c328738a0621@nixpkgs.nixlore.dev>
+In-Reply-To: <42800@nixpkgs.nixlore.dev>
+References: <42800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42800/commits/c328738a06211e3098084ab852eea45a07e1c1e5
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes arglist error and hash error from #41431
-cc @matthewbauer
-Again, sorry about that. :/
-nox-review completed on my macOS and NixOS machine
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gnuradio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42800
-base-commit: 99d7805a6f0fe8920af412e750e249256a5d68ce
+diff --git a/pkgs/applications/misc/gnuradio/default.nix b/pkgs/applications/misc/gnuradio/default.nix
+index 2710850759b9..2ab704ec98ce 100644
+--- a/pkgs/applications/misc/gnuradio/default.nix
++++ b/pkgs/applications/misc/gnuradio/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     owner = "gnuradio";
+     repo = "gnuradio";
+     rev = "v${version}";
+-    sha256 = "0fqxn1k41xqd52i5z528zdhkn52i9z5hl6cc75ggdx9iqxhvb3jj";
++    sha256 = "1qpa53axqavdv2ykby7rwh7xmhvv964xq1d7rcvbwkry7dngrbib";
+     fetchSubmodules = true;
+   };
+ 
