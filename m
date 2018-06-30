@@ -1,34 +1,41 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update Python documentation overlay
-Date: Sat, 30 Jun 2018 15:36:00 +0000
-Message-ID: <42822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update Python documentation overlay
+Date: Sat, 30 Jun 2018 15:36:01 +0000
+Message-ID: <42822.patch.11551f06e2b3@nixpkgs.nixlore.dev>
+In-Reply-To: <42822@nixpkgs.nixlore.dev>
+References: <42822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42822/commits/11551f06e2b3f09df57365b175494679c14bc2e3
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Using a recursive attribute set is not recommended.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/python.section.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42822
-base-commit: e5b02664aa1fcf0b6efacd75d8d812a82feee0ed
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index c4a5bb0612c9..8cdee6a3f00b 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1029,7 +1029,7 @@ To alter a python package using overlays, you would use the following approach:
+ 
+ ```nix
+ self: super:
+-rec {
++{
+   python = super.python.override {
+     packageOverrides = python-self: python-super: {
+       bepasty-server = python-super.bepasty-server.overrideAttrs ( oldAttrs: {
+@@ -1041,7 +1041,7 @@ rec {
+       });
+     };
+   };
+-  pythonPackages = python.pkgs;
++  pythonPackages = self.python.pkgs;
+ }
+ ```
+ 
