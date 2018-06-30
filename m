@@ -1,33 +1,80 @@
-From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
+From: "Sergey Mironov" <grrwlf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
-Date: Sat, 30 Jun 2018 08:19:05 +0000
-Message-ID: <42807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.graphviz: 0.5.2 -> 0.8.1
+Date: Sat, 30 Jun 2018 08:19:06 +0000
+Message-ID: <42807.patch.c8ef849f6570@nixpkgs.nixlore.dev>
+In-Reply-To: <42807@nixpkgs.nixlore.dev>
+References: <42807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807/commits/c8ef849f657007b1b2913ac440cb98cdd10513de
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The following patches update mxnet to version 1.2.0 and move it from math to machine-learning folder
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/graphviz/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 ++-----------
+ 2 files changed, 27 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/graphviz/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42807
-base-commit: 3d1331f438b536f65fa4f5a07cbcb9eaaae8ce2f
+diff --git a/pkgs/development/python-modules/graphviz/default.nix b/pkgs/development/python-modules/graphviz/default.nix
+new file mode 100644
+index 000000000000..413a33410033
+--- /dev/null
++++ b/pkgs/development/python-modules/graphviz/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv
++, lib
++, buildPythonPackage
++, fetchPypi
++, graphviz
++}:
++buildPythonPackage rec {
++  pname = "graphviz";
++  version = "0.8.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip";
++    sha256 = "00rzqsmq25b0say05vix5xivchdvsv83jl2i8pkryqd0nz4bxzvb";
++  };
++
++  propagatedBuildInputs = [ graphviz ];
++
++  meta = {
++    description = "Simple Python interface for Graphviz";
++    homepage = https://github.com/xflr6/graphviz;
++    license = lib.licenses.mit;
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 322f831b4b50..f8decde80a5a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7984,22 +7984,8 @@ in {
+ 
+   pyte = callPackage ../development/python-modules/pyte { };
+ 
+-  graphviz = buildPythonPackage rec {
+-    name = "graphviz-${version}";
+-    version = "0.5.2";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/g/graphviz/${name}.zip";
+-      sha256 = "0jh31nlm0qbxwylhdkwnb69pcjlc5z03fcfbs0gvgzp3hfrngsk0";
+-    };
+-
+-    propagatedBuildInputs = [ pkgs.graphviz ];
+-
+-    meta = {
+-      description = "Simple Python interface for Graphviz";
+-      homepage = https://github.com/xflr6/graphviz;
+-      license = licenses.mit;
+-    };
++  graphviz = callPackage ../development/python-modules/graphviz {
++    inherit (pkgs) graphviz;
+   };
+ 
+   pygraphviz = callPackage ../development/python-modules/pygraphviz { };
