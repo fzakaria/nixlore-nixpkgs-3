@@ -1,34 +1,64 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "Masayuki Takeda" <mtakeda.enigsol@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] source-han-code-jp: init at 2.011R
-Date: Sat, 30 Jun 2018 19:40:53 +0000
-Message-ID: <42827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] source-han-code-jp: init at 2.011R
+Date: Sat, 30 Jun 2018 19:40:54 +0000
+Message-ID: <42827.patch.95175cff45d7@nixpkgs.nixlore.dev>
+In-Reply-To: <42827@nixpkgs.nixlore.dev>
+References: <42827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42827/commits/95175cff45d7b19e7f91a58f46de2421fdc22e62
 X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A font for coding with good Japanese character set support.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../data/fonts/source-han-code-jp/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/data/fonts/source-han-code-jp/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42827
-base-commit: 99d8edbc7dc877ddf5f6088e593b8c2e9bf33c9e
+diff --git a/pkgs/data/fonts/source-han-code-jp/default.nix b/pkgs/data/fonts/source-han-code-jp/default.nix
+new file mode 100644
+index 000000000000..fc016a457c22
+--- /dev/null
++++ b/pkgs/data/fonts/source-han-code-jp/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchzip }:
++
++let
++  pname = "source-han-code-jp";
++  version = "2.011R";
++in fetchzip {
++  name = "${pname}-${version}";
++
++  url = "https://github.com/adobe-fonts/${pname}/archive/${version}.zip";
++
++  postFetch = ''
++    mkdir -p $out/share/fonts
++    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
++  '';
++
++  sha256 = "184vrjkymcm29k1cx00cdvjchzqr1w17925lmh85f0frx7vwljcd";
++
++  meta = {
++    description = "A monospaced Latin font suitable for coding";
++    maintainers = with stdenv.lib.maintainers; [ mt-caret ];
++    platforms = with stdenv.lib.platforms; all;
++    homepage = https://blogs.adobe.com/CCJKType/2015/06/source-han-code-jp.html;
++    license = stdenv.lib.licenses.ofl;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a43f04e9411d..e2c4b4081e9c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14887,6 +14887,8 @@ with pkgs;
+ 
+   source-serif-pro = callPackage ../data/fonts/source-serif-pro { };
+ 
++  source-han-code-jp = callPackage ../data/fonts/source-han-code-jp { };
++
+   sourceHanSansPackages = callPackage ../data/fonts/source-han-sans { };
+   source-han-sans-japanese = sourceHanSansPackages.japanese;
+   source-han-sans-korean = sourceHanSansPackages.korean;
