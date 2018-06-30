@@ -1,35 +1,40 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] antibody: 3.5.0 -> 3.5.1
-Date: Sat, 30 Jun 2018 13:22:32 +0000
-Message-ID: <42818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] antibody: 3.5.0 -> 3.5.1
+Date: Sat, 30 Jun 2018 13:22:33 +0000
+Message-ID: <42818.patch.ae250656eb48@nixpkgs.nixlore.dev>
+In-Reply-To: <42818@nixpkgs.nixlore.dev>
+References: <42818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42818/commits/ae250656eb48332b351bb67db0e95eeffa0a7cd9
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-The usual
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-31666408
-31684616
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh/antibody/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42818
-base-commit: ab340f782913195bdcabcde257a7ecde0b598d1b
+diff --git a/pkgs/shells/zsh/antibody/default.nix b/pkgs/shells/zsh/antibody/default.nix
+index 6d428b69e630..665f403047f3 100644
+--- a/pkgs/shells/zsh/antibody/default.nix
++++ b/pkgs/shells/zsh/antibody/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "antibody-${version}";
+-  version = "3.5.0";
++  version = "3.5.1";
+   rev = "v${version}";
+   
+   goPackagePath = "github.com/getantibody/antibody";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner  = "getantibody";
+     repo   = "antibody";
+-    sha256 = "0x9wfki7cl3cm9h21zj37196gwdzgllfgqmgy9n86m82wbla6slb";
++    sha256 = "0bqq59vnnm80jiqlhn7wfyzj96nkv8k9zp8i4sgcj8gvk1zq2lbc";
+   };
+ 
+   goDeps = ./deps.nix;
