@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbfs: 1.0.44 -> 2.1.1
-Date: Sat, 30 Jun 2018 19:06:39 +0000
-Message-ID: <42732.c401560311@nixpkgs.nixlore.dev>
-In-Reply-To: <42732@nixpkgs.nixlore.dev>
-References: <42732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase-gui: 1.0.44 -> 2.3.0
+Date: Sat, 30 Jun 2018 19:06:50 +0000
+Message-ID: <42733.c401560320@nixpkgs.nixlore.dev>
+In-Reply-To: <42733@nixpkgs.nixlore.dev>
+References: <42733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42732#issuecomment-401560311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42733#issuecomment-401560320
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42732&attempt_id=7fccb79f-b6a0-4444-af49-e7ab7844fb07)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42733&attempt_id=d87973f9-467b-46c2-92ad-54cf087ec4c0)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: kbfs
+The following builds were skipped because they don't evaluate on x86_64-darwin: keybase-gui
 
 Partial log (click to expand)
 ```
