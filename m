@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano-wallet: 12.1 -> 14.2
-Date: Sat, 30 Jun 2018 12:38:01 +0000
-Message-ID: <42803.c401538643@nixpkgs.nixlore.dev>
-In-Reply-To: <42803@nixpkgs.nixlore.dev>
-References: <42803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 2.2.123200.0405 -> 2.2.128100.0627
+Date: Sat, 30 Jun 2018 12:46:39 +0000
+Message-ID: <42742.c401539089@nixpkgs.nixlore.dev>
+In-Reply-To: <42742@nixpkgs.nixlore.dev>
+References: <42742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42803#issuecomment-401538643
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42742#issuecomment-401539089
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42803&attempt_id=05541570-60a0-431e-bef6-2e1adbff1173)
-
-Attempted: nano-wallet
-
-Partial log (click to expand)
+When I build this locally and try to start it, I get this error:
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/zx4s8qmchcmxm5rg4py83jsf2aikmab8-nano-wallet-14.2
-shrinking /nix/store/zx4s8qmchcmxm5rg4py83jsf2aikmab8-nano-wallet-14.2/bin/nano_wallet
-shrinking /nix/store/zx4s8qmchcmxm5rg4py83jsf2aikmab8-nano-wallet-14.2/bin/rai_node
-shrinking /nix/store/zx4s8qmchcmxm5rg4py83jsf2aikmab8-nano-wallet-14.2/lib/librai_lib.so
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zx4s8qmchcmxm5rg4py83jsf2aikmab8-nano-wallet-14.2/lib  /nix/store/zx4s8qmchcmxm5rg4py83jsf2aikmab8-nano-wallet-14.2/bin
-patching script interpreter paths in /nix/store/zx4s8qmchcmxm5rg4py83jsf2aikmab8-nano-wallet-14.2
-checking for references to /build in /nix/store/zx4s8qmchcmxm5rg4py83jsf2aikmab8-nano-wallet-14.2...
-postPatchMkspecs
-/nix/store/zx4s8qmchcmxm5rg4py83jsf2aikmab8-nano-wallet-14.2
+result/bin/zoom-us 
+sh: /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/libc.so.6: version `GLIBC_2.27' not found (required by /nix/store/nlq683r0lsrqgkg0pnmcr5x2fi64b3yq-v4l-utils-1.14.2/lib/libv4l2.so.0)
+zoom started.
+Could not initialize GLX
+Aborted
 ```
+Might be some kind of version clash between the bundled libraries and the nixpkgs ones, or an impurity in the build.
