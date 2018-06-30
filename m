@@ -1,60 +1,41 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build docker image as part of a derivation
-Date: Sat, 30 Jun 2018 06:19:31 +0000
-Message-ID: <42064.c401520762@nixpkgs.nixlore.dev>
-In-Reply-To: <42064@nixpkgs.nixlore.dev>
-References: <42064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dwarf-fortress: 0.44.10 -> 0.44.11
+Date: Sat, 30 Jun 2018 09:13:06 +0000
+Message-ID: <42554.c401528739@nixpkgs.nixlore.dev>
+In-Reply-To: <42554@nixpkgs.nixlore.dev>
+References: <42554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42064#issuecomment-401520762
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42554#issuecomment-401528739
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I assume this worked when your system was single user? The normal way to build docker images with nix is to use dockerTools.buildImage, otherwise how do you specify your python:3.6-slim input?
+Hmmm... 
 
-Before nixos-18.03 I just used a regular Dockerfile and run docker
-build when building the derivation, but I was aware that it was not
-really repeatable. I didn't know of docekerTools, it seems exactly
-what I need, I'll give it a try as soon as I have time. Thanks!
->
-> This should build an image for you:
->
-> with import (fetchTarball {
->   url = "https://github.com/nixos/nixpkgs/archive/a8c71037e041725d40fbf2f3047347b6833b1703.tar.gz";
->   sha256 = "1z4cchcw7qgjhy0x6mnz7iqvpswc2nfjpdynxc54zpm66khfrjqw";
-> }) {};
-> let
->   pythonImage = dockerTools.pullImage {
->     imageName = "python";
->     imageDigest = "sha256:ce4ea6b8cb8730d6a48b747037d0448b8151ea666d65f58e1b967147b0787734";
->     sha256 = "0na3idj2g4zzg39h0g55wzwy2vpvbblfrw3iw1b1ybaqn6bvs6nz";
->     finalImageTag = "3.6-slim";
->   };
-> in dockerTools.buildImage {
->   name = "python-shell";
->   fromImage = pythonImage;
->   contents = [ bashInteractive shadow ];
->   runAsRoot = ''
->     #!${stdenv.shell}
->     set -ex
->     useradd -r -m -d /home/docker_user --gid 100 --uid 1000 docker_user
->   '';
->
->   config = {
->     User = "docker_user";
->     Cmd = "${bashInteractive}/bin/bash";
->   };
-> }
->
-> You can use it with docker load -i /nix/store/kv7hqblz12ndmpkmlkm560mdx79j5k2c-docker-image-python-shell.tar.gz and then docker run --rm -ti python-shell:latest python --version
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or mute the thread.
+```Initialized empty Git repository in /nix/store/98q0dd767bi3jbpwc6br9l039g5hli2b-source/.git/
+remote: Counting objects: 860, done.
+remote: Compressing objects: 100% (787/787), done.
+remote: Total 860 (delta 65), reused 359 (delta 39), pack-reused 0
+Receiving objects: 100% (860/860), 2.45 MiB | 13.47 MiB/s, done.
+Resolving deltas: 100% (65/65), done.
+unpacking sources
+unpacking source archive /nix/store/gbihjsjgjb3nx6gj0a5rx3rdy5smcrl4-source
+From https://github.com/DFHack/dfhack
+ * tag               0.44.11-alpha1 -> FETCH_HEAD
+source root is source
+patching sources
+configuring
+fixing cmake files...
+Switched to a new branch 'fetchgit'
+cmake flags: -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_BUILD_RPATH=ON -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/k8k0bnf75pgwrzpap76bss3cybz95p5v-dwarf-therapist-original-40.1.0/include -DCMAKE_INSTALL_LIBDIR=/nix/store/k8k0bnf75pgwrzpap76bss3cybz95p5v-dwarf-therapist-original-40.1.0/lib -DCMAKE_INSTALL_NAME_DIR=/nix/store/k8k0bnf75pgwrzpap76bss3cybz95p5v-dwarf-therapist-original-40.1.0/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_DEPLOYMENT_TARGET= -DCMAKE_OSX_SYSROOT= -DCMAKE_FIND_FRAMEWORK=last -DCMAKE_STRIP=/nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip -DCMAKE_RANLIB=/nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/ranlib -DCMAKE_AR=/nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/k8k0bnf75pgwrzpap76bss3cybz95p5v-dwarf-therapist-original-40.1.0
+Submodule 'depends/clsocket' (https://github.com/DFHack/clsocket.git) registered for path 'depends/clsocket'
+Submodule 'library/xml' (https://github.com/DFHack/df-structures.git) registered for path 'library/xml'
+Submodule 'plugins/isoworld' (https://github.com/DFHack/isoworld.git) registered for path 'plugins/isoworld'
+Submodule 'plugins/stonesense' (https://github.com/DFHack/stonesense.git) registered for path 'plugins/stonesense'
+Submodule 'scripts2' (https://github.com/DFHack/scripts.git) registered for path 'scripts'
+error: key does not contain a section: .url
+```
 
-
-
---
-Samuel
+#39956 maybe? None of the submodules have spaces though...
