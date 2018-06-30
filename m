@@ -1,10 +1,12 @@
-From: "redfish64" <redfish64@users.noreply.github.com>
+From: "Tim Engler" <engler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-studio: added libGL as a dependency
-Date: Sat, 30 Jun 2018 07:17:34 +0000
-Message-ID: <42806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-studio: added libGL as a dependency
+Date: Sat, 30 Jun 2018 07:17:35 +0000
+Message-ID: <42806.patch.e1eb55deae50@nixpkgs.nixlore.dev>
+In-Reply-To: <42806@nixpkgs.nixlore.dev>
+References: <42806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42806/commits/e1eb55deae501bfc19b49e39f71a582f6a042603
 X-GitHub-Login: redfish64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,27 @@ Without it, when starting an android emulator in some cases results in the
 cryptic, "KVM is required to run this AVD. Unknown Error"
 
 Fixes #41703
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-
-[tim@yellowhat:/tmp]$ nix path-info -S /nix/store/4w909w03cins88cqakrfcym01x18sq6s-android-studio-3.1.3.0
-/nix/store/4w909w03cins88cqakrfcym01x18sq6s-android-studio-3.1.3.0	 2031010152
-
-[tim@yellowhat:/tmp]$ nix path-info -S /nix/store/4im0dc58zpy4av98ydcylvjaxbsxmmjg-android-studio-3.1.3.0
-/nix/store/4im0dc58zpy4av98ydcylvjaxbsxmmjg-android-studio-3.1.3.0	 2031011264
-
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/android-studio/common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42806
-base-commit: fff2d7c8d14a11626dab830649b5e81b0569fafc
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+index a165fad370ec..8a536bad9c48 100644
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -16,6 +16,7 @@
+ , fontconfig
+ , freetype
+ , libpulseaudio
++, libGL
+ , libX11
+ , libXext
+ , libXi
+@@ -97,6 +98,7 @@ let
+           # For Android emulator
+           libpulseaudio
+           libX11
++          libGL
+ 
+           # For GTKLookAndFeel
+           gtk2
