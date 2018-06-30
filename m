@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 20180611 -> 20180614
-Date: Fri, 29 Jun 2018 23:12:43 +0000
-Message-ID: <42525.merged.1530313963@nixpkgs.nixlore.dev>
-In-Reply-To: <42525@nixpkgs.nixlore.dev>
-References: <42525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moka-icon-theme: 5.3.6 -> 5.4.0, faba-icon-theme: 2016-09-13 -> 4.3
+Date: Sat, 30 Jun 2018 00:47:19 +0000
+Message-ID: <42308.c401505752@nixpkgs.nixlore.dev>
+In-Reply-To: <42308@nixpkgs.nixlore.dev>
+References: <42308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42525
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308#issuecomment-401505752
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 827d3d37962bfb4f607bf0be11e691a2c00a33b8.
+You will most definitely need to add `patchShebangs meson/post_install.py` in `postPatch`. It is pretty common fix with meson projects.
+
+How did you determine that sandbox is working? It would not work in sandbox without patching the shebang.
