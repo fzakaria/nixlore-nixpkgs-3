@@ -1,27 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pybrowserid: move expression and 0.9.2 -> 0.14.0
-Date: Sat, 30 Jun 2018 12:21:47 +0000
-Message-ID: <42814.rc199321508@nixpkgs.nixlore.dev>
-In-Reply-To: <42814.rc199321444@nixpkgs.nixlore.dev>
-References: <42814@nixpkgs.nixlore.dev> <42814.rc199321444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eolie: 0.9.16 -> 0.9.35
+Date: Sat, 30 Jun 2018 12:21:51 +0000
+Message-ID: <42813.c401537784@nixpkgs.nixlore.dev>
+In-Reply-To: <42813@nixpkgs.nixlore.dev>
+References: <42813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42814#discussion_r199321508
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42813#issuecomment-401537784
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybrowserid/default.nix b/pkgs/development/python-modules/pybrowserid/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1qvi79kfb8x9kxkm5lw2mp42hm82cpps1xknmsb5ghkwx1lpc8kc";
-> +  };
-> +
-> +  propagatedBuildInputs = [ requests ];
-> +
-> +  buildInputs = [ mock ];
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42813&attempt_id=991ed568-3db7-4b82-b3b1-005c7b18a96b)
 
-Corrected.
+The following builds were skipped because they don't evaluate on x86_64-darwin: eolie
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
