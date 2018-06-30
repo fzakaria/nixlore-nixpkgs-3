@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuradio: fix issues with last pr
-Date: Sat, 30 Jun 2018 02:26:21 +0000
-Message-ID: <42800.merged.1530325581@nixpkgs.nixlore.dev>
-In-Reply-To: <42800@nixpkgs.nixlore.dev>
-References: <42800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dolphinEmuMaster: 2018-06-22 -> 2018-06-27
+Date: Sat, 30 Jun 2018 02:44:55 +0000
+Message-ID: <42686.c401512101@nixpkgs.nixlore.dev>
+In-Reply-To: <42686@nixpkgs.nixlore.dev>
+References: <42686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42800
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42686#issuecomment-401512101
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1f691e2cf1546462f5293bf7c37b1a3e9323b44.
+wxWidgets was removed in [dolphin-emu/dolphin#6819](https://github.com/dolphin-emu/dolphin/pull/6819)
