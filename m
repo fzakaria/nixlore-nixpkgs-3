@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pybrowserid: move expression and 0.9.2 -> 0.14.0
-Date: Sat, 30 Jun 2018 12:55:49 +0000
-Message-ID: <42814.c401539541@nixpkgs.nixlore.dev>
-In-Reply-To: <42814@nixpkgs.nixlore.dev>
-References: <42814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: 0.2 -> 0.3
+Date: Sat, 30 Jun 2018 13:00:38 +0000
+Message-ID: <42816.c401539792@nixpkgs.nixlore.dev>
+In-Reply-To: <42816@nixpkgs.nixlore.dev>
+References: <42816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42814#issuecomment-401539541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42816#issuecomment-401539792
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42814&attempt_id=261df406-db39-48d7-ad73-88cea0c685ca)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42816&attempt_id=b23c7bda-d084-499e-8b32-35fd96f37334)
 
-Attempted: python27Packages.pybrowserid, python36Packages.pybrowserid
-
-The following builds were skipped because they don't evaluate on aarch64-linux: python27Packages.syncserver
+Attempted: iwd
 
 Partial log (click to expand)
 ```
-test_loading_from_pem_data (browserid.tests.test_jwt.TestRS64KeyPair) ... ok
-test_loading_from_pem_data_filename (browserid.tests.test_jwt.TestRS64KeyPair) ... ok
-test_verification (browserid.tests.test_jwt.TestRS64KeyPair) ... ok
-
-----------------------------------------------------------------------
-Ran 111 tests in 37.485s
-
-OK (skipped=5)
-/nix/store/gpkdhnn5nc5qfk17m5fyqgf9cvbfr3dv-python2.7-PyBrowserID-0.14.0
-/nix/store/040xs7ca3xjwr37w8wl8bzknyjnhlcjp-python3.6-PyBrowserID-0.14.0
+wrapping `/nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3/bin/wps-push-button'...
+shrinking RPATHs of ELF executables and libraries in /nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3
+shrinking /nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3/bin/iwctl
+shrinking /nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3/bin/iwmon
+shrinking /nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3/libexec/iwd
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3/libexec  /nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3/bin
+patching script interpreter paths in /nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3
+checking for references to /build in /nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3...
+/nix/store/0dws832fjqfy82xrglsghbhxd3nq5fgz-iwd-0.3
 ```
