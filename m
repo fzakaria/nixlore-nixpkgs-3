@@ -1,29 +1,27 @@
-From: "patternspandemic" <patternspandemic@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
-Date: Sun, 01 Jul 2018 22:11:12 +0000
-Message-ID: <42748.rc199363221@nixpkgs.nixlore.dev>
-In-Reply-To: <42748.rc199353278@nixpkgs.nixlore.dev>
-References: <42748@nixpkgs.nixlore.dev> <42748.rc199353278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pdfx: init at 1.3.1
+Date: Sun, 01 Jul 2018 22:16:35 +0000
+Message-ID: <42815.rc199363402@nixpkgs.nixlore.dev>
+In-Reply-To: <42815.rc199322395@nixpkgs.nixlore.dev>
+References: <42815@nixpkgs.nixlore.dev> <42815.rc199322395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#discussion_r199363221
-X-GitHub-Login: patternspandemic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42815#discussion_r199363402
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
-> @@ -36,81 +89,414 @@ let
+> diff --git a/pkgs/development/python-modules/pdfx/default.nix b/pkgs/development/python-modules/pdfx/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    dbms.jvm.additional=-Djdk.tls.rejectClientInitiatedRenegotiation=true
->      dbms.jvm.additional=-Dunsupported.dbms.udc.source=tarball
+> +    owner = "metachris";
+> +    repo = "pdfx";
+> +    rev = "v${version}";
+> +    sha256 = "1183k4h5qdf8y0imbir9ja3yzzsvdmqgbv3bi6dnkgr1wy2xfr0v";
+> +  };
 > +
-> +    # Usage Data Collector
-> +    dbms.udc.enabled=${boolToString cfg.udc.enable}
-> +
-> +    # Extra Configuration
-> +    ${cfg.extraServerConfig}
+> +  prePatch = ''
+> +    sed -i -e "s|pdfminer2|pdfminer.six|" setup.py
 
-> I think this module is a good candidate to convert to a semantic config thing
-
-For the entire module or just the `extraServerConfig` option?
+Let's first wait for the maintainer's answer to https://github.com/metachris/pdfx/pull/28.
