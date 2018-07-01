@@ -1,27 +1,15 @@
-From: "fragamus" <fragamus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] hmetis package
-Date: Sun, 01 Jul 2018 06:22:20 +0000
-Message-ID: <42745.rc199339470@nixpkgs.nixlore.dev>
-In-Reply-To: <42745.rc199001758@nixpkgs.nixlore.dev>
-References: <42745@nixpkgs.nixlore.dev> <42745.rc199001758@nixpkgs.nixlore.dev>
+Subject: Re: System mostly broken after nix-channel --update
+Date: Sun, 01 Jul 2018 09:21:18 +0000
+Message-ID: <42831.c401594856@nixpkgs.nixlore.dev>
+In-Reply-To: <42831@nixpkgs.nixlore.dev>
+References: <42831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42745#discussion_r199339470
-X-GitHub-Login: fragamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42831#issuecomment-401594856
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/hmetis/default.nix b/pkgs/applications/science/math/hmetis/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux.so.2 $out/bin/hmetis
-> +    patchelf --set-rpath ${stdenv.glibc}/lib $out/bin/hmetis
-> +    cp khmetis $out/bin/
-> +    patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux.so.2 $out/bin/khmetis
-> +    patchelf --set-rpath ${stdenv.glibc}/lib $out/bin/khmetis
-> +    cp shmetis $out/bin/
-> +    patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux.so.2 $out/bin/shmetis
-> +    patchelf --set-rpath ${stdenv.glibc}/lib $out/bin/shmetis
-
-done
+Channel updates only when rebuilds have finished and the `tested` job suceeded.  I now used `nix-channel --update` on my 18.03 system, getting to the same version `2f06e04b74e`, and everything got downloaded from cache (hundreds of MBs compressed).
