@@ -1,27 +1,22 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "benhamad" <benhamad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lutris: init at 0.4.18
-Date: Sun, 01 Jul 2018 13:19:53 +0000
-Message-ID: <42075.c401606444@nixpkgs.nixlore.dev>
-In-Reply-To: <42075@nixpkgs.nixlore.dev>
-References: <42075@nixpkgs.nixlore.dev>
+Subject: Re: NixOS GCE: hanging dev-mapper-foo.device for luks encrypted volumes
+Date: Sun, 01 Jul 2018 14:03:24 +0000
+Message-ID: <42165.c401609019@nixpkgs.nixlore.dev>
+In-Reply-To: <42165@nixpkgs.nixlore.dev>
+References: <42165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075#issuecomment-401606444
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42165#issuecomment-401609019
+X-GitHub-Login: benhamad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, was completely my fault and unrelated to the package. Didn't want to make any fuzz about it.
+This is probably the same as https://github.com/NixOS/nixops/issues/954. in our case Adding `x-systemd.automount` to fstab entry of the device, solved the issue. Because systemd is no longer waiting for the device to show up (even though, it actually did show up). 
+```diff
+       fileSystems."/data" = {
+         fsType = "xfs";
+-        options = [ "noatime" "nodiratime" ];
++        options = [ "noatime" "nodiratime" "x-systemd.automount" ];
 
-On 1 July 2018 14:38:06 CEST, "チルノ" <notifications@github.com> wrote:
->@pstn I'm not sure why you deleted your comment, but I tested both the
->unaltered package and a rebased-to-upstream version and they both build
->and run fine.
->I'm not entirely sure why your build failed.
->Since you deleted your comment, I assume you got it working?
->
->--
->You are receiving this because you were mentioned.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/42075#issuecomment-401604078
+```
