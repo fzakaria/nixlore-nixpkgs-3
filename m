@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_anonscm.debian.org=5Fgcc6.patch-not-found_-_rep?= =?utf-8?q?lace_anonscm.debian.org_=E2=80=A6?=
-Date: Sun, 01 Jul 2018 19:08:54 +0000
-Message-ID: <42837.merged.1530472134@nixpkgs.nixlore.dev>
-In-Reply-To: <42837@nixpkgs.nixlore.dev>
-References: <42837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 1.4.7 -> 1.4.9; tested on nixos
+Date: Sun, 01 Jul 2018 19:19:01 +0000
+Message-ID: <42826.c401627029@nixpkgs.nixlore.dev>
+In-Reply-To: <42826@nixpkgs.nixlore.dev>
+References: <42826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42837
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42826#issuecomment-401627029
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49f6ea40b0a8375a9f183e465f5475f63d4c1421.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42826&attempt_id=adfa6b99-f888-4d33-b700-dbf9dba6042f)
+
+Attempted: sbcl
+
+Partial log (click to expand)
+```
+
+WARNING! Some of the contrib modules did not build successfully or pass
+their self-tests. Failed contribs:"
+  sb-concurrency
+
+real    4m49.506s
+user    4m8.483s
+sys     1m28.323s
+builder for '/nix/store/dd2qps6wv47s5wq3fzngd7cfz7nrn3k2-sbcl-1.4.9.drv' failed with exit code 1
+error: build of '/nix/store/dd2qps6wv47s5wq3fzngd7cfz7nrn3k2-sbcl-1.4.9.drv' failed
+```
