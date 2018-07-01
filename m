@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
-Date: Sun, 01 Jul 2018 22:24:59 +0000
-Message-ID: <42748.rc199363579@nixpkgs.nixlore.dev>
-In-Reply-To: <42748.rc199353098@nixpkgs.nixlore.dev>
-References: <42748@nixpkgs.nixlore.dev> <42748.rc199353098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
+Date: Sun, 01 Jul 2018 22:26:39 +0000
+Message-ID: <42807.rc199363609@nixpkgs.nixlore.dev>
+In-Reply-To: <42807.patch.cf8de8022ecc@nixpkgs.nixlore.dev>
+References: <42807@nixpkgs.nixlore.dev> <42807.patch.cf8de8022ecc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#discussion_r199363579
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#discussion_r199363609
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
-> @@ -36,81 +89,414 @@ let
+> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
->      };
-> 
-> -    port = mkOption {
-> -      description = "Neo4j port to listen for HTTP traffic.";
-> -      default = 7474;
-> -      type = types.int;
-> +    workerCount = mkOption {
-> +      type = types.either (types.enum [ "Available Processors" ]) (types.ints.between 1 44738);
+> +  buildInputs = [ cmake numpy mypy typing-extensions ] ;
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1kyj0ivxdbi86mkq78wwm8hbgvl24xn5w8r1fvb5grd8md36xl4g";
+> +  };
+> +
+> +  # FIXME: Workaround 'ERROR: file not found: onnx/examples'. Maybe one shold
+> +  # try `fetchgit` instead of `fetchPypi`.
 
-Or even: Use the integer 0 to represent all available ones. Nix does the same with the `--cores` argument / `nix.buildCores` option.
+https://github.com/onnx/onnx/pull/1165
