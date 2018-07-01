@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwd: 0.2 -> 0.3
-Date: Sun, 01 Jul 2018 09:43:35 +0000
-Message-ID: <42816.merged.1530438215@nixpkgs.nixlore.dev>
-In-Reply-To: <42816@nixpkgs.nixlore.dev>
-References: <42816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom, atom-beta: fixed #42730
+Date: Sun, 01 Jul 2018 10:55:11 +0000
+Message-ID: <42769.c401599169@nixpkgs.nixlore.dev>
+In-Reply-To: <42769@nixpkgs.nixlore.dev>
+References: <42769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42816
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42769#issuecomment-401599169
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f73aae6f95132cea40ae7844ac7a1307e9362fa9.
+This seems to be a different error, with the problem being that nix-build only builds the derivation, but doesn't make it available in PATH. If you want that, you'd do:
+
+```
+git clone https://github.com/NixOS/nixpkgs.git && cd nixpkgs && git remote add synthetica https://github.com/Synthetica9/nixpkgs && git fetch synthetica && git checkout synthetica/atom-fix-42730 && nix-env -I . -i atom atom-beta
+```
