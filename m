@@ -1,23 +1,15 @@
-From: "kliu128" <kliu128@users.noreply.github.com>
+From: "fragamus" <fragamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barrier: fix compilation on Qt 5.11
-Date: Sun, 01 Jul 2018 20:32:27 +0000
-Message-ID: <42842.rc199360688@nixpkgs.nixlore.dev>
-In-Reply-To: <42842.rc199359714@nixpkgs.nixlore.dev>
-References: <42842@nixpkgs.nixlore.dev> <42842.rc199359714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] hmetis package
+Date: Sun, 01 Jul 2018 20:36:29 +0000
+Message-ID: <42745.c401631565@nixpkgs.nixlore.dev>
+In-Reply-To: <42745@nixpkgs.nixlore.dev>
+References: <42745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42842#discussion_r199360688
-X-GitHub-Login: kliu128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42745#issuecomment-401631565
+X-GitHub-Login: fragamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/barrier/default.nix b/pkgs/applications/misc/barrier/default.nix
-> @@ -13,9 +13,17 @@ stdenv.mkDerivation rec {
->    buildInputs = [ cmake curl xorg.libX11 xorg.libXext xorg.libXtst avahiWithLibdnssdCompat ];
->    propagatedBuildInputs = with qt5; [ qtbase ];
->  
-> +  patches = [
-> +    # Fix compilation on Qt 5.11
-
-Done! Thanks for review~
+I had such trouble that I deleted my fork and recreated it. I am not sure what to do to comply with your request, but the new fork by the same name now has one commit with everything.
