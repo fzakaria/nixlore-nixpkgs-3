@@ -1,34 +1,22 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: fix configure flag for random device.
-Date: Sun, 01 Jul 2018 18:02:54 +0000
-Message-ID: <42844.patch.81c9f7125f4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: fix configure flag for random device.
+Date: Sun, 01 Jul 2018 18:27:49 +0000
+Message-ID: <42844.c401624069@nixpkgs.nixlore.dev>
 In-Reply-To: <42844@nixpkgs.nixlore.dev>
 References: <42844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42844/commits/81c9f7125f4d5fe83f99e4c99a066f72993dacfc
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42844#issuecomment-401624069
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #42778.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42844&attempt_id=47ceafee-591b-46a2-ac43-45ba5a5a4f2e)
 
-Thanks for reporting, @dingxiangfei2009!
----
- pkgs/tools/networking/curl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Attempted: curl
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 3d8cdd2653b7..ab293a869d05 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
-     configureFlags = [
-         ( if sslSupport then "--with-ssl=${openssl.crossDrv}" else "--without-ssl" )
-         ( if gnutlsSupport then "--with-gnutls=${gnutls.crossDrv}" else "--without-gnutls" )
--        "--with-random /dev/urandom"
-+        "--with-random=/dev/urandom"
-       ];
-   };
- 
+Partial log (click to expand)
+```
+/nix/store/373cpsn7xpqwcb3s1p3vp4mq17xsqa2z-curl-7.60.0-bin
+```
