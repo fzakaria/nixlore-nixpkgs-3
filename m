@@ -1,19 +1,15 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Sun, 24 Jun 2018 01:59:31 +0000
-Message-ID: <22014.c399723075@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: Darwin reproducible builds
+Date: Sun, 01 Jul 2018 11:02:42 +0000
+Message-ID: <21629.c401599531@nixpkgs.nixlore.dev>
+In-Reply-To: <21629@nixpkgs.nixlore.dev>
+References: <21629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-399723075
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21629#issuecomment-401599531
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mestaritonttu, that looks really interesting, thanks. I have not tried it, nope. But I'll look at that.
-
-@timclassic, hehe, that's exactly what I would have done :)
-
-@dezgeg, you are a total hero! Works perfectly. Network is great, not seen any problems yet.
+I found `-no_version_load_command`, which gets rid of the entire `LC_VERSION_MIN_MACOSX` section. That makes a trivial binary/dylib reproducable, but the offsets of hello are still inconsistent. 😞
