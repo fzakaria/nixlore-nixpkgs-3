@@ -1,17 +1,33 @@
-From: "patternspandemic" <patternspandemic@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
-Date: Sun, 01 Jul 2018 21:59:27 +0000
-Message-ID: <42748.c401636204@nixpkgs.nixlore.dev>
-In-Reply-To: <42748@nixpkgs.nixlore.dev>
-References: <42748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 1.4.7 -> 1.4.9; tested on nixos
+Date: Sun, 01 Jul 2018 21:59:32 +0000
+Message-ID: <42826.c401636211@nixpkgs.nixlore.dev>
+In-Reply-To: <42826@nixpkgs.nixlore.dev>
+References: <42826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#issuecomment-401636204
-X-GitHub-Login: patternspandemic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42826#issuecomment-401636211
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module was not kept up to date with newer Neo4j package releases. The existing module's option declaration's stem from #19601, corresponding to Neo4j 3.0.6 (package is currently at 3.4.1). Furthermore, the existing module contains non-configurable settings that have been deprecated and since removed from most recent config setting docs, for example [dbms.connector.http.type](https://neo4j.com/docs/operations-manual/3.2/reference/configuration-settings/#config_dbms.connector.http.type). I am not sure how current versions of Neo4j handle deprecated settings this old in its configuration.
+Michael Raskin <notifications@github.com> writes:
+> `sb-concurrency` is a contrib module, it should be possible to nuke
+> just it with less collateral damage than nuking threads completely.
 
-Putting work toward backward-compatibility at this point may not be worth much.
+probably sed make-target-contrib.sh and touch
+obj/asdf-cache/sb-concurrency/test-passed.test-report at the right place
+
+> https://gist.githubusercontent.com/7c6f434c/330a2d40f944191688a08ed522d8c77c/raw/15303b7cacccad94842d8c72d73cb67903d3f5d6/sbcl-1.4.9-aarch64.log
+
+1 out of 25 total tests failed: SB-CONCURRENCY-TEST::FRLOCK.1.
+
+maybe a timing problem
+
+asking on irc #sbcl could give some ideas, e.g. if that is known issue
+
+sometimes sbcl tests don't work on a platform and need to be marked
+accordingly, but i would be surprised if this was the case here
+
+sbcl 1.4.7 worked fine, but unfortunatelly i can't bisect this
