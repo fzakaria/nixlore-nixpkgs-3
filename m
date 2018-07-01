@@ -1,34 +1,48 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] multimc: create compatibility symlink to fix desktop icon (18.03)
-Date: Sun, 01 Jul 2018 21:29:06 +0000
-Message-ID: <42847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] multimc: 0.6.1 -> 0.6.2
+Date: Sun, 01 Jul 2018 21:29:07 +0000
+Message-ID: <42847.patch.5bae582c1dde@nixpkgs.nixlore.dev>
+In-Reply-To: <42847@nixpkgs.nixlore.dev>
+References: <42847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42847/commits/5bae582c1ddef29c8684860387341211b08fb9be
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-close #42784 for 18.03
-This also includes an update -> 0.6.2 which I thought would be safe to do here also.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c52beb18ad03e803b80473c843efcdac119bba74)
 ---
+ pkgs/games/multimc/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42847
-base-commit: 2c22f9b4e4f041861059ad710e0114a44a47267a
+diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
+index 35444f82f66e..c6697f5806d4 100644
+--- a/pkgs/games/multimc/default.nix
++++ b/pkgs/games/multimc/default.nix
+@@ -4,12 +4,12 @@ let
+   libpath = with xorg; stdenv.lib.makeLibraryPath [ libX11 libXext libXcursor libXrandr libXxf86vm libpulseaudio ];
+ in stdenv.mkDerivation rec {
+   name = "multimc-${version}";
+-  version = "0.6.1";
++  version = "0.6.2";
+   src = fetchFromGitHub {
+     owner = "MultiMC";
+     repo = "MultiMC5";
+     rev = version;
+-    sha256 = "0glsf4vfir8w24bpinf3cx2ninrcp7hpq9cl463wl78dvqfg47kx";
++    sha256 = "07jrr6si8nzfqwf073zhgw47y6snib23ad3imh1ik1nn5r7wqy3c";
+     fetchSubmodules = true;
+   };
+   nativeBuildInputs = [ cmake file makeWrapper ];
+@@ -18,6 +18,9 @@ in stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   postInstall = ''
++    mkdir -p $out/share/{applications,pixmaps}
++    cp ../application/resources/multimc/scalable/multimc.svg $out/share/pixmaps
++    cp ../application/package/linux/multimc.desktop $out/share/applications
+     wrapProgram $out/bin/MultiMC --add-flags "-d \$HOME/.multimc/" --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} --prefix PATH : ${jdk}/bin/
+   '';
+ 
