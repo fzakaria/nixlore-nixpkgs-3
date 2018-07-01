@@ -1,27 +1,41 @@
-From: "Hodapp87" <Hodapp87@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: init at 2018-07-01
+Subject: [PATCH 0/1] qutebrowser: shorten launch time marginally if an instance is already running
 Date: Sun, 01 Jul 2018 15:20:16 +0000
-Message-ID: <42824.rc199352668@nixpkgs.nixlore.dev>
-In-Reply-To: <42824.rc199350420@nixpkgs.nixlore.dev>
-References: <42824@nixpkgs.nixlore.dev> <42824.rc199350420@nixpkgs.nixlore.dev>
+Message-ID: <42839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42824#discussion_r199352668
-X-GitHub-Login: Hodapp87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42839
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  buildInputs = [ cmake pkgconfig eigen3_3 zlib libpng
-> +                  boost qt5.qtimageformats guile ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  # Rename "Studio" binary to "libfive-studio" to be more obvious
-> +  postFixup = ''
-> +    mv "$out/bin/Studio" "$out/bin/libfive-studio"
+###### Motivation for this change
 
-If it's no problem having a generically-named "Studio" binary, sure, I'll do that.
+`qutebrowser` can be made considerably faster to launch if an instance is already running, this method is documented in one of the scripts provided by the package:
+https://github.com/qutebrowser/qutebrowser/blob/master/scripts/open_url_in_instance.sh
+Basically, socat is used to make an IPC call.
+
+I've left it disabled by default because the behavior changes if an instance is already running, the initial call would block until the program is stopped, whereas a call to the IPC would exit immediately after having transmitted. This is, however, common to major browsers such as `chromium`.
+The optimization is disabled if `qutebrowser` is called with flags.
+
+`socat` adds ~700kb to the 6.7mb derivation
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42839
+base-commit: 08895c66c4d1d9d14d0e40e9af2437da7f5348ea
