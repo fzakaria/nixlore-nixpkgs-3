@@ -1,15 +1,25 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] security.sudo.extraRules: documentation fix
-Date: Sun, 01 Jul 2018 13:30:04 +0000
-Message-ID: <42834.c401607059@nixpkgs.nixlore.dev>
-In-Reply-To: <42834@nixpkgs.nixlore.dev>
-References: <42834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: init at 2018-07-01
+Date: Sun, 01 Jul 2018 13:54:12 +0000
+Message-ID: <42824.rc199350357@nixpkgs.nixlore.dev>
+In-Reply-To: <42824.patch.de64c6f296ea@nixpkgs.nixlore.dev>
+References: <42824@nixpkgs.nixlore.dev> <42824.patch.de64c6f296ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42834#issuecomment-401607059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42824#discussion_r199350357
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be good if this example could be wrapped with `literalExample` (and make it a string) to have it actually persist the comments to the manual, see here how it currently gets rendered: https://nixos.org/nixos/options.html#security.sudo.extrarules
+> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, fetchFromGitHub, cmake, pkgconfig, eigen3_3, zlib
+> +, libpng, boost, qt5, guile
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "libfive-${version}";
+> +  version = "755f7fed";
+
+If the package doesn't have frequent releases, usually the date of the commit is used as the version then, in YYYY-MM-DD format.
