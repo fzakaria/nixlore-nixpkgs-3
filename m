@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.backports_shutil_get_terminal_size: 1.0 -> 2018-06-30
-Date: Sun, 01 Jul 2018 23:15:16 +0000
-Message-ID: <42840.rc199364781@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jul 2018 23:15:24 +0000
+Message-ID: <42840.rc199364786@nixpkgs.nixlore.dev>
 In-Reply-To: <42840.patch.091dc80993ac@nixpkgs.nixlore.dev>
 References: <42840@nixpkgs.nixlore.dev> <42840.patch.091dc80993ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42840#discussion_r199364781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42840#discussion_r199364786
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-> @@ -104,13 +104,6 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix b/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix
+> @@ -1,26 +1,35 @@
 > [...]
->      ./patches/sphinx-1.7.patch
+>    };
 >  
-> -    # https://trac.sagemath.org/ticket/25320
-> -    (fetchpatch {
-> -      name = "zero_division_error_formatting.patch";
-> -      url = "https://git.sagemath.org/sage.git/patch/?h=f79070ddd09fa0ad6b340b097bd8d690a7aa35f0";
-> -      sha256 = "02wsc3wbp8g8dk5jcjyv18d9v537h3zp5v8lwir46j4na4kj0dlb";
-> -    })
+>    checkInputs = [
+>      pytest
+>    ];
+>  
+> -  meta = {
+> +  meta = with stdenv.lib; {
 
-This probably has nothing to do with the Python package, has it?
+`with lib;`
