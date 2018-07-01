@@ -1,10 +1,12 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
-Date: Sun, 01 Jul 2018 20:04:24 +0000
-Message-ID: <42846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
+Date: Sun, 01 Jul 2018 20:04:25 +0000
+Message-ID: <42846.patch.f26153754a1b@nixpkgs.nixlore.dev>
+In-Reply-To: <42846@nixpkgs.nixlore.dev>
+References: <42846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846/commits/f26153754a1b6ac0d72adde9c75e1473463b4dbb
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,32 +23,445 @@ Note: support of `setupCommands` for GDM is implemented by making GDM run the se
 Note that some simple features for X configuration file generation (in `xserver.nix`) are added which are used in the implementation:
 - `services.xserver.extraConfig`: Allows adding arbitrary new sections. This is used to add the Device section for the Intel GPU.
 - `deviceSection` and `screenSection` within `services.xserver.drivers`. This allows the nvidia configuration module to add additional contents into the `Device` and `Screen` sections of the "nvidia" driver, and not into such sections for other drivers that may be enabled.
-
-###### Motivation for this change
-
-Setup of Optimus laptops is extremely hard and error-prone and in grave need of automation. Many users probably just give up even though Optimus laptops are technically supported by the NVIDIA driver via this setup.
-
-It would be good for others to do some extra testing before merging this:
-- On Optimus laptops.
-- On non-Optimus computers with NVIDIA cards (when this feature is off, I cannot test this).
-
-P.S. I am aware of Bumblebee but I never bothered with it. Do we need checks to prevent PRIME and Bumblebee being enabled at the same time?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/video/nvidia.nix       | 120 +++++++++++++++++-
+ .../services/x11/display-managers/default.nix |  11 ++
+ .../services/x11/display-managers/gdm.nix     |  12 ++
+ .../services/x11/display-managers/lightdm.nix |   6 +
+ .../services/x11/display-managers/sddm.nix    |   4 +-
+ nixos/modules/services/x11/xserver.nix        |  10 ++
+ pkgs/desktops/gnome-3/core/gdm/default.nix    |  16 ++-
+ .../gdm/gdm-session-worker_forward-vars.patch |  31 +++++
+ .../gdm/gdm-session-worker_xserver-path.patch |  17 ---
+ .../gdm/gdm-x-session_session-wrapper.patch   |  40 ++++++
+ 10 files changed, 244 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/desktops/gnome-3/core/gdm/gdm-session-worker_forward-vars.patch
+ delete mode 100644 pkgs/desktops/gnome-3/core/gdm/gdm-session-worker_xserver-path.patch
+ create mode 100644 pkgs/desktops/gnome-3/core/gdm/gdm-x-session_session-wrapper.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42846
-base-commit: 0299641c91f55a9d1687a4e1e6e9c6759187caeb
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index eb1952280331..6944d1a4f76b 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -26,9 +26,73 @@ let
+   nvidia_libs32 = (nvidiaForKernel pkgs_i686.linuxPackages).override { libsOnly = true; kernel = null; };
+ 
+   enabled = nvidia_x11 != null;
++
++  cfg = config.hardware.nvidia;
++  optimusCfg = cfg.optimus_prime;
+ in
+ 
+ {
++  options = {
++    hardware.nvidia.modesetting.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Enable kernel modesetting when using the NVIDIA proprietary driver.
++
++        Enabling this fixes screen tearing when using Optimus via PRIME (see
++        <option>hardware.nvidia.optimus_prime.enable</option>. This is not enabled
++        by default because it is not officially supported by NVIDIA and would not
++        work with SLI.
++      '';
++    };
++
++    hardware.nvidia.optimus_prime.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Enable NVIDIA Optimus support using the NVIDIA proprietary driver via PRIME.
++        If enabled, the NVIDIA GPU will be always on and used for all rendering,
++        while enabling output to displays attached only to the integrated Intel GPU
++        without a multiplexer.
++
++        Note that this option only has any effect if the "nvidia" driver is specified
++        in <option>services.xserver.videoDrivers</option>, and it should preferably
++        be the only driver there.
++
++        If this is enabled, then the bus IDs of the NVIDIA and Intel GPUs have to be
++        specified (<option>hardware.nvidia.optimus_prime.nvidiaBusId</option> and
++        <option>hardware.nvidia.optimus_prime.intelBusId</option>).
++
++        If you enable this, you may want to also enable kernel modesetting for the
++        NVIDIA driver (<option>hardware.nvidia.modesetting.enable</option>) in order
++        to prevent tearing.
++
++        Note that this configuration will only be successful when a display manager
++        for which the <option>services.xserver.displayManager.setupCommands</option>
++        option is supported is used; notably, SLiM is not supported.
++      '';
++    };
++
++    hardware.nvidia.optimus_prime.nvidiaBusId = lib.mkOption {
++      type = lib.types.string;
++      default = "";
++      example = "PCI:1:0:0";
++      description = ''
++        Bus ID of the NVIDIA GPU. You can find it using lspci; for example if lspci
++        shows the NVIDIA GPU at "01:00.0", set this option to "PCI:1:0:0".
++      '';
++    };
++
++    hardware.nvidia.optimus_prime.intelBusId = lib.mkOption {
++      type = lib.types.string;
++      default = "";
++      example = "PCI:0:2:0";
++      description = ''
++        Bus ID of the Intel GPU. You can find it using lspci; for example if lspci
++        shows the Intel GPU at "00:02.0", set this option to "PCI:0:2:0".
++      '';
++    };
++  };
+ 
+   config = mkIf enabled {
+     assertions = [
+@@ -36,16 +100,62 @@ in
+         assertion = config.services.xserver.displayManager.gdm.wayland;
+         message = "NVidia drivers don't support wayland";
+       }
++      {
++        assertion = !optimusCfg.enable ||
++          (optimusCfg.nvidiaBusId != "" && optimusCfg.intelBusId != "");
++        message = ''
++          When NVIDIA Optimus via PRIME is enabled, the GPU bus IDs must configured.
++        '';
++      }
+     ];
+ 
+-    services.xserver.drivers = singleton
+-      { name = "nvidia"; modules = [ nvidia_x11.bin ]; libPath = [ nvidia_x11 ]; };
++    # If Optimus/PRIME is enabled, we:
++    # - Specify the configured NVIDIA GPU bus ID in the Device section for the
++    #   "nvidia" driver.
++    # - Add the AllowEmptyInitialConfiguration option to the Screen section for the
++    #   "nvidia" driver, in order to allow the X server to start without any outputs.
++    # - Add a separate Device section for the Intel GPU, using the "modesetting"
++    #   driver and with the configured BusID.
++    # - Reference that Device section from the ServerLayout section as an inactive
++    #   device.
++    # - Configure the display manager to run specific `xrandr` commands which will
++    #   configure/enable displays connected to the Intel GPU.
++
++    services.xserver.drivers = singleton {
++      name = "nvidia";
++      modules = [ nvidia_x11.bin ];
++      libPath = [ nvidia_x11 ];
++      deviceSection = optionalString optimusCfg.enable
++        ''
++          BusID "${optimusCfg.nvidiaBusId}"
++        '';
++      screenSection =
++        ''
++          Option "RandRRotation" "on"
++          ${optionalString optimusCfg.enable "Option \"AllowEmptyInitialConfiguration\""}
++        '';
++    };
+ 
+-    services.xserver.screenSection =
++    services.xserver.extraConfig = optionalString optimusCfg.enable
++      ''
++        Section "Device"
++          Identifier "nvidia-optimus-intel"
++          Driver "modesetting"
++          BusID  "${optimusCfg.intelBusId}"
++          Option "AccelMethod" "none"
++        EndSection
++      '';
++    services.xserver.serverLayoutSection = optionalString optimusCfg.enable
+       ''
+-        Option "RandRRotation" "on"
++        Inactive "nvidia-optimus-intel"
+       '';
+ 
++    services.xserver.displayManager.setupCommands = optionalString optimusCfg.enable ''
++      # Added by nvidia configuration module for Optimus/PRIME.
++      ${pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource modesetting NVIDIA-0
++      ${pkgs.xorg.xrandr}/bin/xrandr --auto
++    '';
++
+     environment.etc."nvidia/nvidia-application-profiles-rc" = mkIf nvidia_x11.useProfiles {
+       source = "${nvidia_x11.bin}/share/nvidia/nvidia-application-profiles-rc";
+     };
+@@ -62,6 +172,8 @@ in
+     boot.kernelModules = [ "nvidia-uvm" ] ++
+       lib.optionals config.services.xserver.enable [ "nvidia" "nvidia_modeset" "nvidia_drm" ];
+ 
++    # If requested enable modesetting via kernel parameter.
++    boot.kernelParams = optional cfg.modesetting.enable "nvidia-drm.modeset=1";
+ 
+     # Create /dev/nvidia-uvm when the nvidia-uvm module is loaded.
+     services.udev.extraRules =
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index 43ed21c95fee..e337f3af328f 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -227,6 +227,17 @@ in
+         description = "List of arguments for the X server.";
+       };
+ 
++      setupCommands = mkOption {
++        type = types.lines;
++        default = "";
++        description = ''
++          Shell commands executed just after the X server has started.
++
++          This option is only effective for display managers for which this feature
++          is supported; currently these are LightDM, GDM and SDDM.
++        '';
++      };
++
+       sessionCommands = mkOption {
+         type = types.lines;
+         default = "";
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index a6a38a21b617..0c6da2d564c6 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -7,6 +7,13 @@ let
+   cfg = config.services.xserver.displayManager;
+   gdm = pkgs.gnome3.gdm;
+ 
++  xSessionWrapper = if (cfg.setupCommands == "") then null else
++    pkgs.writeScript "gdm-x-session-wrapper" ''
++      #!${pkgs.bash}/bin/bash
++      ${cfg.setupCommands}
++      exec "$@"
++    '';
++
+ in
+ 
+ {
+@@ -112,6 +119,11 @@ in
+           GDM_SESSIONS_DIR = "${cfg.session.desktops}";
+           # Find the mouse
+           XCURSOR_PATH = "~/.icons:${pkgs.gnome3.adwaita-icon-theme}/share/icons";
++        } // optionalAttrs (xSessionWrapper != null) {
++          # Make GDM use this wrapper before running the session, which runs the
++          # configured setupCommands. This relies on a patched GDM which supports
++          # this environment variable.
++          GDM_X_SESSION_WRAPPER = "${xSessionWrapper}";
+         };
+         execCmd = "exec ${gdm}/bin/gdm";
+       };
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 5beadacdfa93..028d655f8456 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -61,6 +61,12 @@ let
+       ${optionalString hasDefaultUserSession ''
+         user-session=${defaultSessionName}
+       ''}
++      ${optionalString (dmcfg.setupCommands != "") ''
++        display-setup-script=${pkgs.writeScript "lightdm-display-setup" ''
++          #!${pkgs.bash}/bin/bash
++          ${dmcfg.setupCommands}
++        ''}
++      ''}
+       ${cfg.extraSeatDefaults}
+     '';
+ 
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index df782e82ed15..fe97666dc242 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -31,6 +31,7 @@ let
+     rm -fr /var/lib/sddm/.cache/sddm-greeter/qmlcache
+ 
+     ${cfg.setupScript}
++    ${dmcfg.setupCommands}
+   '';
+ 
+   Xstop = pkgs.writeScript "Xstop" ''
+@@ -148,7 +149,8 @@ in
+           xrandr --auto
+         '';
+         description = ''
+-          A script to execute when starting the display server.
++          A script to execute when starting the display server. DEPRECATED, please
++          use <option>services.xserver.displayManager.setupCommands</option>.
+         '';
+       };
+ 
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index 3048cd02683f..accdf3a5cf8a 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -374,6 +374,12 @@ in
+         description = "Contents of the first Monitor section of the X server configuration file.";
+       };
+ 
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        description = "Additional contents (sections) included in the X server configuration file";
++      };
++
+       xrandrHeads = mkOption {
+         default = [];
+         example = [
+@@ -741,6 +747,7 @@ in
+             Driver "${driver.driverName or driver.name}"
+             ${if cfg.useGlamor then ''Option "AccelMethod" "glamor"'' else ""}
+             ${cfg.deviceSection}
++            ${driver.deviceSection or ""}
+             ${xrandrDeviceSection}
+           EndSection
+ 
+@@ -752,6 +759,7 @@ in
+             ''}
+ 
+             ${cfg.screenSection}
++            ${driver.screenSection or ""}
+ 
+             ${optionalString (cfg.defaultDepth != 0) ''
+               DefaultDepth ${toString cfg.defaultDepth}
+@@ -781,6 +789,8 @@ in
+         '')}
+ 
+         ${xrandrMonitorSections}
++
++        ${cfg.extraConfig}
+       '';
+ 
+     fonts.enableDefaultFonts = mkDefault true;
+diff --git a/pkgs/desktops/gnome-3/core/gdm/default.nix b/pkgs/desktops/gnome-3/core/gdm/default.nix
+index 2f7452dbc572..0d6bb9484421 100644
+--- a/pkgs/desktops/gnome-3/core/gdm/default.nix
++++ b/pkgs/desktops/gnome-3/core/gdm/default.nix
+@@ -36,13 +36,27 @@ stdenv.mkDerivation rec {
+ 
+   # Disable Access Control because our X does not support FamilyServerInterpreted yet
+   patches = [
++    # Change hardcoded paths to nix store paths.
+     (substituteAll {
+       src = ./fix-paths.patch;
+       inherit coreutils plymouth xwayland;
+     })
++
++    # The following patches implement certain environment variables in GDM which are set by
++    # the gdm configuration module (nixos/modules/services/x11/display-managers/gdm.nix).
++
++    # Look for session definition files in the directory specified by GDM_SESSIONS_DIR.
+     ./sessions_dir.patch
++
++    # Allow specifying X server arguments with GDM_X_SERVER_EXTRA_ARGS.
+     ./gdm-x-session_extra_args.patch
+-    ./gdm-session-worker_xserver-path.patch
++
++    # Allow specifying a wrapper for running the session command.
++    ./gdm-x-session_session-wrapper.patch
++
++    # Forwards certain environment variables to the gdm-x-session child process
++    # to ensure that the above two patches actually work.
++    ./gdm-session-worker_forward-vars.patch
+   ];
+ 
+   installFlags = [
+diff --git a/pkgs/desktops/gnome-3/core/gdm/gdm-session-worker_forward-vars.patch b/pkgs/desktops/gnome-3/core/gdm/gdm-session-worker_forward-vars.patch
+new file mode 100644
+index 000000000000..401b6aea0c28
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/core/gdm/gdm-session-worker_forward-vars.patch
+@@ -0,0 +1,31 @@
++diff --git a/daemon/gdm-session-worker.c b/daemon/gdm-session-worker.c
++index 9ef4c5b..94da834 100644
++--- a/daemon/gdm-session-worker.c
+++++ b/daemon/gdm-session-worker.c
++@@ -1515,6 +1515,16 @@ gdm_session_worker_load_env_d (GdmSessionWorker *worker)
++         g_object_unref (dir);
++ }
++ 
+++static void
+++gdm_session_worker_forward_var (GdmSessionWorker *worker, char const *var)
+++{
+++        char const *value = g_getenv(var);
+++        if (value != NULL) {
+++                g_debug ("forwarding %s= %s", var, value);
+++                gdm_session_worker_set_environment_variable(worker, var, value);
+++        }
+++}
+++
++ static gboolean
++ gdm_session_worker_accredit_user (GdmSessionWorker  *worker,
++                                   GError           **error)
++@@ -1559,6 +1569,9 @@ gdm_session_worker_accredit_user (GdmSessionWorker  *worker,
++                 goto out;
++         }
++ 
+++        gdm_session_worker_forward_var(worker, "GDM_X_SERVER_EXTRA_ARGS");
+++        gdm_session_worker_forward_var(worker, "GDM_X_SESSION_WRAPPER");
+++
++         gdm_session_worker_update_environment_from_passwd_info (worker,
++                                                                 uid,
++                                                                 gid,
+diff --git a/pkgs/desktops/gnome-3/core/gdm/gdm-session-worker_xserver-path.patch b/pkgs/desktops/gnome-3/core/gdm/gdm-session-worker_xserver-path.patch
+deleted file mode 100644
+index d020752fef3a..000000000000
+--- a/pkgs/desktops/gnome-3/core/gdm/gdm-session-worker_xserver-path.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+-diff --git a/daemon/gdm-session-worker.c.orig b/daemon/gdm-session-worker.c
+-index 7bbda49..592691d 100644
+---- a/daemon/gdm-session-worker.c.orig
+-+++ b/daemon/gdm-session-worker.c
+-@@ -1557,6 +1557,12 @@ gdm_session_worker_accredit_user (GdmSessionWorker  *worker,
+-                 goto out;
+-         }
+- 
+-+        if (g_getenv ("GDM_X_SERVER_EXTRA_ARGS") != NULL) {
+-+                g_debug ("forwarding GDM_X_SERVER_EXTRA_ARGS= %s", g_getenv("GDM_X_SERVER_EXTRA_ARGS"));
+-+                gdm_session_worker_set_environment_variable (worker, "GDM_X_SERVER_EXTRA_ARGS",
+-+                                                             g_getenv("GDM_X_SERVER_EXTRA_ARGS"));
+-+        }
+-+
+-         gdm_session_worker_update_environment_from_passwd_info (worker,
+-                                                                 uid,
+-                                                                 gid,
+diff --git a/pkgs/desktops/gnome-3/core/gdm/gdm-x-session_session-wrapper.patch b/pkgs/desktops/gnome-3/core/gdm/gdm-x-session_session-wrapper.patch
+new file mode 100644
+index 000000000000..58481f0730fa
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/core/gdm/gdm-x-session_session-wrapper.patch
+@@ -0,0 +1,40 @@
++diff --git a/daemon/gdm-x-session.c b/daemon/gdm-x-session.c
++index 88fe96f..b1b140a 100644
++--- a/daemon/gdm-x-session.c
+++++ b/daemon/gdm-x-session.c
++@@ -664,18 +664,34 @@ spawn_session (State        *state,
++                                                           state->session_command,
++                                                           NULL);
++         } else {
+++                char const *session_wrapper;
+++                char *eff_session_command;
++                 int ret;
++                 char **argv;
++ 
++-                ret = g_shell_parse_argv (state->session_command,
+++                session_wrapper = g_getenv("GDM_X_SESSION_WRAPPER");
+++                if (session_wrapper != NULL) {
+++                        char *quoted_wrapper = g_shell_quote(session_wrapper);
+++                        eff_session_command = g_strjoin(" ", quoted_wrapper, state->session_command, NULL);
+++                        g_free(quoted_wrapper);
+++                } else {
+++                        eff_session_command = state->session_command;
+++                }
+++
+++                ret = g_shell_parse_argv (eff_session_command,
++                                           NULL,
++                                           &argv,
++                                           &error);
++ 
+++                if (session_wrapper != NULL) {
+++                        g_free(eff_session_command);
+++                }
+++
++                 if (!ret) {
++                         g_debug ("could not parse session arguments: %s", error->message);
++                         goto out;
++                 }
+++
++                 subprocess = g_subprocess_launcher_spawnv (launcher,
++                                                            (const char * const *) argv,
++                                                            &error);
