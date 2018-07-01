@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fragamus" <fragamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] HEIF support
-Date: Sun, 01 Jul 2018 16:59:13 +0000
-Message-ID: <42841.c401619103@nixpkgs.nixlore.dev>
-In-Reply-To: <42841@nixpkgs.nixlore.dev>
-References: <42841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add hmetis package
+Date: Sun, 01 Jul 2018 17:22:04 +0000
+Message-ID: <42843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42841#issuecomment-401619103
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42843
+X-GitHub-Login: fragamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42841&attempt_id=6eb8be9f-b59a-4f8c-b989-004935389a01)
+###### Motivation for this change
 
-Attempted: gimp, imagemagick, imagemagick7, krita, libde265, libheif
+add hmetis package
 
-Partial log (click to expand)
-```
-make[4]: Leaving directory '/build/gimp-2.10.2/app/tests'
-make[3]: *** [Makefile:1361: check-recursive] Error 1
-make[3]: Leaving directory '/build/gimp-2.10.2/app/tests'
-make[2]: *** [Makefile:1233: check-recursive] Error 1
-make[2]: Leaving directory '/build/gimp-2.10.2/app'
-make[1]: *** [Makefile:850: check-recursive] Error 1
-make[1]: Leaving directory '/build/gimp-2.10.2'
-make: *** [Makefile:1143: check] Error 2
-builder for '/nix/store/xhv9l6jl1jyhy0zn0z6hq63vs8fpjgiq-gimp-2.10.2.drv' failed with exit code 2
-error: build of '/nix/store/xhv9l6jl1jyhy0zn0z6hq63vs8fpjgiq-gimp-2.10.2.drv', '/nix/store/zz6kkydii54y3fd8zvkrs1940szhaqd6-krita-4.1.0.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42843
+base-commit: 6bb1593e3a71acbe4aa8a26f13f8afc0612ec258
