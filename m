@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.backports_shutil_get_terminal_size: 1.0 -> 2018-06-30
-Date: Sun, 01 Jul 2018 22:37:23 +0000
-Message-ID: <42840.rc199363907@nixpkgs.nixlore.dev>
-In-Reply-To: <42840.patch.091dc80993ac@nixpkgs.nixlore.dev>
-References: <42840@nixpkgs.nixlore.dev> <42840.patch.091dc80993ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
+Date: Sun, 01 Jul 2018 22:37:28 +0000
+Message-ID: <42748.c401638165@nixpkgs.nixlore.dev>
+In-Reply-To: <42748@nixpkgs.nixlore.dev>
+References: <42748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42840#discussion_r199363907
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#issuecomment-401638165
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix b/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix
-> @@ -1,17 +1,25 @@
-> [...]
-> +  # terminal size 0. See https://trac.sagemath.org/ticket/25320#comment:5.
-> +  # Unfortunately the maintainer seems inactive and has not responded to
-> +  # a request for a new release since 2016:
-> +  # https://github.com/chrippa/backports.shutil_get_terminal_size/issues/7
-> +  src = fetchFromGitHub {
-> +    owner = "chrippa";
-> +    repo = "backports.shutil_get_terminal_size";
-> +    rev = "159e269450dbf37c3a837f6ea7e628d59acbb96a";
-
-This commit is from 2016-02-21, so please use this as the version.
+Hmm right, I'm fine with deprecating the options, but you should add a `mkRemovedOptionModule` for each removed option, so users of them aren't completely lost.
