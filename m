@@ -1,36 +1,63 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] HEIF support
-Date: Sun, 01 Jul 2018 15:48:04 +0000
-Message-ID: <42841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] libde265: init at 1.0.3
+Date: Sun, 01 Jul 2018 15:48:05 +0000
+Message-ID: <42841.patch.47216a62d39a@nixpkgs.nixlore.dev>
+In-Reply-To: <42841@nixpkgs.nixlore.dev>
+References: <42841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42841/commits/47216a62d39a31b419739008fcbbe982481cb348
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[HEIF](https://nokiatech.github.io/heif/) is a new image format.  This PR adds the libheif library, and enables HEIF support in imagemagick, gimp, and krita.
-
-Mainly waiting for ofborg to determine whether this should go to staging.  Closure size increase is between 3-6 megabytes (1-3%).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/libde265/default.nix            | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/libde265/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42841
-base-commit: 14a9ca27e69e33ac8ffb708de08883f8079f954a
+diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
+new file mode 100644
+index 000000000000..07823072bad4
+--- /dev/null
++++ b/pkgs/development/libraries/libde265/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  version = "1.0.3";
++  name = "libde265-${version}";
++
++  src = fetchFromGitHub {
++    owner = "strukturag";
++    repo = "libde265";
++    rev = "v${version}";
++    sha256 = "049g77f6c5sbk1h534zi9akj3y5h8zwnca5c9kqqjkn7f17irk10";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++
++  meta = {
++    homepage = "https://github.com/strukturag/libde265";
++    description = "Open h.265 video codec implementation";
++    license = stdenv.lib.licenses.lgpl3;
++    platforms = stdenv.lib.platforms.unix;
++    maintainers = with stdenv.lib.maintainers; [ gebner ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b1219690d7f..71a947b70707 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10018,6 +10018,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
++  libde265 = callPackage ../development/libraries/libde265 {};
++
+   libdevil = callPackage ../development/libraries/libdevil {
+     inherit (darwin.apple_sdk.frameworks) OpenGL;
+   };
