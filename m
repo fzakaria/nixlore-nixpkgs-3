@@ -1,27 +1,43 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "edmundnoble" <edmundnoble@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Upgrade to Ceph 13
-Date: Sun, 01 Jul 2018 00:20:48 +0000
-Message-ID: <42830@nixpkgs.nixlore.dev>
+Subject: System mostly broken after nix-channel --update
+Date: Sun, 01 Jul 2018 00:30:24 +0000
+Message-ID: <42831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42830
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42831
+X-GitHub-Login: edmundnoble
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ceph 13.2.0 stable has been released, would be cool to have it in nixpkgs soon.
+## Issue description
 
-I have it working locally with two caveats:
+Sorry if this belongs on a different repo; first Nix issue.
 
-* Had to disable the new dashboard (`"-DWITH_MGR_DASHBOARD_FRONTEND=OFF"`)
-* Had to disable `spdk` (`"-DWITH_SPDK=OFF"`)
+After a `nix-channel --update`, multiple links to applications are missing from `/run/current-system/sw/bin`. As well, every time I reboot and `nixos-rebuild switch`, it restarts and reloads multiple services on my system, and reports that "new units were started". Sometimes, my system reboots for some reason before it can finish. If I don't reboot and still repeatedly run it, `nixos-rebuild switch` does a lot of work every time (building a fresh system configuration, activating the configuration, setting up /etc, setting up tmpfiles), despite no changes to `configuration.nix` in between. 
 
-I don't have time to PR my changes right now, and I had also made some modifications on top of Ceph 12 before which makes it slightly more effort, but I just wanted to already put out here that I have the build working and tested.
+I think it's completely hosed, but I have no idea how or why.
 
-So please, ping me if you want to work on this so that you don't need to re-do work I've already done.
+I'm going to create a new VM, but I'll keep this one around if I can do any debugging stuff.
 
-CC @lejonet @krav because you have made PRs for Ceph in the past and may be interested.
+### Steps to reproduce
+
+My configuration.nix is available at https://github.com/edmundnoble/dotfiles/blob/master/configuration.nix, and I don't use any other files to manage my nix.
+
+I'm not sure using the file will reproduce the issue: it seems to be a state problem. But collecting all garbage and removing all old generations fixed nothing.
+
+## Technical details
+```
+  - system: `"x86_64-linux"`
+  - host os: `Linux 4.14.34, NixOS, 18.03.132021.c0c5571ec1a (Impala)`
+  - multi-user?: `yes`
+  - sandbox: `no`
+  - version: `nix-env (Nix) 2.0`
+  - channels(root): `"nixos-18.03.132803.2f06e04b74e"`
+  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+Update: Spinning up a new VM, the exact same thing happened with a modestly modified `configuration.nix`. At present, I am capable of reliably reproducing this completely system-breaking bug with just `sudo nix-channel --update`.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42830
+GitHub: https://github.com/NixOS/nixpkgs/issues/42831
