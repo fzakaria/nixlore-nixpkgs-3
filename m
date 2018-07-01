@@ -1,19 +1,20 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Remove legacy cross, add aliases
-Date: Sun, 01 Jul 2018 21:11:45 +0000
-Message-ID: <42060.c401633447@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jul 2018 21:11:58 +0000
+Message-ID: <42060.c401633460@nixpkgs.nixlore.dev>
 In-Reply-To: <42060@nixpkgs.nixlore.dev>
 References: <42060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-401633447
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42060#issuecomment-401633460
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build arm-frc-linux-gnueabi-gcc
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42060&attempt_id=4d8c21f6-d120-44d0-81e8-56f708629439)
 
-I think the main thing is to make sure the new toolchains are close enough to what they are replacing. This could take a while & my main goal is to just have this stuff ready by August when master branches  off.
-
-If anyone can look at the avrlibc stuff that would be helpful - have no idea why it fails.
+Partial log (click to expand)
+```
+Merge failed
+```
