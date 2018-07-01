@@ -1,27 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: init at 2018-07-01
-Date: Sun, 01 Jul 2018 15:39:35 +0000
-Message-ID: <42824.rc199353160@nixpkgs.nixlore.dev>
-In-Reply-To: <42824.rc199350396@nixpkgs.nixlore.dev>
-References: <42824@nixpkgs.nixlore.dev> <42824.rc199350396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.backports_shutil_get_terminal_size: 1.0 -> 2018-06-30
+Date: Sun, 01 Jul 2018 15:39:57 +0000
+Message-ID: <42840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42824#discussion_r199353160
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42840
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner  = "libfive";
-> +    repo   = "libfive";
-> +    rev    = "${version}";
-> +    sha256 = "1cjvmfsjbc3k5zfp22zccmjx0b2rmm2a0vm555f3bqj81yw9v7ps";
-> +  };  
-> +  buildInputs = [ cmake pkgconfig eigen3_3 zlib libpng
+###### Motivation for this change
 
-Try using ninja with cmake, it often builds faster.
+@FRidh do you think it is acceptable to build from master, given that the released version seems pretty broken and there hasn't been any change in years?
+
+There is a discussion [here](https://trac.sagemath.org/ticket/25320#comment:5) but it is rather lengthy.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42840
+base-commit: 8cf4a4725c1389553228e314432dacb622a29781
