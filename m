@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
-Date: Sun, 01 Jul 2018 22:28:14 +0000
-Message-ID: <42748.rc199363701@nixpkgs.nixlore.dev>
-In-Reply-To: <42748.rc199353278@nixpkgs.nixlore.dev>
-References: <42748@nixpkgs.nixlore.dev> <42748.rc199353278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.backports_shutil_get_terminal_size: 1.0 -> 2018-06-30
+Date: Sun, 01 Jul 2018 22:37:23 +0000
+Message-ID: <42840.rc199363907@nixpkgs.nixlore.dev>
+In-Reply-To: <42840.patch.091dc80993ac@nixpkgs.nixlore.dev>
+References: <42840@nixpkgs.nixlore.dev> <42840.patch.091dc80993ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#discussion_r199363701
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42840#discussion_r199363907
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
-> @@ -36,81 +89,414 @@ let
+> diff --git a/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix b/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix
+> @@ -1,17 +1,25 @@
 > [...]
-> +    dbms.jvm.additional=-Djdk.tls.rejectClientInitiatedRenegotiation=true
->      dbms.jvm.additional=-Dunsupported.dbms.udc.source=tarball
-> +
-> +    # Usage Data Collector
-> +    dbms.udc.enabled=${boolToString cfg.udc.enable}
-> +
-> +    # Extra Configuration
-> +    ${cfg.extraServerConfig}
+> +  # terminal size 0. See https://trac.sagemath.org/ticket/25320#comment:5.
+> +  # Unfortunately the maintainer seems inactive and has not responded to
+> +  # a request for a new release since 2016:
+> +  # https://github.com/chrippa/backports.shutil_get_terminal_size/issues/7
+> +  src = fetchFromGitHub {
+> +    owner = "chrippa";
+> +    repo = "backports.shutil_get_terminal_size";
+> +    rev = "159e269450dbf37c3a837f6ea7e628d59acbb96a";
 
-The entire config file, instead of using giant strings to declare the config, you'd use nix values. See [this](https://github.com/Infinisil/nixpkgs/blob/c9ee4f9136dafb767837505edb7491d56c1c0e65/nixos/modules/services/networking/znc/opts.nix#L227-L253) as an example of how assigning default values would look like.
+This commit is from 2016-02-21, so please use this as the version.
