@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] hmetis package
-Date: Sun, 01 Jul 2018 20:05:04 +0000
-Message-ID: <42745.c401629787@nixpkgs.nixlore.dev>
-In-Reply-To: <42745@nixpkgs.nixlore.dev>
-References: <42745@nixpkgs.nixlore.dev>
+Subject: Re: multimc does not create a system menu entry/.desktop file
+Date: Sun, 01 Jul 2018 20:30:45 +0000
+Message-ID: <42784.c401631196@nixpkgs.nixlore.dev>
+In-Reply-To: <42784@nixpkgs.nixlore.dev>
+References: <42784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42745#issuecomment-401629787
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42784#issuecomment-401631196
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's important to know how to squash commits, please look up how to do that and continue this PR here instead of opening a new one (#42843). You can ask me if you have trouble with git.
+I'll pr a backport to stable (if it hasn't already). :+1:
