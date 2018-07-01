@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.phonon: 4.9.1 -> 4.10.0
-Date: Fri, 29 Jun 2018 22:00:02 +0000
-Message-ID: <38063.closed.1530309602@nixpkgs.nixlore.dev>
-In-Reply-To: <38063@nixpkgs.nixlore.dev>
-References: <38063@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Oni (react based IDE)
+Date: Sun, 01 Jul 2018 14:49:52 +0000
+Message-ID: <38231.c401611619@nixpkgs.nixlore.dev>
+In-Reply-To: <38231@nixpkgs.nixlore.dev>
+References: <38231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38063
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38231#issuecomment-401611619
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No one motivated to convert those into a package ? I am working on other stuff at the moment
