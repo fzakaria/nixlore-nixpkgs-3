@@ -1,27 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.backports_shutil_get_terminal_size: 1.0 -> 2018-06-30
-Date: Mon, 02 Jul 2018 15:52:16 +0000
-Message-ID: <42840.c401850284@nixpkgs.nixlore.dev>
-In-Reply-To: <42840@nixpkgs.nixlore.dev>
-References: <42840@nixpkgs.nixlore.dev>
+Subject: Re: Need help packaging ppxlib
+Date: Mon, 02 Jul 2018 15:54:19 +0000
+Message-ID: <42738.c401850886@nixpkgs.nixlore.dev>
+In-Reply-To: <42738@nixpkgs.nixlore.dev>
+References: <42738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42840#issuecomment-401850284
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42738#issuecomment-401850886
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42840&attempt_id=b0352a85-f9c0-41b7-856c-e06e1aefb79c)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: python2.backports_shutil_get_terminal_size, python3.backports_shutil_get_terminal_size
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `python2.backports_shutil_get_terminal_size' because:
-error: attribute 'backports_shutil_get_terminal_size' in selection path 'python2.backports_shutil_get_terminal_size' not found
-
-Cannot nix-instantiate `python3.backports_shutil_get_terminal_size' because:
-error: attribute 'backports_shutil_get_terminal_size' in selection path 'python3.backports_shutil_get_terminal_size' not found
-
-```
+Note the following trick: use `nix-prefetch-url --unpack https://...` to download the file, store it in the Nix store, and get its hash. Then you can copy-paste it and you won't have to download it again.
