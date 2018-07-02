@@ -1,42 +1,31 @@
-From: "Verus10" <Verus10@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Server Attacked!!!
-Date: Mon, 02 Jul 2018 02:21:54 +0000
-Message-ID: <42850.c401654390@nixpkgs.nixlore.dev>
-In-Reply-To: <42850@nixpkgs.nixlore.dev>
-References: <42850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Idris: Wrap with IDRIS_CC
+Date: Mon, 02 Jul 2018 02:35:39 +0000
+Message-ID: <42855.c401655859@nixpkgs.nixlore.dev>
+In-Reply-To: <42855@nixpkgs.nixlore.dev>
+References: <42855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42850#issuecomment-401654390
-X-GitHub-Login: Verus10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42855#issuecomment-401655859
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-Sorry to have bothered you. It turns out that I was referred to github
-erroneously and I bothered you with my post. Please understand that it
-was an unintentional error and I did not realize the reference url was
-wrong. 
-Again, I apologize for bothering you.
-Best Regards,Verus
-On 7/2/2018 at 9:22 AM, "worldofpeace"  wrote:
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42855&attempt_id=77ce6464-9cd6-4b28-a718-7bfd60b6ab6c)
 
-	Hi, @Verus10 
+The following builds were skipped because they don't evaluate on aarch64-linux: idris
 
-	I can see you are concerned about protecting your financial
-investment.
- I agree that the supposed people who attacked you should be brought
-to justice. 
+Partial log (click to expand)
+```
 
-	But there's not much we can do because, this is a packages collection
-for a project called Nix, and has nothing to do with mastadon, your
-personal investment, or the leftists that attacked your account for
-personal gain. Because of this I am not qualified to assist you or
-give you financial advice. 
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-	You should contact the server operators of your particular mastodon
-instance. 
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
-	—
-You are receiving this because you were mentioned.
-Reply to this email directly, view it on GitHub, or mute the thread.
+
+```
