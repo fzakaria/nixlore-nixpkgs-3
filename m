@@ -1,15 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add float option type
-Date: Mon, 02 Jul 2018 23:07:35 +0000
-Message-ID: <42891.merged.1530572855@nixpkgs.nixlore.dev>
-In-Reply-To: <42891@nixpkgs.nixlore.dev>
-References: <42891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37: fix darwin build
+Date: Mon, 02 Jul 2018 23:08:13 +0000
+Message-ID: <42894.rc199644909@nixpkgs.nixlore.dev>
+In-Reply-To: <42894.rc199644655@nixpkgs.nixlore.dev>
+References: <42894@nixpkgs.nixlore.dev> <42894.rc199644655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42891
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42894#discussion_r199644909
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 096fbb33e9523cb2e642860728acee1bdd998cc1.
+> diff --git a/pkgs/development/interpreters/python/cpython/3.7/default.nix b/pkgs/development/interpreters/python/cpython/3.7/default.nix
+> @@ -63,6 +63,12 @@ in stdenv.mkDerivation {
+>  
+>    patches = [
+>      ./no-ldconfig.patch
+> +
+> +    # Fixes darwin build.
+> +    (fetchpatch {
+> +      url = https://github.com/LnL7/cpython/commit/6750bb7abfb13775e1bae3143099ead4dea68d6a.patch;
+
+There's an issue and pull request for it, if that's merged we can use upstream.
