@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/69] Merge pull request #42843 from fragamus/master
-Date: Mon, 02 Jul 2018 21:58:32 +0000
-Message-ID: <42887.patch.f06ce5832374@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/69] Merge pull request #42822 from mpickering/patch-3
+Date: Mon, 02 Jul 2018 21:58:33 +0000
+Message-ID: <42887.patch.a983ab304b15@nixpkgs.nixlore.dev>
 In-Reply-To: <42887@nixpkgs.nixlore.dev>
 References: <42887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887/commits/f06ce58323746df11d5f246879b8c51d09f36cb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887/commits/a983ab304b15b751b2468c9f0fcf212ef8621f00
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f06ce58323746df11d5f246879b8c51d09f36cb5 is a merge and has no patch of its own.]
+[nixlore: commit a983ab304b15b751b2468c9f0fcf212ef8621f00 is a merge and has no patch of its own.]
