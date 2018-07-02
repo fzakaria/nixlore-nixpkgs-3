@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: fix darwin build on hydra
-Date: Mon, 02 Jul 2018 15:34:50 +0000
-Message-ID: <42832.merged.1530545690@nixpkgs.nixlore.dev>
-In-Reply-To: <42832@nixpkgs.nixlore.dev>
-References: <42832@nixpkgs.nixlore.dev>
+Subject: Re: Need help packaging ppxlib
+Date: Mon, 02 Jul 2018 15:36:23 +0000
+Message-ID: <42738.c401845607@nixpkgs.nixlore.dev>
+In-Reply-To: <42738@nixpkgs.nixlore.dev>
+References: <42738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42832
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42738#issuecomment-401845607
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2b68862f5061de454c641620893794bb0c194b3.
+@Zimmi48 ah indeed, I did not know this and was doing it wrong! I'm making a little progress now, I'll share a fork when I am stuck next.
