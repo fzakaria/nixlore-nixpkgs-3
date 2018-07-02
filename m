@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37: init at 3.7.0b1
-Date: Fri, 29 Jun 2018 21:53:28 +0000
-Message-ID: <34231.c401483471@nixpkgs.nixlore.dev>
-In-Reply-To: <34231@nixpkgs.nixlore.dev>
-References: <34231@nixpkgs.nixlore.dev>
+Subject: Re: minikube and its drivers
+Date: Mon, 02 Jul 2018 19:20:55 +0000
+Message-ID: <34448.c401907285@nixpkgs.nixlore.dev>
+In-Reply-To: <34448@nixpkgs.nixlore.dev>
+References: <34448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34231#issuecomment-401483471
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34448#issuecomment-401907285
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I believe this is obsolete since  7261a66d713aabf30249535bfa53e5d205c4423e
+@bsima @flokli were you able to get this working on VirtualBox? I got it to work on kvm, but pods that have a PVC do not start `pod has unbound PersistentVolumeClaims`.
