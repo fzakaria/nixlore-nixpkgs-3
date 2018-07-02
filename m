@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37: fix darwin build
-Date: Mon, 02 Jul 2018 22:54:20 +0000
-Message-ID: <42894.c401961481@nixpkgs.nixlore.dev>
-In-Reply-To: <42894@nixpkgs.nixlore.dev>
-References: <42894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
+Date: Mon, 02 Jul 2018 22:55:22 +0000
+Message-ID: <42807.rc199642909@nixpkgs.nixlore.dev>
+In-Reply-To: <42807.rc199363533@nixpkgs.nixlore.dev>
+References: <42807@nixpkgs.nixlore.dev> <42807.rc199363533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42894#issuecomment-401961481
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#discussion_r199642909
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42894&attempt_id=62245074-40dc-40cd-af1b-e0777611d94a)
+> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "onnx";
+> +  version = "1.2.2";
+> +
+> +  propagatedBuildInputs = [ protobuf ];
+> +
+> +  buildInputs = [ cmake numpy mypy typing-extensions ] ;
 
-Attempted: python37
+Correct, mypy is probably a compile-time dep. Not sure about typing-extensions, but let it be propagated. Unfortunately, something is missing to produce types, but it is not critical. I put a fixme about that in the updated version of expression.
 
-Partial log (click to expand)
-```
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6jlbzgrcwp3z2g4a85p2f6jmd5f6ab6p-python3-3.7.0/lib  /nix/store/6jlbzgrcwp3z2g4a85p2f6jmd5f6ab6p-python3-3.7.0/bin
-patching script interpreter paths in /nix/store/6jlbzgrcwp3z2g4a85p2f6jmd5f6ab6p-python3-3.7.0
-/nix/store/6jlbzgrcwp3z2g4a85p2f6jmd5f6ab6p-python3-3.7.0/lib/python3.7/config-3.7m-aarch64-linux-gnu/install-sh: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/6jlbzgrcwp3z2g4a85p2f6jmd5f6ab6p-python3-3.7.0/lib/python3.7/config-3.7m-aarch64-linux-gnu/makesetup: interpreter directive changed from " /bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/6jlbzgrcwp3z2g4a85p2f6jmd5f6ab6p-python3-3.7.0/lib/python3.7/ctypes/macholib/fetch_macholib: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/6jlbzgrcwp3z2g4a85p2f6jmd5f6ab6p-python3-3.7.0/bin/python3.7m-config: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/6jlbzgrcwp3z2g4a85p2f6jmd5f6ab6p-python3-3.7.0...
-wrong ELF type
-/nix/store/6jlbzgrcwp3z2g4a85p2f6jmd5f6ab6p-python3-3.7.0
-```
+Edit: the warning text is `Failed to generate mypy stubs: No module named 'google.protobuf.compiler'`
