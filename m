@@ -1,41 +1,69 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] idrisPackages.semidirect: 2018-02-06 -> 2018-07-02, fix build
-Date: Mon, 02 Jul 2018 04:49:18 +0000
-Message-ID: <42861.patch.ef0073410d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] build-idris-package: includePreludeBase -> noPrelude, noBase
+Date: Mon, 02 Jul 2018 04:49:19 +0000
+Message-ID: <42861.patch.5f620d0e221d@nixpkgs.nixlore.dev>
 In-Reply-To: <42861@nixpkgs.nixlore.dev>
 References: <42861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42861/commits/ef0073410d034ce852785ac5a5e4dc7e2012a34a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42861/commits/5f620d0e221d09e9ea6da6bd46794f91c7db7e2d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Resembles idris --noprelude and --nobasepkgs arguments
 ---
- pkgs/development/idris-modules/semidirect.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../idris-modules/build-builtin-package.nix           |  3 ++-
+ .../development/idris-modules/build-idris-package.nix | 11 +++++++----
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/idris-modules/semidirect.nix b/pkgs/development/idris-modules/semidirect.nix
-index ebcf7b83075d..8e7428665cd2 100644
---- a/pkgs/development/idris-modules/semidirect.nix
-+++ b/pkgs/development/idris-modules/semidirect.nix
-@@ -6,15 +6,15 @@
- }:
- build-idris-package  {
-   name = "semidirect";
--  version = "2018-02-06";
-+  version = "2018-07-02";
+diff --git a/pkgs/development/idris-modules/build-builtin-package.nix b/pkgs/development/idris-modules/build-builtin-package.nix
+index a90bb8c11b63..1cd687058b3a 100644
+--- a/pkgs/development/idris-modules/build-builtin-package.nix
++++ b/pkgs/development/idris-modules/build-builtin-package.nix
+@@ -10,7 +10,8 @@ build-idris-package {
+   inherit name version;
+   inherit (idris) src;
  
-   idrisDeps = [ contrib patricia ];
+-  includePreludeBase = false;
++  noPrelude = true;
++  noBase = true;
  
-   src = fetchFromGitHub {
-     owner = "clayrat";
-     repo = "idris-semidirect";
--    rev = "884c26c095784f8fd489c323d6673f2a8710a741";
--    sha256 = "0w36xkfxsqm6r91f0vs6qpmallrfwa09ql8i317xwm86nfk7akj9";
-+    rev = "e19c58f7a25c53bba2ab058821e038bae3c093d2";
-+    sha256 = "0182r9z34kbv3l78pw4qf48ng3hqj4sqzy53074mb0b2c3pikcrl";
-   };
+   idrisDeps = deps;
  
-   meta = {
+diff --git a/pkgs/development/idris-modules/build-idris-package.nix b/pkgs/development/idris-modules/build-idris-package.nix
+index 47e1e22c5db0..7168eb2c956f 100644
+--- a/pkgs/development/idris-modules/build-idris-package.nix
++++ b/pkgs/development/idris-modules/build-idris-package.nix
+@@ -1,15 +1,18 @@
+ # Build an idris package
+ { stdenv, lib, idrisPackages, gmp }:
+   { idrisDeps ? []
+-  , includePreludeBase ? true
++  , noPrelude ? false
++  , noBase ? false
+   , name
+   , version
+   , extraBuildInputs ? []
+   , ...
+   }@attrs:
+ let
+-  idrisDeps' = idrisDeps ++ lib.optionals includePreludeBase (with idrisPackages; [ prelude base ]);
+-  idris-with-packages = idrisPackages.with-packages idrisDeps';
++  allIdrisDeps = idrisDeps
++    ++ lib.optional (!noPrelude) idrisPackages.prelude
++    ++ lib.optional (!noBase) idrisPackages.base;
++  idris-with-packages = idrisPackages.with-packages allIdrisDeps;
+   newAttrs = builtins.removeAttrs attrs [ "idrisDeps" "extraBuildInputs" "name" "version" ] // {
+     meta = attrs.meta // {
+       platforms = attrs.meta.platforms or idrisPackages.idris.meta.platforms;
+@@ -20,7 +23,7 @@ stdenv.mkDerivation ({
+   name = "${name}-${version}";
+ 
+   buildInputs = [ idris-with-packages gmp ] ++ extraBuildInputs;
+-  propagatedBuildInputs = idrisDeps';
++  propagatedBuildInputs = allIdrisDeps;
+ 
+   # Some packages use the style
+   # opts = -i ../../path/to/package
