@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocserv: init at 0.12.1
-Date: Mon, 02 Jul 2018 13:10:51 +0000
-Message-ID: <42871.c401799039@nixpkgs.nixlore.dev>
-In-Reply-To: <42871@nixpkgs.nixlore.dev>
-References: <42871@nixpkgs.nixlore.dev>
+Subject: Re: rename dino
+Date: Mon, 02 Jul 2018 13:22:44 +0000
+Message-ID: <42872.c401802408@nixpkgs.nixlore.dev>
+In-Reply-To: <42872@nixpkgs.nixlore.dev>
+References: <42872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42871#issuecomment-401799039
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42872#issuecomment-401802408
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the CI fails since `foundationdb` fails to evaluate. I already rebased onto the latest master, but the issue persists...
+We do not have the other dino thing packaged. dino-im seems to be only used by debian/ubuntu maintainers. The project calls itself dino: https://github.com/dino/dino/ 
+I don't think debian always picks the name that would be common sense. If you install docker on debian, you will get a strange window manager thing instead of the container engine that is used by way more people. I do not have numbers, but I would expect dino, the instance messenger, to be more popular, then this other applications. So I would give it higher priority.
