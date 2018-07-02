@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need help packaging ppxlib
-Date: Mon, 02 Jul 2018 15:54:19 +0000
-Message-ID: <42738.c401850886@nixpkgs.nixlore.dev>
-In-Reply-To: <42738@nixpkgs.nixlore.dev>
-References: <42738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.backports_shutil_get_terminal_size: 1.0 -> 2018-06-30
+Date: Mon, 02 Jul 2018 15:54:35 +0000
+Message-ID: <42840.c401850974@nixpkgs.nixlore.dev>
+In-Reply-To: <42840@nixpkgs.nixlore.dev>
+References: <42840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42738#issuecomment-401850886
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42840#issuecomment-401850974
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note the following trick: use `nix-prefetch-url --unpack https://...` to download the file, store it in the Nix store, and get its hash. Then you can copy-paste it and you won't have to download it again.
+@GrahamcOfBorg build python2.pkgs.backports_shutil_get_terminal_size python3.pkgs.backports_shutil_get_terminal_size
