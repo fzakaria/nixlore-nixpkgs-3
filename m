@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhall-json_1_2_1: Bump dhall dep
-Date: Mon, 02 Jul 2018 09:18:43 +0000
-Message-ID: <42862.c401728560@nixpkgs.nixlore.dev>
-In-Reply-To: <42862@nixpkgs.nixlore.dev>
-References: <42862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] livepeer: init at 0.2.4
+Date: Mon, 02 Jul 2018 09:19:11 +0000
+Message-ID: <42863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42862#issuecomment-401728560
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42863
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42862&attempt_id=bd949f54-5664-4c5f-865f-484d65b1884a)
+###### Motivation for this change
+Adding livepeer service binaries; will work on nixos module in a bit.
 
-Attempted: haskellPackages.dhall-json_1_2_1
+###### Things done
 
-Partial log (click to expand)
-```
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sh79m9rv4r65q85639arbpbk63vqq34r-dhall-json-1.2.1/lib  /nix/store/sh79m9rv4r65q85639arbpbk63vqq34r-dhall-json-1.2.1/bin
-patching script interpreter paths in /nix/store/sh79m9rv4r65q85639arbpbk63vqq34r-dhall-json-1.2.1
-checking for references to /build in /nix/store/sh79m9rv4r65q85639arbpbk63vqq34r-dhall-json-1.2.1...
-wrong ELF type
-shrinking RPATHs of ELF executables and libraries in /nix/store/zgd0asr11apc1fz8xwr2p8kix5z6ha6d-dhall-json-1.2.1-doc
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/zgd0asr11apc1fz8xwr2p8kix5z6ha6d-dhall-json-1.2.1-doc
-checking for references to /build in /nix/store/zgd0asr11apc1fz8xwr2p8kix5z6ha6d-dhall-json-1.2.1-doc...
-/nix/store/sh79m9rv4r65q85639arbpbk63vqq34r-dhall-json-1.2.1
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42863
+base-commit: a22ba5f05b3fb1acd2ad870262a3583aee471c73
