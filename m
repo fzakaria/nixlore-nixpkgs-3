@@ -1,33 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] moka-icon-theme: 5.3.6 -> 5.4.0, faba-icon-theme: 2016-09-13 -> 4.3
-Date: Mon, 02 Jul 2018 20:59:54 +0000
-Message-ID: <42308.c401933986@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jul 2018 21:00:22 +0000
+Message-ID: <42308.c401934191@nixpkgs.nixlore.dev>
 In-Reply-To: <42308@nixpkgs.nixlore.dev>
 References: <42308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308#issuecomment-401933986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308#issuecomment-401934191
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42308&attempt_id=4fbfae5e-234b-45c5-a447-4de330233575)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42308&attempt_id=c2347757-403d-426b-a2fd-fdadf01c9dc8)
 
-Attempted: faba-icon-theme
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: arc-icon-theme, faba-mono-icons, moka-icon-theme
+Attempted: arc-icon-theme, faba-icon-theme, faba-mono-icons, moka-icon-theme
 
 Partial log (click to expand)
 ```
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-/nix/store/iij7l47k1fkbwyn1q1nfff6s9z57n8dx-faba-icon-theme-4.3
+/nix/store/pdb02n5hxf5k5azfi7h30p4ysjp98vd5-arc-icon-theme-2016-11-22
+/nix/store/1v4jk9ahvzn5rykzdslhgw0xljj7ds5y-faba-icon-theme-4.3
+/nix/store/pznrsmyb1wn8n30bn8w5h458s3gaymvh-faba-mono-icons-2016-04-30
+/nix/store/w667b9xl6n4b28pba6x4q9qgg50w4y64-moka-icon-theme-5.4.0
 ```
