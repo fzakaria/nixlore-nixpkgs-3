@@ -1,81 +1,49 @@
-From: "Michael Gough" <innovative.engineer@gmail.com>
+From: "Kevin Liu" <kevin@potatofrom.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/69] hmetis: init at 1.5
-Date: Mon, 02 Jul 2018 21:58:23 +0000
-Message-ID: <42887.patch.f180facaa091@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/69] barrier: fix compilation on Qt 5.11
+Date: Mon, 02 Jul 2018 21:58:24 +0000
+Message-ID: <42887.patch.5aa51e54a973@nixpkgs.nixlore.dev>
 In-Reply-To: <42887@nixpkgs.nixlore.dev>
 References: <42887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887/commits/f180facaa091123f9f0f99a6cb4fc5f7f1b3d0b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887/commits/5aa51e54a973f6635c6824ec2c585ffb4eecc382
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/hmetis/default.nix           | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/science/math/hmetis/default.nix
+ pkgs/applications/misc/barrier/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/math/hmetis/default.nix b/pkgs/applications/science/math/hmetis/default.nix
-new file mode 100644
-index 000000000000..9eab9ca39992
---- /dev/null
-+++ b/pkgs/applications/science/math/hmetis/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, fetchurl, ghostscript }:
-+
-+stdenv.mkDerivation rec {
-+  name = "hmetis-${version}";
-+  version = "1.5";
-+
-+  src = fetchurl {
-+    url = "http://glaros.dtc.umn.edu/gkhome/fetch/sw/hmetis/hmetis-${version}-linux.tar.gz";
-+    sha256 = "e835a098c046e9c26cecb8addfea4d18ff25214e49585ffd87038e72819be7e1";
-+  };
-+
-+  nativeBuildInputs = [ ghostscript ];
-+
-+  binaryFiles = "hmetis khmetis shmetis";
-+
-+  patchPhase = ''
-+    for binaryfile in $binaryFiles; do
-+      patchelf \
-+        --set-interpreter ${stdenv.glibc}/lib/ld-linux.so.2 \
-+        --set-rpath ${stdenv.glibc}/lib \
-+        $binaryfile
-+    done
-+  '';
-+
-+  buildPhase = ''
-+    gs -sOutputFile=manual.pdf -sDEVICE=pdfwrite -SNOPAUSE -dBATCH manual.ps
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/share/doc/hmetis $out/lib
-+    mv $binaryFiles $out/bin
-+    mv manual.pdf $out/share/doc/hmetis
-+    mv libhmetis.a $out/lib
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "hMETIS is a set of programs for partitioning hypergraphs";
-+    homepage = http://glaros.dtc.umn.edu/gkhome/metis/hmetis/overview;
-+    license = licenses.unfree;
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b1219690d7f..d3d40662053e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2421,6 +2421,8 @@ with pkgs;
-   fluentd = callPackage ../tools/misc/fluentd { };
+diff --git a/pkgs/applications/misc/barrier/default.nix b/pkgs/applications/misc/barrier/default.nix
+index 0bc12e269c0e..6151b3d55ab7 100644
+--- a/pkgs/applications/misc/barrier/default.nix
++++ b/pkgs/applications/misc/barrier/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, curl, xorg, avahi, qt5,
++{ stdenv, fetchpatch, fetchurl, cmake, curl, xorg, avahi, qt5,
+   avahiWithLibdnssdCompat ? avahi.override { withLibdnssdCompat = true; }
+ }:
  
-   flvstreamer = callPackage ../tools/networking/flvstreamer { };
-+  
-+  hmetis = callPackage_i686 ../applications/science/math/hmetis { };
+@@ -13,9 +13,18 @@ stdenv.mkDerivation rec {
+   buildInputs = [ cmake curl xorg.libX11 xorg.libXext xorg.libXtst avahiWithLibdnssdCompat ];
+   propagatedBuildInputs = with qt5; [ qtbase ];
  
-   libbsd = callPackage ../development/libraries/libbsd { };
++  patches = [
++    # Fix compilation on Qt 5.11
++    # Patch should be removed on next version bump from 2.1.1!
++    (fetchpatch {
++      url = "https://github.com/debauchee/barrier/commit/a956cad0da23f544b874888c6c3540dc7f8f22cf.patch";
++      sha256 = "0x5045bdks1f9casp0v7svx9ml1gxhkhw5sqc7xk36h184m24a21";
++    })
++  ];
++
+   postFixup = ''
+-      substituteInPlace "$out/share/applications/barrier.desktop" --replace "Exec=barrier" "Exec=$out/bin/barrier"
+-    '';
++    substituteInPlace "$out/share/applications/barrier.desktop" --replace "Exec=barrier" "Exec=$out/bin/barrier"
++  '';
  
+   meta = {
+     description = "Open-source KVM software";
