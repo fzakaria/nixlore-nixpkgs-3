@@ -1,25 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bbarkerro" <bbarkerro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] moka-icon-theme: 5.3.6 -> 5.4.0, faba-icon-theme: 2016-09-13 -> 4.3
-Date: Mon, 02 Jul 2018 21:00:35 +0000
-Message-ID: <42308.c401934264@nixpkgs.nixlore.dev>
-In-Reply-To: <42308@nixpkgs.nixlore.dev>
-References: <42308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: add checkPhase
+Date: Mon, 02 Jul 2018 21:10:03 +0000
+Message-ID: <42374.c401937373@nixpkgs.nixlore.dev>
+In-Reply-To: <42374@nixpkgs.nixlore.dev>
+References: <42374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308#issuecomment-401934264
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42374#issuecomment-401937373
+X-GitHub-Login: bbarkerro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42308&attempt_id=5c28c7cd-7ba2-4919-a4b9-648645c38f98)
+How does one run tests that require the suid bit set, then? I wonder if
+there is a precedent.
 
-Attempted: arc-icon-theme, faba-icon-theme, faba-mono-icons, moka-icon-theme
+On Mon, Jul 2, 2018, 4:36 PM Jan Tojnar <notifications@github.com> wrote:
 
-Partial log (click to expand)
-```
-/nix/store/agkifhp1l5lp59v96i88dg3ap4wp4lsj-arc-icon-theme-2016-11-22
-/nix/store/hwb8zsl4vpyd6bi2nyhm90l7707d93k7-faba-icon-theme-4.3
-/nix/store/dwk87fs1mmnnzbjvc9kw5ij61rp3davb-faba-mono-icons-2016-04-30
-/nix/store/wnq3k3h1bvxpfpb4m19ckhsav4lgxzyj-moka-icon-theme-5.4.0
-```
+> I do not think builders should ever run sudo. Not even sure what would the
+> expected behaviour be.
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/42374#issuecomment-401926665>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AgI-Cwt_yUIUGQytSGNhv7nW2MTS6jB9ks5uCoRMgaJpZM4Uz17H>
+> .
+>
