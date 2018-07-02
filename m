@@ -1,34 +1,31 @@
-From: "ookhoi" <ookhoi@users.noreply.github.com>
+From: "sander" <git@humilis.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_github-gentoo-compromized=5Fcannot-download=5Fboehm?= =?utf-8?q?-gc-7.6.0-sys=5Fselect.p=E2=80=A6?=
-Date: Mon, 02 Jul 2018 10:00:03 +0000
-Message-ID: <42865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-gentoo-compromized_cannot-download_boehm-gc-7.6.0-sys_select.patch-from-any-mirror - change to gentoo git repository gitweb.gentoo.org
+Date: Mon, 02 Jul 2018 10:00:04 +0000
+Message-ID: <42865.patch.587467a18e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <42865@nixpkgs.nixlore.dev>
+References: <42865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42865/commits/587467a18e6ab2730ab49408086e8f4e9c3a334b
 X-GitHub-Login: ookhoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…atch-from-any-mirror - change to gentoo git repository gitweb.gentoo.org
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/boehm-gc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42865
-base-commit: 24ef1450bd5616bf8f48598cedaaf53039665464
+diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+index 14479a560913..f33ee8623580 100644
+--- a/pkgs/development/libraries/boehm-gc/default.nix
++++ b/pkgs/development/libraries/boehm-gc/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   patches = [ (fetchpatch {
+-    url = "https://raw.githubusercontent.com/gentoo/musl/85b6a600996bdd71162b357e9ba93d8559342432/dev-libs/boehm-gc/files/boehm-gc-7.6.0-sys_select.patch";
++    url = "https://gitweb.gentoo.org/proj/musl.git/plain/dev-libs/boehm-gc/files/boehm-gc-7.6.0-sys_select.patch";
+     sha256 = "1gydwlklvci30f5dpp5ccw2p2qpph5y41r55wx9idamjlq66fbb3";
+   }) ] ++
+     # https://github.com/ivmai/bdwgc/pull/208
