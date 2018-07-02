@@ -1,26 +1,16 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 44 (master)
-Date: Mon, 02 Jul 2018 19:25:41 +0000
-Message-ID: <42882@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 44 (release-18.03)
+Date: Mon, 02 Jul 2018 19:26:27 +0000
+Message-ID: <42883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42883
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scanned nixos/release-combined.nix @ be1461f. Filtered out previously reported CVEs. May contain false positives.
-
-### binutils-2.30 ([search](https://search.nix.gsc.io/?q=binutils&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=binutils+in%3Apath&type=Code))
- - [x] [CVE-2018-10372](https://nvd.nist.gov/vuln/detail/CVE-2018-10372)
- - [x] [CVE-2018-10373](https://nvd.nist.gov/vuln/detail/CVE-2018-10373)
- - [x] [CVE-2018-10534](https://nvd.nist.gov/vuln/detail/CVE-2018-10534)
- - [x] [CVE-2018-10535](https://nvd.nist.gov/vuln/detail/CVE-2018-10535)
- - [x] [CVE-2018-6543](https://nvd.nist.gov/vuln/detail/CVE-2018-6543)
- - [x] [CVE-2018-6759](https://nvd.nist.gov/vuln/detail/CVE-2018-6759)
- - [x] [CVE-2018-6872](https://nvd.nist.gov/vuln/detail/CVE-2018-6872)
- - [x] [CVE-2018-7208](https://nvd.nist.gov/vuln/detail/CVE-2018-7208)
+Scanned nixos/release-combined.nix @ 2f06e04. Filtered out previously reported CVEs. May contain false positives.
 
 ### exiv2-0.26 ([search](https://search.nix.gsc.io/?q=exiv2&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=exiv2+in%3Apath&type=Code))
  - [ ] [CVE-2017-1000126](https://nvd.nist.gov/vuln/detail/CVE-2017-1000126)
@@ -52,13 +42,9 @@ Scanned nixos/release-combined.nix @ be1461f. Filtered out previously reported C
 
 ### ffmpeg-3.4.2 ([search](https://search.nix.gsc.io/?q=ffmpeg&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=ffmpeg+in%3Apath&type=Code))
  - [x] [CVE-2018-10001](https://nvd.nist.gov/vuln/detail/CVE-2018-10001)
- - [x] [CVE-2018-6912](https://nvd.nist.gov/vuln/detail/CVE-2018-6912)
+ - [ ] [CVE-2018-6912](https://nvd.nist.gov/vuln/detail/CVE-2018-6912)
  - [x] [CVE-2018-7557](https://nvd.nist.gov/vuln/detail/CVE-2018-7557)
  - [x] [CVE-2018-7751](https://nvd.nist.gov/vuln/detail/CVE-2018-7751)
-
-### glibc-2.27 ([search](https://search.nix.gsc.io/?q=glibc&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glibc+in%3Apath&type=Code))
- - [ ] [CVE-2018-11236](https://nvd.nist.gov/vuln/detail/CVE-2018-11236)
- - [ ] [CVE-2018-11237](https://nvd.nist.gov/vuln/detail/CVE-2018-11237)
 
 ### libtiff-4.0.9 ([search](https://search.nix.gsc.io/?q=libtiff&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libtiff+in%3Apath&type=Code))
  - [x] [CVE-2017-17095](https://nvd.nist.gov/vuln/detail/CVE-2017-17095)
@@ -68,6 +54,16 @@ Scanned nixos/release-combined.nix @ be1461f. Filtered out previously reported C
  - [x] [CVE-2018-7456](https://nvd.nist.gov/vuln/detail/CVE-2018-7456)
  - [x] [CVE-2018-8905](https://nvd.nist.gov/vuln/detail/CVE-2018-8905)
 
+### mupdf-1.12.0 ([search](https://search.nix.gsc.io/?q=mupdf&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mupdf+in%3Apath&type=Code))
+ - [ ] [CVE-2018-1000036](https://nvd.nist.gov/vuln/detail/CVE-2018-1000036)
+ - [ ] [CVE-2018-1000037](https://nvd.nist.gov/vuln/detail/CVE-2018-1000037)
+ - [ ] [CVE-2018-1000038](https://nvd.nist.gov/vuln/detail/CVE-2018-1000038)
+ - [ ] [CVE-2018-1000039](https://nvd.nist.gov/vuln/detail/CVE-2018-1000039)
+ - [ ] [CVE-2018-1000040](https://nvd.nist.gov/vuln/detail/CVE-2018-1000040)
+
+### nghttp2-1.24.0 ([search](https://search.nix.gsc.io/?q=nghttp2&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nghttp2+in%3Apath&type=Code))
+ - [x] [CVE-2018-1000168](https://nvd.nist.gov/vuln/detail/CVE-2018-1000168)
+
 ### taglib-1.11.1 ([search](https://search.nix.gsc.io/?q=taglib&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=taglib+in%3Apath&type=Code))
  - [ ] [CVE-2018-11439](https://nvd.nist.gov/vuln/detail/CVE-2018-11439)
 
@@ -76,4 +72,4 @@ Cc: @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @L
 Contact @ckauhaus for any questions.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/42882
+GitHub: https://github.com/NixOS/nixpkgs/issues/42883
