@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to pass cabal2nix arguments to callCabal2nix
-Date: Mon, 02 Jul 2018 08:58:33 +0000
-Message-ID: <42051.c401721667@nixpkgs.nixlore.dev>
-In-Reply-To: <42051@nixpkgs.nixlore.dev>
-References: <42051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] meguca: 2018-05-26 -> 2018-06-11
+Date: Mon, 02 Jul 2018 09:41:29 +0000
+Message-ID: <41823.c401737117@nixpkgs.nixlore.dev>
+In-Reply-To: <41823@nixpkgs.nixlore.dev>
+References: <41823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42051#issuecomment-401721667
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41823#issuecomment-401737117
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirelagin is #42658 an acceptable solution?
+@GrahamcOfBorg build meguca
