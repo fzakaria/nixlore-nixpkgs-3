@@ -1,36 +1,45 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/gpsd-service: add services.gpsd.nowait option
-Date: Mon, 02 Jul 2018 22:42:51 +0000
-Message-ID: <42896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gpsd-service: add services.gpsd.nowait option
+Date: Mon, 02 Jul 2018 22:42:52 +0000
+Message-ID: <42896.patch.57ed52d61f11@nixpkgs.nixlore.dev>
+In-Reply-To: <42896@nixpkgs.nixlore.dev>
+References: <42896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42896/commits/57ed52d61f11d01ed1f590ef4d2d9dbc0d740177
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Need to start gpsd in backround for clock sync.
-
-###### Things done
-
-`services.gpsd.nowait = true` applies `-n` parameter.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gpsd.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42896
-base-commit: d7692569972a31db763b0021e45b9a6798728044
+diff --git a/nixos/modules/services/misc/gpsd.nix b/nixos/modules/services/misc/gpsd.nix
+index 71de08609073..80f5501ec1d8 100644
+--- a/nixos/modules/services/misc/gpsd.nix
++++ b/nixos/modules/services/misc/gpsd.nix
+@@ -53,6 +53,14 @@ in
+         '';
+       };
+ 
++      nowait = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          don't wait for client connects to poll GPS
++        '';
++      };
++
+       port = mkOption {
+         type = types.int;
+         default = 2947;
+@@ -100,6 +108,7 @@ in
+           ${pkgs.gpsd}/sbin/gpsd -D "${toString cfg.debugLevel}"  \
+             -S "${toString cfg.port}"                             \
+             ${if cfg.readonly then "-b" else ""}                  \
++            ${if cfg.nowait   then "-n" else ""}                  \
+             "${cfg.device}"
+         '';
+       };
