@@ -1,40 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Import lib directly in buildPythonPackage example
-Date: Mon, 02 Jul 2018 10:10:25 +0000
-Message-ID: <42866.patch.706b23097a25@nixpkgs.nixlore.dev>
-In-Reply-To: <42866@nixpkgs.nixlore.dev>
-References: <42866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: export QT_PLUGIN_PATH in shellHook
+Date: Mon, 02 Jul 2018 10:11:47 +0000
+Message-ID: <42864.c401749104@nixpkgs.nixlore.dev>
+In-Reply-To: <42864@nixpkgs.nixlore.dev>
+References: <42864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42866/commits/706b23097a2536ae59a2caa20118d50db60905b2
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42864#issuecomment-401749104
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/python.section.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42864&attempt_id=5877d61c-394b-4bcb-9ad6-fdd6c5bc6025)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index f3f840cadc4a..298920ce166b 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -436,7 +436,7 @@ Let's split the package definition from the environment definition.
- We first create a function that builds `toolz` in `~/path/to/toolz/release.nix`
- 
- ```nix
--{ stdenv, pkgs, buildPythonPackage }:
-+{ lib, pkgs, buildPythonPackage }:
- 
- buildPythonPackage rec {
-   pname = "toolz";
-@@ -447,7 +447,7 @@ buildPythonPackage rec {
-     sha256 = "43c2c9e5e7a16b6c88ba3088a9bfc82f7db8e13378be7c78d6c14a5f8ed05afd";
-   };
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = "http://github.com/pytoolz/toolz/";
-     description = "List processing tools and functional utilities";
-     license = licenses.bsd3;
+Attempted: wireshark
+
+Partial log (click to expand)
+```
+shrinking /nix/store/pflpji81p8gdm5x2pa7mzvgiq4scav7x-wireshark-qt-2.6.1/lib/wireshark/extcap/randpktdump
+shrinking /nix/store/pflpji81p8gdm5x2pa7mzvgiq4scav7x-wireshark-qt-2.6.1/lib/wireshark/extcap/sshdump
+shrinking /nix/store/pflpji81p8gdm5x2pa7mzvgiq4scav7x-wireshark-qt-2.6.1/lib/libwireshark.so.11.0.1
+shrinking /nix/store/pflpji81p8gdm5x2pa7mzvgiq4scav7x-wireshark-qt-2.6.1/lib/libwscodecs.so.0.0.0
+gzipping man pages under /nix/store/pflpji81p8gdm5x2pa7mzvgiq4scav7x-wireshark-qt-2.6.1/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pflpji81p8gdm5x2pa7mzvgiq4scav7x-wireshark-qt-2.6.1/lib  /nix/store/pflpji81p8gdm5x2pa7mzvgiq4scav7x-wireshark-qt-2.6.1/bin
+patching script interpreter paths in /nix/store/pflpji81p8gdm5x2pa7mzvgiq4scav7x-wireshark-qt-2.6.1
+checking for references to /build in /nix/store/pflpji81p8gdm5x2pa7mzvgiq4scav7x-wireshark-qt-2.6.1...
+postPatchMkspecs
+```
