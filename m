@@ -1,15 +1,33 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 2.2.123200.0405 -> 2.2.128100.0627
-Date: Mon, 02 Jul 2018 08:55:10 +0000
-Message-ID: <42742.c401720256@nixpkgs.nixlore.dev>
-In-Reply-To: <42742@nixpkgs.nixlore.dev>
-References: <42742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dhall-json_1_2_1: Bump dhall dep
+Date: Mon, 02 Jul 2018 09:11:44 +0000
+Message-ID: <42862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42742#issuecomment-401720256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42862
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tadfisher Does your webcam work in zoom after this change? Mine doesn't, but reverting 81c2f27 fixes it. With this PR I only see a black screen, even though my webcam is on (there's an LED indicator on my laptop)
+###### Motivation for this change
+dhall-json-1.2.1 has dhall (>=1.15.0 && <1.16) and dhall 1.14.x no longer exists in tree.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42862
+base-commit: a22ba5f05b3fb1acd2ad870262a3583aee471c73
