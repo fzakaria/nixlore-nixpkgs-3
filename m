@@ -1,36 +1,54 @@
-From: "iimog" <iimog@users.noreply.github.com>
+From: "Markus Ankenbrand" <markus@ankenbrand.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.rhdf5: fix installation
-Date: Mon, 02 Jul 2018 16:55:25 +0000
-Message-ID: <42879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.rhdf5: fix installation
+Date: Mon, 02 Jul 2018 16:55:26 +0000
+Message-ID: <42879.patch.9eeea0b9efa5@nixpkgs.nixlore.dev>
+In-Reply-To: <42879@nixpkgs.nixlore.dev>
+References: <42879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42879/commits/9eeea0b9efa5c0a07146494e7426278adad44ce7
 X-GitHub-Login: iimog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix #42878
-
-###### Motivation for this change
-
-Fix installation of `rPackages.rhdf5`. This affects multiple other packages as they depend on `rhdf5` directly or indirectly.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix         |  4 ++++
+ pkgs/development/r-modules/patches/rhdf5.patch | 12 ++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/r-modules/patches/rhdf5.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42879
-base-commit: a444ed38702c706dd5c38d5412503f05eb021ae0
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 996e3932d2a2..dc8b4d1fb156 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -749,6 +749,10 @@ let
+       patches = [ ./patches/BayesXsrc.patch ];
+     });
+ 
++    rhdf5 = old.rhdf5.overrideDerivation (attrs: {
++      patches = [ ./patches/rhdf5.patch ];
++    });
++
+     rJava = old.rJava.overrideDerivation (attrs: {
+       preConfigure = ''
+         export JAVA_CPPFLAGS=-I${pkgs.jdk}/include/
+diff --git a/pkgs/development/r-modules/patches/rhdf5.patch b/pkgs/development/r-modules/patches/rhdf5.patch
+new file mode 100644
+index 000000000000..86ada84c722f
+--- /dev/null
++++ b/pkgs/development/r-modules/patches/rhdf5.patch
+@@ -0,0 +1,12 @@
++diff --git a/configure b/configure
++index e3e21e8..3d947b6 100755
++--- a/configure
+++++ b/configure
++@@ -2859,6 +2859,7 @@ fi;
++ 
++ echo "building the bundled hdf5 library...";
++ cd ${BASEPBNAME};
+++sed -i 's#/bin/mv#mv#' configure
++ ./configure  --with-pic --enable-shared=no CXX="${CXX}" CXXFLAGS="${CXXFLAGS}" CC="${CC}" CFLAGS="${CFLAGS}" F77="${F77}"
++ $MAKE lib
++ cd ../../
