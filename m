@@ -1,31 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/69] Libsecurity closure reductions
-Date: Mon, 02 Jul 2018 22:28:12 +0000
-Message-ID: <42887.c401956769@nixpkgs.nixlore.dev>
-In-Reply-To: <42887@nixpkgs.nixlore.dev>
-References: <42887@nixpkgs.nixlore.dev>
+Subject: sbt-with-scala-native sets a version that isn't used
+Date: Mon, 02 Jul 2018 22:34:07 +0000
+Message-ID: <42895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887#issuecomment-401956769
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42895
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42887&attempt_id=46b66900-bea3-4869-b2ee-e885ffd8ec98)
+Hi @MasseGuillaume,
 
-The following builds were skipped because they don't evaluate on x86_64-linux: darwin.security_tool
+If you `nix build nixpkgs.sbt-with-scala-native`, the result directory uses the name `sbt-1.1.6`. It appears to also be using the `1.1.6` tarball. In fact, I can't see that the version being set in `scala-native.nix` is having any impact at all on what's getting built.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42895
