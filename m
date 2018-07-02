@@ -1,86 +1,74 @@
-From: "Timo Kaufmann" <eisfreak7@gmail.com>
+From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/69] pythonPackages.backports_shutil_get_terminal_size: 1.0 -> 2016-02-21 (#42840)
-Date: Mon, 02 Jul 2018 21:58:57 +0000
-Message-ID: <42887.patch.dcc1013f6be1@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/69] nixos/hadoop: Replace users.extra{Users,Groups}
+Date: Mon, 02 Jul 2018 21:58:58 +0000
+Message-ID: <42887.patch.6e4711727e7e@nixpkgs.nixlore.dev>
 In-Reply-To: <42887@nixpkgs.nixlore.dev>
 References: <42887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887/commits/dcc1013f6be1298e682e883b7f4578db4d380a45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887/commits/6e4711727e7e7b56a7b479a5f5839a87e5b334cf
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/sage/sage-src.nix            |  7 ------
- .../default.nix                               | 25 +++++++++++++------
- 2 files changed, 17 insertions(+), 15 deletions(-)
+In fff5923686c21dd147bde62d08e9f1042deadb4f all occurences of
+users.extraUsers and users.extraGroups have been changed tree-wide to
+users.users and users.group. In the meantime the hadoop modules were
+introduced via #41381 (060a98e9f4ad879492e48d63e887b0b6db26299e).
 
-diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 244a6ea72673..2eb7f8100597 100644
---- a/pkgs/applications/science/math/sage/sage-src.nix
-+++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -104,13 +104,6 @@ stdenv.mkDerivation rec {
-     # https://trac.sagemath.org/ticket/24935
-     ./patches/sphinx-1.7.patch
+Unfortunately those modules still use users.extraUsers, which has been
+renamed a long time ago (14321ae2431e33f5ed81f1ee43eddd29c7e9d01d, about
+three years from now), so let's actually rename it accordingly as well.
+
+Signed-off-by: aszlig <aszlig@nix.build>
+Cc: @matthewbauer, @aespinosa
+---
+ nixos/modules/services/cluster/hadoop/default.nix | 6 +++---
+ nixos/modules/services/cluster/hadoop/hdfs.nix    | 2 +-
+ nixos/modules/services/cluster/hadoop/yarn.nix    | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/cluster/hadoop/default.nix b/nixos/modules/services/cluster/hadoop/default.nix
+index 53c13fd0603d..240938f0d621 100644
+--- a/nixos/modules/services/cluster/hadoop/default.nix
++++ b/nixos/modules/services/cluster/hadoop/default.nix
+@@ -52,9 +52,9 @@ with lib;
  
--    # https://trac.sagemath.org/ticket/25320
--    (fetchpatch {
--      name = "zero_division_error_formatting.patch";
--      url = "https://git.sagemath.org/sage.git/patch/?h=f79070ddd09fa0ad6b340b097bd8d690a7aa35f0";
--      sha256 = "02wsc3wbp8g8dk5jcjyv18d9v537h3zp5v8lwir46j4na4kj0dlb";
--    })
--
-     # Adapt hashes to new boost version
-     # https://trac.sagemath.org/ticket/22243
-     # (this ticket doesn't only upgrade boost but also avoids this problem in the future)
-diff --git a/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix b/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix
-index 7f4faa8a8b47..3cd37617a393 100644
---- a/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix
-+++ b/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix
-@@ -1,26 +1,35 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pytest
- , pythonOlder
- }:
  
- if !(pythonOlder "3.3") then null else buildPythonPackage rec {
-   pname = "backports.shutil_get_terminal_size";
--  version = "1.0.0";
-+  version = "unstable-2016-02-21";
+   config = mkMerge [
+-    (mkIf (builtins.hasAttr "yarn" config.users.extraUsers ||
+-           builtins.hasAttr "hdfs" config.users.extraUsers ) {
+-      users.extraGroups.hadoop = {
++    (mkIf (builtins.hasAttr "yarn" config.users.users ||
++           builtins.hasAttr "hdfs" config.users.users) {
++      users.groups.hadoop = {
+         gid = config.ids.gids.hadoop;
+       };
+     })
+diff --git a/nixos/modules/services/cluster/hadoop/hdfs.nix b/nixos/modules/services/cluster/hadoop/hdfs.nix
+index 48020e6139cb..a38b6a78d3a5 100644
+--- a/nixos/modules/services/cluster/hadoop/hdfs.nix
++++ b/nixos/modules/services/cluster/hadoop/hdfs.nix
+@@ -62,7 +62,7 @@ with lib;
+     (mkIf (
+         cfg.hdfs.namenode.enabled || cfg.hdfs.datanode.enabled
+     ) {
+-      users.extraUsers.hdfs = {
++      users.users.hdfs = {
+         description = "Hadoop HDFS user";
+         group = "hadoop";
+         uid = config.ids.uids.hdfs;
+diff --git a/nixos/modules/services/cluster/hadoop/yarn.nix b/nixos/modules/services/cluster/hadoop/yarn.nix
+index ce5b04a331c5..5345a2732d7e 100644
+--- a/nixos/modules/services/cluster/hadoop/yarn.nix
++++ b/nixos/modules/services/cluster/hadoop/yarn.nix
+@@ -27,7 +27,7 @@ with lib;
+         cfg.yarn.resourcemanager.enabled || cfg.yarn.nodemanager.enabled
+     ) {
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "713e7a8228ae80341c70586d1cc0a8caa5207346927e23d09dcbcaf18eadec80";
-+  # there have been numerous fixes commited since the initial release.
-+  # Most notably fixing a problem where the backport would always return
-+  # terminal size 0. See https://trac.sagemath.org/ticket/25320#comment:5.
-+  # Unfortunately the maintainer seems inactive and has not responded to
-+  # a request for a new release since 2016:
-+  # https://github.com/chrippa/backports.shutil_get_terminal_size/issues/7
-+  src = fetchFromGitHub {
-+    owner = "chrippa";
-+    repo = "backports.shutil_get_terminal_size";
-+    rev = "159e269450dbf37c3a837f6ea7e628d59acbb96a";
-+    sha256 = "17sgv8vg0xxfdnca45l1mmwwvj29gich5c8kqznnj51kfccch7sg";
-   };
- 
-   checkInputs = [
-     pytest
-   ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "A backport of the get_terminal_size function from Python 3.3’s shutil.";
-     homepage = https://github.com/chrippa/backports.shutil_get_terminal_size;
--    license = with lib.licenses; [ mit ];
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ timokau ];
-   };
--}
-\ No newline at end of file
-+}
+-      users.extraUsers.yarn = {
++      users.users.yarn = {
+         description = "Hadoop YARN user";
+         group = "hadoop";
+         uid = config.ids.uids.yarn;
