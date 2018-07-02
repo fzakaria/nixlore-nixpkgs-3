@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python: grpcio: 1.12.1 -> 1.13.0
-Date: Mon, 02 Jul 2018 14:33:20 +0000
-Message-ID: <42854.c401825752@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jul 2018 14:37:05 +0000
+Message-ID: <42854.c401826917@nixpkgs.nixlore.dev>
 In-Reply-To: <42854@nixpkgs.nixlore.dev>
 References: <42854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42854#issuecomment-401825752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42854#issuecomment-401826917
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42854&attempt_id=5d5c030b-3734-4167-9412-8ae767e2c0b5)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42854&attempt_id=275607e5-c8b6-401c-8ba6-9e25939951a2)
 
 Attempted: python2.pkgs.tensorflow
 
 Partial log (click to expand)
 ```
-unpacking sources
-patching sources
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-building
-installing
-/build/dist /build
-tensorflow-1.7.1-cp27-none-linux_x86_64.whl is not a supported wheel on this platform.
-builder for '/nix/store/1wjqlfz3blga6al72hhfq12iksfz258n-python2.7-tensorflow-1.7.1.drv' failed with exit code 1
-error: build of '/nix/store/1wjqlfz3blga6al72hhfq12iksfz258n-python2.7-tensorflow-1.7.1.drv' failed
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1/lib  /nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1/bin
+patching script interpreter paths in /nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1
+checking for references to /build in /nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1...
+wrapping `/nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1/bin/tensorboard'...
+wrapping `/nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1/bin/saved_model_cli'...
+wrapping `/nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1/bin/freeze_graph'...
+wrapping `/nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1/bin/toco'...
+wrapping `/nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1/bin/toco_from_protos'...
+/nix/store/28958q2nf8q6wv8ss6wrxi0iyjx5s0i0-python2.7-tensorflow-1.7.1
 ```
