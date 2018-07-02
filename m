@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: 52.8.1esr-7.5-1 -> 52.9.0esr-7.5-2
-Date: Mon, 02 Jul 2018 03:30:11 +0000
-Message-ID: <42856.c401662268@nixpkgs.nixlore.dev>
-In-Reply-To: <42856@nixpkgs.nixlore.dev>
-References: <42856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] murmur service: prevent silent launch failure by waiting until network is available
+Date: Mon, 02 Jul 2018 03:41:46 +0000
+Message-ID: <42860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42856#issuecomment-401662268
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42860
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42856&attempt_id=01e21d85-5375-47e5-91a5-e0eec52414a5)
+###### Motivation for this change
 
-Attempted: firefoxPackages.tor-browser
+Since we use an old version of murmur, some bugs are still present:
+https://github.com/mumble-voip/mumble/issues/1629
 
-Partial log (click to expand)
-```
-shrinking /nix/store/hsh64bvyv319dcxlsv2k9kr1jbjp1s6h-tor-browser-unwrapped-7.5.6/lib/firefox-52.9.0/libssl3.so
-shrinking /nix/store/hsh64bvyv319dcxlsv2k9kr1jbjp1s6h-tor-browser-unwrapped-7.5.6/lib/firefox-52.9.0/libsoftokn3.so
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hsh64bvyv319dcxlsv2k9kr1jbjp1s6h-tor-browser-unwrapped-7.5.6/lib  /nix/store/hsh64bvyv319dcxlsv2k9kr1jbjp1s6h-tor-browser-unwrapped-7.5.6/bin
-patching script interpreter paths in /nix/store/hsh64bvyv319dcxlsv2k9kr1jbjp1s6h-tor-browser-unwrapped-7.5.6
-/nix/store/hsh64bvyv319dcxlsv2k9kr1jbjp1s6h-tor-browser-unwrapped-7.5.6/lib/firefox-52.9.0/run-mozilla.sh: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/hsh64bvyv319dcxlsv2k9kr1jbjp1s6h-tor-browser-unwrapped-7.5.6...
-running install tests
-Mozilla Firefox 52.9.0
-/nix/store/hsh64bvyv319dcxlsv2k9kr1jbjp1s6h-tor-browser-unwrapped-7.5.6
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42860
+base-commit: be1461fc0ab29c45c69e7b2c2097c887750e4fe0
