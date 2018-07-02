@@ -1,21 +1,22 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update rspamd
-Date: Mon, 02 Jul 2018 03:01:12 +0000
-Message-ID: <40434.c401658639@nixpkgs.nixlore.dev>
-In-Reply-To: <40434@nixpkgs.nixlore.dev>
-References: <40434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rspamd: 1.6.6 -> 1.7.3
+Date: Mon, 02 Jul 2018 22:00:47 +0000
+Message-ID: <40414.c401951203@nixpkgs.nixlore.dev>
+In-Reply-To: <40414@nixpkgs.nixlore.dev>
+References: <40414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40434#issuecomment-401658639
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40414#issuecomment-401951203
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Status update.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40414&attempt_id=ff8d5494-1082-4688-b254-5aed853746df)
 
-#40418 got merged recently (thanks @7c6f434c and @nbp!) so the first patch in this patchset and  import lines in 87957763d11a3b19b2defdfb99ca9ea4386147b0 are no longer needed.
+Attempted: rspamd
 
-I picked rspamd update to #42858 for convenience in case anyone still wants that (two closed PRs for one, btw. hurry up to claim your prize! etc etc).
-
-I guess the rest is stalled until someone with commit access decides to take interest...
+Partial log (click to expand)
+```
+/nix/store/9msmjqnhfn8hb6888p5xw97ns73k9jw1-rspamd-1.7.3
+```
