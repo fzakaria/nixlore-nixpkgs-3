@@ -1,34 +1,36 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "numkem" <numkem@numkem.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: grpcio: 1.12.1 -> 1.13.0
-Date: Mon, 02 Jul 2018 02:17:46 +0000
-Message-ID: <42854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: grpcio: 1.12.1 -> 1.13.0
+Date: Mon, 02 Jul 2018 02:17:47 +0000
+Message-ID: <42854.patch.edaf428f660b@nixpkgs.nixlore.dev>
+In-Reply-To: <42854@nixpkgs.nixlore.dev>
+References: <42854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42854/commits/edaf428f660b315d752a0b619957d3475cb0826f
 X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-python: grpcio: 1.12.1 -> 1.13.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/grpcio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42854
-base-commit: be1461fc0ab29c45c69e7b2c2097c887750e4fe0
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index 265b631e1125..5e94f8f078c7 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -3,11 +3,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "grpcio";
+-  version = "1.12.1";
++  version = "1.13.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f14faadfd09aa8526536cd2149e274563f45b767fca1736ccc53803a6af3f90e";
++    sha256 = "6324581e215157f0fbe335dff2e21a65b4406db98ac7cca05f1e23b4f510b426";
+   };
+ 
+   propagatedBuildInputs = [ six protobuf ]
