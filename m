@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/69] Libsecurity closure reductions
-Date: Mon, 02 Jul 2018 22:28:09 +0000
-Message-ID: <42887.c401956752@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jul 2018 22:28:12 +0000
+Message-ID: <42887.c401956769@nixpkgs.nixlore.dev>
 In-Reply-To: <42887@nixpkgs.nixlore.dev>
 References: <42887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887#issuecomment-401956752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887#issuecomment-401956769
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42887&attempt_id=68610cc1-2fa5-41f0-9994-6cbc57937283)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42887&attempt_id=46b66900-bea3-4869-b2ee-e885ffd8ec98)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: darwin.security_tool
+The following builds were skipped because they don't evaluate on x86_64-linux: darwin.security_tool
 
 Partial log (click to expand)
 ```
