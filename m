@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocserv: init at 0.12.1
-Date: Mon, 02 Jul 2018 17:06:07 +0000
-Message-ID: <42871.c401870891@nixpkgs.nixlore.dev>
-In-Reply-To: <42871@nixpkgs.nixlore.dev>
-References: <42871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rspamd: 1.6.6 -> 1.7.4
+Date: Mon, 02 Jul 2018 17:11:49 +0000
+Message-ID: <42858.c401872494@nixpkgs.nixlore.dev>
+In-Reply-To: <42858@nixpkgs.nixlore.dev>
+References: <42858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42871#issuecomment-401870891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42858#issuecomment-401872494
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42871&attempt_id=61fe6fe4-185f-4600-9d14-362609597d25)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42858&attempt_id=3799a62e-0869-430c-9957-5a8edb7e0cb2)
 
-Attempted: ocserv
+Attempted: rspamd
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1/bin/occtl
-shrinking /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1/sbin/ocserv
-gzipping man pages under /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1/share/man/
+shrinking /nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3/lib/rspamd/libtorch.so
+shrinking /nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3/lib/rspamd/libTH.so
+shrinking /nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3/lib/rspamd/libTHNN.so
+shrinking /nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3/lib/rspamd/libdecisiontree.so
+gzipping man pages under /nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3/share/man/
 strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1/lib  /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1/bin  /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1/sbin
-patching script interpreter paths in /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1
-/nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1/bin/ocserv-fw: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1...
-moving /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1/sbin/* to /nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1/bin
-/nix/store/s56f1b250nk8jq1149yqyfk6y850p9vx-ocserv-0.12.1
+stripping (with command strip and flags -S) in /nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3/lib  /nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3/bin
+patching script interpreter paths in /nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3
+/nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3/bin/rspamd_stats: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/vawc9a89l53mf05yq0k1910q7dakd99w-perl-5.24.3/bin/perl"
+checking for references to /build in /nix/store/j1m7axmli723zal4ylgny8rq17rkfk3g-rspamd-1.7.3...
 ```
