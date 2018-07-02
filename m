@@ -1,34 +1,58 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/69] buildRustCrate: Set target_os to "macos" on darwin
-Date: Mon, 02 Jul 2018 21:58:01 +0000
-Message-ID: <42887.patch.bdf031dd4f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/69] radare2-cutter: 1.3 -> 1.4
+Date: Mon, 02 Jul 2018 21:58:02 +0000
+Message-ID: <42887.patch.9147ccc1c947@nixpkgs.nixlore.dev>
 In-Reply-To: <42887@nixpkgs.nixlore.dev>
 References: <42887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887/commits/bdf031dd4f1d5296689b01415a22b90f5b1fa228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42887/commits/9147ccc1c94754d3cef98f70aff5af17b79e5f84
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rust compiler uses "macos" as "target_os" conditional on Mac OS[1]
-
-[1] https://github.com/rust-lang/rust/blob/8e7a609e635b728eba65d471c985ab462dc4cfc7/src/librustc_back/target/x86_64_apple_darwin.rs#L29
+Added new required deps, minor org touchup.
 ---
- pkgs/build-support/rust/build-rust-crate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../tools/analysis/radare2-cutter/default.nix   | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/rust/build-rust-crate.nix b/pkgs/build-support/rust/build-rust-crate.nix
-index 8a9a07fd7a8f..4d5fbf1fcbf2 100644
---- a/pkgs/build-support/rust/build-rust-crate.nix
-+++ b/pkgs/build-support/rust/build-rust-crate.nix
-@@ -98,7 +98,7 @@ let makeDeps = dependencies:
-       export CARGO_PKG_AUTHORS="${authors}"
+diff --git a/pkgs/development/tools/analysis/radare2-cutter/default.nix b/pkgs/development/tools/analysis/radare2-cutter/default.nix
+index d1ff712be2d3..a516e6e2a395 100644
+--- a/pkgs/development/tools/analysis/radare2-cutter/default.nix
++++ b/pkgs/development/tools/analysis/radare2-cutter/default.nix
+@@ -1,23 +1,28 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, qmake, pkgconfig, qtbase, qtsvg, radare2 }:
++{ stdenv, fetchFromGitHub
++# nativeBuildInputs
++, qmake, pkgconfig
++# Qt
++, qtbase, qtsvg, qtwebengine
++# buildInputs
++, radare2
++, python3 }:
  
-       export CARGO_CFG_TARGET_ARCH=${buildPlatform.parsed.cpu.name}
--      export CARGO_CFG_TARGET_OS=${buildPlatform.parsed.kernel.name}
-+      export CARGO_CFG_TARGET_OS=${if buildPlatform.isDarwin then "macos" else buildPlatform.parsed.kernel.name}
-       export CARGO_CFG_TARGET_FAMILY="unix"
-       export CARGO_CFG_UNIX=1
-       export CARGO_CFG_TARGET_ENV="gnu"
+ 
+ stdenv.mkDerivation rec {
+   name = "radare2-cutter-${version}";
+-  version = "1.3";
++  version = "1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "radareorg";
+     repo = "cutter";
+     rev = "v${version}";
+-    sha256 = "1z76yz2i9k8mxjk85k2agdj941szdbl2gi66p3dh50878zqavfrr";
++    sha256 = "0wsxb6jfpsmgsigmbnh08j99779bsjz02v6aasqcwl6hwjx0mjfk";
+   };
+ 
+   postUnpack = "export sourceRoot=$sourceRoot/src";
+ 
+-  patchFlags = [ "-p2" ];
+-
+   nativeBuildInputs = [ qmake pkgconfig ];
+-  buildInputs = [ qtbase qtsvg radare2 ];
++  buildInputs = [ qtbase qtsvg qtwebengine radare2 python3 ];
+ 
+   enableParallelBuilding = true;
+ 
