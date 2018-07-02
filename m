@@ -1,15 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nethack: nethack-x11 package created
-Date: Mon, 02 Jul 2018 00:21:03 +0000
-Message-ID: <42766.c401643519@nixpkgs.nixlore.dev>
-In-Reply-To: <42766@nixpkgs.nixlore.dev>
-References: <42766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.1.1 -> 5.1.2
+Date: Mon, 02 Jul 2018 00:54:16 +0000
+Message-ID: <42852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42766#issuecomment-401643519
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42852
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+###### Motivation for this change
+
+ * [Updates dbeaver 5.1.2](https://dbeaver.io/2018/07/01/dbeaver-5-1-2/).
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42852
+base-commit: be1461fc0ab29c45c69e7b2c2097c887750e4fe0
