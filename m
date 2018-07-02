@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse: 4.4.4 -> 5.3.0
-Date: Mon, 02 Jul 2018 09:21:03 +0000
-Message-ID: <35213.c401729416@nixpkgs.nixlore.dev>
-In-Reply-To: <35213@nixpkgs.nixlore.dev>
-References: <35213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Patchwork
+Date: Mon, 02 Jul 2018 19:30:50 +0000
+Message-ID: <35334.c401909588@nixpkgs.nixlore.dev>
+In-Reply-To: <35334@nixpkgs.nixlore.dev>
+References: <35334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35213#issuecomment-401729416
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35334#issuecomment-401909588
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build suitesparse
+Why would [node2nix](https://github.com/svanderburg/node2nix) not work here? Patchwork provides a `package-lock.json` upstream that could probably be used instead of a `yarn.lock` downstream.
