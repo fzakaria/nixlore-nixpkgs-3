@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "dalaing" <dalaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel: 0.13.0 -> 0.15.0
-Date: Tue, 03 Jul 2018 00:11:37 +0000
-Message-ID: <42735.c401974276@nixpkgs.nixlore.dev>
-In-Reply-To: <42735@nixpkgs.nixlore.dev>
-References: <42735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/virtualbox: Adds more options to virtualbox-image.nix
+Date: Tue, 03 Jul 2018 00:14:00 +0000
+Message-ID: <42699.c401974643@nixpkgs.nixlore.dev>
+In-Reply-To: <42699@nixpkgs.nixlore.dev>
+References: <42699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42735#issuecomment-401974276
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42699#issuecomment-401974643
+X-GitHub-Login: dalaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mboes Have you been able to debug this issue? It's blocking me from moving to NixOS as we rely on Bazel 0.14 at work :disappointed:
+Thanks for that feedback - it'll really help guide me in the future when I'm trying to decide between making a PR and maintaining something that maybe only a few people need in my local repos. It's great that moving between those is not a big drama in Nix :)
