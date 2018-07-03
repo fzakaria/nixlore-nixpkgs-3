@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: 3.0.2816 -> 3.2.2840
-Date: Tue, 03 Jul 2018 20:17:11 +0000
-Message-ID: <42936.c402279912@nixpkgs.nixlore.dev>
-In-Reply-To: <42936@nixpkgs.nixlore.dev>
-References: <42936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: enable colors
+Date: Tue, 03 Jul 2018 20:18:08 +0000
+Message-ID: <42932.c402280143@nixpkgs.nixlore.dev>
+In-Reply-To: <42932@nixpkgs.nixlore.dev>
+References: <42932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42936#issuecomment-402279912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42932#issuecomment-402280143
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42936&attempt_id=40a9c0a1-21e3-4871-9d41-5009d7b18759)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42932&attempt_id=8c553fc9-f2b4-4585-864c-d203eb730162)
 
-Attempted: wire-desktop
+Attempted: aws-sdk-cpp
 
 Partial log (click to expand)
 ```
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 36.9M  100 36.9M    0     0  40.6M      0 --:--:-- --:--:-- --:--:-- 40.5M
-copying path '/nix/store/2ymkmr7jakw6lhfmag8r0m22hpxi94hf-libXxf86misc-1.0.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/b67jv1a2imgfzc782qci713lvy00s9fz-xset-1.2.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/hags61lgkv6hr7ymmdlrjvb4vwq072mr-xdg-utils-1.1.2' from 'https://cache.nixos.org'...
-building '/nix/store/vwm8fi15ibqka8bgrpk3543lc1vdzhd8-wire-desktop-3.2.2840.drv'...
-unpacking sources
-installing
-/nix/store/qndgc82hnm05xfin6x1yif4jikq3ga3y-wire-desktop-3.2.2840
+[ 66%] Building CXX object aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/source/model/AvailableCapacity.cpp.o
+[ 66%] Building CXX object aws-cpp-sdk-gamelift/CMakeFiles/aws-cpp-sdk-gamelift.dir/source/model/PlayerSession.cpp.o
+[ 66%] Building CXX object aws-cpp-sdk-sagemaker/CMakeFiles/aws-cpp-sdk-sagemaker.dir/source/model/RecordWrapper.cpp.o
+[ 66%] Building CXX object aws-cpp-sdk-rekognition/CMakeFiles/aws-cpp-sdk-rekognition.dir/source/model/S3Object.cpp.o
+[ 66%] Building CXX object aws-cpp-sdk-storagegateway/CMakeFiles/aws-cpp-sdk-storagegateway.dir/source/model/DeviceiSCSIAttributes.cpp.o
+[ 66%] Building CXX object aws-cpp-sdk-s3/CMakeFiles/aws-cpp-sdk-s3.dir/source/model/GetBucketTaggingRequest.cpp.o
+[ 66%] Building CXX object aws-cpp-sdk-waf-regional/CMakeFiles/aws-cpp-sdk-waf-regional.dir/source/model/CreateSqlInjectionMatchSetRequest.cpp.o
+[ 66%] Building CXX object aws-cpp-sdk-servicecatalog/CMakeFiles/aws-cpp-sdk-servicecatalog.dir/source/model/DescribeProductViewResult.cpp.o
+building of '/nix/store/00aq1vs45as81sf7z57pzscvrnlkrdnj-aws-sdk-cpp-1.4.70.drv' timed out after 3600 seconds
+error: build of '/nix/store/00aq1vs45as81sf7z57pzscvrnlkrdnj-aws-sdk-cpp-1.4.70.drv' failed
 ```
