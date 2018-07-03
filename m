@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shared-mime-info: 1.9 -> 1.10
-Date: Tue, 03 Jul 2018 22:05:20 +0000
-Message-ID: <42948.c402305636@nixpkgs.nixlore.dev>
-In-Reply-To: <42948@nixpkgs.nixlore.dev>
-References: <42948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add `pkgs.haskell.lib.packagesFromDirectory` utility
+Date: Tue, 03 Jul 2018 22:05:30 +0000
+Message-ID: <42923.c402305667@nixpkgs.nixlore.dev>
+In-Reply-To: <42923@nixpkgs.nixlore.dev>
+References: <42923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42948#issuecomment-402305636
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42923#issuecomment-402305667
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42948&attempt_id=b371cd9f-8140-479c-852a-e640da9a9bbb)
+It'd be nice to ignore missing `${name}/${name}.nix` files, so you can have your packages at the base of your megarepo. Maybe that functionality should be behind a predicate function taking `name`s though.
 
-Attempted: shared-mime-info
+If you make the first parameter an attrset pattern, such functionality can be added in the future. Future example:
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/f5hwvy335097p2w7gd4ani6biqwnkkx7-shared-mime-info-1.10
-shrinking /nix/store/f5hwvy335097p2w7gd4ani6biqwnkkx7-shared-mime-info-1.10/bin/update-mime-database
-gzipping man pages under /nix/store/f5hwvy335097p2w7gd4ani6biqwnkkx7-shared-mime-info-1.10/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f5hwvy335097p2w7gd4ani6biqwnkkx7-shared-mime-info-1.10/bin
-patching script interpreter paths in /nix/store/f5hwvy335097p2w7gd4ani6biqwnkkx7-shared-mime-info-1.10
-checking for references to /build in /nix/store/f5hwvy335097p2w7gd4ani6biqwnkkx7-shared-mime-info-1.10...
-/nix/store/f5hwvy335097p2w7gd4ani6biqwnkkx7-shared-mime-info-1.10
-```
+    { directory, ignoreMissing ? false }:
