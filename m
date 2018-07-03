@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: 5.2.12 -> 5.2.14
-Date: Tue, 03 Jul 2018 19:44:20 +0000
-Message-ID: <42934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: 5.2.12 -> 5.2.14
+Date: Tue, 03 Jul 2018 19:44:21 +0000
+Message-ID: <42934.patch.b3a1bdbc1d10@nixpkgs.nixlore.dev>
+In-Reply-To: <42934@nixpkgs.nixlore.dev>
+References: <42934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42934/commits/b3a1bdbc1d106dc6b05ecaba63c64787c6453469
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,22 @@ These checks were done:
 - found 5.2.14 with grep in /nix/store/6lnf0n4i8m2sqclxkw9h7b080a0iqgzl-virtualbox-5.2.14
 - directory tree listing: https://gist.github.com/b73531518eaa837a76b1ab8ec23c6e8a
 - du listing: https://gist.github.com/12cf199326f9d0402c683da129aa988e
-
-
-meta.description for virtualbox is: '"PC emulator"'.
-
-cc @flokli @svanderburg for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b3a1bdbc1d106dc6b05ecaba63c64787c6453469 && nix-shell --pure -I nixpkgs=. -p virtualbox
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42934
-base-commit: d12e7b8d17608bb4415c197eb1c12593cd31b9d2
+ pkgs/applications/virtualization/virtualbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 883cd1c867a1..30db4e91e3e7 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -23,8 +23,8 @@ let
+   # Do not forget to update the hash in ./guest-additions/default.nix!
+   extpack = "4c36d129f17dcab2bb37292022f1b1adfefa5f32a3161b0d5d40784bc8acf4d0";
+   extpackRev = "122591";
+-  main = "0n1lip8lkz4qqq5ml47xldsx41919ncfh060i7yj51bhas604q6s";
+-  version = "5.2.12";
++  main = "0i7ns4zcb9fa5fb29pbfrrvfjhw9gwj9hzkp7qd4rv41lllz2fpf";
++  version = "5.2.14";
+ 
+   # See https://github.com/NixOS/nixpkgs/issues/672 for details
+   extensionPack = requireFile rec {
