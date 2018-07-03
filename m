@@ -1,19 +1,34 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: enable colors
-Date: Tue, 03 Jul 2018 20:14:00 +0000
-Message-ID: <42932.c402279060@nixpkgs.nixlore.dev>
-In-Reply-To: <42932@nixpkgs.nixlore.dev>
-References: <42932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.grpcio-tools: init at 1.13.0
+Date: Tue, 03 Jul 2018 20:14:19 +0000
+Message-ID: <42939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42932#issuecomment-402279060
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42939
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`CLICOLOR_FORCE` is not specific to `cmake` and is meant to affect other programs too, so if we export it we should do this globally (in the stdenv). However, both ways will be visible in nix-shell, which may be as undesirable as hardening was before #28029.
+###### Motivation for this change
 
-> Note that simply running `CLICOLOR_FORCE=1 cmake ...` won't do it, we need to actually export it, so subprocesses can see it.
+The seemingly only [documented](https://grpc.io/docs/tutorials/basic/python.html#generating-client-and-server-code) way of generating python grpc code is via the protoc python module, which is contained in this package.
 
-`export var=val; program` and `var=val program` have exactly the same effect on the program. The only difference is that `export` also sets the variable for the current shell and for future programs.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42939
+base-commit: d12e7b8d17608bb4415c197eb1c12593cd31b9d2
