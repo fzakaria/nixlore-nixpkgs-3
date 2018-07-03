@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dermetfan" <dermetfan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37: fix darwin build
-Date: Tue, 03 Jul 2018 11:28:37 +0000
-Message-ID: <42894.rc199772523@nixpkgs.nixlore.dev>
-In-Reply-To: <42894.rc199644655@nixpkgs.nixlore.dev>
-References: <42894@nixpkgs.nixlore.dev> <42894.rc199644655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
+Date: Tue, 03 Jul 2018 11:54:10 +0000
+Message-ID: <42846.c402128884@nixpkgs.nixlore.dev>
+In-Reply-To: <42846@nixpkgs.nixlore.dev>
+References: <42846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42894#discussion_r199772523
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846#issuecomment-402128884
+X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/3.7/default.nix b/pkgs/development/interpreters/python/cpython/3.7/default.nix
-> @@ -63,6 +63,12 @@ in stdenv.mkDerivation {
->  
->    patches = [
->      ./no-ldconfig.patch
-> +
-> +    # Fixes darwin build.
-> +    (fetchpatch {
-> +      url = https://github.com/LnL7/cpython/commit/6750bb7abfb13775e1bae3143099ead4dea68d6a.patch;
-
-Can you include the link to the pull request as comment, so it is easier to track, when it is merged?
+Tried it, works for me! At last I see the nvidia card in `glxinfo` output. Thanks!
