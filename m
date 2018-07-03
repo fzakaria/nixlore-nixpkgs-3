@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xl2tpd: 1.3.10.1 -> 1.3.12
-Date: Tue, 03 Jul 2018 14:10:45 +0000
-Message-ID: <42914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xl2tpd: 1.3.10.1 -> 1.3.12
+Date: Tue, 03 Jul 2018 14:10:46 +0000
+Message-ID: <42914.patch.69e173dad1ba@nixpkgs.nixlore.dev>
+In-Reply-To: <42914@nixpkgs.nixlore.dev>
+References: <42914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42914/commits/69e173dad1bab16276cdc1b23f0f66b027072f5d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,27 @@ These checks were done:
 - found 1.3.12 with grep in /nix/store/xvvr6zvnn8q3k0021bp74yfql82yp7q1-xl2tpd-1.3.12
 - directory tree listing: https://gist.github.com/9e7e06daf4d57291dbefde0aff0da546
 - du listing: https://gist.github.com/0eb400f5c7f43510ed9dc63f43181d95
-
-
-meta.description for xl2tpd is: '"Layer 2 Tunnelling Protocol Daemon (RFC 2661)"'.
-
-cc @abbradar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 69e173dad1bab16276cdc1b23f0f66b027072f5d && nix-shell --pure -I nixpkgs=. -p xl2tpd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42914
-base-commit: 08895c66c4d1d9d14d0e40e9af2437da7f5348ea
+ pkgs/tools/networking/xl2tpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/xl2tpd/default.nix b/pkgs/tools/networking/xl2tpd/default.nix
+index f34b01fb484a..d86b1613a9a3 100644
+--- a/pkgs/tools/networking/xl2tpd/default.nix
++++ b/pkgs/tools/networking/xl2tpd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xl2tpd-${version}";
+-  version = "1.3.10.1";
++  version = "1.3.12";
+ 
+   src = fetchFromGitHub {
+     owner = "xelerance";
+     repo = "xl2tpd";
+     rev = "v${version}";
+-    sha256 = "0rz31bcjl7na89abn9bj5p3dbgqd6q6xsympzki15axxhyy57qan";
++    sha256 = "0slza1v8qligy8c83j0x3jzb85m9ibjxyyvpwsykrkypav8a6ii1";
+   };
+ 
+   buildInputs = [ libpcap ];
