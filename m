@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xapian: 1.4.5 -> 1.4.7
-Date: Tue, 03 Jul 2018 20:21:32 +0000
-Message-ID: <42940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xapian: 1.4.5 -> 1.4.6
+Date: Tue, 03 Jul 2018 20:21:33 +0000
+Message-ID: <42940.patch.d7007c2ea0b0@nixpkgs.nixlore.dev>
+In-Reply-To: <42940@nixpkgs.nixlore.dev>
+References: <42940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42940/commits/d7007c2ea0b0d02bd0029667600f4fbe7bd402cf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -36,25 +38,18 @@ These checks were done:
 - found 1.4.6 with grep in /nix/store/aj2mvy243pd40qm07xain7psfz2ql9jp-xapian-1.4.6
 - directory tree listing: https://gist.github.com/1a9a8d6ec7eaf0fcf99b2fd3ac78bdde
 - du listing: https://gist.github.com/a62b29d85790d5e9d07055163c257283
-
-
-meta.description for xapian is: '"Search engine library"'.
-
-cc @chaoflow for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout d7007c2ea0b0d02bd0029667600f4fbe7bd402cf && nix-shell --pure -I nixpkgs=. -p xapian
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42940
-base-commit: d12e7b8d17608bb4415c197eb1c12593cd31b9d2
+ pkgs/development/libraries/xapian/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
+index 5dd81af2b1af..5bc347cbaddb 100644
+--- a/pkgs/development/libraries/xapian/default.nix
++++ b/pkgs/development/libraries/xapian/default.nix
+@@ -36,5 +36,5 @@ let
+ in {
+   # xapian-ruby needs 1.2.22 as of 2017-05-06
+   xapian_1_2_22 = generic "1.2.22" "0zsji22n0s7cdnbgj0kpil05a6bgm5cfv0mvx12d8ydg7z58g6r6";
+-  xapian_1_4 = generic "1.4.5" "0axhqrj202hbll9mcx1qdm8gsqj19216w3z02gyjbycxvr9gkdc5";
++  xapian_1_4 = generic "1.4.6" "166qpfq7pvyrj2w2x07v31ypvqg6c2xyvds5sms9h4g2sg0z23hy";
+ }
