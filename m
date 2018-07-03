@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timescaledb: 0.9.2 -> 0.10.0
-Date: Tue, 03 Jul 2018 21:49:36 +0000
-Message-ID: <42947.c402302031@nixpkgs.nixlore.dev>
-In-Reply-To: <42947@nixpkgs.nixlore.dev>
-References: <42947@nixpkgs.nixlore.dev>
+Subject: Re: Require 2FA for all committers
+Date: Tue, 03 Jul 2018 21:54:15 +0000
+Message-ID: <42761.c402303113@nixpkgs.nixlore.dev>
+In-Reply-To: <42761@nixpkgs.nixlore.dev>
+References: <42761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42947#issuecomment-402302031
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42761#issuecomment-402303113
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42947&attempt_id=9adb2a01-9a99-4653-a72c-ccefb2722e5a)
+This is the first time I'm faced with 2FA and I don't know what to expect. Common sense suggests that I should not enable it for my main account because it will either (1) decrease my security (if I'll be able to log in without the password with the second factor, e.g. in case I have lost my password or my email), or (2) be able to lock me out even though I am still in possession of the password and the email, or (3) have no effect on security but decrease convenience. Therefore I have created a new account, @orivej-nixos, with 2FA. @grahamc, could you make it a member of @NixOS?
 
-Attempted: timescaledb
-
-Partial log (click to expand)
-```
--- Installing: /nix/store/a2xgm8f82a4q6fphp9bgf4b3wnjs1nj5-timescaledb-0.10.0/lib/timescaledb.so
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/a2xgm8f82a4q6fphp9bgf4b3wnjs1nj5-timescaledb-0.10.0
-shrinking /nix/store/a2xgm8f82a4q6fphp9bgf4b3wnjs1nj5-timescaledb-0.10.0/lib/timescaledb.so
-shrinking /nix/store/a2xgm8f82a4q6fphp9bgf4b3wnjs1nj5-timescaledb-0.10.0/lib/timescaledb-0.10.0.so
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a2xgm8f82a4q6fphp9bgf4b3wnjs1nj5-timescaledb-0.10.0/lib
-patching script interpreter paths in /nix/store/a2xgm8f82a4q6fphp9bgf4b3wnjs1nj5-timescaledb-0.10.0
-checking for references to /build in /nix/store/a2xgm8f82a4q6fphp9bgf4b3wnjs1nj5-timescaledb-0.10.0...
-/nix/store/a2xgm8f82a4q6fphp9bgf4b3wnjs1nj5-timescaledb-0.10.0
-```
+P.S. My computer is the only device that I trust, and I also don't want to depend on the second factor that I can not backup and restore, or that is a separate physical object. Luckily GitHub has let me enable 2FA on the computer alone. Even `zbar` was not necessary: on the screen with QR code it asks if you can not scan the image and want to type the code instead; I ran `oathtool --totp -b the_code` and pasted the output into the browser. That pleased GitHub.
