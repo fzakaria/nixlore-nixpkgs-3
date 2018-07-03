@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: 1.3.4 -> 1.3.5
-Date: Tue, 03 Jul 2018 14:09:18 +0000
-Message-ID: <42913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: 1.3.4 -> 1.3.5
+Date: Tue, 03 Jul 2018 14:09:19 +0000
+Message-ID: <42913.patch.e0cb36ee6e6d@nixpkgs.nixlore.dev>
+In-Reply-To: <42913@nixpkgs.nixlore.dev>
+References: <42913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42913/commits/e0cb36ee6e6df686a77e3d7ac4f8f9a20630deca
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,25 +30,24 @@ These checks were done:
 - found 1.3.5 with grep in /nix/store/mqycyp5dkhcim84pq99kfqqf8s9k6bhp-zstd-1.3.5
 - directory tree listing: https://gist.github.com/c9f5f3b1ec0cb8753eaf906c1ca70238
 - du listing: https://gist.github.com/8cbddaa36df0d9e2c76ebcecdf78cec0
-
-
-meta.description for zstd is: '"Zstandard real-time compression algorithm"'.
-
-cc @orivej for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e0cb36ee6e6df686a77e3d7ac4f8f9a20630deca && nix-shell --pure -I nixpkgs=. -p zstd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42913
-base-commit: 08895c66c4d1d9d14d0e40e9af2437da7f5348ea
+ pkgs/tools/compression/zstd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index 8fa2d181de5e..edb771b5b3ec 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -4,10 +4,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zstd-${version}";
+-  version = "1.3.4";
++  version = "1.3.5";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "090ba7dnv5z2v4vlb8b275b0n7cqsdzjqvr3b6a0w65z13mgy2nw";
++    sha256 = "0fpv8k16s14g0r552mhbh0mkr716cqy41d2znyrvks6qfphkgir4";
+     rev = "v${version}";
+     repo = "zstd";
+     owner = "facebook";
