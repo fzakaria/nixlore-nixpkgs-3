@@ -1,15 +1,27 @@
-From: "mlieberman85" <mlieberman85@users.noreply.github.com>
+From: "fragamus" <fragamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: On Mac allowUnfree doesn't work
-Date: Tue, 03 Jul 2018 00:45:05 +0000
-Message-ID: <42900.closed.1530578705@nixpkgs.nixlore.dev>
-In-Reply-To: <42900@nixpkgs.nixlore.dev>
-References: <42900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add bliss package
+Date: Tue, 03 Jul 2018 00:55:38 +0000
+Message-ID: <42897.rc199658712@nixpkgs.nixlore.dev>
+In-Reply-To: <42897.rc199645582@nixpkgs.nixlore.dev>
+References: <42897@nixpkgs.nixlore.dev> <42897.rc199645582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42900
-X-GitHub-Login: mlieberman85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42897#discussion_r199658712
+X-GitHub-Login: fragamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/science/math/bliss/default.nix b/pkgs/applications/science/math/bliss/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    url = "http://scip.zib.de/download/bugfixes/scip-5.0.1/bliss-0.73.patch";
+> +    sha256 = "815868d6586bcd49ff3c28e14ccb536d38b2661151088fe08187c13909c5dab0";
+> +  };
+> +  src = [ blissSrc blissPatch ];
+> +
+> +  nativeBuildInputs = [ unzip doxygen ];
+> +
+> +  unpackCmd = ''
+
+done
