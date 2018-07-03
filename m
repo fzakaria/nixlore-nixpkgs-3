@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.grpcio-tools: init at 1.13.0
-Date: Tue, 03 Jul 2018 20:27:49 +0000
-Message-ID: <42939.c402282673@nixpkgs.nixlore.dev>
-In-Reply-To: <42939@nixpkgs.nixlore.dev>
-References: <42939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: 3.0.2816 -> 3.2.2840
+Date: Tue, 03 Jul 2018 20:27:53 +0000
+Message-ID: <42936.c402282692@nixpkgs.nixlore.dev>
+In-Reply-To: <42936@nixpkgs.nixlore.dev>
+References: <42936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42939#issuecomment-402282673
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42936#issuecomment-402282692
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.grpcio-tools python3.pkgs.grpcio-tools
+@ryantm Yeah, please do. :+1:
