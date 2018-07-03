@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] you-get: 0.4.1077 -> 0.4.1099
-Date: Tue, 03 Jul 2018 20:29:17 +0000
-Message-ID: <42942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] you-get: 0.4.1077 -> 0.4.1099
+Date: Tue, 03 Jul 2018 20:29:18 +0000
+Message-ID: <42942.patch.17b480941d19@nixpkgs.nixlore.dev>
+In-Reply-To: <42942@nixpkgs.nixlore.dev>
+References: <42942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42942/commits/17b480941d1997322bc1f58e5772223bee486e68
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,29 @@ These checks were done:
 - found 0.4.1099 with grep in /nix/store/fbylh0d2jn5306sn6grzn15c5cb5wi7b-you-get-0.4.1099
 - directory tree listing: https://gist.github.com/10a8076f36d5cef1644b16df703b91bd
 - du listing: https://gist.github.com/bff762c6ef186599bdcac2f64b255ccf
-
-
-meta.description for you-get is: '"A tiny command line utility to download media contents from the web"'.
-
-cc @ryneeverett for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 17b480941d1997322bc1f58e5772223bee486e68 && nix-shell --pure -I nixpkgs=. -p you-get
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42942
-base-commit: d12e7b8d17608bb4415c197eb1c12593cd31b9d2
+ pkgs/tools/misc/you-get/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/you-get/default.nix b/pkgs/tools/misc/you-get/default.nix
+index bfce454473ad..e9cd23f5bbc4 100644
+--- a/pkgs/tools/misc/you-get/default.nix
++++ b/pkgs/tools/misc/you-get/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonApplication rec {
+   pname = "you-get";
+-  version = "0.4.1077";
++  version = "0.4.1099";
+ 
+   # Tests aren't packaged, but they all hit the real network so
+   # probably aren't suitable for a build environment anyway.
+@@ -10,7 +10,7 @@ buildPythonApplication rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1qf4n1zgbr533a0qbxp8548f25jwqdwfl42gi5dyfhm4f1y1jk1a";
++    sha256 = "1z9zhxv2vgbb20hgjiksyqm2zglwq71azbp27na1779hbqc467ik";
+   };
+ 
+   meta = with stdenv.lib; {
