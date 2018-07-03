@@ -1,41 +1,82 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] pythonPackages.cvxopt: fix transient test failure
-Date: Tue, 03 Jul 2018 15:19:56 +0000
-Message-ID: <42918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.cvxopt: fix transient test error
+Date: Tue, 03 Jul 2018 15:19:57 +0000
+Message-ID: <42918.patch.b9ea36e38b97@nixpkgs.nixlore.dev>
+In-Reply-To: <42918@nixpkgs.nixlore.dev>
+References: <42918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42918/commits/b9ea36e38b973911403c75fd3eed2243c279780d
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-For some reason after the openblas 3.0.1 update
-(c8ed322b04bd1777c5f5ae6d06820983d6859b49), cvxopt fails to build with
-the pinned glpk. Removing that dependency override fixes that. Its not
-very pretty because now sage depends on 2 different glpk versions. But
-it should be enough until the next glpk update, which will make the glpk
-pinning unnecessary (https://trac.sagemath.org/ticket/24824).
-
-I have really no clue how a minor version update in openblas made the build (test) of cvxopt fail, but who understands computers anymore anyhow...
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See https://github.com/cvxopt/cvxopt/issues/122 for more info.
 ---
+ .../python-modules/cvxopt/default.nix         | 28 +++++++++++++++++--
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42918
-base-commit: fec309aee46c7faa53fd05fcab5e2dcc1bd03f05
+diff --git a/pkgs/development/python-modules/cvxopt/default.nix b/pkgs/development/python-modules/cvxopt/default.nix
+index e17bd38da02b..9cd50d129010 100644
+--- a/pkgs/development/python-modules/cvxopt/default.nix
++++ b/pkgs/development/python-modules/cvxopt/default.nix
+@@ -1,9 +1,13 @@
+-{ lib
++{ stdenv
++, lib
++, symlinkJoin
+ , buildPythonPackage
+ , fetchPypi
+ , isPyPy
+ , python
+ , openblasCompat # build segfaults with regular openblas
++, liblapack # not openblas's lapack because of https://github.com/cvxopt/cvxopt/issues/122
++, gfortran
+ , suitesparse
+ , glpk ? null
+ , gsl ? null
+@@ -13,6 +17,23 @@
+ , withFftw ? true
+ }:
+ 
++let
++  # cvxopt expects the blas provider and the lapack provider to have the same
++  # prefix
++  library_dirs = symlinkJoin {
++    name = "openblas-liblapack-join";
++    paths = [
++      openblasCompat
++      liblapack
++      # needs to be in the same prefix if liblapack is used
++      # not needed for openblas
++      # FIXME revert to openblas once https://github.com/cvxopt/cvxopt/issues/122
++      # is fixed. This symlinkJoin won't be needed anymore then.
++      # Also set doCheck = true then.
++      gfortran.cc.lib
++    ];
++  };
++in
+ buildPythonPackage rec {
+   pname = "cvxopt";
+   version = "1.2.0";
+@@ -27,9 +48,9 @@ buildPythonPackage rec {
+   # similar to Gsl, glpk, fftw there is also a dsdp interface
+   # but dsdp is not yet packaged in nixpkgs
+   preConfigure = ''
+-    export CVXOPT_BLAS_LIB_DIR=${openblasCompat}/lib
++    export CVXOPT_BLAS_LIB_DIR=${library_dirs}/lib
+     export CVXOPT_BLAS_LIB=openblas
+-    export CVXOPT_LAPACK_LIB=openblas
++    export CVXOPT_LAPACK_LIB=${if stdenv.isAarch64 then "openblas" else "lapack"} # aarch64 can't build lapack
+     export CVXOPT_SUITESPARSE_LIB_DIR=${suitesparse}/lib
+     export CVXOPT_SUITESPARSE_INC_DIR=${suitesparse}/include
+   '' + lib.optionalString withGsl ''
+@@ -46,6 +67,7 @@ buildPythonPackage rec {
+     export CVXOPT_FFTW_INC_DIR=${fftw.dev}/include
+   '';
+ 
++  doCheck = ! stdenv.isAarch64; # https://github.com/cvxopt/cvxopt/issues/122
+   checkPhase = ''
+     ${python.interpreter} -m unittest discover -s tests
+   '';
