@@ -1,10 +1,12 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: enable colors
-Date: Tue, 03 Jul 2018 19:09:14 +0000
-Message-ID: <42932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: enable colors
+Date: Tue, 03 Jul 2018 19:09:15 +0000
+Message-ID: <42932.patch.2d85ddc0381b@nixpkgs.nixlore.dev>
+In-Reply-To: <42932@nixpkgs.nixlore.dev>
+References: <42932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42932/commits/2d85ddc0381b97ecc9ad83a3a46ed54f3a9ab37d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +18,22 @@ so colors will be disabled in all cases, even when you build with
 `nix-build` and see the lines scrolling by in your terminal.
 
 To have colors we therefore need to force it to use them with the
-dedicated env var. Note that simply running `CLICOLOR_FORCE=1 cmake ...`
-won't do it, we need to actually `export` it, so subprocesses can see
-it.
-
-I used `aws-sdk-cpp` to test it on (note that if you run cmake from this PR, it will first take a while to compile cmake itself, which will still be uncolored).
-
-###### Motivation for this change
-Colors can be very useful to quickly spot errors/warnings in a build. Here is a recording of a comparison of a build with and without colors: https://asciinema.org/a/WNDtvyeRH5cDmq0EqiZrpN5M0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+dedicated CLICOLOR_FORCE env var for supported programs. This is somewhat of a
+standard, see https://bixense.com/clicolors/
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42932
-base-commit: f7138342cb5b6278fbb59ea4cd647c2c00e3c53d
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index dce715a6a53e..4750eae55728 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -203,6 +203,8 @@ rec {
+             ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
+             ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
+ 
++          CLICOLOR_FORCE = 1;
++
+         } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != []) {
+           NIX_HARDENING_ENABLE = enabledHardeningOptions;
+         } // lib.optionalAttrs (outputs' != [ "out" ]) {
