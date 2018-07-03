@@ -2,14 +2,14 @@ From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Mouse not configurable on plasma 5.13
 Date: Tue, 03 Jul 2018 12:37:18 +0000
-Message-ID: <42548.c402141076@nixpkgs.nixlore.dev>
+Message-ID: <42548.closed.1530621438@nixpkgs.nixlore.dev>
 In-Reply-To: <42548@nixpkgs.nixlore.dev>
 References: <42548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42548#issuecomment-402141076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42548
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*That* did it! You're an absolute star.
+Closed.
