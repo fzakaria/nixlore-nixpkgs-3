@@ -1,12 +1,12 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python37: fix darwin build
-Date: Tue, 03 Jul 2018 00:00:39 +0000
-Message-ID: <42894.rc199652410@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jul 2018 00:02:19 +0000
+Message-ID: <42894.rc199652611@nixpkgs.nixlore.dev>
 In-Reply-To: <42894.rc199644655@nixpkgs.nixlore.dev>
 References: <42894@nixpkgs.nixlore.dev> <42894.rc199644655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42894#discussion_r199652410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42894#discussion_r199652611
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = https://github.com/LnL7/cpython/commit/6750bb7abfb13775e1bae3143099ead4dea68d6a.patch;
 
-Thanks, I have found the issue: https://bugs.python.org/issue34027
+And the PR: https://github.com/python/cpython/pull/8056
