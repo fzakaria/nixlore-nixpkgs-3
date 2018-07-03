@@ -1,56 +1,34 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python37: apply distutils patch
-Date: Tue, 03 Jul 2018 17:31:30 +0000
-Message-ID: <42925.patch.ea08cf9e6c0d@nixpkgs.nixlore.dev>
-In-Reply-To: <42925@nixpkgs.nixlore.dev>
-References: <42925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.72.0 -> 0.75.0
+Date: Tue, 03 Jul 2018 17:37:04 +0000
+Message-ID: <42926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42925/commits/ea08cf9e6c0d77c08dfc557b61270a9559f8eddc
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42926
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/python/cpython/3.7/default.nix     | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/python/cpython/3.7/default.nix b/pkgs/development/interpreters/python/cpython/3.7/default.nix
-index 410d07ebc61c..329851b5d650 100644
---- a/pkgs/development/interpreters/python/cpython/3.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/3.7/default.nix
-@@ -39,6 +39,8 @@ let
-     ++ optionals x11Support [ tcl tk libX11 xproto ]
-     ++ optionals stdenv.isDarwin [ CF configd ];
- 
-+  hasDistutilsCxxPatch = !(stdenv.cc.isGNU or false);
-+
- in stdenv.mkDerivation {
-   name = "python3-${version}";
-   pythonVersion = majorVersion;
-@@ -63,6 +65,15 @@ in stdenv.mkDerivation {
- 
-   patches = [
-     ./no-ldconfig.patch
-+  ] ++ optionals hasDistutilsCxxPatch [
-+    # Fix for http://bugs.python.org/issue1222585
-+    # Upstream distutils is calling C compiler to compile C++ code, which
-+    # only works for GCC and Apple Clang. This makes distutils to call C++
-+    # compiler when needed.
-+    (fetchpatch {
-+      url = "https://bugs.python.org/file47669/python-3.8-distutils-C++.patch";
-+      sha256 = "0s801d7ww9yrk6ys053jvdhl0wicbznx08idy36f1nrrxsghb3ii";
-+    })
-   ];
- 
-   postPatch = ''
-@@ -147,7 +158,7 @@ in stdenv.mkDerivation {
-   passthru = let
-     pythonPackages = callPackage ../../../../../top-level/python-packages.nix {python=self; overrides=packageOverrides;};
-   in rec {
--    inherit libPrefix sitePackages x11Support;
-+    inherit libPrefix sitePackages x11Support hasDistutilsCxxPatch;
-     executable = "${libPrefix}m";
-     buildEnv = callPackage ../../wrapper.nix { python = self; inherit (pythonPackages) requiredPythonModules; };
-     withPackages = import ../../with-packages.nix { inherit buildEnv pythonPackages;};
+Using newer version at work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42926
+base-commit: 208091b31bcb15d948e2141460953e6f0ea08f5e
