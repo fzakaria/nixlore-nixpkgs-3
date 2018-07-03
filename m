@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wire-desktop: 3.0.2816 -> 3.2.2840
-Date: Tue, 03 Jul 2018 19:59:55 +0000
-Message-ID: <42936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wire-desktop: 3.0.2816 -> 3.2.2840
+Date: Tue, 03 Jul 2018 19:59:56 +0000
+Message-ID: <42936.patch.b49af362b932@nixpkgs.nixlore.dev>
+In-Reply-To: <42936@nixpkgs.nixlore.dev>
+References: <42936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42936/commits/b49af362b9325fb3e624e4a78347a20c0745ff1b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,29 @@ These checks were done:
 - found 3.2.2840 with grep in /nix/store/qndgc82hnm05xfin6x1yif4jikq3ga3y-wire-desktop-3.2.2840
 - directory tree listing: https://gist.github.com/9724515d03ac348f92ec0701106f6e26
 - du listing: https://gist.github.com/a0c0accb589376c0d37ce8b100e9105f
-
-
-meta.description for wire-desktop is: '"A modern, secure messenger"'.
-
-cc @worldofpeace for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b49af362b9325fb3e624e4a78347a20c0745ff1b && nix-shell --pure -I nixpkgs=. -p wire-desktop
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42936
-base-commit: d12e7b8d17608bb4415c197eb1c12593cd31b9d2
+ .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index 87dddff4bd05..ba9ef9c3dc30 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -39,7 +39,7 @@ let
+     xorg.libxcb
+   ];
+ 
+-  version = "3.0.2816";
++  version = "3.2.2840";
+ 
+   plat = {
+     "i686-linux" = "i386";
+@@ -48,7 +48,7 @@ let
+ 
+   sha256 = {
+     "i686-linux" = "1ds807j1b8dk9hrnzbg4g9mvn44abw24pxrqns9ai62mh3hvi65p";
+-    "x86_64-linux" = "13pyyp2c8q0v0ni2hzh2jnbd3i96q68314glbmy4kyh7vm9427lc";
++    "x86_64-linux" = "0qp9ms94smnm7k47b0n0jdzvnm1b7gj25hyinsfc6lghrb6jqw3r";
+   }.${stdenv.system};
+ 
+ in
