@@ -1,20 +1,21 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Gabriel Gonzalez" <gabriel@awakenetworks.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add `pkgs.haskell.lib.packagesFromDirectory` utility
-Date: Tue, 03 Jul 2018 16:35:37 +0000
-Message-ID: <42923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Add `pkgs.haskell.lib.readDirectory` utility
+Date: Tue, 03 Jul 2018 16:35:38 +0000
+Message-ID: <42923.patch.e57fd11bb4c7@nixpkgs.nixlore.dev>
+In-Reply-To: <42923@nixpkgs.nixlore.dev>
+References: <42923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42923/commits/e57fd11bb4c74ac858184611240f295ab7043d52
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This adds a `readDirectory` utility that can be used to "slurp" a directory
 full of `cabal2nix`-generated files and transform them into a Haskell package
 override set.  The main use of this is so that users don't have to write:
+
 ```
 { overrides = self: super: {
     foo = self.callPackage ./path/to/foo.nix { };
@@ -25,11 +26,14 @@ override set.  The main use of this is so that users don't have to write:
   };
 }
 ```
+
 Instead, they can write:
+
 ```
 { overrides = pkgs.haskell.lib.readDirectory ./path/to;
 }
 ```
+
 This is a an alternative to `packageSourceOverrides` which primarily addresses
 the following use cases:
 
@@ -38,22 +42,35 @@ the following use cases:
 * The default `cabal2nix` invocation used by `packageSourceOverrides`
   does not use the desired `cabal2nix` flags
 * The user wants to avoid the use of import-from-derivation
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/lib.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42923
-base-commit: 208091b31bcb15d948e2141460953e6f0ea08f5e
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index fb1302f60ea5..8a5ed7d4e948 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -382,4 +382,23 @@ rec {
+           allPkgconfigDepends;
+       };
+ 
++  # Utility to convert a directory full of `cabal2nix`-generated files into a
++  # package override set
++  #
++  # readDirectory : Directory -> HaskellPackageOverrideSet
++  readDirectory =
++    directory:
++
++    self: super:
++      let
++        haskellPaths = builtins.attrNames (builtins.readDir directory);
++
++        toKeyVal = file: {
++          name  = builtins.replaceStrings [ ".nix" ] [ "" ] file;
++
++          value = self.callPackage (directory + "/${file}") { };
++        };
++
++      in
++        builtins.listToAttrs (map toKeyVal haskellPaths);
+ }
