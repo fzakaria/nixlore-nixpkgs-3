@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse not configurable on plasma 5.13
-Date: Tue, 03 Jul 2018 11:15:54 +0000
-Message-ID: <42548.c402115723@nixpkgs.nixlore.dev>
-In-Reply-To: <42548@nixpkgs.nixlore.dev>
-References: <42548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Improve import handling
+Date: Tue, 03 Jul 2018 12:23:09 +0000
+Message-ID: <42269.merged.1530620589@nixpkgs.nixlore.dev>
+In-Reply-To: <42269@nixpkgs.nixlore.dev>
+References: <42269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42548#issuecomment-402115723
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42269
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One more random idea, could you execute `kbuildsycoca5` and see if that changes something?
+Merged into master as 54da29274fd648e0d21756a0427b880c05918126.
