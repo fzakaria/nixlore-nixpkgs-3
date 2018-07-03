@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kamilc" <kamilc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: 2.0.0 -> 2.1.0
-Date: Tue, 03 Jul 2018 08:34:02 +0000
-Message-ID: <42731.c402057731@nixpkgs.nixlore.dev>
-In-Reply-To: <42731@nixpkgs.nixlore.dev>
-References: <42731@nixpkgs.nixlore.dev>
+Subject: Re: Linking problem when trying to install blas-hs Haskell package
+Date: Tue, 03 Jul 2018 09:06:13 +0000
+Message-ID: <42780.c402067008@nixpkgs.nixlore.dev>
+In-Reply-To: <42780@nixpkgs.nixlore.dev>
+References: <42780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42731#issuecomment-402057731
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42780#issuecomment-402067008
+X-GitHub-Login: kamilc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42731&attempt_id=350253ac-9950-430f-9323-15ae2d06229a)
+Update:
 
-Attempted: keybase
+I noticed that the `libblas.so` doesn't export the `cblas_*` symbols:
 
-Partial log (click to expand)
+```bash
+$ nm -g /nix/store/6j28cb5b114fxj7x7wpwv8mdbiqxq1fj-blas-3.8.0/lib/libblas.so | grep cblas
+
+$
 ```
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-checking for references to /build in /nix/store/5s9msigp71wm51adcpr2mn56zwgypf15-keybase-2.1.0...
-/nix/store/z6hy8jliwnpkyasjbsrdsbbbs4r5343m-keybase-2.1.0-bin
-```
+
+When I do `cabal install blas-hs -fopenblas` instead (in an environment with `openblas` pulled in and the `LD_LIBRARY_PATH` including the `${openblas}/lib`) - it compiles and installs just fine.
