@@ -1,105 +1,49 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "mlieberman85" <mlieberman85@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbot: 1.1.1 -> 1.2.0
-Date: Tue, 03 Jul 2018 00:29:52 +0000
-Message-ID: <42899.patch.21414ecfc35e@nixpkgs.nixlore.dev>
-In-Reply-To: <42899@nixpkgs.nixlore.dev>
-References: <42899@nixpkgs.nixlore.dev>
+Subject: On Mac allowUnfree doesn't work
+Date: Tue, 03 Jul 2018 00:44:44 +0000
+Message-ID: <42900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42899/commits/21414ecfc35e6c89cea48d18d1f32200422432ed
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42900
+X-GitHub-Login: mlieberman85
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/buildbot/default.nix          |  4 ++--
- .../tools/build-managers/buildbot/plugins.nix          | 10 +++++-----
- .../tools/build-managers/buildbot/worker.nix           |  4 ++--
- 3 files changed, 9 insertions(+), 9 deletions(-)
+## Issue description
+Tried to install vscode via `nix-shell -p vscode` after putting `nixpkgs.config.allowUnfree = true;` in `~/.config/nixpkgs/config.nix` on mac and it still gives me an error.
 
-diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
-index ed73d26768a4..3729abfe247d 100644
---- a/pkgs/development/tools/build-managers/buildbot/default.nix
-+++ b/pkgs/development/tools/build-managers/buildbot/default.nix
-@@ -14,11 +14,11 @@ let
-   package = pythonPackages.buildPythonApplication rec {
-     name = "${pname}-${version}";
-     pname = "buildbot";
--    version = "1.1.1";
-+    version = "1.2.0";
- 
-     src = pythonPackages.fetchPypi {
-       inherit pname version;
--      sha256 = "1vcmanx3ma3cfyiddjcmsnx6qmxd3m5blqax04rcsiq2zq4dmzir";
-+      sha256 = "02gwmls8kgm6scy36hdy0bg645zs1pxlrgwkcn79wrl7cfmabcbv";
-     };
- 
-     buildInputs = with pythonPackages; [
-diff --git a/pkgs/development/tools/build-managers/buildbot/plugins.nix b/pkgs/development/tools/build-managers/buildbot/plugins.nix
-index c8a12c192647..430cdee3ca8c 100644
---- a/pkgs/development/tools/build-managers/buildbot/plugins.nix
-+++ b/pkgs/development/tools/build-managers/buildbot/plugins.nix
-@@ -11,7 +11,7 @@
- 
-     src = pythonPackages.fetchPypi {
-       inherit pname version format;
--      sha256 = "01v9w8iy9q6fwrmz6db7fanjixax7whn74k67bj0czrbjjkpfzvb";
-+      sha256 = "001kxjcyn5sxiq7m1izy4djj7alw6qpgaid4f518s9xgm4a8hwcb";
-     };
- 
-     meta = with stdenv.lib; {
-@@ -29,7 +29,7 @@
- 
-     src = pythonPackages.fetchPypi {
-       inherit pname version;
--      sha256 = "1cwxkzpgwzk9b361rj980bbnmhzzsr46pgf94zqpg3na8xm6hpwj";
-+      sha256 = "11p9l9r9rh8cq0ihzjcdxfbi55n7inbsz45zqq67rkvqn5nhj5b6";
-     };
- 
-     propagatedBuildInputs = with pythonPackages; [ buildbot-pkg ];
-@@ -49,7 +49,7 @@
- 
-     src = pythonPackages.fetchPypi {
-       inherit pname version;
--      sha256 = "0ival58f50128315d0nck63pzya2zm7q6hvgmxfbjl0my8il9p2l";
-+      sha256 = "1yx63frfpbvwy4hfib1psyq5ad0wysyzfrla8d7lgbdaip021wzw";
-     };
- 
-     propagatedBuildInputs = with pythonPackages; [ buildbot-pkg ];
-@@ -69,7 +69,7 @@
- 
-     src = pythonPackages.fetchPypi {
-       inherit pname version;
--      sha256 = "0jiwfb699nqbmpcm88y187ig4ha6p7d4v98mjwa9blhm54dk8kh1";
-+      sha256 = "06my75hli3w1skdkx1qz6zqw2wckanhrcvlqm4inylj9v9pcrgv6";
-     };
- 
-     propagatedBuildInputs = with pythonPackages; [ buildbot-pkg ];
-@@ -89,7 +89,7 @@
- 
-     src = pythonPackages.fetchPypi {
-       inherit pname version;
--      sha256 = "00mfn24gbwr2p3n7nsijzv949l7hiksiafhma18nnh40r8f4l5f2";
-+      sha256 = "073gz44fa5k1p8k46k0ld9gg16j8zdj6sc297qfyqpiw28ybhc5s";
-     };
- 
-     propagatedBuildInputs = with pythonPackages; [ buildbot-pkg ];
-diff --git a/pkgs/development/tools/build-managers/buildbot/worker.nix b/pkgs/development/tools/build-managers/buildbot/worker.nix
-index b1cfb6aeaf2f..968411ca9cc5 100644
---- a/pkgs/development/tools/build-managers/buildbot/worker.nix
-+++ b/pkgs/development/tools/build-managers/buildbot/worker.nix
-@@ -3,11 +3,11 @@
- pythonPackages.buildPythonApplication (rec {
-   name = "${pname}-${version}";
-   pname = "buildbot-worker";
--  version = "1.1.1";
-+  version = "1.2.0";
- 
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "02xfzlcy3cnvc3cmpl9gs6209a3qm71yz5pahbws9jcyhv6fbrrm";
-+    sha256 = "0lcaga16zf75aa6ckl9ahjbrs3n3bw7nj6m8g03n77873cgh94x4";
-   };
- 
-   buildInputs = with pythonPackages; [ setuptoolsTrial mock ];
+
+### Steps to reproduce
+
+```
+nix-shell -p vscode
+error: Package ‘vscode-1.24.0’ in /nix/store/gjlj6v7q9kwjp03gplv3f5v12dkfaznf-nixpkgs-18.09pre144939.14a9ca27e69/nixpkgs/pkgs/applications/editors/vscode/default.nix:88 has an unfree license (‘unfree’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+```
+
+```cat ~/.config/nixpkgs/config.nix
+{ nixpkgs.config.allowUnfree = true; }
+```
+
+
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 16.7.0, macOS 10.12.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(michaellieberman): `""`
+ - channels(root): `"nixpkgs-18.09pre144939.14a9ca27e69"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42900
