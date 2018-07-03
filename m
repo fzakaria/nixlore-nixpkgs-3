@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spidermonkey_52: 52.8.1 -> 52.9.0
-Date: Tue, 03 Jul 2018 22:35:12 +0000
-Message-ID: <42957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spidermonkey_52: 52.8.1 -> 52.9.0
+Date: Tue, 03 Jul 2018 22:35:13 +0000
+Message-ID: <42957.patch.bde450a275f5@nixpkgs.nixlore.dev>
+In-Reply-To: <42957@nixpkgs.nixlore.dev>
+References: <42957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42957/commits/bde450a275f552a7e4a5509930c1b7e44999afd1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 52.9.0 with grep in /nix/store/sxcxd6f05aqpiw7jgrpyi8qmgxjy2r4x-spidermonkey-52.9.0
 - directory tree listing: https://gist.github.com/6e6d8bcfc14e1e59028ad1397d75fce1
 - du listing: https://gist.github.com/f69575b0d92d2b3ffec1c4dda0afa0e6
-
-
-meta.description for spidermonkey_52 is: '"Mozilla's JavaScript engine written in C/C++"'.
-
-cc @abbradar for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout bde450a275f552a7e4a5509930c1b7e44999afd1 && nix-shell --pure -I nixpkgs=. -p spidermonkey_52
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42957
-base-commit: 01e7d0a8f4257ca9854ab5b9863932700392aef5
+ pkgs/development/interpreters/spidermonkey/52.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/52.nix b/pkgs/development/interpreters/spidermonkey/52.nix
+index 2a10caec3af8..bfbc48e753b7 100644
+--- a/pkgs/development/interpreters/spidermonkey/52.nix
++++ b/pkgs/development/interpreters/spidermonkey/52.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, fetchpatch, autoconf213, pkgconfig, perl, python2, zip, which, readline, icu, zlib, nspr }:
+ 
+ let
+-  version = "52.8.1";
++  version = "52.9.0";
+ in stdenv.mkDerivation rec {
+   name = "spidermonkey-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
+-    sha256 = "0yyg9405y19n22x1gybyl7vp6zglbl5h749rsvgv9bm4x5zlnys8";
++    sha256 = "1mlx34fgh1kaqamrkl5isf0npch3mm6s4lz3jsjb7hakiijhj7f0";
+   };
+ 
+   buildInputs = [ readline icu zlib nspr ];
