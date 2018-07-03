@@ -1,25 +1,21 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37: fix darwin build
-Date: Tue, 03 Jul 2018 00:02:19 +0000
-Message-ID: <42894.rc199652611@nixpkgs.nixlore.dev>
-In-Reply-To: <42894.rc199644655@nixpkgs.nixlore.dev>
-References: <42894@nixpkgs.nixlore.dev> <42894.rc199644655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/virtualbox: Adds more options to virtualbox-image.nix
+Date: Tue, 03 Jul 2018 00:07:18 +0000
+Message-ID: <42699.r133814290@nixpkgs.nixlore.dev>
+In-Reply-To: <42699@nixpkgs.nixlore.dev>
+References: <42699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42894#discussion_r199652611
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42699#pullrequestreview-133814290
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/3.7/default.nix b/pkgs/development/interpreters/python/cpython/3.7/default.nix
-> @@ -63,6 +63,12 @@ in stdenv.mkDerivation {
->  
->    patches = [
->      ./no-ldconfig.patch
-> +
-> +    # Fixes darwin build.
-> +    (fetchpatch {
-> +      url = https://github.com/LnL7/cpython/commit/6750bb7abfb13775e1bae3143099ead4dea68d6a.patch;
+Approved.
 
-And the PR: https://github.com/python/cpython/pull/8056
+I'm always a bit worried about cost vs. benefit of adding options. The cost is that a NixOS system takes longer to evaluate, and every single option contributes to that (I think it's about linear in the amount of options). The benefit is how many people actually end up using these options and finding them useful.
+
+That said, I think these option are alright, I would be complaining more if it were [over 1000 options](https://github.com/NixOS/nixpkgs/pull/27958).
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
