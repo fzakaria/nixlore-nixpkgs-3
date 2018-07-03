@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 2.2.128100.0627 -> 2.2.128200.0702
-Date: Tue, 03 Jul 2018 16:54:53 +0000
-Message-ID: <42922.c402224154@nixpkgs.nixlore.dev>
-In-Reply-To: <42922@nixpkgs.nixlore.dev>
-References: <42922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGitHub: make owner and repo accessible
+Date: Tue, 03 Jul 2018 16:58:42 +0000
+Message-ID: <42771.c402225357@nixpkgs.nixlore.dev>
+In-Reply-To: <42771@nixpkgs.nixlore.dev>
+References: <42771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42922#issuecomment-402224154
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42771#issuecomment-402225357
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42922&attempt_id=03d80564-64e5-4ee4-8d1e-ec86de1111d8)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: zoom-us
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Can we also merge this into staging? nixpkgs-update uses both master and staging.
