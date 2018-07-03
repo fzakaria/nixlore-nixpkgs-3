@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_52: 52.8.1 -> 52.9.0
-Date: Tue, 03 Jul 2018 22:50:35 +0000
-Message-ID: <42957.c402313909@nixpkgs.nixlore.dev>
-In-Reply-To: <42957@nixpkgs.nixlore.dev>
-References: <42957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multimc: create compatibility symlink to fix desktop icon (18.03)
+Date: Tue, 03 Jul 2018 22:53:01 +0000
+Message-ID: <42847.rc199970712@nixpkgs.nixlore.dev>
+In-Reply-To: <42847.rc199969081@nixpkgs.nixlore.dev>
+References: <42847@nixpkgs.nixlore.dev> <42847.rc199969081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42957#issuecomment-402313909
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42847#discussion_r199970712
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42957&attempt_id=2942886b-0ab6-4778-89bb-985a89284892)
+> diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
+> @@ -18,7 +18,16 @@ in stdenv.mkDerivation rec {
+>    enableParallelBuilding = true;
+>  
+>    postInstall = ''
+> +    mkdir -p $out/share/{applications,pixmaps}
+> +    cp ../application/resources/multimc/scalable/multimc.svg $out/share/pixmaps
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: spidermonkey_52
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Stuff for like apps like this with pixmaps... with java? Idk :joy:
