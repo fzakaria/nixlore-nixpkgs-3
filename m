@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell generic-builder: Yet more cross fixes
-Date: Tue, 03 Jul 2018 19:48:44 +0000
-Message-ID: <42247.c402272745@nixpkgs.nixlore.dev>
-In-Reply-To: <42247@nixpkgs.nixlore.dev>
-References: <42247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeradius : added service to module-list
+Date: Tue, 03 Jul 2018 20:07:24 +0000
+Message-ID: <42394.c402277455@nixpkgs.nixlore.dev>
+In-Reply-To: <42394@nixpkgs.nixlore.dev>
+References: <42394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42247#issuecomment-402272745
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42394#issuecomment-402277455
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer Starting the builds now...
+Thank you ! (and sorry for forgetting this in the first place...)
