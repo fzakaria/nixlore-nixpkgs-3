@@ -1,56 +1,31 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.generators.toPlist: add floats
-Date: Tue, 03 Jul 2018 20:04:14 +0000
-Message-ID: <42938.patch.dc72e8ac0614@nixpkgs.nixlore.dev>
-In-Reply-To: <42938@nixpkgs.nixlore.dev>
-References: <42938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.12 -> 5.2.14
+Date: Tue, 03 Jul 2018 20:04:23 +0000
+Message-ID: <42934.c402276644@nixpkgs.nixlore.dev>
+In-Reply-To: <42934@nixpkgs.nixlore.dev>
+References: <42934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42938/commits/dc72e8ac06146f3a9c364628274e5bd4ecfc9221
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42934#issuecomment-402276644
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix now supports floats & we can pretty easily map them to Plist’s
-<real></real> type. Note that I am unsure how this affects older
-version of Nix that may or may not have builtins.isFloat available.
-Make sure this satisfies minver.nix’s "1.11" requirement.
----
- lib/generators.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42934&attempt_id=e1392f93-2fa9-4265-a4a4-dbe5b20a21c6)
 
-diff --git a/lib/generators.nix b/lib/generators.nix
-index 073bb6982e14..aa6759087031 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -177,13 +177,15 @@ rec {
- 
-   # PLIST handling
-   toPlist = {}: v: let
--    expr = ind: x: with builtins;
--      if isNull x then "" else
--      if isBool x then bool ind x else
--      if isInt x then int ind x else
-+    isFloat = builtins.isFloat or (x: false);
-+    expr = ind: x:  with builtins;
-+      if isNull x   then "" else
-+      if isBool x   then bool ind x else
-+      if isInt x    then int ind x else
-       if isString x then str ind x else
--      if isList x then list ind x else
--      if isAttrs x then attrs ind x else
-+      if isList x   then list ind x else
-+      if isAttrs x  then attrs ind x else
-+      if isFloat x  then float ind x else
-       abort "generators.toPlist: should never happen (v = ${v})";
- 
-     literal = ind: x: ind + x;
-@@ -192,6 +194,7 @@ rec {
-     int = ind: x: literal ind "<integer>${toString x}</integer>";
-     str = ind: x: literal ind "<string>${x}</string>";
-     key = ind: x: literal ind "<key>${x}</key>";
-+    float = ind: x: literal ind "<real>${toString x}</real>";
- 
-     indent = ind: expr "\t${ind}";
- 
+The following builds were skipped because they don't evaluate on aarch64-linux: virtualbox
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
