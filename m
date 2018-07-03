@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timescaledb: 0.9.2 -> 0.10.0
-Date: Tue, 03 Jul 2018 21:24:47 +0000
-Message-ID: <42947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timescaledb: 0.9.2 -> 0.10.0
+Date: Tue, 03 Jul 2018 21:24:48 +0000
+Message-ID: <42947.patch.0e7b1061412a@nixpkgs.nixlore.dev>
+In-Reply-To: <42947@nixpkgs.nixlore.dev>
+References: <42947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42947/commits/0e7b1061412a77b3671be7e126cd0f6b8b5c67d0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,29 @@ These checks were done:
 - found 0.10.0 with grep in /nix/store/sv9qspk21icjj0dwxbxk3bw2ajiri0q9-timescaledb-0.10.0
 - directory tree listing: https://gist.github.com/e9fa16bf38e29fc2095d01c1928588d2
 - du listing: https://gist.github.com/38ff49484388b53b9b213bc2df6bc57f
-
-
-meta.description for timescaledb is: '"Scales PostgreSQL for time-series data via automatic partitioning across time and space"'.
-
-cc @volth for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 0e7b1061412a77b3671be7e126cd0f6b8b5c67d0 && nix-shell --pure -I nixpkgs=. -p timescaledb
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42947
-base-commit: 75a1104b27148adf4ffa1e5ceaf355206cc541cc
+ pkgs/servers/sql/postgresql/timescaledb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/timescaledb/default.nix b/pkgs/servers/sql/postgresql/timescaledb/default.nix
+index ce298cb2745d..bea4e1a07170 100644
+--- a/pkgs/servers/sql/postgresql/timescaledb/default.nix
++++ b/pkgs/servers/sql/postgresql/timescaledb/default.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "timescaledb-${version}";
+-  version = "0.9.2";
++  version = "0.10.0";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ postgresql ];
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     owner  = "timescale";
+     repo   = "timescaledb";
+     rev    = "refs/tags/${version}";
+-    sha256 = "1zgyd407skqbsw2zj3l9hixwlisnj82yb6hbq5khjg9k0ifvvgyp";
++    sha256 = "19vj6gz6mm9g05l3qgxvj652hr9s5yynybbsfrqkxbkg25ziwv7l";
+   };
+ 
+   # Fix the install phase which tries to install into the pgsql extension dir,
