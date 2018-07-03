@@ -1,84 +1,31 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 2.2.128100.0627 -> 2.2.128200.0702
-Date: Tue, 03 Jul 2018 16:30:40 +0000
-Message-ID: <42922.patch.5668c80b4710@nixpkgs.nixlore.dev>
-In-Reply-To: <42922@nixpkgs.nixlore.dev>
-References: <42922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauche: 0.9.5 -> 0.9.6
+Date: Tue, 03 Jul 2018 16:33:08 +0000
+Message-ID: <42919.c402217875@nixpkgs.nixlore.dev>
+In-Reply-To: <42919@nixpkgs.nixlore.dev>
+References: <42919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42922/commits/5668c80b471002b1335044bc9eceefda5db74799
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42919#issuecomment-402217875
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/zoom-us/default.nix    | 31 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 7 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42919&attempt_id=feb78ba1-bf8b-4957-adfc-b04a377dd494)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 2f08e8af6c90..98beced062a4 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -1,16 +1,22 @@
- { stdenv, fetchurl, system, makeWrapper, makeDesktopItem, autoPatchelfHook
--, dbus, glib, libGL, libX11, libXfixes, libuuid, libxcb, procps
--, qtbase, qtdeclarative, qtlocation, qtquickcontrols2, qtscript
--, qtwebchannel, qtwebengine
-+# Dynamic libraries
-+, dbus, glib, libGL, libX11, libXfixes, libuuid, libxcb, qtbase, qtdeclarative
-+, qtlocation, qtquickcontrols2, qtscript, qtwebchannel, qtwebengine
-+# Runtime
-+, libjpeg_turbo, pciutils, procps
-+, pulseaudioSupport ? true, libpulseaudio ? null
- }:
- 
-+assert pulseaudioSupport -> libpulseaudio != null;
-+
- let
-+  inherit (stdenv.lib) concatStringsSep makeBinPath optional optionalString;
- 
--  version = "2.2.128100.0627";
-+  version = "2.2.128200.0702";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
--      sha256 = "1x98zhs75c22x58zj4vzk8gb9yr7a9hfkbiqhjp5jrvccgz6ncin";
-+      sha256 = "0n9kyj94bj35gbpwiz4kq7hc8pwfqwnfqf003g4c8gx5pda3g56w";
-     };
-   };
- 
-@@ -24,11 +30,17 @@ in stdenv.mkDerivation {
-   buildInputs = [
-     dbus glib libGL libX11 libXfixes libuuid libxcb qtbase qtdeclarative
-     qtlocation qtquickcontrols2 qtscript qtwebchannel qtwebengine
-+    libjpeg_turbo pciutils procps
-   ];
- 
-+  runtimeDependencies = optional pulseaudioSupport libpulseaudio;
-+
-+  # Don't remove runtimeDependencies from RPATH via patchelf --shrink-rpath
-+  dontPatchELF = true;
-+
-   installPhase =
-     let
--      files = stdenv.lib.concatStringsSep " " [
-+      files = concatStringsSep " " [
-         "*.pcm"
-         "*.png"
-         "ZXMPPROOT.cer"
-@@ -52,8 +64,13 @@ in stdenv.mkDerivation {
- 
-       cp -ar ${files} $packagePath
- 
-+      # TODO Patch this somehow; tries to dlopen './libturbojpeg.so' from cwd
-+      ln -s $(readlink -e "${libjpeg_turbo.out}/lib/libturbojpeg.so") $packagePath/libturbojpeg.so
-+
-       makeWrapper $packagePath/zoom $out/bin/zoom-us \
--        --prefix PATH : "${procps}/bin"
-+        --prefix PATH : "${makeBinPath [ pciutils procps ]}" \
-+        --set QSG_INFO 1 \
-+        --run "cd $packagePath"
- 
-       runHook postInstall
-     '';
+Attempted: gauche
+
+Partial log (click to expand)
+```
+shrinking /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib/gauche-0.9/0.9.6/aarch64-unknown-linux-gnu/gauche--parameter.so
+shrinking /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib/gauche-0.9/0.9.6/aarch64-unknown-linux-gnu/gauche--dictionary.so
+shrinking /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib/gauche-0.9/0.9.6/aarch64-unknown-linux-gnu/gauche--sequence.so
+shrinking /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib/gauche-0.9/0.9.6/aarch64-unknown-linux-gnu/gauche--collection.so
+gzipping man pages under /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib  /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/bin
+patching script interpreter paths in /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6
+checking for references to /build in /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6...
+/nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6
+```
