@@ -1,17 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Require 2FA for all committers
-Date: Tue, 03 Jul 2018 21:54:15 +0000
-Message-ID: <42761.c402303113@nixpkgs.nixlore.dev>
-In-Reply-To: <42761@nixpkgs.nixlore.dev>
-References: <42761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 18.4 -> 18.5
+Date: Tue, 03 Jul 2018 21:55:31 +0000
+Message-ID: <42946.c402303414@nixpkgs.nixlore.dev>
+In-Reply-To: <42946@nixpkgs.nixlore.dev>
+References: <42946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42761#issuecomment-402303113
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42946#issuecomment-402303414
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the first time I'm faced with 2FA and I don't know what to expect. Common sense suggests that I should not enable it for my main account because it will either (1) decrease my security (if I'll be able to log in without the password with the second factor, e.g. in case I have lost my password or my email), or (2) be able to lock me out even though I am still in possession of the password and the email, or (3) have no effect on security but decrease convenience. Therefore I have created a new account, @orivej-nixos, with 2FA. @grahamc, could you make it a member of @NixOS?
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42946&attempt_id=df23c67c-fe55-4842-92f9-3dbeaf2bdb6c)
 
-P.S. My computer is the only device that I trust, and I also don't want to depend on the second factor that I can not backup and restore, or that is a separate physical object. Luckily GitHub has let me enable 2FA on the computer alone. Even `zbar` was not necessary: on the screen with QR code it asks if you can not scan the image and want to type the code instead; I ran `oathtool --totp -b the_code` and pasted the output into the browser. That pleased GitHub.
+Attempted: snd
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ck9g40g2m3r08g352y9irj80cljn33rq-snd-18.5
+shrinking /nix/store/ck9g40g2m3r08g352y9irj80cljn33rq-snd-18.5/bin/snd
+gzipping man pages under /nix/store/ck9g40g2m3r08g352y9irj80cljn33rq-snd-18.5/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ck9g40g2m3r08g352y9irj80cljn33rq-snd-18.5/bin
+patching script interpreter paths in /nix/store/ck9g40g2m3r08g352y9irj80cljn33rq-snd-18.5
+checking for references to /build in /nix/store/ck9g40g2m3r08g352y9irj80cljn33rq-snd-18.5...
+/nix/store/ck9g40g2m3r08g352y9irj80cljn33rq-snd-18.5
+```
