@@ -1,21 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/virtualbox: Adds more options to virtualbox-image.nix
-Date: Tue, 03 Jul 2018 00:07:18 +0000
-Message-ID: <42699.r133814290@nixpkgs.nixlore.dev>
-In-Reply-To: <42699@nixpkgs.nixlore.dev>
-References: <42699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel: 0.13.0 -> 0.15.0
+Date: Tue, 03 Jul 2018 00:11:37 +0000
+Message-ID: <42735.c401974276@nixpkgs.nixlore.dev>
+In-Reply-To: <42735@nixpkgs.nixlore.dev>
+References: <42735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42699#pullrequestreview-133814290
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42735#issuecomment-401974276
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm always a bit worried about cost vs. benefit of adding options. The cost is that a NixOS system takes longer to evaluate, and every single option contributes to that (I think it's about linear in the amount of options). The benefit is how many people actually end up using these options and finding them useful.
-
-That said, I think these option are alright, I would be complaining more if it were [over 1000 options](https://github.com/NixOS/nixpkgs/pull/27958).
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+@mboes Have you been able to debug this issue? It's blocking me from moving to NixOS as we rely on Bazel 0.14 at work :disappointed:
