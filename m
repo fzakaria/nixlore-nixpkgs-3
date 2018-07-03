@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaws: 2.0.5 -> 2.0.6
-Date: Tue, 03 Jul 2018 21:15:06 +0000
-Message-ID: <42945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaws: 2.0.5 -> 2.0.6
+Date: Tue, 03 Jul 2018 21:15:07 +0000
+Message-ID: <42945.patch.fff21f417f36@nixpkgs.nixlore.dev>
+In-Reply-To: <42945@nixpkgs.nixlore.dev>
+References: <42945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42945/commits/fff21f417f3679f988930ea972d70a951343c379
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 2.0.6 with grep in /nix/store/vc5va0app2hqsv6521jp8xgqdx2pzpl9-yaws-2.0.6
 - directory tree listing: https://gist.github.com/7cf8f0c6f8d5415c26e238c51d662ef6
 - du listing: https://gist.github.com/6966b688f7264a9be53bbb606d4b7852
-
-
-meta.description for yaws is: '"A high performance HTTP 1.1 server in Erlang"'.
-
-cc @cillianderoiste @the-kenny for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout fff21f417f3679f988930ea972d70a951343c379 && nix-shell --pure -I nixpkgs=. -p yaws
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42945
-base-commit: 75a1104b27148adf4ffa1e5ceaf355206cc541cc
+ pkgs/servers/http/yaws/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/yaws/default.nix b/pkgs/servers/http/yaws/default.nix
+index aae4589ebbe8..5f92fbf2c03f 100644
+--- a/pkgs/servers/http/yaws/default.nix
++++ b/pkgs/servers/http/yaws/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "yaws-${version}";
+-  version = "2.0.5";
++  version = "2.0.6";
+ 
+   src = fetchurl {
+     url = "http://yaws.hyber.org/download/${name}.tar.gz";
+-    sha256 = "00bnvf26xlhm3v3c6jzk5kcdk8jkwr1gbd2f4h329lyrpjsx30my";
++    sha256 = "03nh97g7smsgm6sw5asssmlq7zgx6y2gnn7jn0lv2x5mkf5nzyb9";
+   };
+ 
+   # The tarball includes a symlink yaws -> yaws-1.95, which seems to be
