@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strongswan: 5.6.3 -> 5.7.0dr4
-Date: Tue, 03 Jul 2018 22:20:21 +0000
-Message-ID: <42955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strongswan: 5.6.3 -> 5.7.0dr4
+Date: Tue, 03 Jul 2018 22:20:22 +0000
+Message-ID: <42955.patch.8ba7da0020e3@nixpkgs.nixlore.dev>
+In-Reply-To: <42955@nixpkgs.nixlore.dev>
+References: <42955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42955/commits/8ba7da0020e3d3bcb7c5892df62374ee37cd7ef8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,23 +29,25 @@ These checks were done:
 - found 5.7.0dr4 with grep in /nix/store/52jdz7hryg6c456kaclq6h0qnl9sa6q1-strongswan-5.7.0dr4
 - directory tree listing: https://gist.github.com/85f1facf7ebb1a2d288648fd26f8e9df
 - du listing: https://gist.github.com/660d0001d664d530a661ceeec8fbe578
-
-
-meta.description for strongswan is: '"OpenSource IPsec-based VPN Solution"'.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8ba7da0020e3d3bcb7c5892df62374ee37cd7ef8 && nix-shell --pure -I nixpkgs=. -p strongswan
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42955
-base-commit: 6e98661a8939c090ac49aa1dfc3c9b10d23b8c47
+ pkgs/tools/networking/strongswan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+index 74405a472f8a..24764e24570c 100644
+--- a/pkgs/tools/networking/strongswan/default.nix
++++ b/pkgs/tools/networking/strongswan/default.nix
+@@ -16,11 +16,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "strongswan-${version}";
+-  version = "5.6.3";
++  version = "5.7.0dr4";
+ 
+   src = fetchurl {
+     url = "https://download.strongswan.org/${name}.tar.bz2";
+-    sha256 = "095zg7h7qwsc456sqgwb1lhhk29ac3mk5z9gm6xja1pl061driy3";
++    sha256 = "0hvgcxb45va6df7daqvspq3fci3ww92n0xvqkrvk7gwniv10fqx6";
+   };
+ 
+   dontPatchELF = true;
