@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urh: 2.1.1 -> 2.2.2
-Date: Tue, 03 Jul 2018 19:05:25 +0000
-Message-ID: <42931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urh: 2.1.1 -> 2.2.2
+Date: Tue, 03 Jul 2018 19:05:26 +0000
+Message-ID: <42931.patch.271980cec3cb@nixpkgs.nixlore.dev>
+In-Reply-To: <42931@nixpkgs.nixlore.dev>
+References: <42931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42931/commits/271980cec3cbc4c2b951ca2ad22f2676f024e56f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,27 @@ These checks were done:
 - found 2.2.2 with grep in /nix/store/v7164xfx4b3rgbfx064wd3m6dk0fyp8n-urh-2.2.2
 - directory tree listing: https://gist.github.com/81386656453f8d5f0c949b53d0839bb3
 - du listing: https://gist.github.com/04e2f4b58a606d8685287a855fe578b5
-
-
-meta.description for urh is: '"Universal Radio Hacker: investigate wireless protocols like a boss"'.
-
-cc @fpletz for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 271980cec3cbc4c2b951ca2ad22f2676f024e56f && nix-shell --pure -I nixpkgs=. -p urh
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42931
-base-commit: 208091b31bcb15d948e2141460953e6f0ea08f5e
+ pkgs/applications/misc/urh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/urh/default.nix b/pkgs/applications/misc/urh/default.nix
+index cf461c498c1c..7bf9aca029b9 100644
+--- a/pkgs/applications/misc/urh/default.nix
++++ b/pkgs/applications/misc/urh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "urh-${version}";
+-  version = "2.1.1";
++  version = "2.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jopohl";
+     repo = "urh";
+     rev = "v${version}";
+-    sha256 = "1n8nkrydic2zkglz9hyrf28np3v42b4xwia068b29szivr9fmnrn";
++    sha256 = "0ncvfl5iyngw3lr2g7awpskrrld6y0x7w0xyp827lcr7x73fvqgp";
+   };
+ 
+   buildInputs = [ hackrf rtl-sdr ];
