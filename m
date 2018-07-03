@@ -1,17 +1,28 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] pythonPackages.cvxopt: fix transient test failure
-Date: Tue, 03 Jul 2018 17:10:54 +0000
-Message-ID: <42918.c402229052@nixpkgs.nixlore.dev>
-In-Reply-To: <42918@nixpkgs.nixlore.dev>
-References: <42918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Idris: Wrap with IDRIS_CC
+Date: Tue, 03 Jul 2018 17:23:03 +0000
+Message-ID: <42855.rc199889136@nixpkgs.nixlore.dev>
+In-Reply-To: <42855.patch.636cd3cba96d@nixpkgs.nixlore.dev>
+References: <42855@nixpkgs.nixlore.dev> <42855.patch.636cd3cba96d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42918#issuecomment-402229052
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42855#discussion_r199889136
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick update: This is a transient test failure of cvxopt and apparently was introduced by (my) commit 156e910b6d2dc09923187574e1a33b08c7a69940, "pythonPackages.cvxopt: 1.1.7 -> 1.1.9" in which I also added glpk, gsl and fftw support. One of those is probably responsible, maybe https://github.com/cvxopt/cvxopt/issues/120 is relevant (I basically only read the title).
+> diff --git a/pkgs/development/idris-modules/idris-wrapper.nix b/pkgs/development/idris-modules/idris-wrapper.nix
+> @@ -1,14 +1,12 @@
+> [...]
+> -  meta.platforms = idris.meta.platforms;
+>    postBuild = ''
+>      wrapProgram $out/bin/idris \
+> -      --suffix PATH : ${ stdenv.lib.makeBinPath path } \
+> -      --suffix LIBRARY_PATH : ${stdenv.lib.makeLibraryPath lib}
+> -      '';
+> -  }
+> +      --run 'export IDRIS_CC=''${IDRIS_CC:-${lib.getBin gcc}/bin/gcc}' \
 
-I don't have any time to continue right now. So in case anybody else feels like it, go ahead.
+Can we use `makeWrapper`'s `--set` parameter here? See:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L16
