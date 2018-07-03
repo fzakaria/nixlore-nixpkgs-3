@@ -1,54 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.matrix-client: 0.2.0 -> 0.3.2
-Date: Tue, 03 Jul 2018 14:27:25 +0000
-Message-ID: <42915.patch.705e11de2ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <42915@nixpkgs.nixlore.dev>
-References: <42915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: 1.3.4 -> 1.3.5
+Date: Tue, 03 Jul 2018 14:28:40 +0000
+Message-ID: <42913.c402177205@nixpkgs.nixlore.dev>
+In-Reply-To: <42913@nixpkgs.nixlore.dev>
+References: <42913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42915/commits/705e11de2ce3874d0fc8449959d4d759957aadeb
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42913#issuecomment-402177205
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/matrix-client/default.nix       | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42913&attempt_id=276dc45a-909e-4ffc-94a2-2f1270d30687)
 
-diff --git a/pkgs/development/python-modules/matrix-client/default.nix b/pkgs/development/python-modules/matrix-client/default.nix
-index 34ec95b866f5..19c4baca8b29 100644
---- a/pkgs/development/python-modules/matrix-client/default.nix
-+++ b/pkgs/development/python-modules/matrix-client/default.nix
-@@ -2,26 +2,22 @@
- , buildPythonPackage
- , fetchPypi
- , requests
--, tox, pytest, flake8, responses
-+, pytest, pytestrunner, responses
- }:
- 
- buildPythonPackage rec {
--  pname = "matrix-client";
--  version = "0.2.0";
-+  pname = "matrix_client";
-+  version = "0.3.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b96e87adf1bc2270166b2a4cff1320d2ef283779ea8b3c4edd0d9051fc7b7924";
-+    sha256 = "1mgjd0ymf9mvqjkvgx3xjhxap7rzdmpa21wfy0cxbw2xcswcrqyw";
-   };
- 
--  checkInputs = [ tox pytest flake8 responses ];
-+  checkInputs = [ pytest pytestrunner responses ];
- 
-   propagatedBuildInputs = [ requests ];
- 
--  checkPhase = ''
--    pytest
--  '';
--
-   meta = with stdenv.lib; {
-     description = "Matrix Client-Server SDK";
-     homepage = https://github.com/matrix-org/matrix-python-sdk;
+Attempted: zstd
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/private/tmp/nix-build-zstd-1.3.5.drv-0/source/programs'
+post-installation fixup
+gzipping man pages under /nix/store/l62q7xhyc4alaxm7blkqbgh6syyj94q4-zstd-1.3.5/share/man/
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/l62q7xhyc4alaxm7blkqbgh6syyj94q4-zstd-1.3.5/lib  /nix/store/l62q7xhyc4alaxm7blkqbgh6syyj94q4-zstd-1.3.5/bin
+patching script interpreter paths in /nix/store/l62q7xhyc4alaxm7blkqbgh6syyj94q4-zstd-1.3.5
+/nix/store/l62q7xhyc4alaxm7blkqbgh6syyj94q4-zstd-1.3.5/bin/zstdgrep: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
+/nix/store/l62q7xhyc4alaxm7blkqbgh6syyj94q4-zstd-1.3.5/bin/zstdless: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
+/nix/store/l62q7xhyc4alaxm7blkqbgh6syyj94q4-zstd-1.3.5/lib/libzstd.1.3.5.dylib: fixing dylib
+/nix/store/l62q7xhyc4alaxm7blkqbgh6syyj94q4-zstd-1.3.5
+```
