@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3 distutils patch maintenance
-Date: Tue, 03 Jul 2018 19:51:49 +0000
-Message-ID: <42925.c402273583@nixpkgs.nixlore.dev>
-In-Reply-To: <42925@nixpkgs.nixlore.dev>
-References: <42925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urh: 2.1.1 -> 2.2.2
+Date: Tue, 03 Jul 2018 19:52:02 +0000
+Message-ID: <42931.c402273629@nixpkgs.nixlore.dev>
+In-Reply-To: <42931@nixpkgs.nixlore.dev>
+References: <42931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42925#issuecomment-402273583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42931#issuecomment-402273629
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42925&attempt_id=66067322-9047-44fc-85e0-fe92a7269f63)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42931&attempt_id=2876e498-b0e9-458c-ab49-c1ad36df70db)
 
-Attempted: python36
+The following builds were skipped because they don't evaluate on x86_64-darwin: urh
 
 Partial log (click to expand)
 ```
-/nix/store/9lfxy10hwpnip3xs6vx8xnjhwryx1mr8-python3-3.6.6
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
