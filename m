@@ -1,25 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37: fix darwin build
-Date: Tue, 03 Jul 2018 17:30:04 +0000
-Message-ID: <42894.rc199891399@nixpkgs.nixlore.dev>
-In-Reply-To: <42894.rc199644655@nixpkgs.nixlore.dev>
-References: <42894@nixpkgs.nixlore.dev> <42894.rc199644655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3 distutils patch maintenance
+Date: Tue, 03 Jul 2018 17:31:28 +0000
+Message-ID: <42925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42894#discussion_r199891399
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42925
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/3.7/default.nix b/pkgs/development/interpreters/python/cpython/3.7/default.nix
-> @@ -63,6 +63,12 @@ in stdenv.mkDerivation {
->  
->    patches = [
->      ./no-ldconfig.patch
-> +
-> +    # Fixes darwin build.
-> +    (fetchpatch {
-> +      url = https://github.com/LnL7/cpython/commit/6750bb7abfb13775e1bae3143099ead4dea68d6a.patch;
+###### Motivation for this change
 
-I opened this in preparation of https://github.com/NixOS/nixpkgs/pull/42777, it's not urgent until that's merged. I'll update it with the relevant information when upstream makes a decision.
+Fix https://github.com/NixOS/nixpkgs/pull/39576#issuecomment-402054301
+cc @vcunat
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42925
+base-commit: d6aa506e3baa3565eb375bbf8a4e68c3e3134ec9
