@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stellarium: 0.18.0 -> 0.18.1
-Date: Tue, 03 Jul 2018 21:45:55 +0000
-Message-ID: <42949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stellarium: 0.18.0 -> 0.18.1
+Date: Tue, 03 Jul 2018 21:45:56 +0000
+Message-ID: <42949.patch.095fc4b98e84@nixpkgs.nixlore.dev>
+In-Reply-To: <42949@nixpkgs.nixlore.dev>
+References: <42949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42949/commits/095fc4b98e848f17450fe4c1dc62c2ddf2c77a40
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 0.18.1 with grep in /nix/store/2c607ylvxs69nbr99ly1bgcb0bbk47xf-stellarium-0.18.1
 - directory tree listing: https://gist.github.com/dd98359fb1214ae24bd70e291c1bc33d
 - du listing: https://gist.github.com/67baedda5ffc1ad0aa064239cb503c2b
-
-
-meta.description for stellarium is: '"Free open-source planetarium"'.
-
-cc @peti @ma27 for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 095fc4b98e848f17450fe4c1dc62c2ddf2c77a40 && nix-shell --pure -I nixpkgs=. -p stellarium
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42949
-base-commit: 6e98661a8939c090ac49aa1dfc3c9b10d23b8c47
+ pkgs/applications/science/astronomy/stellarium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index 945294c556f4..111608126718 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -6,13 +6,13 @@
+ 
+ mkDerivation rec {
+   name = "stellarium-${version}";
+-  version = "0.18.0";
++  version = "0.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Stellarium";
+     repo = "stellarium";
+     rev = "v${version}";
+-    sha256 = "11rh4gan8bhqb2n6a94g773drbq4ffii7aqjwxv97r036579azb2";
++    sha256 = "0srwi08azzzayf50dr4dr1zcdcc8hwribzv7xvb7hbp6xp51c813";
+   };
+ 
+   nativeBuildInputs = [ cmake perl ];
