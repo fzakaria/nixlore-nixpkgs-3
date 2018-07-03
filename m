@@ -1,61 +1,31 @@
-From: "Manuel Mendez" <mmendez534@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackaes.grpcio-tools: init at 1.13.0
-Date: Tue, 03 Jul 2018 20:14:20 +0000
-Message-ID: <42939.patch.dd8bc360494f@nixpkgs.nixlore.dev>
-In-Reply-To: <42939@nixpkgs.nixlore.dev>
-References: <42939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.12 -> 5.2.14
+Date: Tue, 03 Jul 2018 20:14:24 +0000
+Message-ID: <42934.c402279164@nixpkgs.nixlore.dev>
+In-Reply-To: <42934@nixpkgs.nixlore.dev>
+References: <42934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42939/commits/dd8bc360494f0d1ef0d35a42be186a01c2c3bec8
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42934#issuecomment-402279164
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/grpcio-tools/default.nix   | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/grpcio-tools/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42934&attempt_id=e2f36d60-cffb-45b8-aae4-30101ee7cee4)
 
-diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
-new file mode 100644
-index 000000000000..0c13ca989fc6
---- /dev/null
-+++ b/pkgs/development/python-modules/grpcio-tools/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi, lib, six, protobuf, grpc, grpcio}:
-+
-+buildPythonPackage rec {
-+  pname = "grpcio-tools";
-+  version = "1.13.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1ck6818kb4nb6skm9lqg492brqs7kfk65f4hh2c7h7c8pkbrpcw1";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  propagatedBuildInputs = [ six protobuf grpc grpcio ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Protobuf code generator for gRPC";
-+    license = lib.licenses.asl20;
-+    homepage = "https://grpc.io/grpc/python/";
-+    maintainers = with maintainers; [ vanschelven ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f8530cbc0f2..6ad54edb3a8a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6261,6 +6261,8 @@ in {
- 
-   grpcio = callPackage ../development/python-modules/grpcio { };
- 
-+  grpcio-tools = callPackage ../development/python-modules/grpcio-tools { };
-+
-   gspread = buildPythonPackage rec {
-     version = "0.2.3";
-     name = "gspread-${version}";
+Attempted: virtualbox
+
+Partial log (click to expand)
+```
+wrong ELF type
+shrinking /nix/store/6lnf0n4i8m2sqclxkw9h7b080a0iqgzl-virtualbox-5.2.14/libexec/virtualbox/VBoxKeyboard.so
+shrinking RPATHs of ELF executables and libraries in /nix/store/9c2c4nl27y69hb0wai2ld9370c4vj5n2-virtualbox-5.2.14-modsrc
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/9c2c4nl27y69hb0wai2ld9370c4vj5n2-virtualbox-5.2.14-modsrc
+/nix/store/9c2c4nl27y69hb0wai2ld9370c4vj5n2-virtualbox-5.2.14-modsrc/build_in_tmp: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/9c2c4nl27y69hb0wai2ld9370c4vj5n2-virtualbox-5.2.14-modsrc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/9c2c4nl27y69hb0wai2ld9370c4vj5n2-virtualbox-5.2.14-modsrc
+postPatchMkspecs
+/nix/store/6lnf0n4i8m2sqclxkw9h7b080a0iqgzl-virtualbox-5.2.14
+```
