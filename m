@@ -1,27 +1,15 @@
-From: "fragamus" <fragamus@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add bliss package
-Date: Tue, 03 Jul 2018 00:56:00 +0000
-Message-ID: <42897.rc199658755@nixpkgs.nixlore.dev>
-In-Reply-To: <42897.rc199645679@nixpkgs.nixlore.dev>
-References: <42897@nixpkgs.nixlore.dev> <42897.rc199645679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: export QT_PLUGIN_PATH in shellHook
+Date: Tue, 03 Jul 2018 01:12:17 +0000
+Message-ID: <42864.c401982984@nixpkgs.nixlore.dev>
+In-Reply-To: <42864@nixpkgs.nixlore.dev>
+References: <42864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42897#discussion_r199658755
-X-GitHub-Login: fragamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42864#issuecomment-401982984
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/bliss/default.nix b/pkgs/applications/science/math/bliss/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +                unzip "$curSrc"
-> +                ;;
-> +            *)
-> +                ;;
-> +        esac
-> +  '';
-> +
-> +  patchPhase = ''
-
-done
+@orivej what if qtbase/wireshark is not installed ? Installed wireshark works without any problem but I am doing some development on it, thus I would like build/run/wireshark to work without having to specify manually in nix-shell the correct paths.
