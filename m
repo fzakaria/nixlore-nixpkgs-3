@@ -1,12 +1,12 @@
 From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoom-us: 2.2.128100.0627 -> 2.2.128200.0702
-Date: Tue, 03 Jul 2018 16:51:31 +0000
-Message-ID: <42922.rc199879585@nixpkgs.nixlore.dev>
-In-Reply-To: <42922.patch.5668c80b4710@nixpkgs.nixlore.dev>
-References: <42922@nixpkgs.nixlore.dev> <42922.patch.5668c80b4710@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jul 2018 16:52:07 +0000
+Message-ID: <42922.rc199879775@nixpkgs.nixlore.dev>
+In-Reply-To: <42922.rc199879585@nixpkgs.nixlore.dev>
+References: <42922@nixpkgs.nixlore.dev> <42922.rc199879585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42922#discussion_r199879585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42922#discussion_r199879775
 X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      exec ./zoom "\$@"
 > +      EOF
 
-If there's a way to do this with `makeWrapper`, please let me know.
+(or if it's possible to patch the binary somehow)
