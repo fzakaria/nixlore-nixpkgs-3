@@ -1,12 +1,12 @@
-From: "Gabriel Gonzalez" <gabriel@awakenetworks.com>
+From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Change `readDirectory` to accept an attribute set
-Date: Tue, 03 Jul 2018 16:35:39 +0000
-Message-ID: <42923.patch.8dae83157b42@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Rename `readDirectory` to `packagesFromDirectory`
+Date: Tue, 03 Jul 2018 16:35:40 +0000
+Message-ID: <42923.patch.2c55c157bda5@nixpkgs.nixlore.dev>
 In-Reply-To: <42923@nixpkgs.nixlore.dev>
 References: <42923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42923/commits/8dae83157b42e79aac8f45cfbf0c27c4f67b5ec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42923/commits/2c55c157bda5c28d0a430bd37d01989e7e151e27
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 ... as suggested by @roberth
 ---
- pkgs/development/haskell-modules/lib.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/lib.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index 8a5ed7d4e948..f5713b6cd202 100644
+index f5713b6cd202..289fa4b77363 100644
 --- a/pkgs/development/haskell-modules/lib.nix
 +++ b/pkgs/development/haskell-modules/lib.nix
-@@ -387,7 +387,7 @@ rec {
+@@ -385,8 +385,8 @@ rec {
+   # Utility to convert a directory full of `cabal2nix`-generated files into a
+   # package override set
    #
-   # readDirectory : Directory -> HaskellPackageOverrideSet
-   readDirectory =
--    directory:
-+    { directory }:
+-  # readDirectory : Directory -> HaskellPackageOverrideSet
+-  readDirectory =
++  # packagesFromDirectory : Directory -> HaskellPackageOverrideSet
++  packagesFromDirectory =
+     { directory }:
  
      self: super:
-       let
