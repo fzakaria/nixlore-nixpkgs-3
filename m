@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.1.1 -> 2.2.2
-Date: Tue, 03 Jul 2018 19:52:02 +0000
-Message-ID: <42931.c402273629@nixpkgs.nixlore.dev>
-In-Reply-To: <42931@nixpkgs.nixlore.dev>
-References: <42931@nixpkgs.nixlore.dev>
+Subject: Re: Require 2FA for all committers
+Date: Tue, 03 Jul 2018 19:53:04 +0000
+Message-ID: <42761.c402273908@nixpkgs.nixlore.dev>
+In-Reply-To: <42761@nixpkgs.nixlore.dev>
+References: <42761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42931#issuecomment-402273629
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42761#issuecomment-402273908
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42931&attempt_id=2876e498-b0e9-458c-ab49-c1ad36df70db)
+> I saw that, the first sentence there is literally
+> > After you configure 2FA via a TOTP mobile app or via SMS, you can add a security key that supports the FIDO U2F standard to use for two-factor authentication on GitHub.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: urh
+🤦‍♂️ welp, sorry about that - totally missed that line.
 
-Partial log (click to expand)
-```
+>  1. You must have already configured 2FA via a TOTP mobile app or via SMS.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+I can totally understand not wanting to use SMS 2FA (I don't either) 👍 I use [FreeOTP](https://freeotp.github.io/) on my phone and am pretty happy with it. And like @7c6f434c mentions, there's a bunch of command-line options.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Also worth mentioning: GitHub asks you to re-2FA fairly infrequently; I think I get asked about once a month or so.
