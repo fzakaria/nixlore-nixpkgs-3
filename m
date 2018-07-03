@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snd: 18.4 -> 18.5
-Date: Tue, 03 Jul 2018 21:19:24 +0000
-Message-ID: <42946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snd: 18.4 -> 18.5
+Date: Tue, 03 Jul 2018 21:19:25 +0000
+Message-ID: <42946.patch.9dbd5778724c@nixpkgs.nixlore.dev>
+In-Reply-To: <42946@nixpkgs.nixlore.dev>
+References: <42946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42946/commits/9dbd5778724c4e6e1c051b98b9f5724626a6b6b9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 18.5 with grep in /nix/store/yv1d12mfh384087sd9yql3nhj71720lz-snd-18.5
 - directory tree listing: https://gist.github.com/3cc3f3b2285827a7f116fa28ff12baf7
 - du listing: https://gist.github.com/e3639f9f1b7a1e5977ce81065436be06
-
-
-meta.description for snd is: '"Sound editor"'.
-
-cc @fuuzetsu for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 9dbd5778724c4e6e1c051b98b9f5724626a6b6b9 && nix-shell --pure -I nixpkgs=. -p snd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42946
-base-commit: 75a1104b27148adf4ffa1e5ceaf355206cc541cc
+ pkgs/applications/audio/snd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/snd/default.nix b/pkgs/applications/audio/snd/default.nix
+index 9b386ea7ac7e..272d4b6592ac 100644
+--- a/pkgs/applications/audio/snd/default.nix
++++ b/pkgs/applications/audio/snd/default.nix
+@@ -4,11 +4,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "snd-18.4";
++  name = "snd-18.5";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/snd/${name}.tar.gz";
+-    sha256 = "1asc513d0cmbq0ldzpzmfbydvlj5hwpp480qnicgkn96wplp9c7s";
++    sha256 = "1m2rw1p9xr9428p9drd3w5irsi12lz23m605lzgk9gjamq9paywy";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
