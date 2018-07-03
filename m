@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flask doesn't work with nix-shell
-Date: Tue, 03 Jul 2018 21:40:06 +0000
-Message-ID: <42924.c402299857@nixpkgs.nixlore.dev>
-In-Reply-To: <42924@nixpkgs.nixlore.dev>
-References: <42924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 18.4 -> 18.5
+Date: Tue, 03 Jul 2018 21:42:12 +0000
+Message-ID: <42946.c402300336@nixpkgs.nixlore.dev>
+In-Reply-To: <42946@nixpkgs.nixlore.dev>
+References: <42946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42924#issuecomment-402299857
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42946#issuecomment-402300336
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just put `(python3.withPackages (ps: with ps; [ flask ]))` into `buildInputs`.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42946&attempt_id=a99d5d48-c52f-4926-aba2-4523fd17a595)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: snd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
