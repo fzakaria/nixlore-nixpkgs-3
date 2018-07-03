@@ -1,22 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: disable system Python.framework detection
-Date: Tue, 03 Jul 2018 19:37:46 +0000
-Message-ID: <42933.c402270077@nixpkgs.nixlore.dev>
-In-Reply-To: <42933@nixpkgs.nixlore.dev>
-References: <42933@nixpkgs.nixlore.dev>
+Subject: Re: Require 2FA for all committers
+Date: Tue, 03 Jul 2018 19:39:37 +0000
+Message-ID: <42761.c402270557@nixpkgs.nixlore.dev>
+In-Reply-To: <42761@nixpkgs.nixlore.dev>
+References: <42761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42933#issuecomment-402270077
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42761#issuecomment-402270557
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42933&attempt_id=a591151e-77e2-41cd-9bb1-be157b0ac54d)
+> How do I get commit access without having a smartphone now?
 
-Attempted: boost
+If you weren't aware, GitHub [supports U2F](https://help.github.com/articles/configuring-two-factor-authentication-via-fido-u2f/) - you can buy a fairly cheap one for about $9 [on Amazon](https://www.amazon.com/U2F-Zero/dp/B01L9DUPK6) and use it without a smartphone.  Firefox also supports U2F now, so you're not required to use Chrome.
 
-Partial log (click to expand)
-```
-/nix/store/snca8d1imb93hfj3pj5rp1d23d9zm0nv-boost-1.67_0
-```
+Additionally, while I agree that requiring two-person sign-off is by far the better solution, using 2FA provides a non-negligible security benefit for the vast majority of committers who may reuse passwords, or that have malware that's not sophisticated enough to also exfiltrate 2FA seeds. It raises the bar to attack NixOS committers, so I personally am 👍 to the proposal.
