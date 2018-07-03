@@ -1,17 +1,25 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt5: could not find the qt platform plugin "cocoa" in ""
-Date: Mon, 02 Jul 2018 23:56:30 +0000
-Message-ID: <42893.c401971886@nixpkgs.nixlore.dev>
-In-Reply-To: <42893@nixpkgs.nixlore.dev>
-References: <42893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37: fix darwin build
+Date: Tue, 03 Jul 2018 00:00:39 +0000
+Message-ID: <42894.rc199652410@nixpkgs.nixlore.dev>
+In-Reply-To: <42894.rc199644655@nixpkgs.nixlore.dev>
+References: <42894@nixpkgs.nixlore.dev> <42894.rc199644655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42893#issuecomment-401971886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42894#discussion_r199652410
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is true, and this should definitely be possible to achieve at least when `qtbase` plugins are sufficient for the application. The only difficulty with implementing this that I know is that Qt loads all plugins that it can find, but it should only be allowed to find compatible plugins (built against the same revision of qtbase), and it probably shouldn't load the same plugin twice (when it appears in multiple search paths).
+> diff --git a/pkgs/development/interpreters/python/cpython/3.7/default.nix b/pkgs/development/interpreters/python/cpython/3.7/default.nix
+> @@ -63,6 +63,12 @@ in stdenv.mkDerivation {
+>  
+>    patches = [
+>      ./no-ldconfig.patch
+> +
+> +    # Fixes darwin build.
+> +    (fetchpatch {
+> +      url = https://github.com/LnL7/cpython/commit/6750bb7abfb13775e1bae3143099ead4dea68d6a.patch;
 
-Nixpkgs support Qt plugins thanks to https://github.com/ttuegel/qtbase/commit/efad4548aeeb7218600ca2188307bd9668c93d7c. May @ttuegel have had an alternative idea when he reverted it in https://github.com/ttuegel/qtbase/commit/20ab8e8d4bde38e83e9b50c6b457e4a517975417?
+Thanks, I have found the issue: https://bugs.python.org/issue34027
