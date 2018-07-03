@@ -1,15 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add `pkgs.haskell.lib.packagesFromDirectory` utility
-Date: Tue, 03 Jul 2018 23:00:52 +0000
-Message-ID: <42923.c402315554@nixpkgs.nixlore.dev>
-In-Reply-To: <42923@nixpkgs.nixlore.dev>
-References: <42923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 0.1.0 -> 1.0.0
+Date: Tue, 03 Jul 2018 23:02:19 +0000
+Message-ID: <42954.c402315768@nixpkgs.nixlore.dev>
+In-Reply-To: <42954@nixpkgs.nixlore.dev>
+References: <42954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42923#issuecomment-402315554
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42954#issuecomment-402315768
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gabriel439 good point. I'm using a little hack to collect self-defined attributes in my overlay for `release.nix`, which causes `release.nix` to be strict in all overlay attributes. I guess it is somewhat unlikely that others do the same because ... the hack relies on laziness. I should write about it :)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42954&attempt_id=1c65a6c3-7acd-4abf-87c8-8b8753b7295a)
+
+Attempted: libaom
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/zid52b5wgyv06ac7d7zra9b01a01l816-libaom-1.0.0/bin/aomenc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zid52b5wgyv06ac7d7zra9b01a01l816-libaom-1.0.0
+shrinking /nix/store/zid52b5wgyv06ac7d7zra9b01a01l816-libaom-1.0.0/bin/aomenc
+shrinking /nix/store/zid52b5wgyv06ac7d7zra9b01a01l816-libaom-1.0.0/bin/aomdec
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zid52b5wgyv06ac7d7zra9b01a01l816-libaom-1.0.0/lib  /nix/store/zid52b5wgyv06ac7d7zra9b01a01l816-libaom-1.0.0/bin
+patching script interpreter paths in /nix/store/zid52b5wgyv06ac7d7zra9b01a01l816-libaom-1.0.0
+checking for references to /build in /nix/store/zid52b5wgyv06ac7d7zra9b01a01l816-libaom-1.0.0...
+/nix/store/zid52b5wgyv06ac7d7zra9b01a01l816-libaom-1.0.0
+```
