@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.1.1 -> 2.2.2
-Date: Tue, 03 Jul 2018 20:23:52 +0000
-Message-ID: <42931.c402281636@nixpkgs.nixlore.dev>
-In-Reply-To: <42931@nixpkgs.nixlore.dev>
-References: <42931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xawtv: 3.104 -> 3.105
+Date: Tue, 03 Jul 2018 20:24:38 +0000
+Message-ID: <42935.c402281841@nixpkgs.nixlore.dev>
+In-Reply-To: <42935@nixpkgs.nixlore.dev>
+References: <42935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42931#issuecomment-402281636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42935#issuecomment-402281841
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42931&attempt_id=496d42af-5f62-421a-a4b9-059ce4de53bc)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42935&attempt_id=c922e371-85dd-425a-8140-4a77d21a49e0)
 
-Attempted: urh
+Attempted: xawtv
 
 Partial log (click to expand)
 ```
-[4829/16620] CXX obj/third_party/icu/bundled_icui18n/scriptset.o
-[4830/16620] CXX obj/third_party/icu/bundled_icui18n/smpdtfst.o
-[4831/16620] CXX obj/third_party/icu/bundled_icuuc/uinit.o
-[4832/16620] CXX obj/services/service_manager/service_manager/service_manager.o
-[4833/16620] CXX obj/third_party/angle/translator/Initialize.o
-[4834/16620] CXX obj/third_party/hunspell/hunspell/replist.o
-building of '/nix/store/wvq488xi3ynj2yvl9i7r37bp5nylgqg7-qtwebengine-5.11.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/hjl8p6bkwdc6cvzi0qpcjysygj0csagk-python3.6-PyQt-5.10.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/p8f5ca5qh7yik9fs9ia3w9y3xx440sim-urh-2.2.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/p8f5ca5qh7yik9fs9ia3w9y3xx440sim-urh-2.2.2.drv' failed
+shrinking /nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105/bin/showriff
+shrinking /nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105/bin/record
+shrinking /nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105/bin/dump-mixers
+gzipping man pages under /nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105/lib  /nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105/bin
+patching script interpreter paths in /nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105
+/nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105/bin/subtitles: interpreter directive changed from " /bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105...
+/nix/store/yq0zx1fiv3a4q10gvpkf6dc2f4c46qw7-xawtv-3.105
 ```
