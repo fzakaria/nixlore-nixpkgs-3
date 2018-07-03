@@ -1,19 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multimc: create compatibility symlink to fix desktop icon (18.03)
-Date: Tue, 03 Jul 2018 22:58:15 +0000
-Message-ID: <42847.c402315119@nixpkgs.nixlore.dev>
-In-Reply-To: <42847@nixpkgs.nixlore.dev>
-References: <42847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 0.1.0 -> 1.0.0
+Date: Tue, 03 Jul 2018 22:58:46 +0000
+Message-ID: <42954.c402315211@nixpkgs.nixlore.dev>
+In-Reply-To: <42954@nixpkgs.nixlore.dev>
+References: <42954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42847#issuecomment-402315119
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42954#issuecomment-402315211
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Package ‘oraclejdk-8u171’ in /var/lib/gc-of-borg/nix-test-rs-26/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-26/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:71 has an unfree license (‘unfree’), refusing to evaluate.
-```
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42954&attempt_id=a4b88eba-66c0-4f42-953f-7f5ce8322290)
 
-The JDK used @Infinisil
+Attempted: libaom
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/87vxcx96k6pviil51smm7493lpbvw8gm-libaom-1.0.0/bin/aomenc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/87vxcx96k6pviil51smm7493lpbvw8gm-libaom-1.0.0
+shrinking /nix/store/87vxcx96k6pviil51smm7493lpbvw8gm-libaom-1.0.0/bin/aomdec
+shrinking /nix/store/87vxcx96k6pviil51smm7493lpbvw8gm-libaom-1.0.0/bin/aomenc
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/87vxcx96k6pviil51smm7493lpbvw8gm-libaom-1.0.0/lib  /nix/store/87vxcx96k6pviil51smm7493lpbvw8gm-libaom-1.0.0/bin
+patching script interpreter paths in /nix/store/87vxcx96k6pviil51smm7493lpbvw8gm-libaom-1.0.0
+checking for references to /build in /nix/store/87vxcx96k6pviil51smm7493lpbvw8gm-libaom-1.0.0...
+/nix/store/87vxcx96k6pviil51smm7493lpbvw8gm-libaom-1.0.0
+```
