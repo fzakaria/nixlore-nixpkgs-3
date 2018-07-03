@@ -1,32 +1,27 @@
-From: "Manuel Mendez" <mmendez534@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.grpcio: use correct license
-Date: Tue, 03 Jul 2018 21:01:51 +0000
-Message-ID: <42944.patch.8b4286a422ac@nixpkgs.nixlore.dev>
-In-Reply-To: <42944@nixpkgs.nixlore.dev>
-References: <42944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.generators.toPlist: add floats
+Date: Tue, 03 Jul 2018 21:04:47 +0000
+Message-ID: <42938.rc199949336@nixpkgs.nixlore.dev>
+In-Reply-To: <42938.rc199947371@nixpkgs.nixlore.dev>
+References: <42938@nixpkgs.nixlore.dev> <42938.rc199947371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42944/commits/8b4286a422ac8c18fd3dd6a168098cdc06107e70
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42938#discussion_r199949336
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://pypi.org/project/grpcio/ and github.com/grpc/grpc
----
- pkgs/development/python-modules/grpcio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -177,21 +177,24 @@ rec {
+> [...]
+> +      if isAttrs x  then attrs ind x else
+> +      if isFloat x  then float ind x else
+>        abort "generators.toPlist: should never happen (v = ${v})";
+> 
+>      literal = ind: x: ind + x;
+> 
+>      bool = ind: x: literal ind  (if x then "<true/>" else "<false/>");
+> -    int = ind: x: literal ind "<integer>${toString x}</integer>";
 
-diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-index 5e94f8f078c7..e53989bcbcfd 100644
---- a/pkgs/development/python-modules/grpcio/default.nix
-+++ b/pkgs/development/python-modules/grpcio/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "HTTP/2-based RPC framework";
--    license = lib.licenses.bsd3;
-+    license = lib.licenses.asl20;
-     homepage = "https://grpc.io/grpc/python/";
-     maintainers = with maintainers; [ vanschelven ];
-   };
+Really? I'll see what happens but I thought that ${} would convert it to a string automatically.
