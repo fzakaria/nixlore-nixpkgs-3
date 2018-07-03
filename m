@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpra: 2.3.1 -> 2.3.2
-Date: Tue, 03 Jul 2018 20:26:10 +0000
-Message-ID: <42941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpra: 2.3.1 -> 2.3.2
+Date: Tue, 03 Jul 2018 20:26:11 +0000
+Message-ID: <42941.patch.64926a68ab53@nixpkgs.nixlore.dev>
+In-Reply-To: <42941@nixpkgs.nixlore.dev>
+References: <42941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42941/commits/64926a68ab5322d39b9a0c06b48cadfb83bb6826
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,25 +35,25 @@ These checks were done:
 - found 2.3.2 with grep in /nix/store/fzfjz4f220146zh638axrmgl63fxkfmk-xpra-2.3.2
 - directory tree listing: https://gist.github.com/91468b1ca1959b1e5d4994b90772daf4
 - du listing: https://gist.github.com/f56ad6737d400b6310e5fd6353ee7e83
-
-
-meta.description for xpra is: '"Persistent remote applications for X"'.
-
-cc @offlinehacker for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 64926a68ab5322d39b9a0c06b48cadfb83bb6826 && nix-shell --pure -I nixpkgs=. -p xpra
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42941
-base-commit: d12e7b8d17608bb4415c197eb1c12593cd31b9d2
+ pkgs/tools/X11/xpra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index 5ddc2432bd50..7523bab2e8c3 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -12,11 +12,11 @@ let
+   inherit (python2Packages) python cython buildPythonApplication;
+ in buildPythonApplication rec {
+   name = "xpra-${version}";
+-  version = "2.3.1";
++  version = "2.3.2";
+ 
+   src = fetchurl {
+     url = "https://xpra.org/src/${name}.tar.xz";
+-    sha256 = "0wghjmrw77pkh6agc5rz7ynr6s8yyc68qvj9rnp0vlwa3x1fl3ry";
++    sha256 = "02wpnlx43dwacaahpm8db5kbnjw2msm3ycq71gib0n2zamd71ni6";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
