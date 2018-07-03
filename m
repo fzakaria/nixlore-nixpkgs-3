@@ -1,50 +1,32 @@
-From: "Allan Espinosa" <allan.espinosa@outlook.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kerberos: update binary folder pointer
-Date: Tue, 03 Jul 2018 00:16:39 +0000
-Message-ID: <42898.patch.da994fb64ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <42898@nixpkgs.nixlore.dev>
-References: <42898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildbot: 1.1.1 -> 1.2.0, fix build
+Date: Tue, 03 Jul 2018 00:29:51 +0000
+Message-ID: <42899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42898/commits/da994fb64ec55df5a1cc6cf7c6deabf7f2184978
-X-GitHub-Login: aespinosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42899
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-${pkg.tcp_wrappers}/sbin does not exist anymore.
----
- nixos/modules/services/system/kerberos.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/system/kerberos.nix b/nixos/modules/services/system/kerberos.nix
-index 4f2e2fdf662b..d85dee089827 100644
---- a/nixos/modules/services/system/kerberos.nix
-+++ b/nixos/modules/services/system/kerberos.nix
-@@ -41,8 +41,8 @@ in
-         flags = "REUSE NAMEINARGS";
-         protocol = "tcp";
-         user = "root";
--        server = "${pkgs.tcp_wrappers}/sbin/tcpd";
--        serverArgs = "${pkgs.heimdalFull}/sbin/kadmind";
-+        server = "${pkgs.tcp_wrappers}/bin/tcpd";
-+        serverArgs = "${pkgs.heimdalFull}/bin/kadmind";
-       };
- 
-     systemd.services.kdc = {
-@@ -51,13 +51,13 @@ in
-       preStart = ''
-         mkdir -m 0755 -p ${stateDir}
-       '';
--      script = "${heimdalFull}/sbin/kdc";
-+      script = "${heimdalFull}/bin/kdc";
-     };
- 
-     systemd.services.kpasswdd = {
-       description = "Kerberos Password Changing daemon";
-       wantedBy = [ "multi-user.target" ];
--      script = "${heimdalFull}/sbin/kpasswdd";
-+      script = "${heimdalFull}/bin/kpasswdd";
-     };
-   };
- 
+#41894 broke buildbot again by updating buildbot-pkg but not the rest of the packages. This PR fixes this by updating the rest of the packages to 1.2.0.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42899
+base-commit: 3ea5b15c20df1279d224e6ddab48f84fa6b9ebde
