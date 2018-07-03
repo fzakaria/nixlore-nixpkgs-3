@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shaarli: 0.9.6 -> 0.9.7
-Date: Tue, 03 Jul 2018 21:58:24 +0000
-Message-ID: <42951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shaarli: 0.9.6 -> 0.9.7
+Date: Tue, 03 Jul 2018 21:58:25 +0000
+Message-ID: <42951.patch.dc152b63a0da@nixpkgs.nixlore.dev>
+In-Reply-To: <42951@nixpkgs.nixlore.dev>
+References: <42951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42951/commits/dc152b63a0da7b0eee20ba9bd7c28f037a451c17
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.9.7 with grep in /nix/store/qb0qnz5g71qcigji532rz8fb3fmds607-shaarli-0.9.7
 - directory tree listing: https://gist.github.com/d5b4de9629307cb77b06763e100b9ffd
 - du listing: https://gist.github.com/db083d0d397fa00514a7de0a57879f39
-
-
-meta.description for shaarli is: '"The personal, minimalist, super-fast, database free, bookmarking service"'.
-
-cc @schneefux for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout dc152b63a0da7b0eee20ba9bd7c28f037a451c17 && nix-shell --pure -I nixpkgs=. -p shaarli
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42951
-base-commit: 6e98661a8939c090ac49aa1dfc3c9b10d23b8c47
+ pkgs/servers/web-apps/shaarli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/shaarli/default.nix b/pkgs/servers/web-apps/shaarli/default.nix
+index 8f6722ed86ec..cee098db6b27 100644
+--- a/pkgs/servers/web-apps/shaarli/default.nix
++++ b/pkgs/servers/web-apps/shaarli/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "shaarli-${version}";
+-  version = "0.9.6";
++  version = "0.9.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
+-    sha256 = "0vi59988bjxb1cyifh0fynpxa7l6cl0v57hrxima5c9iid10pw54";
++    sha256 = "191nnk4p6cpbljij1a30mpidqdvcwn1x6ndb4lgkqwbpnh86q57l";
+   };
+ 
+   outputs = [ "out" "doc" ];
