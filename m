@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/zfs: backport import and encryption handling improvements
-Date: Tue, 03 Jul 2018 15:56:41 +0000
-Message-ID: <42920.c402206776@nixpkgs.nixlore.dev>
-In-Reply-To: <42920@nixpkgs.nixlore.dev>
-References: <42920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] pythonPackages.cvxopt: fix transient test failure
+Date: Tue, 03 Jul 2018 16:01:46 +0000
+Message-ID: <42918.c402208395@nixpkgs.nixlore.dev>
+In-Reply-To: <42918@nixpkgs.nixlore.dev>
+References: <42918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42920#issuecomment-402206776
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42918#issuecomment-402208395
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@woffs The ZFS tests are fine and should pass. I intended to add them to some release but simply forgot.
+Good to know `sage.lib` fits ofBorgs timelimit :)
+
+Apparently the cause for the error made no sense because it was not actually the cause of the error (see sage ofBorg log). It did fix it locally for me though, so probably some transient error. I'll have to investigate.
