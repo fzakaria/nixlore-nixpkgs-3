@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] moka-icon-theme: 5.3.6 -> 5.4.0, faba-icon-theme: 2016-09-13 -> 4.3
-Date: Tue, 03 Jul 2018 03:53:03 +0000
-Message-ID: <42308.c402005472@nixpkgs.nixlore.dev>
-In-Reply-To: <42308@nixpkgs.nixlore.dev>
-References: <42308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: add checkPhase
+Date: Tue, 03 Jul 2018 06:57:27 +0000
+Message-ID: <42374.c402033078@nixpkgs.nixlore.dev>
+In-Reply-To: <42374@nixpkgs.nixlore.dev>
+References: <42374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42308#issuecomment-402005472
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42374#issuecomment-402033078
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Maybe this PR can be merged now.
+You should be able to do so in NixOS tests, see nixos/tests directory. And the security.wrappers option.
