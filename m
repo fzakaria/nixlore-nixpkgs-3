@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shared-mime-info: 1.9 -> 1.10
-Date: Tue, 03 Jul 2018 21:27:51 +0000
-Message-ID: <42948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shared-mime-info: 1.9 -> 1.10
+Date: Tue, 03 Jul 2018 21:27:52 +0000
+Message-ID: <42948.patch.9cba8ea11b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <42948@nixpkgs.nixlore.dev>
+References: <42948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42948/commits/9cba8ea11b5d25b31923c20c6453937f318b477a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 1.10 with grep in /nix/store/3lvy4cp08h73b9cb5sw8nl5n3nxlahry-shared-mime-info-1.10
 - directory tree listing: https://gist.github.com/f14528d0cfdffdfd9120e68517e35c73
 - du listing: https://gist.github.com/aeb5692bf3cce624ed41c38c8735082f
-
-
-meta.description for shared-mime-info is: '"A database of common MIME types"'.
-
-cc @mimadrid for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 9cba8ea11b5d25b31923c20c6453937f318b477a && nix-shell --pure -I nixpkgs=. -p shared-mime-info
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42948
-base-commit: 21db578818e93810d90fc3fda3784e1b401dfc9b
+ pkgs/data/misc/shared-mime-info/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
+index 64b0fd0c38a4..f1df81f2db41 100644
+--- a/pkgs/data/misc/shared-mime-info/default.nix
++++ b/pkgs/data/misc/shared-mime-info/default.nix
+@@ -1,13 +1,13 @@
+ {stdenv, fetchurl, pkgconfig, gettext, perl, perlXMLParser, intltool
+ , libxml2, glib}:
+ 
+-let version = "1.9"; in
++let version = "1.10"; in
+ stdenv.mkDerivation rec {
+   name = "shared-mime-info-${version}";
+ 
+   src = fetchurl {
+     url = "http://freedesktop.org/~hadess/${name}.tar.xz";
+-    sha256 = "10ywzhzg8v1xmb9sz5xbqaci90id38knswigynyl33i29vn360aw";
++    sha256 = "1gxyvwym3xgpmp262gfn8jg5sla6k5hy6m6dmy6grgiq90xsh9f6";
+   };
+ 
+   nativeBuildInputs = [
