@@ -1,32 +1,105 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildbot: 1.1.1 -> 1.2.0, fix build
-Date: Tue, 03 Jul 2018 00:29:51 +0000
-Message-ID: <42899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbot: 1.1.1 -> 1.2.0
+Date: Tue, 03 Jul 2018 00:29:52 +0000
+Message-ID: <42899.patch.21414ecfc35e@nixpkgs.nixlore.dev>
+In-Reply-To: <42899@nixpkgs.nixlore.dev>
+References: <42899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42899/commits/21414ecfc35e6c89cea48d18d1f32200422432ed
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#41894 broke buildbot again by updating buildbot-pkg but not the rest of the packages. This PR fixes this by updating the rest of the packages to 1.2.0.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/buildbot/default.nix          |  4 ++--
+ .../tools/build-managers/buildbot/plugins.nix          | 10 +++++-----
+ .../tools/build-managers/buildbot/worker.nix           |  4 ++--
+ 3 files changed, 9 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42899
-base-commit: 3ea5b15c20df1279d224e6ddab48f84fa6b9ebde
+diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
+index ed73d26768a4..3729abfe247d 100644
+--- a/pkgs/development/tools/build-managers/buildbot/default.nix
++++ b/pkgs/development/tools/build-managers/buildbot/default.nix
+@@ -14,11 +14,11 @@ let
+   package = pythonPackages.buildPythonApplication rec {
+     name = "${pname}-${version}";
+     pname = "buildbot";
+-    version = "1.1.1";
++    version = "1.2.0";
+ 
+     src = pythonPackages.fetchPypi {
+       inherit pname version;
+-      sha256 = "1vcmanx3ma3cfyiddjcmsnx6qmxd3m5blqax04rcsiq2zq4dmzir";
++      sha256 = "02gwmls8kgm6scy36hdy0bg645zs1pxlrgwkcn79wrl7cfmabcbv";
+     };
+ 
+     buildInputs = with pythonPackages; [
+diff --git a/pkgs/development/tools/build-managers/buildbot/plugins.nix b/pkgs/development/tools/build-managers/buildbot/plugins.nix
+index c8a12c192647..430cdee3ca8c 100644
+--- a/pkgs/development/tools/build-managers/buildbot/plugins.nix
++++ b/pkgs/development/tools/build-managers/buildbot/plugins.nix
+@@ -11,7 +11,7 @@
+ 
+     src = pythonPackages.fetchPypi {
+       inherit pname version format;
+-      sha256 = "01v9w8iy9q6fwrmz6db7fanjixax7whn74k67bj0czrbjjkpfzvb";
++      sha256 = "001kxjcyn5sxiq7m1izy4djj7alw6qpgaid4f518s9xgm4a8hwcb";
+     };
+ 
+     meta = with stdenv.lib; {
+@@ -29,7 +29,7 @@
+ 
+     src = pythonPackages.fetchPypi {
+       inherit pname version;
+-      sha256 = "1cwxkzpgwzk9b361rj980bbnmhzzsr46pgf94zqpg3na8xm6hpwj";
++      sha256 = "11p9l9r9rh8cq0ihzjcdxfbi55n7inbsz45zqq67rkvqn5nhj5b6";
+     };
+ 
+     propagatedBuildInputs = with pythonPackages; [ buildbot-pkg ];
+@@ -49,7 +49,7 @@
+ 
+     src = pythonPackages.fetchPypi {
+       inherit pname version;
+-      sha256 = "0ival58f50128315d0nck63pzya2zm7q6hvgmxfbjl0my8il9p2l";
++      sha256 = "1yx63frfpbvwy4hfib1psyq5ad0wysyzfrla8d7lgbdaip021wzw";
+     };
+ 
+     propagatedBuildInputs = with pythonPackages; [ buildbot-pkg ];
+@@ -69,7 +69,7 @@
+ 
+     src = pythonPackages.fetchPypi {
+       inherit pname version;
+-      sha256 = "0jiwfb699nqbmpcm88y187ig4ha6p7d4v98mjwa9blhm54dk8kh1";
++      sha256 = "06my75hli3w1skdkx1qz6zqw2wckanhrcvlqm4inylj9v9pcrgv6";
+     };
+ 
+     propagatedBuildInputs = with pythonPackages; [ buildbot-pkg ];
+@@ -89,7 +89,7 @@
+ 
+     src = pythonPackages.fetchPypi {
+       inherit pname version;
+-      sha256 = "00mfn24gbwr2p3n7nsijzv949l7hiksiafhma18nnh40r8f4l5f2";
++      sha256 = "073gz44fa5k1p8k46k0ld9gg16j8zdj6sc297qfyqpiw28ybhc5s";
+     };
+ 
+     propagatedBuildInputs = with pythonPackages; [ buildbot-pkg ];
+diff --git a/pkgs/development/tools/build-managers/buildbot/worker.nix b/pkgs/development/tools/build-managers/buildbot/worker.nix
+index b1cfb6aeaf2f..968411ca9cc5 100644
+--- a/pkgs/development/tools/build-managers/buildbot/worker.nix
++++ b/pkgs/development/tools/build-managers/buildbot/worker.nix
+@@ -3,11 +3,11 @@
+ pythonPackages.buildPythonApplication (rec {
+   name = "${pname}-${version}";
+   pname = "buildbot-worker";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "02xfzlcy3cnvc3cmpl9gs6209a3qm71yz5pahbws9jcyhv6fbrrm";
++    sha256 = "0lcaga16zf75aa6ckl9ahjbrs3n3bw7nj6m8g03n77873cgh94x4";
+   };
+ 
+   buildInputs = with pythonPackages; [ setuptoolsTrial mock ];
