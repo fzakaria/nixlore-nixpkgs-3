@@ -1,31 +1,59 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gauche: 0.9.5 -> 0.9.6
-Date: Tue, 03 Jul 2018 16:33:08 +0000
-Message-ID: <42919.c402217875@nixpkgs.nixlore.dev>
-In-Reply-To: <42919@nixpkgs.nixlore.dev>
-References: <42919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add `pkgs.haskell.lib.packagesFromDirectory` utility
+Date: Tue, 03 Jul 2018 16:35:37 +0000
+Message-ID: <42923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42919#issuecomment-402217875
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42923
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42919&attempt_id=feb78ba1-bf8b-4957-adfc-b04a377dd494)
+###### Motivation for this change
 
-Attempted: gauche
+This adds a `readDirectory` utility that can be used to "slurp" a directory
+full of `cabal2nix`-generated files and transform them into a Haskell package
+override set.  The main use of this is so that users don't have to write:
+```
+{ overrides = self: super: {
+    foo = self.callPackage ./path/to/foo.nix { };
 
-Partial log (click to expand)
+    bar = self.callPackage ./path/to/bar.nix { };
+
+    ...
+  };
+}
 ```
-shrinking /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib/gauche-0.9/0.9.6/aarch64-unknown-linux-gnu/gauche--parameter.so
-shrinking /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib/gauche-0.9/0.9.6/aarch64-unknown-linux-gnu/gauche--dictionary.so
-shrinking /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib/gauche-0.9/0.9.6/aarch64-unknown-linux-gnu/gauche--sequence.so
-shrinking /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib/gauche-0.9/0.9.6/aarch64-unknown-linux-gnu/gauche--collection.so
-gzipping man pages under /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/lib  /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6/bin
-patching script interpreter paths in /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6
-checking for references to /build in /nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6...
-/nix/store/qb1l3xarz1hnl1w5sy6yz3vz0636snla-gauche-0.9.6
+Instead, they can write:
 ```
+{ overrides = pkgs.haskell.lib.readDirectory ./path/to;
+}
+```
+This is a an alternative to `packageSourceOverrides` which primarily addresses
+the following use cases:
+
+* The desired package is not yet available in `all-cabal-hashes` (perhaps the
+  user is pinned to an older revision of `nixpkgs`)
+* The default `cabal2nix` invocation used by `packageSourceOverrides`
+  does not use the desired `cabal2nix` flags
+* The user wants to avoid the use of import-from-derivation
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42923
+base-commit: 208091b31bcb15d948e2141460953e6f0ea08f5e
