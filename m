@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timescaledb: 0.9.2 -> 0.10.0
-Date: Tue, 03 Jul 2018 21:49:02 +0000
-Message-ID: <42947.c402301914@nixpkgs.nixlore.dev>
-In-Reply-To: <42947@nixpkgs.nixlore.dev>
-References: <42947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.keyutils: fix build
+Date: Tue, 03 Jul 2018 21:49:24 +0000
+Message-ID: <42950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42947#issuecomment-402301914
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42950
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42947&attempt_id=25c4c983-8558-4117-830d-399172f1d6da)
+###### Motivation for this change
 
-Attempted: timescaledb
+Fixes the Hydra CI build of `python{3,2}Packages.keyutils` on `nixpkgs.`
+This patch changes the source retrieval to fetchFromGitHub as the PYPI
+tarball doesn't come with tests for the check phase.
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/sv9qspk21icjj0dwxbxk3bw2ajiri0q9-timescaledb-0.10.0/lib/timescaledb.so
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sv9qspk21icjj0dwxbxk3bw2ajiri0q9-timescaledb-0.10.0
-shrinking /nix/store/sv9qspk21icjj0dwxbxk3bw2ajiri0q9-timescaledb-0.10.0/lib/timescaledb.so
-shrinking /nix/store/sv9qspk21icjj0dwxbxk3bw2ajiri0q9-timescaledb-0.10.0/lib/timescaledb-0.10.0.so
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sv9qspk21icjj0dwxbxk3bw2ajiri0q9-timescaledb-0.10.0/lib
-patching script interpreter paths in /nix/store/sv9qspk21icjj0dwxbxk3bw2ajiri0q9-timescaledb-0.10.0
-checking for references to /build in /nix/store/sv9qspk21icjj0dwxbxk3bw2ajiri0q9-timescaledb-0.10.0...
-/nix/store/sv9qspk21icjj0dwxbxk3bw2ajiri0q9-timescaledb-0.10.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42950
+base-commit: 45f8c2ac29c28060d284318baf0565c13b2b131f
