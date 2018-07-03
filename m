@@ -1,32 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoom black video on NixOS
-Date: Tue, 03 Jul 2018 01:03:07 +0000
-Message-ID: <41203.c401981611@nixpkgs.nixlore.dev>
-In-Reply-To: <41203@nixpkgs.nixlore.dev>
-References: <41203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] haskell generic-builder: Use strictDeps always
+Date: Tue, 03 Jul 2018 08:49:21 +0000
+Message-ID: <41420.c402062127@nixpkgs.nixlore.dev>
+In-Reply-To: <41420@nixpkgs.nixlore.dev>
+References: <41420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41203#issuecomment-401981611
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41420#issuecomment-402062127
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running the following:
-
-```
-strace -f -e trace=file ./result/bin/zoom-us 2>&1 >/dev/null | grep "\.so"
-```
-
-results in the output:
-
-```
-[pid 20261] openat(AT_FDCWD, "./libturbojpeg.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-[pid 20261] openat(AT_FDCWD, "./libturbojpeg.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-[pid 20261] openat(AT_FDCWD, "./libturbojpeg.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-[pid 20261] openat(AT_FDCWD, "./libturbojpeg.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-[pid 20261] openat(AT_FDCWD, "./libturbojpeg.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-[pid 20261] openat(AT_FDCWD, "./libturbojpeg.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-```
-
-This happens many times a second, probably corresponding to the frame rate of my webcam. What's sort of terrible is that it is attempting to load from AT_FDCWD, and I don't know how to patch the binary to use `dlopen` in a more sane way.
+This change requires a lot of manual overrides. I think solution @angerman is proposing is less intrusive. Another way is to actually fix the commit that made MAX_ARGS explode: https://github.com/NixOS/nixpkgs/pull/41939/files#diff-360bed088faac7580cee137eeffb39e0R279
