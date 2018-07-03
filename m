@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python27Packages.pyunbound: 1.6.0 -> 1.7.3
-Date: Tue, 03 Jul 2018 22:02:27 +0000
-Message-ID: <42952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.pyunbound: 1.6.0 -> 1.7.3
+Date: Tue, 03 Jul 2018 22:02:28 +0000
+Message-ID: <42952.patch.072cbf224b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <42952@nixpkgs.nixlore.dev>
+References: <42952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42952/commits/072cbf224b5dc8f3de9e593e3c73ff3f9a86b501
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.7.3 with grep in /nix/store/1m9fiqaz72ry8jkwgw52v3wv1n5pgx0l-pyunbound-1.7.3
 - directory tree listing: https://gist.github.com/2a7b7a3d8411e63dec56620537e2d00f
 - du listing: https://gist.github.com/82633a34688c0630480a740b7562ac4c
-
-
-meta.description for python27Packages.pyunbound is: '"Python library for Unbound, the validating, recursive, and caching DNS resolver"'.
-
-cc @leenaars for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 072cbf224b5dc8f3de9e593e3c73ff3f9a86b501 && nix-shell --pure -I nixpkgs=. -p python27Packages.pyunbound
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42952
-base-commit: 6e98661a8939c090ac49aa1dfc3c9b10d23b8c47
+ pkgs/tools/networking/unbound/python.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/unbound/python.nix b/pkgs/tools/networking/unbound/python.nix
+index 911afdd18bb0..67e6f2e9c43f 100644
+--- a/pkgs/tools/networking/unbound/python.nix
++++ b/pkgs/tools/networking/unbound/python.nix
+@@ -5,11 +5,11 @@ let
+ in stdenv.mkDerivation rec {
+   pname = "pyunbound";
+   name = "${pname}-${version}";
+-  version = "1.6.0";
++  version = "1.7.3";
+ 
+   src = fetchurl {
+     url = "http://unbound.net/downloads/unbound-${version}.tar.gz";
+-    sha256 = "1dzsxyp34ianp08wk4vf13qzl5ss5rr9v1p8zr1aggfywrsbhzbb";
++    sha256 = "0bb0p8nbda77ghx20yfl7hqxm9x709223q35465v99i8v4ay27f1";
+   };
+ 
+   buildInputs = [ openssl expat libevent swig python ];
