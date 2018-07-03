@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xonsh: 0.6.7 -> 0.6.8
-Date: Tue, 03 Jul 2018 19:01:14 +0000
-Message-ID: <42930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xonsh: 0.6.7 -> 0.6.8
+Date: Tue, 03 Jul 2018 19:01:15 +0000
+Message-ID: <42930.patch.b03381823c37@nixpkgs.nixlore.dev>
+In-Reply-To: <42930@nixpkgs.nixlore.dev>
+References: <42930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42930/commits/b03381823c37d9ed4c3a447404bf76cc81131ec1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,27 @@ These checks were done:
 - found 0.6.8 with grep in /nix/store/yp41kipqmmsjl0ldi4b16z2590shv9dp-xonsh-0.6.8
 - directory tree listing: https://gist.github.com/e53ad25422aa303572f4452029cb65b3
 - du listing: https://gist.github.com/0c29b7c27c01e8d34986163ba00f1615
-
-
-meta.description for xonsh is: '"A Python-ish, BASHwards-compatible shell"'.
-
-cc @spwhitt @garbas @vrthra for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b03381823c37d9ed4c3a447404bf76cc81131ec1 && nix-shell --pure -I nixpkgs=. -p xonsh
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42930
-base-commit: 208091b31bcb15d948e2141460953e6f0ea08f5e
+ pkgs/shells/xonsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
+index 20f39f40a240..6522985ab864 100644
+--- a/pkgs/shells/xonsh/default.nix
++++ b/pkgs/shells/xonsh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "xonsh-${version}";
+-  version = "0.6.7";
++  version = "0.6.8";
+ 
+   src = fetchFromGitHub {
+     owner = "scopatz";
+     repo = "xonsh";
+     rev = version;
+-    sha256= "0vxdfq1wpajfypdl5lhvib50mk742dk8y375zf3h057hjb0khhgw";
++    sha256= "1a74xpww7k432b2z44388rl31nqvckn2q3fswci04f48698hzs5l";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
