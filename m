@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libivykis: 0.42.1 -> 0.42.2
-Date: Wed, 04 Jul 2018 05:28:11 +0000
-Message-ID: <42991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libivykis: 0.42.1 -> 0.42.2
+Date: Wed, 04 Jul 2018 05:28:12 +0000
+Message-ID: <42991.patch.23e80447c15d@nixpkgs.nixlore.dev>
+In-Reply-To: <42991@nixpkgs.nixlore.dev>
+References: <42991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42991/commits/23e80447c15db53f73c732d5aefdc2a1d500febe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.42.2 with grep in /nix/store/mpzbl2ic44k0zb14i6vh1jnfgjw991fm-libivykis-0.42.2
 - directory tree listing: https://gist.github.com/e262298d600bcbe234280fd968536833
 - du listing: https://gist.github.com/b1a6d5fe802c7441fc1f194f04f6b1b5
-
-
-meta.description for libivykis is: '"A thin wrapper over various OS'es implementation of I/O readiness\nnotification facilities\n"'.
-
-cc @rickynils for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 23e80447c15db53f73c732d5aefdc2a1d500febe && nix-shell --pure -I nixpkgs=. -p libivykis
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42991
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/development/libraries/libivykis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libivykis/default.nix b/pkgs/development/libraries/libivykis/default.nix
+index ed595505fae1..af3ab3a7c4ee 100644
+--- a/pkgs/development/libraries/libivykis/default.nix
++++ b/pkgs/development/libraries/libivykis/default.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "libivykis-${version}";
+ 
+-  version = "0.42.1";
++  version = "0.42.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libivykis/${version}/ivykis-${version}.tar.gz";
+-    sha256 = "0c90cfpxipw2m8i3ajr7vy7lb8gvcz2kh5n8sd542zphr4na8whq";
++    sha256 = "14vb613j4xas70wr7g5z9c9z871xhayd4zliywwf88myd41jcsw8";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
