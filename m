@@ -1,15 +1,31 @@
-From: "patternspandemic" <patternspandemic@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
-Date: Wed, 04 Jul 2018 21:43:55 +0000
-Message-ID: <42748.c402563222@nixpkgs.nixlore.dev>
-In-Reply-To: <42748@nixpkgs.nixlore.dev>
-References: <42748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elisa: 0.1.80 -> 0.2.0
+Date: Wed, 04 Jul 2018 21:44:46 +0000
+Message-ID: <43036.c402563310@nixpkgs.nixlore.dev>
+In-Reply-To: <43036@nixpkgs.nixlore.dev>
+References: <43036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#issuecomment-402563222
-X-GitHub-Login: patternspandemic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43036#issuecomment-402563310
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like I'm close, but got stuck. :\ I could use some help.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43036&attempt_id=8e0df31c-c6f0-42c6-a1a0-92ad362571f5)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: elisa
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
