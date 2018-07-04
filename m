@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edbrowse: 3.7.3 -> 3.7.4
-Date: Wed, 04 Jul 2018 19:00:01 +0000
-Message-ID: <43037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edbrowse: 3.7.3 -> 3.7.4
+Date: Wed, 04 Jul 2018 19:00:02 +0000
+Message-ID: <43037.patch.4ff740530d46@nixpkgs.nixlore.dev>
+In-Reply-To: <43037@nixpkgs.nixlore.dev>
+References: <43037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43037/commits/4ff740530d4696eddcecbb927352293473d5d6f8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,29 @@ These checks were done:
 - found 3.7.4 with grep in /nix/store/7jcarzh31rmwvwsahbhq2k74al2x2am2-edbrowse-3.7.4
 - directory tree listing: https://gist.github.com/21b2adbe415a5e475da47207b1f79386
 - du listing: https://gist.github.com/e6ec448b581313e4148fb251bcdca067
-
-
-meta.description for edbrowse is: '"Command Line Editor Browser"'.
-
-cc @fkz @vrthra for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 4ff740530d4696eddcecbb927352293473d5d6f8 && nix-shell --pure -I nixpkgs=. -p edbrowse
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43037
-base-commit: fb29756259eaf7004e0a791df16ee4bfd3b8f713
+ pkgs/applications/editors/edbrowse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/edbrowse/default.nix b/pkgs/applications/editors/edbrowse/default.nix
+index 862739b4ed01..28775e48e1a7 100644
+--- a/pkgs/applications/editors/edbrowse/default.nix
++++ b/pkgs/applications/editors/edbrowse/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "edbrowse-${version}";
+-  version = "3.7.3";
++  version = "3.7.4";
+ 
+   buildInputs = [ curl pcre readline openssl duktape perl html-tidy ];
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     owner = "CMB";
+     repo = "edbrowse";
+     rev = "v${version}";
+-    sha256 = "19qdxigp0qv5vyy0hpn0czcc8papvivsjrxx7p367ihizm39yzla";
++    sha256 = "0i9ivyfy1dd16c89f392kwx6wxgkkpyq2hl32jhzra0fb0zyl0k6";
+   };
+   meta = with stdenv.lib; {
+     description = "Command Line Editor Browser";
