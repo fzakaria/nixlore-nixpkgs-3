@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsmbios: 2.4.1 -> 2.4.2
-Date: Wed, 04 Jul 2018 04:54:35 +0000
-Message-ID: <42983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsmbios: 2.4.1 -> 2.4.2
+Date: Wed, 04 Jul 2018 04:54:36 +0000
+Message-ID: <42983.patch.1a1defb9a149@nixpkgs.nixlore.dev>
+In-Reply-To: <42983@nixpkgs.nixlore.dev>
+References: <42983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42983/commits/1a1defb9a1490fa2e3b3270eac9a3bebc854ae4e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -38,23 +40,27 @@ These checks were done:
 - found 2.4.2 with grep in /nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2
 - directory tree listing: https://gist.github.com/117a562c97fde114f3fc3c00cd8747c4
 - du listing: https://gist.github.com/1b95e63032cd1ceb958e443695bd5cd8
-
-
-meta.description for libsmbios is: '"A library to obtain BIOS information"'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 1a1defb9a1490fa2e3b3270eac9a3bebc854ae4e && nix-shell --pure -I nixpkgs=. -p libsmbios
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42983
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/os-specific/linux/libsmbios/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/libsmbios/default.nix b/pkgs/os-specific/linux/libsmbios/default.nix
+index c61fa683c758..874faf7799b3 100644
+--- a/pkgs/os-specific/linux/libsmbios/default.nix
++++ b/pkgs/os-specific/linux/libsmbios/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libsmbios-${version}";
+-  version = "2.4.1";
++  version = "2.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dell";
+     repo = "libsmbios";
+     rev = "v${version}";
+-    sha256 = "158w5fz777is7nr5yhpr69b17nn6i1pavycxq1q9899frrpkzbsc";
++    sha256 = "0bck3byk62a69ngyj0zjpzf4wxwjmkhwhvsqb8z24dww9wz41l9k";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook doxygen gettext libxml2 help2man perl pkgconfig ];
