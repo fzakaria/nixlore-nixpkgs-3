@@ -1,40 +1,31 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Polish keyboard layout is not working under Gnome out of the blue
-Date: Wed, 04 Jul 2018 05:18:10 +0000
-Message-ID: <42987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsmbios: 2.4.1 -> 2.4.2
+Date: Wed, 04 Jul 2018 05:18:11 +0000
+Message-ID: <42983.c402365817@nixpkgs.nixlore.dev>
+In-Reply-To: <42983@nixpkgs.nixlore.dev>
+References: <42983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42987
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42983#issuecomment-402365817
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42983&attempt_id=2fa2f2dd-2c9d-4b8c-aaef-2315794080b6)
 
-Upgraded my NixOS, polish keyboard layout stoppd working. In the gnome settings, I still see "Polish" as selected, but I can't use right alt to input diacritics as I used to just a couple of days ago.
+Attempted: libsmbios
 
-
-### Steps to reproduce
-
-I'm not sure.
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
+Partial log (click to expand)
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.52, NixOS, 18.09pre144959.be1461fc0ab (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.09pre144959.be1461fc0ab"`
- - channels(dpc): `"nixpkgs-18.09pre137243.31effc1d7d5"`
- - nixpkgs: `/home/dpc/.nix-defexpr/channels/nixpkgs`
+/nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2/sbin/smbios-passwd: interpreter directive changed from "/usr/bin/python3" to "/nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/bin/python3"
+/nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2/sbin/smbios-wakeup-ctl: interpreter directive changed from "/usr/bin/python3" to "/nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/bin/python3"
+/nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2/sbin/smbios-wireless-ctl: interpreter directive changed from "/usr/bin/python3" to "/nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/bin/python3"
+/nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2/sbin/smbios-thermal-ctl: interpreter directive changed from "/usr/bin/python3" to "/nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/bin/python3"
+/nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2/sbin/smbios-lcd-brightness: interpreter directive changed from "/usr/bin/python3" to "/nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/bin/python3"
+/nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2/sbin/smbios-battery-ctl: interpreter directive changed from "/usr/bin/python3" to "/nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/bin/python3"
+/nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2/sbin/smbios-keyboard-ctl: interpreter directive changed from "/usr/bin/python3" to "/nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/bin/python3"
+checking for references to /build in /nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2...
+moving /nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2/sbin/* to /nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2/bin
+/nix/store/38kz148d7anxsqcchlqmqjcb4mi34158-libsmbios-2.4.2
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42987
