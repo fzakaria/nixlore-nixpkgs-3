@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boomerang: 2018-01-18 -> 2018-07-03
-Date: Wed, 04 Jul 2018 02:08:57 +0000
-Message-ID: <42965.c402342033@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jul 2018 02:10:11 +0000
+Message-ID: <42965.c402342241@nixpkgs.nixlore.dev>
 In-Reply-To: <42965@nixpkgs.nixlore.dev>
 References: <42965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42965#issuecomment-402342033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42965#issuecomment-402342241
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42965&attempt_id=0630e576-e746-4312-8cd7-3261752266d3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42965&attempt_id=eae5b6fb-6c96-432e-a906-70d76cf4d6ef)
 
 Attempted: boomerang
 
 Partial log (click to expand)
 ```
-            ^
-/tmp/nix-build-boomerang-0.4.0-alpha-2018-07-03.drv-0/source/src/boomerang/util/Log.h:202:13: note: candidate template ignored: could not match 'shared_ptr<type-parameter-0-0>' against 'unsigned long'
-    QString collectArg(const QString& msg, const std::shared_ptr<T>& arg) { return msg.arg(arg->toString()); }
-            ^
-1 error generated.
-make[2]: *** [src/boomerang/CMakeFiles/boomerang.dir/build.make:89: src/boomerang/CMakeFiles/boomerang.dir/codegen/CCodeGenerator.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:157: src/boomerang/CMakeFiles/boomerang.dir/all] Error 2
-make: *** [Makefile:130: all] Error 2
-builder for '/nix/store/h35ldvjkmykxyw3832pc43hjaxbj13n2-boomerang-0.4.0-alpha-2018-07-03.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/h35ldvjkmykxyw3832pc43hjaxbj13n2-boomerang-0.4.0-alpha-2018-07-03.drv' failed
+shrinking /nix/store/pnyfgp6p5r6cjmkw05bhp62lz5ng66gr-boomerang-0.4.0-alpha-2018-07-03/lib/boomerang/plugins/loader/libboomerang-HpSomLoader.so
+shrinking /nix/store/pnyfgp6p5r6cjmkw05bhp62lz5ng66gr-boomerang-0.4.0-alpha-2018-07-03/lib/boomerang/plugins/loader/libboomerang-MachOLoader.so
+shrinking /nix/store/pnyfgp6p5r6cjmkw05bhp62lz5ng66gr-boomerang-0.4.0-alpha-2018-07-03/lib/boomerang/plugins/loader/libboomerang-DOS4GWLoader.so
+shrinking /nix/store/pnyfgp6p5r6cjmkw05bhp62lz5ng66gr-boomerang-0.4.0-alpha-2018-07-03/lib/boomerang/plugins/loader/libboomerang-ExeLoader.so
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pnyfgp6p5r6cjmkw05bhp62lz5ng66gr-boomerang-0.4.0-alpha-2018-07-03/lib  /nix/store/pnyfgp6p5r6cjmkw05bhp62lz5ng66gr-boomerang-0.4.0-alpha-2018-07-03/bin
+patching script interpreter paths in /nix/store/pnyfgp6p5r6cjmkw05bhp62lz5ng66gr-boomerang-0.4.0-alpha-2018-07-03
+checking for references to /build in /nix/store/pnyfgp6p5r6cjmkw05bhp62lz5ng66gr-boomerang-0.4.0-alpha-2018-07-03...
+postPatchMkspecs
+/nix/store/pnyfgp6p5r6cjmkw05bhp62lz5ng66gr-boomerang-0.4.0-alpha-2018-07-03
 ```
