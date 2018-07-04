@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] meson: 0.46.1 -> 0.47.0
-Date: Wed, 04 Jul 2018 05:42:54 +0000
-Message-ID: <42994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meson: 0.46.1 -> 0.47.0
+Date: Wed, 04 Jul 2018 05:42:55 +0000
+Message-ID: <42994.patch.305ac4dade57@nixpkgs.nixlore.dev>
+In-Reply-To: <42994@nixpkgs.nixlore.dev>
+References: <42994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42994/commits/305ac4dade5758c58e8ab1666ad0197fd305828d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,26 @@ These checks were done:
 - found 0.47.0 with grep in /nix/store/r959bxd7pgfd9crp3fagw4x6j6pl105l-meson-0.47.0
 - directory tree listing: https://gist.github.com/921992f726772b72a0e2ccd9591141b1
 - du listing: https://gist.github.com/22365bf0c1a1ab300e07e36d205c7eb7
-
-
-meta.description for meson is: '"SCons-like build system that use python as a front-end language and Ninja as a building backend"'.
-
-cc @brandonedens @rasendubi for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 305ac4dade5758c58e8ab1666ad0197fd305828d && nix-shell --pure -I nixpkgs=. -p meson
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42994
-base-commit: 21db578818e93810d90fc3fda3784e1b401dfc9b
+ pkgs/development/tools/build-managers/meson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index f14f6adf5fef..c0af01929785 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -2,12 +2,12 @@
+   targetPrefix = lib.optionalString stdenv.isCross
+                    (targetPlatform.config + "-");
+ in python3Packages.buildPythonApplication rec {
+-  version = "0.46.1";
++  version = "0.47.0";
+   pname = "meson";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1jdxs2mkniy1hpdjc4b4jb95axsjp6j5fzphmm6d4gqmqyykjvqc";
++    sha256 = "1mxsvsw7mg3q4yj8qrkrwv79qwws14qnbihryn2i7504b3r204h6";
+   };
+ 
+   postFixup = ''
