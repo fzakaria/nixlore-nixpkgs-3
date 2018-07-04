@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libskk: 1.0.3 -> 1.0.4
-Date: Wed, 04 Jul 2018 06:23:56 +0000
-Message-ID: <42997.c402376006@nixpkgs.nixlore.dev>
-In-Reply-To: <42997@nixpkgs.nixlore.dev>
-References: <42997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: enable colors
+Date: Wed, 04 Jul 2018 06:24:13 +0000
+Message-ID: <42932.c402376058@nixpkgs.nixlore.dev>
+In-Reply-To: <42932@nixpkgs.nixlore.dev>
+References: <42932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42997#issuecomment-402376006
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42932#issuecomment-402376058
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42997&attempt_id=0c6d155c-e582-46de-b930-ded81bfd4d20)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: libskk
-
-Partial log (click to expand)
+The main issue with this is that none of the current web interfaces for viewing Nix build logs know what to do with ANSI escape codes. It will probably show up as something like
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+[1;31mfnord[0m
 ```
+when browsing a log in S3.
+
+Nixpkgs used to use ANSI escapes heavily (for nested build logs) but people always complained about this so I removed it.
