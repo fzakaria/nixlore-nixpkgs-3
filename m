@@ -1,30 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] luxcorerender: use python-enabled boost
-Date: Wed, 04 Jul 2018 04:02:47 +0000
-Message-ID: <42977.patch.405d3f3e6aec@nixpkgs.nixlore.dev>
-In-Reply-To: <42977@nixpkgs.nixlore.dev>
-References: <42977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mxt-app: 1.27 -> 1.28
+Date: Wed, 04 Jul 2018 04:02:57 +0000
+Message-ID: <42974.c402356773@nixpkgs.nixlore.dev>
+In-Reply-To: <42974@nixpkgs.nixlore.dev>
+References: <42974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42977/commits/405d3f3e6aec43eda8b14065423f9841fb40b59c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42974#issuecomment-402356773
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/luxcorerender/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42974&attempt_id=31b54ebc-fa0f-400f-816c-c72e1ca2a656)
 
-diff --git a/pkgs/tools/graphics/luxcorerender/default.nix b/pkgs/tools/graphics/luxcorerender/default.nix
-index 387c8c0595e7..3611356627a2 100644
---- a/pkgs/tools/graphics/luxcorerender/default.nix
-+++ b/pkgs/tools/graphics/luxcorerender/default.nix
-@@ -10,6 +10,7 @@
- let boost_static = boost165.override {
-       python = python35;
-       enableStatic = true;
-+      enablePython = true;
-     };
- 
- in stdenv.mkDerivation rec {
+Attempted: mxt-app
+
+Partial log (click to expand)
+```
+  /nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash ./libtool   --mode=install /nix/store/n7qp8pffvcb5ff52l2nrc3g2wvxfrk75-coreutils-8.29/bin/install -c mxt-app '/nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28/bin'
+libtool: install: /nix/store/n7qp8pffvcb5ff52l2nrc3g2wvxfrk75-coreutils-8.29/bin/install -c mxt-app /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28/bin/mxt-app
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28
+shrinking /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28/bin/mxt-app
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28/bin
+patching script interpreter paths in /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28
+checking for references to /build in /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28...
+/nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28
+```
