@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.pcmanfm-qt: 0.12.0 -> 0.13.0
-Date: Wed, 04 Jul 2018 03:33:15 +0000
-Message-ID: <42972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.pcmanfm-qt: 0.12.0 -> 0.13.0
+Date: Wed, 04 Jul 2018 03:33:16 +0000
+Message-ID: <42972.patch.8f73921ad8e1@nixpkgs.nixlore.dev>
+In-Reply-To: <42972@nixpkgs.nixlore.dev>
+References: <42972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42972/commits/8f73921ad8e162cbed958ec4bfcb604ddeb6d123
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +18,6 @@ This update was made based on information from https://repology.org/metapackage/
 
 Version release notes (from GitHub):
 
-
 These checks were done:
 
 - built on NixOS
@@ -26,25 +27,27 @@ These checks were done:
 - found 0.13.0 with grep in /nix/store/bk3zw1jxkfyyl07iy97ag6vsq6vgqk9i-pcmanfm-qt-0.13.0
 - directory tree listing: https://gist.github.com/960359b159f85d99f590576d9d63b63f
 - du listing: https://gist.github.com/e90b52e16cdb6fdfa96bca76047129b4
-
-
-meta.description for lxqt.pcmanfm-qt is: '"File manager and desktop icon manager (Qt port of PCManFM and libfm)"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8f73921ad8e162cbed958ec4bfcb604ddeb6d123 && nix-shell --pure -I nixpkgs=. -p lxqt.pcmanfm-qt
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42972
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix b/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
+index d9e2a651c3a8..d51e27409649 100644
+--- a/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "pcmanfm-qt";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "050h5w1wph35l5m69qbxzvc96y7y0bg1m7flqdadrp688pbnzcxb";
++    sha256 = "0xnhdxx45fmbi5dqic3j2f7yq01s0xysimafj5zqs0a29zw3i4m0";
+   };
+ 
+   nativeBuildInputs = [
