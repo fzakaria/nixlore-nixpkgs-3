@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libraw: 0.18.12 -> 0.19.0
-Date: Wed, 04 Jul 2018 05:20:14 +0000
-Message-ID: <42988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libraw: 0.18.12 -> 0.19.0
+Date: Wed, 04 Jul 2018 05:20:15 +0000
+Message-ID: <42988.patch.92d48c6a21a0@nixpkgs.nixlore.dev>
+In-Reply-To: <42988@nixpkgs.nixlore.dev>
+References: <42988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42988/commits/92d48c6a21a0fe1c814d611b8a923688404f83f0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,23 +34,25 @@ These checks were done:
 - found 0.19.0 with grep in /nix/store/c152az463594l2si39h4assahzv5wv6r-libraw-0.19.0
 - directory tree listing: https://gist.github.com/d21a46bb80b662baa7febf18eab4e313
 - du listing: https://gist.github.com/02a9d0af77dcf1045b4d3c5f7d17528f
-
-
-meta.description for libraw is: '"Library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)"'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 92d48c6a21a0fe1c814d611b8a923688404f83f0 && nix-shell --pure -I nixpkgs=. -p libraw
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42988
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/development/libraries/libraw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
+index 9803e09610e6..e009a9f920b1 100644
+--- a/pkgs/development/libraries/libraw/default.nix
++++ b/pkgs/development/libraries/libraw/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libraw-${version}";
+-  version = "0.18.12";
++  version = "0.19.0";
+ 
+   src = fetchurl {
+     url = "https://www.libraw.org/data/LibRaw-${version}.tar.gz";
+-    sha256 = "1m2khr2cij8z6lawgbmdksjn14fpnjsy8ad4qahnpqapm1slsxap";
++    sha256 = "0nfj7s7qmgfy1cl8s3ck7dxjvprfq5glfi6iidmvmy8r7gl52gz8";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "doc" ];
