@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.eom: 1.20.1 -> 1.21.0
-Date: Wed, 04 Jul 2018 18:33:03 +0000
-Message-ID: <43028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.eom: 1.20.1 -> 1.21.0
+Date: Wed, 04 Jul 2018 18:33:04 +0000
+Message-ID: <43028.patch.f37d6f80702c@nixpkgs.nixlore.dev>
+In-Reply-To: <43028@nixpkgs.nixlore.dev>
+References: <43028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43028/commits/f37d6f80702c34e630e0365b2d677a3b4e489eb8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.21.0 with grep in /nix/store/hk60glvzvq8psbzxj585dy6q6dhyl0ig-eom-1.21.0
 - directory tree listing: https://gist.github.com/c4f2ea89bae8c82147f2b52c14253958
 - du listing: https://gist.github.com/bd1cfd9e324adb177aa55542d4ac27ac
-
-
-meta.description for mate.eom is: '"An image viewing and cataloging program for the MATE desktop"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f37d6f80702c34e630e0365b2d677a3b4e489eb8 && nix-shell --pure -I nixpkgs=. -p mate.eom
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43028
-base-commit: 6a36867509e538cd4e4dbdb25c610c37aa8b3736
+ pkgs/desktops/mate/eom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/eom/default.nix b/pkgs/desktops/mate/eom/default.nix
+index 4062d7c512ff..ee297237f6e0 100644
+--- a/pkgs/desktops/mate/eom/default.nix
++++ b/pkgs/desktops/mate/eom/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "eom-${version}";
+-  version = "1.20.1";
++  version = "1.21.0";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0z9l96j0q637hw2mkcc2w737acl7g2c5brgrlk4h73hjamfmsdrm";
++    sha256 = "165n314hxapq8glzlv7vs5x44z13wjmpysl5p7q3ckrsxy5pczww";
+   };
+ 
+   nativeBuildInputs = [
