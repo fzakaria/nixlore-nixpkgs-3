@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nagios: 4.4.0 -> 4.4.1
-Date: Wed, 04 Jul 2018 04:34:53 +0000
-Message-ID: <42980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nagios: 4.4.0 -> 4.4.1
+Date: Wed, 04 Jul 2018 04:34:54 +0000
+Message-ID: <42980.patch.1d5d31a92766@nixpkgs.nixlore.dev>
+In-Reply-To: <42980@nixpkgs.nixlore.dev>
+References: <42980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42980/commits/1d5d31a927668bba9fcb35bd89c6837f13f4e178
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,25 +45,25 @@ These checks were done:
 - found 4.4.1 with grep in /nix/store/pgbqarrqn64rgx44qk9ijmw4z7lpira4-nagios-4.4.1
 - directory tree listing: https://gist.github.com/f137b97a1d6cd8319299734685e0bae9
 - du listing: https://gist.github.com/d14b3339adc574bb4d4ca3657a548883
-
-
-meta.description for nagios is: '"A host, service and network monitoring program"'.
-
-cc @thoughtpolice @relrod for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 1d5d31a927668bba9fcb35bd89c6837f13f4e178 && nix-shell --pure -I nixpkgs=. -p nagios
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42980
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/servers/monitoring/nagios/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/nagios/default.nix b/pkgs/servers/monitoring/nagios/default.nix
+index 6191d667bbe9..64fd55f9e5a5 100644
+--- a/pkgs/servers/monitoring/nagios/default.nix
++++ b/pkgs/servers/monitoring/nagios/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "nagios-${version}";
+-  version = "4.4.0";
++  version = "4.4.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/nagios/nagios-4.x/${name}/${name}.tar.gz";
+-    sha256 = "1ldpyk7jxarp52m5vhmrgrgic251ypfzb91hilc0gbmcq9b0l5k6";
++    sha256 = "0j09jawjrbp5n7gwyb5mkq7l2dmg6fl03695salral66fs95s8nq";
+   };
+ 
+   patches = [ ./nagios.patch ];
