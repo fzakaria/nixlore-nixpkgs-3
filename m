@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armadillo: 8.500.1 -> 8.600.0
-Date: Wed, 04 Jul 2018 23:22:48 +0000
-Message-ID: <43059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armadillo: 8.500.1 -> 8.600.0
+Date: Wed, 04 Jul 2018 23:22:49 +0000
+Message-ID: <43059.patch.5c339c9366ac@nixpkgs.nixlore.dev>
+In-Reply-To: <43059@nixpkgs.nixlore.dev>
+References: <43059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43059/commits/5c339c9366ac87305cecaff867df909902114f96
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,26 @@ These checks were done:
 - found 8.600.0 with grep in /nix/store/m4l2zgjz09q33vv7k1gfj5h5qai41zz5-armadillo-8.600.0
 - directory tree listing: https://gist.github.com/1453f46d5d1e8d2711fee7764e49fc8b
 - du listing: https://gist.github.com/843d38178389290c409688879c45f3b0
-
-
-meta.description for armadillo is: '"C++ linear algebra library"'.
-
-cc @juliendehos @knedlsepp for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 5c339c9366ac87305cecaff867df909902114f96 && nix-shell --pure -I nixpkgs=. -p armadillo
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43059
-base-commit: 7a19228215eda4e24b4c37af5a2b0e6ce67c7d19
+ pkgs/development/libraries/armadillo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
+index abf251f97f97..c61e960e051d 100644
+--- a/pkgs/development/libraries/armadillo/default.nix
++++ b/pkgs/development/libraries/armadillo/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, cmake, openblasCompat, superlu, hdf5 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "8.500.1";
++  version = "8.600.0";
+   name = "armadillo-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
+-    sha256 = "0bm1g93yr79i74382pq1almakpyf42yipiqkqy742jyzwbxhxr5c";
++    sha256 = "0h3bj93s7pr7nfwgjx6c49hgf6jlp5ninp921a8krhkzx4swf02z";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
