@@ -1,36 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ispc: llvm_4 -> llvm_6, fix luxcorerender
-Date: Wed, 04 Jul 2018 04:02:43 +0000
-Message-ID: <42977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ispc: bump to use llvm_6
+Date: Wed, 04 Jul 2018 04:02:44 +0000
+Message-ID: <42977.patch.39eca29cc074@nixpkgs.nixlore.dev>
+In-Reply-To: <42977@nixpkgs.nixlore.dev>
+References: <42977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42977/commits/39eca29cc07422358ada551f5edea59b42ed11e0
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also build llvm_6 with `*::dump()` methods enabled,
-(mostly `Value::dump` I think?) since they're needed
-by ispc but are generally useful as well.
-
-Presumably the resulting ISPC still works,
-since expressions using it build properly...
-but sanity-check from someone would be appreciated :).
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/42977
-base-commit: c120f693677acf4c7ed893db7db133d3c1b4a03b
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dfa2a3b66967..ac3a5a2b5ed9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9711,8 +9711,8 @@ with pkgs;
+   isocodes = callPackage ../development/libraries/iso-codes { };
+ 
+   ispc = callPackage ../development/compilers/ispc {
+-    llvmPackages = llvmPackages_4;
+-    stdenv = llvmPackages_4.stdenv;
++    llvmPackages = llvmPackages_6;
++    stdenv = llvmPackages_6.stdenv;
+   };
+ 
+   isso = callPackage ../servers/isso { };
