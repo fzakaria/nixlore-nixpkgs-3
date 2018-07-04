@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clingo: 5.2.2 -> 5.3.0
-Date: Wed, 04 Jul 2018 21:01:40 +0000
-Message-ID: <43026.merged.1530738100@nixpkgs.nixlore.dev>
-In-Reply-To: <43026@nixpkgs.nixlore.dev>
-References: <43026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroku: 3.43.16 -> 7.5.7
+Date: Wed, 04 Jul 2018 21:01:59 +0000
+Message-ID: <42869.c402558798@nixpkgs.nixlore.dev>
+In-Reply-To: <42869@nixpkgs.nixlore.dev>
+References: <42869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43026
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42869#issuecomment-402558798
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04bd737062086e9319c6dbcc3174fcbb7076fede.
+Why not use node2nix? It should just take adding heroku to the node-packages.json file & regenerating it.
+
+Also it's important to remember that even if ```hydraPlatforms = []``` a build is still attempted if another package depends on it.
