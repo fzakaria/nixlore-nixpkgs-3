@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf: 3.5 -> 3.6
-Date: Wed, 04 Jul 2018 06:49:24 +0000
-Message-ID: <43002.c402380817@nixpkgs.nixlore.dev>
-In-Reply-To: <43002@nixpkgs.nixlore.dev>
-References: <43002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcgi: 0.10.6 -> 0.10.7
+Date: Wed, 04 Jul 2018 06:49:55 +0000
+Message-ID: <43000.c402380909@nixpkgs.nixlore.dev>
+In-Reply-To: <43000@nixpkgs.nixlore.dev>
+References: <43000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43002#issuecomment-402380817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43000#issuecomment-402380909
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43002&attempt_id=e5952269-4f41-4ead-96ae-def8608dd0c7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43000&attempt_id=3df0d986-3d74-498e-840a-598ed2bbfd30)
 
-Attempted: iperf
+Attempted: kcgi
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/x2p2h79cfy4bkr2655ckf5mq8z3bhfbp-iperf-3.6
-shrinking /nix/store/x2p2h79cfy4bkr2655ckf5mq8z3bhfbp-iperf-3.6/bin/iperf3
-shrinking /nix/store/x2p2h79cfy4bkr2655ckf5mq8z3bhfbp-iperf-3.6/lib/libiperf.so.0.0.0
-gzipping man pages under /nix/store/x2p2h79cfy4bkr2655ckf5mq8z3bhfbp-iperf-3.6/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x2p2h79cfy4bkr2655ckf5mq8z3bhfbp-iperf-3.6/lib  /nix/store/x2p2h79cfy4bkr2655ckf5mq8z3bhfbp-iperf-3.6/bin
-patching script interpreter paths in /nix/store/x2p2h79cfy4bkr2655ckf5mq8z3bhfbp-iperf-3.6
-checking for references to /build in /nix/store/x2p2h79cfy4bkr2655ckf5mq8z3bhfbp-iperf-3.6...
-/nix/store/x2p2h79cfy4bkr2655ckf5mq8z3bhfbp-iperf-3.6
+moving /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7/man to /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7/share/man
+shrinking RPATHs of ELF executables and libraries in /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7
+shrinking /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7/sbin/kfcgi
+gzipping man pages under /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7/lib  /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7/sbin
+patching script interpreter paths in /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7
+checking for references to /build in /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7...
+moving /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7/sbin/* to /nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7/bin
+/nix/store/sl5jhxlixmz36c2fqzdhd5az8wnhmx2n-kcgi-0.10.7
 ```
