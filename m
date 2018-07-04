@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomacs: 3.8.1 -> 3.10.0
-Date: Wed, 04 Jul 2018 04:33:29 +0000
-Message-ID: <42979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomacs: 3.8.1 -> 3.10.0
+Date: Wed, 04 Jul 2018 04:33:30 +0000
+Message-ID: <42979.patch.fd47d1cbe0d2@nixpkgs.nixlore.dev>
+In-Reply-To: <42979@nixpkgs.nixlore.dev>
+References: <42979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42979/commits/fd47d1cbe0d25d5bd47780d6e7c323d3e136ca94
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -37,25 +39,26 @@ These checks were done:
 - found 3.10.0 with grep in /nix/store/q71m1n5mjk79cas4z1f27hf7z529i3i1-nomacs-3.10.0
 - directory tree listing: https://gist.github.com/14846463d97d16523c214bc8bd8979fe
 - du listing: https://gist.github.com/51e595d9a157c9038cf94e72d01952c5
-
-
-meta.description for nomacs is: '"Qt-based image viewer"'.
-
-cc @ahmedtd for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout fd47d1cbe0d25d5bd47780d6e7c323d3e136ca94 && nix-shell --pure -I nixpkgs=. -p nomacs
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42979
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/applications/graphics/nomacs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
+index 675c4e6a49ef..1103c9ff40a9 100644
+--- a/pkgs/applications/graphics/nomacs/default.nix
++++ b/pkgs/applications/graphics/nomacs/default.nix
+@@ -18,12 +18,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.8.1";
++  version = "3.10.0";
+   src = fetchFromGitHub {
+     owner = "nomacs";
+     repo = "nomacs";
+     rev = version;
+-    sha256 = "1irms980d7acdqrfn8isw55vgc4d9n26ff86887vk7xfvxs0ayla";
++    sha256 = "07k921r4m6p5kicyb55zdfp58m8mlc94g2csq354d7v20m71zwrv";
+   };
+ 
+   name = "nomacs-${version}";
