@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] igv: 2.4.10 -> 2.4.11
-Date: Wed, 04 Jul 2018 06:38:25 +0000
-Message-ID: <43003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] igv: 2.4.10 -> 2.4.11
+Date: Wed, 04 Jul 2018 06:38:26 +0000
+Message-ID: <43003.patch.147bb48d2487@nixpkgs.nixlore.dev>
+In-Reply-To: <43003@nixpkgs.nixlore.dev>
+References: <43003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43003/commits/147bb48d24876f642d1e4024c252196286651796
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 2.4.11 with grep in /nix/store/yc18a4s9rs8m6wjbsmi1lax5v0kkyl2i-igv-2.4.11
 - directory tree listing: https://gist.github.com/ca4cf484aab1c1590806c47c4fdde1d7
 - du listing: https://gist.github.com/f7ff80a2429cf0a942195db4944659b1
-
-
-meta.description for igv is: '"A visualization tool for interactive exploration of genomic datasets"'.
-
-cc @mimadrid for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 147bb48d24876f642d1e4024c252196286651796 && nix-shell --pure -I nixpkgs=. -p igv
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43003
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/applications/science/biology/igv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
+index 753f80d61733..0c9a6bda2c23 100644
+--- a/pkgs/applications/science/biology/igv/default.nix
++++ b/pkgs/applications/science/biology/igv/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "igv-${version}";
+-  version = "2.4.10";
++  version = "2.4.11";
+ 
+   src = fetchurl {
+     url = "https://data.broadinstitute.org/igv/projects/downloads/2.4/IGV_${version}.zip";
+-    sha256 = "1wyv3ny06m6ipb83hi3pzcc50v49zms69c5714iixh0nqpd826f2";
++    sha256 = "11zbbasqpvf7inbgrk6jzd9pqdfn4v4g4nl149bivg475mmqpnwl";
+   };
+ 
+   buildInputs = [ unzip jre ];
