@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apache-jena-fuseki: 3.7.0 -> 3.8.0
-Date: Wed, 04 Jul 2018 06:40:35 +0000
-Message-ID: <43004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-jena-fuseki: 3.7.0 -> 3.8.0
+Date: Wed, 04 Jul 2018 06:40:36 +0000
+Message-ID: <43004.patch.0fdb92397c83@nixpkgs.nixlore.dev>
+In-Reply-To: <43004@nixpkgs.nixlore.dev>
+References: <43004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43004/commits/0fdb92397c8390b06cc815e9d2f125249d0ff9bb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,25 +46,24 @@ These checks were done:
 - found 3.8.0 with grep in /nix/store/9jxxnylr0z89yaqi1g9hl909z0a7aw0a-apache-jena-fuseki-3.8.0
 - directory tree listing: https://gist.github.com/2403f38b197834ff0ef5bd15d4a313bc
 - du listing: https://gist.github.com/85a408dc989753cdca73ef553ee6d548
-
-
-meta.description for apache-jena-fuseki is: '"SPARQL server"'.
-
-cc @7c6f434c for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 0fdb92397c8390b06cc815e9d2f125249d0ff9bb && nix-shell --pure -I nixpkgs=. -p apache-jena-fuseki
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43004
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/servers/nosql/apache-jena/fuseki-binary.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+index bd291356b436..d965485356c8 100644
+--- a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
++++ b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+@@ -3,10 +3,10 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="apache-jena-fuseki";
+-    version = "3.7.0";
++    version = "3.8.0";
+     name="${baseName}-${version}";
+     url="http://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-${version}.tar.gz";
+-    sha256 = "1824rvdrs9yhjinac2vkvkxvns8bfdvy91k5ghzzk0nrdcj31pmr";
++    sha256 = "0jca96996zl3f1qc15sfv45n09rnnv24qxv87y16dnwnyc1ism0a";
+   };
+   buildInputs = [
+     makeWrapper
