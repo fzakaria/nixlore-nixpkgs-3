@@ -1,17 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The tarball job doesn't fit memory anymore
-Date: Wed, 04 Jul 2018 12:29:47 +0000
-Message-ID: <43015.c402464853@nixpkgs.nixlore.dev>
-In-Reply-To: <43015@nixpkgs.nixlore.dev>
-References: <43015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel-deps: init at 2018-05-31
+Date: Wed, 04 Jul 2018 12:36:40 +0000
+Message-ID: <43018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43015#issuecomment-402464853
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43018
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this particular problem is _not_ about having enough free memory (in the system).  It fails on my idle machine with 16 GiB RAM.
+###### Motivation for this change
 
-BTW, the Darwin queue is really exploding this week.  If someone knows how to set up an iMac mini, I can add one to Hydra.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43018
+base-commit: cac85f68122b1ffd77bc15c1b8eef9ec328693bf
