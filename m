@@ -1,30 +1,31 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] meson: set auto_features=disabled
-Date: Wed, 04 Jul 2018 05:42:56 +0000
-Message-ID: <42994.patch.6f0c92fda98f@nixpkgs.nixlore.dev>
-In-Reply-To: <42994@nixpkgs.nixlore.dev>
-References: <42994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraw: 0.18.12 -> 0.19.0
+Date: Wed, 04 Jul 2018 05:43:02 +0000
+Message-ID: <42988.c402369431@nixpkgs.nixlore.dev>
+In-Reply-To: <42988@nixpkgs.nixlore.dev>
+References: <42988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42994/commits/6f0c92fda98f2acc836df6bc80fe69dec9e66a27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42988#issuecomment-402369431
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/meson/setup-hook.sh | 1 +
- 1 file changed, 1 insertion(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42988&attempt_id=c690f8f1-b28f-47c4-bec6-9c7edca65f81)
 
-diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-index 36a7fe23ef5b..b98225c1305f 100644
---- a/pkgs/development/tools/build-managers/meson/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-@@ -17,6 +17,7 @@ mesonConfigurePhase() {
-         --includedir=${!outputInclude}/include \
-         --mandir=${!outputMan}/share/man --infodir=${!outputInfo}/share/info \
-         --localedir=${!outputLib}/share/locale \
-+        -Dauto_features=disabled \
-         $mesonFlags"
- 
-     mesonFlags="${crossMesonFlags+$crossMesonFlags }--buildtype=${mesonBuildType:-release} $mesonFlags"
+Attempted: libraw
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/aw0yi5m12aymbx97082sq2zq8p1f6c8h-libraw-0.19.0-dev
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/aw0yi5m12aymbx97082sq2zq8p1f6c8h-libraw-0.19.0-dev/lib
+patching script interpreter paths in /nix/store/aw0yi5m12aymbx97082sq2zq8p1f6c8h-libraw-0.19.0-dev
+checking for references to /build in /nix/store/aw0yi5m12aymbx97082sq2zq8p1f6c8h-libraw-0.19.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/3j7frdy10kf0l46xsgahxq37y4lgc32i-libraw-0.19.0-doc
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/3j7frdy10kf0l46xsgahxq37y4lgc32i-libraw-0.19.0-doc
+checking for references to /build in /nix/store/3j7frdy10kf0l46xsgahxq37y4lgc32i-libraw-0.19.0-doc...
+/nix/store/c152az463594l2si39h4assahzv5wv6r-libraw-0.19.0
+```
