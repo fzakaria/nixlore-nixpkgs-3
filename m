@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] passExtensions.pass-otp: 1.1.0 -> 1.1.1
-Date: Wed, 04 Jul 2018 03:36:33 +0000
-Message-ID: <42973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] passExtensions.pass-otp: 1.1.0 -> 1.1.1
+Date: Wed, 04 Jul 2018 03:36:34 +0000
+Message-ID: <42973.patch.05b3af0c63a3@nixpkgs.nixlore.dev>
+In-Reply-To: <42973@nixpkgs.nixlore.dev>
+References: <42973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42973/commits/05b3af0c63a3b99550292112ed757cb1b5028f02
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +18,6 @@ This update was made based on information from https://repology.org/metapackage/
 
 Version release notes (from GitHub):
 
-
 These checks were done:
 
 - built on NixOS
@@ -26,25 +27,27 @@ These checks were done:
 - found 1.1.1 with grep in /nix/store/qam419864q7zv1fllmjpsylw6c0b76y6-pass-otp-1.1.1
 - directory tree listing: https://gist.github.com/7a35773fe3bff95a565cc4f539706da6
 - du listing: https://gist.github.com/adf137d812986c88efa0c217189d79a3
-
-
-meta.description for passExtensions.pass-otp is: '"A pass extension for managing one-time-password (OTP) tokens"'.
-
-cc @jwiegley @tadfisher for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 05b3af0c63a3b99550292112ed757cb1b5028f02 && nix-shell --pure -I nixpkgs=. -p passExtensions.pass-otp
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42973
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/tools/security/pass/extensions/otp.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/pass/extensions/otp.nix b/pkgs/tools/security/pass/extensions/otp.nix
+index 60198675b29d..6d35c4aa8375 100644
+--- a/pkgs/tools/security/pass/extensions/otp.nix
++++ b/pkgs/tools/security/pass/extensions/otp.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pass-otp-${version}";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tadfisher";
+     repo = "pass-otp";
+     rev = "v${version}";
+-    sha256 = "1cgj4zc8fq88n3h6c0vkv9i5al785mdprpgpbv5m22dz9p1wqvbb";
++    sha256 = "0m8x5dqwcr9jim530685nsq4zn941hhl7ridmmd63b204z141rwa";
+   };
+ 
+   buildInputs = [ oathToolkit ];
