@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libskk: 1.0.3 -> 1.0.4
-Date: Wed, 04 Jul 2018 06:01:51 +0000
-Message-ID: <42997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libskk: 1.0.3 -> 1.0.4
+Date: Wed, 04 Jul 2018 06:01:52 +0000
+Message-ID: <42997.patch.2c4a06c150a8@nixpkgs.nixlore.dev>
+In-Reply-To: <42997@nixpkgs.nixlore.dev>
+References: <42997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42997/commits/2c4a06c150a83c9cf8781123dcf45eeef26b619c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,25 +34,27 @@ These checks were done:
 - found 1.0.4 with grep in /nix/store/bdfn6ravpxm5qrgf8j9zfip4w98d76i9-libskk-1.0.4
 - directory tree listing: https://gist.github.com/5b1ab808d49b2ef79a30b2188305f5e4
 - du listing: https://gist.github.com/3dc4ba1b5b8124a3ac41c17b89fb5260
-
-
-meta.description for libskk is: '"A library to deal with Japanese kana-to-kanji conversion method"'.
-
-cc @yuriaisaka for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 2c4a06c150a83c9cf8781123dcf45eeef26b619c && nix-shell --pure -I nixpkgs=. -p libskk
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42997
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/development/libraries/libskk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libskk/default.nix b/pkgs/development/libraries/libskk/default.nix
+index 521391b1bef8..48b0ed6d711c 100644
+--- a/pkgs/development/libraries/libskk/default.nix
++++ b/pkgs/development/libraries/libskk/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libskk-${version}";
+-  version = "1.0.3";
++  version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ueno";
+     repo = "libskk";
+     rev = version;
+-    sha256 = "092bjir866f350s4prq9q0yg34s91vmr8wbgf2vh3kcax1yj1axm";
++    sha256 = "1yvyscr22rrh0jja1bz70jzwi5776jyw39pgbgrx00j79vsv7b51";
+   };
+ 
+   buildInputs = [ skk-dicts ];
