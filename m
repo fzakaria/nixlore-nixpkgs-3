@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnfs: 2.0.0 -> 3.0.0
-Date: Wed, 04 Jul 2018 05:59:10 +0000
-Message-ID: <42996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnfs: 2.0.0 -> 3.0.0
+Date: Wed, 04 Jul 2018 05:59:11 +0000
+Message-ID: <42996.patch.7ad23a33044f@nixpkgs.nixlore.dev>
+In-Reply-To: <42996@nixpkgs.nixlore.dev>
+References: <42996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42996/commits/7ad23a33044fb0ad82f6998f5f5a0f9822b305b4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,25 +27,27 @@ These checks were done:
 - found 3.0.0 with grep in /nix/store/rzhnqdk6w2pmkg770dp4d4b5dfhg6dxc-libnfs-3.0.0
 - directory tree listing: https://gist.github.com/41f09d1c597fdac38e45fb2ab6bec655
 - du listing: https://gist.github.com/00ddd65dc42da40cbedb9ae1fe041f73
-
-
-meta.description for libnfs is: '"NFS client library"'.
-
-cc @peterhoeg for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7ad23a33044fb0ad82f6998f5f5a0f9822b305b4 && nix-shell --pure -I nixpkgs=. -p libnfs
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42996
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/development/libraries/libnfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnfs/default.nix b/pkgs/development/libraries/libnfs/default.nix
+index 2955aaebc010..96bd983e64cd 100644
+--- a/pkgs/development/libraries/libnfs/default.nix
++++ b/pkgs/development/libraries/libnfs/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libnfs-${version}";
+-  version = "2.0.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sahlberg";
+     repo = "libnfs";
+     rev = "libnfs-${version}";
+-    sha256 = "1xd1xb09jxwmx7hblv0f9gxv7i1glk3nbj2vyq50zpi158lnf2mb";
++    sha256 = "115p55y2cbs92z5lmcnjx1v29lwinpgq4sha9v1kq1vd8674h404";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
