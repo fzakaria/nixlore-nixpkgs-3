@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell: Split boot libraries into individual outputs
-Date: Wed, 04 Jul 2018 18:28:01 +0000
-Message-ID: <43017.c402539275@nixpkgs.nixlore.dev>
-In-Reply-To: <43017@nixpkgs.nixlore.dev>
-References: <43017@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.7.0 fails to compile on Darwin
+Date: Wed, 04 Jul 2018 18:30:54 +0000
+Message-ID: <43019.c402539669@nixpkgs.nixlore.dev>
+In-Reply-To: <43019@nixpkgs.nixlore.dev>
+References: <43019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43017#issuecomment-402539275
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43019#issuecomment-402539669
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it seems to work well and actually fixes the original issue, so I’m going to do the same to other compilers.
+Will be fixed by https://github.com/NixOS/nixpkgs/pull/42894.
