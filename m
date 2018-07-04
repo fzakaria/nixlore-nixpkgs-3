@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.qterminal: 0.8.0 -> 0.9.0
-Date: Wed, 04 Jul 2018 01:29:27 +0000
-Message-ID: <42963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.qterminal: 0.8.0 -> 0.9.0
+Date: Wed, 04 Jul 2018 01:29:28 +0000
+Message-ID: <42963.patch.9d38095e448f@nixpkgs.nixlore.dev>
+In-Reply-To: <42963@nixpkgs.nixlore.dev>
+References: <42963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42963/commits/9d38095e448f7edd684aa353ae47f34c166fe6b2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.9.0 with grep in /nix/store/9bvz8bq3vsclmvyziswscn8hxkgsyvv4-qterminal-0.9.0
 - directory tree listing: https://gist.github.com/76f97d0d578674b7b80479185f5029e5
 - du listing: https://gist.github.com/56dfa13e4cd8c75bf2d88861ccd8fca1
-
-
-meta.description for lxqt.qterminal is: '"A lightweight Qt-based terminal emulator"'.
-
-cc @romildo for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 9d38095e448f7edd684aa353ae47f34c166fe6b2 && nix-shell --pure -I nixpkgs=. -p lxqt.qterminal
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42963
-base-commit: f682ff93a2778f101d93b68c97278f902523758a
+ pkgs/desktops/lxqt/optional/qterminal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/optional/qterminal/default.nix b/pkgs/desktops/lxqt/optional/qterminal/default.nix
+index 88c4740760f8..9f8e4482e21f 100644
+--- a/pkgs/desktops/lxqt/optional/qterminal/default.nix
++++ b/pkgs/desktops/lxqt/optional/qterminal/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "qterminal";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "1899a5zc5kx7mxiyrncigqjia1k98qg526qynf4754nr9ifghxdw";
++    sha256 = "1z9wlyj5i192jfq3dcxjf8wzx9x332f19c9ll7zv69cq21kyy9wn";
+   };
+ 
+   nativeBuildInputs = [
