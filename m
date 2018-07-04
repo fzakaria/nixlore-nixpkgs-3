@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pciutils: 3.5.6 -> 3.6.0
-Date: Wed, 04 Jul 2018 03:03:10 +0000
-Message-ID: <42969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pciutils: 3.5.6 -> 3.6.0
+Date: Wed, 04 Jul 2018 03:03:11 +0000
+Message-ID: <42969.patch.a486ada66053@nixpkgs.nixlore.dev>
+In-Reply-To: <42969@nixpkgs.nixlore.dev>
+References: <42969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42969/commits/a486ada6605355bd7d7e60ea8dc31651a3dae6da
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 3.6.0 with grep in /nix/store/43hmbdyx3rr7ffzyhbqc3lk96sn64zh0-pciutils-3.6.0
 - directory tree listing: https://gist.github.com/846575baea469566671c1177083dfea1
 - du listing: https://gist.github.com/db18397cd0d36e6ea780918c1acf466f
-
-
-meta.description for pciutils is: '"A collection of programs for inspecting and manipulating configuration of PCI devices"'.
-
-cc @vcunat for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a486ada6605355bd7d7e60ea8dc31651a3dae6da && nix-shell --pure -I nixpkgs=. -p pciutils
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42969
-base-commit: f7138342cb5b6278fbb59ea4cd647c2c00e3c53d
+ pkgs/tools/system/pciutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+index c4b5699ffc29..7e0f614376de 100644
+--- a/pkgs/tools/system/pciutils/default.nix
++++ b/pkgs/tools/system/pciutils/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, zlib, kmod, which }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "pciutils-3.5.6"; # with database from 2017-07
++  name = "pciutils-3.6.0"; # with database from 2017-07
+ 
+   src = fetchurl {
+     url = "mirror://kernel/software/utils/pciutils/${name}.tar.xz";
+-    sha256 = "08dvsk1b5m1r7qqzsm849h4glq67mngf8zw7bg0102ff1jwywipk";
++    sha256 = "17g9rvjknj2yqwxldnz8m5kaabbdvkcjnfic4sbx88kh0s81197j";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
