@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grib-api: 1.26.1 -> 1.27.0
-Date: Wed, 04 Jul 2018 07:59:15 +0000
-Message-ID: <43006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grib-api: 1.26.1 -> 1.27.0
+Date: Wed, 04 Jul 2018 07:59:16 +0000
+Message-ID: <43006.patch.1140e3120cff@nixpkgs.nixlore.dev>
+In-Reply-To: <43006@nixpkgs.nixlore.dev>
+References: <43006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43006/commits/1140e3120cfff78e336c557f7789345e8a7f0f89
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -57,25 +59,25 @@ These checks were done:
 - found 1.27.0 with grep in /nix/store/r53ihy5m6ckhm98bm7bnwdpdj59r7qs0-grib-api-1.27.0
 - directory tree listing: https://gist.github.com/e6dee35a40cc23e8f92ab31e61d97635
 - du listing: https://gist.github.com/09b91902bb419c1eb0f13bbc8e6a9ac0
-
-
-meta.description for grib-api is: '"ECMWF Library for the GRIB file format"'.
-
-cc @knedlsepp for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 1140e3120cfff78e336c557f7789345e8a7f0f89 && nix-shell --pure -I nixpkgs=. -p grib-api
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43006
-base-commit: f11f7c1fc098e9945e464388c7f2319da6d55ab3
+ pkgs/development/libraries/grib-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/grib-api/default.nix b/pkgs/development/libraries/grib-api/default.nix
+index 9113b6716649..c8ce99dc90dd 100644
+--- a/pkgs/development/libraries/grib-api/default.nix
++++ b/pkgs/development/libraries/grib-api/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec{
+   name = "grib-api-${version}";
+-  version = "1.26.1";
++  version = "1.27.0";
+ 
+   src = fetchurl {
+     url = "https://software.ecmwf.int/wiki/download/attachments/3473437/grib_api-${version}-Source.tar.gz";
+-    sha256 = "1v1apx9421m8zkjmych5yr66mvqjrrygc98bvyl4miasmsb4ndfs";
++    sha256 = "1vx6bx9jhz5vdh2vx5y532ihwgyylagqz6pbx2p2bsx4kmj4pxdd";
+   };
+ 
+   preConfigure = ''
