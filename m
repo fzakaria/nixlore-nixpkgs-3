@@ -1,15 +1,15 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-prctl: init at 1.7
-Date: Wed, 04 Jul 2018 11:54:01 +0000
-Message-ID: <42353.merged.1530705241@nixpkgs.nixlore.dev>
-In-Reply-To: <42353@nixpkgs.nixlore.dev>
-References: <42353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotier: added option to customise the port used
+Date: Wed, 04 Jul 2018 14:51:42 +0000
+Message-ID: <42469.c402501110@nixpkgs.nixlore.dev>
+In-Reply-To: <42469@nixpkgs.nixlore.dev>
+References: <42469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42353
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42469#issuecomment-402501110
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb8e68b41b69f335877ce560dae00e93068cd76e.
+Can you change the commit message to use the `nixos/zerotier` prefix? I can then merge it.
