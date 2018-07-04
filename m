@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iperf: 3.5 -> 3.6
-Date: Wed, 04 Jul 2018 06:33:20 +0000
-Message-ID: <43002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iperf: 3.5 -> 3.6
+Date: Wed, 04 Jul 2018 06:33:21 +0000
+Message-ID: <43002.patch.028285d1e65f@nixpkgs.nixlore.dev>
+In-Reply-To: <43002@nixpkgs.nixlore.dev>
+References: <43002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43002/commits/028285d1e65f674ab21f2a4caeced56b78dabd2d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 3.6 with grep in /nix/store/6d74q9zbwmbzhvrg4aca1xjfj0gwin4p-iperf-3.6
 - directory tree listing: https://gist.github.com/14de3686e9655a5caebb679baf8aa598
 - du listing: https://gist.github.com/89bf7c2ab0a2f3d06c8331aae2cc10a6
-
-
-meta.description for iperf is: '"Tool to measure IP bandwidth using UDP or TCP"'.
-
-cc @wkennington @fpletz for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 028285d1e65f674ab21f2a4caeced56b78dabd2d && nix-shell --pure -I nixpkgs=. -p iperf
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43002
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/tools/networking/iperf/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
+index ed6ca57f3da8..86ee7578bb67 100644
+--- a/pkgs/tools/networking/iperf/3.nix
++++ b/pkgs/tools/networking/iperf/3.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, openssl, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "iperf-3.5";
++  name = "iperf-3.6";
+ 
+   src = fetchurl {
+     url = "https://downloads.es.net/pub/iperf/${name}.tar.gz";
+-    sha256 = "1m9cyycv70s8nlbgr1lqwr155ixk17np0nzqgwaw3f51vkndk6sk";
++    sha256 = "0vllfmyqiy6nxgbagsx1zrs4pmfawyalzm5l1xcwqq64dpj52pfy";
+   };
+ 
+   buildInputs = [ openssl ];
