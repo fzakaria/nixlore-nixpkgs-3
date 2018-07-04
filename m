@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "haskell generic-builder: Use strictDeps always"
-Date: Wed, 04 Jul 2018 11:36:33 +0000
-Message-ID: <43016.merged.1530704193@nixpkgs.nixlore.dev>
-In-Reply-To: <43016@nixpkgs.nixlore.dev>
-References: <43016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell: Split boot libraries into individual outputs
+Date: Wed, 04 Jul 2018 11:54:50 +0000
+Message-ID: <43017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43016
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43017
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46c9669878ec5df73b7ba11fdc92cdc3edc5804a.
+PoC fix for #42069.
+Applied only to GHC 8.2.2 because, well, it is just a quick PoC. I would really love to know what you all think.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43017
+base-commit: fb29756259eaf7004e0a791df16ee4bfd3b8f713
