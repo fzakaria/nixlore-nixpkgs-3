@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt5.libopenshot-audio: 0.1.5 -> 0.1.6
-Date: Wed, 04 Jul 2018 04:59:03 +0000
-Message-ID: <42985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.libopenshot-audio: 0.1.5 -> 0.1.6
+Date: Wed, 04 Jul 2018 04:59:04 +0000
+Message-ID: <42985.patch.7a3df2ec5d54@nixpkgs.nixlore.dev>
+In-Reply-To: <42985@nixpkgs.nixlore.dev>
+References: <42985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42985/commits/7a3df2ec5d5480974f336e1db265041118465c82
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.1.6 with grep in /nix/store/vb21d43jjccq86v505dhqhrb7rfaxv6q-libopenshot-audio-0.1.6
 - directory tree listing: https://gist.github.com/4efbc53208f322153ba4881b6b6eefb9
 - du listing: https://gist.github.com/e3a2a71be83163ed2ecdc2aaa0800d83
-
-
-meta.description for libsForQt5.libopenshot-audio is: '"High-quality sound editing library"'.
-
-cc @AndersonTorres for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7a3df2ec5d5480974f336e1db265041118465c82 && nix-shell --pure -I nixpkgs=. -p libsForQt5.libopenshot-audio
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42985
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/applications/video/openshot-qt/libopenshot-audio.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+index a0118bea92f4..db6ceedbbf72 100644
+--- a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
++++ b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+@@ -4,13 +4,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libopenshot-audio-${version}";
+-  version = "0.1.5";
++  version = "0.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenShot";
+     repo = "libopenshot-audio";
+     rev = "v${version}";
+-    sha256 = "0rn87jxyfq1yip1lb2255l5ilkakkqg9rn0lr0h6dn2xrmlbmg8l";
++    sha256 = "0cf8wx6a8ba4rhfby6abpr8ks2a0hxj76mas9751ihz59w1vdisy";
+   };
+ 
+   nativeBuildInputs =
