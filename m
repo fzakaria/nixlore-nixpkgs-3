@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackaes.grpcio-tools: init at 1.13.0
-Date: Wed, 04 Jul 2018 15:56:01 +0000
-Message-ID: <43022.r134427949@nixpkgs.nixlore.dev>
-In-Reply-To: <43022@nixpkgs.nixlore.dev>
-References: <43022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 18.4 -> 18.5
+Date: Wed, 04 Jul 2018 16:11:06 +0000
+Message-ID: <42946.merged.1530720666@nixpkgs.nixlore.dev>
+In-Reply-To: <42946@nixpkgs.nixlore.dev>
+References: <42946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43022#pullrequestreview-134427949
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42946
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 62c2e0e66fc77b70bf551b3402b440cdd87ebc9b.
