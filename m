@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pciutils: 3.5.6 -> 3.6.0
-Date: Wed, 04 Jul 2018 03:16:44 +0000
-Message-ID: <42969.c402351283@nixpkgs.nixlore.dev>
-In-Reply-To: <42969@nixpkgs.nixlore.dev>
-References: <42969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.18.7 -> 2.18.9
+Date: Wed, 04 Jul 2018 03:17:23 +0000
+Message-ID: <42967.c402351363@nixpkgs.nixlore.dev>
+In-Reply-To: <42967@nixpkgs.nixlore.dev>
+References: <42967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42969#issuecomment-402351283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42967#issuecomment-402351363
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42969&attempt_id=d6a215c9-e94f-4303-b29e-a6ca1b1bc72f)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42967&attempt_id=97ca52dd-4c0b-4651-ad10-5443a75e408a)
 
-Attempted: pciutils
+Attempted: picard-tools
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0/sbin/setpci
-shrinking /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0/sbin/lspci
-shrinking /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0/lib/libpci.so.3.6.0
-gzipping man pages under /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0/lib  /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0/sbin
-patching script interpreter paths in /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0
-checking for references to /build in /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0...
-moving /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0/sbin/* to /nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0/bin
-/nix/store/c88sk38030z992bm8jbfyswkplwmdhg9-pciutils-3.6.0
+building '/nix/store/95z6f052mijj7bzh3fj1yn5vnpbkp7cq-picard.jar.drv'...
+
+trying https://github.com/broadinstitute/picard/releases/download/2.18.9/picard.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   600    0   600    0     0   1149      0 --:--:-- --:--:-- --:--:--  1149
+100 14.6M  100 14.6M    0     0  5050k      0  0:00:02  0:00:02 --:--:-- 6492k
+building '/nix/store/m64v2dgp6x12phz9v0yqf1zmkzaj2c6i-picard-tools-2.18.9.drv'...
+installing
+/nix/store/kcvy6znsl7jhs6kk78vjvhw4i7w3lwhw-picard-tools-2.18.9
 ```
