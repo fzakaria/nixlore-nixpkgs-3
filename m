@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openshot-qt: 2.4.1 -> 2.4.2
-Date: Wed, 04 Jul 2018 03:29:17 +0000
-Message-ID: <42970.c402352800@nixpkgs.nixlore.dev>
-In-Reply-To: <42970@nixpkgs.nixlore.dev>
-References: <42970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
+Date: Wed, 04 Jul 2018 03:31:37 +0000
+Message-ID: <42748.rc200000529@nixpkgs.nixlore.dev>
+In-Reply-To: <42748.rc199983818@nixpkgs.nixlore.dev>
+References: <42748@nixpkgs.nixlore.dev> <42748.rc199983818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42970#issuecomment-402352800
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#discussion_r200000529
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42970&attempt_id=33c47886-85d1-4d3c-b809-f83d7dc4ac82)
+> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+> @@ -36,114 +89,541 @@ let
+> [...]
+> +          # Directories Setup
+> +          mkdir -m 0700 -p ${toString cfg.directories.home}/{certificates,conf,data,import,logs,plugins}
+> 
+> -    environment.systemPackages = [ cfg.package ];
+> +          # SSL Policies Directory setup
+> +          #   Only generate required directories when default certificates and baseDirectory is used.
+> +          ${concatStringsSep "\n" (mapAttrsToList (name: value:
+> +            if cfg.directories.home + "/certificates/" + name == value.baseDirectory then
 
-Attempted: openshot-qt
-
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/lspy5cisini1y5hyf4im05z43677rw31-openshot-qt-2.4.2/bin/openshot-qt
-shrinking RPATHs of ELF executables and libraries in /nix/store/lspy5cisini1y5hyf4im05z43677rw31-openshot-qt-2.4.2
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lspy5cisini1y5hyf4im05z43677rw31-openshot-qt-2.4.2/lib  /nix/store/lspy5cisini1y5hyf4im05z43677rw31-openshot-qt-2.4.2/bin
-patching script interpreter paths in /nix/store/lspy5cisini1y5hyf4im05z43677rw31-openshot-qt-2.4.2
-checking for references to /build in /nix/store/lspy5cisini1y5hyf4im05z43677rw31-openshot-qt-2.4.2...
-wrapping `/nix/store/lspy5cisini1y5hyf4im05z43677rw31-openshot-qt-2.4.2/bin/.openshot-qt-wrapped'...
-postPatchMkspecs
-```
+filter `builtins.attrValues options.services.neo4j.ssl.policies` based on `(opt: opt.baseDirectory.highestPrio < 1500)`, then an `if` on whether there are any results at all, then a `concatMapStringsSep " "` over `(opt: opt.baseDirectory.value)`.
