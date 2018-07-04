@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: 1.20.3 -> 1.21.0
-Date: Wed, 04 Jul 2018 16:34:54 +0000
-Message-ID: <42986.merged.1530722094@nixpkgs.nixlore.dev>
-In-Reply-To: <42986@nixpkgs.nixlore.dev>
-References: <42986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ispc: llvm_4 -> llvm_6, fix luxcorerender
+Date: Wed, 04 Jul 2018 16:39:15 +0000
+Message-ID: <42977.c402523888@nixpkgs.nixlore.dev>
+In-Reply-To: <42977@nixpkgs.nixlore.dev>
+References: <42977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42986
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42977#issuecomment-402523888
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6afda416866ef72b75a09eb1c10bec8cb7cb018a.
+(github suggested, wasn't sure who to ask to review :))
