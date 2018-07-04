@@ -1,31 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard-tools: 2.18.7 -> 2.18.9
-Date: Wed, 04 Jul 2018 03:17:32 +0000
-Message-ID: <42967.c402351384@nixpkgs.nixlore.dev>
-In-Reply-To: <42967@nixpkgs.nixlore.dev>
-References: <42967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGitHub: make owner and repo accessible
+Date: Wed, 04 Jul 2018 03:17:34 +0000
+Message-ID: <42771.c402351386@nixpkgs.nixlore.dev>
+In-Reply-To: <42771@nixpkgs.nixlore.dev>
+References: <42771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42967#issuecomment-402351384
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42771#issuecomment-402351386
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42967&attempt_id=74b83152-332e-49ce-b453-e00e85e658d6)
+> @ryantm probably parses it another language. 
 
-The following builds were skipped because they don't evaluate on aarch64-linux: picard-tools
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Yes, Haskell. Here is my fake parser:
+https://github.com/ryantm/nixpkgs-update/commit/07aaa9f5bc2dac5787aa170e1944a208539d777b#diff-6b5e4761bf4e8e9e9a3eaac708f0adb9R29
