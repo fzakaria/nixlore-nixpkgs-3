@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] acpica-tools: 20180531 -> 20180629
-Date: Wed, 04 Jul 2018 22:09:28 +0000
-Message-ID: <43039.c402565570@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jul 2018 22:10:17 +0000
+Message-ID: <43039.c402565651@nixpkgs.nixlore.dev>
 In-Reply-To: <43039@nixpkgs.nixlore.dev>
 References: <43039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43039#issuecomment-402565570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43039#issuecomment-402565651
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43039&attempt_id=50aaae70-485a-45da-adec-4605af0465c3)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43039&attempt_id=efa3e01b-c9e8-47eb-97d1-ea8a181f722b)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: acpica-tools
+Attempted: acpica-tools
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/c2mkahh3hmrgwg1s0v8iiyyf0x3vapsp-acpica-tools-20180629/bin/acpinames
+shrinking /nix/store/c2mkahh3hmrgwg1s0v8iiyyf0x3vapsp-acpica-tools-20180629/bin/acpihelp
+shrinking /nix/store/c2mkahh3hmrgwg1s0v8iiyyf0x3vapsp-acpica-tools-20180629/bin/acpiexec
+shrinking /nix/store/c2mkahh3hmrgwg1s0v8iiyyf0x3vapsp-acpica-tools-20180629/bin/acpidump
+shrinking /nix/store/c2mkahh3hmrgwg1s0v8iiyyf0x3vapsp-acpica-tools-20180629/bin/acpibin
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c2mkahh3hmrgwg1s0v8iiyyf0x3vapsp-acpica-tools-20180629/bin
+patching script interpreter paths in /nix/store/c2mkahh3hmrgwg1s0v8iiyyf0x3vapsp-acpica-tools-20180629
+checking for references to /build in /nix/store/c2mkahh3hmrgwg1s0v8iiyyf0x3vapsp-acpica-tools-20180629...
+/nix/store/c2mkahh3hmrgwg1s0v8iiyyf0x3vapsp-acpica-tools-20180629
 ```
