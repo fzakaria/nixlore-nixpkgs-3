@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.lxqt-qtplugin: 0.12.0 -> 0.13.0
-Date: Wed, 04 Jul 2018 04:56:54 +0000
-Message-ID: <42984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.lxqt-qtplugin: 0.12.0 -> 0.13.0
+Date: Wed, 04 Jul 2018 04:56:55 +0000
+Message-ID: <42984.patch.5cf6e3aa6a36@nixpkgs.nixlore.dev>
+In-Reply-To: <42984@nixpkgs.nixlore.dev>
+References: <42984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42984/commits/5cf6e3aa6a366f5f1d47ee3ab68d458ea08204cc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +18,6 @@ This update was made based on information from https://repology.org/metapackage/
 
 Version release notes (from GitHub):
 
-
 These checks were done:
 
 - built on NixOS
@@ -25,25 +26,27 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/c6381d7911d526753a3a9f2ef17dc34e
 - du listing: https://gist.github.com/bc019cd05de1faa42bc8d394d3390267
-
-
-meta.description for lxqt.lxqt-qtplugin is: '"LXQt Qt platform integration plugin"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 5cf6e3aa6a366f5f1d47ee3ab68d458ea08204cc && nix-shell --pure -I nixpkgs=. -p lxqt.lxqt-qtplugin
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42984
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix b/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix
+index c5fae1e9ecb3..7d3d464e0bb0 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-qtplugin/default.nix
+@@ -7,13 +7,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "lxqt-qtplugin";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "1i1rga0pg764ccwhq7acdsckxpl1apxwj4lv4gygxxmpkrg62zkv";
++    sha256 = "19y5dvbj7gwyh8glc6vi6hb5snvkd3jwvss6j0sn2sy2gp9g9ryb";
+   };
+ 
+   nativeBuildInputs = [
