@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babl: 0.1.50 -> 0.1.52
-Date: Wed, 04 Jul 2018 23:20:31 +0000
-Message-ID: <43058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babl: 0.1.50 -> 0.1.52
+Date: Wed, 04 Jul 2018 23:20:32 +0000
+Message-ID: <43058.patch.9b75cb7d338a@nixpkgs.nixlore.dev>
+In-Reply-To: <43058@nixpkgs.nixlore.dev>
+References: <43058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43058/commits/9b75cb7d338adc0a7e8174c040fb4120c27fd512
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.1.52 with grep in /nix/store/z5wrc2k4kda3s32l0c3k9hl0r0lv8sfl-babl-0.1.52
 - directory tree listing: https://gist.github.com/c5ddd50334411f6a71d41debc84b71ee
 - du listing: https://gist.github.com/718f840742912b599e33b591221a51ee
-
-
-meta.description for babl is: '"Image pixel format conversion library"'.
-
-cc @jtojnar for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 9b75cb7d338adc0a7e8174c040fb4120c27fd512 && nix-shell --pure -I nixpkgs=. -p babl
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43058
-base-commit: 7a19228215eda4e24b4c37af5a2b0e6ce67c7d19
+ pkgs/development/libraries/babl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
+index a82f4e7dfdae..844028008b02 100644
+--- a/pkgs/development/libraries/babl/default.nix
++++ b/pkgs/development/libraries/babl/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "babl-0.1.50";
++  name = "babl-0.1.52";
+ 
+   src = fetchurl {
+     url = "https://ftp.gtk.org/pub/babl/0.1/${name}.tar.bz2";
+-    sha256 = "0bavr2y4v88pip7vlca4kwmnksk2qxcvkkdp9jyfi6pzh701sb5m";
++    sha256 = "0v7pkr3qd5jnn0pra88d90ixkl5h9ngg6w660nn1cgh4zjh19xs0";
+   };
+ 
+   doCheck = true;
