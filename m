@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fricas: 1.3.3 -> 1.3.4
-Date: Wed, 04 Jul 2018 16:15:17 +0000
-Message-ID: <43023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fricas: 1.3.3 -> 1.3.4
+Date: Wed, 04 Jul 2018 16:15:18 +0000
+Message-ID: <43023.patch.9d9729778f65@nixpkgs.nixlore.dev>
+In-Reply-To: <43023@nixpkgs.nixlore.dev>
+References: <43023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43023/commits/9d9729778f659b1a8c7a9fc8d2fd31b2abac3509
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,29 @@ These checks were done:
 - found 1.3.4 with grep in /nix/store/zbmbsjm8mg6i7s6fm3zas1bndg24w91x-fricas-1.3.4
 - directory tree listing: https://gist.github.com/75d751d9733f6b0a7b582ab838a71963
 - du listing: https://gist.github.com/4c6fe5f342430a2b36568da3229d3dc4
-
-
-meta.description for fricas is: '"An advanced computer algebra system"'.
-
-cc @sprock for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 9d9729778f659b1a8c7a9fc8d2fd31b2abac3509 && nix-shell --pure -I nixpkgs=. -p fricas
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43023
-base-commit: 62c2e0e66fc77b70bf551b3402b440cdd87ebc9b
+ pkgs/applications/science/math/fricas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/fricas/default.nix b/pkgs/applications/science/math/fricas/default.nix
+index 553905c21957..2e48d334a603 100644
+--- a/pkgs/applications/science/math/fricas/default.nix
++++ b/pkgs/applications/science/math/fricas/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, sbcl, libX11, libXpm, libICE, libSM, libXt, libXau, libXdmcp }:
+ 
+ let
+-  version = "1.3.3";
++  version = "1.3.4";
+   name = "fricas-" + version;
+ in
+ stdenv.mkDerivation {
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url    = "http://sourceforge.net/projects/fricas/files/fricas/${version}/${name}-full.tar.bz2";
+-    sha256 = "1avp9mbl5yn192c7kz5c2d18k33hay9lwii363b0v5hj3qgq2hhl";
++    sha256 = "156k9az1623y5808j845c56z2nvvdrm48dzg1v0ivpplyl7vp57x";
+   };
+ 
+   buildInputs = [ sbcl libX11 libXpm libICE libSM libXt libXau libXdmcp ];
