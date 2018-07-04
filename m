@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adapta-gtk-theme: 3.93.1.22 -> 3.93.1.28
-Date: Wed, 04 Jul 2018 23:14:38 +0000
-Message-ID: <43056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adapta-gtk-theme: 3.93.1.22 -> 3.93.1.28
+Date: Wed, 04 Jul 2018 23:14:39 +0000
+Message-ID: <43056.patch.45ca535943bf@nixpkgs.nixlore.dev>
+In-Reply-To: <43056@nixpkgs.nixlore.dev>
+References: <43056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43056/commits/45ca535943bfbdb6f94ff5e8efd56118bb7ce6be
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +20,6 @@ Version release notes (from GitHub):
 * Added some workarounds for Pixel-saver applet in Budgie (Gtk+ 3.2x/4.0).
 * Dropped some outdated styling in FirefoxQuantum (Gtk+ 3.2x/4.0).
 
-
 These checks were done:
 
 - built on NixOS
@@ -27,25 +28,27 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/2a01274ab6cfba1470a7eec4fd70802c
 - du listing: https://gist.github.com/9c89b76ba6d49d6056387e6e044f346f
-
-
-meta.description for adapta-gtk-theme is: '"An adaptive Gtk+ theme based on Material Design Guidelines"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 45ca535943bfbdb6f94ff5e8efd56118bb7ce6be && nix-shell --pure -I nixpkgs=. -p adapta-gtk-theme
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43056
-base-commit: 7a19228215eda4e24b4c37af5a2b0e6ce67c7d19
+ pkgs/misc/themes/adapta/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
+index c7033bba4b67..5c2cab90df42 100644
+--- a/pkgs/misc/themes/adapta/default.nix
++++ b/pkgs/misc/themes/adapta/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "adapta-gtk-theme-${version}";
+-  version = "3.93.1.22";
++  version = "3.93.1.28";
+ 
+   src = fetchFromGitHub {
+     owner = "adapta-project";
+     repo = "adapta-gtk-theme";
+     rev = version;
+-    sha256 = "1i74vpf7fv1r6074lv8f9515hzrhcbi2wg069vmc10ihwpml391r";
++    sha256 = "0r7fsyy074xd63p58fin3qsfq1535wafk0nag49551915hgdr18n";
+   };
+ 
+   preferLocalBuild = true;
