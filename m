@@ -1,20 +1,15 @@
-From: "SagnikSRHUSE" <SagnikSRHUSE@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: teamviewer
-Date: Wed, 04 Jul 2018 18:24:16 +0000
-Message-ID: <43027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackaes.grpcio-tools: init at 1.13.0
+Date: Wed, 04 Jul 2018 18:27:52 +0000
+Message-ID: <43022.c402539256@nixpkgs.nixlore.dev>
+In-Reply-To: <43022@nixpkgs.nixlore.dev>
+References: <43022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43027
-X-GitHub-Login: SagnikSRHUSE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43022#issuecomment-402539256
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-teamviewer configuration files use the .deb, however, TV offers generic .tar.xz packages: 
-https://download.teamviewer.com/download/linux/teamviewer_amd64.tar.xz
-https://download.teamviewer.com/download/linux/teamviewer_i386.tar.xz
-
-Also, the version 12 gives an unsupported error, and it forces me to upgrade to 13 (which is not possible in the current stable version).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43027
+@pSub PTAL, also I have no idea why ci failed there any thoughts on it?
