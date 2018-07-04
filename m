@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibutils: 6.5 -> 6.6
-Date: Wed, 04 Jul 2018 23:33:07 +0000
-Message-ID: <43055.c402571848@nixpkgs.nixlore.dev>
-In-Reply-To: <43055@nixpkgs.nixlore.dev>
-References: <43055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recoll: Add support to build without QT
+Date: Wed, 04 Jul 2018 23:37:48 +0000
+Message-ID: <42876.rc200210427@nixpkgs.nixlore.dev>
+In-Reply-To: <42876.rc199844989@nixpkgs.nixlore.dev>
+References: <42876@nixpkgs.nixlore.dev> <42876.rc199844989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43055#issuecomment-402571848
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42876#discussion_r200210427
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43055&attempt_id=05262c87-8e53-4f0b-bfb3-14b479732d23)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4778,7 +4778,7 @@ with pkgs;
+>  
+>    recutils = callPackage ../tools/misc/recutils { };
+>  
+> -  recoll = callPackage ../applications/search/recoll { };
+> +  recoll = callPackage ../applications/search/recoll { withGui = true; };
 
-Attempted: bibutils
-
-Partial log (click to expand)
-```
-shrinking /nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6/bin/ebi2xml
-shrinking /nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6/bin/copac2xml
-shrinking /nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6/bin/biblatex2xml
-shrinking /nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6/bin/bib2xml
-shrinking /nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6/lib/libbibutils.so.6.6
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6/lib  /nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6/bin
-patching script interpreter paths in /nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6
-checking for references to /build in /nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6...
-/nix/store/g109xjx6cfniic37w1j1ixcik46fcrr2-bibutils-6.6
-```
+Yeah I'd prefer that, otherwise the default value in the package definition doesn't even have any use and can only confuse.
