@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtv: 1.22.1 -> 1.23.0
-Date: Wed, 04 Jul 2018 00:48:58 +0000
-Message-ID: <42960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtv: 1.22.1 -> 1.23.0
+Date: Wed, 04 Jul 2018 00:48:59 +0000
+Message-ID: <42960.patch.8c2b5a96f8aa@nixpkgs.nixlore.dev>
+In-Reply-To: <42960@nixpkgs.nixlore.dev>
+References: <42960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42960/commits/8c2b5a96f8aad06a2cf523184c450e80d6084c2e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,28 @@ These checks were done:
 - found 1.23.0 with grep in /nix/store/dwraqsqfsm0m4qvl5wlqhmnb54wpxwkc-rtv-1.23.0
 - directory tree listing: https://gist.github.com/8c64789a90d08be3073dbc8eac48d879
 - du listing: https://gist.github.com/f267d185b2f0ddae8c300012c670bc9e
-
-
-meta.description for rtv is: '"Browse Reddit from your Terminal"'.
-
-cc @jgeerds for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8c2b5a96f8aad06a2cf523184c450e80d6084c2e && nix-shell --pure -I nixpkgs=. -p rtv
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42960
-base-commit: f682ff93a2778f101d93b68c97278f902523758a
+ pkgs/applications/misc/rtv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/rtv/default.nix b/pkgs/applications/misc/rtv/default.nix
+index ed54e523c8f8..d20276968244 100644
+--- a/pkgs/applications/misc/rtv/default.nix
++++ b/pkgs/applications/misc/rtv/default.nix
+@@ -2,14 +2,14 @@
+ 
+ with pythonPackages;
+ buildPythonApplication rec {
+-  version = "1.22.1";
++  version = "1.23.0";
+   name = "rtv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "michael-lazar";
+     repo = "rtv";
+     rev = "v${version}";
+-    sha256 = "1jil8cwhnpf2mclgah7s79j4c38hzm0j6di2mffrqhlsnn2vxbf4";
++    sha256 = "0i6iqj3ly1bgsfa9403m5190mfl9yk1x4ific3v31wqfja985nsr";
+   };
+ 
+   # Tests try to access network
