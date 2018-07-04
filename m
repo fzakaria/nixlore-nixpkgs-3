@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libivykis: 0.42.1 -> 0.42.2
-Date: Wed, 04 Jul 2018 05:50:00 +0000
-Message-ID: <42991.c402370480@nixpkgs.nixlore.dev>
-In-Reply-To: <42991@nixpkgs.nixlore.dev>
-References: <42991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-indicator-applet: 1.20.0 -> 1.20.1
+Date: Wed, 04 Jul 2018 05:59:03 +0000
+Message-ID: <42992.c402371875@nixpkgs.nixlore.dev>
+In-Reply-To: <42992@nixpkgs.nixlore.dev>
+References: <42992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42991#issuecomment-402370480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42992#issuecomment-402371875
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42991&attempt_id=f0bfb681-20a8-4d86-be2b-734b21a56b56)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42992&attempt_id=fc556ae1-d444-4b0a-82aa-1cdf40d6aead)
 
-Attempted: libivykis
+The following builds were skipped because they don't evaluate on x86_64-darwin: mate.mate-indicator-applet
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/ivykis-0.42.2'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nc431gbaaq5g7qjbxqlasm6lqfzlra16-libivykis-0.42.2
-shrinking /nix/store/nc431gbaaq5g7qjbxqlasm6lqfzlra16-libivykis-0.42.2/lib/libivykis.so.0.5.4
-gzipping man pages under /nix/store/nc431gbaaq5g7qjbxqlasm6lqfzlra16-libivykis-0.42.2/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nc431gbaaq5g7qjbxqlasm6lqfzlra16-libivykis-0.42.2/lib
-patching script interpreter paths in /nix/store/nc431gbaaq5g7qjbxqlasm6lqfzlra16-libivykis-0.42.2
-checking for references to /build in /nix/store/nc431gbaaq5g7qjbxqlasm6lqfzlra16-libivykis-0.42.2...
-/nix/store/nc431gbaaq5g7qjbxqlasm6lqfzlra16-libivykis-0.42.2
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
