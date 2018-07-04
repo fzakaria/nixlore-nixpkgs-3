@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
-Date: Wed, 04 Jul 2018 00:55:48 +0000
-Message-ID: <42748.r134206497@nixpkgs.nixlore.dev>
-In-Reply-To: <42748@nixpkgs.nixlore.dev>
-References: <42748@nixpkgs.nixlore.dev>
+Subject: Re: Require 2FA for all committers
+Date: Wed, 04 Jul 2018 00:55:58 +0000
+Message-ID: <42761.c402331852@nixpkgs.nixlore.dev>
+In-Reply-To: <42761@nixpkgs.nixlore.dev>
+References: <42761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#pullrequestreview-134206497
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42761#issuecomment-402331852
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I've marked most of the previous conversation as "Off Topic" due to some FUD around requirements, and to reduce confusion on this important and high-traffic issue.
