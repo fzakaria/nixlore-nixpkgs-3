@@ -1,21 +1,31 @@
-From: "telent" <telent@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-closure: needs build system mkdir and jq
-Date: Wed, 04 Jul 2018 23:18:40 +0000
-Message-ID: <42794.c402570789@nixpkgs.nixlore.dev>
-In-Reply-To: <42794@nixpkgs.nixlore.dev>
-References: <42794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 20180614 -> 20180623
+Date: Wed, 04 Jul 2018 23:19:30 +0000
+Message-ID: <43054.c402570851@nixpkgs.nixlore.dev>
+In-Reply-To: <43054@nixpkgs.nixlore.dev>
+References: <43054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42794#issuecomment-402570789
-X-GitHub-Login: telent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43054#issuecomment-402570851
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you verify that the OVA still works in VirtualBox? It's built with nix-build nixos/release-combined.nix -A nixos.ova
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43054&attempt_id=d8e4fa0f-2eeb-438c-921b-4f8b662114f4)
 
-It builds and boots into Plasma.  I assume that's what it's supposed to do
+Attempted: chirp
 
-> Also, you checked the Tested via one or more NixOS test(s) box, but I don't see any relevant test?
-
-I didn't intend to check any of them, because I haven't tested via any nixos tests, and i can't see any of them are checked - maybe some kind of browser weirdness?
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/3h3wzqkqdascah2gcjj661rs7n1r2xd4-chirp-daily-20180623
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3h3wzqkqdascah2gcjj661rs7n1r2xd4-chirp-daily-20180623/bin
+patching script interpreter paths in /nix/store/3h3wzqkqdascah2gcjj661rs7n1r2xd4-chirp-daily-20180623
+/nix/store/3h3wzqkqdascah2gcjj661rs7n1r2xd4-chirp-daily-20180623/share/chirp/chirpw: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fh8z4sniyv18b4jf32f3gnn862bvwc3f-python-2.7.15/bin/python"
+/nix/store/3h3wzqkqdascah2gcjj661rs7n1r2xd4-chirp-daily-20180623/share/chirp/rpttool: interpreter directive changed from "/usr/bin/env python" to "/nix/store/fh8z4sniyv18b4jf32f3gnn862bvwc3f-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/3h3wzqkqdascah2gcjj661rs7n1r2xd4-chirp-daily-20180623...
+/nix/store/3h3wzqkqdascah2gcjj661rs7n1r2xd4-chirp-daily-20180623
+```
