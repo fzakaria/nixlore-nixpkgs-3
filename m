@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdd: 1.2 -> 1.3
-Date: Wed, 04 Jul 2018 03:27:18 +0000
-Message-ID: <42971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdd: 1.2 -> 1.3
+Date: Wed, 04 Jul 2018 03:27:19 +0000
+Message-ID: <42971.patch.e8b101da14ad@nixpkgs.nixlore.dev>
+In-Reply-To: <42971@nixpkgs.nixlore.dev>
+References: <42971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42971/commits/e8b101da14ad8d3cb1cdfc06a84af7aff5fe750c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,7 +30,9 @@ Version release notes (from GitHub):
     sudo apt-get install python3-dateutil
 for the package to work correctly after installation.
 
-https://img.shields.io/badge/PayPal-donate-green.svg <https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RMLTQ76JSXJ4Q>
+<p align="center">
+<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=RMLTQ76JSXJ4Q"><img src="https://img.shields.io/badge/PayPal-donate-green.svg" alt="Donate via PayPal!" /></a>
+</p>
 
 These checks were done:
 
@@ -40,23 +44,27 @@ These checks were done:
 - found 1.3 with grep in /nix/store/mwv0y87m5x73xslyq4zar4vxxdvfwww7-pdd-1.3
 - directory tree listing: https://gist.github.com/0848d82c6dddf60c43205c10b360df35
 - du listing: https://gist.github.com/c2d9c78b7020ca61bd818ab1ac43ab93
-
-meta.description for pdd is: '"Tiny date, time diff calculator"'.
-
-cc @infinisil for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-Test this build:
-```
-git fetch r-ryantm && git checkout e8b101da14ad8d3cb1cdfc06a84af7aff5fe750c && nix-shell --pure -I nixpkgs=. -p pdd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42971
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/tools/misc/pdd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/pdd/default.nix b/pkgs/tools/misc/pdd/default.nix
+index c075312618b8..d84f0f966e49 100644
+--- a/pkgs/tools/misc/pdd/default.nix
++++ b/pkgs/tools/misc/pdd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "pdd";
+-  version = "1.2";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jarun";
+     repo = "pdd";
+     rev = "v${version}";
+-    sha256 = "09nyzzch4jlsjfx8axqyxh9d1sw8x4g3vg5fbxz7m16994fzz75i";
++    sha256 = "1r7861qg73jpchgmk8zcz0iki95ic1i3f77sd7j7vf5bvkikv739";
+   };
+ 
+   format = "other";
