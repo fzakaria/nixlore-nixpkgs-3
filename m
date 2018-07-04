@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openshot-qt: 2.4.1 -> 2.4.2
-Date: Wed, 04 Jul 2018 03:08:43 +0000
-Message-ID: <42970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openshot-qt: 2.4.1 -> 2.4.2
+Date: Wed, 04 Jul 2018 03:08:44 +0000
+Message-ID: <42970.patch.e1b24b2fb5e6@nixpkgs.nixlore.dev>
+In-Reply-To: <42970@nixpkgs.nixlore.dev>
+References: <42970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42970/commits/e1b24b2fb5e6eb37e03c7d1aa2e4ca85896f8022
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -179,23 +181,27 @@ These checks were done:
 - found 2.4.2 with grep in /nix/store/knyiv36a47fri28b440n4z5fdxf1mn38-openshot-qt-2.4.2
 - directory tree listing: https://gist.github.com/b5da2c2f9b03d20a447994a55a803e7e
 - du listing: https://gist.github.com/2ae1642544817e3e40b9456552762659
-
-meta.description for openshot-qt is: '"Free, open-source video editor"'.
-
-cc @AndersonTorres for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-Test this build:
-```
-git fetch r-ryantm && git checkout e1b24b2fb5e6eb37e03c7d1aa2e4ca85896f8022 && nix-shell --pure -I nixpkgs=. -p openshot-qt
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42970
-base-commit: 3c8457e518130c4c7ba3ad8e4c93e0c18fc36196
+ pkgs/applications/video/openshot-qt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+index aa9643416485..d1849e2b4b35 100644
+--- a/pkgs/applications/video/openshot-qt/default.nix
++++ b/pkgs/applications/video/openshot-qt/default.nix
+@@ -4,13 +4,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "openshot-qt-${version}";
+-  version = "2.4.1";
++  version = "2.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenShot";
+     repo = "openshot-qt";
+     rev = "v${version}";
+-    sha256 = "182dldj9ybs6aqjfrc9dqx1mifdyhv0rf3ifxcp52cm9rz5yv8ml";
++    sha256 = "0m4fq9vj8gc5ngk8qf6ikj85qgzxhfk7nnz7n7362dzlfymaz18q";
+   };
+ 
+   nativeBuildInputs = [ doxygen wrapGAppsHook ];
