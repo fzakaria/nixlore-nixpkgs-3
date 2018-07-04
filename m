@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musescore: 2.2.1 -> 2.3
-Date: Wed, 04 Jul 2018 04:24:35 +0000
-Message-ID: <42978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musescore: 2.2.1 -> 2.3
+Date: Wed, 04 Jul 2018 04:24:36 +0000
+Message-ID: <42978.patch.33d02ff9aa2a@nixpkgs.nixlore.dev>
+In-Reply-To: <42978@nixpkgs.nixlore.dev>
+References: <42978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42978/commits/33d02ff9aa2a44dff036be09aeedb450c441ce2e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 2.3 with grep in /nix/store/2v80cx15ym38qn868pcqvz0cqs3whw66-musescore-2.3
 - directory tree listing: https://gist.github.com/304584c69aaf2dab752afab6be611a00
 - du listing: https://gist.github.com/e865dcb576e0494795fa4676b35a241c
-
-
-meta.description for musescore is: '"Music notation and composition software"'.
-
-cc @vandenoever for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 33d02ff9aa2a44dff036be09aeedb450c441ce2e && nix-shell --pure -I nixpkgs=. -p musescore
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42978
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/applications/audio/musescore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+index 7ed9021e3e09..14610faff0af 100644
+--- a/pkgs/applications/audio/musescore/default.nix
++++ b/pkgs/applications/audio/musescore/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "musescore-${version}";
+-  version = "2.2.1";
++  version = "2.3";
+ 
+   src = fetchFromGitHub {
+     owner  = "musescore";
+     repo   = "MuseScore";
+     rev    = "v${version}";
+-    sha256 = "00lwcsnpyiq9l9x11nm24mzf67xmhzjhwi4c3iqry6ayi9c4p4qs";
++    sha256 = "1rmnqblh4irrwdszh0glpnf3q6f8xk8gxfmmjk8swxr59bmqk3gz";
+   };
+ 
+   cmakeFlags = [
