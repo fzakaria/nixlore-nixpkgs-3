@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-netbook: 1.20.0 -> 1.20.1
-Date: Wed, 04 Jul 2018 04:51:09 +0000
-Message-ID: <42982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-netbook: 1.20.0 -> 1.20.1
+Date: Wed, 04 Jul 2018 04:51:10 +0000
+Message-ID: <42982.patch.ff34a0d3e2de@nixpkgs.nixlore.dev>
+In-Reply-To: <42982@nixpkgs.nixlore.dev>
+References: <42982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42982/commits/ff34a0d3e2de95af78ddc4bface70463d3e8ef92
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/w9xig0615w28s0nyrbawsfgkcrbk5ms9-mate-netbook-1.20.1
 - directory tree listing: https://gist.github.com/807a897f629ab3591b06e1d44240a2bb
 - du listing: https://gist.github.com/1924abc657411636ba23204706014b19
-
-
-meta.description for mate.mate-netbook is: '"MATE utilities for netbooks"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ff34a0d3e2de95af78ddc4bface70463d3e8ef92 && nix-shell --pure -I nixpkgs=. -p mate.mate-netbook
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42982
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/desktops/mate/mate-netbook/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-netbook/default.nix b/pkgs/desktops/mate/mate-netbook/default.nix
+index 508e1d359c9a..35a7f1dae610 100644
+--- a/pkgs/desktops/mate/mate-netbook/default.nix
++++ b/pkgs/desktops/mate/mate-netbook/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-netbook-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1w92kny1fnlwbq4b8y50n5s1vsvvl4xrvspsp9lqfxyz3jxiwbrz";
++    sha256 = "1ils0lav6j779kgz2py6zdalcfifpnp01clspbnkhb3v1ha1ncsq";
+   };
+ 
+   nativeBuildInputs = [
