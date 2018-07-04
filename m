@@ -1,66 +1,31 @@
-From: "zonshy" <zonshy@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: php56-imagick not works
-Date: Wed, 04 Jul 2018 03:50:54 +0000
-Message-ID: <42975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passExtensions.pass-otp: 1.1.0 -> 1.1.1
+Date: Wed, 04 Jul 2018 03:52:09 +0000
+Message-ID: <42973.c402355536@nixpkgs.nixlore.dev>
+In-Reply-To: <42973@nixpkgs.nixlore.dev>
+References: <42973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42975
-X-GitHub-Login: zonshy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42973#issuecomment-402355536
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-php -c /nix/store/xkniya9lvj4agd9ahh0r158687c1qwwi-php.ini -m 
-PHP Warning:  PHP Startup: Unable to load dynamic library '/nix/store/9yc589d9m9cw2mwpfqfnd4p4qcja967d-php-imagick-3.4.3RC1/lib/php/extensions/imagick.so' - /nix/store/9yc589d9m9cw2mwpfqfnd4p4qcja967d-php-imagick-3.4.3RC1/lib/php/extensions/imagick.so: undefined symbol: _emalloc_56 in Unknown on line 0
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42973&attempt_id=06ed1ef1-7048-4213-942d-e15d1d10d2c0)
 
+Attempted: passExtensions.pass-otp
 
+Partial log (click to expand)
+```
 
-### Steps to reproduce
-/etc/nixos/configuration.nix
-...
-   environment.systemPackages = with pkgs; [
-     wget emacs tmux git php56 php56Packages.imagick
-   ];
-
-...
- \#php-fpm enable
-  services.phpfpm.phpPackage = pkgs.php56;
-  services.phpfpm.phpOptions = ''
-date.timezone="Asia/Shanghai"
-extension="${pkgs.phpPackages.imagick}/lib/php/extensions/imagick.so"
-post_max_size = 100M
-upload_max_size = 100M
-upload_max_filesize = 20M
-memory_limit = 256M
-  '';
-  services.phpfpm.poolConfigs.mypool = ''
-user = nginx
-group = nginx
-listen = /dev/shm/php-fpm.socket
-listen.owner = nginx
-listen.group = nginx
-listen.mode = 0660
-
-pm = dynamic
-pm.max_children = 5
-pm.start_servers = 2
-pm.min_spare_servers = 1
-pm.max_spare_servers = 3
-
-'';
-
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.52, NixOS, 18.03.132803.2f06e04b74e (Impala)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/42975
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qam419864q7zv1fllmjpsylw6c0b76y6-pass-otp-1.1.1
+gzipping man pages under /nix/store/qam419864q7zv1fllmjpsylw6c0b76y6-pass-otp-1.1.1/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qam419864q7zv1fllmjpsylw6c0b76y6-pass-otp-1.1.1/lib
+patching script interpreter paths in /nix/store/qam419864q7zv1fllmjpsylw6c0b76y6-pass-otp-1.1.1
+/nix/store/qam419864q7zv1fllmjpsylw6c0b76y6-pass-otp-1.1.1/lib/password-store/extensions/otp.bash: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/qam419864q7zv1fllmjpsylw6c0b76y6-pass-otp-1.1.1...
+/nix/store/qam419864q7zv1fllmjpsylw6c0b76y6-pass-otp-1.1.1
+```
