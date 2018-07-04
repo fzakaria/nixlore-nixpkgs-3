@@ -1,17 +1,31 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.tensorflow-tensorboard: 1.7.0 -> 1.9.0
-Date: Wed, 04 Jul 2018 07:02:18 +0000
-Message-ID: <42783.c402383431@nixpkgs.nixlore.dev>
-In-Reply-To: <42783@nixpkgs.nixlore.dev>
-References: <42783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-jena-fuseki: 3.7.0 -> 3.8.0
+Date: Wed, 04 Jul 2018 07:12:00 +0000
+Message-ID: <43004.c402385521@nixpkgs.nixlore.dev>
+In-Reply-To: <43004@nixpkgs.nixlore.dev>
+References: <43004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42783#issuecomment-402383431
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43004#issuecomment-402385521
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Note that the tensorflow build for most recent python does not check dependencies, precisely because of the bleach issue. So this may explain why "python3 is fine".
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43004&attempt_id=8199c502-2ba5-4c5a-b058-ac68e3489637)
 
-Presumably though, you will need to upgrade the version of tensorflow at the same time as tensorboard to keep it happy. I see that the current version is 1.9.0-rc2 --- why not wait until 1.9.0 is out and try then with consistent versions?
+The following builds were skipped because they don't evaluate on x86_64-darwin: apache-jena-fuseki
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
