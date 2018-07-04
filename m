@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf: 3.5 -> 3.6
-Date: Wed, 04 Jul 2018 14:40:36 +0000
-Message-ID: <43002.merged.1530715236@nixpkgs.nixlore.dev>
-In-Reply-To: <43002@nixpkgs.nixlore.dev>
-References: <43002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libvmi: init at 0.12
+Date: Wed, 04 Jul 2018 14:44:16 +0000
+Message-ID: <42683.merged.1530715456@nixpkgs.nixlore.dev>
+In-Reply-To: <42683@nixpkgs.nixlore.dev>
+References: <42683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43002
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42683
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28817750a733fc70a3d519d8fcf4e505623ce677.
+Merged into master as 6fd7f31c1e73ed97c49354bbe1d30687213959bd.
