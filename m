@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitHub: make owner and repo accessible
-Date: Wed, 04 Jul 2018 02:05:15 +0000
-Message-ID: <42771.c402341570@nixpkgs.nixlore.dev>
-In-Reply-To: <42771@nixpkgs.nixlore.dev>
-References: <42771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauche: 0.9.5 -> 0.9.6
+Date: Wed, 04 Jul 2018 02:08:39 +0000
+Message-ID: <42919.merged.1530670119@nixpkgs.nixlore.dev>
+In-Reply-To: <42919@nixpkgs.nixlore.dev>
+References: <42919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42771#issuecomment-402341570
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42919
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil, @ryantm probably parses it another language. This PR is well intentioned and almost complete, but the exact set of attributes that should be passed through is not obvious (should there be `passthru.github.owner = "";`, or `passthru = { type = "github"; owner = ""; };`?), and if @ryantm does not really need it, then we don't have to decide this.
+Merged into master as 4180cdf62bc3bfc3b2d8b2f4159a404f6034a159.
