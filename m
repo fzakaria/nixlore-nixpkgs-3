@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plantuml: 1.2017.18 -> 1.2018.8
-Date: Wed, 04 Jul 2018 02:56:16 +0000
-Message-ID: <42968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plantuml: 1.2017.18 -> 1.2018.8
+Date: Wed, 04 Jul 2018 02:56:17 +0000
+Message-ID: <42968.patch.ff9dab8837fd@nixpkgs.nixlore.dev>
+In-Reply-To: <42968@nixpkgs.nixlore.dev>
+References: <42968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42968/commits/ff9dab8837fda9b87ca39810e0197bf684ce55bc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,26 @@ These checks were done:
 - found 1.2018.8 with grep in /nix/store/zw5saa1f4fz5ryy36y8wbfsk4d1d4zj2-plantuml-1.2018.8
 - directory tree listing: https://gist.github.com/17d4e9eff9780c3888b753dd532d69a6
 - du listing: https://gist.github.com/e697713d2172debdd01e478d01f8505f
-
-
-meta.description for plantuml is: '"Draw UML diagrams using a simple and human readable text description"'.
-
-cc @bjornfor for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ff9dab8837fda9b87ca39810e0197bf684ce55bc && nix-shell --pure -I nixpkgs=. -p plantuml
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42968
-base-commit: 3c8457e518130c4c7ba3ad8e4c93e0c18fc36196
+ pkgs/tools/misc/plantuml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
+index 2eb6f1aa8e6d..7db908773169 100644
+--- a/pkgs/tools/misc/plantuml/default.nix
++++ b/pkgs/tools/misc/plantuml/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, jre, graphviz }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.2017.18";
++  version = "1.2018.8";
+   name = "plantuml-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/plantuml/${version}/plantuml.${version}.jar";
+-    sha256 = "0ssfg6lpk41ydhxhi6y6c9ca3hpql6gg3bxjws8vrx9s3s6r5rb0";
++    sha256 = "02svd0cpaix2d523iy457h3qwlc9qpvvkls64bqa7yrqyk43xrii";
+   };
+ 
+   # It's only a .jar file and a shell wrapper
