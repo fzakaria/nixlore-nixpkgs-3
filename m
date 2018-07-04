@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riemann_c_client: 1.10.1 -> 1.10.2
-Date: Wed, 04 Jul 2018 02:03:06 +0000
-Message-ID: <42961.c402341269@nixpkgs.nixlore.dev>
-In-Reply-To: <42961@nixpkgs.nixlore.dev>
-References: <42961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libvmi: init at 0.12
+Date: Wed, 04 Jul 2018 02:03:26 +0000
+Message-ID: <42683.rc199992113@nixpkgs.nixlore.dev>
+In-Reply-To: <42683.patch.e6d5e9564787@nixpkgs.nixlore.dev>
+References: <42683@nixpkgs.nixlore.dev> <42683.patch.e6d5e9564787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42961#issuecomment-402341269
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42683#discussion_r199992113
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42961&attempt_id=99603065-dc51-4245-af3f-93a624bf78c5)
+> diff --git a/pkgs/development/libraries/libvmi/default.nix b/pkgs/development/libraries/libvmi/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    homepage = "http://libvmi.com/";
+> +    description = "A C library for virtual machine introspection";
+> +    longDescription = ''
+> +      LibVMI is a C library with Python bindings that makes it easy to monitor the low-level
+> +      details of a running virtual machine by viewing its memory, trapping on hardware events,
+> +      and accessing the vCPU registers.
+> +    '';
+> +    license = with licenses; [ gpl3 lgpl3 ];
 
-The following builds were skipped because they don't evaluate on aarch64-linux: collectd
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Why double licensed? I can only find LGPL3.0 in their repo
