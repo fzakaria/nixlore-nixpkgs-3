@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grisbi: 1.0.2 -> 1.0.4
-Date: Wed, 04 Jul 2018 08:22:17 +0000
-Message-ID: <43009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grisbi: 1.0.2 -> 1.0.4
+Date: Wed, 04 Jul 2018 08:22:18 +0000
+Message-ID: <43009.patch.3d5bdd357025@nixpkgs.nixlore.dev>
+In-Reply-To: <43009@nixpkgs.nixlore.dev>
+References: <43009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43009/commits/3d5bdd357025071db979c8a9e14443222bb5d1ae
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.0.4 with grep in /nix/store/d57ny55jq154x7iv786w0c7hxsddnvf7-grisbi-1.0.4
 - directory tree listing: https://gist.github.com/88cf58691f673a3bb235fbe5a74e830e
 - du listing: https://gist.github.com/56e8df132720715c41cd5f30253080d8
-
-
-meta.description for grisbi is: '"A personnal accounting application."'.
-
-cc @layus for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3d5bdd357025071db979c8a9e14443222bb5d1ae && nix-shell --pure -I nixpkgs=. -p grisbi
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43009
-base-commit: e5ad827f78f1bb8dcb15b6d29c73e37d38df81b9
+ pkgs/applications/office/grisbi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/grisbi/default.nix b/pkgs/applications/office/grisbi/default.nix
+index 62dcf5dd8a88..7c07082b3041 100644
+--- a/pkgs/applications/office/grisbi/default.nix
++++ b/pkgs/applications/office/grisbi/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "grisbi-${version}";
+-  version = "1.0.2";
++  version = "1.0.4";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/grisbi/${name}.tar.bz2";
+-    sha256 = "1m31a1h4i59z36ri4a22rrd29byg6wnxq37559042hdhn557kazm";
++    sha256 = "1rh2iqvi7lpz5l57vn7qk9azil3y1g65mfbi9hhbx956knh9bpf6";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
