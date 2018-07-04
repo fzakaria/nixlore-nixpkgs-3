@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add bliss package
-Date: Wed, 04 Jul 2018 11:06:23 +0000
-Message-ID: <42897.c402446348@nixpkgs.nixlore.dev>
-In-Reply-To: <42897@nixpkgs.nixlore.dev>
-References: <42897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wcc: init unstable at 2018-04-05
+Date: Wed, 04 Jul 2018 11:11:06 +0000
+Message-ID: <43014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42897#issuecomment-402446348
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43014
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42897&attempt_id=0ed002a5-7153-4540-baae-ff04e58366db)
+###### Motivation for this change
 
-Attempted: bliss
+This adds the tools that, among other things, can convert ELF shared objects to ELF static objects, pointed out by @dezgeg at https://github.com/NixOS/nixpkgs/pull/41935#issuecomment-397618055
 
-Partial log (click to expand)
-```
-g++ -I. -g -Wall --pedantic -O9 -fPIC -o bliss bliss.o defs.o graph.o partition.o orbit.o uintseqhash.o heap.o timer.o utils.o bliss_C.o
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k136g5syl4k4dqgwdpy33zmyl8r3jbgr-bliss-0.73
-shrinking /nix/store/k136g5syl4k4dqgwdpy33zmyl8r3jbgr-bliss-0.73/bin/bliss
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k136g5syl4k4dqgwdpy33zmyl8r3jbgr-bliss-0.73/lib  /nix/store/k136g5syl4k4dqgwdpy33zmyl8r3jbgr-bliss-0.73/bin
-patching script interpreter paths in /nix/store/k136g5syl4k4dqgwdpy33zmyl8r3jbgr-bliss-0.73
-checking for references to /build in /nix/store/k136g5syl4k4dqgwdpy33zmyl8r3jbgr-bliss-0.73...
-/nix/store/k136g5syl4k4dqgwdpy33zmyl8r3jbgr-bliss-0.73
-```
+`wsh` does not seem to be able to find symbols in any library other than `libc`, but everything else works.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43014
+base-commit: fac943fc816e52af8628e970c84881e6cd2077e7
