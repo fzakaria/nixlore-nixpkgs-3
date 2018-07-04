@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcc: init unstable at 2018-04-05
-Date: Wed, 04 Jul 2018 13:11:12 +0000
-Message-ID: <43014.c402474923@nixpkgs.nixlore.dev>
-In-Reply-To: <43014@nixpkgs.nixlore.dev>
-References: <43014@nixpkgs.nixlore.dev>
+Subject: Re: Require 2FA for all committers
+Date: Wed, 04 Jul 2018 13:13:31 +0000
+Message-ID: <42761.c402475502@nixpkgs.nixlore.dev>
+In-Reply-To: <42761@nixpkgs.nixlore.dev>
+References: <42761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43014#issuecomment-402474923
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42761#issuecomment-402475502
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43014&attempt_id=b88f5af5-c38b-4ff1-a5d9-9a1d59c99645)
-
-Attempted: wcc
-
-Partial log (click to expand)
-```
-shrinking /nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/bin/wsh
-gzipping man pages under /nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/share/man/
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/bin
-patching script interpreter paths in /nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05
-/nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/bin/wldd: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
-/nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/bin/wcch: interpreter directive changed from "/usr/bin/wsh" to "/nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/bin/wsh"
-/nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/share/wcc/scripts/md5.wsh: interpreter directive changed from "/home/jonathan/solution-exp/unlinking/awareness/self/wcc/src/wsh/wsh" to "/nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/bin/wsh"
-/nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/share/wcc/scripts/read.wsh: interpreter directive changed from "/home/jonathan/solution-exp/unlinking/awareness/self/wcc/src/wsh/wsh" to "/nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05/bin/wsh"
-checking for references to /build in /nix/store/fr0ph1v2xrf6kw8j3x75yp8ifbvgid7a-wcc-unstable-2018-04-05...
-```
+Maybe also add `pass-otp` to the list?
