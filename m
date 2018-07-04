@@ -1,22 +1,21 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.keyutils: fix build
-Date: Wed, 04 Jul 2018 08:50:14 +0000
-Message-ID: <42950.rc200053168@nixpkgs.nixlore.dev>
-In-Reply-To: <42950@nixpkgs.nixlore.dev>
-References: <42950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.pyunbound: 1.6.0 -> 1.7.3
+Date: Wed, 04 Jul 2018 08:50:37 +0000
+Message-ID: <42952.rc200053291@nixpkgs.nixlore.dev>
+In-Reply-To: <42952.patch.072cbf224b5d@nixpkgs.nixlore.dev>
+References: <42952@nixpkgs.nixlore.dev> <42952.patch.072cbf224b5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42950#discussion_r200053168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42952#discussion_r200053291
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/sqlitebrowser/default.nix b/pkgs/development/tools/database/sqlitebrowser/default.nix
-> @@ -1,5 +1,6 @@
->  { mkDerivation, lib, fetchFromGitHub, cmake, antlr
-> -, qtbase, qttools, qscintilla, sqlite }:
-> +, qtbase, qttools, qscintilla, sqlite
-> +}:
+> diff --git a/pkgs/tools/networking/unbound/python.nix b/pkgs/tools/networking/unbound/python.nix
+> @@ -5,11 +5,11 @@ let
+>  in stdenv.mkDerivation rec {
+>    pname = "pyunbound";
+>    name = "${pname}-${version}";
 
-This change has nothing to do with keyutils.
+Please remove this line.
