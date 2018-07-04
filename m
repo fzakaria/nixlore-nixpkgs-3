@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlitebrowser: fix build
-Date: Wed, 04 Jul 2018 22:13:39 +0000
-Message-ID: <43047.c402565943@nixpkgs.nixlore.dev>
-In-Reply-To: <43047@nixpkgs.nixlore.dev>
-References: <43047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom, atom-beta: fixed #42730
+Date: Wed, 04 Jul 2018 22:16:19 +0000
+Message-ID: <42769.c402566170@nixpkgs.nixlore.dev>
+In-Reply-To: <42769@nixpkgs.nixlore.dev>
+References: <42769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43047#issuecomment-402565943
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42769#issuecomment-402566170
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43047&attempt_id=8f6e39bc-6033-40d0-8220-2a3b4ac092fc)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: sqlitebrowser
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Is this ready to merge?
