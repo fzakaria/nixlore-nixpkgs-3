@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elisa: 0.1.80 -> 0.2.0
-Date: Wed, 04 Jul 2018 18:55:31 +0000
-Message-ID: <43036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elisa: 0.1.80 -> 0.2.0
+Date: Wed, 04 Jul 2018 18:55:32 +0000
+Message-ID: <43036.patch.a194c0ed0311@nixpkgs.nixlore.dev>
+In-Reply-To: <43036@nixpkgs.nixlore.dev>
+References: <43036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43036/commits/a194c0ed0311e478df07d2abc243bd321bb9ca65
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 0.2.0 with grep in /nix/store/x9jdlmln6ywpx5c2qh7vmfdn93djnxk3-elisa-0.2.0
 - directory tree listing: https://gist.github.com/6a824e1b1cbc4a270bb07962f2026bfb
 - du listing: https://gist.github.com/ac472eaf8c7eb82ee6d9c2283ab33ca9
-
-
-meta.description for elisa is: '"Elisa Music Player"'.
-
-cc @peterhoeg for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a194c0ed0311e478df07d2abc243bd321bb9ca65 && nix-shell --pure -I nixpkgs=. -p elisa
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43036
-base-commit: fb29756259eaf7004e0a791df16ee4bfd3b8f713
+ pkgs/applications/audio/elisa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/elisa/default.nix b/pkgs/applications/audio/elisa/default.nix
+index bda9d3b54bb8..4f2ec36152ae 100644
+--- a/pkgs/applications/audio/elisa/default.nix
++++ b/pkgs/applications/audio/elisa/default.nix
+@@ -7,13 +7,13 @@
+ 
+ mkDerivation rec {
+   name = "elisa-${version}";
+-  version = "0.1.80";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "KDE";
+     repo   = "elisa";
+     rev    = "v${version}";
+-    sha256 = "1kyvdxbsfi692zazw8vjy6mwyy0sa4r1cim8gsiv9pphfh5bpxb1";
++    sha256 = "0lpzn55b8gf3byzwv9909x40p98aqlh35vidkrwnnbwgygsa85bw";
+   };
+ 
+   nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
