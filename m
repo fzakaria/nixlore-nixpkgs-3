@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mxt-app: 1.27 -> 1.28
-Date: Wed, 04 Jul 2018 03:50:20 +0000
-Message-ID: <42974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mxt-app: 1.27 -> 1.28
+Date: Wed, 04 Jul 2018 03:50:21 +0000
+Message-ID: <42974.patch.93210648a8f0@nixpkgs.nixlore.dev>
+In-Reply-To: <42974@nixpkgs.nixlore.dev>
+References: <42974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42974/commits/93210648a8f0f2c4fdcebf0d5677f934fbb6ad33
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,8 +24,7 @@ Changes since v1.27
 - Fix mxt_convert_hex_test on 32 bit architectures
 - Fixed uninitialized variable ctx->active_stylus
 - Fixed extended config byte returning zeros
-- Other minor fixes 
-
+- Other minor fixes
 
 These checks were done:
 
@@ -34,25 +35,28 @@ These checks were done:
 - found 1.28 with grep in /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28
 - directory tree listing: https://gist.github.com/fc84545295cbe4aa871675e481f9d678
 - du listing: https://gist.github.com/3f8880133bd987a4e81d820e8ae6a5b4
-
-
-meta.description for mxt-app is: '"Command line utility for Atmel maXTouch devices"'.
-
-cc @colemickens for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 93210648a8f0f2c4fdcebf0d5677f934fbb6ad33 && nix-shell --pure -I nixpkgs=. -p mxt-app
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42974
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/misc/mxt-app/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/mxt-app/default.nix b/pkgs/misc/mxt-app/default.nix
+index 813000492039..c414b01422fe 100644
+--- a/pkgs/misc/mxt-app/default.nix
++++ b/pkgs/misc/mxt-app/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, libtool }:
+ 
+ stdenv.mkDerivation rec{
+-  version="1.27";
++  version="1.28";
+   name = "mxt-app-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "atmel-maxtouch";
+     repo = "mxt-app";
+     rev = "v${version}";
+-    sha256 = "0m1qxsdkwgajyd0sdw909l4w31csa26nw0xzr9ldddnvzb1va05h";
++    sha256 = "1z2mir4ib9xzxmy0daazzvlga41n80zch1xyp1iz98rrdsnvd1la";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
