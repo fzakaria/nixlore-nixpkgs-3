@@ -1,23 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "pandaman64" <pandaman64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: enable colors
-Date: Wed, 04 Jul 2018 06:16:48 +0000
-Message-ID: <42932.rc200017437@nixpkgs.nixlore.dev>
-In-Reply-To: <42932.rc199952934@nixpkgs.nixlore.dev>
-References: <42932@nixpkgs.nixlore.dev> <42932.rc199952934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qiskit: 0.5.4 -> 0.5.5
+Date: Wed, 04 Jul 2018 06:23:16 +0000
+Message-ID: <42901.c402375876@nixpkgs.nixlore.dev>
+In-Reply-To: <42901@nixpkgs.nixlore.dev>
+References: <42901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42932#discussion_r200017437
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42901#issuecomment-402375876
+X-GitHub-Login: pandaman64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -203,6 +203,8 @@ rec {
->              ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
->              ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
->  
-> +          CLICOLOR_FORCE = 1;
-> +
-
-Put it in stdenv/setup.sh?
+@Mic92 updated
