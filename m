@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.pluma: 1.21.0 -> 1.21.1
-Date: Wed, 04 Jul 2018 02:47:52 +0000
-Message-ID: <42966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.pluma: 1.21.0 -> 1.21.1
+Date: Wed, 04 Jul 2018 02:47:53 +0000
+Message-ID: <42966.patch.f26d43ec574d@nixpkgs.nixlore.dev>
+In-Reply-To: <42966@nixpkgs.nixlore.dev>
+References: <42966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42966/commits/f26d43ec574dbcd1e573e83aff8561c431a47a7b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.21.1 with grep in /nix/store/qv4p1mlbwak5d9yrpx9asi95nyjqfcss-pluma-1.21.1
 - directory tree listing: https://gist.github.com/f06bd46e4278731e8bf069a5bc4f0f62
 - du listing: https://gist.github.com/2e4b1ada7a39f4bb5b224c773d0096c6
-
-
-meta.description for mate.pluma is: '"Powerful text editor for the MATE desktop"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f26d43ec574dbcd1e573e83aff8561c431a47a7b && nix-shell --pure -I nixpkgs=. -p mate.pluma
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42966
-base-commit: 08fe15fab8e403f1cc166d7bdc745163d033809c
+ pkgs/desktops/mate/pluma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/pluma/default.nix b/pkgs/desktops/mate/pluma/default.nix
+index c1b57504317d..9dd992c4699f 100644
+--- a/pkgs/desktops/mate/pluma/default.nix
++++ b/pkgs/desktops/mate/pluma/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pluma-${version}";
+-  version = "1.21.0";
++  version = "1.21.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1y3zl0rzp069pix1vgrhzkkfc3lvhq9ahfgbmc88cwqw9aw3mgk0";
++    sha256 = "0sc69bz0h3f4cpgkyda9fnpjfkvbc20ldh6v3jj8fd3n460bc8ai";
+   };
+ 
+   nativeBuildInputs = [
