@@ -1,15 +1,25 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarium: 0.18.0 -> 0.18.1
-Date: Wed, 04 Jul 2018 22:24:23 +0000
-Message-ID: <42949.merged.1530743063@nixpkgs.nixlore.dev>
-In-Reply-To: <42949@nixpkgs.nixlore.dev>
-References: <42949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coursera-dl: 0.10.0 -> 0.11.4
+Date: Wed, 04 Jul 2018 22:28:05 +0000
+Message-ID: <43050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42949
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43050
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a859d9b10a9423b75b0587c70aa9afaeb4a51b8.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43050
+base-commit: e691c8e97ca02212d93b20e67996e30360805d1d
