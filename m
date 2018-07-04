@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clingo: 5.2.2 -> 5.3.0
-Date: Wed, 04 Jul 2018 18:23:39 +0000
-Message-ID: <43026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clingo: 5.2.2 -> 5.3.0
+Date: Wed, 04 Jul 2018 18:23:40 +0000
+Message-ID: <43026.patch.a431e4f207f3@nixpkgs.nixlore.dev>
+In-Reply-To: <43026@nixpkgs.nixlore.dev>
+References: <43026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43026/commits/a431e4f207f3f9c2378b4f7d49916fee6af05684
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -64,25 +66,25 @@ These checks were done:
 - found 5.3.0 with grep in /nix/store/484fg7w1fr5xh2avc4g7811mxq3v3p9x-clingo-5.3.0
 - directory tree listing: https://gist.github.com/bba2eaf1d132fbdd88a2710a6030c419
 - du listing: https://gist.github.com/230340bfa02557290a60cfc6d2e7e977
-
-
-meta.description for clingo is: '"ASP system to ground and solve logic programs"'.
-
-cc @7c6f434c for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a431e4f207f3f9c2378b4f7d49916fee6af05684 && nix-shell --pure -I nixpkgs=. -p clingo
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43026
-base-commit: 6a36867509e538cd4e4dbdb25c610c37aa8b3736
+ pkgs/applications/science/logic/potassco/clingo.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/potassco/clingo.nix b/pkgs/applications/science/logic/potassco/clingo.nix
+index 6bf19a2a2f4d..4abfdf9162c0 100644
+--- a/pkgs/applications/science/logic/potassco/clingo.nix
++++ b/pkgs/applications/science/logic/potassco/clingo.nix
+@@ -3,11 +3,11 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "clingo";
+-  version = "5.2.2";
++  version = "5.3.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/potassco/clingo/archive/v${version}.tar.gz";
+-    sha256 = "04rjwpna37gzm8vxr09z3z6ay8y8cxbjd8lga7xvqfpn2l178zjm";
++    sha256 = "01czx26p8gv81ahrh650x208hjhd8bx1kb688fmk1m4pw4yg5bfv";
+   };
+ 
+   buildInputs = [];
