@@ -1,43 +1,109 @@
 From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell: Clean up function parameters
-Date: Wed, 04 Jul 2018 11:54:51 +0000
-Message-ID: <43017.patch.2990d81f65ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell: Split boot packages for GHC
+Date: Wed, 04 Jul 2018 11:54:52 +0000
+Message-ID: <43017.patch.bbbf0d853937@nixpkgs.nixlore.dev>
 In-Reply-To: <43017@nixpkgs.nixlore.dev>
 References: <43017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43017/commits/2990d81f65ed3e06f7bfbaeb3084fe5c35dc24ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43017/commits/bbbf0d853937652b883e301cd953d4834361f508
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Rename `ghc` to `compiler`.
-* Explicitly pass native compiler where needed.
-* Always use explicitly passed compiler, never pull it from the haskell
-package set.
 ---
- pkgs/development/compilers/ghc/8.2.2.nix      | 11 ++-
- pkgs/development/haskell-modules/default.nix  |  6 +-
- .../haskell-modules/generic-builder.nix       | 87 ++++++++++---------
- .../haskell-modules/make-package-set.nix      | 43 +++++----
- pkgs/top-level/haskell-packages.nix           | 54 +++++++-----
- 5 files changed, 111 insertions(+), 90 deletions(-)
+ .../compilers/ghc/7.10.3-binary.nix           | 21 +++++++
+ pkgs/development/compilers/ghc/7.10.3.nix     | 32 +++++++---
+ pkgs/development/compilers/ghc/8.0.2.nix      | 33 +++++++---
+ .../compilers/ghc/8.2.1-binary.nix            | 22 +++++++
+ pkgs/development/compilers/ghc/8.2.2.nix      | 23 ++++++-
+ pkgs/development/compilers/ghc/8.4.3.nix      | 34 ++++++++---
+ pkgs/development/compilers/ghc/head.nix       | 34 ++++++++---
+ .../configuration-ghc-7.10.x.nix              | 29 ---------
+ .../configuration-ghc-8.0.x.nix               | 28 ---------
+ .../configuration-ghc-8.2.x.nix               | 29 ---------
+ .../configuration-ghc-8.4.x.nix               | 32 ----------
+ .../configuration-ghc-head.nix                | 30 ---------
+ pkgs/development/haskell-modules/lib.nix      |  4 ++
+ .../haskell-modules/make-package-set.nix      |  4 +-
+ pkgs/top-level/haskell-packages.nix           | 61 +++++++++++--------
+ 15 files changed, 211 insertions(+), 205 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-index fefd07b12043..b2cfb9b0d56a 100644
---- a/pkgs/development/compilers/ghc/8.2.2.nix
-+++ b/pkgs/development/compilers/ghc/8.2.2.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/compilers/ghc/7.10.3-binary.nix b/pkgs/development/compilers/ghc/7.10.3-binary.nix
+index 53693ff50521..5ebdc23725fe 100644
+--- a/pkgs/development/compilers/ghc/7.10.3-binary.nix
++++ b/pkgs/development/compilers/ghc/7.10.3-binary.nix
+@@ -1,4 +1,5 @@
+ { stdenv
++, haskellLib
+ , fetchurl, perl
+ , ncurses5, gmp, libiconv
+ , gcc, llvm_35
+@@ -15,6 +16,16 @@ let
+   libEnvVar = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin "DY"
+     + "LD_LIBRARY_PATH";
+ 
++  bootPackages = [
++    "Cabal" "array" "base" "bin-package-db" "binary" "bytestring"
++    "containers" "deepseq" "directory" "filepath" /*"ghc"*/ "ghc-prim"
++    "haskeline" "hoopl" "hpc" "integer-gmp" "pretty" "process"
++    "rts" "template-haskell" "terminfo" "time" "transformers" "unix"
++    "xhtml"
++  ];
++
++  inherit (haskellLib) toOutputName;
++
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -42,6 +53,7 @@ stdenv.mkDerivation rec {
+   }.${stdenv.hostPlatform.system}
+     or (throw "cannot bootstrap GHC on this platform"));
+ 
++  outputs = [ "out" ] ++ map toOutputName bootPackages;
+   nativeBuildInputs = [ perl ];
+   buildInputs = stdenv.lib.optionals stdenv.targetPlatform.isAarch32 [ llvm_35 ];
+ 
+@@ -115,6 +127,14 @@ stdenv.mkDerivation rec {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  postInstall = stdenv.lib.concatMapStringsSep "\n" (lib: ''
++    libOut="''$${toOutputName lib}"
++    libConfDir="$libOut/lib/ghc-${version}/package.conf.d"
++    mkdir -p "$libConfDir"
++    find "$out/lib/ghc-${version}/package.conf.d/" -regex '.*/${lib}-[0-9.]*.conf' -exec \
++      mv {} "$libConfDir"/ \;
++  '') bootPackages;
++
+   # On Linux, use patchelf to modify the executables so that they can
+   # find editline/gmp.
+   preFixup = stdenv.lib.optionalString stdenv.isLinux ''
+@@ -154,6 +174,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   passthru = {
++    inherit bootPackages;
+     targetPrefix = "";
+     enableShared = true;
+   };
+diff --git a/pkgs/development/compilers/ghc/7.10.3.nix b/pkgs/development/compilers/ghc/7.10.3.nix
+index 2a906d918aa3..be51b807bf09 100644
+--- a/pkgs/development/compilers/ghc/7.10.3.nix
++++ b/pkgs/development/compilers/ghc/7.10.3.nix
+@@ -1,8 +1,9 @@
+ { stdenv, targetPackages
  , buildPlatform, hostPlatform, targetPlatform
++, haskellLib
  
  # build-tools
--, bootPkgs, alex, happy, hscolour
-+, compiler, alex, happy, hscolour
- , autoconf, autoreconfHook, automake, coreutils, fetchurl, fetchpatch, perl, python3, sphinx
- , runCommand
+-, bootPkgs, hscolour
++, compiler, hscolour
+ , coreutils, fetchurl, fetchpatch, perl
+ , docbook_xsl, docbook_xml_dtd_45, docbook_xml_dtd_42, libxml2, libxslt
  
-@@ -35,8 +35,6 @@
+@@ -31,13 +32,21 @@
  }:
  
  let
@@ -46,26 +112,65 @@ index fefd07b12043..b2cfb9b0d56a 100644
    # TODO(@Ericson2314) Make unconditional
    targetPrefix = stdenv.lib.optionalString
      (targetPlatform != hostPlatform)
-@@ -180,7 +178,8 @@ stdenv.mkDerivation rec {
+     "${targetPlatform.config}-";
+ 
++  bootPackages = [
++    "Cabal" "array" "base" "bin-package-db" "binary" "bytestring"
++    "containers" "deepseq" "directory" "filepath" /*"ghc"*/ "ghc-prim"
++    "haskeline" "hoopl" "hpc" "integer-gmp" "pretty" "process"
++    "rts" "template-haskell" "terminfo" "time" "transformers" "unix"
++    "xhtml"
++  ];
++
++  inherit (haskellLib) toOutputName;
++
+   docFixes = fetchurl {
+     url = "https://downloads.haskell.org/~ghc/7.10.3/ghc-7.10.3a.patch";
+     sha256 = "1j45z4kcd3w1rzm4hapap2xc16bbh942qnzzdbdjcwqznsccznf0";
+@@ -84,7 +93,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  outputs = [ "out" "doc" ];
++  outputs = [ "out" "doc" ] ++ map toOutputName bootPackages;
+ 
+   patches = [
+     docFixes
+@@ -141,7 +150,7 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [
-     autoconf autoreconfHook automake perl python3 sphinx
--    ghc alex happy hscolour
-+    compiler
-+    alex happy hscolour
+     perl libxml2 libxslt docbook_xsl docbook_xml_dtd_45 docbook_xml_dtd_42
+-    ghc hscolour
++    compiler hscolour
    ];
  
    # For building runtime libs
-@@ -221,7 +220,7 @@ stdenv.mkDerivation rec {
+@@ -162,6 +171,14 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "format" ];
+ 
+   postInstall = ''
++    # Make boot packages usable as individual dependencies
++  '' + stdenv.lib.concatMapStringsSep "\n" (lib: ''
++    libOut="''$${toOutputName lib}"
++    libConfDir="$libOut/lib/ghc-${version}/package.conf.d"
++    mkdir -p "$libConfDir"
++    find "$out/lib/ghc-${version}/package.conf.d/" -regex '.*/${lib}-[0-9.]*.conf' -exec \
++      mv {} "$libConfDir"/ \;
++  '') bootPackages + ''
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+ 
+@@ -174,7 +191,8 @@ stdenv.mkDerivation rec {
    '';
  
    passthru = {
 -    inherit bootPkgs targetPrefix;
++    inherit bootPackages;
 +    inherit targetPrefix;
  
      inherit llvmPackages;
      inherit enableShared;
-@@ -234,7 +233,7 @@ stdenv.mkDerivation rec {
+@@ -187,7 +205,7 @@ stdenv.mkDerivation rec {
      homepage = http://haskell.org/ghc;
      description = "The Glasgow Haskell Compiler";
      maintainers = with stdenv.lib.maintainers; [ marcweber andres peti ];
@@ -74,514 +179,799 @@ index fefd07b12043..b2cfb9b0d56a 100644
    };
  
  }
-diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
-index 7b512e46da80..08dd549542d3 100644
---- a/pkgs/development/haskell-modules/default.nix
-+++ b/pkgs/development/haskell-modules/default.nix
-@@ -1,5 +1,5 @@
--{ pkgs, stdenv, lib, haskellLib, ghc, all-cabal-hashes
--, buildHaskellPackages
-+{ pkgs, stdenv, lib, haskellLib, compiler, all-cabal-hashes
-+, buildCompiler, buildHaskellPackages
- , compilerConfig ? (self: super: {})
- , packageSetConfig ? (self: super: {})
- , overrides ? (self: super: {})
-@@ -15,7 +15,7 @@ let
+diff --git a/pkgs/development/compilers/ghc/8.0.2.nix b/pkgs/development/compilers/ghc/8.0.2.nix
+index 8062e93df549..98c0212ec9f9 100644
+--- a/pkgs/development/compilers/ghc/8.0.2.nix
++++ b/pkgs/development/compilers/ghc/8.0.2.nix
+@@ -1,8 +1,9 @@
+ { stdenv, targetPackages
+ , buildPlatform, hostPlatform, targetPlatform
++, haskellLib
  
-   haskellPackages = pkgs.callPackage makePackageSet {
-     package-set = initialPackages;
--    inherit stdenv haskellLib ghc buildHaskellPackages extensible-self all-cabal-hashes;
-+    inherit stdenv haskellLib compiler buildCompiler buildHaskellPackages extensible-self all-cabal-hashes;
-   };
+ # build-tools
+-, bootPkgs, hscolour
++, compiler, hscolour
+ , coreutils, fetchpatch, fetchurl, perl, sphinx
  
-   commonConfiguration = configurationCommon { inherit pkgs haskellLib; };
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 9ac88dca83e3..0ab33c332505 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -1,4 +1,5 @@
--{ stdenv, buildPackages, buildHaskellPackages, ghc
-+{ stdenv, buildPackages, buildHaskellPackages
-+, compiler, compilerWithPackages, buildCompiler
- , jailbreak-cabal, hscolour, cpphs, nodejs
- , buildPlatform, hostPlatform
+ , libffi, libiconv ? null, ncurses
+@@ -30,13 +31,21 @@
  }:
-@@ -11,7 +12,7 @@ let
- in
  
- { pname
--, dontStrip ? (ghc.isGhcjs or false)
-+, dontStrip ? (compiler.isGhcjs or false)
- , version, revision ? null
- , sha256 ? null
- , src ? fetchurl { url = "mirror://hackage/${pname}-${version}.tar.gz"; inherit sha256; }
-@@ -21,7 +22,7 @@ in
- , configureFlags ? []
- , buildFlags ? []
- , description ? ""
--, doCheck ? !isCross && stdenv.lib.versionOlder "7.4" ghc.version
-+, doCheck ? !isCross && stdenv.lib.versionOlder "7.4" compiler.version
- , doBenchmark ? false
- , doHoogle ? true
- , editedCabalFile ? null
-@@ -30,10 +31,10 @@ in
- , profilingDetail ? "all-functions"
- # TODO enable shared libs for cross-compiling
- , enableSharedExecutables ? false
--, enableSharedLibraries ? (ghc.enableShared or false)
-+, enableSharedLibraries ? (compiler.enableShared or false)
- , enableDeadCodeElimination ? (!stdenv.isDarwin)  # TODO: use -dead_strip for darwin
- , enableStaticLibraries ? !hostPlatform.isWindows
--, enableHsc2hsViaAsm ? hostPlatform.isWindows && stdenv.lib.versionAtLeast ghc.version "8.4"
-+, enableHsc2hsViaAsm ? hostPlatform.isWindows && stdenv.lib.versionAtLeast compiler.version "8.4"
- , extraLibraries ? [], librarySystemDepends ? [], executableSystemDepends ? []
- # On macOS, statically linking against system frameworks is not supported;
- # see https://developer.apple.com/library/content/qa/qa1118/_index.html
-@@ -48,7 +49,7 @@ in
- , license
- , maintainers ? []
- , doCoverage ? false
--, doHaddock ? !(ghc.isHaLVM or false)
-+, doHaddock ? !(compiler.isHaLVM or false)
- , passthru ? {}
- , pkgconfigDepends ? [], libraryPkgconfigDepends ? [], executablePkgconfigDepends ? [], testPkgconfigDepends ? [], benchmarkPkgconfigDepends ? []
- , testDepends ? [], testHaskellDepends ? [], testSystemDepends ? [], testFrameworkDepends ? []
-@@ -66,7 +67,7 @@ in
- , shellHook ? ""
- , coreSetup ? false # Use only core packages to build Setup.hs.
- , useCpphs ? false
--, hardeningDisable ? stdenv.lib.optional (ghc.isHaLVM or false) "all"
-+, hardeningDisable ? stdenv.lib.optional (compiler.isHaLVM or false) "all"
- , enableSeparateDataOutput ? false
- , enableSeparateDocOutput ? doHaddock
- } @ args:
-@@ -82,9 +83,9 @@ let
-   inherit (stdenv.lib) optional optionals optionalString versionOlder versionAtLeast
-                        concatStringsSep enableFeature optionalAttrs toUpper;
+ let
+-  inherit (bootPkgs) ghc;
+-
+   # TODO(@Ericson2314) Make unconditional
+   targetPrefix = stdenv.lib.optionalString
+     (targetPlatform != hostPlatform)
+     "${targetPlatform.config}-";
  
--  isGhcjs = ghc.isGhcjs or false;
--  isHaLVM = ghc.isHaLVM or false;
--  packageDbFlag = if isGhcjs || isHaLVM || versionOlder "7.6" ghc.version
-+  isGhcjs = compiler.isGhcjs or false;
-+  isHaLVM = compiler.isHaLVM or false;
-+  packageDbFlag = if isGhcjs || isHaLVM || versionOlder "7.6" compiler.version
-                   then "package-db"
-                   else "package-conf";
++  bootPackages = [
++    "Cabal" "array" "base" "binary" "bytestring" "containers"
++    "deepseq" "directory" "filepath" /*"ghc"*/ "ghc-boot" "ghc-boot-th"
++    "ghc-prim" "ghci" "haskeline" "hoopl" "hpc" "integer-gmp"
++    "pretty" "process" "rts" "template-haskell" "terminfo" "time"
++    "transformers" "unix" "xhtml"
++  ];
++
++  inherit (haskellLib) toOutputName;
++
+   buildMK = ''
+     BuildFlavour = ${ghcFlavour}
+     ifneq \"\$(BuildFlavour)\" \"\"
+@@ -78,7 +87,7 @@ stdenv.mkDerivation rec {
  
-@@ -92,8 +93,8 @@ let
-   #
-   # Same as our GHC, unless we're cross, in which case it is native GHC with the
-   # same version, or ghcjs, in which case its the ghc used to build ghcjs.
--  nativeGhc = buildHaskellPackages.ghc;
--  nativePackageDbFlag = if versionOlder "7.6" nativeGhc.version
-+  nativeCompiler = buildCompiler;
-+  nativePackageDbFlag = if versionOlder "7.6" nativeCompiler.version
-                         then "package-db"
-                         else "package-conf";
+   enableParallelBuilding = true;
  
-@@ -117,15 +118,15 @@ let
-   # We cannot enable -j<n> parallelism for libraries because GHC is far more
-   # likely to generate a non-determistic library ID in that case. Further
-   # details are at <https://github.com/peti/ghc-library-id-bug>.
--  enableParallelBuilding = (versionOlder "7.8" ghc.version && !hasActiveLibrary) || versionOlder "8.0.1" ghc.version;
-+  enableParallelBuilding = (versionOlder "7.8" compiler.version && !hasActiveLibrary) || versionOlder "8.0.1" compiler.version;
+-  outputs = [ "out" "man" "doc" ];
++  outputs = [ "out" "man" "doc" ] ++ map toOutputName bootPackages;
  
-   crossCabalFlags = [
--    "--with-ghc=${ghc.targetPrefix}ghc"
--    "--with-ghc-pkg=${ghc.targetPrefix}ghc-pkg"
-+    "--with-ghc=${compiler.targetPrefix}ghc"
-+    "--with-ghc-pkg=${compiler.targetPrefix}ghc-pkg"
-     "--with-gcc=${stdenv.cc.targetPrefix}cc"
-     "--with-ld=${stdenv.cc.bintools.targetPrefix}ld"
-     # use the one that comes with the cross compiler.
--    "--with-hsc2hs=${ghc.targetPrefix}hsc2hs"
-+    "--with-hsc2hs=${compiler.targetPrefix}hsc2hs"
-     "--with-strip=${stdenv.cc.bintools.targetPrefix}strip"
-   ] ++ optionals (!isHaLVM) [
-     "--hsc2hs-option=--cross-compile"
-@@ -139,26 +140,26 @@ let
+   patches = [
+     ./ghc-gold-linker.patch
+@@ -142,7 +151,7 @@ stdenv.mkDerivation rec {
  
-   defaultConfigureFlags = [
-     "--verbose" "--prefix=$out" "--libdir=\\$prefix/lib/\\$compiler" "--libsubdir=\\$pkgid"
--    (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghc.name}")
-+    (optionalString enableSeparateDataOutput "--datadir=$data/share/${compiler.name}")
-     (optionalString enableSeparateDocOutput "--docdir=${docdir "$doc"}")
-     "--with-gcc=$CC" # Clang won't work without that extra information.
-     "--package-db=$packageConfDir"
--    (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.name}/${pname}-${version}")
-+    (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/lib/${compiler.name}/${pname}-${version}")
-     (optionalString (enableSharedExecutables && stdenv.isDarwin) "--ghc-option=-optl=-Wl,-headerpad_max_install_names")
-     (optionalString enableParallelBuilding "--ghc-option=-j$NIX_BUILD_CORES")
-     (optionalString useCpphs "--with-cpphs=${cpphs}/bin/cpphs --ghc-options=-cpp --ghc-options=-pgmP${cpphs}/bin/cpphs --ghc-options=-optP--cpp")
--    (enableFeature (enableDeadCodeElimination && !hostPlatform.isAarch32 && !hostPlatform.isAarch64 && (versionAtLeast "8.0.1" ghc.version)) "split-objs")
-+    (enableFeature (enableDeadCodeElimination && !hostPlatform.isAarch32 && !hostPlatform.isAarch64 && (versionAtLeast "8.0.1" compiler.version)) "split-objs")
-     (enableFeature enableLibraryProfiling "library-profiling")
--    (optionalString ((enableExecutableProfiling || enableLibraryProfiling) && versionOlder "8" ghc.version) "--profiling-detail=${profilingDetail}")
--    (enableFeature enableExecutableProfiling (if versionOlder ghc.version "8" then "executable-profiling" else "profiling"))
-+    (optionalString ((enableExecutableProfiling || enableLibraryProfiling) && versionOlder "8" compiler.version) "--profiling-detail=${profilingDetail}")
-+    (enableFeature enableExecutableProfiling (if versionOlder compiler.version "8" then "executable-profiling" else "profiling"))
-     (enableFeature enableSharedLibraries "shared")
--    (optionalString (versionAtLeast ghc.version "7.10") (enableFeature doCoverage "coverage"))
--    (optionalString (versionOlder "8.4" ghc.version) (enableFeature enableStaticLibraries "static"))
--    (optionalString (isGhcjs || versionOlder "7.4" ghc.version) (enableFeature enableSharedExecutables "executable-dynamic"))
--    (optionalString (isGhcjs || versionOlder "7" ghc.version) (enableFeature doCheck "tests"))
-+    (optionalString (versionAtLeast compiler.version "7.10") (enableFeature doCoverage "coverage"))
-+    (optionalString (versionOlder "8.4" compiler.version) (enableFeature enableStaticLibraries "static"))
-+    (optionalString (isGhcjs || versionOlder "7.4" compiler.version) (enableFeature enableSharedExecutables "executable-dynamic"))
-+    (optionalString (isGhcjs || versionOlder "7" compiler.version) (enableFeature doCheck "tests"))
-     "--enable-library-vanilla"  # TODO: Should this be configurable?
-     "--enable-library-for-ghci" # TODO: Should this be configurable?
--  ] ++ optionals (enableDeadCodeElimination && (stdenv.lib.versionOlder "8.0.1" ghc.version)) [
-+  ] ++ optionals (enableDeadCodeElimination && (stdenv.lib.versionOlder "8.0.1" compiler.version)) [
-      "--ghc-option=-split-sections"
-   ] ++ optionals isGhcjs [
-     "--ghcjs"
-@@ -168,9 +169,9 @@ let
- 
-   setupCompileFlags = [
-     (optionalString (!coreSetup) "-${nativePackageDbFlag}=$setupPackageConfDir")
--    (optionalString (isGhcjs || isHaLVM || versionOlder "7.8" ghc.version) "-j$NIX_BUILD_CORES")
-+    (optionalString (isGhcjs || isHaLVM || versionOlder "7.8" compiler.version) "-j$NIX_BUILD_CORES")
-     # https://github.com/haskell/cabal/issues/2398
--    (optionalString (versionOlder "7.10" ghc.version && !isHaLVM) "-threaded")
-+    (optionalString (versionOlder "7.10" compiler.version && !isHaLVM) "-threaded")
+   nativeBuildInputs = [
+     perl sphinx
+-    ghc hscolour
++    compiler hscolour
    ];
  
-   isHaskellPkg = x: (x ? pname) && (x ? version) && (x ? env);
-@@ -179,8 +180,8 @@ let
-   allPkgconfigDepends = pkgconfigDepends ++ libraryPkgconfigDepends ++ executablePkgconfigDepends ++
-                         optionals doCheck testPkgconfigDepends ++ optionals doBenchmark benchmarkPkgconfigDepends;
- 
--  depsBuildBuild = [ nativeGhc ];
--  nativeBuildInputs = [ ghc removeReferencesTo ] ++ optional (allPkgconfigDepends != []) pkgconfig ++
-+  depsBuildBuild = [ nativeCompiler ];
-+  nativeBuildInputs = [ compiler removeReferencesTo ] ++ optional (allPkgconfigDepends != []) pkgconfig ++
-                       setupHaskellDepends ++
-                       buildTools ++ libraryToolDepends ++ executableToolDepends;
-   propagatedBuildInputs = buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends ++ libraryFrameworkDepends;
-@@ -195,16 +196,16 @@ let
-   systemBuildInputs = stdenv.lib.filter isSystemPkg allBuildInputs;
- 
-   # When not cross compiling, also include Setup.hs dependencies.
--  ghcEnv = ghc.withPackages (p:
-+  ghcEnv = compilerWithPackages (p:
-     haskellBuildInputs ++ stdenv.lib.optional (!isCross) setupHaskellDepends);
- 
-   setupCommand = "./Setup";
- 
-   ghcCommand' = if isGhcjs then "ghcjs" else "ghc";
--  ghcCommand = "${ghc.targetPrefix}${ghcCommand'}";
-+  ghcCommand = "${compiler.targetPrefix}${ghcCommand'}";
-   ghcCommandCaps= toUpper ghcCommand';
- 
--  nativeGhcCommand = "${nativeGhc.targetPrefix}ghc";
-+  nativeGhcCommand = "${nativeCompiler.targetPrefix}ghc";
- 
-   buildPkgDb = ghcName: packageConfDir: ''
-     if [ -d "$p/lib/${ghcName}/package.conf.d" ]; then
-@@ -250,7 +251,7 @@ stdenv.mkDerivation ({
-   setupCompilerEnvironmentPhase = ''
-     runHook preSetupCompilerEnvironment
- 
--    echo "Build with ${ghc}."
-+    echo "Build with ${compiler}."
-     ${optionalString (hasActiveLibrary && hyperlinkSource) "export PATH=${hscolour}/bin:$PATH"}
- 
-     setupPackageConfDir="$TMPDIR/setup-package.conf.d"
-@@ -267,14 +268,14 @@ stdenv.mkDerivation ({
-   # pkgs* arrays defined in stdenv/setup.hs
-   + ''
-     for p in "''${pkgsBuildBuild[@]}" "''${pkgsBuildHost[@]}" "''${pkgsBuildTarget[@]}"; do
--      ${buildPkgDb nativeGhc.name "$setupPackageConfDir"}
-+      ${buildPkgDb nativeCompiler.name "$setupPackageConfDir"}
+   # For building runtime libs
+@@ -168,6 +177,15 @@ stdenv.mkDerivation rec {
+       paxmark m "$bin"
      done
-     ${nativeGhcCommand}-pkg --${nativePackageDbFlag}="$setupPackageConfDir" recache
-   ''
-   # For normal components
-   + ''
-     for p in "''${pkgsHostHost[@]}" "''${pkgsHostTarget[@]}"; do
--      ${buildPkgDb ghc.name "$packageConfDir"}
-+      ${buildPkgDb compiler.name "$packageConfDir"}
-       if [ -d "$p/include" ]; then
-         configureFlags+=" --extra-include-dirs=$p/include"
-       fi
-@@ -283,7 +284,7 @@ stdenv.mkDerivation ({
-       fi
-     ''
-     # It is not clear why --extra-framework-dirs does work fine on Linux
--    + optionalString (!buildPlatform.isDarwin || versionAtLeast nativeGhc.version "8.0") ''
-+    + optionalString (!buildPlatform.isDarwin || versionAtLeast nativeCompiler.version "8.0") ''
-       if [[ -d "$p/Library/Frameworks" ]]; then
-         configureFlags+=" --extra-framework-dirs=$p/Library/Frameworks"
-       fi
-@@ -377,7 +378,7 @@ stdenv.mkDerivation ({
  
-     ${if !hasActiveLibrary then "${setupCommand} install" else ''
-       ${setupCommand} copy
--      local packageConfDir="$out/lib/${ghc.name}/package.conf.d"
-+      local packageConfDir="$out/lib/${compiler.name}/package.conf.d"
-       local packageConfFile="$packageConfDir/${pname}-${version}.conf"
-       mkdir -p "$packageConfDir"
-       ${setupCommand} register --gen-pkg-config=$packageConfFile
-@@ -400,9 +401,9 @@ stdenv.mkDerivation ({
-       done
-     ''}
-     ${optionalString doCoverage "mkdir -p $out/share && cp -r dist/hpc $out/share"}
--    ${optionalString (enableSharedExecutables && isExecutable && !isGhcjs && stdenv.isDarwin && stdenv.lib.versionOlder ghc.version "7.10") ''
-+    ${optionalString (enableSharedExecutables && isExecutable && !isGhcjs && stdenv.isDarwin && stdenv.lib.versionOlder compiler.version "7.10") ''
-       for exe in "$out/bin/"* ; do
--        install_name_tool -add_rpath "$out/lib/ghc-${ghc.version}/${pname}-${version}" "$exe"
-+        install_name_tool -add_rpath "$out/lib/ghc-${compiler.version}/${pname}-${version}" "$exe"
-       done
-     ''}
++    # Make boot packages usable as individual dependencies
++  '' + stdenv.lib.concatMapStringsSep "\n" (lib: ''
++    libOut="''$${toOutputName lib}"
++    libConfDir="$libOut/lib/ghc-${version}/package.conf.d"
++    mkdir -p "$libConfDir"
++    find "$out/lib/ghc-${version}/package.conf.d/" -regex '.*/${lib}-[0-9.]*.conf' -exec \
++      mv {} "$libConfDir"/ \;
++  '') bootPackages + ''
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
  
-@@ -421,7 +422,7 @@ stdenv.mkDerivation ({
+@@ -180,7 +198,8 @@ stdenv.mkDerivation rec {
+   '';
  
-     inherit pname version;
+   passthru = {
+-    inherit bootPkgs targetPrefix;
++    inherit bootPackages;
++    inherit targetPrefix;
  
--    compiler = ghc;
-+    inherit compiler;
+     inherit llvmPackages;
+     inherit enableShared;
+@@ -193,7 +212,7 @@ stdenv.mkDerivation rec {
+     homepage = http://haskell.org/ghc;
+     description = "The Glasgow Haskell Compiler";
+     maintainers = with stdenv.lib.maintainers; [ marcweber andres peti ];
+-    inherit (ghc.meta) license platforms;
++    inherit (compiler.meta) license platforms;
+   };
  
-     isHaskellLibrary = hasActiveLibrary;
+ }
+diff --git a/pkgs/development/compilers/ghc/8.2.1-binary.nix b/pkgs/development/compilers/ghc/8.2.1-binary.nix
+index 9bd7dfcb9fc1..2ee9142891f7 100644
+--- a/pkgs/development/compilers/ghc/8.2.1-binary.nix
++++ b/pkgs/development/compilers/ghc/8.2.1-binary.nix
+@@ -1,4 +1,5 @@
+ { stdenv
++, haskellLib
+ , fetchurl, perl, gcc, llvm_39
+ , ncurses5, gmp, libiconv
+ }:
+@@ -14,6 +15,16 @@ let
+   libEnvVar = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin "DY"
+     + "LD_LIBRARY_PATH";
  
-@@ -445,8 +446,8 @@ stdenv.mkDerivation ({
-         # TODO: is this still valid?
-         export NIX_${ghcCommandCaps}_DOCDIR="${ghcEnv}/share/doc/ghc/html"
-         ${if isHaLVM
--            then ''export NIX_${ghcCommandCaps}_LIBDIR="${ghcEnv}/lib/HaLVM-${ghc.version}"''
--            else ''export NIX_${ghcCommandCaps}_LIBDIR="${ghcEnv}/lib/${ghcCommand}-${ghc.version}"''}
-+            then ''export NIX_${ghcCommandCaps}_LIBDIR="${ghcEnv}/lib/HaLVM-${compiler.version}"''
-+            else ''export NIX_${ghcCommandCaps}_LIBDIR="${ghcEnv}/lib/${ghcCommand}-${compiler.version}"''}
-         ${shellHook}
-       '';
-     };
++  bootPackages = [
++    "Cabal" "array" "base" "binary" "bytestring" "containers"
++    "deepseq" "directory" "filepath" /*"ghc"*/ "ghc-boot" "ghc-boot-th"
++    "ghc-compact" "ghc-prim" "ghci" "haskeline" "hoopl" "hpc"
++    "integer-gmp" "pretty" "process" "rts" "template-haskell" "terminfo"
++    "time" "transformers" "unix" "xhtml"
++  ];
++
++  inherit (haskellLib) toOutputName;
++
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -45,6 +56,8 @@ stdenv.mkDerivation rec {
+   }.${stdenv.hostPlatform.system}
+     or (throw "cannot bootstrap GHC on this platform"));
+ 
++  outputs = [ "out" ] ++ map toOutputName bootPackages;
++
+   nativeBuildInputs = [ perl ];
+   buildInputs = stdenv.lib.optionals (stdenv.targetPlatform.isAarch32 || stdenv.targetPlatform.isAarch64) [ llvm_39 ];
+ 
+@@ -117,6 +130,14 @@ stdenv.mkDerivation rec {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  postInstall = stdenv.lib.concatMapStringsSep "\n" (lib: ''
++    libOut="''$${toOutputName lib}"
++    libConfDir="$libOut/lib/ghc-${version}/package.conf.d"
++    mkdir -p "$libConfDir"
++    find "$out/lib/ghc-${version}/package.conf.d/" -regex '.*/${lib}-[0-9.]*.conf' -exec \
++      mv {} "$libConfDir"/ \;
++  '') bootPackages;
++
+   # On Linux, use patchelf to modify the executables so that they can
+   # find editline/gmp.
+   preFixup = stdenv.lib.optionalString stdenv.isLinux ''
+@@ -156,6 +177,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   passthru = {
++    inherit bootPackages;
+     targetPrefix = "";
+     enableShared = true;
+   };
+diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
+index b2cfb9b0d56a..3801dd04e085 100644
+--- a/pkgs/development/compilers/ghc/8.2.2.nix
++++ b/pkgs/development/compilers/ghc/8.2.2.nix
+@@ -1,5 +1,6 @@
+ { stdenv, targetPackages
+ , buildPlatform, hostPlatform, targetPlatform
++, haskellLib
+ 
+ # build-tools
+ , compiler, alex, happy, hscolour
+@@ -40,6 +41,16 @@ let
+     (targetPlatform != hostPlatform)
+     "${targetPlatform.config}-";
+ 
++  bootPackages = [
++    "Cabal" "array" "base" "binary" "bytestring" "containers"
++    "deepseq" "directory" "filepath" /*"ghc"*/ "ghc-boot" "ghc-boot-th"
++    "ghc-compact" "ghc-prim" "ghci" "haskeline" "hoopl" "hpc"
++    "integer-gmp" "pretty" "process" "rts" "template-haskell" "terminfo"
++    "time" "transformers" "unix" "xhtml"
++  ];
++
++  inherit (haskellLib) toOutputName;
++
+   buildMK = ''
+     BuildFlavour = ${ghcFlavour}
+     ifneq \"\$(BuildFlavour)\" \"\"
+@@ -86,7 +97,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  outputs = [ "out" "doc" ];
++  outputs = [ "out" "doc" ] ++ map toOutputName bootPackages;
+ 
+   patches = [
+     (fetchpatch { # Fix STRIP to be substituted from configure
+@@ -208,6 +219,15 @@ stdenv.mkDerivation rec {
+       paxmark m "$bin"
+     done
+ 
++    # Make boot packages usable as individual dependencies
++  '' + stdenv.lib.concatMapStringsSep "\n" (lib: ''
++    libOut="''$${toOutputName lib}"
++    libConfDir="$libOut/lib/ghc-${version}/package.conf.d"
++    mkdir -p "$libConfDir"
++    find "$out/lib/ghc-${version}/package.conf.d/" -regex '.*/${lib}-[0-9.]*.conf' -exec \
++      mv {} "$libConfDir"/ \;
++  '') bootPackages + ''
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+ 
+@@ -220,6 +240,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   passthru = {
++    inherit bootPackages;
+     inherit targetPrefix;
+ 
+     inherit llvmPackages;
+diff --git a/pkgs/development/compilers/ghc/8.4.3.nix b/pkgs/development/compilers/ghc/8.4.3.nix
+index 0f5a43d57eda..549e0bcfa543 100644
+--- a/pkgs/development/compilers/ghc/8.4.3.nix
++++ b/pkgs/development/compilers/ghc/8.4.3.nix
+@@ -1,8 +1,9 @@
+ { stdenv, targetPackages
+ , buildPlatform, hostPlatform, targetPlatform
++, haskellLib
+ 
+ # build-tools
+-, bootPkgs, alex, happy, hscolour
++, compiler, alex, happy, hscolour
+ , autoconf, automake, coreutils, fetchurl, fetchpatch, perl, python3, m4
+ 
+ , libffi, libiconv ? null, ncurses
+@@ -33,13 +34,22 @@
+ }:
+ 
+ let
+-  inherit (bootPkgs) ghc;
+-
+   # TODO(@Ericson2314) Make unconditional
+   targetPrefix = stdenv.lib.optionalString
+     (targetPlatform != hostPlatform)
+     "${targetPlatform.config}-";
+ 
++  bootPackages = [
++    "Cabal" "array" "base" "binary" "bytestring" "containers"
++    "deepseq" "directory" "filepath" /*"ghc"*/ "ghc-boot" "ghc-boot-th"
++    "ghc-compact" "ghc-prim" "ghci" "haskeline" "hpc" "integer-gmp"
++    "mtl" "parsec" "pretty" "process" "rts" "stm"
++    "template-haskell" "terminfo" "text" "time" "transformers" "unix"
++    "xhtml"
++  ];
++
++  inherit (haskellLib) toOutputName;
++
+   buildMK = ''
+     BuildFlavour = ${ghcFlavour}
+     ifneq \"\$(BuildFlavour)\" \"\"
+@@ -86,7 +96,7 @@ stdenv.mkDerivation (rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  outputs = [ "out" "doc" ];
++  outputs = [ "out" "doc" ] ++ map toOutputName bootPackages;
+ 
+   patches = [(fetchpatch {
+     url = "https://git.haskell.org/hsc2hs.git/patch/738f3666c878ee9e79c3d5e819ef8b3460288edf";
+@@ -153,7 +163,7 @@ stdenv.mkDerivation (rec {
+ 
+   nativeBuildInputs = [
+     perl autoconf automake m4 python3
+-    ghc alex happy hscolour
++    compiler alex happy hscolour
+   ];
+ 
+   # For building runtime libs
+@@ -181,6 +191,15 @@ stdenv.mkDerivation (rec {
+       paxmark m "$bin"
+     done
+ 
++    # Make boot packages usable as individual dependencies
++  '' + stdenv.lib.concatMapStringsSep "\n" (lib: ''
++    libOut="''$${toOutputName lib}"
++    libConfDir="$libOut/lib/ghc-${version}/package.conf.d"
++    mkdir -p "$libConfDir"
++    find "$out/lib/ghc-${version}/package.conf.d/" -regex '.*/${lib}-[0-9.]*.conf' -exec \
++      mv {} "$libConfDir"/ \;
++  '') bootPackages + ''
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+ 
+@@ -193,7 +212,8 @@ stdenv.mkDerivation (rec {
+   '';
+ 
+   passthru = {
+-    inherit bootPkgs targetPrefix;
++    inherit bootPackages;
++    inherit targetPrefix;
+ 
+     inherit llvmPackages;
+     inherit enableShared;
+@@ -206,7 +226,7 @@ stdenv.mkDerivation (rec {
+     homepage = http://haskell.org/ghc;
+     description = "The Glasgow Haskell Compiler";
+     maintainers = with stdenv.lib.maintainers; [ marcweber andres peti ];
+-    inherit (ghc.meta) license platforms;
++    inherit (compiler.meta) license platforms;
+   };
+ 
+ } // stdenv.lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 43e6473fc241..cf221fd507e3 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -1,8 +1,9 @@
+ { stdenv, targetPackages
+ , buildPlatform, hostPlatform, targetPlatform
++, haskellLib
+ 
+ # build-tools
+-, bootPkgs, alex, happy, hscolour
++, compiler, alex, happy, hscolour
+ , autoconf, automake, coreutils, fetchgit, perl, python3, m4
+ 
+ , libffi, libiconv ? null, ncurses
+@@ -34,13 +35,22 @@
+ }:
+ 
+ let
+-  inherit (bootPkgs) ghc;
+-
+   # TODO(@Ericson2314) Make unconditional
+   targetPrefix = stdenv.lib.optionalString
+     (targetPlatform != hostPlatform)
+     "${targetPlatform.config}-";
+ 
++  bootPackages = [
++    "Cabal" "array" "base" "binary" "bytestring" "containers"
++    "deepseq" "directory" "filepath" /*"ghc"*/ "ghc-boot" "ghc-boot-th"
++    "ghc-compact" "ghc-prim" "ghci" "haskeline" "hpc" "integer-gmp"
++    "mtl" "parsec" "pretty" "process" "rts" "stm"
++    "template-haskell" "terminfo" "text" "time" "transformers" "unix"
++    "xhtml"
++  ];
++
++  inherit (haskellLib) toOutputName;
++
+   buildMK = ''
+     BuildFlavour = ${ghcFlavour}
+     ifneq \"\$(BuildFlavour)\" \"\"
+@@ -89,7 +99,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  outputs = [ "out" "doc" ];
++  outputs = [ "out" "doc" ] ++ map toOutputName bootPackages;
+ 
+   postPatch = "patchShebangs .";
+ 
+@@ -149,7 +159,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     perl autoconf automake m4 python3
+-    ghc alex happy hscolour
++    compiler alex happy hscolour
+   ];
+ 
+   # For building runtime libs
+@@ -177,6 +187,15 @@ stdenv.mkDerivation rec {
+       paxmark m "$bin"
+     done
+ 
++    # Make boot packages usable as individual dependencies
++  '' + stdenv.lib.concatMapStringsSep "\n" (lib: ''
++    libOut="''$${toOutputName lib}"
++    libConfDir="$libOut/lib/ghc-${version}/package.conf.d"
++    mkdir -p "$libConfDir"
++    find "$out/lib/ghc-${version}/package.conf.d/" -regex '.*/${lib}-[0-9.]*.conf' -exec \
++      mv {} "$libConfDir"/ \;
++  '') bootPackages + ''
++
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+ 
+@@ -189,7 +208,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   passthru = {
+-    inherit bootPkgs targetPrefix;
++    inherit bootPackages;
++    inherit targetPrefix;
+ 
+     inherit llvmPackages;
+     inherit enableShared;
+@@ -202,7 +222,7 @@ stdenv.mkDerivation rec {
+     homepage = http://haskell.org/ghc;
+     description = "The Glasgow Haskell Compiler";
+     maintainers = with stdenv.lib.maintainers; [ marcweber andres peti ];
+-    inherit (ghc.meta) license platforms;
++    inherit (compiler.meta) license platforms;
+   };
+ 
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index 15220c24b4f2..8f01804314a5 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -7,35 +7,6 @@ self: super: {
+   # Suitable LLVM version.
+   llvmPackages = pkgs.llvmPackages_35;
+ 
+-  # Disable GHC 7.10.x core libraries.
+-  array = null;
+-  base = null;
+-  binary = null;
+-  bin-package-db = null;
+-  bytestring = null;
+-  Cabal = null;
+-  containers = null;
+-  deepseq = null;
+-  directory = null;
+-  filepath = null;
+-  ghc-boot = null;
+-  ghc-boot-th = null;
+-  ghc-prim = null;
+-  ghci = null;
+-  haskeline = null;
+-  hoopl = null;
+-  hpc = null;
+-  integer-gmp = null;
+-  pretty = null;
+-  process = null;
+-  rts = null;
+-  template-haskell = null;
+-  terminfo = null;
+-  time = null;
+-  transformers = null;
+-  unix = null;
+-  xhtml = null;
+-
+   # Build jailbreak-cabal with the latest version of Cabal.
+   jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal_1_24_2_0; };
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
+index 7924a39fa96d..60315563ab4b 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
+@@ -7,34 +7,6 @@ self: super: {
+   # Suitable LLVM version.
+   llvmPackages = pkgs.llvmPackages_37;
+ 
+-  # Disable GHC 8.0.x core libraries.
+-  array = null;
+-  base = null;
+-  binary = null;
+-  bytestring = null;
+-  Cabal = null;
+-  containers = null;
+-  deepseq = null;
+-  directory = null;
+-  filepath = null;
+-  ghc-boot = null;
+-  ghc-boot-th = null;
+-  ghc-prim = null;
+-  ghci = null;
+-  haskeline = null;
+-  hoopl = null;
+-  hpc = null;
+-  integer-gmp = null;
+-  pretty = null;
+-  process = null;
+-  rts = null;
+-  template-haskell = null;
+-  terminfo = null;
+-  time = null;
+-  transformers = null;
+-  unix = null;
+-  xhtml = null;
+-
+   # https://github.com/bmillwood/applicative-quoters/issues/6
+   applicative-quoters = appendPatch super.applicative-quoters (pkgs.fetchpatch {
+     url = "https://patch-diff.githubusercontent.com/raw/bmillwood/applicative-quoters/pull/7.patch";
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
+index ce24d9a27f48..76efc2580332 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
+@@ -7,35 +7,6 @@ self: super: {
+   # Suitable LLVM version.
+   llvmPackages = pkgs.llvmPackages_39;
+ 
+-  # Disable GHC 8.2.x core libraries.
+-  array = null;
+-  base = null;
+-  binary = null;
+-  bytestring = null;
+-  Cabal = null;
+-  containers = null;
+-  deepseq = null;
+-  directory = null;
+-  filepath = null;
+-  ghc-boot = null;
+-  ghc-boot-th = null;
+-  ghc-compact = null;
+-  ghc-prim = null;
+-  ghci = null;
+-  haskeline = null;
+-  hoopl = null;
+-  hpc = null;
+-  integer-gmp = null;
+-  pretty = null;
+-  process = null;
+-  rts = null;
+-  template-haskell = null;
+-  terminfo = null;
+-  time = null;
+-  transformers = null;
+-  unix = null;
+-  xhtml = null;
+-
+   # Make sure we can still build Cabal 1.x.
+   Cabal_1_24_2_0 = overrideCabal super.Cabal_1_24_2_0 (drv: {
+     prePatch = "sed -i -e 's/process.*< 1.5,/process,/g' Cabal.cabal";
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 1e48971b6fbe..59a9fe5f5c3b 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -7,38 +7,6 @@ self: super: {
+   # Use the latest LLVM.
+   inherit (pkgs) llvmPackages;
+ 
+-  # Disable GHC 8.4.x core libraries.
+-  array = null;
+-  base = null;
+-  binary = null;
+-  bytestring = null;
+-  Cabal = null;
+-  containers = null;
+-  deepseq = null;
+-  directory = null;
+-  filepath = null;
+-  ghc-boot = null;
+-  ghc-boot-th = null;
+-  ghc-compact = null;
+-  ghc-prim = null;
+-  ghci = null;
+-  haskeline = null;
+-  hpc = null;
+-  integer-gmp = null;
+-  mtl = null;
+-  parsec = null;
+-  pretty = null;
+-  process = null;
+-  rts = null;
+-  stm = null;
+-  template-haskell = null;
+-  terminfo = null;
+-  text = null;
+-  time = null;
+-  transformers = null;
+-  unix = null;
+-  xhtml = null;
+-
+   doctest = dontCheck super.doctest_0_16_0;  # tests depend on very recent QuickCheck
+   hackage-db = super.hackage-db_2_0_1;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-head.nix b/pkgs/development/haskell-modules/configuration-ghc-head.nix
+index 99003102ec58..3ae56dc28aa8 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-head.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-head.nix
+@@ -7,36 +7,6 @@ self: super: {
+   # Use the latest LLVM.
+   inherit (pkgs) llvmPackages;
+ 
+-  # Disable GHC 7.11.x core libraries.
+-  array = null;
+-  base = null;
+-  binary = null;
+-  bin-package-db = null;
+-  bytestring = null;
+-  Cabal = null;
+-  containers = null;
+-  deepseq = null;
+-  directory = null;
+-  filepath = null;
+-  ghc-boot = null;
+-  ghc-boot-th = null;
+-  ghc-compact = null;
+-  ghc-prim = null;
+-  ghci = null;
+-  haskeline = null;
+-  hoopl = null;
+-  hpc = null;
+-  integer-gmp = null;
+-  pretty = null;
+-  process = null;
+-  rts = null;
+-  template-haskell = null;
+-  terminfo = null;
+-  time = null;
+-  transformers = null;
+-  unix = null;
+-  xhtml = null;
+-
+   # jailbreak-cabal can use the native Cabal library.
+   jailbreak-cabal = pkgs.haskell.packages.ghc802.jailbreak-cabal;
+ 
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index fb1302f60ea5..0926ca3bcbf1 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -382,4 +382,8 @@ rec {
+           allPkgconfigDepends;
+       };
+ 
++  # Convert a haskell package name to a valid output name.
++  # Output names cannot contain dashes because they are mapped to shell variables.
++  toOutputName = builtins.replaceStrings ["-"] ["_"];
++
+ }
 diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index a54967c4e45e..2442fe20abef 100644
+index 2442fe20abef..f91bad43f028 100644
 --- a/pkgs/development/haskell-modules/make-package-set.nix
 +++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -20,7 +20,10 @@
-   all-cabal-hashes
+@@ -40,7 +40,7 @@ self:
+ let
+   inherit (stdenv) buildPlatform hostPlatform;
  
- , # compiler to use
--  ghc
-+  compiler
-+
-+, # native compiler to use
-+  buildCompiler
+-  inherit (stdenv.lib) fix' extends makeOverridable;
++  inherit (stdenv.lib) fix' extends genAttrs makeOverridable;
+   inherit (haskellLib) overrideCabal getHaskellBuildInputs;
  
- , # A function that takes `{ pkgs, stdenv, callPackage }` as the first arg and
-   # `self` as second, and returns a set of haskell packages
-@@ -44,7 +47,9 @@ let
-     inherit stdenv;
-     nodejs = buildPackages.nodejs-slim;
-     inherit buildHaskellPackages;
--    inherit (self) ghc;
-+    inherit compiler;
-+    compilerWithPackages = ghcWithPackages;
-+    inherit buildCompiler;
-     inherit (buildHaskellPackages) jailbreak-cabal;
-     hscolour = overrideCabal buildHaskellPackages.hscolour (drv: {
-       isLibrary = false;
-@@ -102,10 +107,21 @@ let
-   callPackage = drv: args: callPackageWithScope defaultScope drv args;
- 
-   withPackages = packages: buildPackages.callPackage ./with-packages-wrapper.nix {
--    inherit (self) ghc llvmPackages;
-+    inherit (self) llvmPackages;
-+    inherit compiler;
-     inherit packages;
-   };
- 
-+  ghcWithPackages = selectFrom: withPackages (selectFrom self);
-+
-+  ghcWithHoogle = selectFrom:
-+    let
-+      packages = selectFrom self;
-+      hoogle = callPackage ./hoogle.nix {
-+        inherit packages;
-+      };
-+    in withPackages (packages ++ [ hoogle ]);
-+
-   haskellSrc2nix = { name, src, sha256 ? null, extraCabal2nixOptions ? "" }:
-     let
-       sha256Arg = if isNull sha256 then "--sha256=" else ''--sha256="${sha256}"'';
-@@ -119,7 +135,7 @@ let
-       installPhase = ''
-         export HOME="$TMP"
-         mkdir -p "$out"
--        cabal2nix --compiler=${self.ghc.haskellCompilerName} --system=${hostPlatform.system} ${sha256Arg} "${src}" ${extraCabal2nixOptions} > "$out/default.nix"
-+        cabal2nix --compiler=${compiler.haskellCompilerName} --system=${hostPlatform.system} ${sha256Arg} "${src}" ${extraCabal2nixOptions} > "$out/default.nix"
-       '';
-   };
- 
-@@ -197,15 +213,8 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-         .callCabal2nix (builtins.baseNameOf root) root {};
-       in if returnShellEnv then (modifier drv).env else modifier drv;
- 
--    ghcWithPackages = selectFrom: withPackages (selectFrom self);
--
--    ghcWithHoogle = selectFrom:
--      let
--        packages = selectFrom self;
--        hoogle = callPackage ./hoogle.nix {
--          inherit packages;
--        };
--      in withPackages (packages ++ [ hoogle ]);
-+    inherit ghcWithPackages;
-+    inherit ghcWithHoogle;
- 
-     # Returns a derivation whose environment contains a GHC with only
-     # the dependencies of packages listed in `packages`, not the
-@@ -243,7 +252,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-             (input: pkgs.lib.all (p: input.outPath != p.outPath) selected)
-             (pkgs.lib.concatMap (p: p.haskellBuildInputs) packageInputs);
-         systemInputs = pkgs.lib.concatMap (p: p.systemBuildInputs) packageInputs;
--        withPackages = if withHoogle then self.ghcWithHoogle else self.ghcWithPackages;
-+        withPackages = if withHoogle then ghcWithHoogle else ghcWithPackages;
-         mkDrvArgs = builtins.removeAttrs args ["packages" "withHoogle"];
-       in pkgs.stdenv.mkDerivation (mkDrvArgs // {
-         name = "ghc-shell-for-packages";
-@@ -253,9 +262,9 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+   mkDerivationImpl = pkgs.callPackage ./generic-builder.nix {
+@@ -262,9 +262,9 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
          installPhase = "echo $nativeBuildInputs $buildInputs > $out";
        });
  
--    ghc = ghc // {
--      withPackages = self.ghcWithPackages;
--      withHoogle = self.ghcWithHoogle;
-+    ghc = compiler // {
-+      withPackages = ghcWithPackages;
-+      withHoogle = ghcWithHoogle;
++  } // genAttrs (compiler.passthru.bootPackages or []) (name: compiler."${haskellLib.toOutputName name}") // {
+     ghc = compiler // {
+       withPackages = ghcWithPackages;
+       withHoogle = ghcWithHoogle;
      };
- 
+-
    }
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index ec4715380954..0196b3be73a6 100644
+index 0196b3be73a6..fe4694f335ee 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -37,6 +37,8 @@ let
-     });
-   };
+@@ -44,39 +44,47 @@ in rec {
  
-+  bh = buildPackages.haskell;
-+
- in rec {
-   lib = haskellLib;
+   compiler = {
  
-@@ -58,9 +60,9 @@ in rec {
+-    ghc7103Binary = callPackage ../development/compilers/ghc/7.10.3-binary.nix { };
+-    ghc821Binary = callPackage ../development/compilers/ghc/8.2.1-binary.nix { };
++    ghc7103Binary = callPackage ../development/compilers/ghc/7.10.3-binary.nix {
++      inherit haskellLib;
++    };
++    ghc821Binary = callPackage ../development/compilers/ghc/8.2.1-binary.nix {
++      inherit haskellLib;
++    };
+ 
+-    ghc7103 = callPackage ../development/compilers/ghc/7.10.3.nix rec {
+-      bootPkgs = packages.ghc7103Binary;
+-      inherit (bootPkgs) hscolour;
++    ghc7103 = callPackage ../development/compilers/ghc/7.10.3.nix {
++      inherit haskellLib;
++      compiler = bh.compiler.ghc7103Binary;
++      inherit (bh.packages.ghc7103Binary) hscolour;
+       buildLlvmPackages = buildPackages.llvmPackages_35;
+       llvmPackages = pkgs.llvmPackages_35;
+     };
+-    ghc802 = callPackage ../development/compilers/ghc/8.0.2.nix rec {
+-      bootPkgs = packages.ghc7103Binary;
+-      inherit (bootPkgs) hscolour;
++    ghc802 = callPackage ../development/compilers/ghc/8.0.2.nix {
++      inherit haskellLib;
++      compiler = bh.compiler.ghc7103Binary;
++      inherit (bh.packages.ghc7103Binary) hscolour;
+       sphinx = pkgs.python27Packages.sphinx;
        buildLlvmPackages = buildPackages.llvmPackages_37;
        llvmPackages = pkgs.llvmPackages_37;
      };
--    ghc822 = callPackage ../development/compilers/ghc/8.2.2.nix rec {
--      bootPkgs = packages.ghc821Binary;
--      inherit (bootPkgs) hscolour alex happy;
-+    ghc822 = callPackage ../development/compilers/ghc/8.2.2.nix {
-+      compiler = bh.compiler.ghc821Binary;
-+      inherit (bh.packages.ghc821Binary) hscolour alex happy;
-       inherit buildPlatform targetPlatform;
+     ghc822 = callPackage ../development/compilers/ghc/8.2.2.nix {
++      inherit haskellLib;
+       compiler = bh.compiler.ghc821Binary;
+       inherit (bh.packages.ghc821Binary) hscolour alex happy;
+-      inherit buildPlatform targetPlatform;
        sphinx = pkgs.python3Packages.sphinx;
        buildLlvmPackages = buildPackages.llvmPackages_39;
-@@ -115,68 +117,78 @@ in rec {
+       llvmPackages = pkgs.llvmPackages_39;
+     };
+-    ghc843 = callPackage ../development/compilers/ghc/8.4.3.nix rec {
+-      bootPkgs = packages.ghc821Binary;
+-      inherit (bootPkgs) alex happy hscolour;
++    ghc843 = callPackage ../development/compilers/ghc/8.4.3.nix {
++      inherit haskellLib;
++      compiler = bh.compiler.ghc821Binary;
++      inherit (bh.packages.ghc821Binary) alex happy hscolour;
+       buildLlvmPackages = buildPackages.llvmPackages_5;
+       llvmPackages = pkgs.llvmPackages_5;
+     };
+-    ghcHEAD = callPackage ../development/compilers/ghc/head.nix rec {
+-      bootPkgs = packages.ghc821Binary;
+-      inherit (bootPkgs) alex happy hscolour;
++    ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
++      inherit haskellLib;
++      compiler = bh.compiler.ghc821Binary;
++      inherit (bh.packages.ghc821Binary) alex happy hscolour;
+       buildLlvmPackages = buildPackages.llvmPackages_5;
+       llvmPackages = pkgs.llvmPackages_5;
+     };
+@@ -117,78 +125,79 @@ in rec {
    # Default overrides that are applied to all package sets.
    packageOverrides = self : super : {};
  
--  # Always get compilers from `buildPackages`
--  packages = let bh = buildPackages.haskell; in {
-+  packages = {
++  # Always get compilers from `buildPackages`
+   packages = {
  
      ghc7103 = callPackage ../development/haskell-modules {
-+      buildCompiler = bh.compiler.ghc7103;
+       buildCompiler = bh.compiler.ghc7103;
        buildHaskellPackages = bh.packages.ghc7103;
--      ghc = bh.compiler.ghc7103;
-+      compiler = compiler.ghc7103;
+-      compiler = compiler.ghc7103;
++      compiler = bh.compiler.ghc7103;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-7.10.x.nix { };
      };
      ghc7103Binary = callPackage ../development/haskell-modules {
-+      buildCompiler = bh.compiler.ghc7103Binary;
+       buildCompiler = bh.compiler.ghc7103Binary;
        buildHaskellPackages = bh.packages.ghc7103Binary;
--      ghc = bh.compiler.ghc7103Binary;
-+      compiler = compiler.ghc7103Binary;
+-      compiler = compiler.ghc7103Binary;
++      compiler = bh.compiler.ghc7103Binary;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-7.10.x.nix { };
        packageSetConfig = bootstrapPackageSet;
      };
      ghc802 = callPackage ../development/haskell-modules {
-+      buildCompiler = bh.compiler.ghc802;
+       buildCompiler = bh.compiler.ghc802;
        buildHaskellPackages = bh.packages.ghc802;
--      ghc = bh.compiler.ghc802;
-+      compiler = compiler.ghc802;
+-      compiler = compiler.ghc802;
++      compiler = bh.compiler.ghc802;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.0.x.nix { };
      };
      ghc821Binary = callPackage ../development/haskell-modules {
-+      buildCompiler = bh.compiler.ghc821Binary;
+       buildCompiler = bh.compiler.ghc821Binary;
        buildHaskellPackages = bh.packages.ghc821Binary;
--      ghc = bh.compiler.ghc821Binary;
-+      compiler = compiler.ghc821Binary;
+-      compiler = compiler.ghc821Binary;
++      compiler = bh.compiler.ghc821Binary;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.2.x.nix { };
        packageSetConfig = bootstrapPackageSet;
      };
      ghc822 = callPackage ../development/haskell-modules {
-+      buildCompiler = bh.compiler.ghc822;
+       buildCompiler = bh.compiler.ghc822;
        buildHaskellPackages = bh.packages.ghc822;
--      ghc = bh.compiler.ghc822;
-+      compiler = compiler.ghc822;
+-      compiler = compiler.ghc822;
++      compiler = bh.compiler.ghc822;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.2.x.nix { };
      };
      ghc843 = callPackage ../development/haskell-modules {
-+      buildCompiler = bh.compiler.ghc843;
+       buildCompiler = bh.compiler.ghc843;
        buildHaskellPackages = bh.packages.ghc843;
--      ghc = bh.compiler.ghc843;
-+      compiler = compiler.ghc843;
+-      compiler = compiler.ghc843;
++      compiler = bh.compiler.ghc843;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.4.x.nix { };
      };
      ghcHEAD = callPackage ../development/haskell-modules {
-+      buildCompiler = bh.compiler.ghcHEAD;
+       buildCompiler = bh.compiler.ghcHEAD;
        buildHaskellPackages = bh.packages.ghcHEAD;
--      ghc = bh.compiler.ghcHEAD;
-+      compiler = compiler.ghcHEAD;
+-      compiler = compiler.ghcHEAD;
++      compiler = bh.compiler.ghcHEAD;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-head.nix { };
      };
      ghcjs = packages.ghcjs82;
      ghcjs710 = callPackage ../development/haskell-modules rec {
--      buildHaskellPackages = ghc.bootPkgs;
--      ghc = bh.compiler.ghcjs710;
-+      buildCompiler = bh.compiler.ghcjs710;
-+      buildHaskellPackages = bh.packages.ghcjs710;
-+      compiler = compiler.ghcjs710;
+       buildCompiler = bh.compiler.ghcjs710;
+       buildHaskellPackages = bh.packages.ghcjs710;
+-      compiler = compiler.ghcjs710;
++      compiler = bh.compiler.ghcjs710;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-7.10.x.nix { };
        packageSetConfig = callPackage ../development/haskell-modules/configuration-ghcjs.nix { };
      };
      ghcjs80 = callPackage ../development/haskell-modules rec {
--      buildHaskellPackages = ghc.bootPkgs;
--      ghc = bh.compiler.ghcjs80;
-+      buildCompiler = bh.compiler.ghcjs80;
-+      buildHaskellPackages = bh.packages.ghcjs80;
-+      copmiler = compiler.ghcjs80;
+       buildCompiler = bh.compiler.ghcjs80;
+       buildHaskellPackages = bh.packages.ghcjs80;
+-      copmiler = compiler.ghcjs80;
++      compiler = bh.compiler.ghcjs80;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.0.x.nix { };
        packageSetConfig = callPackage ../development/haskell-modules/configuration-ghcjs.nix { };
      };
      ghcjs82 = callPackage ../development/haskell-modules rec {
--      buildHaskellPackages = ghc.bootPkgs;
--      ghc = bh.compiler.ghcjs82;
-+      buildCompiler = bh.compiler.ghcjs82;
-+      buildHaskellPackages = bh.packages.ghcjs82;
-+      compiler = compiler.ghcjs82;
+       buildCompiler = bh.compiler.ghcjs82;
+       buildHaskellPackages = bh.packages.ghcjs82;
+-      compiler = compiler.ghcjs82;
++      compiler = bh.compiler.ghcjs82;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.2.x.nix { };
        packageSetConfig = callPackage ../development/haskell-modules/configuration-ghcjs.nix { };
      };
      ghcjs84 = callPackage ../development/haskell-modules rec {
--      buildHaskellPackages = ghc.bootPkgs;
--      ghc = bh.compiler.ghcjs84;
-+      buildCompiler = bh.compiler.ghcjs84;
-+      buildHaskellPackages = bh.packages.ghcjs84;
-+      compiler = compiler.ghcjs84;
+       buildCompiler = bh.compiler.ghcjs84;
+       buildHaskellPackages = bh.packages.ghcjs84;
+-      compiler = compiler.ghcjs84;
++      compiler = bh.compiler.ghcjs84;
        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.4.x.nix { };
        packageSetConfig = callPackage ../development/haskell-modules/configuration-ghcjs.nix { };
      };
-@@ -188,7 +200,7 @@ in rec {
-         (name: ! builtins.elem name integerSimpleExcludes)
-         (pkgs.lib.attrNames packages);
-     in pkgs.lib.genAttrs integerSimpleGhcNames (name: packages."${name}".override {
--      ghc = bh.compiler.integer-simple."${name}";
-+      compiler = bh.compiler.integer-simple."${name}";
-       overrides = _self : _super : {
-         integer-simple = null;
-         integer-gmp = null;
