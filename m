@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibutils: 6.5 -> 6.6
-Date: Wed, 04 Jul 2018 23:05:26 +0000
-Message-ID: <43055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibutils: 6.5 -> 6.6
+Date: Wed, 04 Jul 2018 23:05:27 +0000
+Message-ID: <43055.patch.255e92a2fa1b@nixpkgs.nixlore.dev>
+In-Reply-To: <43055@nixpkgs.nixlore.dev>
+References: <43055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43055/commits/255e92a2fa1b2ee6803c8b137bfce6c50eef608f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -42,25 +44,25 @@ These checks were done:
 - found 6.6 with grep in /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6
 - directory tree listing: https://gist.github.com/3a779d6dd9bb4b17e28c713a106492c9
 - du listing: https://gist.github.com/e1caec4eaf587621af829c3ac70b5e05
-
-
-meta.description for bibutils is: '"Bibliography format interconversion"'.
-
-cc @garrison for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 255e92a2fa1b2ee6803c8b137bfce6c50eef608f && nix-shell --pure -I nixpkgs=. -p bibutils
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43055
-base-commit: 7a19228215eda4e24b4c37af5a2b0e6ce67c7d19
+ pkgs/tools/misc/bibutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/bibutils/default.nix b/pkgs/tools/misc/bibutils/default.nix
+index d86908559742..41a50eecd84b 100644
+--- a/pkgs/tools/misc/bibutils/default.nix
++++ b/pkgs/tools/misc/bibutils/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bibutils-${version}";
+-  version = "6.5";
++  version = "6.6";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/bibutils/bibutils_${version}_src.tgz";
+-    sha256 = "0bc5b9nyxbcc1y4vrhghj9y9221i34qq384zslfyb0ihkb6kq521";
++    sha256 = "1zqwhjsngnflzdp2nd3762bvmkjq5mal417fly1n2xfgdqpg37ps";
+   };
+ 
+   configureFlags = [ "--dynamic" "--install-dir" "$(out)/bin" "--install-lib" "$(out)/lib" ];
