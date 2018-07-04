@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coursera-dl: 0.10.0 -> 0.11.4
-Date: Wed, 04 Jul 2018 18:18:49 +0000
-Message-ID: <43024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coursera-dl: 0.10.0 -> 0.11.4
+Date: Wed, 04 Jul 2018 18:18:50 +0000
+Message-ID: <43024.patch.ab55ba3599e2@nixpkgs.nixlore.dev>
+In-Reply-To: <43024@nixpkgs.nixlore.dev>
+References: <43024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43024/commits/ab55ba3599e2e88b0073f4d016f73c590b58695c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 0.11.4 with grep in /nix/store/hm287cky1fz2ly43w09g1w2dxz32s5kr-coursera-dl-0.11.4
 - directory tree listing: https://gist.github.com/39a16f9c8648d348a2e1b66d2cdf2da6
 - du listing: https://gist.github.com/62d2b7ec0ea15390e94e43f268a9f511
-
-
-meta.description for coursera-dl is: '"CLI for downloading Coursera.org videos and naming them"'.
-
-cc @alexfmpe for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ab55ba3599e2e88b0073f4d016f73c590b58695c && nix-shell --pure -I nixpkgs=. -p coursera-dl
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43024
-base-commit: 6a36867509e538cd4e4dbdb25c610c37aa8b3736
+ pkgs/applications/misc/coursera-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/coursera-dl/default.nix b/pkgs/applications/misc/coursera-dl/default.nix
+index a7a2dac26c6e..4261e84cc9ea 100644
+--- a/pkgs/applications/misc/coursera-dl/default.nix
++++ b/pkgs/applications/misc/coursera-dl/default.nix
+@@ -5,13 +5,13 @@ let
+ 
+ in pythonPackages.buildPythonApplication rec {
+   name = "coursera-dl-${version}";
+-  version = "0.10.0";
++  version = "0.11.4";
+ 
+   src = fetchFromGitHub {
+     owner = "coursera-dl";
+     repo = "coursera-dl";
+     rev = version;
+-    sha256 = "0m3f6ly8c3mkb8yy2y398afswqgy17rz159s1054wzxpb4f85zlb";
++    sha256 = "0dn7a6s98dwba62r0dyabq8pryzga4b2wpx88i9bmp7ja1b1f92f";
+   };
+ 
+   nativeBuildInputs = with pythonPackages; [ pandoc ];
