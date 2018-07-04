@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatpak: 0.99.1 -> 0.99.2
-Date: Wed, 04 Jul 2018 08:37:05 +0000
-Message-ID: <43011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: 0.99.1 -> 0.99.2
+Date: Wed, 04 Jul 2018 08:37:06 +0000
+Message-ID: <43011.patch.69bf36c4d9fa@nixpkgs.nixlore.dev>
+In-Reply-To: <43011@nixpkgs.nixlore.dev>
+References: <43011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43011/commits/69bf36c4d9fa6d774fbf7676e7342efa93f459ec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,29 @@ These checks were done:
 - found 0.99.2 with grep in /nix/store/2ig3b399yp3nlnhfyrv6yypyaf7x7rk3-flatpak-0.99.2
 - directory tree listing: https://gist.github.com/4cd5330783ac4dc304e7ceba12395ba0
 - du listing: https://gist.github.com/81060efb0965f7e05ba54655bce0f2ca
-
-
-meta.description for flatpak is: '"Linux application sandboxing and distribution framework"'.
-
-cc @jtojnar for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 69bf36c4d9fa6d774fbf7676e7342efa93f459ec && nix-shell --pure -I nixpkgs=. -p flatpak
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43011
-base-commit: e5ad827f78f1bb8dcb15b6d29c73e37d38df81b9
+ pkgs/development/libraries/flatpak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+index 9f704dc6a089..9a7acc287cc4 100644
+--- a/pkgs/development/libraries/flatpak/default.nix
++++ b/pkgs/development/libraries/flatpak/default.nix
+@@ -4,7 +4,7 @@
+ , libsoup, lzma, ostree, polkit, python3, systemd, xlibs, valgrind, glib_networking, makeWrapper, gnome3 }:
+ 
+ let
+-  version = "0.99.1";
++  version = "0.99.2";
+   desktop_schemas = gnome3.gsettings_desktop_schemas;
+ in stdenv.mkDerivation rec {
+   name = "flatpak-${version}";
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/flatpak/flatpak/releases/download/${version}/${name}.tar.xz";
+-    sha256 = "0f0mfmnc531pifrpkp1qv20wvbvi4la41rwyb3m8lnh1q5bmrch0";
++    sha256 = "1cc82nxd290m4ljkd1phllwb3hkhz41h4ncfdrmhbg3gk47zgpyw";
+   };
+ 
+   patches = [
