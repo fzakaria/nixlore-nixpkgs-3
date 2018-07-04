@@ -1,36 +1,41 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Svein Ove Aas" <sveina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dwarf-fortress: Fix themes & package Legends Browser
-Date: Wed, 04 Jul 2018 20:12:13 +0000
-Message-ID: <43043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dwarf-fortress: Don't check for dfVersion compatability on themes, which lack them.
+Date: Wed, 04 Jul 2018 20:12:14 +0000
+Message-ID: <43043.patch.8c7461a34843@nixpkgs.nixlore.dev>
+In-Reply-To: <43043@nixpkgs.nixlore.dev>
+References: <43043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43043/commits/8c7461a348439c789a78344d17e6ebc6fb58a986
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Theme support was broken, throwing errors if used.
-
-Legends-browser is useful, and a good addition to the pack.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/dwarf-fortress/wrapper/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43043
-base-commit: 04bd737062086e9319c6dbcc3174fcbb7076fede
+diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
+index e82cc2be680d..7d64252a8138 100644
+--- a/pkgs/games/dwarf-fortress/wrapper/default.nix
++++ b/pkgs/games/dwarf-fortress/wrapper/default.nix
+@@ -17,15 +17,15 @@ let
+     else theme;
+ 
+   # These are in inverse order for first packages to override the next ones.
+-  pkgs = lib.optional (theme != null) ptheme
+-         ++ lib.optional enableDFHack dfhack_
++  themePkg = lib.optional (theme != null) ptheme;
++  pkgs = lib.optional enableDFHack dfhack_
+          ++ lib.optional enableSoundSense soundSense
+          ++ [ dwarf-fortress-original ];
+ 
+   env = buildEnv {
+     name = "dwarf-fortress-env-${dwarf-fortress-original.dfVersion}";
+ 
+-    paths = pkgs;
++    paths = themePkg ++ pkgs;
+     pathsToLink = [ "/" "/hack" "/hack/scripts" ];
+     ignoreCollisions = true;
+ 
