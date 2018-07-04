@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-user-share: 1.20.0 -> 1.20.1
-Date: Wed, 04 Jul 2018 04:45:02 +0000
-Message-ID: <42981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-user-share: 1.20.0 -> 1.20.1
+Date: Wed, 04 Jul 2018 04:45:03 +0000
+Message-ID: <42981.patch.6b6354d04838@nixpkgs.nixlore.dev>
+In-Reply-To: <42981@nixpkgs.nixlore.dev>
+References: <42981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42981/commits/6b6354d04838020916c5f1192e47759a17d7d07d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/9g73a9gpa3ddsvkzfzwx1hqv7m94mh2q-mate-user-share-1.20.1
 - directory tree listing: https://gist.github.com/51b81abb3d9b6a416984b6ee3ee536e9
 - du listing: https://gist.github.com/04b8e2188f0bb4a452b0730f6731d102
-
-
-meta.description for mate.mate-user-share is: '"User level public file sharing for the MATE desktop"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 6b6354d04838020916c5f1192e47759a17d7d07d && nix-shell --pure -I nixpkgs=. -p mate.mate-user-share
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42981
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/desktops/mate/mate-user-share/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-user-share/default.nix b/pkgs/desktops/mate/mate-user-share/default.nix
+index 23123fd2db1a..9baa3f24e038 100644
+--- a/pkgs/desktops/mate/mate-user-share/default.nix
++++ b/pkgs/desktops/mate/mate-user-share/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-user-share-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "0lv5ndjk2br4w7cw8gsgj7aa2iadxv7m4wii4c49pajmd950iff2";
++    sha256 = "0v5xilk978zl5443vlxf25z8z1g5sw9xl5sq76gvrmdlz2parfrn";
+   };
+ 
+   nativeBuildInputs = [
