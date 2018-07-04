@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-icon-theme: 1.20.1 -> 1.21.0
-Date: Wed, 04 Jul 2018 05:48:39 +0000
-Message-ID: <42995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-icon-theme: 1.20.1 -> 1.21.0
+Date: Wed, 04 Jul 2018 05:48:40 +0000
+Message-ID: <42995.patch.fe49831dc06b@nixpkgs.nixlore.dev>
+In-Reply-To: <42995@nixpkgs.nixlore.dev>
+References: <42995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42995/commits/fe49831dc06b45926c33be9e44258e711481e6cb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.21.0 with grep in /nix/store/6l3n1r4zfs999z3hk768r0ir72xqghsc-mate-icon-theme-1.21.0
 - directory tree listing: https://gist.github.com/0653508a8f0a6c74d6329c9d19c2072c
 - du listing: https://gist.github.com/85fd2cc12b0cb6c3fe4e84a742736952
-
-
-meta.description for mate.mate-icon-theme is: '"Icon themes from MATE"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout fe49831dc06b45926c33be9e44258e711481e6cb && nix-shell --pure -I nixpkgs=. -p mate.mate-icon-theme
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42995
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/desktops/mate/mate-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-icon-theme/default.nix b/pkgs/desktops/mate/mate-icon-theme/default.nix
+index 115384584a68..c18dd7783809 100644
+--- a/pkgs/desktops/mate/mate-icon-theme/default.nix
++++ b/pkgs/desktops/mate/mate-icon-theme/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-icon-theme-${version}";
+-  version = "1.20.1";
++  version = "1.21.0";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1xzlwmwz1jnksa4rs0smkxhqv3j50y78cf9y5g6aki9iw4dvhvva";
++    sha256 = "170vir6h9sgsibd4kfq5qgz542qrw94q3qakqry77clls5wj6b62";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool iconnamingutils ];
