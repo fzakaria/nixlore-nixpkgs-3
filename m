@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsmbios: 2.4.1 -> 2.4.2
-Date: Wed, 04 Jul 2018 05:18:00 +0000
-Message-ID: <42983.c402365794@nixpkgs.nixlore.dev>
-In-Reply-To: <42983@nixpkgs.nixlore.dev>
-References: <42983@nixpkgs.nixlore.dev>
+Subject: Polish keyboard layout is not working under Gnome out of the blue
+Date: Wed, 04 Jul 2018 05:18:10 +0000
+Message-ID: <42987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42983#issuecomment-402365794
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42987
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42983&attempt_id=b7804edb-de88-4de7-889e-dcec958a4583)
+## Issue description
 
-The following builds were skipped because they don't evaluate on aarch64-linux: libsmbios
+Upgraded my NixOS, polish keyboard layout stoppd working. In the gnome settings, I still see "Polish" as selected, but I can't use right alt to input diacritics as I used to just a couple of days ago.
 
-Partial log (click to expand)
+
+### Steps to reproduce
+
+I'm not sure.
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.52, NixOS, 18.09pre144959.be1461fc0ab (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.09pre144959.be1461fc0ab"`
+ - channels(dpc): `"nixpkgs-18.09pre137243.31effc1d7d5"`
+ - nixpkgs: `/home/dpc/.nix-defexpr/channels/nixpkgs`
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/42987
