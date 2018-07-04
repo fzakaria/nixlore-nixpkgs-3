@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-indicator-applet: 1.20.0 -> 1.20.1
-Date: Wed, 04 Jul 2018 05:29:02 +0000
-Message-ID: <42992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-indicator-applet: 1.20.0 -> 1.20.1
+Date: Wed, 04 Jul 2018 05:29:03 +0000
+Message-ID: <42992.patch.7847fc53d47e@nixpkgs.nixlore.dev>
+In-Reply-To: <42992@nixpkgs.nixlore.dev>
+References: <42992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42992/commits/7847fc53d47e8ed8cc83fc053cece0a78dff0d8c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.20.1 with grep in /nix/store/4rwi8vc4kgvyybi0zjhg67mgqcmdibmq-mate-indicator-applet-1.20.1
 - directory tree listing: https://gist.github.com/74f8c4b3af8ba029ade3f3d8561f5014
 - du listing: https://gist.github.com/912f8a89025d3eed3952f3fb153bbcb4
-
-
-meta.description for mate.mate-indicator-applet is: '"MATE panel indicator applet"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7847fc53d47e8ed8cc83fc053cece0a78dff0d8c && nix-shell --pure -I nixpkgs=. -p mate.mate-indicator-applet
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42992
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/desktops/mate/mate-indicator-applet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-indicator-applet/default.nix b/pkgs/desktops/mate/mate-indicator-applet/default.nix
+index 512327c06208..c099d070221e 100644
+--- a/pkgs/desktops/mate/mate-indicator-applet/default.nix
++++ b/pkgs/desktops/mate/mate-indicator-applet/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-indicator-applet-${version}";
+-  version = "1.20.0";
++  version = "1.20.1";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "1fc6j5dnxghpgz8xbf5p8j2jprk97q4q3ajkh6sg5l71gqlnampg";
++    sha256 = "0gxis834w8h33xmrx335jjad2xaqpkamirl0x4j7wsk4zs25jkyd";
+   };
+ 
+   nativeBuildInputs = [
