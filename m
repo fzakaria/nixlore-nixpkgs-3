@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtv: 1.22.1 -> 1.23.0
-Date: Wed, 04 Jul 2018 01:12:14 +0000
-Message-ID: <42960.c402333927@nixpkgs.nixlore.dev>
-In-Reply-To: <42960@nixpkgs.nixlore.dev>
-References: <42960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snowman: 2017-11-19 -> 0.1.2
+Date: Wed, 04 Jul 2018 01:25:41 +0000
+Message-ID: <42962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42960#issuecomment-402333927
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42962
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42960&attempt_id=e38c809c-d132-4401-bba0-8110aa21f7dd)
+Release made in 2018-01-07.
 
-Attempted: rtv
+Prefer tagged release, esp when it's an upgrade! :)
 
-Partial log (click to expand)
-```
-/build/source
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0g055jbypwh98q3k67bzzqqvng9sw05m-rtv-1.23.0
-gzipping man pages under /nix/store/0g055jbypwh98q3k67bzzqqvng9sw05m-rtv-1.23.0/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0g055jbypwh98q3k67bzzqqvng9sw05m-rtv-1.23.0/lib  /nix/store/0g055jbypwh98q3k67bzzqqvng9sw05m-rtv-1.23.0/bin
-patching script interpreter paths in /nix/store/0g055jbypwh98q3k67bzzqqvng9sw05m-rtv-1.23.0
-checking for references to /build in /nix/store/0g055jbypwh98q3k67bzzqqvng9sw05m-rtv-1.23.0...
-wrapping `/nix/store/0g055jbypwh98q3k67bzzqqvng9sw05m-rtv-1.23.0/bin/rtv'...
-/nix/store/0g055jbypwh98q3k67bzzqqvng9sw05m-rtv-1.23.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/42962
+base-commit: f682ff93a2778f101d93b68c97278f902523758a
