@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt5.libopenshot: 0.1.9 -> 0.2.0
-Date: Wed, 04 Jul 2018 05:26:14 +0000
-Message-ID: <42990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.libopenshot: 0.1.9 -> 0.2.0
+Date: Wed, 04 Jul 2018 05:26:15 +0000
+Message-ID: <42990.patch.c9b894de8a89@nixpkgs.nixlore.dev>
+In-Reply-To: <42990@nixpkgs.nixlore.dev>
+References: <42990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42990/commits/c9b894de8a890acb76c290bc2b046655947b466e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.2.0 with grep in /nix/store/42wcjrrmm0g6rlqphwb7r66nh5dajfhl-libopenshot-0.2.0
 - directory tree listing: https://gist.github.com/75d9eea9e676b7fa5274eec032c345e3
 - du listing: https://gist.github.com/2fa013b14022eaf51de552c0282260b2
-
-
-meta.description for libsForQt5.libopenshot is: '"Free, open-source video editor library"'.
-
-cc @AndersonTorres for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout c9b894de8a890acb76c290bc2b046655947b466e && nix-shell --pure -I nixpkgs=. -p libsForQt5.libopenshot
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42990
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/applications/video/openshot-qt/libopenshot.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
+index f84e2e83761a..9e5e278ba894 100644
+--- a/pkgs/applications/video/openshot-qt/libopenshot.nix
++++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
+@@ -8,13 +8,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "libopenshot-${version}";
+-  version = "0.1.9";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenShot";
+     repo = "libopenshot";
+     rev = "v${version}";
+-    sha256 = "0c7q5cfnp481ysyvgzznvix7j4licq9knwrb83g3xqs4cx573xr3";
++    sha256 = "15i7wir1ph4g47634f8j3s8ay20zypj6p6fq8781g4w9gzgwrz2c";
+   };
+ 
+   patchPhase = ''
