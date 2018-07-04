@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtomcrypt: 1.18.1 -> 1.18.2
-Date: Wed, 04 Jul 2018 05:35:52 +0000
-Message-ID: <42993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtomcrypt: 1.18.1 -> 1.18.2
+Date: Wed, 04 Jul 2018 05:35:53 +0000
+Message-ID: <42993.patch.1c7a3d3ac5d0@nixpkgs.nixlore.dev>
+In-Reply-To: <42993@nixpkgs.nixlore.dev>
+References: <42993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42993/commits/1c7a3d3ac5d092ec37ccd9d84b18022f3859f4cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,25 @@ These checks were done:
 - found 1.18.2 with grep in /nix/store/gxcivln6s36ljpx9hy1lq5hlpqfgsxnc-libtomcrypt-1.18.2
 - directory tree listing: https://gist.github.com/790645636784c7dcaaf758a811a9cde4
 - du listing: https://gist.github.com/b4577fa288333b9d817d01858d90947d
-
-
-meta.description for libtomcrypt is: '"A fairly comprehensive, modular and portable cryptographic toolkit"'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 1c7a3d3ac5d092ec37ccd9d84b18022f3859f4cd && nix-shell --pure -I nixpkgs=. -p libtomcrypt
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42993
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/development/libraries/libtomcrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libtomcrypt/default.nix b/pkgs/development/libraries/libtomcrypt/default.nix
+index d6915fe4cd3f..f9e7f9684bac 100644
+--- a/pkgs/development/libraries/libtomcrypt/default.nix
++++ b/pkgs/development/libraries/libtomcrypt/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libtomcrypt-${version}";
+-  version = "1.18.1";
++  version = "1.18.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/libtom/libtomcrypt/releases/download/v${version}/crypt-${version}.tar.xz";
+-    sha256 = "053z0jzyvf6c9929phlh2p0ybx289s34g7nii5hnjigxzcs3mhap";
++    sha256 = "113vfrgapyv72lalhd3nkw7jnks8az0gcb5wqn9hj19nhcxlrbcn";
+   };
+ 
+   nativeBuildInputs = [ libtool ];
