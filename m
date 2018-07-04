@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conan: 1.4.5 -> 1.5.1
-Date: Wed, 04 Jul 2018 18:48:40 +0000
-Message-ID: <43032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conan: 1.4.5 -> 1.5.1
+Date: Wed, 04 Jul 2018 18:48:41 +0000
+Message-ID: <43032.patch.ed8a0b836d95@nixpkgs.nixlore.dev>
+In-Reply-To: <43032@nixpkgs.nixlore.dev>
+References: <43032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43032/commits/ed8a0b836d95ada80c0ed2315cd5bde6fa5b03cf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,23 +30,26 @@ These checks were done:
 - found 1.5.1 with grep in /nix/store/c92p18la19jbr7ya0ml77gn6z9c9zagn-conan-1.5.1
 - directory tree listing: https://gist.github.com/097b90f575be6117eceec5c70235c405
 - du listing: https://gist.github.com/54f8f4a3882e828289ab5b96dd0fa338
-
-
-meta.description for conan is: '"Decentralized and portable C/C++ package manager"'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout ed8a0b836d95ada80c0ed2315cd5bde6fa5b03cf && nix-shell --pure -I nixpkgs=. -p conan
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43032
-base-commit: fb29756259eaf7004e0a791df16ee4bfd3b8f713
+ pkgs/development/tools/build-managers/conan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index 46433233992b..d80769bf210b 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -20,12 +20,12 @@ let newPython = python.override {
+ };
+ 
+ in newPython.pkgs.buildPythonApplication rec {
+-  version = "1.4.5";
++  version = "1.5.1";
+   pname = "conan";
+ 
+   src = newPython.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "1mjakrv1d7la3lrxsv6jjqprqwmslpjmfxkw3z7pk56rzlp99nv2";
++    sha256 = "1b0iym41fpgv8vwbyys5hrh87pvh3hy2m9c01ybm72z2ki2pwxim";
+   };
+ 
+   postPatch = ''
