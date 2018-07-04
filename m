@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] createrepo_c: 0.10.0 -> 0.11.0
-Date: Wed, 04 Jul 2018 18:52:44 +0000
-Message-ID: <43034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] createrepo_c: 0.10.0 -> 0.11.0
+Date: Wed, 04 Jul 2018 18:52:45 +0000
+Message-ID: <43034.patch.323dc1171bf7@nixpkgs.nixlore.dev>
+In-Reply-To: <43034@nixpkgs.nixlore.dev>
+References: <43034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43034/commits/323dc1171bf738c2948d312e1bcc0ecf467ab5a0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,25 +28,28 @@ These checks were done:
 - found 0.11.0 with grep in /nix/store/japb72abhyigv3na7jb2jnslg4m5lvks-createrepo_c-0.11.0
 - directory tree listing: https://gist.github.com/58f40cce4b69dd806f345f13d65833cb
 - du listing: https://gist.github.com/4f61dce7f9bacb5093fb7cec50712fc1
-
-
-meta.description for createrepo_c is: '"C implementation of createrepo"'.
-
-cc @copumpkin for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 323dc1171bf738c2948d312e1bcc0ecf467ab5a0 && nix-shell --pure -I nixpkgs=. -p createrepo_c
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43034
-base-commit: fb29756259eaf7004e0a791df16ee4bfd3b8f713
+ pkgs/tools/package-management/createrepo_c/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/createrepo_c/default.nix b/pkgs/tools/package-management/createrepo_c/default.nix
+index c2fd1293b791..f6314b655294 100644
+--- a/pkgs/tools/package-management/createrepo_c/default.nix
++++ b/pkgs/tools/package-management/createrepo_c/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, bzip2, expat, glib, curl, libxml2, python2, rpm, openssl, sqlite, file, xz, pcre, bash-completion }:
+ 
+ stdenv.mkDerivation rec {
+-  rev  = "0.10.0";
++  rev  = "0.11.0";
+   name = "createrepo_c-${rev}";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner  = "rpm-software-management";
+     repo   = "createrepo_c";
+-    sha256 = "1sqzdkj9vigkvxsjlih1i0gylv53na2yic5if9w1s2sgxhqqz5zv";
++    sha256 = "1w9yynj8mxhw714gvgr0fibfks584b4y0n4vjckcf7y97cpdhjkn";
+   };
+ 
+   patches = [
