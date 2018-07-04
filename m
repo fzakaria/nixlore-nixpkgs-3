@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hwinfo: 21.55 -> 21.56
-Date: Wed, 04 Jul 2018 06:07:41 +0000
-Message-ID: <42998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwinfo: 21.55 -> 21.56
+Date: Wed, 04 Jul 2018 06:07:42 +0000
+Message-ID: <42998.patch.5ab14313b09e@nixpkgs.nixlore.dev>
+In-Reply-To: <42998@nixpkgs.nixlore.dev>
+References: <42998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42998/commits/5ab14313b09e3a4f28d1daca6f0488ed469634ab
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,25 +29,27 @@ These checks were done:
 - found 21.56 with grep in /nix/store/vdfyjf4l15gl2mqav1239p3324nxc1cx-hwinfo-21.56
 - directory tree listing: https://gist.github.com/b9d5b7de5962022ef010b2d4f42810c1
 - du listing: https://gist.github.com/1d6be034568191041d6d6c11b601a8e9
-
-
-meta.description for hwinfo is: '"Hardware detection tool from openSUSE"'.
-
-cc @bobvanderlinden @ndowens for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 5ab14313b09e3a4f28d1daca6f0488ed469634ab && nix-shell --pure -I nixpkgs=. -p hwinfo
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42998
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/tools/system/hwinfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/hwinfo/default.nix b/pkgs/tools/system/hwinfo/default.nix
+index 73adb0828028..066848ea7be9 100644
+--- a/pkgs/tools/system/hwinfo/default.nix
++++ b/pkgs/tools/system/hwinfo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "hwinfo-${version}";
+-  version = "21.55";
++  version = "21.56";
+ 
+   src = fetchFromGitHub {
+     owner = "opensuse";
+     repo = "hwinfo";
+     rev = "${version}";
+-    sha256 = "005xf5j2bbalsi6z2j9q9r4zf80a04f7mz0bd2jyb8rh3lnac6w8";
++    sha256 = "09zc8k1d9l673bb41vjpz3zrzaxaymqgk8m1v7pccvg70rq005kv";
+   };
+ 
+   patchPhase = ''
