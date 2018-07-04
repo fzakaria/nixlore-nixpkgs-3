@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt5.mlt: 6.8.0 -> 6.10.0
-Date: Wed, 04 Jul 2018 03:53:52 +0000
-Message-ID: <42976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.mlt: 6.8.0 -> 6.10.0
+Date: Wed, 04 Jul 2018 03:53:53 +0000
+Message-ID: <42976.patch.792aba436c64@nixpkgs.nixlore.dev>
+In-Reply-To: <42976@nixpkgs.nixlore.dev>
+References: <42976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42976/commits/792aba436c642aeb6528fc862228e91f3c6a00f1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -90,23 +92,27 @@ These checks were done:
 - found 6.10.0 with grep in /nix/store/jfzwhslr6ndh2wc4bl3vdm4kdk2xdk7a-mlt-6.10.0
 - directory tree listing: https://gist.github.com/5b163c9c1aa200eba8db3bde8c8b09b1
 - du listing: https://gist.github.com/ddb0aac5012b87f121601378fca1f0bd
-
-meta.description for libsForQt5.mlt is: '"Open source multimedia framework, designed for television broadcasting"'.
-
-cc @cillianderoiste for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-Test this build:
-```
-git fetch r-ryantm && git checkout 792aba436c642aeb6528fc862228e91f3c6a00f1 && nix-shell --pure -I nixpkgs=. -p libsForQt5.mlt
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42976
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/development/libraries/mlt/qt-5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
+index 96b21601ccae..804c3f8ed228 100644
+--- a/pkgs/development/libraries/mlt/qt-5.nix
++++ b/pkgs/development/libraries/mlt/qt-5.nix
+@@ -7,13 +7,13 @@ let inherit (stdenv.lib) getDev; in
+ 
+ stdenv.mkDerivation rec {
+   name = "mlt-${version}";
+-  version = "6.8.0";
++  version = "6.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mltframework";
+     repo = "mlt";
+     rev = "v${version}";
+-    sha256 = "0hmxlz3i9yasw5jdkrczak8shzlnpi1acaahn50lvgg9b14kg7b8";
++    sha256 = "0ki86yslr5ywa6sz8pjrgd9a4rn2rr4mss2zkmqi7pq8prgsm1fr";
+   };
+ 
+   buildInputs = [
