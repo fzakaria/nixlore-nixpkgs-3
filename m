@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 0.99.1 -> 0.99.2
-Date: Wed, 04 Jul 2018 14:36:48 +0000
-Message-ID: <43011.c402497178@nixpkgs.nixlore.dev>
-In-Reply-To: <43011@nixpkgs.nixlore.dev>
-References: <43011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Brother MFC-L2740DW drivers
+Date: Wed, 04 Jul 2018 14:37:07 +0000
+Message-ID: <42905.r134404396@nixpkgs.nixlore.dev>
+In-Reply-To: <42905@nixpkgs.nixlore.dev>
+References: <42905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43011#issuecomment-402497178
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42905#pullrequestreview-134404396
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test flatpak
+Approved.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
