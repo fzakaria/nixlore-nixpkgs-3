@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: 1.20.3 -> 1.21.0
-Date: Wed, 04 Jul 2018 05:11:42 +0000
-Message-ID: <42986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: 1.20.3 -> 1.21.0
+Date: Wed, 04 Jul 2018 05:11:43 +0000
+Message-ID: <42986.patch.97b23e19d0a4@nixpkgs.nixlore.dev>
+In-Reply-To: <42986@nixpkgs.nixlore.dev>
+References: <42986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42986/commits/97b23e19d0a42d73bee2227c0b1e3afd886ec421
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,28 @@ These checks were done:
 - found 1.21.0 with grep in /nix/store/95msjm8zq3ahka1i7jcllk6kzqa2xxzp-libuv-1.21.0
 - directory tree listing: https://gist.github.com/8a2b5bb197a6f9ec0f1e2ba156b359f7
 - du listing: https://gist.github.com/ef01d39e12559715d3876f27594aa77f
-
-
-meta.description for libuv is: '"A multi-platform support library with a focus on asynchronous I/O"'.
-
-cc @cstrahan for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 97b23e19d0a42d73bee2227c0b1e3afd886ec421 && nix-shell --pure -I nixpkgs=. -p libuv
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42986
-base-commit: 21db578818e93810d90fc3fda3784e1b401dfc9b
+ pkgs/development/libraries/libuv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 4dc601745a42..1e01497c7629 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -2,14 +2,14 @@
+ , ApplicationServices, CoreServices }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.20.3";
++  version = "1.21.0";
+   name = "libuv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${version}";
+-    sha256 = "1a8a679wni560z7x6w5i431vh2g0f34cznflcn52klx1vwcggrg7";
++    sha256 = "1jjg34ppnlrnb634q9mla7whl7rm9xmjgnzckrznqcycwzir074b";
+   };
+ 
+   postPatch = let
