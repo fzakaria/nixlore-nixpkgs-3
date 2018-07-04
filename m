@@ -1,37 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: v8.1.0001 -> v8.1.0146
-Date: Wed, 04 Jul 2018 00:37:11 +0000
-Message-ID: <42959.patch.0b7d6bb04fad@nixpkgs.nixlore.dev>
-In-Reply-To: <42959@nixpkgs.nixlore.dev>
-References: <42959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
+Date: Wed, 04 Jul 2018 00:39:25 +0000
+Message-ID: <42748.rc199983818@nixpkgs.nixlore.dev>
+In-Reply-To: <42748.patch.d9d920049679@nixpkgs.nixlore.dev>
+References: <42748@nixpkgs.nixlore.dev> <42748.patch.d9d920049679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42959/commits/0b7d6bb04fadba4f3199443cba083ba329438ffd
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#discussion_r199983818
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+> @@ -36,114 +89,541 @@ let
+> [...]
+> +          # Directories Setup
+> +          mkdir -m 0700 -p ${toString cfg.directories.home}/{certificates,conf,data,import,logs,plugins}
+> 
+> -    environment.systemPackages = [ cfg.package ];
+> +          # SSL Policies Directory setup
+> +          #   Only generate required directories when default certificates and baseDirectory is used.
+> +          ${concatStringsSep "\n" (mapAttrsToList (name: value:
+> +            if cfg.directories.home + "/certificates/" + name == value.baseDirectory then
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index a93054a9aeb8..2ce6563be0bd 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.1.0001";
-+  version = "8.1.0146";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "056h9cyysyh6hqsr1s9xg94la554f56lwnpk87g013xmqf37bna6";
-+    sha256 = "1v33h08j15zii0ipw5py18ghsaxlbar0nyx365z1acjhk4vhn9nb";
-   };
- 
-   enableParallelBuilding = true;
+Shouldn't this be the policies directory?
+
+Also, you can use the same `highestPrio` thing here to not have to even do this string comparison.
