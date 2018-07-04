@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elisa: 0.1.80 -> 0.2.0
-Date: Wed, 04 Jul 2018 19:11:33 +0000
-Message-ID: <43036.c402545100@nixpkgs.nixlore.dev>
-In-Reply-To: <43036@nixpkgs.nixlore.dev>
-References: <43036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: fix x11 support after #41902
+Date: Wed, 04 Jul 2018 19:24:41 +0000
+Message-ID: <43029.c402546810@nixpkgs.nixlore.dev>
+In-Reply-To: <43029@nixpkgs.nixlore.dev>
+References: <43029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43036#issuecomment-402545100
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43029#issuecomment-402546810
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs some different dependencies now I think, because execution of the binary fails with a segmentation fault.
-
-@ryantm can you close this please?
+Thank you! Could you post the output of `mpv -vo help` after this change?
