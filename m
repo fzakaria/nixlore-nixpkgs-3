@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: 0.8.1138 -> 0.8.1209
-Date: Wed, 04 Jul 2018 06:11:54 +0000
-Message-ID: <42999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.8.1138 -> 0.8.1209
+Date: Wed, 04 Jul 2018 06:11:55 +0000
+Message-ID: <42999.patch.622f1edf8cb2@nixpkgs.nixlore.dev>
+In-Reply-To: <42999@nixpkgs.nixlore.dev>
+References: <42999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42999/commits/622f1edf8cb253b24ab0aa76657d5bcbe63c8e63
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 0.8.1209 with grep in /nix/store/hlpqjm3nia27yrsvss57828qla6a1x5m-jackett-0.8.1209
 - directory tree listing: https://gist.github.com/73cb9952f51705ba06c4c820c3466ffa
 - du listing: https://gist.github.com/c6920225e6de6c9be6afa6799f4b17d6
-
-
-meta.description for jackett is: '"API Support for your favorite torrent trackers."'.
-
-cc @edwtjo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 622f1edf8cb253b24ab0aa76657d5bcbe63c8e63 && nix-shell --pure -I nixpkgs=. -p jackett
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42999
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index f2ed31072eea..52c19d819d7e 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jackett-${version}";
+-  version = "0.8.1138";
++  version = "0.8.1209";
+ 
+   src = fetchurl {
+     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
+-    sha256 = "0f6n6n2cxbw1gj905kilifsxid4nskk849hzafl6lqxk5nz4fs18";
++    sha256 = "0vql7h6diswvvh1a0rcisc541bk4ilp0ab1nn4z4dq16hcy0fv61";
+   };
+ 
+   buildInputs = [ makeWrapper ];
