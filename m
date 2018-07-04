@@ -1,32 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theme-jade1: 3.2 -> 3.3
-Date: Wed, 04 Jul 2018 19:03:01 +0000
-Message-ID: <43038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theme-jade1: 3.2 -> 3.3
+Date: Wed, 04 Jul 2018 19:03:02 +0000
+Message-ID: <43038.patch.711ce75dbec3@nixpkgs.nixlore.dev>
+In-Reply-To: <43038@nixpkgs.nixlore.dev>
+References: <43038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43038/commits/711ce75dbec38b826ca61deafbc2e8b2d3f7e6db
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update to version [3.3](https://github.com/madmaxms/theme-jade-1/releases/tag/v3.3)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43038
-base-commit: fb29756259eaf7004e0a791df16ee4bfd3b8f713
+ pkgs/misc/themes/jade1/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/jade1/default.nix b/pkgs/misc/themes/jade1/default.nix
+index 9870b3fefebb..e6096ef829d0 100644
+--- a/pkgs/misc/themes/jade1/default.nix
++++ b/pkgs/misc/themes/jade1/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "theme-jade1-${version}";
+-  version = "3.2";
++  version = "3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "madmaxms";
+     repo = "theme-jade-1";
+     rev = "v${version}";
+-    sha256 = "0lf8cawn2s2x1b9af0cznhqzx3dsr8h18srcwjz7af3y5daxf311";
++    sha256 = "06w06dvzs1llmzpyz3c5yycsw3gslsgikalfcq5l92d72z4kzfw7";
+   };
+ 
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
