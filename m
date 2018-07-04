@@ -1,15 +1,16 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 3 Support
-Date: Sun, 01 Jul 2018 18:27:21 +0000
-Message-ID: <22014.c401624051@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jul 2018 11:23:46 +0000
+Message-ID: <22014.c402450110@nixpkgs.nixlore.dev>
 In-Reply-To: <22014@nixpkgs.nixlore.dev>
 References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-401624051
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-402450110
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sdevmaster no, as far as I know still no one has managed to get analog audio from a raspberry pi on NixOS.
+@sdevmaster: Are you using the latest upstream kernel? If yes, I get the analog interfaces to show up in Alsa with the following commit: https://github.com/bkchr/nixpkgs/commit/3c1b35e694d3a54c8de483780e58011c8e389999
+If you use the raspberry pi kernel, you probably need to add `dtparam=audio=on` to your `/boot/config.txt`.
