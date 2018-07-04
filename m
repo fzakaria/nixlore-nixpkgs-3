@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] riemann_c_client: 1.10.1 -> 1.10.2
-Date: Wed, 04 Jul 2018 00:49:46 +0000
-Message-ID: <42961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] riemann_c_client: 1.10.1 -> 1.10.2
+Date: Wed, 04 Jul 2018 00:49:47 +0000
+Message-ID: <42961.patch.846b6557285a@nixpkgs.nixlore.dev>
+In-Reply-To: <42961@nixpkgs.nixlore.dev>
+References: <42961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42961/commits/846b6557285ab0d9422209d0a93c6a463b0731ad
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 1.10.2 with grep in /nix/store/hxh4dj91473d8wlyr2kaqf5n6hcn8z4b-riemann-c-client-1.10.2
 - directory tree listing: https://gist.github.com/64c27a461ed26c33098195c79327e87c
 - du listing: https://gist.github.com/7bdbbd558a2ce067e9e413f0bbba1185
-
-
-meta.description for riemann_c_client is: '"A C client library for the Riemann monitoring system"'.
-
-cc @rickynils @pradeepchhetri for testing.
-
-**Experimental:** this build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these experimental instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 846b6557285ab0d9422209d0a93c6a463b0731ad && nix-shell --pure -I nixpkgs=. -p riemann_c_client
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42961
-base-commit: f682ff93a2778f101d93b68c97278f902523758a
+ pkgs/tools/misc/riemann-c-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/riemann-c-client/default.nix b/pkgs/tools/misc/riemann-c-client/default.nix
+index 42a94207be79..68d9df987d8c 100644
+--- a/pkgs/tools/misc/riemann-c-client/default.nix
++++ b/pkgs/tools/misc/riemann-c-client/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, file , protobufc }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "riemann-c-client-1.10.1";
++  name = "riemann-c-client-1.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "algernon";
+     repo = "riemann-c-client";
+     rev = "${name}";
+-    sha256 = "1pzyngvj9aq1w2185qpg6rxrjn406pnpy40bnh4c21fn4ql5kk9p";
++    sha256 = "185wn6fqgrs16f9c0lkzw14477wmkgandz86h4miw7cgi7ki4l5i";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
