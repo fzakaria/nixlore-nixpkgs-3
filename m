@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsmbios: 2.4.1 -> 2.4.2
-Date: Wed, 04 Jul 2018 05:17:45 +0000
-Message-ID: <42983.c402365760@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jul 2018 05:18:00 +0000
+Message-ID: <42983.c402365794@nixpkgs.nixlore.dev>
 In-Reply-To: <42983@nixpkgs.nixlore.dev>
 References: <42983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42983#issuecomment-402365760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42983#issuecomment-402365794
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42983&attempt_id=a9fcc5b1-ae03-43b0-857b-0483146ca148)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42983&attempt_id=b7804edb-de88-4de7-889e-dcec958a4583)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: libsmbios
+The following builds were skipped because they don't evaluate on aarch64-linux: libsmbios
 
 Partial log (click to expand)
 ```
