@@ -1,32 +1,50 @@
-From: "acertain" <acertain@users.noreply.github.com>
+From: "Carter Charbonneau" <zcarterc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv: fix x11 support after #41902
-Date: Wed, 04 Jul 2018 18:34:44 +0000
-Message-ID: <43029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: fix x11 support after #41902
+Date: Wed, 04 Jul 2018 18:34:45 +0000
+Message-ID: <43029.patch.2858b6ef675f@nixpkgs.nixlore.dev>
+In-Reply-To: <43029@nixpkgs.nixlore.dev>
+References: <43029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43029/commits/2858b6ef675f85d44004ae380a54461e406d705d
 X-GitHub-Login: acertain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mpv/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43029
-base-commit: 6a36867509e538cd4e4dbdb25c610c37aa8b3736
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 8cbf32d99f83..7880c3150872 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -7,7 +7,8 @@
+     libGLU_combined       ? null,
+     libX11     ? null,
+     libXext    ? null,
+-    libXxf86vm ? null
++    libXxf86vm ? null,
++    libXrandr  ? null
+ 
+ , waylandSupport ? false
+   , wayland           ? null
+@@ -47,7 +48,7 @@ with stdenv.lib;
+ let
+   available = x: x != null;
+ in
+-assert x11Support         -> all available [libGLU_combined libX11 libXext libXxf86vm];
++assert x11Support         -> all available [libGLU_combined libX11 libXext libXxf86vm libXrandr];
+ assert waylandSupport     -> all available [wayland wayland-protocols libxkbcommon];
+ assert rubberbandSupport  -> available rubberband;
+ assert xineramaSupport    -> x11Support && available libXinerama;
+@@ -151,7 +152,7 @@ in stdenv.mkDerivation rec {
+     ++ optional vapoursynthSupport vapoursynth
+     ++ optional archiveSupport     libarchive
+     ++ optionals dvdnavSupport     [ libdvdnav libdvdnav.libdvdread ]
+-    ++ optionals x11Support        [ libX11 libXext libGLU_combined libXxf86vm ]
++    ++ optionals x11Support        [ libX11 libXext libGLU_combined libXxf86vm libXrandr ]
+     ++ optionals waylandSupport    [ wayland wayland-protocols libxkbcommon ]
+     ++ optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+       libiconv Cocoa CoreAudio
