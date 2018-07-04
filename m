@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt.lximage-qt: 0.6.0 -> 0.7.0
-Date: Wed, 04 Jul 2018 05:21:24 +0000
-Message-ID: <42989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt.lximage-qt: 0.6.0 -> 0.7.0
+Date: Wed, 04 Jul 2018 05:21:25 +0000
+Message-ID: <42989.patch.73450bb3d2d2@nixpkgs.nixlore.dev>
+In-Reply-To: <42989@nixpkgs.nixlore.dev>
+References: <42989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42989/commits/73450bb3d2d2cdb675206aa2adc3ef097fcb24f5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +18,6 @@ This update was made based on information from https://repology.org/metapackage/
 
 Version release notes (from GitHub):
 
-
 These checks were done:
 
 - built on NixOS
@@ -26,25 +27,27 @@ These checks were done:
 - found 0.7.0 with grep in /nix/store/wr81hpk4m9s0pifavbghk1pvsm1sq2k4-lximage-qt-0.7.0
 - directory tree listing: https://gist.github.com/ddddaf2eec633387ab34637a2853b12a
 - du listing: https://gist.github.com/1c221aeb7c136e1c8cdd044093a18e7c
-
-
-meta.description for lxqt.lximage-qt is: '"The image viewer and screenshot tool for lxqt"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 73450bb3d2d2cdb675206aa2adc3ef097fcb24f5 && nix-shell --pure -I nixpkgs=. -p lxqt.lximage-qt
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/42989
-base-commit: ab66731c848986ef83ebe85a76200c0196a9b0f2
+ pkgs/desktops/lxqt/optional/lximage-qt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/optional/lximage-qt/default.nix b/pkgs/desktops/lxqt/optional/lximage-qt/default.nix
+index 80921cac891d..8b185703ec73 100644
+--- a/pkgs/desktops/lxqt/optional/lximage-qt/default.nix
++++ b/pkgs/desktops/lxqt/optional/lximage-qt/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "lximage-qt";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxde";
+     repo = pname;
+     rev = version;
+-    sha256 = "0zmrpfgmlq005zikyvhqbpip6mz6pfcf9aqjpncyc5vlggmh28ym";
++    sha256 = "1slmaic9cmj5lqa5kwc1qfbbycwh8840wnkg0nxc99ls0aazlpzi";
+   };
+ 
+   nativeBuildInputs = [
