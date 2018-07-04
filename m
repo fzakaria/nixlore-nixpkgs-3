@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2017.18 -> 1.2018.8
-Date: Wed, 04 Jul 2018 03:12:57 +0000
-Message-ID: <42968.c402350828@nixpkgs.nixlore.dev>
-In-Reply-To: <42968@nixpkgs.nixlore.dev>
-References: <42968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pciutils: 3.5.6 -> 3.6.0
+Date: Wed, 04 Jul 2018 03:16:05 +0000
+Message-ID: <42969.c402351195@nixpkgs.nixlore.dev>
+In-Reply-To: <42969@nixpkgs.nixlore.dev>
+References: <42969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42968#issuecomment-402350828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42969#issuecomment-402351195
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42968&attempt_id=01c71a69-8d9a-4f17-a2ba-c1bf12724b9a)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42969&attempt_id=87321e1a-79a4-4c66-8935-d22aad140091)
 
-Attempted: plantuml
+The following builds were skipped because they don't evaluate on x86_64-darwin: pciutils
 
 Partial log (click to expand)
 ```
-building '/nix/store/4jfps49qxv8ri9nfbfsy4f6sliql5jkp-plantuml.1.2018.8.jar.drv'...
 
-trying http://downloads.sourceforge.net/project/plantuml/1.2018.8/plantuml.1.2018.8.jar
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   347  100   347    0     0    806      0 --:--:-- --:--:-- --:--:--   805
-100 6891k  100 6891k    0     0  4339k      0  0:00:01  0:00:01 --:--:-- 9358k
-building '/nix/store/jdz06rj12rnx81kaipjj692w21s839kl-plantuml-1.2018.8.drv'...
-installing
-/nix/store/zw5saa1f4fz5ryy36y8wbfsk4d1d4zj2-plantuml-1.2018.8
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
