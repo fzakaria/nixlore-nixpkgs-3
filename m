@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: 5.11.0 -> 5.11.1
-Date: Thu, 05 Jul 2018 04:25:05 +0000
-Message-ID: <42351.c402602926@nixpkgs.nixlore.dev>
-In-Reply-To: <42351@nixpkgs.nixlore.dev>
-References: <42351@nixpkgs.nixlore.dev>
+Subject: Re: Quassel fails to build with Qt 5.11
+Date: Thu, 05 Jul 2018 04:32:16 +0000
+Message-ID: <42352.c402603647@nixpkgs.nixlore.dev>
+In-Reply-To: <42352@nixpkgs.nixlore.dev>
+References: <42352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42351#issuecomment-402602926
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42352#issuecomment-402603647
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra has already successfully built sqlitebrowser, qsynth, photoqt, etc.: https://hydra.nixos.org/eval/1467339
+Fixed in #42351
