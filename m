@@ -1,54 +1,62 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/88] faba-icon-theme: 2016-09-13 -> 4.3
-Date: Thu, 05 Jul 2018 21:57:46 +0000
-Message-ID: <43088.patch.fba3a1076c07@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/88] moka-icon-theme, arc-icon-theme, faba-mono-icons: restrict platforms to linux
+Date: Thu, 05 Jul 2018 21:57:47 +0000
+Message-ID: <43088.patch.ef7c6e081d3b@nixpkgs.nixlore.dev>
 In-Reply-To: <43088@nixpkgs.nixlore.dev>
 References: <43088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/fba3a1076c070f41faffccc911207932370cf502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/ef7c6e081d3b81cc5f000f867dd0e72d110f570d
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/faba-icon-theme/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/data/icons/arc-icon-theme/default.nix  | 3 ++-
+ pkgs/data/icons/faba-mono-icons/default.nix | 3 ++-
+ pkgs/data/icons/moka-icon-theme/default.nix | 3 ++-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/icons/faba-icon-theme/default.nix b/pkgs/data/icons/faba-icon-theme/default.nix
-index fdad4f0f46da..e9d9efcfcb02 100644
---- a/pkgs/data/icons/faba-icon-theme/default.nix
-+++ b/pkgs/data/icons/faba-icon-theme/default.nix
-@@ -1,25 +1,23 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, elementary-icon-theme, gtk3 }:
-+{ stdenv, fetchFromGitHub, meson, ninja, gtk3, elementary-icon-theme }:
- 
- stdenv.mkDerivation rec {
-   name = "${package-name}-${version}";
-   package-name = "faba-icon-theme";
--  version = "2016-09-13";
-+  version = "4.3";
- 
-   src = fetchFromGitHub {
-     owner = "moka-project";
-     repo = package-name;
--    rev = "00431894bce5fb1b8caccaee064788996be228a7";
--    sha256 = "0hif030pd4w3s851k0s65w0mf2pik10ha25ycpsv91gpbgarqcns";
-+    rev = "v${version}";
-+    sha256 = "0xh6ppr73p76z60ym49b4d0liwdc96w41cc5p07d48hxjsa6qd6n";
+diff --git a/pkgs/data/icons/arc-icon-theme/default.nix b/pkgs/data/icons/arc-icon-theme/default.nix
+index 84bf45a52bbe..6529e5c571c2 100644
+--- a/pkgs/data/icons/arc-icon-theme/default.nix
++++ b/pkgs/data/icons/arc-icon-theme/default.nix
+@@ -20,7 +20,8 @@ stdenv.mkDerivation rec {
+     description = "Arc icon theme";
+     homepage = https://github.com/horst3180/arc-icon-theme;
+     license = licenses.gpl3;
+-    platforms = platforms.all;
++    # moka-icon-theme dependency is restricted to linux
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ romildo ];
    };
- 
--  nativeBuildInputs = [ autoreconfHook elementary-icon-theme gtk3 ];
-+  nativeBuildInputs = [ meson ninja gtk3 elementary-icon-theme ];
- 
-   postPatch = ''
--    substituteInPlace Makefile.am --replace '$(DESTDIR)'/usr $out
-+    patchShebangs meson/post_install.py
-   '';
- 
--  postFixup = "gtk-update-icon-cache $out/share/icons/Faba";
--
-   meta = with stdenv.lib; {
-     description = "A sexy and modern icon theme with Tango influences";
+ }
+diff --git a/pkgs/data/icons/faba-mono-icons/default.nix b/pkgs/data/icons/faba-mono-icons/default.nix
+index bdb6f651e6a5..a4ffefe1f26d 100644
+--- a/pkgs/data/icons/faba-mono-icons/default.nix
++++ b/pkgs/data/icons/faba-mono-icons/default.nix
+@@ -24,7 +24,8 @@ stdenv.mkDerivation rec {
+     description = "The full set of Faba monochrome panel icons";
      homepage = https://snwh.org/moka;
+     license = licenses.gpl3;
+-    platforms = platforms.all;
++    # moka-icon-theme dependency is restricted to linux
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ romildo ];
+   };
+ }
+diff --git a/pkgs/data/icons/moka-icon-theme/default.nix b/pkgs/data/icons/moka-icon-theme/default.nix
+index e9d5e6fb063b..2b4bb5d67c3b 100644
+--- a/pkgs/data/icons/moka-icon-theme/default.nix
++++ b/pkgs/data/icons/moka-icon-theme/default.nix
+@@ -22,7 +22,8 @@ stdenv.mkDerivation rec {
+     description = "An icon theme designed with a minimal flat style using simple geometry and bright colours";
+     homepage = https://snwh.org/moka;
+     license = with licenses; [ cc-by-sa-40 gpl3 ];
+-    platforms = platforms.all;
++    # darwin cannot deal with file names differing only in case
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ romildo ];
+   };
+ }
