@@ -1,24 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "mupfdev" <mupfdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs-unstable channel on nixos.org lags significantly behind git
-Date: Thu, 05 Jul 2018 17:23:44 +0000
-Message-ID: <43077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emscripten: 1.37.16 -> 1.38.6, Add mupf to maintainer list
+Date: Thu, 05 Jul 2018 18:03:07 +0000
+Message-ID: <43078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43077
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43078
+X-GitHub-Login: mupfdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-https://nixos.org/channels/nixpkgs-unstable redirects to
-https://d3g5gsiof5omrk.cloudfront.net/nixpkgs/nixpkgs-18.09pre143801.5ac6ab091a4 ,
-which is at 5ac6ab091a4 (Jun 24)
+###### Things done
 
-while git channel https://github.com/NixOS/nixpkgs-channels/tree/nixpkgs-unstable is at 14a9ca27e69e33ac8ffb7 (Jul 1)
-
-I'd expect them to be in sync (except maybe for a short delay updating the mirrors).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/43077
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43078
+base-commit: a04c9e2deb41d8cadcf7789505902d76c2933581
