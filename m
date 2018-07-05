@@ -1,51 +1,35 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/88] digitalbitbox: fix build after #41902
-Date: Thu, 05 Jul 2018 21:58:41 +0000
-Message-ID: <43088.patch.4181081643d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/88] zstd: 1.3.4 -> 1.3.5 (#42913)
+Date: Thu, 05 Jul 2018 21:58:42 +0000
+Message-ID: <43088.patch.1fd06532949e@nixpkgs.nixlore.dev>
 In-Reply-To: <43088@nixpkgs.nixlore.dev>
 References: <43088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/4181081643d00da30844abd0597e622e8c826e7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/1fd06532949e2a7001df1ab66c14f59da99403b2
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package depends on qtmultimedia which depends on libpulse whose libtool
-files add `-lcap` to the linker command line. These libtool files should be
-stripped with pruneLibtoolFiles, and then libcap dependency can be removed.
 ---
- pkgs/applications/misc/digitalbitbox/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/compression/zstd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/digitalbitbox/default.nix b/pkgs/applications/misc/digitalbitbox/default.nix
-index fbd9d47633a1..09b6db3abf9a 100644
---- a/pkgs/applications/misc/digitalbitbox/default.nix
-+++ b/pkgs/applications/misc/digitalbitbox/default.nix
-@@ -3,6 +3,7 @@
- , curl
- , fetchFromGitHub
- , git
-+, libcap
- , libevent
- , libtool
- , libqrencode
-@@ -67,6 +68,8 @@ in stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index 8fa2d181de5e..edb771b5b3ec 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -4,10 +4,10 @@
  
-   buildInputs = with stdenv.lib; [
-+    # TODO: remove libcap when pruneLibtoolFiles applies to pulseaudio.
-+    libcap
-     libevent
-     libtool
-     libudev
-@@ -112,6 +115,8 @@ in stdenv.mkDerivation rec {
-     ${copyUdevRuleToOutput "52-hid-digitalbox.rules" udevRule52}
-   '';
+ stdenv.mkDerivation rec {
+   name = "zstd-${version}";
+-  version = "1.3.4";
++  version = "1.3.5";
  
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
-     description = "A QT based application for the Digital Bitbox hardware wallet";
-     longDescription = ''
+   src = fetchFromGitHub {
+-    sha256 = "090ba7dnv5z2v4vlb8b275b0n7cqsdzjqvr3b6a0w65z13mgy2nw";
++    sha256 = "0fpv8k16s14g0r552mhbh0mkr716cqy41d2znyrvks6qfphkgir4";
+     rev = "v${version}";
+     repo = "zstd";
+     owner = "facebook";
