@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Asterisk xmpp support
-Date: Thu, 05 Jul 2018 00:36:00 +0000
-Message-ID: <43060.c402576452@nixpkgs.nixlore.dev>
-In-Reply-To: <43060@nixpkgs.nixlore.dev>
-References: <43060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.93.1.22 -> 3.93.1.28
+Date: Thu, 05 Jul 2018 00:53:29 +0000
+Message-ID: <43056.c402577862@nixpkgs.nixlore.dev>
+In-Reply-To: <43056@nixpkgs.nixlore.dev>
+References: <43056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43060#issuecomment-402576452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43056#issuecomment-402577862
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43060&attempt_id=a6f23aa5-23f1-477d-be62-0ad448ae3045)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43056&attempt_id=69e4e334-fa81-48f7-a79b-ff29d28c2669)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: asterisk, iksemel
+Attempted: adapta-gtk-theme
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+make[3]: Leaving directory '/build/source'
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+glibPreFixupPhase
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/wvqzffzjhqb5ynmffp54cqs2pnxj6vz1-adapta-gtk-theme-3.93.1.28
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/wvqzffzjhqb5ynmffp54cqs2pnxj6vz1-adapta-gtk-theme-3.93.1.28
+checking for references to /build in /nix/store/wvqzffzjhqb5ynmffp54cqs2pnxj6vz1-adapta-gtk-theme-3.93.1.28...
 ```
