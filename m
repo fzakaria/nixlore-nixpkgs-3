@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 2.2.128100.0627 -> 2.2.128200.0702
-Date: Thu, 05 Jul 2018 19:53:19 +0000
-Message-ID: <42922.c402834303@nixpkgs.nixlore.dev>
-In-Reply-To: <42922@nixpkgs.nixlore.dev>
-References: <42922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell: Split boot libraries into individual outputs
+Date: Thu, 05 Jul 2018 20:29:22 +0000
+Message-ID: <43017.c402843385@nixpkgs.nixlore.dev>
+In-Reply-To: <43017@nixpkgs.nixlore.dev>
+References: <43017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42922#issuecomment-402834303
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43017#issuecomment-402843385
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42922&attempt_id=51002884-e10f-4913-b02f-c6dd3a3d3324)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: zoom-us
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+If splicing is not implemented for haskell packages, it means that a wrong compiler is used for `Setup.hs` as it is shifted only 1 back, not 2. `nativeGhc` should be coming from `bootPackages.bootPackages`.
