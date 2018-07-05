@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coursera-dl: 0.10.0 -> 0.11.4
-Date: Thu, 05 Jul 2018 17:01:14 +0000
-Message-ID: <43050.c402788770@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jul 2018 17:02:28 +0000
+Message-ID: <43050.c402789125@nixpkgs.nixlore.dev>
 In-Reply-To: <43050@nixpkgs.nixlore.dev>
 References: <43050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43050#issuecomment-402788770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43050#issuecomment-402789125
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43050&attempt_id=a1291d82-514a-4723-bdde-36068391ef2b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43050&attempt_id=9fda0319-750a-4a02-9998-7f415329da10)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: coursera-dl
+Attempted: coursera-dl
 
 Partial log (click to expand)
 ```
+coursera/test/test_credentials.py .......                                [ 46%]
+coursera/test/test_downloaders.py ....................                   [ 59%]
+coursera/test/test_filter.py .                                           [ 60%]
+coursera/test/test_parsing.py sss.                                       [ 62%]
+coursera/test/test_utils.py ....................................ss..s... [ 92%]
+                                                                         [ 92%]
+coursera/test/test_workflow.py ............                              [100%]
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+============= 142 passed, 9 skipped, 1 deselected in 4.14 seconds ==============
+/nix/store/zyis8k7p11avamy77qq0lax9qy4ql9if-coursera-dl-0.11.4-0.11.4
 ```
