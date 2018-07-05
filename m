@@ -1,34 +1,47 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Josm 13996
-Date: Thu, 05 Jul 2018 16:16:19 +0000
-Message-ID: <43075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] josm: bump to jre10
+Date: Thu, 05 Jul 2018 16:16:20 +0000
+Message-ID: <43075.patch.166326bbab8d@nixpkgs.nixlore.dev>
+In-Reply-To: <43075@nixpkgs.nixlore.dev>
+References: <43075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43075/commits/166326bbab8d127ebc4d52b61512408dbfc09ba6
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Note: this builds upon https://github.com/NixOS/nixpkgs/pull/43073 because that's the order in which I prepared these PRs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes https://josm.openstreetmap.de/ticket/11806
 ---
+ pkgs/applications/misc/josm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43075
-base-commit: 67986382e42c444a1f49b9ac8f69754c750f3a05
+diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
+index d79e2620c343..c88115cdca19 100644
+--- a/pkgs/applications/misc/josm/default.nix
++++ b/pkgs/applications/misc/josm/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, makeDesktopItem, makeWrapper, unzip, bash, jre8 }:
++{ fetchurl, stdenv, makeDesktopItem, makeWrapper, unzip, bash, jre10 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "josm-${version}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0f8cbzlrlyq8awhzgbjvsljih19s8dzxhhwb4h2dfiakv1rl6vvx";
+   };
+ 
+-  buildInputs = [ jre8 makeWrapper ];
++  buildInputs = [ jre10 makeWrapper ];
+ 
+   desktopItem = makeDesktopItem {
+     name = "josm";
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin $out/share/java
+     cp -v $src $out/share/java/josm.jar
+ 
+-    makeWrapper ${jre8}/bin/java $out/bin/josm \
++    makeWrapper ${jre10}/bin/java $out/bin/josm \
+       --add-flags "-jar $out/share/java/josm.jar"
+ 
+     mkdir -p $out/share/applications
