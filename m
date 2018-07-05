@@ -1,56 +1,57 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] nixpkgs-lint: rewrite to use wrapCommand
-Date: Thu, 05 Jul 2018 15:56:28 +0000
-Message-ID: <43074.patch.d1a48ce30412@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] nix-generate-from-cpan: rewrite with wrapCommand
+Date: Thu, 05 Jul 2018 15:56:29 +0000
+Message-ID: <43074.patch.fe6f4beded8d@nixpkgs.nixlore.dev>
 In-Reply-To: <43074@nixpkgs.nixlore.dev>
 References: <43074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43074/commits/d1a48ce30412913566be8d47aa27b969bf4cb026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43074/commits/fe6f4beded8d8fc5030fea33dc6f8ce8b475f1d9
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/nixpkgs-lint.nix | 31 ++++++++++------------------
- 1 file changed, 11 insertions(+), 20 deletions(-)
+ .../scripts/nix-generate-from-cpan.nix        | 29 +++++++------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-diff --git a/maintainers/scripts/nixpkgs-lint.nix b/maintainers/scripts/nixpkgs-lint.nix
-index be2a92509f87..67c1caf5f689 100644
---- a/maintainers/scripts/nixpkgs-lint.nix
-+++ b/maintainers/scripts/nixpkgs-lint.nix
-@@ -1,23 +1,14 @@
+diff --git a/maintainers/scripts/nix-generate-from-cpan.nix b/maintainers/scripts/nix-generate-from-cpan.nix
+index 82d9ad6077a2..681baeeef6ce 100644
+--- a/maintainers/scripts/nix-generate-from-cpan.nix
++++ b/maintainers/scripts/nix-generate-from-cpan.nix
+@@ -1,25 +1,16 @@
 -{ stdenv, makeWrapper, perl, perlPackages }:
 -
 -stdenv.mkDerivation {
--  name = "nixpkgs-lint-1";
+-  name = "nix-generate-from-cpan-3";
++{ wrapCommand, lib, perl, perlPackages }:
+ 
++wrapCommand "nix-generate-from-cpan" {
++  version = "3";
+   buildInputs = with perlPackages; [
+-    makeWrapper perl CPANMeta GetoptLongDescriptive CPANPLUS Readonly Log4Perl
++    perl CPANMeta GetoptLongDescriptive CPANPLUS Readonly Log4Perl
+   ];
 -
--  buildInputs = [ makeWrapper perl perlPackages.XMLSimple ];
--
--  unpackPhase = "true";
--  buildPhase = "true";
+-  phases = [ "installPhase" ];
 -
 -  installPhase =
 -    ''
 -      mkdir -p $out/bin
--      cp ${./nixpkgs-lint.pl} $out/bin/nixpkgs-lint
--      wrapProgram $out/bin/nixpkgs-lint --set PERL5LIB $PERL5LIB
+-      cp ${./nix-generate-from-cpan.pl} $out/bin/nix-generate-from-cpan
+-      patchShebangs $out/bin/nix-generate-from-cpan
+-      wrapProgram $out/bin/nix-generate-from-cpan --set PERL5LIB $PERL5LIB
 -    '';
 -
 -  meta = {
--    maintainers = [ stdenv.lib.maintainers.eelco ];
-+{ wrapCommand, lib, perl, perlPackages }:
-+
-+wrapCommand "nixpkgs-lint" {
-+  version = "1";
-+  buildInputs = [ perl perlPackages.XMLSimple ];
+-    maintainers = with stdenv.lib.maintainers; [ eelco rycee ];
 +  executable = "${perl}/bin/perl";
 +  makeWrapperArgs = [ "--set PERL5LIB $PERL5LIB"
-+                      "--add-flags ${./nixpkgs-lint.pl}" ];
++                      "--add-flags ${./nix-generate-from-cpan.pl}"];
 +  meta = with lib; {
-+    maintainers = [ maintainers.eelco ];
-     description = "A utility for Nixpkgs contributors to check Nixpkgs for common errors";
++    maintainers = with maintainers; [ eelco rycee ];
+     description = "Utility to generate a Nix expression for a Perl package from CPAN";
 -    platforms = stdenv.lib.platforms.unix;
 +    platforms = platforms.unix;
    };
