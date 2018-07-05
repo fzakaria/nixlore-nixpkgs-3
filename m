@@ -1,56 +1,210 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 84/88] asciinema: 2.0.0 -> 2.0.1
-Date: Thu, 05 Jul 2018 21:58:51 +0000
-Message-ID: <43088.patch.208091b31bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 85/88] quiterss: 0.18.11 -> 0.18.12
+Date: Thu, 05 Jul 2018 21:58:52 +0000
+Message-ID: <43088.patch.a22d2a018d52@nixpkgs.nixlore.dev>
 In-Reply-To: <43088@nixpkgs.nixlore.dev>
 References: <43088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/208091b31bcb15d948e2141460953e6f0ea08f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/a22d2a018d5251d7c28f1e46dabd7a67a801bbe1
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/asciinema/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../0001-Revert-change-WebKit-602.1-c2f.patch | 157 ------------------
+ .../newsreaders/quiterss/default.nix          |   9 +-
+ 2 files changed, 2 insertions(+), 164 deletions(-)
+ delete mode 100644 pkgs/applications/networking/newsreaders/quiterss/0001-Revert-change-WebKit-602.1-c2f.patch
 
-diff --git a/pkgs/tools/misc/asciinema/default.nix b/pkgs/tools/misc/asciinema/default.nix
-index 0808704ecb78..c1cca25c576e 100644
---- a/pkgs/tools/misc/asciinema/default.nix
-+++ b/pkgs/tools/misc/asciinema/default.nix
-@@ -1,10 +1,10 @@
--{ lib, python3Packages, fetchFromGitHub }:
-+{ lib, python3Packages, fetchFromGitHub, glibcLocales }:
+diff --git a/pkgs/applications/networking/newsreaders/quiterss/0001-Revert-change-WebKit-602.1-c2f.patch b/pkgs/applications/networking/newsreaders/quiterss/0001-Revert-change-WebKit-602.1-c2f.patch
+deleted file mode 100644
+index d9b994d9b37c..000000000000
+--- a/pkgs/applications/networking/newsreaders/quiterss/0001-Revert-change-WebKit-602.1-c2f.patch
++++ /dev/null
+@@ -1,157 +0,0 @@
+-Date: Wed, 6 Jun 2018 20:46:38 +0200
+-
+-This reverts commit eceda92a16f1f4e5c5b584acd745398571df2bd6.
+----
+- src/application/mainapplication.cpp |  3 ---
+- src/application/mainwindow.cpp      | 11 -----------
+- src/application/mainwindow.h        |  2 --
+- src/newstabwidget.cpp               |  6 +-----
+- src/newstabwidget.h                 |  2 +-
+- src/optionsdialog.cpp               |  2 --
+- src/webview/webpage.cpp             | 13 +------------
+- src/webview/webpage.h               |  3 ---
+- 8 files changed, 3 insertions(+), 39 deletions(-)
+-
+-diff --git a/src/application/mainapplication.cpp b/src/application/mainapplication.cpp
+-index e93ec9c1..a5913bdf 100644
+---- a/src/application/mainapplication.cpp
+-+++ b/src/application/mainapplication.cpp
+-@@ -566,9 +566,6 @@ void MainApplication::c2fLoadSettings()
+-   settings.beginGroup("ClickToFlash");
+-   c2fWhitelist_ = settings.value("whitelist", QStringList()).toStringList();
+-   c2fEnabled_ = settings.value("enabled", true).toBool();
+--#if QT_VERSION >= 0x050900
+--  c2fEnabled_ = false;
+--#endif
+-   settings.endGroup();
+- }
+- 
+-diff --git a/src/application/mainwindow.cpp b/src/application/mainwindow.cpp
+-index 337a7c4e..42255d2c 100644
+---- a/src/application/mainwindow.cpp
+-+++ b/src/application/mainwindow.cpp
+-@@ -8140,14 +8140,3 @@ void MainWindow::createBackup()
+-     QFile::copy(settings.fileName(), backupFileName);
+-   }
+- }
+--
+--void MainWindow::webViewFullScreen(bool on)
+--{
+--  setFullScreen();
+--  feedsWidget_->setVisible(!on);
+--  pushButtonNull_->setVisible(!on);
+--  tabBarWidget_->setVisible(!on);
+--  currentNewsTab->newsWidget_->setVisible(!on);
+--  pushButtonNull_->setVisible(!on);
+--  statusBar()->setVisible(!on);
+--}
+-diff --git a/src/application/mainwindow.h b/src/application/mainwindow.h
+-index 995f96dc..93b75c11 100644
+---- a/src/application/mainwindow.h
+-+++ b/src/application/mainwindow.h
+-@@ -271,8 +271,6 @@ public:
+- 
+-   AdBlockIcon *adBlockIcon() { return adblockIcon_; }
+- 
+--  void webViewFullScreen(bool on);
+--
+- public slots:
+-   void restoreFeedsOnStartUp();
+-   void addFeed();
+-diff --git a/src/newstabwidget.cpp b/src/newstabwidget.cpp
+-index 77d74d3b..c6c130f7 100644
+---- a/src/newstabwidget.cpp
+-+++ b/src/newstabwidget.cpp
+-@@ -1842,12 +1842,8 @@ void NewsTabWidget::loadNewspaper(int refresh)
+-  *----------------------------------------------------------------------------*/
+- void NewsTabWidget::slotSetHtmlWebView(const QString &html, const QUrl &baseUrl)
+- {
+--  QUrl url = baseUrl;
+--#if QT_VERSION >= 0x050900
+--  url.setScheme("");
+--#endif
+-   webView_->history()->setMaximumItemCount(0);
+--  webView_->setHtml(html, url);
+-+  webView_->setHtml(html, baseUrl);
+-   webView_->history()->setMaximumItemCount(100);
+- }
+- 
+-diff --git a/src/newstabwidget.h b/src/newstabwidget.h
+-index 7f5c3957..8d1266ac 100644
+---- a/src/newstabwidget.h
+-+++ b/src/newstabwidget.h
+-@@ -127,7 +127,6 @@ public:
+-   QToolBar *newsToolBar_;
+-   QSplitter *newsTabWidgetSplitter_;
+- 
+--  QWidget *newsWidget_;
+-   WebView *webView_;
+-   QToolBar *webToolBar_;
+-   LocationBar *locationBar_;
+-@@ -199,6 +198,7 @@ private:
+- 
+-   MainWindow *mainWindow_;
+-   QSqlDatabase db_;
+-+  QWidget *newsWidget_;
+- 
+-   FeedsModel *feedsModel_;
+-   FeedsProxyModel *feedsProxyModel_;
+-diff --git a/src/optionsdialog.cpp b/src/optionsdialog.cpp
+-index 73136dec..c082bc30 100644
+---- a/src/optionsdialog.cpp
+-+++ b/src/optionsdialog.cpp
+-@@ -741,9 +741,7 @@ void OptionsDialog::createBrowserWidget()
+-   browserWidget_ = new QTabWidget();
+-   browserWidget_->addTab(generalBrowserWidget, tr("General"));
+-   browserWidget_->addTab(historyBrowserWidget_, tr("History"));
+--#if QT_VERSION < 0x050900
+-   browserWidget_->addTab(click2FlashWidget_, tr("Click to Flash"));
+--#endif
+-   browserWidget_->addTab(downloadsWidget, tr("Downloads"));
+- }
+- 
+-diff --git a/src/webview/webpage.cpp b/src/webview/webpage.cpp
+-index 6401ec87..0254a167 100644
+---- a/src/webview/webpage.cpp
+-+++ b/src/webview/webpage.cpp
+-@@ -51,10 +51,7 @@ WebPage::WebPage(QObject *parent)
+-           this, SLOT(downloadRequested(QNetworkRequest)));
+-   connect(this, SIGNAL(printRequested(QWebFrame*)),
+-           mainApp->mainWindow(), SLOT(slotPrint(QWebFrame*)));
+--#if QT_VERSION >= 0x050900
+--  connect(this, SIGNAL(fullScreenRequested(QWebFullScreenRequest)),
+--          this, SLOT(slotFullScreenRequested(QWebFullScreenRequest)));
+--#endif
+-+
+-   livingPages_.append(this);
+- }
+- 
+-@@ -286,11 +283,3 @@ void WebPage::cleanBlockedObjects()
+-     mainFrame()->scrollToAnchor(mainFrame()->url().fragment());
+-   }
+- }
+--
+--#if QT_VERSION >= 0x050900
+--void WebPage::slotFullScreenRequested(QWebFullScreenRequest fullScreenRequest)
+--{
+--  fullScreenRequest.accept();
+--  mainApp->mainWindow()->webViewFullScreen(fullScreenRequest.toggleOn());
+--}
+--#endif
+-diff --git a/src/webview/webpage.h b/src/webview/webpage.h
+-index 5c376c50..91e72758 100644
+---- a/src/webview/webpage.h
+-+++ b/src/webview/webpage.h
+-@@ -68,9 +68,6 @@ private slots:
+-   void downloadRequested(const QNetworkRequest &request);
+-   void cleanBlockedObjects();
+-   void urlChanged(const QUrl &url);
+--#if QT_VERSION >= 0x050900
+--  void slotFullScreenRequested(QWebFullScreenRequest fullScreenRequest);
+--#endif
+- 
+- private:
+-   NetworkManagerProxy *networkManagerProxy_;
+--- 
+-2.16.2
+-
+diff --git a/pkgs/applications/networking/newsreaders/quiterss/default.nix b/pkgs/applications/networking/newsreaders/quiterss/default.nix
+index 6bd42183d038..6df0817070c2 100644
+--- a/pkgs/applications/networking/newsreaders/quiterss/default.nix
++++ b/pkgs/applications/networking/newsreaders/quiterss/default.nix
+@@ -4,20 +4,15 @@
  
- let
-   pythonPackages = python3Packages;
- in pythonPackages.buildPythonApplication rec {
-   name = "asciinema-${version}";
--  version = "2.0.0";
-+  version = "2.0.1";
+ stdenv.mkDerivation rec {
+   name = "quiterss-${version}";
+-  version = "0.18.11";
++  version = "0.18.12";
  
-   buildInputs = with pythonPackages; [ nose ];
-   propagatedBuildInputs = with pythonPackages; [ requests ];
-@@ -13,7 +13,7 @@ in pythonPackages.buildPythonApplication rec {
-     owner = "asciinema";
-     repo = "asciinema";
-     rev = "v${version}";
--    sha256 = "1f92hv9w58jf1f7igspjxvrxqn3n21kgya2zb56spqyydr4jzwdk";
-+    sha256 = "09m9agkslrbm36y8pjqhg5nmyz9hppjyhafhzpglnadhfgwqzznr";
+   src = fetchFromGitHub {
+     owner = "QuiteRSS";
+     repo = "quiterss";
+     rev = "${version}";
+-    sha256 = "0n9byhibi2qpgrb7x08knvqnmyn5c7vm24cl6y3zcvz52pz8y2yc";
++    sha256 = "0xav9qr8n6310636nfbgx4iix65fs3ya5rz2isxsf38bkjm7r3pa";
    };
  
-   patchPhase = ''
-@@ -21,8 +21,10 @@ in pythonPackages.buildPythonApplication rec {
-     rm tests/pty_recorder_test.py
-   '';
+-  # Revert this commit until qt5.qtwebkit (currently an older version) from
+-  # nixpkgs supports it (the commit states WebKit 602.1 while the current
+-  # version in nixos-unstable is 538.1)
+-  patches = [ ./0001-Revert-change-WebKit-602.1-c2f.patch ];
+-
+   nativeBuildInputs = [ qmake pkgconfig ];
+   buildInputs = [ qtbase qttools qtwebkit sqlite.dev ];
  
-+  checkInputs = [ glibcLocales ];
-+
-   checkPhase = ''
--    nosetests
-+    LC_ALL=en_US.UTF-8 nosetests
-   '';
- 
-   meta = {
