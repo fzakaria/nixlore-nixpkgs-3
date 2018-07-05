@@ -1,38 +1,44 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/88] knot-resolver: 2.3.0 -> 2.4.0
-Date: Thu, 05 Jul 2018 21:58:14 +0000
-Message-ID: <43088.patch.ea8b0fa1cc67@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/88] vscode: 1.24.0 -> 1.24.1
+Date: Thu, 05 Jul 2018 21:58:15 +0000
+Message-ID: <43088.patch.3d662b5d0b8d@nixpkgs.nixlore.dev>
 In-Reply-To: <43088@nixpkgs.nixlore.dev>
 References: <43088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/ea8b0fa1cc67aa91b05253547cf71dcbcfb8eb3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/3d662b5d0b8d1c53aa6fd444ff1c28a9f968b3a1
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It includes security-relevant fixes.
-https://gitlab.labs.nic.cz/knot/knot-resolver/tags/v2.4.0
 ---
- pkgs/servers/dns/knot-resolver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index e2db0b860f4c..6ebd642ee35a 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -12,11 +12,11 @@ inherit (stdenv.lib) optional optionals optionalString concatStringsSep;
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index 4b1d26742d69..818657f25341 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -2,7 +2,7 @@
+   makeWrapper, libXScrnSaver, libxkbfile, libsecret }:
  
- unwrapped = stdenv.mkDerivation rec {
-   name = "knot-resolver-${version}";
--  version = "2.3.0";
-+  version = "2.4.0";
+ let
+-  version = "1.24.0";
++  version = "1.24.1";
+   channel = "stable";
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-resolver/${name}.tar.xz";
--    sha256 = "2d19c5daf8440bd3d2acd1886b9ede65f04f7753c6fd4618a92a1a4ba3b27a9b";
-+    sha256 = "8c88c73dd50dad6f371bfc170f49cd374022e59f8005ac1fa6cd99764f72b4d1";
-   };
+   plat = {
+@@ -12,9 +12,9 @@ let
+   }.${stdenv.system};
  
-   outputs = [ "out" "dev" ];
+   sha256 = {
+-    "i686-linux" = "17dvyp31kf12mfs6z3cm8rxfrvrmbrk9gbsk3z7v284z64dry9vz";
+-    "x86_64-linux" = "11m50lb0hvnmvb3qdixgpvdzcljzm94qxl41240g4qh4a36qvr1j";
+-    "x86_64-darwin" = "1wm6h3f8b33rky5nlrvwx4qx0k9h72aabiz6sm27x1wrs486p3lf";
++    "i686-linux" = "189chqdimijjzydb8sp3yyi19fijsivyxrdddy8raaj7qkwq0maa";
++    "x86_64-linux" = "1944v54pfpfkq5jjnfrhndcwndsnvavd9qih1i2pq16mgaizmib2";
++    "x86_64-darwin" = "09sn22j40hax9v6ai99pfj67ymzkk82yqf8j33bg8byk4fgrz9jg";
+   }.${stdenv.system};
+ 
+   archive_fmt = if stdenv.system == "x86_64-darwin" then "zip" else "tar.gz";
