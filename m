@@ -1,35 +1,65 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: 0.10.1 -> 0.11.2
-Date: Thu, 05 Jul 2018 16:22:53 +0000
-Message-ID: <43076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: 0.10.1 -> 0.11.2
+Date: Thu, 05 Jul 2018 16:22:54 +0000
+Message-ID: <43076.patch.481e61fad8b8@nixpkgs.nixlore.dev>
+In-Reply-To: <43076@nixpkgs.nixlore.dev>
+References: <43076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43076/commits/481e61fad8b806a48aa30d736344cae4be88dfa6
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump!
-
-https://sw.kovidgoyal.net/kitty/changelog.html
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/kitty/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-In order to test on my 18.03-based NixOS machine I had to also pull in glibcLocales from master;
-this is the same issue we're seeing everywhere but here instead of warning causes error.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43076
-base-commit: 67986382e42c444a1f49b9ac8f69754c750f3a05
+diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+index 99c8b87bf4f5..38c2494c9f7d 100644
+--- a/pkgs/applications/misc/kitty/default.nix
++++ b/pkgs/applications/misc/kitty/default.nix
+@@ -1,11 +1,13 @@
+ { stdenv, fetchFromGitHub, pkgs, python3Packages, glfw, libunistring, harfbuzz,
+   fontconfig, zlib, pkgconfig, ncurses, imagemagick, makeWrapper, xsel,
+   libstartup_notification, libX11, libXrandr, libXinerama, libXcursor,
+-  libxkbcommon, libXi, libXext }:
++  libxkbcommon, libXi, libXext, wayland-protocols, wayland,
++  which
++}:
+ 
+ with python3Packages;
+ buildPythonApplication rec {
+-  version = "0.10.1";
++  version = "0.11.2";
+   name = "kitty-${version}";
+   format = "other";
+ 
+@@ -13,19 +15,24 @@ buildPythonApplication rec {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     rev = "v${version}";
+-    sha256 = "1xwrrj0g70hh8zsjbd05x0js776xlf7c6mdsmrqlw4y7jfnlgl45";
++    sha256 = "0vmxgyxrgaqijwd51ldd8pkz7jn9hdcfib1dqr0ai614286v69hw";
+   };
+ 
+   buildInputs = [
+     fontconfig glfw ncurses libunistring harfbuzz libX11
+     libXrandr libXinerama libXcursor libxkbcommon libXi libXext
++    wayland-protocols wayland
+   ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig which sphinx ];
+ 
+   postPatch = ''
+     substituteInPlace kitty/utils.py \
+       --replace "find_library('startup-notification-1')" "'${libstartup_notification}/lib/libstartup-notification-1.so'"
++
++    substituteInPlace docs/Makefile \
++      --replace 'python3 .. +launch $(shell which sphinx-build)' \
++                'PYTHONPATH=$PYTHONPATH:.. HOME=$TMPDIR/nowhere $(shell which sphinx-build)'
+     '';
+ 
+   buildPhase = ''
