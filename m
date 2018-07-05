@@ -1,17 +1,26 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add pkgsCross & pkgsLocal
-Date: Thu, 05 Jul 2018 17:39:35 +0000
-Message-ID: <42874.c402799436@nixpkgs.nixlore.dev>
-In-Reply-To: <42874@nixpkgs.nixlore.dev>
-References: <42874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oauth2_proxy: add nginx vhost module
+Date: Thu, 05 Jul 2018 17:41:58 +0000
+Message-ID: <42775.rc200433993@nixpkgs.nixlore.dev>
+In-Reply-To: <42775.rc200430217@nixpkgs.nixlore.dev>
+References: <42775@nixpkgs.nixlore.dev> <42775.rc200430217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42874#issuecomment-402799436
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42775#discussion_r200433993
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Well, requesting upstreams to make major changes to their build systems to have objects built for different architectures built separately isn't something we should do, but rather accommodate what they need.
+> diff --git a/nixos/modules/services/security/oauth2_proxy_nginx.nix b/nixos/modules/services/security/oauth2_proxy_nginx.nix
+> @@ -0,0 +1,64 @@
+> +{ pkgs, config, lib, ... }:
+> +with lib;
+> +let
+> +  cfg = config.services.oauth2_proxy.nginx;
+> +in
+> +{
+> +  options.services.oauth2_proxy.nginx = {
+> +    proxy = mkOption {
 
-For instance, as an U-Boot developer, let's say I'm hacking on some of the 64-bit Allwinner boards that some day in the future might have parts of the early boot code written in ARM code (thus requiring an ARM compiler) due to space constraints. To me it would be a complete implementation detail whether the early boot code is ARM or aarch64, all that I want or need is that `make pine64_defconfig; make all` compiles the thing from scratch when hacking on it, just like it does with any other board U-Boot supports.
+@yorickvP
