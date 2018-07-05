@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: Propagate biber binary
-Date: Thu, 05 Jul 2018 22:19:48 +0000
-Message-ID: <42875.merged.1530829188@nixpkgs.nixlore.dev>
-In-Reply-To: <42875@nixpkgs.nixlore.dev>
-References: <42875@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_IPFS:_cannot_change_owner_and_permissions_of_=E2=80=98/ipns?= =?utf-8?q?=E2=80=99?=
+Date: Thu, 05 Jul 2018 22:20:03 +0000
+Message-ID: <42672.c402869415@nixpkgs.nixlore.dev>
+In-Reply-To: <42672@nixpkgs.nixlore.dev>
+References: <42672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42875
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42672#issuecomment-402869415
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9866316558bfa2c23afb376abf39985e64fe7e3.
+I believe ipfs is already supposed to be dead when this runs, so I just added some `umount -l` commands before the `install` ones to hopefully avoid the zombie fuse mounts interfering with things.
