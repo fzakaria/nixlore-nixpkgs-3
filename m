@@ -1,66 +1,34 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] dwarf-fortress: recurse into themes
-Date: Thu, 05 Jul 2018 21:26:11 +0000
-Message-ID: <43085.patch.812b0ec62e00@nixpkgs.nixlore.dev>
-In-Reply-To: <43085@nixpkgs.nixlore.dev>
-References: <43085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom, atom-beta: 1.28.0 -> 1.28.1, 1.29.0-beta0 -> 1.29.0-beta1
+Date: Thu, 05 Jul 2018 21:32:11 +0000
+Message-ID: <43086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43085/commits/812b0ec62e0054e647fbb6b6f716bd4c4515bacb
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43086
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the output of “nix-env” should be:
+###### Motivation for this change
 
-$ nix-env -qa -f . -A dwarf-fortress-packages
-afro-graphics-44.10
-autoreiv-44.03
-cla-44.xx-v25
-dwarf-fortress-0.43.05
-dwarf-fortress-0.44.05
-dwarf-fortress-0.44.09
-dwarf-fortress-0.44.10
-dwarf-fortress-0.44.11
-dwarf-fortress-0.44.12
-dwarf-therapist-40.1.0
-gemset-44.10a
-ironhand-44.10
-jolly-bastion-44.10
-legends-browser-1.17.1
-mayday-44.10
-obsidian-44.10
-phoebus-44.10
-rally-ho-44.10
-soundsense-2016-1_196
-spacefox-44.10a
-taffer-44.10a
-tergel-44.03
-wanderlust-44.10
+Version bump
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/games/dwarf-fortress/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
-index 1924e0ac846f..218cf4309861 100644
---- a/pkgs/games/dwarf-fortress/default.nix
-+++ b/pkgs/games/dwarf-fortress/default.nix
-@@ -1,4 +1,4 @@
--{ pkgs, stdenv, stdenvNoCC, gccStdenv, lib }:
-+{ pkgs, stdenv, stdenvNoCC, gccStdenv, lib, recurseIntoAttrs }:
- 
- let
-   callPackage = pkgs.newScope self;
-@@ -37,9 +37,9 @@ let
- 
-     legends-browser = callPackage ./legends-browser {};
- 
--    themes = callPackage ./themes {
-+    themes = recurseIntoAttrs (callPackage ./themes {
-       stdenv = stdenvNoCC;
--    };
-+    });
- 
-     # aliases
-     phoebus-theme = themes.phoebus;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43086
+base-commit: 14555eab0fb16fddeb2288879e060e46ca627405
