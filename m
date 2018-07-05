@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
-Date: Thu, 05 Jul 2018 12:39:06 +0000
-Message-ID: <42748.rc200335936@nixpkgs.nixlore.dev>
-In-Reply-To: <42748.rc200208687@nixpkgs.nixlore.dev>
-References: <42748@nixpkgs.nixlore.dev> <42748.rc200208687@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: termtosvg
+Date: Thu, 05 Jul 2018 12:47:46 +0000
+Message-ID: <42921.c402710575@nixpkgs.nixlore.dev>
+In-Reply-To: <42921@nixpkgs.nixlore.dev>
+References: <42921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#discussion_r200335936
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42921#issuecomment-402710575
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
-> @@ -36,114 +89,567 @@ let
-> [...]
-> -    };
-> +  config =
-> +    let
-> +      policyNameList = (attrNames cfg.ssl.policies);
-> +      validPolicyNameList = ["legacy"] ++ policyNameList;
-> +      validPolicyNameString = concatStringsSep ", " validPolicyNameList;
-> +
-> +      defaultDirectoriesList = builtins.filter (dir: dir.highestPrio >= 1500) (builtins.attrValues options.services.neo4j.directories);
-
-Admittedly this is a bit ugly, but imo that's better than the alternative (explicitly repeating code for all 5 directories)
+@Jumblemuddle I'd volunteer to package this and I'd notify you in the PR, but python packaging wiht Nix isn't too hard, the core maintainers did a fairly good job to provide an API which works fine with `setup.py` to build modules from source.
