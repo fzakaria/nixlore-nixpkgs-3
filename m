@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.70 -> 1.4.78
-Date: Thu, 05 Jul 2018 00:43:46 +0000
-Message-ID: <43053.c402577040@nixpkgs.nixlore.dev>
-In-Reply-To: <43053@nixpkgs.nixlore.dev>
-References: <43053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 20180614 -> 20180623
+Date: Thu, 05 Jul 2018 00:44:24 +0000
+Message-ID: <43054.c402577096@nixpkgs.nixlore.dev>
+In-Reply-To: <43054@nixpkgs.nixlore.dev>
+References: <43054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43053#issuecomment-402577040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43054#issuecomment-402577096
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43053&attempt_id=3ca9fc60-0d0b-4bce-94d2-d77451b76377)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43054&attempt_id=ccb08b80-9884-4e3c-8e7d-90437ea196dc)
 
-Attempted: aws-sdk-cpp
+Attempted: chirp
 
 Partial log (click to expand)
 ```
-[  6%] Building CXX object aws-cpp-sdk-batch/CMakeFiles/aws-cpp-sdk-batch.dir/source/model/ContainerOverrides.cpp.o
-[  6%] Building CXX object aws-cpp-sdk-batch/CMakeFiles/aws-cpp-sdk-batch.dir/source/model/ContainerProperties.cpp.o
-[  6%] Building CXX object aws-cpp-sdk-batch/CMakeFiles/aws-cpp-sdk-batch.dir/source/model/ContainerSummary.cpp.o
-[  6%] Building CXX object aws-cpp-sdk-batch/CMakeFiles/aws-cpp-sdk-batch.dir/source/model/CreateComputeEnvironmentRequest.cpp.o
-[  6%] Building CXX object aws-cpp-sdk-batch/CMakeFiles/aws-cpp-sdk-batch.dir/source/model/CreateComputeEnvironmentResult.cpp.o
-[  6%] Building CXX object aws-cpp-sdk-batch/CMakeFiles/aws-cpp-sdk-batch.dir/source/model/CreateJobQueueRequest.cpp.o
-[  6%] Building CXX object aws-cpp-sdk-batch/CMakeFiles/aws-cpp-sdk-batch.dir/source/model/CreateJobQueueResult.cpp.o
-[  6%] Building CXX object aws-cpp-sdk-batch/CMakeFiles/aws-cpp-sdk-batch.dir/source/model/DeleteComputeEnvironmentRequest.cpp.o
-building of '/nix/store/f9p0zvnbncyra3rm005ri37xfl09pn7d-aws-sdk-cpp-1.4.78.drv' timed out after 3600 seconds
-error: build of '/nix/store/f9p0zvnbncyra3rm005ri37xfl09pn7d-aws-sdk-cpp-1.4.78.drv' failed
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gzvzx410gmfz8m4ssx49z7jkbs1a6frp-chirp-daily-20180623
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gzvzx410gmfz8m4ssx49z7jkbs1a6frp-chirp-daily-20180623/bin
+patching script interpreter paths in /nix/store/gzvzx410gmfz8m4ssx49z7jkbs1a6frp-chirp-daily-20180623
+/nix/store/gzvzx410gmfz8m4ssx49z7jkbs1a6frp-chirp-daily-20180623/share/chirp/chirpw: interpreter directive changed from "/usr/bin/env python" to "/nix/store/d3aa78jf7pm9lk6ad67x4f21a068dxn6-python-2.7.15/bin/python"
+/nix/store/gzvzx410gmfz8m4ssx49z7jkbs1a6frp-chirp-daily-20180623/share/chirp/rpttool: interpreter directive changed from "/usr/bin/env python" to "/nix/store/d3aa78jf7pm9lk6ad67x4f21a068dxn6-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/gzvzx410gmfz8m4ssx49z7jkbs1a6frp-chirp-daily-20180623...
+/nix/store/gzvzx410gmfz8m4ssx49z7jkbs1a6frp-chirp-daily-20180623
 ```
