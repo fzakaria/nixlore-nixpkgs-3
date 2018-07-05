@@ -1,17 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "telent" <telent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Polish keyboard layout is not working under Gnome out of the blue
-Date: Thu, 05 Jul 2018 13:37:05 +0000
-Message-ID: <42987.c402724275@nixpkgs.nixlore.dev>
-In-Reply-To: <42987@nixpkgs.nixlore.dev>
-References: <42987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-closure: needs build system mkdir and jq
+Date: Thu, 05 Jul 2018 13:39:18 +0000
+Message-ID: <42794.rc200354926@nixpkgs.nixlore.dev>
+In-Reply-To: <42794.rc199855579@nixpkgs.nixlore.dev>
+References: <42794@nixpkgs.nixlore.dev> <42794.rc199855579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42987#issuecomment-402724275
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42794#discussion_r200354926
+X-GitHub-Login: telent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened an upstream issue about the layout viewer crash: https://gitlab.gnome.org/GNOME/libgnomekbd/issues/1
+> diff --git a/pkgs/build-support/closure-info.nix b/pkgs/build-support/closure-info.nix
+> @@ -4,7 +4,7 @@
+>  # "nix-store --load-db" and "nix-store --register-validity
+>  # --hash-given".
+>  
+> -{ stdenv, coreutils, jq }:
+> +{ stdenv, coreutils, jq, buildPackages }:
 
-Regarding the issue, it seems to be caused by a line of dashes on the line 500 in `${xkeyboard_config}/share/X11/xkb/symbols/pl` introduced in https://github.com/NixOS/nixpkgs/commit/13fb4458c2e322d1efb39848285afc095e03bd01
+It sounds like it would be better to stick with referring through `buildPackages`, but maybe that's my very low tolerance for magic?  I'll remove the arguments that we don't need
