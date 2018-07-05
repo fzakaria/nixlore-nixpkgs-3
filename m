@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] pythonPackages.cvxopt: fix transient test failure
-Date: Thu, 05 Jul 2018 13:39:47 +0000
-Message-ID: <42918.c402725055@nixpkgs.nixlore.dev>
-In-Reply-To: <42918@nixpkgs.nixlore.dev>
-References: <42918@nixpkgs.nixlore.dev>
+Subject: Re: Polish keyboard layout is not working under Gnome out of the blue
+Date: Thu, 05 Jul 2018 13:41:37 +0000
+Message-ID: <42987.c402725591@nixpkgs.nixlore.dev>
+In-Reply-To: <42987@nixpkgs.nixlore.dev>
+References: <42987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42918#issuecomment-402725055
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42987#issuecomment-402725591
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This took way longer to track down than I'd like to admit. Turns out using openblas for lapack causes the error. Reported upstream here: https://github.com/cvxopt/cvxopt/issues/122
-
-Depending on how fast (and if) upstream fixes the issue I'll backport the fix or switch to liblapack. I'd rather backport the switch though, because IIRC liblapack depends on atlas which takes forever to build.
+Apparently, it was fixed in xkeyboard-config 2.24 ([commit](https://cgit.freedesktop.org/xkeyboard-config/commit/symbols/pl?id=9a5cecf64ffc427a6a5a7c9a061992c32e5b8a4f)), we just need to update it.
