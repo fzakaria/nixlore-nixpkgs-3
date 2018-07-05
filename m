@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "gavinrogers" <gavinrogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapper machinery should produce a tiny compiled binary
-Date: Sat, 23 Jun 2018 19:58:17 +0000
-Message-ID: <23018.c399704115@nixpkgs.nixlore.dev>
-In-Reply-To: <23018@nixpkgs.nixlore.dev>
-References: <23018@nixpkgs.nixlore.dev>
+Subject: Re: Inconsistent and sprawly NixOS image/system builder scripts
+Date: Thu, 05 Jul 2018 23:34:33 +0000
+Message-ID: <23052.c402881636@nixpkgs.nixlore.dev>
+In-Reply-To: <23052@nixpkgs.nixlore.dev>
+References: <23052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23018#issuecomment-399704115
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23052#issuecomment-402881636
+X-GitHub-Login: gavinrogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d strongly suggest against binary wrappers, from experience I have needed to debug them in many instances, which would have been a lot harder if they were non-readable.
-
-I do like the idea of an adapter binary for older MacOS though.
+@copumpkin I was code diving through some of these files (thinking the same thing as you) and then I found a link to here in one of your comments. I'm currently using nixos as a basis for creating system (disk) images. How can I help?
