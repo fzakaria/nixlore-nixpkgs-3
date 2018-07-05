@@ -1,19 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vampire: portability fixes
-Date: Thu, 05 Jul 2018 15:16:27 +0000
-Message-ID: <43071.c402757318@nixpkgs.nixlore.dev>
-In-Reply-To: <43071@nixpkgs.nixlore.dev>
-References: <43071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sixpair: init at 2007-04-18
+Date: Thu, 05 Jul 2018 15:18:29 +0000
+Message-ID: <43072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43071#issuecomment-402757318
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43072
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All changes submitted upstream, patches are now fetched from corresponding PR's.
+###### Motivation for this change
 
-Apologies for the rebase'ing but hopefully this is much nicer :).  Thanks for pushing me to submit upstream :+1:.
+This is a small c program used for pairing with a wireless PlayStation 3 controller via Bluetooth.
+I included a patch that replaces the deprecated 'hcitool' command with 'bluetoothctl'.
 
-Also enabled parallel building :grin:.
+For further info visit: http://www.pabr.org/sixlinux/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43072
+base-commit: a6891620e382a510e263ae33a3a30009963001ad
