@@ -1,39 +1,42 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/88] vapoursynth: fix build
-Date: Thu, 05 Jul 2018 21:58:43 +0000
-Message-ID: <43088.patch.ad611a622374@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/88] libheif: prune libtool files
+Date: Thu, 05 Jul 2018 21:58:44 +0000
+Message-ID: <43088.patch.2afe06c18ffa@nixpkgs.nixlore.dev>
 In-Reply-To: <43088@nixpkgs.nixlore.dev>
 References: <43088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/ad611a622374b3a2202684eda61e3f3207e5d3e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/2afe06c18ffabf9a66c928d947549dcb54fff450
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes build of vapoursynth: https://hydra.nixos.org/build/76818435
 ---
- pkgs/development/libraries/vapoursynth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libheif/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
-index e45337c8cf5d..dfef13d67637 100644
---- a/pkgs/development/libraries/vapoursynth/default.nix
-+++ b/pkgs/development/libraries/vapoursynth/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, pkgconfig, autoreconfHook
- , zimg, libass, python3, libiconv
--, ApplicationServices, nasm
-+, ApplicationServices, nasm, x265
- , ocrSupport ?  false, tesseract ? null
- , imwriSupport? true,  imagemagick7 ? null
- }:
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     (python3.withPackages (ps: with ps; [ sphinx cython ]))
-   ] ++ optionals stdenv.isDarwin [ libiconv ApplicationServices ]
-     ++ optional ocrSupport   tesseract
--    ++ optional imwriSupport imagemagick7;
-+    ++ optionals imwriSupport [ imagemagick7 x265 ];
+diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
+index d4555573dedf..cdc03c01a022 100644
+--- a/pkgs/development/libraries/libheif/default.nix
++++ b/pkgs/development/libraries/libheif/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, libde265, x265, pkgconfig, libpng, libjpeg }:
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, pruneLibtoolFiles, libde265, x265, libpng, libjpeg }:
  
-   configureFlags = [
-     "--disable-static"
+ stdenv.mkDerivation rec {
+   version = "1.3.2";
+@@ -11,9 +11,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0hk8mzig2kp5f94j4jwqxzjrm7ffk16ffvxl92rf0afsh6vgnz7w";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig pruneLibtoolFiles ];
+   buildInputs = [ libde265 x265 libpng libjpeg ];
+-  propagatedBuildInputs = [ x265 ];
++
++  enableParallelBuilding = true;
+ 
+   meta = {
+     homepage = "http://www.libheif.org/";
