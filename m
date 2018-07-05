@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ispc: llvm_4 -> llvm_6, fix luxcorerender
-Date: Thu, 05 Jul 2018 05:39:50 +0000
-Message-ID: <42977.r134512661@nixpkgs.nixlore.dev>
-In-Reply-To: <42977@nixpkgs.nixlore.dev>
-References: <42977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackaes.grpcio-tools: init at 1.13.0
+Date: Thu, 05 Jul 2018 06:11:12 +0000
+Message-ID: <43022.c402616276@nixpkgs.nixlore.dev>
+In-Reply-To: <43022@nixpkgs.nixlore.dev>
+References: <43022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42977#pullrequestreview-134512661
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43022#issuecomment-402616276
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I know little about this, but the diff seems fine. LGTM.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+@GrahamcOfBorg build python2.pkgs.grpcio-tools python3.pkgs.grpcio-tools
