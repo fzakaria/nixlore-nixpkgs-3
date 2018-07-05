@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] createrepo_c: 0.10.0 -> 0.11.0
-Date: Thu, 05 Jul 2018 07:28:02 +0000
-Message-ID: <43034.merged.1530775682@nixpkgs.nixlore.dev>
-In-Reply-To: <43034@nixpkgs.nixlore.dev>
-References: <43034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphicsmagick: 1.3.29 -> 1.3.30
+Date: Thu, 05 Jul 2018 07:31:37 +0000
+Message-ID: <42704.merged.1530775897@nixpkgs.nixlore.dev>
+In-Reply-To: <42704@nixpkgs.nixlore.dev>
+References: <42704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43034
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42704
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e75db2df60f04ead02e4c30da1a29d585355b8f4.
+Merged into master as d2b6be544bf041dd4cc41548a9bb8f29e3899689.
