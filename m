@@ -1,60 +1,58 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] grepm: use wrapCommand
-Date: Thu, 05 Jul 2018 15:56:33 +0000
-Message-ID: <43074.patch.612e70215996@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] emv: use wrapCommand
+Date: Thu, 05 Jul 2018 15:56:34 +0000
+Message-ID: <43074.patch.18989b108519@nixpkgs.nixlore.dev>
 In-Reply-To: <43074@nixpkgs.nixlore.dev>
 References: <43074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43074/commits/612e70215996cc52952ab9df39350670e13690c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43074/commits/18989b108519c4bbc2ac62aab0589a9765d11fd7
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/search/grepm/default.nix | 29 ++++++----------------
- 1 file changed, 8 insertions(+), 21 deletions(-)
+ pkgs/tools/misc/emv/default.nix | 26 +++++++++-----------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/applications/search/grepm/default.nix b/pkgs/applications/search/grepm/default.nix
-index 99c149b79d9d..81ca2b056334 100644
---- a/pkgs/applications/search/grepm/default.nix
-+++ b/pkgs/applications/search/grepm/default.nix
-@@ -1,29 +1,16 @@
--{ stdenv, fetchurl, perlPackages, mutt }:
+diff --git a/pkgs/tools/misc/emv/default.nix b/pkgs/tools/misc/emv/default.nix
+index 6f491ac93496..34c79c1fc13f 100644
+--- a/pkgs/tools/misc/emv/default.nix
++++ b/pkgs/tools/misc/emv/default.nix
+@@ -1,26 +1,18 @@
+-{ stdenv, fetchurl }:
 -
 -stdenv.mkDerivation rec {
--  name = "grepm-${version}";
--  version = "0.6";
-+{ wrapCommand, bash, fetchurl, perlPackages, mutt, lib }:
+-  name = "emv-${version}";
+-  version = "1.95";
++{ wrapCommand, lib, bash, fetchurl }:
  
 +let
    src = fetchurl {
-     url = "http://www.barsnick.net/sw/grepm";
-     sha256 = "0ppprhfw06779hz1b10qvq62gsw73shccsav982dyi6xmqb6jqji";
+     url = "http://www.i0i0.de/toolchest/emv";
+     sha256 = "7e0e12afa45ef5ed8025e5f2c6deea0ff5f512644a721f7b1b95b63406a8f7ce";
    };
 -
 -  phases = [ "installPhase" ];
 -
--  buildInputs = [ perlPackages.grepmail mutt ];
--
 -  installPhase = ''
--    mkdir -p $out/bin
--    cp -a $src $out/bin/grepm
--    chmod +x $out/bin/grepm
--    sed -i \
--      -e "s:^grepmail:${perlPackages.grepmail}/bin/grepmail:" \
--      -e "s:^\( *\)mutt:\1${mutt}/bin/mutt:" \
--      $out/bin/grepm
+-    mkdir -pv $out/bin
+-    cp $src $out/bin/emv
+-    chmod +x $out/bin/emv
 -  '';
--  
--  meta = with stdenv.lib; {
-+in wrapCommand "grepm" {
-+  version = "0.6";
+-
+-  meta = {
++in wrapCommand "emv" {
++  version = "1.95";
 +  executable = "${bash}/bin/bash";
-+  makeWrapperArgs = [ "--add-flags ${src}"
-+                      "--prefix PATH : ${lib.makeBinPath [perlPackages.grepmail mutt]}"];
++  makeWrapperArgs = [ "--add-flags ${src}" ];
 +  meta = with lib; {
-     description = "Wrapper for grepmail utilizing mutt";
-     homepage = http://www.barsnick.net/sw/grepm.html;
-     license = licenses.free;
+     homepage = http://www.i0i0.de/toolchest/emv;
+     description = "Editor Move: Rename files with your favourite text editor";
+-    license = stdenv.lib.licenses.publicDomain;
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.publicDomain;
++    platforms = platforms.unix;
+   };
+ }
