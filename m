@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell: Split boot libraries into individual outputs (take 2)
-Date: Thu, 05 Jul 2018 14:37:02 +0000
-Message-ID: <43070.c402743864@nixpkgs.nixlore.dev>
-In-Reply-To: <43070@nixpkgs.nixlore.dev>
-References: <43070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termtosvg: init at 0.3.0
+Date: Thu, 05 Jul 2018 14:46:29 +0000
+Message-ID: <43069.c402747046@nixpkgs.nixlore.dev>
+In-Reply-To: <43069@nixpkgs.nixlore.dev>
+References: <43069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43070#issuecomment-402743864
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43069#issuecomment-402747046
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw that after posting here, sorry, and just did a bit there.
+This doesn't look like a library and does not belong in `pythonPackages`.
+`./pkgs/tools/misc/` is probably the correct location.
