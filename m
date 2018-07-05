@@ -1,16 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termtosvg: init at 0.3.0
-Date: Thu, 05 Jul 2018 14:46:29 +0000
-Message-ID: <43069.c402747046@nixpkgs.nixlore.dev>
-In-Reply-To: <43069@nixpkgs.nixlore.dev>
-References: <43069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vampire: portability fixes
+Date: Thu, 05 Jul 2018 14:48:37 +0000
+Message-ID: <43071.c402747793@nixpkgs.nixlore.dev>
+In-Reply-To: <43071@nixpkgs.nixlore.dev>
+References: <43071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43069#issuecomment-402747046
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43071#issuecomment-402747793
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't look like a library and does not belong in `pythonPackages`.
-`./pkgs/tools/misc/` is probably the correct location.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43071&attempt_id=d8523742-30be-4202-a21c-722d19bc1029)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: vampire
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
