@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: poppler-utils broken on Darwin
-Date: Thu, 05 Jul 2018 08:39:17 +0000
-Message-ID: <41765.closed.1530779957@nixpkgs.nixlore.dev>
-In-Reply-To: <41765@nixpkgs.nixlore.dev>
-References: <41765@nixpkgs.nixlore.dev>
+Subject: Re: error: while setting up the build environment: getting attributes of path '/etc/hosts': Permission denied
+Date: Thu, 05 Jul 2018 14:33:18 +0000
+Message-ID: <41651.c402742627@nixpkgs.nixlore.dev>
+In-Reply-To: <41651@nixpkgs.nixlore.dev>
+References: <41651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41765
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41651#issuecomment-402742627
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Does anyone have an idea what's going on here?
+I just tried to upgrade to the latest nixos-unstable, but am still getting this error.
