@@ -1,33 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Introduce "wrapCommand" builder
-Date: Thu, 05 Jul 2018 18:32:56 +0000
-Message-ID: <43074.c402813874@nixpkgs.nixlore.dev>
-In-Reply-To: <43074@nixpkgs.nixlore.dev>
-References: <43074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dwarf-fortress: TWBT & Lazy Pack
+Date: Thu, 05 Jul 2018 19:12:26 +0000
+Message-ID: <43081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43074#issuecomment-402813874
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43081
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43074&attempt_id=6b2005a8-6d96-429d-8f92-ba8dc107802e)
+###### Motivation for this change
 
-Attempted: emv, grepm, nix-generate-from-cpan, nixpkgs-lint
+The DF directory menaces with spikes of Nix code. It's difficult for a new user to know how to use it.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: apktool
+This adds `dwarf-fortress-full`, an admittedly opinionated configuration that should suffice as a starting point, and may suffice in general.
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/9431s8yli55irp69lx09i9r8mxwvik9w-mutt-1.10.0
-/nix/store/9431s8yli55irp69lx09i9r8mxwvik9w-mutt-1.10.0/bin/smime_keys: interpreter directive changed from " /usr/bin/perl -w" to "/nix/store/9g5v9c8dkwm6w9jjc89xabxsmsya9hx2-perl-5.24.3/bin/perl -w"
-/nix/store/9431s8yli55irp69lx09i9r8mxwvik9w-mutt-1.10.0/bin/flea: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/9431s8yli55irp69lx09i9r8mxwvik9w-mutt-1.10.0/bin/muttbug: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/9431s8yli55irp69lx09i9r8mxwvik9w-mutt-1.10.0...
-building '/nix/store/49gn3kr2fmcw1zgwcl764l50r7gng6l0-grepm-0.6.drv'...
-/nix/store/ljh9l72rh4b2s12hqj40f0s0srmddpim-emv-1.95
-/nix/store/vindq3m4917yw33chbfmcq90dq16pyvc-grepm-0.6
-/nix/store/bnsqvdgx5ic4s5k2b5dfkdd0wy93hcd9-nix-generate-from-cpan-3
-/nix/store/1pbqhvgmscsy6rjfjwahcpikqf7dv1p7-nixpkgs-lint-1
-```
+It also adds the TWBT plugin to dfhack, which makes text look nicer in general.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43081
+base-commit: 1bb95d8409aabcc9ee52045771b7c9109336fc2f
