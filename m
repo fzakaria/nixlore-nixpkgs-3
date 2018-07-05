@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mxt-app: 1.27 -> 1.28
-Date: Thu, 05 Jul 2018 21:50:51 +0000
-Message-ID: <42974.c402863363@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jul 2018 21:51:39 +0000
+Message-ID: <42974.c402863549@nixpkgs.nixlore.dev>
 In-Reply-To: <42974@nixpkgs.nixlore.dev>
 References: <42974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42974#issuecomment-402863363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42974#issuecomment-402863549
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42974&attempt_id=1c48b7b7-2c13-4581-a729-0c9c257bc8f4)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42974&attempt_id=daad8952-b0f7-4d48-9224-1707ebafa7cb)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mxt-app
+Attempted: mxt-app
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+  /nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash ./libtool   --mode=install /nix/store/n7qp8pffvcb5ff52l2nrc3g2wvxfrk75-coreutils-8.29/bin/install -c mxt-app '/nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28/bin'
+libtool: install: /nix/store/n7qp8pffvcb5ff52l2nrc3g2wvxfrk75-coreutils-8.29/bin/install -c mxt-app /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28/bin/mxt-app
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28
+shrinking /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28/bin/mxt-app
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28/bin
+patching script interpreter paths in /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28
+checking for references to /build in /nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28...
+/nix/store/1769xizqkbd8dd6llqy02rldci3pwijk-mxt-app-1.28
 ```
