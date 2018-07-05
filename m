@@ -1,86 +1,47 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] stage: Make `pkgsMusl` and `pkgsi686linux` respect the original localSystem more
-Date: Thu, 05 Jul 2018 18:06:25 +0000
-Message-ID: <43079.patch.f795ed79d026@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] stage: add Linux checks
+Date: Thu, 05 Jul 2018 18:06:26 +0000
+Message-ID: <43079.patch.ad20a4a1c328@nixpkgs.nixlore.dev>
 In-Reply-To: <43079@nixpkgs.nixlore.dev>
 References: <43079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43079/commits/f795ed79d026aafdc21685a99b762beb807a70a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43079/commits/ad20a4a1c328967c7e4abe211f3dd63bb68bf966
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example:
-
-nix-repl> pkgsi686Linux.pkgsMusl.hostPlatform.config
-"i686-unknown-linux-musl"
-
-nix-repl> pkgsMusl.pkgsi686Linux.hostPlatform.config
-"i686-unknown-linux-musl"
+This prevent us evaluation on macOS systems where pkgsMusl &
+pkgsi686Linux is unsupported.
 ---
- pkgs/top-level/stage.nix | 40 +++++++++++++++++++---------------------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+ pkgs/top-level/stage.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 20770bd6f324..7b094c1c5ffd 100644
+index 7b094c1c5ffd..cc70950c497c 100644
 --- a/pkgs/top-level/stage.nix
 +++ b/pkgs/top-level/stage.nix
-@@ -124,25 +124,7 @@ let
-   # - pkgsCross.<system> where system is a member of lib.systems.examples
-   # - pkgsMusl
-   # - pkgsi686Linux
--  otherPackageSets = self: super: let
--    # Override default libc. Currently this is only useful on Linux
--    # systems where you have the choice between Musl & Glibc. In the
--    # future it may work for other things.
--    forceLibc = libc: nixpkgsFun {
--      localSystem = stdenv.hostPlatform // { inherit libc; };
--    };
--
--    # Override the system while preserving platform configuration.
--    # system refers to the system tuple. kernelArch refers to the
--    # kernel architecture used (only recognized by Linux kernels,
--    # currently).
--    forceSystem = system: kernelArch: nixpkgsFun {
--      localSystem = {
--        inherit system;
--        platform = stdenv.hostPlatform.platform // { inherit kernelArch; };
--      };
--    };
--  in {
-+  otherPackageSets = self: super: {
-     # This maps each entry in lib.systems.examples to its own package
-     # set. Each of these will contain all packages cross compiled for
-     # that target system. For instance, pkgsCross.rasberryPi.hello,
-@@ -155,11 +137,27 @@ let
+@@ -137,7 +137,7 @@ let
      # All packages built with the Musl libc. This will override the
      # default GNU libc on Linux systems. Non-Linux systems are not
      # supported.
--    pkgsMusl = forceLibc "musl";
-+    pkgsMusl = nixpkgsFun {
-+      localSystem = {
-+        parsed = stdenv.hostPlatform.parsed // {
-+          abi = {
-+            "gnu" = lib.systems.parse.abis.musl;
-+            "gnueabi" = lib.systems.parse.abis.musleabi;
-+            "gnueabihf" = lib.systems.parse.abis.musleabihf;
-+          }.${stdenv.hostPlatform.parsed.abi.name} or lib.systems.parse.abis.musl;
-+        };
-+      };
-+    };
+-    pkgsMusl = nixpkgsFun {
++    pkgsMusl = if stdenv.hostPlatform.isLinux then nixpkgsFun {
+       localSystem = {
+         parsed = stdenv.hostPlatform.parsed // {
+           abi = {
+@@ -147,11 +147,11 @@ let
+           }.${stdenv.hostPlatform.parsed.abi.name} or lib.systems.parse.abis.musl;
+         };
+       };
+-    };
++    } else throw "Musl libc only supports Linux systems.";
  
      # All packages built for i686 Linux.
      # Used by wine, firefox with debugging version of Flash, ...
--    pkgsi686Linux = forceSystem "i686-linux" "i386";
-+    pkgsi686Linux = nixpkgsFun {
-+      localSystem = {
-+        parsed = stdenv.hostPlatform.parsed // {
-+          cpu = lib.systems.parse.cpuTypes.i686;
-+        };
-+      };
-+    };
-   };
- 
-   # The complete chain of package set builders, applied from top to bottom.
+-    pkgsi686Linux = nixpkgsFun {
++    pkgsi686Linux = assert stdenv.hostPlatform.isLinux; nixpkgsFun {
+       localSystem = {
+         parsed = stdenv.hostPlatform.parsed // {
+           cpu = lib.systems.parse.cpuTypes.i686;
