@@ -1,103 +1,86 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] treewide: remove forceSystem
-Date: Thu, 05 Jul 2018 18:06:24 +0000
-Message-ID: <43079.patch.69f1045001a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] stage: Make `pkgsMusl` and `pkgsi686linux` respect the original localSystem more
+Date: Thu, 05 Jul 2018 18:06:25 +0000
+Message-ID: <43079.patch.f795ed79d026@nixpkgs.nixlore.dev>
 In-Reply-To: <43079@nixpkgs.nixlore.dev>
 References: <43079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43079/commits/69f1045001a32a45de891f3c2264d09b1955a7f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43079/commits/f795ed79d026aafdc21685a99b762beb807a70a7
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/gnu/default.nix |  4 +--
- pkgs/top-level/stage.nix         | 44 ++++++++++++++------------------
- 2 files changed, 21 insertions(+), 27 deletions(-)
+For example:
 
-diff --git a/pkgs/os-specific/gnu/default.nix b/pkgs/os-specific/gnu/default.nix
-index 478040132b82..5dc52c766f18 100644
---- a/pkgs/os-specific/gnu/default.nix
-+++ b/pkgs/os-specific/gnu/default.nix
-@@ -3,7 +3,7 @@
- args@{ fetchgit, stdenv, autoconf, automake, automake111x, libtool
- , texinfo, glibcCross, hurdPartedCross, libuuid, samba
- , gccCrossStageStatic, gcc
--, forceSystem, newScope, platform, config
-+, pkgsi686Linux, newScope, platform, config
- , targetPlatform, buildPlatform
- , overrides ? {}
- , buildPackages, pkgs
-@@ -90,7 +90,7 @@ let
-     mig = callPackage ./mig {
-       # Build natively, but force use of a 32-bit environment because we're
-       # targeting `i586-pc-gnu'.
--      stdenv = (forceSystem "i686-linux" "i386").stdenv;
-+      stdenv = pkgsi686Linux.stdenv;
-     };
- 
-     # XXX: Use this one for its `.crossDrv'.  Using the one above from
+nix-repl> pkgsi686Linux.pkgsMusl.hostPlatform.config
+"i686-unknown-linux-musl"
+
+nix-repl> pkgsMusl.pkgsi686Linux.hostPlatform.config
+"i686-unknown-linux-musl"
+---
+ pkgs/top-level/stage.nix | 40 +++++++++++++++++++---------------------
+ 1 file changed, 19 insertions(+), 21 deletions(-)
+
 diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 39dd00b66d52..20770bd6f324 100644
+index 20770bd6f324..7b094c1c5ffd 100644
 --- a/pkgs/top-level/stage.nix
 +++ b/pkgs/top-level/stage.nix
-@@ -124,31 +124,7 @@ let
+@@ -124,25 +124,7 @@ let
    # - pkgsCross.<system> where system is a member of lib.systems.examples
    # - pkgsMusl
    # - pkgsi686Linux
--  #
--  # In addition some utility functions are included for creating the
--  # above sets.
--  #
--  # - forceLibc
--  # - forceSystem
--  otherPackageSets = self: super: {
--    # This maps each entry in lib.systems.examples to its own package
--    # set. Each of these will contain all packages cross compiled for
--    # that target system. For instance, pkgsCross.rasberryPi.hello,
--    # will refer to the "hello" package built for the ARM6-based
--    # Raspberry Pi.
--    pkgsCross = lib.mapAttrs (n: crossSystem:
--                              nixpkgsFun { inherit crossSystem; })
--                              lib.systems.examples;
+-  otherPackageSets = self: super: let
+-    # Override default libc. Currently this is only useful on Linux
+-    # systems where you have the choice between Musl & Glibc. In the
+-    # future it may work for other things.
+-    forceLibc = libc: nixpkgsFun {
+-      localSystem = stdenv.hostPlatform // { inherit libc; };
+-    };
 -
--    # All packages built with the Musl libc. This will override the
--    # default GNU libc on Linux systems. Non-Linux systems are not
--    # supported.
--    pkgsMusl = self.forceLibc "musl";
--
--    # All packages built for i686 Linux.
--    # Used by wine, firefox with debugging version of Flash, ...
--    pkgsi686Linux = self.forceSystem "i686-linux" "i386";
--
-+  otherPackageSets = self: super: let
-     # Override default libc. Currently this is only useful on Linux
-     # systems where you have the choice between Musl & Glibc. In the
-     # future it may work for other things.
-@@ -166,6 +142,24 @@ let
-         platform = stdenv.hostPlatform.platform // { inherit kernelArch; };
-       };
-     };
-+  in {
-+    # This maps each entry in lib.systems.examples to its own package
-+    # set. Each of these will contain all packages cross compiled for
-+    # that target system. For instance, pkgsCross.rasberryPi.hello,
-+    # will refer to the "hello" package built for the ARM6-based
-+    # Raspberry Pi.
-+    pkgsCross = lib.mapAttrs (n: crossSystem:
-+                              nixpkgsFun { inherit crossSystem; })
-+                              lib.systems.examples;
-+
-+    # All packages built with the Musl libc. This will override the
-+    # default GNU libc on Linux systems. Non-Linux systems are not
-+    # supported.
-+    pkgsMusl = forceLibc "musl";
-+
-+    # All packages built for i686 Linux.
-+    # Used by wine, firefox with debugging version of Flash, ...
-+    pkgsi686Linux = forceSystem "i686-linux" "i386";
+-    # Override the system while preserving platform configuration.
+-    # system refers to the system tuple. kernelArch refers to the
+-    # kernel architecture used (only recognized by Linux kernels,
+-    # currently).
+-    forceSystem = system: kernelArch: nixpkgsFun {
+-      localSystem = {
+-        inherit system;
+-        platform = stdenv.hostPlatform.platform // { inherit kernelArch; };
+-      };
+-    };
+-  in {
++  otherPackageSets = self: super: {
+     # This maps each entry in lib.systems.examples to its own package
+     # set. Each of these will contain all packages cross compiled for
+     # that target system. For instance, pkgsCross.rasberryPi.hello,
+@@ -155,11 +137,27 @@ let
+     # All packages built with the Musl libc. This will override the
+     # default GNU libc on Linux systems. Non-Linux systems are not
+     # supported.
+-    pkgsMusl = forceLibc "musl";
++    pkgsMusl = nixpkgsFun {
++      localSystem = {
++        parsed = stdenv.hostPlatform.parsed // {
++          abi = {
++            "gnu" = lib.systems.parse.abis.musl;
++            "gnueabi" = lib.systems.parse.abis.musleabi;
++            "gnueabihf" = lib.systems.parse.abis.musleabihf;
++          }.${stdenv.hostPlatform.parsed.abi.name} or lib.systems.parse.abis.musl;
++        };
++      };
++    };
+ 
+     # All packages built for i686 Linux.
+     # Used by wine, firefox with debugging version of Flash, ...
+-    pkgsi686Linux = forceSystem "i686-linux" "i386";
++    pkgsi686Linux = nixpkgsFun {
++      localSystem = {
++        parsed = stdenv.hostPlatform.parsed // {
++          cpu = lib.systems.parse.cpuTypes.i686;
++        };
++      };
++    };
    };
  
    # The complete chain of package set builders, applied from top to bottom.
