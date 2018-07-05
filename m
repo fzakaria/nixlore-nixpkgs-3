@@ -1,41 +1,32 @@
 From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] haskell: Generate attributes for boot packages first
-Date: Thu, 05 Jul 2018 13:41:22 +0000
-Message-ID: <43070.patch.d824a59efd8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] fixup! haskell: Split boot libraries into individual outputs
+Date: Thu, 05 Jul 2018 13:41:23 +0000
+Message-ID: <43070.patch.d01aed396346@nixpkgs.nixlore.dev>
 In-Reply-To: <43070@nixpkgs.nixlore.dev>
 References: <43070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43070/commits/d824a59efd8db9a4796e906b4ac80e6c0ed15ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43070/commits/d01aed396346b6a6d215deadee0d86d6cc09c5e6
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/make-package-set.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 0dae34baad93..5292de8959e5 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -158,7 +158,9 @@ let
-       '';
-     });
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index cb5e5f1b778b..693700db4d8f 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -7,6 +7,9 @@ self: super: {
+   # Use the latest LLVM.
+   inherit (pkgs) llvmPackages;
  
--in package-set { inherit pkgs stdenv callPackage; } self // {
-+in genAttrs (ghc.passthru.bootPackages or []) (name: ghc."${haskellLib.toOutputName name}") //
++  # Use to be a core-library, but no longer is since GHC 8.4.x.
++  hoopl = self.hoopl_3_10_2_2;
 +
-+   package-set { inherit pkgs stdenv callPackage; } self // {
+   doctest = dontCheck super.doctest_0_16_0;  # tests depend on very recent QuickCheck
+   hackage-db = super.hackage-db_2_0_1;
  
-     inherit mkDerivation callPackage haskellSrc2nix hackage2nix;
- 
-@@ -256,7 +258,6 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-         installPhase = "echo $nativeBuildInputs $buildInputs > $out";
-       });
- 
--  } // genAttrs (ghc.passthru.bootPackages or []) (name: ghc."${haskellLib.toOutputName name}") // {
-     ghc = ghc // {
-       withPackages = ghcWithPackages;
-       withHoogle = ghcWithHoogle;
