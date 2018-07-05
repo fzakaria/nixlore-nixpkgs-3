@@ -1,17 +1,31 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-web: 0.15.5 -> 0.15.6
-Date: Thu, 05 Jul 2018 19:47:21 +0000
-Message-ID: <42958.r134793936@nixpkgs.nixlore.dev>
-In-Reply-To: <42958@nixpkgs.nixlore.dev>
-References: <42958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 2.2.128100.0627 -> 2.2.128200.0702
+Date: Thu, 05 Jul 2018 19:53:00 +0000
+Message-ID: <42922.c402834229@nixpkgs.nixlore.dev>
+In-Reply-To: <42922@nixpkgs.nixlore.dev>
+References: <42922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42958#pullrequestreview-134793936
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42922#issuecomment-402834229
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42922&attempt_id=88d668b4-4b83-468d-97fd-781fb7ba417a)
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+The following builds were skipped because they don't evaluate on aarch64-linux: zoom-us
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
