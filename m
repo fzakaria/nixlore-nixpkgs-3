@@ -1,31 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vampire: enable parallel building
-Date: Thu, 05 Jul 2018 13:57:39 +0000
-Message-ID: <43071.patch.7353d8396d33@nixpkgs.nixlore.dev>
-In-Reply-To: <43071@nixpkgs.nixlore.dev>
-References: <43071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vampire: portability fixes
+Date: Thu, 05 Jul 2018 14:03:38 +0000
+Message-ID: <43071.rc200363649@nixpkgs.nixlore.dev>
+In-Reply-To: <43071.r134664171@nixpkgs.nixlore.dev>
+References: <43071@nixpkgs.nixlore.dev> <43071.r134664171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43071/commits/7353d8396d339d5e44759a0d647f0dd77ef055c0
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43071#discussion_r200363649
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/vampire/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/science/logic/vampire/fix-apple-cygwin-defines.patch b/pkgs/applications/science/logic/vampire/fix-apple-cygwin-defines.patch
+> @@ -0,0 +1,114 @@
+> [...]
+> +--- a/Minisat/utils/System.cc
+> ++++ b/Minisat/utils/System.cc
+> +@@ -85,7 +85,7 @@ double Minisat::memUsed() {
+> + double Minisat::memUsedPeak(bool) { return memUsed(); }
+> +
+> +
+> +-#elif defined(__APPLE__)
+> ++#elif defined(defined(__APPLE__))
 
-diff --git a/pkgs/applications/science/logic/vampire/default.nix b/pkgs/applications/science/logic/vampire/default.nix
-index 4f2154d2112e..e05839b2a143 100644
---- a/pkgs/applications/science/logic/vampire/default.nix
-+++ b/pkgs/applications/science/logic/vampire/default.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   fixupPhase = ''
-     rm -rf z3
-   '';
+Is this `defined(defined(...))` incantation intentional?
