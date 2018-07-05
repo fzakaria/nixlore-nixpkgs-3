@@ -1,31 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.70 -> 1.4.78
-Date: Wed, 04 Jul 2018 23:50:14 +0000
-Message-ID: <43053.c402573030@nixpkgs.nixlore.dev>
-In-Reply-To: <43053@nixpkgs.nixlore.dev>
-References: <43053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neo4j: Update module, make compatible with neo4j 3.4
+Date: Thu, 05 Jul 2018 00:02:55 +0000
+Message-ID: <42748.rc200211595@nixpkgs.nixlore.dev>
+In-Reply-To: <42748.rc200208687@nixpkgs.nixlore.dev>
+References: <42748@nixpkgs.nixlore.dev> <42748.rc200208687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43053#issuecomment-402573030
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42748#discussion_r200211595
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43053&attempt_id=e417f88a-5b00-4c02-9f2f-a7dcec93727e)
+> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+> @@ -36,114 +89,567 @@ let
+> [...]
+> -    };
+> +  config =
+> +    let
+> +      policyNameList = (attrNames cfg.ssl.policies);
+> +      validPolicyNameList = ["legacy"] ++ policyNameList;
+> +      validPolicyNameString = concatStringsSep ", " validPolicyNameList;
+> +
+> +      defaultDirectoriesList = builtins.filter (dir: dir.highestPrio >= 1500) (builtins.attrValues options.services.neo4j.directories);
 
-Attempted: aws-sdk-cpp
+Ah I got it, this is a fix:
+```diff
+diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+index bdf6f44dd1d..50c386ce9b6 100644
+--- a/nixos/modules/services/databases/neo4j.nix
++++ b/nixos/modules/services/databases/neo4j.nix
+@@ -567,11 +567,11 @@ in {
+       validPolicyNameList = ["legacy"] ++ policyNameList;
+       validPolicyNameString = concatStringsSep ", " validPolicyNameList;
+ 
+-      defaultDirectoriesList = builtins.filter (dir: dir.highestPrio >= 1500) (builtins.attrValues options.services.neo4j.directories);
++      defaultDirectoriesList = builtins.filter (dir: isOption dir && dir.highestPrio >= 1500) (builtins.attrValues options.services.neo4j.directories);
+       certDirIsDefault = options.services.neo4j.directories.certificates.highestPrio >= 1500;
+       defaultPoliciesList =
+         if !certDirIsDefault then []
+-        else builtins.filter (pol: pol.baseDirectory.highestPrio >= 1500) (builtins.attrValues options.services.neo4j.ssl.policies);
++        else builtins.filter (pol: isOption pol && pol.baseDirectory.highestPrio >= 1500) (builtins.attrValues options.services.neo4j.ssl.policies);
+     in
+ 
+     mkIf cfg.enable {
+```
 
-Partial log (click to expand)
-```
-[ 60%] Building CXX object aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/source/model/VpnConnectionOptions.cpp.o
-[ 60%] Building CXX object aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/source/model/VpnConnectionOptionsSpecification.cpp.o
-[ 60%] Building CXX object aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/source/model/VpnConnection.cpp.o
-[ 60%] Building CXX object aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/source/model/VpcTenancy.cpp.o
-[ 60%] Building CXX object aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/source/model/VpcState.cpp.o
-[ 60%] Linking CXX shared library libaws-cpp-sdk-ec2.so
-[ 60%] Built target aws-cpp-sdk-ec2
-make: *** [Makefile:130: all] Error 2
-builder for '/nix/store/r61yh89pyj8yri4gqrdvyyxmfnfxvbap-aws-sdk-cpp-1.4.78.drv' failed with exit code 2
-error: build of '/nix/store/r61yh89pyj8yri4gqrdvyyxmfnfxvbap-aws-sdk-cpp-1.4.78.drv' failed
-```
+The reason for this is that `options.services.neo4j.directories` actually also includes a value for `_definedNames`, which is a list used by the module system probably, only just now realized this, sorry! The fix just makes sure that all values are options via `isOption`.
