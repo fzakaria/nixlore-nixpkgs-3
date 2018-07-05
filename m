@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 0.99.1 -> 0.99.2
-Date: Thu, 05 Jul 2018 18:34:00 +0000
-Message-ID: <43011.merged.1530815640@nixpkgs.nixlore.dev>
-In-Reply-To: <43011@nixpkgs.nixlore.dev>
-References: <43011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Darwin stdenv tweaks
+Date: Thu, 05 Jul 2018 18:34:55 +0000
+Message-ID: <43040.merged.1530815695@nixpkgs.nixlore.dev>
+In-Reply-To: <43040@nixpkgs.nixlore.dev>
+References: <43040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43011
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43040
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9655e1a134ad492f8664c86514552eb1a6fb6489.
+Merged into staging as f513d580b06c37ef516a9af18f68b7567e6a05fe.
