@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Josm 13996
-Date: Thu, 05 Jul 2018 16:41:27 +0000
-Message-ID: <43075.c402783198@nixpkgs.nixlore.dev>
-In-Reply-To: <43075@nixpkgs.nixlore.dev>
-References: <43075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.10.1 -> 0.11.2
+Date: Thu, 05 Jul 2018 16:41:28 +0000
+Message-ID: <43076.c402783203@nixpkgs.nixlore.dev>
+In-Reply-To: <43076@nixpkgs.nixlore.dev>
+References: <43076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43075#issuecomment-402783198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43076#issuecomment-402783203
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43075&attempt_id=64332ed6-00f6-4990-8573-54c008cafcc5)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43076&attempt_id=72062fc3-5bb0-410b-8d57-fd4fced3645b)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: josm
+Attempted: kitty
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2/lib/kitty/kitty/glfw-x11.so
+shrinking /nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2/lib/kitty/kitty/fast_data_types.so
+shrinking /nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2/bin/.kitty-wrapped
+gzipping man pages under /nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2/lib  /nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2/bin
+patching script interpreter paths in /nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2
+/nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2/lib/kitty/kitty/launcher/kitty: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/pz8nl4cnppd3p1cykshcb40mqxjd5yvy-python3-3.6.5/bin/python3"
+checking for references to /build in /nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2...
+/nix/store/13r0fr3lhy7ivradwrdgp86v74lawng9-kitty-0.11.2
 ```
