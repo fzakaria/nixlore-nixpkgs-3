@@ -1,39 +1,33 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/88] linux: 4.18-rc2 -> 4.18-rc3
-Date: Thu, 05 Jul 2018 21:58:25 +0000
-Message-ID: <43088.patch.37066b2aa564@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/88] linux-hardened: Adjust config for 4.17.4
+Date: Thu, 05 Jul 2018 21:58:26 +0000
+Message-ID: <43088.patch.a4d56d0635fc@nixpkgs.nixlore.dev>
 In-Reply-To: <43088@nixpkgs.nixlore.dev>
 References: <43088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/37066b2aa564caf2bb884c34e4673baba6c7e855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/a4d56d0635fc372288b405c5d7d501a60d1a2512
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened-config.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 5e8059bb4655..4af7647a1a5c 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, hostPlatform, fetchurl, perl, buildLinux, libelf, utillinux, ... } @ args:
+diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
+index 5ae128741129..7e277617b61a 100644
+--- a/pkgs/os-specific/linux/kernel/hardened-config.nix
++++ b/pkgs/os-specific/linux/kernel/hardened-config.nix
+@@ -28,7 +28,9 @@ ${optionalString (stdenv.platform.kernelArch == "x86_64") ''
+   # Reduce attack surface by disabling various emulations
+   IA32_EMULATION n
+   X86_X32 n
+-  MODIFY_LDT_SYSCALL? n
++  ${optionalString (versionOlder version "4.17") ''
++    MODIFY_LDT_SYSCALL? n
++  ''}
  
- buildLinux (args // rec {
--  version = "4.18-rc2";
--  modDirVersion = "4.18.0-rc2";
-+  version = "4.18-rc3";
-+  modDirVersion = "4.18.0-rc3";
-   extraMeta.branch = "4.18";
+   VMAP_STACK y # Catch kernel stack overflows
  
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "04vflzj14wvvkj3lsbabsw0239y58cdd8g5kciqz1ydhdlgifpza";
-+    sha256 = "1kr9bhvcdp792micjmhl2hwhs5iid1srb4ia8hm4cpy1lnzdgrih";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
