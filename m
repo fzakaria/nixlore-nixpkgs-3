@@ -1,43 +1,32 @@
-From: "SLNOS" <anonymous@wired>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/88] tor-browser: 52.8.1esr-7.5-1 -> 52.9.0esr-7.5-2
-Date: Thu, 05 Jul 2018 21:57:40 +0000
-Message-ID: <43088.patch.3b7d8d83e87e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/88] toxvpn: use default libtoxcore
+Date: Thu, 05 Jul 2018 21:57:41 +0000
+Message-ID: <43088.patch.df17074db7a1@nixpkgs.nixlore.dev>
 In-Reply-To: <43088@nixpkgs.nixlore.dev>
 References: <43088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/3b7d8d83e87e82f1976e04109528bc47709903ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/df17074db7a1aa348e2ff0d8802a260bb3f3d04c
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As it works fine with it.
 ---
- .../applications/networking/browsers/firefox/packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index f49bfa963189..2c11fb27232f 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -145,16 +145,16 @@ in rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e682d268f372..7356f255dd93 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5410,7 +5410,7 @@ with pkgs;
  
-   tor-browser-7-5 = common (rec {
-     pname = "tor-browser";
--    version = "7.5.5";
-+    version = "7.5.6";
-     isTorBrowserLike = true;
+   torsocks = callPackage ../tools/security/tor/torsocks.nix { };
  
-     # FIXME: fetchFromGitHub is not ideal, unpacked source is >900Mb
-     src = fetchFromGitHub {
-       owner = "SLNOS";
-       repo  = "tor-browser";
--      # branch "tor-browser-52.8.1esr-7.5-1-slnos"
--      rev   = "08e246847f0ccbee42f61d9449344d461c886cf1";
--      sha256 = "023k7427g2hqkpdsw1h384djlyy6jyidpssrrwzbs3qv4s13slah";
-+      # branch "tor-browser-52.9.0esr-7.5-2-slnos"
-+      rev   = "95bb92d552876a1f4260edf68fda5faa3eb36ad8";
-+      sha256 = "1ykn3yg4s36g2cpzxbz7s995c33ij8kgyvghx38z4i8siaqxdddy";
-     };
+-  toxvpn = callPackage ../tools/networking/toxvpn { libtoxcore = libtoxcore_0_1; };
++  toxvpn = callPackage ../tools/networking/toxvpn { };
  
-     patches = nixpkgsPatches;
+   tpmmanager = callPackage ../applications/misc/tpmmanager { };
+ 
