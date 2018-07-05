@@ -1,36 +1,35 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] josm: 13878 -> 13996
-Date: Thu, 05 Jul 2018 16:16:21 +0000
-Message-ID: <43075.patch.4627f78e12fb@nixpkgs.nixlore.dev>
-In-Reply-To: <43075@nixpkgs.nixlore.dev>
-References: <43075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.10.1 -> 0.11.2
+Date: Thu, 05 Jul 2018 16:22:53 +0000
+Message-ID: <43076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43075/commits/4627f78e12fbe97f5e9d787a5aaceb51719ed12a
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43076
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/josm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Version bump!
 
-diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-index c88115cdca19..97b60080365f 100644
---- a/pkgs/applications/misc/josm/default.nix
-+++ b/pkgs/applications/misc/josm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "josm-${version}";
--  version = "13878";
-+  version = "13996";
- 
-   src = fetchurl {
-     url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--    sha256 = "0f8cbzlrlyq8awhzgbjvsljih19s8dzxhhwb4h2dfiakv1rl6vvx";
-+    sha256 = "1j98wxw84f5rf3finr38bkr1sh9ckah8pmhmxyhmcw2rxf1mv9bf";
-   };
- 
-   buildInputs = [ jre10 makeWrapper ];
+https://sw.kovidgoyal.net/kitty/changelog.html
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+In order to test on my 18.03-based NixOS machine I had to also pull in glibcLocales from master;
+this is the same issue we're seeing everywhere but here instead of warning causes error.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43076
+base-commit: 67986382e42c444a1f49b9ac8f69754c750f3a05
