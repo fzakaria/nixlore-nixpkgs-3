@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibutils: 6.5 -> 6.6
-Date: Thu, 05 Jul 2018 00:45:16 +0000
-Message-ID: <43055.c402577182@nixpkgs.nixlore.dev>
-In-Reply-To: <43055@nixpkgs.nixlore.dev>
-References: <43055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-closure: needs build system mkdir and jq
+Date: Thu, 05 Jul 2018 01:03:18 +0000
+Message-ID: <42794.rc200214653@nixpkgs.nixlore.dev>
+In-Reply-To: <42794.rc199855579@nixpkgs.nixlore.dev>
+References: <42794@nixpkgs.nixlore.dev> <42794.rc199855579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43055#issuecomment-402577182
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42794#discussion_r200214653
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43055&attempt_id=7546b801-e547-4220-aa00-57d7c072fc8d)
+> diff --git a/pkgs/build-support/closure-info.nix b/pkgs/build-support/closure-info.nix
+> @@ -4,7 +4,7 @@
+>  # "nix-store --load-db" and "nix-store --register-validity
+>  # --hash-given".
+>  
+> -{ stdenv, coreutils, jq }:
+> +{ stdenv, coreutils, jq, buildPackages }:
 
-Attempted: bibutils
+If we were to do
+```
+nativeBuildInputs = [ jq, coreutils];
+```
 
-Partial log (click to expand)
-```
-shrinking /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6/bin/med2xml
-shrinking /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6/bin/copac2xml
-shrinking /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6/bin/xml2isi
-shrinking /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6/bin/ebi2xml
-shrinking /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6/bin/nbib2xml
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6/lib  /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6/bin
-patching script interpreter paths in /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6
-checking for references to /build in /nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6...
-/nix/store/r30wckh6l8mskavjisn9ai663yzgjs8d-bibutils-6.6
-```
+it would indeed happen automatically, due to the very magical and aweful "`callPackage` + `mkDerivation` splicing" we do. Without that, however, one needs use pick `buildPackages` by hand.
