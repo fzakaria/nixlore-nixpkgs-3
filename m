@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-du: 0.1.2 -> 0.2.0
-Date: Thu, 05 Jul 2018 12:45:46 +0000
-Message-ID: <42395.c402710022@nixpkgs.nixlore.dev>
-In-Reply-To: <42395@nixpkgs.nixlore.dev>
-References: <42395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autorandr: make default target in systemd service configurable
+Date: Thu, 05 Jul 2018 12:54:43 +0000
+Message-ID: <42398.c402712289@nixpkgs.nixlore.dev>
+In-Reply-To: <42398@nixpkgs.nixlore.dev>
+References: <42398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42395#issuecomment-402710022
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42398#issuecomment-402712289
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I set `doCheck=false`. I have set up travis on my repo so I am pretty confident nix-du is functional.
+Awesome, looks much better, have you tested it?
