@@ -1,20 +1,19 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: seafile-client 6.1.8 fails to build
-Date: Thu, 05 Jul 2018 05:27:38 +0000
-Message-ID: <42772.c402610001@nixpkgs.nixlore.dev>
-In-Reply-To: <42772@nixpkgs.nixlore.dev>
-References: <42772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ispc: llvm_4 -> llvm_6, fix luxcorerender
+Date: Thu, 05 Jul 2018 05:39:50 +0000
+Message-ID: <42977.r134512661@nixpkgs.nixlore.dev>
+In-Reply-To: <42977@nixpkgs.nixlore.dev>
+References: <42977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42772#issuecomment-402610001
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42977#pullrequestreview-134512661
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Qt 5.11.1, the `QT5_USE_MODULES` error is gone, but the current version is still incompatible with Qt 5.11.x:
-```
-In file included from src/ui/private-share-dialog.cpp:12:0:
-src/ui/private-share-dialog.h:117:36: error: invalid use of incomplete type 'class QHeaderView'
- class SharedItemsHeadView : public QHeaderView
-```
+Approved.
+
+I know little about this, but the diff seems fine. LGTM.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
