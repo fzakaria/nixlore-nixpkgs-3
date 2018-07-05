@@ -1,42 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [RFC] add ability to merge structured configs
-Date: Thu, 05 Jul 2018 06:12:17 +0000
-Message-ID: <42838.c402616438@nixpkgs.nixlore.dev>
-In-Reply-To: <42838@nixpkgs.nixlore.dev>
-References: <42838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackaes.grpcio-tools: init at 1.13.0
+Date: Thu, 05 Jul 2018 06:22:12 +0000
+Message-ID: <43022.c402617960@nixpkgs.nixlore.dev>
+In-Reply-To: <43022@nixpkgs.nixlore.dev>
+References: <43022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42838#issuecomment-402616438
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43022#issuecomment-402617960
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg thanks for reviewing/merging the structured config PR \o/
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43022&attempt_id=202f5486-2175-4d04-9697-9ae20cbb4047)
 
-Being able to specify required config for packages was one of the motivation. I would love some feedback on how to best achieve this since the current way is not practical aka:
-```
-openvswitch = stdenv.mkDerivation {
-....
-  passthru.kernelExtraConfig = with import ../../../../lib/kernel.nix { inherit (kernel) version; lib = stdenv.lib; }; {
-    OPENVSWITCH  = whenAtLeast "2.0" yes;
-  };
-}
-```
-I moved the version dependant filters `whenAtLeast` etc.. out of lib/kernel.nix so that lib/kernel.nix can be imported by lib/default.nix. This replaces `with import ../../../../lib/kernel.nix { inherit (kernel) version; lib = stdenv.lib; };` with `with import lib.kernel;` but I am still stuck with
-`  passthru.kernelExtraConfig = { OPENVSWITCH  = yes; }`
+Attempted: python2.pkgs.grpcio-tools, python3.pkgs.grpcio-tools
 
-The problem is that if we just pass it like this
+Partial log (click to expand)
 ```
-  my_lenovo_kernel = prev.linux_latest.override({
-    structuredExtraConfig = prev.pkgs.openvswitch.passthru.kernelExtraConfig;
-})
+/build/grpcio-tools-1.13.0
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mzgqaaz6hw0cisyappxjhjl8bj5hw16q-python3.6-grpcio-tools-1.13.0
+shrinking /nix/store/mzgqaaz6hw0cisyappxjhjl8bj5hw16q-python3.6-grpcio-tools-1.13.0/lib/python3.6/site-packages/grpc_tools/_protoc_compiler.cpython-36m-x86_64-linux-gnu.so
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mzgqaaz6hw0cisyappxjhjl8bj5hw16q-python3.6-grpcio-tools-1.13.0/lib
+patching script interpreter paths in /nix/store/mzgqaaz6hw0cisyappxjhjl8bj5hw16q-python3.6-grpcio-tools-1.13.0
+checking for references to /build in /nix/store/mzgqaaz6hw0cisyappxjhjl8bj5hw16q-python3.6-grpcio-tools-1.13.0...
+/nix/store/f5nbfl1qc3p15pyccsfnq886zsb8y47b-python2.7-grpcio-tools-1.13.0
+/nix/store/mzgqaaz6hw0cisyappxjhjl8bj5hw16q-python3.6-grpcio-tools-1.13.0
 ```
-it erases conditions (e.g.,  `whenAtLeast` ) in common-config.nix such as 
-`OPENVSWITCH  = optional whenAtLeast "3.4" yes;`
-
- I wonder if it wouldn't be better to have packages define a list of config items like `passthru.kernelExtraConfig  = [ OPENVSWITCH ];`and have the kernel config logic enable these the common-config.nix (strip the optional for instance) ?
-
-To sum up, the best interface would be IMO to have in common-config.nix
-`OPENVSWITCH  = optional whenAtLeast "3.4" no;` 
-and find some way to turn this into `OPENVSWITCH  = whenAtLeast "3.4" yes;` when building my_lenovo_kernel (cf previous example).
