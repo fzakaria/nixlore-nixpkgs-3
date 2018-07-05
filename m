@@ -1,25 +1,15 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: fix build to use compatible boost version
-Date: Thu, 05 Jul 2018 06:18:24 +0000
-Message-ID: <42383.rc200242318@nixpkgs.nixlore.dev>
-In-Reply-To: <42383.rc200235688@nixpkgs.nixlore.dev>
-References: <42383@nixpkgs.nixlore.dev> <42383.rc200235688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autorandr: make default target in systemd service configurable
+Date: Thu, 05 Jul 2018 11:45:13 +0000
+Message-ID: <42398.c402695921@nixpkgs.nixlore.dev>
+In-Reply-To: <42398@nixpkgs.nixlore.dev>
+References: <42398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42383#discussion_r200242318
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42398#issuecomment-402695921
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17979,7 +17979,9 @@ with pkgs;
->  
->    rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 { };
->  
-> -  rstudio = libsForQt5.callPackage ../applications/editors/rstudio { };
-> +  rstudio = libsForQt5.callPackage ../applications/editors/rstudio {
-> +    boost = boost166;
-> +  };
-
-Thanks, much clearer.
+@Infinisil done, would you mind having another look at it? :smile:
