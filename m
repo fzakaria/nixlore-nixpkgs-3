@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libdigidoc, libdigidocpp, qdigidoc updates
-Date: Thu, 05 Jul 2018 13:01:53 +0000
-Message-ID: <43068.c402714259@nixpkgs.nixlore.dev>
-In-Reply-To: <43068@nixpkgs.nixlore.dev>
-References: <43068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termtosvg: init at 0.3.0
+Date: Thu, 05 Jul 2018 13:04:40 +0000
+Message-ID: <43069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43068#issuecomment-402714259
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43069
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43068&attempt_id=409124d5-7c80-4105-86cb-f40efdd66727)
+###### Motivation for this change
 
-Attempted: libdigidoc, libdigidocpp, qdigidoc
+`termtosvg` makes screencasts and writes them into a SVG file. The app
+can be used on CLI entirely.
 
-Partial log (click to expand)
-```
-    Ignored 15 untranslated source text(s)
-[ 78%] Generating qrc_tr.cpp
-[ 79%] Generating qrc_TSL.cpp
-RCC: Error in '/build/qdigidoc/build/client/TSL.qrc': Cannot find file 'EE.xml'
-make[2]: *** [client/CMakeFiles/qdigidocclient.dir/build.make:87: client/qrc_TSL.cpp] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [CMakeFiles/Makefile2:468: client/CMakeFiles/qdigidocclient.dir/all] Error 2
-make: *** [Makefile:130: all] Error 2
-builder for '/nix/store/g51din4c9qs8hwqalacm44js65vg0wx8-qdigidoc-3.13.6.drv' failed with exit code 2
-error: build of '/nix/store/g51din4c9qs8hwqalacm44js65vg0wx8-qdigidoc-3.13.6.drv' failed
-```
+Closes #42921
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43069
+base-commit: 77153c4cdb6e00f7094ea62ca29effff0bd225d4
