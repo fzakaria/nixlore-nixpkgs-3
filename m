@@ -1,32 +1,31 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "ldesgoui" <ldesgoui@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/88] toxvpn: use default libtoxcore
-Date: Thu, 05 Jul 2018 21:57:41 +0000
-Message-ID: <43088.patch.df17074db7a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/88] murmur: prevent silent launch failure
+Date: Thu, 05 Jul 2018 21:57:42 +0000
+Message-ID: <43088.patch.16a46139d30e@nixpkgs.nixlore.dev>
 In-Reply-To: <43088@nixpkgs.nixlore.dev>
 References: <43088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/df17074db7a1aa348e2ff0d8802a260bb3f3d04c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/16a46139d30ec7e6c1ea93db819e52b3d12988d0
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As it works fine with it.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ nixos/modules/services/networking/murmur.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e682d268f372..7356f255dd93 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5410,7 +5410,7 @@ with pkgs;
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index 873d62dbf341..266974ac5408 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -248,7 +248,7 @@ in
+     systemd.services.murmur = {
+       description = "Murmur Chat Service";
+       wantedBy    = [ "multi-user.target" ];
+-      after       = [ "network.target "];
++      after       = [ "network-online.target "];
  
-   torsocks = callPackage ../tools/security/tor/torsocks.nix { };
- 
--  toxvpn = callPackage ../tools/networking/toxvpn { libtoxcore = libtoxcore_0_1; };
-+  toxvpn = callPackage ../tools/networking/toxvpn { };
- 
-   tpmmanager = callPackage ../applications/misc/tpmmanager { };
- 
+       serviceConfig = {
+         Type      = "forking";
