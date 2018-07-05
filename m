@@ -1,90 +1,34 @@
 From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fixup! haskell: Split boot libraries into individual outputs
-Date: Thu, 05 Jul 2018 13:41:25 +0000
-Message-ID: <43070.patch.beceeb74f5e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] fixup! haskell: Split boot libraries into individual outputs
+Date: Thu, 05 Jul 2018 13:41:26 +0000
+Message-ID: <43070.patch.b17b3b6d6dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <43070@nixpkgs.nixlore.dev>
 References: <43070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43070/commits/beceeb74f5e0e50bebd1037e42ce0629e0160a18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43070/commits/b17b3b6d6dfe850cad90ffc50792a59a66b1287e
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/7.10.3.nix | 3 +--
- pkgs/development/compilers/ghc/8.0.2.nix  | 3 +--
- pkgs/development/compilers/ghc/8.2.2.nix  | 3 +--
- pkgs/development/compilers/ghc/8.4.3.nix  | 3 +--
- pkgs/development/compilers/ghc/8.6.1.nix  | 1 +
- 5 files changed, 5 insertions(+), 8 deletions(-)
+ pkgs/development/haskell-modules/make-package-set.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/7.10.3.nix b/pkgs/development/compilers/ghc/7.10.3.nix
-index 37f34f588054..e39cc80c8218 100644
---- a/pkgs/development/compilers/ghc/7.10.3.nix
-+++ b/pkgs/development/compilers/ghc/7.10.3.nix
-@@ -194,8 +194,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 5292de8959e5..0fccf832819c 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -158,7 +158,10 @@ let
+       '';
+     });
  
-   passthru = {
-     inherit bootPackages;
--    inherit bootPkgs;
--    inherit targetPrefix;
-+    inherit bootPkgs targetPrefix;
+-in genAttrs (ghc.passthru.bootPackages or []) (name: ghc."${haskellLib.toOutputName name}") //
++  extractBootPackage = ghc: name:
++    ghc."${haskellLib.toOutputName name}" // { isHaskellLibrary = true; };
++
++in genAttrs (ghc.bootPackages or []) (extractBootPackage ghc) //
  
-     inherit llvmPackages;
-     inherit enableShared;
-diff --git a/pkgs/development/compilers/ghc/8.0.2.nix b/pkgs/development/compilers/ghc/8.0.2.nix
-index aa9c9f3cc72c..9216607e8290 100644
---- a/pkgs/development/compilers/ghc/8.0.2.nix
-+++ b/pkgs/development/compilers/ghc/8.0.2.nix
-@@ -201,8 +201,7 @@ stdenv.mkDerivation rec {
+    package-set { inherit pkgs stdenv callPackage; } self // {
  
-   passthru = {
-     inherit bootPackages;
--    inherit bootPkgs;
--    inherit targetPrefix;
-+    inherit bootPkgs targetPrefix;
- 
-     inherit llvmPackages;
-     inherit enableShared;
-diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-index d8b3f613e1eb..7484778e9d81 100644
---- a/pkgs/development/compilers/ghc/8.2.2.nix
-+++ b/pkgs/development/compilers/ghc/8.2.2.nix
-@@ -242,8 +242,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     inherit bootPackages;
--    inherit bootPkgs;
--    inherit targetPrefix;
-+    inherit bootPkgs targetPrefix;
- 
-     inherit llvmPackages;
-     inherit enableShared;
-diff --git a/pkgs/development/compilers/ghc/8.4.3.nix b/pkgs/development/compilers/ghc/8.4.3.nix
-index ea6bb9a758fb..1421efaefdbd 100644
---- a/pkgs/development/compilers/ghc/8.4.3.nix
-+++ b/pkgs/development/compilers/ghc/8.4.3.nix
-@@ -215,8 +215,7 @@ stdenv.mkDerivation (rec {
- 
-   passthru = {
-     inherit bootPackages;
--    inherit bootPkgs;
--    inherit targetPrefix;
-+    inherit bootPkgs targetPrefix;
- 
-     inherit llvmPackages;
-     inherit enableShared;
-diff --git a/pkgs/development/compilers/ghc/8.6.1.nix b/pkgs/development/compilers/ghc/8.6.1.nix
-index 07b28cb1c8a4..7fc075498fd6 100644
---- a/pkgs/development/compilers/ghc/8.6.1.nix
-+++ b/pkgs/development/compilers/ghc/8.6.1.nix
-@@ -208,6 +208,7 @@ stdenv.mkDerivation (rec {
-   '';
- 
-   passthru = {
-+    inherit bootPackages;
-     inherit bootPkgs targetPrefix;
- 
-     inherit llvmPackages;
