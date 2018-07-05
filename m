@@ -1,19 +1,19 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: antimony fails to build
-Date: Thu, 05 Jul 2018 14:10:20 +0000
-Message-ID: <42811.c402734914@nixpkgs.nixlore.dev>
-In-Reply-To: <42811@nixpkgs.nixlore.dev>
-References: <42811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: add option to use nix output hash as tag
+Date: Thu, 05 Jul 2018 14:16:06 +0000
+Message-ID: <42781.c402736825@nixpkgs.nixlore.dev>
+In-Reply-To: <42781@nixpkgs.nixlore.dev>
+References: <42781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42811#issuecomment-402734914
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42781#issuecomment-402736825
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've bisected this back to https://github.com/NixOS/nixpkgs/commit/75e78eda1fd85ac7306acfe597eb5f55b7f60a55
+Referring to the output hash by string splitting in bash seems kind of wrong. I could have sworn there was a builtin or library function that already does that, but I couldn’t find anything.
 
-@ttuegel can you speak as to how we can fix this?
+> I don't mind if we break backward-compatibility so it could happen if tag is null
 
-While bisecting, I've noticed that even before this build failure started happening, startup stopped working with not finding `xcb` ... bisecting that one, now.
+I’d prefer that, combined with good function docs.
