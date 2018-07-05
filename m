@@ -1,21 +1,31 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: owncloud-client-2.4.1 fails to build: Unknown CMake command "qt5_use_modules".
-Date: Thu, 05 Jul 2018 00:23:38 +0000
-Message-ID: <43025.c402575527@nixpkgs.nixlore.dev>
-In-Reply-To: <43025@nixpkgs.nixlore.dev>
-References: <43025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.70 -> 1.4.78
+Date: Thu, 05 Jul 2018 00:33:32 +0000
+Message-ID: <43053.c402576268@nixpkgs.nixlore.dev>
+In-Reply-To: <43053@nixpkgs.nixlore.dev>
+References: <43053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43025#issuecomment-402575527
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43053#issuecomment-402576268
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turion I experienced this with `nextcloud-client` too.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43053&attempt_id=15accdc8-b6c6-489f-896a-135de092363f)
 
-This is due to `qt5_use_modules` being deprecated in QT 5.11.
+Attempted: aws-sdk-cpp
 
-Discussion (and patches) here: https://github.com/nextcloud/desktop/issues/235
-
-In the meantime, I'm just building it from master: https://github.com/eqyiel/dotfiles/blob/master/nix/.config/nixpkgs/packages/nextcloud-client/default.nix
+Partial log (click to expand)
+```
+[  9%] Building CXX object aws-cpp-sdk-cloudformation/CMakeFiles/aws-cpp-sdk-cloudformation.dir/source/model/AccountGateStatus.cpp.o
+[  9%] Building CXX object aws-cpp-sdk-cloudformation/CMakeFiles/aws-cpp-sdk-cloudformation.dir/source/model/AccountLimit.cpp.o
+[  9%] Building CXX object aws-cpp-sdk-cloudformation/CMakeFiles/aws-cpp-sdk-cloudformation.dir/source/model/CancelUpdateStackRequest.cpp.o
+[  9%] Building CXX object aws-cpp-sdk-cloudformation/CMakeFiles/aws-cpp-sdk-cloudformation.dir/source/model/Capability.cpp.o
+[  9%] Building CXX object aws-cpp-sdk-cloudformation/CMakeFiles/aws-cpp-sdk-cloudformation.dir/source/model/Change.cpp.o
+[  9%] Building CXX object aws-cpp-sdk-cloudformation/CMakeFiles/aws-cpp-sdk-cloudformation.dir/source/model/ChangeAction.cpp.o
+[  9%] Building CXX object aws-cpp-sdk-cloudformation/CMakeFiles/aws-cpp-sdk-cloudformation.dir/source/model/ChangeSetStatus.cpp.o
+[  9%] Building CXX object aws-cpp-sdk-cloudformation/CMakeFiles/aws-cpp-sdk-cloudformation.dir/source/model/ChangeSetSummary.cpp.o
+building of '/nix/store/2plvlsl9s2v8vcq5mfsi1cg83a75qly6-aws-sdk-cpp-1.4.78.drv' timed out after 1800 seconds
+[31;1merror:[0m build of '/nix/store/2plvlsl9s2v8vcq5mfsi1cg83a75qly6-aws-sdk-cpp-1.4.78.drv' failed
+```
