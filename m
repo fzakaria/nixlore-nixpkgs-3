@@ -1,65 +1,60 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] apktool: use wrapCommand
-Date: Thu, 05 Jul 2018 15:56:32 +0000
-Message-ID: <43074.patch.cb6f5bdd4ee5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] grepm: use wrapCommand
+Date: Thu, 05 Jul 2018 15:56:33 +0000
+Message-ID: <43074.patch.612e70215996@nixpkgs.nixlore.dev>
 In-Reply-To: <43074@nixpkgs.nixlore.dev>
 References: <43074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43074/commits/cb6f5bdd4ee56a3b3176fe4968ce8b851a40fd05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43074/commits/612e70215996cc52952ab9df39350670e13690c4
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/apktool/default.nix | 32 +++++++---------------
- 1 file changed, 10 insertions(+), 22 deletions(-)
+ pkgs/applications/search/grepm/default.nix | 29 ++++++----------------
+ 1 file changed, 8 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/tools/apktool/default.nix b/pkgs/development/tools/apktool/default.nix
-index 91caf0348a4e..437959be1698 100644
---- a/pkgs/development/tools/apktool/default.nix
-+++ b/pkgs/development/tools/apktool/default.nix
-@@ -1,32 +1,20 @@
--{ stdenv, fetchurl, makeWrapper, jre, buildTools }:
-+{ wrapCommand, fetchurl, jre, buildTools, lib }:
- 
--stdenv.mkDerivation rec {
--  name = "apktool-${version}";
--  version = "2.3.3";
+diff --git a/pkgs/applications/search/grepm/default.nix b/pkgs/applications/search/grepm/default.nix
+index 99c149b79d9d..81ca2b056334 100644
+--- a/pkgs/applications/search/grepm/default.nix
++++ b/pkgs/applications/search/grepm/default.nix
+@@ -1,29 +1,16 @@
+-{ stdenv, fetchurl, perlPackages, mutt }:
 -
--  src = fetchurl {
+-stdenv.mkDerivation rec {
+-  name = "grepm-${version}";
+-  version = "0.6";
++{ wrapCommand, bash, fetchurl, perlPackages, mutt, lib }:
+ 
 +let
-+  jar = fetchurl {
-     urls = [
-       "https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_${version}.jar"
-       "https://github.com/iBotPeaches/Apktool/releases/download/v${version}/apktool_${version}.jar"
-     ];
-     sha256 = "1wjpn1wxg8fid2mch5ili35xqvasa3pk8h1xaiygw5idpxh3cm0f";
+   src = fetchurl {
+     url = "http://www.barsnick.net/sw/grepm";
+     sha256 = "0ppprhfw06779hz1b10qvq62gsw73shccsav982dyi6xmqb6jqji";
    };
 -
 -  phases = [ "installPhase" ];
 -
--  nativeBuildInputs = [ makeWrapper ];
--
--  sourceRoot = ".";
+-  buildInputs = [ perlPackages.grepmail mutt ];
 -
 -  installPhase = ''
--    install -D ${src} "$out/libexec/apktool/apktool.jar"
--    mkdir -p "$out/bin"
--    makeWrapper "${jre}/bin/java" "$out/bin/apktool" \
--        --add-flags "-jar $out/libexec/apktool/apktool.jar" \
--        --prefix PATH : "${buildTools}/build-tools/25.0.1/"
+-    mkdir -p $out/bin
+-    cp -a $src $out/bin/grepm
+-    chmod +x $out/bin/grepm
+-    sed -i \
+-      -e "s:^grepmail:${perlPackages.grepmail}/bin/grepmail:" \
+-      -e "s:^\( *\)mutt:\1${mutt}/bin/mutt:" \
+-      $out/bin/grepm
 -  '';
--
+-  
 -  meta = with stdenv.lib; {
-+  version = "2.3.3";
-+in wrapCommand "apktool" {
-+  inherit version;
-+  executable = "${jre}/bin/java";
-+  makeWrapperArgs = ["--add-flags -jar" "--add-flags ${jar}"
-+                     "--prefix PATH : ${buildTools}/build-tools/25.0.1"];
++in wrapCommand "grepm" {
++  version = "0.6";
++  executable = "${bash}/bin/bash";
++  makeWrapperArgs = [ "--add-flags ${src}"
++                      "--prefix PATH : ${lib.makeBinPath [perlPackages.grepmail mutt]}"];
 +  meta = with lib; {
-     description = "A tool for reverse engineering Android apk files";
-     homepage    = https://ibotpeaches.github.io/Apktool/;
-     license     = licenses.asl20;
+     description = "Wrapper for grepmail utilizing mutt";
+     homepage = http://www.barsnick.net/sw/grepm.html;
+     license = licenses.free;
