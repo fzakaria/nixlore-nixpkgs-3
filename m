@@ -1,210 +1,35 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 85/88] quiterss: 0.18.11 -> 0.18.12
-Date: Thu, 05 Jul 2018 21:58:52 +0000
-Message-ID: <43088.patch.a22d2a018d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 86/88] androidStudioPackages.{dev,canary}: 3.3.0.0 -> 3.3.0.1
+Date: Thu, 05 Jul 2018 21:58:53 +0000
+Message-ID: <43088.patch.d12e7b8d1760@nixpkgs.nixlore.dev>
 In-Reply-To: <43088@nixpkgs.nixlore.dev>
 References: <43088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/a22d2a018d5251d7c28f1e46dabd7a67a801bbe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43088/commits/d12e7b8d17608bb4415c197eb1c12593cd31b9d2
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0001-Revert-change-WebKit-602.1-c2f.patch | 157 ------------------
- .../newsreaders/quiterss/default.nix          |   9 +-
- 2 files changed, 2 insertions(+), 164 deletions(-)
- delete mode 100644 pkgs/applications/networking/newsreaders/quiterss/0001-Revert-change-WebKit-602.1-c2f.patch
+ pkgs/applications/editors/android-studio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/newsreaders/quiterss/0001-Revert-change-WebKit-602.1-c2f.patch b/pkgs/applications/networking/newsreaders/quiterss/0001-Revert-change-WebKit-602.1-c2f.patch
-deleted file mode 100644
-index d9b994d9b37c..000000000000
---- a/pkgs/applications/networking/newsreaders/quiterss/0001-Revert-change-WebKit-602.1-c2f.patch
-+++ /dev/null
-@@ -1,157 +0,0 @@
--Date: Wed, 6 Jun 2018 20:46:38 +0200
--
--This reverts commit eceda92a16f1f4e5c5b584acd745398571df2bd6.
-----
-- src/application/mainapplication.cpp |  3 ---
-- src/application/mainwindow.cpp      | 11 -----------
-- src/application/mainwindow.h        |  2 --
-- src/newstabwidget.cpp               |  6 +-----
-- src/newstabwidget.h                 |  2 +-
-- src/optionsdialog.cpp               |  2 --
-- src/webview/webpage.cpp             | 13 +------------
-- src/webview/webpage.h               |  3 ---
-- 8 files changed, 3 insertions(+), 39 deletions(-)
--
--diff --git a/src/application/mainapplication.cpp b/src/application/mainapplication.cpp
--index e93ec9c1..a5913bdf 100644
----- a/src/application/mainapplication.cpp
--+++ b/src/application/mainapplication.cpp
--@@ -566,9 +566,6 @@ void MainApplication::c2fLoadSettings()
--   settings.beginGroup("ClickToFlash");
--   c2fWhitelist_ = settings.value("whitelist", QStringList()).toStringList();
--   c2fEnabled_ = settings.value("enabled", true).toBool();
---#if QT_VERSION >= 0x050900
---  c2fEnabled_ = false;
---#endif
--   settings.endGroup();
-- }
-- 
--diff --git a/src/application/mainwindow.cpp b/src/application/mainwindow.cpp
--index 337a7c4e..42255d2c 100644
----- a/src/application/mainwindow.cpp
--+++ b/src/application/mainwindow.cpp
--@@ -8140,14 +8140,3 @@ void MainWindow::createBackup()
--     QFile::copy(settings.fileName(), backupFileName);
--   }
-- }
---
---void MainWindow::webViewFullScreen(bool on)
---{
---  setFullScreen();
---  feedsWidget_->setVisible(!on);
---  pushButtonNull_->setVisible(!on);
---  tabBarWidget_->setVisible(!on);
---  currentNewsTab->newsWidget_->setVisible(!on);
---  pushButtonNull_->setVisible(!on);
---  statusBar()->setVisible(!on);
---}
--diff --git a/src/application/mainwindow.h b/src/application/mainwindow.h
--index 995f96dc..93b75c11 100644
----- a/src/application/mainwindow.h
--+++ b/src/application/mainwindow.h
--@@ -271,8 +271,6 @@ public:
-- 
--   AdBlockIcon *adBlockIcon() { return adblockIcon_; }
-- 
---  void webViewFullScreen(bool on);
---
-- public slots:
--   void restoreFeedsOnStartUp();
--   void addFeed();
--diff --git a/src/newstabwidget.cpp b/src/newstabwidget.cpp
--index 77d74d3b..c6c130f7 100644
----- a/src/newstabwidget.cpp
--+++ b/src/newstabwidget.cpp
--@@ -1842,12 +1842,8 @@ void NewsTabWidget::loadNewspaper(int refresh)
--  *----------------------------------------------------------------------------*/
-- void NewsTabWidget::slotSetHtmlWebView(const QString &html, const QUrl &baseUrl)
-- {
---  QUrl url = baseUrl;
---#if QT_VERSION >= 0x050900
---  url.setScheme("");
---#endif
--   webView_->history()->setMaximumItemCount(0);
---  webView_->setHtml(html, url);
--+  webView_->setHtml(html, baseUrl);
--   webView_->history()->setMaximumItemCount(100);
-- }
-- 
--diff --git a/src/newstabwidget.h b/src/newstabwidget.h
--index 7f5c3957..8d1266ac 100644
----- a/src/newstabwidget.h
--+++ b/src/newstabwidget.h
--@@ -127,7 +127,6 @@ public:
--   QToolBar *newsToolBar_;
--   QSplitter *newsTabWidgetSplitter_;
-- 
---  QWidget *newsWidget_;
--   WebView *webView_;
--   QToolBar *webToolBar_;
--   LocationBar *locationBar_;
--@@ -199,6 +198,7 @@ private:
-- 
--   MainWindow *mainWindow_;
--   QSqlDatabase db_;
--+  QWidget *newsWidget_;
-- 
--   FeedsModel *feedsModel_;
--   FeedsProxyModel *feedsProxyModel_;
--diff --git a/src/optionsdialog.cpp b/src/optionsdialog.cpp
--index 73136dec..c082bc30 100644
----- a/src/optionsdialog.cpp
--+++ b/src/optionsdialog.cpp
--@@ -741,9 +741,7 @@ void OptionsDialog::createBrowserWidget()
--   browserWidget_ = new QTabWidget();
--   browserWidget_->addTab(generalBrowserWidget, tr("General"));
--   browserWidget_->addTab(historyBrowserWidget_, tr("History"));
---#if QT_VERSION < 0x050900
--   browserWidget_->addTab(click2FlashWidget_, tr("Click to Flash"));
---#endif
--   browserWidget_->addTab(downloadsWidget, tr("Downloads"));
-- }
-- 
--diff --git a/src/webview/webpage.cpp b/src/webview/webpage.cpp
--index 6401ec87..0254a167 100644
----- a/src/webview/webpage.cpp
--+++ b/src/webview/webpage.cpp
--@@ -51,10 +51,7 @@ WebPage::WebPage(QObject *parent)
--           this, SLOT(downloadRequested(QNetworkRequest)));
--   connect(this, SIGNAL(printRequested(QWebFrame*)),
--           mainApp->mainWindow(), SLOT(slotPrint(QWebFrame*)));
---#if QT_VERSION >= 0x050900
---  connect(this, SIGNAL(fullScreenRequested(QWebFullScreenRequest)),
---          this, SLOT(slotFullScreenRequested(QWebFullScreenRequest)));
---#endif
--+
--   livingPages_.append(this);
-- }
-- 
--@@ -286,11 +283,3 @@ void WebPage::cleanBlockedObjects()
--     mainFrame()->scrollToAnchor(mainFrame()->url().fragment());
--   }
-- }
---
---#if QT_VERSION >= 0x050900
---void WebPage::slotFullScreenRequested(QWebFullScreenRequest fullScreenRequest)
---{
---  fullScreenRequest.accept();
---  mainApp->mainWindow()->webViewFullScreen(fullScreenRequest.toggleOn());
---}
---#endif
--diff --git a/src/webview/webpage.h b/src/webview/webpage.h
--index 5c376c50..91e72758 100644
----- a/src/webview/webpage.h
--+++ b/src/webview/webpage.h
--@@ -68,9 +68,6 @@ private slots:
--   void downloadRequested(const QNetworkRequest &request);
--   void cleanBlockedObjects();
--   void urlChanged(const QUrl &url);
---#if QT_VERSION >= 0x050900
---  void slotFullScreenRequested(QWebFullScreenRequest fullScreenRequest);
---#endif
-- 
-- private:
--   NetworkManagerProxy *networkManagerProxy_;
---- 
--2.16.2
--
-diff --git a/pkgs/applications/networking/newsreaders/quiterss/default.nix b/pkgs/applications/networking/newsreaders/quiterss/default.nix
-index 6bd42183d038..6df0817070c2 100644
---- a/pkgs/applications/networking/newsreaders/quiterss/default.nix
-+++ b/pkgs/applications/networking/newsreaders/quiterss/default.nix
-@@ -4,20 +4,15 @@
- 
- stdenv.mkDerivation rec {
-   name = "quiterss-${version}";
--  version = "0.18.11";
-+  version = "0.18.12";
- 
-   src = fetchFromGitHub {
-     owner = "QuiteRSS";
-     repo = "quiterss";
-     rev = "${version}";
--    sha256 = "0n9byhibi2qpgrb7x08knvqnmyn5c7vm24cl6y3zcvz52pz8y2yc";
-+    sha256 = "0xav9qr8n6310636nfbgx4iix65fs3ya5rz2isxsf38bkjm7r3pa";
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index 2e82216b7e5d..ed18d34e4a9c 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -13,9 +13,9 @@ let
+     sha256Hash = "196yaswbxh2nd83gimjxr8ggr5xkdxq7n3xlh6ax73v59pj4hryq";
    };
- 
--  # Revert this commit until qt5.qtwebkit (currently an older version) from
--  # nixpkgs supports it (the commit states WebKit 602.1 while the current
--  # version in nixos-unstable is 538.1)
--  patches = [ ./0001-Revert-change-WebKit-602.1-c2f.patch ];
--
-   nativeBuildInputs = [ qmake pkgconfig ];
-   buildInputs = [ qtbase qttools qtwebkit sqlite.dev ];
- 
+   latestVersion = {
+-    version = "3.3.0.0"; # "Android Studio 3.3 Canary 1"
+-    build = "181.4861037";
+-    sha256Hash = "1abilixr386x65qzgp6pwdn41y1xi9h8yihgxhc1c97n90f5gab8";
++    version = "3.3.0.1"; # "Android Studio 3.3 Canary 2"
++    build = "181.4869471";
++    sha256Hash = "1v2v09gd5vxh4nzbnrjfh0blpzz71i3i7lq5bkjsfl0g82r8j512";
+   };
+ in rec {
+   # Old alias
