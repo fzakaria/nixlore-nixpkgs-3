@@ -1,34 +1,58 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine: build wineWow packages on hydra
-Date: Thu, 05 Jul 2018 04:50:01 +0000
-Message-ID: <43065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine: build wineWow packages on hydra
+Date: Thu, 05 Jul 2018 04:50:02 +0000
+Message-ID: <43065.patch.301789b473c2@nixpkgs.nixlore.dev>
+In-Reply-To: <43065@nixpkgs.nixlore.dev>
+References: <43065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43065/commits/301789b473c2dc357c05ebee412daa7fb24d12bc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes https://github.com/NixOS/nixpkgs/issues/32435
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix  | 12 +++++++++++-
+ pkgs/top-level/wine-packages.nix |  4 ++--
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43065
-base-commit: a4c9492217b5b7f14b4c8015e782cf4d12acadc4
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b1219690d7f..ee149a96e732 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21596,7 +21596,17 @@ with pkgs;
+     pythonPackages = python3Packages;
+   };
+ 
+-  winePackages = recurseIntoAttrs (callPackage ./wine-packages.nix { });
++  winePackagesFor = wineBuild: lib.makeExtensible (self: with self; {
++    callPackage = newScope self;
++
++    inherit wineBuild;
++
++    inherit (callPackage ./wine-packages.nix {})
++      minimal base full stable unstable staging;
++  });
++
++  winePackages = recurseIntoAttrs (winePackagesFor (config.wine.build or "wine32"));
++  wineWowPackages = recurseIntoAttrs (winePackagesFor "wineWow");
+ 
+   wine = winePackages.full;
+ 
+diff --git a/pkgs/top-level/wine-packages.nix b/pkgs/top-level/wine-packages.nix
+index 109f01362555..8ff2d46c24e0 100644
+--- a/pkgs/top-level/wine-packages.nix
++++ b/pkgs/top-level/wine-packages.nix
+@@ -1,9 +1,9 @@
+-{ stdenv, config, callPackage }:
++{ stdenv, config, callPackage, wineBuild }:
+ 
+ rec {
+   minimal = callPackage ../misc/emulators/wine {
+     wineRelease = config.wine.release or "stable";
+-    wineBuild = config.wine.build or "wine32";
++    inherit wineBuild;
+   };
+ 
+   base = minimal.override {
