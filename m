@@ -1,34 +1,59 @@
 From: "Kenny Shen" <kenny@machinesung.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add qoelet to maintainers
-Date: Fri, 06 Jul 2018 04:50:19 +0000
-Message-ID: <43100.patch.bf86e953f8d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnu-pw-mgr: init 2.3.2
+Date: Fri, 06 Jul 2018 04:50:20 +0000
+Message-ID: <43100.patch.e921aa02b198@nixpkgs.nixlore.dev>
 In-Reply-To: <43100@nixpkgs.nixlore.dev>
 References: <43100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43100/commits/bf86e953f8d29a0ab04f9e595f9498fdb229179a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43100/commits/e921aa02b198254aea080aae2eab89e7f4441bd3
 X-GitHub-Login: qoelet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/security/gnu-pw-mgr/default.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/tools/security/gnu-pw-mgr/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c66fbadb6dd7..5d4dd12e16da 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3185,6 +3185,11 @@
-     github = "qknight";
-     name = "Joachim Schiele";
-   };
-+  qoelet = {
-+    email = "kenny@machinesung.com";
-+    github = "qoelet";
-+    name = "Kenny Shen";
+diff --git a/pkgs/tools/security/gnu-pw-mgr/default.nix b/pkgs/tools/security/gnu-pw-mgr/default.nix
+new file mode 100644
+index 000000000000..23aec604d2d1
+--- /dev/null
++++ b/pkgs/tools/security/gnu-pw-mgr/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, lib, fetchurl, gnulib }:
++
++stdenv.mkDerivation rec {
++  name = "gnu-pw-mgr-${version}";
++  version = "2.3.2";
++  src = fetchurl {
++    url = "http://ftp.gnu.org/gnu/gnu-pw-mgr/${name}.tar.xz";
++    sha256 = "0x60g0syqpd107l8w4bl213imy2lspm4kz1j18yr1sh10rdxlgxd";
 +  };
-   ragge = {
-     email = "r.dahlen@gmail.com";
-     github = "ragnard";
++
++  buildInputs = [ gnulib ];
++
++  meta = with lib; {
++    homepage = https://www.gnu.org/software/gnu-pw-mgr/;
++    description = "A password manager designed to make it easy to reconstruct difficult passwords";
++    license = with licenses; [ gpl3Plus lgpl3Plus ];
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = with maintainers; [ qoelet ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f7b57295566..97a3baa53010 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2704,6 +2704,8 @@ with pkgs;
+   # must have AquaTerm installed separately
+   gnuplot_aquaterm = gnuplot.override { aquaterm = true; };
+ 
++  gnu-pw-mgr = callPackage ../tools/security/gnu-pw-mgr { };
++
+   gnused = callPackage ../tools/text/gnused { };
+   # This is an easy work-around for [:space:] problems.
+   gnused_422 = callPackage ../tools/text/gnused/422.nix { };
