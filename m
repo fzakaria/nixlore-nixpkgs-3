@@ -1,30 +1,43 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libndctl: fix build w/musl using patch from upstream
-Date: Fri, 06 Jul 2018 03:17:13 +0000
-Message-ID: <43095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libndctl: fix build w/musl using patch from upstream
+Date: Fri, 06 Jul 2018 03:17:14 +0000
+Message-ID: <43095.patch.e264a93a8530@nixpkgs.nixlore.dev>
+In-Reply-To: <43095@nixpkgs.nixlore.dev>
+References: <43095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43095/commits/e264a93a8530ea46338eda04dcb2cf411765bedd
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missing include, minor fix and patch grabbed from upstream commit.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libndctl/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43095
-base-commit: 151680b077947fb33ae5e36748fbc3ea9d5807a1
+diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
+index 0c7c02f80d47..d9a77f4bb8ba 100644
+--- a/pkgs/development/libraries/libndctl/default.nix
++++ b/pkgs/development/libraries/libndctl/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, autoconf, automake, asciidoc, docbook_xsl, docbook_xml_dtd_45, libxslt, xmlto, pkgconfig, json_c, kmod, which, systemd, utillinux
++{ stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, autoconf, automake, asciidoc, docbook_xsl, docbook_xml_dtd_45, libxslt, xmlto, pkgconfig, json_c, kmod, which, systemd, utillinux
+ }:
+ 
+ let
+@@ -23,6 +23,14 @@ in stdenv.mkDerivation rec {
+     json_c kmod systemd utillinux
+   ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "add-missing-include-for-ssize_t.patch";
++      url = "https://github.com/pmem/ndctl/commit/8f1798d14dda367c659b87362edb312739830ddf.patch";
++      sha256 = "1jr5kh087938msl22hgjngbf025n9iplz0czmybfp7lavl73m0pm";
++    })
++  ];
++
+   preAutoreconf = ''
+     substituteInPlace configure.ac --replace "which" "${which}/bin/which"
+     substituteInPlace git-version --replace /bin/bash ${stdenv.shell}
