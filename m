@@ -1,22 +1,29 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termtosvg: init at 0.3.0
-Date: Fri, 06 Jul 2018 08:04:43 +0000
-Message-ID: <43069.rc200578071@nixpkgs.nixlore.dev>
-In-Reply-To: <43069.rc200555428@nixpkgs.nixlore.dev>
-References: <43069@nixpkgs.nixlore.dev> <43069.rc200555428@nixpkgs.nixlore.dev>
+Subject: warning about inetutils vs net-tools ifconfig behaving differently
+Date: Fri, 06 Jul 2018 08:06:06 +0000
+Message-ID: <43105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43069#discussion_r200578071
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43105
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18413,6 +18413,8 @@ with pkgs;
->      vte = gnome3.vte-ng;
->    };
->  
-> +  termtosvg = callPackage ../tools/misc/termtosvg { };
+## Issue description
 
-Yeah you are right. Sorry for the noise.
+I've spent some time debugging a strange issue while packaging mininet so I thought I would leave a trace. To give mininet access to the telnet binary I wrapped it like this 
+```
+      makeWrapper ${pyEnv}/bin/mn $out/bin/mn \
+       --prefix PATH : "${pkgs.telnet}/bin:${pkgs.which}/bin"
+```
+
+but this had the side effect of adding an alternative `ifconfig` binary in PATH. In fact, pkgs.telnet is an alias for pkgs.inetutils. Thing is inetutils' ifconfig doesn't behave the same as net-tools' ifconfig. The first one displays the interface configuration on `ifconfig lo up` while the second displays nothing. Mininet expects the latter (else it throws an error). I wonder if telnet should be in another output of inetutils to prevent this ? I think I will use the busybox binary for now (there also seems to be one in libtelnet)
+
+
+## Technical details
+
+nixos-unstable
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43105
