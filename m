@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networking: Fix timeout when `lo` has aliased IPs
-Date: Fri, 06 Jul 2018 19:39:46 +0000
-Message-ID: <43125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networking: Fix timeout when `lo` has aliased IPs
+Date: Fri, 06 Jul 2018 19:39:47 +0000
+Message-ID: <43125.patch.48d292e8a14b@nixpkgs.nixlore.dev>
+In-Reply-To: <43125@nixpkgs.nixlore.dev>
+References: <43125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43125/commits/48d292e8a14bec3926dc3963e167859b35fc60af
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,11 +37,20 @@ and:
 This removes the device dependency for `lo` and fixes this bug.
 
 Closes #7227
-
-cc @Mic92 @copumpkin @dhess 
-
-This should be backported to 18.03.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43125
-base-commit: 29021eab6afcd44791cef283296aeec476dde6c2
+ nixos/modules/tasks/network-interfaces.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index a3534e10bb17..7053aa57f803 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1053,7 +1053,7 @@ in
+       };
+     } // (listToAttrs (flip map interfaces (i:
+       let
+-        deviceDependency = if config.boot.isContainer
++        deviceDependency = if (config.boot.isContainer || i.name == "lo")
+           then []
+           else [ (subsystemDevice i.name) ];
+       in
