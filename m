@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] seafile-client: 6.1.8 -> 6.2.1
-Date: Fri, 06 Jul 2018 14:17:57 +0000
-Message-ID: <43106.rc200667301@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jul 2018 14:21:09 +0000
+Message-ID: <43106.rc200668277@nixpkgs.nixlore.dev>
 In-Reply-To: <43106.rc200665893@nixpkgs.nixlore.dev>
 References: <43106@nixpkgs.nixlore.dev> <43106.rc200665893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106#discussion_r200667301
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106#discussion_r200668277
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "12a01268825e9c7e17794c58c367e3b4db912ad9";
 > +    sha256 = "00ck1hl1x0pn22q3ba32dq3ckc4nrsg58irsmrnmalqbsffhcim0";
 
-Although the difference between this commit and the latest is not important; feel free to keep using it.
+I just did what Arch (AUR) does: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=libsearpc
