@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "qoelet" <qoelet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gauge: 0.9.7 -> 1.0.0
-Date: Fri, 06 Jul 2018 10:49:07 +0000
-Message-ID: <43107.merged.1530874147@nixpkgs.nixlore.dev>
-In-Reply-To: <43107@nixpkgs.nixlore.dev>
-References: <43107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnu-pw-mgr: init 2.3.2
+Date: Fri, 06 Jul 2018 10:51:47 +0000
+Message-ID: <43100.rc200618659@nixpkgs.nixlore.dev>
+In-Reply-To: <43100.rc200613007@nixpkgs.nixlore.dev>
+References: <43100@nixpkgs.nixlore.dev> <43100.rc200613007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43107
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43100#discussion_r200618659
+X-GitHub-Login: qoelet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77153c4cdb6e00f7094ea62ca29effff0bd225d4.
+> diff --git a/pkgs/tools/security/gnu-pw-mgr/default.nix b/pkgs/tools/security/gnu-pw-mgr/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  version = "2.3.2";
+> +  src = fetchurl {
+> +    url = "http://ftp.gnu.org/gnu/gnu-pw-mgr/${name}.tar.xz";
+> +    sha256 = "0x60g0syqpd107l8w4bl213imy2lspm4kz1j18yr1sh10rdxlgxd";
+> +  };
+> +
+> +  buildInputs = [
+> +    autogen
+
+You're right. Updated `buildInputs`, thanks.
