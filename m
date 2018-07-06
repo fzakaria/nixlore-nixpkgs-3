@@ -1,33 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/scripts/update-python-libraries: compare versions semantically instead of lexicographically
-Date: Fri, 06 Jul 2018 15:13:05 +0000
-Message-ID: <43120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/scripts/update-python-libraries: compare versions semantically instead of lexicographically
+Date: Fri, 06 Jul 2018 15:13:06 +0000
+Message-ID: <43120.patch.585e957dec51@nixpkgs.nixlore.dev>
+In-Reply-To: <43120@nixpkgs.nixlore.dev>
+References: <43120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43120/commits/585e957dec51ea53a8f0c09d2f5314085a711948
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I just had the case that an update `0.9.9 -> 0.9.10` was available, but regarded as a downgrade by the script.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/update-python-libraries | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43120
-base-commit: 6df7a8b34cf2aad6affd1838af18c4900be4dd18
+diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
+index 4536662c8420..d95ff4f347e8 100755
+--- a/maintainers/scripts/update-python-libraries
++++ b/maintainers/scripts/update-python-libraries
+@@ -262,7 +262,7 @@ def _update_package(path, target):
+     if new_version == version:
+         logging.info("Path {}: no update available for {}.".format(path, pname))
+         return False
+-    elif new_version <= version:
++    elif Version(new_version) <= Version(version):
+         raise ValueError("downgrade for {}.".format(pname))
+     if not new_sha256:
+         raise ValueError("no file available for {}.".format(pname))
