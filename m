@@ -1,59 +1,30 @@
-From: "Kenny Shen" <kenny@machinesung.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnu-pw-mgr: init 2.3.2
-Date: Fri, 06 Jul 2018 04:50:20 +0000
-Message-ID: <43100.patch.e921aa02b198@nixpkgs.nixlore.dev>
-In-Reply-To: <43100@nixpkgs.nixlore.dev>
-References: <43100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xbacklight: 1.2.1 -> 1.2.2
+Date: Fri, 06 Jul 2018 04:53:32 +0000
+Message-ID: <43101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43100/commits/e921aa02b198254aea080aae2eab89e7f4441bd3
-X-GitHub-Login: qoelet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43101
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gnu-pw-mgr/default.nix | 20 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/tools/security/gnu-pw-mgr/default.nix
+Bump to latest.
 
-diff --git a/pkgs/tools/security/gnu-pw-mgr/default.nix b/pkgs/tools/security/gnu-pw-mgr/default.nix
-new file mode 100644
-index 000000000000..23aec604d2d1
---- /dev/null
-+++ b/pkgs/tools/security/gnu-pw-mgr/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, lib, fetchurl, gnulib }:
-+
-+stdenv.mkDerivation rec {
-+  name = "gnu-pw-mgr-${version}";
-+  version = "2.3.2";
-+  src = fetchurl {
-+    url = "http://ftp.gnu.org/gnu/gnu-pw-mgr/${name}.tar.xz";
-+    sha256 = "0x60g0syqpd107l8w4bl213imy2lspm4kz1j18yr1sh10rdxlgxd";
-+  };
-+
-+  buildInputs = [ gnulib ];
-+
-+  meta = with lib; {
-+    homepage = https://www.gnu.org/software/gnu-pw-mgr/;
-+    description = "A password manager designed to make it easy to reconstruct difficult passwords";
-+    license = with licenses; [ gpl3Plus lgpl3Plus ];
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = with maintainers; [ qoelet ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f7b57295566..97a3baa53010 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2704,6 +2704,8 @@ with pkgs;
-   # must have AquaTerm installed separately
-   gnuplot_aquaterm = gnuplot.override { aquaterm = true; };
- 
-+  gnu-pw-mgr = callPackage ../tools/security/gnu-pw-mgr { };
-+
-   gnused = callPackage ../tools/text/gnused { };
-   # This is an easy work-around for [:space:] problems.
-   gnused_422 = callPackage ../tools/text/gnused/422.nix { };
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43101
+base-commit: 379d4b4fa73857008e31a2e5003171c64f285f1b
