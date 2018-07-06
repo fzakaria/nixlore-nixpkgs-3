@@ -1,27 +1,20 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "SagnikSRHUSE" <SagnikSRHUSE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Dwarf Fortress refactors
-Date: Fri, 06 Jul 2018 09:30:19 +0000
-Message-ID: <43085.rc200599463@nixpkgs.nixlore.dev>
-In-Reply-To: <43085.patch.530427c7abc7@nixpkgs.nixlore.dev>
-References: <43085@nixpkgs.nixlore.dev> <43085.patch.530427c7abc7@nixpkgs.nixlore.dev>
+Subject: KDE Issue with creating autostart
+Date: Fri, 06 Jul 2018 09:31:27 +0000
+Message-ID: <43108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43085#discussion_r200599463
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43108
+X-GitHub-Login: SagnikSRHUSE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/game.nix b/pkgs/games/dwarf-fortress/game.nix
-> @@ -3,36 +3,42 @@
-> [...]
-> +    "i686-darwin" = "osx32";
->    };
->  
-> +  dfVersionTriple = splitString "." dfVersion;
-> +  baseVersion = elemAt dfVersionTriple 1;
-> +  patchVersion = elemAt dfVersionTriple 2;
-> +
-> +  games = fromJSON (readFile ./game.json);
+When I add an application to autostart in KDE,
+it shows this error:
+![screenshot_20180706_150056](https://user-images.githubusercontent.com/16162562/42371534-665760b2-812d-11e8-8222-75163cdb520d.png)
+All applications display this issue.
+Edit: The applications start on system boot, as intended. Just a UI bug I assume.
 
-`builtins.fromJSON` to fix eval
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43108
