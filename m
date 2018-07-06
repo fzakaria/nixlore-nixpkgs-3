@@ -1,35 +1,63 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] seafile-client: 6.1.8 -> 6.2.1
-Date: Fri, 06 Jul 2018 08:56:59 +0000
-Message-ID: <43106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libsearpc: 3.0.7 -> 3.0.8
+Date: Fri, 06 Jul 2018 08:57:00 +0000
+Message-ID: <43106.patch.77ab76d4b703@nixpkgs.nixlore.dev>
+In-Reply-To: <43106@nixpkgs.nixlore.dev>
+References: <43106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106/commits/77ab76d4b70372308bfae618898bb6aac43f1ac0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes #42772
-
-~Note that this is untested due to the issue with running applications built against different Qt versions.~
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/libsearpc/default.nix           | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43106
-base-commit: 38bca8d36ff239e0dd0d09346a03645bd4e6c9c7
+diff --git a/pkgs/development/libraries/libsearpc/default.nix b/pkgs/development/libraries/libsearpc/default.nix
+index fae6dc82fcf6..c2f0da910055 100644
+--- a/pkgs/development/libraries/libsearpc/default.nix
++++ b/pkgs/development/libraries/libsearpc/default.nix
+@@ -1,15 +1,15 @@
+-{stdenv, fetchurl, automake, autoconf, pkgconfig, libtool, python2Packages, glib, jansson}:
++{stdenv, fetchFromGitHub, automake, autoconf, pkgconfig, libtool, python2Packages, glib, jansson}:
+ 
+-stdenv.mkDerivation rec
+-{
+-  version = "3.0.7";
+-  seafileVersion = "6.1.0";
++stdenv.mkDerivation rec {
++  version = "3.0.8";
+   name = "libsearpc-${version}";
+ 
+-  src = fetchurl
+-  {
+-    url = "https://github.com/haiwen/libsearpc/archive/v${version}.tar.gz";
+-    sha256 = "0fdrgksdwd4qxp7qvh75y39dy52h2f5wfjbqr00h3rwkbx4npvpg";
++  src = fetchFromGitHub {
++    owner = "haiwen";
++    repo = "libsearpc";
++    # Tag is missing: https://github.com/haiwen/libsearpc/commit/12a01268825e9c7e17794c58c367e3b4db912ad9
++    rev = "12a01268825e9c7e17794c58c367e3b4db912ad9";
++    sha256 = "00ck1hl1x0pn22q3ba32dq3ckc4nrsg58irsmrnmalqbsffhcim0";
+   };
+ 
+   patches = [ ./libsearpc.pc.patch ];
+@@ -18,12 +18,13 @@ stdenv.mkDerivation rec
+   buildInputs = [ automake autoconf libtool python2Packages.python python2Packages.simplejson ];
+   propagatedBuildInputs = [ glib jansson ];
+ 
++  postPatch = "patchShebangs autogen.sh";
++
+   preConfigure = "./autogen.sh";
+ 
+   buildPhase = "make -j1";
+ 
+-  meta =
+-  {
++  meta = {
+     homepage = https://github.com/haiwen/libsearpc;
+     description = "A simple and easy-to-use C language RPC framework (including both server side & client side) based on GObject System";
+     license = stdenv.lib.licenses.lgpl3;
