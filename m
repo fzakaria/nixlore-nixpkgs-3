@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/transmission: allow prestart to create directories
-Date: Fri, 06 Jul 2018 04:27:49 +0000
-Message-ID: <42537.c402922232@nixpkgs.nixlore.dev>
-In-Reply-To: <42537@nixpkgs.nixlore.dev>
-References: <42537@nixpkgs.nixlore.dev>
+Subject: Re: on darwin, curl uses system root certs
+Date: Fri, 06 Jul 2018 05:20:20 +0000
+Message-ID: <42317.c402928783@nixpkgs.nixlore.dev>
+In-Reply-To: <42317@nixpkgs.nixlore.dev>
+References: <42317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42537#issuecomment-402922232
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42317#issuecomment-402928783
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42537&attempt_id=d4728c8d-a426-4acc-aece-80d95aa0c39d)
-
-Attempted: tests.transmission
-
-Partial log (click to expand)
+This fixed `go get` for me. Thanks a lot @LnL7!
 ```
-building '/nix/store/svlyrdkfcqs8i8rswvlynxznzwxn8aaw-unit-qemu-guest-agent.service.drv'...
-cannot build derivation '/nix/store/wqlmvgiw3ymm7vgm716vqcbcjyipsavv-system-units.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/nx7hh1100r84hvj6wp48c72cv59jd89d-etc.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/vqx1pmayxqm5qcib807vzwdv7aj03fw9-nixos-system-machine-18.09.git.ccf590b.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/jd86qrc51680xpyj5awf0qnf8kx7p6xr-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/4mq6vx3m17j6wv58mhr3m3fq6n1hwv15-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/4xp7f564g8s41jd75pmf3n9yylyy6jab-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/xzws8sggzk7m3rkczi17rb1ww4dlr0a6-nixos-test-driver-transmission.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wc14mhbpqgw52vjsc4grzkybyn2fplgl-vm-test-run-transmission.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/wc14mhbpqgw52vjsc4grzkybyn2fplgl-vm-test-run-transmission.drv' failed
+$ # Reproduce the curl issue by running 'go get' on ArneVogel/concat's sources.
+$ nix-env -i go
+$ git clone https://github.com/ArneVogel/concat.git
+$ cd concat/
+$ go get
+# cd .; git clone https://github.com/abiosoft/semaphore <snip>/go/src/github.com/abiosoft/semaphore
+Cloning into '<snip>/go/src/github.com/abiosoft/semaphore'...
+fatal: unable to access 'https://github.com/abiosoft/semaphore/': error setting certificate verify locations:
+  CAfile: /etc/ssl/cert.pem
+  CApath: none
+package github.com/abiosoft/semaphore: exit status 128
+$ cd ..
+
+$ # Install go with LnL7's patch.
+$ git clone https://github.com/LnL7/nixpkgs.git
+$ cd nixpkgs/
+$ git checkout 288939ce22a8d63077e888db227289d9e36d41e5
+$ nix-env -i -f ./default.nix go
+$ cd ..
+
+$ # Try 'go get' again. Observe that it succeeds (kinda...).
+$ cd concat/
+$ go get
+go get: no install location for directory <snip>/concat outside GOPATH
+	For more details see: 'go help gopath'
 ```
