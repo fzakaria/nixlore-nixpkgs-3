@@ -1,24 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarf-fortress: TWBT & Lazy Pack
-Date: Fri, 06 Jul 2018 17:26:05 +0000
-Message-ID: <43081.rc200719690@nixpkgs.nixlore.dev>
-In-Reply-To: <43081.rc200678810@nixpkgs.nixlore.dev>
-References: <43081@nixpkgs.nixlore.dev> <43081.rc200678810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost-desktop: 4.1.1 -> 4.1.2
+Date: Fri, 06 Jul 2018 17:27:12 +0000
+Message-ID: <43117.merged.1530898032@nixpkgs.nixlore.dev>
+In-Reply-To: <43117@nixpkgs.nixlore.dev>
+References: <43117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43081#discussion_r200719690
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43117
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
-> @@ -33,40 +34,47 @@ let
->      fi
->    '';
->  
-> -in stdenv.mkDerivation rec {
-> -  name = "dfhack-${version}";
-> +  dfhack = stdenv.mkDerivation rec {
-
-Ok probably okay for now just. Is the PR okay to merge or are there still issues?
+Merged into master as 06c6ff2465a7c8d743dfb67ff82c22a6e72dbb83.
