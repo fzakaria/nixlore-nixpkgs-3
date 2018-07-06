@@ -1,56 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] seafile-shared: 6.1.0 -> 6.2.1
-Date: Fri, 06 Jul 2018 08:57:01 +0000
-Message-ID: <43106.patch.376b222fd755@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] seafile-client: 6.1.8 -> 6.2.1
+Date: Fri, 06 Jul 2018 08:57:02 +0000
+Message-ID: <43106.patch.4b373bc3d9aa@nixpkgs.nixlore.dev>
 In-Reply-To: <43106@nixpkgs.nixlore.dev>
 References: <43106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106/commits/376b222fd755f55ee58f94521b1868db3eee7a40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106/commits/4b373bc3d9aa41dd0d515e6197e8fb43ab94ed2b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/seafile-shared/default.nix | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ pkgs/applications/networking/seafile-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
-index f1ab822c6f4a..c47b3c322ca5 100644
---- a/pkgs/misc/seafile-shared/default.nix
-+++ b/pkgs/misc/seafile-shared/default.nix
-@@ -1,12 +1,14 @@
--{stdenv, fetchurl, which, autoreconfHook, pkgconfig, curl, vala, python, intltool, fuse, ccnet}:
-+{stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig, curl, vala, python, intltool, fuse, ccnet}:
+diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
+index 279dc508225b..c9d2a111753d 100644
+--- a/pkgs/applications/networking/seafile-client/default.nix
++++ b/pkgs/applications/networking/seafile-client/default.nix
+@@ -5,14 +5,14 @@
+ with stdenv.lib;
  
  stdenv.mkDerivation rec {
--  version = "6.1.0";
+-  version = "6.1.8";
 +  version = "6.2.1";
-   name = "seafile-shared-${version}";
+   name = "seafile-client-${version}";
  
--  src = fetchurl {
--    url = "https://github.com/haiwen/seafile/archive/v${version}.tar.gz";
--    sha256 = "03zvxk25311xgn383k54qvvpr8xbnl1vxd99fg4ca9yg5rmir1q6";
-+  src = fetchFromGitHub {
-+    owner = "haiwen";
-+    repo = "seafile";
-+    rev = "v${version}";
-+    sha256 = "199ivh6fbz4sgbz15mr6m8985yky5n3z6vpcpnh2ldjx4277gq68";
+   src = fetchFromGitHub {
+     owner = "haiwen";
+     repo = "seafile-client";
+     rev = "v${version}";
+-    sha256 = "0gy7jfxr5f8qvbqj80g7fzaw9b3vax750c4z5cr7f43rv99284pc";
++    sha256 = "02nzihs720pmgr5139s7fz88f7gm19dn1x2kqdpi81k7gdwqq0bp";
    };
  
-   nativeBuildInputs = [ pkgconfig which autoreconfHook vala intltool ];
-@@ -18,13 +20,6 @@ stdenv.mkDerivation rec {
-     "--disable-console"
-   ];
- 
--  postInstall = ''
--    # Remove seafile binary
--    rm -rf "$out/bin/seafile"
--    # Remove cli client binary
--    rm -rf "$out/bin/seaf-cli"
--  '';
--
-   meta = with stdenv.lib; {
-     homepage = https://github.com/haiwen/seafile;
-     description = "Shared components of Seafile: seafile-daemon, libseafile, libseafile python bindings, manuals, and icons";
+   nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
