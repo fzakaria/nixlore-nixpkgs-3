@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] termtekst: init -> 1.0
-Date: Fri, 06 Jul 2018 08:03:15 +0000
-Message-ID: <43045.c402959065@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jul 2018 08:03:29 +0000
+Message-ID: <43045.c402959115@nixpkgs.nixlore.dev>
 In-Reply-To: <43045@nixpkgs.nixlore.dev>
 References: <43045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43045#issuecomment-402959065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43045#issuecomment-402959115
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43045&attempt_id=fa22adf9-c06a-4ad0-a0da-3b9495fc30d8)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43045&attempt_id=01cac37f-a18f-4c2c-928a-46ad0b155a6d)
 
 Attempted: termtekst
 
@@ -27,5 +27,5 @@ running build_ext
 Ran 0 tests in 0.000s
 
 OK
-/nix/store/61kq4353zmsvbjrka26bwimll9saqp1h-termtekst-1.0
+/nix/store/zp81gp3lvgxzn8275dnihqj24xy2hx7v-termtekst-1.0
 ```
