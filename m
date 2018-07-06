@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 20180614 -> 20180623
-Date: Fri, 06 Jul 2018 16:14:45 +0000
-Message-ID: <43054.merged.1530893685@nixpkgs.nixlore.dev>
-In-Reply-To: <43054@nixpkgs.nixlore.dev>
-References: <43054@nixpkgs.nixlore.dev>
+Subject: Re: Require 2FA for all committers
+Date: Fri, 06 Jul 2018 16:30:03 +0000
+Message-ID: <42761.c403083536@nixpkgs.nixlore.dev>
+In-Reply-To: <42761@nixpkgs.nixlore.dev>
+References: <42761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43054
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42761#issuecomment-403083536
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f5b0686ee8fa6d7ffeb93bd8d2f3bf316a95ece.
+@grahamc 2FA now enabled on my account.
+I checked my nickname on your list above.
