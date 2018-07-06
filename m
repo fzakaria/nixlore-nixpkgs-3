@@ -1,36 +1,41 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gauge: 0.9.7 -> 1.0.0
-Date: Fri, 06 Jul 2018 09:12:10 +0000
-Message-ID: <43107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gauge: 0.9.7 -> 1.0.0
+Date: Fri, 06 Jul 2018 09:12:11 +0000
+Message-ID: <43107.patch.4cbfa65d7c8c@nixpkgs.nixlore.dev>
+In-Reply-To: <43107@nixpkgs.nixlore.dev>
+References: <43107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43107/commits/4cbfa65d7c8cc6bc331a02b54472e5bb33951262
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
-
-###### Motivation for this change
-
-Bump [`gauge`](https://gauge.org/index.html) to its latest release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/gauge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43107
-base-commit: a4a1627926285b189e215fa59d61908037f29a5c
+diff --git a/pkgs/development/tools/gauge/default.nix b/pkgs/development/tools/gauge/default.nix
+index 12152e988669..f4f7af0e084a 100644
+--- a/pkgs/development/tools/gauge/default.nix
++++ b/pkgs/development/tools/gauge/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "gauge-${version}";
+-  version = "0.9.7";
++  version = "1.0.0";
+ 
+   goPackagePath = "github.com/getgauge/gauge";
+   excludedPackages = ''\(build\|man\)'';
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     owner = "getgauge";
+     repo = "gauge";
+     rev = "v${version}";
+-    sha256 = "09afsi97yxlqwmrxvihravqvz17m7y402gbw4hvdk0iixa6jpq6a";
++    sha256 = "1dnlqnpzqsikpxy2mndrmxpcsj4r1zcjmv8px1idzblp117vsnw1";
+   };
+ 
+   meta = with stdenv.lib; {
