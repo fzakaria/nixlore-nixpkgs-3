@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5: 5.13.0 -> 5.13.2
-Date: Fri, 06 Jul 2018 08:13:27 +0000
-Message-ID: <42768.c402961489@nixpkgs.nixlore.dev>
-In-Reply-To: <42768@nixpkgs.nixlore.dev>
-References: <42768@nixpkgs.nixlore.dev>
+Subject: Re: Need help packaging ppxlib
+Date: Fri, 06 Jul 2018 08:15:43 +0000
+Message-ID: <42738.c402962011@nixpkgs.nixlore.dev>
+In-Reply-To: <42738@nixpkgs.nixlore.dev>
+References: <42738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42768#issuecomment-402961489
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42738#issuecomment-402962011
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep.
+PR #43084 includes `ppxlib`.
