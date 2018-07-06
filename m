@@ -1,27 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] seafile-client: 6.1.8 -> 6.2.1
-Date: Fri, 06 Jul 2018 14:21:09 +0000
-Message-ID: <43106.rc200668277@nixpkgs.nixlore.dev>
-In-Reply-To: <43106.rc200665893@nixpkgs.nixlore.dev>
-References: <43106@nixpkgs.nixlore.dev> <43106.rc200665893@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jul 2018 14:32:59 +0000
+Message-ID: <43106.c403052050@nixpkgs.nixlore.dev>
+In-Reply-To: <43106@nixpkgs.nixlore.dev>
+References: <43106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106#discussion_r200668277
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106#issuecomment-403052050
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsearpc/default.nix b/pkgs/development/libraries/libsearpc/default.nix
-> @@ -1,15 +1,15 @@
-> [...]
-> -    url = "https://github.com/haiwen/libsearpc/archive/v${version}.tar.gz";
-> -    sha256 = "0fdrgksdwd4qxp7qvh75y39dy52h2f5wfjbqr00h3rwkbx4npvpg";
-> +  src = fetchFromGitHub {
-> +    owner = "haiwen";
-> +    repo = "libsearpc";
-> +    # Tag is missing: https://github.com/haiwen/libsearpc/commit/12a01268825e9c7e17794c58c367e3b4db912ad9
-> +    rev = "12a01268825e9c7e17794c58c367e3b4db912ad9";
-> +    sha256 = "00ck1hl1x0pn22q3ba32dq3ckc4nrsg58irsmrnmalqbsffhcim0";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43106&attempt_id=40416993-cee1-484d-81b7-4e128f35bee4)
 
-I just did what Arch (AUR) does: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=libsearpc
+Attempted: libsearpc, seafile-client, seafile-shared
+
+Partial log (click to expand)
+```
+shrinking /nix/store/lf8ij0hhm0mlsc7zjx3q8cp0zdrq7yb6-seafile-client-6.2.1/bin/.seafile-applet-wrapped
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lf8ij0hhm0mlsc7zjx3q8cp0zdrq7yb6-seafile-client-6.2.1/bin
+patching script interpreter paths in /nix/store/lf8ij0hhm0mlsc7zjx3q8cp0zdrq7yb6-seafile-client-6.2.1
+checking for references to /build in /nix/store/lf8ij0hhm0mlsc7zjx3q8cp0zdrq7yb6-seafile-client-6.2.1...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/c58aysm2d588mh075k6i0dma637q0hhg-libsearpc-3.0.8
+/nix/store/lf8ij0hhm0mlsc7zjx3q8cp0zdrq7yb6-seafile-client-6.2.1
+/nix/store/6f8dayzvzg1g4vhb7cdcbbg2qy9hfn72-seafile-shared-6.2.1
+```
