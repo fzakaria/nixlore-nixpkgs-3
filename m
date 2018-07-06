@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnfs: 2.0.0 -> 3.0.0
-Date: Fri, 06 Jul 2018 06:27:02 +0000
-Message-ID: <42996.merged.1530858422@nixpkgs.nixlore.dev>
-In-Reply-To: <42996@nixpkgs.nixlore.dev>
-References: <42996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 52.8.0 -> 52.9.0 [Critical security fixes]
+Date: Fri, 06 Jul 2018 06:29:52 +0000
+Message-ID: <43012.merged.1530858592@nixpkgs.nixlore.dev>
+In-Reply-To: <43012@nixpkgs.nixlore.dev>
+References: <43012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42996
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43012
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44f724467a78dc1ed52e3ff63469f40af79f2f94.
+Merged into master as 13892741469271efeeeed5a599d2d96ca4d1a6af.
