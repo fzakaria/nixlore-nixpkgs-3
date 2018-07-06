@@ -1,17 +1,15 @@
-From: "lundjordan" <lundjordan@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS 10.14 Mojave
-Date: Fri, 06 Jul 2018 19:49:11 +0000
-Message-ID: <42719.c403130193@nixpkgs.nixlore.dev>
-In-Reply-To: <42719@nixpkgs.nixlore.dev>
-References: <42719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termtekst: init -> 1.0
+Date: Fri, 06 Jul 2018 19:55:18 +0000
+Message-ID: <43045.merged.1530906918@nixpkgs.nixlore.dev>
+In-Reply-To: <43045@nixpkgs.nixlore.dev>
+References: <43045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42719#issuecomment-403130193
-X-GitHub-Login: lundjordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43045
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @LnL7 
-
-Do we have a work around landed somewhere? I'm happy to install latest Mojave public beta and give things a test if there are instructions somewhere.
+Merged into master as 5902e11cd650e8eb53e9e507aef6ff6afe9fbce8.
