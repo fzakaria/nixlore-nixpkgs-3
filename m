@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.examples: explicitly set image tag to fix docker-tools tests
-Date: Fri, 06 Jul 2018 14:49:53 +0000
-Message-ID: <43119.c403056676@nixpkgs.nixlore.dev>
-In-Reply-To: <43119@nixpkgs.nixlore.dev>
-References: <43119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarf-fortress: TWBT & Lazy Pack
+Date: Fri, 06 Jul 2018 14:53:36 +0000
+Message-ID: <43081.rc200678276@nixpkgs.nixlore.dev>
+In-Reply-To: <43081.rc200467108@nixpkgs.nixlore.dev>
+References: <43081@nixpkgs.nixlore.dev> <43081.rc200467108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43119#issuecomment-403056676
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43081#discussion_r200678276
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43119&attempt_id=60e6a1da-4938-47ac-8a51-fc8c124f20e3)
+> diff --git a/pkgs/games/dwarf-fortress/twbt/default.nix b/pkgs/games/dwarf-fortress/twbt/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenvNoCC, fetchurl, unzip }:
 
-Attempted: tests.docker-tools
-
-Partial log (click to expand)
-```
-docker: exit status 1
-syncing
-docker: running command: sync
-docker: exit status 0
-test script finished in 223.28s
-cleaning up
-killing docker (pid 593)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/b6jx093zkc269ji95bccfbnhrms15gr4-vm-test-run-docker-tools
-```
+Ok yeah I would say for now it's okay - just definitely possible to improve it later on.
