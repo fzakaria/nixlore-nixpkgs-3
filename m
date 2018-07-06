@@ -1,34 +1,61 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire (nixos): add socket activation support
-Date: Fri, 06 Jul 2018 04:08:53 +0000
-Message-ID: <43097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire (nixos): add support for socket activation
+Date: Fri, 06 Jul 2018 04:08:54 +0000
+Message-ID: <43097.patch.139a6b41067b@nixpkgs.nixlore.dev>
+In-Reply-To: <43097@nixpkgs.nixlore.dev>
+References: <43097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43097/commits/139a6b41067b743f7d3f516c2a82eec948a06ebd
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pipewire comes with socket activation support, we just weren't exposing it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/desktops/pipewire.nix | 22 ++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43097
-base-commit: 379d4b4fa73857008e31a2e5003171c64f285f1b
+diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+index 263a06156f84..13f3d61e84ca 100644
+--- a/nixos/modules/services/desktops/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire.nix
+@@ -3,20 +3,34 @@
+ 
+ with lib;
+ 
+-{
++let
++  cfg = config.services.pipewire;
++  packages = with pkgs; [ pipewire ];
++
++in {
+   ###### interface
+   options = {
+     services.pipewire = {
+       enable = mkEnableOption "pipewire service";
++
++      socketActivation = mkOption {
++        default = true;
++        type = types.bool;
++        description = ''
++          Automatically run pipewire when connections are made to the pipewire socket.
++        '';
++      };
+     };
+   };
+ 
+ 
+   ###### implementation
+-  config = mkIf config.services.pipewire.enable {
+-    environment.systemPackages = [ pkgs.pipewire ];
++  config = mkIf cfg.enable {
++    environment.systemPackages = packages;
++
++    systemd.packages = packages;
+ 
+-    systemd.packages = [ pkgs.pipewire ];
++    systemd.user.sockets.pipewire.wantedBy = lib.mkIf cfg.socketActivation [ "sockets.target" ];
+   };
+ 
+   meta.maintainers = with lib.maintainers; [ jtojnar ];
