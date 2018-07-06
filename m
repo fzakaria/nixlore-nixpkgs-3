@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost-desktop: 4.1.1 -> 4.1.2
-Date: Fri, 06 Jul 2018 14:43:28 +0000
-Message-ID: <43117.c403054956@nixpkgs.nixlore.dev>
-In-Reply-To: <43117@nixpkgs.nixlore.dev>
-References: <43117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools.examples: explicitly set image tag to fix docker-tools tests
+Date: Fri, 06 Jul 2018 14:44:54 +0000
+Message-ID: <43119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43117#issuecomment-403054956
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43119
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43117&attempt_id=b2f24423-8438-4116-a9d1-bd3422851b05)
+docker-tools tests load images without specifying any tag
+value. Docker then uses the image with tag "latest" which doesn't
+exist anymore since commit 39e678e24e38f1f374eaf5463b424ebdf75df9af.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: mattermost-desktop
+###### Motivation for this change
+Fixes #42781
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43119
+base-commit: fda46a645c962a7ae01680a0a0e290a6f0b5de1b
