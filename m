@@ -1,15 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/transmission: allow prestart to create directories
-Date: Fri, 06 Jul 2018 13:26:40 +0000
-Message-ID: <42537.c403033763@nixpkgs.nixlore.dev>
-In-Reply-To: <42537@nixpkgs.nixlore.dev>
-References: <42537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: add u2f support
+Date: Fri, 06 Jul 2018 16:41:58 +0000
+Message-ID: <42547.c403086571@nixpkgs.nixlore.dev>
+In-Reply-To: <42547@nixpkgs.nixlore.dev>
+References: <42547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42537#issuecomment-403033763
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42547#issuecomment-403086571
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modified smoke test to use a local copy of the torrent file instead of downloading from Debian's site. The download now fails for some reason; Using a local copy allows the test to run.
+Has someone tested U2F on 18.03?  (I don't have an U2F device ATM.)
