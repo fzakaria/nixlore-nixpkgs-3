@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: seafile-client 6.1.8 fails to build
-Date: Fri, 06 Jul 2018 15:47:09 +0000
-Message-ID: <42772.closed.1530892029@nixpkgs.nixlore.dev>
-In-Reply-To: <42772@nixpkgs.nixlore.dev>
-References: <42772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: add option to use nix output hash as tag
+Date: Fri, 06 Jul 2018 15:52:20 +0000
+Message-ID: <42781.c403073618@nixpkgs.nixlore.dev>
+In-Reply-To: <42781@nixpkgs.nixlore.dev>
+References: <42781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42772
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42781#issuecomment-403073618
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed by https://github.com/NixOS/nixpkgs/pull/43119
