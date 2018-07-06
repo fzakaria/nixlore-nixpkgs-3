@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] holochain-go: init at 0.1.0-alpha
-Date: Fri, 06 Jul 2018 12:32:34 +0000
-Message-ID: <42937.c403020514@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jul 2018 12:35:29 +0000
+Message-ID: <42937.c403021146@nixpkgs.nixlore.dev>
 In-Reply-To: <42937@nixpkgs.nixlore.dev>
 References: <42937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42937#issuecomment-403020514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42937#issuecomment-403021146
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42937&attempt_id=793f3eea-685b-4234-b289-b9e3fe1a836d)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42937&attempt_id=f85ddc50-e5fc-4cb8-bc86-f750cc6013a1)
 
 Attempted: holochain-go
 
 Partial log (click to expand)
 ```
-github.com/libp2p/go-libp2p-crypto/pb
-github.com/ipfs/go-log/tracer/wire
-github.com/libp2p/go-libp2p-crypto
-github.com/ipfs/go-log/tracer
-github.com/ipfs/go-log
-github.com/libp2p/go-libp2p-peer
-github.com/holochain/holochain-proto/hash
-github.com/holochain/holochain-proto/peerqueue
-builder for '/nix/store/s4s4ca40rbf4fn2hkv647bjpdnip4wmg-holochain-go0.1.0-alpha.drv' failed with exit code 8
-error: build of '/nix/store/s4s4ca40rbf4fn2hkv647bjpdnip4wmg-holochain-go0.1.0-alpha.drv' failed
+/nix/store/dsdpxy1r5jws4y7wh1csvzr5br4llyz1-holochain-go0.1.0-alpha/share/go/src/github.com/holochain/holochain-proto/bin/test.examples: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/dsdpxy1r5jws4y7wh1csvzr5br4llyz1-holochain-go0.1.0-alpha/share/go/src/github.com/holochain/holochain-proto/docker/app.docker/syncedMultiNode.containers.scripts/bs.start: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
+/nix/store/dsdpxy1r5jws4y7wh1csvzr5br4llyz1-holochain-go0.1.0-alpha/share/go/src/github.com/holochain/holochain-proto/docker/app.docker/syncedMultiNode.containers.scripts/hc.sync: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
+/nix/store/dsdpxy1r5jws4y7wh1csvzr5br4llyz1-holochain-go0.1.0-alpha/share/go/src/github.com/holochain/holochain-proto/docker/app.docker/syncedMultiNode.containers.scripts/post.up: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
+/nix/store/dsdpxy1r5jws4y7wh1csvzr5br4llyz1-holochain-go0.1.0-alpha/share/go/src/github.com/holochain/holochain-proto/docker/app.docker/syncedMultiNode.containers.scripts/pre.up: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
+/nix/store/dsdpxy1r5jws4y7wh1csvzr5br4llyz1-holochain-go0.1.0-alpha/share/go/src/github.com/holochain/holochain-proto/docker/app.docker/syncedMultiNode.containers.scripts/sync: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
+/nix/store/dsdpxy1r5jws4y7wh1csvzr5br4llyz1-holochain-go0.1.0-alpha/share/go/src/github.com/holochain/holochain-proto/docker/app.docker/syncedMultiNode.containers.scripts/syncCheckFiles: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/dsdpxy1r5jws4y7wh1csvzr5br4llyz1-holochain-go0.1.0-alpha/share/go/src/github.com/holochain/holochain-proto/docker/app.docker/syncedMultiNode.containers.scripts/syncStart: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
+/nix/store/dsdpxy1r5jws4y7wh1csvzr5br4llyz1-holochain-go0.1.0-alpha/share/go/src/github.com/holochain/holochain-proto/scriptsAccessibleByDockerfiles/entrypoint.sh.addHostUserToContainer: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
+/nix/store/54pq676dbg6gnqzp9viskg4lvmxsh7a6-holochain-go0.1.0-alpha-bin
 ```
