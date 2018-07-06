@@ -1,46 +1,31 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] polkit: 0.114 -> 0.115
-Date: Fri, 06 Jul 2018 21:06:06 +0000
-Message-ID: <43127.patch.6840ae4aee67@nixpkgs.nixlore.dev>
-In-Reply-To: <43127@nixpkgs.nixlore.dev>
-References: <43127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] particl-core: 0.16.0.5 -> 0.16.1.0
+Date: Fri, 06 Jul 2018 21:17:48 +0000
+Message-ID: <43114.c403149237@nixpkgs.nixlore.dev>
+In-Reply-To: <43114@nixpkgs.nixlore.dev>
+References: <43114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43127/commits/6840ae4aee670db118438689169aafd6ba36d058
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43114#issuecomment-403149237
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/polkit/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43114&attempt_id=690fe5ad-cce7-4331-ab68-656e1011a1f1)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index 1db87ad40369..82927664b4c1 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -13,21 +13,13 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  name = "polkit-0.114";
-+  name = "polkit-0.115";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/polkit/releases/${name}.tar.gz";
--    sha256 = "1rpdx1vymkn5d8g2vrb7c8h4v60mq5smjjg29mwzsn6pcxrh1x5x";
-+    sha256 = "0c91y61y4gy6p91cwbzg32dhavw4b7fflg370rimqhdxpzdfr1rg";
-   };
- 
--  patches = [
--    # to remove on 0.115 release
--    (fetchpatch {
--      name = "format-security.patch";
--      url = "https://cgit.freedesktop.org/polkit/patch/?id=373705b35e7f6c7dc83de5e0a3ce11ecd15d0409";
--      sha256 = "03fb5039d62cljxi84ir4420p4m1455q022dxamql1mvq3n38mwg";
--    })
--  ];
- 
-   postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-     sed -i -e "s/-Wl,--as-needed//" configure.ac
+Attempted: altcoins.particl-core
+
+Partial log (click to expand)
+```
+ /nix/store/5q51r2d0xzs4hi8rb661drpf83mhm4b4-coreutils-8.29/bin/mkdir -p '/nix/store/mfigblqh2cxknkcrqzz90q1sfq6gdxmx-particl-core-0.16.1.0/lib/pkgconfig'
+ /nix/store/5q51r2d0xzs4hi8rb661drpf83mhm4b4-coreutils-8.29/bin/install -c -m 644 libparticlconsensus.pc '/nix/store/mfigblqh2cxknkcrqzz90q1sfq6gdxmx-particl-core-0.16.1.0/lib/pkgconfig'
+make[2]: Leaving directory '/private/tmp/nix-build-particl-core-0.16.1.0.drv-0/particl-core-0.16.1.0'
+make[1]: Leaving directory '/private/tmp/nix-build-particl-core-0.16.1.0.drv-0/particl-core-0.16.1.0'
+post-installation fixup
+gzipping man pages under /nix/store/mfigblqh2cxknkcrqzz90q1sfq6gdxmx-particl-core-0.16.1.0/share/man/
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mfigblqh2cxknkcrqzz90q1sfq6gdxmx-particl-core-0.16.1.0/lib  /nix/store/mfigblqh2cxknkcrqzz90q1sfq6gdxmx-particl-core-0.16.1.0/bin
+patching script interpreter paths in /nix/store/mfigblqh2cxknkcrqzz90q1sfq6gdxmx-particl-core-0.16.1.0
+/nix/store/mfigblqh2cxknkcrqzz90q1sfq6gdxmx-particl-core-0.16.1.0
+```
