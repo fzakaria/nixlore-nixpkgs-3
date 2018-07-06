@@ -1,27 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] seafile-client: 6.1.8 -> 6.2.1
-Date: Fri, 06 Jul 2018 14:12:59 +0000
-Message-ID: <43106.rc200665893@nixpkgs.nixlore.dev>
-In-Reply-To: <43106.patch.77ab76d4b703@nixpkgs.nixlore.dev>
-References: <43106@nixpkgs.nixlore.dev> <43106.patch.77ab76d4b703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarf-fortress: TWBT & Lazy Pack
+Date: Fri, 06 Jul 2018 14:17:00 +0000
+Message-ID: <43081.rc200667008@nixpkgs.nixlore.dev>
+In-Reply-To: <43081.rc200467108@nixpkgs.nixlore.dev>
+References: <43081@nixpkgs.nixlore.dev> <43081.rc200467108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106#discussion_r200665893
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43081#discussion_r200667008
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsearpc/default.nix b/pkgs/development/libraries/libsearpc/default.nix
-> @@ -1,15 +1,15 @@
-> [...]
-> -    url = "https://github.com/haiwen/libsearpc/archive/v${version}.tar.gz";
-> -    sha256 = "0fdrgksdwd4qxp7qvh75y39dy52h2f5wfjbqr00h3rwkbx4npvpg";
-> +  src = fetchFromGitHub {
-> +    owner = "haiwen";
-> +    repo = "libsearpc";
-> +    # Tag is missing: https://github.com/haiwen/libsearpc/commit/12a01268825e9c7e17794c58c367e3b4db912ad9
-> +    rev = "12a01268825e9c7e17794c58c367e3b4db912ad9";
-> +    sha256 = "00ck1hl1x0pn22q3ba32dq3ckc4nrsg58irsmrnmalqbsffhcim0";
+> diff --git a/pkgs/games/dwarf-fortress/twbt/default.nix b/pkgs/games/dwarf-fortress/twbt/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenvNoCC, fetchurl, unzip }:
 
-It seems that with their rolling `v3.1-latest` tag upstream wants us to ignore releases and always use the latest commit.
+All right, but we still don't have release tags. I'll raise the issue with the author; in the meantime, I'll edit this commit to include 32-bit linux as an option. Kind of forgot that people still use that.
