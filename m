@@ -1,41 +1,27 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "qoelet" <qoelet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gauge: 0.9.7 -> 1.0.0
-Date: Fri, 06 Jul 2018 09:12:11 +0000
-Message-ID: <43107.patch.4cbfa65d7c8c@nixpkgs.nixlore.dev>
-In-Reply-To: <43107@nixpkgs.nixlore.dev>
-References: <43107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnu-pw-mgr: init 2.3.2
+Date: Fri, 06 Jul 2018 09:12:14 +0000
+Message-ID: <43100.rc200595029@nixpkgs.nixlore.dev>
+In-Reply-To: <43100.rc200587304@nixpkgs.nixlore.dev>
+References: <43100@nixpkgs.nixlore.dev> <43100.rc200587304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43107/commits/4cbfa65d7c8cc6bc331a02b54472e5bb33951262
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43100#discussion_r200595029
+X-GitHub-Login: qoelet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- pkgs/development/tools/gauge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/gnu-pw-mgr/default.nix b/pkgs/tools/security/gnu-pw-mgr/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  buildInputs = [
+> +    autogen
+> +    gnulib
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://www.gnu.org/software/gnu-pw-mgr/";
+> +    description = "GNU gnu-pw-mgr is a password manager designed to make it easy to reconstruct difficult passwords when they are needed, while limiting the risk of attack.";
 
-diff --git a/pkgs/development/tools/gauge/default.nix b/pkgs/development/tools/gauge/default.nix
-index 12152e988669..f4f7af0e084a 100644
---- a/pkgs/development/tools/gauge/default.nix
-+++ b/pkgs/development/tools/gauge/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "gauge-${version}";
--  version = "0.9.7";
-+  version = "1.0.0";
- 
-   goPackagePath = "github.com/getgauge/gauge";
-   excludedPackages = ''\(build\|man\)'';
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "getgauge";
-     repo = "gauge";
-     rev = "v${version}";
--    sha256 = "09afsi97yxlqwmrxvihravqvz17m7y402gbw4hvdk0iixa6jpq6a";
-+    sha256 = "1dnlqnpzqsikpxy2mndrmxpcsj4r1zcjmv8px1idzblp117vsnw1";
-   };
- 
-   meta = with stdenv.lib; {
+Amended.
