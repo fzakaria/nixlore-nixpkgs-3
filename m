@@ -1,44 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanagerapplet: 1.8.10 -> 1.8.14
-Date: Fri, 06 Jul 2018 16:46:35 +0000
-Message-ID: <43123.patch.2c94a939cd44@nixpkgs.nixlore.dev>
-In-Reply-To: <43123@nixpkgs.nixlore.dev>
-References: <43123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [backport 18.03] gocryptfs: 1.1.1 -> 1.5
+Date: Fri, 06 Jul 2018 16:48:30 +0000
+Message-ID: <43124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43123/commits/2c94a939cd442b0ac6b4b455b204b2553de88710
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43124
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/applet.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Backport of #43090 to release-18.03, mostly due to crypto related improvements and to be able to mount gocryptfs filesystems created with gocryptfs v1.3(+) .
 
-diff --git a/pkgs/tools/networking/network-manager/applet.nix b/pkgs/tools/networking/network-manager/applet.nix
-index ecd10a139766..2329cb1f72d3 100644
---- a/pkgs/tools/networking/network-manager/applet.nix
-+++ b/pkgs/tools/networking/network-manager/applet.nix
-@@ -6,18 +6,18 @@
- 
- let
-   pname = "network-manager-applet";
--  version = "1.8.10";
-+  version = "1.8.14";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1hy9ni2rwpy68h7jhn5lm2s1zm1vjchfy8lwj8fpm7xlx3x4pp0a";
-+    sha256 = "1js0i2kwfklahsn77qgxzdscy33drrlym3mrj1qhlw0zf8ri56ya";
-   };
- 
-   mesonFlags = [
-     "-Dselinux=false"
--    "-Dappindicator=true"
-+    "-Dappindicator=yes"
-     "-Dgcr=${if withGnome then "true" else "false"}"
-   ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43124
+base-commit: 477b53dad5daa1c9d4c8913b51ff2690545e5538
