@@ -1,31 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/scripts/update-python-libraries: compare versions semantically instead of lexicographically
-Date: Fri, 06 Jul 2018 15:13:06 +0000
-Message-ID: <43120.patch.585e957dec51@nixpkgs.nixlore.dev>
-In-Reply-To: <43120@nixpkgs.nixlore.dev>
-References: <43120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Dwarf Fortress refactors
+Date: Fri, 06 Jul 2018 15:16:32 +0000
+Message-ID: <43085.c403064048@nixpkgs.nixlore.dev>
+In-Reply-To: <43085@nixpkgs.nixlore.dev>
+References: <43085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43120/commits/585e957dec51ea53a8f0c09d2f5314085a711948
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43085#issuecomment-403064048
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/update-python-libraries | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43085&attempt_id=f16ce539-f34e-4e24-b478-d44307413e09)
 
-diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
-index 4536662c8420..d95ff4f347e8 100755
---- a/maintainers/scripts/update-python-libraries
-+++ b/maintainers/scripts/update-python-libraries
-@@ -262,7 +262,7 @@ def _update_package(path, target):
-     if new_version == version:
-         logging.info("Path {}: no update available for {}.".format(path, pname))
-         return False
--    elif new_version <= version:
-+    elif Version(new_version) <= Version(version):
-         raise ValueError("downgrade for {}.".format(pname))
-     if not new_sha256:
-         raise ValueError("no file available for {}.".format(pname))
+The following builds were skipped because they don't evaluate on x86_64-linux: dwarf-fortress
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
