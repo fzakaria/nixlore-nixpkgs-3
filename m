@@ -1,43 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libndctl: fix build w/musl using patch from upstream
-Date: Fri, 06 Jul 2018 03:17:14 +0000
-Message-ID: <43095.patch.e264a93a8530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libndctl: fix build w/musl using patch from upstream
+Date: Fri, 06 Jul 2018 03:30:11 +0000
+Message-ID: <43095.c402915224@nixpkgs.nixlore.dev>
 In-Reply-To: <43095@nixpkgs.nixlore.dev>
 References: <43095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43095/commits/e264a93a8530ea46338eda04dcb2cf411765bedd
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43095#issuecomment-402915224
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libndctl/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43095&attempt_id=765dc49f-0a64-41e1-9b13-499237b26dd2)
 
-diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
-index 0c7c02f80d47..d9a77f4bb8ba 100644
---- a/pkgs/development/libraries/libndctl/default.nix
-+++ b/pkgs/development/libraries/libndctl/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, autoconf, automake, asciidoc, docbook_xsl, docbook_xml_dtd_45, libxslt, xmlto, pkgconfig, json_c, kmod, which, systemd, utillinux
-+{ stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, autoconf, automake, asciidoc, docbook_xsl, docbook_xml_dtd_45, libxslt, xmlto, pkgconfig, json_c, kmod, which, systemd, utillinux
- }:
- 
- let
-@@ -23,6 +23,14 @@ in stdenv.mkDerivation rec {
-     json_c kmod systemd utillinux
-   ];
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "add-missing-include-for-ssize_t.patch";
-+      url = "https://github.com/pmem/ndctl/commit/8f1798d14dda367c659b87362edb312739830ddf.patch";
-+      sha256 = "1jr5kh087938msl22hgjngbf025n9iplz0czmybfp7lavl73m0pm";
-+    })
-+  ];
-+
-   preAutoreconf = ''
-     substituteInPlace configure.ac --replace "which" "${which}/bin/which"
-     substituteInPlace git-version --replace /bin/bash ${stdenv.shell}
+The following builds were skipped because they don't evaluate on x86_64-darwin: libndctl
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
