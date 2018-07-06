@@ -1,23 +1,32 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termtosvg: init at 0.3.0
-Date: Fri, 06 Jul 2018 05:55:57 +0000
-Message-ID: <43069.rc200555428@nixpkgs.nixlore.dev>
-In-Reply-To: <43069.patch.c48437ae9c14@nixpkgs.nixlore.dev>
-References: <43069@nixpkgs.nixlore.dev> <43069.patch.c48437ae9c14@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slic3r-prusa3d: 1.40.0 -> 1.40.1
+Date: Fri, 06 Jul 2018 06:04:55 +0000
+Message-ID: <43102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43069#discussion_r200555428
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43102
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18413,6 +18413,8 @@ with pkgs;
->      vte = gnome3.vte-ng;
->    };
->  
-> +  termtosvg = callPackage ../tools/misc/termtosvg { };
+###### Motivation for this change
 
-Use `python3Packages.callPackage` and list all packages as input to the function instead.
-You can look at `aws_shell` for an example.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43102
+base-commit: 379d4b4fa73857008e31a2e5003171c64f285f1b
