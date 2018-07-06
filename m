@@ -1,15 +1,15 @@
-From: "gavinrogers" <gavinrogers@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] holochain-go: init at 0.1.0-alpha
-Date: Fri, 06 Jul 2018 12:55:15 +0000
-Message-ID: <42937.c403025862@nixpkgs.nixlore.dev>
-In-Reply-To: <42937@nixpkgs.nixlore.dev>
-References: <42937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: add option to use nix output hash as tag
+Date: Fri, 06 Jul 2018 13:15:02 +0000
+Message-ID: <42781.c403030757@nixpkgs.nixlore.dev>
+In-Reply-To: <42781@nixpkgs.nixlore.dev>
+References: <42781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42937#issuecomment-403025862
-X-GitHub-Login: gavinrogers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42781#issuecomment-403030757
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok it needs github.com/gxed/GoEndian, but only on linux? I don't fully understand why it's only complaining on some platforms. I should add it, but perhaps I should find out what is using it, and package that separately, with GoEndian as a dependency?
+I think it’s the best we can do at the moment, and it shouldn’t be a problem.
