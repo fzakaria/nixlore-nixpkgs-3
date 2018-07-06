@@ -1,36 +1,31 @@
-From: "Demyan Rogozhin" <demyan.rogozhin@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] particl-core: 0.16.0.5 -> 0.16.1.0
-Date: Fri, 06 Jul 2018 12:14:07 +0000
-Message-ID: <43114.patch.d7b4e719fef0@nixpkgs.nixlore.dev>
-In-Reply-To: <43114@nixpkgs.nixlore.dev>
-References: <43114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-kafka: add missing gnugrep gnused and cureutils deps
+Date: Fri, 06 Jul 2018 12:14:47 +0000
+Message-ID: <43111.c403016568@nixpkgs.nixlore.dev>
+In-Reply-To: <43111@nixpkgs.nixlore.dev>
+References: <43111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43114/commits/d7b4e719fef0d3aef277b73db6eb23badce735c4
-X-GitHub-Login: demyanrogozhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43111#issuecomment-403016568
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/particl/particl-core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43111&attempt_id=5cb1590f-237b-4d61-b20d-ab5f677f3d86)
 
-diff --git a/pkgs/applications/altcoins/particl/particl-core.nix b/pkgs/applications/altcoins/particl/particl-core.nix
-index f47b04c1daea..5be2bec6c724 100644
---- a/pkgs/applications/altcoins/particl/particl-core.nix
-+++ b/pkgs/applications/altcoins/particl/particl-core.nix
-@@ -19,11 +19,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "particl-core-${version}";
--  version     = "0.16.0.5";
-+  version     = "0.16.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/particl/particl-core/archive/v${version}.tar.gz";
--    sha256 = "070crn6nnzrbcaj30w0qbybpm9kfd2ghnvmxp29gckgknw6n0vam";
-+    sha256 = "0rfqywyrl6cgxn3ba91zsa88ph2yf9d1vn706xpyz19pfb6mjfbg";
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+Attempted: apacheKafka
+
+Partial log (click to expand)
+```
+/nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0/bin/.kafka-delegation-tokens.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+/nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0/bin/.kafka-consumer-groups.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+/nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0/bin/.kafka-server-stop.sh-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/sh"
+/nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0/bin/.kafka-mirror-maker.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+/nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0/bin/.kafka-console-producer.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+/nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0/bin/.kafka-verifiable-consumer.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+/nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0/bin/.kafka-delete-records.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+/nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0/bin/.kafka-consumer-perf-test.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0...
+/nix/store/l1h557ym1bhsm84cbl1jkzhkapqq5hpp-apache-kafka-2.12-1.1.0
+```
