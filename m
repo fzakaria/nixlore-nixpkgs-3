@@ -1,15 +1,17 @@
-From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: messed up interpreter paths in mariadb
-Date: Fri, 06 Jul 2018 00:32:03 +0000
-Message-ID: <43091.c402890135@nixpkgs.nixlore.dev>
-In-Reply-To: <43091@nixpkgs.nixlore.dev>
-References: <43091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: http -> https
+Date: Fri, 06 Jul 2018 01:38:06 +0000
+Message-ID: <43092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43091#issuecomment-402890135
-X-GitHub-Login: LisannaAtHome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43092
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice @wkennington
+more https urls
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43092
+base-commit: 5c271db791c1538c5cbcbb8845e0fa0f1e1abfd8
