@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox, firefox-bin: 61.0 -> 61.0.1
-Date: Fri, 06 Jul 2018 18:29:17 +0000
-Message-ID: <43113.reopened.1530901757@nixpkgs.nixlore.dev>
-In-Reply-To: <43113@nixpkgs.nixlore.dev>
-References: <43113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarf-fortress: TWBT & Lazy Pack
+Date: Fri, 06 Jul 2018 18:30:03 +0000
+Message-ID: <43081.rc200735880@nixpkgs.nixlore.dev>
+In-Reply-To: <43081.rc200678810@nixpkgs.nixlore.dev>
+References: <43081@nixpkgs.nixlore.dev> <43081.rc200678810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43113
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43081#discussion_r200735880
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
+> @@ -33,40 +34,47 @@ let
+>      fi
+>    '';
+>  
+> -in stdenv.mkDerivation rec {
+> -  name = "dfhack-${version}";
+> +  dfhack = stdenv.mkDerivation rec {
+
+It should be fine to merge, but won't work well until I can rework it based on the other one. I'll leave that decision up to you.
