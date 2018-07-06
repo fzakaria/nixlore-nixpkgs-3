@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5.3/pkgconfig: add lua5.3.pc
-Date: Fri, 06 Jul 2018 02:17:50 +0000
-Message-ID: <42473.merged.1530843470@nixpkgs.nixlore.dev>
-In-Reply-To: <42473@nixpkgs.nixlore.dev>
-References: <42473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: 18.0.3 -> 18.1.2
+Date: Fri, 06 Jul 2018 02:18:22 +0000
+Message-ID: <42467.merged.1530843502@nixpkgs.nixlore.dev>
+In-Reply-To: <42467@nixpkgs.nixlore.dev>
+References: <42467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42467
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e67fb11d4c75f319d54cefcf3688537327c383c1.
+Merged into staging as b29440fd1013576c6c73c37eb548b1272dfaf219.
