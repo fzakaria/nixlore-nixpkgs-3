@@ -1,17 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: use boehmgc with enableLargeConfig = true
-Date: Fri, 06 Jul 2018 11:32:41 +0000
-Message-ID: <43021.c403008115@nixpkgs.nixlore.dev>
-In-Reply-To: <43021@nixpkgs.nixlore.dev>
-References: <43021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/zfs: backport import and encryption handling improvements
+Date: Fri, 06 Jul 2018 11:40:14 +0000
+Message-ID: <42920.c403009550@nixpkgs.nixlore.dev>
+In-Reply-To: <42920@nixpkgs.nixlore.dev>
+References: <42920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43021#issuecomment-403008115
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42920#issuecomment-403009550
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe upstream docs indicate that we should use `enableLargeConfig` for nix: https://github.com/ivmai/bdwgc/blob/v7.6.6/doc/README.macros#L179
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42920&attempt_id=0a86a93d-daea-4846-b403-fea24bdbcf91)
 
-Performance measurements added to the commit message; TL;DR: no change for small-memory cases, less CPU for large-memory cases.
+Attempted: zfs
+
+Partial log (click to expand)
+```
+/nix/store/v77x3sriq5lz2r84dwz16bsxqcnch5rq-zfs-user-0.7.9
+```
