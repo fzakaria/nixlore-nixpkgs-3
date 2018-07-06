@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-kafka: add missing gnugrep gnused and cureutils deps
-Date: Fri, 06 Jul 2018 12:06:05 +0000
-Message-ID: <43111.c403014663@nixpkgs.nixlore.dev>
-In-Reply-To: <43111@nixpkgs.nixlore.dev>
-References: <43111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox, firefox-bin: 61.0 -> 61.0.1
+Date: Fri, 06 Jul 2018 12:06:26 +0000
+Message-ID: <43113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43111#issuecomment-403014663
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43113
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43111&attempt_id=b3a88267-790e-475a-84f8-caa8acec1a01)
+###### Motivation for this change
 
-Attempted: apacheKafka
+- Bug fixes
 
-Partial log (click to expand)
-```
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0/bin/.kafka-replica-verification.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0/bin/.kafka-run-class.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0/bin/.kafka-server-start.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0/bin/.kafka-server-stop.sh-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0/bin/.kafka-simple-consumer-shell.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0/bin/.kafka-streams-application-reset.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0/bin/.kafka-topics.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0/bin/.kafka-verifiable-consumer.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0/bin/.kafka-verifiable-producer.sh-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
-/nix/store/x5xvn739kmbq49vy468lky2sqni7fp5z-apache-kafka-2.12-1.1.0
-```
+https://www.mozilla.org/en-US/firefox/61.0.1/releasenotes/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Not tested yet
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43113
+base-commit: cb85999b6b4b8f7016778e2f5cbb126a80a5eef2
