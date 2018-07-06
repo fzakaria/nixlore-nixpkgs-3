@@ -1,39 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] seafile-client: 6.1.8 -> 6.2.1
-Date: Fri, 06 Jul 2018 08:57:02 +0000
-Message-ID: <43106.patch.4b373bc3d9aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] seafile-client: 6.1.8 -> 6.2.1
+Date: Fri, 06 Jul 2018 09:12:02 +0000
+Message-ID: <43106.c402976826@nixpkgs.nixlore.dev>
 In-Reply-To: <43106@nixpkgs.nixlore.dev>
 References: <43106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106/commits/4b373bc3d9aa41dd0d515e6197e8fb43ab94ed2b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106#issuecomment-402976826
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/seafile-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43106&attempt_id=1b606dbc-e892-467d-8ee1-6d5e0e91e88f)
 
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index 279dc508225b..c9d2a111753d 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -5,14 +5,14 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "6.1.8";
-+  version = "6.2.1";
-   name = "seafile-client-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile-client";
-     rev = "v${version}";
--    sha256 = "0gy7jfxr5f8qvbqj80g7fzaw9b3vax750c4z5cr7f43rv99284pc";
-+    sha256 = "02nzihs720pmgr5139s7fz88f7gm19dn1x2kqdpi81k7gdwqq0bp";
-   };
- 
-   nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
+Attempted: libsearpc, seafile-client, seafile-shared
+
+Partial log (click to expand)
+```
+shrinking /nix/store/npgr2m022zi6qm3b1v1bw93cgmwlpk1y-ccnet-6.1.8/bin/ccnet-init
+shrinking /nix/store/npgr2m022zi6qm3b1v1bw93cgmwlpk1y-ccnet-6.1.8/bin/ccnet
+shrinking /nix/store/npgr2m022zi6qm3b1v1bw93cgmwlpk1y-ccnet-6.1.8/lib/libccnet.so.0.0.0
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/npgr2m022zi6qm3b1v1bw93cgmwlpk1y-ccnet-6.1.8/lib  /nix/store/npgr2m022zi6qm3b1v1bw93cgmwlpk1y-ccnet-6.1.8/bin
+patching script interpreter paths in /nix/store/npgr2m022zi6qm3b1v1bw93cgmwlpk1y-ccnet-6.1.8
+checking for references to /build in /nix/store/npgr2m022zi6qm3b1v1bw93cgmwlpk1y-ccnet-6.1.8...
+cannot build derivation '/nix/store/lil8xxb2ak4s5j4dgx7nkmp2y11ch4zv-seafile-shared-6.2.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/6x49jlyxi80ckryr0wsdsw9n2cd5zab8-seafile-client-6.2.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/6x49jlyxi80ckryr0wsdsw9n2cd5zab8-seafile-client-6.2.1.drv', '/nix/store/lil8xxb2ak4s5j4dgx7nkmp2y11ch4zv-seafile-shared-6.2.1.drv' failed
+```
