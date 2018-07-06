@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice ignores /etc/libreoffice/sofficerc
-Date: Fri, 06 Jul 2018 18:31:44 +0000
-Message-ID: <43099.c403113536@nixpkgs.nixlore.dev>
-In-Reply-To: <43099@nixpkgs.nixlore.dev>
-References: <43099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox, firefox-bin: 61.0 -> 61.0.1
+Date: Fri, 06 Jul 2018 18:32:31 +0000
+Message-ID: <43113.c403113742@nixpkgs.nixlore.dev>
+In-Reply-To: <43113@nixpkgs.nixlore.dev>
+References: <43113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43099#issuecomment-403113536
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43113#issuecomment-403113742
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->LibreOffice is supposed to read configuration from /etc/libreoffice/sofficerc but it is being ignored. 
-
-Hm. Maybe I want a link to docs for that, as `/program/` path component seems to be hardcoded in many places.
+_Resurrected by me, though I guess the context above could be a bit annoying._
