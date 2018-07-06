@@ -1,31 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs docs: correct misspell
-Date: Fri, 06 Jul 2018 15:52:50 +0000
-Message-ID: <43121.patch.3662ca750057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs docs: correct misspell
+Date: Fri, 06 Jul 2018 15:53:25 +0000
+Message-ID: <43121.merged.1530892405@nixpkgs.nixlore.dev>
 In-Reply-To: <43121@nixpkgs.nixlore.dev>
 References: <43121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43121/commits/3662ca7500574ede92730d9086e1c967f51f86ba
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43121
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/cross-compilation.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
-index 3b433fdcc1d2..a7b43aeec23f 100644
---- a/doc/cross-compilation.xml
-+++ b/doc/cross-compilation.xml
-@@ -305,7 +305,7 @@
-   </section>
- 
-   <section>
--   <title>Cross packagaing cookbook</title>
-+   <title>Cross packaging cookbook</title>
- 
-    <para>
-     Some frequently problems when packaging for cross compilation are good to
+Merged into master as 4a8793641d671964403b987e035377b4e8f63b7a.
