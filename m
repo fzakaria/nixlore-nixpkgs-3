@@ -1,31 +1,52 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "anttih" <anttih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence: 0.67 -> 0.85
-Date: Fri, 06 Jul 2018 13:51:54 +0000
-Message-ID: <43116.c403040617@nixpkgs.nixlore.dev>
-In-Reply-To: <43116@nixpkgs.nixlore.dev>
-References: <43116@nixpkgs.nixlore.dev>
+Subject: mpd doesn't build on darwin
+Date: Fri, 06 Jul 2018 13:54:44 +0000
+Message-ID: <43118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43116#issuecomment-403040617
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43118
+X-GitHub-Login: anttih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43116&attempt_id=a1250023-44bc-4e25-86b4-9cd000079a33)
+## Issue description
 
-Attempted: telepresence
+`mpd` doesn't build on my Mac. Looks to me like the other package managers have a patch for this, like in [here](https://github.com/Homebrew/homebrew-core/pull/26784).
 
-Partial log (click to expand)
+```
+In file included from src/output/plugins/OSXOutputPlugin.cxx:35:
+include/boost/lockfree/spsc_queue.hpp:140:43: error: no member named 'next' in namespace 'boost'
+        const ConstIterator last = boost::next(begin, input_count);
+                                   ~~~~~~~^
+include/boost/lockfree/spsc_queue.hpp:145:51: error: no member named 'next' in namespace 'boost'
+            const ConstIterator midpoint = boost::next(begin, count0);
+                                           ~~~~~~~^
+src/output/plugins/OSXOutputPlugin.cxx:714:42: warning: cast from 'const void *' to 'unsigned char *' drops const qualifier [-Wcast-qual]
+        return od->ring_buffer->push((uint8_t *)chunk, size);
+                                                ^
+1 warning and 2 errors generated.
+make[1]: *** [Makefile:13223: src/output/plugins/liboutput_plugins_a-OSXOutputPlugin.o] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-mpd-0.20.18.drv-0/source'
+make: *** [Makefile:5325: all] Error 2
+builder for '/nix/store/dp26x7a6v6gcqb7bhw674mfzw6lbqw7q-mpd-0.20.18.drv' failed with exit code 2
+error: build of '/nix/store/dp26x7a6v6gcqb7bhw674mfzw6lbqw7q-mpd-0.20.18.drv' failed
 ```
 
-========================== 57 passed in 0.52 seconds ===========================
-building '/nix/store/azm7qmszh20jxfsqwf9qrbxbb01rls3j-telepresence-0.85.drv'...
-unpacking sources
-unpacking source archive /nix/store/13mi31chwdl0yh7qd5479jq28g1pkpk7-source
-source root is source
-installing
-Installing Telepresence in /nix/store/9h4pndx5qw954sg29cwrm63wvdsvn670-telepresence-0.85
-Installed Telepresence 0.85
-/nix/store/9h4pndx5qw954sg29cwrm63wvdsvn670-telepresence-0.85
-```
+### Steps to reproduce
+
+`nix-env -i mpd`
+
+## Technical details
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 17.6.0, macOS 10.13.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixpkgs-18.09pre144939.14a9ca27e69"`
+ - channels(aholvika): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43118
