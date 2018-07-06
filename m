@@ -1,34 +1,51 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.flask-autoindex: 2018-06-28 -> 0.6.1
-Date: Fri, 06 Jul 2018 19:58:08 +0000
-Message-ID: <43126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.flask-autoindex: 2018-06-28 -> 0.6.1
+Date: Fri, 06 Jul 2018 19:58:09 +0000
+Message-ID: <43126.patch.0c19cfa538b2@nixpkgs.nixlore.dev>
+In-Reply-To: <43126@nixpkgs.nixlore.dev>
+References: <43126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43126/commits/0c19cfa538b2adcedc804c0c71af7d40949b5477
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This doesn't introduce any functional changes, just moving back from a master build to a release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flask-autoindex/default.nix    | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43126
-base-commit: 5902e11cd650e8eb53e9e507aef6ff6afe9fbce8
+diff --git a/pkgs/development/python-modules/flask-autoindex/default.nix b/pkgs/development/python-modules/flask-autoindex/default.nix
+index f36d7fbca1c4..0c353a34c385 100644
+--- a/pkgs/development/python-modules/flask-autoindex/default.nix
++++ b/pkgs/development/python-modules/flask-autoindex/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , flask
+ , flask-silk
+ , future
+@@ -8,16 +8,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "Flask-AutoIndex";
+-  version = "2018-06-28";
++  version = "0.6.1";
+ 
+-  # master fixes various issues (binary generation, flask syntax) and has no
+-  # major changes
+-  # new release requested: https://github.com/sublee/flask-autoindex/issues/38
+-  src = fetchFromGitHub {
+-    owner = "sublee";
+-    repo = "flask-autoindex";
+-    rev = "e3d449a89d56bf4c171c7c8d90af028e579782cf";
+-    sha256 = "0bwq2nid4h8vrxspggk064vra4wd804cl2ryyx4j2d1dyywmgjgy";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0v87sa073hmj64f47sazbiw08kyxsxay100bd5084jwq7c1y92d7";
+   };
+ 
+   propagatedBuildInputs = [
