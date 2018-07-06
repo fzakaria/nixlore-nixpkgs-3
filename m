@@ -1,30 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xbacklight: 1.2.1 -> 1.2.2
-Date: Fri, 06 Jul 2018 04:53:32 +0000
-Message-ID: <43101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xbacklight: 1.2.1 -> 1.2.2
+Date: Fri, 06 Jul 2018 04:53:33 +0000
+Message-ID: <43101.patch.d387ff3d5f8a@nixpkgs.nixlore.dev>
+In-Reply-To: <43101@nixpkgs.nixlore.dev>
+References: <43101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43101/commits/d387ff3d5f8ab2f480f1e306a13f2d71ade0a7ab
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump to latest.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43101
-base-commit: 379d4b4fa73857008e31a2e5003171c64f285f1b
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 5e228ccba369..1c4201c0082a 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -1424,11 +1424,11 @@ let
+   }) // {inherit libX11 libXau libXext libXmu xproto ;};
+ 
+   xbacklight = (mkDerivation "xbacklight" {
+-    name = "xbacklight-1.2.1";
++    name = "xbacklight-1.2.2";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = mirror://xorg/individual/app/xbacklight-1.2.1.tar.bz2;
+-      sha256 = "0arnd1j8vzhzmw72mqhjjcb2qwcbs9qphsy3ps593ajyld8wzxhp";
++      url = mirror://xorg/individual/app/xbacklight-1.2.2.tar.bz2;
++      sha256 = "0pmzaz4kp38qv2lqiw5rnqhwzmwrq65m1x5j001mmv99wh9isnk1";
+     };
+     nativeBuildInputs = [ pkgconfig ];
+     buildInputs = [ libxcb xcbutil ];
