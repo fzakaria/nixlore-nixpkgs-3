@@ -1,63 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libsearpc: 3.0.7 -> 3.0.8
-Date: Fri, 06 Jul 2018 08:57:00 +0000
-Message-ID: <43106.patch.77ab76d4b703@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] seafile-shared: 6.1.0 -> 6.2.1
+Date: Fri, 06 Jul 2018 08:57:01 +0000
+Message-ID: <43106.patch.376b222fd755@nixpkgs.nixlore.dev>
 In-Reply-To: <43106@nixpkgs.nixlore.dev>
 References: <43106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106/commits/77ab76d4b70372308bfae618898bb6aac43f1ac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43106/commits/376b222fd755f55ee58f94521b1868db3eee7a40
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libsearpc/default.nix           | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ pkgs/misc/seafile-shared/default.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsearpc/default.nix b/pkgs/development/libraries/libsearpc/default.nix
-index fae6dc82fcf6..c2f0da910055 100644
---- a/pkgs/development/libraries/libsearpc/default.nix
-+++ b/pkgs/development/libraries/libsearpc/default.nix
-@@ -1,15 +1,15 @@
--{stdenv, fetchurl, automake, autoconf, pkgconfig, libtool, python2Packages, glib, jansson}:
-+{stdenv, fetchFromGitHub, automake, autoconf, pkgconfig, libtool, python2Packages, glib, jansson}:
+diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
+index f1ab822c6f4a..c47b3c322ca5 100644
+--- a/pkgs/misc/seafile-shared/default.nix
++++ b/pkgs/misc/seafile-shared/default.nix
+@@ -1,12 +1,14 @@
+-{stdenv, fetchurl, which, autoreconfHook, pkgconfig, curl, vala, python, intltool, fuse, ccnet}:
++{stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig, curl, vala, python, intltool, fuse, ccnet}:
  
--stdenv.mkDerivation rec
--{
--  version = "3.0.7";
--  seafileVersion = "6.1.0";
-+stdenv.mkDerivation rec {
-+  version = "3.0.8";
-   name = "libsearpc-${version}";
+ stdenv.mkDerivation rec {
+-  version = "6.1.0";
++  version = "6.2.1";
+   name = "seafile-shared-${version}";
  
--  src = fetchurl
--  {
--    url = "https://github.com/haiwen/libsearpc/archive/v${version}.tar.gz";
--    sha256 = "0fdrgksdwd4qxp7qvh75y39dy52h2f5wfjbqr00h3rwkbx4npvpg";
+-  src = fetchurl {
+-    url = "https://github.com/haiwen/seafile/archive/v${version}.tar.gz";
+-    sha256 = "03zvxk25311xgn383k54qvvpr8xbnl1vxd99fg4ca9yg5rmir1q6";
 +  src = fetchFromGitHub {
 +    owner = "haiwen";
-+    repo = "libsearpc";
-+    # Tag is missing: https://github.com/haiwen/libsearpc/commit/12a01268825e9c7e17794c58c367e3b4db912ad9
-+    rev = "12a01268825e9c7e17794c58c367e3b4db912ad9";
-+    sha256 = "00ck1hl1x0pn22q3ba32dq3ckc4nrsg58irsmrnmalqbsffhcim0";
++    repo = "seafile";
++    rev = "v${version}";
++    sha256 = "199ivh6fbz4sgbz15mr6m8985yky5n3z6vpcpnh2ldjx4277gq68";
    };
  
-   patches = [ ./libsearpc.pc.patch ];
-@@ -18,12 +18,13 @@ stdenv.mkDerivation rec
-   buildInputs = [ automake autoconf libtool python2Packages.python python2Packages.simplejson ];
-   propagatedBuildInputs = [ glib jansson ];
+   nativeBuildInputs = [ pkgconfig which autoreconfHook vala intltool ];
+@@ -18,13 +20,6 @@ stdenv.mkDerivation rec {
+     "--disable-console"
+   ];
  
-+  postPatch = "patchShebangs autogen.sh";
-+
-   preConfigure = "./autogen.sh";
- 
-   buildPhase = "make -j1";
- 
--  meta =
--  {
-+  meta = {
-     homepage = https://github.com/haiwen/libsearpc;
-     description = "A simple and easy-to-use C language RPC framework (including both server side & client side) based on GObject System";
-     license = stdenv.lib.licenses.lgpl3;
+-  postInstall = ''
+-    # Remove seafile binary
+-    rm -rf "$out/bin/seafile"
+-    # Remove cli client binary
+-    rm -rf "$out/bin/seaf-cli"
+-  '';
+-
+   meta = with stdenv.lib; {
+     homepage = https://github.com/haiwen/seafile;
+     description = "Shared components of Seafile: seafile-daemon, libseafile, libseafile python bindings, manuals, and icons";
