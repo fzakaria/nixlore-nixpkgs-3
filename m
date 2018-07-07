@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libodfgen: 0.1.6 -> 0.1.7
-Date: Fri, 06 Jul 2018 18:19:43 +0000
-Message-ID: <42246.merged.1530901183@nixpkgs.nixlore.dev>
-In-Reply-To: <42246@nixpkgs.nixlore.dev>
-References: <42246@nixpkgs.nixlore.dev>
+Subject: Re: haskell: All boot libraries get added to pkgdb
+Date: Sat, 07 Jul 2018 09:29:21 +0000
+Message-ID: <42069.c403202406@nixpkgs.nixlore.dev>
+In-Reply-To: <42069@nixpkgs.nixlore.dev>
+References: <42069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42246
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42069#issuecomment-403202406
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a58efac16039ac634e31aeacdd78a6f2b4a66dd1.
+The problem is that https://github.com/NixOS/nixpkgs/blob/95a8cb3ade1ad0e2649f0f3128e90c53964af5e1/pkgs/development/haskell-modules/generic-builder.nix#L277-L286 takes the dependency information from the wrong place. The list of setup dependencies is readily available from `setupHaskellDepends`, but instead of using that accurate information, the loop instead creates an environment using information from Nix's generic builder which, unfortunately, throws `ghc` into that mix. That code in the generic builder ought to be fixed.
