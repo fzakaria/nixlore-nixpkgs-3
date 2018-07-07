@@ -1,27 +1,27 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grub: light grub by default, 150MB closure size reduction
-Date: Sat, 07 Jul 2018 22:03:12 +0000
-Message-ID: <42793.rc200823324@nixpkgs.nixlore.dev>
-In-Reply-To: <42793.rc200823140@nixpkgs.nixlore.dev>
-References: <42793@nixpkgs.nixlore.dev> <42793.rc200823140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
+Date: Sat, 07 Jul 2018 22:05:52 +0000
+Message-ID: <42807.rc200823364@nixpkgs.nixlore.dev>
+In-Reply-To: <42807.rc199363609@nixpkgs.nixlore.dev>
+References: <42807@nixpkgs.nixlore.dev> <42807.rc199363609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42793#discussion_r200823324
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#discussion_r200823364
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -232,25 +233,29 @@ let
+> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +              perlPackages.ListCompare
-> +              xorg.lndir
+> +  buildInputs = [ cmake numpy mypy typing-extensions ] ;
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1kyj0ivxdbi86mkq78wwm8hbgvl24xn5w8r1fvb5grd8md36xl4g";
+> +  };
 > +
-> +              # add curl so that rather than seeing the test attempt to download
-> +              # curl's tarball, we see what it's trying to download
-> +              curl
-> +            ] ++ optional (bootLoader == "grub" && grubVersion == 1) pkgs.grub
-> +              ++ optionals (bootLoader == "grub" && grubVersion == 2) [ grub2 grub2Efi ];
+> +  # FIXME: Workaround 'ERROR: file not found: onnx/examples'. Maybe one shold
+> +  # try `fetchgit` instead of `fetchPypi`.
 
-(also GitHub has an option `Hide whitespace changes`, which does something similar)
+Should I react to this?
