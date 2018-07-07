@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Sat, 07 Jul 2018 05:28:41 +0000
-Message-ID: <43133.c403190148@nixpkgs.nixlore.dev>
-In-Reply-To: <43133@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs-unstable channel on nixos.org lags significantly behind git
+Date: Sat, 07 Jul 2018 06:58:48 +0000
+Message-ID: <43077.c403194186@nixpkgs.nixlore.dev>
+In-Reply-To: <43077@nixpkgs.nixlore.dev>
+References: <43077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#issuecomment-403190148
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43077#issuecomment-403194186
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems there's also some plugins that I also need that want to be installed at like `gsignond/gplugins/libsasl.so`
-Here is [https://gitlab.com/accounts-sso/gsignond-plugin-sasl](one)
+Back in sync now, was probably a temporary issue.
