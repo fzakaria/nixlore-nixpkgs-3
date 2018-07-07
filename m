@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vim-vint: 0.3.18 -> 0.3.19
-Date: Sat, 07 Jul 2018 22:04:54 +0000
-Message-ID: <43152.c403245804@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jul 2018 22:05:02 +0000
+Message-ID: <43152.c403245809@nixpkgs.nixlore.dev>
 In-Reply-To: <43152@nixpkgs.nixlore.dev>
 References: <43152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43152#issuecomment-403245804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43152#issuecomment-403245809
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43152&attempt_id=cb4e0e1d-79c7-4587-984b-a41be130d8d0)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43152&attempt_id=85afced5-421f-41f0-90d7-52a3872b5486)
 
 Attempted: vim-vint
 
@@ -26,6 +26,6 @@ test/unit/vint/linting/policy/reference/test_googlevimscriptstyleguide.py . [ 98
                                                                          [ 98%]
 test/unit/vint/utils/test_array.py ...                                   [100%]
 
-================== 262 passed, 10 deselected in 3.48 seconds ===================
-/nix/store/gbynk43hmsq1nf2m7hc8qb7n0a8l86hn-vim-vint-0.3.19
+================== 262 passed, 10 deselected in 2.13 seconds ===================
+/nix/store/yaywc2r3anf8r8pkw31si2y5phly68r5-vim-vint-0.3.19
 ```
