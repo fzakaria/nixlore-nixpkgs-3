@@ -1,15 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs-unstable channel on nixos.org lags significantly behind git
-Date: Sat, 07 Jul 2018 06:58:48 +0000
-Message-ID: <43077.closed.1530946728@nixpkgs.nixlore.dev>
-In-Reply-To: <43077@nixpkgs.nixlore.dev>
-References: <43077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox, firefox-bin: 61.0 -> 61.0.1
+Date: Sat, 07 Jul 2018 06:59:33 +0000
+Message-ID: <43113.r135196156@nixpkgs.nixlore.dev>
+In-Reply-To: <43113@nixpkgs.nixlore.dev>
+References: <43113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43077
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43113#pullrequestreview-135196156
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Both seem to work fine.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
