@@ -1,13 +1,13 @@
-From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
-Date: Sat, 07 Jul 2018 22:05:52 +0000
-Message-ID: <42807.rc200823364@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jul 2018 22:07:05 +0000
+Message-ID: <42807.rc200823388@nixpkgs.nixlore.dev>
 In-Reply-To: <42807.rc199363609@nixpkgs.nixlore.dev>
 References: <42807@nixpkgs.nixlore.dev> <42807.rc199363609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#discussion_r200823364
-X-GitHub-Login: sergei-mironov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#discussion_r200823388
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # FIXME: Workaround 'ERROR: file not found: onnx/examples'. Maybe one shold
 > +  # try `fetchgit` instead of `fetchPypi`.
 
-Should I react to this?
+No, just wanted to let you know.
