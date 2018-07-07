@@ -1,86 +1,76 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] gsignondPlugins.oauth: init at 2018-10-04
-Date: Sat, 07 Jul 2018 02:16:25 +0000
-Message-ID: <43133.patch.0bcd20e3d8d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] gsignondPlugins.lastfm: init at 2018-05-07
+Date: Sat, 07 Jul 2018 02:16:26 +0000
+Message-ID: <43133.patch.95210447eeaf@nixpkgs.nixlore.dev>
 In-Reply-To: <43133@nixpkgs.nixlore.dev>
 References: <43133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133/commits/0bcd20e3d8d168661c09d36eb95998a20f789b77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133/commits/95210447eeaf489af115e94118f2815f9ea847f3
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gsignond/plugins/oauth.nix      | 48 +++++++++++++++++++
+ .../libraries/gsignond/plugins/lastfm.nix     | 38 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/libraries/gsignond/plugins/oauth.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/libraries/gsignond/plugins/lastfm.nix
 
-diff --git a/pkgs/development/libraries/gsignond/plugins/oauth.nix b/pkgs/development/libraries/gsignond/plugins/oauth.nix
+diff --git a/pkgs/development/libraries/gsignond/plugins/lastfm.nix b/pkgs/development/libraries/gsignond/plugins/lastfm.nix
 new file mode 100644
-index 000000000000..ee45430122c5
+index 000000000000..a23c14878818
 --- /dev/null
-+++ b/pkgs/development/libraries/gsignond/plugins/oauth.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, fetchFromGitLab, fetchpatch, pkgconfig, meson, ninja, glib, gsignond, check
-+, json-glib, libsoup, gnutls, gtk-doc, docbook_xml_dtd_43, docbook_xml_dtd_45
-+, docbook_xsl, glibcLocales, gobjectIntrospection }:
++++ b/pkgs/development/libraries/gsignond/plugins/lastfm.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchFromGitLab, pkgconfig, meson, ninja, vala, glib, gsignond, json-glib, libsoup, gobjectIntrospection }:
 +
 +stdenv.mkDerivation rec {
-+  name = "gsignond-plugin-oauth-${version}";
-+  version = "2018-10-15";
++  name = "gsignond-plugin-lastfm-${version}";
++  version = "2018-05-07";
 +
 +  src = fetchFromGitLab {
 +    owner = "accounts-sso";
-+    repo = "gsignond-plugin-oa";
-+    rev = "d471cebfd7c50567b1244277a9559f18f8d58691";
-+    sha256 = "00axl8wwp2arc6h4bpr4m3ik2hy8an0lbm48q2a9r94krmq56hnx";
++    repo = "gsignond-plugin-lastfm";
++    rev = "0a7a5f8511282e45cfe35987b81f27f158f0648c";
++    sha256 = "0ay6ir9zg9l0264x5xwd7c6j8qmwlhrifkkkjd1yrjh9sqxyfj7f";
 +  };
 +
 +  nativeBuildInputs = [
-+    check
-+    docbook_xml_dtd_43
-+    docbook_xml_dtd_45
-+    docbook_xsl
-+    glibcLocales
 +    gobjectIntrospection
-+    gtk-doc
 +    meson
 +    ninja
 +    pkgconfig
++    vala
 +  ];
 +
 +  buildInputs = [
 +    glib
-+    gnutls
 +    gsignond
 +    json-glib
 +    libsoup
 +  ];
 +
-+  LC_ALL = "en_US.UTF-8";
-+
 +  PKG_CONFIG_GSIGNOND_GPLUGINSDIR = "${placeholder "out"}/lib/gsignond/gplugins";
 +
 +  meta = with stdenv.lib; {
-+    description = "Plugin for the Accounts-SSO gSignOn daemon that handles the OAuth 1.0 and 2.0 authentication protocols.";
-+    homepage = https://gitlab.com/accounts-sso/gsignond-plugin-oa;
++    description = "Plugin for the Accounts-SSO gSignOn daemon handles the Last.FM credentials.";
++    homepage = https://gitlab.com/accounts-sso/gsignond-plugin-lastfm;
 +    license = licenses.lgpl21Plus;
 +    maintainers = with maintainers; [ worldofpeace ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23b9359ce847..0d38203ed5fd 100644
+index 0d38203ed5fd..8c47824ccb35 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12772,6 +12772,7 @@ with pkgs;
- 
+@@ -12773,6 +12773,7 @@ with pkgs;
    gsignondPlugins = {
      sasl = callPackage ../development/libraries/gsignond/plugins/sasl.nix { };
-+    oauth = callPackage ../development/libraries/gsignond/plugins/oauth.nix { };
+     oauth = callPackage ../development/libraries/gsignond/plugins/oauth.nix { };
++    lastfm = callPackage ../development/libraries/gsignond/plugins/lastfm.nix { };
    };
  
    ### DEVELOPMENT / LIBRARIES / AGDA
