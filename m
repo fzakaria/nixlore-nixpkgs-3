@@ -1,33 +1,24 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrapFirefox: select correct browserpass output
-Date: Sat, 07 Jul 2018 19:22:46 +0000
-Message-ID: <43148.patch.c3f0dcfb52e0@nixpkgs.nixlore.dev>
-In-Reply-To: <43148@nixpkgs.nixlore.dev>
-References: <43148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: install shell completions
+Date: Sat, 07 Jul 2018 21:00:50 +0000
+Message-ID: <43143.rc200822014@nixpkgs.nixlore.dev>
+In-Reply-To: <43143.patch.86d85070cad0@nixpkgs.nixlore.dev>
+References: <43143@nixpkgs.nixlore.dev> <43143.patch.86d85070cad0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43148/commits/c3f0dcfb52e04d75835a4e34d3bb8e5ba5510169
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43143#discussion_r200822014
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The browserpass native messaging host is in the `bin` output. This may have
-changed recently.
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+> @@ -92,6 +92,10 @@ in buildRustPackage rec {
+>      patchelf --set-rpath "${stdenv.lib.makeLibraryPath rpathLibs}" $out/bin/alacritty
+>    '') + ''
+>  
+> +    install -D alacritty-completions.zsh "$out/share/zsh/site-functions/_alacritty"
+> +    install -Dt "$out/etc/bash_completion.d" alacritty-completions.bash
+> +    install -D alacritty-completions.fish "$out/share/fish/vendor_completions.d/alacritty.fish"
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index c2b83a0187f8..62fd4f533ea0 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -60,7 +60,7 @@ let
-         );
-       nativeMessagingHosts =
-         ([ ]
--          ++ lib.optional (cfg.enableBrowserpass or false) browserpass
-+          ++ lib.optional (cfg.enableBrowserpass or false) (lib.getBin browserpass)
-           ++ lib.optional (cfg.enableGnomeExtensions or false) chrome-gnome-shell
-           ++ lib.optional (cfg.enableUgetIntegrator or false) uget-integrator
-           ++ lib.optional (cfg.enablePlasmaBrowserIntegration or false) plasma-browser-integration
+It really bothers me how the second line has the target as the first parameter while the others do not!
