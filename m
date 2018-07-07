@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-vint: 0.3.18 -> 0.3.19
-Date: Sat, 07 Jul 2018 21:49:40 +0000
-Message-ID: <43152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-vint: 0.3.18 -> 0.3.19
+Date: Sat, 07 Jul 2018 21:49:41 +0000
+Message-ID: <43152.patch.e82be77254ea@nixpkgs.nixlore.dev>
+In-Reply-To: <43152@nixpkgs.nixlore.dev>
+References: <43152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43152/commits/e82be77254eafa9403dd01b76b5b44d85f8ef405
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -48,25 +50,27 @@ These checks were done:
 - found 0.3.19 with grep in /nix/store/yaywc2r3anf8r8pkw31si2y5phly68r5-vim-vint-0.3.19
 - directory tree listing: https://gist.github.com/9f3ec9fa4587a10f4c05cb1d043d96c6
 - du listing: https://gist.github.com/bb1c02d3f65c3b7acb80f77938706b7c
-
-
-meta.description for vim-vint is: '"Fast and Highly Extensible Vim script Language Lint implemented by Python"'.
-
-cc @andsild for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout e82be77254eafa9403dd01b76b5b44d85f8ef405 && nix-shell --pure -I nixpkgs=. -p vim-vint
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43152
-base-commit: 129f94fb38787ef866805e0f38e4b5df8050c20c
+ pkgs/development/tools/vim-vint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/vim-vint/default.nix b/pkgs/development/tools/vim-vint/default.nix
+index 96307c8d134c..0db25f88d768 100644
+--- a/pkgs/development/tools/vim-vint/default.nix
++++ b/pkgs/development/tools/vim-vint/default.nix
+@@ -4,13 +4,13 @@ with python3Packages;
+ 
+ buildPythonApplication rec {
+   name = "vim-vint-${version}";
+-  version = "0.3.18";
++  version = "0.3.19";
+ 
+   src = fetchFromGitHub {
+     owner = "kuniwak";
+     repo = "vint";
+     rev = "v${version}";
+-    sha256 = "0qrlimg385sxq4y6vqbanby31inaa1q47w9qcw5knwffbz96whrs";
++    sha256 = "0fb0vkmn5fv4mwk6riw08hb3vsh1pivvrfwm90b95yhksq4pfi12";
+   };
+ 
+   # For python 3.5 > version > 2.7 , a nested dependency (pythonPackages.hypothesis) fails.
