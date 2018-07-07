@@ -1,24 +1,35 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: install shell completions
-Date: Sat, 07 Jul 2018 21:52:06 +0000
-Message-ID: <43143.rc200823093@nixpkgs.nixlore.dev>
-In-Reply-To: <43143.rc200822014@nixpkgs.nixlore.dev>
-References: <43143@nixpkgs.nixlore.dev> <43143.rc200822014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: 0.72.1 -> 0.73.0
+Date: Sat, 07 Jul 2018 22:04:40 +0000
+Message-ID: <43153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43143#discussion_r200823093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43153
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
-> @@ -92,6 +92,10 @@ in buildRustPackage rec {
->      patchelf --set-rpath "${stdenv.lib.makeLibraryPath rpathLibs}" $out/bin/alacritty
->    '') + ''
->  
-> +    install -D alacritty-completions.zsh "$out/share/zsh/site-functions/_alacritty"
-> +    install -Dt "$out/etc/bash_completion.d" alacritty-completions.bash
-> +    install -D alacritty-completions.fish "$out/share/fish/vendor_completions.d/alacritty.fish"
+###### Motivation for this change
+https://www.home-assistant.io/blog/2018/07/06/release-73/
 
-I could change that, but then it would bother me that `alacritty-completions.bash` turns up twice in that line :D
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @peterhoeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43153
+base-commit: 129f94fb38787ef866805e0f38e4b5df8050c20c
