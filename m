@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texstudio: 2.12.8 -> 2.12.10
-Date: Sat, 07 Jul 2018 22:39:11 +0000
-Message-ID: <43154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texstudio: 2.12.8 -> 2.12.10
+Date: Sat, 07 Jul 2018 22:39:12 +0000
+Message-ID: <43154.patch.9451cb182531@nixpkgs.nixlore.dev>
+In-Reply-To: <43154@nixpkgs.nixlore.dev>
+References: <43154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43154/commits/9451cb182531f7c3a524912e9aecb7978daa9319
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,6 @@ TeXstudio 2.12.10
 - bug fixes
 - fix structure view with Qt >5.10
 
-
 These checks were done:
 
 - built on NixOS
@@ -30,25 +31,28 @@ These checks were done:
 - found 2.12.10 with grep in /nix/store/lpnv7mgqxh4dvngjkda0l04lsqg99ad0-texstudio-2.12.10
 - directory tree listing: https://gist.github.com/30bd87321ac5fe523c2a1eb759af22c9
 - du listing: https://gist.github.com/04363c828381c5273c6c80caa9b552f4
-
-
-meta.description for texstudio is: '"TeX and LaTeX editor"'.
-
-cc @Chaddai for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 9451cb182531f7c3a524912e9aecb7978daa9319 && nix-shell --pure -I nixpkgs=. -p texstudio
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43154
-base-commit: c683c8dd06bfe29a943777ef08aba68e18863e0a
+ pkgs/applications/editors/texstudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
+index 938f38174796..790c4ea45c02 100644
+--- a/pkgs/applications/editors/texstudio/default.nix
++++ b/pkgs/applications/editors/texstudio/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "texstudio";
+-  version = "2.12.8";
++  version = "2.12.10";
+   name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "${pname}-org";
+     repo = pname;
+     rev = version;
+-    sha256 = "0f1az7398rnxmm3m9b2jcz7pd9x445fjsv8w85k2j261n5cyfqx2";
++    sha256 = "0mkx7fym41hwd7cdg31ji2hxlv3gxx0sa6bnap51ryxmq8sxdjhq";
+   };
+ 
+   nativeBuildInputs = [ qt5.qmake pkgconfig ];
