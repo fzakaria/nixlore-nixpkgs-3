@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Python discussion and Python and Plone development
-Date: Sun, 24 Jun 2018 18:26:27 +0000
-Message-ID: <13244.c399776894@nixpkgs.nixlore.dev>
-In-Reply-To: <13244@nixpkgs.nixlore.dev>
-References: <13244@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option trips upon types.submodule
+Date: Sat, 07 Jul 2018 18:41:07 +0000
+Message-ID: <13121.c403235416@nixpkgs.nixlore.dev>
+In-Reply-To: <13121@nixpkgs.nixlore.dev>
+References: <13121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13244#issuecomment-399776894
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13121#issuecomment-403235416
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Discourse thread](https://discourse.nixos.org/t/nixos-wiki-issue-batch-close/398)
+Indeed, I stumbled upon this several times. As I'm already trying to improve `nixos-option` (see #43147) I might give it a try as well %)
