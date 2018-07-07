@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jlelse" <jlelse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia Pkgs in NixOS
-Date: Sat, 07 Jul 2018 06:22:22 +0000
-Message-ID: <20649.c403192473@nixpkgs.nixlore.dev>
-In-Reply-To: <20649@nixpkgs.nixlore.dev>
-References: <20649@nixpkgs.nixlore.dev>
+Subject: Re: Application launcher menu is not updated
+Date: Sat, 07 Jul 2018 19:38:31 +0000
+Message-ID: <20776.c403238526@nixpkgs.nixlore.dev>
+In-Reply-To: <20776@nixpkgs.nixlore.dev>
+References: <20776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-403192473
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-403238526
+X-GitHub-Login: jlelse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think with unlimited tooling we would have an autoconverted package database usable as a set of Nix packages, which could be requested in `nix-shell` or used in `juliaWithPackages`
+I still get this issue with this output:
+
+``kbuildsycoca5 running...
+kf5.kservice.services: The desktop entry file "/run/current-system/sw/share/applications/org.kde.systemmonitor.desktop" has Type= "Application" but no Exec line
+kf5.kservice.sycoca: Invalid Service :  "/run/current-system/sw/share/applications/org.kde.systemmonitor.desktop"
+``
