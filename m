@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel-deps: init at 2018-05-31
-Date: Sat, 07 Jul 2018 02:06:18 +0000
-Message-ID: <43018.c403181416@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jul 2018 02:13:57 +0000
+Message-ID: <43018.c403181793@nixpkgs.nixlore.dev>
 In-Reply-To: <43018@nixpkgs.nixlore.dev>
 References: <43018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43018#issuecomment-403181416
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43018#issuecomment-403181793
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews, comments addressed.
+@GrahamcOfBorg build bazel-deps
