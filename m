@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plank: Failed to get running applications
-Date: Sat, 07 Jul 2018 15:05:51 +0000
-Message-ID: <42873.c403221949@nixpkgs.nixlore.dev>
-In-Reply-To: <42873@nixpkgs.nixlore.dev>
-References: <42873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.70 -> 1.4.78
+Date: Sat, 07 Jul 2018 15:49:03 +0000
+Message-ID: <43053.c403224644@nixpkgs.nixlore.dev>
+In-Reply-To: <43053@nixpkgs.nixlore.dev>
+References: <43053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42873#issuecomment-403221949
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43053#issuecomment-403224644
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak This needs `bamf` in  `services.dbus.packages` postulated by @jtojnar 
-If you could test that for me It would help me in mutually packaging elementary.
+The only 2 derivations which depend on this one are Nix itself and osquery, both of which compiled successfully on my machine.
