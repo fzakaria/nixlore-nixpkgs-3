@@ -1,48 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Libsystem: remove version symbols
-Date: Sat, 07 Jul 2018 10:05:24 +0000
-Message-ID: <43140.patch.54f901d346b9@nixpkgs.nixlore.dev>
-In-Reply-To: <43140@nixpkgs.nixlore.dev>
-References: <43140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-cli: init at 0.6.2
+Date: Sat, 07 Jul 2018 10:08:13 +0000
+Message-ID: <43138.c403204587@nixpkgs.nixlore.dev>
+In-Reply-To: <43138@nixpkgs.nixlore.dev>
+References: <43138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43140/commits/54f901d346b9df7f4506926160f0f378f0a79129
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43138#issuecomment-403204587
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These no longer exist on 10.14
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43138&attempt_id=e0c5f438-9ae0-4a4f-ac20-4396393e2364)
 
-Fixes #42719
----
- .../darwin/apple-source-releases/Libsystem/system_c_symbols     | 2 --
- .../apple-source-releases/Libsystem/system_kernel_symbols       | 2 --
- 2 files changed, 4 deletions(-)
+Attempted: github-cli
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_c_symbols b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_c_symbols
-index e298ae47f72d..4d83c5cfe9bd 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_c_symbols
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_c_symbols
-@@ -51,8 +51,6 @@ ___bt_setcur
- ___bt_split
- ___bt_sync
- ___buf_free
--___cVersionNumber
--___cVersionString
- ___call_hash
- ___cleanup
- ___cmp_D2A
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
-index 000af8ad7b74..4d1a1f521b06 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
-@@ -57,8 +57,6 @@ ___ioctl
- ___iopolicysys
- ___kdebug_trace
- ___kdebug_trace64
--___kernelVersionNumber
--___kernelVersionString
- ___kill
- ___lchown
- ___libkernel_init
+Partial log (click to expand)
+```
+Successfully installed github_cli-0.6.2
+1 gem installed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/9kw4lqxcn1ajf96x1mykq9gxivfrnq8x-ruby2.4.4-github_cli-0.6.2
+patching script interpreter paths in /nix/store/9kw4lqxcn1ajf96x1mykq9gxivfrnq8x-ruby2.4.4-github_cli-0.6.2
+/nix/store/9kw4lqxcn1ajf96x1mykq9gxivfrnq8x-ruby2.4.4-github_cli-0.6.2/lib/ruby/gems/2.4.0/gems/github_cli-0.6.2/bin/gcli: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/f3svdpbdciz3c91nc8bj8qi0adc6p5zl-ruby-2.4.4/bin/ruby"
+checking for references to /build in /nix/store/9kw4lqxcn1ajf96x1mykq9gxivfrnq8x-ruby2.4.4-github_cli-0.6.2...
+building '/nix/store/1fpp8z64hqgs0s1rxzdavn9jj4n42di7-github-cli-0.6.2.drv'...
+created 52 symlinks in user environment
+/nix/store/7043awwgm51xkf8y1qd2aaqajcy3i77y-github-cli-0.6.2
+```
