@@ -1,81 +1,96 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/gsignond: init
-Date: Sat, 07 Jul 2018 02:16:28 +0000
-Message-ID: <43133.patch.4f4e20bc7934@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] libsignon-glib: init at 2.0
+Date: Sat, 07 Jul 2018 02:16:29 +0000
+Message-ID: <43133.patch.923e2af1d497@nixpkgs.nixlore.dev>
 In-Reply-To: <43133@nixpkgs.nixlore.dev>
 References: <43133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133/commits/4f4e20bc79346708379bd235e30a90e61d1a499a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133/commits/923e2af1d49781010042086ac9e6d167c1efc061
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                |  1 +
- nixos/modules/services/desktops/gsignond.nix | 43 ++++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 nixos/modules/services/desktops/gsignond.nix
+ .../libraries/libsignon-glib/default.nix      | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/libraries/libsignon-glib/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 261de6955ec2..253199de5748 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -233,6 +233,7 @@
-   ./services/desktops/dleyna-server.nix
-   ./services/desktops/flatpak.nix
-   ./services/desktops/geoclue2.nix
-+  ./services/desktops/gsignond.nix
-   ./services/desktops/pipewire.nix
-   ./services/desktops/gnome3/at-spi2-core.nix
-   ./services/desktops/gnome3/chrome-gnome-shell.nix
-diff --git a/nixos/modules/services/desktops/gsignond.nix b/nixos/modules/services/desktops/gsignond.nix
+diff --git a/pkgs/development/libraries/libsignon-glib/default.nix b/pkgs/development/libraries/libsignon-glib/default.nix
 new file mode 100644
-index 000000000000..cf26e05d5c18
+index 000000000000..2c0ef60bc635
 --- /dev/null
-+++ b/nixos/modules/services/desktops/gsignond.nix
-@@ -0,0 +1,43 @@
-+# Accounts-SSO gSignOn daemon
++++ b/pkgs/development/libraries/libsignon-glib/default.nix
+@@ -0,0 +1,57 @@
++{ stdenv, fetchgit, pkgconfig, meson, ninja, vala, python3, gtk-doc, docbook_xsl, docbook_xml_dtd_43, docbook_xml_dtd_412, glib, check, gobjectIntrospection }:
 +
-+{ config, lib, pkgs, ... }:
++stdenv.mkDerivation rec {
++  pname = "libsignon-glib";
++  version = "3639a2e90447e4640a03a44972560afe8f61aa48";
 +
-+with lib;
++  name = "${pname}-2018-10-24";
 +
-+let
-+  package = pkgs.gsignond.override { plugins = config.services.gsignond.plugins; };
-+in
-+{
++  outputs = [ "out" "dev" "devdoc" "py" ];
 +
-+  ###### interface
-+
-+  options = {
-+
-+    services.gsignond = {
-+
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to enable gSignOn daemon, a DBus service
-+          which performs user authentication on behalf of its clients.
-+        '';
-+      };
-+
-+      plugins = mkOption {
-+        type = types.listOf types.package;
-+        default = [];
-+        description = ''
-+          What plugins to use with the gSignOn daemon.
-+        '';
-+      };
-+    };
++  src = fetchgit {
++    url = "https://gitlab.com/accounts-sso/${pname}";
++    rev = version;
++    fetchSubmodules = true;
++    sha256 = "1cq19zbsx4c57dc5gp3shp8lzcr1hw2ynylpn1nkvfyyrx80m60w";
 +  };
 +
-+  ###### implementation
-+  config = mkIf config.services.gsignond.enable {
-+    environment.etc."gsignond.conf".source = "${package}/etc/gsignond.conf";
-+    services.dbus.packages = [ package ];
-+  };
++  nativeBuildInputs = [
++    check
++    docbook_xml_dtd_412
++    docbook_xml_dtd_43
++    docbook_xsl
++    gobjectIntrospection
++    gtk-doc
++    meson
++    ninja
++    pkgconfig
++    python3
++    vala
++  ];
 +
++  buildInputs = [
++    glib
++    python3.pkgs.pygobject3
++  ];
++
++  mesonFlags = [
++    "-Dintrospection=true"
++    "-Dpy-overrides-dir=${placeholder "py"}/${python3.sitePackages}/gi/overrides"
++  ];
++
++  postPatch = ''
++    chmod +x build-aux/gen-error-map.py
++    patchShebangs build-aux/gen-error-map.py
++  '';
++
++  meta = with stdenv.lib; {
++    description = ''
++      A library for managing single signon credentials which can be used from GLib applications
++    '';
++    homepage = https://gitlab.com/accounts-sso/libsignon-glib;
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ worldofpeace ];
++    platforms = platforms.linux;
++  };
 +}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 684d354125a9..465d21cf41e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10534,6 +10534,8 @@ with pkgs;
+ 
+   libsignal-protocol-c = callPackage ../development/libraries/libsignal-protocol-c { };
+ 
++  libsignon-glib = callPackage ../development/libraries/libsignon-glib { };
++
+   libsoundio = callPackage ../development/libraries/libsoundio {
+     inherit (darwin.apple_sdk.frameworks) AudioUnit;
+   };
