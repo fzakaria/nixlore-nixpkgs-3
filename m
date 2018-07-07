@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyx: init at 2.0.4
-Date: Sat, 07 Jul 2018 15:03:20 +0000
-Message-ID: <43139.merged.1530975800@nixpkgs.nixlore.dev>
-In-Reply-To: <43139@nixpkgs.nixlore.dev>
-References: <43139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: init at 1.10.45
+Date: Sat, 07 Jul 2018 15:15:18 +0000
+Message-ID: <43142.c403222501@nixpkgs.nixlore.dev>
+In-Reply-To: <43142@nixpkgs.nixlore.dev>
+References: <43142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43139
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43142#issuecomment-403222501
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 499203e19934601b95a81f8c62aa418b2bbf16c4.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43142&attempt_id=37adf5b7-9120-43b5-a4fe-bf8757b1da2c)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: super-productivity
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
