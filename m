@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: install shell completions
-Date: Sat, 07 Jul 2018 23:58:19 +0000
-Message-ID: <43143.c403250762@nixpkgs.nixlore.dev>
-In-Reply-To: <43143@nixpkgs.nixlore.dev>
-References: <43143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 2.5.1 -> 2.5.2
+Date: Sat, 07 Jul 2018 23:58:53 +0000
+Message-ID: <43157.c403250786@nixpkgs.nixlore.dev>
+In-Reply-To: <43157@nixpkgs.nixlore.dev>
+References: <43157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43143#issuecomment-403250762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43157#issuecomment-403250786
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43143&attempt_id=5b11e50a-b5cf-4c48-bf3d-82291a0168fc)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43157&attempt_id=14ec4c8a-2f29-4e14-bec0-1070a8a08ccf)
 
-Attempted: alacritty
+Attempted: singularity
 
 Partial log (click to expand)
 ```
-
-test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out
-
-installing
-post-installation fixup
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9cz0cbfmq7slj67j9y3c6apn9wdk27zq-alacritty-unstable-2018-05-09/bin
-patching script interpreter paths in /nix/store/9cz0cbfmq7slj67j9y3c6apn9wdk27zq-alacritty-unstable-2018-05-09
-checking for references to /build in /nix/store/9cz0cbfmq7slj67j9y3c6apn9wdk27zq-alacritty-unstable-2018-05-09...
-/nix/store/9cz0cbfmq7slj67j9y3c6apn9wdk27zq-alacritty-unstable-2018-05-09
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2/libexec/singularity/bootstrap-scripts/deffile-driver-localimage.sh: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2/libexec/singularity/bootstrap-scripts/deffile-driver-docker.sh: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2/libexec/singularity/bootstrap-scripts/deffile-driver-debootstrap.sh: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2/libexec/singularity/bootstrap-scripts/deffile-driver-busybox.sh: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2/libexec/singularity/bootstrap-scripts/deffile-driver-arch.sh: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2/libexec/singularity/bootstrap-scripts/checks.sh: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2/libexec/singularity/bootstrap-scripts/functions: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2/bin/run-singularity: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2/bin/singularity: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+/nix/store/ywwf1d990xhybfyk2affc8a8zi3dlgp6-singularity-2.5.2
 ```
