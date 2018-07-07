@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zookeeper: server fixes
-Date: Sat, 07 Jul 2018 16:41:34 +0000
-Message-ID: <43136.merged.1530981694@nixpkgs.nixlore.dev>
-In-Reply-To: <43136@nixpkgs.nixlore.dev>
-References: <43136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sounddevice: fixed portaudio library path
+Date: Sat, 07 Jul 2018 16:46:07 +0000
+Message-ID: <43083.merged.1530981967@nixpkgs.nixlore.dev>
+In-Reply-To: <43083@nixpkgs.nixlore.dev>
+References: <43083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43136
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43083
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2808f3e5c86e1e7109b88f0286965e8e3225c166.
+Merged into master as 9291a3c0cfb498126bf8012d8284f36c9d88c5ec.
