@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncplay: 1.5.3 -> 1.5.4
-Date: Sat, 07 Jul 2018 22:48:37 +0000
-Message-ID: <43155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncplay: 1.5.3 -> 1.5.4
+Date: Sat, 07 Jul 2018 22:48:38 +0000
+Message-ID: <43155.patch.40fa7d32d3cc@nixpkgs.nixlore.dev>
+In-Reply-To: <43155@nixpkgs.nixlore.dev>
+References: <43155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43155/commits/40fa7d32d3cc4ecb014dafae69fa93f355b3343f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,25 +43,28 @@ These checks were done:
 - found 1.5.4 with grep in /nix/store/fdizp19hsx5h805z8pfaczdcw8a5pbq8-syncplay-1.5.4
 - directory tree listing: https://gist.github.com/1701072c01c22552e9734b086b5cde50
 - du listing: https://gist.github.com/647209389be80f81b96996be5c8540f5
-
-
-meta.description for syncplay is: '"Free software that synchronises media players"'.
-
-cc @enzime for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 40fa7d32d3cc4ecb014dafae69fa93f355b3343f && nix-shell --pure -I nixpkgs=. -p syncplay
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43155
-base-commit: c683c8dd06bfe29a943777ef08aba68e18863e0a
+ pkgs/applications/networking/syncplay/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
+index 029158caf4b5..2f0ff7c28dd2 100644
+--- a/pkgs/applications/networking/syncplay/default.nix
++++ b/pkgs/applications/networking/syncplay/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python2Packages.buildPythonApplication rec {
+   name = "syncplay-${version}";
+-  version = "1.5.3";
++  version = "1.5.4";
+ 
+   format = "other";
+ 
+   src = fetchurl {
+-    url = https://github.com/Syncplay/syncplay/archive/v1.5.3.tar.gz;
+-    sha256 = "1yk0aajskhk6czpjshf9a9pzp3rafh5cgdcyyz8pwpk4ca9zyzfv";
++    url = https://github.com/Syncplay/syncplay/archive/v1.5.4.tar.gz;
++    sha256 = "10achpzmqn84mc0ds9cfjv794r4z55qdhbfpxa8212m2f3rga7iv";
+   };
+ 
+   propagatedBuildInputs = with python2Packages; [ pyside twisted ];
