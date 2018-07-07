@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayland-protocols: 1.14 -> 1.15
-Date: Sat, 07 Jul 2018 21:43:12 +0000
-Message-ID: <43151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayland-protocols: 1.14 -> 1.15
+Date: Sat, 07 Jul 2018 21:43:13 +0000
+Message-ID: <43151.patch.cac3ecea232d@nixpkgs.nixlore.dev>
+In-Reply-To: <43151@nixpkgs.nixlore.dev>
+References: <43151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43151/commits/cac3ecea232d24e5a1413b86d058c5960b134f04
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +19,31 @@ This update was made based on information from https://repology.org/metapackage/
 These checks were done:
 
 - built on NixOS
+
 - 0 of 0 passed binary check by having a zero exit code.
 - 0 of 0 passed binary check by having the new version present in output.
 - found 1.15 with grep in /nix/store/acbjqscvbj2a369m2cmx5waxpab9b3fp-wayland-protocols-1.15
 - directory tree listing: https://gist.github.com/ed6b2fe913e7aa8189e99f99b8d56511
 - du listing: https://gist.github.com/f55c3123eacd3a802f5007f3d8f49d3d
-
-
-meta.description for wayland-protocols is: '"Wayland protocol extensions"'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout cac3ecea232d24e5a1413b86d058c5960b134f04 && nix-shell --pure -I nixpkgs=. -p wayland-protocols
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43151
-base-commit: 98b525895546794aa79dce9dcb155b6a35b20622
+ pkgs/development/libraries/wayland/protocols.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
+index 33bce4d6216f..7b619ebb35e4 100644
+--- a/pkgs/development/libraries/wayland/protocols.nix
++++ b/pkgs/development/libraries/wayland/protocols.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "wayland-protocols-${version}";
+-  version = "1.14";
++  version = "1.15";
+ 
+   src = fetchurl {
+     url = "https://wayland.freedesktop.org/releases/${name}.tar.xz";
+-    sha256 = "1xknjcfhqvdi1s4iq4kk1q61fg2rar3g8q4vlqarpd324imqjj4n";
++    sha256 = "1qlyf9cllr2p339xxplznh023qcwj5iisp02ikx7ps349dx75fys";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
