@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/grub: light grub by default, 150MB closure size reduction
-Date: Sat, 07 Jul 2018 21:51:35 +0000
-Message-ID: <42793.rc200823082@nixpkgs.nixlore.dev>
-In-Reply-To: <42793.patch.75ca70a9398e@nixpkgs.nixlore.dev>
-References: <42793@nixpkgs.nixlore.dev> <42793.patch.75ca70a9398e@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jul 2018 21:52:15 +0000
+Message-ID: <42793.rc200823096@nixpkgs.nixlore.dev>
+In-Reply-To: <42793.rc200823082@nixpkgs.nixlore.dev>
+References: <42793@nixpkgs.nixlore.dev> <42793.rc200823082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42793#discussion_r200823082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42793#discussion_r200823096
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,10 @@ Content-Transfer-Encoding: 8bit
 > -    else if cfg.zfsSupport then pkgs.grub2.override { zfsSupport = true; }
 > +    else if cfg.zfsSupport then pkgs.grub2_light.override { zfsSupport = true; }
 
-seems we should just be using regular grub in this case?
+especially since:
+
+```
+2826  grub2_light = grub2.override {
+2827    zfsSupport = false;
+2828  };
+```
