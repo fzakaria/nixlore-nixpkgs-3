@@ -1,27 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
-Date: Sat, 07 Jul 2018 22:07:05 +0000
-Message-ID: <42807.rc200823388@nixpkgs.nixlore.dev>
-In-Reply-To: <42807.rc199363609@nixpkgs.nixlore.dev>
-References: <42807@nixpkgs.nixlore.dev> <42807.rc199363609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/grub: light grub by default, 150MB closure size reduction
+Date: Sat, 07 Jul 2018 22:08:38 +0000
+Message-ID: <42793.rc200823423@nixpkgs.nixlore.dev>
+In-Reply-To: <42793.rc200823082@nixpkgs.nixlore.dev>
+References: <42793@nixpkgs.nixlore.dev> <42793.rc200823082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#discussion_r200823388
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42793#discussion_r200823423
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  buildInputs = [ cmake numpy mypy typing-extensions ] ;
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1kyj0ivxdbi86mkq78wwm8hbgvl24xn5w8r1fvb5grd8md36xl4g";
-> +  };
-> +
-> +  # FIXME: Workaround 'ERROR: file not found: onnx/examples'. Maybe one shold
-> +  # try `fetchgit` instead of `fetchPypi`.
+> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+> @@ -9,12 +9,12 @@ let
+>    efi = config.boot.loader.efi;
+>  
+>    realGrub = if cfg.version == 1 then pkgs.grub
+> -    else if cfg.zfsSupport then pkgs.grub2.override { zfsSupport = true; }
+> +    else if cfg.zfsSupport then pkgs.grub2_light.override { zfsSupport = true; }
 
-No, just wanted to let you know.
+Ideally the `grub2_light` variant should be the one used by the NixOS module, so that only the relevant features are enabled, because permuting all the features that might be available through the module as package definitions in `all-packages.nix` would be even more overkill.
+
+Besides (and unrelated) these `grub2.override`s should really be `self.grub2.override` so they can be overridden via overlays.
