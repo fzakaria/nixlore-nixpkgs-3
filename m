@@ -1,35 +1,33 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrapFirefox: select correct browserpass output
-Date: Sat, 07 Jul 2018 19:22:45 +0000
-Message-ID: <43148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrapFirefox: select correct browserpass output
+Date: Sat, 07 Jul 2018 19:22:46 +0000
+Message-ID: <43148.patch.c3f0dcfb52e0@nixpkgs.nixlore.dev>
+In-Reply-To: <43148@nixpkgs.nixlore.dev>
+References: <43148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43148/commits/c3f0dcfb52e04d75835a4e34d3bb8e5ba5510169
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
-
 The browserpass native messaging host is in the `bin` output. This may have
 changed recently.
-
-### Testing
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43148
-base-commit: d925fe3f81c6dd6e62294315a56cc0456ac4b42a
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index c2b83a0187f8..62fd4f533ea0 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -60,7 +60,7 @@ let
+         );
+       nativeMessagingHosts =
+         ([ ]
+-          ++ lib.optional (cfg.enableBrowserpass or false) browserpass
++          ++ lib.optional (cfg.enableBrowserpass or false) (lib.getBin browserpass)
+           ++ lib.optional (cfg.enableGnomeExtensions or false) chrome-gnome-shell
+           ++ lib.optional (cfg.enableUgetIntegrator or false) uget-integrator
+           ++ lib.optional (cfg.enablePlasmaBrowserIntegration or false) plasma-browser-integration
