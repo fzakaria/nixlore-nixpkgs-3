@@ -1,31 +1,32 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchgit: add support for `keybase://` protocol
-Date: Sun, 08 Jul 2018 07:41:51 +0000
-Message-ID: <43196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 0.12 -> 1.1
+Date: Sun, 08 Jul 2018 07:55:29 +0000
+Message-ID: <43197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43196
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43197
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I have a repo hosted with [keybase](https://keybase.io/blog/encrypted-git-for-everyone) that I'd like to install with Nix. I tried using `fetchgit` with the `keybase://` protocol and I got the error `fatal: Unable to find remote helper for 'keybase'`. I tried adding `keybase` to the `buildInputs` but that did not help.
+###### Motivation for this change
 
-There's also the question of how to pass the Keybase credentials?
+###### Things done
 
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.4-1-zen, Arch Linux, noversion`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixpkgs-18.09pre144572.9720833743f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/43196
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43197
+base-commit: 1c5addde5fb4bd7ce44fb218ae7557e8281d7ee3
