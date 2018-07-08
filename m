@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jgmenu: 1.0 -> 1.1
-Date: Sun, 08 Jul 2018 06:14:34 +0000
-Message-ID: <43189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jgmenu: 1.0 -> 1.1
+Date: Sun, 08 Jul 2018 06:14:35 +0000
+Message-ID: <43189.patch.79319e1ea4c5@nixpkgs.nixlore.dev>
+In-Reply-To: <43189@nixpkgs.nixlore.dev>
+References: <43189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43189/commits/79319e1ea4c53f15fc372194ae3d7fdb9d7fe1fe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,27 @@ These checks were done:
 - found 1.1 with grep in /nix/store/qf4jn0vm3jzfvmz4zxbzgvf0nvq2j1j6-jgmenu-1.1
 - directory tree listing: https://gist.github.com/63c8b0cfc6fa34baec9ef244ed1e3923
 - du listing: https://gist.github.com/9ca804f2e9dbbb7f43c5e19c17b2b2c5
-
-
-meta.description for jgmenu is: '"Small X11 menu intended to be used with openbox and tint2"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 79319e1ea4c53f15fc372194ae3d7fdb9d7fe1fe && nix-shell --pure -I nixpkgs=. -p jgmenu
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43189
-base-commit: 784f543cb766ef9c8e7e31e107d7c79d0fc4bf64
+ pkgs/applications/misc/jgmenu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/jgmenu/default.nix b/pkgs/applications/misc/jgmenu/default.nix
+index 0bccc8bcc7ef..b868808ec3dc 100644
+--- a/pkgs/applications/misc/jgmenu/default.nix
++++ b/pkgs/applications/misc/jgmenu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jgmenu-${version}";
+-  version = "1.0";
++  version = "1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "johanmalm";
+     repo = "jgmenu";
+     rev = "v${version}";
+-    sha256 = "068mm0b2npz6qh9j8m9xd8sbznjp5g195vfav8a6016wgm6fhrx7";
++    sha256 = "0hnxzy5mm5z6r9gaimfsf7kbpr23khck2fhh3j8bk2lkp53420fz";
+   };
+ 
+   nativeBuildInputs = [
