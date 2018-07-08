@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkdocs: 0.17.4 -> 0.17.5
-Date: Sun, 08 Jul 2018 05:44:49 +0000
-Message-ID: <43184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkdocs: 0.17.4 -> 0.17.5
+Date: Sun, 08 Jul 2018 05:44:50 +0000
+Message-ID: <43184.patch.69fd5adcc442@nixpkgs.nixlore.dev>
+In-Reply-To: <43184@nixpkgs.nixlore.dev>
+References: <43184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43184/commits/69fd5adcc442ef2a4cd2b6549aa02038a0cdf999
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +26,27 @@ These checks were done:
 - found 0.17.5 with grep in /nix/store/fymw02lywin6zmf8i4ami2lm47vwj0wk-mkdocs-0.17.5
 - directory tree listing: https://gist.github.com/270332eda9d075a9b90d1867c2326b6c
 - du listing: https://gist.github.com/3e1c186f1be8c8e099b160f6d254b4e6
-
-
-meta.description for mkdocs is: '"Project documentation with Markdown"'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 69fd5adcc442ef2a4cd2b6549aa02038a0cdf999 && nix-shell --pure -I nixpkgs=. -p mkdocs
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43184
-base-commit: 784f543cb766ef9c8e7e31e107d7c79d0fc4bf64
+ pkgs/development/tools/documentation/mkdocs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/documentation/mkdocs/default.nix b/pkgs/development/tools/documentation/mkdocs/default.nix
+index c03de09de11a..925d0a786af0 100644
+--- a/pkgs/development/tools/documentation/mkdocs/default.nix
++++ b/pkgs/development/tools/documentation/mkdocs/default.nix
+@@ -4,13 +4,13 @@ with python.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "mkdocs";
+-  version = "0.17.4";
++  version = "0.17.5";
+ 
+   src = fetchFromGitHub {
+     owner = "mkdocs";
+     repo = "mkdocs";
+     rev = version;
+-    sha256 = "1hwvy6lnqqmzjia5vqd45jx6gwd9cvf7p5vw245c0cg27zkgpazp";
++    sha256 = "1l1dahpwqikmww3yx2m6j2134npk8vcikg9klsmpqjpza8nigwzw";
+   };
+ 
+   postPatch = ''
