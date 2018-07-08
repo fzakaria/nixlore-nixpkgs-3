@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "juliapath" <juliapath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libdigidoc, libdigidocpp, qdigidoc updates
-Date: Sun, 08 Jul 2018 17:34:05 +0000
-Message-ID: <43068.c403303310@nixpkgs.nixlore.dev>
-In-Reply-To: <43068@nixpkgs.nixlore.dev>
-References: <43068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix invalid sentence in doc
+Date: Sun, 08 Jul 2018 17:39:03 +0000
+Message-ID: <43228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43068#issuecomment-403303310
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43228
+X-GitHub-Login: juliapath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, compilation error should be fixed though.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43228
+base-commit: 84d8eeae0478a09280a839ecb84e79b86a7a4fbb
