@@ -1,27 +1,31 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: init at 1.10.45
-Date: Sun, 08 Jul 2018 08:18:13 +0000
-Message-ID: <43142.rc200832997@nixpkgs.nixlore.dev>
-In-Reply-To: <43142.rc200829121@nixpkgs.nixlore.dev>
-References: <43142@nixpkgs.nixlore.dev> <43142.rc200829121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf4: 4.2.13 -> 4.2.14
+Date: Sun, 08 Jul 2018 08:32:46 +0000
+Message-ID: <43198.c403272002@nixpkgs.nixlore.dev>
+In-Reply-To: <43198@nixpkgs.nixlore.dev>
+References: <43198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43142#discussion_r200832997
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43198#issuecomment-403272002
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/super-productivity/default.nix b/pkgs/applications/networking/super-productivity/default.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +      --prefix PATH : "${xprintidle-ng}/bin"
-> +
-> +    # Fix the desktop link
-> +    substituteInPlace $out/share/applications/superproductivity.desktop \
-> +      --replace /opt/superProductivity/ $out/bin/
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43198&attempt_id=d1c9f381-4eff-414a-8320-20cc6798e472)
 
-Well, again, slack package did not have maintainer, so i forgot.
+Attempted: hdf4
+
+Partial log (click to expand)
+```
+rmdir: failed to remove '/nix/store/qgyycy7dhwvgdpanhicjqc4q4y7d5855-hdf-4.2.14': Directory not empty
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xh54ipwqday3c92fx5g42k4zikhwkfa9-hdf-4.2.14-bin/bin
+patching script interpreter paths in /nix/store/xh54ipwqday3c92fx5g42k4zikhwkfa9-hdf-4.2.14-bin
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/hyhwcyfnax5vi2s7wfldcv3sj1lawx6q-hdf-4.2.14-dev
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qgyycy7dhwvgdpanhicjqc4q4y7d5855-hdf-4.2.14/lib
+patching script interpreter paths in /nix/store/qgyycy7dhwvgdpanhicjqc4q4y7d5855-hdf-4.2.14
+/nix/store/xh54ipwqday3c92fx5g42k4zikhwkfa9-hdf-4.2.14-bin
+```
