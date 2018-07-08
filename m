@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cherrytree: 0.38.4 -> 0.38.5
-Date: Sun, 08 Jul 2018 10:04:18 +0000
-Message-ID: <43210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cherrytree: 0.38.4 -> 0.38.5
+Date: Sun, 08 Jul 2018 10:04:19 +0000
+Message-ID: <43210.patch.b5a7d3940562@nixpkgs.nixlore.dev>
+In-Reply-To: <43210@nixpkgs.nixlore.dev>
+References: <43210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43210/commits/b5a7d3940562b8c6380c6c831f4bb07489ff3223
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 0.38.5 with grep in /nix/store/ldddgcpac0rvfnn1f06dgscaqws2rv9k-cherrytree-0.38.5
 - directory tree listing: https://gist.github.com/21bb973739375865396284be25e432a6
 - du listing: https://gist.github.com/da57acfe574b3ee8ff342306c396f8b7
-
-
-meta.description for cherrytree is: '"An hierarchical note taking application"'.
-
-cc @AndersonTorres for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout b5a7d3940562b8c6380c6c831f4bb07489ff3223 && nix-shell --pure -I nixpkgs=. -p cherrytree
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43210
-base-commit: c4a6319322680a56328b2ec9b32c01eeff4bec81
+ pkgs/applications/misc/cherrytree/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/cherrytree/default.nix b/pkgs/applications/misc/cherrytree/default.nix
+index 0b2bee9122e0..03709c30373d 100644
+--- a/pkgs/applications/misc/cherrytree/default.nix
++++ b/pkgs/applications/misc/cherrytree/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
+ stdenv.mkDerivation rec {
+ 
+   name = "cherrytree-${version}";
+-  version = "0.38.4";
++  version = "0.38.5";
+ 
+   src = fetchurl {
+     url = "https://www.giuspen.com/software/${name}.tar.xz";
+-    sha256 = "1zazyxkrli77wahn4c1z24qyz5bwlayl335f2kdxb44dicrx58g2";
++    sha256 = "1ja3b14vm3yd26pf82p2qlld0flqkqvgdg2g33r5dav6wfq3pz6y";
+   };
+ 
+   buildInputs = with pythonPackages;
