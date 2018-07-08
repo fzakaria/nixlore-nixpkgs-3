@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_pulseaudio:_11.1_=E2=86=92_12.2?=
-Date: Sun, 08 Jul 2018 00:37:33 +0000
-Message-ID: <43160.c403252509@nixpkgs.nixlore.dev>
-In-Reply-To: <43160@nixpkgs.nixlore.dev>
-References: <43160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: install shell completions
+Date: Sun, 08 Jul 2018 00:38:51 +0000
+Message-ID: <43143.merged.1531010331@nixpkgs.nixlore.dev>
+In-Reply-To: <43143@nixpkgs.nixlore.dev>
+References: <43143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43160#issuecomment-403252509
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43143
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43160&attempt_id=7d71bffa-6955-4e3d-b288-36f1539543ed)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: pulseaudio
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as 784f543cb766ef9c8e7e31e107d7c79d0fc4bf64.
