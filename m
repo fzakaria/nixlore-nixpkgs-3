@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libdigidoc, libdigidocpp, qdigidoc updates
-Date: Sun, 08 Jul 2018 19:08:03 +0000
-Message-ID: <43068.c403309350@nixpkgs.nixlore.dev>
-In-Reply-To: <43068@nixpkgs.nixlore.dev>
-References: <43068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babeltrace: 1.5.5 -> 1.5.6
+Date: Sun, 08 Jul 2018 19:09:07 +0000
+Message-ID: <43214.merged.1531076947@nixpkgs.nixlore.dev>
+In-Reply-To: <43214@nixpkgs.nixlore.dev>
+References: <43214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43068#issuecomment-403309350
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43214
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43068&attempt_id=a0d9c649-94af-4356-9c33-331ace03e21f)
-
-Attempted: qdigidoc
-
-Partial log (click to expand)
-```
-    Ignored 15 untranslated source text(s)
-[ 78%] Generating qrc_tr.cpp
-[ 79%] Generating qrc_TSL.cpp
-RCC: Error in '/build/qdigidoc/build/client/TSL.qrc': Cannot find file 'EE.xml'
-make[2]: *** [client/CMakeFiles/qdigidocclient.dir/build.make:87: client/qrc_TSL.cpp] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [CMakeFiles/Makefile2:468: client/CMakeFiles/qdigidocclient.dir/all] Error 2
-make: *** [Makefile:130: all] Error 2
-builder for '/nix/store/yh20d02ja84v48yx86g9nlwx0ji3qpmc-qdigidoc-3.13.6.drv' failed with exit code 2
-error: build of '/nix/store/yh20d02ja84v48yx86g9nlwx0ji3qpmc-qdigidoc-3.13.6.drv' failed
-```
+Merged into master as a5c9c6373aa35597cd5a17bc5c013ed0ca462cf0.
