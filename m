@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx-engines.m17n: 0.2.3 -> 0.2.4
-Date: Sun, 08 Jul 2018 09:36:46 +0000
-Message-ID: <43206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx-engines.m17n: 0.2.3 -> 0.2.4
+Date: Sun, 08 Jul 2018 09:36:47 +0000
+Message-ID: <43206.patch.528ebcde8bb5@nixpkgs.nixlore.dev>
+In-Reply-To: <43206@nixpkgs.nixlore.dev>
+References: <43206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43206/commits/528ebcde8bb55cdb8f1aee1148a41ea36d8073f6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,25 +20,25 @@ These checks were done:
 
 - built on NixOS
 - fcitx result is not automatically checked, because some binaries gets stuck in daemons
-
-
-meta.description for fcitx-engines.m17n is: '"Fcitx wrapper for m17n"'.
-
-cc @ericsagnes for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 528ebcde8bb55cdb8f1aee1148a41ea36d8073f6 && nix-shell --pure -I nixpkgs=. -p fcitx-engines.m17n
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43206
-base-commit: c4a6319322680a56328b2ec9b32c01eeff4bec81
+ pkgs/tools/inputmethods/fcitx-engines/fcitx-m17n/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-m17n/default.nix b/pkgs/tools/inputmethods/fcitx-engines/fcitx-m17n/default.nix
+index c0c921f7b18d..292d2dbb57f5 100644
+--- a/pkgs/tools/inputmethods/fcitx-engines/fcitx-m17n/default.nix
++++ b/pkgs/tools/inputmethods/fcitx-engines/fcitx-m17n/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fcitx-m17n-${version}";
+-  version = "0.2.3";
++  version = "0.2.4";
+ 
+   src = fetchurl {
+     url = "http://download.fcitx-im.org/fcitx-m17n/${name}.tar.xz";
+-    sha256 = "0ffyhsg7bc6525k94kfhnja1h6ajlfprq72d286dp54cksnakyc4";
++    sha256 = "15s52h979xz967f8lm0r0qkplig2w3wjck1ymndbg9kvj25ib0ng";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
