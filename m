@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qsyncthingtray: fix compile with Qt 5.11
-Date: Sun, 08 Jul 2018 01:22:52 +0000
-Message-ID: <43158.c403254386@nixpkgs.nixlore.dev>
-In-Reply-To: <43158@nixpkgs.nixlore.dev>
-References: <43158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scantailor-advanced: 1.0.14 -> 1.0.15
+Date: Sun, 08 Jul 2018 01:32:28 +0000
+Message-ID: <43162.c403254843@nixpkgs.nixlore.dev>
+In-Reply-To: <43162@nixpkgs.nixlore.dev>
+References: <43162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43158#issuecomment-403254386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43162#issuecomment-403254843
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43158&attempt_id=f8b8efbc-552c-429d-b452-d6a45cdf32e3)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43162&attempt_id=7ef44606-aedf-4c10-94d6-4226a5ba972c)
 
-Attempted: qsyncthingtray
+Attempted: scantailor-advanced
 
 Partial log (click to expand)
 ```
-[6918/16620] CXX obj/third_party/webrtc/pc/peerconnection/mediastream.o
-[6919/16620] CXX obj/third_party/webrtc/modules/audio_coding/neteq/packet_buffer.o
-[6920/16620] CXX obj/third_party/webrtc/p2p/rtc_p2p/stunport.o
-[6921/16620] CXX obj/third_party/webrtc/p2p/rtc_p2p/transportdescriptionfactory.o
-[6922/16620] CXX obj/third_party/webrtc/modules/rtp_rtcp/rtp_rtcp_format/report_block.o
-[6923/16620] CXX obj/third_party/webrtc/p2p/rtc_p2p/udptransport.o
-[6924/16620] CXX obj/third_party/webrtc/pc/peerconnection/videotrack.o
-building of '/nix/store/n7rqbpjnb85rl07h8r2ra2qz3906kxj5-qtwebengine-5.11.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/zg17kdqdnlf2xy5gkbqvr2gs1cdr0s7z-qsyncthingtray-0.5.8.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/zg17kdqdnlf2xy5gkbqvr2gs1cdr0s7z-qsyncthingtray-0.5.8.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/78mdcii1h335wzp3ak0hf1jn5sgw8pzq-scantailor-advanced-1.0.15
+shrinking /nix/store/78mdcii1h335wzp3ak0hf1jn5sgw8pzq-scantailor-advanced-1.0.15/bin/scantailor
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/78mdcii1h335wzp3ak0hf1jn5sgw8pzq-scantailor-advanced-1.0.15/bin
+patching script interpreter paths in /nix/store/78mdcii1h335wzp3ak0hf1jn5sgw8pzq-scantailor-advanced-1.0.15
+checking for references to /build in /nix/store/78mdcii1h335wzp3ak0hf1jn5sgw8pzq-scantailor-advanced-1.0.15...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/78mdcii1h335wzp3ak0hf1jn5sgw8pzq-scantailor-advanced-1.0.15
 ```
