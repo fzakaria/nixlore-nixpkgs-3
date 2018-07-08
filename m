@@ -1,29 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
-Date: Sun, 08 Jul 2018 20:05:43 +0000
-Message-ID: <42846.c403313136@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jul 2018 20:33:31 +0000
+Message-ID: <42846.c403314889@nixpkgs.nixlore.dev>
 In-Reply-To: <42846@nixpkgs.nixlore.dev>
 References: <42846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846#issuecomment-403313136
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846#issuecomment-403314889
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambrop72 
-> Yes, this makes the nvidia card always on and used for all rendering
+@dukzcry The NVidia page you link to is what **this** pull request enables - doing **all** rendering on the NVidia GPU but allowing output to display connected only to the Intel GPU. See that the X configuration done by my changes is that that page lists under "Older X servers require...". (Note: I did that not the simpler configuration because that does not work on certain hardware like on my laptop.)
 
-Then you should make a warning about it in documentation, because this is not a way it meant to be used.
+The second solution in https://nixos.wiki/wiki/Nvidia#Optimus ("Nvidia PRIME") seems to be an unofficial approach for using the NVidia GPU only for specific applications (note that the nvidia page does not mention `primerun`).
 
-> The approaches you linked to are not supported by NVidia and sometimes work, sometimes don't or are partially broken in more-or-less subtle ways
-
-The second solution is exactly official nvidia prime solution http://us.download.nvidia.com/XFree86/Linux-x86/358.16/README/randr14.html
-
-> Note that many people do not mind the increased power usage for the benefit of things just working with simple configuration
-
-Nvidia optimus is not properly brought to linux by nvidia. So there is no proper nix way to use it. Only non-nix ways, until vendor will do something. There is a slow progress though:
-https://github.com/NixOS/nixpkgs/pull/37369
-https://www.phoronix.com/scan.php?page=news_item&px=Server-Side-GLVND
-https://www.phoronix.com/scan.php?page=news_item&px=X.Org-Server-1.20-Feature-List
+I will update the documentation to mention that the NVidia GPU will be always on.
