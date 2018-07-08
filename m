@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx-engines.hangul: 0.3.0 -> 0.3.1
-Date: Sun, 08 Jul 2018 09:24:36 +0000
-Message-ID: <43204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx-engines.hangul: 0.3.0 -> 0.3.1
+Date: Sun, 08 Jul 2018 09:24:37 +0000
+Message-ID: <43204.patch.5c49d91aa7c2@nixpkgs.nixlore.dev>
+In-Reply-To: <43204@nixpkgs.nixlore.dev>
+References: <43204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43204/commits/5c49d91aa7c25439b38bfbf92286a64364577584
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,25 +20,25 @@ These checks were done:
 
 - built on NixOS
 - fcitx result is not automatically checked, because some binaries gets stuck in daemons
-
-
-meta.description for fcitx-engines.hangul is: '"Fcitx Wrapper for hangul"'.
-
-cc @ericsagnes for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 5c49d91aa7c25439b38bfbf92286a64364577584 && nix-shell --pure -I nixpkgs=. -p fcitx-engines.hangul
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43204
-base-commit: c4a6319322680a56328b2ec9b32c01eeff4bec81
+ .../tools/inputmethods/fcitx-engines/fcitx-hangul/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-hangul/default.nix b/pkgs/tools/inputmethods/fcitx-engines/fcitx-hangul/default.nix
+index 41560227bca0..32c9ecff9bd8 100644
+--- a/pkgs/tools/inputmethods/fcitx-engines/fcitx-hangul/default.nix
++++ b/pkgs/tools/inputmethods/fcitx-engines/fcitx-hangul/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fcitx-hangul-${version}";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   src = fetchurl {
+     url = "http://download.fcitx-im.org/fcitx-hangul/${name}.tar.xz";
+-    sha256 = "1jq78nczliw6pnhfac8hspffybrry6syk17y0wwcq05j3r3nd2lp";
++    sha256 = "0ds4071ljq620w7vnprm2jl8zqqkw7qsxvzbjapqak4jarczvmbd";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
