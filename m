@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan: 2.6.0 -> 2.7.0
-Date: Sun, 08 Jul 2018 21:36:55 +0000
-Message-ID: <43223.c403319098@nixpkgs.nixlore.dev>
-In-Reply-To: <43223@nixpkgs.nixlore.dev>
-References: <43223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xkeyboardconfig: 2.23.1 -> 2.24, Fixes issue with polish symbols syntax
+Date: Sun, 08 Jul 2018 21:36:58 +0000
+Message-ID: <43232.c403319101@nixpkgs.nixlore.dev>
+In-Reply-To: <43232@nixpkgs.nixlore.dev>
+References: <43232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43223#issuecomment-403319098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43232#issuecomment-403319101
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43223&attempt_id=4c8e5be4-3c1c-4a27-8ef2-817d3d8da3e4)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43232&attempt_id=e27f4e7e-054b-4dd8-b6c6-c453944f0b4a)
 
-Attempted: kea, botan2
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: powerdns, neopg, biboumi
+Attempted: xorg.xkeyboardconfig
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/private/tmp/nix-build-kea-1.3.0.drv-0/kea-1.3.0/m4macros'
-make[1]: Leaving directory '/private/tmp/nix-build-kea-1.3.0.drv-0/kea-1.3.0/m4macros'
+make[2]: Leaving directory '/build/xkeyboard-config-2.24'
+make[1]: Leaving directory '/build/xkeyboard-config-2.24'
+propagating requisites
 post-installation fixup
-gzipping man pages under /nix/store/1nhisdhbx9by7dqrjqzix9gfi0bard21-kea-1.3.0/share/man/
-strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1nhisdhbx9by7dqrjqzix9gfi0bard21-kea-1.3.0/lib  /nix/store/1nhisdhbx9by7dqrjqzix9gfi0bard21-kea-1.3.0/bin  /nix/store/1nhisdhbx9by7dqrjqzix9gfi0bard21-kea-1.3.0/sbin
-patching script interpreter paths in /nix/store/1nhisdhbx9by7dqrjqzix9gfi0bard21-kea-1.3.0
-/nix/store/1nhisdhbx9by7dqrjqzix9gfi0bard21-kea-1.3.0/sbin/kea-admin: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
-/nix/store/1nhisdhbx9by7dqrjqzix9gfi0bard21-kea-1.3.0/sbin/keactrl: interpreter directive changed from "/bin/sh" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh"
-moving /nix/store/1nhisdhbx9by7dqrjqzix9gfi0bard21-kea-1.3.0/sbin/* to /nix/store/1nhisdhbx9by7dqrjqzix9gfi0bard21-kea-1.3.0/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/pj92fh27h5jy2shfcx8gg3agiz87z0v5-xkeyboard-config-2.23.1
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pj92fh27h5jy2shfcx8gg3agiz87z0v5-xkeyboard-config-2.23.1/lib
+patching script interpreter paths in /nix/store/pj92fh27h5jy2shfcx8gg3agiz87z0v5-xkeyboard-config-2.23.1
+checking for references to /build in /nix/store/pj92fh27h5jy2shfcx8gg3agiz87z0v5-xkeyboard-config-2.23.1...
+/nix/store/pj92fh27h5jy2shfcx8gg3agiz87z0v5-xkeyboard-config-2.23.1
 ```
