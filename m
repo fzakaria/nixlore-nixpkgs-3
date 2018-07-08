@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx-engines.cloudpinyin: 0.3.4 -> 0.3.6
-Date: Sun, 08 Jul 2018 09:13:10 +0000
-Message-ID: <43202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx-engines.cloudpinyin: 0.3.4 -> 0.3.6
+Date: Sun, 08 Jul 2018 09:13:11 +0000
+Message-ID: <43202.patch.8cf4642639df@nixpkgs.nixlore.dev>
+In-Reply-To: <43202@nixpkgs.nixlore.dev>
+References: <43202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43202/commits/8cf4642639dfd884bac89fce21165f65acaac979
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,23 +20,25 @@ These checks were done:
 
 - built on NixOS
 - fcitx result is not automatically checked, because some binaries gets stuck in daemons
-
-
-meta.description for fcitx-engines.cloudpinyin is: '"A standalone module for fcitx that uses web API to provide better pinyin result"'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 8cf4642639dfd884bac89fce21165f65acaac979 && nix-shell --pure -I nixpkgs=. -p fcitx-engines.cloudpinyin
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43202
-base-commit: c4a6319322680a56328b2ec9b32c01eeff4bec81
+ .../inputmethods/fcitx-engines/fcitx-cloudpinyin/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-cloudpinyin/default.nix b/pkgs/tools/inputmethods/fcitx-engines/fcitx-cloudpinyin/default.nix
+index ebb6627dccae..f7bb7126bef0 100644
+--- a/pkgs/tools/inputmethods/fcitx-engines/fcitx-cloudpinyin/default.nix
++++ b/pkgs/tools/inputmethods/fcitx-engines/fcitx-cloudpinyin/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fcitx-cloudpinyin-${version}";
+-  version = "0.3.4";
++  version = "0.3.6";
+ 
+   src = fetchurl {
+     url = "http://download.fcitx-im.org/fcitx-cloudpinyin/${name}.tar.xz";
+-    sha256 = "143x9gbswzfngvgfy77zskrzrpywj8qg2d19kisgfwfisk7yhcf1";
++    sha256 = "1f3ryx817bxb8g942l50ng4xg0gp50rb7pv2p6zf98r2z804dcvf";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
