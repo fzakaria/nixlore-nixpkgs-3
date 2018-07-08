@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libivykis: 0.42.1 -> 0.42.2
-Date: Sun, 08 Jul 2018 21:57:29 +0000
-Message-ID: <42991.c403320309@nixpkgs.nixlore.dev>
-In-Reply-To: <42991@nixpkgs.nixlore.dev>
-References: <42991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.libopenshot-audio: 0.1.5 -> 0.1.6
+Date: Sun, 08 Jul 2018 21:57:36 +0000
+Message-ID: <42985.c403320318@nixpkgs.nixlore.dev>
+In-Reply-To: <42985@nixpkgs.nixlore.dev>
+References: <42985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42991#issuecomment-403320309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42985#issuecomment-403320318
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42991&attempt_id=a6941204-51e9-46f4-9c99-42c78845cce2)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42985&attempt_id=81c41cd6-e64b-43ed-aa48-d1e6ad2bde8f)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: syslogng
+The following builds were skipped because they don't evaluate on x86_64-darwin: openshot-qt
 
 Partial log (click to expand)
 ```
