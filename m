@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_pulseaudio:_11.1_=E2=86=92_12.2?=
-Date: Sun, 08 Jul 2018 01:34:42 +0000
-Message-ID: <43160.c403254929@nixpkgs.nixlore.dev>
-In-Reply-To: <43160@nixpkgs.nixlore.dev>
-References: <43160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-python.python: 0.8.0 -> 2018.6.0
+Date: Sun, 08 Jul 2018 01:58:27 +0000
+Message-ID: <43166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43160#issuecomment-403254929
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43166
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43160&attempt_id=65f31e9b-b55b-4cbb-be3a-c3bdd8ea6c4d)
+###### Motivation for this change
 
-Attempted: pulseaudio
+###### Things done
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/13j86hxcvb7c1pwwypi5jjqfqfr1bi6a-pulseaudio-12.0
-/nix/store/13j86hxcvb7c1pwwypi5jjqfqfr1bi6a-pulseaudio-12.0/bin/padsp: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-/nix/store/13j86hxcvb7c1pwwypi5jjqfqfr1bi6a-pulseaudio-12.0/bin/esdcompat: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/13j86hxcvb7c1pwwypi5jjqfqfr1bi6a-pulseaudio-12.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/ffxiv136f0snahkv04q8y8dclhpg7rqz-pulseaudio-12.0-dev
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ffxiv136f0snahkv04q8y8dclhpg7rqz-pulseaudio-12.0-dev/lib
-patching script interpreter paths in /nix/store/ffxiv136f0snahkv04q8y8dclhpg7rqz-pulseaudio-12.0-dev
-checking for references to /build in /nix/store/ffxiv136f0snahkv04q8y8dclhpg7rqz-pulseaudio-12.0-dev...
-/nix/store/13j86hxcvb7c1pwwypi5jjqfqfr1bi6a-pulseaudio-12.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43166
+base-commit: 784f543cb766ef9c8e7e31e107d7c79d0fc4bf64
