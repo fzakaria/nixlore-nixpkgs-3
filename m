@@ -1,35 +1,121 @@
-From: "waynr" <waynr@users.noreply.github.com>
+From: "Wayne Warren" <wayne.warren.s@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add dnscrypt-proxy2 package.
-Date: Sun, 08 Jul 2018 16:46:30 +0000
-Message-ID: <43227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Move dnscrypt-proxy 1.x version to 1.x directory.
+Date: Sun, 08 Jul 2018 16:46:31 +0000
+Message-ID: <43227.patch.c4e33694d616@nixpkgs.nixlore.dev>
+In-Reply-To: <43227@nixpkgs.nixlore.dev>
+References: <43227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43227/commits/c4e33694d616a277dd9a45a1b6692bf9d6c9d7bd
 X-GitHub-Login: waynr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am adding a new package instead of simply bumping the version of the old one for two reasons:
-
-* The 1.x series of dnscrypt-proxy is written in C whereas the 2.x series is written in golang
-* 2.x has different configuration conventions than 1.x; replacing the existing dnscrypt-proxy package with a backwards incompatible version would eventually break someone's preferred encrypted DNS setup.
-
-I was reading some blog posts about encrypted DNS which recommended the 2.x series of dnscrypt rather than the 1.x. I also wanted an excuse to make my first contribution to this repository.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/dnscrypt-proxy/1.x/default.nix | 37 +++++++++++++++++++
+ .../networking/dnscrypt-proxy/default.nix     | 37 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 38 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/tools/networking/dnscrypt-proxy/1.x/default.nix
+ delete mode 100644 pkgs/tools/networking/dnscrypt-proxy/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43227
-base-commit: 631dd7a4e974547b9ff483401e5256fa5aa3797e
+diff --git a/pkgs/tools/networking/dnscrypt-proxy/1.x/default.nix b/pkgs/tools/networking/dnscrypt-proxy/1.x/default.nix
+new file mode 100644
+index 000000000000..6120b821bf41
+--- /dev/null
++++ b/pkgs/tools/networking/dnscrypt-proxy/1.x/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchurl, pkgconfig, libsodium, ldns, openssl, systemd }:
++
++with stdenv.lib;
++
++stdenv.mkDerivation rec {
++  name = "dnscrypt-proxy-${version}";
++  version = "1.9.5";
++
++  src = fetchurl {
++    url = "https://launchpad.net/ubuntu/+archive/primary/+files/${name}.orig.tar.gz";
++    sha256 = "1dhvklr4dg2vlw108n11xbamacaryyg3dbrg629b76lp7685p7z8";
++  };
++
++  enableParallelBuilding = true;
++
++  configureFlags = optional stdenv.isLinux "--with-systemd";
++
++  nativeBuildInputs = [ pkgconfig ];
++
++  # <ldns/ldns.h> depends on <openssl/ssl.h>
++  buildInputs = [ libsodium openssl.dev ldns ] ++ optional stdenv.isLinux systemd;
++
++  postInstall = ''
++    # Previous versions required libtool files to load plugins; they are
++    # now strictly optional.
++    rm $out/lib/dnscrypt-proxy/*.la
++  '';
++
++  meta = {
++    description = "A tool for securing communications between a client and a DNS resolver";
++    homepage = https://dnscrypt.org/;
++    license = licenses.isc;
++    maintainers = with maintainers; [ joachifm jgeerds ];
++    # upstream claims OSX support, but Hydra fails
++    platforms = platforms.linux; # Maybe other non-darwin Unix
++  };
++}
+diff --git a/pkgs/tools/networking/dnscrypt-proxy/default.nix b/pkgs/tools/networking/dnscrypt-proxy/default.nix
+deleted file mode 100644
+index 6120b821bf41..000000000000
+--- a/pkgs/tools/networking/dnscrypt-proxy/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ stdenv, fetchurl, pkgconfig, libsodium, ldns, openssl, systemd }:
+-
+-with stdenv.lib;
+-
+-stdenv.mkDerivation rec {
+-  name = "dnscrypt-proxy-${version}";
+-  version = "1.9.5";
+-
+-  src = fetchurl {
+-    url = "https://launchpad.net/ubuntu/+archive/primary/+files/${name}.orig.tar.gz";
+-    sha256 = "1dhvklr4dg2vlw108n11xbamacaryyg3dbrg629b76lp7685p7z8";
+-  };
+-
+-  enableParallelBuilding = true;
+-
+-  configureFlags = optional stdenv.isLinux "--with-systemd";
+-
+-  nativeBuildInputs = [ pkgconfig ];
+-
+-  # <ldns/ldns.h> depends on <openssl/ssl.h>
+-  buildInputs = [ libsodium openssl.dev ldns ] ++ optional stdenv.isLinux systemd;
+-
+-  postInstall = ''
+-    # Previous versions required libtool files to load plugins; they are
+-    # now strictly optional.
+-    rm $out/lib/dnscrypt-proxy/*.la
+-  '';
+-
+-  meta = {
+-    description = "A tool for securing communications between a client and a DNS resolver";
+-    homepage = https://dnscrypt.org/;
+-    license = licenses.isc;
+-    maintainers = with maintainers; [ joachifm jgeerds ];
+-    # upstream claims OSX support, but Hydra fails
+-    platforms = platforms.linux; # Maybe other non-darwin Unix
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c49b6f47970..6afa21cc10bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2012,7 +2012,7 @@ with pkgs;
+ 
+   djbdns = callPackage ../tools/networking/djbdns { };
+ 
+-  dnscrypt-proxy = callPackage ../tools/networking/dnscrypt-proxy { };
++  dnscrypt-proxy = callPackage ../tools/networking/dnscrypt-proxy/1.x { };
+ 
+   dnscrypt-wrapper = callPackage ../tools/networking/dnscrypt-wrapper { };
+ 
