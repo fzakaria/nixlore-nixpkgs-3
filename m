@@ -1,34 +1,37 @@
-From: "fragamus" <fragamus@users.noreply.github.com>
+From: "Michael Gough" <innovative.engineer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bliss: fix header location
-Date: Sun, 08 Jul 2018 03:35:42 +0000
-Message-ID: <43170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] change install so bliss is detected by scipoptsuite
+Date: Sun, 08 Jul 2018 03:35:43 +0000
+Message-ID: <43170.patch.4e7dd7a36ac7@nixpkgs.nixlore.dev>
+In-Reply-To: <43170@nixpkgs.nixlore.dev>
+References: <43170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43170/commits/4e7dd7a36ac7a558a2e2743381360d21ff669ad0
 X-GitHub-Login: fragamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In order to be detected automatically, the bliss include directory is expected by dependent packages (scipoptsuite) to have a certain structure which is imposed by the present commit.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/bliss/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43170
-base-commit: 784f543cb766ef9c8e7e31e107d7c79d0fc4bf64
+diff --git a/pkgs/applications/science/math/bliss/default.nix b/pkgs/applications/science/math/bliss/default.nix
+index b96aa60da686..dc1e1a7c6301 100644
+--- a/pkgs/applications/science/math/bliss/default.nix
++++ b/pkgs/applications/science/math/bliss/default.nix
+@@ -21,11 +21,12 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin $out/share/doc/bliss $out/lib $out/include
++    mkdir -p $out/bin $out/share/doc/bliss $out/lib $out/include/bliss
+     mv bliss $out/bin 
+     mv html/* COPYING* $out/share/doc/bliss
+     mv *.a $out/lib
+-    mv *.h *.hh $out/include
++    mv *.h *.hh $out/include/bliss
++    export BLISS_DIR=$out
+   '';
+ 
+   meta = with stdenv.lib; {
