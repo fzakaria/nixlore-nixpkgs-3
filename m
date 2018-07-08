@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] focuswriter: 1.6.13 -> 1.6.14
-Date: Sun, 08 Jul 2018 08:39:27 +0000
-Message-ID: <43199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] focuswriter: 1.6.13 -> 1.6.14
+Date: Sun, 08 Jul 2018 08:39:28 +0000
+Message-ID: <43199.patch.45ff46ecce9b@nixpkgs.nixlore.dev>
+In-Reply-To: <43199@nixpkgs.nixlore.dev>
+References: <43199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43199/commits/45ff46ecce9b918a96d3d72d08fd176840615557
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.6.14 with grep in /nix/store/xliiidqc3smccya1a4fc587hq0wl67hx-focuswriter-1.6.14
 - directory tree listing: https://gist.github.com/9f4508c662704c3b5816978445e872fc
 - du listing: https://gist.github.com/1219d595782c68ce78122f6ec9566b23
-
-
-meta.description for focuswriter is: '"Simple, distraction-free writing environment"'.
-
-cc @madjar for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 45ff46ecce9b918a96d3d72d08fd176840615557 && nix-shell --pure -I nixpkgs=. -p focuswriter
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43199
-base-commit: 1c5addde5fb4bd7ce44fb218ae7557e8281d7ee3
+ pkgs/applications/editors/focuswriter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/focuswriter/default.nix b/pkgs/applications/editors/focuswriter/default.nix
+index 4b14b1333204..997a4bd253c0 100644
+--- a/pkgs/applications/editors/focuswriter/default.nix
++++ b/pkgs/applications/editors/focuswriter/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "focuswriter-${version}";
+-  version = "1.6.13";
++  version = "1.6.14";
+ 
+   src = fetchurl {
+     url = "https://gottcode.org/focuswriter/focuswriter-${version}-src.tar.bz2";
+-    sha256 = "1qs9v5r88scahpyw8ndr622fdnaib9789jvl2jnkwi62zcivbf6n";
++    sha256 = "1n8ni4bnw5vs7jx28v8r1vk69g2m1q5h9s6xpf8c0bxbcwwg2m5i";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig qmake qttools ];
