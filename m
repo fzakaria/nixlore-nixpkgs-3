@@ -1,21 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xapian: 1.4.5 -> 1.4.7
-Date: Sun, 08 Jul 2018 00:35:17 +0000
-Message-ID: <42940.c403252432@nixpkgs.nixlore.dev>
-In-Reply-To: <42940@nixpkgs.nixlore.dev>
-References: <42940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.plasma5: Update start menu with an activationScript
+Date: Sun, 08 Jul 2018 02:38:10 +0000
+Message-ID: <42910.rc200827796@nixpkgs.nixlore.dev>
+In-Reply-To: <42910.rc200825861@nixpkgs.nixlore.dev>
+References: <42910@nixpkgs.nixlore.dev> <42910.rc200825861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42940#issuecomment-403252432
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42910#discussion_r200827796
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried to build a couple dependent packages locally:
-- Succeeded: recoll, mu, kalarm
-- Failed: notmuch (and lots of packages depending on notmuch such as neomutt, afew, gmailieer)
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+> @@ -221,6 +221,11 @@ in
+>        security.pam.services.sddm.enableKwallet = true;
+>        security.pam.services.slim.enableKwallet = true;
+>  
+> +      # Update the start menu for each user that has `isNormalUser` set.
+> +      system.activationScripts.plasmaSetup = stringAfter [ "users" "groups" ]
+> +        (concatStringsSep "\n"
+> +          (mapAttrsToList (name: value: "${pkgs.su}/bin/su ${name} -c kbuildsycoca5")
 
-notmuch fails because of 3/989 tests failing. Logs are here: https://gist.github.com/bae959a39924a14264b2a8407715bc6d
+> Does this affect users that aren't running kde (which is possible through a custom ~/.xsession file)?
 
-Ping @chaoflow @flokli @garbas @the-kenny
+This only applies if ```config.services.xserver.desktopManager.plasma5.enable``` is ```true``` so if somebody sets that and then overrides the environment using ```~/.xsession``` it would run even when KDE isn't active.
