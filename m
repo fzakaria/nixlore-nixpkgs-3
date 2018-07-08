@@ -1,35 +1,43 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/udisks2: use upstream unit
-Date: Sun, 08 Jul 2018 14:37:40 +0000
-Message-ID: <43222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/udisks2: use upstream unit
+Date: Sun, 08 Jul 2018 14:37:41 +0000
+Message-ID: <43222.patch.7b6510e455ee@nixpkgs.nixlore.dev>
+In-Reply-To: <43222@nixpkgs.nixlore.dev>
+References: <43222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43222/commits/7b6510e455ee83f22aef8deb9ff493e944ffc901
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Simplifies the module and gets rid of the following error:
 
-> The --no-debug option is deprecated and ignored. See '--help
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The --no-debug option is deprecated and ignored. See '--help
 ---
+ nixos/modules/services/hardware/udisks2.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43222
-base-commit: d133362c185c9459d914d1a63f7ca512b142630c
+diff --git a/nixos/modules/services/hardware/udisks2.nix b/nixos/modules/services/hardware/udisks2.nix
+index ad5dc8e8a49b..ed8703be921c 100644
+--- a/nixos/modules/services/hardware/udisks2.nix
++++ b/nixos/modules/services/hardware/udisks2.nix
+@@ -40,15 +40,8 @@ with lib;
+       '';
+ 
+     services.udev.packages = [ pkgs.udisks2 ];
+-    
+-    systemd.services.udisks2 = {
+-      description = "Udisks2 service";
+-      serviceConfig = {
+-        Type = "dbus";
+-        BusName = "org.freedesktop.UDisks2";
+-        ExecStart = "${pkgs.udisks2}/libexec/udisks2/udisksd --no-debug";
+-      };
+-    };
++
++    systemd.packages = [ pkgs.udisks2 ];
+   };
+ 
+ }
