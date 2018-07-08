@@ -1,15 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "anjefu" <anjefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add dnscrypt-proxy2 package.
-Date: Sun, 08 Jul 2018 21:10:27 +0000
-Message-ID: <43227.c403317465@nixpkgs.nixlore.dev>
-In-Reply-To: <43227@nixpkgs.nixlore.dev>
-References: <43227@nixpkgs.nixlore.dev>
+Subject: Refuse to install pkgs without specified license when allowUnfree = false
+Date: Sun, 08 Jul 2018 21:10:28 +0000
+Message-ID: <43231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43227#issuecomment-403317465
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43231
+X-GitHub-Login: anjefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dnscrypt-proxy2
+## Issue description
+
+It appears there are currently over 2500 packages with no meta.license specified. When allowUnfree = false, they seem to still install without issue. I think nix should probably refuse to install them until their license has been specified, to avoid accidentally installing non-free packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43231
