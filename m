@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-settings-daemon: 1.20.3 -> 1.21.0
-Date: Sun, 08 Jul 2018 05:45:28 +0000
-Message-ID: <43177.c403264286@nixpkgs.nixlore.dev>
-In-Reply-To: <43177@nixpkgs.nixlore.dev>
-References: <43177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-user-guide: 1.20.1 -> 1.21.0
+Date: Sun, 08 Jul 2018 05:50:43 +0000
+Message-ID: <43173.c403264464@nixpkgs.nixlore.dev>
+In-Reply-To: <43173@nixpkgs.nixlore.dev>
+References: <43173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43177#issuecomment-403264286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43173#issuecomment-403264464
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43177&attempt_id=d9e21a43-a488-4e4a-b290-6fc84c02ce2a)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43173&attempt_id=db8eecab-c8b7-4769-9f05-191ec745ab67)
 
-Attempted: mate.mate-settings-daemon
+Attempted: mate.mate-user-guide
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0/lib/mate-settings-daemon/liba11y-keyboard.so
-shrinking /nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0/libexec/.mate-settings-daemon-wrapped
-shrinking /nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0/libexec/.msd-datetime-mechanism-wrapped
-shrinking /nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0/libexec/.msd-locate-pointer-wrapped
-gzipping man pages under /nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0/share/man/
+ /nix/store/kzkid23xcd26f19yh2kxi7v19m3ra315-coreutils-8.29/bin/mkdir -p '/nix/store/zm13v4pcgjc3lry3m7d0nvz1l300qqay-mate-user-guide-1.21.0/share/applications'
+ /nix/store/kzkid23xcd26f19yh2kxi7v19m3ra315-coreutils-8.29/bin/install -c -m 644 mate-user-guide.desktop '/nix/store/zm13v4pcgjc3lry3m7d0nvz1l300qqay-mate-user-guide-1.21.0/share/applications'
+make[2]: Leaving directory '/build/mate-user-guide-1.21.0'
+make[1]: Leaving directory '/build/mate-user-guide-1.21.0'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zm13v4pcgjc3lry3m7d0nvz1l300qqay-mate-user-guide-1.21.0
 strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0/lib  /nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0/libexec
-patching script interpreter paths in /nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0
-checking for references to /build in /nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0...
-/nix/store/kffjs3hwy1f2n2mzh18v6ksfxqcygb3y-mate-settings-daemon-1.21.0
+patching script interpreter paths in /nix/store/zm13v4pcgjc3lry3m7d0nvz1l300qqay-mate-user-guide-1.21.0
+checking for references to /build in /nix/store/zm13v4pcgjc3lry3m7d0nvz1l300qqay-mate-user-guide-1.21.0...
+/nix/store/zm13v4pcgjc3lry3m7d0nvz1l300qqay-mate-user-guide-1.21.0
 ```
