@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdf4: 4.2.13 -> 4.2.14
-Date: Sun, 08 Jul 2018 08:02:07 +0000
-Message-ID: <43198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf4: 4.2.13 -> 4.2.14
+Date: Sun, 08 Jul 2018 08:02:08 +0000
+Message-ID: <43198.patch.f1593a732866@nixpkgs.nixlore.dev>
+In-Reply-To: <43198@nixpkgs.nixlore.dev>
+References: <43198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43198/commits/f1593a732866ddca28453651703ca13e0b40314d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -47,25 +49,24 @@ These checks were done:
 - found 4.2.14 with grep in /nix/store/f243368z016v0mwcx99gs6zc49nxyg55-hdf-4.2.14-bin
 - directory tree listing: https://gist.github.com/c7f58f2da962d8b753b08b12178766f7
 - du listing: https://gist.github.com/7d3dcd67602a8e6ffc864f5f43080c1d
-
-
-meta.description for hdf4 is: '"Data model, library, and file format for storing and managing data"'.
-
-cc @knedlsepp for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout f1593a732866ddca28453651703ca13e0b40314d && nix-shell --pure -I nixpkgs=. -p hdf4
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43198
-base-commit: 1c5addde5fb4bd7ce44fb218ae7557e8281d7ee3
+ pkgs/tools/misc/hdf4/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+index 1946cbeb3f01..d0bbd10d1e51 100644
+--- a/pkgs/tools/misc/hdf4/default.nix
++++ b/pkgs/tools/misc/hdf4/default.nix
+@@ -8,10 +8,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "hdf-${version}";
+-  version = "4.2.13";
++  version = "4.2.14";
+   src = fetchurl {
+     url = "https://support.hdfgroup.org/ftp/HDF/releases/HDF${version}/src/hdf-${version}.tar.bz2";
+-    sha256 = "1wz0586zh91pqb95wvr0pbh71a8rz358fdj6n2ksp85x2cis9lsm";
++    sha256 = "0n29klrrbwan9307np0d9hr128dlpc4nnlf57a140080ll3jmp8l";
+   };
+ 
+   buildInputs = [
