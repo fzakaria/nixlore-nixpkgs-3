@@ -1,15 +1,15 @@
-From: "urkud" <urkud@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qsyncthingtray: fix compile with Qt 5.11
-Date: Sun, 08 Jul 2018 16:07:07 +0000
-Message-ID: <43158.c403297915@nixpkgs.nixlore.dev>
-In-Reply-To: <43158@nixpkgs.nixlore.dev>
-References: <43158@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit: add support for `keybase://` protocol
+Date: Sun, 08 Jul 2018 16:31:06 +0000
+Message-ID: <43196.c403299453@nixpkgs.nixlore.dev>
+In-Reply-To: <43196@nixpkgs.nixlore.dev>
+References: <43196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43158#issuecomment-403297915
-X-GitHub-Login: urkud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43196#issuecomment-403299453
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created this branch before 5.11.1 was in nixpkgs, then forgot to test that there is a problem to solve before submitting a pull request. Sorry.
+I see. Perhaps it’s easier to clone myself like you suggested, and use fetchgit with `file://` to install it given a set revision. Thanks! I'll try this out.
