@@ -1,37 +1,30 @@
 From: "Michael Gough" <innovative.engineer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] change install so bliss is detected by scipoptsuite
-Date: Sun, 08 Jul 2018 03:35:43 +0000
-Message-ID: <43170.patch.4e7dd7a36ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] the dependent package can set the environment correctly
+Date: Sun, 08 Jul 2018 03:35:44 +0000
+Message-ID: <43170.patch.b5c8d07910b2@nixpkgs.nixlore.dev>
 In-Reply-To: <43170@nixpkgs.nixlore.dev>
 References: <43170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43170/commits/4e7dd7a36ac7a558a2e2743381360d21ff669ad0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43170/commits/b5c8d07910b2becf1c6f54283e4db5227301b879
 X-GitHub-Login: fragamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/bliss/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/science/math/bliss/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/applications/science/math/bliss/default.nix b/pkgs/applications/science/math/bliss/default.nix
-index b96aa60da686..dc1e1a7c6301 100644
+index dc1e1a7c6301..1b7a97360079 100644
 --- a/pkgs/applications/science/math/bliss/default.nix
 +++ b/pkgs/applications/science/math/bliss/default.nix
-@@ -21,11 +21,12 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/share/doc/bliss $out/lib $out/include
-+    mkdir -p $out/bin $out/share/doc/bliss $out/lib $out/include/bliss
-     mv bliss $out/bin 
+@@ -26,7 +26,6 @@ stdenv.mkDerivation rec {
      mv html/* COPYING* $out/share/doc/bliss
      mv *.a $out/lib
--    mv *.h *.hh $out/include
-+    mv *.h *.hh $out/include/bliss
-+    export BLISS_DIR=$out
+     mv *.h *.hh $out/include/bliss
+-    export BLISS_DIR=$out
    '';
  
    meta = with stdenv.lib; {
