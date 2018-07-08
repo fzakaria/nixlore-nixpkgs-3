@@ -1,27 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosdepth: init 0.2.3
-Date: Sun, 08 Jul 2018 22:55:23 +0000
-Message-ID: <43096.rc200857133@nixpkgs.nixlore.dev>
-In-Reply-To: <43096.rc200822465@nixpkgs.nixlore.dev>
-References: <43096@nixpkgs.nixlore.dev> <43096.rc200822465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildSupport: add helpers for verifying code signatures
+Date: Sun, 08 Jul 2018 22:57:41 +0000
+Message-ID: <43233.rc200857242@nixpkgs.nixlore.dev>
+In-Reply-To: <43233.rc200857010@nixpkgs.nixlore.dev>
+References: <43233@nixpkgs.nixlore.dev> <43233.rc200857010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43096#discussion_r200857133
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43233#discussion_r200857242
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/mosdepth/default.nix b/pkgs/applications/science/biology/mosdepth/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+> @@ -29,6 +31,20 @@ stdenv.mkDerivation rec {
 > [...]
-> +    repo = "docopt.nim";
-> +    rev = "v0.6.5";
-> +    sha256 = "0yx79m4jkdcazwlky55nwf39zj5kdhymrrdrjq29mahiwx83x5zr";
+> +
+> +  signaturePublicKey = fetchpgpkey {
+> +    url = https://download.samba.org/pub/samba/samba-pubkey.asc;
+> +    sha256 = "1fndhq0c34va34z137gvsl9gpwjv30b06makfx8cq5vrmgiax1x1";
+> +    fingerprint = "52FBC0B86D954B0843324CDC6F33915B6568B7EA";
 > +  };
 > +
-> +  buildInputs = [ nim ];
-> +
-> +  buildPhase = "nim -p:${hts-nim}/src -p:${docopt}/src c -d:release mosdepth.nim";
+> +  nativeBuildInputs = [ verifySignatureHook ];
 
-Unfortunately yes, there doesn't seem to be a better way of packaging nim apps atm.
+It works by convention: The hook assumes that  `srcSignature` contains the signature file, and `signaturePublicKey` the corresponding key. If they're present, `srcSignature` is checked against `src`.  Of course you have to `fetchurl` the signature file and `fetchpgpkey` the key for the hook to work.
