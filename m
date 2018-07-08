@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniupnpd: 2.1 -> 2.1.20180706
-Date: Sun, 08 Jul 2018 05:58:43 +0000
-Message-ID: <43186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniupnpd: 2.1 -> 2.1.20180706
+Date: Sun, 08 Jul 2018 05:58:44 +0000
+Message-ID: <43186.patch.94f2b6fc87ff@nixpkgs.nixlore.dev>
+In-Reply-To: <43186@nixpkgs.nixlore.dev>
+References: <43186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43186/commits/94f2b6fc87ff154caec10b4098f2a53e33fe3af5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,23 +24,25 @@ These checks were done:
 - 0 of 1 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/2d95ffcb0003f1ba64f195d8ebbf3e0d
 - du listing: https://gist.github.com/67d8cb75611b4683d6596e76fe599f50
-
-
-meta.description for miniupnpd is: '"A daemon that implements the UPnP Internet Gateway Device (IGD) specification"'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 94f2b6fc87ff154caec10b4098f2a53e33fe3af5 && nix-shell --pure -I nixpkgs=. -p miniupnpd
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43186
-base-commit: 784f543cb766ef9c8e7e31e107d7c79d0fc4bf64
+ pkgs/tools/networking/miniupnpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/miniupnpd/default.nix b/pkgs/tools/networking/miniupnpd/default.nix
+index 07112d1497af..0c546ff91090 100644
+--- a/pkgs/tools/networking/miniupnpd/default.nix
++++ b/pkgs/tools/networking/miniupnpd/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, iptables, libuuid, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "miniupnpd-2.1";
++  name = "miniupnpd-2.1.20180706";
+ 
+   src = fetchurl {
+     url = "http://miniupnp.free.fr/files/download.php?file=${name}.tar.gz";
+-    sha256 = "1hg0zzvvzfgpnmngmd3ffnsk9x18lwlxlpw5jgh7y6b1jrvr824m";
++    sha256 = "01mhv3lgpj2shs3666zwlhvfiv1mpf4h9mv35g8gihyq8k82ybgw";
+     name = "${name}.tar.gz";
+   };
+ 
