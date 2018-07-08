@@ -1,63 +1,49 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: backport fix
-Date: Sun, 08 Jul 2018 22:05:57 +0000
-Message-ID: <43234.patch.d2f0fc1f4142@nixpkgs.nixlore.dev>
-In-Reply-To: <43234@nixpkgs.nixlore.dev>
-References: <43234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] linux: Backports linux kernel 4.17 to 18.03
+Date: Sun, 08 Jul 2018 22:07:44 +0000
+Message-ID: <43235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43234/commits/d2f0fc1f414290b399301f284329b791c010ee85
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43235
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xianyi/OpenBLAS/issues/1666
+###### Motivation for this change
 
-Causing test failures in cvxopt and (according to an openblas issue) numpy.
+`linuxPackages_latest` [was (understandably) downgraded from 4.16 to 4.14, since the 4.16 series isn't supported anymore](https://github.com/NixOS/nixpkgs/commit/298e170b36b79f4c6b19816a7abbf8392a490840).
+
+The commit message was:
+
+> It would be nice to have 4.17, but ATM it won't build;
+> some changes in the (shared) kernel config would be needed.
+
+Here I have backported with cherry-picked conflict-resolved the relevant commits to make 4.17 build for 18.03, and the relevant updates. Do tell if keeping the whole commit history cherry-picked is too much.
+
+###### Testing done
+
+I am currently dogfooding the use of 4.17 on 18.03 with this branch on my machine.
+
+I don't know of NixOS tests that test `linuxPackages_latest`. I don't know either if one of tests can be used to test another kernel.
+
+I have not tested most packages depending on the kernel, except the default settings [+ VirtualBox](https://github.com/NixOS/nixpkgs/pull/43237).
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - 🆖 macOS
+   - ❌ other Linux distributions
+- ❓ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ❌ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- 🆖 Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Determined the impact on package closure size (by running `nix path-info -S` before and after) **new package, closure sizes goes from 0 to 66304848**.
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../science/math/openblas/default.nix         | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index fc8f11f2f11e..4630dc1b8ddb 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, gfortran, perl, which, config, coreutils
-+{ stdenv, fetchFromGitHub, fetchpatch, gfortran, perl, which, config, coreutils
- # Most packages depending on openblas expect integer width to match
- # pointer width, but some expect to use 32-bit integers always
- # (for compatibility with reference BLAS).
-@@ -80,10 +80,11 @@ in
- stdenv.mkDerivation rec {
-   name = "openblas-${version}";
-   version = "0.3.1";
--  src = fetchurl {
--    url = "https://github.com/xianyi/OpenBLAS/archive/v${version}.tar.gz";
--    sha256 = "0czbs2afmcxxij1ivqrm04p0qcksg5fravjifhydvb7k6mpraphz";
--    name = "openblas-${version}.tar.gz";
-+  src = fetchFromGitHub {
-+    owner = "xianyi";
-+    repo = "OpenBLAS";
-+    rev = "v${version}";
-+    sha256 = "1dkwp4gz1hzpmhzks9y9ipb4c5h0r6c7yff62x3s8x9z6f8knaqc";
-   };
- 
-   inherit blas64;
-@@ -117,7 +118,14 @@ stdenv.mkDerivation rec {
-     ] ++ stdenv.lib.optional (stdenv.hostPlatform.libc == "musl") "NO_AFFINITY=1"
-     ++ mapAttrsToList (var: val: var + "=" + val) config;
- 
--  patches = []; # TODO: Remove on next mass-rebuild
-+    patches = [
-+      # Backport of https://github.com/xianyi/OpenBLAS/pull/1667, which
-+      # is causing problems and was already accepted upstream.
-+      (fetchpatch {
-+        url = "https://github.com/xianyi/OpenBLAS/commit/5f2a3c05cd0e3872be3c5686b9da6b627658eeb7.patch";
-+        sha256 = "1qvxhk92likrshw6z6hjqxvkblwzgsbzis2b2f71bsvx9174qfk1";
-+      })
-+    ];
- 
-   doCheck = true;
-   checkTarget = "tests";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43235
+base-commit: e930c685d516bf73cd77fee46862347dca54f00a
