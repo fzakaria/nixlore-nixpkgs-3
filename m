@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-settings-daemon: 1.20.3 -> 1.21.0
-Date: Sun, 08 Jul 2018 05:09:38 +0000
-Message-ID: <43177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-settings-daemon: 1.20.3 -> 1.21.0
+Date: Sun, 08 Jul 2018 05:09:39 +0000
+Message-ID: <43177.patch.3400ce6e1ffd@nixpkgs.nixlore.dev>
+In-Reply-To: <43177@nixpkgs.nixlore.dev>
+References: <43177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43177/commits/3400ce6e1ffdbac70b952b48755fc375f1e843b9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,25 @@ These checks were done:
 - found 1.21.0 with grep in /nix/store/vl1l0mhq9d8rdrsk7x9jlwkm4va2fgkd-mate-settings-daemon-1.21.0
 - directory tree listing: https://gist.github.com/147e77ed6eab9ee14d1ce2dd1228a1ec
 - du listing: https://gist.github.com/63c6df92545f5c99dbbcce75dcb3f7c5
-
-
-meta.description for mate.mate-settings-daemon is: '"MATE settings daemon"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 3400ce6e1ffdbac70b952b48755fc375f1e843b9 && nix-shell --pure -I nixpkgs=. -p mate.mate-settings-daemon
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43177
-base-commit: 784f543cb766ef9c8e7e31e107d7c79d0fc4bf64
+ pkgs/desktops/mate/mate-settings-daemon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-settings-daemon/default.nix b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+index cf63e3e69d94..6a24e67d2c70 100644
+--- a/pkgs/desktops/mate/mate-settings-daemon/default.nix
++++ b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mate-settings-daemon-${version}";
+-  version = "1.20.3";
++  version = "1.21.0";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "018f2yg4jd6hy0z7ks0s3jyjgpyi3vhd9j61951v5lb1x8ckzxhk";
++    sha256 = "1k0xbwxpv3wfl7z3hgaf2ylzaz3aky4j7awdy8cfgxr0d6nqhp3w";
+   };
+ 
+   nativeBuildInputs = [
