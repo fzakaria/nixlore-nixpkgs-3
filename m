@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python.pkgs.vobject: 0.9.5 -> 0.9.6
+Subject: Re: [PATCH 0/1] fcitx-engines.hangul: 0.3.0 -> 0.3.1
 Date: Sun, 08 Jul 2018 11:17:46 +0000
-Message-ID: <43201.c403280508@nixpkgs.nixlore.dev>
-In-Reply-To: <43201@nixpkgs.nixlore.dev>
-References: <43201@nixpkgs.nixlore.dev>
+Message-ID: <43204.c403280507@nixpkgs.nixlore.dev>
+In-Reply-To: <43204@nixpkgs.nixlore.dev>
+References: <43204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43201#issuecomment-403280508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43204#issuecomment-403280507
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43201&attempt_id=225a8e51-f6c2-4bc6-8239-46854fefde38)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43204&attempt_id=7fe710d5-3a93-4973-8db2-28f884162748)
 
-Attempted: papis, radicale
+Attempted: fcitx-engines.hangul
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/0hjy4gr38h1pp0lgd3ywlmnwm14rcxl2-python3.6-urllib3-1.23' from 'https://cache.nixos.org'...
-copying path '/nix/store/67awl27yn1888asbxbmfl266rrxxdxkk-python3.6-requests-2.19.1-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/sgpiklzwr9b2w77xc8fywmwjdkinw0f9-radicale-2.1.9' from 'https://cache.nixos.org'...
-copying path '/nix/store/3f1fw4wk38nlmfjgscdawx6fv9s155sw-python3.6-habanero-0.6.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/jqjx17nf8bh7kma96vjbb2mz4iv81c4s-python3.6-pylibgen-1.3.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/sb461p1qb2zq1f6k8jwc2qfak9wx08x0-python3.6-requests-toolbelt-0.8.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/6fkrw3bd4idx4ww5fh33wmcn9rd7dchy-python3.6-argcomplete-1.9.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/q5nvy423j50vyaxqq7wwk9n07dqppz42-python3.6-prompt_toolkit-1.0.15' from 'https://cache.nixos.org'...
-cannot build derivation '/nix/store/lrnvfpq1r7ai86khzx786g0drvlzcf7l-papis-0.6.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/lrnvfpq1r7ai86khzx786g0drvlzcf7l-papis-0.6.drv' failed
+-- Installing: /nix/store/jsfk4ca7xgg716fi7yrm8ipznb175rfa-fcitx-hangul-0.3.1/share/icons/hicolor/48x48/status/fcitx-hanja-active.png
+-- Installing: /nix/store/jsfk4ca7xgg716fi7yrm8ipznb175rfa-fcitx-hangul-0.3.1/share/icons/hicolor/48x48/status/fcitx-hanja-inactive.png
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jsfk4ca7xgg716fi7yrm8ipznb175rfa-fcitx-hangul-0.3.1
+shrinking /nix/store/jsfk4ca7xgg716fi7yrm8ipznb175rfa-fcitx-hangul-0.3.1/lib/fcitx/fcitx-hangul.so
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jsfk4ca7xgg716fi7yrm8ipznb175rfa-fcitx-hangul-0.3.1/lib
+patching script interpreter paths in /nix/store/jsfk4ca7xgg716fi7yrm8ipznb175rfa-fcitx-hangul-0.3.1
+checking for references to /build in /nix/store/jsfk4ca7xgg716fi7yrm8ipznb175rfa-fcitx-hangul-0.3.1...
+/nix/store/jsfk4ca7xgg716fi7yrm8ipznb175rfa-fcitx-hangul-0.3.1
 ```
