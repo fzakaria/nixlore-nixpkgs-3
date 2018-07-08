@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babeltrace: 1.5.5 -> 1.5.6
-Date: Sun, 08 Jul 2018 10:31:45 +0000
-Message-ID: <43214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babeltrace: 1.5.5 -> 1.5.6
+Date: Sun, 08 Jul 2018 10:31:46 +0000
+Message-ID: <43214.patch.7a6e0d1054cb@nixpkgs.nixlore.dev>
+In-Reply-To: <43214@nixpkgs.nixlore.dev>
+References: <43214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43214/commits/7a6e0d1054cb61e30e309f83cd2fda32a7052a10
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,25 @@ These checks were done:
 - found 1.5.6 with grep in /nix/store/yxcdc62l069aab5xvimnw7f9d3fz29j0-babeltrace-1.5.6
 - directory tree listing: https://gist.github.com/9875bc1c26bf929e990b17f57af0763f
 - du listing: https://gist.github.com/26783ad253c0a7a6e667c65d060dd279
-
-
-meta.description for babeltrace is: '"Command-line tool and library to read and convert LTTng tracefiles"'.
-
-cc @bjornfor for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7a6e0d1054cb61e30e309f83cd2fda32a7052a10 && nix-shell --pure -I nixpkgs=. -p babeltrace
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43214
-base-commit: c4a6319322680a56328b2ec9b32c01eeff4bec81
+ pkgs/development/tools/misc/babeltrace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/babeltrace/default.nix b/pkgs/development/tools/misc/babeltrace/default.nix
+index b2130118fed9..cb00111b2b46 100644
+--- a/pkgs/development/tools/misc/babeltrace/default.nix
++++ b/pkgs/development/tools/misc/babeltrace/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, glib, libuuid, popt, elfutils }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "babeltrace-1.5.5";
++  name = "babeltrace-1.5.6";
+ 
+   src = fetchurl {
+     url = "https://www.efficios.com/files/babeltrace/${name}.tar.bz2";
+-    sha256 = "1b78fam1gbsalga5pppn8ka461q35a9svz3mlbv82ssakdw4d4a0";
++    sha256 = "1dxv2pwyqx2p7kzhcfansij40m9kanl85x2r68dmgp98g0hvq22k";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
