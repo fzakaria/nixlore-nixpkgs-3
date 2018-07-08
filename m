@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.caja: 1.21.1 -> 1.21.2
-Date: Sun, 08 Jul 2018 10:30:12 +0000
-Message-ID: <43213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.caja: 1.21.1 -> 1.21.2
+Date: Sun, 08 Jul 2018 10:30:13 +0000
+Message-ID: <43213.patch.afdbeb5b1a06@nixpkgs.nixlore.dev>
+In-Reply-To: <43213@nixpkgs.nixlore.dev>
+References: <43213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43213/commits/afdbeb5b1a06a4a38f96025d2410c4fbb25ebea5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,25 +32,25 @@ These checks were done:
 - found 1.21.2 with grep in /nix/store/29qp0b60aa3w4v4wvwdxy81qk64krqc0-caja-1.21.2
 - directory tree listing: https://gist.github.com/2709b44f62bdb6a5d626484e7b4f24ae
 - du listing: https://gist.github.com/a862e36a066610421b23ee38f984d40b
-
-
-meta.description for mate.caja is: '"File manager for the MATE desktop"'.
-
-cc @romildo for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout afdbeb5b1a06a4a38f96025d2410c4fbb25ebea5 && nix-shell --pure -I nixpkgs=. -p mate.caja
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43213
-base-commit: c4a6319322680a56328b2ec9b32c01eeff4bec81
+ pkgs/desktops/mate/caja/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/caja/default.nix b/pkgs/desktops/mate/caja/default.nix
+index a04dbb27a88b..63ad4e671254 100644
+--- a/pkgs/desktops/mate/caja/default.nix
++++ b/pkgs/desktops/mate/caja/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "caja-${version}";
+-  version = "1.21.1";
++  version = "1.21.2";
+ 
+   src = fetchurl {
+     url = "http://pub.mate-desktop.org/releases/${mate.getRelease version}/${name}.tar.xz";
+-    sha256 = "013lmngnm0i2746qrkkyhg62kyh4cjdd0i634cz5fm7ah65ylxg4";
++    sha256 = "0kswpghpsz69l417ammniy1ja0dsg1hrsm2k0rx28q9mhdfdmnwq";
+   };
+ 
+   nativeBuildInputs = [
