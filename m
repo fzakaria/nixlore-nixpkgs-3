@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.libopenshot-audio: 0.1.5 -> 0.1.6
-Date: Sun, 08 Jul 2018 21:56:25 +0000
-Message-ID: <42985.c403320253@nixpkgs.nixlore.dev>
-In-Reply-To: <42985@nixpkgs.nixlore.dev>
-References: <42985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libivykis: 0.42.1 -> 0.42.2
+Date: Sun, 08 Jul 2018 21:57:29 +0000
+Message-ID: <42991.c403320309@nixpkgs.nixlore.dev>
+In-Reply-To: <42991@nixpkgs.nixlore.dev>
+References: <42991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42985#issuecomment-403320253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42991#issuecomment-403320309
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42985&attempt_id=2f89839a-304a-4765-85ca-11cda9404302)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42991&attempt_id=a6941204-51e9-46f4-9c99-42c78845cce2)
 
-Attempted: openshot-qt
+The following builds were skipped because they don't evaluate on x86_64-darwin: syslogng
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/x18h8c6g0l9hm3wscylbyivycdpqxdax-openshot-qt-2.4.2/bin/openshot-qt
-shrinking RPATHs of ELF executables and libraries in /nix/store/x18h8c6g0l9hm3wscylbyivycdpqxdax-openshot-qt-2.4.2
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x18h8c6g0l9hm3wscylbyivycdpqxdax-openshot-qt-2.4.2/lib  /nix/store/x18h8c6g0l9hm3wscylbyivycdpqxdax-openshot-qt-2.4.2/bin
-patching script interpreter paths in /nix/store/x18h8c6g0l9hm3wscylbyivycdpqxdax-openshot-qt-2.4.2
-checking for references to /build in /nix/store/x18h8c6g0l9hm3wscylbyivycdpqxdax-openshot-qt-2.4.2...
-wrapping `/nix/store/x18h8c6g0l9hm3wscylbyivycdpqxdax-openshot-qt-2.4.2/bin/.openshot-qt-wrapped'...
-postPatchMkspecs
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
