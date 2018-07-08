@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.equations: enable for Coq 8.8
-Date: Sun, 08 Jul 2018 18:12:19 +0000
-Message-ID: <43216.c403305477@nixpkgs.nixlore.dev>
-In-Reply-To: <43216@nixpkgs.nixlore.dev>
-References: <43216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Dwarf Fortress refactors
+Date: Sun, 08 Jul 2018 18:32:24 +0000
+Message-ID: <43085.c403306757@nixpkgs.nixlore.dev>
+In-Reply-To: <43085@nixpkgs.nixlore.dev>
+References: <43085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43216#issuecomment-403305477
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43085#issuecomment-403306757
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Yeah will update for 0.44.12
+
+I think putting more info in the .json format is probably not good. This is just meant to select the right source format for you. The dfhackVersion & unfuckVersion logic should be done in the dfhack & unfuck expressions. That is what the 'compatible' thing is supposed to be doing already.
