@@ -1,12 +1,12 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildSupport: add helpers for verifying code signatures
-Date: Sun, 08 Jul 2018 22:57:41 +0000
-Message-ID: <43233.rc200857242@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jul 2018 22:59:41 +0000
+Message-ID: <43233.rc200857321@nixpkgs.nixlore.dev>
 In-Reply-To: <43233.rc200857010@nixpkgs.nixlore.dev>
 References: <43233@nixpkgs.nixlore.dev> <43233.rc200857010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43233#discussion_r200857242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43233#discussion_r200857321
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ verifySignatureHook ];
 
-It works by convention: The hook assumes that  `srcSignature` contains the signature file, and `signaturePublicKey` the corresponding key. If they're present, `srcSignature` is checked against `src`.  Of course you have to `fetchurl` the signature file and `fetchpgpkey` the key for the hook to work.
+And yes, it can be used for source base builds if upstream provides a signature for the source tarball. It obviously doesn't work with `fetchFromGitHub`, but that would be a case for verifying signed git commits.
