@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libdigidoc, libdigidocpp, qdigidoc updates
-Date: Sun, 08 Jul 2018 19:10:52 +0000
-Message-ID: <43068.c403309508@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jul 2018 19:12:48 +0000
+Message-ID: <43068.c403309630@nixpkgs.nixlore.dev>
 In-Reply-To: <43068@nixpkgs.nixlore.dev>
 References: <43068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43068#issuecomment-403309508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43068#issuecomment-403309630
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43068&attempt_id=d68df872-59c1-4b27-94b7-d45e8ce9e8cc)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43068&attempt_id=f5a58457-d099-4985-a403-ffdbd0f90408)
 
 Attempted: qdigidoc
 
