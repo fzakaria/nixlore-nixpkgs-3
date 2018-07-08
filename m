@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libyaml: 0.1.7 -> 0.2.1
-Date: Sun, 08 Jul 2018 06:19:11 +0000
-Message-ID: <43190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libyaml: 0.1.7 -> 0.2.1
+Date: Sun, 08 Jul 2018 06:19:12 +0000
+Message-ID: <43190.patch.15c30f43425b@nixpkgs.nixlore.dev>
+In-Reply-To: <43190@nixpkgs.nixlore.dev>
+References: <43190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43190/commits/15c30f43425b36509cad15df080aca2786f8616b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 0.2.1 with grep in /nix/store/bn221ypclyhac7pzicwf0kj7b6g03d4v-libyaml-0.2.1
 - directory tree listing: https://gist.github.com/a183f8e1406cfb340cfc7e4809746583
 - du listing: https://gist.github.com/6731d94c1363109427d6793cc7cd010a
-
-
-meta.description for libyaml is: '"A YAML 1.1 parser and emitter written in C"'.
-
-cc @wkennington for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 15c30f43425b36509cad15df080aca2786f8616b && nix-shell --pure -I nixpkgs=. -p libyaml
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43190
-base-commit: f8701caafc26f2df17ab44fd4a2511c1dc11f9bf
+ pkgs/development/libraries/libyaml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libyaml/default.nix b/pkgs/development/libraries/libyaml/default.nix
+index 150da3d45997..cfd78f61a83f 100644
+--- a/pkgs/development/libraries/libyaml/default.nix
++++ b/pkgs/development/libraries/libyaml/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, fetchpatch }:
+ let
+-  version = "0.1.7";
++  version = "0.2.1";
+ in
+ stdenv.mkDerivation {
+   name = "libyaml-${version}";
+ 
+   src = fetchurl {
+     url = "https://pyyaml.org/download/libyaml/yaml-${version}.tar.gz";
+-    sha256 = "0a87931cx5m14a1x8rbjix3nz7agrcgndf4h392vm62a4rby9240";
++    sha256 = "1karpcfgacgppa82wm2drcfn2kb6q2wqfykf5nrhy20sci2i2a3q";
+   };
+ 
+   meta = with stdenv.lib; {
