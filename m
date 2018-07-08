@@ -1,46 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] radicale: pin vobject==0.9.5
-Date: Sun, 08 Jul 2018 09:08:06 +0000
-Message-ID: <43201.patch.01d6aca3aedb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python.pkgs.django_extensions: 1.8.1 -> 2.0.7
+Date: Sun, 08 Jul 2018 09:08:07 +0000
+Message-ID: <43201.patch.5adb361c5232@nixpkgs.nixlore.dev>
 In-Reply-To: <43201@nixpkgs.nixlore.dev>
 References: <43201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43201/commits/01d6aca3aedb688080e516f6bc62317d3ff6901b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43201/commits/5adb361c523204d56d18c978f46dc371e4c9c448
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/radicale/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../django-extensions/default.nix             | 34 +++++++++++++------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/servers/radicale/default.nix b/pkgs/servers/radicale/default.nix
-index 077192fbef0f..b0cfc32e9117 100644
---- a/pkgs/servers/radicale/default.nix
-+++ b/pkgs/servers/radicale/default.nix
-@@ -7,7 +7,8 @@ let
-   python = python3.override {
-     packageOverrides = self: super: {
+diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
+index 18fd685f3c2d..3548e930ab3d 100644
+--- a/pkgs/development/python-modules/django-extensions/default.nix
++++ b/pkgs/development/python-modules/django-extensions/default.nix
+@@ -1,24 +1,36 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub
+-, vobject, mock, tox, pytestcov, pytest-django, pytest, shortuuid
+-, django, six
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
++, six, typing
++, django, shortuuid, python-dateutil, pytest
++, pytest-django, pytestcov, mock, vobject
++, werkzeug, glibcLocales
+ }:
  
--      # https://github.com/eventable/vobject/issues/112
-+      # Packages pinned in setup.py.
-+      # Starting with next release, a vendored version of vobject will be used.
-       python-dateutil = super.python-dateutil.overridePythonAttrs (oldAttrs: rec {
-         version = "2.6.1";
-         src = oldAttrs.src.override {
-@@ -15,6 +16,13 @@ let
-           sha256 = "891c38b2a02f5bb1be3e4793866c8df49c7d19baabf9c1bad62547e0b4866aca";
-         };
-       });
-+      vobject = super.vobject.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.9.5";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "0f56cae196303d875682b9648b4bb43ffc769d2f0f800958e0a506af867b1243";
-+        };
-+      });
+ buildPythonPackage rec {
+   pname = "django-extensions";
+-  version = "1.8.1";
++  version = "2.0.7";
  
-     };
+   src = fetchFromGitHub {
+-    owner = "${pname}";
+-    repo = "${pname}";
+-    rev = "${version}";
+-    sha256 = "08rd9zswvjb9dixzyd3p3l3hw3wwhqkgyjvid65niybzjl1xdb5h";
++    owner = pname;
++    repo = pname;
++    rev = version;
++    sha256 = "1xf84wq7ab1zfb3nmf4qgw6mjf5xafjwr3175dyrqrrn6cpvcr4a";
    };
+ 
+-  buildInputs = [ vobject mock tox pytestcov pytest-django pytest shortuuid ];
++  postPatch = ''
++    substituteInPlace setup.py --replace "'tox'," ""
++  '';
+ 
+-  propagatedBuildInputs = [ django six ];
++  propagatedBuildInputs = [ six ] ++ lib.optional (pythonOlder "3.5") typing;
+ 
+-  meta = with stdenv.lib; {
++  checkInputs = [
++    django shortuuid python-dateutil pytest
++    pytest-django pytestcov mock vobject
++    werkzeug glibcLocales
++  ];
++
++  LC_ALL = "en_US.UTF-8";
++
++  meta = with lib; {
+     description = "A collection of custom extensions for the Django Framework";
+     homepage = https://github.com/django-extensions/django-extensions;
+     license = licenses.mit;
