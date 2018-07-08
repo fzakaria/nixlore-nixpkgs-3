@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-soundcloud: 2.0.2 -> 2.1.0
-Date: Sun, 08 Jul 2018 04:30:55 +0000
-Message-ID: <43172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-soundcloud: 2.0.2 -> 2.1.0
+Date: Sun, 08 Jul 2018 04:30:56 +0000
+Message-ID: <43172.patch.a7fe4bbb01d7@nixpkgs.nixlore.dev>
+In-Reply-To: <43172@nixpkgs.nixlore.dev>
+References: <43172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43172/commits/a7fe4bbb01d70502faa930e500f6bac8faf512a8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,27 @@ These checks were done:
 - found 2.1.0 with grep in /nix/store/6gkpzmzc9cfbxcjhivj3dg7rz9cw3ayj-mopidy-soundcloud-2.1.0
 - directory tree listing: https://gist.github.com/846defa35810ad1c60db537d7a09e0c7
 - du listing: https://gist.github.com/d30dd0f3aab3d0dccd1feaba74758eda
-
-
-meta.description for mopidy-soundcloud is: '"Mopidy extension for playing music from SoundCloud"'.
-
-cc @spwhitt for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout a7fe4bbb01d70502faa930e500f6bac8faf512a8 && nix-shell --pure -I nixpkgs=. -p mopidy-soundcloud
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43172
-base-commit: 784f543cb766ef9c8e7e31e107d7c79d0fc4bf64
+ pkgs/applications/audio/mopidy/soundcloud.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/soundcloud.nix b/pkgs/applications/audio/mopidy/soundcloud.nix
+index 0fda09fd5220..8002feb0f901 100644
+--- a/pkgs/applications/audio/mopidy/soundcloud.nix
++++ b/pkgs/applications/audio/mopidy/soundcloud.nix
+@@ -2,13 +2,13 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "mopidy-soundcloud";
+-  version = "2.0.2";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mopidy";
+     repo = "mopidy-soundcloud";
+     rev = "v${version}";
+-    sha256 = "13n44975n1wwcf7qg1c7drc2bavhjnr9hnq1v0n5hdgyx8ji67gi";
++    sha256 = "131qdm9i0j3ayff0js11qcmbjv50ws5s6iiqr6x5b66ymjl4scfv";
+   };
+ 
+   propagatedBuildInputs = [ mopidy ];
