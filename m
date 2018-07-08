@@ -1,32 +1,40 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtoxcore: 0.2.2 -> 0.2.3
-Date: Sun, 08 Jul 2018 12:39:17 +0000
-Message-ID: <43220.patch.8374b9ddbf9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qtox: 1.15.0 -> 1.16.1
+Date: Sun, 08 Jul 2018 12:39:18 +0000
+Message-ID: <43220.patch.3ee89ea8c71a@nixpkgs.nixlore.dev>
 In-Reply-To: <43220@nixpkgs.nixlore.dev>
 References: <43220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43220/commits/8374b9ddbf9b43cdc49bec8b83526fcc6cdf6ff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43220/commits/3ee89ea8c71aaa72cc98d7cf499169fe037b949b
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libtoxcore/default.nix | 4 ++--
+ .../networking/instant-messengers/qtox/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtoxcore/default.nix b/pkgs/development/libraries/libtoxcore/default.nix
-index 6256702010f4..a005c8b37465 100644
---- a/pkgs/development/libraries/libtoxcore/default.nix
-+++ b/pkgs/development/libraries/libtoxcore/default.nix
-@@ -51,7 +51,7 @@ in rec {
+diff --git a/pkgs/applications/networking/instant-messengers/qtox/default.nix b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+index f7a56d47dbfa..f1d33b83fd0c 100644
+--- a/pkgs/applications/networking/instant-messengers/qtox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+@@ -7,7 +7,7 @@
+ , AVFoundation ? null }:
+ 
+ let
+-  version = "1.15.0";
++  version = "1.16.1";
+   rev = "v${version}";
+ 
+ in mkDerivation rec {
+@@ -16,7 +16,7 @@ in mkDerivation rec {
+   src = fetchFromGitHub {
+     owner  = "qTox";
+     repo   = "qTox";
+-    sha256 = "1garwnlmg452b0bwx36rsh08s15q3zylb26l01iiwg4l9vcaldh9";
++    sha256 = "05cz67yvdqjv1dmqycnc5rd0275zh94wyaa7sqdkr1iw8k5h955n";
+     inherit rev;
    };
  
-   libtoxcore_0_2 = generic {
--    version = "0.2.2";
--    sha256 = "1463grbbv009pj2g6dbnyk4lr871vw41962m63v21mmp6dkrr7r5";
-+    version = "0.2.3";
-+    sha256 = "1z8638cmxssc4jvbf64x549m84pz28729xbxc4c4ss1k792x30ya";
-   };
- }
