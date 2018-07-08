@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.312 -> 0.313
-Date: Sun, 08 Jul 2018 11:16:53 +0000
-Message-ID: <43195.c403280466@nixpkgs.nixlore.dev>
-In-Reply-To: <43195@nixpkgs.nixlore.dev>
-References: <43195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ephemeralpg: 2.2 -> 2.5
+Date: Sun, 08 Jul 2018 11:17:01 +0000
+Message-ID: <43207.c403280475@nixpkgs.nixlore.dev>
+In-Reply-To: <43207@nixpkgs.nixlore.dev>
+References: <43207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43195#issuecomment-403280466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43207#issuecomment-403280475
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43195&attempt_id=bb4ff72f-2d59-437f-af34-a7ea667aad38)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43207&attempt_id=e60b2fff-4556-401e-b740-6b5fcf9daff9)
 
-Attempted: hwdata
+Attempted: ephemeralpg
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30' from 'https://cache.nixos.org'...
-copying path '/nix/store/vk023jbb8b933aj2gy2vh4a1qjicsa82-zlib-1.2.11-dev' from 'https://cache.nixos.org'...
-acquiring/releasing lock: Resource deadlock avoided
-acquiring/releasing lock: Resource deadlock avoided
-copying path '/nix/store/mgmvqq74j9d7pc657n08pxvjlmx7nmav-xz-5.2.4-bin' from 'https://cache.nixos.org'...
-acquiring/releasing lock: Resource deadlock avoided
-cannot build derivation '/nix/store/smxdfn336v9yz06j4xph32ms4n9ldn90-v0.313.tar.gz.drv': 3 dependencies couldn't be built
-copying path '/nix/store/rc89d76g3dbfaa1jrnzlini9j2ny88xv-glibc-2.27-dev' from 'https://cache.nixos.org'...
-cannot build derivation '/nix/store/5ilpnjaw8x3rw1scl7nnds7hcw7fczcq-hwdata-0.313.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/5ilpnjaw8x3rw1scl7nnds7hcw7fczcq-hwdata-0.313.drv' failed
+moving /nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5/man to /nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5/share/man
+shrinking RPATHs of ELF executables and libraries in /nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5
+shrinking /nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5/bin/getsocket
+gzipping man pages under /nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5/bin
+patching script interpreter paths in /nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5
+/nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5/bin/.pg_tmp-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5...
+/nix/store/s7zfs05ciq79m8rl8l1w76p47wlsk96b-ephemeralpg-2.5
 ```
