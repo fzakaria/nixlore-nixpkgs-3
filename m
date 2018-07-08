@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx-configtool: 0.4.9 -> 0.4.10
-Date: Sun, 08 Jul 2018 09:21:15 +0000
-Message-ID: <43203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx-configtool: 0.4.9 -> 0.4.10
+Date: Sun, 08 Jul 2018 09:21:16 +0000
+Message-ID: <43203.patch.28400a96cf22@nixpkgs.nixlore.dev>
+In-Reply-To: <43203@nixpkgs.nixlore.dev>
+References: <43203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43203/commits/28400a96cf22e809c8478ea844871b70d3763242
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,25 +20,29 @@ These checks were done:
 
 - built on NixOS
 - fcitx result is not automatically checked, because some binaries gets stuck in daemons
-
-
-meta.description for fcitx-configtool is: '"GTK-based config tool for Fcitx"'.
-
-cc @cdepillabout for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 28400a96cf22e809c8478ea844871b70d3763242 && nix-shell --pure -I nixpkgs=. -p fcitx-configtool
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43203
-base-commit: c4a6319322680a56328b2ec9b32c01eeff4bec81
+ pkgs/tools/inputmethods/fcitx/fcitx-configtool.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx/fcitx-configtool.nix b/pkgs/tools/inputmethods/fcitx/fcitx-configtool.nix
+index b69a9ec81f69..7943903d6f7c 100644
+--- a/pkgs/tools/inputmethods/fcitx/fcitx-configtool.nix
++++ b/pkgs/tools/inputmethods/fcitx/fcitx-configtool.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, makeWrapper, pkgconfig, cmake, fcitx, gtk3, isocodes, gnome3 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "fcitx-configtool-0.4.9";
++  name = "fcitx-configtool-0.4.10";
+ 
+   meta = with stdenv.lib; {
+     description = "GTK-based config tool for Fcitx";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.fcitx-im.org/fcitx-configtool/${name}.tar.xz";
+-    sha256 = "1ypr2jr3vzs2shqfrvhqy69xvagrn9x507180i9wxy14hb97a82r";
++    sha256 = "1yyi9jhkwn49lx9a47k1zbvwgazv4y4z72gnqgzdpgdzfrlrgi5w";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
