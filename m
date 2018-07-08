@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ephemeralpg: 2.2 -> 2.5
-Date: Sun, 08 Jul 2018 09:40:20 +0000
-Message-ID: <43207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ephemeralpg: 2.2 -> 2.5
+Date: Sun, 08 Jul 2018 09:40:21 +0000
+Message-ID: <43207.patch.257188143b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <43207@nixpkgs.nixlore.dev>
+References: <43207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43207/commits/257188143b7f8a9130acccf1406cd55e7c371fa9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,23 +27,24 @@ These checks were done:
 - found 2.5 with grep in /nix/store/xx8s6cx068zvag43h4aimx5bmfrjbdim-ephemeralpg-2.5
 - directory tree listing: https://gist.github.com/ef7c65928ca73f639338d8dd6d45f9aa
 - du listing: https://gist.github.com/74d9b22fa087781cb35087ad48fefaa3
-
-
-meta.description for ephemeralpg is: '"Run tests on an isolated, temporary PostgreSQL database."'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 257188143b7f8a9130acccf1406cd55e7c371fa9 && nix-shell --pure -I nixpkgs=. -p ephemeralpg
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43207
-base-commit: c4a6319322680a56328b2ec9b32c01eeff4bec81
+ pkgs/applications/misc/ephemeralpg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/ephemeralpg/default.nix b/pkgs/applications/misc/ephemeralpg/default.nix
+index 65df422599ca..0ade32d99899 100644
+--- a/pkgs/applications/misc/ephemeralpg/default.nix
++++ b/pkgs/applications/misc/ephemeralpg/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, postgresql, makeWrapper }:
+ stdenv.mkDerivation rec {
+   name = "ephemeralpg-${version}";
+-  version = "2.2";
++  version = "2.5";
+   src = fetchurl {
+     url = "http://ephemeralpg.org/code/${name}.tar.gz";
+-    sha256 = "1v48bcmc23zzqbha80p3spxd5l347qnjzs4z44wl80i2s8fdzlyz";
++    sha256 = "004fcll7248h73adkqawn9bhkqj9wsxyi3w99x64f7s37r2518wk";
+   };
+   buildInputs = [ makeWrapper ];
+   installPhase = ''
