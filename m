@@ -1,13 +1,13 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.dkimpy: 0.6.2 -> 0.8.1
-Date: Sun, 08 Jul 2018 14:14:16 +0000
-Message-ID: <43219.rc200842043@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jul 2018 14:15:33 +0000
+Message-ID: <43219.rc200842133@nixpkgs.nixlore.dev>
 In-Reply-To: <43219.rc200841726@nixpkgs.nixlore.dev>
 References: <43219@nixpkgs.nixlore.dev> <43219.rc200841726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43219#discussion_r200842043
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43219#discussion_r200842133
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchurl {
 
-No particular reason. This is the upstream/source. Of course pypi is mirrored, so if you want I can change.
+Yes, please do. This will facilitate (semi-)automatic upgrades.
