@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdwarf: 20180129 -> 20180527
-Date: Sun, 08 Jul 2018 06:05:13 +0000
-Message-ID: <43188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdwarf: 20180129 -> 20180527
+Date: Sun, 08 Jul 2018 06:05:14 +0000
+Message-ID: <43188.patch.1cec730c39c3@nixpkgs.nixlore.dev>
+In-Reply-To: <43188@nixpkgs.nixlore.dev>
+References: <43188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43188/commits/1cec730c39c3e866c8bc4b6684d61aed8440fecb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,23 +24,20 @@ These checks were done:
 - 0 of 0 passed binary check by having the new version present in output.
 - directory tree listing: https://gist.github.com/f01c7fbc7b0fe38bc2acb32c6c50579a
 - du listing: https://gist.github.com/bdb3dce51992e14599317260f681383e
-
-
-meta.description for libdwarf is: '""'.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 1cec730c39c3e866c8bc4b6684d61aed8440fecb && nix-shell --pure -I nixpkgs=. -p libdwarf
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43188
-base-commit: 784f543cb766ef9c8e7e31e107d7c79d0fc4bf64
+ pkgs/development/libraries/libdwarf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
+index e81ea18103dc..e76308d22acb 100644
+--- a/pkgs/development/libraries/libdwarf/default.nix
++++ b/pkgs/development/libraries/libdwarf/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, libelf }:
+ 
+ let
+-  version = "20180129";
++  version = "20180527";
+   src = fetchurl {
+     url = "https://www.prevanders.net/libdwarf-${version}.tar.gz";
+     # Upstream displays this hash broken into three parts:
