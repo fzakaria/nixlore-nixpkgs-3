@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.marco: 1.20.2 -> 1.21.0
-Date: Sun, 08 Jul 2018 05:16:42 +0000
-Message-ID: <43175.c403263195@nixpkgs.nixlore.dev>
-In-Reply-To: <43175@nixpkgs.nixlore.dev>
-References: <43175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-applets: 1.20.2 -> 1.21.0
+Date: Sun, 08 Jul 2018 05:18:59 +0000
+Message-ID: <43176.c403263301@nixpkgs.nixlore.dev>
+In-Reply-To: <43176@nixpkgs.nixlore.dev>
+References: <43176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43175#issuecomment-403263195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43176#issuecomment-403263301
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43175&attempt_id=a6014951-84ba-487b-972c-8cbb613293fb)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43176&attempt_id=862924f4-814f-4691-998d-e3da63c6200a)
 
-Attempted: mate.marco
+The following builds were skipped because they don't evaluate on x86_64-darwin: mate.mate-applets
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0/bin/.marco-message-wrapped
-shrinking /nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0/bin/.marco-window-demo-wrapped
-shrinking /nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0/bin/.marco-wrapped
-shrinking /nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0/bin/.marco-theme-viewer-wrapped
-gzipping man pages under /nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0/lib  /nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0/bin
-patching script interpreter paths in /nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0
-checking for references to /build in /nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0...
-/nix/store/r1719k3s9wbx8mchrgbndd714qli21mx-marco-1.21.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
