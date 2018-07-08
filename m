@@ -1,15 +1,31 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 0.12 -> 1.1
-Date: Sun, 08 Jul 2018 07:55:43 +0000
-Message-ID: <43197.c403269981@nixpkgs.nixlore.dev>
-In-Reply-To: <43197@nixpkgs.nixlore.dev>
-References: <43197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.312 -> 0.313
+Date: Sun, 08 Jul 2018 07:55:52 +0000
+Message-ID: <43195.c403269990@nixpkgs.nixlore.dev>
+In-Reply-To: <43195@nixpkgs.nixlore.dev>
+References: <43195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43197#issuecomment-403269981
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43195#issuecomment-403269990
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build buildah
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43195&attempt_id=29be1bf3-b1c3-4449-9764-1f0e1650373a)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: hwdata
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
