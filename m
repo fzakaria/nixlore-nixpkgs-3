@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python.pkgs.vobject: 0.9.5 -> 0.9.6
-Date: Sun, 08 Jul 2018 10:19:34 +0000
-Message-ID: <43201.c403277505@nixpkgs.nixlore.dev>
-In-Reply-To: <43201@nixpkgs.nixlore.dev>
-References: <43201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx-engines.anthy: 0.2.2 -> 0.2.3
+Date: Sun, 08 Jul 2018 10:22:19 +0000
+Message-ID: <43208.c403277656@nixpkgs.nixlore.dev>
+In-Reply-To: <43208@nixpkgs.nixlore.dev>
+References: <43208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43201#issuecomment-403277505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43208#issuecomment-403277656
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43201&attempt_id=6bbfd661-4b91-44c7-b90b-2927b8916828)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43208&attempt_id=e9e24960-40ef-4d19-af55-e5107f90ed1b)
 
-Attempted: papis, radicale
+The following builds were skipped because they don't evaluate on x86_64-darwin: fcitx-engines.anthy
 
 Partial log (click to expand)
 ```
 
-optional arguments:
-  -h, --help  show this help message and exit
-  --tk        Tk based UI
-  --rofi      Rofi based UI
-  --urwid     Urwid based UI
-  --vim       Vim based UI
-zotero/test_zotero.sh
-/nix/store/fd2cdxgbfgwy72kxiydpppmjcaxfh0ir-papis-0.6
-/nix/store/vjbm3zz4h78fpp8nwzmdbk1mn3cn27n3-radicale-2.1.9
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
