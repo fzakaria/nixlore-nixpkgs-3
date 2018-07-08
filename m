@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx-engines.anthy: 0.2.2 -> 0.2.3
-Date: Sun, 08 Jul 2018 11:17:12 +0000
-Message-ID: <43208.c403280480@nixpkgs.nixlore.dev>
-In-Reply-To: <43208@nixpkgs.nixlore.dev>
-References: <43208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherrytree: 0.38.4 -> 0.38.5
+Date: Sun, 08 Jul 2018 11:17:33 +0000
+Message-ID: <43210.c403280496@nixpkgs.nixlore.dev>
+In-Reply-To: <43210@nixpkgs.nixlore.dev>
+References: <43210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43208#issuecomment-403280480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43210#issuecomment-403280496
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43208&attempt_id=33dd0b1c-85cb-49ef-a17c-34a8ece546b4)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43210&attempt_id=e8001b60-f984-4134-952a-4b620d2ab60a)
 
-Attempted: fcitx-engines.anthy
+Attempted: cherrytree
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/4rxlbgc1jflls7sq0lgm3s17mvinp7h5-qt-4.8.7' from 'https://cache.nixos.org'...
-acquiring/releasing lock: Resource deadlock avoided
-
-trying http://download.fcitx-im.org/fcitx-anthy/fcitx-anthy-0.2.3.tar.xz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   185  100   185    0     0   1141      0 --:--:-- --:--:-- --:--:--  1134
-100 78020  100 78020    0     0   109k      0 --:--:-- --:--:-- --:--:--  109k
-cannot build derivation '/nix/store/djlbhlz2f57l8hjns4iwv1b0ilbrx44a-fcitx-anthy-0.2.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/djlbhlz2f57l8hjns4iwv1b0ilbrx44a-fcitx-anthy-0.2.3.drv' failed
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/51w4b475n17x3cgczr06x5kczdz21aqw-cherrytree-0.38.5
+gzipping man pages under /nix/store/51w4b475n17x3cgczr06x5kczdz21aqw-cherrytree-0.38.5/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/51w4b475n17x3cgczr06x5kczdz21aqw-cherrytree-0.38.5/lib  /nix/store/51w4b475n17x3cgczr06x5kczdz21aqw-cherrytree-0.38.5/bin
+patching script interpreter paths in /nix/store/51w4b475n17x3cgczr06x5kczdz21aqw-cherrytree-0.38.5
+/nix/store/51w4b475n17x3cgczr06x5kczdz21aqw-cherrytree-0.38.5/share/cherrytree/glade/svg_to_png.py: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/fh8z4sniyv18b4jf32f3gnn862bvwc3f-python-2.7.15/bin/python2"
+checking for references to /build in /nix/store/51w4b475n17x3cgczr06x5kczdz21aqw-cherrytree-0.38.5...
+/nix/store/51w4b475n17x3cgczr06x5kczdz21aqw-cherrytree-0.38.5
 ```
