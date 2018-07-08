@@ -1,35 +1,33 @@
-From: "urkud" <urkud@users.noreply.github.com>
+From: "Yury G. Kudryashov" <urkud@urkud.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qsyncthingtray: fix compile with Qt 5.11
-Date: Sun, 08 Jul 2018 00:03:27 +0000
-Message-ID: <43158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qsyncthingtray: fix compile with Qt 5.11
+Date: Sun, 08 Jul 2018 00:03:28 +0000
+Message-ID: <43158.patch.9553dac68cdd@nixpkgs.nixlore.dev>
+In-Reply-To: <43158@nixpkgs.nixlore.dev>
+References: <43158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43158/commits/9553dac68cdd2a3ec4f51db27cbda404ec36e849
 X-GitHub-Login: urkud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-qsyncthingtray fails to compile with Qt 5.11 because of the lack of qt5_use_modules.
-Grab a patch from upstream.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/qsyncthingtray/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43158
-base-commit: b5f6a0c7deb30b483c1408bb206155ce9ec36fec
+diff --git a/pkgs/applications/misc/qsyncthingtray/default.nix b/pkgs/applications/misc/qsyncthingtray/default.nix
+index 6ae8f380fe28..9f63a86f0fb4 100644
+--- a/pkgs/applications/misc/qsyncthingtray/default.nix
++++ b/pkgs/applications/misc/qsyncthingtray/default.nix
+@@ -28,6 +28,10 @@ mkDerivation rec {
+     name = "support_native_browser.patch";
+     url = "https://patch-diff.githubusercontent.com/raw/sieren/QSyncthingTray/pull/225.patch";
+     sha256 = "0w665xdlsbjxs977pdpzaclxpswf7xys1q3rxriz181lhk2y66yy";
++  }) (fetchpatch {
++    name = "fix-compile-qt-5-11.patch";
++    url = https://github.com/sieren/QSyncthingTray/commit/849061e5edd694513ea93424423cd34752d309e2.patch;
++    sha256 = "11r24bzp1w18mmgvqplaws8699zpw69f3nvcdfz32f2hvdc7dsks";
+   }) ] ++ lib.optional (!preferQWebView && !preferNative) ./qsyncthingtray-0.5.8-qt-5.6.3.patch;
+ 
+   postPatch = ''
