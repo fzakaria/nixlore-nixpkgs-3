@@ -1,10 +1,12 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. RyanTM" <ryantm+bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx-engines.chewing: 0.2.2 -> 0.2.3
-Date: Sun, 08 Jul 2018 09:53:36 +0000
-Message-ID: <43209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx-engines.chewing: 0.2.2 -> 0.2.3
+Date: Sun, 08 Jul 2018 09:53:37 +0000
+Message-ID: <43209.patch.7537d69fbd51@nixpkgs.nixlore.dev>
+In-Reply-To: <43209@nixpkgs.nixlore.dev>
+References: <43209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43209/commits/7537d69fbd51c8eb71cb8b92426865f2821c832b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,25 +20,25 @@ These checks were done:
 
 - built on NixOS
 - fcitx result is not automatically checked, because some binaries gets stuck in daemons
-
-
-meta.description for fcitx-engines.chewing is: '"Fcitx engine for chewing"'.
-
-cc @ericsagnes for testing.
-
-This build is cached with [Cachix]( https://cachix.org/ ). To use the cache follow these instructions:
-
-One time setup in nixpkgs Git checkout:
-```
-cachix use r-ryantm
-git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
-```
-
-Test this build:
-```
-git fetch r-ryantm && git checkout 7537d69fbd51c8eb71cb8b92426865f2821c832b && nix-shell --pure -I nixpkgs=. -p fcitx-engines.chewing
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43209
-base-commit: c4a6319322680a56328b2ec9b32c01eeff4bec81
+ .../inputmethods/fcitx-engines/fcitx-chewing/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-chewing/default.nix b/pkgs/tools/inputmethods/fcitx-engines/fcitx-chewing/default.nix
+index 361355d1d688..e2d58c564989 100644
+--- a/pkgs/tools/inputmethods/fcitx-engines/fcitx-chewing/default.nix
++++ b/pkgs/tools/inputmethods/fcitx-engines/fcitx-chewing/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "fcitx-chewing-${version}";
+-  version = "0.2.2";
++  version = "0.2.3";
+ 
+   src = fetchurl {
+     url = "http://download.fcitx-im.org/fcitx-chewing/${name}.tar.xz";
+-    sha256 = "0l548xdx2fvjya1ixp37pn382yak0m4kwfh9lgh7l3y2sblqw9zs";
++    sha256 = "1w5smp5zvjx681cp1znjypyr9sw5x6v0wnsk8a7ncwxi9q9wf4xk";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
