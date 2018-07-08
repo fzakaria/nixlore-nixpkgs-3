@@ -1,45 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openjdk-*: Fixes use of stripDirs.
-Date: Sun, 08 Jul 2018 02:44:01 +0000
-Message-ID: <43169.patch.f8790e0156da@nixpkgs.nixlore.dev>
-In-Reply-To: <43169@nixpkgs.nixlore.dev>
-References: <43169@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pulseaudio:_11.1_=E2=86=92_12.2?=
+Date: Sun, 08 Jul 2018 03:26:13 +0000
+Message-ID: <43160.c403259273@nixpkgs.nixlore.dev>
+In-Reply-To: <43160@nixpkgs.nixlore.dev>
+References: <43160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43169/commits/f8790e0156dae0c04f922a172bfb9d9a7266c172
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43160#issuecomment-403259273
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/10.nix | 2 +-
- pkgs/development/compilers/openjdk/8.nix  | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43160&attempt_id=74066e68-7742-408d-a2cb-54855c44cbfc)
 
-diff --git a/pkgs/development/compilers/openjdk/10.nix b/pkgs/development/compilers/openjdk/10.nix
-index 7882fa49b07e..9e8c7e20da1e 100644
---- a/pkgs/development/compilers/openjdk/10.nix
-+++ b/pkgs/development/compilers/openjdk/10.nix
-@@ -142,7 +142,7 @@ let
- 
-     # FIXME: this is unnecessary once the multiple-outputs branch is merged.
-     preFixup = ''
--      prefix=$jre stripDirs "$stripDebugList" "''${stripDebugFlags:--S}"
-+      prefix=$jre stripDirs "$STRIP" "$stripDebugList" "''${stripDebugFlags:--S}"
-       patchELF $jre
-       propagatedBuildInputs+=" $jre"
- 
-diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
-index 9db5e8ba23c9..f71af9017635 100644
---- a/pkgs/development/compilers/openjdk/8.nix
-+++ b/pkgs/development/compilers/openjdk/8.nix
-@@ -206,7 +206,7 @@ let
- 
-     # FIXME: this is unnecessary once the multiple-outputs branch is merged.
-     preFixup = ''
--      prefix=$jre stripDirs "$stripDebugList" "''${stripDebugFlags:--S}"
-+      prefix=$jre stripDirs "$STRIP" "$stripDebugList" "''${stripDebugFlags:--S}"
-       patchELF $jre
-       propagatedBuildInputs+=" $jre"
- 
+The following builds were skipped because they don't evaluate on x86_64-darwin: paprefs, pulseaudio
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
