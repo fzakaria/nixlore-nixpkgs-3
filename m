@@ -1,19 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] 1password: check binary code signature during build
-Date: Sun, 08 Jul 2018 04:53:57 +0000
-Message-ID: <42580.c403262371@nixpkgs.nixlore.dev>
-In-Reply-To: <42580@nixpkgs.nixlore.dev>
-References: <42580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.grpcio-tools: init at 1.13.0
+Date: Sun, 08 Jul 2018 08:57:38 +0000
+Message-ID: <42939.c403273266@nixpkgs.nixlore.dev>
+In-Reply-To: <42939@nixpkgs.nixlore.dev>
+References: <42939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42580#issuecomment-403262371
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42939#issuecomment-403273266
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Using this as an example to create helpers for verifying signed code.
-> I plan to implement a setup hook with some functions for signature
-> verification next.
-
-awesome!
+ping acknowledged; I'm fine with being the maintainer.
