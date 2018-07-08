@@ -1,36 +1,32 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qtox: 1.15.0 -> 1.16.1
-Date: Sun, 08 Jul 2018 12:39:16 +0000
-Message-ID: <43220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libtoxcore: 0.2.2 -> 0.2.3
+Date: Sun, 08 Jul 2018 12:39:17 +0000
+Message-ID: <43220.patch.8374b9ddbf9b@nixpkgs.nixlore.dev>
+In-Reply-To: <43220@nixpkgs.nixlore.dev>
+References: <43220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43220/commits/8374b9ddbf9b43cdc49bec8b83526fcc6cdf6ff3
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-libtoxcore is updated at the same time and according to ```nox-review``` all packages depending on libtoxcore are working as planned.
-
-Cc: @viric @jgeerds @akaWolf
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libtoxcore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43220
-base-commit: 24429d66a3fa40ca98b50cad0c9153e80f56c4a2
+diff --git a/pkgs/development/libraries/libtoxcore/default.nix b/pkgs/development/libraries/libtoxcore/default.nix
+index 6256702010f4..a005c8b37465 100644
+--- a/pkgs/development/libraries/libtoxcore/default.nix
++++ b/pkgs/development/libraries/libtoxcore/default.nix
+@@ -51,7 +51,7 @@ in rec {
+   };
+ 
+   libtoxcore_0_2 = generic {
+-    version = "0.2.2";
+-    sha256 = "1463grbbv009pj2g6dbnyk4lr871vw41962m63v21mmp6dkrr7r5";
++    version = "0.2.3";
++    sha256 = "1z8638cmxssc4jvbf64x549m84pz28729xbxc4c4ss1k792x30ya";
+   };
+ }
