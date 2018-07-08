@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Haskell bash completion
-Date: Sun, 08 Jul 2018 21:59:00 +0000
-Message-ID: <42657.c403320386@nixpkgs.nixlore.dev>
-In-Reply-To: <42657@nixpkgs.nixlore.dev>
-References: <42657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-icon-theme: 1.20.1 -> 1.21.0
+Date: Sun, 08 Jul 2018 22:01:21 +0000
+Message-ID: <42995.merged.1531087281@nixpkgs.nixlore.dev>
+In-Reply-To: <42995@nixpkgs.nixlore.dev>
+References: <42995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42657#issuecomment-403320386
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42995
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil That's what I mean. I don't *expect* anything in particular to go wrong either. I just want to set things up so that when they do go wrong, they get noticed.
+Merged into master as 70b33f3883a09aa474817ef5821193dfb3089d79.
