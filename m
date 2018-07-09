@@ -1,26 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] unixtools refactor
-Date: Mon, 09 Jul 2018 16:48:37 +0000
-Message-ID: <43259.rc201072453@nixpkgs.nixlore.dev>
-In-Reply-To: <43259@nixpkgs.nixlore.dev>
-References: <43259@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jul 2018 16:49:18 +0000
+Message-ID: <43259.rc201072658@nixpkgs.nixlore.dev>
+In-Reply-To: <43259.rc201071838@nixpkgs.nixlore.dev>
+References: <43259@nixpkgs.nixlore.dev> <43259.rc201071838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259#discussion_r201072453
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259#discussion_r201072658
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-> @@ -1,4 +1,10 @@
-> -{ lib, stdenv, fetchurl, ncurses, pkgconfig }:
-> +{ lib, stdenv, fetchurl, ncurses, pkgconfig
+> @@ -23,12 +24,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +  '' else null;
 > +
-> +# procps is mostly Linux-only. Most commands require a running Linux
-> +# system (or very similar like that found in Cygwin). The one
-> +# exception is ‘watch’ which is portable enough to run on pretty much
-> +# any UNIX-compatible system.
-> +, watchOnly ? !(stdenv.isLinux || stdenv.isCygwin) }:
+>    meta = {
+>      homepage = https://gitlab.com/procps-ng/procps;
+>      description = "Utilities that give information about processes using the /proc filesystem";
+>      priority = 10; # less than coreutils, which also provides "kill" and "uptime"
+>      license = lib.licenses.gpl2;
+> -    platforms = lib.platforms.linux ++ lib.platforms.cygwin;
 
-`stdenv.isDarwin` seems more precise
+It's like 95% linux-only. Not sure if it's worth moving just for that?
