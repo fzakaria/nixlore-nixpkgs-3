@@ -1,35 +1,29 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Haskell bash completion
-Date: Mon, 09 Jul 2018 10:53:57 +0000
-Message-ID: <42657.c403439724@nixpkgs.nixlore.dev>
-In-Reply-To: <42657@nixpkgs.nixlore.dev>
-References: <42657@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jul 2018 10:56:39 +0000
+Message-ID: <42657.rc200960976@nixpkgs.nixlore.dev>
+In-Reply-To: <42657.patch.7fc129f42a85@nixpkgs.nixlore.dev>
+References: <42657@nixpkgs.nixlore.dev> <42657.patch.7fc129f42a85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42657#issuecomment-403439724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42657#discussion_r200960976
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's interesting to note that the generated completion files are totally generic, i.e. they contain no code that's specific to the executable in questions other than its name and full path:
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -658,7 +658,7 @@ self: super: {
+>    }));
+>  
+>    # Need newer versions of their dependencies than the ones we have in LTS-11.x.
+> -  cabal2nix = super.cabal2nix.overrideScope (self: super: { hpack = addTestToolDepend (self.hpack_0_28_2) self.hspec-discover; hackage-db = self.hackage-db_2_0_1; });
+> +  cabal2nix = appendCompletions ["cabal2nix"] (super.cabal2nix.overrideScope (self: super: { hpack = addTestToolDepend (self.hpack_0_28_2) self.hspec-discover; hackage-db = self.hackage-db_2_0_1; }));
+
+Please note that `cabal2nix` (and some other tools) have similar overrides already in `pkgs/top-level/all-packages.nix` and elsewhere, so we have to make sure those are removed as part of this PR:
 
 ~~~
-$ cabal2nix --bash-completion-script=/full/path/to/cabal2nix
-_cabal2nix()
-{
-    local CMDLINE
-    local IFS=$'\n'
-    CMDLINE=(--bash-completion-index $COMP_CWORD)
-
-    for arg in ${COMP_WORDS[@]}; do
-        CMDLINE=(${CMDLINE[@]} --bash-completion-word $arg)
-    done
-
-    COMPREPLY=( $(/full/path/to/cabal2nix "${CMDLINE[@]}") )
-}
-
-complete -o filenames -F _cabal2nix cabal2nix
+$ grep -R -- --bash-completion-script pkgs
+pkgs/development/haskell-modules/hackage-packages.nix:         $exe --bash-completion-script $exe >$out/share/bash-completion/completions/stack
+pkgs/top-level/all-packages.nix:      $exe --bash-completion-script $exe >$out/share/bash-completion/completions/${drv.pname}
 ~~~
-
-So arguably we could generate those files without actually running the executable, which is a trait the cross-compilation people would surely appreciate. The downside is, of course, that we expose ourselves to potential incompatibilities that might occur across different versions of `optparse-applicative`.
