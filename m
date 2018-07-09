@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Dwarf Fortress refactors
-Date: Mon, 09 Jul 2018 21:43:28 +0000
-Message-ID: <43085.c403630006@nixpkgs.nixlore.dev>
-In-Reply-To: <43085@nixpkgs.nixlore.dev>
-References: <43085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pciutils: use standardized equivalent for canonicalize_file_name
+Date: Mon, 09 Jul 2018 21:47:19 +0000
+Message-ID: <43267.c403631021@nixpkgs.nixlore.dev>
+In-Reply-To: <43267@nixpkgs.nixlore.dev>
+References: <43267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43085#issuecomment-403630006
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43267#issuecomment-403631021
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this is still on 0.44.11. It should be a one line diff to switch to the newest though:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/dwarf-fortress/default.nix#L16
+Sending to staging due to rebuilds.....
