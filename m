@@ -1,52 +1,31 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncplay: 1.5.3 -> 1.5.5
-Date: Mon, 09 Jul 2018 08:50:14 +0000
-Message-ID: <43245.patch.9d079539410b@nixpkgs.nixlore.dev>
-In-Reply-To: <43245@nixpkgs.nixlore.dev>
-References: <43245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: use tmpfiles.d to wipe QML cache
+Date: Mon, 09 Jul 2018 08:50:35 +0000
+Message-ID: <43243.c403407277@nixpkgs.nixlore.dev>
+In-Reply-To: <43243@nixpkgs.nixlore.dev>
+References: <43243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43245/commits/9d079539410b6783ffa8dd0ae1ebb227a0739369
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43243#issuecomment-403407277
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leave syncplay to install to the correct directory rather than moving
-folders around to make it work.
----
- pkgs/applications/networking/syncplay/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43243&attempt_id=a688e1f8-bb4c-43ad-9fb4-79fcc9d1e78d)
 
-diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
-index 029158caf4b5..07444fbb9fe9 100644
---- a/pkgs/applications/networking/syncplay/default.nix
-+++ b/pkgs/applications/networking/syncplay/default.nix
-@@ -2,23 +2,18 @@
- 
- python2Packages.buildPythonApplication rec {
-   name = "syncplay-${version}";
--  version = "1.5.3";
-+  version = "1.5.5";
- 
-   format = "other";
- 
-   src = fetchurl {
--    url = https://github.com/Syncplay/syncplay/archive/v1.5.3.tar.gz;
--    sha256 = "1yk0aajskhk6czpjshf9a9pzp3rafh5cgdcyyz8pwpk4ca9zyzfv";
-+    url = https://github.com/Syncplay/syncplay/archive/v1.5.5.tar.gz;
-+    sha256 = "0g12hm84c48fjrmwljl0ii62f55vm6fk2mv8vna7fadabmk6dwhr";
-   };
- 
-   propagatedBuildInputs = with python2Packages; [ pyside twisted ];
- 
--  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
--
--  postInstall = ''
--    mkdir -p $out/lib/python2.7/site-packages
--    mv $out/lib/syncplay/syncplay $out/lib/python2.7/site-packages/
--  '';
-+  makeFlags = [ "DESTDIR=" "PREFIX=$(out)" ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://syncplay.pl/;
+Attempted: sddm
+
+Partial log (click to expand)
+```
+copying path '/nix/store/04yw8k4vqz2nhgivq41p48ypcml6z0qp-libinput-1.11.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/5cz2w25zja5p61y531avkm02wzigd864-qtbase-5.11.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/51a693by1pgp3hmwg5jqdvlcdrxihw34-qtbase-5.11.1-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/p0a4y355q1aflsk0ck96hhq2zfcy6p21-qtdeclarative-5.11.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/c061k2v33ls33p5d0jjm3y59ps8kklk3-qtsvg-5.11.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/nxdcyvsxqrgvdvpcmyjd2jqgply4ipkg-qtsvg-5.11.1-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/3mby8k8p0w9dq5523asgg05nhx1ny9xz-qtxmlpatterns-5.11.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/37k30wq5m9k74q7s5drvzjgxkcvps1rm-qtdeclarative-5.11.1-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/dc4spl5nlxsj0wny5v581gxqsiw6fawj-sddm-0.17.0' from 'https://cache.nixos.org'...
+/nix/store/dc4spl5nlxsj0wny5v581gxqsiw6fawj-sddm-0.17.0
+```
