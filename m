@@ -1,82 +1,65 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python.pkgs.agate: fix tests
-Date: Mon, 09 Jul 2018 16:02:59 +0000
-Message-ID: <43259.patch.fda46a645c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] dockerTools.examples: explicitly set image tag to fix docker-tools tests
+Date: Mon, 09 Jul 2018 16:03:00 +0000
+Message-ID: <43259.patch.d44b778d10b0@nixpkgs.nixlore.dev>
 In-Reply-To: <43259@nixpkgs.nixlore.dev>
 References: <43259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/fda46a645c962a7ae01680a0a0e290a6f0b5de1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/d44b778d10b07f3e2ebcf4527bd63cec219e9df4
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to use fetchFromGitHub because examples/ is missing from PyPI tarball.
-Also clean up the expression and specify appropriate checkInputs.
-Fixes #42867.
+docker-tools tests load images without specifying any tag
+value. Docker then uses the image with tag "latest" which doesn't
+exist anymore since commit 39e678e24e38f1f374eaf5463b424ebdf75df9af.
 ---
- .../python-modules/agate/default.nix          | 49 ++++++++++++-------
- 1 file changed, 30 insertions(+), 19 deletions(-)
+ pkgs/build-support/docker/examples.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/agate/default.nix b/pkgs/development/python-modules/agate/default.nix
-index 57a34268df86..b0992141faa0 100644
---- a/pkgs/development/python-modules/agate/default.nix
-+++ b/pkgs/development/python-modules/agate/default.nix
-@@ -1,26 +1,37 @@
--{ stdenv, fetchPypi, buildPythonPackage, isPy3k,
--  discid, six, parsedatetime, isodate, Babel, pytimeparse,
--  leather, python-slugify }:
-+{ lib, fetchFromGitHub, buildPythonPackage, isPy3k
-+, six, pytimeparse, parsedatetime, Babel
-+, isodate, python-slugify, leather
-+, glibcLocales, nose, lxml, cssselect, unittest2 }:
+diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+index ca7f78093794..ec2667310cdd 100644
+--- a/pkgs/build-support/docker/examples.nix
++++ b/pkgs/build-support/docker/examples.nix
+@@ -13,6 +13,7 @@ rec {
+   # 1. basic example
+   bash = buildImage {
+     name = "bash";
++    tag = "latest";
+     contents = pkgs.bashInteractive;
+   };
  
- buildPythonPackage rec {
--    pname = "agate";
--    version = "1.6.1";
-+  pname = "agate";
-+  version = "1.6.1";
+@@ -65,6 +66,7 @@ rec {
+   in
+   buildImage {
+     name = "nginx-container";
++    tag = "latest";
+     contents = pkgs.nginx;
  
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "c93aaa500b439d71e4a5cf088d0006d2ce2c76f1950960c8843114e5f361dfd3";
--    };
-+  # PyPI tarball does not include all test files
-+  # https://github.com/wireservice/agate/pull/716
-+  src = fetchFromGitHub {
-+    owner = "wireservice";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "077zj8xad8hsa3nqywvf7ircirmx3krxdipl8wr3dynv3l3khcpl";
-+  };
- 
--    propagatedBuildInputs = [ discid six parsedatetime
--         isodate Babel pytimeparse leather python-slugify ];
-+  propagatedBuildInputs = [
-+    six pytimeparse parsedatetime Babel
-+    isodate python-slugify leather
-+  ];
- 
--    doCheck = !isPy3k;
--    # (only) on python3 unittest loader (loadTestsFromModule) fails
-+  checkInputs = [ glibcLocales nose lxml cssselect ]
-+    ++ lib.optional (!isPy3k) unittest2;
- 
--    meta = with stdenv.lib; {
--      description = "A Python data analysis library that is optimized for humans instead of machines";
--      homepage    = https://github.com/wireservice/agate;
--      license     = with licenses; [ mit ];
--      maintainers = with maintainers; [ vrthra ];
--    };
-+  checkPhase = ''
-+    LC_ALL="en_US.UTF-8" nosetests tests
-+  '';
-+
-+  meta = with lib; {
-+    description = "A Python data analysis library that is optimized for humans instead of machines";
-+    homepage    = https://github.com/wireservice/agate;
-+    license     = with licenses; [ mit ];
-+    maintainers = with maintainers; [ vrthra ];
-+  };
- }
+     runAsRoot = ''
+@@ -106,6 +108,7 @@ rec {
+   # docker run -it --rm nix nix-store -qR $(nix-build '<nixpkgs>' -A nix)
+   nix = buildImageWithNixDb {
+     name = "nix";
++    tag = "latest";
+     contents = [
+       # nix-store uses cat program to display results as specified by
+       # the image env variable NIX_PAGER.
+@@ -121,6 +124,7 @@ rec {
+   # dockerTools chain.
+   onTopOfPulledImage = buildImage {
+     name = "onTopOfPulledImage";
++    tag = "latest";
+     fromImage = nixFromDockerHub;
+     contents = [ pkgs.hello ];
+   };
+@@ -129,6 +133,7 @@ rec {
+   # See issue #34779 and PR #40947 for details.
+   runAsRootExtraCommands = pkgs.dockerTools.buildImage {
+     name = "runAsRootExtraCommands";
++    tag = "latest";
+     contents = [ pkgs.coreutils ];
+     # The parens here are to create problematic bash to embed and eval. In case
+     # this is *embedded* into the script (with nix expansion) the initial quotes
