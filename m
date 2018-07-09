@@ -1,27 +1,27 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP: guix: init at 0.15.0
-Date: Mon, 09 Jul 2018 13:01:49 +0000
-Message-ID: <43221.rc200992869@nixpkgs.nixlore.dev>
-In-Reply-To: <43221.rc200955262@nixpkgs.nixlore.dev>
-References: <43221@nixpkgs.nixlore.dev> <43221.rc200955262@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jul 2018 13:01:57 +0000
+Message-ID: <43221.rc200992897@nixpkgs.nixlore.dev>
+In-Reply-To: <43221.rc200955945@nixpkgs.nixlore.dev>
+References: <43221@nixpkgs.nixlore.dev> <43221.rc200955945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43221#discussion_r200992869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43221#discussion_r200992897
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/guile/setup-hook-2.2.sh b/pkgs/development/interpreters/guile/setup-hook-2.2.sh
-> @@ -1,12 +1,13 @@
+> diff --git a/pkgs/tools/package-management/guix/default.nix b/pkgs/tools/package-management/guix/default.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +    local ver=2.2
-> +    if [[ -d "$1/share/guile/site/$ver" ]]; then
-> +        addToSearchPath GUILE_LOAD_PATH "$1/share/guile/site/$ver"
-> +    elif [[ -d "$1/share/guile/site" ]]; then
-> +        addToSearchPath GUILE_LOAD_PATH "$1/share/guile/site"
-> +    fi
+> +  };
 > +
-> +    if [[ -d "$1/lib/guile/2.0/site-ccache" ]]; then
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +    pkgconfig
+> +  ];
+> +
+> +  buildInputs = [
 
-thanks, fixed
+thanks, added
