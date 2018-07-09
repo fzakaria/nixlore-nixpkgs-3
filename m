@@ -1,36 +1,64 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Assassinkin" <iuns@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_063/100]_gnome3.gnome-calculator:_3.28.1_=E2=86=92_3.28.?= =?utf-8?q?2?=
+Subject: [PATCH 1/4] pythonPackages.palettable:init at 3.1.1
 Date: Mon, 09 Jul 2018 16:02:35 +0000
-Message-ID: <43259.patch.eb97acb64a44@nixpkgs.nixlore.dev>
-In-Reply-To: <43259@nixpkgs.nixlore.dev>
-References: <43259@nixpkgs.nixlore.dev>
+Message-ID: <43260.patch.7487510d04e0@nixpkgs.nixlore.dev>
+In-Reply-To: <43260@nixpkgs.nixlore.dev>
+References: <43260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/eb97acb64a4414872c66dc6bbff452c923689132
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43260/commits/7487510d04e025da4bbf0e7eb81ee885d9662a46
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-calculator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/palettable/default.nix     | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/palettable/default.nix
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix b/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
-index 03fdf4b14fe0..794f37fcbbdc 100644
---- a/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/palettable/default.nix b/pkgs/development/python-modules/palettable/default.nix
+new file mode 100644
+index 000000000000..6b2113352b46
+--- /dev/null
++++ b/pkgs/development/python-modules/palettable/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, buildPythonPackage, fetchPypi, pytest }:
++
++buildPythonPackage rec {
++  pname = "palettable";
++  version = "3.1.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0685b223a236bb7e2a900ef7a855ccf9a4027361c8acf400f3b350ea51870f80";
++  };
++
++  checkInputs = [ pytest ];
++ 
++  checkPhase = ''
++    pytest 
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A library of color palettes";
++    homepage = https://jiffyclub.github.io/palettable/;
++    license = licenses.mit;
++    maintainers = with maintainers; [ psyanticy ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 30bdeebc755b..2210ee37f073 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -340,6 +340,8 @@ in {
  
- stdenv.mkDerivation rec {
-   name = "gnome-calculator-${version}";
--  version = "3.28.1";
-+  version = "3.28.2";
+   outcome = callPackage ../development/python-modules/outcome {};
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-calculator/${gnome3.versionBranch version}/${name}.tar.xz";
--    sha256 = "05zpdp9mkfjz22hs7hfjikkxhzmvy02mxrldrjxsv8ff17w9xvic";
-+    sha256 = "0izsrqc9fm2lh25jr3nzi94p5hh2d3cklxqczbq16by85wr1xm5s";
-   };
++  palettable = callPackage ../development/python-modules/palettable { };
++
+   pdf2image = callPackage ../development/python-modules/pdf2image { };
  
-   nativeBuildInputs = [
+   pdfminer = callPackage ../development/python-modules/pdfminer_six { };
