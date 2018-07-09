@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] pythonPackages.cvxopt: fix transient test failure
-Date: Mon, 09 Jul 2018 11:36:41 +0000
-Message-ID: <42918.closed.1531136201@nixpkgs.nixlore.dev>
-In-Reply-To: <42918@nixpkgs.nixlore.dev>
-References: <42918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-deps: init at 2018-05-31
+Date: Mon, 09 Jul 2018 12:26:48 +0000
+Message-ID: <43018.c403461499@nixpkgs.nixlore.dev>
+In-Reply-To: <43018@nixpkgs.nixlore.dev>
+References: <43018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42918
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43018#issuecomment-403461499
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build bazel-deps
