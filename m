@@ -1,25 +1,26 @@
-From: "t184256" <t184256@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: attribute 'linuxPackages_testing_bcachefs' missing
-Date: Mon, 09 Jul 2018 16:47:32 +0000
-Message-ID: <43253.c403544410@nixpkgs.nixlore.dev>
-In-Reply-To: <43253@nixpkgs.nixlore.dev>
-References: <43253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] unixtools refactor
+Date: Mon, 09 Jul 2018 16:48:37 +0000
+Message-ID: <43259.rc201072453@nixpkgs.nixlore.dev>
+In-Reply-To: <43259@nixpkgs.nixlore.dev>
+References: <43259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43253#issuecomment-403544410
-X-GitHub-Login: t184256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259#discussion_r201072453
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know if this was justified or an overzealous bit of cleanup. After all, it's a 4.15 kernel.
+> diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+> @@ -1,4 +1,10 @@
+> -{ lib, stdenv, fetchurl, ncurses, pkgconfig }:
+> +{ lib, stdenv, fetchurl, ncurses, pkgconfig
+> +
+> +# procps is mostly Linux-only. Most commands require a running Linux
+> +# system (or very similar like that found in Cygwin). The one
+> +# exception is ‘watch’ which is portable enough to run on pretty much
+> +# any UNIX-compatible system.
+> +, watchOnly ? !(stdenv.isLinux || stdenv.isCygwin) }:
 
-Definitely overzealous, bcachefs kernel always lags behind and there's no easy way around it for now.
-
-> this partial revert
-
-Wrong link?
-
-> If you have everything setup to try with a git checkout
-
-Checked out samueldr:fix/revert-bcachefs (#43257), triggered a rebuild with `-I` pointing to it, the problem is gone, a kernel rebuild started. Please merge.
+`stdenv.isDarwin` seems more precise
