@@ -1,26 +1,17 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vcv-rack: Init at 0.6.2b
-Date: Mon, 09 Jul 2018 09:17:30 +0000
-Message-ID: <42679.rc200934218@nixpkgs.nixlore.dev>
-In-Reply-To: <42679.rc200816171@nixpkgs.nixlore.dev>
-References: <42679@nixpkgs.nixlore.dev> <42679.rc200816171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-deps: init at 2018-05-31
+Date: Mon, 09 Jul 2018 10:34:40 +0000
+Message-ID: <43018.c403435329@nixpkgs.nixlore.dev>
+In-Reply-To: <43018@nixpkgs.nixlore.dev>
+References: <43018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42679#discussion_r200934218
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43018#issuecomment-403435329
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
-> @@ -0,0 +1,82 @@
-> +{ stdenv, fetchFromGitHub, fetchurl, pkgconfig
-> +, alsaLib, curl, glew, glfw, gtk2-x11, jansson, libjack2, libXext, libXi
-> +, libzip, rtaudio, rtmidi, speex }:
-> +
-> +let
-> +  # We need newer versions for some of the dependencies. They are normally
+Addressed review.
 
-The Nix package for rtaudio indeed works. I think I missed that because I was building against the stable Nix channel.
-
-We still need a newer version for glfw though. There hasn't been an upstream release yet. :/
+I haven't been able to build it on nixOS, because my nixOS box is slightly broken after the latest virtualbox update.
