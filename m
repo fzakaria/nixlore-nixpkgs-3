@@ -1,40 +1,61 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sddm: use tmpfiles.d to wipe QML cache
-Date: Mon, 09 Jul 2018 08:22:09 +0000
-Message-ID: <43243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sddm: use tmpfiles.d to wipe QML cache
+Date: Mon, 09 Jul 2018 08:22:10 +0000
+Message-ID: <43243.patch.cd4e54b3a114@nixpkgs.nixlore.dev>
+In-Reply-To: <43243@nixpkgs.nixlore.dev>
+References: <43243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43243/commits/cd4e54b3a11451fd5e03297790b3d3a00a08e188
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrades to plasma/sddm/qt would sometimes make sddm segfault and a fix was attempted in dae260034ca which does not seem to work.
-
-I am not sure if the reason for the previously mentioned commit not working as intended is because the script that is run has insufficient privileges to actually delete the files or other files in the ```.cache``` directory needed to be blown away as well so now we run it using a ```tmpfiles.d``` fragment (which runs as root) and we remove everything under the ```.cache``` directory.
-
-Cc: @ttuegel as author of the original change, @bkchr, @worldofpeace
-
-Fixes #43241
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/x11/display-managers/sddm.nix    | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43243
-base-commit: cac85f68122b1ffd77bc15c1b8eef9ec328693bf
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index 8db7414e811f..426b899586f5 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -19,17 +19,6 @@ let
+ 
+   Xsetup = pkgs.writeScript "Xsetup" ''
+     #!/bin/sh
+-
+-    # Prior to Qt 5.9.2, there is a QML cache invalidation bug which sometimes
+-    # strikes new Plasma 5 releases. If the QML cache is not invalidated, SDDM
+-    # will segfault without explanation. We really tore our hair out for awhile
+-    # before finding the bug:
+-    # https://bugreports.qt.io/browse/QTBUG-62302
+-    # We work around the problem by deleting the QML cache before startup. It
+-    # will be regenerated, causing a small but perceptible delay when SDDM
+-    # starts.
+-    rm -fr /var/lib/sddm/.cache/sddm-greeter/qmlcache
+-
+     ${cfg.setupScript}
+   '';
+ 
+@@ -285,5 +274,20 @@ in
+     # To enable user switching, allow sddm to allocate TTYs/displays dynamically.
+     services.xserver.tty = null;
+     services.xserver.display = null;
++
++    systemd.tmpfiles.rules = [
++      # Prior to Qt 5.9.2, there is a QML cache invalidation bug which sometimes
++      # strikes new Plasma 5 releases. If the QML cache is not invalidated, SDDM
++      # will segfault without explanation. We really tore our hair out for awhile
++      # before finding the bug:
++      # https://bugreports.qt.io/browse/QTBUG-62302
++      # We work around the problem by deleting the QML cache before startup.
++      # This was supposedly fixed in Qt 5.9.2 however it has been reported with
++      # 5.10 and 5.11 as well. The initial workaround was to delete the directory
++      # in the Xsetup script but that doesn't do anything.
++      # Instead we use tmpfiles.d to ensure it gets wiped.
++      # This causes a small but perceptible delay when SDDM starts.
++      "e ${config.users.users.sddm.home}/.cache - - - 0"
++    ];
+   };
+ }
