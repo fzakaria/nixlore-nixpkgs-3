@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_52: 52.8.1 -> 52.9.0
-Date: Mon, 09 Jul 2018 20:30:19 +0000
-Message-ID: <42957.merged.1531168219@nixpkgs.nixlore.dev>
-In-Reply-To: <42957@nixpkgs.nixlore.dev>
-References: <42957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passff-host: init at 1.0.2
+Date: Mon, 09 Jul 2018 20:53:01 +0000
+Message-ID: <43048.rc201143362@nixpkgs.nixlore.dev>
+In-Reply-To: <43048.rc200215413@nixpkgs.nixlore.dev>
+References: <43048@nixpkgs.nixlore.dev> <43048.rc200215413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42957
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43048#discussion_r201143362
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9b1c16ee85d2ee8db83a9520960208bf24e63a7.
+> diff --git a/pkgs/tools/security/passff-host/default.nix b/pkgs/tools/security/passff-host/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  '';
+> +
+> +  preBuild = "cd src";
+> +  postBuild = "cd ..";
+> +
+> +  installPhase = ''
+> +    install -D bin/testing/passff.py $out/passff.py
+> +    cp bin/testing/passff.json $out/passff.json
+
+Good point
