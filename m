@@ -1,27 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell infra: Use splicing like normal `callPackage`
-Date: Mon, 09 Jul 2018 19:16:14 +0000
-Message-ID: <43264.rc201116726@nixpkgs.nixlore.dev>
-In-Reply-To: <43264.patch.f27f491784cd@nixpkgs.nixlore.dev>
-References: <43264@nixpkgs.nixlore.dev> <43264.patch.f27f491784cd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_network-manager:_1.10.6_=E2=86=92_1.12.0?=
+Date: Mon, 09 Jul 2018 19:25:00 +0000
+Message-ID: <43087.c403592480@nixpkgs.nixlore.dev>
+In-Reply-To: <43087@nixpkgs.nixlore.dev>
+References: <43087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43264#discussion_r201116726
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43087#issuecomment-403592480
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -97,7 +97,19 @@ let
-> [...]
-> +      ps = pkgs.__splicedPackages;
-> +      scopeSpliced = pkgs.splicePackages {
-> +        pkgsBuildBuild = scope.buildHaskellPackages.buildHaskellPackages;
-> +        pkgsBuildHost = scope.buildHaskellPackages;
-> +        pkgsHostHost = {};
-> +        pkgsHostTarget = scope;
-> +        pkgsTargetTarget = {};
-> +      } // {
+It's strange to me the problem occurs for me on master-ish--same double-free AFAICT-- but is fixed by either this PR or #43123.  In neither situation do I have the connection editor open, although the dialog does display briefly (it always has for me, including on 18.03 and earlier).
 
-Maybe add a parenthesis around ```pkgs.splicePackages {...}``` to make it more clear. I think that's how the precedence works but it is sometimes unclear whether this is ```(pkgs.splicePackages {...}) // {...}``` or ```pkgs.splicePackages ({...} // {...})```
+I do tend to issue `nm c up uiuc` to initiate my VPN connection (named 'UIUC' for reasons that I'm sure are very mysterious :D), don't know if that matters?
+
+Hope this helps...
+
+(I do have nm-applet running, but not the connection editor, FWIW)
