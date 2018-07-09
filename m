@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.libopenshot-audio: 0.1.5 -> 0.1.6
-Date: Sun, 08 Jul 2018 22:58:39 +0000
-Message-ID: <42985.c403323910@nixpkgs.nixlore.dev>
-In-Reply-To: <42985@nixpkgs.nixlore.dev>
-References: <42985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.sip: 4.19.6 -> 4.19.8
+Date: Mon, 09 Jul 2018 00:06:37 +0000
+Message-ID: <42917.c403327917@nixpkgs.nixlore.dev>
+In-Reply-To: <42917@nixpkgs.nixlore.dev>
+References: <42917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42985#issuecomment-403323910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42917#issuecomment-403327917
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42985&attempt_id=71880574-052a-485a-8d79-9a9b19b3d058)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42917&attempt_id=35b0b844-7126-4b7b-aa07-ecc9101bf601)
 
-Attempted: openshot-qt
+Attempted: python27Packages.sip, python36Packages.sip
 
 Partial log (click to expand)
 ```
-[  6%] Building CXX object Tools/TestWebKitAPI/CMakeFiles/TestWTF.dir/Tests/WTF/SaturatedArithmeticOperations.cpp.o
-[  6%] Building CXX object Tools/TestWebKitAPI/CMakeFiles/TestWTF.dir/Tests/WTF/StringView.cpp.o
-[  6%] Building CXX object Tools/TestWebKitAPI/CMakeFiles/TestWTF.dir/Tests/WTF/TemporaryChange.cpp.o
-[  7%] Building CXX object Tools/TestWebKitAPI/CMakeFiles/TestWTF.dir/Tests/WTF/WorkQueue.cpp.o
-[  7%] Building CXX object Tools/TestWebKitAPI/CMakeFiles/TestWTF.dir/Tests/WTF/WTFString.cpp.o
-[  7%] Building CXX object Tools/TestWebKitAPI/CMakeFiles/TestWTF.dir/Tests/WTF/Vector.cpp.o
-building of '/nix/store/93fzirkkdm3s4wjhx8930ichg76fhsp3-qtwebkit-5.212-alpha-01-26-2018.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/9zbi6ghmz0lccb4gv6f5v75rvs68s12j-python3.6-PyQt-5.10.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/8rzc1fbcbckpi5bqbrwj55mqn8s6sry9-openshot-qt-2.4.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/8rzc1fbcbckpi5bqbrwj55mqn8s6sry9-openshot-qt-2.4.2.drv' failed
+cp -f /private/tmp/nix-build-python3.6-sip-4.19.8.drv-0/sip-4.19.8/sip.pyi /nix/store/577myka64nnqpf78qm0j9czf83qjgix8-python3.6-sip-4.19.8/lib/python3.6/site-packages/sip.pyi
+make[1]: Leaving directory '/private/tmp/nix-build-python3.6-sip-4.19.8.drv-0/sip-4.19.8/siplib'
+cp -f sipconfig.py /nix/store/577myka64nnqpf78qm0j9czf83qjgix8-python3.6-sip-4.19.8/lib/python3.6/site-packages/sipconfig.py
+cp -f /private/tmp/nix-build-python3.6-sip-4.19.8.drv-0/sip-4.19.8/sipdistutils.py /nix/store/577myka64nnqpf78qm0j9czf83qjgix8-python3.6-sip-4.19.8/lib/python3.6/site-packages/sipdistutils.py
+post-installation fixup
+strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/577myka64nnqpf78qm0j9czf83qjgix8-python3.6-sip-4.19.8/lib  /nix/store/577myka64nnqpf78qm0j9czf83qjgix8-python3.6-sip-4.19.8/bin
+patching script interpreter paths in /nix/store/577myka64nnqpf78qm0j9czf83qjgix8-python3.6-sip-4.19.8
+/nix/store/vskwv9z94rbgk9sr6b1iqlbxl5agmmlp-python2.7-sip-4.19.8
+/nix/store/577myka64nnqpf78qm0j9czf83qjgix8-python3.6-sip-4.19.8
 ```
