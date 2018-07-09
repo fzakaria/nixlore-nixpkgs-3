@@ -1,33 +1,56 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] nixos.tests.containers-imperative: increase VM memory
-Date: Mon, 09 Jul 2018 16:02:56 +0000
-Message-ID: <43259.patch.38bca8d36ff2@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] seafile-shared: 6.1.0 -> 6.2.1
+Date: Mon, 09 Jul 2018 16:02:57 +0000
+Message-ID: <43259.patch.376b222fd755@nixpkgs.nixlore.dev>
 In-Reply-To: <43259@nixpkgs.nixlore.dev>
 References: <43259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/38bca8d36ff239e0dd0d09346a03645bd4e6c9c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/376b222fd755f55ee58f94521b1868db3eee7a40
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently merging #43021 1bdb1387103 did increase memory usage
-in some cases.  1 GiB for a VM memory seems still low enough to me.
 ---
- nixos/tests/containers-imperative.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/seafile-shared/default.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/tests/containers-imperative.nix b/nixos/tests/containers-imperative.nix
-index b89e08f82acb..42bff6a9a3f9 100644
---- a/nixos/tests/containers-imperative.nix
-+++ b/nixos/tests/containers-imperative.nix
-@@ -10,7 +10,7 @@ import ./make-test.nix ({ pkgs, ...} : {
-     { config, pkgs, lib, ... }:
-     { imports = [ ../modules/installer/cd-dvd/channel.nix ];
-       virtualisation.writableStore = true;
--      virtualisation.memorySize = 768;
-+      virtualisation.memorySize = 1024;
-       # Make sure we always have all the required dependencies for creating a
-       # container available within the VM, because we don't have network access.
-       virtualisation.pathsInNixDB = let
+diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
+index f1ab822c6f4a..c47b3c322ca5 100644
+--- a/pkgs/misc/seafile-shared/default.nix
++++ b/pkgs/misc/seafile-shared/default.nix
+@@ -1,12 +1,14 @@
+-{stdenv, fetchurl, which, autoreconfHook, pkgconfig, curl, vala, python, intltool, fuse, ccnet}:
++{stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig, curl, vala, python, intltool, fuse, ccnet}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "6.1.0";
++  version = "6.2.1";
+   name = "seafile-shared-${version}";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/haiwen/seafile/archive/v${version}.tar.gz";
+-    sha256 = "03zvxk25311xgn383k54qvvpr8xbnl1vxd99fg4ca9yg5rmir1q6";
++  src = fetchFromGitHub {
++    owner = "haiwen";
++    repo = "seafile";
++    rev = "v${version}";
++    sha256 = "199ivh6fbz4sgbz15mr6m8985yky5n3z6vpcpnh2ldjx4277gq68";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig which autoreconfHook vala intltool ];
+@@ -18,13 +20,6 @@ stdenv.mkDerivation rec {
+     "--disable-console"
+   ];
+ 
+-  postInstall = ''
+-    # Remove seafile binary
+-    rm -rf "$out/bin/seafile"
+-    # Remove cli client binary
+-    rm -rf "$out/bin/seaf-cli"
+-  '';
+-
+   meta = with stdenv.lib; {
+     homepage = https://github.com/haiwen/seafile;
+     description = "Shared components of Seafile: seafile-daemon, libseafile, libseafile python bindings, manuals, and icons";
