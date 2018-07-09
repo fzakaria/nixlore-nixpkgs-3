@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert removal of `linux_testing_bcachefs` from "linux: remove versions unmaintained upstream"
-Date: Mon, 09 Jul 2018 20:52:20 +0000
-Message-ID: <43257.merged.1531169540@nixpkgs.nixlore.dev>
-In-Reply-To: <43257@nixpkgs.nixlore.dev>
-References: <43257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] virtualbox: 5.2.8 -> 5.2.12 (18.03)
+Date: Mon, 09 Jul 2018 20:56:17 +0000
+Message-ID: <43237.c403617608@nixpkgs.nixlore.dev>
+In-Reply-To: <43237@nixpkgs.nixlore.dev>
+References: <43237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43237#issuecomment-403617608
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as aec217852f228fd6f923c0d32b94d78dee4ae5dc.
+@GrahamcOfBorg test virtualbox.simple-gui
