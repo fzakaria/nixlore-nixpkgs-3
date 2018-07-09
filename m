@@ -1,35 +1,39 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] coqPackages.equations: Add support for Coq 8.8
-Date: Mon, 09 Jul 2018 16:01:59 +0000
-Message-ID: <43259.patch.1459b2dffa83@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] texlive: Propagate biber binary (#42875)
+Date: Mon, 09 Jul 2018 16:02:00 +0000
+Message-ID: <43259.patch.a9866316558b@nixpkgs.nixlore.dev>
 In-Reply-To: <43259@nixpkgs.nixlore.dev>
 References: <43259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/1459b2dffa8336872f5b1f10cfcb1f1f36d8e490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/a9866316558bfa2c23afb376abf39985e64fe7e3
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/equations/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
-index 1867d9605661..ec5491622bb4 100644
---- a/pkgs/development/coq-modules/equations/default.nix
-+++ b/pkgs/development/coq-modules/equations/default.nix
-@@ -14,6 +14,12 @@ let param =
-       sha256 = "1bavg4zl1xn0jqrdq8iw7xqzdvdf39ligj9saz5m9c507zri952h";
-     };
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 6555c999d7f2..32894748ac46 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -4,7 +4,7 @@
+ , freetype, t1lib, gd, libXaw, icu, ghostscript, ed, libXt, libXpm, libXmu, libXext
+ , xextproto, perl, libSM, ruby, expat, curl, libjpeg, python, fontconfig, pkgconfig
+ , poppler, libpaper, graphite2, zziplib, harfbuzz, texinfo, potrace, gmp, mpfr
+-, xpdf, cairo, pixman, xorg, clisp
++, xpdf, cairo, pixman, xorg, clisp, biber
+ , makeWrapper
+ }:
  
-+    "8.8" = {
-+      version = "1.0";
-+      rev = "v1.0-8.8";
-+      sha256 = "129rxsdsf88vjcw0xhm74yax1hmnk6f8n9ksg0hcyyjq1ijddiwa";
-+    };
-+
-   }."${coq.coq-version}"
- ; in
+@@ -261,6 +261,7 @@ dvipng = stdenv.mkDerivation {
+ };
  
+ 
++inherit biber;
+ bibtexu = bibtex8;
+ bibtex8 = stdenv.mkDerivation {
+   name = "texlive-bibtex-x.bin-${version}";
