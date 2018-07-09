@@ -1,24 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vcv-rack: Init at 0.6.2b
-Date: Mon, 09 Jul 2018 13:12:53 +0000
-Message-ID: <42679.c403473727@nixpkgs.nixlore.dev>
-In-Reply-To: <42679@nixpkgs.nixlore.dev>
-References: <42679@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD segmentation fault
+Date: Mon, 09 Jul 2018 13:47:28 +0000
+Message-ID: <42790.c403485016@nixpkgs.nixlore.dev>
+In-Reply-To: <42790@nixpkgs.nixlore.dev>
+References: <42790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42679#issuecomment-403473727
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42790#issuecomment-403485016
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting an error when I try to run it:
-```
-X Error of failed request:  BadAtom (invalid Atom parameter)
-  Major opcode of failed request:  20 (X_GetProperty)
-  Atom id in failed request:  0x0
-  Serial number of failed request:  178
-  Current serial number in output stream:  178
-terminate called without an active exception
-[1]    2629            result/bin/Rack
-```
+FreeCAD is badly in need of an upgrade to qt5 (which upstream supports) instead of the deprecated qt4. Do you feel like taking a stab at a PR to handle that?
