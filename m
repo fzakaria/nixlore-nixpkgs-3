@@ -1,25 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: use tmpfiles.d to wipe QML cache
-Date: Mon, 09 Jul 2018 08:50:43 +0000
-Message-ID: <43243.c403407308@nixpkgs.nixlore.dev>
-In-Reply-To: <43243@nixpkgs.nixlore.dev>
-References: <43243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lollypop: 0.9.516 -> 0.9.519
+Date: Mon, 09 Jul 2018 09:02:57 +0000
+Message-ID: <43246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43243#issuecomment-403407308
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43246
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43243&attempt_id=6726403d-b22e-4860-94e3-7c24a64eaef1)
+###### Motivation for this change
+An update
 
-Attempted: sddm
+###### Things done
 
-Partial log (click to expand)
-```
-these paths will be fetched (3.36 MiB download, 4.93 MiB unpacked):
-  /nix/store/90m3gv1cai6djd75hqb4487v78jscf70-sddm-0.17.0
-copying path '/nix/store/90m3gv1cai6djd75hqb4487v78jscf70-sddm-0.17.0' from 'https://cache.nixos.org'...
-/nix/store/90m3gv1cai6djd75hqb4487v78jscf70-sddm-0.17.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43246
+base-commit: cac85f68122b1ffd77bc15c1b8eef9ec328693bf
