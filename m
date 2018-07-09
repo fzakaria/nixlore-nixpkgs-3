@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Dwarf Fortress refactors
-Date: Mon, 09 Jul 2018 20:36:21 +0000
-Message-ID: <43085.c403611651@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jul 2018 20:42:23 +0000
+Message-ID: <43085.c403613473@nixpkgs.nixlore.dev>
 In-Reply-To: <43085@nixpkgs.nixlore.dev>
 References: <43085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43085#issuecomment-403611651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43085#issuecomment-403613473
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43085&attempt_id=82c173fd-3d95-41a7-bb7b-30103077f286)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43085&attempt_id=c6c27dd0-0170-46ed-9caa-393b70aff3a2)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: dwarf-fortress
+The following builds were skipped because they don't evaluate on x86_64-linux: dwarf-fortress
 
 Partial log (click to expand)
 ```
