@@ -1,21 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qt5.11.1 no longer supports macOS with 10.10 SDK
-Date: Mon, 09 Jul 2018 15:56:44 +0000
-Message-ID: <43258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert removal of `linux_testing_bcachefs` from "linux: remove versions unmaintained upstream"
+Date: Mon, 09 Jul 2018 15:58:12 +0000
+Message-ID: <43257.c403529339@nixpkgs.nixlore.dev>
+In-Reply-To: <43257@nixpkgs.nixlore.dev>
+References: <43257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43258
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43257#issuecomment-403529339
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-It looks like Qt has broken support for SDK 10.10 in their latest release. Here is the log:
-
-https://hydra.nixos.org/build/77013683
-
-Any ideas on how we can fix this?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43258
+cc @vcunat who committed the removal.
