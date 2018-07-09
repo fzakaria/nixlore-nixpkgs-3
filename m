@@ -1,39 +1,49 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xcbuild: add alias
-Date: Mon, 09 Jul 2018 15:32:21 +0000
-Message-ID: <43256.patch.2621171e5854@nixpkgs.nixlore.dev>
-In-Reply-To: <43256@nixpkgs.nixlore.dev>
-References: <43256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert removal of `linux_testing_bcachefs` from "linux: remove versions unmaintained upstream"
+Date: Mon, 09 Jul 2018 15:33:13 +0000
+Message-ID: <43257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43256/commits/2621171e58549ccc7d2b5230ebca024ee14d7f5a
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43257
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can now refer to it as xcodebuild. This is meant to be more
-discoverable for not familiar with xcbuild. xcodebuild should work in
-the same way as the xcodebuild that comes with Xcode.app, but it is
-built entirely with free software.
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Revert removal of `linux_testing_bcachefs` from "linux: remove versions unmaintained upstream"
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac92e8d2b625..a75f6e5ce14f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8603,10 +8603,11 @@ with pkgs;
- 
-   xc3sprog = callPackage ../development/tools/misc/xc3sprog { };
- 
--  xcbuild  = callPackage ../development/tools/xcbuild/wrapper.nix {
-+  xcodebuild = callPackage ../development/tools/xcbuild/wrapper.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreServices CoreGraphics ImageIO;
-     stdenv = buildPackages.clangStdenv;
-   };
-+  xcbuild = xcodebuild;
-   xcbuildHook = makeSetupHook {
-     deps = [ xcbuild ];
-   } ../development/tools/xcbuild/setup-hook.sh  ;
+This reverts parts of commit 298e170b36b79f4c6b19816a7abbf8392a490840.
+
+###### Motivation for this change
+
+Some users were relying on `linux_testing_bcachefs` to build and boot their systems:
+
+ * Fixes #43253
+ * https://github.com/NixOS/nixpkgs/blob/release-18.03/nixos/modules/tasks/filesystems/bcachefs.nix
+
+This commit is a `git revert --no-commit 298e170b36b79f4c6b19816a7abbf8392a490840` with careful work to only pick back the relevant bits.
+
+I have not personally tested this other than evaluating and compiling. I am assuming it will work since this is a revert. Furthermore, I am not dogfooding this.
+
+Finally, I'm not 100% sure of the reason for removing `linux_testing_bcachefs` in 18.03. If there is any reason not to put it back, close this. I have made the fix mainly because I could.
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - 🆖 macOS
+   - ❌ other Linux distributions
+- ❌ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- ⬜ Tested execution of all binary files (usually in `./result/bin/`)
+- ❌ Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Size impact should be minimal, probably nil when comparing to what the size was before the removal.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43257
+base-commit: d1eac656008299259bd1028db7081288ca23a830
