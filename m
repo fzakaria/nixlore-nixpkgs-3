@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncplay: 1.5.3 -> 1.5.5
-Date: Mon, 09 Jul 2018 10:58:32 +0000
-Message-ID: <43245.c403440745@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jul 2018 10:58:43 +0000
+Message-ID: <43245.c403440780@nixpkgs.nixlore.dev>
 In-Reply-To: <43245@nixpkgs.nixlore.dev>
 References: <43245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43245#issuecomment-403440745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43245#issuecomment-403440780
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43245&attempt_id=997eec6d-eb0a-4613-b553-c8f5ca784c8e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43245&attempt_id=f9547a00-13dd-47a1-9834-c1857df8059a)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: syncplay
+Attempted: syncplay
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+stripping (with command strip and flags -S) in /nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5/lib  /nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5/bin
+patching script interpreter paths in /nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5
+/nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5/bin/syncplay-server: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/fh8z4sniyv18b4jf32f3gnn862bvwc3f-python-2.7.15/bin/python2"
+/nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5/bin/syncplay: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/fh8z4sniyv18b4jf32f3gnn862bvwc3f-python-2.7.15/bin/python2"
+/nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5/lib/syncplay/syncplayServer.py: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/fh8z4sniyv18b4jf32f3gnn862bvwc3f-python-2.7.15/bin/python2"
+/nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5/lib/syncplay/syncplayClient.py: interpreter directive changed from "/usr/bin/env python2" to "/nix/store/fh8z4sniyv18b4jf32f3gnn862bvwc3f-python-2.7.15/bin/python2"
+checking for references to /build in /nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5...
+wrapping `/nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5/bin/syncplay'...
+wrapping `/nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5/bin/syncplay-server'...
+/nix/store/g3f74z1bszarhgwi24xf2hsg2x2lz2vw-syncplay-1.5.5
 ```
