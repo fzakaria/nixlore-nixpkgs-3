@@ -1,84 +1,47 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] zoom-us: 2.2.128100.0627 -> 2.2.128200.0702 (#42922)
-Date: Mon, 09 Jul 2018 16:01:50 +0000
-Message-ID: <43259.patch.14555eab0fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] stage: add Linux checks
+Date: Mon, 09 Jul 2018 16:01:51 +0000
+Message-ID: <43259.patch.ad20a4a1c328@nixpkgs.nixlore.dev>
 In-Reply-To: <43259@nixpkgs.nixlore.dev>
 References: <43259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/14555eab0fb16fddeb2288879e060e46ca627405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/ad20a4a1c328967c7e4abe211f3dd63bb68bf966
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This prevent us evaluation on macOS systems where pkgsMusl &
+pkgsi686Linux is unsupported.
 ---
- .../instant-messengers/zoom-us/default.nix    | 31 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 7 deletions(-)
+ pkgs/top-level/stage.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 2f08e8af6c90..98beced062a4 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -1,16 +1,22 @@
- { stdenv, fetchurl, system, makeWrapper, makeDesktopItem, autoPatchelfHook
--, dbus, glib, libGL, libX11, libXfixes, libuuid, libxcb, procps
--, qtbase, qtdeclarative, qtlocation, qtquickcontrols2, qtscript
--, qtwebchannel, qtwebengine
-+# Dynamic libraries
-+, dbus, glib, libGL, libX11, libXfixes, libuuid, libxcb, qtbase, qtdeclarative
-+, qtlocation, qtquickcontrols2, qtscript, qtwebchannel, qtwebengine
-+# Runtime
-+, libjpeg_turbo, pciutils, procps
-+, pulseaudioSupport ? true, libpulseaudio ? null
- }:
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 7b094c1c5ffd..cc70950c497c 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -137,7 +137,7 @@ let
+     # All packages built with the Musl libc. This will override the
+     # default GNU libc on Linux systems. Non-Linux systems are not
+     # supported.
+-    pkgsMusl = nixpkgsFun {
++    pkgsMusl = if stdenv.hostPlatform.isLinux then nixpkgsFun {
+       localSystem = {
+         parsed = stdenv.hostPlatform.parsed // {
+           abi = {
+@@ -147,11 +147,11 @@ let
+           }.${stdenv.hostPlatform.parsed.abi.name} or lib.systems.parse.abis.musl;
+         };
+       };
+-    };
++    } else throw "Musl libc only supports Linux systems.";
  
-+assert pulseaudioSupport -> libpulseaudio != null;
-+
- let
-+  inherit (stdenv.lib) concatStringsSep makeBinPath optional optionalString;
- 
--  version = "2.2.128100.0627";
-+  version = "2.2.128200.0702";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
--      sha256 = "1x98zhs75c22x58zj4vzk8gb9yr7a9hfkbiqhjp5jrvccgz6ncin";
-+      sha256 = "0n9kyj94bj35gbpwiz4kq7hc8pwfqwnfqf003g4c8gx5pda3g56w";
-     };
-   };
- 
-@@ -24,11 +30,17 @@ in stdenv.mkDerivation {
-   buildInputs = [
-     dbus glib libGL libX11 libXfixes libuuid libxcb qtbase qtdeclarative
-     qtlocation qtquickcontrols2 qtscript qtwebchannel qtwebengine
-+    libjpeg_turbo pciutils procps
-   ];
- 
-+  runtimeDependencies = optional pulseaudioSupport libpulseaudio;
-+
-+  # Don't remove runtimeDependencies from RPATH via patchelf --shrink-rpath
-+  dontPatchELF = true;
-+
-   installPhase =
-     let
--      files = stdenv.lib.concatStringsSep " " [
-+      files = concatStringsSep " " [
-         "*.pcm"
-         "*.png"
-         "ZXMPPROOT.cer"
-@@ -52,8 +64,13 @@ in stdenv.mkDerivation {
- 
-       cp -ar ${files} $packagePath
- 
-+      # TODO Patch this somehow; tries to dlopen './libturbojpeg.so' from cwd
-+      ln -s $(readlink -e "${libjpeg_turbo.out}/lib/libturbojpeg.so") $packagePath/libturbojpeg.so
-+
-       makeWrapper $packagePath/zoom $out/bin/zoom-us \
--        --prefix PATH : "${procps}/bin"
-+        --prefix PATH : "${makeBinPath [ pciutils procps ]}" \
-+        --set QSG_INFO 1 \
-+        --run "cd $packagePath"
- 
-       runHook postInstall
-     '';
+     # All packages built for i686 Linux.
+     # Used by wine, firefox with debugging version of Flash, ...
+-    pkgsi686Linux = nixpkgsFun {
++    pkgsi686Linux = assert stdenv.hostPlatform.isLinux; nixpkgsFun {
+       localSystem = {
+         parsed = stdenv.hostPlatform.parsed // {
+           cpu = lib.systems.parse.cpuTypes.i686;
