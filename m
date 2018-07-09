@@ -1,84 +1,64 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Assassinkin" <iuns@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_065/100]_system-config-printer:_1.5.9_=E2=86=92_1.5.11?=
+Subject: [PATCH 3/4] pythonPackages.pymatgen:init at 2018.6.27
 Date: Mon, 09 Jul 2018 16:02:37 +0000
-Message-ID: <43259.patch.bcda220f4f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <43259@nixpkgs.nixlore.dev>
-References: <43259@nixpkgs.nixlore.dev>
+Message-ID: <43260.patch.791d50fd3fd2@nixpkgs.nixlore.dev>
+In-Reply-To: <43260@nixpkgs.nixlore.dev>
+References: <43260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259/commits/bcda220f4f6fef77551dcce75bdecd08997af1a5
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43260/commits/791d50fd3fd27c8f5dc0e8c02811fcf199c7b2c9
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/system-config-printer/default.nix    | 38 ++++++++++---------
- 1 file changed, 21 insertions(+), 17 deletions(-)
+ .../python-modules/pymatgen/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymatgen/default.nix
 
-diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
-index 90a17bdff704..9d12fa254d47 100644
---- a/pkgs/tools/misc/system-config-printer/default.nix
-+++ b/pkgs/tools/misc/system-config-printer/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, udev, intltool, pkgconfig, glib, xmlto, wrapGAppsHook
- , makeWrapper, gtk3, docbook_xml_dtd_412, docbook_xsl
- , libxml2, desktop-file-utils, libusb1, cups, gdk_pixbuf, pango, atk, libnotify
--, gobjectIntrospection, libgnome-keyring3
-+, gobjectIntrospection, libsecret
- , cups-filters
- , pythonPackages
- , withGUI ? true
-@@ -9,32 +9,36 @@
- 
- stdenv.mkDerivation rec {
-   name = "system-config-printer-${version}";
--  version = "1.5.9";
-+  version = "1.5.11";
- 
-   src = fetchurl {
--    url = "https://github.com/zdohnal/system-config-printer/releases/download/v${version}/${name}.tar.gz";
--    sha256 = "03bwlpsiqpxzcwd78a7rmwiww4jnqd7kl7il4kx78l1r57lasd2r";
-+    url = "https://github.com/zdohnal/system-config-printer/releases/download/${version}/${name}.tar.xz";
-+    sha256 = "1lq0q51bhanirpjjvvh4xiafi8hgpk8r32h0dj6dn3f32z8pib9q";
+diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
+new file mode 100644
+index 000000000000..874f7bfa3083
+--- /dev/null
++++ b/pkgs/development/python-modules/pymatgen/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, buildPythonPackage, fetchPypi, glibcLocales, numpy, pydispatcher, sympy, requests, monty, ruamel_yaml, six, scipy, tabulate, enum34, matplotlib, palettable, spglib, pandas }:
++
++buildPythonPackage rec {
++  pname = "pymatgen";
++  version = "2018.6.27";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "8078af7fda4f9a07f1e389ffe08de3511213acdf9fb2ed9f9ffe89b9b12b8568";
++  };
++
++  nativeBuildInputs = [ glibcLocales ];
++  propagatedBuildInputs = [ numpy pydispatcher sympy requests monty ruamel_yaml six scipy tabulate enum34 matplotlib palettable spglib pandas ];
++  
++  # No tests in pypi tarball.
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "A robust materials analysis code that defines core object representations for structures and molecules";
++    homepage = http://pymatgen.org/;
++    license = licenses.mit;
++    maintainers = with maintainers; [ psyanticy ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f459dbb5f249..96203d95db38 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -424,6 +424,8 @@ in {
    };
  
-   patches = [ ./detect_serverbindir.patch ];
+   pykerberos = callPackage ../development/python-modules/pykerberos { };
++  
++  pymatgen = callPackage ../development/python-modules/pymatgen { };
  
--  buildInputs =
--    [ intltool pkgconfig glib udev libusb1 cups xmlto
--      libxml2 docbook_xml_dtd_412 docbook_xsl desktop-file-utils
--      pythonPackages.python pythonPackages.wrapPython
--      libnotify gobjectIntrospection gdk_pixbuf pango atk
--      libgnome-keyring3
--    ];
-+  buildInputs = [
-+    glib udev libusb1 cups
-+    pythonPackages.python
-+    libnotify gobjectIntrospection gdk_pixbuf pango atk
-+    libsecret
-+  ];
- 
--  nativeBuildInputs = [ wrapGAppsHook ];
-+  nativeBuildInputs = [
-+    intltool pkgconfig
-+    xmlto libxml2 docbook_xml_dtd_412 docbook_xsl desktop-file-utils
-+    pythonPackages.wrapPython
-+    wrapGAppsHook
-+  ];
- 
-   pythonPath = with pythonPackages; requiredPythonModules [ pycups pycurl dbus-python pygobject3 requests pycairo pysmbc ];
- 
--  configureFlags =
--    [ "--with-udev-rules"
--      "--with-udevdir=$(out)/etc/udev"
--      "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
--    ];
-+  configureFlags = [
-+    "--with-udev-rules"
-+    "--with-udevdir=$(out)/etc/udev"
-+    "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-+  ];
- 
-   stripDebugList = [ "bin" "lib" "etc/udev" ];
+   pynisher = callPackage ../development/python-modules/pynisher { };
  
