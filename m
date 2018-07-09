@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "t184256" <t184256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: guix: init at 0.15.0
-Date: Mon, 09 Jul 2018 14:19:54 +0000
-Message-ID: <43221.c403495725@nixpkgs.nixlore.dev>
-In-Reply-To: <43221@nixpkgs.nixlore.dev>
-References: <43221@nixpkgs.nixlore.dev>
+Subject: error: attribute 'linuxPackages_testing_bcachefs' missing
+Date: Mon, 09 Jul 2018 14:33:03 +0000
+Message-ID: <43253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43221#issuecomment-403495725
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43253
+X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43221&attempt_id=7ad94685-df46-4423-9495-b351472a9608)
+## Issue description
 
-Attempted: guix
+Attempting to use `boot.supportedFilesystems = [ "bcachefs" ];` leads to
 
-Partial log (click to expand)
+`error: attribute 'linuxPackages_testing_bcachefs' missing`
+
+I strongly suspect that 298e170b36b79f4c6b19816a7abbf8392a490840 is to blame. What the?
+
+@NeQuissimus, @vcunat, @samueldr
+
+### Steps to reproduce
+
+`boot.supportedFilesystems = [ "bcachefs" ];`
+
+## Technical details
+
 ```
-checking for guile2... no
-checking for guile... /nix/store/pjprm0hnxgd0zpmik8ixcpikb5klfrqp-guile-2.2.3/bin/guile
-checking for Guile version >= 2.2... 2.2.3
-checking for guild... /nix/store/pjprm0hnxgd0zpmik8ixcpikb5klfrqp-guile-2.2.3/bin/guild
-checking for guile-config... /nix/store/pjprm0hnxgd0zpmik8ixcpikb5klfrqp-guile-2.2.3/bin/guile-config
-checking if (gnutls) is available... yes
-checking if (git) is available... no
-configure: error: Guile-Git is missing; please install it.
-builder for ‘/nix/store/w50vhq00rmn877dp6ajz8kv78w14kn92-guix-0.15.0.drv’ failed with exit code 1
-error: build of ‘/nix/store/w50vhq00rmn877dp6ajz8kv78w14kn92-guix-0.15.0.drv’ failed
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0, NixOS, 18.03.132821.56fad146a12 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1pre6148_a4aac7f`
+ - channels(root): `"nixos-18.03, nixos-hardware, home-manager"`
+ - channels(monk): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43253
