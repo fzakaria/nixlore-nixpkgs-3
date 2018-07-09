@@ -1,15 +1,21 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Issue with creating autostart
-Date: Mon, 09 Jul 2018 04:19:54 +0000
-Message-ID: <43108.c403355450@nixpkgs.nixlore.dev>
-In-Reply-To: <43108@nixpkgs.nixlore.dev>
-References: <43108@nixpkgs.nixlore.dev>
+Subject: sddm: cannot login
+Date: Mon, 09 Jul 2018 05:06:12 +0000
+Message-ID: <43241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43108#issuecomment-403355450
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43241
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you replicate the issue with another piece of software?
+## Issue description
+After [this](https://github.com/NixOS/nixpkgs/pull/42768/commits/dbde7908c6b22f6b4b1ab3056829f47f44207315) got merged, and is in the nixos-unstable channel, I noticed after I rebuilt my system that when sddm starts and I type in my password it just goes black and restarts sddm. Meaning that I can never reach the desktop :(
+
+I could also not find anything useful in the journal.
+
+cc @peterhoeg @bkchr
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43241
