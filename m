@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tgharib" <tgharib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkit: 0.113 -> 0.115
-Date: Mon, 09 Jul 2018 01:02:36 +0000
-Message-ID: <43127.c403332377@nixpkgs.nixlore.dev>
-In-Reply-To: <43127@nixpkgs.nixlore.dev>
-References: <43127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] triggerhappy: init at 0.5.0
+Date: Mon, 09 Jul 2018 01:16:27 +0000
+Message-ID: <43238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43127#issuecomment-403332377
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43238
+X-GitHub-Login: tgharib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43127&attempt_id=14fff706-c35a-46a6-a4f8-69a57cbed480)
+###### Motivation for this change
 
-Attempted: polkit
+Added triggerhappy hotkey daemon to nixpkgs.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/6m9jpa3zqps7jwxdw6h4dz5yz1fv2ri0-texlive-bin-2017-doc
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/6m9jpa3zqps7jwxdw6h4dz5yz1fv2ri0-texlive-bin-2017-doc
-checking for references to /build in /nix/store/6m9jpa3zqps7jwxdw6h4dz5yz1fv2ri0-texlive-bin-2017-doc...
-cannot build derivation '/nix/store/g52kqw2nmfw4spl16x4vyg2xbik5hnv5-texlive-core-big.bin-2017.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/fgb5gqvbffv0654g6qvf7wc6r8vkcyb3-texlive-combined-2017.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/3icckbj421bfk3jyvvdvmlfqazfc97g6-dblatex-0.3.10.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/mmn0wk7i1nd4gm1p1ppk7ai9avdbn917-gtk-doc-1.28.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/453kxszqgyvxzhc84g76facv4x5h748c-polkit-0.114.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/453kxszqgyvxzhc84g76facv4x5h748c-polkit-0.114.drv' failed
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43238
+base-commit: 394ef8245153fceedf21928f6175ff8bc691b71b
