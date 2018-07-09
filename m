@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "reardencode" <reardencode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Drop gnome3.gconf
-Date: Mon, 09 Jul 2018 23:42:15 +0000
-Message-ID: <43268.c403653476@nixpkgs.nixlore.dev>
-In-Reply-To: <43268@nixpkgs.nixlore.dev>
-References: <43268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add libudev, which Ledger Live app requires
+Date: Mon, 09 Jul 2018 23:42:49 +0000
+Message-ID: <43269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43268#issuecomment-403653476
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43269
+X-GitHub-Login: reardencode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43268&attempt_id=e50d6a55-771c-4237-bc81-ce74055e5266)
+###### Motivation for this change
 
-Attempted: gnome2.GConf
+Ledger Live app didn't work
 
-Partial log (click to expand)
-```
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/p97chi37gjs7plb4jpgvvcp7nwfg577l-gconf-3.2.6-dev/lib
-patching script interpreter paths in /nix/store/p97chi37gjs7plb4jpgvvcp7nwfg577l-gconf-3.2.6-dev
-checking for references to /build in /nix/store/p97chi37gjs7plb4jpgvvcp7nwfg577l-gconf-3.2.6-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/q5dn0avl7cl51a0bl0lb9001vzj0ydbr-gconf-3.2.6-man
-gzipping man pages under /nix/store/q5dn0avl7cl51a0bl0lb9001vzj0ydbr-gconf-3.2.6-man/share/man/
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/q5dn0avl7cl51a0bl0lb9001vzj0ydbr-gconf-3.2.6-man
-checking for references to /build in /nix/store/q5dn0avl7cl51a0bl0lb9001vzj0ydbr-gconf-3.2.6-man...
-/nix/store/idlz8xfsfx5y5hxkpydvx8vkb74nv5a3-gconf-3.2.6
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43269
+base-commit: ed98822350926bd757d2e8ed89faf1bf1cf51473
