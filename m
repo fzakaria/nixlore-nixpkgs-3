@@ -1,31 +1,58 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "goertzenator" <goertzenator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-protocols: 1.14 -> 1.15
-Date: Mon, 09 Jul 2018 14:33:34 +0000
-Message-ID: <43151.c403500272@nixpkgs.nixlore.dev>
-In-Reply-To: <43151@nixpkgs.nixlore.dev>
-References: <43151@nixpkgs.nixlore.dev>
+Subject: wrong XDG_RUNTIME_DIR inside tmux
+Date: Mon, 09 Jul 2018 14:38:27 +0000
+Message-ID: <43254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43151#issuecomment-403500272
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43254
+X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43151&attempt_id=eb6aa15a-6e1d-48a4-bbde-d679cf66d1d1)
+## Issue description
+`XDG_RUNTIME_DIR` is set wrong inside a tmux causing `systemctl --user` to fail.
 
-Attempted: wayland-protocols
+### Steps to reproduce
+Correct behavior before entering a tmux:
+```
+[goertzen@charon:~]$ echo $XDG_RUNTIME_DIR
+/run/user/1000
+```
+Wrong behavior after entering tmux:
+```
+[goertzen@charon:~]$ tmux
+[goertzen@charon:~]$ echo $XDG_RUNTIME_DIR
+/run/user/0
 
-Partial log (click to expand)
+[goertzen@charon:~]$ id -u
+1000
+
+[goertzen@charon:~]$ systemctl --user
+Failed to connect to bus: Permission denied
 ```
- /nix/store/l816bx8lgm0jwb7hzbc105h0fv097zry-coreutils-8.29/bin/install -c -m 644  unstable/text-input/text-input-unstable-v1.xml '/nix/store/b4gybwvc4sfaw6kg2s2zdys14vmb19js-wayland-protocols-1.15/share/wayland-protocols/unstable/text-input'
- /nix/store/l816bx8lgm0jwb7hzbc105h0fv097zry-coreutils-8.29/bin/mkdir -p '/nix/store/b4gybwvc4sfaw6kg2s2zdys14vmb19js-wayland-protocols-1.15/share/wayland-protocols/unstable/xwayland-keyboard-grab'
- /nix/store/l816bx8lgm0jwb7hzbc105h0fv097zry-coreutils-8.29/bin/install -c -m 644  unstable/xwayland-keyboard-grab/xwayland-keyboard-grab-unstable-v1.xml '/nix/store/b4gybwvc4sfaw6kg2s2zdys14vmb19js-wayland-protocols-1.15/share/wayland-protocols/unstable/xwayland-keyboard-grab'
-make[1]: Leaving directory '/build/wayland-protocols-1.15'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/b4gybwvc4sfaw6kg2s2zdys14vmb19js-wayland-protocols-1.15
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/b4gybwvc4sfaw6kg2s2zdys14vmb19js-wayland-protocols-1.15
-checking for references to /build in /nix/store/b4gybwvc4sfaw6kg2s2zdys14vmb19js-wayland-protocols-1.15...
-/nix/store/b4gybwvc4sfaw6kg2s2zdys14vmb19js-wayland-protocols-1.15
+
+FWIW, I have another NixOS machine on which this issue does not occur.
+
+
+## Technical details
+
 ```
+[goertzen@charon:~]$ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.32 MiB download, 1.90 MiB unpacked):
+  /nix/store/5hszvi0hczzh25mmsz5rkb9qa758c10p-bash-4.4-p12-dev
+  /nix/store/bkx6rzqciq0sdn1z5liard33ffvv1n3s-bash-4.4-p12-doc
+copying path '/nix/store/bkx6rzqciq0sdn1z5liard33ffvv1n3s-bash-4.4-p12-doc' from 'https://cache.nixos.org'...
+copying path '/nix/store/5hszvi0hczzh25mmsz5rkb9qa758c10p-bash-4.4-p12-dev' from 'https://cache.nixos.org'...
+/nix/store/l3nz0167a4xhb78ldcjns5p4dwvlm1cw-stdenv/setup: line 757: /run/user/0/env-vars: Permission denied
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.51, NixOS, 18.03.132768.94d80eb7247 (Impala)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.132768.94d80eb7247"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43254
