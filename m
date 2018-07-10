@@ -1,17 +1,15 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] logmein-hamachi 2.1.0.174 -> 2.1.0.198
-Date: Tue, 10 Jul 2018 21:30:14 +0000
-Message-ID: <43301.c403972305@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jul 2018 21:30:20 +0000
+Message-ID: <43301.merged.1531258220@nixpkgs.nixlore.dev>
 In-Reply-To: <43301@nixpkgs.nixlore.dev>
 References: <43301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43301#issuecomment-403972305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43301
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully built on my machine.
-
-Thanks for your contribution.
+Merged into master as 2f71c99fd40da2e602b99d622a6ed33198c145aa.
