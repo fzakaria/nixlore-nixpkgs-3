@@ -1,15 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-workspace: Add patch for missing systemmonitor exec line
-Date: Tue, 10 Jul 2018 15:33:19 +0000
-Message-ID: <43288.merged.1531236799@nixpkgs.nixlore.dev>
-In-Reply-To: <43288@nixpkgs.nixlore.dev>
-References: <43288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitebox-tools: init at 0.9.0
+Date: Tue, 10 Jul 2018 15:35:05 +0000
+Message-ID: <43218.c403867115@nixpkgs.nixlore.dev>
+In-Reply-To: <43218@nixpkgs.nixlore.dev>
+References: <43218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43288
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43218#issuecomment-403867115
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94791ef99ca2f113e0143737104ab85a5bc6d0d9.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43218&attempt_id=12631763-7818-4957-a9a3-b25616716491)
+
+Attempted: whitebox-tools
+
+Partial log (click to expand)
+```
+
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0
+shrinking /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0/bin/whitebox_tools
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0/bin
+patching script interpreter paths in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0
+checking for references to /build in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0...
+/nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0
+```
