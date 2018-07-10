@@ -1,82 +1,59 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] sage: don't pin pari
-Date: Tue, 10 Jul 2018 13:02:49 +0000
-Message-ID: <43281.patch.fa34f6d41c42@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] lcalc: apply c++11 patch
+Date: Tue, 10 Jul 2018 13:02:50 +0000
+Message-ID: <43281.patch.e550e5d0c745@nixpkgs.nixlore.dev>
 In-Reply-To: <43281@nixpkgs.nixlore.dev>
 References: <43281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43281/commits/fa34f6d41c42d9e199e61aff55ddb0c5056be7fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43281/commits/e550e5d0c7455a76acacddd8ef284aa41d02effc
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/sage/default.nix | 10 +---------
- .../applications/science/math/sage/sage-src.nix | 17 +++++++++++++----
- 2 files changed, 14 insertions(+), 13 deletions(-)
+ pkgs/applications/science/math/sage/sage-src.nix     |  6 ++++++
+ .../libraries/science/math/lcalc/default.nix         | 12 ++++++++++++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
-index 712b127cf191..7caec03c03a8 100644
---- a/pkgs/applications/science/math/sage/default.nix
-+++ b/pkgs/applications/science/math/sage/default.nix
-@@ -156,15 +156,7 @@ let
-   # https://trac.sagemath.org/ticket/22191
-   ecl = nixpkgs.ecl_16_1_2;
- 
--  # sage currently uses an unreleased version of pari
--  # https://trac.sagemath.org/ticket/25567
--  pari = (nixpkgs.pari.override { withThread = false; }).overrideAttrs (attrs: rec {
--    version = "2.10-1280-g88fb5b3"; # on update remove pari-stackwarn patch from `sage-src.nix`
--    src = fetchurl {
--      url = "mirror://sageupstream/pari/pari-${version}.tar.gz";
--      sha256 = "19gbsm8jqq3hraanbmsvzkbh88iwlqbckzbnga3y76r7k42akn7m";
--    };
--  });
-+  pari = nixpkgs.pari.override { withThread = false; };
- in
-   python.pkgs.sage-wrapper // {
-     doc = python.pkgs.sagedoc;
 diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 56723be9a8e9..44a0c22d2b3f 100644
+index 44a0c22d2b3f..c18adc7fae9e 100644
 --- a/pkgs/applications/science/math/sage/sage-src.nix
 +++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -53,10 +53,6 @@ stdenv.mkDerivation rec {
-       sha256 = "1k3afq3qlzmgqwx6rzs5wv153vv9dsf5rk8pi61g57l3r3npbjmc";
-     })
- 
--    # Pari upstream has since accepted a patch, so this patch won't be necessary once sage updates pari.
--    # https://trac.sagemath.org/ticket/25312
--    ./patches/pari-stackwarn.patch
--
-     # https://trac.sagemath.org/ticket/25345
-     # (upstream patch doesn't apply on 8.2 source)
-     ./patches/dochtml-optional.patch
-@@ -87,6 +83,7 @@ stdenv.mkDerivation rec {
- 
-     # New glpk version has new warnings, filter those out until upstream sage has found a solution
-     # https://trac.sagemath.org/ticket/24824
-+    ./patches/pari-stackwarn.patch # not actually necessary since tha pari upgrade, but necessary for the glpk patch to apply
-     (fetchpatch {
-       url = "https://salsa.debian.org/science-team/sagemath/raw/58bbba93a807ca2933ca317501d093a1bb4b84db/debian/patches/dt-version-glpk-4.65-ignore-warnings.patch";
-       sha256 = "0b9293v73wb4x13wv5zwyjgclc01zn16msccfzzi6znswklgvddp";
-@@ -102,6 +99,18 @@ stdenv.mkDerivation rec {
- 
-     # https://trac.sagemath.org/ticket/24735
-     ./patches/singular-4.1.1p2.patch
+@@ -110,6 +110,12 @@ stdenv.mkDerivation rec {
+       name = "pari-2.11.0.patch";
+       url = "https://git.sagemath.org/sage.git/patch/?id=7af4748cab37d651eaa88be501db88f4a5ffc584";
+       sha256 = "13f740ly3c19gcmhjngiycvmc3mcfj61y00i6jv0wmfgpm2z3ank";
 +
-+    # https://trac.sagemath.org/ticket/25567 and dependency #25635
++    # ntl upgrade
 +    (fetchpatch {
-+      name = "pari-upgrade-dependency.patch";
-+      url = "https://git.sagemath.org/sage.git/patch/?id=6995e7cae1b3476ad0145f8dfc897cf91f0c3c4d";
-+      sha256 = "1dvhabl1c9pwd9xkjvbjjg15mvb14b24p1f3cby1mlqk34d4lrs6";
-+    })
++      name = "lcalc-c++11.patch";
++      url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/sagemath-lcalc-c++11.patch?h=packages/sagemath&id=0e31ae526ab7c6b5c0bfacb3f8b1c4fd490035aa";
++      sha256 = "0p5wnvbx65i7cp0bjyaqgp4rly8xgnk12pqwaq3dqby0j2bk6ijb";
+     })
+   ];
+ 
+diff --git a/pkgs/development/libraries/science/math/lcalc/default.nix b/pkgs/development/libraries/science/math/lcalc/default.nix
+index 6bbd43b0c848..e55244b2a59f 100644
+--- a/pkgs/development/libraries/science/math/lcalc/default.nix
++++ b/pkgs/development/libraries/science/math/lcalc/default.nix
+@@ -57,6 +57,18 @@ stdenv.mkDerivation rec {
+ 
+     # based on gentoos makefile patch -- fix paths, adhere to flags
+     ./makefile.patch
++
++    # (fetchpatch {
++    #   name = "default-double.patch";
++    #   url = "https://github.com/dimpase/lcalc/pull/1/commits/0500c67b6aa1f492715591669f6647c8f7a3ea59.patch";
++    #   sha256 = "0dqwmxpm9wb53qbypsyfkgsvk2f8nf67sydphd4dkc2vw4yz6vla";
++    # })
++
 +    (fetchpatch {
-+      name = "pari-2.11.0.patch";
-+      url = "https://git.sagemath.org/sage.git/patch/?id=7af4748cab37d651eaa88be501db88f4a5ffc584";
-+      sha256 = "13f740ly3c19gcmhjngiycvmc3mcfj61y00i6jv0wmfgpm2z3ank";
++      name = "c++11.patch";
++      url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/lcalc-c++11.patch?h=packages/lcalc&id=3607b97df5a8c231191115b0cb5c62426b339e71";
++      sha256 = "1ccrl61lv2vvx8ggldq54m5d0n1iy6mym7qz0i8nj6yj0dshnpk3";
 +    })
    ];
  
-   patches = nixPatches ++ packageUpgradePatches ++ [
+   installFlags = [
