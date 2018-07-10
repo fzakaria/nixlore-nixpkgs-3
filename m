@@ -1,50 +1,143 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lambda-mod-zsh-theme: add hooks and patch shebangs
-Date: Tue, 10 Jul 2018 14:10:23 +0000
-Message-ID: <43282.patch.efc9511c1645@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/oh-my-zsh: add `customPkgs` option to allow multiple derivations for `ZSH_CUSTOM`
+Date: Tue, 10 Jul 2018 14:10:24 +0000
+Message-ID: <43282.patch.39b85451de2d@nixpkgs.nixlore.dev>
 In-Reply-To: <43282@nixpkgs.nixlore.dev>
 References: <43282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43282/commits/efc9511c1645b77227a9df140c9861c6e6b4faaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43282/commits/39b85451de2daa7927629dbac7b641becffc839e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures that no impurity exists due to implicitly depending
-on`/usr/bin/env`.
+If multiple third-party modules shall be used for `oh-my-zsh` it has to
+be possible to create another env which composes all the packages.
 
-It stores the theme into `$out/share/zsh/themes` to make it possible to
-find theme using `buildEnv` and remain consistent with other ZSH
-extensions.
+Now it can be done like this:
+
+```
+{ pkgs, ... }:
+{
+  programs.zsh.enable = true;
+  programs.zsh.ohMyZsh = {
+    enable = true;
+    customPkgs = with pkgs; [
+      lambda-mod-zsh-theme
+      nix-zsh-completions
+    ];
+    theme = "lambda-mod";
+    plugins = [ "nix" ];
+  };
+}
+```
+
+Please keep in mind that this is not compatible with
+`programs.zsh.ohMyZsh.custom`, only one of these options can be used
+ATM.
+
+Each package should store its outputs into
+`$out/share/zsh/<output-name>`. Completions (and ZSH-only) extensions
+should live in the `fpath` (`$out/share/zsh/site-functions`), plugins in
+`.../plugins` and themes in `.../themes` (please refer to
+fdb6bf6ed68c2f089ae6c729dfeaa3eddea2ce6a and 406d64aad162b3a4881747be4e24705fb5182573).
+
+All scripts in `customPkgs` will be linked together using `linkFarm` to
+provide a single directory for all scripts from all derivations in
+`customPkgs` as suggested in https://github.com/NixOS/nixpkgs/pull/43282#issuecomment-410396365.
 ---
- pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ nixos/modules/programs/zsh/oh-my-zsh.nix | 50 +++++++++++++++++++++---
+ 1 file changed, 45 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix b/pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix
-index 6dea51a487e9..c4d63bd27710 100644
---- a/pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix
-+++ b/pkgs/shells/zsh/lambda-mod-zsh-theme/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub }:
-+{ stdenv, fetchFromGitHub, zsh }:
+diff --git a/nixos/modules/programs/zsh/oh-my-zsh.nix b/nixos/modules/programs/zsh/oh-my-zsh.nix
+index b995d390b279..8435e0eb9f0f 100644
+--- a/nixos/modules/programs/zsh/oh-my-zsh.nix
++++ b/nixos/modules/programs/zsh/oh-my-zsh.nix
+@@ -3,7 +3,30 @@
+ with lib;
  
- stdenv.mkDerivation {
-   name = "lambda-mod-zsh-theme-unstable-2017-10-08";
-@@ -10,9 +10,13 @@ stdenv.mkDerivation {
-     rev = "61c373c8aa5556d51522290b82ad44e7166bced1";
-   };
- 
-+  buildInputs = [ zsh ];
+ let
 +
-   installPhase = ''
--    mkdir -p $out/share/themes
--    cp lambda-mod.zsh-theme $out/share/themes
-+    chmod +x lambda-mod.zsh-theme # only executable scripts are found by `patchShebangs`
-+    patchShebangs .
+   cfg = config.programs.zsh.ohMyZsh;
 +
-+    install -Dm0644 lambda-mod.zsh-theme $out/share/zsh/themes/lambda-mod.zsh-theme
-   '';
++  mkLinkFarmEntry = name: dir:
++    let
++      env = pkgs.buildEnv {
++        name = "zsh-${name}-env";
++        paths = cfg.customPkgs;
++        pathsToLink = "/share/zsh/${dir}";
++      };
++    in
++      { inherit name; path = "${env}/share/zsh/${dir}"; };
++
++  mkLinkFarmEntry' = name: mkLinkFarmEntry name name;
++
++  custom =
++    if cfg.custom != null then cfg.custom
++    else if length cfg.customPkgs == 0 then null
++    else pkgs.linkFarm "oh-my-zsh-custom" [
++      (mkLinkFarmEntry' "themes")
++      (mkLinkFarmEntry "completions" "site-functions")
++      (mkLinkFarmEntry' "plugins")
++    ];
++
+ in
+   {
+     options = {
+@@ -34,10 +57,19 @@ in
+         };
  
-   meta = with stdenv.lib; {
+         custom = mkOption {
+-          default = "";
+-          type = types.str;
++          default = null;
++          type = with types; nullOr str;
+           description = ''
+             Path to a custom oh-my-zsh package to override config of oh-my-zsh.
++            (Can't be used along with `customPkgs`).
++          '';
++        };
++
++        customPkgs = mkOption {
++          default = [];
++          type = types.listOf types.package;
++          description = ''
++            List of custom packages that should be loaded into `oh-my-zsh`.
+           '';
+         };
+ 
+@@ -67,7 +99,7 @@ in
+ 
+       environment.systemPackages = [ cfg.package ];
+ 
+-      programs.zsh.interactiveShellInit = with builtins; ''
++      programs.zsh.interactiveShellInit = ''
+         # oh-my-zsh configuration generated by NixOS
+         export ZSH=${cfg.package}/share/oh-my-zsh
+ 
+@@ -75,8 +107,8 @@ in
+           "plugins=(${concatStringsSep " " cfg.plugins})"
+         }
+ 
+-        ${optionalString (stringLength(cfg.custom) > 0)
+-          "ZSH_CUSTOM=\"${cfg.custom}\""
++        ${optionalString (custom != null)
++          "ZSH_CUSTOM=\"${custom}\""
+         }
+ 
+         ${optionalString (stringLength(cfg.theme) > 0)
+@@ -92,5 +124,13 @@ in
+ 
+         source $ZSH/oh-my-zsh.sh
+       '';
++
++      assertions = [
++        {
++          assertion = cfg.custom != null -> cfg.customPkgs == [];
++          message = "If `cfg.custom` is set for `ZSH_CUSTOM`, `customPkgs` can't be used!";
++        }
++      ];
++
+     };
+   }
