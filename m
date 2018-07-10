@@ -1,41 +1,48 @@
-From: "iimog" <iimog@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error installing rPackages.rhdf5
-Date: Tue, 10 Jul 2018 14:37:37 +0000
-Message-ID: <43285@nixpkgs.nixlore.dev>
+Subject: Firefox: different behavior compared to Ubuntu and Windows regarding CSS Object Model
+Date: Tue, 10 Jul 2018 14:37:59 +0000
+Message-ID: <43286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43285
-X-GitHub-Login: iimog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43286
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Installation of `rPackages.rhdf5` fails using the current `master` branch of `NixOS/nixpkgs` (18.03-beta-14687-g2698bb461fe).
+The page at http://databrary.github.io/databrary/hlint.html is a HTML report that has clickable filters on the sidebar. Those filters work on Firefox 61 on both Windows and Ubuntu 16.04, but they don't work for me on NixOS 17.09. For more details, see https://github.com/ndmitchell/hlint/issues/511.
 
 ### Steps to reproduce
-```
-nix-build -E 'with import <nixpkgs> {}; rWrapper.override { packages = [rPackages.rhdf5]; }';
-```
-This error is very similar to #42878. Again the relevant error is:
-```
-./config.status: line 1686: /bin/mv: No such file or directory
-```
-Apparently, `rhdf5` was updated from `2.22.0` to `2.25.4` in `nixpkgs`. This version does no longer compile its own version of `libhdf5`. Instead it relies on `rPackages.Rhdf5lib` to do that. So the patch from #42879 basically remains the same but has to be applied to `rPackages.Rhdf5lib` instead of `rPackages.rhdf5`.
 
-I'll prepare a pull request for that.
+1. Visit http://databrary.github.io/databrary/hlint.html
+2. Click on one of the filters in the sidebar
+3. Observe that the main content doesn't change
+4. See this error in the console:
+![image](https://user-images.githubusercontent.com/538538/42516897-91611f1c-842c-11e8-8320-65da723ecc06.png)
+5. Try the same in Chromium: everything works.
+6. See the reports in hlint#511 of success on different OSs
+
+That error as text:
+
+    SecurityError: The operation is insecure. hlint.html:21
+      deleteRules http://databrary.github.io/databrary/hlint.html:21:9
+      show        http://databrary.github.io/databrary/hlint.html:46:13
+      <anonymous> javascript:show('hint4'):1:1
 
 ## Technical details
 
+See https://github.com/ndmitchell/hlint/issues/511 for more details. I believe this error has to do with CSSOM and CORS, though any further wisdom is beyond me.
+
  - system: `"x86_64-linux"`
- - host os: `Linux 4.14.46, NixOS, 18.03.132545.c40fdcd26c2 (Impala)`
+ - host os: `Linux 4.9.86, NixOS, 17.09.3263.9e1d8b74706 (Hummingbird)`
  - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.2`
- - channels(root): `"nixos-18.03.132545.c40fdcd26c2"`
- - channels(user): `"nixpkgs-18.09pre144939.14a9ca27e69"`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(root): `"nixos-17.09.3263.9e1d8b74706"`
+ - channels(b): `"unstable-18.09pre145524.2a8a5533d18"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/43285
+GitHub: https://github.com/NixOS/nixpkgs/issues/43286
