@@ -1,31 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nunezfrnc" <nunezfrnc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odpic: 2.4.0 -> 2.4.2
-Date: Tue, 10 Jul 2018 17:53:30 +0000
-Message-ID: <43295.c403911012@nixpkgs.nixlore.dev>
-In-Reply-To: <43295@nixpkgs.nixlore.dev>
-References: <43295@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice ignores /etc/libreoffice/sofficerc
+Date: Tue, 10 Jul 2018 17:53:31 +0000
+Message-ID: <43099.c403911021@nixpkgs.nixlore.dev>
+In-Reply-To: <43099@nixpkgs.nixlore.dev>
+References: <43099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43295#issuecomment-403911012
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43099#issuecomment-403911021
+X-GitHub-Login: nunezfrnc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43295&attempt_id=61090975-66d1-4dfa-a78a-723c54484071)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: odpic
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+![deepinscreenshot_select-area_20180710125131](https://user-images.githubusercontent.com/33178038/42528096-1719dfbe-8440-11e8-8a6e-19bd5320b532.png)
+Can somebody help me showing me the default code that goes in there, I got a corrupted start of the program and need to repair it
