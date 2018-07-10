@@ -1,22 +1,19 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-deps: init at 2018-05-31
-Date: Tue, 10 Jul 2018 04:34:01 +0000
-Message-ID: <43018.c403697298@nixpkgs.nixlore.dev>
-In-Reply-To: <43018@nixpkgs.nixlore.dev>
-References: <43018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcv-rack: Init at 0.6.2b
+Date: Tue, 10 Jul 2018 06:25:08 +0000
+Message-ID: <42679.c403714265@nixpkgs.nixlore.dev>
+In-Reply-To: <42679@nixpkgs.nixlore.dev>
+References: <42679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43018#issuecomment-403697298
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42679#issuecomment-403714265
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`enableNixHacks` does two things:
+@Infinisil Mhh, is your main system on the 18.03 stable channel and have you build Rack against master? I could be related to https://github.com/NixOS/nixpkgs/pull/42679#issuecomment-400852126 in that case. What graphics driver are you using? With nvidia and intel I get errors related to OpenGL libs.
 
-1. Makes Bazel assume the external workspaces are up to date by disabling the marker check.
-2. Makes Bazel propagate environment variables by disabling environment sandboxing.
+Can you please run Rack with `-d` and post the output?
 
-In this case neither was necessary, the external workspaces are up to date and pass the check, and the scala compilation does not use any environment variables from outside.
-
-Before this PR the only derivation using `buildBazelPackage` was tensorflow, which is why the hacks weren't parametrised. It's possible once we build tensorflow from source without the wheel that derivation won't need the hacks at all.
+Edit: It now even works on master on my 18.03 system... oO
