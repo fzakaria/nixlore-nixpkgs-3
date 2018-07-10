@@ -1,59 +1,97 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] lcalc: apply c++11 patch
-Date: Tue, 10 Jul 2018 13:02:50 +0000
-Message-ID: <43281.patch.e550e5d0c745@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] sage: don't pin ntl
+Date: Tue, 10 Jul 2018 13:02:51 +0000
+Message-ID: <43281.patch.834a24e0ff8c@nixpkgs.nixlore.dev>
 In-Reply-To: <43281@nixpkgs.nixlore.dev>
 References: <43281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43281/commits/e550e5d0c7455a76acacddd8ef284aa41d02effc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43281/commits/834a24e0ff8c18b773879b79c1c5e30f518a79b0
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Now possible because of the lcalc c++11 patch.
 ---
- pkgs/applications/science/math/sage/sage-src.nix     |  6 ++++++
- .../libraries/science/math/lcalc/default.nix         | 12 ++++++++++++
- 2 files changed, 18 insertions(+)
+ .../science/math/sage/default.nix             | 25 ++++++-------------
+ .../science/math/sage/sage-src.nix            |  1 +
+ 2 files changed, 8 insertions(+), 18 deletions(-)
 
+diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
+index 7caec03c03a8..712c5fe86224 100644
+--- a/pkgs/applications/science/math/sage/default.nix
++++ b/pkgs/applications/science/math/sage/default.nix
+@@ -24,7 +24,7 @@ let
+       pybrial = self.callPackage ./pybrial.nix {};
+ 
+       sagelib = self.callPackage ./sagelib.nix {
+-        inherit flint ecl pari eclib ntl arb;
++        inherit flint ecl pari eclib arb;
+         inherit sage-src openblas-blas-pc openblas-cblas-pc openblas-lapack-pc pynac singular;
+         linbox = nixpkgs.linbox.override { withSage = true; };
+       };
+@@ -45,13 +45,13 @@ let
+       };
+ 
+       sage-env = self.callPackage ./sage-env.nix {
+-        inherit sage-src python rWrapper openblas-cblas-pc ecl singular eclib pari palp flint pynac pythonEnv giac ntl;
++        inherit sage-src python rWrapper openblas-cblas-pc ecl singular eclib pari palp flint pynac pythonEnv;
+         pkg-config = nixpkgs.pkgconfig; # not to confuse with pythonPackages.pkgconfig
+       };
+ 
+       sage-with-env = self.callPackage ./sage-with-env.nix {
+-        inherit pari eclib pythonEnv ntl;
+-        inherit sage-src openblas-blas-pc openblas-cblas-pc openblas-lapack-pc pynac singular giac;
++        inherit pari eclib pythonEnv;
++        inherit sage-src openblas-blas-pc openblas-cblas-pc openblas-lapack-pc pynac singular;
+         pkg-config = nixpkgs.pkgconfig; # not to confuse with pythonPackages.pkgconfig
+         three = nodePackages_8_x.three;
+       };
+@@ -106,31 +106,20 @@ let
+     });
+   };
+ 
+-  # https://trac.sagemath.org/ticket/25532
+-  ntl = nixpkgs.ntl.overrideAttrs (oldAttrs: rec {
+-    name = "ntl-10.5.0";
+-    sourceRoot = "${name}/src";
+-    src = fetchurl {
+-      url = "http://www.shoup.net/ntl/${name}.tar.gz";
+-      sha256 = "1lmldaldgfr2b2a6585m3np5ds8bq1bis2s1ajycjm49vp4kc2xr";
+-    };
+-  });
+-
+-  giac = nixpkgs.giac.override { inherit ntl; };
+   arb = nixpkgs.arb.override { inherit flint; };
+ 
+-  singular = nixpkgs.singular.override { inherit ntl flint; };
++  singular = nixpkgs.singular.override { inherit flint; };
+ 
+   # *not* to confuse with the python package "pynac"
+   pynac = nixpkgs.pynac.override { inherit singular flint; };
+ 
+-  eclib = nixpkgs.eclib.override { inherit pari ntl; };
++  eclib = nixpkgs.eclib.override { inherit pari; };
+ 
+   # With openblas (64 bit), the tests fail the same way as when sage is build with
+   # openblas instead of openblasCompat. Apparently other packages somehow use flints
+   # blas when it is available. Alternative would be to override flint to use
+   # openblasCompat.
+-  flint = nixpkgs.flint.override { withBlas = false; inherit ntl; };
++  flint = nixpkgs.flint.override { withBlas = false; };
+ 
+   # Multiple palp dimensions need to be available and sage expects them all to be
+   # in the same folder.
 diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 44a0c22d2b3f..c18adc7fae9e 100644
+index c18adc7fae9e..e027dccf0fc7 100644
 --- a/pkgs/applications/science/math/sage/sage-src.nix
 +++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -110,6 +110,12 @@ stdenv.mkDerivation rec {
+@@ -110,6 +110,7 @@ stdenv.mkDerivation rec {
        name = "pari-2.11.0.patch";
        url = "https://git.sagemath.org/sage.git/patch/?id=7af4748cab37d651eaa88be501db88f4a5ffc584";
        sha256 = "13f740ly3c19gcmhjngiycvmc3mcfj61y00i6jv0wmfgpm2z3ank";
-+
-+    # ntl upgrade
-+    (fetchpatch {
-+      name = "lcalc-c++11.patch";
-+      url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/sagemath-lcalc-c++11.patch?h=packages/sagemath&id=0e31ae526ab7c6b5c0bfacb3f8b1c4fd490035aa";
-+      sha256 = "0p5wnvbx65i7cp0bjyaqgp4rly8xgnk12pqwaq3dqby0j2bk6ijb";
-     })
-   ];
- 
-diff --git a/pkgs/development/libraries/science/math/lcalc/default.nix b/pkgs/development/libraries/science/math/lcalc/default.nix
-index 6bbd43b0c848..e55244b2a59f 100644
---- a/pkgs/development/libraries/science/math/lcalc/default.nix
-+++ b/pkgs/development/libraries/science/math/lcalc/default.nix
-@@ -57,6 +57,18 @@ stdenv.mkDerivation rec {
- 
-     # based on gentoos makefile patch -- fix paths, adhere to flags
-     ./makefile.patch
-+
-+    # (fetchpatch {
-+    #   name = "default-double.patch";
-+    #   url = "https://github.com/dimpase/lcalc/pull/1/commits/0500c67b6aa1f492715591669f6647c8f7a3ea59.patch";
-+    #   sha256 = "0dqwmxpm9wb53qbypsyfkgsvk2f8nf67sydphd4dkc2vw4yz6vla";
-+    # })
-+
-+    (fetchpatch {
-+      name = "c++11.patch";
-+      url = "https://git.archlinux.org/svntogit/community.git/plain/trunk/lcalc-c++11.patch?h=packages/lcalc&id=3607b97df5a8c231191115b0cb5c62426b339e71";
-+      sha256 = "1ccrl61lv2vvx8ggldq54m5d0n1iy6mym7qz0i8nj6yj0dshnpk3";
 +    })
-   ];
  
-   installFlags = [
+     # ntl upgrade
+     (fetchpatch {
