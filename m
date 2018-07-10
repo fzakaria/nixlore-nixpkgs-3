@@ -1,15 +1,18 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Networking broken on EC2 t2 instances
-Date: Tue, 10 Jul 2018 13:44:07 +0000
-Message-ID: <42755.closed.1531230247@nixpkgs.nixlore.dev>
-In-Reply-To: <42755@nixpkgs.nixlore.dev>
-References: <42755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel: 0.13.0 -> 0.15.0
+Date: Tue, 10 Jul 2018 18:33:59 +0000
+Message-ID: <42735.c403923236@nixpkgs.nixlore.dev>
+In-Reply-To: <42735@nixpkgs.nixlore.dev>
+References: <42735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42755
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42735#issuecomment-403923236
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Okay, this small patch makes bazel fail before it starts the build in case there’s still dependencies missing.
+
+`tools/cpp/cc_configure` and a few others reference a project called `@bazel_tools`, which doesn’t seem to be mentioned in the `WORKSPACE` file, so perhaps this is an oversight of upstream.
+Will try to fix this tomorrow.
