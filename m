@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: 0.6.2 -> 0.6.4
-Date: Tue, 10 Jul 2018 17:20:29 +0000
-Message-ID: <43291.c403900963@nixpkgs.nixlore.dev>
-In-Reply-To: <43291@nixpkgs.nixlore.dev>
-References: <43291@nixpkgs.nixlore.dev>
+Subject: electron stopped to work on nixos-unstable
+Date: Tue, 10 Jul 2018 17:23:46 +0000
+Message-ID: <43297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43291#issuecomment-403900963
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43297
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43291&attempt_id=3c4d1e85-672e-46ad-bfe1-3e9255da6ec5)
+## Issue description
 
-Attempted: julia
+On nixos-unstable
+`electron: error while loading shared libraries: libgtk-x11-2.0.so.0: cannot open shared object file: No such file or directory`
 
-Partial log (click to expand)
-```
-strings/util.jl
-strings/io.jl
-strings/utf8proc.jl
-parse.jl
-shell.jl
-regex.jl
-pcre.jl
-show.jl
-building of '/nix/store/ddy577rvjibvkna7zb14hwihx8in88hw-julia-0.6.4.drv' timed out after 3600 seconds
-error: build of '/nix/store/ddy577rvjibvkna7zb14hwihx8in88hw-julia-0.6.4.drv' failed
-```
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.17.4, NixOS, 18.09pre145504.784f543cb76 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43297
