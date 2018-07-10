@@ -1,55 +1,26 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pstoedit: patch to ensure gs-9.22 compatibilty
-Date: Tue, 10 Jul 2018 11:39:24 +0000
-Message-ID: <43280.patch.2a8b4261b669@nixpkgs.nixlore.dev>
-In-Reply-To: <43280@nixpkgs.nixlore.dev>
-References: <43280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] unixtools refactor
+Date: Tue, 10 Jul 2018 11:51:09 +0000
+Message-ID: <43259.rc201312696@nixpkgs.nixlore.dev>
+In-Reply-To: <43259.rc201072453@nixpkgs.nixlore.dev>
+References: <43259@nixpkgs.nixlore.dev> <43259.rc201072453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43280/commits/2a8b4261b66931cc78cf5555e5eaed3f2ae34692
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43259#discussion_r201312696
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/pstoedit/default.nix            |  5 +++++
- .../graphics/pstoedit/pstoedit-gs-9.22-compat.patch | 13 +++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/tools/graphics/pstoedit/pstoedit-gs-9.22-compat.patch
+> diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+> @@ -1,4 +1,10 @@
+> -{ lib, stdenv, fetchurl, ncurses, pkgconfig }:
+> +{ lib, stdenv, fetchurl, ncurses, pkgconfig
+> +
+> +# procps is mostly Linux-only. Most commands require a running Linux
+> +# system (or very similar like that found in Cygwin). The one
+> +# exception is ‘watch’ which is portable enough to run on pretty much
+> +# any UNIX-compatible system.
+> +, watchOnly ? !(stdenv.isLinux || stdenv.isCygwin) }:
 
-diff --git a/pkgs/tools/graphics/pstoedit/default.nix b/pkgs/tools/graphics/pstoedit/default.nix
-index 623415a314b5..4f3e5271183d 100644
---- a/pkgs/tools/graphics/pstoedit/default.nix
-+++ b/pkgs/tools/graphics/pstoedit/default.nix
-@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
-     sha256 = "147jkgvm9n6mbkl6ndqnm9x74x5y9agbxkfwj0jrw6yxyhxx2cdd";
-   };
- 
-+  #
-+  # Turn on "-rdb" option (REALLYDELAYBIND) by default to ensure compatibility with gs-9.22
-+  #
-+  patches = [ ./pstoedit-gs-9.22-compat.patch  ];
-+
-   outputs = [ "out" "dev" ];
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ zlib ghostscript imagemagick plotutils gd libjpeg libwebp ]
-diff --git a/pkgs/tools/graphics/pstoedit/pstoedit-gs-9.22-compat.patch b/pkgs/tools/graphics/pstoedit/pstoedit-gs-9.22-compat.patch
-new file mode 100644
-index 000000000000..64fe805d5015
---- /dev/null
-+++ b/pkgs/tools/graphics/pstoedit/pstoedit-gs-9.22-compat.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/pstoeditoptions.h b/src/pstoeditoptions.h
-+index 7846883..0fb6a6f 100755
-+--- a/src/pstoeditoptions.h
-++++ b/src/pstoeditoptions.h
-+@@ -453,7 +453,7 @@ private:
-+ 		"Later versions of Ghostscript will probably support -dDELAYBIND again. "
-+ 		"But also in that case the security risk remains. So be careful with what "
-+ 		"files you process with pstoedit and Ghostscript.",
-+-		false),	//
-++		true),	//
-+ #endif
-+ 	pagetoextract		(true, "-page","page number",g_t,"extract a specific page: 0 means all pages",
-+ 		"Select a single page from a multi-page PostScript or PDF file.",
+Another approach might be to have to version of procps-ng: watch only and everything but watch. That would reduce the amount of condition switches.
