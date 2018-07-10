@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitebox-tools: init at 0.9.0
-Date: Tue, 10 Jul 2018 15:35:05 +0000
-Message-ID: <43218.c403867115@nixpkgs.nixlore.dev>
-In-Reply-To: <43218@nixpkgs.nixlore.dev>
-References: <43218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.312 -> 0.313
+Date: Tue, 10 Jul 2018 15:39:34 +0000
+Message-ID: <43195.merged.1531237174@nixpkgs.nixlore.dev>
+In-Reply-To: <43195@nixpkgs.nixlore.dev>
+References: <43195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43218#issuecomment-403867115
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43195
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43218&attempt_id=12631763-7818-4957-a9a3-b25616716491)
-
-Attempted: whitebox-tools
-
-Partial log (click to expand)
-```
-
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0
-shrinking /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0/bin/whitebox_tools
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0/bin
-patching script interpreter paths in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0
-checking for references to /build in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0...
-/nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0
-```
+Merged into master as 048133b52bb9ba51d7ab656957eb8fac016c69f4.
