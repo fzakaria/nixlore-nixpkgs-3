@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Port nixos/dnscrypt-proxy to dnscrypt-proxy2
-Date: Tue, 10 Jul 2018 22:36:04 +0000
-Message-ID: <43298.c403987774@nixpkgs.nixlore.dev>
-In-Reply-To: <43298@nixpkgs.nixlore.dev>
-References: <43298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Typo in nixos/tests/taskserver.nix
+Date: Tue, 10 Jul 2018 22:36:13 +0000
+Message-ID: <43284.c403987814@nixpkgs.nixlore.dev>
+In-Reply-To: <43284@nixpkgs.nixlore.dev>
+References: <43284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43298#issuecomment-403987774
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43284#issuecomment-403987814
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to just copy over https://github.com/serokell/serokell-public-overlay/blob/public/modules/services/dnscrypt-proxy2.nix.
+FYI: Fixed eval error of this test in 7ac794f8780f4c35221763de6a425a07004515f2. The fix is independent of this PR.
