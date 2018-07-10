@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Typo in nixos/tests/taskserver.nix
-Date: Tue, 10 Jul 2018 15:05:47 +0000
-Message-ID: <43284.c403856405@nixpkgs.nixlore.dev>
-In-Reply-To: <43284@nixpkgs.nixlore.dev>
-References: <43284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone-cli: add package
+Date: Tue, 10 Jul 2018 15:06:20 +0000
+Message-ID: <43244.c403856616@nixpkgs.nixlore.dev>
+In-Reply-To: <43244@nixpkgs.nixlore.dev>
+References: <43244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43284#issuecomment-403856405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43244#issuecomment-403856616
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43284&attempt_id=6268cda6-23e9-40d3-bb3e-f25016392c79)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43244&attempt_id=3afad78b-ae8f-452f-b578-28be4665b2df)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.taskserver
+Attempted: drone-cli
 
 Partial log (click to expand)
 ```
-while evaluating anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/lists.nix:104:41, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:324:17:
-while evaluating anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:324:28, called from undefined position:
-while evaluating 'dischargeProperties' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:392:25, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:325:62:
-while evaluating the attribute 'value' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:216:48:
-while evaluating the attribute 'config.subnetMask' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:200:46:
-while evaluating anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:75:45, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:200:54:
-while evaluating the attribute 'value' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:312:9:
-while evaluating the option `networking.interfaces.eth1.subnetMask':
-The option `networking.interfaces.eth1.subnetMask' is used but not defined.
-
+stripping (with command strip and flags -S) in /nix/store/1zl2libr26glaawqmp3h2fhqd0nlsh2v-drone-cli-0.8.6-bin/bin
+patching script interpreter paths in /nix/store/1zl2libr26glaawqmp3h2fhqd0nlsh2v-drone-cli-0.8.6-bin
+checking for references to /build in /nix/store/1zl2libr26glaawqmp3h2fhqd0nlsh2v-drone-cli-0.8.6-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/p62l98p9hjl5k0nxdxdp88xjxki7v6yx-drone-cli-0.8.6
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/p62l98p9hjl5k0nxdxdp88xjxki7v6yx-drone-cli-0.8.6
+/nix/store/p62l98p9hjl5k0nxdxdp88xjxki7v6yx-drone-cli-0.8.6/share/go/src/github.com/drone/drone-cli/.drone.sh: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
+/nix/store/p62l98p9hjl5k0nxdxdp88xjxki7v6yx-drone-cli-0.8.6/share/go/src/github.com/drone/drone-cli/vendor/github.com/docker/docker/hack/generate-authors.sh: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/p62l98p9hjl5k0nxdxdp88xjxki7v6yx-drone-cli-0.8.6...
+/nix/store/1zl2libr26glaawqmp3h2fhqd0nlsh2v-drone-cli-0.8.6-bin
 ```
