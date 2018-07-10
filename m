@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pulseeffects: init at 4.1.3
-Date: Tue, 10 Jul 2018 10:39:24 +0000
-Message-ID: <43236.c403778964@nixpkgs.nixlore.dev>
-In-Reply-To: <43236@nixpkgs.nixlore.dev>
-References: <43236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [18.03] linux-hardened: Adjust for Linux 4.17
+Date: Tue, 10 Jul 2018 10:40:49 +0000
+Message-ID: <43279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43236#issuecomment-403778964
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43279
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged as be382109ad01d0aa8660f2b19a20e345c86d246b
+###### Motivation for this change
+
+Backport hardened config fixes for Linux 4.17 as a consequence of #43235.
+
+cc @vcunat @samueldr @NeQuissimus 
+
+Checked that `linux_latest_hardened` builds with this locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43279
+base-commit: aec217852f228fd6f923c0d32b94d78dee4ae5dc
