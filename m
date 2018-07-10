@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VLC media player 2.2.8 Vulnerable to Arbitrary Code Execution (CVE-2018-11529)
-Date: Tue, 10 Jul 2018 21:51:25 +0000
-Message-ID: <43307.c403977685@nixpkgs.nixlore.dev>
-In-Reply-To: <43307@nixpkgs.nixlore.dev>
-References: <43307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitebox-tools: init at 0.9.0
+Date: Tue, 10 Jul 2018 21:53:54 +0000
+Message-ID: <43218.c403978274@nixpkgs.nixlore.dev>
+In-Reply-To: <43218@nixpkgs.nixlore.dev>
+References: <43218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43307#issuecomment-403977685
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43218#issuecomment-403978274
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems an issue only on the 18.03 branch.  Upgrading vlc to 3.0.3 would probably be easiest, but I wonder if that would be a too intrusive change (given the large numbering shift).
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43218&attempt_id=983bf5d2-6a8f-4389-90d0-8a2d04d5c5c6)
+
+Attempted: whitebox-tools
+
+Partial log (click to expand)
+```
+
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0
+shrinking /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0/bin/whitebox_tools
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0/bin
+patching script interpreter paths in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0
+checking for references to /build in /nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0...
+/nix/store/bqyzzfda84cfamsqm57pcxd0a4yqa8f1-whitebox_tools-0.9.0
+```
