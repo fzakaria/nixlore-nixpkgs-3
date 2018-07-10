@@ -1,43 +1,34 @@
-From: "Matthew Bauer" <matthew.bauer@obsidian.systems>
+From: "leviking" <leviking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] haskell: fix rts case
-Date: Tue, 10 Jul 2018 19:16:06 +0000
-Message-ID: <43300.patch.563b9e075496@nixpkgs.nixlore.dev>
-In-Reply-To: <43300@nixpkgs.nixlore.dev>
-References: <43300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logmein-hamachi 2.1.0.174 -> 2.1.0.198
+Date: Tue, 10 Jul 2018 19:33:05 +0000
+Message-ID: <43301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43300/commits/563b9e0754965d1dac00e8775acb5eefaed85673
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43301
+X-GitHub-Login: leviking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Hamachi service dies on login due to incompatible Linux version, as per Hamachi forums, I downloaded a newer version.
 
-diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
-index 7ac455958f55..bdc247804843 100644
---- a/pkgs/development/haskell-modules/default.nix
-+++ b/pkgs/development/haskell-modules/default.nix
-@@ -26,13 +26,19 @@ let
-   # referencing GHC itself.
-   mkCoreLib = ghc: pkg: rec {
-     inherit (builtins.parseDrvName pkg) name;
--    value = pkgs.runCommand pkg {} ''
-+    value = pkgs.runCommand pkg (lib.optionalAttrs (name == "base") {
-+      propagatedBuildInputs = [ self.rts ];
-+    }) ''
-       install -D ${ghc}/lib/${ghc.name}/package.conf.d/${pkg}.conf \
-                  $out/lib/${ghc.name}/package.conf.d/${pkg}.conf
-       cp -r ${ghc}/lib/${ghc.name}/${pkg} $out/lib/${ghc.name}
-+      ${lib.optionalString (name == "rts")
-+            "cp -r ${ghc}/lib/${ghc.name}/include $out/lib/${ghc.name}"}
-       for conf in $out/lib/${ghc.name}/package.conf.d/*.conf; do
-         substituteInPlace $conf --replace ${ghc} $out
-       done
-+
-+      eval fixupPhase
-     '';
-   }; in builtins.listToAttrs (map (mkCoreLib ghc) (super.ghc.libraries or []));
- 
+###### Things done
+Just incremented version number to newest version and installed on my machine (with updating the hash)
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43301
+base-commit: 46cbd442e1f0cb7e07b22f50e74a1310c5885c39
