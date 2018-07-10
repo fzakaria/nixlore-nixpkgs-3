@@ -1,37 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc861: use llvm6 so we're using supported LLVM version
-Date: Tue, 10 Jul 2018 19:36:31 +0000
-Message-ID: <43303.patch.b95e7b195460@nixpkgs.nixlore.dev>
-In-Reply-To: <43303@nixpkgs.nixlore.dev>
-References: <43303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskell: Split boot libraries into individual outputs (take 2)
+Date: Tue, 10 Jul 2018 19:41:21 +0000
+Message-ID: <43070.c403942284@nixpkgs.nixlore.dev>
+In-Reply-To: <43070@nixpkgs.nixlore.dev>
+References: <43070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43303/commits/b95e7b1954601b63bc95187b890895f0274ff364
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43070#issuecomment-403942284
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise complains that LLVM version used is unsupported
-and that LLVM 6.0 is the only supported version.
+> If we fix the generic builder to actually only add Haskell dependencies to pkgdb, none of the boot packages will get there because, as you know, they are null-ed out.
 
-So, let's use it! :)
----
- pkgs/top-level/haskell-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index cb8135294b83..7836f71e2eae 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -75,8 +75,8 @@ in rec {
-     ghc861 = callPackage ../development/compilers/ghc/8.6.1.nix rec {
-       bootPkgs = packages.ghc822;
-       inherit (bootPkgs) alex happy hscolour;
--      buildLlvmPackages = buildPackages.llvmPackages_5;
--      llvmPackages = pkgs.llvmPackages_5;
-+      buildLlvmPackages = buildPackages.llvmPackages_6;
-+      llvmPackages = pkgs.llvmPackages_6;
-     };
-     ghcHEAD = callPackage ../development/compilers/ghc/head.nix rec {
-       bootPkgs = packages.ghc821Binary;
+Yes, this is true. From that point of view, an ideal solution would be to have a derivation per core library and to adapt the overrides to point to them (rather than `null`).
