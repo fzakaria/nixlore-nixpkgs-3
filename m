@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jlelse" <jlelse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [wip] Remove binary blobs
-Date: Tue, 10 Jul 2018 04:24:07 +0000
-Message-ID: <43263.c403696024@nixpkgs.nixlore.dev>
-In-Reply-To: <43263@nixpkgs.nixlore.dev>
-References: <43263@nixpkgs.nixlore.dev>
+Subject: Re: Is it possible to add / mount writable directory to package?
+Date: Tue, 10 Jul 2018 05:10:07 +0000
+Message-ID: <43251.c403702163@nixpkgs.nixlore.dev>
+In-Reply-To: <43251@nixpkgs.nixlore.dev>
+References: <43251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43263#issuecomment-403696024
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43251#issuecomment-403702163
+X-GitHub-Login: jlelse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, practically speaking, from time to time updating Firefox source build is a longer process than a binary release just because `nss` is a large-rebuild dependency.
+@orivej Seems so. I don't know why, but when I added the virtualbox and extension options, it worked fine in 18.03. But changing the channel to unstable and upgrading, the Extension Pack is ignored somehow. Also when choosing 4.17 kernel instead of the default one.
