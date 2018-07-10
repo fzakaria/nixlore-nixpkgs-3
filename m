@@ -1,27 +1,15 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperrogue: init at 10.4j
-Date: Tue, 10 Jul 2018 21:38:38 +0000
-Message-ID: <43302.rc201503859@nixpkgs.nixlore.dev>
-In-Reply-To: <43302.rc201500274@nixpkgs.nixlore.dev>
-References: <43302@nixpkgs.nixlore.dev> <43302.rc201500274@nixpkgs.nixlore.dev>
+Subject: Re: VLC media player 2.2.8 Vulnerable to Arbitrary Code Execution (CVE-2018-11529)
+Date: Tue, 10 Jul 2018 21:51:25 +0000
+Message-ID: <43307.c403977685@nixpkgs.nixlore.dev>
+In-Reply-To: <43307@nixpkgs.nixlore.dev>
+References: <43307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43302#discussion_r201503859
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43307#issuecomment-403977685
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hyperrogue/default.nix b/pkgs/games/hyperrogue/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  };
-> +
-> +  CPPFLAGS = "-I${SDL.dev}/include/SDL";
-> +
-> +  buildInputs = [ autoreconfHook SDL SDL_ttf SDL_gfx SDL_mixer libpng glew];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "http://www.roguetemple.com/z/hyper/";
-
-done
+This seems an issue only on the 18.03 branch.  Upgrading vlc to 3.0.3 would probably be easiest, but I wonder if that would be a too intrusive change (given the large numbering shift).
