@@ -1,15 +1,24 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD does not build on unstable
-Date: Tue, 10 Jul 2018 20:54:10 +0000
-Message-ID: <43305.c403962401@nixpkgs.nixlore.dev>
-In-Reply-To: <43305@nixpkgs.nixlore.dev>
-References: <43305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [wip] haskell: add core libraries logic to remove need for global package db
+Date: Tue, 10 Jul 2018 20:57:59 +0000
+Message-ID: <43300.c403963526@nixpkgs.nixlore.dev>
+In-Reply-To: <43300@nixpkgs.nixlore.dev>
+References: <43300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43305#issuecomment-403962401
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43300#issuecomment-403963526
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yea... forgot the logs https://nix-cache.s3.amazonaws.com/log/257qaqccpdj89h2a7knaqvlwdkkafglw-freecad-0.17.drv
+This is currently blocked on an issue that I have been unable to debug:
+```
+Configuring hscolour-1.24.4...
+Dependency base <10: using base-4.12.0.0
+Dependency containers -any: using containers-0.6.0.1
+Dependency base <10: using base-4.12.0.0
+Dependency containers -any: using containers-0.6.0.1
+<command line>: unknown package: rts
+```
+It looks like it picks up base but not rts?
