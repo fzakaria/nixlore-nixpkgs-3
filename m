@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoofer: init at 1.3.2
-Date: Tue, 10 Jul 2018 21:05:41 +0000
-Message-ID: <43248.c403965689@nixpkgs.nixlore.dev>
-In-Reply-To: <43248@nixpkgs.nixlore.dev>
-References: <43248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kail: init at 0.6.0
+Date: Tue, 10 Jul 2018 21:05:58 +0000
+Message-ID: <43278.rc201494710@nixpkgs.nixlore.dev>
+In-Reply-To: <43278.patch.90c05e974f51@nixpkgs.nixlore.dev>
+References: <43278@nixpkgs.nixlore.dev> <43278.patch.90c05e974f51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43248#issuecomment-403965689
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43278#discussion_r201494710
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43248&attempt_id=f782ffdd-97b1-4181-80d7-e6f53776cb14)
+> diff --git a/pkgs/tools/networking/kail/default.nix b/pkgs/tools/networking/kail/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  # go get -u github.com/boz/kail
+> +  # cd $GOPATH/src/github.com/boz/kail
+> +  # dep init
+> +  # dep2nix
+> +  goDeps = ./deps.nix;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "kubernetes log viewer";
 
-Attempted: spoofer, spoofer-gui
-
-Partial log (click to expand)
-```
-shrinking /nix/store/02sjwdhy5bk5iak5cy17bxf41jgg86fv-spoofer-1.3.2/bin/spoofer-scheduler
-shrinking /nix/store/02sjwdhy5bk5iak5cy17bxf41jgg86fv-spoofer-1.3.2/bin/spoofer-cli
-shrinking /nix/store/02sjwdhy5bk5iak5cy17bxf41jgg86fv-spoofer-1.3.2/bin/spoofer-prober
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/02sjwdhy5bk5iak5cy17bxf41jgg86fv-spoofer-1.3.2/bin
-patching script interpreter paths in /nix/store/02sjwdhy5bk5iak5cy17bxf41jgg86fv-spoofer-1.3.2
-checking for references to /build in /nix/store/02sjwdhy5bk5iak5cy17bxf41jgg86fv-spoofer-1.3.2...
-postPatchMkspecs
-/nix/store/2rn1g8qw4nk4acjw3b0claqsdryy3k3r-spoofer-1.3.2
-/nix/store/02sjwdhy5bk5iak5cy17bxf41jgg86fv-spoofer-1.3.2
-```
+Could you capitalize the first letter of the desc?
