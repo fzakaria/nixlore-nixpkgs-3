@@ -1,38 +1,31 @@
-From: "Yuriy Taraday" <yorik.sar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] IPMIView: 2.13.0 -> 2.14.0
-Date: Wed, 11 Jul 2018 13:34:38 +0000
-Message-ID: <43356.patch.c6681c14611e@nixpkgs.nixlore.dev>
-In-Reply-To: <43356@nixpkgs.nixlore.dev>
-References: <43356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: 1.5.1 -> 1.5.2
+Date: Wed, 11 Jul 2018 13:34:58 +0000
+Message-ID: <43354.c404171263@nixpkgs.nixlore.dev>
+In-Reply-To: <43354@nixpkgs.nixlore.dev>
+References: <43354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43356/commits/c6681c14611e26a39d8192996471dd0db7dc08bb
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43354#issuecomment-404171263
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ipmiview/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43354&attempt_id=dbcb9331-612d-424c-bd9f-2c4fcc542488)
 
-diff --git a/pkgs/applications/misc/ipmiview/default.nix b/pkgs/applications/misc/ipmiview/default.nix
-index 638765840cb9..58fcd59a2b2f 100644
---- a/pkgs/applications/misc/ipmiview/default.nix
-+++ b/pkgs/applications/misc/ipmiview/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-    name = "IPMIView-${version}";
--   version = "2.13.0";
--   buildVersion = "170504";
-+   version = "2.14.0";
-+   buildVersion = "180213";
- 
-    src = fetchurl {
-     url = "ftp://ftp.supermicro.com/utility/IPMIView/Linux/IPMIView_${version}_build.${buildVersion}_bundleJRE_Linux_x64.tar.gz";
--    sha256 = "1hfw5g6lxg3vqg0nc3g2sv2h6bn8za35bxxms0ri0sgb9v3xg1y6";
-+    sha256 = "1wp22wm7smlsb25x0cck4p660cycfczxj381930crd1qrf68mw4h";
-   };
- 
-    buildInputs = [ patchelf makeWrapper ];
+The following builds were skipped because they don't evaluate on x86_64-darwin: conan
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
