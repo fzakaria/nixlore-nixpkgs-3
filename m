@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libndctl: 61.1 -> 61.2
-Date: Wed, 11 Jul 2018 09:35:21 +0000
-Message-ID: <43332.c404107584@nixpkgs.nixlore.dev>
-In-Reply-To: <43332@nixpkgs.nixlore.dev>
-References: <43332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olm: 2.2.1 -> 2.3.0
+Date: Wed, 11 Jul 2018 09:35:36 +0000
+Message-ID: <43329.c404107659@nixpkgs.nixlore.dev>
+In-Reply-To: <43329@nixpkgs.nixlore.dev>
+References: <43329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43332#issuecomment-404107584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43329#issuecomment-404107659
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43332&attempt_id=2d2ca164-96d4-4d4a-9472-767f375e1221)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43329&attempt_id=203b569a-7dd0-4c55-a8b2-8cc71d309426)
 
-Attempted: libndctl
+Attempted: olm
 
 Partial log (click to expand)
 ```
-gzipping man pages under /nix/store/zrd0lypdj31l31xkhbh2z4hh0ck52g3p-libndctl-61.2-man/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/zrd0lypdj31l31xkhbh2z4hh0ck52g3p-libndctl-61.2-man
-checking for references to /build in /nix/store/zrd0lypdj31l31xkhbh2z4hh0ck52g3p-libndctl-61.2-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/p638ddiqyribb1fz36bn4pnjjxsy3jbr-libndctl-61.2-dev
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/p638ddiqyribb1fz36bn4pnjjxsy3jbr-libndctl-61.2-dev/lib
-patching script interpreter paths in /nix/store/p638ddiqyribb1fz36bn4pnjjxsy3jbr-libndctl-61.2-dev
-checking for references to /build in /nix/store/p638ddiqyribb1fz36bn4pnjjxsy3jbr-libndctl-61.2-dev...
-/nix/store/c0kgja9bg18qqi7hi6af54z33fm3w2b4-libndctl-61.2
+ln -s libolm.so.2.3.0 /nix/store/7g5zglilwbs69mr54cf9c76751f9cikl-olm-2.3.0/lib/libolm.so.2
+ln -s libolm.so.2.3.0 /nix/store/7g5zglilwbs69mr54cf9c76751f9cikl-olm-2.3.0/lib/libolm.so
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/7g5zglilwbs69mr54cf9c76751f9cikl-olm-2.3.0
+shrinking /nix/store/7g5zglilwbs69mr54cf9c76751f9cikl-olm-2.3.0/lib/libolm.so.2.3.0
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7g5zglilwbs69mr54cf9c76751f9cikl-olm-2.3.0/lib
+patching script interpreter paths in /nix/store/7g5zglilwbs69mr54cf9c76751f9cikl-olm-2.3.0
+checking for references to /build in /nix/store/7g5zglilwbs69mr54cf9c76751f9cikl-olm-2.3.0...
+/nix/store/7g5zglilwbs69mr54cf9c76751f9cikl-olm-2.3.0
 ```
