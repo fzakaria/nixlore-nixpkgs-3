@@ -1,27 +1,27 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom is broken in master
-Date: Wed, 11 Jul 2018 08:15:56 +0000
-Message-ID: <40776.c404084542@nixpkgs.nixlore.dev>
-In-Reply-To: <40776@nixpkgs.nixlore.dev>
-References: <40776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.synergy: Use graphical target (fixes #9468)
+Date: Wed, 11 Jul 2018 14:18:11 +0000
+Message-ID: <40747.rc201707085@nixpkgs.nixlore.dev>
+In-Reply-To: <40747.rc199829294@nixpkgs.nixlore.dev>
+References: <40747@nixpkgs.nixlore.dev> <40747.rc199829294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40776#issuecomment-404084542
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40747#discussion_r201707085
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on @danbst's suggestion the following should allow everyone on Linux to run the latest Zoom on 18.03 (and presumably future versions) without any modifications.
-```
-#!/bin/sh
-# save in a file called zoom in e.g. ~/bin
+> diff --git a/nixos/modules/services/misc/synergy.nix b/nixos/modules/services/misc/synergy.nix
+> @@ -83,20 +83,20 @@ in
+> [...]
+>          serviceConfig.ExecStart = ''${pkgs.synergy}/bin/synergyc -f ${optionalString (cfgC.screenName != "") "-n ${cfgC.screenName}"} ${cfgC.serverAddress}'';
+>          serviceConfig.Restart = "on-failure";
+>        };
+>      })
+>      (mkIf cfgS.enable {
+> -      systemd.services."synergy-server" = {
+> -        after = [ "network.target" ];
+> +      systemd.user.services."synergy-server" = {
 
-# possibly change of remove these next three lines depending on your system
-driver=uvcvideo
-sudo rmmod "$driver"
-sudo modprobe "$driver" &&
-
-nix-env -i $(nix-build -E 'let pkgs = (import <nixpkgs> {config = {allowUnfree = true;};}); in with pkgs; zoom-us.overrideAttrs (sup: { src = (import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/master.tar.gz") {}).zoom-us.src;})') &&
-"${HOME}"/.nix-profile/bin/zoom-us
-```
+I believe this is all necessary, per #9468
