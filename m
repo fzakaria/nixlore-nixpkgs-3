@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x2goclient: 4.1.2.0 -> 4.1.2.1
-Date: Wed, 11 Jul 2018 04:38:39 +0000
-Message-ID: <43316.c404042808@nixpkgs.nixlore.dev>
-In-Reply-To: <43316@nixpkgs.nixlore.dev>
-References: <43316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.3.3.7 -> 0.3.3.8
+Date: Wed, 11 Jul 2018 04:43:16 +0000
+Message-ID: <43319.c404043394@nixpkgs.nixlore.dev>
+In-Reply-To: <43319@nixpkgs.nixlore.dev>
+References: <43319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43316#issuecomment-404042808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43319#issuecomment-404043394
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43316&attempt_id=dd7eec2a-134f-4e3c-91cd-41c442f7d8b0)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43319&attempt_id=1675c0ea-6fba-498f-a784-32fae2f4fa84)
 
-Attempted: x2goclient
+The following builds were skipped because they don't evaluate on x86_64-darwin: tor
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/m3pqxrs6pj9nd1dxcv081yfix404jyic-x2goclient-4.1.2.1
-shrinking /nix/store/m3pqxrs6pj9nd1dxcv081yfix404jyic-x2goclient-4.1.2.1/bin/.x2goclient-wrapped
-gzipping man pages under /nix/store/m3pqxrs6pj9nd1dxcv081yfix404jyic-x2goclient-4.1.2.1/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m3pqxrs6pj9nd1dxcv081yfix404jyic-x2goclient-4.1.2.1/bin
-patching script interpreter paths in /nix/store/m3pqxrs6pj9nd1dxcv081yfix404jyic-x2goclient-4.1.2.1
-checking for references to /build in /nix/store/m3pqxrs6pj9nd1dxcv081yfix404jyic-x2goclient-4.1.2.1...
-postPatchMkspecs
-/nix/store/m3pqxrs6pj9nd1dxcv081yfix404jyic-x2goclient-4.1.2.1
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
