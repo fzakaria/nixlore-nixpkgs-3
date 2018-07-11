@@ -1,23 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [wip] haskell: add core libraries logic to remove need for global package db
-Date: Wed, 11 Jul 2018 16:19:53 +0000
-Message-ID: <43300.c404228984@nixpkgs.nixlore.dev>
-In-Reply-To: <43300@nixpkgs.nixlore.dev>
-References: <43300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 1.8.1 -> 1.8.2
+Date: Wed, 11 Jul 2018 16:20:14 +0000
+Message-ID: <43342.c404229102@nixpkgs.nixlore.dev>
+In-Reply-To: <43342@nixpkgs.nixlore.dev>
+References: <43342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43300#issuecomment-404228984
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43342#issuecomment-404229102
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don’t see how this is an abuse TBH. The GHC build process is structured in such a way that it produces both the compiler and libraries for it to use and, furthermore, it is the only supported way of getting those libraries. What I mean is that some of the boot libraries can be then recompiled, but some of them just cannot be built outside of the ghc compilation process, and, AFAIU, this is exactly the purpose of multiple outputs.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43342&attempt_id=c9679bce-cd01-47fe-ae1e-5e3139047038)
 
-The original use case was for splitting up ```/include``` from ```/lib```. I don't think anyone has ever generated them from a variable list like this before. There's probably no technical reason why it can't be done, it is just a little bit unexpected. A lot of this can probably be solved by better tooling - I'm just not sure if we are ready for something like this. A lot of users are surprised when something like this doesn't work:
+Attempted: harfbuzz
 
+Partial log (click to expand)
 ```
-nix-env -iA ghc.base
+shrinking RPATHs of ELF executables and libraries in /nix/store/l48ahfrr72yi7av3ma6dh2kpki1riarv-harfbuzz-1.8.2-dev
+shrinking /nix/store/l48ahfrr72yi7av3ma6dh2kpki1riarv-harfbuzz-1.8.2-dev/bin/hb-shape
+shrinking /nix/store/l48ahfrr72yi7av3ma6dh2kpki1riarv-harfbuzz-1.8.2-dev/bin/hb-subset
+shrinking /nix/store/l48ahfrr72yi7av3ma6dh2kpki1riarv-harfbuzz-1.8.2-dev/bin/hb-view
+shrinking /nix/store/l48ahfrr72yi7av3ma6dh2kpki1riarv-harfbuzz-1.8.2-dev/bin/hb-ot-shape-closure
+strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/l48ahfrr72yi7av3ma6dh2kpki1riarv-harfbuzz-1.8.2-dev/lib  /nix/store/l48ahfrr72yi7av3ma6dh2kpki1riarv-harfbuzz-1.8.2-dev/bin
+patching script interpreter paths in /nix/store/l48ahfrr72yi7av3ma6dh2kpki1riarv-harfbuzz-1.8.2-dev
+checking for references to /build in /nix/store/l48ahfrr72yi7av3ma6dh2kpki1riarv-harfbuzz-1.8.2-dev...
+/nix/store/wprj8rizmidjkj5bd5kdq2zpg10ynfj2-harfbuzz-1.8.2
 ```
-
-(just ghc.out is installed IIRC)
