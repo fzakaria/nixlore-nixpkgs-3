@@ -1,21 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoom GUI is not shown
-Date: Wed, 11 Jul 2018 19:52:21 +0000
-Message-ID: <43350.c404289860@nixpkgs.nixlore.dev>
-In-Reply-To: <43350@nixpkgs.nixlore.dev>
-References: <43350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heptio-ark: 0.7.1 -> 0.9.0
+Date: Wed, 11 Jul 2018 19:54:45 +0000
+Message-ID: <43381.c404290526@nixpkgs.nixlore.dev>
+In-Reply-To: <43381@nixpkgs.nixlore.dev>
+References: <43381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43350#issuecomment-404289860
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43381#issuecomment-404290526
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your efforts, but when writing a command can you (and everyone else) please be complete? I had time to quickly confirm what you wanted to say, but here I am telling you that it is not a valid test case.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43381&attempt_id=b0480f1d-a842-4174-bddb-2b1fd6853bd2)
 
-```
-error: Package ‘zoom-us-2.2.128200.0702’ in /nix/store/442xsjbqwld3dmddbjm0303xvlg4l3dg-master.tar.gz/pkgs/applications/networking/instant-messengers/zoom-us/default.nix:94 has an unfree license (‘unfree’), refusing to evaluate.
-```
+Attempted: heptio-ark
 
-I wrote an example of a complete command in closed thread with zoom in the title started by myself, so it's not like I don't practice this myself.
+Partial log (click to expand)
+```
+shrinking /nix/store/522zcy04pian6ykqivpmvl7mpv3qamji-heptio-ark-0.9.0-bin/bin/ark-restic-restore-helper
+cannot find section .dynamic
+shrinking /nix/store/522zcy04pian6ykqivpmvl7mpv3qamji-heptio-ark-0.9.0-bin/bin/ark
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/522zcy04pian6ykqivpmvl7mpv3qamji-heptio-ark-0.9.0-bin/bin
+patching script interpreter paths in /nix/store/522zcy04pian6ykqivpmvl7mpv3qamji-heptio-ark-0.9.0-bin
+checking for references to /build in /nix/store/522zcy04pian6ykqivpmvl7mpv3qamji-heptio-ark-0.9.0-bin...
+cannot find section .dynamic
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+/nix/store/522zcy04pian6ykqivpmvl7mpv3qamji-heptio-ark-0.9.0-bin
+```
