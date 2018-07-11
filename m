@@ -1,40 +1,29 @@
-From: "Maximilian Bode" <maximilian.bode@tngtech.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heptio-ark: 0.7.1 -> 0.9.0
-Date: Wed, 11 Jul 2018 19:34:08 +0000
-Message-ID: <43381.patch.1d70c50ff7c5@nixpkgs.nixlore.dev>
-In-Reply-To: <43381@nixpkgs.nixlore.dev>
-References: <43381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mesa: free up floating point textures (patents expired), 8.1.2 -> 8.1.4
+Date: Wed, 11 Jul 2018 19:34:38 +0000
+Message-ID: <43378.c404285388@nixpkgs.nixlore.dev>
+In-Reply-To: <43378@nixpkgs.nixlore.dev>
+References: <43378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43381/commits/1d70c50ff7c567278de79496e1162920adf8b01c
-X-GitHub-Login: mbode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43378#issuecomment-404285388
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/heptio-ark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/heptio-ark/default.nix b/pkgs/applications/networking/cluster/heptio-ark/default.nix
-index d24c307fcce5..1860874c436c 100644
---- a/pkgs/applications/networking/cluster/heptio-ark/default.nix
-+++ b/pkgs/applications/networking/cluster/heptio-ark/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "heptio-ark-${version}";
--  version = "0.7.1";
-+  version = "0.9.0";
- 
-   goPackagePath = "github.com/heptio/ark";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "heptio";
-     repo = "ark";
--    sha256 = "0j3x9zxcffxhlw0fxq2cw9ph37bqw90cbmf9xshmnj8yl9rbxp7y";
-+    sha256 = "0b3jsgs35l8kk63pjnqn3911pyb397fyvsmd3jd8vzjawisgpdp7";
-   };
- 
-   postInstall = "rm $bin/bin/generate";
+Meson build:
+`nix-build {/home/pyro/src/nixpkgs} -A libGL`:
+```
+...
+Installing /build/mesa-18.1.3/build/meson-private/gl.pc to /nix/store/s6qyr86zpk66q09qjyr0fvczvdxp73x0-mesa-noglu-18.1.3/lib/pkgconfig
+Running custom install script '/build/mesa-18.1.3/bin/install_megadrivers.py /build/mesa-18.1.3/build/src/mesa/drivers/dri/libmesa_dri_drivers.so lib/dri i915_dri.so i965_dri.so radeon_dri.so r200_dri.so nouveau_vieux_dri.so'
+Running custom install script '/build/mesa-18.1.3/bin/install_megadrivers.py /build/mesa-18.1.3/build/src/gallium/targets/dri/libgallium_dri.so lib/dri radeonsi_dri.so nouveau_dri.so swrast_dri.so kms_swrast_dri.so r300_dri.so r600_dri.so vmwgfx_dri.so virtio_gpu_dri.so'
+Running custom install script '/build/mesa-18.1.3/bin/install_megadrivers.py /build/mesa-18.1.3/build/src/gallium/targets/vdpau/libvdpau_gallium.so lib/vdpau libvdpau_r300.so.1.0.0 libvdpau_r600.so.1.0.0 libvdpau_radeonsi.so.1.0.0 libvdpau_nouveau.so.1.0.0'
+Running custom install script '/build/mesa-18.1.3/bin/install_megadrivers.py /build/mesa-18.1.3/build/src/gallium/targets/xvmc/libXvMCgallium.so lib libXvMCr600.so libXvMCnouveau.so'
+Running custom install script '/build/mesa-18.1.3/bin/install_megadrivers.py /build/mesa-18.1.3/build/src/gallium/targets/va/libgallium_drv_video.so lib/dri r600_drv_video.so radeonsi_drv_video.so nouveau_drv_video.so'
+mv: failed to access '/nix/store/8zzyd00lsq2fmai8x2i446djrg7an40y-mesa-noglu-18.1.3-drivers/lib/': No such file or directory
+builder for '/nix/store/sgi1p1kmx6mb60j3l23yvyapqjn3jfiv-mesa-noglu-18.1.3.drv' failed with exit code 1
+cannot build derivation '/nix/store/fnc3r52gz6x93y1a56r371r369amcnxv-libGL-1.0.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/fnc3r52gz6x93y1a56r371r369amcnxv-libGL-1.0.0.drv' failed
+```
