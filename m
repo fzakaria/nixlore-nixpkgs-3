@@ -1,30 +1,43 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freecad: fix by using python-enabled boost
-Date: Wed, 11 Jul 2018 01:56:49 +0000
-Message-ID: <43312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecad: fix by using python-enabled boost
+Date: Wed, 11 Jul 2018 01:56:50 +0000
+Message-ID: <43312.patch.e791a3c01485@nixpkgs.nixlore.dev>
+In-Reply-To: <43312@nixpkgs.nixlore.dev>
+References: <43312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43312/commits/e791a3c014858dc160fc205d6232a1a2f5c3291f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #43305
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/freecad/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43312
-base-commit: 394ef8245153fceedf21928f6175ff8bc691b71b
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index 8001080a170a..73363a4e2880 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -7,6 +7,11 @@ assert mpi != null;
+ 
+ let
+   pythonPackages = python27Packages;
++  boost_py = boost.override {
++    inherit (pythonPackages) python;
++    enablePython = true;
++  };
++
+ in stdenv.mkDerivation rec {
+   name = "freecad-${version}";
+   version = "0.17";
+@@ -19,7 +24,7 @@ in stdenv.mkDerivation rec {
+   buildInputs = with pythonPackages; [ cmake coin3d xercesc ode eigen qt4 opencascade gts
+     zlib  swig gfortran soqt libf2c makeWrapper  mpi vtk hdf5 medfile
+   ] ++ (with pythonPackages; [
+-    matplotlib pycollada pyside pysideShiboken pysideTools pivy python boost
++    matplotlib pycollada pyside pysideShiboken pysideTools pivy python boost_py
+   ]);
+ 
+   patches = [
