@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.trash: f68ad25a -> 0.9.1
-Date: Wed, 11 Jul 2018 16:39:17 +0000
-Message-ID: <43361.c404234724@nixpkgs.nixlore.dev>
-In-Reply-To: <43361@nixpkgs.nixlore.dev>
-References: <43361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: fix package sets based on integer-simple
+Date: Wed, 11 Jul 2018 16:40:01 +0000
+Message-ID: <43367.c404234911@nixpkgs.nixlore.dev>
+In-Reply-To: <43367@nixpkgs.nixlore.dev>
+References: <43367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43361#issuecomment-404234724
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43367#issuecomment-404234911
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43361&attempt_id=56bba652-1e54-4c01-aaed-24afee07d705)
+I honestly don't know-- FWIW the compilers build successfully, and `ghc-pkg list|grep integer` shows they have `integer-simple` (and not `integer-gmp`) but for whatever reason this is not the case when building the packages themselves (nix-shell'ing into such an environment and running same `ghc-pkg` command shows `integer-gmp` now instead of `integer-simple`).
 
-The following builds were skipped because they don't evaluate on x86_64-linux: darwin.trash
+As I'm writing that, I realize i didn't check where `ghc-pkg` came from in the shell env, will check...
 
-Partial log (click to expand)
-```
+Yep! The normal (`integer-gmp`) GHC is what's on PATH (and in `depsBuildBuild`) before this change, after it's the `integer-simple` GHC.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Not sure if that helps? :)
