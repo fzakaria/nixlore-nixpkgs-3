@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qutebrowser: H.264 videos don't work
-Date: Wed, 11 Jul 2018 15:54:03 +0000
-Message-ID: <43363.c404220661@nixpkgs.nixlore.dev>
-In-Reply-To: <43363@nixpkgs.nixlore.dev>
-References: <43363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 17.1 -> 19
+Date: Wed, 11 Jul 2018 15:58:12 +0000
+Message-ID: <43357.c404222117@nixpkgs.nixlore.dev>
+In-Reply-To: <43357@nixpkgs.nixlore.dev>
+References: <43357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43363#issuecomment-404220661
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43357#issuecomment-404222117
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can play the video on the version of qutebrowser on `nixos-unstable`:
-```
-qutebrowser v1.4.0
-Git commit: 
-Backend: QtWebEngine (Chromium 65.0.3325.230)
-
-CPython: 3.6.5
-Qt: 5.11.1
-PyQt: 5.10.1
-```
-However, I guess this is probably due to an upgraded version of Qt instead of qutebrowser. Might have to do `git-bisect` to find out.
+@markuskowa It is in there, but it was failing to upgrade it because it was trying to upgrade the version to "19.0" instead of "19". It was getting that from Debian/Ubuntu ( https://repology.org/metapackage/rdma-core/versions ) who have mangled the version string.
