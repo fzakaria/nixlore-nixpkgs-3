@@ -1,17 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell infra: Use splicing like normal `callPackage`
-Date: Wed, 11 Jul 2018 18:27:32 +0000
-Message-ID: <43264.c404266529@nixpkgs.nixlore.dev>
-In-Reply-To: <43264@nixpkgs.nixlore.dev>
-References: <43264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.93.1.28 -> 3.94.0.1
+Date: Wed, 11 Jul 2018 18:28:08 +0000
+Message-ID: <43373.c404266688@nixpkgs.nixlore.dev>
+In-Reply-To: <43373@nixpkgs.nixlore.dev>
+References: <43373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43264#issuecomment-404266529
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43373#issuecomment-404266688
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because it already functions as the `_compiler` meta-package and indeed needs the rename bad.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43373&attempt_id=1ddd01ee-c062-4c8a-bd28-47c9faa67464)
 
-If every package used the actual `ghc` from the previous stage, there'd be only one possible bootstrapping chain. But we bootstrap many: e.g. many GHCs from the same binary GHC, or GHCJS vs cross GHC from the same native GHC. The compiler may be drawn from the previous stage, but the choice of compiler is made in the current stage and thus `_compiler` should be bound there.
+Attempted: adapta-gtk-theme
+
+Partial log (click to expand)
+```
+make[3]: Leaving directory '/build/source'
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+glibPreFixupPhase
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qnpxb2pjjdi4mhsv1cls1andxmmlc5m0-adapta-gtk-theme-3.94.0.1
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/qnpxb2pjjdi4mhsv1cls1andxmmlc5m0-adapta-gtk-theme-3.94.0.1
+checking for references to /build in /nix/store/qnpxb2pjjdi4mhsv1cls1andxmmlc5m0-adapta-gtk-theme-3.94.0.1...
+```
