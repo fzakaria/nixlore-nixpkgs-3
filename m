@@ -1,17 +1,21 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installer: Don't run graphical installer ISOs as root
-Date: Wed, 11 Jul 2018 15:57:59 +0000
-Message-ID: <42610.c404222033@nixpkgs.nixlore.dev>
-In-Reply-To: <42610@nixpkgs.nixlore.dev>
-References: <42610@nixpkgs.nixlore.dev>
+Subject: Re: Plank: Failed to get running applications
+Date: Wed, 11 Jul 2018 16:13:20 +0000
+Message-ID: <42873.c404226924@nixpkgs.nixlore.dev>
+In-Reply-To: <42873@nixpkgs.nixlore.dev>
+References: <42873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42610#issuecomment-404222033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42873#issuecomment-404226924
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great work!
+I reproduced the issue on 18.09pre145524.2a8a5533d18 (Jellyfish).
 
-I think the user should be less complex, like just 'live' without `-`.
+It is fixed with the changes from @jtojnar and `services.bamf.enable = true;`.
+
+Thank you very much!
+
+(Would it be possible to enable it by default when plank is installed?)
