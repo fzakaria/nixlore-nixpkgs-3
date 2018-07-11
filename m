@@ -1,34 +1,30 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.reprex: fix build
-Date: Wed, 11 Jul 2018 14:20:16 +0000
-Message-ID: <43360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.reprex: fix build
+Date: Wed, 11 Jul 2018 14:20:17 +0000
+Message-ID: <43360.patch.c0720244093c@nixpkgs.nixlore.dev>
+In-Reply-To: <43360@nixpkgs.nixlore.dev>
+References: <43360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43360/commits/c0720244093c91544b6a64de80805ab0ed569599
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #43326
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43360
-base-commit: 40e648b7ab782721441509ebf94bda69a96ff938
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index d5b0aa010ca1..d65f07dfa966 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -306,6 +306,7 @@ let
+     RcppCNPy = [ pkgs.zlib.dev ];
+     RcppGSL = [ pkgs.gsl_1 ];
+     RcppZiggurat = [ pkgs.gsl_1 ];
++    reprex = [ pkgs.which ];
+     rgdal = [ pkgs.proj pkgs.gdal ];
+     rgeos = [ pkgs.geos ];
+     rggobi = [ pkgs.ggobi pkgs.gtk2.dev pkgs.libxml2.dev ];
