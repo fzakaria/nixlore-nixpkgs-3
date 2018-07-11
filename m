@@ -1,34 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.03] qutebrowser: fix CVE-2018-10895
-Date: Wed, 11 Jul 2018 16:07:37 +0000
-Message-ID: <43368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: fix CVE-2018-10895
+Date: Wed, 11 Jul 2018 16:07:38 +0000
+Message-ID: <43368.patch.af1313e91552@nixpkgs.nixlore.dev>
+In-Reply-To: <43368@nixpkgs.nixlore.dev>
+References: <43368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43368/commits/af1313e91552e42a4419b396b3026319c60fc17f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/qutebrowser/qutebrowser/issues/4060
-
-###### Things done
-Note that I did not run the binary because I'm on a different Qt version.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/qutebrowser/default.nix          | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43368
-base-commit: cdc2ab971b4bc9b67e548885107e71ae142766cc
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index c2f27a0f7fc3..b3354a1cd09c 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchzip, python3Packages
++{ stdenv, lib, fetchurl, fetchzip, fetchpatch, python3Packages
+ , makeWrapper, wrapGAppsHook, qtbase, glib-networking
+ , asciidoc, docbook_xml_dtd_45, docbook_xsl, libxml2
+ , libxslt, gst_all_1 ? null
+@@ -38,6 +38,13 @@ in python3Packages.buildPythonApplication rec {
+     sha256 = "01lrbkddm4wagx4hq6cz5qwvb8q8nlz0xa35k317gvr3pmnvgjk8";
+   };
+ 
++  patches = fetchpatch {
++    name = "CVE-2018-10895.patch";
++    url = https://github.com/qutebrowser/qutebrowser/commit/c2ff32d92ba9bf40ff53498ee04a4124d4993c85.patch;
++    excludes = [ "tests/*" ];
++    sha256 = "0mdqa9w1p6cmli6976v4wi0sw9r4p5prkj7lzfd1877wk11c9c73";
++  };
++
+   # Needs tox
+   doCheck = false;
+ 
