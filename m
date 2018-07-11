@@ -1,41 +1,31 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go-ethereum: Use standard buildGoPackage outputs
-Date: Wed, 11 Jul 2018 08:03:30 +0000
-Message-ID: <43328.patch.eb31dc6316e2@nixpkgs.nixlore.dev>
-In-Reply-To: <43328@nixpkgs.nixlore.dev>
-References: <43328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qalculate-gtk: 2.6.0 -> 2.6.1
+Date: Wed, 11 Jul 2018 08:04:35 +0000
+Message-ID: <43327.c404081561@nixpkgs.nixlore.dev>
+In-Reply-To: <43327@nixpkgs.nixlore.dev>
+References: <43327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43328/commits/eb31dc6316e2524a50595bb40cb5cc156261756f
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43327#issuecomment-404081561
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildGoPackage no longer copy sources to $out
----
- pkgs/applications/altcoins/go-ethereum.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43327&attempt_id=8ad0cf0c-25c4-42d5-ad77-379e10d27385)
 
-diff --git a/pkgs/applications/altcoins/go-ethereum.nix b/pkgs/applications/altcoins/go-ethereum.nix
-index 74d38b59fc23..79c8e0dfde8a 100644
---- a/pkgs/applications/altcoins/go-ethereum.nix
-+++ b/pkgs/applications/altcoins/go-ethereum.nix
-@@ -12,17 +12,6 @@ buildGoPackage rec {
-   # Fixes Cgo related build failures (see https://github.com/NixOS/nixpkgs/issues/25959 )
-   hardeningDisable = [ "fortify" ];
- 
--  # Only install binaries in $out, source is not interesting and takes ~50M
--  outputs = [ "out" ];
--  preFixup = ''
--    export bin="''${out}"
--  '';
--  installPhase = ''
--    mkdir -p $out/bin $out
--    dir="$NIX_BUILD_TOP/go/bin"
--    [ -e "$dir" ] && cp -r $dir $out
--  '';
--
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = "go-ethereum";
+Attempted: qalculate-gtk
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+Wrapping program /nix/store/pw8fpnyhczfg8v2b41kx96nq77r175b0-qalculate-gtk-2.6.1/bin/qalculate-gtk
+shrinking RPATHs of ELF executables and libraries in /nix/store/pw8fpnyhczfg8v2b41kx96nq77r175b0-qalculate-gtk-2.6.1
+shrinking /nix/store/pw8fpnyhczfg8v2b41kx96nq77r175b0-qalculate-gtk-2.6.1/bin/.qalculate-gtk-wrapped
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pw8fpnyhczfg8v2b41kx96nq77r175b0-qalculate-gtk-2.6.1/bin
+patching script interpreter paths in /nix/store/pw8fpnyhczfg8v2b41kx96nq77r175b0-qalculate-gtk-2.6.1
+checking for references to /build in /nix/store/pw8fpnyhczfg8v2b41kx96nq77r175b0-qalculate-gtk-2.6.1...
+/nix/store/pw8fpnyhczfg8v2b41kx96nq77r175b0-qalculate-gtk-2.6.1
+```
