@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-landscape 0.1.17 -> 0.1.18
-Date: Wed, 11 Jul 2018 19:37:27 +0000
-Message-ID: <43380.merged.1531337847@nixpkgs.nixlore.dev>
-In-Reply-To: <43380@nixpkgs.nixlore.dev>
-References: <43380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mesa: free up floating point textures (patents expired), 8.1.2 -> 8.1.4
+Date: Wed, 11 Jul 2018 19:38:40 +0000
+Message-ID: <43378.c404286401@nixpkgs.nixlore.dev>
+In-Reply-To: <43378@nixpkgs.nixlore.dev>
+References: <43378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43380
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43378#issuecomment-404286401
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc179b62b05c2b0bf08356d5af2acd4b0737ad88.
+5. I should check migration of all config flags `autotools` -> `meson` compatible.
