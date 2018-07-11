@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell: Split boot libraries into individual outputs (take 2)
-Date: Wed, 11 Jul 2018 16:25:47 +0000
-Message-ID: <43070.c404230741@nixpkgs.nixlore.dev>
-In-Reply-To: <43070@nixpkgs.nixlore.dev>
-References: <43070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frostwire-bin: 6.6.7 -> 6.7.0
+Date: Wed, 11 Jul 2018 16:29:58 +0000
+Message-ID: <43344.merged.1531326598@nixpkgs.nixlore.dev>
+In-Reply-To: <43344@nixpkgs.nixlore.dev>
+References: <43344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43070#issuecomment-404230741
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43344
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does something like ghci still work with this? I would think that it wouldn't be able to find the right dependencies outside of cabal2nix. We may need to tell GHC at build time where the destination will be - otherwise you will only be able to use GHC base outside of a Nix builder with something like this:
-
-```
-haskellPackages.ghcWithPackages (self: [ self.base ])
-```
+Merged into master as 6750cb525f86ddd285616300d4a16903bd324090.
