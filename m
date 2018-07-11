@@ -1,33 +1,39 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "Brice Waegeneire" <brice.wge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vault: 0.9.5 -> 0.10.3
-Date: Wed, 11 Jul 2018 13:27:36 +0000
-Message-ID: <43355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault: 0.9.5 -> 0.10.3
+Date: Wed, 11 Jul 2018 13:27:37 +0000
+Message-ID: <43355.patch.2af4a452e674@nixpkgs.nixlore.dev>
+In-Reply-To: <43355@nixpkgs.nixlore.dev>
+References: <43355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43355/commits/2af4a452e6742b61f4834cdf8d0b0120b897d339
 X-GitHub-Login: bricewge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Keeping up-to-date with upstream.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Brice Waegeneire <brice.wge@gmail.com>
 ---
+ pkgs/tools/security/vault/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43355
-base-commit: 1539167d215841a966b8395c1025d66812d63d31
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index 02c0b27a5648..2c422d516046 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -9,13 +9,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   name = "vault-${version}";
+-  version = "0.9.5";
++  version = "0.10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    sha256 = "1ddki3bnp6yrajc0cxxjkbdlfp0xqx407nxvvv611lsnlbr2sz5g";
++    sha256 = "16sndzbfciw4bccxm7sc83y2pma2bgsmc1kqyb2hp0jsdy4rl3k4";
+   };
+ 
+   nativeBuildInputs = [ go gox removeReferencesTo ];
