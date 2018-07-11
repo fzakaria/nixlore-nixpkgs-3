@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsgi: 2.0.17 -> 2.0.17.1
-Date: Wed, 11 Jul 2018 04:33:36 +0000
-Message-ID: <43317.c404042154@nixpkgs.nixlore.dev>
-In-Reply-To: <43317@nixpkgs.nixlore.dev>
-References: <43317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x2goclient: 4.1.2.0 -> 4.1.2.1
+Date: Wed, 11 Jul 2018 04:35:42 +0000
+Message-ID: <43316.c404042419@nixpkgs.nixlore.dev>
+In-Reply-To: <43316@nixpkgs.nixlore.dev>
+References: <43316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43317#issuecomment-404042154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43316#issuecomment-404042419
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43317&attempt_id=f13e1a82-104e-4607-8e2b-8cc0470d1a1c)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43316&attempt_id=78ad1ff0-3faa-4428-b053-cb06d1010b01)
 
-Attempted: uwsgi
+The following builds were skipped because they don't evaluate on x86_64-darwin: x2goclient
 
 Partial log (click to expand)
 ```
-total build time: 17 seconds
-*** uWSGI is ready, launch it with ./uwsgi ***
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nag6v8mbgdwg1wkykfdk6il4z72q0073-uwsgi-2.0.17.1
-shrinking /nix/store/nag6v8mbgdwg1wkykfdk6il4z72q0073-uwsgi-2.0.17.1/bin/uwsgi
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nag6v8mbgdwg1wkykfdk6il4z72q0073-uwsgi-2.0.17.1/lib  /nix/store/nag6v8mbgdwg1wkykfdk6il4z72q0073-uwsgi-2.0.17.1/bin
-patching script interpreter paths in /nix/store/nag6v8mbgdwg1wkykfdk6il4z72q0073-uwsgi-2.0.17.1
-checking for references to /build in /nix/store/nag6v8mbgdwg1wkykfdk6il4z72q0073-uwsgi-2.0.17.1...
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
