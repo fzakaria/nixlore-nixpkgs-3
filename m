@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sshd: add options for kexAlgorithms, ciphers and MACs
-Date: Wed, 11 Jul 2018 22:41:08 +0000
-Message-ID: <39232.rc201861832@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jul 2018 22:44:19 +0000
+Message-ID: <39232.rc201862398@nixpkgs.nixlore.dev>
 In-Reply-To: <39232.rc201859569@nixpkgs.nixlore.dev>
 References: <39232@nixpkgs.nixlore.dev> <39232.rc201859569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39232#discussion_r201861832
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39232#discussion_r201862398
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        Ciphers ${concatStringsSep "," cfg.ciphers}
 > +        MACs ${concatStringsSep "," cfg.macs}
 
-These are insecure defaults, see https://stribika.github.io/2015/01/04/secure-secure-shell.html (linked from the options descriptions), and the PR that added such defaults originally: https://github.com/NixOS/nixpkgs/pull/31763
+cc @andir and @fpletz for an opinion here
