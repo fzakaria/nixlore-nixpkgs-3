@@ -1,35 +1,61 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/bamf: init
-Date: Wed, 11 Jul 2018 16:50:14 +0000
-Message-ID: <43370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/bamf: init
+Date: Wed, 11 Jul 2018 16:50:15 +0000
+Message-ID: <43370.patch.fcd9faa27865@nixpkgs.nixlore.dev>
+In-Reply-To: <43370@nixpkgs.nixlore.dev>
+References: <43370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43370/commits/fcd9faa2786558a87ec5f932b512765c37526649
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bamf service is required by Plank
-
-Closes: #42873
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix            |  1 +
+ nixos/modules/services/desktops/bamf.nix | 23 +++++++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 nixos/modules/services/desktops/bamf.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43370
-base-commit: b4d9f481f526382e4808e1a83255cc7bbebc52a1
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f6628b8e9c51..231c8474c99e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -220,6 +220,7 @@
+   ./services/databases/stanchion.nix
+   ./services/databases/virtuoso.nix
+   ./services/desktops/accountsservice.nix
++  ./services/desktops/bamf.nix
+   ./services/desktops/dleyna-renderer.nix
+   ./services/desktops/dleyna-server.nix
+   ./services/desktops/flatpak.nix
+diff --git a/nixos/modules/services/desktops/bamf.nix b/nixos/modules/services/desktops/bamf.nix
+new file mode 100644
+index 000000000000..0928ee81a648
+--- /dev/null
++++ b/nixos/modules/services/desktops/bamf.nix
+@@ -0,0 +1,23 @@
++# Bamf
++
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++{
++  ###### interface
++
++  options = {
++    services.bamf = {
++      enable = mkEnableOption "bamf";
++    };
++  };
++
++  ###### implementation
++
++  config = mkIf config.services.bamf.enable {
++    services.dbus.packages = [ pkgs.bamf ];
++
++    systemd.packages = [ pkgs.bamf ];
++  };
++}
