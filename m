@@ -1,32 +1,42 @@
-From: "mbode" <mbode@users.noreply.github.com>
+From: "Maximilian Bode" <maximilian.bode@tngtech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flink: 1.4.2 -> 1.5.0
-Date: Wed, 11 Jul 2018 18:44:29 +0000
-Message-ID: <43377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flink: 1.4.2 -> 1.5.0
+Date: Wed, 11 Jul 2018 18:44:30 +0000
+Message-ID: <43377.patch.7a9e3b8cba54@nixpkgs.nixlore.dev>
+In-Reply-To: <43377@nixpkgs.nixlore.dev>
+References: <43377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43377/commits/7a9e3b8cba540ac2f8622695e932942cbef13f78
 X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement: https://ci.apache.org/projects/flink/flink-docs-release-1.5/release-notes/flink-1.5.html
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/flink/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43377
-base-commit: 4d5371f37379501805674a4c4891ed666cf07fa9
+diff --git a/pkgs/applications/networking/cluster/flink/default.nix b/pkgs/applications/networking/cluster/flink/default.nix
+index aed6987e2738..ffdbbfdcc57f 100644
+--- a/pkgs/applications/networking/cluster/flink/default.nix
++++ b/pkgs/applications/networking/cluster/flink/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, makeWrapper, jre
+-, version ? "1.4" }:
++, version ? "1.5" }:
+ 
+ let
+   versionMap = {
+@@ -15,6 +15,12 @@ let
+       sha256 = "0x3cikys5brin0kx9zr69xfp8k5w6g8141yrrr26ks7gpss2x636";
+       hadoopBundle = "";
+     };
++    "1.5" = {
++      flinkVersion = "1.5.0";
++      scalaVersion = "2.11";
++      sha256 = "0n5023dj8ivmbhqxmb3abmfh3ahb9vmcywq5i0ll5p7xxcw2c1cv";
++      hadoopBundle = "";
++    };
+   };
+ in
+ 
