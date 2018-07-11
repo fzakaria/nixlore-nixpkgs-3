@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fragamus" <fragamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: backport fix
-Date: Wed, 11 Jul 2018 20:47:06 +0000
-Message-ID: <43234.c404304096@nixpkgs.nixlore.dev>
-In-Reply-To: <43234@nixpkgs.nixlore.dev>
-References: <43234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libcsptr: init at 2.0.4
+Date: Wed, 11 Jul 2018 20:47:44 +0000
+Message-ID: <43385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43234#issuecomment-404304096
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43385
+X-GitHub-Login: fragamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43234&attempt_id=2feffc2b-c872-4be3-99e3-3193b7053268)
+###### Motivation for this change
 
-Attempted: openblas
+libcsptr package init
 
-Partial log (click to expand)
-```
-Install OK!
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pbxlydwa1frsywbghflgznrhaqvcsakk-openblas-0.3.1
-shrinking /nix/store/pbxlydwa1frsywbghflgznrhaqvcsakk-openblas-0.3.1/lib/libopenblasp-r0.3.1.so
-strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pbxlydwa1frsywbghflgznrhaqvcsakk-openblas-0.3.1/lib  /nix/store/pbxlydwa1frsywbghflgznrhaqvcsakk-openblas-0.3.1/bin
-patching script interpreter paths in /nix/store/pbxlydwa1frsywbghflgznrhaqvcsakk-openblas-0.3.1
-checking for references to /build in /nix/store/pbxlydwa1frsywbghflgznrhaqvcsakk-openblas-0.3.1...
-/nix/store/pbxlydwa1frsywbghflgznrhaqvcsakk-openblas-0.3.1
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43385
+base-commit: d6a1b718a6211aeb38cf49b67825994bcd1dc360
