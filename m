@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: fix package sets based on integer-simple
-Date: Wed, 11 Jul 2018 21:27:19 +0000
-Message-ID: <43367.c404315411@nixpkgs.nixlore.dev>
-In-Reply-To: <43367@nixpkgs.nixlore.dev>
-References: <43367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix neovim PYTHONPATH handling
+Date: Wed, 11 Jul 2018 21:28:22 +0000
+Message-ID: <43388.c404315733@nixpkgs.nixlore.dev>
+In-Reply-To: <43388@nixpkgs.nixlore.dev>
+References: <43388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43367#issuecomment-404315411
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388#issuecomment-404315733
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that's it.
+cc @manveru @garbas @rvolosatovs as maintainers
