@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.trash: f68ad25a -> 0.9.1
-Date: Wed, 11 Jul 2018 15:21:22 +0000
-Message-ID: <43361.c404209046@nixpkgs.nixlore.dev>
-In-Reply-To: <43361@nixpkgs.nixlore.dev>
-References: <43361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [wip] haskell: add core libraries logic to remove need for global package db
+Date: Wed, 11 Jul 2018 15:22:48 +0000
+Message-ID: <43300.c404209559@nixpkgs.nixlore.dev>
+In-Reply-To: <43300@nixpkgs.nixlore.dev>
+References: <43300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43361#issuecomment-404209046
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43300#issuecomment-404209559
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yes - forgot that we only use the x86_64 version of Libsystem.
+This is really good work, it will reduce haskell closures significantly for packages dynamically linked.
