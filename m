@@ -1,53 +1,52 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix neovim PYTHONPATH handling
-Date: Wed, 11 Jul 2018 21:23:16 +0000
-Message-ID: <43388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] neovim wrapper: do not unset PYTHONPATH
+Date: Wed, 11 Jul 2018 21:23:17 +0000
+Message-ID: <43388.patch.10436a707a45@nixpkgs.nixlore.dev>
+In-Reply-To: <43388@nixpkgs.nixlore.dev>
+References: <43388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388/commits/10436a707a45f540e10d6b0cb5a2c075dff1fc66
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These are two more or less independent improvements to the neovim wrapper.
-1st commit:
-```
-nix-shell -p pythonPackages.numpy
-nvim
+This solves the following bug:
+opening neovim in nix-shell -p pythonPackages.numpy does not enable to
+run successfully
 :!python -c "import numpy"
-```
-this will fail to see numpy.
-This is because the neovim wrapper unsets PYTHONPATH.
+because the PYTHONPATH is wiped by the neovim wrapper.
 
-With this fix, I checked that `:checkhealth` is fine with and without extraPythonPackages and within and out of a nix-shell modifying the PYTHONPATH.
+This wiping is necessary for the python providers, though, otherwise a
+python2 nix-shell will make the python3 provider read python2 files.
 
-2nd commit:
-During testing the above fix, I built my system config with an overlay using the neovim from my nixpkgs checkout. I override this wrapper with a few `extraPythonPackages`. But these packages **disappeared completely**. They were not even a dependency of neovim. Indeed, *a python module from stable will be **silently ignored** by unstable `python.buildEnv`*.
-
-https://github.com/NixOS/nixpkgs/blob/f601ecfb215195c2491ce49d8f8a637960ca494e/pkgs/top-level/python-packages.nix#L89-L98
-https://github.com/NixOS/nixpkgs/blob/f601ecfb215195c2491ce49d8f8a637960ca494e/pkgs/development/interpreters/python/wrapper.nix#L12
-
-python.withPackages is just as powerful as python.buildEnv but not so treacherous, and I lost enough time with this, so I switched to python.withPackages.
-
-This changes the type of `extraPython{,3}Packages` but in a backward compatible way.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We wrap the providers only, instead of neovim as whole.
 ---
+ pkgs/applications/editors/neovim/wrapper.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43388
-base-commit: 6d2ab189159e9438be83da4ee251e4e620f6730e
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index fa0603255599..a57831ba03c0 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -63,7 +63,6 @@ let
+         --cmd \"${if withPython then "let g:python_host_prog='$out/bin/nvim-python'" else "let g:loaded_python_provider = 1"}\" \
+         --cmd \"${if withPython3 then "let g:python3_host_prog='$out/bin/nvim-python3'" else "let g:loaded_python3_provider = 1"}\" \
+         --cmd \"${if withRuby then "let g:ruby_host_prog='$out/bin/nvim-ruby'" else "let g:loaded_ruby_provider=1"}\" " \
+-        --unset PYTHONPATH \
+          ${optionalString withRuby '' --suffix PATH : ${rubyEnv}/bin --set GEM_HOME ${rubyEnv}/${rubyEnv.ruby.gemPath}'' }
+ 
+       ''
+@@ -75,9 +74,9 @@ let
+           --replace 'Name=Neovim' 'Name=WrappedNeovim'
+       ''
+       + optionalString withPython ''
+-      ln -s ${pythonEnv}/bin/python $out/bin/nvim-python
++        makeWrapper ${pythonEnv}/bin/python $out/bin/nvim-python --unset PYTHONPATH
+     '' + optionalString withPython3 ''
+-      ln -s ${python3Env}/bin/python3 $out/bin/nvim-python3
++        makeWrapper ${python3Env}/bin/python3 $out/bin/nvim-python3 --unset PYTHONPATH
+     '' + optionalString withRuby ''
+       ln -s ${rubyEnv}/bin/neovim-ruby-host $out/bin/nvim-ruby
+     ''
