@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbuilder: 1.0+beta20 -> 1.0.0
-Date: Wed, 11 Jul 2018 18:58:26 +0000
-Message-ID: <43310.c404275543@nixpkgs.nixlore.dev>
-In-Reply-To: <43310@nixpkgs.nixlore.dev>
-References: <43310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 0.9.5 -> 0.10.3
+Date: Wed, 11 Jul 2018 18:59:57 +0000
+Message-ID: <43355.c404275975@nixpkgs.nixlore.dev>
+In-Reply-To: <43355@nixpkgs.nixlore.dev>
+References: <43355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43310#issuecomment-404275543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43355#issuecomment-404275975
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43310&attempt_id=631dcd99-c033-4c7a-bf6f-e4854eb41601)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43355&attempt_id=1da4f094-c487-4190-a95b-73ac8ff72948)
 
-Attempted: jbuilder
+Attempted: vault
 
 Partial log (click to expand)
 ```
+
+==> Results:
+total 86M
+-rwxr-xr-x 1 nixbld1 nixbld 86M Jul 11 19:48 vault
 installing
-Processing file dune.install as dune.
 post-installation fixup
-moving /nix/store/sqkdf0pz0h3ihcnn4wka6jhm4k78qvdv-jbuilder-1.0.0/man to /nix/store/sqkdf0pz0h3ihcnn4wka6jhm4k78qvdv-jbuilder-1.0.0/share/man
-moving /nix/store/sqkdf0pz0h3ihcnn4wka6jhm4k78qvdv-jbuilder-1.0.0/doc to /nix/store/sqkdf0pz0h3ihcnn4wka6jhm4k78qvdv-jbuilder-1.0.0/share/doc
-gzipping man pages under /nix/store/sqkdf0pz0h3ihcnn4wka6jhm4k78qvdv-jbuilder-1.0.0/share/man/
 strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sqkdf0pz0h3ihcnn4wka6jhm4k78qvdv-jbuilder-1.0.0/lib  /nix/store/sqkdf0pz0h3ihcnn4wka6jhm4k78qvdv-jbuilder-1.0.0/bin
-patching script interpreter paths in /nix/store/sqkdf0pz0h3ihcnn4wka6jhm4k78qvdv-jbuilder-1.0.0
-/nix/store/sqkdf0pz0h3ihcnn4wka6jhm4k78qvdv-jbuilder-1.0.0
+stripping (with command strip and flags -S) in /nix/store/4xh5dmcnki5i5z82m80hrwc7cdav4vfr-vault-0.10.3/bin
+patching script interpreter paths in /nix/store/4xh5dmcnki5i5z82m80hrwc7cdav4vfr-vault-0.10.3
+/nix/store/4xh5dmcnki5i5z82m80hrwc7cdav4vfr-vault-0.10.3
 ```
