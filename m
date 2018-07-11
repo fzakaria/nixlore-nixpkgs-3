@@ -1,41 +1,45 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sage: 8.2 -> 8.3
-Date: Wed, 11 Jul 2018 21:41:16 +0000
-Message-ID: <43281.c404319617@nixpkgs.nixlore.dev>
-In-Reply-To: <43281@nixpkgs.nixlore.dev>
-References: <43281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] electron-cash: 3.1.6 -> 3.3.1
+Date: Wed, 11 Jul 2018 21:45:40 +0000
+Message-ID: <43390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43281#issuecomment-404319617
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43390
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 18-07-11 14:05, Michael Raskin wrote:
-> >What do you mean by generating summaries out of mailinglists?
-> 
-> Patches to mailing list sometimes get lost. A summary «we have this Git URL submitted as a pull request, these people approved, these are ofborg evaluation result» and a global overview of such summaries would probably become strictly more informative than Github after three months.
+###### Motivation for this change
 
-Ah. Not sure what I think of the mailing list approach. It does have its merits for sure.
+Upgrade electron-cash to version 3.3
 
-> >Well they all *start* with needs:review, but I think many are in the "needs:work" phase of the review. If we had consistent tagging reviewers could just look at the needs:review list when they have time and we could properly judge how bad our PR-problem is.
-> 
-> Dismissing changes-requested reviews when no longer applicable could also be an option…
+Unfortunately it's more complicated than expected.
 
-Yeah that has always bothered me.
+Here is the error I get :
+```
+qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-> And WIP labels are used from time to time.
+Available platform plugins are: wayland-org.kde.kwin.qpa, minimal, offscreen, vnc, wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, xcb.
+```
+If somebody could help me debug this, I would be very glad !
 
-But usually not in the normal back-and-forth between reviewer and contributor.
+###### Things done
 
-> I would guess that the PR-problem is worse than you think, though. Then again, there is a nontrivial number of stuck PRs by project members (which are almost always a completely different kind of problem).
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Yeah the non-trivial, infrastructure changing PRs are something different entirely.
+---
 
-> Well, if we used an actual issue tracker we would have separate trackers for separate things, but oh well.
-
-I prefer tagging over separate trackers, but thats basically the same thing.
-
-
-By the way could someone merge #43234? This is causing failures and considering that it'll have to go through staging I would like to merge that as quickly as possible. The patch is already upstream and it is a bug fix so that should be pretty uncontroversial.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43390
+base-commit: 243cdbf24e27985c78d5bcec482bf938e514e693
