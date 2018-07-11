@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qalculate-gtk: 2.6.0 -> 2.6.1
-Date: Wed, 11 Jul 2018 08:03:12 +0000
-Message-ID: <43327.c404081206@nixpkgs.nixlore.dev>
-In-Reply-To: <43327@nixpkgs.nixlore.dev>
-References: <43327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGoPackage: Dont copy sources to $out
+Date: Wed, 11 Jul 2018 08:03:28 +0000
+Message-ID: <43328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43327#issuecomment-404081206
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43328
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43327&attempt_id=0fa1e026-e1c1-422e-aec6-9e2fef1f47ad)
+###### Motivation for this change
+I don't see the reason to copy sources that are potentially quite large, especially with the go community practices of vendoring dependencies.
+Do these sources serve any purpose?
 
-Attempted: qalculate-gtk
+###### Things done
 
-Partial log (click to expand)
-```
-libtool: link: clang++ -g -O2 -o qalculate-gtk main.o interface.o callbacks.o ui.o flags.o  -L/nix/store/bjmjj14h67wk3a81kh8hiisrpv00qldk-libxml2-2.9.8/lib -L/nix/store/wadfr3k5j0rpfw2kjrwci3hfac528dx2-glib-2.56.0/lib -L/nix/store/11k1dbcsj52fyrg02358ixb5nx69z8w6-pcre-8.41/lib -L/nix/store/s7cqk84ps8rai7l24042z01kaib7pmw6-gtk+3-3.22.30/lib -L/nix/store/8r196h31b7h5vn0cl6wmllc8dsbz34di-cairo-1.15.12/lib -L/nix/store/5110j86ybizhiizfwnm1nnrnx93k4bza-pango-1.40.14/lib -L/nix/store/8x80zrd684ywb0gd4wqymfig7cpzm40v-gdk-pixbuf-2.36.12/lib -L/nix/store/5v8gfxlmql6qpdlw4s98x20whlw6dryh-atk-2.28.1/lib /nix/store/s7cqk84ps8rai7l24042z01kaib7pmw6-gtk+3-3.22.30/lib/libgtk-3.dylib /nix/store/s7cqk84ps8rai7l24042z01kaib7pmw6-gtk+3-3.22.30/lib/libgdk-3.dylib /nix/store/5110j86ybizhiizfwnm1nnrnx93k4bza-pango-1.40.14/lib/libpangocairo-1.0.dylib -L/nix/store/jl99ics721s9psf8asqq8v1ff1r6k5vb-libffi-3.2.1/lib -L/nix/store/irv18ir5m8f89cjar8rq7wp6krvh86m8-pixman-0.34.0/lib -L/nix/store/afwjx9hqgx3jxyachvf7l2ik8vm4lh10-fontconfig-2.12.6-lib/lib -L/nix/store/z3vjz251g1cccwgvax50skl6b67m526c-freetype-2.9/lib -L/nix/store/agy0w725fmp7b6z69i2sfjml2zp6z5zx-zlib-1.2.11/lib -L/nix/store/89ccrw21lr8ydp9slmyga5ysry4z6f80-bzip2-1.0.6.0.1/lib -L/nix/store/dnrjwi7fq4l81cpl3my1709b3fyqd19n-libpng-apng-1.6.34/lib -L/nix/store/vsd4xbfhnpav1g7lxg0d1if49c0d6b3x-expat-2.2.5/lib -L/nix/store/8gh8qzl1h0p069ky7vraj6vawdd2cpsw-libxcb-1.12/lib -L/nix/store/ki5fv67j1hls4j0pww462xvka4mppyhq-libXau-1.0.8/lib -L/nix/store/lk6pqxjlzzrgsk5rfavdaaxkrwmfyr7v-libXdmcp-1.1.2/lib -L/nix/store/98fnyslfr7ij19qs9sxb60dv850s5c90-libXrender-0.9.10/lib -L/nix/store/bww4c4nj6p175yhhds6xanm9ml1vadrb-libX11-1.6.5/lib -L/nix/store/7rdvppyammc06bry5y5rgi3jdarka5j9-libXext-1.3.3/lib -L/nix/store/j96zv7ma43kzzsk6na8mkqg30j5y0igx-harfbuzz-1.8.1/lib -L/nix/store/mbamrryds148s2a8abld0qaqlj6s1yny-graphite2-1.3.6/lib /nix/store/5110j86ybizhiizfwnm1nnrnx93k4bza-pango-1.40.14/lib/libpangoft2-1.0.dylib /nix/store/j96zv7ma43kzzsk6na8mkqg30j5y0igx-harfbuzz-1.8.1/lib/libharfbuzz.dylib /nix/store/mbamrryds148s2a8abld0qaqlj6s1yny-graphite2-1.3.6/lib/libgraphite2.dylib /nix/store/5110j86ybizhiizfwnm1nnrnx93k4bza-pango-1.40.14/lib/libpango-1.0.dylib /nix/store/wadfr3k5j0rpfw2kjrwci3hfac528dx2-glib-2.56.0/lib/libgthread-2.0.dylib -latk-1.0 /nix/store/8r196h31b7h5vn0cl6wmllc8dsbz34di-cairo-1.15.12/lib/libcairo-gobject.dylib /nix/store/8r196h31b7h5vn0cl6wmllc8dsbz34di-cairo-1.15.12/lib/libcairo.dylib /nix/store/irv18ir5m8f89cjar8rq7wp6krvh86m8-pixman-0.34.0/lib/libpixman-1.dylib /nix/store/afwjx9hqgx3jxyachvf7l2ik8vm4lh10-fontconfig-2.12.6-lib/lib/libfontconfig.dylib /nix/store/vsd4xbfhnpav1g7lxg0d1if49c0d6b3x-expat-2.2.5/lib/libexpat.dylib /nix/store/z3vjz251g1cccwgvax50skl6b67m526c-freetype-2.9/lib/libfreetype.dylib /nix/store/89ccrw21lr8ydp9slmyga5ysry4z6f80-bzip2-1.0.6.0.1/lib/libbz2.dylib /nix/store/dnrjwi7fq4l81cpl3my1709b3fyqd19n-libpng-apng-1.6.34/lib/libpng16.dylib /nix/store/8gh8qzl1h0p069ky7vraj6vawdd2cpsw-libxcb-1.12/lib/libxcb-shm.dylib /nix/store/8gh8qzl1h0p069ky7vraj6vawdd2cpsw-libxcb-1.12/lib/libxcb-render.dylib /nix/store/98fnyslfr7ij19qs9sxb60dv850s5c90-libXrender-0.9.10/lib/libXrender.dylib /nix/store/7rdvppyammc06bry5y5rgi3jdarka5j9-libXext-1.3.3/lib/libXext.dylib /nix/store/bww4c4nj6p175yhhds6xanm9ml1vadrb-libX11-1.6.5/lib/libX11.dylib /nix/store/8gh8qzl1h0p069ky7vraj6vawdd2cpsw-libxcb-1.12/lib/libxcb.dylib /nix/store/ki5fv67j1hls4j0pww462xvka4mppyhq-libXau-1.0.8/lib/libXau.dylib /nix/store/lk6pqxjlzzrgsk5rfavdaaxkrwmfyr7v-libXdmcp-1.1.2/lib/libXdmcp.dylib /nix/store/wadfr3k5j0rpfw2kjrwci3hfac528dx2-glib-2.56.0/lib/libgio-2.0.dylib /nix/store/wadfr3k5j0rpfw2kjrwci3hfac528dx2-glib-2.56.0/lib/libgmodule-2.0.dylib -lgdk_pixbuf-2.0 /nix/store/wadfr3k5j0rpfw2kjrwci3hfac528dx2-glib-2.56.0/lib/libgobject-2.0.dylib /nix/store/jl99ics721s9psf8asqq8v1ff1r6k5vb-libffi-3.2.1/lib/libffi.dylib /nix/store/wadfr3k5j0rpfw2kjrwci3hfac528dx2-glib-2.56.0/lib/libglib-2.0.dylib /nix/store/11k1dbcsj52fyrg02358ixb5nx69z8w6-pcre-8.41/lib/libpcre.dylib -L/nix/store/wkb5f5bbzvpc8qy5p9khvri30w46h5mz-libqalculate-2.6.0b/lib /nix/store/wkb5f5bbzvpc8qy5p9khvri30w46h5mz-libqalculate-2.6.0b/lib/libqalculate.dylib -L/nix/store/jcfbbvh3f831aqhrqi389k9gp4hm9lwl-curl-7.60.0/lib -L/nix/store/ic7i4kwbf0n6sjw6z4507583x0vibn0x-openssl-1.0.2o/lib -L/nix/store/0k2d8n5qz4pyiaiwzb9kkw50rmlsrcvg-libssh2-1.8.0/lib -L/nix/store/wr426pcisaa22vqvmbb649a6x1x7h2gm-nghttp2-1.32.0-lib/lib -L/nix/store/0b0ln9nrsnrv2gbip9psfsma9qj8dpr2-icu4c-59.1/lib /nix/store/jcfbbvh3f831aqhrqi389k9gp4hm9lwl-curl-7.60.0/lib/libcurl.dylib /nix/store/wr426pcisaa22vqvmbb649a6x1x7h2gm-nghttp2-1.32.0-lib/lib/libnghttp2.dylib /nix/store/0k2d8n5qz4pyiaiwzb9kkw50rmlsrcvg-libssh2-1.8.0/lib/libssh2.dylib -lssl -lcrypto -lgssapi_krb5 -lresolv /nix/store/bjmjj14h67wk3a81kh8hiisrpv00qldk-libxml2-2.9.8/lib/libxml2.dylib -lz -lm -licuuc -licudata -lmpfr -lgmp -lpthread -framework ApplicationServices -framework CoreFoundation -framework Cocoa -pthread
-ld: library not found for -lgssapi_krb5
-clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
-make[2]: *** [Makefile:473: qalculate-gtk] Error 1
-make[2]: Leaving directory '/private/tmp/nix-build-qalculate-gtk-2.6.1.drv-0/source/src'
-make[1]: *** [Makefile:442: all-recursive] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-qalculate-gtk-2.6.1.drv-0/source'
-make: *** [Makefile:374: all] Error 2
-builder for '/nix/store/cdj3sl4khzwr563jr4r5psgximcz91fk-qalculate-gtk-2.6.1.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/cdj3sl4khzwr563jr4r5psgximcz91fk-qalculate-gtk-2.6.1.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CCing maintainers & others who have touched this recently @pbogdan @Mic92 @yegortimoshenko @kamilchm @lethalman @cstrahan @orivej @velovix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43328
+base-commit: 1539167d215841a966b8395c1025d66812d63d31
