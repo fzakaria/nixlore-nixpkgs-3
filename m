@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fix dockertools.pullImage on darwin
-Date: Wed, 11 Jul 2018 18:54:49 +0000
-Message-ID: <41908.c404274506@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jul 2018 18:56:04 +0000
+Message-ID: <41908.c404274872@nixpkgs.nixlore.dev>
 In-Reply-To: <41908@nixpkgs.nixlore.dev>
 References: <41908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41908#issuecomment-404274506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41908#issuecomment-404274872
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41908&attempt_id=86f7605b-18b7-4a83-91ae-de126d1bbcfe)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41908&attempt_id=7e7aa888-5118-4496-8aa4-9631e88a764f)
 
 Attempted: skopeo
 
 Partial log (click to expand)
 ```
-  /nix/store/daxwjb9rs15hjk48g2hyhxibvcgbiyac-ostree-2018.6
-  /nix/store/lrryp7v0q9mhrwwnhf63v9yvrkp2df1m-skopeo-0.1.30-bin
-  /nix/store/pvlrqiwqkm64sprlq73zyk4dfxr47q56-thin-provisioning-tools-0.7.6
-copying path '/nix/store/baaaaqrjjmyjgx9r8papjq5f7pv9928m-skopeo-default-policy.json' from 'https://cache.nixos.org'...
-copying path '/nix/store/83ikzl794c4asbs5j5r3byv1vg6qqigh-libaio-0.3.110' from 'https://cache.nixos.org'...
-copying path '/nix/store/daxwjb9rs15hjk48g2hyhxibvcgbiyac-ostree-2018.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/pvlrqiwqkm64sprlq73zyk4dfxr47q56-thin-provisioning-tools-0.7.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/453a18ic6vfsa58367s2xjdvyic05x7p-lvm2-2.02.177' from 'https://cache.nixos.org'...
-copying path '/nix/store/lrryp7v0q9mhrwwnhf63v9yvrkp2df1m-skopeo-0.1.30-bin' from 'https://cache.nixos.org'...
-/nix/store/lrryp7v0q9mhrwwnhf63v9yvrkp2df1m-skopeo-0.1.30-bin
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/spriwza2cv8jc6q35pk2skxz36asnwdd-skopeo-0.1.30-bin/bin
+patching script interpreter paths in /nix/store/spriwza2cv8jc6q35pk2skxz36asnwdd-skopeo-0.1.30-bin
+checking for references to /build in /nix/store/spriwza2cv8jc6q35pk2skxz36asnwdd-skopeo-0.1.30-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/wbqmblm5sahvdhyjjcrgdrfcj04cf7rj-skopeo-0.1.30-man
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/wbqmblm5sahvdhyjjcrgdrfcj04cf7rj-skopeo-0.1.30-man
+checking for references to /build in /nix/store/wbqmblm5sahvdhyjjcrgdrfcj04cf7rj-skopeo-0.1.30-man...
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+/nix/store/spriwza2cv8jc6q35pk2skxz36asnwdd-skopeo-0.1.30-bin
 ```
