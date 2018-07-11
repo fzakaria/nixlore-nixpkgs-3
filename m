@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 1.5.1 -> 1.5.2
-Date: Wed, 11 Jul 2018 13:35:35 +0000
-Message-ID: <43354.c404171501@nixpkgs.nixlore.dev>
-In-Reply-To: <43354@nixpkgs.nixlore.dev>
-References: <43354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: 2.3.2 -> 2.3.2.1
+Date: Wed, 11 Jul 2018 13:35:39 +0000
+Message-ID: <43351.c404171523@nixpkgs.nixlore.dev>
+In-Reply-To: <43351@nixpkgs.nixlore.dev>
+References: <43351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43354#issuecomment-404171501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43351#issuecomment-404171523
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43354&attempt_id=e328726c-0357-4744-8515-a0c904019c2c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43351&attempt_id=6196c7ae-4680-4d5c-a2bf-b9ab49178b2b)
 
-Attempted: conan
+Attempted: dovecot
 
 Partial log (click to expand)
 ```
-test_cross_remotes (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
-test_invalid_tracer (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
-test_json (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
-test_only_download (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
-
-----------------------------------------------------------------------
-Ran 8 tests in 20.202s
-
-OK
-/nix/store/jv88cfnqy7vb9qgyq26y8b3y6p6r3g25-conan-1.5.2
+shrinking /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/bin/doveconf
+shrinking /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/bin/doveadm
+gzipping man pages under /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/lib  /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/libexec  /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/bin  /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/sbin
+patching script interpreter paths in /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1
+/nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/libexec/dovecot/decode2text.sh: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1...
+moving /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/sbin/* to /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/bin
+/nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1
 ```
