@@ -1,34 +1,38 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Yuriy Taraday" <yorik.sar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] IPMIView: 2.13.0 -> 2.14.0
-Date: Wed, 11 Jul 2018 13:34:37 +0000
-Message-ID: <43356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] IPMIView: 2.13.0 -> 2.14.0
+Date: Wed, 11 Jul 2018 13:34:38 +0000
+Message-ID: <43356.patch.c6681c14611e@nixpkgs.nixlore.dev>
+In-Reply-To: <43356@nixpkgs.nixlore.dev>
+References: <43356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43356/commits/c6681c14611e26a39d8192996471dd0db7dc08bb
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Installing old version got stuck on downloading, so I had to bump it to install it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/ipmiview/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43356
-base-commit: 1539167d215841a966b8395c1025d66812d63d31
+diff --git a/pkgs/applications/misc/ipmiview/default.nix b/pkgs/applications/misc/ipmiview/default.nix
+index 638765840cb9..58fcd59a2b2f 100644
+--- a/pkgs/applications/misc/ipmiview/default.nix
++++ b/pkgs/applications/misc/ipmiview/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+    name = "IPMIView-${version}";
+-   version = "2.13.0";
+-   buildVersion = "170504";
++   version = "2.14.0";
++   buildVersion = "180213";
+ 
+    src = fetchurl {
+     url = "ftp://ftp.supermicro.com/utility/IPMIView/Linux/IPMIView_${version}_build.${buildVersion}_bundleJRE_Linux_x64.tar.gz";
+-    sha256 = "1hfw5g6lxg3vqg0nc3g2sv2h6bn8za35bxxms0ri0sgb9v3xg1y6";
++    sha256 = "1wp22wm7smlsb25x0cck4p660cycfczxj381930crd1qrf68mw4h";
+   };
+ 
+    buildInputs = [ patchelf makeWrapper ];
