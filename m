@@ -1,33 +1,40 @@
-From: "andrestylianos" <andrestylianos@users.noreply.github.com>
+From: "Andre Ramos" <andre.stylianos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joker: 0.9.3 -> 0.9.4
-Date: Wed, 11 Jul 2018 09:29:37 +0000
-Message-ID: <43334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joker: 0.9.3 -> 0.9.4
+Date: Wed, 11 Jul 2018 09:29:38 +0000
+Message-ID: <43334.patch.68da09c243d4@nixpkgs.nixlore.dev>
+In-Reply-To: <43334@nixpkgs.nixlore.dev>
+References: <43334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43334/commits/68da09c243d4891897571425fce0975a50f772ec
 X-GitHub-Login: andrestylianos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updating version
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/joker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43334
-base-commit: 7797f45d143cc246afec5d6e6bdc0e290cbec1d8
+diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
+index 87f2ebf2d70e..790450d5bb06 100644
+--- a/pkgs/development/interpreters/joker/default.nix
++++ b/pkgs/development/interpreters/joker/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "joker-${version}";
+-  version = "0.9.3";
++  version = "0.9.4";
+ 
+   goPackagePath = "github.com/candid82/joker";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "candid82";
+     repo = "joker";
+-    sha256 = "1738gr25hlffc8ppzy6kik21jfix9iy316kv1kj1lqxr8giirhf6";
++    sha256 = "15q9w93yjc5zl9z45mkcfizgz5r3mzbkah0ng0hdxf0qqy6b09w8";
+   };
+ 
+   preBuild = "go generate ./...";
