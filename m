@@ -1,25 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: backport fix
-Date: Wed, 11 Jul 2018 20:07:08 +0000
-Message-ID: <43234.rc201823114@nixpkgs.nixlore.dev>
-In-Reply-To: <43234.rc201614697@nixpkgs.nixlore.dev>
-References: <43234@nixpkgs.nixlore.dev> <43234.rc201614697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyaml: 0.1.7 -> 0.2.1
+Date: Wed, 11 Jul 2018 20:10:42 +0000
+Message-ID: <43190.c404294870@nixpkgs.nixlore.dev>
+In-Reply-To: <43190@nixpkgs.nixlore.dev>
+References: <43190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43234#discussion_r201823114
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43190#issuecomment-404294870
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-> @@ -117,7 +118,12 @@ stdenv.mkDerivation rec {
->      ] ++ stdenv.lib.optional (stdenv.hostPlatform.libc == "musl") "NO_AFFINITY=1"
->      ++ mapAttrsToList (var: val: var + "=" + val) config;
->  
-> -  patches = []; # TODO: Remove on next mass-rebuild
-> +    patches = [
-> +      (fetchpatch {
-> +        url = "https://github.com/xianyi/OpenBLAS/pull/1667.patch";
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43190&attempt_id=796752d3-af33-46ad-b5ad-0588897ee782)
 
-I changed the link. The reason I initially chose the `/pull/1667.patch` format is that conveniently doubles as information about the source. But a comment is better for that anyways.
+Attempted: libyaml
+
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/build/yaml-0.2.1/tests'
+make[1]: Leaving directory '/build/yaml-0.2.1/tests'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0nlbph7ralc62rbc5lblmwyp6g731633-libyaml-0.2.1
+shrinking /nix/store/0nlbph7ralc62rbc5lblmwyp6g731633-libyaml-0.2.1/lib/libyaml-0.so.2.0.5
+strip is /nix/store/h0nc84ybvb8g724fwysvcghh1675wjli-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0nlbph7ralc62rbc5lblmwyp6g731633-libyaml-0.2.1/lib
+patching script interpreter paths in /nix/store/0nlbph7ralc62rbc5lblmwyp6g731633-libyaml-0.2.1
+checking for references to /build in /nix/store/0nlbph7ralc62rbc5lblmwyp6g731633-libyaml-0.2.1...
+/nix/store/0nlbph7ralc62rbc5lblmwyp6g731633-libyaml-0.2.1
+```
