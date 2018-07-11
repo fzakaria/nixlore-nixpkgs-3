@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to clone private repos at evaluation time?
-Date: Wed, 11 Jul 2018 08:49:14 +0000
-Message-ID: <42608.c404093803@nixpkgs.nixlore.dev>
-In-Reply-To: <42608@nixpkgs.nixlore.dev>
-References: <42608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: 1.20.3 -> 1.21.0
+Date: Wed, 11 Jul 2018 13:30:42 +0000
+Message-ID: <42986.c404169636@nixpkgs.nixlore.dev>
+In-Reply-To: <42986@nixpkgs.nixlore.dev>
+References: <42986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42608#issuecomment-404093803
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42986#issuecomment-404169636
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's that cache directory doing, and does this ensure we are not storing secrets into world readable `/nix/store`?
+`udp_multicast_join6` test seems to have been not completely reliable: https://github.com/libuv/libuv/issues/1206, https://github.com/libuv/libuv/pull/1753#issuecomment-367645501. Feel free to add it to the `toDisable` list on staging.
