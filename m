@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipster: 1.5.0 -> 2.0.0
-Date: Wed, 11 Jul 2018 13:11:56 +0000
-Message-ID: <43348.c404163578@nixpkgs.nixlore.dev>
-In-Reply-To: <43348@nixpkgs.nixlore.dev>
-References: <43348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: 1.1.0 -> 1.1.1
+Date: Wed, 11 Jul 2018 13:12:04 +0000
+Message-ID: <43349.c404163611@nixpkgs.nixlore.dev>
+In-Reply-To: <43349@nixpkgs.nixlore.dev>
+References: <43349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43348#issuecomment-404163578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43349#issuecomment-404163611
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43348&attempt_id=26728474-ad9d-431e-a040-c0d3b5812637)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43349&attempt_id=6b4d1127-26ca-42cf-b6f8-6a67be8bafc4)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: clipster
+Attempted: containerd
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/8p26y8j05l4xgf834v75cpciacbrv25k-containerd-1.1.1/bin/containerd-shim
+cannot find section .dynamic
+shrinking /nix/store/8p26y8j05l4xgf834v75cpciacbrv25k-containerd-1.1.1/bin/containerd-stress
+shrinking /nix/store/8p26y8j05l4xgf834v75cpciacbrv25k-containerd-1.1.1/bin/ctr
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8p26y8j05l4xgf834v75cpciacbrv25k-containerd-1.1.1/bin
+patching script interpreter paths in /nix/store/8p26y8j05l4xgf834v75cpciacbrv25k-containerd-1.1.1
+checking for references to /build in /nix/store/8p26y8j05l4xgf834v75cpciacbrv25k-containerd-1.1.1...
+cannot find section .dynamic
+/nix/store/8p26y8j05l4xgf834v75cpciacbrv25k-containerd-1.1.1
 ```
