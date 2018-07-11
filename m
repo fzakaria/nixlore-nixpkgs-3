@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: 2.3.2 -> 2.3.2.1
-Date: Wed, 11 Jul 2018 13:35:39 +0000
-Message-ID: <43351.c404171523@nixpkgs.nixlore.dev>
-In-Reply-To: <43351@nixpkgs.nixlore.dev>
-References: <43351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.44.2 -> 1.44.3
+Date: Wed, 11 Jul 2018 13:35:42 +0000
+Message-ID: <43352.c404171536@nixpkgs.nixlore.dev>
+In-Reply-To: <43352@nixpkgs.nixlore.dev>
+References: <43352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43351#issuecomment-404171523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43352#issuecomment-404171536
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43351&attempt_id=6196c7ae-4680-4d5c-a2bf-b9ab49178b2b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43352&attempt_id=1c16eb1e-ea26-4913-9663-50aeccc562fd)
 
-Attempted: dovecot
+Attempted: e2fsprogs
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/bin/doveconf
-shrinking /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/bin/doveadm
-gzipping man pages under /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/share/man/
+shrinking RPATHs of ELF executables and libraries in /nix/store/4ymvy0g40qkvrkbj3zx9djyydpwzjwbx-e2fsprogs-1.44.3-man
+gzipping man pages under /nix/store/4ymvy0g40qkvrkbj3zx9djyydpwzjwbx-e2fsprogs-1.44.3-man/share/man/
 strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/lib  /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/libexec  /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/bin  /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/sbin
-patching script interpreter paths in /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1
-/nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/libexec/dovecot/decode2text.sh: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1...
-moving /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/sbin/* to /nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1/bin
-/nix/store/vq888jrpnkg5r7av61sm387hggkrv4cj-dovecot-2.3.2.1
+patching script interpreter paths in /nix/store/4ymvy0g40qkvrkbj3zx9djyydpwzjwbx-e2fsprogs-1.44.3-man
+checking for references to /build in /nix/store/4ymvy0g40qkvrkbj3zx9djyydpwzjwbx-e2fsprogs-1.44.3-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/85d7185dnav4816sp47195mv3krb7yr5-e2fsprogs-1.44.3-info
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/85d7185dnav4816sp47195mv3krb7yr5-e2fsprogs-1.44.3-info
+checking for references to /build in /nix/store/85d7185dnav4816sp47195mv3krb7yr5-e2fsprogs-1.44.3-info...
+/nix/store/ij5vpw785n6wsghr9yvapacl6anaamg7-e2fsprogs-1.44.3-bin
 ```
