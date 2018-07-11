@@ -1,17 +1,32 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [wip] haskell: add core libraries logic to remove need for global package db
-Date: Wed, 11 Jul 2018 15:35:56 +0000
-Message-ID: <43300.c404214275@nixpkgs.nixlore.dev>
-In-Reply-To: <43300@nixpkgs.nixlore.dev>
-References: <43300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fltk: get rid of composableDerivation
+Date: Wed, 11 Jul 2018 15:40:04 +0000
+Message-ID: <43364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43300#issuecomment-404214275
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43364
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might be missing something, but can’t we just “merge” our two PRs by moving the code from `mkCoreLib` here into the install phase in my PR? This way boot libraries outputs will not retain a link to the main output and we will get the closure size reduced.
+###### Motivation for this change
 
-P. S. I wonder if the GHC build system can be told to install those packages straight into the right location instead of us copying them around manually.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43364
+base-commit: 2d1d17032b4b6c885f4b3d834a1da2200f65598b
