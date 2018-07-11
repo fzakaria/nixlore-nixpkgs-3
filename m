@@ -1,44 +1,73 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Anton-Latukha" <anton.latukha@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mesa: free up floating point textures (patents expired), 8.1.2 -> 8.1.4
-Date: Wed, 11 Jul 2018 18:52:25 +0000
-Message-ID: <43378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mesa, mesa-darwin: free up floating point textures (patents expired)
+Date: Wed, 11 Jul 2018 18:52:26 +0000
+Message-ID: <43378.patch.c56dd53092ab@nixpkgs.nixlore.dev>
+In-Reply-To: <43378@nixpkgs.nixlore.dev>
+References: <43378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43378/commits/c56dd53092ab5774e81de0f478812203dd2e113b
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-1.a. https://cgit.freedesktop.org/mesa/mesa/commit/?id=66673bef941af344314fe9c91cad8cd330b245eb
-1.b. https://www.phoronix.com/scan.php?page=news_item&px=OpenGL-Texture-Float-Freed
-2. https://www.mesa3d.org/relnotes/18.1.3.html
-
-###### Things done _(recently updated, 2018-07-25)_
-
-- [x] As `mesa` now has floating point textures enabled by default - removed in `mesa` the trigger (`enableTextureFloats`) - that was prioply in disabled state by default, and was blocking patented features.
-- [x] Moved old `enableTextureFloats` trigger key to `mesa-darwin` and enabled it. As it is `8.0.3` - 2012 version fossil. So I kept its current old state, and also enabled the floating point textures there.
-- [x] Cleaned-up top-level `mesa_drivers` from `enableTextureFloats = true;`, because it now enabled by default.
-- [x] Updated `mesa` `8.1.2` -> `8.1.3`.
-- [x] Removed maintainer `eduarrrd` from all `nixpkgs` descriptions, since more than a year of inactivity.
-- [x] Removed `grecurity` parts and patches from Mesa, since both got agreement from `vcunat` and `grsecurity` would not work in NixOS at nearest times. 
-
+https://cgit.freedesktop.org/mesa/mesa/commit/?id=66673bef941af344314fe9c91cad8cd330b245eb
+https://www.phoronix.com/scan.php?page=news_item&px=OpenGL-Texture-Float-Freed
 ---
+ pkgs/development/libraries/mesa-darwin/default.nix | 6 ++++++
+ pkgs/development/libraries/mesa/default.nix        | 4 ----
+ pkgs/top-level/all-packages.nix                    | 1 -
+ 3 files changed, 6 insertions(+), 5 deletions(-)
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43378
-base-commit: 5d3f5bb61e792ae96c45ac5d2efb5f779ffe0401
+diff --git a/pkgs/development/libraries/mesa-darwin/default.nix b/pkgs/development/libraries/mesa-darwin/default.nix
+index f18c1e693cbc..2bfdb679156c 100644
+--- a/pkgs/development/libraries/mesa-darwin/default.nix
++++ b/pkgs/development/libraries/mesa-darwin/default.nix
+@@ -50,6 +50,12 @@ let
+ 
+     configurePhase = ":";
+ 
++    configureFlags = [
++      # NOTE: Patents expired on June 17 2018.
++      # For details see: https://www.phoronix.com/scan.php?page=news_item&px=OpenGL-Texture-Float-Freed
++      "texture-float"
++    ];
++
+     makeFlags = "INSTALL_DIR=\${out} CC=cc CXX=c++";
+ 
+     enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 480afcf607a6..2dfa6275a415 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -6,9 +6,6 @@
+ , libglvnd
+ , grsecEnabled ? false
+ , enableRadv ? true
+-# Texture floats are patented, see docs/patents.txt, so we don't enable them for full Mesa.
+-# It's overridden for mesa_drivers.
+-, enableTextureFloats ? false
+ , galliumDrivers ? null
+ , driDrivers ? null
+ , vulkanDrivers ? null
+@@ -115,7 +112,6 @@ let self = stdenv.mkDerivation {
+       ("--with-vulkan-drivers=" +
+         builtins.concatStringsSep "," vulkanDrivers))
+   ++ [
+-    (enableFeature enableTextureFloats "texture-float")
+     (enableFeature grsecEnabled "glx-rts")
+     (enableFeature stdenv.isLinux "dri3")
+     (enableFeature stdenv.isLinux "nine") # Direct3D in Wine
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index add4e0f4e235..cb15b0d9f34c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10962,7 +10962,6 @@ with pkgs;
+   mesa_drivers =
+     let mo = mesa_noglu.override {
+       grsecEnabled = config.grsecurity or false;
+-      enableTextureFloats = true;
+     };
+     in mo.drivers;
+ 
