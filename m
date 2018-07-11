@@ -1,35 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron: add gtk2 dependency
-Date: Wed, 11 Jul 2018 19:00:47 +0000
-Message-ID: <43379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron: add gtk2 dependency
+Date: Wed, 11 Jul 2018 19:00:48 +0000
+Message-ID: <43379.patch.fd28e11c2d61@nixpkgs.nixlore.dev>
+In-Reply-To: <43379@nixpkgs.nixlore.dev>
+References: <43379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43379/commits/fd28e11c2d61363ae91dc697dc2bc4f738beb950
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix Rambox after https://github.com/NixOS/nixpkgs/pull/42769
-Closes https://github.com/NixOS/nixpkgs/issues/43297
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/electron/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43379
-base-commit: 68cd907d1ec4497340f6970ca7006a0c4ddec609
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index f2b9348103ab..38432e58d0d9 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, libXScrnSaver, makeWrapper, fetchurl, unzip, atomEnv }:
++{ stdenv, lib, libXScrnSaver, makeWrapper, fetchurl, unzip, atomEnv, gtk2 }:
+ 
+ let
+   version = "1.8.2";
+@@ -47,7 +47,7 @@ let
+ 
+       patchelf \
+         --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-        --set-rpath "${atomEnv.libPath}:$out/lib/electron" \
++        --set-rpath "${atomEnv.libPath}:${gtk2}/lib:$out/lib/electron" \
+         $out/lib/electron/electron
+ 
+       wrapProgram $out/lib/electron/electron \
