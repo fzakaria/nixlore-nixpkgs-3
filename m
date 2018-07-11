@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 1.5.1 -> 1.5.2
-Date: Wed, 11 Jul 2018 13:37:54 +0000
-Message-ID: <43354.c404172333@nixpkgs.nixlore.dev>
-In-Reply-To: <43354@nixpkgs.nixlore.dev>
-References: <43354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdma-core: 17.1 -> 19
+Date: Wed, 11 Jul 2018 13:41:48 +0000
+Message-ID: <43357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43354#issuecomment-404172333
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43357
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43354&attempt_id=00b9f16e-190d-4adc-b9e5-f428dd1bc3bf)
+###### Motivation for this change
+Update package.
 
-Attempted: conan
+@ryantm is it possible to add that package to you auto updater?
+###### Things done
 
-Partial log (click to expand)
-```
-test_invalid_tracer (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
-test_json (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
-test_only_download (conans.test.integration.test_build_info_extraction.MyBuildInfo) ... ok
-test_package_test (conans.test.integration.test_package_config_test.TestPackageConfigTest) ... ok
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+`nixbuild nixos/tests/rxe.nix` succeeds
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+All packages build successfully
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+~ +60kB
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-----------------------------------------------------------------------
-Ran 8 tests in 112.685s
+---
 
-OK
-/nix/store/zx0w3m7498y43289pxbvwgbd81zrcwbd-conan-1.5.2
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43357
+base-commit: 1539167d215841a966b8395c1025d66812d63d31
