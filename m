@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: backport fix
-Date: Wed, 11 Jul 2018 21:38:10 +0000
-Message-ID: <43234.c404318799@nixpkgs.nixlore.dev>
-In-Reply-To: <43234@nixpkgs.nixlore.dev>
-References: <43234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sage: 8.2 -> 8.3
+Date: Wed, 11 Jul 2018 21:41:16 +0000
+Message-ID: <43281.c404319617@nixpkgs.nixlore.dev>
+In-Reply-To: <43281@nixpkgs.nixlore.dev>
+References: <43281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43234#issuecomment-404318799
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43281#issuecomment-404319617
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43234&attempt_id=3b058840-2e7b-4752-a971-c4adb5d09009)
+On 18-07-11 14:05, Michael Raskin wrote:
+> >What do you mean by generating summaries out of mailinglists?
+> 
+> Patches to mailing list sometimes get lost. A summary «we have this Git URL submitted as a pull request, these people approved, these are ofborg evaluation result» and a global overview of such summaries would probably become strictly more informative than Github after three months.
 
-Attempted: openblas
+Ah. Not sure what I think of the mailing list approach. It does have its merits for sure.
 
-Partial log (click to expand)
-```
-Install OK!
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/07x2brmqgx2ypak9i591w46lxlxdiz7n-openblas-0.3.1
-shrinking /nix/store/07x2brmqgx2ypak9i591w46lxlxdiz7n-openblas-0.3.1/lib/libopenblas_armv8p-r0.3.1.so
-strip is /nix/store/h0nc84ybvb8g724fwysvcghh1675wjli-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/07x2brmqgx2ypak9i591w46lxlxdiz7n-openblas-0.3.1/lib  /nix/store/07x2brmqgx2ypak9i591w46lxlxdiz7n-openblas-0.3.1/bin
-patching script interpreter paths in /nix/store/07x2brmqgx2ypak9i591w46lxlxdiz7n-openblas-0.3.1
-checking for references to /build in /nix/store/07x2brmqgx2ypak9i591w46lxlxdiz7n-openblas-0.3.1...
-/nix/store/07x2brmqgx2ypak9i591w46lxlxdiz7n-openblas-0.3.1
-```
+> >Well they all *start* with needs:review, but I think many are in the "needs:work" phase of the review. If we had consistent tagging reviewers could just look at the needs:review list when they have time and we could properly judge how bad our PR-problem is.
+> 
+> Dismissing changes-requested reviews when no longer applicable could also be an option…
+
+Yeah that has always bothered me.
+
+> And WIP labels are used from time to time.
+
+But usually not in the normal back-and-forth between reviewer and contributor.
+
+> I would guess that the PR-problem is worse than you think, though. Then again, there is a nontrivial number of stuck PRs by project members (which are almost always a completely different kind of problem).
+
+Yeah the non-trivial, infrastructure changing PRs are something different entirely.
+
+> Well, if we used an actual issue tracker we would have separate trackers for separate things, but oh well.
+
+I prefer tagging over separate trackers, but thats basically the same thing.
+
+
+By the way could someone merge #43234? This is causing failures and considering that it'll have to go through staging I would like to merge that as quickly as possible. The patch is already upstream and it is a bug fix so that should be pretty uncontroversial.
