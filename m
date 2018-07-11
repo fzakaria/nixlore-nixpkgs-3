@@ -1,15 +1,30 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD does not build on unstable
-Date: Wed, 11 Jul 2018 01:56:12 +0000
-Message-ID: <43305.c404019908@nixpkgs.nixlore.dev>
-In-Reply-To: <43305@nixpkgs.nixlore.dev>
-References: <43305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freecad: fix by using python-enabled boost
+Date: Wed, 11 Jul 2018 01:56:49 +0000
+Message-ID: <43312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43305#issuecomment-404019908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43312
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha found this while checking no one already fixed the issue :D.  Should've checked *first*, thanks for the great issue! PR coming shortly!
+Fixes #43305
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43312
+base-commit: 394ef8245153fceedf21928f6175ff8bc691b71b
