@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 1.4.0 -> 1.4.1
-Date: Wed, 11 Jul 2018 17:02:31 +0000
-Message-ID: <43365.c404241732@nixpkgs.nixlore.dev>
-In-Reply-To: <43365@nixpkgs.nixlore.dev>
-References: <43365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fltk: get rid of composableDerivation
+Date: Wed, 11 Jul 2018 17:03:00 +0000
+Message-ID: <43364.c404241874@nixpkgs.nixlore.dev>
+In-Reply-To: <43364@nixpkgs.nixlore.dev>
+References: <43364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43365#issuecomment-404241732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43364#issuecomment-404241874
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43365&attempt_id=cfa72366-6a6d-4710-b0dc-7717541a25e5)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43364&attempt_id=28757393-5227-486d-b6a0-37449ae64293)
 
-Attempted: qutebrowser
+Attempted: fltk
 
 Partial log (click to expand)
 ```
-[6972/16620] STAMP obj/third_party/webrtc/rtc_base/sanitizer.stamp
-[6973/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/string_to_number.o
-[6974/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/timeutils.o
-[6975/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/timestampaligner.o
-[6976/16620] CXX obj/third_party/webrtc/pc/rtc_pc_base/mediasession.o
-[6977/16620] CXX obj/third_party/webrtc/rtc_base/rtc_base_approved_generic/race_checker.o
-building of '/nix/store/dym26zy8a8nmzm168lqp4srak9rdd5i2-qtwebengine-5.11.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/nmdvrhpcimz3p0n98by374wn217mnkid-python3.6-PyQt-5.10.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/a202hyf2z7vhw1fbi049a1z963afhwgc-qutebrowser-1.4.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/a202hyf2z7vhw1fbi049a1z963afhwgc-qutebrowser-1.4.1.drv' failed
+shrinking /nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4/lib/libfltk_forms.so.1.3
+shrinking /nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4/lib/libfltk.so.1.3
+shrinking /nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4/bin/fluid
+gzipping man pages under /nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4/lib  /nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4/bin
+patching script interpreter paths in /nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4
+/nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4/bin/fltk-config: interpreter directive changed from "/bin/sh" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4...
+/nix/store/wbxcmip0cxz3k5lbq1j7b7ddfni6syp5-fltk-1.3.4
 ```
