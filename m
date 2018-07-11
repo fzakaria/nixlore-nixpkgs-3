@@ -1,44 +1,31 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.cysignals: 1.7.1 -> 1.7.2
-Date: Wed, 11 Jul 2018 19:47:58 +0000
-Message-ID: <43382.patch.b99981a02d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <43382@nixpkgs.nixlore.dev>
-References: <43382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flink: 1.4.2 -> 1.5.0
+Date: Wed, 11 Jul 2018 19:48:22 +0000
+Message-ID: <43377.c404288847@nixpkgs.nixlore.dev>
+In-Reply-To: <43377@nixpkgs.nixlore.dev>
+References: <43377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43382/commits/b99981a02d2fed06e653d6f129a5313375cf74a2
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43377#issuecomment-404288847
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cysignals/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43377&attempt_id=c606fe83-6a8a-4f81-b4db-1e9a0837545a)
 
-diff --git a/pkgs/development/python-modules/cysignals/default.nix b/pkgs/development/python-modules/cysignals/default.nix
-index dc88c4d94f7a..8908f6ea9d5e 100644
---- a/pkgs/development/python-modules/cysignals/default.nix
-+++ b/pkgs/development/python-modules/cysignals/default.nix
-@@ -9,11 +9,11 @@ assert pariSupport -> pari != null;
- 
- buildPythonPackage rec {
-   pname = "cysignals";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "15nky8siwlc7s8v23vv4m0mnxa1z6jcs2qfr26m2mkw9j9g2na2j";
-+    sha256 = "0rzwd9bjw6bj01xcmimqfim1g0njjyyyal0f93frm1la4hcmq96v";
-   };
- 
-   # explicit check:
-@@ -23,6 +23,7 @@ buildPythonPackage rec {
-   ];
- 
-   # currently fails, probably because of formatting changes in gdb 8.0
-+  # https://trac.sagemath.org/ticket/24692
-   doCheck = false;
- 
-   preCheck = ''
+Attempted: flink, flink_1_3
+
+Partial log (click to expand)
+```
+/nix/store/fb1rg0b9ac54ypgl6cmy8ngwy2gld41x-flink-1.5.0/opt/flink/bin/start-cluster.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fb1rg0b9ac54ypgl6cmy8ngwy2gld41x-flink-1.5.0/opt/flink/bin/start-scala-shell.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fb1rg0b9ac54ypgl6cmy8ngwy2gld41x-flink-1.5.0/opt/flink/bin/start-zookeeper-quorum.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fb1rg0b9ac54ypgl6cmy8ngwy2gld41x-flink-1.5.0/opt/flink/bin/stop-cluster.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fb1rg0b9ac54ypgl6cmy8ngwy2gld41x-flink-1.5.0/opt/flink/bin/stop-zookeeper-quorum.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fb1rg0b9ac54ypgl6cmy8ngwy2gld41x-flink-1.5.0/opt/flink/bin/taskmanager.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fb1rg0b9ac54ypgl6cmy8ngwy2gld41x-flink-1.5.0/opt/flink/bin/yarn-session.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fb1rg0b9ac54ypgl6cmy8ngwy2gld41x-flink-1.5.0/opt/flink/bin/zookeeper.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fb1rg0b9ac54ypgl6cmy8ngwy2gld41x-flink-1.5.0
+/nix/store/qb56hl0mydsz2dd83szx9zbkck46i39d-flink-1.3.3
+```
