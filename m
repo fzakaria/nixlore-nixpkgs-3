@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell: Split boot libraries into individual outputs (take 2)
-Date: Wed, 11 Jul 2018 15:12:04 +0000
-Message-ID: <43070.c404205636@nixpkgs.nixlore.dev>
-In-Reply-To: <43070@nixpkgs.nixlore.dev>
-References: <43070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydron: init at 2018-07-11
+Date: Wed, 11 Jul 2018 15:12:22 +0000
+Message-ID: <43308.c404205735@nixpkgs.nixlore.dev>
+In-Reply-To: <43308@nixpkgs.nixlore.dev>
+References: <43308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43070#issuecomment-404205636
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43308#issuecomment-404205735
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How did you test this PR?
+Don't merge yet, depends on #43362
