@@ -1,65 +1,69 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.lwt_log: init at 1.0.0
-Date: Thu, 12 Jul 2018 21:33:28 +0000
-Message-ID: <43440.patch.5a7ab721b40f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] flow: use lwt_log
+Date: Thu, 12 Jul 2018 21:33:29 +0000
+Message-ID: <43440.patch.ca12adfeafb3@nixpkgs.nixlore.dev>
 In-Reply-To: <43440@nixpkgs.nixlore.dev>
 References: <43440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43440/commits/5a7ab721b40f24375951ad1d48538abff21236bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43440/commits/ca12adfeafb334d3e966a26e01064ba616e0224f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/lwt_log/default.nix         | 24 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 ++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/lwt_log/default.nix
+ .../development/tools/analysis/flow/default.nix | 17 +++++------------
+ pkgs/top-level/all-packages.nix                 |  2 --
+ 2 files changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lwt_log/default.nix b/pkgs/development/ocaml-modules/lwt_log/default.nix
-new file mode 100644
-index 000000000000..bdabe677a858
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/lwt_log/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, ocaml, findlib, jbuilder, lwt }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.0.0";
-+  name = "ocaml${ocaml.version}-lwt_log-${version}";
-+
-+  inherit (lwt) src;
-+
-+  buildInputs = [ ocaml findlib jbuilder ];
-+
-+  propagatedBuildInputs = [ lwt ];
-+
-+  buildPhase = "jbuilder build -p lwt_log";
-+
-+  inherit (jbuilder) installPhase;
-+
-+  meta = {
-+    description = "Lwt logging library (deprecated)";
-+    homepage = "https://github.com/aantron/lwt_log";
-+    license = stdenv.lib.licenses.lgpl21;
-+    inherit (ocaml.meta) platforms;
-+    maintainers = [ stdenv.lib.maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index fb51cb949442..93693203255a 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -394,6 +394,10 @@ let
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 07f3053b9d43..3b4ad8b89c39 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -1,5 +1,4 @@
+-{ stdenv, fetchFromGitHub, lib, ocaml, libelf, cf-private, CoreServices,
+-  findlib, camlp4, sedlex, ocamlbuild, lwt_ppx, wtf8, dtoa }:
++{ stdenv, fetchFromGitHub, lib, ocamlPackages, libelf, cf-private, CoreServices }:
  
-     ocaml_lwt = if lib.versionOlder "4.02" ocaml.version then lwt3 else lwt2;
+ with lib;
  
-+    lwt_log = callPackage ../development/ocaml-modules/lwt_log {
-+      lwt = lwt3;
-+    };
-+
-     lwt_ppx = callPackage ../development/ocaml-modules/lwt/ppx.nix {
-       lwt = lwt3;
-     };
+@@ -14,21 +13,15 @@ stdenv.mkDerivation rec {
+     sha256 = "0xrcjjk16w6anpy58qa4la1jyfjs0xg5xkp58slhai996wqif24k";
+   };
+ 
+-  # lwt.log is being split out into a separate package, so this can be
+-  # removed once nixpkgs is updated.
+-  # See https://github.com/ocsigen/lwt/issues/453#issuecomment-352897664
+-  postPatch = ''
+-    substituteInPlace Makefile --replace lwt_log lwt.log
+-  '';
+-
+   installPhase = ''
+     mkdir -p $out/bin
+     cp bin/flow $out/bin/
+   '';
+ 
+-  buildInputs = [
+-    ocaml libelf findlib camlp4 sedlex ocamlbuild lwt_ppx wtf8 dtoa
+-  ] ++ optionals stdenv.isDarwin [ cf-private CoreServices ];
++  buildInputs = [ libelf
++  ] ++ (with ocamlPackages; [
++    ocaml findlib camlp4 sedlex ocamlbuild lwt_ppx lwt_log wtf8 dtoa
++  ]) ++ optionals stdenv.isDarwin [ cf-private CoreServices ];
+ 
+   meta = with stdenv.lib; {
+     description = "A static type checker for JavaScript";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ba3d88ed92d1..595ea43e7fe3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8098,8 +8098,6 @@ with pkgs;
+   flow = callPackage ../development/tools/analysis/flow {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+     inherit (darwin) cf-private;
+-    inherit (ocamlPackages) ocaml findlib camlp4 sedlex ocamlbuild lwt_ppx
+-      wtf8 dtoa;
+   };
+ 
+   foreman = callPackage ../tools/system/foreman { };
