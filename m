@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libqmatrixclient: 0.2.1 -> 0.3.0.2; quaternion: 0.0.9 -> 0.0.9.2
-Date: Thu, 12 Jul 2018 18:11:54 +0000
-Message-ID: <43424.c404601907@nixpkgs.nixlore.dev>
-In-Reply-To: <43424@nixpkgs.nixlore.dev>
-References: <43424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: "backport" another patch, fix crash w/Go and Octave
+Date: Thu, 12 Jul 2018 18:13:56 +0000
+Message-ID: <43423.c404602546@nixpkgs.nixlore.dev>
+In-Reply-To: <43423@nixpkgs.nixlore.dev>
+References: <43423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43424#issuecomment-404601907
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43423#issuecomment-404602546
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43424&attempt_id=9fdd6371-affb-4774-8be1-649fdebc8744)
+Merging somewhat eagerly, since:
 
-Attempted: libqmatrixclient, quaternion
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7dm2agfqv9mi4zpjv1zbjswps6l0y4c4-quaternion-0.0.9.2
-shrinking /nix/store/7dm2agfqv9mi4zpjv1zbjswps6l0y4c4-quaternion-0.0.9.2/bin/qmc-example
-shrinking /nix/store/7dm2agfqv9mi4zpjv1zbjswps6l0y4c4-quaternion-0.0.9.2/bin/quaternion
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7dm2agfqv9mi4zpjv1zbjswps6l0y4c4-quaternion-0.0.9.2/lib  /nix/store/7dm2agfqv9mi4zpjv1zbjswps6l0y4c4-quaternion-0.0.9.2/bin
-patching script interpreter paths in /nix/store/7dm2agfqv9mi4zpjv1zbjswps6l0y4c4-quaternion-0.0.9.2
-checking for references to /build in /nix/store/7dm2agfqv9mi4zpjv1zbjswps6l0y4c4-quaternion-0.0.9.2...
-postPatchMkspecs
-postPatchMkspecs
-```
+* it's picked from upstream
+* IMO (from discussion upstream, mostly) it's low-risk and at worst unnecessarily increases the size of a table (no one seemed concerned)
+* we just patched openblas so let's try to catch that train before it entirely leaves the station.
