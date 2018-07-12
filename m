@@ -1,19 +1,27 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Typo in httpd warning (minor)
-Date: Thu, 12 Jul 2018 15:15:55 +0000
-Message-ID: <43420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix neovim PYTHONPATH handling
+Date: Thu, 12 Jul 2018 15:16:31 +0000
+Message-ID: <43388.rc202074130@nixpkgs.nixlore.dev>
+In-Reply-To: <43388.rc202045594@nixpkgs.nixlore.dev>
+References: <43388@nixpkgs.nixlore.dev> <43388.rc202045594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43420
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388#discussion_r202074130
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just something minor but it's worth fixing.
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/apache-httpd/default.nix
-line 659
-The warning mistakenly prints an extra double quote at the end of it's line.
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -29,25 +29,25 @@ let
+> [...]
+> -          then [ pythonPackages.neovim_gui ]
+> -          else [ pythonPackages.neovim ]
+> -      ) ++ extraPythonPackages ++ pluginPythonPackages;
+> -    ignoreCollisions = true;
+> -  };
+> +  pythonEnv = pythonPackages.python.withPackages(ps:
+> +        (if withPyGUI then [ ps.neovim_gui ] else [ ps.neovim ])
+> +        ++ (extraPythonPackagesFun ps) ++ pluginPythonPackages);
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43420
+I'm using it here: https://github.com/manveru/vimrc/blob/master/default.nix
