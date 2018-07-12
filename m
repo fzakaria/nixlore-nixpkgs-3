@@ -1,15 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoom GUI is not shown
-Date: Thu, 12 Jul 2018 17:15:08 +0000
-Message-ID: <43350.c404584731@nixpkgs.nixlore.dev>
-In-Reply-To: <43350@nixpkgs.nixlore.dev>
-References: <43350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugis.gist-vim: depend on vimPlugins.WebAPI
+Date: Thu, 12 Jul 2018 17:33:29 +0000
+Message-ID: <43399.rc202117935@nixpkgs.nixlore.dev>
+In-Reply-To: <43399.rc201997403@nixpkgs.nixlore.dev>
+References: <43399@nixpkgs.nixlore.dev> <43399.rc201997403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43350#issuecomment-404584731
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43399#discussion_r202117935
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It sounds like it was caused by 81c2f270e535fbc2b7dc83c555b0d5625af004f4 using autoPatchelf? It could be that there is some incompatibility between what zoom-us is built with and what we have locally. Maybe we should just revert that part (but leave the version updates). I would much prefer to use Nixpkgs Qt here but there is a lot of unknown in how zoom-us is built. It might just be safest to revert to the old expression.
+> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+> @@ -1863,7 +1863,7 @@ rec {
+>        rev = "f0d63579eab7548cf12f979dc52ef5a370ecbe63";
+>        sha256 = "06nix49j4inxy3rkcv32f4ka89g4crqwfqnrm3b76iwwky8m2p17";
+>      };
+> -    dependencies = [];
+> +    dependencies = ["WebAPI"];
+
+@Mic92 problem with that is it's text substitution and `dependencies = [];` already gets defined 😕
