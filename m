@@ -1,66 +1,21 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xscope: init at 1.4.1
-Date: Thu, 12 Jul 2018 21:28:20 +0000
-Message-ID: <43438.patch.81c7e8e0a5f5@nixpkgs.nixlore.dev>
-In-Reply-To: <43438@nixpkgs.nixlore.dev>
-References: <43438@nixpkgs.nixlore.dev>
+Subject: Re: Kubernetes 1.10.5 is unusable, auth is not working
+Date: Thu, 12 Jul 2018 21:30:10 +0000
+Message-ID: <43395.c404656897@nixpkgs.nixlore.dev>
+In-Reply-To: <43395@nixpkgs.nixlore.dev>
+References: <43395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43438/commits/81c7e8e0a5f5db7c818a221d412d050405feba8d
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43395#issuecomment-404656897
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the xscope README for more information:
+@kalbasit The issue is that there is no default service-account signing key and certificate set on the vanilla cluster. In order for kubedns to work, you currently need to add a serviceAccountKeyFile and a caFile as minimum to the kube-apiserver and kube-controller-manager.
 
-https://cgit.freedesktop.org/xorg/app/xscope/tree/README
----
- pkgs/applications/misc/xscope/default.nix | 24 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/misc/xscope/default.nix
+PKI is a difficult subject and I have mixed feelings about adding dummy certificates and keys to the module, because... On one hand it would be nice to have the cluster running with minimal config like the one you posted above, one the other hand I would not want anyone actually using dummy certs in real life. 
 
-diff --git a/pkgs/applications/misc/xscope/default.nix b/pkgs/applications/misc/xscope/default.nix
-new file mode 100644
-index 000000000000..28ce4a0d500d
---- /dev/null
-+++ b/pkgs/applications/misc/xscope/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl, pkgconfig, libXt }:
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "xscope";
-+  version = "1.4.1";
-+
-+  src = fetchurl {
-+    url = "mirror://xorg/individual/app/${name}.tar.bz2";
-+    sha256 = "08zl3zghvbcqy0r5dn54dim84lp52s0ygrr87jr3a942a6ypz01k";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ libXt ];
-+
-+  meta = with stdenv.lib; {
-+    description = "program to monitor X11/Client conversations";
-+    homepage = https://cgit.freedesktop.org/xorg/app/xscope/;
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ ];
-+    platforms = with platforms; unix;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba3d88ed92d1..fb4938c013ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19214,6 +19214,8 @@ with pkgs;
- 
-   xsd = callPackage ../development/libraries/xsd { };
- 
-+  xscope = callPackage ../applications/misc/xscope { };
-+
-   xscreensaver = callPackage ../misc/screensavers/xscreensaver {
-     inherit (gnome2) libglade;
-   };
+Another option is to add cfssl as dependency and auto-generate all certs needed for the cluster.
+
+But.. Since we are probably soon upgrading to v1.11, we also need to consider some of the in-cluster bootstrapping mechanisms. And I believe we are soon up for a bigger rewrite of the module in that case anyway. What do you say @srhb and @steveeJ ?
