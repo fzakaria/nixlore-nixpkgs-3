@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libphonenumber: init at 8.9.9
-Date: Thu, 12 Jul 2018 05:30:24 +0000
-Message-ID: <43397.c404394023@nixpkgs.nixlore.dev>
-In-Reply-To: <43397@nixpkgs.nixlore.dev>
-References: <43397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.1.2 -> 0.2.0
+Date: Thu, 12 Jul 2018 05:30:45 +0000
+Message-ID: <43386.c404394068@nixpkgs.nixlore.dev>
+In-Reply-To: <43386@nixpkgs.nixlore.dev>
+References: <43386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43397#issuecomment-404394023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43386#issuecomment-404394068
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43397&attempt_id=17cad46b-0dfc-4c25-bd88-baf5640769b5)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43386&attempt_id=52a12b92-efb9-472a-916f-e0c54b4b801b)
 
-Attempted: phonenumber
+Attempted: openrct2
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/yghg2xxgs6qz87wg0b6cgwd8jmdam3v7-phonenumber-8.9.9
-shrinking /nix/store/yghg2xxgs6qz87wg0b6cgwd8jmdam3v7-phonenumber-8.9.9/lib64/libphonenumber.so.8.9
-shrinking /nix/store/yghg2xxgs6qz87wg0b6cgwd8jmdam3v7-phonenumber-8.9.9/lib64/libgeocoding.so.8.9
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yghg2xxgs6qz87wg0b6cgwd8jmdam3v7-phonenumber-8.9.9/lib64
-patching script interpreter paths in /nix/store/yghg2xxgs6qz87wg0b6cgwd8jmdam3v7-phonenumber-8.9.9
-checking for references to /build in /nix/store/yghg2xxgs6qz87wg0b6cgwd8jmdam3v7-phonenumber-8.9.9...
-moving /nix/store/yghg2xxgs6qz87wg0b6cgwd8jmdam3v7-phonenumber-8.9.9/lib64/* to /nix/store/yghg2xxgs6qz87wg0b6cgwd8jmdam3v7-phonenumber-8.9.9/lib
-/nix/store/yghg2xxgs6qz87wg0b6cgwd8jmdam3v7-phonenumber-8.9.9
+/nix/store/qrddl3scmpl4fr55smvn5dfwkphwhbnq-SDL2-2.0.8-dev/include/SDL2/SDL_cpuinfo.h:63:5: error: "HAVE_IMMINTRIN_H" is not defined, evaluates to 0 [-Werror=undef]
+ #if HAVE_IMMINTRIN_H && !defined(SDL_DISABLE_IMMINTRIN_H)
+     ^~~~~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors
+make[2]: *** [CMakeFiles/openrct2.dir/build.make:128: CMakeFiles/openrct2.dir/src/openrct2-ui/UiContext.Linux.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:206: CMakeFiles/openrct2.dir/all] Error 2
+make: *** [Makefile:130: all] Error 2
+builder for '/nix/store/gq05dlwn2qf3pns493s4bcj70x9pml8f-openrct2-0.2.0.drv' failed with exit code 2
+error: build of '/nix/store/gq05dlwn2qf3pns493s4bcj70x9pml8f-openrct2-0.2.0.drv' failed
 ```
