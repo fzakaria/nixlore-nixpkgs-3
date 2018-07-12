@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.1.1 -> 2.1.2
-Date: Thu, 12 Jul 2018 15:35:16 +0000
-Message-ID: <43416.c404554663@nixpkgs.nixlore.dev>
-In-Reply-To: <43416@nixpkgs.nixlore.dev>
-References: <43416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: don't use LLVM w/musl on non-cross
+Date: Thu, 12 Jul 2018 15:48:05 +0000
+Message-ID: <43400.merged.1531410485@nixpkgs.nixlore.dev>
+In-Reply-To: <43400@nixpkgs.nixlore.dev>
+References: <43400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43416#issuecomment-404554663
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43400
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @aneeshusa
+Merged into master as 78381de8598c3d850749371d7582201ee898a0c3.
