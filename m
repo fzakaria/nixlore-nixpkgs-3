@@ -1,21 +1,38 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VLC media player 2.2.8 Vulnerable to Arbitrary Code Execution (CVE-2018-11529)
-Date: Thu, 12 Jul 2018 21:32:10 +0000
-Message-ID: <43307.c404657402@nixpkgs.nixlore.dev>
-In-Reply-To: <43307@nixpkgs.nixlore.dev>
-References: <43307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: introduce isBootstrap for conditionals
+Date: Thu, 12 Jul 2018 21:33:01 +0000
+Message-ID: <43439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43307#issuecomment-404657402
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43439
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think any media player when started with a single file or folder as an argument should run via a separate account with no access to any files in the users homedir.
+###### Motivation for this change
 
-So, `vlc myfile.avi` when opening a new folder shows no files at all, but plays the myfile.avi media. 
+This is useful for conditionals like optional dependencies that we don't
+need when bootstrapping the stdenv, reducing the set of build time
+dependencies that are required for a full rebuild.
 
-OTOH, `vlc` will have access to everything as is the case now. This change alone reduces the attack surface by an enormous amount. 
+On darwin it's even easier to pollute the stdenv build closure with extra dependencies because of cmake, python, etc.
 
-Updating to the latest version is just a way to mitigate some risk, which is better than distributing known to be insecure versions. In reality, I think everyone can agree that VLC/MPlayer all are flawed by design regarding security. Doing something like I suggested is the least of what I would expect a proper IT department to implement in a corporate environment.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43439
+base-commit: b26c2242933bdb82ec6a7cd6cb94b8df38acda29
