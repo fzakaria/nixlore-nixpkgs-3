@@ -1,27 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] radare2: 2.6.0 -> 2.7.0; radare2-cutter: 1.4 -> 1.5
-Date: Thu, 12 Jul 2018 18:08:40 +0000
-Message-ID: <43309.rc202129151@nixpkgs.nixlore.dev>
-In-Reply-To: <43309.rc201995626@nixpkgs.nixlore.dev>
-References: <43309@nixpkgs.nixlore.dev> <43309.rc201995626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libqmatrixclient: 0.2.1 -> 0.3.0.2; quaternion: 0.0.9 -> 0.0.9.2
+Date: Thu, 12 Jul 2018 18:10:17 +0000
+Message-ID: <43424.c404601425@nixpkgs.nixlore.dev>
+In-Reply-To: <43424@nixpkgs.nixlore.dev>
+References: <43424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43309#discussion_r202129151
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43424#issuecomment-404601425
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/radare2-cutter/default.nix b/pkgs/development/tools/analysis/radare2-cutter/default.nix
-> @@ -10,20 +10,45 @@
-> [...]
-> +    # Disable until can be looked at.
-> +    "CUTTER_ENABLE_JUPYTER=false"
-> +  ];
-> +
-> +  # Fix crash on startup in some situations
-> +  postInstall = ''
-> +    wrapProgram $out/bin/Cutter \
-> +      --prefix QT_PLUGIN_PATH : ${qtbase.bin}/${qtbase.qtPluginPrefix} \
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43424&attempt_id=1586a06f-1387-43d7-8d2c-34620a0fd33e)
 
-Hmm, very good point.  Fixed here: https://github.com/NixOS/nixpkgs/pull/43425 .  Thanks!
+The following builds were skipped because they don't evaluate on x86_64-darwin: libqmatrixclient, quaternion
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
