@@ -1,34 +1,58 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Cozy
-Date: Thu, 12 Jul 2018 21:07:09 +0000
-Message-ID: <43437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.dictionaries: init at 0.0.1
+Date: Thu, 12 Jul 2018 21:07:10 +0000
+Message-ID: <43437.patch.ee903f23cdba@nixpkgs.nixlore.dev>
+In-Reply-To: <43437@nixpkgs.nixlore.dev>
+References: <43437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43437/commits/ee903f23cdba587a219e67e840f88e6f12f51989
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to play with [Cozy](https://github.com/CozySynthesizer/cozy). I needed #42603.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dictionaries/default.nix   | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dictionaries/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43437
-base-commit: 4ac6a8ba542bd50c1f195ee54323c54e75152a9b
+diff --git a/pkgs/development/python-modules/dictionaries/default.nix b/pkgs/development/python-modules/dictionaries/default.nix
+new file mode 100644
+index 000000000000..0deab2762552
+--- /dev/null
++++ b/pkgs/development/python-modules/dictionaries/default.nix
+@@ -0,0 +1,19 @@
++{ buildPythonPackage, fetchPypi, lib, six }:
++
++buildPythonPackage rec {
++  pname = "dictionaries";
++  version = "0.0.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1jx2ph509sk4l7spslz16y8l6xn97d13nspn4ds2lxn5ward9ihy";
++  };
++
++  buildInputs = [ six ];
++
++  meta = {
++    description = "Dict implementations with attribute access";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.MostAwesomeDude ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0af6cd7f3206..81d27ad71525 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -248,6 +248,8 @@ in {
+ 
+   dkimpy = callPackage ../development/python-modules/dkimpy { };
+ 
++  dictionaries = callPackage ../development/python-modules/dictionaries { };
++
+   diff_cover = callPackage ../development/python-modules/diff_cover { };
+ 
+   emcee = callPackage ../development/python-modules/emcee { };
