@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: enable optimizations
-Date: Thu, 12 Jul 2018 23:08:24 +0000
-Message-ID: <43442.c404678215@nixpkgs.nixlore.dev>
-In-Reply-To: <43442@nixpkgs.nixlore.dev>
-References: <43442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] idris: Recurse into attrs, fix build and remove unneeded overrides
+Date: Thu, 12 Jul 2018 23:15:33 +0000
+Message-ID: <43444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43442#issuecomment-404678215
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43444
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43442&attempt_id=48111a71-a90b-4119-95dc-1ed1431c541d)
+- The gmp issue has long been fixed and closed
+- The preBuild thing was never used afaik, it works no problem without
+it, especially since checks don't run (To get checks to work we'd have
+to compile the libraries into idris, which are currently nicely
+separated)
+- The dependencies overrides aren't needed anymore
 
-Attempted: python
+###### Motivation for this change
+Originally just removing the hacks, but after rebasing on master I discovered that since 69cd09f8fb2427233319883dfdc0c702b87e2bf1 it wouldn't build at all. This cleanup surprisingly (or not) just happens to fix it :).
 
-Partial log (click to expand)
-```
-gcc -pthread -c -fno-strict-aliasing -g -O2 -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes  -fprofile-use -fprofile-correction  -I. -IInclude -I./Include  -fPIC -DPy_BUILD_CORE -o Python/import.o Python/import.c
-gcc -pthread -c -fno-strict-aliasing -g -O2 -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes  -fprofile-use -fprofile-correction  -I. -IInclude -I./Include  -fPIC -DPy_BUILD_CORE -I. -o Python/importdl.o ./Python/importdl.c
-gcc -pthread -c -fno-strict-aliasing -g -O2 -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes  -fprofile-use -fprofile-correction  -I. -IInclude -I./Include  -fPIC -DPy_BUILD_CORE -o Python/marshal.o Python/marshal.c
-gcc -pthread -c -fno-strict-aliasing -g -O2 -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes  -fprofile-use -fprofile-correction  -I. -IInclude -I./Include  -fPIC -DPy_BUILD_CORE -o Python/modsupport.o Python/modsupport.c
-gcc -pthread -c -fno-strict-aliasing -g -O2 -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes  -fprofile-use -fprofile-correction  -I. -IInclude -I./Include  -fPIC -DPy_BUILD_CORE -o Python/mystrtoul.o Python/mystrtoul.c
-gcc -pthread -c -fno-strict-aliasing -g -O2 -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes  -fprofile-use -fprofile-correction  -I. -IInclude -I./Include  -fPIC -DPy_BUILD_CORE -o Python/mysnprintf.o Python/mysnprintf.c
-gcc -pthread -c -fno-strict-aliasing -g -O2 -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes  -fprofile-use -fprofile-correction  -I. -IInclude -I./Include  -fPIC -DPy_BUILD_CORE -o Python/peephole.o Python/peephole.c
-gcc -pthread -c -fno-strict-aliasing -g -O2 -DNDEBUG -g -fwrapv -O3 -Wall -Wstrict-prototypes  -fprofile-use -fprofile-correction  -I. -IInclude -I./Include  -fPIC -DPy_BUILD_CORE -o Python/pyarena.o Python/pyarena.c
-building of ‘/nix/store/p1s33b4jvc727yyaxifryzm6nqrvccs7-python-2.7.15.drv’ timed out after 1800 seconds
-error: build of ‘/nix/store/p1s33b4jvc727yyaxifryzm6nqrvccs7-python-2.7.15.drv’ failed
-```
+In the second commit I also made idris packages to be included in the packages hydra builds and nix-env finds. I hope that's okay, the ~80 idris packages don't change very often and it would be very nice to have them cached because Idris can take a while to build them (and you currently don't even have any progress reporting!  Will be fixed with my https://github.com/idris-lang/Idris-dev/pull/4498 in the next Idris version though).
+
+Ping @brainrape @mpickering @peti
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43444
+base-commit: 9475c75895e3a6fc4a0f92b8612f9bceeec775c0
