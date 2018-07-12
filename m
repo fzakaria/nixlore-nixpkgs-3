@@ -1,35 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tig: zsh completion should be named _tig
-Date: Thu, 12 Jul 2018 03:42:33 +0000
-Message-ID: <43402.patch.bc0505363199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tig: add zsh completion
+Date: Thu, 12 Jul 2018 03:59:10 +0000
+Message-ID: <43402.c404381896@nixpkgs.nixlore.dev>
 In-Reply-To: <43402@nixpkgs.nixlore.dev>
 References: <43402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43402/commits/bc05053631991b591242c84d4ff9eafa509ad246
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43402#issuecomment-404381896
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/tig/default.nix        | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43402&attempt_id=acd982a0-b024-47e9-a8b6-5b24e22b8784)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/tig/default.nix b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-index 7d08127b0efc..001ee2ddb681 100644
---- a/pkgs/applications/version-management/git-and-tools/tig/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-@@ -31,10 +31,8 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     make install
-     make install-doc
--    mkdir -p $out/etc/bash_completion.d/
--    cp contrib/tig-completion.bash $out/etc/bash_completion.d/
--    mkdir -p $out/share/zsh/site-functions
--    cp contrib/tig-completion.zsh $out/share/zsh/site-functions/
-+    install -D contrib/tig-completion.bash $out/etc/bash_completion.d/tig-completion.bash
-+    install -D contrib/tig-completion.zsh $out/share/zsh/site-functions/_tig
-     cp contrib/vim.tigrc $out/etc/
- 
-     wrapProgram $out/bin/tig \
+Attempted: tig
+
+Partial log (click to expand)
+```
+rm doc/tigmanual.7.xml doc/tig.1.xml doc/tigrc.5.xml
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/afa4dv4imkrwagqylz9j5b07pv99b25i-tig-2.3.3
+shrinking /nix/store/afa4dv4imkrwagqylz9j5b07pv99b25i-tig-2.3.3/bin/.tig-wrapped
+gzipping man pages under /nix/store/afa4dv4imkrwagqylz9j5b07pv99b25i-tig-2.3.3/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/afa4dv4imkrwagqylz9j5b07pv99b25i-tig-2.3.3/bin
+patching script interpreter paths in /nix/store/afa4dv4imkrwagqylz9j5b07pv99b25i-tig-2.3.3
+checking for references to /build in /nix/store/afa4dv4imkrwagqylz9j5b07pv99b25i-tig-2.3.3...
+/nix/store/afa4dv4imkrwagqylz9j5b07pv99b25i-tig-2.3.3
+```
