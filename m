@@ -1,64 +1,66 @@
 From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.python-igraph: init at 0.7.1.post6
-Date: Thu, 12 Jul 2018 21:07:12 +0000
-Message-ID: <43437.patch.14c88b67c14f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.ordered-set: init at 3.0.1
+Date: Thu, 12 Jul 2018 21:07:13 +0000
+Message-ID: <43437.patch.a502f2c4c8c2@nixpkgs.nixlore.dev>
 In-Reply-To: <43437@nixpkgs.nixlore.dev>
 References: <43437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43437/commits/14c88b67c14fb7e4ab56adee9854ca7a23858113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43437/commits/a502f2c4c8c274a63fa762417a1c76ee8119863a
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package has working tests! A minor miracle in the Python tree.
 ---
- .../python-modules/python-igraph/default.nix  | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  5 +++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-igraph/default.nix
+ .../python-modules/ordered-set/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ordered-set/default.nix
 
-diff --git a/pkgs/development/python-modules/python-igraph/default.nix b/pkgs/development/python-modules/python-igraph/default.nix
+diff --git a/pkgs/development/python-modules/ordered-set/default.nix b/pkgs/development/python-modules/ordered-set/default.nix
 new file mode 100644
-index 000000000000..a24f3a9fedc8
+index 000000000000..bf20f7827be3
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-igraph/default.nix
-@@ -0,0 +1,22 @@
-+{ buildPythonPackage, fetchPypi, lib,
-+  pkgconfig, igraph }:
++++ b/pkgs/development/python-modules/ordered-set/default.nix
+@@ -0,0 +1,26 @@
++{ buildPythonPackage, fetchPypi, lib, pytest }:
 +
 +buildPythonPackage rec {
-+  pname = "python-igraph";
-+  version = "0.7.1.post6";
++  pname = "ordered-set";
++  version = "3.0.1";
 +
-+  buildInputs = [ pkgconfig igraph ];
++  buildInputs = [ pytest ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0xp61zz710qlzhmzbfr65d5flvsi8zf2xy78s6rsszh719wl5sm5";
++    sha256 = "0yyfkkfzpwlx4jlfqzb7p1xpzmn2jyzq2qlakqx62pxizfzxfvrx";
 +  };
 +
++  checkPhase = ''
++    py.test test.py
++  '';
++
 +  meta = {
-+    description = "High performance graph data structures and algorithms";
-+    license = lib.licenses.gpl2;
++    description = "A MutableSet that remembers its order, so that every entry has an index.";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.MostAwesomeDude ];
 +  };
 +}
 +
 +
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 81d27ad71525..b3c558cff595 100644
+index b3c558cff595..7e9eb275833d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -449,6 +449,11 @@ in {
+@@ -334,6 +334,8 @@ in {
  
-   python-hosts = callPackage ../development/python-modules/python-hosts { };
+   oauthenticator = callPackage ../development/python-modules/oauthenticator { };
  
-+  python-igraph = callPackage ../development/python-modules/python-igraph {
-+    pkgconfig = pkgs.pkgconfig;
-+    igraph = pkgs.igraph;
-+  };
++  ordered-set = callPackage ../development/python-modules/ordered-set { };
 +
-   python3-openid = callPackage ../development/python-modules/python3-openid { };
+   outcome = callPackage ../development/python-modules/outcome {};
  
-   python-periphery = callPackage ../development/python-modules/python-periphery { };
+   pdf2image = callPackage ../development/python-modules/pdf2image { };
