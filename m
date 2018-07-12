@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sshd: add options for kexAlgorithms, ciphers and MACs
-Date: Thu, 12 Jul 2018 07:20:04 +0000
-Message-ID: <39232.rc201931929@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jul 2018 11:15:07 +0000
+Message-ID: <39232.rc201997636@nixpkgs.nixlore.dev>
 In-Reply-To: <39232.rc201859569@nixpkgs.nixlore.dev>
 References: <39232@nixpkgs.nixlore.dev> <39232.rc201859569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39232#discussion_r201931929
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39232#discussion_r201997636
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        Ciphers ${concatStringsSep "," cfg.ciphers}
 > +        MACs ${concatStringsSep "," cfg.macs}
 
-I see the point of the ageing cipher selection and having to maintain them. As @grahamc said we will "inevitably become out of sync" with whatever options one might deem as the holy grail of secure defaults.
+(Maybe stupid) idea: have some tag we can grep for in the source code saying “This will need to be reviewed before XXXX-XX-XX and every Y months/years”, and have someone setup a cron to automatically warn when XXXX-XX-XX is passed without this tag being updated?
 
-BUT I also would argue that we need sane defaults. The defaults supplied by OpenSSH are probably not was many people would prefer.
-
-I agree with Graham that if we have a "secure" profile that should be the default. If we had a "paranoid" profile that could be opt-in. If you have to downgrade your settings then you would disable the profile (`services.openssh.server.profiles.default.enable = false`, or some better option) and/or just define your custom list of algorithms.
-
-How about we attempt to remove old (and "insecure") algorithms instead with the `-` qualifier? That would potentially allow new ciphers (which should be more secure?!?) to be picked up while we can easily disable ciphers as required.
-
-I am not really happy with my proposal either. I would really like that the people dealing with the OpenSSH packaging would also maintain this list. They should come across changes in ciphersuites while reading the change logs anyway. The problem there is that it is yet another burden for a small number of people...
+This would simplify maintenance of such lists, for which I guess OpenSSH wouldn't be the sole user. And I don't think there is a big hurry for upgrade (or else everyone will hear about it): from my limited experience, when a cipher breaks, it breaks slowly over time, and not in a few months. Like, everyone have known for a while that SHA1 is not really secure, yet it still stays relatively OK for quite a lot of use cases.
