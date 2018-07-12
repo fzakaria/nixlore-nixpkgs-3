@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geojson: 2.3.0 -> 2.4.0
-Date: Thu, 12 Jul 2018 07:12:05 +0000
-Message-ID: <43389.c404412648@nixpkgs.nixlore.dev>
-In-Reply-To: <43389@nixpkgs.nixlore.dev>
-References: <43389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.23.0 -> 0.24.0
+Date: Thu, 12 Jul 2018 07:13:05 +0000
+Message-ID: <43392.c404412855@nixpkgs.nixlore.dev>
+In-Reply-To: <43392@nixpkgs.nixlore.dev>
+References: <43392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43389#issuecomment-404412648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43392#issuecomment-404412855
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43389&attempt_id=18b3566e-9ea2-41ee-96b7-c47ca382a648)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43392&attempt_id=0f461029-8a91-4273-8e01-19c386898113)
 
-Attempted: python27Packages.geojson, python36Packages.geojson
+Attempted: ponyc, pony-stable
 
 Partial log (click to expand)
 ```
-Successfully installed geojson-2.4.0
-/build
+cp build/release/stable /nix/store/v8fvf5a36bwfa2s1l2ip623dja8vqpan-pony-stable-0.1.4/bin
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/14pzv7502db9qqkgfdzgvm15za67baah-python3.6-geojson-2.4.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/v8fvf5a36bwfa2s1l2ip623dja8vqpan-pony-stable-0.1.4
+shrinking /nix/store/v8fvf5a36bwfa2s1l2ip623dja8vqpan-pony-stable-0.1.4/bin/stable
 strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/14pzv7502db9qqkgfdzgvm15za67baah-python3.6-geojson-2.4.0/lib
-patching script interpreter paths in /nix/store/14pzv7502db9qqkgfdzgvm15za67baah-python3.6-geojson-2.4.0
-checking for references to /build in /nix/store/14pzv7502db9qqkgfdzgvm15za67baah-python3.6-geojson-2.4.0...
-/nix/store/95s60319v0g6myzb3ws0yn7zxz28hl4m-python2.7-geojson-2.4.0
-/nix/store/14pzv7502db9qqkgfdzgvm15za67baah-python3.6-geojson-2.4.0
+stripping (with command strip and flags -S) in /nix/store/v8fvf5a36bwfa2s1l2ip623dja8vqpan-pony-stable-0.1.4/bin 
+patching script interpreter paths in /nix/store/v8fvf5a36bwfa2s1l2ip623dja8vqpan-pony-stable-0.1.4
+checking for references to /tmp/nix-build-pony-stable-0.1.4.drv-0 in /nix/store/v8fvf5a36bwfa2s1l2ip623dja8vqpan-pony-stable-0.1.4...
+/nix/store/rnivkgn4cf127l65qz93d7aqnwjhw393-ponyc-0.24.0
+/nix/store/v8fvf5a36bwfa2s1l2ip623dja8vqpan-pony-stable-0.1.4
 ```
