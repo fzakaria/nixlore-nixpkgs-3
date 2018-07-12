@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: "backport" another patch, fix crash w/Go and Octave
-Date: Thu, 12 Jul 2018 17:54:28 +0000
-Message-ID: <43423.c404596429@nixpkgs.nixlore.dev>
-In-Reply-To: <43423@nixpkgs.nixlore.dev>
-References: <43423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libqmatrixclient: 0.2.1 -> 0.3.0.2; quaternion: 0.0.9 -> 0.0.9.2
+Date: Thu, 12 Jul 2018 17:55:54 +0000
+Message-ID: <43424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43423#issuecomment-404596429
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43424
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43423&attempt_id=06b82bce-41af-4fad-8b1a-6b52104e931f)
+Big bump to libqmatrixclient.
 
-Attempted: openblas
+See also:
 
-Partial log (click to expand)
-```
-Install OK!
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y34hp5sbkhfm9p1hs4s9mmars2a7wzcs-openblas-0.3.1
-shrinking /nix/store/y34hp5sbkhfm9p1hs4s9mmars2a7wzcs-openblas-0.3.1/lib/libopenblasp-r0.3.1.so
-strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y34hp5sbkhfm9p1hs4s9mmars2a7wzcs-openblas-0.3.1/lib  /nix/store/y34hp5sbkhfm9p1hs4s9mmars2a7wzcs-openblas-0.3.1/bin
-patching script interpreter paths in /nix/store/y34hp5sbkhfm9p1hs4s9mmars2a7wzcs-openblas-0.3.1
-checking for references to /build in /nix/store/y34hp5sbkhfm9p1hs4s9mmars2a7wzcs-openblas-0.3.1...
-/nix/store/y34hp5sbkhfm9p1hs4s9mmars2a7wzcs-openblas-0.3.1
-```
+https://github.com/QMatrixClient/Quaternion/releases/tag/v0.0.9.2
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43424
+base-commit: ee57cb3a2479d894ca407d32217bd4988482bf66
