@@ -1,39 +1,27 @@
-From: "Izorkin" <Izorkin@gmail.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmodsecurity: 3.0.0 -> 3.0.2
-Date: Thu, 12 Jul 2018 07:26:26 +0000
-Message-ID: <43406.patch.a6cf78e8016b@nixpkgs.nixlore.dev>
-In-Reply-To: <43406@nixpkgs.nixlore.dev>
-References: <43406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-rotate-key: init at 1.0.0
+Date: Thu, 12 Jul 2018 07:45:23 +0000
+Message-ID: <43384.rc201937929@nixpkgs.nixlore.dev>
+In-Reply-To: <43384.patch.7741be72e73c@nixpkgs.nixlore.dev>
+References: <43384@nixpkgs.nixlore.dev> <43384.patch.7741be72e73c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43406/commits/a6cf78e8016bd2e380530489ce800d4a6e53d8a5
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43384#discussion_r201937929
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/libmodsecurity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/aws-rotate-key/default.nix b/pkgs/tools/admin/aws-rotate-key/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    rev = "v${version}";
+> +    owner = "Fullscreen";
+> +    repo = "aws-rotate-key";
+> +    sha256 = "13q7rns65cj8b4i0s75dbswijpra9z74b462zribwfjdm29by5k1";
+> +  };
+> +
+> +    goDeps = ./deps.nix;
 
-diff --git a/pkgs/tools/security/libmodsecurity/default.nix b/pkgs/tools/security/libmodsecurity/default.nix
-index f746e8c8ffd9..3bf906fb4c12 100644
---- a/pkgs/tools/security/libmodsecurity/default.nix
-+++ b/pkgs/tools/security/libmodsecurity/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "libmodsecurity-${version}";
--  version = "3.0.0";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "SpiderLabs";
-     repo = "ModSecurity";
-     fetchSubmodules = true;
-     rev = "v${version}";
--    sha256 = "1y9nxbf5vgip4zl948a27xpw4mpimqd7xmskfi40k6g0cmmsx1x1";
-+    sha256 = "0jhyqsvcjxq9ybndcinc08awknrg3sbkaby5w3qw03aqbfjkpywc";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+Indentation typo
