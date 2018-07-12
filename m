@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parity: 1.10.8 -> 1.10.9
-Date: Thu, 12 Jul 2018 13:59:54 +0000
-Message-ID: <43411.c404522060@nixpkgs.nixlore.dev>
-In-Reply-To: <43411@nixpkgs.nixlore.dev>
-References: <43411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix neovim PYTHONPATH handling
+Date: Thu, 12 Jul 2018 14:00:51 +0000
+Message-ID: <43388.rc202045594@nixpkgs.nixlore.dev>
+In-Reply-To: <43388.patch.dddaa94ac26e@nixpkgs.nixlore.dev>
+References: <43388@nixpkgs.nixlore.dev> <43388.patch.dddaa94ac26e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43411#issuecomment-404522060
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388#discussion_r202045594
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43411&attempt_id=404b17ef-c81a-4b13-bd70-ddf217df8167)
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -29,25 +29,25 @@ let
+> [...]
+> -          then [ pythonPackages.neovim_gui ]
+> -          else [ pythonPackages.neovim ]
+> -      ) ++ extraPythonPackages ++ pluginPythonPackages;
+> -    ignoreCollisions = true;
+> -  };
+> +  pythonEnv = pythonPackages.python.withPackages(ps:
+> +        (if withPyGUI then [ ps.neovim_gui ] else [ ps.neovim ])
+> +        ++ (extraPythonPackagesFun ps) ++ pluginPythonPackages);
 
-Attempted: parity
-
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8zwfki2h8gcfjn73q3mff7fa765l0785-parity-1.10.9
-shrinking /nix/store/8zwfki2h8gcfjn73q3mff7fa765l0785-parity-1.10.9/bin/librlp_derive.so
-shrinking /nix/store/8zwfki2h8gcfjn73q3mff7fa765l0785-parity-1.10.9/bin/parity
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8zwfki2h8gcfjn73q3mff7fa765l0785-parity-1.10.9/bin
-patching script interpreter paths in /nix/store/8zwfki2h8gcfjn73q3mff7fa765l0785-parity-1.10.9
-checking for references to /build in /nix/store/8zwfki2h8gcfjn73q3mff7fa765l0785-parity-1.10.9...
-/nix/store/8zwfki2h8gcfjn73q3mff7fa765l0785-parity-1.10.9
-```
+This will not work yet with `pluginPythonPackages` since `ps` is not passed to `pluginPythonPackages`. pluginPythonPackages also does not work with vim's own package manager. We only have one plugin that is using this mechanism - should it be removed for the moment? It is also not implemented for vim8.
