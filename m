@@ -1,24 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-rotate-key: init at 1.0.0
-Date: Thu, 12 Jul 2018 07:46:31 +0000
-Message-ID: <43384.c404421046@nixpkgs.nixlore.dev>
-In-Reply-To: <43384@nixpkgs.nixlore.dev>
-References: <43384@nixpkgs.nixlore.dev>
+Subject: Re: VLC media player 2.2.8 Vulnerable to Arbitrary Code Execution (CVE-2018-11529)
+Date: Thu, 12 Jul 2018 08:08:55 +0000
+Message-ID: <43307.c404427351@nixpkgs.nixlore.dev>
+In-Reply-To: <43307@nixpkgs.nixlore.dev>
+References: <43307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43384#issuecomment-404421046
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43307#issuecomment-404427351
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43384&attempt_id=82006f62-59c2-44ce-ae76-96d93d8d720c)
+Thanks for the feedback.
 
-The following builds were skipped because they don't evaluate on x86_64-linux: aws-rotate-key
+FYI I tried a trivial overlay (i.e. update version number and sha256 signature) for vlc and sadly it did not build (don't have the logs now, but it complained it could not find `gcc-c99`). I think the VLC team changed (at least slightly) the way they build the software.
 
-Partial log (click to expand)
-```
-Cannot nix-instantiate `aws-rotate-key' because:
-error: attribute 'aws-rotate-key' in selection path 'aws-rotate-key' not found
+I am not aware of any patches for version 2.x so I'm afraid the only fix would be to update to 3.0.3.
 
-```
+Let me know if I can help further.
