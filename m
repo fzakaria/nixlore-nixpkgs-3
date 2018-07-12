@@ -1,27 +1,34 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix neovim PYTHONPATH handling
-Date: Thu, 12 Jul 2018 14:12:32 +0000
-Message-ID: <43388.rc202049761@nixpkgs.nixlore.dev>
-In-Reply-To: <43388.rc202045594@nixpkgs.nixlore.dev>
-References: <43388@nixpkgs.nixlore.dev> <43388.rc202045594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dar: 2.5.14 -> 2.5.15
+Date: Thu, 12 Jul 2018 14:42:49 +0000
+Message-ID: <43418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388#discussion_r202049761
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43418
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-> @@ -29,25 +29,25 @@ let
-> [...]
-> -          then [ pythonPackages.neovim_gui ]
-> -          else [ pythonPackages.neovim ]
-> -      ) ++ extraPythonPackages ++ pluginPythonPackages;
-> -    ignoreCollisions = true;
-> -  };
-> +  pythonEnv = pythonPackages.python.withPackages(ps:
-> +        (if withPyGUI then [ ps.neovim_gui ] else [ ps.neovim ])
-> +        ++ (extraPythonPackagesFun ps) ++ pluginPythonPackages);
+###### Motivation for this change
+Update version.
+Moved to backup category.
 
-Hum does anyone have an example of how to use the configure argument of the wrapper ?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43418
+base-commit: 6b5c9fc197895ad2f3b63b473168a5871670eee3
