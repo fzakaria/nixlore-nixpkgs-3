@@ -1,21 +1,21 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes 1.10.5 is unusable, auth is not working
-Date: Thu, 12 Jul 2018 21:30:10 +0000
-Message-ID: <43395.c404656897@nixpkgs.nixlore.dev>
-In-Reply-To: <43395@nixpkgs.nixlore.dev>
-References: <43395@nixpkgs.nixlore.dev>
+Subject: Re: VLC media player 2.2.8 Vulnerable to Arbitrary Code Execution (CVE-2018-11529)
+Date: Thu, 12 Jul 2018 21:32:10 +0000
+Message-ID: <43307.c404657402@nixpkgs.nixlore.dev>
+In-Reply-To: <43307@nixpkgs.nixlore.dev>
+References: <43307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43395#issuecomment-404656897
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43307#issuecomment-404657402
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit The issue is that there is no default service-account signing key and certificate set on the vanilla cluster. In order for kubedns to work, you currently need to add a serviceAccountKeyFile and a caFile as minimum to the kube-apiserver and kube-controller-manager.
+I think any media player when started with a single file or folder as an argument should run via a separate account with no access to any files in the users homedir.
 
-PKI is a difficult subject and I have mixed feelings about adding dummy certificates and keys to the module, because... On one hand it would be nice to have the cluster running with minimal config like the one you posted above, one the other hand I would not want anyone actually using dummy certs in real life. 
+So, `vlc myfile.avi` when opening a new folder shows no files at all, but plays the myfile.avi media. 
 
-Another option is to add cfssl as dependency and auto-generate all certs needed for the cluster.
+OTOH, `vlc` will have access to everything as is the case now. This change alone reduces the attack surface by an enormous amount. 
 
-But.. Since we are probably soon upgrading to v1.11, we also need to consider some of the in-cluster bootstrapping mechanisms. And I believe we are soon up for a bigger rewrite of the module in that case anyway. What do you say @srhb and @steveeJ ?
+Updating to the latest version is just a way to mitigate some risk, which is better than distributing known to be insecure versions. In reality, I think everyone can agree that VLC/MPlayer all are flawed by design regarding security. Doing something like I suggested is the least of what I would expect a proper IT department to implement in a corporate environment.
