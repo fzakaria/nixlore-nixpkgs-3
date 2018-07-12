@@ -1,13 +1,13 @@
-From: "jeaye" <jeaye@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sshd: add options for kexAlgorithms, ciphers and MACs
-Date: Wed, 11 Jul 2018 23:22:02 +0000
-Message-ID: <39232.rc201869072@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jul 2018 00:04:42 +0000
+Message-ID: <39232.rc201875541@nixpkgs.nixlore.dev>
 In-Reply-To: <39232.rc201859569@nixpkgs.nixlore.dev>
 References: <39232@nixpkgs.nixlore.dev> <39232.rc201859569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39232#discussion_r201869072
-X-GitHub-Login: jeaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39232#discussion_r201875541
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        Ciphers ${concatStringsSep "," cfg.ciphers}
 > +        MACs ${concatStringsSep "," cfg.macs}
 
-The way I see it, these should either be provided by default, as they care now, or as a secure profile, which was the original discussion point which sparked me to originally do the work. However,
-
-1. We should maintain these settings in _some_ profile, default or otherwise.
-2. Should the secure settings not be the default settings?
-
-Yes, this is additional work for NixOS security maintenance, but it's better for the security of every  NixOS user, by default, and it doesn't make anything harder for them.
+My opinion is if they are in any profile it should be The Default.
