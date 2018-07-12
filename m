@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtkperf: init at 0.40.0
-Date: Thu, 12 Jul 2018 22:52:53 +0000
-Message-ID: <43443.c404675481@nixpkgs.nixlore.dev>
-In-Reply-To: <43443@nixpkgs.nixlore.dev>
-References: <43443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpoly: 0.1.5 -> 0.1.7 (noop), cleanup a bit to modern style
+Date: Thu, 12 Jul 2018 22:55:45 +0000
+Message-ID: <43441.c404675970@nixpkgs.nixlore.dev>
+In-Reply-To: <43441@nixpkgs.nixlore.dev>
+References: <43441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43443#issuecomment-404675481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43441#issuecomment-404675970
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43443&attempt_id=9bda0e14-f72b-4307-aef6-962fa2f15e80)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43441&attempt_id=a6a4e35f-15e3-40ed-8146-a0584ac46f4e)
 
-Attempted: gtkperf
+Attempted: yices
 
 Partial log (click to expand)
 ```
- /nix/store/5q51r2d0xzs4hi8rb661drpf83mhm4b4-coreutils-8.29/bin/install -c -m 644 ./TODO /nix/store/gzm144rz1har9d91g88zqqpgpkqrqx7n-gtkperf-0.40.0/doc/gtkperf/TODO
-make[2]: Leaving directory '/private/tmp/nix-build-gtkperf-0.40.0.drv-0/gtkperf'
-make[1]: Leaving directory '/private/tmp/nix-build-gtkperf-0.40.0.drv-0/gtkperf'
-glibPreFixupPhase
-post-installation fixup
-moving /nix/store/gzm144rz1har9d91g88zqqpgpkqrqx7n-gtkperf-0.40.0/doc to /nix/store/gzm144rz1har9d91g88zqqpgpkqrqx7n-gtkperf-0.40.0/share/doc
-strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gzm144rz1har9d91g88zqqpgpkqrqx7n-gtkperf-0.40.0/bin
-patching script interpreter paths in /nix/store/gzm144rz1har9d91g88zqqpgpkqrqx7n-gtkperf-0.40.0
-/nix/store/gzm144rz1har9d91g88zqqpgpkqrqx7n-gtkperf-0.40.0
+shrinking /nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0/lib/libyices.so.2.6.0
+shrinking /nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0/bin/yices-smt2
+shrinking /nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0/bin/yices-smt
+shrinking /nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0/bin/yices-sat
+shrinking /nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0/bin/yices
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0/lib  /nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0/bin
+patching script interpreter paths in /nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0
+checking for references to /build in /nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0...
+/nix/store/rl1d219j4fhh21whxgl7cc9k3yvi62hs-yices-2.6.0
 ```
