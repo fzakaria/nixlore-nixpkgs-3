@@ -1,75 +1,34 @@
-From: "Vincent Ambo" <mail@tazj.in>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hex2nix: 0.0.6 -> 0.0.6-a31eadd7
-Date: Thu, 12 Jul 2018 19:54:19 +0000
-Message-ID: <43430.patch.74ca35bd819e@nixpkgs.nixlore.dev>
-In-Reply-To: <43430@nixpkgs.nixlore.dev>
-References: <43430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: 2.2.8 -> 2.2.9
+Date: Thu, 12 Jul 2018 19:59:56 +0000
+Message-ID: <43431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43430/commits/74ca35bd819e644fd43d45daab513e01277a9756
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43431
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates hex2nix to a new version that includes pinned dependencies.
-This allows building hex2nix even if newer versions of dependencies
-than what is packaged in `hex-packages.nix` are available in the
-package snapshot.
+###### Motivation for this change
 
-The version of ibrowse used has been downgraded due to an issue in the
-library. Custom builds of the ibrowse and jsx dependencies have been
-removed from the derivation.
+Once merged, I’ll port it to `staging-18.03`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../tools/erlang/hex2nix/default.nix          | 33 +++++++------------
- 1 file changed, 12 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/tools/erlang/hex2nix/default.nix b/pkgs/development/tools/erlang/hex2nix/default.nix
-index 01d54c01bc78..082edb37a4f3 100644
---- a/pkgs/development/tools/erlang/hex2nix/default.nix
-+++ b/pkgs/development/tools/erlang/hex2nix/default.nix
-@@ -1,32 +1,23 @@
--{ stdenv, fetchFromGitHub, buildRebar3, buildHex
-+{ stdenv, fetchFromGitHub, buildRebar3, buildHex,
- 
--, getopt_0_8_2, erlware_commons_1_0_0 }:
-+  # Erlang dependencies:
-+  ibrowse_4_2_2,
-+  getopt_0_8_2,
-+  erlware_commons_1_0_0,
-+  jsx_2_8_0 }:
- 
--let
--  ibrowse_4_4_0 = buildHex {
--    name = "ibrowse";
--    version = "4.4.0";
--    sha256 = "1hpic1xgksfm00mbl1kwmszca6jmjca32s7gdd8g11i0hy45k3ka";
--  };
--  jsx_2_8_2 = buildHex {
--    name = "jsx";
--    version = "2.8.2";
--    sha256 = "0k7lnmwqbgpmh90wy30kc0qlddkbh9r3sjlyayaqsz1r1cix7idl";
--  };
--
--in
- buildRebar3 rec {
-     name = "hex2nix";
--    version = "0.0.6";
-+    version = "0.0.6-a31eadd7";
- 
-     src = fetchFromGitHub {
--      owner = "erlang-nix";
--      repo = "hex2nix";
--      rev = "${version}";
--      sha256 = "17rkzg836v7z2xf0i5m8zqfvr23dbmw1bi3c83km92f9glwa1dbf";
-+      owner  = "erlang-nix";
-+      repo   = "hex2nix";
-+      rev    = "a31eadd7af2cbdac1b87991b378e98ea4fb40ae0";
-+      sha256 = "1hnkrksyrbpq2gq25rfsrnm86n0g3biab88gswm3zj88ddrz6dyk";
-     };
- 
--    beamDeps = [ ibrowse_4_4_0 jsx_2_8_2 erlware_commons_1_0_0 getopt_0_8_2 ];
-+    beamDeps = [ ibrowse_4_2_2 jsx_2_8_0 erlware_commons_1_0_0 getopt_0_8_2 ];
- 
-     enableDebugInfo = true;
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43431
+base-commit: 60a9ea4015d2a8354f3a0b72e8925d411a80e3f5
