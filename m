@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpoly: 0.1.5 -> 0.1.7 (noop), cleanup a bit to modern style
-Date: Thu, 12 Jul 2018 22:25:45 +0000
-Message-ID: <43441.c404669818@nixpkgs.nixlore.dev>
-In-Reply-To: <43441@nixpkgs.nixlore.dev>
-References: <43441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtkperf: init at 0.40.0
+Date: Thu, 12 Jul 2018 22:37:01 +0000
+Message-ID: <43443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43441#issuecomment-404669818
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43443
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43441&attempt_id=4e38b56e-1e00-402e-8104-e575ca5ba4a8)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: libpoly
+---
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/ql2n9b1x4bgbg3i0mhv1h3pm88m79dbw-libpoly-0.1.7/include/poly/variable_order.h
--- Installing: /nix/store/ql2n9b1x4bgbg3i0mhv1h3pm88m79dbw-libpoly-0.1.7/include/poly/version.h
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ql2n9b1x4bgbg3i0mhv1h3pm88m79dbw-libpoly-0.1.7
-shrinking /nix/store/ql2n9b1x4bgbg3i0mhv1h3pm88m79dbw-libpoly-0.1.7/lib/libpoly.so.0.1.7
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ql2n9b1x4bgbg3i0mhv1h3pm88m79dbw-libpoly-0.1.7/lib
-patching script interpreter paths in /nix/store/ql2n9b1x4bgbg3i0mhv1h3pm88m79dbw-libpoly-0.1.7
-checking for references to /build in /nix/store/ql2n9b1x4bgbg3i0mhv1h3pm88m79dbw-libpoly-0.1.7...
-/nix/store/ql2n9b1x4bgbg3i0mhv1h3pm88m79dbw-libpoly-0.1.7
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43443
+base-commit: b26c2242933bdb82ec6a7cd6cb94b8df38acda29
