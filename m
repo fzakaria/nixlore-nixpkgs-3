@@ -1,66 +1,77 @@
 From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.ordered-set: init at 3.0.1
-Date: Thu, 12 Jul 2018 21:07:13 +0000
-Message-ID: <43437.patch.a502f2c4c8c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.cozy: init at 2.0a1
+Date: Thu, 12 Jul 2018 21:07:14 +0000
+Message-ID: <43437.patch.9470c68b9f85@nixpkgs.nixlore.dev>
 In-Reply-To: <43437@nixpkgs.nixlore.dev>
 References: <43437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43437/commits/a502f2c4c8c274a63fa762417a1c76ee8119863a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43437/commits/9470c68b9f858098c0708e98eb742689d4c52cfe
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has working tests! A minor miracle in the Python tree.
 ---
- .../python-modules/ordered-set/default.nix    | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/ordered-set/default.nix
+ .../python-modules/cozy/default.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cozy/default.nix
 
-diff --git a/pkgs/development/python-modules/ordered-set/default.nix b/pkgs/development/python-modules/ordered-set/default.nix
+diff --git a/pkgs/development/python-modules/cozy/default.nix b/pkgs/development/python-modules/cozy/default.nix
 new file mode 100644
-index 000000000000..bf20f7827be3
+index 000000000000..0feca2773b37
 --- /dev/null
-+++ b/pkgs/development/python-modules/ordered-set/default.nix
-@@ -0,0 +1,26 @@
-+{ buildPythonPackage, fetchPypi, lib, pytest }:
++++ b/pkgs/development/python-modules/cozy/default.nix
+@@ -0,0 +1,38 @@
++{ buildPythonPackage, fetchFromGitHub, lib,
++  z3, ply, python-igraph, oset, ordered-set, dictionaries }:
 +
-+buildPythonPackage rec {
-+  pname = "ordered-set";
-+  version = "3.0.1";
++buildPythonPackage {
++  pname = "cozy";
++  version = "2.0a1";
 +
-+  buildInputs = [ pytest ];
++  propagatedBuildInputs = [
++    z3 ply python-igraph oset ordered-set dictionaries
++  ];
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0yyfkkfzpwlx4jlfqzb7p1xpzmn2jyzq2qlakqx62pxizfzxfvrx";
++  src = fetchFromGitHub {
++    owner = "CozySynthesizer";
++    repo = "cozy";
++    rev = "f553e9b";
++    sha256 = "1jhr5gzihj8dkg0yc5dmi081v2isxharl0ph7v2grqj0bwqzl40j";
 +  };
 +
-+  checkPhase = ''
-+    py.test test.py
++  # Yoink the Z3 dependency name, because our Z3 package doesn't provide it.
++  postPatch = ''
++    sed -i -e '/z3-solver/d' requirements.txt
++  '';
++
++  # Tests are not correctly set up in the source tree.
++  doCheck = false;
++
++  # There is some first-time-run codegen that we will force to happen.
++  postInstall = ''
++    $out/bin/cozy --help
 +  '';
 +
 +  meta = {
-+    description = "A MutableSet that remembers its order, so that every entry has an index.";
-+    license = lib.licenses.mit;
++    description = "The collection synthesizer";
++    homepage = https://cozy.uwplse.org/;
++    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers.MostAwesomeDude ];
 +  };
 +}
-+
-+
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b3c558cff595..7e9eb275833d 100644
+index 7e9eb275833d..b21767bd8678 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -334,6 +334,8 @@ in {
+@@ -238,6 +238,8 @@ in {
  
-   oauthenticator = callPackage ../development/python-modules/oauthenticator { };
+   clustershell = callPackage ../development/python-modules/clustershell { };
  
-+  ordered-set = callPackage ../development/python-modules/ordered-set { };
++  cozy = callPackage ../development/python-modules/cozy { };
 +
-   outcome = callPackage ../development/python-modules/outcome {};
+   dendropy = callPackage ../development/python-modules/dendropy { };
  
-   pdf2image = callPackage ../development/python-modules/pdf2image { };
+   dbf = callPackage ../development/python-modules/dbf { };
