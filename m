@@ -1,31 +1,46 @@
-From: "Alexander Krupenkin" <mail@akru.me>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parity: 1.10.8 -> 1.10.9
-Date: Thu, 12 Jul 2018 13:10:39 +0000
-Message-ID: <43411.patch.075787a12fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <43411@nixpkgs.nixlore.dev>
-References: <43411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flashplayer: fix hashes
+Date: Thu, 12 Jul 2018 13:12:15 +0000
+Message-ID: <43412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43411/commits/075787a12fa2644f5f6a72f0a08f48e84d4dcd46
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43412
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/parity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/altcoins/parity/default.nix b/pkgs/applications/altcoins/parity/default.nix
-index 4ee13665d1be..a41488c48b50 100644
---- a/pkgs/applications/altcoins/parity/default.nix
-+++ b/pkgs/applications/altcoins/parity/default.nix
-@@ -1,6 +1,6 @@
- let
--  version     = "1.10.8";
--  sha256      = "0q6blsbxn48afqf3cmxvmdlyzvf0cpqcymsjbsk8nyx0zxzf1dpk";
-+  version     = "1.10.9";
-+  sha256      = "1irfksx887vvvdf97q26qacn22kmyj8fgb3ghh9wv5qnzrn3564g";
-   cargoSha256 = "0rzhabyhprmcg0cdmibbb8zgqf6z4izsdq8m060mppkkv675x0lf";
-   patches     = [ ./patches/vendored-sources-1.10.patch ];
- in
+Hashes have been changed (see also #43394).
+Moreover, `plugin-container` of Firefox requires a few libraries for Flash player.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+- Built packages
+  - `nix-env -i -f . -A pkgs.flashplayer`
+  - `nix-build -I nixpkgs=. -A pkgsi686Linux.flashplayer`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).flashplayer.override { debug = true; }"`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).pkgsi686Linux.flashplayer.override { debug = true; }"`
+  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone`
+  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone-debugger`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).chromium.override { enablePepperFlash = true; }"`
+- Played a video with Firefox and Chromium (x86_64).
+- Checked the version with Firefox, Chromium,  flashplayer-standalone, and flashplayer-standalone-debugger (x86_64) http://www.adobe.com/software/flash/about/
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43412
+base-commit: 99670bbb9108732e562d802122bccce1953ab858
