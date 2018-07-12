@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugis.gist-vim: depend on vimPlugins.WebAPI
-Date: Thu, 12 Jul 2018 11:14:09 +0000
-Message-ID: <43399.rc201997403@nixpkgs.nixlore.dev>
-In-Reply-To: <43399.patch.0db2c257531d@nixpkgs.nixlore.dev>
-References: <43399@nixpkgs.nixlore.dev> <43399.patch.0db2c257531d@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jul 2018 11:16:54 +0000
+Message-ID: <43399.rc201998113@nixpkgs.nixlore.dev>
+In-Reply-To: <43399.rc201997403@nixpkgs.nixlore.dev>
+References: <43399@nixpkgs.nixlore.dev> <43399.rc201997403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43399#discussion_r201997403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43399#discussion_r201998113
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -    dependencies = [];
 > +    dependencies = ["WebAPI"];
 
-This will get overwritten unless persisted in `nixpkgs/pkgs/misc/vim-plugins/vim2nix/additional-nix-code/`. Also I am not sure how this would work for the `dependencies` field that is usually interfered by `vim2nix`. If there is no easy way to do this it is better to remove this plugin from `nixpkgs/pkgs/misc/vim-plugins/vim-plugin-names` and move it up in the file so it will not be automatically updated.
+Dependencies are usually found by a file like this in the plugin repository: https://github.com/MarcWeber/vim-addon-manager/blob/master/addon-info.json 
+You could make a pull request for `gist-vim` to add this file. Otherwise you can stick to the alternative I described before.
