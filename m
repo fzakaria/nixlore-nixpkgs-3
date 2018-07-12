@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: 1.44.2 -> 1.44.3
-Date: Thu, 12 Jul 2018 03:32:36 +0000
-Message-ID: <43352.c404378562@nixpkgs.nixlore.dev>
-In-Reply-To: <43352@nixpkgs.nixlore.dev>
-References: <43352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tig: add zsh completion
+Date: Thu, 12 Jul 2018 03:42:31 +0000
+Message-ID: <43402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43352#issuecomment-404378562
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43402
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43352&attempt_id=f4f2ee4b-233c-400d-9354-2d972407ffe0)
+along with contrib/vim.tigrc config in case users want to use it.
 
-Attempted: pkgsMusl.e2fsprogs
+###### Motivation for this change
+I wanted to configure tig with vim bindings, through the contrib/vim.tigrc upstream file so that I can do in home-manager:
+`  home.file."${config.xdg.configHome}/tig/tigrc".text = "${pkgs.tig}/etc/vim.tigrc";`
+I added zsh completion while at it.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/v9sbbpkcwyk1sr2q20n0mzc0nlkl94f2-e2fsprogs-1.44.3-man
-gzipping man pages under /nix/store/v9sbbpkcwyk1sr2q20n0mzc0nlkl94f2-e2fsprogs-1.44.3-man/share/man/
-strip is /nix/store/9xzscgjlx45myl7dc47239wg0y98kc6d-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/v9sbbpkcwyk1sr2q20n0mzc0nlkl94f2-e2fsprogs-1.44.3-man
-checking for references to /build in /nix/store/v9sbbpkcwyk1sr2q20n0mzc0nlkl94f2-e2fsprogs-1.44.3-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/xdak0d697gh1y5m5wwq54z3hb37rprns-e2fsprogs-1.44.3-info
-strip is /nix/store/9xzscgjlx45myl7dc47239wg0y98kc6d-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/xdak0d697gh1y5m5wwq54z3hb37rprns-e2fsprogs-1.44.3-info
-checking for references to /build in /nix/store/xdak0d697gh1y5m5wwq54z3hb37rprns-e2fsprogs-1.44.3-info...
-/nix/store/x70kq61ijj1y9n9j2b1wkc5ww3yab2j4-e2fsprogs-1.44.3-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43402
+base-commit: fcfd66cea285e35cf3d2c2f99a5572561e225331
