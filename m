@@ -1,28 +1,33 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoom GUI is not shown
-Date: Thu, 12 Jul 2018 13:20:36 +0000
-Message-ID: <43350.c404509648@nixpkgs.nixlore.dev>
-In-Reply-To: <43350@nixpkgs.nixlore.dev>
-References: <43350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] percona-xtrabackup: 2.4.9 -> 2.4.12
+Date: Thu, 12 Jul 2018 13:33:14 +0000
+Message-ID: <43413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43350#issuecomment-404509648
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43413
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tadfisher does this reproduce issue too?
+###### Motivation for this change
+Update version
 
-```
-### bash
-$ NIXPKGS_ALLOW_UNFREE=1 \
-  nix-shell --pure -I nixpkgs=https://github.com/nixos/nixpkgs/archive/1539167.tar.gz \
-            -p zoom-us \
-            --run "
-               export XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR
-               export LD_LIBRARY_PATH=/run/opengl-driver/lib
-               zoom-us
-            "
-```
-I've checked that commit 66e18c3 (last revision of old zoom-us expression) launches fine for me with this bash command.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43413
+base-commit: 99670bbb9108732e562d802122bccce1953ab858
