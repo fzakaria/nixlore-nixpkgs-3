@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libphonenumber: init at 8.9.9
-Date: Thu, 12 Jul 2018 05:23:08 +0000
-Message-ID: <43397.c404392919@nixpkgs.nixlore.dev>
-In-Reply-To: <43397@nixpkgs.nixlore.dev>
-References: <43397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.1.2 -> 0.2.0
+Date: Thu, 12 Jul 2018 05:26:34 +0000
+Message-ID: <43386.c404393419@nixpkgs.nixlore.dev>
+In-Reply-To: <43386@nixpkgs.nixlore.dev>
+References: <43386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43397#issuecomment-404392919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43386#issuecomment-404393419
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43397&attempt_id=104bc6ca-03ac-4049-8ce7-7cbb67c3e790)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43386&attempt_id=7967cfed-4c47-437c-a405-7afafd56d9fb)
 
-Attempted: phonenumber
+Attempted: openrct2
 
 Partial log (click to expand)
 ```
-      ^~~~~~~~~~~~~
-/nix/store/qz17zdv0hxangjzb6sbswnxnb6d076dh-icu4c-59.1-dev/include/unicode/unistr.h:3180:7: error: delegating constructors are permitted only in C++11
-      UnicodeString(Char16Ptr(buffer), buffLength, buffCapacity) {}
-      ^~~~~~~~~~~~~
-3 errors generated.
-make[2]: *** [CMakeFiles/geocoding.dir/build.make:359: CMakeFiles/geocoding.dir/src/phonenumbers/geocoding/phonenumber_offline_geocoder.cc.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:423: CMakeFiles/geocoding.dir/all] Error 2
-make: *** [Makefile:152: all] Error 2
-builder for '/nix/store/l0k6dyz3kjwy6xw9658cdccbj432zqi4-phonenumber-8.9.9.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/l0k6dyz3kjwy6xw9658cdccbj432zqi4-phonenumber-8.9.9.drv' failed
+-- Installing: /nix/store/n6lm14zaaw02rfsr4pfrbk462jwnr8s2-openrct2-0.2.0/share/man/man6/openrct2.6
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/n6lm14zaaw02rfsr4pfrbk462jwnr8s2-openrct2-0.2.0
+shrinking /nix/store/n6lm14zaaw02rfsr4pfrbk462jwnr8s2-openrct2-0.2.0/bin/openrct2
+shrinking /nix/store/n6lm14zaaw02rfsr4pfrbk462jwnr8s2-openrct2-0.2.0/bin/openrct2-cli
+gzipping man pages under /nix/store/n6lm14zaaw02rfsr4pfrbk462jwnr8s2-openrct2-0.2.0/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n6lm14zaaw02rfsr4pfrbk462jwnr8s2-openrct2-0.2.0/lib  /nix/store/n6lm14zaaw02rfsr4pfrbk462jwnr8s2-openrct2-0.2.0/bin 
+patching script interpreter paths in /nix/store/n6lm14zaaw02rfsr4pfrbk462jwnr8s2-openrct2-0.2.0
+checking for references to /tmp/nix-build-openrct2-0.2.0.drv-0 in /nix/store/n6lm14zaaw02rfsr4pfrbk462jwnr8s2-openrct2-0.2.0...
 ```
