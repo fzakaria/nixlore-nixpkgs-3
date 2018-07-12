@@ -1,70 +1,59 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Replace pycrypto with pycryptodome
-Date: Thu, 12 Jul 2018 20:47:24 +0000
-Message-ID: <43433@nixpkgs.nixlore.dev>
+Subject: heavy screen flickering in recording
+Date: Thu, 12 Jul 2018 20:49:43 +0000
+Message-ID: <43434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43433
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43434
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Apaprently pycrypto is long unmtaintained and has known vulnerabilities (https://github.com/dlitz/pycrypto/issues/176).
-Gentoo plans to remove that package (https://github.com/cschwan/sage-on-gentoo/issues/510). pycryptodome is a maintained fork that can be used as a (drop in?) replacement.
+### SimpleScreenRecorder
+WEBM encoding: https://www.youtube.com/watch?v=CWaLTsbx3AM
 
-Should we follow gentoos example? @FRidh @dotlambda 
+MKV encoding: https://www.youtube.com/watch?v=7KfrODboTco
 
-Here are the affected files:
+### OBS
 
-```
-$ rg -l '\bpycrypto\b' 
-doc/package-notes.xml
-pkgs/top-level/python-packages.nix
-pkgs/servers/kippo/default.nix
-nixos/modules/services/networking/kippo.nix
-pkgs/applications/graphics/screencloud/default.nix
-pkgs/applications/misc/electron-cash/default.nix
-pkgs/applications/misc/electrum/dash.nix
-pkgs/applications/misc/electrum/default.nix
-pkgs/applications/networking/pyload/default.nix
-pkgs/applications/misc/jrnl/default.nix
-pkgs/applications/misc/mysql-workbench/default.nix
-pkgs/applications/misc/yubioath-desktop/default.nix
-pkgs/applications/misc/yokadi/default.nix
-pkgs/development/python-modules/ecpy/default.nix
-pkgs/development/python-modules/flask-restful/default.nix
-pkgs/development/python-modules/ldaptor/default.nix
-pkgs/development/python-modules/ledgerblue/default.nix
-pkgs/development/python-modules/pycrypto/default.nix
-pkgs/development/python-modules/scapy/default.nix
-pkgs/development/python-modules/python-axolotl/default.nix
-pkgs/development/python-modules/patator/default.nix
-pkgs/development/python-modules/thumbor/default.nix
-pkgs/tools/admin/mycli/default.nix
-pkgs/tools/X11/winswitch/default.nix
-pkgs/tools/admin/salt/default.nix
-pkgs/tools/admin/ansible/default.nix
-pkgs/tools/X11/xpra/default.nix
-pkgs/tools/backup/duplicity/default.nix
-pkgs/tools/backup/obnam/default.nix
-pkgs/tools/backup/s3ql/default.nix
-pkgs/tools/security/knockknock/default.nix
-pkgs/tools/security/volatility/default.nix
-pkgs/tools/misc/svtplay-dl/default.nix
-pkgs/tools/misc/yle-dl/default.nix
-pkgs/tools/misc/yubikey-neo-manager/default.nix
-pkgs/tools/misc/yubikey-neo-manager/fix-pyside-requirement.diff
-pkgs/applications/networking/instant-messengers/gajim/default.nix
-pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
-pkgs/applications/networking/irc/weechat/default.nix
-pkgs/applications/networking/p2p/tribler/default.nix
-pkgs/applications/science/math/sage/python-openid.nix
-pkgs/applications/version-management/git-and-tools/git-bz/default.nix
-pkgs/tools/networking/p2p/tahoe-lafs/default.nix
-```
+MOV x264 encoding: https://www.youtube.com/watch?v=4K5ZgvJut5Y
+
+can you reproduce it? it's probably a hardware or driver issue.
+
+### Steps to reproduce
+
+1. install `nix-env -iA nixos.simplescreenrecorder`
+2. record
+3. view video
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.52, NixOS, 18.03.132803.2f06e04b74e (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(davidak): `""`
+ - channels(root): `"nixos-18.03.132803.2f06e04b74e, nixos-hardware, unstable-18.09pre140958.696c6bed4e8"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+- X11 / GNOME 3
+- lenovo Thinkpad X230
+
+    Vendor: Intel Open Source Technology Center (0x8086)
+    Device: Mesa DRI Intel(R) Ivybridge Mobile  (0x166)
+    Version: 17.3.6
+    Accelerated: yes
+    Video memory: 1536MB
+    Unified memory: yes
+    Preferred profile: core (0x1)
+    Max core profile version: 4.2
+    Max compat profile version: 3.0
+    Max GLES1 profile version: 1.1
+    Max GLES[23] profile version: 3.0
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/43433
+GitHub: https://github.com/NixOS/nixpkgs/issues/43434
