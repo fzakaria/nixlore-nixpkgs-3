@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] geant4 overhaul
-Date: Thu, 12 Jul 2018 19:18:30 +0000
-Message-ID: <40618.c404621591@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jul 2018 19:49:32 +0000
+Message-ID: <40618.c404629865@nixpkgs.nixlore.dev>
 In-Reply-To: <40618@nixpkgs.nixlore.dev>
 References: <40618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618#issuecomment-404621591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618#issuecomment-404629865
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40618&attempt_id=07846ac1-046c-4238-89eb-df235fe085b2)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40618&attempt_id=8b39a01e-fdd0-41a0-91a1-e046fe6f09ee)
 
 Attempted: g4py
 
 Partial log (click to expand)
 ```
-[ 70%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/particle_hp/src/G4ParticleHPFastLegendre_28.cc.o
-[ 70%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/particle_hp/src/G4ParticleHPFastLegendre_30.cc.o
-[ 70%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/particle_hp/src/G4ParticleHPField.cc.o
-[ 70%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/particle_hp/src/G4ParticleHPFieldPoint.cc.o
-[ 70%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/particle_hp/src/G4ParticleHPFinalState.cc.o
-[ 70%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/particle_hp/src/G4ParticleHPFission.cc.o
-[ 70%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/particle_hp/src/G4ParticleHPFissionBaseFS.cc.o
-building of ‘/nix/store/xnj6xbv12pi6v6x2hbxld2r1ah4zv99r-geant4-10.4.1.drv’ timed out after 1800 seconds
-cannot build derivation ‘/nix/store/qm377hy2mpjsazr66dpp0720d71l4hma-g4py-10.4.1.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/qm377hy2mpjsazr66dpp0720d71l4hma-g4py-10.4.1.drv’ failed
+-- Installing: /nix/store/n0lvqr1096n302wgk8b8q74jp82zwkj4-geant4-10.4.1/include/Geant4/G4WentzelVIRelModel.hh
+-- Installing: /nix/store/n0lvqr1096n302wgk8b8q74jp82zwkj4-geant4-10.4.1/include/Geant4/G4WentzelVIRelXSection.hh
+-- Installing: /nix/store/n0lvqr1096n302wgk8b8q74jp82zwkj4-geant4-10.4.1/include/Geant4/G4XrayRayleighModel.hh
+-- Installing: /nix/store/n0lvqr1096n302wgk8b8q74jp82zwkj4-geant4-10.4.1/include/Geant4/G4alphaIonisation.hh
+-- Installing: /nix/store/n0lvqr1096n302wgk8b8q74jp82zwkj4-geant4-10.4.1/include/Geant4/G4eBremsstrahlung.hh
+-- Installing: /nix/store/n0lvqr1096n302wgk8b8q74jp82zwkj4-geant4-10.4.1/include/Geant4/G4eBremParametrizedModel.hh
+-- Installing: /nix/store/n0lvqr1096n302wgk8b8q74jp82zwkj4-geant4-10.4.1/include/Geant4/G4eBremsstrahlungRelModel.hh
+building of '/nix/store/p6y09mk33swn1cb6ag1s45ljxkmcg1bl-geant4-10.4.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/51yqpaaxbisl1q764dfdyqzcmkgqkdn3-g4py-10.4.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/51yqpaaxbisl1q764dfdyqzcmkgqkdn3-g4py-10.4.1.drv' failed
 ```
