@@ -1,15 +1,27 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: "backport" another patch, fix crash w/Go and Octave
-Date: Thu, 12 Jul 2018 18:07:54 +0000
-Message-ID: <43423.merged.1531418874@nixpkgs.nixlore.dev>
-In-Reply-To: <43423@nixpkgs.nixlore.dev>
-References: <43423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] radare2: 2.6.0 -> 2.7.0; radare2-cutter: 1.4 -> 1.5
+Date: Thu, 12 Jul 2018 18:08:40 +0000
+Message-ID: <43309.rc202129151@nixpkgs.nixlore.dev>
+In-Reply-To: <43309.rc201995626@nixpkgs.nixlore.dev>
+References: <43309@nixpkgs.nixlore.dev> <43309.rc201995626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43309#discussion_r202129151
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4f8ec6fc566db30fe4a72f9db380b8df6d8d817d.
+> diff --git a/pkgs/development/tools/analysis/radare2-cutter/default.nix b/pkgs/development/tools/analysis/radare2-cutter/default.nix
+> @@ -10,20 +10,45 @@
+> [...]
+> +    # Disable until can be looked at.
+> +    "CUTTER_ENABLE_JUPYTER=false"
+> +  ];
+> +
+> +  # Fix crash on startup in some situations
+> +  postInstall = ''
+> +    wrapProgram $out/bin/Cutter \
+> +      --prefix QT_PLUGIN_PATH : ${qtbase.bin}/${qtbase.qtPluginPrefix} \
+
+Hmm, very good point.  Fixed here: https://github.com/NixOS/nixpkgs/pull/43425 .  Thanks!
