@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-{unix-time,prettyprinter}: dontCheck on musl
-Date: Thu, 12 Jul 2018 17:06:05 +0000
-Message-ID: <43422.merged.1531415165@nixpkgs.nixlore.dev>
-In-Reply-To: <43422@nixpkgs.nixlore.dev>
-References: <43422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: "backport" another patch, fix crash w/Go and Octave
+Date: Thu, 12 Jul 2018 17:06:21 +0000
+Message-ID: <43423.c404582369@nixpkgs.nixlore.dev>
+In-Reply-To: <43423@nixpkgs.nixlore.dev>
+References: <43423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43423#issuecomment-404582369
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee57cb3a2479d894ca407d32217bd4988482bf66.
+@GrahamcOfBorg build pkgsMusl.pythonPackages.numpy
