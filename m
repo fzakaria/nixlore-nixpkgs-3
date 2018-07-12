@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Fix typo `fixed-points` to `fixedPoints`
-Date: Thu, 12 Jul 2018 00:53:55 +0000
-Message-ID: <43387.closed.1531356835@nixpkgs.nixlore.dev>
-In-Reply-To: <43387@nixpkgs.nixlore.dev>
-References: <43387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.44.2 -> 1.44.3
+Date: Thu, 12 Jul 2018 01:43:29 +0000
+Message-ID: <43352.c404362863@nixpkgs.nixlore.dev>
+In-Reply-To: <43352@nixpkgs.nixlore.dev>
+References: <43352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43387
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43352#issuecomment-404362863
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build pkgsMusl.e2fsprogs
