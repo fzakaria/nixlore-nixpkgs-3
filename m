@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Fix taffybar
-Date: Thu, 12 Jul 2018 00:43:46 +0000
-Message-ID: <40186.c404353984@nixpkgs.nixlore.dev>
-In-Reply-To: <40186@nixpkgs.nixlore.dev>
-References: <40186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase-gui: fix kbfs mount path check
+Date: Thu, 12 Jul 2018 03:19:15 +0000
+Message-ID: <40080.c404376837@nixpkgs.nixlore.dev>
+In-Reply-To: <40080@nixpkgs.nixlore.dev>
+References: <40080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40186#issuecomment-404353984
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40080#issuecomment-404376837
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think it's fine now @glglwty
+merge?
