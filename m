@@ -1,73 +1,53 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] simplify the build phase
-Date: Fri, 13 Jul 2018 23:18:17 +0000
-Message-ID: <43502.patch.fdf7402e3a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] address volth comments
+Date: Fri, 13 Jul 2018 23:18:18 +0000
+Message-ID: <43502.patch.137b4ffbb906@nixpkgs.nixlore.dev>
 In-Reply-To: <43502@nixpkgs.nixlore.dev>
 References: <43502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43502/commits/fdf7402e3a49d6b2097f881c50721df9588bd666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43502/commits/137b4ffbb906cda0df2badac9375690b7f63e4f4
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/charles/default.nix            | 25 ++++++-------------
- 1 file changed, 7 insertions(+), 18 deletions(-)
+ .../applications/networking/charles/default.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/applications/networking/charles/default.nix b/pkgs/applications/networking/charles/default.nix
-index c71237b21600..e18718025cf6 100644
+index e18718025cf6..8cac15e78cba 100644
 --- a/pkgs/applications/networking/charles/default.nix
 +++ b/pkgs/applications/networking/charles/default.nix
-@@ -6,7 +6,7 @@ let
-     desktopName = "Charles";
-     exec = "charles %F";
-     genericName  = "Web Debugging Proxy";
--    icon = "charles";
-+    icon = "charles-proxy";
-     mimeType = "application/x-charles-savedsession;application/x-charles-savedsession+xml;application/x-charles-savedsession+json;application/har+json;application/vnd.tcpdump.pcap;application/x-charles-trace";
-     name = "Charles";
-     startupNotify = "true";
-@@ -22,14 +22,8 @@ in stdenv.mkDerivation rec {
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeDesktopItem, jre, hicolor-icon-theme }:
++{ stdenv, fetchurl, makeDesktopItem, jre, makeWrapper }:
+ 
+ let
+   desktopItem = makeDesktopItem {
+@@ -21,19 +21,14 @@ in stdenv.mkDerivation rec {
+     sha256 = "1hjfimyr9nnbbxadwni02d2xl64ybarh42l1g6hlslq5qwl8ywzb";
    };
  
-   installPhase = ''
--    set -e
+-  installPhase = ''
+-    mkdir -pv $out/bin
 -
-     mkdir -pv $out/bin
+-    cat > $out/bin/charles << EOF
+-    #!${stdenv.shell}
++  buildInputs = [ makeWrapper ];
  
--    for fn in lib/*.jar; do
+-    ${jre}/bin/java -Xmx1024M -Dcharles.config="~/.charles.config" -Djava.library.path="$out/lib" -jar $out/lib/charles.jar $*
+-    EOF
+-
+-    chmod +x $out/bin/charles
++  installPhase = ''
++    makeWrapper ${jre}/bin/java $out/bin/charles \
++      --add-flags "-Xmx1024M -Dcharles.config="~/.charles.config" -Djava.library.path="$out/lib" -jar $out/share/java/charles.jar"
+ 
+     for fn in lib/*.jar; do
 -      install -D -m644 $fn $out/$fn
--    done
--
-     cat > $out/bin/charles << EOF
-     #!${stdenv.shell}
++      install -D -m644 $fn $out/share/java/$(basename $fn)
+     done
  
-@@ -38,20 +32,15 @@ in stdenv.mkDerivation rec {
- 
-     chmod +x $out/bin/charles
- 
-+    for fn in lib/*.jar; do
-+      install -D -m644 $fn $out/$fn
-+    done
-+
      mkdir -p $out/share/applications
-     ln -s ${desktopItem}/share/applications/* $out/share/applications/
- 
--    for dim in 16x16 32x32 64x64 128x128 256x256 512x512; do
--      install -D -m644 icon/$dim/apps/charles-proxy.png \
--        $out/share/icons/hicolor/$dim/apps/charles.png
--      for mimetype in application-har+json.png application-vnd.tcpdump.pcap.png application-x-charles-savedsession.png application-x-charles-trace.png; do
--        install -D -m644 icon/$dim/mimetypes/$mimetype \
--          $out/share/icons/hicolor/$dim/mimetypes/$mimetype
--      done
--    done
--
--    install -D -m644 doc/licenses/bounce-license.txt \
--      $out/share/licenses/bounce-license.txt
-+    mkdir -p $out/share/icons
-+    cp -r icon $out/share/icons/hicolor
-   '';
- 
-   meta = with stdenv.lib; {
