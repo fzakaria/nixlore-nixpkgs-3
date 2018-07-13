@@ -1,33 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meson: 0.46.1 -> 0.47.0
-Date: Fri, 13 Jul 2018 15:32:50 +0000
-Message-ID: <42994.c404868762@nixpkgs.nixlore.dev>
-In-Reply-To: <42994@nixpkgs.nixlore.dev>
-References: <42994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix darwin build on hydra
+Date: Fri, 13 Jul 2018 15:46:10 +0000
+Message-ID: <42832.c404872599@nixpkgs.nixlore.dev>
+In-Reply-To: <42832@nixpkgs.nixlore.dev>
+References: <42832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42994#issuecomment-404868762
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42832#issuecomment-404872599
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42994&attempt_id=1a182247-9cb5-471f-beb7-c8aeb388d08b)
+No problem, I was hoping there would be a better way of templating the files.
 
-Attempted: json-glib
+https://github.com/NixOS/nixpkgs/pull/43479#issuecomment-404815957
+> @uri-canva If you want, you can open a new pull request and I can review what parts need to be changed.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: systemd
+Can you review this pull request? Then I can update the code and open a new one based on it.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/9mxx2xb10gd9nl0gscpwqcf660734k1w-apple-framework-ApplicationServices.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/jpi6cg1yx34n5d9bi0j2cwhjf53aawch-apple-framework-CoreVideo.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/by14bd44mcnlzs1dqm6mzyvdy2c4a639-apple-framework-Foundation.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/0zxmrwg66zv6vzn7dk8ai6ynkq13zdc9-apple-framework-QuartzCore.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/slsv6a3xpgynsyjp88iddj6kn9i4mb9v-apple-framework-Carbon.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/v4idfv0kyf5dccsvxsnsl3z81cfi126d-cairo-1.15.12.drv': 20 dependencies couldn't be built
-cannot build derivation '/nix/store/13yiwljh479p078wwm3j2hdx100bc09j-absolute_gir_path.patch.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/10bcvjs35ykb4ax38ifikrkfb7lzjdna-gobject-introspection-1.56.0.drv': 12 dependencies couldn't be built
-cannot build derivation '/nix/store/bfjwlnj4nlkh51mdbvkj3krq7nw1yzlf-json-glib-1.4.2.drv': 9 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/bfjwlnj4nlkh51mdbvkj3krq7nw1yzlf-json-glib-1.4.2.drv' failed
-```
+Note that there's so many files that need to be added because we need to define a toolchain to use on macOS, as Nix does not have the default one Bazel includes the definitions for. Linux hasn't had this issue yet because it does not build any embedded c/c++/objc binaries, but if they're ever added it will have the same issue.
