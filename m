@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_network-manager:_1.10.6_=E2=86=92_1.12.0?=
-Date: Fri, 13 Jul 2018 18:46:44 +0000
-Message-ID: <43087.merged.1531507604@nixpkgs.nixlore.dev>
-In-Reply-To: <43087@nixpkgs.nixlore.dev>
-References: <43087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libphonenumber: init at 8.9.9
+Date: Fri, 13 Jul 2018 18:48:43 +0000
+Message-ID: <43397.rc202441654@nixpkgs.nixlore.dev>
+In-Reply-To: <43397.patch.eca17c4a7f36@nixpkgs.nixlore.dev>
+References: <43397@nixpkgs.nixlore.dev> <43397.patch.eca17c4a7f36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43087
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43397#discussion_r202441654
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5457be89fe65e302b0fefcbacbcdd52ef27f1c70.
+> diff --git a/pkgs/development/libraries/libphonenumber/default.nix b/pkgs/development/libraries/libphonenumber/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Google's i18n library for parsing and using phone numbers";
+> +    license = stdenv.lib.licenses.asl20;
+> +  };
+> +
+> +  configurePhase = "cmake -DCMAKE_INSTALL_PREFIX=$out cpp";
+
+I think you should be able to leave this out & move it to cmakeFlags.
