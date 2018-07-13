@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.aws-adfs: init at 0.12.0
-Date: Fri, 13 Jul 2018 03:00:11 +0000
-Message-ID: <43458.c404711391@nixpkgs.nixlore.dev>
-In-Reply-To: <43458@nixpkgs.nixlore.dev>
-References: <43458@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jul 2018 03:00:29 +0000
+Message-ID: <43458.rc202232447@nixpkgs.nixlore.dev>
+In-Reply-To: <43458.patch.86d74a89864d@nixpkgs.nixlore.dev>
+References: <43458@nixpkgs.nixlore.dev> <43458.patch.86d74a89864d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43458#issuecomment-404711391
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43458#discussion_r202232447
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43458&attempt_id=59eab90e-5748-4477-8f67-ea8dd8fa4b82)
+> diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  # Test suite writes files to $HOME/.aws/, or /homeless-shelter if unset
+> +  HOME = ".";
+> +
+> +  checkInputs = [ pytest pytestrunner pytestcov mock ];
+> +  propagatedBuildInputs = [ lxml boto3 requests click configparser ];
+> +
+> +  # Python3 tests fail with UTF-8 issues due to click
+> +  doCheck = !isPy3k;
 
-Attempted: python2Packages.aws-adfs, python3Packages.aws-adfs
-
-Partial log (click to expand)
-```
-test/test_authenticator.py .....                                         [ 56%]
-test/test_click_parses_command_line_arguments.py .                       [ 60%]
-test/test_config_preparation.py ..                                       [ 66%]
-test/test_fetch_html_encoded_roles.py ..                                 [ 73%]
-test/test_role_chooser.py .......                                        [ 96%]
-test/test_version.py .                                                   [100%]
-
-========================== 30 passed in 2.14 seconds ===========================
-/nix/store/49nnj6p14h1xp150y3n1gzh52s7z2kwz-python2.7-aws-adfs-0.12.0
-/nix/store/w0yx860l9vs93j1n5bs3935k08pqpqb2-python3.6-aws-adfs-0.12.0
-```
+Click also has quite a few python3 UTF-8 errors in its own test suite, but it happens to be disabled at the moment.  It looks like they're preparing a click 7.0 which might fix a handful of locale issues, but 6.7 is still the latest one available as of now.
