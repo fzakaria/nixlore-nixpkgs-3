@@ -1,25 +1,31 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flashplayer: fix hashes
-Date: Fri, 13 Jul 2018 14:33:27 +0000
-Message-ID: <43412.c404851286@nixpkgs.nixlore.dev>
-In-Reply-To: <43412@nixpkgs.nixlore.dev>
-References: <43412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arangodb: 3.3.11 -> 3.3.12
+Date: Fri, 13 Jul 2018 14:55:41 +0000
+Message-ID: <43485.c404857878@nixpkgs.nixlore.dev>
+In-Reply-To: <43485@nixpkgs.nixlore.dev>
+References: <43485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43412#issuecomment-404851286
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43485#issuecomment-404857878
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth you have to add `--flat` option when invoking `nix-hash`:
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43485&attempt_id=c6f36bbe-8f86-4659-993e-3bfd7db79bf0)
 
+Attempted: arangodb
+
+Partial log (click to expand)
 ```
-$ nix-hash --type sha256 --base32 flash_player_npapi_linux.x86_64.tar.gz
-08z7a3m0crd9z2rp6cm9q002dpi5vphcgp0607k9wix0sr5zfvyh
-
-$ nix-hash --type sha256 --base32 --flat flash_player_npapi_linux.x86_64.tar.gz
-0331r5af4zrvwc4h7dp5qyy91dfam5z03yjggls3x04i10nz5myw
+../../../../3rdParty/V8/v5.7.492.77/./src/globals.h:441:7: note: forward declaration of 'class v8::internal::Heap'
+ class Heap;
+       ^~~~
+At global scope:
+cc1plus: warning: unrecognized command line option '-Wno-nonportable-include-path'
+cc1plus: warning: unrecognized command line option '-Wno-undefined-var-template'
+cc1plus: warning: unrecognized command line option '-Wno-gnu-zero-variadic-macro-arguments'
+  CXX(target) /build/source/build/3rdParty/V8/v5.7.492.77/x64.release/obj.target/v8_base/src/profiler/heap-profiler.o
+building of '/nix/store/zds3v5l0hbdvkirlakqxvxlhp9gp6n14-arangodb-3.3.12.drv' timed out after 3600 seconds
+error: build of '/nix/store/zds3v5l0hbdvkirlakqxvxlhp9gp6n14-arangodb-3.3.12.drv' failed
 ```
-
-`fixed-output derivation produced path '/nix/store/a6cdgphvd35y5bv62ba3j7q0fwi9jgd1-flash_player_npapi_linux.x86_64.tar.gz' with sha256 hash '0331r5af4zrvwc4h7dp5qyy91dfam5z03yjggls3x04i10nz5myw' instead of the expected hash '08z7a3m0crd9z2rp6cm9q002dpi5vphcgp0607k9wix0sr5zfvyh'`
