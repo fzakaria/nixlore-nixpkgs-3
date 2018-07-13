@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: init at 2018-05-12
-Date: Fri, 13 Jul 2018 07:23:26 +0000
-Message-ID: <43432.c404749477@nixpkgs.nixlore.dev>
-In-Reply-To: <43432@nixpkgs.nixlore.dev>
-References: <43432@nixpkgs.nixlore.dev>
+Subject: Re: Kubernetes 1.10.5 is unusable, auth is not working
+Date: Fri, 13 Jul 2018 07:30:40 +0000
+Message-ID: <43395.c404751009@nixpkgs.nixlore.dev>
+In-Reply-To: <43395@nixpkgs.nixlore.dev>
+References: <43395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43432#issuecomment-404749477
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43395#issuecomment-404751009
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43432&attempt_id=e18c6dc7-94c8-4efc-beb6-e44caac52131)
+I am well aware how kops, kubeadm etc. do things. But I still think that it is important to have the discussion. There are too many insecure clusters out there do to a certain level of cargo culting. :) But I also agree that a flag like `easyCertSetup` is nice to have by default for dev purposes. 
 
-Attempted: circleci-cli
+I will work on some kind of k8s/cfssl symbiosis during the upcoming week. Most likely stealing from the kubernetes nixos-test setup, which already utilizes cfssl for tls-bootstrapping..
 
-Partial log (click to expand)
-```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mf113ssqhfs7pwb0xb8b9rs7lqw1s8wb-circleci-cli-2018-05-12
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mf113ssqhfs7pwb0xb8b9rs7lqw1s8wb-circleci-cli-2018-05-12/bin
-patching script interpreter paths in /nix/store/mf113ssqhfs7pwb0xb8b9rs7lqw1s8wb-circleci-cli-2018-05-12
-/nix/store/mf113ssqhfs7pwb0xb8b9rs7lqw1s8wb-circleci-cli-2018-05-12/bin/circleci: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/mf113ssqhfs7pwb0xb8b9rs7lqw1s8wb-circleci-cli-2018-05-12...
-/nix/store/mf113ssqhfs7pwb0xb8b9rs7lqw1s8wb-circleci-cli-2018-05-12
-```
+We are gonna have a lot of module changes anyway related to the k8s v1.11 upgrade.
+
+And we are probably going to have this discussion again as Kubernetes internal TLS-bootstrapping matures. :)
