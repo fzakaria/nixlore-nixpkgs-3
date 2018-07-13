@@ -1,19 +1,27 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmonad-extras no longer builds
-Date: Fri, 13 Jul 2018 00:16:48 +0000
-Message-ID: <43374.c404688644@nixpkgs.nixlore.dev>
-In-Reply-To: <43374@nixpkgs.nixlore.dev>
-References: <43374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospike: init at 4.2.0.4
+Date: Fri, 13 Jul 2018 00:18:32 +0000
+Message-ID: <43428.rc202215098@nixpkgs.nixlore.dev>
+In-Reply-To: <43428.patch.2d6f1f16ae36@nixpkgs.nixlore.dev>
+References: <43428@nixpkgs.nixlore.dev> <43428.patch.2d6f1f16ae36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43374#issuecomment-404688644
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43428#discussion_r202215098
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same
-I just ran into this trying to put NixOS on my other box.
-I thought at first I was missing something dumb in my dependencies but even a direct copy and pasted version of my configuration.nix results in a failure on the new machine.
+> diff --git a/nixos/modules/services/databases/aerospike.nix b/nixos/modules/services/databases/aerospike.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +
+> +    users.extraUsers.aerospike = {
+> +      name = "aerospike";
+> +      group = "aerospike";
+> +      uid = config.ids.uids.aerospike;
+> +      description = "Aerospike server user";
+> +    };
+> +    users.extraGroups.aerospike.gid = config.ids.gids.aerospike;
 
-If anyone has any leads let me know.
+@volth done PTAL.
