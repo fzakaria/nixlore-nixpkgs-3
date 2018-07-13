@@ -1,31 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ncurses: use correct configure flag for enabling static libraries
-Date: Fri, 13 Jul 2018 21:06:59 +0000
-Message-ID: <43497.patch.d0a739b05780@nixpkgs.nixlore.dev>
-In-Reply-To: <43497@nixpkgs.nixlore.dev>
-References: <43497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] idris: Recurse into attrs, fix build and remove unneeded overrides
+Date: Fri, 13 Jul 2018 21:08:05 +0000
+Message-ID: <43444.c404954466@nixpkgs.nixlore.dev>
+In-Reply-To: <43444@nixpkgs.nixlore.dev>
+References: <43444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43497/commits/d0a739b05780ac6d8e85c8d3e5cbbe758ae3f2d3
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43444#issuecomment-404954466
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ncurses/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43444&attempt_id=e14cc4d2-4f49-49a9-9fa3-f6d335b007a5)
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index 847119aa8016..c8c751e9bbe0 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     "--enable-pc-files"
-     "--enable-symlinks"
-   ] ++ lib.optional unicode "--enable-widec"
--    ++ lib.optional enableStatic "--enable-static"
-+    ++ lib.optional enableStatic "--enable-normal"
-     ++ lib.optional (!withCxx) "--without-cxx"
-     ++ lib.optional (abiVersion == "5") "--with-abi-version=5";
- 
+Attempted: idrisPackages.recursion_schemes
+
+Partial log (click to expand)
+```
+Installing 00recursion_schemes-idx.ibc to /nix/store/69pz3sy4s2qynr3wmnlmky4gj8kj1y19-idris-recursion_schemes-2018-01-19/libs/recursion_schemes
+Attempting to install IdrisDocs for recursion_schemes in: /nix/store/69pz3sy4s2qynr3wmnlmky4gj8kj1y19-idris-recursion_schemes-2018-01-19/doc/recursion_schemes
+Warning: Ignoring empty or non-existing namespace 'Data.Functor.Foldable'
+post-installation fixup
+moving /nix/store/69pz3sy4s2qynr3wmnlmky4gj8kj1y19-idris-recursion_schemes-2018-01-19/doc to /nix/store/69pz3sy4s2qynr3wmnlmky4gj8kj1y19-idris-recursion_schemes-2018-01-19/share/doc
+shrinking RPATHs of ELF executables and libraries in /nix/store/69pz3sy4s2qynr3wmnlmky4gj8kj1y19-idris-recursion_schemes-2018-01-19
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/69pz3sy4s2qynr3wmnlmky4gj8kj1y19-idris-recursion_schemes-2018-01-19
+checking for references to /tmp/nix-build-idris-recursion_schemes-2018-01-19.drv-0 in /nix/store/69pz3sy4s2qynr3wmnlmky4gj8kj1y19-idris-recursion_schemes-2018-01-19...
+/nix/store/69pz3sy4s2qynr3wmnlmky4gj8kj1y19-idris-recursion_schemes-2018-01-19
+```
