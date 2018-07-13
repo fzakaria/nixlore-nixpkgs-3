@@ -1,19 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mytetra: 1.42.2 -> 1.43.27
-Date: Fri, 13 Jul 2018 15:40:30 +0000
-Message-ID: <43462.r137087337@nixpkgs.nixlore.dev>
-In-Reply-To: <43462@nixpkgs.nixlore.dev>
-References: <43462@nixpkgs.nixlore.dev>
+Subject: firejail --help doesn't work
+Date: Fri, 13 Jul 2018 15:43:29 +0000
+Message-ID: <43487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43462#pullrequestreview-137087337
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43487
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+```
+Error mkdir: util.c:836 create_empty_dir_as_root: Permission denied
+```
 
-Works fine
+### Steps to reproduce
+`firejail --help`
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.48, NixOS, 18.03.git.411cc55 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43487
