@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ezjsonm: 0.4.3 -> 0.6.0
-Date: Fri, 13 Jul 2018 16:21:34 +0000
-Message-ID: <43128.merged.1531498894@nixpkgs.nixlore.dev>
-In-Reply-To: <43128@nixpkgs.nixlore.dev>
-References: <43128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lollypop-portal: init at 0.9.7
+Date: Fri, 13 Jul 2018 16:22:46 +0000
+Message-ID: <43447.c404882729@nixpkgs.nixlore.dev>
+In-Reply-To: <43447@nixpkgs.nixlore.dev>
+References: <43447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43128
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43447#issuecomment-404882729
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ade8242b8114ad49de55fdd2c80e50ed5a63f4a1.
+Your exclamation confused me. :laughing:
