@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s4cmd: init at 2.0.1
-Date: Fri, 13 Jul 2018 03:32:49 +0000
-Message-ID: <43459.c404715730@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jul 2018 03:33:16 +0000
+Message-ID: <43459.c404715781@nixpkgs.nixlore.dev>
 In-Reply-To: <43459@nixpkgs.nixlore.dev>
 References: <43459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43459#issuecomment-404715730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43459#issuecomment-404715781
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43459&attempt_id=4869c0c9-9709-4c2c-98c4-2263fba22bbf)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43459&attempt_id=3b47cabe-4a13-4bd8-82b8-5978080fa59f)
 
 Attempted: s4cmd
 
 Partial log (click to expand)
 ```
-/nix/store/sb491z9c96si534nswwwgf1pn3yjs770-s4cmd-2.0.1
+Successfully installed s4cmd-2.0.1
+/build/s4cmd-2.0.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/y6mz44hl9cfiwzdj53d4x6j5w6fbz682-s4cmd-2.0.1
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y6mz44hl9cfiwzdj53d4x6j5w6fbz682-s4cmd-2.0.1/lib  /nix/store/y6mz44hl9cfiwzdj53d4x6j5w6fbz682-s4cmd-2.0.1/bin
+patching script interpreter paths in /nix/store/y6mz44hl9cfiwzdj53d4x6j5w6fbz682-s4cmd-2.0.1
+checking for references to /build in /nix/store/y6mz44hl9cfiwzdj53d4x6j5w6fbz682-s4cmd-2.0.1...
+wrapping `/nix/store/y6mz44hl9cfiwzdj53d4x6j5w6fbz682-s4cmd-2.0.1/bin/s4cmd.py'...
+/nix/store/y6mz44hl9cfiwzdj53d4x6j5w6fbz682-s4cmd-2.0.1
 ```
