@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] usbguard: 0.7.2 -> 0.7.4
-Date: Fri, 13 Jul 2018 02:09:28 +0000
-Message-ID: <43454.c404704050@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jul 2018 02:09:35 +0000
+Message-ID: <43454.c404704066@nixpkgs.nixlore.dev>
 In-Reply-To: <43454@nixpkgs.nixlore.dev>
 References: <43454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43454#issuecomment-404704050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43454#issuecomment-404704066
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43454&attempt_id=58ba2134-9117-450a-8184-015b3c24e625)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43454&attempt_id=43cc5c16-1608-4e9a-b444-3675c4299b6d)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: usbguard
+The following builds were skipped because they don't evaluate on aarch64-linux: usbguard
 
 Partial log (click to expand)
 ```
