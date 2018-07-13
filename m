@@ -1,42 +1,37 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] fetchpatch: Add includes to compliment excludes, and require that both not be non-empty.
-Date: Fri, 13 Jul 2018 21:43:55 +0000
-Message-ID: <43498.patch.4633af7049f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] haskell lib: Make helpers to add benchmark and test tool depends
+Date: Fri, 13 Jul 2018 21:43:56 +0000
+Message-ID: <43498.patch.09a717350e55@nixpkgs.nixlore.dev>
 In-Reply-To: <43498@nixpkgs.nixlore.dev>
 References: <43498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43498/commits/4633af7049f8a835ee2ee833d3e3a0c5408d7137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43498/commits/09a717350e559551d61e451275eb0baf858b9ef7
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These seems to be common omissions due to a) non-new-build being overly
+flexible, and b) code gen most often used for test boilerplate.
 ---
- pkgs/build-support/fetchpatch/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/lib.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
-index c185497e6913..16343d626ce7 100644
---- a/pkgs/build-support/fetchpatch/default.nix
-+++ b/pkgs/build-support/fetchpatch/default.nix
-@@ -5,7 +5,7 @@
- # stripLen acts as the -p parameter when applying a patch.
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index c9dc7254800e..c9a585bd4dd6 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -143,6 +143,12 @@ rec {
+   addBuildTool = drv: x: addBuildTools drv [x];
+   addBuildTools = drv: xs: overrideCabal drv (drv: { buildTools = (drv.buildTools or []) ++ xs; });
  
- { lib, fetchurl, patchutils }:
--{ stripLen ? 0, extraPrefix ? null, excludes ? [], ... }@args:
-+{ stripLen ? 0, extraPrefix ? null, excludes ? [], includes ? [], ... }@args:
++  addTestToolDepend = drv: x: addTestToolDepends drv [x];
++  addTestToolDepends = drv: xs: overrideCabal drv (drv: { testToolDepends = (drv.testToolDepends or []) ++ xs; });
++
++  addBenchmarkToolDepend = drv: x: addBenchmarkToolDepends drv [x];
++  addBenchmarkToolDepends = drv: xs: overrideCabal drv (drv: { benchmarkToolDepends = (drv.benchmarkToolDepends or []) ++ xs; });
++
+   addExtraLibrary = drv: x: addExtraLibraries drv [x];
+   addExtraLibraries = drv: xs: overrideCabal drv (drv: { extraLibraries = (drv.extraLibraries or []) ++ xs; });
  
- fetchurl ({
-   postFetch = ''
-@@ -24,7 +24,9 @@ fetchurl ({
-     ${patchutils}/bin/filterdiff \
-       -p1 \
-       ${builtins.toString (builtins.map (x: "-x ${x}") excludes)} \
-+      ${builtins.toString (builtins.map (x: "-i ${x}") includes)} \
-       "$tmpfile" > "$out"
-     ${args.postFetch or ""}
-   '';
--} // builtins.removeAttrs args ["stripLen" "extraPrefix" "excludes" "postFetch"])
-+  meta.broken = excludes != [] && includes != [];
-+} // builtins.removeAttrs args ["stripLen" "extraPrefix" "excludes" "includes" "postFetch"])
