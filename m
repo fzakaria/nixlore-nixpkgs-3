@@ -1,20 +1,24 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] installer: Don't run graphical installer ISOs as root
-Date: Fri, 13 Jul 2018 08:15:06 +0000
-Message-ID: <42610.c404761312@nixpkgs.nixlore.dev>
-In-Reply-To: <42610@nixpkgs.nixlore.dev>
-References: <42610@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jul 2018 08:15:47 +0000
+Message-ID: <42610.rc202275716@nixpkgs.nixlore.dev>
+In-Reply-To: <42610.rc202270599@nixpkgs.nixlore.dev>
+References: <42610@nixpkgs.nixlore.dev> <42610.rc202270599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42610#issuecomment-404761312
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42610#discussion_r202275716
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Imo this is not at all about security. 
-It's about tools like `dolphin` refusing to run as root and catering to that case.
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
+> @@ -63,11 +34,23 @@ with lib;
+>        Icon=text-html
+>      '';
+>  
+> +    # Replace default gparted desktop file with one that does "sudo gparted"
 
-Currently our live media comes without a working file manager.
+@worldofpeace Yeah, sure. That would be more useful. Especially on an installation media.
 
-edit: Also, running a wayland session as root is not possible.
+Not sure if that's in scope of this PR. But maybe it should be since the behaviour is changed from "I can click that button" to "Clicking that button tells me that it requires root to run".
