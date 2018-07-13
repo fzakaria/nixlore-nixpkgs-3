@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "countoren" <countoren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talloc: 2.1.13 -> 2.1.14
-Date: Fri, 13 Jul 2018 02:01:18 +0000
-Message-ID: <43453.c404702997@nixpkgs.nixlore.dev>
-In-Reply-To: <43453@nixpkgs.nixlore.dev>
-References: <43453@nixpkgs.nixlore.dev>
+Subject: vimUtils.buildVimPluginFrom2Nix throw error: infinite recursion encountered, at undefined position
+Date: Fri, 13 Jul 2018 02:06:10 +0000
+Message-ID: <43455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43453#issuecomment-404702997
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43455
+X-GitHub-Login: countoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43453&attempt_id=022a6994-e783-4dc3-a214-4f7051e760c6)
+## Issue description
 
-Attempted: talloc
+vim utils buildVimPluginFrom2Nix throw error: infinite recursion encountered, at undefined position
+in nix-repl
 
-Partial log (click to expand)
+### Steps to reproduce
+
+this is my [config.nix]( https://github.com/countoren/nixpkgs/blob/835a6de55c6f4ecf536ee3cd6b29d4556b955a72/config.nix) .
+in nix-repl :
 ```
-shrinking /nix/store/xs4061vzgx3vf8gy07c5di6g1wr7gfk0-talloc-2.1.14/lib/python2.7/site-packages/talloc.so
-shrinking /nix/store/xs4061vzgx3vf8gy07c5di6g1wr7gfk0-talloc-2.1.14/lib/libpytalloc-util.so.2.1.14
-shrinking /nix/store/xs4061vzgx3vf8gy07c5di6g1wr7gfk0-talloc-2.1.14/lib/libtalloc.so.2.1.14
-shrinking /nix/store/xs4061vzgx3vf8gy07c5di6g1wr7gfk0-talloc-2.1.14/lib/libtalloc-compat1-2.1.14.so
-gzipping man pages under /nix/store/xs4061vzgx3vf8gy07c5di6g1wr7gfk0-talloc-2.1.14/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xs4061vzgx3vf8gy07c5di6g1wr7gfk0-talloc-2.1.14/lib
-patching script interpreter paths in /nix/store/xs4061vzgx3vf8gy07c5di6g1wr7gfk0-talloc-2.1.14
-checking for references to /build in /nix/store/xs4061vzgx3vf8gy07c5di6g1wr7gfk0-talloc-2.1.14...
-/nix/store/xs4061vzgx3vf8gy07c5di6g1wr7gfk0-talloc-2.1.14
+nix-repl> :l <nixpkgs>       
+nix-repl> vimUtils.buildVimPluginFrom2Nix { name = "vim-wombat-2017-12-22"; src = fetchFromGitHub { owner = "vim-scripts"; repo = "wombat256.vim"; rev = "8734ba45dcf5e38c4d2686b35c94f9fcb30427e2"; sha256 = "01fdvfwdfqn5xi88lfanb4lb6jmn1ma6wq6d9jj2x7qamdbpvsrg"; }; dependencies = []; }
 ```
+returns:
+
+`error: infinite recursion encountered, at undefined position`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43455
