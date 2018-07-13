@@ -1,62 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lollypop-portal: init at 0.9.7
-Date: Fri, 13 Jul 2018 09:35:45 +0000
-Message-ID: <43447.rc202296955@nixpkgs.nixlore.dev>
-In-Reply-To: <43447.rc202290667@nixpkgs.nixlore.dev>
-References: <43447@nixpkgs.nixlore.dev> <43447.rc202290667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s4cmd: init at 2.0.1
+Date: Fri, 13 Jul 2018 09:37:04 +0000
+Message-ID: <43459.rc202297292@nixpkgs.nixlore.dev>
+In-Reply-To: <43459.rc202233641@nixpkgs.nixlore.dev>
+References: <43459@nixpkgs.nixlore.dev> <43459.rc202233641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43447#discussion_r202296955
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43459#discussion_r202297292
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/lollypop-portal/default.nix b/pkgs/misc/lollypop-portal/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  ];
-> +
-> +  dontWrapGApps = true;
-> +
-> +  postFixup = ''
-> +    buildPythonPath "$out/libexec/lollypop-portal $pythonPath"
-> +
-> +    wrapProgram $out/libexec/lollypop-portal \
+> diff --git a/pkgs/tools/networking/s4cmd/default.nix b/pkgs/tools/networking/s4cmd/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv, python3Packages }:
 
-Works for me:
-
-```diff
---- a/pkgs/misc/lollypop-portal/default.nix
-+++ b/pkgs/misc/lollypop-portal/default.nix
-@@ -14,7 +14,7 @@
-      sha256 = "0rn5xmh6391i9l69y613pjad3pzdilskr2xjfcir4vpk8wprvph3";
-   };
- 
--  nativeBuildInputs = [ 
-+  nativeBuildInputs = [
-     gobjectIntrospection
-     meson
-     ninja
-@@ -41,15 +41,12 @@
-     pycairo
-   ];
- 
--  dontWrapGApps = true;
--
--  postFixup = ''
-+  preFixup = ''
-     buildPythonPath "$out/libexec/lollypop-portal $pythonPath"
--
--    wrapProgram $out/libexec/lollypop-portal \
--      "''${gappsWrapperArgs[@]}" \
--        --prefix PYTHONPATH : "$program_PYTHONPATH" \
--        --prefix PATH : "${stdenv.lib.makeBinPath [ easytag kid3 ]}"
-+    gappsWrapperArgs+=(
-+      --prefix PYTHONPATH : "$program_PYTHONPATH"
-+      --prefix PATH : "${stdenv.lib.makeBinPath [ easytag kid3 ]}"
-+    )
-   '';
- 
-   meta = with stdenv.lib; {
-```
+The key point is not what it runs now, but to show that it is compatible with both. This is/was important for the whole 2 to 3 migration. But, as that's not really happening I don't care much anymore.
