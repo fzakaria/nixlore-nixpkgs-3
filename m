@@ -1,18 +1,22 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] installer: Don't run graphical installer ISOs as root
-Date: Fri, 13 Jul 2018 07:48:48 +0000
-Message-ID: <42610.c404755067@nixpkgs.nixlore.dev>
-In-Reply-To: <42610@nixpkgs.nixlore.dev>
-References: <42610@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jul 2018 07:54:51 +0000
+Message-ID: <42610.rc202270599@nixpkgs.nixlore.dev>
+In-Reply-To: <42610.patch.b48a82f5e7e5@nixpkgs.nixlore.dev>
+References: <42610@nixpkgs.nixlore.dev> <42610.patch.b48a82f5e7e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42610#issuecomment-404755067
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42610#discussion_r202270599
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be in a merge-ready state. I just rebased it on master.
-Unless someone is opposed I'll merge in a few days.
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-kde.nix
+> @@ -63,11 +34,23 @@ with lib;
+>        Icon=text-html
+>      '';
+>  
+> +    # Replace default gparted desktop file with one that does "sudo gparted"
 
-CC @dezgeg @xeji @grahamc @edolstra
+Wouldn't this block be useful for both Gnome and KDE images?
