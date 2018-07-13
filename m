@@ -1,21 +1,31 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes 1.10.5 is unusable, auth is not working
-Date: Fri, 13 Jul 2018 07:30:40 +0000
-Message-ID: <43395.c404751009@nixpkgs.nixlore.dev>
-In-Reply-To: <43395@nixpkgs.nixlore.dev>
-References: <43395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 24.0.0 -> 25.0.0
+Date: Fri, 13 Jul 2018 07:32:05 +0000
+Message-ID: <43463.c404751312@nixpkgs.nixlore.dev>
+In-Reply-To: <43463@nixpkgs.nixlore.dev>
+References: <43463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43395#issuecomment-404751009
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43463#issuecomment-404751312
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am well aware how kops, kubeadm etc. do things. But I still think that it is important to have the discussion. There are too many insecure clusters out there do to a certain level of cargo culting. :) But I also agree that a flag like `easyCertSetup` is nice to have by default for dev purposes. 
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43463&attempt_id=007e615b-f9d7-4fb7-bf10-3a070d043164)
 
-I will work on some kind of k8s/cfssl symbiosis during the upcoming week. Most likely stealing from the kubernetes nixos-test setup, which already utilizes cfssl for tls-bootstrapping..
+The following builds were skipped because they don't evaluate on x86_64-darwin: mkvtoolnix
 
-We are gonna have a lot of module changes anyway related to the k8s v1.11 upgrade.
+Partial log (click to expand)
+```
 
-And we are probably going to have this discussion again as Kubernetes internal TLS-bootstrapping matures. :)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
