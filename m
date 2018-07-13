@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dwarf-fortress: Refactor, round 2: let the user pick which version of the lazy pack to install
-Date: Fri, 13 Jul 2018 09:53:50 +0000
-Message-ID: <43470.c404785898@nixpkgs.nixlore.dev>
-In-Reply-To: <43470@nixpkgs.nixlore.dev>
-References: <43470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lollypop-portal: init at 0.9.7
+Date: Fri, 13 Jul 2018 09:55:25 +0000
+Message-ID: <43447.rc202302123@nixpkgs.nixlore.dev>
+In-Reply-To: <43447.rc202290667@nixpkgs.nixlore.dev>
+References: <43447@nixpkgs.nixlore.dev> <43447.rc202290667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43470#issuecomment-404785898
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43447#discussion_r202302123
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dfhack is currently broken with this, I don't think we're updating the MD5 correctly anymore. God this package is complicated...
+> diff --git a/pkgs/misc/lollypop-portal/default.nix b/pkgs/misc/lollypop-portal/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  ];
+> +
+> +  dontWrapGApps = true;
+> +
+> +  postFixup = ''
+> +    buildPythonPath "$out/libexec/lollypop-portal $pythonPath"
+> +
+> +    wrapProgram $out/libexec/lollypop-portal \
+
+Yep, produces almost the same wrapper file (the order of variables is slightly different).
