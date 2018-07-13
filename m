@@ -1,17 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "bazel: fix darwin build on hydra"
-Date: Fri, 13 Jul 2018 13:50:41 +0000
-Message-ID: <43479.c404839408@nixpkgs.nixlore.dev>
-In-Reply-To: <43479@nixpkgs.nixlore.dev>
-References: <43479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arangodb: 3.3.11 -> 3.3.12
+Date: Fri, 13 Jul 2018 13:54:21 +0000
+Message-ID: <43485.c404840395@nixpkgs.nixlore.dev>
+In-Reply-To: <43485@nixpkgs.nixlore.dev>
+References: <43485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43479#issuecomment-404839408
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43485#issuecomment-404840395
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry but there have been no PRs for alternatives yet. Bazel is a pretty important build tool and should run on macOS! Why it doesn’t is probably bazel’s fault and not Nixpkgs so I guess we should try to fix this there.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43485&attempt_id=7e686f9d-d032-4843-b2ee-8a4f2954bf64)
 
-I had a branch that was a little cleaner but it never worked properly. By design bazel goes out of its way to ignore the user’s settings so some sort of hack is almost certainly needed (but i agree that it could definitely be made better than it was). But no one has done the work to do that yet.
+The following builds were skipped because they don't evaluate on x86_64-darwin: arangodb
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
