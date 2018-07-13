@@ -1,31 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_network-manager:_1.10.6_=E2=86=92_1.12.0?=
-Date: Fri, 13 Jul 2018 18:21:50 +0000
-Message-ID: <43087.c404914037@nixpkgs.nixlore.dev>
-In-Reply-To: <43087@nixpkgs.nixlore.dev>
-References: <43087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dwarf-fortress: Refactor, round 2: let the user pick which version of the lazy pack to install
+Date: Fri, 13 Jul 2018 18:22:15 +0000
+Message-ID: <43470.rc202434803@nixpkgs.nixlore.dev>
+In-Reply-To: <43470.patch.213b5457fc0a@nixpkgs.nixlore.dev>
+References: <43470@nixpkgs.nixlore.dev> <43470.patch.213b5457fc0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43087#issuecomment-404914037
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43470#discussion_r202434803
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43087&attempt_id=5ef7d1e1-db66-4603-a3f2-15c22f580467)
+> diff --git a/pkgs/games/dwarf-fortress/dfhack/dfhack.json b/pkgs/games/dwarf-fortress/dfhack/dfhack.json
+> @@ -0,0 +1,38 @@
+> +{
+> +  "0.43.05": {
 
-Attempted: networkmanager, networkmanager-openvpn
-
-Partial log (click to expand)
-```
-shrinking /nix/store/bs7z9sv16a1i4pc6y37702ql2ia33hvx-NetworkManager-openvpn-gnome-1.8.4/lib/NetworkManager/libnm-vpn-plugin-openvpn.so
-shrinking /nix/store/bs7z9sv16a1i4pc6y37702ql2ia33hvx-NetworkManager-openvpn-gnome-1.8.4/libexec/nm-openvpn-auth-dialog
-shrinking /nix/store/bs7z9sv16a1i4pc6y37702ql2ia33hvx-NetworkManager-openvpn-gnome-1.8.4/libexec/nm-openvpn-service-openvpn-helper
-shrinking /nix/store/bs7z9sv16a1i4pc6y37702ql2ia33hvx-NetworkManager-openvpn-gnome-1.8.4/libexec/nm-openvpn-service
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bs7z9sv16a1i4pc6y37702ql2ia33hvx-NetworkManager-openvpn-gnome-1.8.4/lib  /nix/store/bs7z9sv16a1i4pc6y37702ql2ia33hvx-NetworkManager-openvpn-gnome-1.8.4/libexec
-patching script interpreter paths in /nix/store/bs7z9sv16a1i4pc6y37702ql2ia33hvx-NetworkManager-openvpn-gnome-1.8.4
-checking for references to /build in /nix/store/bs7z9sv16a1i4pc6y37702ql2ia33hvx-NetworkManager-openvpn-gnome-1.8.4...
-/nix/store/g1p07904masmxqkkwbxng8ydgncm7n0z-network-manager-1.12.0
-/nix/store/bs7z9sv16a1i4pc6y37702ql2ia33hvx-NetworkManager-openvpn-gnome-1.8.4
-```
+I think it makes sense to avoid the .json and just inline these into dfhack/default.nix file. The main reason for game.json was to make it possible to autogenerate the hashes. With dfhack you should just be able to do nix-prefetch-url since all platforms have the same source.
