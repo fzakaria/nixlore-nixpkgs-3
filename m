@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFS tests are broken
-Date: Fri, 13 Jul 2018 16:17:48 +0000
-Message-ID: <43473.c404881422@nixpkgs.nixlore.dev>
-In-Reply-To: <43473@nixpkgs.nixlore.dev>
-References: <43473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ezjsonm: 0.4.3 -> 0.6.0
+Date: Fri, 13 Jul 2018 16:21:34 +0000
+Message-ID: <43128.merged.1531498894@nixpkgs.nixlore.dev>
+In-Reply-To: <43128@nixpkgs.nixlore.dev>
+References: <43128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-404881422
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43128
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My PR was a duplicate of #43352 btw
+Merged into master as ade8242b8114ad49de55fdd2c80e50ed5a63f4a1.
