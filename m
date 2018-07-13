@@ -1,17 +1,15 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VLC media player 2.2.8 Vulnerable to Arbitrary Code Execution (CVE-2018-11529)
-Date: Fri, 13 Jul 2018 16:43:00 +0000
-Message-ID: <43307.c404888146@nixpkgs.nixlore.dev>
-In-Reply-To: <43307@nixpkgs.nixlore.dev>
-References: <43307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2018.06.25.00 -> 2018.07.09.00
+Date: Fri, 13 Jul 2018 16:43:25 +0000
+Message-ID: <43343.merged.1531500205@nixpkgs.nixlore.dev>
+In-Reply-To: <43343@nixpkgs.nixlore.dev>
+References: <43343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43307#issuecomment-404888146
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43343
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg  I can try and to that according to my existing commitments.
-
-Would you mind giving some pointers about the PR process please?
+Merged into master as 464f62e040d5227c05698707822c5f70baeccc8d.
