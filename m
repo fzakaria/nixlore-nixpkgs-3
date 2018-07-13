@@ -1,20 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFS tests are broken
-Date: Fri, 13 Jul 2018 15:58:50 +0000
-Message-ID: <43473.c404876205@nixpkgs.nixlore.dev>
-In-Reply-To: <43473@nixpkgs.nixlore.dev>
-References: <43473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig: 2.6.3 -> 2.6.4
+Date: Fri, 13 Jul 2018 16:01:32 +0000
+Message-ID: <43446.merged.1531497692@nixpkgs.nixlore.dev>
+In-Reply-To: <43446@nixpkgs.nixlore.dev>
+References: <43446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-404876205
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43446
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, presumably it's marked corrupted by:
-
-````
-client1# [   13.115644] EXT4-fs error (device vda): ext4_has_uninit_itable:3111: comm mount: Inode table for bg 0 marked as needing zeroing
-````
-I doubt that's intentional behaviour by the kernel. Old filesystems should never stop working in a new kernel.
+Merged into master as 099cfa3e60eddee47b898e527bfb8baddb29cb6e.
