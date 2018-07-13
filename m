@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/ohMyZsh: allow multiple derivations in `ZSH_CUSTOM`
-Date: Fri, 13 Jul 2018 21:19:40 +0000
-Message-ID: <43282.c404956969@nixpkgs.nixlore.dev>
-In-Reply-To: <43282@nixpkgs.nixlore.dev>
-References: <43282@nixpkgs.nixlore.dev>
+Subject: Re: krb5 should support the kernel keyring
+Date: Fri, 13 Jul 2018 21:27:49 +0000
+Message-ID: <43289.c404958625@nixpkgs.nixlore.dev>
+In-Reply-To: <43289@nixpkgs.nixlore.dev>
+References: <43289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43282#issuecomment-404956969
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43289#issuecomment-404958625
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43282&attempt_id=7155fef5-f21e-48bc-b4ce-923628cf659c)
+Actually this should be done for us:
 
-Attempted: lambda-mod-zsh-theme, nix-zsh-completions
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/linux/default.nix#L111
 
-Partial log (click to expand)
-```
-installing
-patching script interpreter paths in .
-./lambda-mod.zsh-theme: interpreter directive changed from "/usr/bin/env zsh" to "/nix/store/l322yvzki4qlkjlfqfinlxsqj0j6rpy5-zsh-5.5.1/bin/zsh"
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lf2lyaq00lhfrlxyjgg8igxkl41lk8mg-lambda-mod-zsh-theme-unstable-2017-10-08
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/lf2lyaq00lhfrlxyjgg8igxkl41lk8mg-lambda-mod-zsh-theme-unstable-2017-10-08
-checking for references to /build in /nix/store/lf2lyaq00lhfrlxyjgg8igxkl41lk8mg-lambda-mod-zsh-theme-unstable-2017-10-08...
-/nix/store/lf2lyaq00lhfrlxyjgg8igxkl41lk8mg-lambda-mod-zsh-theme-unstable-2017-10-08
-/nix/store/kb9dzgvh70k3jfmvrnqmwzs5xkyzvmsf-nix-zsh-completions-0.4.0
-```
+I'm not sure why it's necessary here?
