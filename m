@@ -1,48 +1,40 @@
-From: "stepcut" <stepcut@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stm missing when building with ghcjs 8.4
-Date: Fri, 13 Jul 2018 19:20:54 +0000
-Message-ID: <43492@nixpkgs.nixlore.dev>
+Subject: Re: How do I configure Cassandra's data/log/etc directories?
+Date: Fri, 13 Jul 2018 19:31:48 +0000
+Message-ID: <43296.c404931635@nixpkgs.nixlore.dev>
+In-Reply-To: <43296@nixpkgs.nixlore.dev>
+References: <43296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43492
-X-GitHub-Login: stepcut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43296#issuecomment-404931635
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When attempting to build like this:
+In short, no. Either you use cassandra NixOS module, or patch packages.
 
-    nix-build '<nixpkgs>' -A haskell.packages.ghcjs84.StateVar
+How would package patch look like? Essentially it should:
+- provide cassandra wrapper, which selects some directory (home directory), probably in `~/.cassandra`. User may override this directory via env var
+- links (or copies) cassandra "data" files there
+- copies config file if it doesn't exist. Skips copy otherwise (to not overwrite user config)
+- performs `cd ~/.cassandra`
+- launches ./bin/cassandra
 
-I get an error:
+One more way is to do it yourself:
+- `mkdir ~/.cassandra && cp -r $(nix-build '<nixpkgs>' -A cassandra) ~/.cassandra`
+- `sudo chattr -i -R ~/.cassandra && sudo chown -R $USER ~/.cassandra && sudo chmod +w ~/.cassandra`
+
+And one more way is to abuse `nix-shell`. Instead of running `nix-shell -p cassandra`, run
 ```
-configureFlags: --verbose --prefix=/nix/store/kwa1i76qlifg4l0fh2mbrmmyy2dcsnl8-StateVar-1.1.1.0 --libdir=$prefix/lib/$compiler --libsubdir=$pkgid --docdir=/nix/store/z2qfsrj12n73md1h22qzyxraqsb2110a-StateVar-1.1.1.0-doc/share/doc/StateVar-1.1.1.0 --with-gcc=clang --package-db=/private/var/folders/_b/wj7ns2190gd3hbz9w0f3m17c0000gn/T/nix-build-StateVar-1.1.1.0.drv-4/package.conf.d --ghc-option=-j8 --disable-split-objs --enable-library-profiling --profiling-detail=all-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --enable-library-vanilla --enable-library-for-ghci --ghcjs --extra-include-dirs=/nix/store/cssxc3nfsvn3a88dsdjx0wr8wq61xv4v-libc++-5.0.2/include --extra-lib-dirs=/nix/store/cssxc3nfsvn3a88dsdjx0wr8wq61xv4v-libc++-5.0.2/lib --extra-include-dirs=/nix/store/610adibjkd5h07niii5q0si6kc6cgca1-libc++abi-5.0.2/include --extra-lib-dirs=/nix/store/610adibjkd5h07niii5q0si6kc6cgca1-libc++abi-5.0.2/lib --extra-include-dirs=/nix/store/ika0jc7pka2gp485jn4d6har92ycyrxb-compiler-rt-5.0.2-dev/include --extra-lib-dirs=/nix/store/gqlyb35j08c2rgy8ff5m5x7pd0znfk41-compiler-rt-5.0.2/lib --extra-framework-dirs=/nix/store/shgpngxlby2rw80wbacswld028b61cj7-CF-osx-10.10.5/Library/Frameworks
-Using Parsec parser
-Configuring StateVar-1.1.1.1...
-CallStack (from HasCallStack):
-  die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:958:20 in Cabal-2.2.0.1:Distribution.Simple.Configure
-  configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:462:12 in Cabal-2.2.0.1:Distribution.Simple.Configure
-  configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:596:20 in Cabal-2.2.0.1:Distribution.Simple
-  confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.2.0.1:Distribution.Simple.UserHooks
-  configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:178:19 in Cabal-2.2.0.1:Distribution.Simple
-  defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:115:27 in Cabal-2.2.0.1:Distribution.Simple
-  defaultMain, called at /nix/store/4mdp8nhyfddh7bllbi7xszz7k9955n79-Setup.hs:2:8 in main:Main
-Setup: Encountered missing dependencies:
-stm >=2.2.0.1 && <2.5
+$ mkdir /tmp/cassandra_build
+$ cd /tmp/cassandra_build
+$ rm -rf ~/.cassandra
+$ nix-shell '<nixpkgs>' -A cassandra
+nix-shell$ unpackPhase && cd apache-cassandra-*
+nix-shell$ export out=~/.cassandra
+nix-shell$ eval "$installPhase"
+nix-shell$ exit
+$ ~/.cassandra/bin/cassandra
 ```
-This package builds fine with ghcjs 8.2 and ghc 8.4.3. `stm` is listed as a build dependency in the `hackage-packages.nix` file. I believe the issue is that `stm` is bundled with the compiler in ghcjs 8.2 and ghc 8.4.3 but *not* ghcjs 8.4.3.
-
-As a work around I copied the "stm" config in hackage-packages.nix to "stm_2_4_5_0" and modified `configuration-ghcjs.nix` to have the line
-
-      stm = self.stm_2_4_5_0;
-
-And I was able to build `StateVar`.
-
-So in other versions of the compile the `stm = null` that is set in `configuration-common.nix` is fine, but for `ghcjs-84` it needs to be set to something other than null.
-
-I could be wrong -- my understanding of how this works is hazy.
-
-I should also note that my build has patches from the haskell-strict-deps branch at https://github.com/obsidiansystems/nixpkgs because with out those patches I was getting ARG_MAX errors on Darwin. But I expect this stm bug is an issue on the master branch as well.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43492
+This same should work with Tomcat, Grakn and other Java bundles.
