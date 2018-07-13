@@ -1,21 +1,16 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: support musl-native!
-Date: Fri, 13 Jul 2018 21:09:11 +0000
-Message-ID: <43369.c404954705@nixpkgs.nixlore.dev>
-In-Reply-To: <43369@nixpkgs.nixlore.dev>
-References: <43369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cypari2: 1.1.4 -> 1.2.1
+Date: Fri, 13 Jul 2018 21:09:43 +0000
+Message-ID: <43496.c404954839@nixpkgs.nixlore.dev>
+In-Reply-To: <43496@nixpkgs.nixlore.dev>
+References: <43496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43369#issuecomment-404954705
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43496#issuecomment-404954839
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned on IRC and such, but posting here for anyone else;
-
-I poked at your repository, here's the sort of thing I ended up with (including answer to your `libiconv` question):
-
-https://github.com/nh2/static-haskell-nix/pull/3
-
-It's a start!
+Third time's the charm:
+@GrahamcOfBorg build python2Packages.cypari2 python3Packages.cypari2
