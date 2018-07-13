@@ -1,33 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cypari2: 1.1.4 -> 1.2.1
-Date: Fri, 13 Jul 2018 21:08:20 +0000
-Message-ID: <43496.c404954516@nixpkgs.nixlore.dev>
-In-Reply-To: <43496@nixpkgs.nixlore.dev>
-References: <43496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghc: support musl-native!
+Date: Fri, 13 Jul 2018 21:09:11 +0000
+Message-ID: <43369.c404954705@nixpkgs.nixlore.dev>
+In-Reply-To: <43369@nixpkgs.nixlore.dev>
+References: <43369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43496#issuecomment-404954516
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43369#issuecomment-404954705
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43496&attempt_id=6e020715-2aa5-4106-bf22-f5a0b39c79c4)
+As mentioned on IRC and such, but posting here for anyone else;
 
-Attempted: sage.lib
+I poked at your repository, here's the sort of thing I ended up with (including answer to your `libiconv` question):
 
-The following builds were skipped because they don't evaluate on x86_64-linux: cypari2
+https://github.com/nh2/static-haskell-nix/pull/3
 
-Partial log (click to expand)
-```
-shrinking /nix/store/4ax8kky3lhnzykk1gaqkf2a93l167yf8-python2.7-sagelib-8.2/lib/python2.7/site-packages/sage/categories/category_cy_helper.so
-shrinking /nix/store/4ax8kky3lhnzykk1gaqkf2a93l167yf8-python2.7-sagelib-8.2/lib/python2.7/site-packages/sage/categories/examples/semigroups_cython.so
-shrinking /nix/store/4ax8kky3lhnzykk1gaqkf2a93l167yf8-python2.7-sagelib-8.2/lib/python2.7/site-packages/sage/categories/map.so
-shrinking /nix/store/4ax8kky3lhnzykk1gaqkf2a93l167yf8-python2.7-sagelib-8.2/lib/python2.7/site-packages/sage/categories/category_singleton.so
-shrinking /nix/store/4ax8kky3lhnzykk1gaqkf2a93l167yf8-python2.7-sagelib-8.2/lib/python2.7/site-packages/sage/categories/action.so
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4ax8kky3lhnzykk1gaqkf2a93l167yf8-python2.7-sagelib-8.2/lib
-patching script interpreter paths in /nix/store/4ax8kky3lhnzykk1gaqkf2a93l167yf8-python2.7-sagelib-8.2
-checking for references to /build in /nix/store/4ax8kky3lhnzykk1gaqkf2a93l167yf8-python2.7-sagelib-8.2...
-/nix/store/4ax8kky3lhnzykk1gaqkf2a93l167yf8-python2.7-sagelib-8.2
-```
+It's a start!
