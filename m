@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] idris: Recurse into attrs, fix build and remove unneeded overrides
-Date: Fri, 13 Jul 2018 18:46:23 +0000
-Message-ID: <43444.c404920216@nixpkgs.nixlore.dev>
-In-Reply-To: <43444@nixpkgs.nixlore.dev>
-References: <43444@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_network-manager:_1.10.6_=E2=86=92_1.12.0?=
+Date: Fri, 13 Jul 2018 18:46:44 +0000
+Message-ID: <43087.merged.1531507604@nixpkgs.nixlore.dev>
+In-Reply-To: <43087@nixpkgs.nixlore.dev>
+References: <43087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43444#issuecomment-404920216
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43087
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to add packages to Hydra without making them show up in ```nix-env```? I think one package set uses this but I can’t remember which one.
-
-I think if we do recurseIntoAttrs for idris, we should make sure all of the names are prefixed properly with something like ```idris-```. A lot of times there will be conflicts with global vs language-specific package names. This can screw up things like ```nix-env -u```.
+Merged into master as 5457be89fe65e302b0fefcbacbcdd52ef27f1c70.
