@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.aws-adfs: init at 0.12.0
-Date: Fri, 13 Jul 2018 02:59:56 +0000
-Message-ID: <43458.c404711325@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jul 2018 03:00:11 +0000
+Message-ID: <43458.c404711391@nixpkgs.nixlore.dev>
 In-Reply-To: <43458@nixpkgs.nixlore.dev>
 References: <43458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43458#issuecomment-404711325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43458#issuecomment-404711391
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43458&attempt_id=31384856-3a56-43c3-9b42-3c9a93dd3f8a)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43458&attempt_id=59eab90e-5748-4477-8f67-ea8dd8fa4b82)
 
 Attempted: python2Packages.aws-adfs, python3Packages.aws-adfs
 
 Partial log (click to expand)
 ```
-/tmp/nix-build-python3.6-aws-adfs-0.12.0.drv-0/aws-adfs-0.12.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6f4sfsbi1b0q0asri0f0gd1kp074awhd-python3.6-aws-adfs-0.12.0
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6f4sfsbi1b0q0asri0f0gd1kp074awhd-python3.6-aws-adfs-0.12.0/lib  /nix/store/6f4sfsbi1b0q0asri0f0gd1kp074awhd-python3.6-aws-adfs-0.12.0/bin 
-patching script interpreter paths in /nix/store/6f4sfsbi1b0q0asri0f0gd1kp074awhd-python3.6-aws-adfs-0.12.0
-checking for references to /tmp/nix-build-python3.6-aws-adfs-0.12.0.drv-0 in /nix/store/6f4sfsbi1b0q0asri0f0gd1kp074awhd-python3.6-aws-adfs-0.12.0...
-wrapping `/nix/store/6f4sfsbi1b0q0asri0f0gd1kp074awhd-python3.6-aws-adfs-0.12.0/bin/aws-adfs'...
-/nix/store/knbs991sk33vngkfv3nji01b0wnnb79l-python2.7-aws-adfs-0.12.0
-/nix/store/6f4sfsbi1b0q0asri0f0gd1kp074awhd-python3.6-aws-adfs-0.12.0
+test/test_authenticator.py .....                                         [ 56%]
+test/test_click_parses_command_line_arguments.py .                       [ 60%]
+test/test_config_preparation.py ..                                       [ 66%]
+test/test_fetch_html_encoded_roles.py ..                                 [ 73%]
+test/test_role_chooser.py .......                                        [ 96%]
+test/test_version.py .                                                   [100%]
+
+========================== 30 passed in 2.14 seconds ===========================
+/nix/store/49nnj6p14h1xp150y3n1gzh52s7z2kwz-python2.7-aws-adfs-0.12.0
+/nix/store/w0yx860l9vs93j1n5bs3935k08pqpqb2-python3.6-aws-adfs-0.12.0
 ```
