@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talloc: 2.1.13 -> 2.1.14
-Date: Fri, 13 Jul 2018 01:59:42 +0000
-Message-ID: <43453.c404702749@nixpkgs.nixlore.dev>
-In-Reply-To: <43453@nixpkgs.nixlore.dev>
-References: <43453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdb: 1.3.15 -> 1.3.16
+Date: Fri, 13 Jul 2018 02:00:13 +0000
+Message-ID: <43452.c404702840@nixpkgs.nixlore.dev>
+In-Reply-To: <43452@nixpkgs.nixlore.dev>
+References: <43452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43453#issuecomment-404702749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43452#issuecomment-404702840
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43453&attempt_id=1e1e7396-b9e6-4cb8-b318-f35cec9ddf58)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43452&attempt_id=8dbc1895-d698-43d8-9334-5400badc42db)
 
-Attempted: talloc
+Attempted: tdb
 
 Partial log (click to expand)
 ```
-* installing pytalloc.h as /nix/store/drdzijmcaa0rk8j6cmwh03llc5ny7d9x-talloc-2.1.14/include/pytalloc.h
-Waf: Leaving directory `/private/tmp/nix-build-talloc-2.1.14.drv-0/talloc-2.1.14/bin'
-'install' finished successfully (0.377s)
-ar: creating archive /nix/store/drdzijmcaa0rk8j6cmwh03llc5ny7d9x-talloc-2.1.14/lib/libtalloc.a
-post-installation fixup
-gzipping man pages under /nix/store/drdzijmcaa0rk8j6cmwh03llc5ny7d9x-talloc-2.1.14/share/man/
-strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/drdzijmcaa0rk8j6cmwh03llc5ny7d9x-talloc-2.1.14/lib
-patching script interpreter paths in /nix/store/drdzijmcaa0rk8j6cmwh03llc5ny7d9x-talloc-2.1.14
-/nix/store/drdzijmcaa0rk8j6cmwh03llc5ny7d9x-talloc-2.1.14
+shrinking /nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16/bin/tdbdump
+shrinking /nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16/bin/tdbrestore
+shrinking /nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16/lib/libtdb.so.1.3.16
+shrinking /nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16/lib/python2.7/site-packages/tdb.so
+gzipping man pages under /nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16/lib  /nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16/bin
+patching script interpreter paths in /nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16
+checking for references to /build in /nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16...
+/nix/store/y2bb55h7ln1q96pss46np3w90w77rp34-tdb-1.3.16
 ```
