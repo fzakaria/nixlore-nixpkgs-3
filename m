@@ -1,31 +1,31 @@
-From: "countoren" <countoren@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vimUtils.buildVimPluginFrom2Nix throw error: infinite recursion encountered, at undefined position
-Date: Fri, 13 Jul 2018 02:06:10 +0000
-Message-ID: <43455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbguard: 0.7.2 -> 0.7.4
+Date: Fri, 13 Jul 2018 02:09:28 +0000
+Message-ID: <43454.c404704050@nixpkgs.nixlore.dev>
+In-Reply-To: <43454@nixpkgs.nixlore.dev>
+References: <43454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43455
-X-GitHub-Login: countoren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43454#issuecomment-404704050
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43454&attempt_id=58ba2134-9117-450a-8184-015b3c24e625)
 
-vim utils buildVimPluginFrom2Nix throw error: infinite recursion encountered, at undefined position
-in nix-repl
+The following builds were skipped because they don't evaluate on x86_64-darwin: usbguard
 
-### Steps to reproduce
-
-this is my [config.nix]( https://github.com/countoren/nixpkgs/blob/835a6de55c6f4ecf536ee3cd6b29d4556b955a72/config.nix) .
-in nix-repl :
+Partial log (click to expand)
 ```
-nix-repl> :l <nixpkgs>       
-nix-repl> vimUtils.buildVimPluginFrom2Nix { name = "vim-wombat-2017-12-22"; src = fetchFromGitHub { owner = "vim-scripts"; repo = "wombat256.vim"; rev = "8734ba45dcf5e38c4d2686b35c94f9fcb30427e2"; sha256 = "01fdvfwdfqn5xi88lfanb4lb6jmn1ma6wq6d9jj2x7qamdbpvsrg"; }; dependencies = []; }
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
-returns:
-
-`error: infinite recursion encountered, at undefined position`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43455
