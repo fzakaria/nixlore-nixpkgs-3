@@ -1,15 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: heavy screen flickering in recording
-Date: Fri, 13 Jul 2018 01:14:23 +0000
-Message-ID: <43434.c404696306@nixpkgs.nixlore.dev>
-In-Reply-To: <43434@nixpkgs.nixlore.dev>
-References: <43434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxSVG: 1.5.13 -> 1.5.14
+Date: Fri, 13 Jul 2018 01:15:14 +0000
+Message-ID: <43449.c404696400@nixpkgs.nixlore.dev>
+In-Reply-To: <43449@nixpkgs.nixlore.dev>
+References: <43449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43434#issuecomment-404696306
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43449#issuecomment-404696400
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. I'm not sure that perfect recording of hardware-accelerated OpenGL compositor is at all possible, unless you can pause it when it swaps buffers to capture the video memory. (I guess that simplescreenrecorder in OpenGL mode does this.) X11-based video capturing can only work reliably when the X server is responsible for the complete picture. This issue is not specific to Linux: https://stackoverflow.com/questions/3486729/opengl-d3d-how-do-i-get-a-screen-grab-of-a-game-running-full-screen-in-windows#3513450
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43449&attempt_id=d32c8113-5095-4fba-9f39-4fc7f5874a92)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: wxSVG
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
