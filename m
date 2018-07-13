@@ -1,20 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: support musl-native!
-Date: Fri, 13 Jul 2018 17:26:42 +0000
-Message-ID: <43369.c404899697@nixpkgs.nixlore.dev>
-In-Reply-To: <43369@nixpkgs.nixlore.dev>
-References: <43369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dwarf-fortress: Refactor, round 2: let the user pick which version of the lazy pack to install
+Date: Fri, 13 Jul 2018 18:18:38 +0000
+Message-ID: <43470.rc202433926@nixpkgs.nixlore.dev>
+In-Reply-To: <43470.patch.fe847fcc929b@nixpkgs.nixlore.dev>
+References: <43470@nixpkgs.nixlore.dev> <43470.patch.fe847fcc929b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43369#issuecomment-404899697
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43470#discussion_r202433926
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2:
+> diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
+> @@ -24,30 +24,46 @@ let
+> [...]
+>    self = rec {
+>      df-hashes = builtins.fromJSON (builtins.readFile ./game.json);
+> -    dwarf-fortress = df-games.dwarf-fortress_0_44_11;
+> +    dwarf-fortress = df-games.dwarf-fortress_0_44_12;
+>  
+>      dwarf-fortress-full = callPackage ./lazy-pack.nix { };
+>  
+> -    dfhack = callPackage ./dfhack {
 
-1) You are setting crossSystem, for this you want 'localSystem' (hence "native", as opposed to "cross")
-
-2) Recent nixpkgs make this easier to handle, if it's useful, via the 'pkgsMusl' at top-level (and, FWIW, `pkgsCross.*`).
-So instead of `import <nixpkgs> { localSystem.config = "x86_64-unknown-linux-musl"; }` you can do `(import <nixpkgs> {}).pkgsMusl` which is much easier, more discoverable, and doesn't require a different expression to work on other CPU's like aarch64.  But you don't need to use it, I'm just very excited it's there and wanted to share :).
+I am a little concerned about having too many versions of each package here. Does dfhack not support older versions of dwarf fortress?
