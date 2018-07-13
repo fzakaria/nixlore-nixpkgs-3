@@ -1,20 +1,36 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: introduce isBootstrap for conditionals
-Date: Fri, 13 Jul 2018 21:36:30 +0000
-Message-ID: <43439.c404960361@nixpkgs.nixlore.dev>
-In-Reply-To: <43439@nixpkgs.nixlore.dev>
-References: <43439@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] haskell generic-builder: Use strictDeps always, take II
+Date: Fri, 13 Jul 2018 21:43:54 +0000
+Message-ID: <43498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43439#issuecomment-404960361
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43498
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there are 2 different cases for bootstrap overrides.
+###### Motivation for this change
 
-1. Change the current stage to use dependencies from the previous stage for things that can't be built yet.
-2. Reduce optional dependencies for things that are enabled by default but not needed for the stdenv.
+The regenerated code + I think the subset of the overrides we still need
 
-Do we want the stdenv stages to handle both? The first case is simple since it's a requirement, the second is not but we still want to avoid those to avoid rebuilding dependencies that are never used. The amount of packages the darwin stdenv depends on is significantly larger so it's easier for dependencies to sneak in there.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43498
+base-commit: 9a32dafd05e5acb8c0c5cfa81a6be0958e06623c
