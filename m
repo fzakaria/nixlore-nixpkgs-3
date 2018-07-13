@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arangodb: 3.3.11 -> 3.3.12
-Date: Fri, 13 Jul 2018 14:16:26 +0000
-Message-ID: <43485.c404846403@nixpkgs.nixlore.dev>
-In-Reply-To: <43485@nixpkgs.nixlore.dev>
-References: <43485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lollypop-portal: init at 0.9.7
+Date: Fri, 13 Jul 2018 14:17:56 +0000
+Message-ID: <43447.c404846832@nixpkgs.nixlore.dev>
+In-Reply-To: <43447@nixpkgs.nixlore.dev>
+References: <43447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43485#issuecomment-404846403
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43447#issuecomment-404846832
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43485&attempt_id=6b742f1c-c50d-4bc2-a060-7885565c274b)
+@cocreature Thanks for your comments.
 
-Attempted: arangodb
+> It might make sense to make lollypop depend on this. Technically, it is not a required dependency but I am not sure if this is intended by upstream. At the very least a comment in the lollypop derivation might be useful since just not having menu items show up is somewhat confusing.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12/bin/arangoexport
-shrinking /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12/bin/arangodump
-shrinking /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12/bin/arangobench
-gzipping man pages under /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12/share/man/
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12/bin  /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12/sbin
-patching script interpreter paths in /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12
-checking for references to /build in /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12...
-moving /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12/sbin/* to /nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12/bin
-/nix/store/hywpdzpqlf7qjbzbk2yalxfmmxp3d87i-arangodb-3.3.12
-```
+It is true that this isn't a required dependency because the author is responsible for the ubuntu packaging and it's not required there. Maybe I could improve the package descriptions also, since a `nix search lollypop` would yield both of these packages. IMHO the author doesn't make this very clear in the first place.
+
+> You seem to have added kid3 and easytag to the PATH of lollypop-portal. I wonder if it might not be best to just have users install those packages if they want them especially given that lollypop supports more tag editors (see https://gitlab.gnome.org/World/lollypop/blob/master/lollypop/define.py#L24 but I think you could even configure an arbitrary editor).
+
+kid3-cli needs to be in the path for you to set the cover and popularity.
+So that would obviously belong in the lollypop-portal derivation default.
+As for all the various tag editors, Perhaps we could utilize a nixos module for this configuration or options in the derivation(which are hard to discover).
