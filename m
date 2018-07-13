@@ -1,35 +1,34 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dwarf-fortress: Refactor, round 2: let the user pick which version of the lazy pack to install
-Date: Fri, 13 Jul 2018 19:59:11 +0000
-Message-ID: <43470.c404938167@nixpkgs.nixlore.dev>
-In-Reply-To: <43470@nixpkgs.nixlore.dev>
-References: <43470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orthorobot: 1.0 -> 1.1.1
+Date: Fri, 13 Jul 2018 20:12:37 +0000
+Message-ID: <43495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43470#issuecomment-404938167
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43495
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still a few more changes necessary, good feedback so far.
+###### Motivation for this change
 
-Apart from the code review comments, here's some other stuff I need to do:
+Updated version that no longer needs a very old LÖVE engine, but works with the current release.
 
-- [x] fix dfhack md5
-- [x] don't hardcode qt version
-- [x] let users override dfVersion to pick one other than the default
-- [x] update to dfhack 0.44.12-r1
-- [x] update to TWBT 6.53
-- [ ] ~figure out why TWBT won't work in xf86-video-dummy~ build TWBT from source
-- [x] make Therapist install support the MD5 of each DF version
-- [x] fix `Git: ` bug in dfhack
-- [x] update to Therapist 40.1.2
+###### Things done
 
-----
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Code review comments:
+---
 
-- [x] inline JSON files
-- [ ] `/default.nix`: move let statements into `callPackage wrapper.nix`
-- [x] ~look into `/dwarf-therapist/wrapper.nix` buildCommand, probably should be `postBuild`~ just changed it to a normal derivation
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43495
+base-commit: 5457be89fe65e302b0fefcbacbcdd52ef27f1c70
