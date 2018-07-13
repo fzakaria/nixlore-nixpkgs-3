@@ -1,22 +1,25 @@
 From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firejail --help doesn't work
-Date: Fri, 13 Jul 2018 15:43:29 +0000
-Message-ID: <43487@nixpkgs.nixlore.dev>
+Subject: programs.firejail.enable = true option is missing
+Date: Fri, 13 Jul 2018 15:48:20 +0000
+Message-ID: <43488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43488
 X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-```
-Error mkdir: util.c:836 create_empty_dir_as_root: Permission denied
-```
+It should be easy to use the package `firejail` on NixOS. Currently, that is not the case, because it requires to know about the details of e.g. `security.wrappers` (and its previous version before that).
+
+An example configuration to use firejail with dangerous applications like vlc and mplayer would be most welcome in the documentation.
 
 ### Steps to reproduce
-`firejail --help`
+`man configuration.nix`
+Press `/` 
+Type `firejail`
+Discover there are no results.
 
 ## Technical details
  - system: `"x86_64-linux"`
@@ -27,4 +30,4 @@ Error mkdir: util.c:836 create_empty_dir_as_root: Permission denied
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/43487
+GitHub: https://github.com/NixOS/nixpkgs/issues/43488
