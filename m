@@ -1,45 +1,31 @@
-From: "Zack Grannan" <zgrannan@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Increment version, fix tests
-Date: Sat, 14 Jul 2018 12:59:23 +0000
-Message-ID: <43525.patch.6d1113d3113e@nixpkgs.nixlore.dev>
-In-Reply-To: <43525@nixpkgs.nixlore.dev>
-References: <43525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: Fix static build.
+Date: Sat, 14 Jul 2018 12:59:36 +0000
+Message-ID: <43524.c405022248@nixpkgs.nixlore.dev>
+In-Reply-To: <43524@nixpkgs.nixlore.dev>
+References: <43524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43525/commits/6d1113d3113eb86986a4576ea3502125d023ea38
-X-GitHub-Login: zgrannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43524#issuecomment-405022248
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/markdown-pp/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43524&attempt_id=d0fac0ae-447b-46e0-9c41-b2913680d761)
 
-diff --git a/pkgs/tools/text/markdown-pp/default.nix b/pkgs/tools/text/markdown-pp/default.nix
-index 16221bed0a89..f479c221b65f 100644
---- a/pkgs/tools/text/markdown-pp/default.nix
-+++ b/pkgs/tools/text/markdown-pp/default.nix
-@@ -3,14 +3,17 @@
- with pythonPackages;
- buildPythonApplication rec {
-   pname = "MarkdownPP";
--  version = "1.3";
--  doCheck = false;
--  propagatedBuildInputs = [ watchdog ];
-+  version = "1.4";
-+  propagatedBuildInputs = [ pillow watchdog ];
-+  checkPhase = ''
-+    cd test
-+    PATH=$out/bin:$PATH ${python}/bin/${python.executable} test.py
-+  '';
-   src = fetchFromGitHub {
-     owner = "jreese";
-     repo = "markdown-pp";
--    rev = "8c1e3fb659ece44a2992b0e341dd5a0f2322a871";
--    sha256 = "1f9pbmjwnn04z6fl872rryzcssqsxcq5yzkpaqcmxgjj11hxbjlx";
-+    rev = "v${version}";
-+    sha256 = "1xmc0cxvvf6jzr7p4f0hm8icysrd44sy2kgff9b99lr1agwkmysq";
-   };
-   meta = with stdenv.lib; {
-     description = "Preprocessor for Markdown files to generate a table of contents and other documentation needs";
+Attempted: ncurses
+
+Partial log (click to expand)
+```
+rmdir: failed to remove '/nix/store/bf4ikgi8aal7wfcaizvycxaikyvy9xnx-ncurses-6.1-dev/bin': Directory not empty
+Moving /nix/store/bf4ikgi8aal7wfcaizvycxaikyvy9xnx-ncurses-6.1-dev/bin/tput to /nix/store/4mmpv0cp9k5cn8zjbz3zs0lfpr3crzsx-ncurses-6.1/bin/tput
+rmdir: failed to remove '/nix/store/bf4ikgi8aal7wfcaizvycxaikyvy9xnx-ncurses-6.1-dev/bin': Directory not empty
+Moving /nix/store/bf4ikgi8aal7wfcaizvycxaikyvy9xnx-ncurses-6.1-dev/bin/tset to /nix/store/4mmpv0cp9k5cn8zjbz3zs0lfpr3crzsx-ncurses-6.1/bin/tset
+rmdir: failed to remove '/nix/store/bf4ikgi8aal7wfcaizvycxaikyvy9xnx-ncurses-6.1-dev/bin': Directory not empty
+Moving /nix/store/bf4ikgi8aal7wfcaizvycxaikyvy9xnx-ncurses-6.1-dev/bin/captoinfo to /nix/store/4mmpv0cp9k5cn8zjbz3zs0lfpr3crzsx-ncurses-6.1/bin/captoinfo
+rmdir: failed to remove '/nix/store/bf4ikgi8aal7wfcaizvycxaikyvy9xnx-ncurses-6.1-dev/bin': Directory not empty
+Moving /nix/store/bf4ikgi8aal7wfcaizvycxaikyvy9xnx-ncurses-6.1-dev/bin/infotocap to /nix/store/4mmpv0cp9k5cn8zjbz3zs0lfpr3crzsx-ncurses-6.1/bin/infotocap
+rmdir: failed to remove '/nix/store/bf4ikgi8aal7wfcaizvycxaikyvy9xnx-ncurses-6.1-dev/bin': Directory not empty
+/nix/store/4mmpv0cp9k5cn8zjbz3zs0lfpr3crzsx-ncurses-6.1
+```
