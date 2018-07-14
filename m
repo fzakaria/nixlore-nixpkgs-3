@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_10: remove cache artificates (closure size reduction)
-Date: Sat, 14 Jul 2018 01:08:43 +0000
-Message-ID: <43504.c404987745@nixpkgs.nixlore.dev>
-In-Reply-To: <43504@nixpkgs.nixlore.dev>
-References: <43504@nixpkgs.nixlore.dev>
+Subject: Re: [package request] browsh
+Date: Sat, 14 Jul 2018 01:18:04 +0000
+Message-ID: <43283.c404988420@nixpkgs.nixlore.dev>
+In-Reply-To: <43283@nixpkgs.nixlore.dev>
+References: <43283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43504#issuecomment-404987745
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43283#issuecomment-404988420
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good, except for unrelated `iana-etc` change.
+Bump!
+
+I want to push this request!
