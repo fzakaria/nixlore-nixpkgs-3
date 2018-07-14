@@ -1,33 +1,36 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: improve unit script drv naming
-Date: Sat, 14 Jul 2018 17:25:10 +0000
-Message-ID: <43534.c405037652@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jul 2018 17:26:23 +0000
+Message-ID: <43534.c405037717@nixpkgs.nixlore.dev>
 In-Reply-To: <43534@nixpkgs.nixlore.dev>
 References: <43534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43534#issuecomment-405037652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43534#issuecomment-405037717
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43534&attempt_id=e08eb0f9-ece4-4d33-87db-74aa81f4493c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43534&attempt_id=187d2383-d8c0-42e5-91e0-62fa0628be5e)
 
-Attempted: tests.openldap, tests.firewall, tests.opensmtpd, tests.taskserver, tests.boot, tests.peerflix
-
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.gocd-server, tests.munin, tests.flannel, tests.initrd-network
+Attempted: systemd
 
 Partial log (click to expand)
 ```
-killing client2 (pid 653)
-killing server (pid 627)
-killing client1 (pid 639)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/klhh62y9khzlyjld22afbdj07q6cf62y-vm-test-run-openldap
-/nix/store/idyafiai5fjficg2jf61i0n4pv4zppi4-vm-test-run-firewall
-/nix/store/m4dlzxc0164wlzwcwwav79inw1l2g072-vm-test-run-opensmtpd
-/nix/store/wy3l2jjdn930blbsnhmiciifybginxbf-vm-test-run-taskserver
-/nix/store/0pm68w3fkzff4q7kr8a02qkx9bnkz54z-vm-test-run-peerflix
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 65  363k   65  236k    0     0   236k      0  0:00:01 --:--:--  0:00:01 1702k
+100  363k  100  363k    0     0   363k      0  0:00:01 --:--:--  0:00:01 2359k
+
+fetching path ‘/nix/store/mhjpsx24jwm660rkcf43yrm2kww8q8y9-systemd-238’...
+
+*** Downloading ‘https://nix-cache.s3.amazonaws.com/nar/1swd8lv1r5lr9j7w282pwzzzdb73s3a7w68x7ynrc7syb0pd6r9h.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/mhjpsx24jwm660rkcf43yrm2kww8q8y9-systemd-238’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 3894k  100 3894k    0     0  3894k      0  0:00:01 --:--:--  0:00:01 5752k
+
+/nix/store/mhjpsx24jwm660rkcf43yrm2kww8q8y9-systemd-238
 ```
