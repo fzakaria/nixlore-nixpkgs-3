@@ -1,39 +1,73 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lightdm: Adds gobjectIntrospection for its hooks.
-Date: Sat, 14 Jul 2018 17:55:42 +0000
-Message-ID: <43536.patch.8d20b02bebf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.whither: Inits at 0.3.2
+Date: Sat, 14 Jul 2018 17:55:43 +0000
+Message-ID: <43536.patch.2a11ebc258e8@nixpkgs.nixlore.dev>
 In-Reply-To: <43536@nixpkgs.nixlore.dev>
 References: <43536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43536/commits/8d20b02bebf645a7c618b7b49e0e4118050271ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43536/commits/2a11ebc258e87770b54ba3f30fcfe3c9fba9b3dd
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/display-managers/lightdm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/whither/default.nix        | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/whither/default.nix
 
-diff --git a/pkgs/applications/display-managers/lightdm/default.nix b/pkgs/applications/display-managers/lightdm/default.nix
-index 6765c5f9dfd0..2d559ce3ecf7 100644
---- a/pkgs/applications/display-managers/lightdm/default.nix
-+++ b/pkgs/applications/display-managers/lightdm/default.nix
-@@ -2,6 +2,7 @@
- , intltool, xlibsWrapper, libxklavier, libgcrypt, libaudit, coreutils
- , qt4 ? null
- , withQt5 ? false, qtbase
-+, gobjectIntrospection
- }:
+diff --git a/pkgs/development/python-modules/whither/default.nix b/pkgs/development/python-modules/whither/default.nix
+new file mode 100644
+index 000000000000..cb4ad2beab24
+--- /dev/null
++++ b/pkgs/development/python-modules/whither/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, ruamel_yaml
++, pyqt5
++}:
++
++buildPythonPackage rec {
++  pname = "whither";
++  version = "0.3.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "07ybxf5280dq6ismmm38r6xkd4s395l3yi3h0df5ff41da0ra93h";
++  };
++
++
++  propagatedBuildInputs = [
++    ruamel_yaml
++    pyqt5
++  ];
++
++  # I'm not sure why we don't find PyQt5 here but there's a similar
++  # sed on other packages.
++  postPatch = "sed -i /PyQt5/d setup.py";
++
++
++  meta = with lib; {
++    homepage = "https://github.com/Antergos/whither";
++    description = "Universal Linux Application SDK";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ samueldr ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6ac09121fac2..a0c501ac96bf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18111,6 +18111,8 @@ EOF
+   qiskit = callPackage ../development/python-modules/qiskit { };
  
- with stdenv.lib;
-@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
-     sha256 = "18j33bm54i8k7ncxcs69zqi4105s62n58jrydqn3ikrb71s9nl6d";
-   };
+   qasm2image = callPackage ../development/python-modules/qasm2image { };
++
++  whither = callPackage ../development/python-modules/whither { };
+ });
  
--  nativeBuildInputs = [ pkgconfig intltool ];
-+  nativeBuildInputs = [ pkgconfig intltool gobjectIntrospection ];
-   buildInputs = [
-     pam libxcb glib libXdmcp itstool libxml2 libxklavier libgcrypt
-     qt4 libaudit
+ in fix' (extends overrides packages)
