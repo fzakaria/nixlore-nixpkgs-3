@@ -1,35 +1,42 @@
-From: "tarigo" <tarigo@users.noreply.github.com>
+From: "Igor Tarasov" <i.s.tarasov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update Qt Creator to version 4.6.2
-Date: Sat, 14 Jul 2018 19:33:55 +0000
-Message-ID: <43537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update Qt Creator to version 4.6.2 In order to compile and and use it in NixOS 18.09.
+Date: Sat, 14 Jul 2018 19:33:56 +0000
+Message-ID: <43537.patch.0adc0c18eb53@nixpkgs.nixlore.dev>
+In-Reply-To: <43537@nixpkgs.nixlore.dev>
+References: <43537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43537/commits/0adc0c18eb53cfd0d473bedefc50c8d858131c8f
 X-GitHub-Login: tarigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to compile and and use it in NixOS 18.09.
-
-###### Motivation for this change
-Cannot compile outdated version 4.5.0 with default version of Qt on NixOS 18.09.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/qtcreator/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43537
-base-commit: 3d2e92ef002e29504665852a7583bf47c02d87e1
+diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+index de94b7a8eff3..38d385d1d553 100644
+--- a/pkgs/development/tools/qtcreator/default.nix
++++ b/pkgs/development/tools/qtcreator/default.nix
+@@ -6,8 +6,8 @@
+ with stdenv.lib;
+ 
+ let
+-  baseVersion = "4.5";
+-  revision = "0";
++  baseVersion = "4.6";
++  revision = "2";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://download.qt-project.org/official_releases/qtcreator/${baseVersion}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+-    sha256 = "1yfrfma23xxzz8hl43g7pk7ay5lg25l9lscjlih617lyv6jmc0hl";
++    sha256 = "1k23i1qsw6d06sy7g0vd699rbvwv6vbw211fy0nn0705a5zndbxv";
+   };
+ 
+   buildInputs = [ qtbase qtscript qtquickcontrols qtdeclarative ];
