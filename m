@@ -1,32 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go_1_10: remove cache artificates (closure size reduction)
-Date: Sat, 14 Jul 2018 00:03:58 +0000
-Message-ID: <43504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iana-etc: 20180405 -> 20180711
+Date: Sat, 14 Jul 2018 00:03:59 +0000
+Message-ID: <43504.patch.087cf4a537f1@nixpkgs.nixlore.dev>
+In-Reply-To: <43504@nixpkgs.nixlore.dev>
+References: <43504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43504/commits/087cf4a537f17cbc2a8530e0ca121fded6110915
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/misc/iana-etc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43504
-base-commit: d73fac6b102ae6a77d0e07647f87f00e09d100b9
+diff --git a/pkgs/data/misc/iana-etc/default.nix b/pkgs/data/misc/iana-etc/default.nix
+index d5ab50f0b8c2..f3b9bf150e00 100644
+--- a/pkgs/data/misc/iana-etc/default.nix
++++ b/pkgs/data/misc/iana-etc/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iana-etc-${version}";
+-  version = "20180405";
++  version = "20180711";
+ 
+   src = fetchurl {
+     url = "https://github.com/Mic92/iana-etc/releases/download/${version}/iana-etc-${version}.tar.gz";
+-    sha256 = "0x6i95arrc4lcq2il3r05hbnd9vsi87z4yc8s3agkvbj74d6hfhj";
++    sha256 = "0xigkz6pcqx55px7fap7j6p3hz27agv056crbl5pgfcdix7y8z26";
+   };
+ 
+   installPhase = ''
