@@ -1,12 +1,12 @@
 From: "Igor Tarasov" <i.s.tarasov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Update Qt Creator to version 4.6.2 In order to compile and and use it in NixOS 18.09.
-Date: Sat, 14 Jul 2018 19:33:56 +0000
-Message-ID: <43537.patch.0adc0c18eb53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qtcreator: 4.5.0 -> 4.6.2
+Date: Sat, 14 Jul 2018 19:33:57 +0000
+Message-ID: <43537.patch.a60aef417f9a@nixpkgs.nixlore.dev>
 In-Reply-To: <43537@nixpkgs.nixlore.dev>
 References: <43537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43537/commits/0adc0c18eb53cfd0d473bedefc50c8d858131c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43537/commits/a60aef417f9ae86b0ff70ae925f438a46e40152d
 X-GitHub-Login: tarigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
