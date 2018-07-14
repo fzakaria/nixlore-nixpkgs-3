@@ -1,17 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost167: Add lockfree next_prior patch
-Date: Sat, 14 Jul 2018 21:23:08 +0000
-Message-ID: <43313.c405050746@nixpkgs.nixlore.dev>
-In-Reply-To: <43313@nixpkgs.nixlore.dev>
-References: <43313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclib: 20171219 -> 20180710
+Date: Sat, 14 Jul 2018 21:25:49 +0000
+Message-ID: <43476.c405050879@nixpkgs.nixlore.dev>
+In-Reply-To: <43476@nixpkgs.nixlore.dev>
+References: <43476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43313#issuecomment-405050746
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43476#issuecomment-405050879
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible to get the patch from an external source rather than checking it in?
-
-we can get it from https://github.com/boostorg/lockfree/commit/12726cda009a855073b9bedbdce57b6ce7763da2, but because the path is different from the distributed tarball, will also involved calling `patch` in postPatch, and boost/generic.nix to accept postPatch
+Thanks for notifying me. There is no upstream ticket yet. Gentoo hasn't upgraded yet. I think eclib has pretty high probability to break something though, so please hold off the merge until I have tested this. I'll do that tomorrow.
