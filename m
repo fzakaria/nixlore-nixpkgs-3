@@ -1,35 +1,36 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: improve unit script drv naming
-Date: Sat, 14 Jul 2018 17:10:51 +0000
-Message-ID: <43534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: improve unit script drv naming
+Date: Sat, 14 Jul 2018 17:10:52 +0000
+Message-ID: <43534.patch.46b3aa092fd7@nixpkgs.nixlore.dev>
+In-Reply-To: <43534@nixpkgs.nixlore.dev>
+References: <43534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43534/commits/46b3aa092fd7b3abc03e0bae1284c1288b4d1bd2
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I don't like having the nix store littered with derivations that all have the name "unit-script", containing nothing but `bin/useful-name-here`. This is a bit of an RFC since I'm not sure whether this might break any further things. I've run a few nixos tests with this change as a sanity check, but this could probably do with a run of all the tests and some more experienced eyes looking at it.
-
-cc @grahamc since you expressed interest in the question
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also store scripts directly in the nix store rather than having the
+superfluous /bin/ tree.
 ---
+ nixos/modules/system/boot/systemd.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43534
-base-commit: 4fbae5c3011e67964c08431424c44c17a4c8115c
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 6593b1a02430..4fac8f0330e0 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -191,9 +191,8 @@ let
+   boolToString = value: if value then "yes" else "no";
+ 
+   makeJobScript = name: text:
+-    let mkScriptName =  s: (replaceChars [ "\\" ] [ "-" ] (shellEscape s) );
+-        x = pkgs.writeTextFile { name = "unit-script"; executable = true; destination = "/bin/${mkScriptName name}"; inherit text; };
+-    in "${x}/bin/${mkScriptName name}";
++    let mkScriptName =  s: "unit-script-" + (replaceChars [ "\\" "@" ] [ "-" "_" ] (shellEscape s) );
++    in  pkgs.writeTextFile { name = mkScriptName name; executable = true; inherit text; };
+ 
+   unitConfig = { name, config, ... }: {
+     config = {
