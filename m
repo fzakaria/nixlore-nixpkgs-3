@@ -1,19 +1,19 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rebar3: 3.4.3 -> 3.6.1
-Date: Sat, 14 Jul 2018 18:47:31 +0000
-Message-ID: <43430.r137245757@nixpkgs.nixlore.dev>
-In-Reply-To: <43430@nixpkgs.nixlore.dev>
-References: <43430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes `stripDirs` use after signature change
+Date: Sat, 14 Jul 2018 18:47:35 +0000
+Message-ID: <43169.r137245758@nixpkgs.nixlore.dev>
+In-Reply-To: <43169@nixpkgs.nixlore.dev>
+References: <43169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43430#pullrequestreview-137245757
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43169#pullrequestreview-137245758
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks for pushing it forward!
+Good catch! Sorry I missed this the first time around.
 
-Reviewed-by: gleber <gleber@users.noreply.github.com>
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
