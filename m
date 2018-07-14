@@ -1,27 +1,22 @@
 From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rebar3: 3.4.3 -> 3.6.1
-Date: Sat, 14 Jul 2018 16:51:46 +0000
-Message-ID: <43430.rc202519917@nixpkgs.nixlore.dev>
-In-Reply-To: <43430.rc202519369@nixpkgs.nixlore.dev>
-References: <43430@nixpkgs.nixlore.dev> <43430.rc202519369@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jul 2018 16:52:29 +0000
+Message-ID: <43430.rc202519932@nixpkgs.nixlore.dev>
+In-Reply-To: <43430.rc202519409@nixpkgs.nixlore.dev>
+References: <43430@nixpkgs.nixlore.dev> <43430.rc202519409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43430#discussion_r202519917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43430#discussion_r202519932
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/hex-registry-snapshot.nix b/pkgs/development/beam-modules/hex-registry-snapshot.nix
-> @@ -2,15 +2,14 @@
-> [...]
-> -    version = "0.0.0+build.${rev}";
-> +    rev = "11d7a24e9f53f52490ce255a6248e71128e73aa1";
-> +    version = "20180712.${rev}";
+> diff --git a/pkgs/development/tools/erlang/hex2nix/default.nix b/pkgs/development/tools/erlang/hex2nix/default.nix
+> @@ -30,6 +30,20 @@ buildRebar3 rec {
 >  
-> -    # src = /home/gleber/code/erl/hex-pm-registry-snapshots;
->      src = fetchFromGitHub {
-> -        owner = "erlang-nix";
-> +        owner = "tazjin";
+>      enableDebugInfo = true;
+>  
+> +    # hex2nix does not specify version constraints, in which case
 
-Fixing in next push, good catch! :)
+That does actually make sense, I'll prepare a change. Currently JSX is imported manually at version 2.8.2 in the derivation for hex2nix, do you know if there's a reason for it? The latest packaged version is 2.8.0 and I'd prefer to stick to that until the packages are regenerated.
