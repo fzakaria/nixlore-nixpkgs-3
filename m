@@ -1,46 +1,45 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fetchpatch: quote excludes
-Date: Sat, 14 Jul 2018 20:06:48 +0000
-Message-ID: <43538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fetchpatch: Add includes to compliment excludes, and require that both not be non-empty.
+Date: Sat, 14 Jul 2018 20:06:49 +0000
+Message-ID: <43538.patch.aa6adfc324b4@nixpkgs.nixlore.dev>
+In-Reply-To: <43538@nixpkgs.nixlore.dev>
+References: <43538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43538/commits/aa6adfc324b44c840a488a4b0a5cd4c1c66f80c7
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The excludes argument of fetchpatch is based on the `-x` flag of
-filterdiff. That flag takes a "pattern" as an argument, which is similar
-to a bash glob. For example 'some/path/*' would be acceptable and
-exclude all files in some/path.
-
-Currently those excludes are passed without quoting, leading to
-unexpected things (the shell expanding the glob).
-
-This shouldn't break anything, since nobody actually uses anything but plain paths in `excludes` yet. It shouldn't  cause any rebuilds either, since the result of fetchpatch doesn't change and the hashes are fixed.
-
-@vcunat @globin
-
-There used to also be a `includes` that had the same error, but that patch (by @Ericson2314) was shortly after reverted (by mistake? the commit message doesn't indicate why).
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This commit was originally introduced as part of #41420 and then
+reverted with the rest of that PR. However there was no reason to revert
+his particular commit.
 ---
+ pkgs/build-support/fetchpatch/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43538
-base-commit: f2632f5c60f574d787fc5490efb3f43f9e6209b7
+diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
+index c185497e6913..16343d626ce7 100644
+--- a/pkgs/build-support/fetchpatch/default.nix
++++ b/pkgs/build-support/fetchpatch/default.nix
+@@ -5,7 +5,7 @@
+ # stripLen acts as the -p parameter when applying a patch.
+ 
+ { lib, fetchurl, patchutils }:
+-{ stripLen ? 0, extraPrefix ? null, excludes ? [], ... }@args:
++{ stripLen ? 0, extraPrefix ? null, excludes ? [], includes ? [], ... }@args:
+ 
+ fetchurl ({
+   postFetch = ''
+@@ -24,7 +24,9 @@ fetchurl ({
+     ${patchutils}/bin/filterdiff \
+       -p1 \
+       ${builtins.toString (builtins.map (x: "-x ${x}") excludes)} \
++      ${builtins.toString (builtins.map (x: "-i ${x}") includes)} \
+       "$tmpfile" > "$out"
+     ${args.postFetch or ""}
+   '';
+-} // builtins.removeAttrs args ["stripLen" "extraPrefix" "excludes" "postFetch"])
++  meta.broken = excludes != [] && includes != [];
++} // builtins.removeAttrs args ["stripLen" "extraPrefix" "excludes" "includes" "postFetch"])
