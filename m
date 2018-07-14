@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termite: Add support for macOS
-Date: Sat, 14 Jul 2018 01:05:50 +0000
-Message-ID: <43415.c404987566@nixpkgs.nixlore.dev>
-In-Reply-To: <43415@nixpkgs.nixlore.dev>
-References: <43415@nixpkgs.nixlore.dev>
+Subject: Re: dontStrip has no effect on Haskell packages
+Date: Sat, 14 Jul 2018 01:08:25 +0000
+Message-ID: <43506.c404987736@nixpkgs.nixlore.dev>
+In-Reply-To: <43506@nixpkgs.nixlore.dev>
+References: <43506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43415#issuecomment-404987566
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43506#issuecomment-404987736
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-regarding the errno header patch: is this actually Nix related? Otherwise we should file a patch upstream right?
+`nix-build --expr 'with import <nixpkgs> {}; haskell.lib.overrideCabal haskellPackages.hello (old: { dontStrip = true; postInstall = "${pkgs.file}/bin/file dist/build/hello/hello $out/bin/hello"; })'`
+```
+...
+dist/build/hello/hello:                                              ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
+/nix/store/4anj1rmy0y4g9fkmcx0kzhf9jjmqwxvk-hello-1.0.0.2/bin/hello: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/2kcrj1ksd2a14bm5sky182fv2xwfhfap-glibc-2.26-131/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, stripped
+...
+```
