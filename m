@@ -1,33 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chromium set as default browser does nothing
-Date: Sat, 14 Jul 2018 16:47:44 +0000
-Message-ID: <43532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rebar3: 3.4.3 -> 3.6.1
+Date: Sat, 14 Jul 2018 16:51:46 +0000
+Message-ID: <43430.rc202519917@nixpkgs.nixlore.dev>
+In-Reply-To: <43430.rc202519369@nixpkgs.nixlore.dev>
+References: <43430@nixpkgs.nixlore.dev> <43430.rc202519369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43532
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43430#discussion_r202519917
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-As we all know, Chromium loves to give you the "set this browser as your default" prompt every time you start it up, and there's also a preferences option.
-Unfortunately this button does nothing.
+> diff --git a/pkgs/development/beam-modules/hex-registry-snapshot.nix b/pkgs/development/beam-modules/hex-registry-snapshot.nix
+> @@ -2,15 +2,14 @@
+> [...]
+> -    version = "0.0.0+build.${rev}";
+> +    rev = "11d7a24e9f53f52490ce255a6248e71128e73aa1";
+> +    version = "20180712.${rev}";
+>  
+> -    # src = /home/gleber/code/erl/hex-pm-registry-snapshots;
+>      src = fetchFromGitHub {
+> -        owner = "erlang-nix";
+> +        owner = "tazjin";
 
-You can force it with KDE as your default browser, however Chromium does not recognize this and asks anyway.
-
-### Steps to reproduce
-Install Chromium, attempt to set it as your default browser from within the browser.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.5, NixOS, 18.09pre145679.dae9cf6106d (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.09pre145679.dae9cf6106d, nixpkgs-18.09pre146002.d73fac6b102"`
- - channels(okina): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43532
+Fixing in next push, good catch! :)
