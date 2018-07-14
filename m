@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] lxqt: 0.12.0 -> 0.13.0
-Date: Thu, 12 Jul 2018 12:39:02 +0000
-Message-ID: <40982.c404497839@nixpkgs.nixlore.dev>
-In-Reply-To: <40982@nixpkgs.nixlore.dev>
-References: <40982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.synergy: Use graphical target (fixes #9468)
+Date: Sat, 14 Jul 2018 09:22:08 +0000
+Message-ID: <40747.rc202510861@nixpkgs.nixlore.dev>
+In-Reply-To: <40747.rc199829294@nixpkgs.nixlore.dev>
+References: <40747@nixpkgs.nixlore.dev> <40747.rc199829294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40982#issuecomment-404497839
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40747#discussion_r202510861
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo is this ready to merge now? If yes, please resolve the conflict.
+> diff --git a/nixos/modules/services/misc/synergy.nix b/nixos/modules/services/misc/synergy.nix
+> @@ -83,20 +83,20 @@ in
+> [...]
+>          serviceConfig.ExecStart = ''${pkgs.synergy}/bin/synergyc -f ${optionalString (cfgC.screenName != "") "-n ${cfgC.screenName}"} ${cfgC.serverAddress}'';
+>          serviceConfig.Restart = "on-failure";
+>        };
+>      })
+>      (mkIf cfgS.enable {
+> -      systemd.services."synergy-server" = {
+> -        after = [ "network.target" ];
+> +      systemd.user.services."synergy-server" = {
+
+LGTM, just tested this on NixOS and it works :+1:
