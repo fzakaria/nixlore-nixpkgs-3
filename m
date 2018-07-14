@@ -1,87 +1,31 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gurobi: init at 8.0.1
-Date: Sat, 14 Jul 2018 21:56:26 +0000
-Message-ID: <43543.patch.d6874a7e1edf@nixpkgs.nixlore.dev>
-In-Reply-To: <43543@nixpkgs.nixlore.dev>
-References: <43543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost167: Add lockfree next_prior patch
+Date: Sat, 14 Jul 2018 22:02:22 +0000
+Message-ID: <43313.c405052797@nixpkgs.nixlore.dev>
+In-Reply-To: <43313@nixpkgs.nixlore.dev>
+References: <43313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43543/commits/d6874a7e1edfe3cf256a01f692050b05ec77e2b2
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43313#issuecomment-405052797
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/gurobi/default.nix           | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/applications/science/math/gurobi/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43313&attempt_id=284664ea-9b61-4ebd-b39c-8a6577e78240)
 
-diff --git a/pkgs/applications/science/math/gurobi/default.nix b/pkgs/applications/science/math/gurobi/default.nix
-new file mode 100644
-index 000000000000..06d448f6252e
---- /dev/null
-+++ b/pkgs/applications/science/math/gurobi/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, fetchurl, autoPatchelfHook, python }:
-+
-+stdenv.mkDerivation rec {
-+  name = "gurobi-${version}";
-+  version = "8.0.1";
-+
-+  src = with stdenv.lib; fetchurl {
-+    url = "http://packages.gurobi.com/${versions.majorMinor version}/gurobi${version}_linux64.tar.gz";
-+    sha256 = "0y3lb0mngnyn7ql4s2n8qxnr1d2xcjdpdhpdjdxc4sc8f2w2ih18";
-+  };
-+
-+  sourceRoot = "gurobi${builtins.replaceStrings ["."] [""] version}/linux64";
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+  buildInputs = [ (python.withPackages (ps: [ ps.gurobipy ])) ];
-+
-+  buildPhase = ''
-+    cd src/build
-+    make
-+    cd ../..
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp bin/* $out/bin/
-+    rm $out/bin/gurobi.env
-+    rm $out/bin/gurobi.sh
-+    rm $out/bin/python2.7
-+
-+    cp lib/gurobi.py $out/bin/gurobi.sh
-+
-+    mkdir -p $out/include
-+    cp include/gurobi*.h $out/include/
-+
-+    mkdir -p $out/lib
-+    cp lib/libgurobi*.so* $out/lib/
-+    cp lib/libgurobi*.a $out/lib/
-+    cp src/build/*.a $out/lib/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Optimization solver for mathematical programming";
-+    homepage = https://www.gurobi.com;
-+    license = licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ jfrankenau ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c5ecb49bc3f..dd3d19b1ae69 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20187,6 +20187,8 @@ with pkgs;
- 
-   flintqs = callPackage ../development/libraries/science/math/flintqs { };
- 
-+  gurobi = callPackage ../applications/science/math/gurobi { };
-+
-   jags = callPackage ../applications/science/math/jags { };
- 
- 
+Attempted: boost167
+
+Partial log (click to expand)
+```
+shrinking /nix/store/0dsn3w1kblpap24m1dbcllbdsbq930pw-boost-1.67_0/lib/libboost_coroutine.so.1.67.0
+strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0dsn3w1kblpap24m1dbcllbdsbq930pw-boost-1.67_0/lib 
+patching script interpreter paths in /nix/store/0dsn3w1kblpap24m1dbcllbdsbq930pw-boost-1.67_0
+checking for references to /tmp/nix-build-boost-1.67_0.drv-0 in /nix/store/0dsn3w1kblpap24m1dbcllbdsbq930pw-boost-1.67_0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/n4lcqa7zsq578x0q6b7dsb1xxawaxix7-boost-1.67_0-dev
+strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/n4lcqa7zsq578x0q6b7dsb1xxawaxix7-boost-1.67_0-dev
+checking for references to /tmp/nix-build-boost-1.67_0.drv-0 in /nix/store/n4lcqa7zsq578x0q6b7dsb1xxawaxix7-boost-1.67_0-dev...
+/nix/store/0dsn3w1kblpap24m1dbcllbdsbq930pw-boost-1.67_0
+```
