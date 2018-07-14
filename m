@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20171219 -> 20180710
-Date: Sat, 14 Jul 2018 20:32:38 +0000
-Message-ID: <43476.c405048155@nixpkgs.nixlore.dev>
-In-Reply-To: <43476@nixpkgs.nixlore.dev>
-References: <43476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost167: Add lockfree next_prior patch
+Date: Sat, 14 Jul 2018 20:33:53 +0000
+Message-ID: <43313.c405048214@nixpkgs.nixlore.dev>
+In-Reply-To: <43313@nixpkgs.nixlore.dev>
+References: <43313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43476#issuecomment-405048155
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43313#issuecomment-405048214
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry @taku0  — I meant @timokau swapped letters and didn't look.
+Is it possible to get the patch from an external source rather than checking it in?
+
+Also you might consider changing the base branch to `staging`.
