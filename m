@@ -1,33 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] electron: add gtk2 dependency
-Date: Sat, 14 Jul 2018 20:03:11 +0000
-Message-ID: <43379.c405046534@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jul 2018 20:03:15 +0000
+Message-ID: <43379.c405046537@nixpkgs.nixlore.dev>
 In-Reply-To: <43379@nixpkgs.nixlore.dev>
 References: <43379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43379#issuecomment-405046534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43379#issuecomment-405046537
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43379&attempt_id=4396182c-59a2-4e22-a608-96372cf2dd43)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43379&attempt_id=d1664969-7a2e-4799-8476-c270fccc4ce8)
 
 Attempted: electron
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rambox
+The following builds were skipped because they don't evaluate on aarch64-linux: rambox
 
 Partial log (click to expand)
 ```
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-these paths will be fetched (33.16 MiB download, 115.18 MiB unpacked):
-  /nix/store/hfpc484f4f7cfkrkinpap2d194r2fcva-electron-1.8.2
-copying path '/nix/store/hfpc484f4f7cfkrkinpap2d194r2fcva-electron-1.8.2' from 'https://cache.nixos.org'...
-/nix/store/hfpc484f4f7cfkrkinpap2d194r2fcva-electron-1.8.2
+  inflating: /nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2/lib/electron/locales/cs.pak
+shrinking RPATHs of ELF executables and libraries in /nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2
+shrinking /nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2/lib/electron/libnode.so
+shrinking /nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2/lib/electron/libffmpeg.so
+shrinking /nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2/lib/electron/electron
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2/lib  /nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2/bin
+patching script interpreter paths in /nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2
+checking for references to /build in /nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2...
+/nix/store/8kmi3qy84qh39ji495lkbvnbj7ddyn9r-electron-1.8.2
 ```
