@@ -1,34 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] z3: fix darwin build
-Date: Sat, 14 Jul 2018 14:52:08 +0000
-Message-ID: <43526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] z3: fix darwin build
+Date: Sat, 14 Jul 2018 14:52:09 +0000
+Message-ID: <43526.patch.43751fc3372c@nixpkgs.nixlore.dev>
+In-Reply-To: <43526@nixpkgs.nixlore.dev>
+References: <43526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43526/commits/43751fc3372c7ea2a76d4a1427af99842b6b17fd
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-cc: @thoughtpolice as commiter of 54e9f7dcbea
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/logic/z3/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43526
-base-commit: d4f63206d8a3041356df0f65f49c1ea61be04eba
+diff --git a/pkgs/applications/science/logic/z3/default.nix b/pkgs/applications/science/logic/z3/default.nix
+index 10a526192764..1cbe914779e6 100644
+--- a/pkgs/applications/science/logic/z3/default.nix
++++ b/pkgs/applications/science/logic/z3/default.nix
+@@ -27,9 +27,7 @@ stdenv.mkDerivation rec {
+     mv $out/lib          $lib/lib
+     mv $out/include      $dev/include
+ 
+-    # clean up a copy of libz3.so and symlink it instead
+-    rm $python/${python.sitePackages}/z3/lib/libz3.so
+-    ln -s $lib/lib/libz3.so $python/${python.sitePackages}/z3/lib/libz3.so
++    ln -sf $lib/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} $python/${python.sitePackages}/z3/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary}
+   '';
+ 
+   outputs = [ "out" "lib" "dev" "python" ];
