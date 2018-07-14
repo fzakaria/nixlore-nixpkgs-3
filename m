@@ -1,40 +1,45 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python.pkgs.uranium: 3.3.0 -> 3.4.1
-Date: Sat, 14 Jul 2018 20:59:36 +0000
-Message-ID: <43541.patch.14abd80d1f41@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] curaengine: 3.3.0 -> 3.4.1
+Date: Sat, 14 Jul 2018 20:59:37 +0000
+Message-ID: <43541.patch.28f6c3ce6792@nixpkgs.nixlore.dev>
 In-Reply-To: <43541@nixpkgs.nixlore.dev>
 References: <43541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43541/commits/14abd80d1f41184b28f2bacc30e319892fa71cc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43541/commits/28f6c3ce6792c3f3423a8b74ff003efa0b7fb1f8
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uranium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/curaengine/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uranium/default.nix b/pkgs/development/python-modules/uranium/default.nix
-index 7be8f01f23c8..276ed481601c 100644
---- a/pkgs/development/python-modules/uranium/default.nix
-+++ b/pkgs/development/python-modules/uranium/default.nix
-@@ -2,7 +2,7 @@
- , pyqt5, numpy, scipy, libarcus, doxygen, gettext, pythonOlder }:
+diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
+index ac4c68f9b536..ba9a98c616b3 100644
+--- a/pkgs/applications/misc/curaengine/default.nix
++++ b/pkgs/applications/misc/curaengine/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchFromGitHub, cmake, libarcus }:
++{ stdenv, fetchFromGitHub, cmake, libarcus, stb }:
  
- buildPythonPackage rec {
+ stdenv.mkDerivation rec {
+   name = "curaengine-${version}";
 -  version = "3.3.0";
 +  version = "3.4.1";
-   pname = "uranium";
-   format = "other";
  
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Ultimaker";
-     repo = "Uranium";
+     repo = "CuraEngine";
      rev = version;
--    sha256 = "1rg0l2blndnbdfcgkjc2r29cnjdm009rz8lnc225ilh9d7w1srbb";
-+    sha256 = "1r6d65c9xfkn608k6wv3dprpks5h8g2v9mi4a67ifpzyw4y3f0rk";
+-    sha256 = "1dj80lk58qb54apdv7n9cmcck4smb00lidgqld21xnndnnqqb4lw";
++    sha256 = "083jmhzmb60rmqw0fhbnlxyblzkmpn3k6zc75xq90x5g3h60wib4";
    };
  
-   disabled = pythonOlder "3.5.0";
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ libarcus ];
++  buildInputs = [ libarcus stb ];
+ 
+   cmakeFlags = [ "-DCURA_ENGINE_VERSION=${version}" ];
+ 
