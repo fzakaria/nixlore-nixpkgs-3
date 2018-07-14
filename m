@@ -1,35 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.debug: fix traceValSeqFn
-Date: Sat, 14 Jul 2018 15:47:58 +0000
-Message-ID: <43529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.debug: fix traceValSeqFn
+Date: Sat, 14 Jul 2018 15:47:59 +0000
+Message-ID: <43529.patch.5a9ba174bde8@nixpkgs.nixlore.dev>
+In-Reply-To: <43529@nixpkgs.nixlore.dev>
+References: <43529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43529/commits/5a9ba174bde89a1c6ce25aebab6bce42f1bafc93
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 was calling the wrong parent version.
-
-###### Motivation for this change
-was printing LAMBDA instead of the expected nested set. Because it was printing the `id` function.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/debug.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43529
-base-commit: d4f63206d8a3041356df0f65f49c1ea61be04eba
+diff --git a/lib/debug.nix b/lib/debug.nix
+index 91a9265a6b5e..383eb32d75d0 100644
+--- a/lib/debug.nix
++++ b/lib/debug.nix
+@@ -77,7 +77,7 @@ rec {
+                (modify depth snip x)) y;
+ 
+   /* A combination of `traceVal` and `traceSeq` */
+-  traceValSeqFn = f: v: traceVal f (builtins.deepSeq v v);
++  traceValSeqFn = f: v: traceValFn f (builtins.deepSeq v v);
+   traceValSeq = traceValSeqFn id;
+ 
+   /* A combination of `traceVal` and `traceSeqN`. */
