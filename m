@@ -1,33 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hpc-coveralls: patch to fix build (for Cabal 2.2)
-Date: Sat, 14 Jul 2018 04:42:26 +0000
-Message-ID: <43509.patch.a16b7dfb6a7f@nixpkgs.nixlore.dev>
-In-Reply-To: <43509@nixpkgs.nixlore.dev>
-References: <43509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] charles: init at 4.2.6
+Date: Sat, 14 Jul 2018 04:56:14 +0000
+Message-ID: <43502.rc202506034@nixpkgs.nixlore.dev>
+In-Reply-To: <43502.rc202505452@nixpkgs.nixlore.dev>
+References: <43502@nixpkgs.nixlore.dev> <43502.rc202505452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43509/commits/a16b7dfb6a7fe8c9fead846751ed738e7faaadf4
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43502#discussion_r202506034
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/applications/networking/charles/default.nix b/pkgs/applications/networking/charles/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +        $out/share/icons/hicolor/$dim/apps/charles.png
+> +      for mimetype in application-har+json.png application-vnd.tcpdump.pcap.png application-x-charles-savedsession.png application-x-charles-trace.png; do
+> +        install -D -m644 icon/$dim/mimetypes/$mimetype \
+> +          $out/share/icons/hicolor/$dim/mimetypes/$mimetype
+> +      done
+> +    done
+> +
+> +    install -D -m644 doc/licenses/bounce-license.txt \
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c7e7cd4f4c3f..dce0aa1dbaca 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1100,4 +1100,10 @@ self: super: {
-   unix-time = if pkgs.stdenv.hostPlatform.isMusl then dontCheck super.unix-time else super.unix-time;
-   # dontCheck: printf double rounding behavior
-   prettyprinter = if pkgs.stdenv.hostPlatform.isMusl then dontCheck super.prettyprinter else super.prettyprinter;
-+
-+  # Fix with Cabal 2.2, https://github.com/guillaume-nargeot/hpc-coveralls/pull/73
-+  hpc-coveralls = appendPatch super.hpc-coveralls (pkgs.fetchpatch {
-+    url = "https://github.com/guillaume-nargeot/hpc-coveralls/pull/73/commits/344217f513b7adfb9037f73026f5d928be98d07f.patch";
-+    sha256 = "056rk58v9h114mjx62f41x971xn9p3nhsazcf9zrcyxh1ymrdm8j";
-+  });
- }
+I was not sure how NixOS deals with licenses, so I removed it.
