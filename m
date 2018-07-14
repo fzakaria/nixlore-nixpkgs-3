@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
-Date: Sat, 14 Jul 2018 14:38:20 +0000
-Message-ID: <42807.c405027598@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jul 2018 14:38:30 +0000
+Message-ID: <42807.c405027606@nixpkgs.nixlore.dev>
 In-Reply-To: <42807@nixpkgs.nixlore.dev>
 References: <42807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#issuecomment-405027598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#issuecomment-405027606
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42807&attempt_id=4447625b-3594-4815-bc10-fdd325ec733f)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42807&attempt_id=5628255d-43ac-4205-97b6-803229d7fda6)
 
 Attempted: python2.pkgs.onnx, python3.pkgs.onnx
 
 Partial log (click to expand)
 ```
-  File "/nix/store/d3aa78jf7pm9lk6ad67x4f21a068dxn6-python-2.7.15/lib/python2.7/distutils/dist.py", line 972, in run_command
+    self.distribution.run_command(command)
+  File "/nix/store/bypq8sfxwrzn5c9zpa03vif4vb8ly2kk-python3-3.6.5/lib/python3.6/distutils/dist.py", line 974, in run_command
     cmd_obj.run()
   File "setup.py", line 196, in run
     subprocess.check_call(build_args)
-  File "/nix/store/d3aa78jf7pm9lk6ad67x4f21a068dxn6-python-2.7.15/lib/python2.7/subprocess.py", line 190, in check_call
+  File "/nix/store/bypq8sfxwrzn5c9zpa03vif4vb8ly2kk-python3-3.6.5/lib/python3.6/subprocess.py", line 291, in check_call
     raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command '[u'/nix/store/mljc13j342vgznm1wcdpp23pbhv4nnbm-cmake-3.11.2/bin/cmake', u'--build', '.', u'--', u'-j', '4']' returned non-zero exit status 2
-builder for '/nix/store/i5jhd39584ymkkfjhf6c7kgfpgwjzlfs-python3.6-onnx-1.2.2.drv' failed with exit code 1
-builder for '/nix/store/4a0zcy6sqjyl80hhiljf4qbyvv17rv99-python2.7-onnx-1.2.2.drv' failed with exit code 1
-error: build of '/nix/store/4a0zcy6sqjyl80hhiljf4qbyvv17rv99-python2.7-onnx-1.2.2.drv', '/nix/store/i5jhd39584ymkkfjhf6c7kgfpgwjzlfs-python3.6-onnx-1.2.2.drv' failed
+subprocess.CalledProcessError: Command '['/nix/store/34di6wjr2n7xdczbf2p43ggbxlcrzwwx-cmake-3.11.2/bin/cmake', '--build', '.', '--', '-j', '96']' returned non-zero exit status 2.
+builder for '/nix/store/j3ydy76yakiazia5fjcvijhmzmhsg4pb-python3.6-onnx-1.2.2.drv' failed with exit code 1
+error: build of '/nix/store/b6qv3d2in0qq84cb3w1ldz99vxpg3njx-python2.7-onnx-1.2.2.drv', '/nix/store/j3ydy76yakiazia5fjcvijhmzmhsg4pb-python3.6-onnx-1.2.2.drv' failed
 ```
