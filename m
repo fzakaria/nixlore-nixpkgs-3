@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: improve unit script drv naming
-Date: Sat, 14 Jul 2018 17:26:28 +0000
-Message-ID: <43534.c405037724@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jul 2018 17:26:29 +0000
+Message-ID: <43534.c405037725@nixpkgs.nixlore.dev>
 In-Reply-To: <43534@nixpkgs.nixlore.dev>
 References: <43534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43534#issuecomment-405037724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43534#issuecomment-405037725
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43534&attempt_id=9a27895b-6bab-4033-b063-43cc7ad43047)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43534&attempt_id=a7e570b2-220d-4d68-9f99-e2607593c841)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: systemd
+Attempted: systemd
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/klhilzy9a7iq4gk8wr4cp9kxjzf427nc-systemd-238
 ```
