@@ -1,17 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost167: Add lockfree next_prior patch
-Date: Sat, 14 Jul 2018 20:33:53 +0000
-Message-ID: <43313.c405048214@nixpkgs.nixlore.dev>
-In-Reply-To: <43313@nixpkgs.nixlore.dev>
-References: <43313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospike: init at 4.2.0.4
+Date: Sat, 14 Jul 2018 20:41:02 +0000
+Message-ID: <43428.c405048585@nixpkgs.nixlore.dev>
+In-Reply-To: <43428@nixpkgs.nixlore.dev>
+References: <43428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43313#issuecomment-405048214
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43428#issuecomment-405048585
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to get the patch from an external source rather than checking it in?
-
-Also you might consider changing the base branch to `staging`.
+@volth can we get this merged?
