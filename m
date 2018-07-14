@@ -1,45 +1,33 @@
-From: "Mathieu Boespflug" <m@tweag.io>
+From: "Rotaerk" <Rotaerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bazel: Set a sensible strict action environment.
-Date: Sat, 14 Jul 2018 15:59:09 +0000
-Message-ID: <43530.patch.dd6c83fff7f4@nixpkgs.nixlore.dev>
-In-Reply-To: <43530@nixpkgs.nixlore.dev>
-References: <43530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binutils: Enable new dtags in a way that works with binutils 2.30.
+Date: Sat, 14 Jul 2018 16:02:45 +0000
+Message-ID: <43531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43530/commits/dd6c83fff7f4598c0a0bb865fb75935561473ea7
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43531
+X-GitHub-Login: Rotaerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bazel either reuses the `PATH` from the client, or sets a hardcoded
-one. The former mode in problematic for build hermeticity. But the
-latter is crippled on NixOS, because the hardcoded value is
-`/bin:/usr/bin`. So we set the hardcoded value to match what
-`customBash` provides. This has the effect of aligning the
-environments for `ctx.actions.run` and `ctx.actions.run_shell`, which
-were previously distinct (bug).
----
- pkgs/development/tools/build-managers/bazel/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
+In 3027bca02aa2ab50393cb9a8924ad73284d2700b, binutils was upgraded from 2.28.1 to 2.30.  However, in 2.30, the ldmain.c file within binutils, which the nixpkgs new-dtags.patch file is meant to modify, was changed in such a way that the patch no longer works.  As a result, the new dtags are not actually enabled, and binaries are built with RPATH set instead of RUNPATH, thereby preventing LD_LIBRARY_PATH from overriding this built-in path.  This change corrects this.  The patch file is no longer necessary because binutils's ldmain.c now sets `link_info.new_dtags` based on the configuration flags.
 
-diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index 1ccbb3173308..b59a93d37324 100644
---- a/pkgs/development/tools/build-managers/bazel/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -96,6 +96,15 @@ stdenv.mkDerivation rec {
-     sed -i -e "361 a --host_copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt=\"/g')\" \\\\" scripts/bootstrap/compile.sh
-     sed -i -e "361 a --linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt=\"-Wl,/g')\" \\\\" scripts/bootstrap/compile.sh
-     sed -i -e "361 a --host_linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --host_linkopt=\"-Wl,/g')\" \\\\" scripts/bootstrap/compile.sh
-+
-+    # --experimental_strict_action_env (which will soon become the
-+    # default, see bazelbuild/bazel#2574) hardcodes the default
-+    # action environment to a value that on NixOS at least is bogus.
-+    # So we hardcode it to something useful.
-+    substituteInPlace \
-+		  src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java \
-+      --replace /bin:/usr/bin ${defaultShellPath}
-+
-     patchShebangs .
-   '';
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43531
+base-commit: 55aeb869026ef265f9cc9db3ab7b3d20b327632e
