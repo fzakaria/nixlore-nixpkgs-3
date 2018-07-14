@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timescaledb: 0.9.2 -> 0.10.0
-Date: Sat, 14 Jul 2018 17:56:29 +0000
-Message-ID: <42947.closed.1531590989@nixpkgs.nixlore.dev>
-In-Reply-To: <42947@nixpkgs.nixlore.dev>
-References: <42947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.plasma5: Update start menu with an activationScript
+Date: Sat, 14 Jul 2018 18:13:01 +0000
+Message-ID: <42910.c405040539@nixpkgs.nixlore.dev>
+In-Reply-To: <42910@nixpkgs.nixlore.dev>
+References: <42910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42947
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42910#issuecomment-405040539
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> How about patching startkde instead? Then we don't need to resort to su.
+
+We already do that, but like @bkchr said, we want this to happen without restarting the display manager if the user runs `nixos-rebuild switch`.
