@@ -1,21 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipmenu: init at 5.4.0
-Date: Sat, 14 Jul 2018 20:14:12 +0000
-Message-ID: <43494.rc202524268@nixpkgs.nixlore.dev>
-In-Reply-To: <43494.patch.fb130874fdcb@nixpkgs.nixlore.dev>
-References: <43494@nixpkgs.nixlore.dev> <43494.patch.fb130874fdcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dwarf-fortress: Refactor, round 2: let the user pick which version of the lazy pack to install
+Date: Sat, 14 Jul 2018 20:16:59 +0000
+Message-ID: <43470.rc202524313@nixpkgs.nixlore.dev>
+In-Reply-To: <43470.rc202301501@nixpkgs.nixlore.dev>
+References: <43470@nixpkgs.nixlore.dev> <43470.rc202301501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43494#discussion_r202524268
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43470#discussion_r202524313
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clipmenu/default.nix b/pkgs/applications/misc/clipmenu/default.nix
-> @@ -0,0 +1,34 @@
-> +{ clipnotify, makeWrapper, xsel, dmenu2, utillinux, gawk, stdenv, fetchFromGitHub, lib }:
-> +let
-> +  makeBinPath = pkgs: lib.concatStringsSep ":" (map (pkg: "${lib.getBin pkg}/bin") pkgs);
+> diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
+> @@ -7,19 +7,27 @@ let
+> [...]
+> +  buildCommand = ''
+> +    mkdir -p $out/bin
+>  
+> +    substitute $wrapper $out/bin/dwarftherapist \
+> +      --subst-var-by stdenv_shell ${stdenv.shell} \
+> +      --subst-var-by install $out \
+> +      --subst-var-by therapist ${dwarf-therapist} \
+> +      --subst-var-by qt_plugin_path "${pkgs.qt5.qtbase}/lib/qt-5.11/plugins/platforms"
 
-Why write this yourself? Please use `lib.makeBinPath` instead.
+fixed
