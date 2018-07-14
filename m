@@ -1,22 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncurses: fix enableStatic option to do what it says
-Date: Sat, 14 Jul 2018 06:13:03 +0000
-Message-ID: <43497.c405002155@nixpkgs.nixlore.dev>
-In-Reply-To: <43497@nixpkgs.nixlore.dev>
-References: <43497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: add nixos module
+Date: Sat, 14 Jul 2018 06:13:59 +0000
+Message-ID: <43511.c405002188@nixpkgs.nixlore.dev>
+In-Reply-To: <43511@nixpkgs.nixlore.dev>
+References: <43511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43497#issuecomment-405002155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43511#issuecomment-405002188
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43497&attempt_id=aa879e45-3d3c-4ec6-929d-f5ed369506bb)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43511&attempt_id=3d413b0a-e9d8-41f4-ba9d-fb86d25e3ce4)
 
-Attempted: ncurses
+Attempted: firejail
 
 Partial log (click to expand)
 ```
-/nix/store/6sv93vyryl27i7vw4hm9dmqbvvzjnadr-ncurses-6.1
+these paths will be fetched (0.30 MiB download, 1.54 MiB unpacked):
+  /nix/store/kpgla8ckyly4c8490cby1lvv3fyaq8pj-firejail-0.9.54
+copying path '/nix/store/kpgla8ckyly4c8490cby1lvv3fyaq8pj-firejail-0.9.54' from 'https://cache.nixos.org'...
+/nix/store/kpgla8ckyly4c8490cby1lvv3fyaq8pj-firejail-0.9.54
 ```
