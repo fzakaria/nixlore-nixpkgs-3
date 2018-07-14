@@ -1,24 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFS tests are broken
-Date: Sat, 14 Jul 2018 13:55:52 +0000
-Message-ID: <43473.c405025256@nixpkgs.nixlore.dev>
-In-Reply-To: <43473@nixpkgs.nixlore.dev>
-References: <43473@nixpkgs.nixlore.dev>
+Subject: Re: opam does not work
+Date: Sat, 14 Jul 2018 14:09:30 +0000
+Message-ID: <43512.c405025999@nixpkgs.nixlore.dev>
+In-Reply-To: <43512@nixpkgs.nixlore.dev>
+References: <43512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-405025256
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43512#issuecomment-405025999
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that the filesystem is marked corrupted by this:
-````
-client1# [   13.115644] EXT4-fs error (device vda): ext4_has_uninit_itable:3111: comm mount: Inode table for bg 0 marked as needing zeroing
-````
+Good to know your issue is solved. That variable is set when you input `findlib` in a nix shell.
 
-and if you Google the message it's introduced in the backport of this commit which is new in 4.14.55: https://www.spinics.net/lists/linux-ext4/msg61254.html
+I would recommend not to mix OCaml libraries installed using `opam` and with the ones from `nixpkgs`.
 
-Either the original commit or its backport is broken. I guess it would be good to check the latest kernel if the problem happens there as well to figure out which.
-
-It's worth noting that the error happens in stage-2, where the filesystem is only remounted, not mounted. (it's created and mounted in stage-1). So maybe the patch is broken only in the remount case (which would also explain why it was missed if the original patch itself is broken and the bug was not introduced in the 4.14 backport).
+May I ask why do you need `labltk` and if you think it should be added to nixpkgs?
