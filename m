@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] charles: init at 4.2.6
-Date: Sat, 14 Jul 2018 09:51:10 +0000
-Message-ID: <43502.merged.1531561870@nixpkgs.nixlore.dev>
-In-Reply-To: <43502@nixpkgs.nixlore.dev>
-References: <43502@nixpkgs.nixlore.dev>
+Subject: Re: opam does not work
+Date: Sat, 14 Jul 2018 10:06:41 +0000
+Message-ID: <43512.c405013185@nixpkgs.nixlore.dev>
+In-Reply-To: <43512@nixpkgs.nixlore.dev>
+References: <43512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43502
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43512#issuecomment-405013185
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ec91bb5954dcb2a915c86821b5f6421f4d36d7.
+Did you try to unset the `OCAMLFIND_DESTDIR` variable, as advised in the first message?
