@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live555: 2018.02.28 -> 2018.07.07
-Date: Sun, 15 Jul 2018 22:39:30 +0000
-Message-ID: <43586.c405123754@nixpkgs.nixlore.dev>
-In-Reply-To: <43586@nixpkgs.nixlore.dev>
-References: <43586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xkbcomp: 1.4.0 -> 1.4.2
+Date: Sun, 15 Jul 2018 22:41:54 +0000
+Message-ID: <43589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43586#issuecomment-405123754
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43589
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43586&attempt_id=56e643bf-d8b4-4147-9ef7-ebef58afe2fb)
+###### Motivation for this change
 
-Attempted: live555
+5bdd9bddb564971b3e5b98aa27fe556e41d3fcb9 broke keyboard layout switch in XWayland sessions, which is caused by incompatibility betwen xkeyboardconfig 2.24 and xkbcomp 1.4.0. This issue is fixed in xkbcomp 1.4.2.
 
-Partial log (click to expand)
-```
-build flags: SHELL=/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash
-cd liveMedia ; make
-make[1]: Entering directory '/build/live/liveMedia'
-c++ -c -Iinclude -I../UsageEnvironment/include -I../groupsock/include -m64  -fPIC -I. -O2 -DSOCKLEN_T=socklen_t -D_LARGEFILE_SOURCE=1 -D_FILE_OFFSET_BITS=64 -Wall -DBSD=1 Media.cpp
-g++: error: unrecognized command line option '-m64'
-make[1]: *** [Makefile:32: Media.o] Error 1
-make[1]: Leaving directory '/build/live/liveMedia'
-make: *** [Makefile:33: all] Error 2
-builder for '/nix/store/q5xvyly667dkaycw7dx43hvfcram5wn5-live555-2018.07.07.drv' failed with exit code 2
-error: build of '/nix/store/q5xvyly667dkaycw7dx43hvfcram5wn5-live555-2018.07.07.drv' failed
-```
+See: https://bugzilla.redhat.com/show_bug.cgi?id=1587998
+
+I've rebuilt my system on top of this change.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43589
+base-commit: ed23255c5a26a2f1bdd6f0cc12fe10c69558cea2
