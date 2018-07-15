@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace search.cpan.org with metacpan.org
-Date: Sun, 15 Jul 2018 09:51:58 +0000
-Message-ID: <43315.merged.1531648318@nixpkgs.nixlore.dev>
-In-Reply-To: <43315@nixpkgs.nixlore.dev>
-References: <43315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] percona-xtrabackup: 2.4.9 -> 2.4.12
+Date: Sun, 15 Jul 2018 10:00:45 +0000
+Message-ID: <43413.rc202537329@nixpkgs.nixlore.dev>
+In-Reply-To: <43413.rc202523530@nixpkgs.nixlore.dev>
+References: <43413@nixpkgs.nixlore.dev> <43413.rc202523530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43315
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43413#discussion_r202537329
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0ef23893277ecff1511b13eede17c336a4a4c047.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4364,6 +4364,7 @@ with pkgs;
+>    pepper = callPackage ../tools/admin/salt/pepper { };
+>  
+>    percona-xtrabackup = callPackage ../tools/backup/percona-xtrabackup {
+> +    stdenv = overrideCC stdenv gcc5;
+
+I do not know how to fix an error when building with gcc7
