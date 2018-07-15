@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20171219 -> 20180710
-Date: Sun, 15 Jul 2018 13:59:45 +0000
-Message-ID: <43563.c405094032@nixpkgs.nixlore.dev>
-In-Reply-To: <43563@nixpkgs.nixlore.dev>
-References: <43563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Deprecate packageOverrides
+Date: Sun, 15 Jul 2018 14:24:21 +0000
+Message-ID: <43560.rc202544641@nixpkgs.nixlore.dev>
+In-Reply-To: <43560.patch.20c51a2fd7ee@nixpkgs.nixlore.dev>
+References: <43560@nixpkgs.nixlore.dev> <43560.patch.20c51a2fd7ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43563#issuecomment-405094032
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43560#discussion_r202544641
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43563&attempt_id=b4922c40-d475-45ab-99da-996c2fb3c782)
+> diff --git a/doc/package-notes.xml b/doc/package-notes.xml
+> @@ -233,18 +233,17 @@ $ nix-env -f '&lt;nixpkgs&gt;' -qaP -A eclipses --description
+> [...]
+>     Platform with the popular Eclipse Color Theme plugin and also allow Eclipse
+> -   to use more RAM. You could then add
+> +   to use more RAM. You could then add an overlay like
+>  <screen>
+> -packageOverrides = pkgs: {
+> -  myEclipse = with pkgs.eclipses; eclipseWithPlugins {
+> +self: super: {
+> +  myEclipse = with self.eclipses; eclipseWithPlugins {
 
-Attempted: eclib
-
-Partial log (click to expand)
-```
-shrinking /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/bin/list_cubics
-shrinking /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/bin/indep_test
-shrinking /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/bin/ecnf
-shrinking /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/bin/nfhpmcurve
-gzipping man pages under /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/share/man/
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/lib  /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/bin
-patching script interpreter paths in /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710
-checking for references to /build in /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710...
-/nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710
-```
+nit: `super.eclispeWithPlugins`.
