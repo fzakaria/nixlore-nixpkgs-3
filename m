@@ -1,66 +1,34 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] [haskell/generic-builder] stop the `lib` madness
-Date: Sun, 15 Jul 2018 08:29:47 +0000
-Message-ID: <43559.patch.3192a9eccc7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] [haskell/generic-builder] windows always has an active library
+Date: Sun, 15 Jul 2018 08:29:48 +0000
+Message-ID: <43559.patch.a8a7c55b9951@nixpkgs.nixlore.dev>
 In-Reply-To: <43559@nixpkgs.nixlore.dev>
 References: <43559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559/commits/3192a9eccc7af2c52cf367d93da987134edf934e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559/commits/a8a7c55b99518b3fdb5e1c170a0c37fdbf271b0c
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit is not really correct. The `hasActiveLibrary` check is wrong.
+We can have an active library even if we do not ask for a static lirbary or
+dynamic one; we can still have just a set of objet files and archives.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index d1304c796949..eb392f83f5f2 100644
+index eb392f83f5f2..4f247fdb7aee 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -138,12 +138,12 @@ let
-   buildFlagsString = optionalString (buildFlags != []) (" " + concatStringsSep " " buildFlags);
+@@ -112,7 +112,7 @@ let
+                      main = defaultMain
+                    '';
  
-   defaultConfigureFlags = [
--    "--verbose" "--prefix=$out" "--libdir=\\$prefix/lib/\\$compiler" "--libsubdir=\\$pkgid"
-+    "--verbose" "--prefix=$out" "--libdir=\\$prefix/\\$compiler" "--libsubdir=\\$pkgid"
-     (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghc.name}")
-     (optionalString enableSeparateDocOutput "--docdir=${docdir "$doc"}")
-     "--with-gcc=$CC" # Clang won't work without that extra information.
-     "--package-db=$packageConfDir"
--    (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.name}/${pname}-${version}")
-+    (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/${ghc.name}/${pname}-${version}")
-     (optionalString (enableSharedExecutables && stdenv.isDarwin) "--ghc-option=-optl=-Wl,-headerpad_max_install_names")
-     (optionalString enableParallelBuilding "--ghc-option=-j$NIX_BUILD_CORES")
-     (optionalString useCpphs "--with-cpphs=${cpphs}/bin/cpphs --ghc-options=-cpp --ghc-options=-pgmP${cpphs}/bin/cpphs --ghc-options=-optP--cpp")
-@@ -209,8 +209,8 @@ let
-   nativeGhcCommand = "${nativeGhc.targetPrefix}ghc";
+-  hasActiveLibrary = isLibrary && (enableStaticLibraries || enableSharedLibraries || enableLibraryProfiling);
++  hasActiveLibrary = isLibrary && (enableStaticLibraries || enableSharedLibraries || enableLibraryProfiling || hostPlatform.isWindows);
  
-   buildPkgDb = ghcName: packageConfDir: ''
--    if [ -d "$p/lib/${ghcName}/package.conf.d" ]; then
--      cp -f "$p/lib/${ghcName}/package.conf.d/"*.conf ${packageConfDir}/
-+    if [ -d "$p/${ghcName}/package.conf.d" ]; then
-+      cp -f "$p/${ghcName}/package.conf.d/"*.conf ${packageConfDir}/
-       continue
-     fi
-   '';
-@@ -379,7 +379,7 @@ stdenv.mkDerivation ({
- 
-     ${if !hasActiveLibrary then "${setupCommand} install" else ''
-       ${setupCommand} copy
--      local packageConfDir="$out/lib/${ghc.name}/package.conf.d"
-+      local packageConfDir="$out/${ghc.name}/package.conf.d"
-       local packageConfFile="$packageConfDir/${pname}-${version}.conf"
-       mkdir -p "$packageConfDir"
-       ${setupCommand} register --gen-pkg-config=$packageConfFile
-@@ -404,7 +404,7 @@ stdenv.mkDerivation ({
-     ${optionalString doCoverage "mkdir -p $out/share && cp -r dist/hpc $out/share"}
-     ${optionalString (enableSharedExecutables && isExecutable && !isGhcjs && stdenv.isDarwin && stdenv.lib.versionOlder ghc.version "7.10") ''
-       for exe in "$out/bin/"* ; do
--        install_name_tool -add_rpath "$out/lib/ghc-${ghc.version}/${pname}-${version}" "$exe"
-+        install_name_tool -add_rpath "$out/ghc-${ghc.version}/${pname}-${version}" "$exe"
-       done
-     ''}
- 
+   # We cannot enable -j<n> parallelism for libraries because GHC is far more
+   # likely to generate a non-determistic library ID in that case. Further
