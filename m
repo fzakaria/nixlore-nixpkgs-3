@@ -1,15 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchelf/setup-hook.sh removes runtimeDependencies added by autoPatchelfHook
-Date: Sun, 15 Jul 2018 19:16:07 +0000
-Message-ID: <43082.c405111724@nixpkgs.nixlore.dev>
-In-Reply-To: <43082@nixpkgs.nixlore.dev>
-References: <43082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipmenu: init at 5.4.0
+Date: Sun, 15 Jul 2018 19:19:30 +0000
+Message-ID: <43494.rc202551414@nixpkgs.nixlore.dev>
+In-Reply-To: <43494.rc202550823@nixpkgs.nixlore.dev>
+References: <43494@nixpkgs.nixlore.dev> <43494.rc202550823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43082#issuecomment-405111724
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43494#discussion_r202551414
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't `patchelf --shrink-rpath` keep the rpath entry as long as there's a DT_NEEDED entry for that dynamic library?
+> diff --git a/nixos/modules/services/misc/clipmenu.nix b/nixos/modules/services/misc/clipmenu.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    package = mkOption {
+> +      type = types.package;
+> +      default = pkgs.clipmenu;
+> +      defaultText = "pkgs.clipmenu";
+> +      description = "clipmenu derivation to use.";
+> +    };
+> +
+> +    install = mkOption {
+
+oops yeah I copied it over from another module, fixing
