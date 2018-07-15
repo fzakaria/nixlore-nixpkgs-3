@@ -1,31 +1,33 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Update lib.nix
-Date: Sun, 15 Jul 2018 08:29:51 +0000
-Message-ID: <43559.patch.8ffb78ab7c6f@nixpkgs.nixlore.dev>
-In-Reply-To: <43559@nixpkgs.nixlore.dev>
-References: <43559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] Deprecate packageOverrides
+Date: Sun, 15 Jul 2018 08:35:31 +0000
+Message-ID: <43560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559/commits/8ffb78ab7c6f21ff0bf74dfbbe5031a3fd29ad7c
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43560
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/lib.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index c9dc7254800e..d5e36981ba35 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -234,7 +234,7 @@ rec {
-     enableSharedExecutables = false;
-     isLibrary = false;
-     doHaddock = false;
--    postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
-+    postFixup = "rm -rf $out/ghc* $out/nix-support $out/share/doc";
-   });
- 
-   /* Build a source distribution tarball instead of using the source files
+#43266 
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43560
+base-commit: d3ed77f1fb1d4e7ef7ec7f63844c9257bc243be8
