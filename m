@@ -1,32 +1,48 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] percona-toolkit: init at 3.0.11
-Date: Sun, 15 Jul 2018 12:46:13 +0000
-Message-ID: <43568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] percona-toolkit: init at 3.0.11
+Date: Sun, 15 Jul 2018 12:46:14 +0000
+Message-ID: <43568.patch.e21606a645fd@nixpkgs.nixlore.dev>
+In-Reply-To: <43568@nixpkgs.nixlore.dev>
+References: <43568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43568/commits/e21606a645fdaecf4c65f79e2b1dfd4f95166e9d
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43568
-base-commit: 98792fe35152d3470929b40ad83359b605233a76
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index c489ff2fb20d..39eec1493022 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12122,6 +12122,25 @@ let self = _self // overrides; _self = with self; {
+     };
+   };
+ 
++  PerconaToolkit = buildPerlPackage rec {
++    name = "Percona-Toolkit-3.0.11";
++    src = fetchFromGitHub {
++      owner = "percona";
++      repo = "percona-toolkit";
++      rev = "6e5c5c5e6db0a32c6951c8f798c4547539cdab87";
++      sha256 = "18wxvp7psqrx0zdvg47azrals572hv9fx1s3p0q65s87lnk3q63l";
++    };
++    outputs = [ "out" ];
++    buildInputs = [ DBDmysql DBI DigestMD5 IOSocketSSL TermReadKey TimeHiRes ];
++    meta = {
++      description = ''Collection of advanced command-line tools to perform a variety of MySQL and system tasks.'';
++      homepage = http://www.percona.com/software/percona-toolkit;
++      license = with stdenv.lib.licenses; [ lgpl2 ];
++      platforms = stdenv.lib.platforms.linux;
++      maintainers = with stdenv.lib.maintainers; [ izorkin ];
++    };
++  };
++
+   Perl5lib = buildPerlPackage rec {
+     name = "perl5lib-1.02";
+     src = fetchurl {
