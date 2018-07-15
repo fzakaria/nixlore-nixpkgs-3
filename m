@@ -1,27 +1,33 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitter: init at 4.1.0
-Date: Sun, 15 Jul 2018 22:42:54 +0000
-Message-ID: <43505.rc202556971@nixpkgs.nixlore.dev>
-In-Reply-To: <43505.rc202555338@nixpkgs.nixlore.dev>
-References: <43505@nixpkgs.nixlore.dev> <43505.rc202555338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talloc: 2.1.13 -> 2.1.14
+Date: Sun, 15 Jul 2018 22:48:00 +0000
+Message-ID: <43453.c405124170@nixpkgs.nixlore.dev>
+In-Reply-To: <43453@nixpkgs.nixlore.dev>
+References: <43453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43505#discussion_r202556971
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43453#issuecomment-405124170
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/gitter/default.nix b/pkgs/applications/networking/instant-messengers/gitter/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    genericName = meta.description;
-> +    categories = "Network;InstantMessaging;";
-> +  };
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Where developers come to talk";
-> +    downloadPage = "https://gitter.im/apps";
-> +    license = licenses.mit;
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43453&attempt_id=0faa1887-dbb6-41b6-bece-4d7b10e78b84)
 
-Maybe https://gitlab.com/gitlab-org/gitter/webapp/blob/develop/LICENSE
+Attempted: samba, neomutt, vlc, afew
+
+The following builds were skipped because they don't evaluate on aarch64-linux: atom, kodi
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/3b594zd1qd37xfm7jx7y7xhxassv8hgl-samba-4.7.6-dev/lib
+patching script interpreter paths in /nix/store/3b594zd1qd37xfm7jx7y7xhxassv8hgl-samba-4.7.6-dev
+checking for references to /build in /nix/store/3b594zd1qd37xfm7jx7y7xhxassv8hgl-samba-4.7.6-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/hk872r2d2nzrnmmvyhbjynf0a1q8a4cw-samba-4.7.6-man
+gzipping man pages under /nix/store/hk872r2d2nzrnmmvyhbjynf0a1q8a4cw-samba-4.7.6-man/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/hk872r2d2nzrnmmvyhbjynf0a1q8a4cw-samba-4.7.6-man
+checking for references to /build in /nix/store/hk872r2d2nzrnmmvyhbjynf0a1q8a4cw-samba-4.7.6-man...
+cannot build derivation '/nix/store/61pmwzb8q1n5j27dvp4pyvg1vgaynv0d-vlc-3.0.3.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/61pmwzb8q1n5j27dvp4pyvg1vgaynv0d-vlc-3.0.3.drv' failed
+```
