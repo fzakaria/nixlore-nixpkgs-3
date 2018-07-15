@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvmi: init at 3e4114
-Date: Wed, 04 Jul 2018 14:45:22 +0000
-Message-ID: <26162.merged.1530715522@nixpkgs.nixlore.dev>
-In-Reply-To: <26162@nixpkgs.nixlore.dev>
-References: <26162@nixpkgs.nixlore.dev>
+Subject: Re: e1000e module cannot compile with kernel-4.9.29
+Date: Sun, 15 Jul 2018 17:40:05 +0000
+Message-ID: <26210.c405106294@nixpkgs.nixlore.dev>
+In-Reply-To: <26210@nixpkgs.nixlore.dev>
+References: <26210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26162
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26210#issuecomment-405106294
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b03bdc33ac233a8505f3f7a9b2e1a19911e9fcd8.
+This was fixed in 163db1bbf9d24a23cae5ca828ad8c2a14b85449e in the context of 23253.
