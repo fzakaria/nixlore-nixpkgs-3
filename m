@@ -1,15 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: how to set priority (metric) of different network interfaces?
-Date: Thu, 12 Jul 2018 14:47:23 +0000
-Message-ID: <25278.c404538247@nixpkgs.nixlore.dev>
-In-Reply-To: <25278@nixpkgs.nixlore.dev>
-References: <25278@nixpkgs.nixlore.dev>
+Subject: Re: php build with libressl 2.5
+Date: Sun, 15 Jul 2018 18:05:26 +0000
+Message-ID: <25064.closed.1531677926@nixpkgs.nixlore.dev>
+In-Reply-To: <25064@nixpkgs.nixlore.dev>
+References: <25064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25278#issuecomment-404538247
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25064
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am interested in such a feature too. The module should auto configure based on common scenarios (e.g. deprioritize wifi and 4G connections).
+Closed.
