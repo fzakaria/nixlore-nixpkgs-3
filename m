@@ -1,50 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nethack: add qt plugin wrapper
-Date: Sun, 15 Jul 2018 06:21:18 +0000
-Message-ID: <43558.patch.de24fd752517@nixpkgs.nixlore.dev>
-In-Reply-To: <43558@nixpkgs.nixlore.dev>
-References: <43558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] creduce: 2.7.0 -> 2.8.0
+Date: Sun, 15 Jul 2018 06:23:13 +0000
+Message-ID: <43557.c405070336@nixpkgs.nixlore.dev>
+In-Reply-To: <43557@nixpkgs.nixlore.dev>
+References: <43557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43558/commits/de24fd75251754606cf85940d6686c229eb2a390
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43557#issuecomment-405070336
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/nethack/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43557&attempt_id=40c1e520-c7e8-48b3-b37b-863b77fc56c6)
 
-diff --git a/pkgs/games/nethack/default.nix b/pkgs/games/nethack/default.nix
-index 67f1a1d452c6..db959177eb57 100644
---- a/pkgs/games/nethack/default.nix
-+++ b/pkgs/games/nethack/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, lib, fetchurl, writeScript, coreutils, ncurses, gzip, flex, bison, less
-+{ stdenv, lib, fetchurl, writeScript, coreutils, ncurses, gzip, flex, bison
-+, less, makeWrapper
- , x11Mode ? false, qtMode ? false, libXaw, libXext, mkfontdir, pkgconfig, qt5
- }:
- 
-@@ -35,7 +36,7 @@ in stdenv.mkDerivation rec {
-                       ++ lib.optionals x11Mode [ mkfontdir ]
-                       ++ lib.optionals qtMode [
-                            pkgconfig mkfontdir qt5.qtbase.dev
--                           qt5.qtmultimedia.dev
-+                           qt5.qtmultimedia.dev makeWrapper
-                          ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
-@@ -115,6 +116,11 @@ in stdenv.mkDerivation rec {
-     ${lib.optionalString qtMode "mv $out/bin/nethack $out/bin/nethack-qt"}
-   '';
- 
-+  postFixup = lib.optionalString qtMode ''
-+    wrapProgram $out/bin/nethack-qt \
-+      --prefix QT_PLUGIN_PATH : "${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}"
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Rogue-like game";
-     homepage = http://nethack.org/;
+Attempted: creduce
+
+Partial log (click to expand)
+```
+shrinking /nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0/libexec/unifdef
+shrinking /nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0/libexec/topformflat
+shrinking /nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0/libexec/strlex
+shrinking /nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0/libexec/clex
+shrinking /nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0/libexec/clang_delta
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0/libexec  /nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0/bin
+patching script interpreter paths in /nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0
+checking for references to /build in /nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0...
+/nix/store/ryc43niz65gywlg61d7xwyr4yi8djk7l-creduce-2.8.0
+```
