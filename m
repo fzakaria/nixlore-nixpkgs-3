@@ -1,18 +1,19 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-theme: 2017-05-12 -> 2018-07-13
-Date: Sun, 15 Jul 2018 22:41:19 +0000
-Message-ID: <43490.c405123848@nixpkgs.nixlore.dev>
-In-Reply-To: <43490@nixpkgs.nixlore.dev>
-References: <43490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydron: init at 2018-07-11
+Date: Sun, 15 Jul 2018 22:42:38 +0000
+Message-ID: <43308.r137280395@nixpkgs.nixlore.dev>
+In-Reply-To: <43308@nixpkgs.nixlore.dev>
+References: <43308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43490#issuecomment-405123848
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43308#pullrequestreview-137280395
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't remember the exact message but the gist was that inkscape couldn't
-create it's config or log directory, and it was spitting out that warning
-every time render-assets.sh was called. I can put this in a wrapper. I will
-have a look
+Changes requested.
+
+These options seem a bit arbitrary, do a lot of users of hydron regularly add/remove certain tags and remove ids?
+
+It might be better to just provide a single option that allows the user to easily execute other commands before start. Although that can be done by using `systemd.services.hydron.script = mkBefore "some command";` already iirc.
