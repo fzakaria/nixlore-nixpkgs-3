@@ -1,34 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gthumb does not play videos
-Date: Sun, 15 Jul 2018 13:29:58 +0000
-Message-ID: <43551.c405092213@nixpkgs.nixlore.dev>
-In-Reply-To: <43551@nixpkgs.nixlore.dev>
-References: <43551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Synergy building on macOS
+Date: Sun, 15 Jul 2018 13:33:14 +0000
+Message-ID: <43523.rc202543375@nixpkgs.nixlore.dev>
+In-Reply-To: <43523.rc202533653@nixpkgs.nixlore.dev>
+References: <43523@nixpkgs.nixlore.dev> <43523.rc202533653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43551#issuecomment-405092213
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43523#discussion_r202543375
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added gst-plugins-good/bad/ugly to gthumb and rebuilt.
+> diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
+> @@ -14,17 +12,30 @@ stdenv.mkDerivation rec {
+> [...]
+> +  ] ++ lib.optional stdenv.isDarwin ./respect_macos_arch.patch;
+>  
+>    patch_gcc6 = fetchpatch {
+>      url = https://raw.githubusercontent.com/gentoo/gentoo/20e2bff3697ebf5f291e9907b34aae3074a36b53/dev-cpp/gmock/files/gmock-1.7.0-gcc6.patch;
+>      sha256 = "0j3f381x1lf8qci9pfv6mliggl8qs2w05v5lw3rs3gn7aibg174d";
+>    };
+>  
+> +  gmock_zip = fetchurl {
 
-```patch
-diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
-index 7dc69bceda9..028ffcb6ef0 100644
---- a/pkgs/applications/graphics/gthumb/default.nix
-+++ b/pkgs/applications/graphics/gthumb/default.nix
-@@ -18,6 +18,9 @@ in stdenv.mkDerivation rec {
- 
-   buildInputs = with gnome3; [
-     glib gtk gsettings-desktop-schemas gst_all_1.gstreamer gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-ugly
-     exiv2 libjpeg libtiff libraw libsoup libsecret libchamplain
-     librsvg libwebp json-glib webkitgtk lcms2 defaultIconTheme
-   ];
-```
-
-Tried the same .mp4 video (H.264 - MPEG-4 AVC (part 10)). Now I see media info in gthumb and am able to play/pause the video. But there is only audio, no picture! Totem player (gstreamer based) plays it fine.
+Added a comment noting that it was only related to this version of Synergy.
