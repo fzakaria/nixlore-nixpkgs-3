@@ -1,40 +1,34 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gnome3.geary:_0.12.2_=E2=86=92_0.12.3?=
-Date: Sun, 15 Jul 2018 14:48:05 +0000
-Message-ID: <43569.patch.c58672c621c1@nixpkgs.nixlore.dev>
-In-Reply-To: <43569@nixpkgs.nixlore.dev>
-References: <43569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexget: 2.13.5 -> 2.14.5
+Date: Sun, 15 Jul 2018 15:10:44 +0000
+Message-ID: <43570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43569/commits/c58672c621c197df10433e2c80b56addf01b60bf
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43570
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1997deab8db26feaa8381fe7b2982fe4fbba4ac0)
----
- pkgs/desktops/gnome-3/misc/geary/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
-index 44e3265dc486..93106e409767 100644
---- a/pkgs/desktops/gnome-3/misc/geary/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
-@@ -6,14 +6,14 @@
- 
- let
-   pname = "geary";
--  version = "0.12.2";
-+  version = "0.12.3";
- in
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "09j5gh4zm49fcg2ycvy00dkkw69rfppqwc3lqdi4994hry4jivx9";
-+    sha256 = "18zzjzs075zja00xpnyvjrrdzm54icdhfw4ywhpr6rqfcpnzifw7";
-   };
- 
-   nativeBuildInputs = [ vala_0_38 intltool pkgconfig wrapGAppsHook cmake ninja desktop-file-utils gnome-doc-utils gobjectIntrospection ];
+Upgrading to latest flexget.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43570
+base-commit: db00e457aca5e765957005ec9e1a41400e2bcb70
