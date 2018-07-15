@@ -1,15 +1,17 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils and gcc manpages hidden by wrappers
-Date: Sun, 15 Jul 2018 00:45:03 +0000
-Message-ID: <43547.c405059338@nixpkgs.nixlore.dev>
-In-Reply-To: <43547@nixpkgs.nixlore.dev>
-References: <43547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipmenu: init at 5.4.0
+Date: Sun, 15 Jul 2018 00:50:58 +0000
+Message-ID: <43494.c405059536@nixpkgs.nixlore.dev>
+In-Reply-To: <43494@nixpkgs.nixlore.dev>
+References: <43494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43547#issuecomment-405059338
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43494#issuecomment-405059536
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, perhaps you know of an easy way to resolve this? Perhaps just symlink the manpages into the wrappers' output?
+> Why write this yourself? Please use `lib.makeBinPath` instead.
+
+I knew this existed... I was searching for it and couldn't find anything... thanks xD
