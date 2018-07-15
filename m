@@ -1,36 +1,31 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ffmpeg: build fixes
-Date: Sun, 15 Jul 2018 05:55:53 +0000
-Message-ID: <43556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ffmpeg: fix inverted cross compilation flags
+Date: Sun, 15 Jul 2018 05:55:54 +0000
+Message-ID: <43556.patch.ad1912700993@nixpkgs.nixlore.dev>
+In-Reply-To: <43556@nixpkgs.nixlore.dev>
+References: <43556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43556/commits/ad1912700993e759630c2289c5cf863c44448876
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The pkg-config files for `ffmpeg_3` and `ffmpeg_4` use an incorrect `includedir`, which prevents them being used through pkg-config.
-
-While I'm here: fix a typo in the cross compilation flags.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43556
-base-commit: 64e6a440b721f7d3e72178513000cb53f8fe4376
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 270e96055822..762f306d69f9 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -148,7 +148,7 @@ stdenv.mkDerivation rec {
+       "--disable-stripping"
+     # Disable mmx support for 0.6.90
+       (verFix null "0.6.90" "--disable-mmx")
+-  ] ++ optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
++  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+       "--cross-prefix=${stdenv.cc.targetPrefix}"
+       "--enable-cross-compile"
+   ] ++ optional stdenv.cc.isClang "--cc=clang";
