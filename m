@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cvxopt: temporarily disable tests
-Date: Sun, 15 Jul 2018 09:41:21 +0000
-Message-ID: <43564.c405079323@nixpkgs.nixlore.dev>
-In-Reply-To: <43564@nixpkgs.nixlore.dev>
-References: <43564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclib: 20171219 -> 20180710
+Date: Sun, 15 Jul 2018 09:43:28 +0000
+Message-ID: <43563.c405079422@nixpkgs.nixlore.dev>
+In-Reply-To: <43563@nixpkgs.nixlore.dev>
+References: <43563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43564#issuecomment-405079323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43563#issuecomment-405079422
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43564&attempt_id=012420d0-6e66-482a-8028-4caff301d03d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43563&attempt_id=1f3c8d5a-982b-47cf-aa35-0d3e8a20bf6f)
 
-Attempted: python2Packages.cvxopt, python3Packages.cvxopt
+Attempted: eclib
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/9sjwlnq0jqc8nsjcv3lm6vqgjsc4bxi0-python3.6-cvxopt-1.2.0/lib/python3.6/site-packages/cvxopt/gsl.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/9sjwlnq0jqc8nsjcv3lm6vqgjsc4bxi0-python3.6-cvxopt-1.2.0/lib/python3.6/site-packages/cvxopt/lapack.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/9sjwlnq0jqc8nsjcv3lm6vqgjsc4bxi0-python3.6-cvxopt-1.2.0/lib/python3.6/site-packages/cvxopt/misc_solvers.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/9sjwlnq0jqc8nsjcv3lm6vqgjsc4bxi0-python3.6-cvxopt-1.2.0/lib/python3.6/site-packages/cvxopt/umfpack.cpython-36m-aarch64-linux-gnu.so
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9sjwlnq0jqc8nsjcv3lm6vqgjsc4bxi0-python3.6-cvxopt-1.2.0/lib
-patching script interpreter paths in /nix/store/9sjwlnq0jqc8nsjcv3lm6vqgjsc4bxi0-python3.6-cvxopt-1.2.0
-checking for references to /build in /nix/store/9sjwlnq0jqc8nsjcv3lm6vqgjsc4bxi0-python3.6-cvxopt-1.2.0...
-/nix/store/79fm0zpmpmqafx2r9l7lsanm3p1n0rv7-python2.7-cvxopt-1.2.0
-/nix/store/9sjwlnq0jqc8nsjcv3lm6vqgjsc4bxi0-python3.6-cvxopt-1.2.0
+shrinking /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/bin/reduce_quartics
+shrinking /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/bin/mwrank
+shrinking /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/bin/aplist
+shrinking /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/lib/libec.so.4.0.0
+gzipping man pages under /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/lib  /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710/bin 
+patching script interpreter paths in /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710
+checking for references to /tmp/nix-build-eclib-20180710.drv-0 in /nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710...
+/nix/store/xq6y4znivp7wxznghiqanbhlc3ih3xb3-eclib-20180710
 ```
