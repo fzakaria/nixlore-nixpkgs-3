@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20171219 -> 20180710
-Date: Sun, 15 Jul 2018 09:45:57 +0000
-Message-ID: <43563.c405079563@nixpkgs.nixlore.dev>
-In-Reply-To: <43563@nixpkgs.nixlore.dev>
-References: <43563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cvxopt: temporarily disable tests
+Date: Sun, 15 Jul 2018 09:46:57 +0000
+Message-ID: <43564.c405079619@nixpkgs.nixlore.dev>
+In-Reply-To: <43564@nixpkgs.nixlore.dev>
+References: <43564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43563#issuecomment-405079563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43564#issuecomment-405079619
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43563&attempt_id=a3a4b169-ba9e-4cd5-9c1b-cb8e3e77d779)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43564&attempt_id=cfc5ba42-3cd2-4fb2-a185-18d6e49dc747)
 
-Attempted: eclib
+Attempted: python2Packages.cvxopt, python3Packages.cvxopt
 
 Partial log (click to expand)
 ```
-make[2]: Nothing to be done for 'install-exec-am'.
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-eclib-20180710.drv-0/source'
-make[1]: Leaving directory '/private/tmp/nix-build-eclib-20180710.drv-0/source'
+Processing ./cvxopt-1.2.0-cp36-cp36m-macosx_10_6_x86_64.whl
+Installing collected packages: cvxopt
+Successfully installed cvxopt-1.2.0
+/private/tmp/nix-build-python3.6-cvxopt-1.2.0.drv-0/cvxopt-1.2.0
 post-installation fixup
-gzipping man pages under /nix/store/ici78hid2dg4ijsjs9p72fiv4r8drzaw-eclib-20180710/share/man/
 strip is /nix/store/7ddbq63v97nk8gkbf7gcsfmby37h6gbl-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ici78hid2dg4ijsjs9p72fiv4r8drzaw-eclib-20180710/lib  /nix/store/ici78hid2dg4ijsjs9p72fiv4r8drzaw-eclib-20180710/bin
-patching script interpreter paths in /nix/store/ici78hid2dg4ijsjs9p72fiv4r8drzaw-eclib-20180710
-/nix/store/ici78hid2dg4ijsjs9p72fiv4r8drzaw-eclib-20180710
+stripping (with command strip and flags -S) in /nix/store/bi3gn0c4mazj6jb9jvsklwf9ja5am9cm-python3.6-cvxopt-1.2.0/lib
+patching script interpreter paths in /nix/store/bi3gn0c4mazj6jb9jvsklwf9ja5am9cm-python3.6-cvxopt-1.2.0
+/nix/store/x10pzmvmgwvvmnj2hjzzwa30dpqqnm5x-python2.7-cvxopt-1.2.0
+/nix/store/bi3gn0c4mazj6jb9jvsklwf9ja5am9cm-python3.6-cvxopt-1.2.0
 ```
