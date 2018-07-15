@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFS tests are broken
-Date: Sun, 15 Jul 2018 19:41:02 +0000
-Message-ID: <43473.c405113217@nixpkgs.nixlore.dev>
-In-Reply-To: <43473@nixpkgs.nixlore.dev>
-References: <43473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python.pkgs.backports_ssl_match_hostname_3_4_0_2: remove
+Date: Sun, 15 Jul 2018 19:59:35 +0000
+Message-ID: <43544.c405114315@nixpkgs.nixlore.dev>
+In-Reply-To: <43544@nixpkgs.nixlore.dev>
+References: <43544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-405113217
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43544#issuecomment-405114315
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I sent an email to the ext4 mailing list
+> The last commit is optional. Its intention is to reduce the number of rebuilds.
+
+Don't bother, it's fine when it goes to staging.
