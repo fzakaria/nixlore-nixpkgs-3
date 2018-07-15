@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.backports_ssl_match_hostname_3_4_0_2: remove
-Date: Sun, 15 Jul 2018 19:59:35 +0000
-Message-ID: <43544.c405114315@nixpkgs.nixlore.dev>
-In-Reply-To: <43544@nixpkgs.nixlore.dev>
-References: <43544@nixpkgs.nixlore.dev>
+Subject: Re: patchelf/setup-hook.sh removes runtimeDependencies added by autoPatchelfHook
+Date: Sun, 15 Jul 2018 20:02:48 +0000
+Message-ID: <43082.c405114519@nixpkgs.nixlore.dev>
+In-Reply-To: <43082@nixpkgs.nixlore.dev>
+References: <43082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43544#issuecomment-405114315
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43082#issuecomment-405114519
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The last commit is optional. Its intention is to reduce the number of rebuilds.
-
-Don't bother, it's fine when it goes to staging.
+@dezgeg: Yep, that's what the case, but this is for `runtimeDependencies` which are additional paths so that they can be `dlopen`ed at runtime.
