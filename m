@@ -1,27 +1,25 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Synergy building on macOS
-Date: Sun, 15 Jul 2018 17:08:32 +0000
-Message-ID: <43523.rc202548330@nixpkgs.nixlore.dev>
-In-Reply-To: <43523.rc202547322@nixpkgs.nixlore.dev>
-References: <43523@nixpkgs.nixlore.dev> <43523.rc202547322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] markdown-pp: init at 1.4
+Date: Sun, 15 Jul 2018 17:16:08 +0000
+Message-ID: <43525.rc202548501@nixpkgs.nixlore.dev>
+In-Reply-To: <43525.patch.6d1113d3113e@nixpkgs.nixlore.dev>
+References: <43525@nixpkgs.nixlore.dev> <43525.patch.6d1113d3113e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43523#discussion_r202548330
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43525#discussion_r202548501
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
-> @@ -38,15 +52,19 @@ stdenv.mkDerivation rec {
-> [...]
-> -  + optionalString stdenv.isLinux ''
-> +  + lib.optionalString stdenv.isLinux ''
->      sed -i -e '/HAVE_X11_EXTENSIONS_XRANDR_H/c \
->        set(HAVE_X11_EXTENSIONS_XRANDR_H true)
->      ' CMakeLists.txt
->    '';
->  
-> +  cmakeFlags = lib.optionals stdenv.isDarwin [ "-DOSX_TARGET_MAJOR=10" "-DOSX_TARGET_MINOR=7" ];
+> diff --git a/pkgs/tools/text/markdown-pp/default.nix b/pkgs/tools/text/markdown-pp/default.nix
+> @@ -0,0 +1,21 @@
+> +{ fetchFromGitHub, pythonPackages, stdenv }:
+> +
+> +with pythonPackages;
+> +buildPythonApplication rec {
+> +  pname = "MarkdownPP";
+> +  version = "1.3";
+> +  doCheck = false;
 
-Synergy's CMakeLists.txt expects these variables, and doesn't infer from `MACOSX_DEPLOYMENT_TARGET`.
+Please provide a reason why you disabled the tests.
