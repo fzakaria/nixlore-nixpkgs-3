@@ -1,41 +1,36 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.28.0 -> 0.30.0
-Date: Mon, 14 Dec 2026 12:51:29 +0000
-Message-ID: <589867.c7699487340@nixpkgs.nixlore.dev>
-In-Reply-To: <589867@nixpkgs.nixlore.dev>
-References: <589867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ffmpeg: build fixes
+Date: Sun, 15 Jul 2018 05:55:53 +0000
+Message-ID: <43556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589867#issuecomment-7699487340
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43556
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+###### Motivation for this change
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The pkg-config files for `ffmpeg_3` and `ffmpeg_4` use an incorrect `includedir`, which prevents them being used through pkg-config.
 
-Command: `nixpkgs-review pr 589867`
-Commit: `2e13ee8f4d50587f62bd05b640c6d58f2a4b9a9b`
+While I'm here: fix a typo in the cross compilation flags.
 
----
-### `x86_64-linux`
+###### Things done
 
-  ✅ 1 package built:
-
-- csharp-ls
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- csharp-ls
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-### `aarch64-darwin`
 
-  ✅ 1 package built:
-
-- csharp-ls
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43556
+base-commit: 64e6a440b721f7d3e72178513000cb53f8fe4376
