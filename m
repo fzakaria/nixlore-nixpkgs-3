@@ -1,50 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Update nginx modules
-Date: Sun, 15 Jul 2018 21:42:13 +0000
-Message-ID: <43580.c405120564@nixpkgs.nixlore.dev>
-In-Reply-To: <43580@nixpkgs.nixlore.dev>
-References: <43580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmms: 1.2.0-rc4 -> 1.2.0-rc6
+Date: Sun, 15 Jul 2018 21:42:48 +0000
+Message-ID: <43584.c405120595@nixpkgs.nixlore.dev>
+In-Reply-To: <43584@nixpkgs.nixlore.dev>
+References: <43584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43580#issuecomment-405120564
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43584#issuecomment-405120595
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @fpletz 
-Builded with modules -  
-```
-    modules = [
-      nginxModules.rtmp
-      nginxModules.dav
-      nginxModules.moreheaders
-      nginxModules.ipscrub
-      nginxModules.lua
-      nginxModules.develkit
-      nginxModules.set-misc
-      nginxModules.pam
-      nginxModules.sla
-      nginxModules.fancyindex
-      nginxModules.statsd
-      nginxModules.upstream-check
-    ];
-```
-nix-build -A nginxMainline -A nginxUnstable -A nginx -A ~/.nox/nixpkgs
-```
-make[1]: Leaving directory '/tmp/nix-build-nginx-1.15.1.drv-0/nginx-1.15.1'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k3fh6038g3s890i99hp87i8jkrdybg5b-nginx-1.15.1
-patching script interpreter paths in /nix/store/zi1wilfd9a7nxl89d32vdlak7n2jdjx1-nginx-1.14.0
-checking for references to /tmp/nix-build-nginx-1.14.0.drv-0 in /nix/store/zi1wilfd9a7nxl89d32vdlak7n2jdjx1-nginx-1.14.0...
-shrinking /nix/store/k3fh6038g3s890i99hp87i8jkrdybg5b-nginx-1.15.1/bin/nginx
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k3fh6038g3s890i99hp87i8jkrdybg5b-nginx-1.15.1/bin
-patching script interpreter paths in /nix/store/k3fh6038g3s890i99hp87i8jkrdybg5b-nginx-1.15.1
-checking for references to /tmp/nix-build-nginx-1.15.1.drv-0 in /nix/store/k3fh6038g3s890i99hp87i8jkrdybg5b-nginx-1.15.1...
-/nix/store/k3fh6038g3s890i99hp87i8jkrdybg5b-nginx-1.15.1
-/nix/store/k3fh6038g3s890i99hp87i8jkrdybg5b-nginx-1.15.1
-/nix/store/zi1wilfd9a7nxl89d32vdlak7n2jdjx1-nginx-1.14.0
-/nix/store/xczawcvj0z4shg2scyhhsqj5lxpsmgz4-nginx-1.14.0
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43584&attempt_id=c29b07cf-13c4-4225-a262-0c6c8e143269)
 
+Attempted: lmms
+
+Partial log (click to expand)
+```
+shrinking /nix/store/wvw5yj0ia2n4l77i5pswwv9ijmjv98q9-lmms-1.2.0-rc6/lib/lmms/libaudiofileprocessor.so
+shrinking /nix/store/wvw5yj0ia2n4l77i5pswwv9ijmjv98q9-lmms-1.2.0-rc6/bin/lmms
+gzipping man pages under /nix/store/wvw5yj0ia2n4l77i5pswwv9ijmjv98q9-lmms-1.2.0-rc6/share/man/
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wvw5yj0ia2n4l77i5pswwv9ijmjv98q9-lmms-1.2.0-rc6/lib  /nix/store/wvw5yj0ia2n4l77i5pswwv9ijmjv98q9-lmms-1.2.0-rc6/bin
+patching script interpreter paths in /nix/store/wvw5yj0ia2n4l77i5pswwv9ijmjv98q9-lmms-1.2.0-rc6
+checking for references to /build in /nix/store/wvw5yj0ia2n4l77i5pswwv9ijmjv98q9-lmms-1.2.0-rc6...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/wvw5yj0ia2n4l77i5pswwv9ijmjv98q9-lmms-1.2.0-rc6
 ```
