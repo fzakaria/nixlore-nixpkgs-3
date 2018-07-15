@@ -1,12 +1,12 @@
 From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nginxModules.pam: update to v1.5.1
-Date: Sun, 15 Jul 2018 19:54:41 +0000
-Message-ID: <43580.patch.04eb0731fb7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nginxModules.statsd: update to rev b970e40
+Date: Sun, 15 Jul 2018 19:54:42 +0000
+Message-ID: <43580.patch.c96d49733a29@nixpkgs.nixlore.dev>
 In-Reply-To: <43580@nixpkgs.nixlore.dev>
 References: <43580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43580/commits/04eb0731fb7eea305d516c3f453b99f2a0ed3243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43580/commits/c96d49733a29dd3bd59b2809ece84ebaf210d017
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 2749831f6c39..ffece820bd05 100644
+index ffece820bd05..1301892af754 100644
 --- a/pkgs/servers/http/nginx/modules.nix
 +++ b/pkgs/servers/http/nginx/modules.nix
-@@ -125,8 +125,8 @@
+@@ -135,8 +135,8 @@
      src = fetchFromGitHub {
-       owner = "stogh";
-       repo = "ngx_http_auth_pam_module";
--      rev = "v1.4";
--      sha256 = "068zwyrc1dji55rlaj2kx6n0v2n5rpj7nz26ipvz26ida712md35";
-+      rev = "v1.5.1";
-+      sha256 = "031q006bcv10dzxi3mzamqiyg14p48v0bzd5mrwz073pbf0ba2fl";
+       owner = "apcera";
+       repo = "nginx-statsd";
+-      rev = "2147d61dc31dd4865604be92349e6192a905d21a";
+-      sha256 = "19s3kwjgf51jkwknh7cfi82p6kifl8rl146wxc3ijds12776ilsv";
++      rev = "b970e40467a624ba710c9a5106879a0554413d15";
++      sha256 = "1x8j4i1i2ahrr7qvz03vkldgdjdxi6mx75mzkfizfcc8smr4salr";
      };
-     inputs = [ pkgs.pam ];
    };
+ 
