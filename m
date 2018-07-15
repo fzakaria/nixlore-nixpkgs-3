@@ -1,20 +1,31 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VLC media player 2.2.8 Vulnerable to Arbitrary Code Execution (CVE-2018-11529)
-Date: Sun, 15 Jul 2018 19:30:39 +0000
-Message-ID: <43307.c405112593@nixpkgs.nixlore.dev>
-In-Reply-To: <43307@nixpkgs.nixlore.dev>
-References: <43307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipmenu: init at 5.4.0
+Date: Sun, 15 Jul 2018 19:38:06 +0000
+Message-ID: <43494.c405113025@nixpkgs.nixlore.dev>
+In-Reply-To: <43494@nixpkgs.nixlore.dev>
+References: <43494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43307#issuecomment-405112593
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43494#issuecomment-405113025
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A couple of questions:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43494&attempt_id=ab852c1c-ad38-4c39-b312-47d7eee3bf72)
 
-- `vlc` on master builds with Qt5 by default, while the 18.03 branch does not. Backporting master, I have kept the Qt5 default which builds just fine. Let me know if you have any objections to this
-- I also backported `libsForQt5.phonon-backend-vlc` (`0.9.0 -> 0.10.1`) in the same commit as the older version would not build. I hope this is not a problem, however I am not sure how I can put this in the commit message (unless something like `vlc 2.2.2 -> 3.0.3; libsForQt5.phonon-backend-vlc 0.9.0 -> 0.10.1`) is an acceptable solution. (I could also have 2 commits, but I think they'd have to be built together anyway).
+Attempted: clipmenu
 
-Thanks
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mf4p5lx7yj39m20xbiy965bnawkdm461-clipmenu-5.4.0
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mf4p5lx7yj39m20xbiy965bnawkdm461-clipmenu-5.4.0/bin 
+patching script interpreter paths in /nix/store/mf4p5lx7yj39m20xbiy965bnawkdm461-clipmenu-5.4.0
+/nix/store/mf4p5lx7yj39m20xbiy965bnawkdm461-clipmenu-5.4.0/bin/.clipmenud-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+/nix/store/mf4p5lx7yj39m20xbiy965bnawkdm461-clipmenu-5.4.0/bin/.clipmenu-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+/nix/store/mf4p5lx7yj39m20xbiy965bnawkdm461-clipmenu-5.4.0/bin/.clipdel-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/8zkg9ac4s4alzyf4a8kfrig1j73z66dw-bash-4.4-p23/bin/bash"
+checking for references to /tmp/nix-build-clipmenu-5.4.0.drv-0 in /nix/store/mf4p5lx7yj39m20xbiy965bnawkdm461-clipmenu-5.4.0...
+/nix/store/mf4p5lx7yj39m20xbiy965bnawkdm461-clipmenu-5.4.0
+```
