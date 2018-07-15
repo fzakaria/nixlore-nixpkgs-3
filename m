@@ -1,38 +1,28 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ffmpeg: fix includedir in pkg-config files
-Date: Sun, 15 Jul 2018 05:55:55 +0000
-Message-ID: <43556.patch.342f72e74736@nixpkgs.nixlore.dev>
-In-Reply-To: <43556@nixpkgs.nixlore.dev>
-References: <43556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] creduce: 2.7.0 -> 2.8.0
+Date: Sun, 15 Jul 2018 06:06:41 +0000
+Message-ID: <43557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43556/commits/342f72e747369c19f041e4169d93b3283dbe15a9
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43557
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 762f306d69f9..bc70c5ab2371 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -170,9 +170,15 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false; # fails
- 
-+  # ffmpeg 3+ generates pkg-config (.pc) files that don't have the
-+  # form automatically handled by the multiple-outputs hooks.
-   postFixup = ''
-     moveToOutput bin "$bin"
-     moveToOutput share/ffmpeg/examples "$doc"
-+    for pc in ''${!outputDev}/lib/pkgconfig/*.pc; do
-+      substituteInPlace $pc \
-+        --replace "includedir=$out" "includedir=''${!outputInclude}"
-+    done
-   '';
- 
-   installFlags = [ "install-man" ];
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43557
+base-commit: 64e6a440b721f7d3e72178513000cb53f8fe4376
