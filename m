@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Wed, 04 Jul 2018 15:45:53 +0000
-Message-ID: <22014.c402513660@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: nix-prefetch-github?
+Date: Sun, 15 Jul 2018 19:42:15 +0000
+Message-ID: <21732.c405113297@nixpkgs.nixlore.dev>
+In-Reply-To: <21732@nixpkgs.nixlore.dev>
+References: <21732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-402513660
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21732#issuecomment-405113297
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also confirm, that the analog output is working for me.
+@nrolland From what I've seen it just downloads the source and computes the hash, but it does not add it to the nix-store.
