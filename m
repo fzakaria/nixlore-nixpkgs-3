@@ -1,22 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: meson cannot build elementary-greeter
-Date: Sun, 15 Jul 2018 18:38:23 +0000
-Message-ID: <43577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cataclysm dda 2018-07-15
+Date: Sun, 15 Jul 2018 18:50:32 +0000
+Message-ID: <43578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43577
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43578
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are trying to package [elementary-greeter](https://github.com/elementary/greeter) but the build fails with “New rpath must not be longer than the old one.” during installation.
+###### Motivation for this change
 
-They seem to use a `build_rpath` formatted as linker flag, not sure if it is correct thing to do:
+Considering this game's propensity towards segfault, a easy debug flag seemed useful.
 
-https://github.com/elementary/greeter/blob/6c42198b54f6d9eaaaa6c5eb8c7cae16e01dde57/compositor/meson.build#L143
+###### Things done
 
-Nevertheless the package builds fine without our [`fix-rpath.patch`](https://github.com/NixOS/nixpkgs/blob/98792fe35152d3470929b40ad83359b605233a76/pkgs/development/tools/build-managers/meson/fix-rpath.patch).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/43577
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43578
+base-commit: d856ad7fc4006299d19e137af66ab93d14e4c7b7
