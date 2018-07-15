@@ -1,19 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydron: init at 2018-07-11
-Date: Sun, 15 Jul 2018 22:42:38 +0000
-Message-ID: <43308.r137280395@nixpkgs.nixlore.dev>
-In-Reply-To: <43308@nixpkgs.nixlore.dev>
-References: <43308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitter: init at 4.1.0
+Date: Sun, 15 Jul 2018 22:42:54 +0000
+Message-ID: <43505.rc202556971@nixpkgs.nixlore.dev>
+In-Reply-To: <43505.rc202555338@nixpkgs.nixlore.dev>
+References: <43505@nixpkgs.nixlore.dev> <43505.rc202555338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43308#pullrequestreview-137280395
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43505#discussion_r202556971
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/instant-messengers/gitter/default.nix b/pkgs/applications/networking/instant-messengers/gitter/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    genericName = meta.description;
+> +    categories = "Network;InstantMessaging;";
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Where developers come to talk";
+> +    downloadPage = "https://gitter.im/apps";
+> +    license = licenses.mit;
 
-These options seem a bit arbitrary, do a lot of users of hydron regularly add/remove certain tags and remove ids?
-
-It might be better to just provide a single option that allows the user to easily execute other commands before start. Although that can be done by using `systemd.services.hydron.script = mkBefore "some command";` already iirc.
+Maybe https://gitlab.com/gitlab-org/gitter/webapp/blob/develop/LICENSE
