@@ -1,34 +1,48 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cataclysm dda 2018-07-15
-Date: Sun, 15 Jul 2018 18:50:32 +0000
-Message-ID: <43578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cataclysm-dda-git: 2017-12-09 -> 2018-07-15
+Date: Sun, 15 Jul 2018 18:50:33 +0000
+Message-ID: <43578.patch.05c2aa212e06@nixpkgs.nixlore.dev>
+In-Reply-To: <43578@nixpkgs.nixlore.dev>
+References: <43578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43578/commits/05c2aa212e062aefcc058b86adf7e367e8f1f6ea
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Considering this game's propensity towards segfault, a easy debug flag seemed useful.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/cataclysm-dda/git.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43578
-base-commit: d856ad7fc4006299d19e137af66ab93d14e4c7b7
+diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
+index fe4dcb251753..785cf91c8f2a 100644
+--- a/pkgs/games/cataclysm-dda/git.nix
++++ b/pkgs/games/cataclysm-dda/git.nix
+@@ -3,14 +3,14 @@ SDL2_mixer, freetype, gettext, CoreFoundation, Cocoa,
+ tiles ? true }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2017-12-09";
++  version = "2018-07-15";
+   name = "cataclysm-dda-git-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "CleverRaven";
+     repo = "Cataclysm-DDA";
+-    rev = "24e92956db5587809750283873c242cc0796d7e6";
+-    sha256 = "1a7kdmx76na4g65zra01qaq98lxp9j2dl9ddv09r0p5yxaizw68z";
++    rev = "e1e5d81";
++    sha256 = "198wfj8l1p8xlwicj92cq237pzv2ha9pcf240y7ijhjpmlc9jkr1";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -89,6 +89,7 @@ stdenv.mkDerivation rec {
+       substances or radiation, now more closely resemble insects, birds or fish
+       than their original form.
+     '';
++    maintainers = with maintainers; [ rardiol ];
+     homepage = https://cataclysmdda.org/;
+     license = licenses.cc-by-sa-30;
+     platforms = platforms.unix;
