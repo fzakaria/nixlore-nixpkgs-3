@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.aws-adfs: init at 0.12.0
-Date: Sun, 15 Jul 2018 15:14:18 +0000
-Message-ID: <43458.c405098417@nixpkgs.nixlore.dev>
-In-Reply-To: <43458@nixpkgs.nixlore.dev>
-References: <43458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s4cmd: init at 2.0.1
+Date: Sun, 15 Jul 2018 15:15:29 +0000
+Message-ID: <43459.rc202545847@nixpkgs.nixlore.dev>
+In-Reply-To: <43459.rc202233641@nixpkgs.nixlore.dev>
+References: <43459@nixpkgs.nixlore.dev> <43459.rc202233641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43458#issuecomment-405098417
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43459#discussion_r202545847
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43458&attempt_id=646c2357-cbf8-4806-9534-1e8ca549abbc)
+> diff --git a/pkgs/tools/networking/s4cmd/default.nix b/pkgs/tools/networking/s4cmd/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv, python3Packages }:
 
-Attempted: python2Packages.aws-adfs, python3Packages.aws-adfs
+Ok, I'll leave it as `python3Packages` then, since that very clearly shows it's compatible with python3, and is unlikely to have support dropped by upstream anytime soon.
 
-Partial log (click to expand)
-```
-test/test_authenticator.py .....                                         [ 56%]
-test/test_click_parses_command_line_arguments.py .                       [ 60%]
-test/test_config_preparation.py ..                                       [ 66%]
-test/test_fetch_html_encoded_roles.py ..                                 [ 73%]
-test/test_role_chooser.py .......                                        [ 96%]
-test/test_version.py .                                                   [100%]
-
-========================== 30 passed in 2.98 seconds ===========================
-/nix/store/24srk11yjbr9qxw4i7gkbdlnq72y7c3a-python2.7-aws-adfs-0.12.0
-/nix/store/qn7xjf3f6b6sval7bkjqaf8pypfrnkhy-python3.6-aws-adfs-0.12.0
-```
+Is there an issue/RFC/ticket/PR discussing some of the 2 to 3 migration plans/strategies/thoughts?  Curious to learn more.  Seems like we can just follow whatever upstream does for individual packages without having to take initiative ourselves.
