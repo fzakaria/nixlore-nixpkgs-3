@@ -1,28 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] [RFC] nixpkgs/tests: create nixos-independent PoC tests
-Date: Sun, 15 Jul 2018 20:23:13 +0000
-Message-ID: <36842.c405115749@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jul 2018 20:46:12 +0000
+Message-ID: <36842.c405117125@nixpkgs.nixlore.dev>
 In-Reply-To: <36842@nixpkgs.nixlore.dev>
 References: <36842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842#issuecomment-405115749
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36842#issuecomment-405117125
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about we split this up. Parts of this may be uncontroversial and can be merged. Other parts could then be discussed in focus.
+>- they are recommended in the current issue template and should be automated. They already are executed in an automated fashion by @r-ryantm and this is an opportunity to make that universal
 
-We could start with just the command line stuff. Maybe the binary checks in particular. I imagine those might be uncontroversial since
+Well, they do require some judgement as recommended and as done by the update bot.
 
-- they are recommended in the current issue template and should be automated. They already are executed in an automated fashion by @r-ryantm and this is an opportunity to make that universal
-- they don't duplicate any functionality. It would definitely not make any sense to spin up a VM for that. You could implement that functionality as part of the regular installChecks, but that would require an unnecessary rebuild of all packages every time a test is changed.
-- no X functionality needed
-- they provide clear value right now
-- they make sense to implement in bash and little code is required in general
+I have _some_ as examples in the PR; I probably want to see a list of the checks you propose to make available.
 
-So we could start with that. After we're done with that, we can talk about other parts of this PR, in separation.
+Also, where it should live? I dunno, build-support?
 
-@grahamc @edolstra do you think that is a good idea?
-@7c6f434c do you want to do that? If not, do you want me to do that?
+>- they provide clear value right now
+
+I think for the, to provide value we need some clear scheme with some flexibility
+
+Possible options: 
+* exits with 0, exits with 0–k code, in particular: exits with 0–126 code (non-signal exit)
+* started with no arguments, started with --help, started with --version
+* prints something, prints at least/at most N lines, prints something that includes the version of the package
+* all, at least one, all but a known list, just in a known list
+
+Which do we want? Would it be too heavy for bash if we implement all? For Python?
