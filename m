@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] cryptominisat: 5.0.1 -> 5.6.3, enable "full", run tests
-Date: Mon, 16 Jul 2018 02:38:43 +0000
-Message-ID: <43594.c405138166@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jul 2018 02:38:51 +0000
+Message-ID: <43594.c405138180@nixpkgs.nixlore.dev>
 In-Reply-To: <43594@nixpkgs.nixlore.dev>
 References: <43594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43594#issuecomment-405138166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43594#issuecomment-405138180
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43594&attempt_id=dec15cf3-7e2b-42f0-a647-bbb3553e241c)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43594&attempt_id=bc89b359-ce23-4170-93d2-71a1764fa35f)
 
 Attempted: cryptominisat
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3
-shrinking /nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3/bin/cryptominisat5_simple
-shrinking /nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3/bin/cryptominisat5
-shrinking /nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3/lib/libcryptominisat5.so.5.6
-shrinking /nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3/lib/python2.7/site-packages/pycryptosat.so
-strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3/lib  /nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3/bin 
-patching script interpreter paths in /nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3
-checking for references to /tmp/nix-build-cryptominisat-5.6.3.drv-0 in /nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3...
-/nix/store/gm03vba27lg9hkf9x0cvvzi93mx1kc78-cryptominisat-5.6.3
+96% tests passed, 1 tests failed out of 25
+
+Total Test time (real) =   2.52 sec
+
+The following tests FAILED:
+         23 - CNF (Failed)
+Errors while running CTest
+make: *** [Makefile:96: test] Error 8
+builder for '/nix/store/d0g2n1h4ikljn3acz7wn645mhckyi3ww-cryptominisat-5.6.3.drv' failed with exit code 2
+[31;1merror:[0m build of '/nix/store/d0g2n1h4ikljn3acz7wn645mhckyi3ww-cryptominisat-5.6.3.drv' failed
 ```
