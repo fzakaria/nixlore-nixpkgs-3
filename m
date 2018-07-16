@@ -1,18 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice: broken build
-Date: Fri, 06 Jul 2018 12:40:59 +0000
-Message-ID: <37619.c403022418@nixpkgs.nixlore.dev>
-In-Reply-To: <37619@nixpkgs.nixlore.dev>
-References: <37619@nixpkgs.nixlore.dev>
+Subject: Re: Monodevelop fails to build
+Date: Mon, 16 Jul 2018 11:05:39 +0000
+Message-ID: <37751.c405213668@nixpkgs.nixlore.dev>
+In-Reply-To: <37751@nixpkgs.nixlore.dev>
+References: <37751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37619#issuecomment-403022418
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37751#issuecomment-405213668
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`getentropy` seems to be a relatively (sigh) recent system call on 
-Linux, what is the kernel version on the builder? Locally from master
-(as of some random point between 06:00 and 10:00 UTC) I can build both
-versions.
+@obadz can you look at this?
