@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.60.0 -> 7.61.0
-Date: Mon, 16 Jul 2018 20:24:10 +0000
-Message-ID: <43639.c405369989@nixpkgs.nixlore.dev>
-In-Reply-To: <43639@nixpkgs.nixlore.dev>
-References: <43639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmysofa: init at 0.6 and enable in ffmpeg-full
+Date: Mon, 16 Jul 2018 20:24:51 +0000
+Message-ID: <43641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43639#issuecomment-405369989
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43641
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43639&attempt_id=76141dec-2d7b-42ea-a546-ebce7e4c796a)
+###### Motivation for this change
 
-Attempted: curl
+Using [HRTF](https://en.wikipedia.org/wiki/Head-related_transfer_function)s with mpv.
 
-Partial log (click to expand)
-```
-strip is /nix/store/qvj6bdvy7vdaxi3my0nq8ghf14njh8wk-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j7hqypqkfxl7ky3jhwf8wsrfz8g0i5c3-curl-7.61.0/lib
-patching script interpreter paths in /nix/store/j7hqypqkfxl7ky3jhwf8wsrfz8g0i5c3-curl-7.61.0
-gzipping man pages under /nix/store/8p4x9mamvhi9wyx5izxg15ys6gd5gxvh-curl-7.61.0-man/share/man/
-strip is /nix/store/qvj6bdvy7vdaxi3my0nq8ghf14njh8wk-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/8p4x9mamvhi9wyx5izxg15ys6gd5gxvh-curl-7.61.0-man
-gzipping man pages under /nix/store/xjbyfxpx2zagvr1g674x9b8q4f1wr9fq-curl-7.61.0-devdoc/share/man/
-strip is /nix/store/qvj6bdvy7vdaxi3my0nq8ghf14njh8wk-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/xjbyfxpx2zagvr1g674x9b8q4f1wr9fq-curl-7.61.0-devdoc
-/nix/store/xnpfyar1zp9hg2ki8pizrv7dhlrpi4j3-curl-7.61.0-bin
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43641
+base-commit: 2d9a6023c429c8e83c8b6e74be12cc7fa39880b5
