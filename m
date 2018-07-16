@@ -1,56 +1,31 @@
-From: "qoli" <qoli@protonmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-hardkernel: 4.14.47-139 -> 4.14.55-146. Additionally, use vendor defconfig.
-Date: Mon, 16 Jul 2018 19:40:50 +0000
-Message-ID: <43637.patch.5ac733495068@nixpkgs.nixlore.dev>
-In-Reply-To: <43637@nixpkgs.nixlore.dev>
-References: <43637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trivial: cleanups
+Date: Mon, 16 Jul 2018 19:41:57 +0000
+Message-ID: <43623.c405358228@nixpkgs.nixlore.dev>
+In-Reply-To: <43623@nixpkgs.nixlore.dev>
+References: <43623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43637/commits/5ac73349506894059871d94b7418e411c812f717
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43623#issuecomment-405358228
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/kernel/linux-hardkernel-4.14.nix     | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43623&attempt_id=b755a56e-bcc4-4f2f-a5c2-bfc00d14228a)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
-index 6855c5c5f903..3fc08e642871 100644
---- a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
-@@ -1,10 +1,10 @@
- { stdenv, buildPackages, hostPlatform, fetchFromGitHub, perl, buildLinux, libelf, utillinux, ... } @ args:
- 
- buildLinux (args // rec {
--  version = "4.14.47-139";
-+  version = "4.14.55-146";
- 
-   # modDirVersion needs to be x.y.z.
--  modDirVersion = "4.14.47";
-+  modDirVersion = "4.14.55";
- 
-   # branchVersion needs to be x.y. 
-   extraMeta.branch = "4.14";
-@@ -13,7 +13,19 @@ buildLinux (args // rec {
-     owner = "hardkernel";
-     repo = "linux";
-     rev = version;
--    sha256 = "0jjgrmvi1h8zs8snnvghnjd422yfmn7jv9y1n7xikmfv4nvwqrkv";
-+    sha256 = "1bm1njng4rwfylgnqv06vabkvybm9rikqj1lsb7p9qcs3y1kw6mh";
-   };
- 
-+  defconfig = "odroidxu4_defconfig";
-+
-+  # This extraConfig is (only) required because the gator module fails to build as-is.
-+  extraConfig = ''
-+
-+    GATOR n
-+
-+    # This attempted fix applies correctly but does not fix the build.
-+    #GATOR_MALI_MIDGARD_PATH ${src}/drivers/gpu/arm/midgard
-+
-+  '' + (args.extraConfig or "");
-+
- } // (args.argsOverride or {}))
+Attempted: clp, libcouchbase
+
+Partial log (click to expand)
+```
+shrinking /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11/lib/libClp.so.1.13.11
+shrinking /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11/lib/libCoinUtils.so.3.10.14
+shrinking /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11/lib/libOsiClp.so.1.13.11
+shrinking /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11/lib/libOsiCommonTests.so.1.12.9
+shrinking /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11/lib/libClpSolver.so.1.13.11
+shrinking /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11/lib/libOsi.so.1.12.9
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11/lib  /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11/bin 
+patching script interpreter paths in /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11
+checking for references to /tmp/nix-build-clp-1.16.11.drv-0 in /nix/store/0122d02r9svw3l4c9wmnxs4nx5wd89xw-clp-1.16.11...
+```
