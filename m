@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] haskell generic-builder: Use strictDeps always, take II
-Date: Mon, 16 Jul 2018 21:49:47 +0000
-Message-ID: <43498.c405392660@nixpkgs.nixlore.dev>
-In-Reply-To: <43498@nixpkgs.nixlore.dev>
-References: <43498@nixpkgs.nixlore.dev>
+Subject: Re: NFS tests are broken
+Date: Mon, 16 Jul 2018 21:57:20 +0000
+Message-ID: <43473.c405394381@nixpkgs.nixlore.dev>
+In-Reply-To: <43473@nixpkgs.nixlore.dev>
+References: <43473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43498#issuecomment-405392660
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-405394381
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Unfortunately there are still many build failures even with the cabal2nix changes. I have added a few more overrides that I think are reasonable (and happen to fix lots of packages) but I wonder how many overrides you consider reasonable? Almost all of them are relying on hspec-discover to somehow propagate through from some other dependencies.
+Do I have to do something special to be able to send mails to the kernel lists? Not sure why it would not show up in the archives...
