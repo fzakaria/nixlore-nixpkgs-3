@@ -1,15 +1,31 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: 10.2.15 -> 10.2.16
-Date: Mon, 16 Jul 2018 03:53:34 +0000
-Message-ID: <43582.merged.1531713214@nixpkgs.nixlore.dev>
-In-Reply-To: <43582@nixpkgs.nixlore.dev>
-References: <43582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: add Cocoa support for macOS
+Date: Mon, 16 Jul 2018 03:54:19 +0000
+Message-ID: <43598.c405144036@nixpkgs.nixlore.dev>
+In-Reply-To: <43598@nixpkgs.nixlore.dev>
+References: <43598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43582
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43598#issuecomment-405144036
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7307c35f3092efc753740a0b503663367f13edc1.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43598&attempt_id=7e4e3f72-0d54-4740-bf56-e138651c4832)
+
+Attempted: mpv
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xcp08lyw1j5pghb39y0mwjxds84ls43c-mpv-0.28.2
+shrinking /nix/store/xcp08lyw1j5pghb39y0mwjxds84ls43c-mpv-0.28.2/lib/libmpv.so.1.26.0
+shrinking /nix/store/xcp08lyw1j5pghb39y0mwjxds84ls43c-mpv-0.28.2/bin/.mpv-wrapped
+gzipping man pages under /nix/store/xcp08lyw1j5pghb39y0mwjxds84ls43c-mpv-0.28.2/share/man/
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xcp08lyw1j5pghb39y0mwjxds84ls43c-mpv-0.28.2/lib  /nix/store/xcp08lyw1j5pghb39y0mwjxds84ls43c-mpv-0.28.2/bin
+patching script interpreter paths in /nix/store/xcp08lyw1j5pghb39y0mwjxds84ls43c-mpv-0.28.2
+checking for references to /build in /nix/store/xcp08lyw1j5pghb39y0mwjxds84ls43c-mpv-0.28.2...
+/nix/store/xcp08lyw1j5pghb39y0mwjxds84ls43c-mpv-0.28.2
+```
