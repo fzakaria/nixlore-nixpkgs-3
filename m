@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg, ffmpeg-full: enable libvpx on Darwin
-Date: Mon, 16 Jul 2018 10:48:58 +0000
-Message-ID: <43601.c405210348@nixpkgs.nixlore.dev>
-In-Reply-To: <43601@nixpkgs.nixlore.dev>
-References: <43601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circleci: init at 0.0.4705-deba4df
+Date: Mon, 16 Jul 2018 10:52:07 +0000
+Message-ID: <43608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43601#issuecomment-405210348
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43608
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43601&attempt_id=f6850bb0-0bd7-4fd6-90d1-60dae3b5dbc9)
+###### Motivation for this change
 
-Attempted: ffmpeg_4, ffmpeg-full
+use it for CircleCI
 
-Partial log (click to expand)
-```
-/nix/store/pxi2fhdr2ywjc3d4h9kbc5ac9qkki69d-ffmpeg-full-4.0.1/lib/libavdevice.58.3.100.dylib: fixing dylib
-/nix/store/pxi2fhdr2ywjc3d4h9kbc5ac9qkki69d-ffmpeg-full-4.0.1/lib/libavfilter.7.16.100.dylib: fixing dylib
-/nix/store/pxi2fhdr2ywjc3d4h9kbc5ac9qkki69d-ffmpeg-full-4.0.1/lib/libavformat.58.12.100.dylib: fixing dylib
-/nix/store/pxi2fhdr2ywjc3d4h9kbc5ac9qkki69d-ffmpeg-full-4.0.1/lib/libavresample.4.0.0.dylib: fixing dylib
-/nix/store/pxi2fhdr2ywjc3d4h9kbc5ac9qkki69d-ffmpeg-full-4.0.1/lib/libavutil.56.14.100.dylib: fixing dylib
-/nix/store/pxi2fhdr2ywjc3d4h9kbc5ac9qkki69d-ffmpeg-full-4.0.1/lib/libpostproc.55.1.100.dylib: fixing dylib
-/nix/store/pxi2fhdr2ywjc3d4h9kbc5ac9qkki69d-ffmpeg-full-4.0.1/lib/libswresample.3.1.100.dylib: fixing dylib
-/nix/store/pxi2fhdr2ywjc3d4h9kbc5ac9qkki69d-ffmpeg-full-4.0.1/lib/libswscale.5.1.100.dylib: fixing dylib
-/nix/store/6jbdsjs37nhxc78akaxc14rsf531kylw-ffmpeg-4.0.1-bin
-/nix/store/pxi2fhdr2ywjc3d4h9kbc5ac9qkki69d-ffmpeg-full-4.0.1
-```
+needs docker to be useful
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43608
+base-commit: 6c44deb181a816c2bcf287eada3155a6840f16b3
