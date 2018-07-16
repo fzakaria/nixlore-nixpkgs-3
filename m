@@ -1,24 +1,23 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: cleanup darwin bootstrapping
-Date: Mon, 16 Jul 2018 16:51:05 +0000
-Message-ID: <43561.rc202753452@nixpkgs.nixlore.dev>
-In-Reply-To: <43561.patch.93c34c761636@nixpkgs.nixlore.dev>
-References: <43561@nixpkgs.nixlore.dev> <43561.patch.93c34c761636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Feature/mingw fixes
+Date: Mon, 16 Jul 2018 16:54:35 +0000
+Message-ID: <43559.rc202754476@nixpkgs.nixlore.dev>
+In-Reply-To: <43559.patch.a7f208fc124f@nixpkgs.nixlore.dev>
+References: <43559@nixpkgs.nixlore.dev> <43559.patch.a7f208fc124f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43561#discussion_r202753452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#discussion_r202754476
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -188,7 +188,15 @@ in rec {
->    };
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -138,12 +138,12 @@ let
+>    buildFlagsString = optionalString (buildFlags != []) (" " + concatStringsSep " " buildFlags);
 >  
->    stage1 = prevStage: let
-> -    persistent = _: super: { python = super.python.override { configd = null; }; };
-> +    persistent = self: super: with prevStage; {
-> +      cmake = super.cmake.override {
+>    defaultConfigureFlags = [
+> -    "--verbose" "--prefix=$out" "--libdir=\\$prefix/lib/\\$compiler" "--libsubdir=\\$pkgid"
+> +    "--verbose" "--prefix=$out" "--libdir=\\$prefix/\\$compiler" "--libsubdir=\\$pkgid"
 
-Could you verify that this still works on cross? I can't remember the exact reason but we had to do ```super.buildPackages.cmake``` to avoid cross compilation issues.
+This seems weird. Is this a windows things?
