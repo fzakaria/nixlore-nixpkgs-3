@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: optionally build gnome-keyring and libsecret credential helpers
-Date: Mon, 16 Jul 2018 16:38:37 +0000
-Message-ID: <43616.c405308817@nixpkgs.nixlore.dev>
-In-Reply-To: <43616@nixpkgs.nixlore.dev>
-References: <43616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: cleanup darwin bootstrapping
+Date: Mon, 16 Jul 2018 16:51:05 +0000
+Message-ID: <43561.rc202753452@nixpkgs.nixlore.dev>
+In-Reply-To: <43561.patch.93c34c761636@nixpkgs.nixlore.dev>
+References: <43561@nixpkgs.nixlore.dev> <43561.patch.93c34c761636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43616#issuecomment-405308817
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43561#discussion_r202753452
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43616&attempt_id=6e12d857-e5fa-47c2-9e94-4ac1c2dee271)
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -188,7 +188,15 @@ in rec {
+>    };
+>  
+>    stage1 = prevStage: let
+> -    persistent = _: super: { python = super.python.override { configd = null; }; };
+> +    persistent = self: super: with prevStage; {
+> +      cmake = super.cmake.override {
 
-Attempted: git
-
-Partial log (click to expand)
-```
-All tests successful.
-Files=802, Tests=18597, 1700 wallclock secs (11.08 usr  2.23 sys + 670.09 cusr 855.41 csys = 1538.81 CPU)
-Result: PASS
-make clean-except-prove-cache
-make[2]: Entering directory '/build/git-2.17.1/t'
-rm -f -r 'trash directory'.* 'test-results'
-rm -f -r valgrind/bin
-make[2]: Leaving directory '/build/git-2.17.1/t'
-make[1]: Leaving directory '/build/git-2.17.1/t'
-/nix/store/yp4yarn6kwr4m79kvlk7f83ic2zrj3z3-git-2.17.1
-```
+Could you verify that this still works on cross? I can't remember the exact reason but we had to do ```super.buildPackages.cmake``` to avoid cross compilation issues.
