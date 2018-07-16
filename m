@@ -1,52 +1,31 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackges.hypothesis, pythonPackages.pytest: simpify dependency cycle fix
-Date: Mon, 16 Jul 2018 17:24:23 +0000
-Message-ID: <43627.patch.acbee90e2bec@nixpkgs.nixlore.dev>
-In-Reply-To: <43627@nixpkgs.nixlore.dev>
-References: <43627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: update deps for 2.1.2
+Date: Mon, 16 Jul 2018 17:31:18 +0000
+Message-ID: <43620.c405324664@nixpkgs.nixlore.dev>
+In-Reply-To: <43620@nixpkgs.nixlore.dev>
+References: <43620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43627/commits/acbee90e2becd4aa90412094df55c7a629da1435
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43620#issuecomment-405324664
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hypothesis/default.nix | 2 +-
- pkgs/top-level/python-packages.nix                     | 7 ++-----
- 2 files changed, 3 insertions(+), 6 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43620&attempt_id=1bc6ad10-6bd3-44b5-9b00-6c0288d5bc40)
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index d5ee59ac2d92..83e369ec0fcd 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -20,9 +20,9 @@ buildPythonPackage rec {
-     sha256 = "063sn5m1966gvm3wrlxczdq4vw0r94h3nd9xpr94qxahpg2r4bpb";
-   };
- 
--  checkInputs = [ pytest pytest_xdist flaky mock ];
-   propagatedBuildInputs = [ attrs coverage ] ++ lib.optional (!isPy3k) [ enum34 ];
- 
-+  checkInputs = [ pytest pytest_xdist flaky mock ];
-   inherit doCheck;
- 
-   # https://github.com/DRMacIver/hypothesis/issues/300
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de4966ec9539..fd62c3adb949 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1923,11 +1923,8 @@ in {
-   pytest = self.pytest_36;
- 
-   pytest_36 = callPackage ../development/python-modules/pytest {
--    hypothesis = self.hypothesis.override {
--      # hypothesis requires pytest that causes dependency cycle
--      doCheck = false;
--      pytest = null;
--    };
-+    # hypothesis tests require pytest that causes dependency cycle
-+    hypothesis = self.hypothesis.override { doCheck = false; };
-   };
- 
-   # Needed for celery
+Attempted: vagrant
+
+Partial log (click to expand)
+```
+/nix/store/fw5yk3qgr2gr2n535lr6sixabrh8yg81-vagrant-2.1.2/lib/ruby/gems/2.4.0/gems/vagrant-2.1.2/bin/vagrant: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/i0kmp30s644ayglfzwchm2x1i5arwxjs-ruby-2.4.4/bin/ruby"
+/nix/store/fw5yk3qgr2gr2n535lr6sixabrh8yg81-vagrant-2.1.2/lib/ruby/gems/2.4.0/gems/vagrant-2.1.2/bin/vagrant.orig: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/i0kmp30s644ayglfzwchm2x1i5arwxjs-ruby-2.4.4/bin/ruby"
+/nix/store/fw5yk3qgr2gr2n535lr6sixabrh8yg81-vagrant-2.1.2/lib/ruby/gems/2.4.0/gems/vagrant-2.1.2/plugins/hosts/darwin/scripts/install_virtualbox.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fw5yk3qgr2gr2n535lr6sixabrh8yg81-vagrant-2.1.2/lib/ruby/gems/2.4.0/gems/vagrant-2.1.2/plugins/provisioners/salt/bootstrap-salt.sh: interpreter directive changed from "/bin/sh -" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/sh -"
+/nix/store/fw5yk3qgr2gr2n535lr6sixabrh8yg81-vagrant-2.1.2/lib/ruby/gems/2.4.0/gems/vagrant-2.1.2/scripts/sign.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fw5yk3qgr2gr2n535lr6sixabrh8yg81-vagrant-2.1.2/lib/ruby/gems/2.4.0/gems/vagrant-2.1.2/scripts/website_push_docs.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+/nix/store/fw5yk3qgr2gr2n535lr6sixabrh8yg81-vagrant-2.1.2/lib/ruby/gems/2.4.0/gems/vagrant-2.1.2/scripts/website_push_www.sh: interpreter directive changed from "/bin/bash" to "/nix/store/q2wqq1k20v8kc3vckapqf5nws30brnni-bash-4.4-p23/bin/bash"
+running install tests
+Vagrant smoke check passed
+/nix/store/fw5yk3qgr2gr2n535lr6sixabrh8yg81-vagrant-2.1.2
+```
