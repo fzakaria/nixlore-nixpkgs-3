@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] undervolt: init at 0.2.5
-Date: Mon, 16 Jul 2018 03:37:36 +0000
-Message-ID: <43597.c405142809@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jul 2018 03:37:38 +0000
+Message-ID: <43597.c405142812@nixpkgs.nixlore.dev>
 In-Reply-To: <43597@nixpkgs.nixlore.dev>
 References: <43597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43597#issuecomment-405142809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43597#issuecomment-405142812
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43597&attempt_id=8fb6db1e-f7ae-43bd-87ec-e8ed24a900bf)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43597&attempt_id=97946cff-2caf-4c8e-a135-55fabc12b537)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: undervolt
+Attempted: undervolt
 
 Partial log (click to expand)
 ```
+unconvert_rounded_offset (undervolt)
+Doctest: undervolt.unconvert_rounded_offset ... ok
+unpack_offset (undervolt)
+Doctest: undervolt.unpack_offset ... ok
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+OK
+/nix/store/ar5030qgxf5499mczpdcrrbagz7kkhd4-undervolt-0.2.5
 ```
