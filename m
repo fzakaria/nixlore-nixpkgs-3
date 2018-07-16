@@ -1,29 +1,31 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Duplicati service user
-Date: Mon, 16 Jul 2018 14:48:38 +0000
-Message-ID: <43615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cryptominisat: 5.0.1 -> 5.6.3, enable "full", run tests
+Date: Mon, 16 Jul 2018 15:09:44 +0000
+Message-ID: <43594.c405280123@nixpkgs.nixlore.dev>
+In-Reply-To: <43594@nixpkgs.nixlore.dev>
+References: <43594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43615
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43594#issuecomment-405280123
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43594&attempt_id=0296b002-4ac3-494d-87e4-fef176307bbe)
 
-Currently, the duplicati service runs with it's own user. As a backup program, it makes it quite useless to backup other user's data.
+Attempted: cryptominisat
 
-There seems to be some traction to implement a multi-users duplicati server. In the meanwhile, duplicati should run as a user service (systemd --user)
-
-If the current behavior _is_ the intended behavior, this should be aded to the documentation of the duplicati service. Something like
+Partial log (click to expand)
 ```
-Duplicati runs as it's own user. It will only be able to backup world-readable files.
+shrinking RPATHs of ELF executables and libraries in /nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3
+shrinking /nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3/bin/cryptominisat5_simple
+shrinking /nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3/bin/cryptominisat5
+shrinking /nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3/lib/libcryptominisat5.so.5.6
+shrinking /nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3/lib/python3.6/site-packages/pycryptosat.cpython-36m-x86_64-linux-gnu.so
+strip is /nix/store/4qvrxzxa535y8304mk195x50b6p9607d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3/lib  /nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3/bin 
+patching script interpreter paths in /nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3
+checking for references to /tmp/nix-build-cryptominisat-5.6.3.drv-0 in /nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3...
+/nix/store/n5jyfa6wvwwdbdk882bb4y60sgzwxcrx-cryptominisat-5.6.3
 ```
-
-Another option is to allow changing the user that runs the service, or run it as root (may no be such a perfect idea either...)
-
-/cc @nyanloutre
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43615
