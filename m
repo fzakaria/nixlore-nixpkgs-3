@@ -1,15 +1,37 @@
-From: "nickbeljaev" <nickbeljaev@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build octave with glpk
-Date: Mon, 16 Jul 2018 11:42:17 +0000
-Message-ID: <43585.closed.1531741337@nixpkgs.nixlore.dev>
-In-Reply-To: <43585@nixpkgs.nixlore.dev>
-References: <43585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Emacs package updates
+Date: Mon, 16 Jul 2018 12:07:52 +0000
+Message-ID: <43609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43585
-X-GitHub-Login: nickbeljaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43609
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+### Motivation
+
+All package sets are simultaneously updated to accommodate changes to
+package-build. Due to new restrictions in package-build, all packages using
+`melpaBuild` must now provide a recipe file, even those packages which are not
+included in upstream MELPA.
+
+### Testing
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43609
+base-commit: 23b2b490a1d295b8ae5d464731a3bef8408ac47e
