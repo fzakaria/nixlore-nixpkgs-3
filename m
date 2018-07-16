@@ -1,99 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-staging: a release set for the staging branch
-Date: Mon, 16 Jul 2018 16:07:38 +0000
-Message-ID: <43618.patch.0a77f5598895@nixpkgs.nixlore.dev>
-In-Reply-To: <43618@nixpkgs.nixlore.dev>
-References: <43618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: optionally build gnome-keyring and libsecret credential helpers
+Date: Mon, 16 Jul 2018 16:38:37 +0000
+Message-ID: <43616.c405308817@nixpkgs.nixlore.dev>
+In-Reply-To: <43616@nixpkgs.nixlore.dev>
+References: <43616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43618/commits/0a77f559889562da377ec46a7e1c7f84cd35dd31
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43616#issuecomment-405308817
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new `staging-next` branch tests all the packages that were tested on
-the previous `staging` branch. The `staging` branch will be reduced in
-size, and for that the following release set is created.
----
- pkgs/top-level/release-staging.nix | 71 ++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/top-level/release-staging.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43616&attempt_id=6e12d857-e5fa-47c2-9e94-4ac1c2dee271)
 
-diff --git a/pkgs/top-level/release-staging.nix b/pkgs/top-level/release-staging.nix
-new file mode 100644
-index 000000000000..d090408882ce
---- /dev/null
-+++ b/pkgs/top-level/release-staging.nix
-@@ -0,0 +1,71 @@
-+/*
-+A release file that builds few packages.
-+
-+The aim is to test the `staging` branch before it is merged into `staging-next` at which points more builds are run.
-+
-+*/
-+
-+
-+{ nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; }
-+, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" ]
-+}:
-+
-+with import ./release-lib.nix { inherit supportedSystems; };
-+
-+
-+(import ./release-small.nix {inherit nixpkgs; inherit supportedSystems;}) // (mapTestOn (rec {
-+
-+  # Some tools
-+  diffoscope = all;
-+  emacs = all;
-+  git = all;
-+  nox = all;
-+  vim = all;
-+
-+  llvm = all;
-+
-+  linuxPackages.kernel = linux;
-+
-+  ## Package sets - Here a certain package is chosen simply to test the package set logic
-+
-+  # Erlang
-+  erlang = all;
-+
-+  # Gnome 3
-+  gnome3.gnome-system-monitor = linux;
-+
-+  # Go
-+  go = all;
-+
-+  # Haskell
-+  ghc = all;
-+  pandoc = all;
-+
-+  # KDE
-+  systemsettings = linux;
-+
-+  # Perl
-+  exiftool = all;
-+
-+  # Python
-+  python2Packages.pytest = all;
-+  python3Packages.pytest = all;
-+
-+  # Node
-+  npm2nix = all;
-+
-+  # Rust
-+  cargo = all;
-+
-+  # Ocaml
-+  unison = all;
-+
-+  # Ruby
-+  bundix = all;
-+  bundler = all;
-+  ruby = all;
-+
-+  # Qt5
-+  calibre = all;
-+
-+}))
+Attempted: git
+
+Partial log (click to expand)
+```
+All tests successful.
+Files=802, Tests=18597, 1700 wallclock secs (11.08 usr  2.23 sys + 670.09 cusr 855.41 csys = 1538.81 CPU)
+Result: PASS
+make clean-except-prove-cache
+make[2]: Entering directory '/build/git-2.17.1/t'
+rm -f -r 'trash directory'.* 'test-results'
+rm -f -r valgrind/bin
+make[2]: Leaving directory '/build/git-2.17.1/t'
+make[1]: Leaving directory '/build/git-2.17.1/t'
+/nix/store/yp4yarn6kwr4m79kvlk7f83ic2zrj3z3-git-2.17.1
+```
