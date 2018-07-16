@@ -1,34 +1,27 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/display-managers: fix loading of module-x11-publish
-Date: Mon, 16 Jul 2018 12:58:50 +0000
-Message-ID: <43610.patch.b7ce7d5b3f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <43610@nixpkgs.nixlore.dev>
-References: <43610@nixpkgs.nixlore.dev>
+Subject: needs packaging: Eclipse Memory Analyzer
+Date: Mon, 16 Jul 2018 13:01:39 +0000
+Message-ID: <43611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43610/commits/b7ce7d5b3f3b2b95476afb39739f40d1f38f5e36
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43611
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-module-x11-publish is only provided by the pulseaudioFull package.
----
- nixos/modules/services/x11/display-managers/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Issue description
+Eclipse Memory Analyzer is missing from nixpkgs. 
+https://www.eclipse.org/mat/downloads.php
 
-diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index 43ed21c95fee..c934642db5ca 100644
---- a/nixos/modules/services/x11/display-managers/default.nix
-+++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -90,7 +90,9 @@ let
-         }
- 
-         # Publish access credentials in the root window.
--        ${config.hardware.pulseaudio.package.out}/bin/pactl load-module module-x11-publish "display=$DISPLAY"
-+        if ${config.hardware.pulseaudio.package.out}/bin/pulseaudio --dump-modules | grep module-x11-publish &> /dev/null; then
-+          ${config.hardware.pulseaudio.package.out}/bin/pactl load-module module-x11-publish "display=$DISPLAY"
-+        fi
-       ''}
- 
-       # Tell systemd about our $DISPLAY and $XAUTHORITY.
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.48, NixOS, 18.03.git.411cc55 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43611
