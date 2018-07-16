@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cryptominisat: 5.0.1 -> 5.6.3, enable "full", run tests
-Date: Mon, 16 Jul 2018 12:48:45 +0000
-Message-ID: <43594.c405236278@nixpkgs.nixlore.dev>
-In-Reply-To: <43594@nixpkgs.nixlore.dev>
-References: <43594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/display-managers: fix loading of module-x11-publish
+Date: Mon, 16 Jul 2018 12:58:49 +0000
+Message-ID: <43610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43594#issuecomment-405236278
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43610
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43594&attempt_id=7e77f0c5-f7e8-40d3-b112-3f1c33fe40e4)
+###### Motivation for this change
 
-Attempted: cryptominisat
+Fix #11970
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3
-shrinking /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/bin/cryptominisat5
-shrinking /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/bin/cryptominisat5_simple
-shrinking /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/lib/python3.6/site-packages/pycryptosat.cpython-36m-aarch64-linux-gnu.so
-shrinking /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/lib/libcryptominisat5.so.5.6
-strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/lib  /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/bin
-patching script interpreter paths in /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3
-checking for references to /build in /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3...
-/nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43610
+base-commit: 29387fbbe98c6ad0c554dd2ccfc81456b2ec5419
