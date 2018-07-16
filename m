@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 5.1.2 -> 5.1.3 (18.03)
-Date: Sun, 15 Jul 2018 23:24:19 +0000
-Message-ID: <43592.c405126102@nixpkgs.nixlore.dev>
-In-Reply-To: <43592@nixpkgs.nixlore.dev>
-References: <43592@nixpkgs.nixlore.dev>
+Subject: Go will include windows-only files when compiling
+Date: Mon, 16 Jul 2018 00:17:24 +0000
+Message-ID: <43593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43592#issuecomment-405126102
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43593
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43592&attempt_id=1c1fc2de-fb94-4723-9096-37fc9ca3f202)
+## Issue description
+Go will include windows-only files when compiling, and cause this error.
 
-Attempted: dbeaver
+```
+# github.com/bakape/hydron
+/nix/store/360zh9xvnqzvzvl567b43960fhgq90dw-go-1.10.3/share/go/pkg/tool/linux_amd64/link: running g++ failed: exit status 1
+/run/user/1000/go-link-113124839/000000.o: file not recognized: File format is ambiguous
+/run/user/1000/go-link-113124839/000000.o: matching formats: coff-x86-64 pe-x86-64
+collect2: error: ld returned 1 exit status
+```
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/15nscsmdj72innxpdsa1kac79c61q140-dbeaver-ce-5.1.3
-shrinking /nix/store/15nscsmdj72innxpdsa1kac79c61q140-dbeaver-ce-5.1.3/dbeaver/plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.1.551.v20171108-1834/eclipse_1630.so
-shrinking /nix/store/15nscsmdj72innxpdsa1kac79c61q140-dbeaver-ce-5.1.3/dbeaver/dbeaver
-strip is /nix/store/k8b9hqv58dd1z0j4ikak24ykndcm91s6-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/15nscsmdj72innxpdsa1kac79c61q140-dbeaver-ce-5.1.3/bin
-patching script interpreter paths in /nix/store/15nscsmdj72innxpdsa1kac79c61q140-dbeaver-ce-5.1.3
-checking for references to /build in /nix/store/15nscsmdj72innxpdsa1kac79c61q140-dbeaver-ce-5.1.3...
-/nix/store/15nscsmdj72innxpdsa1kac79c61q140-dbeaver-ce-5.1.3
-```
+I have tested on another OS to ensure it wasn't the repo's problem, but instead this is Nix, or Nix's go expression that's the problem. Go will include a windows-only binary icon, and that will cause the above error.
+
+### Steps to reproduce
+`go get github.com/bakape/hydron`
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.17.5, NixOS, 18.09pre145679.dae9cf6106d (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.09pre145679.dae9cf6106d, nixpkgs-18.09pre146127.98792fe3515"`
+ - channels(okina): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43593
