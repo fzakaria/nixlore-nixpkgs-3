@@ -1,19 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.parsy: init at 1.2.0
-Date: Mon, 16 Jul 2018 18:53:33 +0000
-Message-ID: <43631.r137548008@nixpkgs.nixlore.dev>
-In-Reply-To: <43631@nixpkgs.nixlore.dev>
-References: <43631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Feature/mingw fixes
+Date: Mon, 16 Jul 2018 18:53:50 +0000
+Message-ID: <43559.rc202786547@nixpkgs.nixlore.dev>
+In-Reply-To: <43559.patch.a7f208fc124f@nixpkgs.nixlore.dev>
+References: <43559@nixpkgs.nixlore.dev> <43559.patch.a7f208fc124f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43631#pullrequestreview-137548008
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#discussion_r202786547
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -138,12 +138,12 @@ let
+> [...]
+> -    "--verbose" "--prefix=$out" "--libdir=\\$prefix/lib/\\$compiler" "--libsubdir=\\$pkgid"
+> +    "--verbose" "--prefix=$out" "--libdir=\\$prefix/\\$compiler" "--libsubdir=\\$pkgid"
+>      (optionalString enableSeparateDataOutput "--datadir=$data/share/${ghc.name}")
+>      (optionalString enableSeparateDocOutput "--docdir=${docdir "$doc"}")
+>      "--with-gcc=$CC" # Clang won't work without that extra information.
+>      "--package-db=$packageConfDir"
+> -    (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.name}/${pname}-${version}")
+> +    (optionalString (enableSharedExecutables && stdenv.isLinux) "--ghc-option=-optl=-Wl,-rpath=$out/${ghc.name}/${pname}-${version}")
 
-Looks good. Just a small change is needed.
-
-By the way, interesting library. A while ago I had to write a parser and used [`lark`](https://github.com/lark-parser/lark) for it. It took some time for me to grasp how it worked, but after that it was pleasant to work with.
+What is the purpose of this change?
