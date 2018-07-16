@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] idris: Recurse into attrs, fix build and remove unneeded overrides
-Date: Mon, 16 Jul 2018 18:38:54 +0000
-Message-ID: <43444.merged.1531766334@nixpkgs.nixlore.dev>
-In-Reply-To: <43444@nixpkgs.nixlore.dev>
-References: <43444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchpatch: quote excludes
+Date: Mon, 16 Jul 2018 19:06:42 +0000
+Message-ID: <43538.c405348348@nixpkgs.nixlore.dev>
+In-Reply-To: <43538@nixpkgs.nixlore.dev>
+References: <43538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43444
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43538#issuecomment-405348348
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a32dafd05e5acb8c0c5cfa81a6be0958e06623c.
+The ability to revert a patch sounds natural, though it seems rarely useful in nixpkgs to me.
