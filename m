@@ -1,27 +1,20 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurobi: init at 8.0.1
-Date: Mon, 16 Jul 2018 06:28:22 +0000
-Message-ID: <43543.rc202581391@nixpkgs.nixlore.dev>
-In-Reply-To: <43543.rc202526989@nixpkgs.nixlore.dev>
-References: <43543@nixpkgs.nixlore.dev> <43543.rc202526989@nixpkgs.nixlore.dev>
+Subject: Re: firejail --help doesn't work
+Date: Mon, 16 Jul 2018 07:12:43 +0000
+Message-ID: <43487.c405164576@nixpkgs.nixlore.dev>
+In-Reply-To: <43487@nixpkgs.nixlore.dev>
+References: <43487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43543#discussion_r202581391
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43487#issuecomment-405164576
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/gurobi/default.nix b/pkgs/applications/science/math/gurobi/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    url = "http://packages.gurobi.com/${versions.majorMinor version}/gurobi${version}_linux64.tar.gz";
-> +    sha256 = "0y3lb0mngnyn7ql4s2n8qxnr1d2xcjdpdhpdjdxc4sc8f2w2ih18";
-> +  };
-> +
-> +  sourceRoot = "gurobi${builtins.replaceStrings ["."] [""] version}/linux64";
-> +
-> +  nativeBuildInputs = [ autoPatchelfHook ];
-> +  buildInputs = [ (python.withPackages (ps: [ ps.gurobipy ])) ];
+No, strace output:
 
-Yes, even then. Is there any disadvantage of using `python.withPackages`?
+```
+mkdir("/run/firejail/network")
+```
+There is also the same (as network) for `bandwidth`, `name`,  `x11`, etc.
