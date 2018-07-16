@@ -1,19 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: support musl-native!
-Date: Mon, 16 Jul 2018 06:22:26 +0000
-Message-ID: <43369.c405157687@nixpkgs.nixlore.dev>
-In-Reply-To: <43369@nixpkgs.nixlore.dev>
-References: <43369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurobi: init at 8.0.1
+Date: Mon, 16 Jul 2018 06:28:22 +0000
+Message-ID: <43543.rc202581391@nixpkgs.nixlore.dev>
+In-Reply-To: <43543.rc202526989@nixpkgs.nixlore.dev>
+References: <43543@nixpkgs.nixlore.dev> <43543.rc202526989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43369#issuecomment-405157687
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43543#discussion_r202581391
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fosskers Right now you have to build with musl.
+> diff --git a/pkgs/applications/science/math/gurobi/default.nix b/pkgs/applications/science/math/gurobi/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    url = "http://packages.gurobi.com/${versions.majorMinor version}/gurobi${version}_linux64.tar.gz";
+> +    sha256 = "0y3lb0mngnyn7ql4s2n8qxnr1d2xcjdpdhpdjdxc4sc8f2w2ih18";
+> +  };
+> +
+> +  sourceRoot = "gurobi${builtins.replaceStrings ["."] [""] version}/linux64";
+> +
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +  buildInputs = [ (python.withPackages (ps: [ ps.gurobipy ])) ];
 
-Try adding your executable here: https://github.com/nh2/static-haskell-nix/blob/627a8c5f86719531e1b1237aec4f5f85982cbd6c/survey/default.nix
-
-Instructions on https://github.com/nh2/static-haskell-nix/tree/627a8c5f86719531e1b1237aec4f5f85982cbd6c#building-arbitrary-packages
+Yes, even then. Is there any disadvantage of using `python.withPackages`?
