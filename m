@@ -1,32 +1,34 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "Eduard Bopp" <eduard.bopp@aepsil0n.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.parsy: init at 1.2.0
-Date: Mon, 16 Jul 2018 18:37:05 +0000
-Message-ID: <43631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add @aepsil0n
+Date: Mon, 16 Jul 2018 18:37:06 +0000
+Message-ID: <43631.patch.5a73564bafd3@nixpkgs.nixlore.dev>
+In-Reply-To: <43631@nixpkgs.nixlore.dev>
+References: <43631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43631/commits/5a73564bafd3eb9199ca75fb26ac273207dfdf2f
 X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43631
-base-commit: f2632f5c60f574d787fc5490efb3f43f9e6209b7
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c710f8dc3ea5..602cd5bdd94c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -93,6 +93,11 @@
+     github = "adolfogc";
+     name = "Adolfo E. García Castro";
+   };
++  aepsil0n = {
++    email = "eduard.bopp@aepsil0n.de";
++    github = "aepsil0n";
++    name = "Eduard Bopp";
++  };
+   aespinosa = {
+     email = "allan.espinosa@outlook.com";
+     github = "aespinosa";
