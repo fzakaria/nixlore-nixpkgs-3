@@ -1,15 +1,31 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bliss: fix header location
-Date: Mon, 16 Jul 2018 04:08:44 +0000
-Message-ID: <43170.c405145178@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jul 2018 04:09:05 +0000
+Message-ID: <43170.c405145204@nixpkgs.nixlore.dev>
 In-Reply-To: <43170@nixpkgs.nixlore.dev>
 References: <43170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43170#issuecomment-405145178
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43170#issuecomment-405145204
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bliss scipoptsuite
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43170&attempt_id=0048cb6d-5b9b-48db-b87c-df1f2b50b1a7)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: bliss, scipoptsuite
+
+Partial log (click to expand)
+```
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+Cannot nix-instantiate `scipoptsuite' because:
+error: attribute 'scipoptsuite' in selection path 'scipoptsuite' not found
+
+```
