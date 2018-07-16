@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Feature/mingw fixes
-Date: Mon, 16 Jul 2018 16:55:20 +0000
-Message-ID: <43559.rc202754713@nixpkgs.nixlore.dev>
-In-Reply-To: <43559.patch.e699a26e7c65@nixpkgs.nixlore.dev>
-References: <43559@nixpkgs.nixlore.dev> <43559.patch.e699a26e7c65@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jul 2018 16:55:36 +0000
+Message-ID: <43559.rc202754818@nixpkgs.nixlore.dev>
+In-Reply-To: <43559.rc202754713@nixpkgs.nixlore.dev>
+References: <43559@nixpkgs.nixlore.dev> <43559.rc202754713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#discussion_r202754713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#discussion_r202754818
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    INTEGER_LIBRARY = integer-simple
 > +    INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
 
-This is definitely a good change! This really confused me with cross-built always pulling in GMP but not ever using it (on android at least).
+(might be worth backporting too)
