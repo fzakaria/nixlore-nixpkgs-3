@@ -1,70 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] cryptominisat: try darwin fix
-Date: Mon, 16 Jul 2018 01:39:25 +0000
-Message-ID: <43594.patch.b75cc57aa9da@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] verbose testing to help track darwin failure
+Date: Mon, 16 Jul 2018 01:39:26 +0000
+Message-ID: <43594.patch.698f639690e2@nixpkgs.nixlore.dev>
 In-Reply-To: <43594@nixpkgs.nixlore.dev>
 References: <43594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43594/commits/b75cc57aa9da5d31e988da6f2528d6dd660166f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43594/commits/698f639690e2297e0113bd7a1965e9a1d987bfc1
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../logic/cryptominisat/darwin-rpath.patch    | 31 +++++++++++++++++++
- .../science/logic/cryptominisat/default.nix   |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/science/logic/cryptominisat/darwin-rpath.patch
+ pkgs/applications/science/logic/cryptominisat/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/logic/cryptominisat/darwin-rpath.patch b/pkgs/applications/science/logic/cryptominisat/darwin-rpath.patch
-new file mode 100644
-index 000000000000..45e9f04a1bd6
---- /dev/null
-+++ b/pkgs/applications/science/logic/cryptominisat/darwin-rpath.patch
-@@ -0,0 +1,31 @@
-+From fd3b19d39f064fb5ef5410c75981160d60812c23 Mon Sep 17 00:00:00 2001
-+From: Will Dietz <w@wdtz.org>
-+Date: Mon, 16 Jul 2018 07:55:09 -0500
-+Subject: [PATCH] CMakeLists.txt: darwin rpath touchup
-+
-+From minisat.
-+---
-+ CMakeLists.txt | 7 +++++++
-+ 1 file changed, 7 insertions(+)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 6712e87f..968a194b 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -46,6 +46,13 @@ if(POLICY CMP0026)
-+     cmake_policy(SET CMP0026 NEW)
-+ endif()
-+ 
-++# Reference specific library paths used during linking for install
-++if (POLICY CMP0042)
-++  # Enable `MACOSX_RPATH` by default.
-++  cmake_policy(SET CMP0042 NEW)
-++endif()
-++SET(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
-++
-+ # -----------------------------------------------------------------------------
-+ # Provide scripts dir for included cmakes to use
-+ # -----------------------------------------------------------------------------
-+-- 
-+2.18.0
-+
 diff --git a/pkgs/applications/science/logic/cryptominisat/default.nix b/pkgs/applications/science/logic/cryptominisat/default.nix
-index 9d80240d86f6..b066d41e7413 100644
+index b066d41e7413..fdd4598df7ad 100644
 --- a/pkgs/applications/science/logic/cryptominisat/default.nix
 +++ b/pkgs/applications/science/logic/cryptominisat/default.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ boost libzip sqlite python ncurses];
+   nativeBuildInputs = [ cmake lit ];
+ 
+-  cmakeFlags = [ "-DENABLE_TESTING=ON" ];
++  cmakeFlags = [ "-DENABLE_TESTING=ON" "-DLIT_ARGS=-vv" ];
  
    hardeningDisable = [ "fortify" ];
  
-+  patches = [ ./darwin-rpath.patch ];
-+
-   doCheck = true;
- 
-   checkPhase = ''
