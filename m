@@ -1,21 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP]: lightdm-web-greeter (3.0.0rc2)
-Date: Mon, 16 Jul 2018 19:39:26 +0000
-Message-ID: <43536.c405357512@nixpkgs.nixlore.dev>
-In-Reply-To: <43536@nixpkgs.nixlore.dev>
-References: <43536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Qt Creator to version 4.6.2
+Date: Mon, 16 Jul 2018 20:19:03 +0000
+Message-ID: <43537.c405368495@nixpkgs.nixlore.dev>
+In-Reply-To: <43537@nixpkgs.nixlore.dev>
+References: <43537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43536#issuecomment-405357512
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43537#issuecomment-405368495
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I was/am testing using this mess:
+That's just @GrahamcOfBorg's timeout because it took too long to build. It works just fine when I build and run it locally. Only thing left to do is fix the commit message :)
 
- * https://gist.github.com/samueldr/5b1532aff933b806664d25686c70ebab
-
-The `build.sh` will only work when cd-ed into the same directory.
-
-(Sharing here as a question was asked on #nixos.)
+I assume you tested the updated version a little better than me?
