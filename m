@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: Set a sensible strict action environment.
-Date: Mon, 16 Jul 2018 12:08:34 +0000
-Message-ID: <43530.c405226806@nixpkgs.nixlore.dev>
-In-Reply-To: <43530@nixpkgs.nixlore.dev>
-References: <43530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurobi: init at 8.0.1
+Date: Mon, 16 Jul 2018 12:33:44 +0000
+Message-ID: <43543.rc202665378@nixpkgs.nixlore.dev>
+In-Reply-To: <43543.rc202526989@nixpkgs.nixlore.dev>
+References: <43543@nixpkgs.nixlore.dev> <43543.rc202526989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43530#issuecomment-405226806
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43543#discussion_r202665378
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43530&attempt_id=d8247f73-9bfb-4d3c-8dc9-cbd9a9b1e9a3)
+> diff --git a/pkgs/applications/science/math/gurobi/default.nix b/pkgs/applications/science/math/gurobi/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    url = "http://packages.gurobi.com/${versions.majorMinor version}/gurobi${version}_linux64.tar.gz";
+> +    sha256 = "0y3lb0mngnyn7ql4s2n8qxnr1d2xcjdpdhpdjdxc4sc8f2w2ih18";
+> +  };
+> +
+> +  sourceRoot = "gurobi${builtins.replaceStrings ["."] [""] version}/linux64";
+> +
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +  buildInputs = [ (python.withPackages (ps: [ ps.gurobipy ])) ];
 
-Attempted: bazel
-
-Partial log (click to expand)
-```
-src/main/cpp/blaze_util_posix.cc: In function 'uint64_t blaze::AcquireLock(const string&, bool, bool, blaze::BlazeLock*)':
-src/main/cpp/blaze_util_posix.cc:667:3: warning: ignoring return value of 'int ftruncate(int, __off_t)', declared with attribute warn_unused_result [-Wunused-result]
-   (void) ftruncate(lockfd, 0);
-   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-src/main/cpp/blaze_util_posix.cc: At global scope:
-src/main/cpp/blaze_util_posix.cc:404:15: warning: 'std::__cxx11::string blaze::RunProgram(const string&, const std::vector<std::__cxx11::basic_string<char> >&)' defined but not used [-Wunused-function]
- static string RunProgram(const string& exe,
-               ^~~~~~~~~~
-building of ‘/nix/store/hbcq8a1nkqi509skcjdpck4di0cyn9n8-bazel-0.13.0.drv’ timed out after 1800 seconds
-error: build of ‘/nix/store/hbcq8a1nkqi509skcjdpck4di0cyn9n8-bazel-0.13.0.drv’ failed
-```
+Not that I know of, no.
