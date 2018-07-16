@@ -1,35 +1,15 @@
-From: "Udo Spallek" <udono@virtual-things.biz>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] trytond: 4.8.1 -> 4.8.2
-Date: Mon, 16 Jul 2018 08:25:08 +0000
-Message-ID: <43604.patch.23002dde7eda@nixpkgs.nixlore.dev>
-In-Reply-To: <43604@nixpkgs.nixlore.dev>
-References: <43604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg, ffmpeg-full: enable libvpx on Darwin
+Date: Mon, 16 Jul 2018 08:32:46 +0000
+Message-ID: <43601.c405179528@nixpkgs.nixlore.dev>
+In-Reply-To: <43601@nixpkgs.nixlore.dev>
+References: <43601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43604/commits/23002dde7edac221c053c7d693be40ea387d2615
-X-GitHub-Login: udono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43601#issuecomment-405179528
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/trytond/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/office/trytond/default.nix b/pkgs/applications/office/trytond/default.nix
-index d1b3cb1b1a17..20c8f87527b1 100644
---- a/pkgs/applications/office/trytond/default.nix
-+++ b/pkgs/applications/office/trytond/default.nix
-@@ -5,10 +5,10 @@ with stdenv.lib;
- 
- python2Packages.buildPythonApplication rec {
-   pname = "trytond";
--  version = "4.8.1";
-+  version = "4.8.2";
-   src = python2Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "8e72a24bdf2fd090c5e12ce5f73a00322e31519608b31db44d7bb76382078db9";
-+    sha256 = "ec5c419418517bf9f7d2af08b2bfd3bcc7526f6d6f07d122abf1699c728ae2a9";
-   };
- 
-   # Tells the tests which database to use
+@GrahamcOfBorg  eval
