@@ -1,75 +1,101 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mac: init at 4.11-u4-b5-s7
-Date: Mon, 16 Jul 2018 19:03:41 +0000
-Message-ID: <43634.patch.3d60ae61e7f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] split2flac: init at 122
+Date: Mon, 16 Jul 2018 19:03:42 +0000
+Message-ID: <43634.patch.8063e596d11b@nixpkgs.nixlore.dev>
 In-Reply-To: <43634@nixpkgs.nixlore.dev>
 References: <43634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43634/commits/3d60ae61e7f19522c609d74d761e9df3377f8514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43634/commits/8063e596d11b3f5d1551c130409dae6b2d6cbb50
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mac/default.nix | 36 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/mac/default.nix
+ .../applications/audio/split2flac/default.nix | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/applications/audio/split2flac/default.nix
 
-diff --git a/pkgs/development/libraries/mac/default.nix b/pkgs/development/libraries/mac/default.nix
+diff --git a/pkgs/applications/audio/split2flac/default.nix b/pkgs/applications/audio/split2flac/default.nix
 new file mode 100644
-index 000000000000..8a8a004a5e69
+index 000000000000..372e507ed0e9
 --- /dev/null
-+++ b/pkgs/development/libraries/mac/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchurl, fetchpatch, yasm }:
++++ b/pkgs/applications/audio/split2flac/default.nix
+@@ -0,0 +1,62 @@
++{ stdenv, fetchFromGitHub, makeWrapper
++, shntool, cuetools
++, flac, faac, mp4v2, wavpack, mac
++, imagemagick, libiconv, enca, lame, pythonPackages, vorbis-tools
++, aacgain, mp3gain, vorbisgain
++}:
 +
-+stdenv.mkDerivation rec {
-+  name = "mac-${version}";
-+  version = "4.11-u4-b5-s7";
++let
++  wrapSplit2flac =  format: ''
++    makeWrapper $out/bin/.split2flac-wrapped $out/bin/split2${format} \
++      --set SPLIT2FLAC_FORMAT ${format} \
++      --prefix PATH : ${stdenv.lib.makeBinPath [
++        shntool cuetools
++        flac faac mp4v2 wavpack mac
++        imagemagick libiconv enca lame pythonPackages.mutagen vorbis-tools
++        aacgain mp3gain vorbisgain
++      ]}
++  '';
 +
-+  src = fetchurl {
-+    url = "https://www.deb-multimedia.org/pool/main/m/monkeys-audio/monkeys-audio_${version}.orig.tar.gz";
-+    sha256 = "16i96cw5r3xbsivjigqp15vv32wa38k86mxq11qx1pzmpryqpqkk";
++in stdenv.mkDerivation rec {
++  name = "split2flac-${version}";
++  version = "122";
++
++  src = fetchFromGitHub {
++    owner = "ftrvxmtrx";
++    repo = "split2flac";
++    rev = version;
++    sha256 = "1a71amamip25hhqx7wwzfcl3d5snry9xsiha0kw73iq2m83r2k63";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      name = "mac-4.11.4.5.7-gcc6.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-sound/mac/files/mac-4.11.4.5.7-gcc6.patch?id=1bd4e0e30e4d8a8862217d7067323851b34c7fe4";
-+      sha256 = "093b8m8p8s6dmc62fc8vb4hlmjc2ncb4rdgc82g0a8gg6w5kcj8x";
-+    })
-+    (fetchpatch {
-+      name = "mac-4.11.4.5.7-output.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-sound/mac/files/mac-4.11.4.5.7-output.patch?id=1bd4e0e30e4d8a8862217d7067323851b34c7fe4";
-+      sha256 = "0njmwj6d9jqi4pz4fax02w37gk22vda0grszrs2nn97zzmjl36zk";
-+    })
-+  ];
++  dontBuild = true;
 +
-+  CXXFLAGS = "-DSHNTOOL";
++  nativeBuildInputs = [ makeWrapper ];
 +
-+  nativeBuildInputs = [ yasm ];
++  patchPhase = ''
++    substituteInPlace split2flac \
++      --replace 'FORMAT="''${0##*split2}"' 'FORMAT=''${SPLIT2FLAC_FORMAT:-flac}'
++  '';
++
++  installPhase = ''
++    mkdir -p $out/share/bash-completion/completions
++    cp split2flac-bash-completion.sh \
++      $out/share/bash-completion/completions/split2flac-bash-completion.sh
++
++    mkdir -p $out/bin
++    cp split2flac $out/bin/.split2flac-wrapped
++
++    ${wrapSplit2flac "flac"}
++    ${wrapSplit2flac "mp3"}
++    ${wrapSplit2flac "ogg"}
++    ${wrapSplit2flac "m4a"}
++    ${wrapSplit2flac "wav"}
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "APE codec and decompressor";
-+    homepage = http://www.deb-multimedia.org/dists/testing/main/binary-amd64/package/monkeys-audio.php;
-+    license = licenses.unfreeRedistributable;
-+    platforms = [ "x86_64-linux" ];
++    description = "Split flac/ape/wv/wav + cue sheet into separate tracks";
++    homepage = https://github.com/ftrvxmtrx/split2flac;
++    license = licenses.mit;
++    platforms = platforms.all;
 +    maintainers = with maintainers; [ jfrankenau ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e0e4bfd40435..6ed76a3a7139 100644
+index 6ed76a3a7139..0771c7998b0e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17119,6 +17119,8 @@ with pkgs;
+@@ -18201,6 +18201,8 @@ with pkgs;
  
-   lyx = libsForQt5.callPackage ../applications/misc/lyx { };
+   spideroak = callPackage ../applications/networking/spideroak { };
  
-+  mac = callPackage ../development/libraries/mac { };
++  split2flac = callPackage ../applications/audio/split2flac { };
 +
-   magic-wormhole = with python3Packages; toPythonApplication magic-wormhole;
- 
-   mail-notification = callPackage ../desktops/gnome-2/desktop/mail-notification {};
+   squishyball = callPackage ../applications/audio/squishyball {
+     ncurses = ncurses5;
+   };
