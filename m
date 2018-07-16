@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bazel: 0.13.0 -> 0.15.0
-Date: Mon, 16 Jul 2018 19:11:33 +0000
-Message-ID: <42735.c405349713@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jul 2018 19:15:17 +0000
+Message-ID: <42735.c405350738@nixpkgs.nixlore.dev>
 In-Reply-To: <42735@nixpkgs.nixlore.dev>
 References: <42735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42735#issuecomment-405349713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42735#issuecomment-405350738
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42735&attempt_id=bbc93d76-8421-41bd-9962-7a41ed89aaaa)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42735&attempt_id=006e13ad-8021-4fba-adab-6be11a608e23)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: bazel
+Attempted: bazel
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+./tools/test/collect_coverage.sh: interpreter directive changed from "/bin/bash -x" to "/nix/store/xain263p9gxvb4h2a3cy2836k872qcgx-bash/bin/bash -x"
+./tools/test/test-setup.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xain263p9gxvb4h2a3cy2836k872qcgx-bash/bin/bash"
+configuring
+no configure script, doing nothing
+building
+Building Bazel from scratch....../usr/bin/xcrun clang -fobjc-arc -framework CoreServices -framework Foundation -o /tmp/.bazel-30001/bazel_SgiPW7m3/archive/_embedded_binaries/xcode-locator tools/osx/xcode_locator.m
+xcode-select: error: no developer tools were found at '/Applications/Xcode.app', and no install could be requested (perhaps no UI is present), please install manually from 'developer.apple.com'.
+/nix/store/7amnc2662p390bgzj6c0snylj19vxmj2-stdenv-darwin/setup: line 1291: ./output/bazel: No such file or directory
+builder for '/nix/store/csjzj361w5rjf1ml0c3f2ilzb018hcip-bazel-0.15.1.drv' failed with exit code 127
+[31;1merror:[0m build of '/nix/store/csjzj361w5rjf1ml0c3f2ilzb018hcip-bazel-0.15.1.drv' failed
 ```
