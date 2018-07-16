@@ -1,15 +1,18 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: po-mode for Emacs is not installed with gettext
-Date: Wed, 11 Jul 2018 07:21:08 +0000
-Message-ID: <17466.c404070421@nixpkgs.nixlore.dev>
-In-Reply-To: <17466@nixpkgs.nixlore.dev>
-References: <17466@nixpkgs.nixlore.dev>
+Subject: Re: Unfree software is unintuitively hidden for new users
+Date: Mon, 16 Jul 2018 19:45:18 +0000
+Message-ID: <17126.c405359115@nixpkgs.nixlore.dev>
+In-Reply-To: <17126@nixpkgs.nixlore.dev>
+References: <17126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17466#issuecomment-404070421
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126#issuecomment-405359115
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michalrus Ah, then it shouldn’t be hard to put that into nixpkgs, right? Maybe change the kind of hacky `find` to a series of explicit `mv` operations, but other that that it looks sensible. You could also think about putting it into its own output, like `emacs` or `elisp` (I don’t know what’s the convention here, maybe grep your store for it).
+Spotted in the wild:
+
+ * https://old.reddit.com/r/NixOS/comments/8z87pe/nixos_on_prgmr_and_failing_to_learn_nix_pushcx/e2hrqq8/?context=3
+     * https://push.cx/2018/nixos
