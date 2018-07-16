@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] cryptominisat: 5.0.1 -> 5.6.3, enable "full", run tests
-Date: Mon, 16 Jul 2018 12:48:42 +0000
-Message-ID: <43594.c405236269@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jul 2018 12:48:45 +0000
+Message-ID: <43594.c405236278@nixpkgs.nixlore.dev>
 In-Reply-To: <43594@nixpkgs.nixlore.dev>
 References: <43594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43594#issuecomment-405236269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43594#issuecomment-405236278
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43594&attempt_id=8aadc3da-ef7c-4a72-b48d-b51beb927cf6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43594&attempt_id=7e77f0c5-f7e8-40d3-b112-3f1c33fe40e4)
 
 Attempted: cryptominisat
 
 Partial log (click to expand)
 ```
-96% tests passed, 1 tests failed out of 25
-
-Total Test time (real) =   2.76 sec
-
-The following tests FAILED:
-         23 - CNF (Failed)
-Errors while running CTest
-make: *** [Makefile:96: test] Error 8
-builder for '/nix/store/1my5x2kxkp9pz8ihywgiznp7dppz9qr2-cryptominisat-5.6.3.drv' failed with exit code 2
-[31;1merror:[0m build of '/nix/store/1my5x2kxkp9pz8ihywgiznp7dppz9qr2-cryptominisat-5.6.3.drv' failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3
+shrinking /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/bin/cryptominisat5
+shrinking /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/bin/cryptominisat5_simple
+shrinking /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/lib/python3.6/site-packages/pycryptosat.cpython-36m-aarch64-linux-gnu.so
+shrinking /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/lib/libcryptominisat5.so.5.6
+strip is /nix/store/0pjsgkxz0rp5baycq5sp2s72lrr5q9sg-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/lib  /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3/bin
+patching script interpreter paths in /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3
+checking for references to /build in /nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3...
+/nix/store/6dylgnaid8hn20vm3zjdgvsqvx74ifw4-cryptominisat-5.6.3
 ```
