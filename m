@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] networkmanager: enrich dispatcher PATH
-Date: Fri, 13 Jul 2018 03:41:22 +0000
-Message-ID: <39142.c404716755@nixpkgs.nixlore.dev>
-In-Reply-To: <39142@nixpkgs.nixlore.dev>
-References: <39142@nixpkgs.nixlore.dev>
+Subject: Re: meson: cc.find_library doesn't work
+Date: Mon, 16 Jul 2018 10:52:55 +0000
+Message-ID: <39547.c405211187@nixpkgs.nixlore.dev>
+In-Reply-To: <39547@nixpkgs.nixlore.dev>
+References: <39547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39142#issuecomment-404716755
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39547#issuecomment-405211187
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @peterhoeg @Mic92 for review
+It just might have been wrong library names: https://gitlab.gnome.org/GNOME/tracker-miners/commit/02497b42bab5ff4f2f5a9c956cec0057a2adc7e5 `tracker-miners` 2.0.5 build without manually setting `LIBRARY_PATH`.
