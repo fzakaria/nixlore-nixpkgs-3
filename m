@@ -1,34 +1,34 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/display-managers: fix loading of module-x11-publish
-Date: Mon, 16 Jul 2018 12:58:49 +0000
-Message-ID: <43610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/display-managers: fix loading of module-x11-publish
+Date: Mon, 16 Jul 2018 12:58:50 +0000
+Message-ID: <43610.patch.b7ce7d5b3f3b@nixpkgs.nixlore.dev>
+In-Reply-To: <43610@nixpkgs.nixlore.dev>
+References: <43610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43610/commits/b7ce7d5b3f3b2b95476afb39739f40d1f38f5e36
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #11970
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+module-x11-publish is only provided by the pulseaudioFull package.
 ---
+ nixos/modules/services/x11/display-managers/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43610
-base-commit: 29387fbbe98c6ad0c554dd2ccfc81456b2ec5419
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index 43ed21c95fee..c934642db5ca 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -90,7 +90,9 @@ let
+         }
+ 
+         # Publish access credentials in the root window.
+-        ${config.hardware.pulseaudio.package.out}/bin/pactl load-module module-x11-publish "display=$DISPLAY"
++        if ${config.hardware.pulseaudio.package.out}/bin/pulseaudio --dump-modules | grep module-x11-publish &> /dev/null; then
++          ${config.hardware.pulseaudio.package.out}/bin/pactl load-module module-x11-publish "display=$DISPLAY"
++        fi
+       ''}
+ 
+       # Tell systemd about our $DISPLAY and $XAUTHORITY.
