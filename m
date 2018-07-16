@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bazel: 0.13.0 -> 0.15.0
-Date: Mon, 16 Jul 2018 19:15:17 +0000
-Message-ID: <42735.c405350738@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jul 2018 19:26:29 +0000
+Message-ID: <42735.c405353860@nixpkgs.nixlore.dev>
 In-Reply-To: <42735@nixpkgs.nixlore.dev>
 References: <42735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42735#issuecomment-405350738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42735#issuecomment-405353860
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42735&attempt_id=006e13ad-8021-4fba-adab-6be11a608e23)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42735&attempt_id=97d88b07-c848-417c-879f-3e57eef785e4)
 
 Attempted: bazel
 
 Partial log (click to expand)
 ```
-./tools/test/collect_coverage.sh: interpreter directive changed from "/bin/bash -x" to "/nix/store/xain263p9gxvb4h2a3cy2836k872qcgx-bash/bin/bash -x"
-./tools/test/test-setup.sh: interpreter directive changed from "/bin/bash" to "/nix/store/xain263p9gxvb4h2a3cy2836k872qcgx-bash/bin/bash"
-configuring
-no configure script, doing nothing
-building
-Building Bazel from scratch....../usr/bin/xcrun clang -fobjc-arc -framework CoreServices -framework Foundation -o /tmp/.bazel-30001/bazel_SgiPW7m3/archive/_embedded_binaries/xcode-locator tools/osx/xcode_locator.m
-xcode-select: error: no developer tools were found at '/Applications/Xcode.app', and no install could be requested (perhaps no UI is present), please install manually from 'developer.apple.com'.
-/nix/store/7amnc2662p390bgzj6c0snylj19vxmj2-stdenv-darwin/setup: line 1291: ./output/bazel: No such file or directory
-builder for '/nix/store/csjzj361w5rjf1ml0c3f2ilzb018hcip-bazel-0.15.1.drv' failed with exit code 127
-[31;1merror:[0m build of '/nix/store/csjzj361w5rjf1ml0c3f2ilzb018hcip-bazel-0.15.1.drv' failed
+//examples/java-native/src/test/java/com/example/myproject:hello         PASSED in 0.2s
+
+Executed 2 out of 2 tests: 2 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+INFO: Build completed successfully, 22 total actions
+installing
+post-installation fixup
+patching script interpreter paths in /nix/store/zzvg2cql1pi00ickrdcidyg1bpf206r7-bazel-0.15.1
+checking for references to /tmp/.bazel-1000 in /nix/store/zzvg2cql1pi00ickrdcidyg1bpf206r7-bazel-0.15.1...
+/nix/store/zzvg2cql1pi00ickrdcidyg1bpf206r7-bazel-0.15.1
 ```
