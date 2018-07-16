@@ -1,33 +1,31 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.gi-gtk doesn't seem to build documentation for the generated bindings
-Date: Mon, 16 Jul 2018 20:17:05 +0000
-Message-ID: <43640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.60.0 -> 7.61.0
+Date: Mon, 16 Jul 2018 20:23:23 +0000
+Message-ID: <43639.c405369762@nixpkgs.nixlore.dev>
+In-Reply-To: <43639@nixpkgs.nixlore.dev>
+References: <43639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43640
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43639#issuecomment-405369762
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`haskellPackages.gi-gtk` doesn't seem to build documentation for the generated bindings.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43639&attempt_id=e4595a9c-4920-4d93-a0cd-326a0c91067d)
 
-Neither the store path of the package contains any .html files nor does `ghcWithHoogle` allow
-hoogle to pick up some function from the generated bindings.
+Attempted: curl
 
-### Steps to reproduce
-`nix-shell -p 'haskellPackages.ghcWithHoogle(p: [p.gi-gtk])'` and in the nix-shell start hoogle
-via `hoogle server` and search for example for gi-gtk. Nothing shows up.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.0.4, channels(root): "nixos-unstable-18.09pre145679.dae9cf6106d, nixos-18.03.132865.411cc559c05", channels(erwonix): "", channels(typetetris): "", nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs
-
-I tried with nixos-unstable.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43640
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/yl4rbpmwaz6aa7wp82wliass6z9qpks6-curl-7.61.0-man
+checking for references to /build in /nix/store/yl4rbpmwaz6aa7wp82wliass6z9qpks6-curl-7.61.0-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/kxlsydzylpfk3y6r887wbzgaj6p38nvs-curl-7.61.0-devdoc
+gzipping man pages under /nix/store/kxlsydzylpfk3y6r887wbzgaj6p38nvs-curl-7.61.0-devdoc/share/man/
+patching script interpreter paths in /nix/store/kxlsydzylpfk3y6r887wbzgaj6p38nvs-curl-7.61.0-devdoc
+checking for references to /build in /nix/store/kxlsydzylpfk3y6r887wbzgaj6p38nvs-curl-7.61.0-devdoc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/6lcv32ly2v5zy0cdbyc542rdpg2mngln-curl-7.61.0-debug
+patching script interpreter paths in /nix/store/6lcv32ly2v5zy0cdbyc542rdpg2mngln-curl-7.61.0-debug
+checking for references to /build in /nix/store/6lcv32ly2v5zy0cdbyc542rdpg2mngln-curl-7.61.0-debug...
+/nix/store/gihnz23599cdg3i95dls510viyzkv18c-curl-7.61.0-bin
+```
