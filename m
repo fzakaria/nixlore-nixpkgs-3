@@ -1,27 +1,27 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: needs packaging: Eclipse Memory Analyzer
-Date: Mon, 16 Jul 2018 13:01:39 +0000
-Message-ID: <43611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undervolt: init at 0.2.5
+Date: Mon, 16 Jul 2018 13:09:24 +0000
+Message-ID: <43597.rc202675395@nixpkgs.nixlore.dev>
+In-Reply-To: <43597.rc202569266@nixpkgs.nixlore.dev>
+References: <43597@nixpkgs.nixlore.dev> <43597.rc202569266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43611
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43597#discussion_r202675395
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Eclipse Memory Analyzer is missing from nixpkgs. 
-https://www.eclipse.org/mat/downloads.php
+> diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +            ExecStart = ''
+> +              ${pkgs.undervolt}/bin/undervolt --core ${toString cfg.core} --cache ${toString cfg.cache} --analogio ${toString cfg.analogio} --uncore ${toString cfg.uncore} --gpu ${toString cfg.gpu}
+> +            '';
+> +          };
+> +          wantedBy = [
+> +            "suspend.target"
+> +            "hibernate.target"
+> +            "hybrid-sleep.target"
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.48, NixOS, 18.03.git.411cc55 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43611
+Moved cfg under `powerManagement` while also using `powerManagement.powerUpCommands`.
