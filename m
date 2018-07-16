@@ -1,27 +1,31 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undervolt: init at 0.2.5
-Date: Mon, 16 Jul 2018 13:09:24 +0000
-Message-ID: <43597.rc202675395@nixpkgs.nixlore.dev>
-In-Reply-To: <43597.rc202569266@nixpkgs.nixlore.dev>
-References: <43597@nixpkgs.nixlore.dev> <43597.rc202569266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: build and install macOS App Bundle
+Date: Mon, 16 Jul 2018 13:10:06 +0000
+Message-ID: <43612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43597#discussion_r202675395
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43612
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +            ExecStart = ''
-> +              ${pkgs.undervolt}/bin/undervolt --core ${toString cfg.core} --cache ${toString cfg.cache} --analogio ${toString cfg.analogio} --uncore ${toString cfg.uncore} --gpu ${toString cfg.gpu}
-> +            '';
-> +          };
-> +          wantedBy = [
-> +            "suspend.target"
-> +            "hibernate.target"
-> +            "hybrid-sleep.target"
+###### Things done
 
-Moved cfg under `powerManagement` while also using `powerManagement.powerUpCommands`.
+- [x] Tested without using sandboxing on macOS
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43612
+base-commit: cb4263a7a8a70af53aad181ad13c37485cab65e6
