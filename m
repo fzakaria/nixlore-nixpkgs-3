@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospike: init at 4.2.0.4
-Date: Mon, 16 Jul 2018 04:21:48 +0000
-Message-ID: <43428.merged.1531714908@nixpkgs.nixlore.dev>
-In-Reply-To: <43428@nixpkgs.nixlore.dev>
-References: <43428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bazel: test a real-world workspace that uses rules_go and rules_nodejs
+Date: Mon, 16 Jul 2018 06:15:27 +0000
+Message-ID: <43507.c405156924@nixpkgs.nixlore.dev>
+In-Reply-To: <43507@nixpkgs.nixlore.dev>
+References: <43507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43428
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43507#issuecomment-405156924
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd2448b2e6ec49808bb3a92e7ad99ac8318bb8e5.
+I'm going to close this for now and focus on getting the test pass, I'll re-open once I have it working.
