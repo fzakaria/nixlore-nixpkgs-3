@@ -1,31 +1,54 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-4.07: 4.07.0+rc1 -> 4.07.0
-Date: Mon, 16 Jul 2018 19:12:14 +0000
-Message-ID: <43635.c405349888@nixpkgs.nixlore.dev>
-In-Reply-To: <43635@nixpkgs.nixlore.dev>
-References: <43635@nixpkgs.nixlore.dev>
+Subject: <nixpkgs-overlays> fails when it points to a file.
+Date: Mon, 16 Jul 2018 19:16:39 +0000
+Message-ID: <43636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43635#issuecomment-405349888
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43636
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43635&attempt_id=eca0919e-17f4-42a1-9419-bab54b2e1cee)
+## Issue description
+[Nixpkgs Manual](https://nixos.org/nixpkgs/manual/#sec-overlays-install) says that `<nixpkgs-overlays>` can point to a file, but this fails because nixpkgs fails to detect that a file is given and thus tries to open it as a directory.
 
-Attempted: ocaml-ng.ocamlPackages_latest.ocaml
+### Steps to reproduce
+```
+% touch /tmp/test.nix
+% nix eval -I nixpkgs-overlays=/tmp/test.nix  '(import <nixpkgs> {}).system'
+error: opening directory '/tmp/test.nix': Not a directory
+```
+Because the `isDir` test is not working well:
+```
+% nix eval -I nixpkgs-overlays=/tmp/test.nix '(<nixpkgs-overlays> + "/.")'
+/tmp/test.nix
+```
+The path is "simplified" and thus this is not `/tmp/test.nix/.`
+## Possible fix
+```
+diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+--- a/pkgs/top-level/impure.nix
++++ b/pkgs/top-level/impure.nix
+@@ -40,7 +40,7 @@ in
+   # collections of packages.  These collection of packages are part of the
+   # fix-point made by Nixpkgs.
+   overlays ? let
+-      isDir = path: pathExists (path + "/.");
++      isDir = path: pathExists (toPath path + "/.");
+       pathOverlays = try <nixpkgs-overlays> "";
+       homeOverlaysFile = homeDir + "/.config/nixpkgs/overlays.nix";
+       homeOverlaysDir = homeDir + "/.config/nixpkgs/overlays";
+```
+## Technical details
+`nix-shell -p nix-info --run "nix-info -m"`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.9.0-6-amd64, Debian GNU/Linux, 9 (stretch)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(julm): `"nixos-1803-18.03.132865.411cc559c05, nixpkgs-18.03"`
+ - nixpkgs: `/home/julm/.nix-defexpr/channels/nixpkgs`
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/private/tmp/nix-build-ocaml-4.07.0.drv-0/ocaml-4.07.0/tools'
-if test -f ocamlopt.opt -a -f flexdll/flexlink.opt ; then \
-  install -m u=rwx,g=rwx,o=rx \
-    flexdll/flexlink.opt "/nix/store/z9280ya68aj6c4xmrd0lf2fjr3bm0fk9-ocaml-4.07.0/bin/flexlink" ; \
-fi
-post-installation fixup
-moving /nix/store/z9280ya68aj6c4xmrd0lf2fjr3bm0fk9-ocaml-4.07.0/man to /nix/store/z9280ya68aj6c4xmrd0lf2fjr3bm0fk9-ocaml-4.07.0/share/man
-gzipping man pages under /nix/store/z9280ya68aj6c4xmrd0lf2fjr3bm0fk9-ocaml-4.07.0/share/man/
-patching script interpreter paths in /nix/store/z9280ya68aj6c4xmrd0lf2fjr3bm0fk9-ocaml-4.07.0
-/nix/store/z9280ya68aj6c4xmrd0lf2fjr3bm0fk9-ocaml-4.07.0
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43636
