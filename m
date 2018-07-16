@@ -1,31 +1,15 @@
-From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aerospike: fix ofborg eval
-Date: Mon, 16 Jul 2018 07:37:57 +0000
-Message-ID: <43603.patch.798a9fc560a7@nixpkgs.nixlore.dev>
-In-Reply-To: <43603@nixpkgs.nixlore.dev>
-References: <43603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: 8.6.1-alpha1 -> 8.6.1-alpha2
+Date: Mon, 16 Jul 2018 07:40:34 +0000
+Message-ID: <43602.merged.1531726834@nixpkgs.nixlore.dev>
+In-Reply-To: <43602@nixpkgs.nixlore.dev>
+References: <43602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43603/commits/798a9fc560a7f114a9f1f544345a6be7e40b10c9
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43602
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-s/maintainer/maintainers/
----
- pkgs/servers/nosql/aerospike/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/nosql/aerospike/default.nix b/pkgs/servers/nosql/aerospike/default.nix
-index 324513dead90..124daa4a5ccb 100644
---- a/pkgs/servers/nosql/aerospike/default.nix
-+++ b/pkgs/servers/nosql/aerospike/default.nix
-@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
-     license = licenses.agpl3;
-     #platforms = [ "x86_64-linux" ];  # breaks eval of nixos manual for aarch64
-     platforms = platforms.linux;
--    maintainer = with maintainers; [ kalbasit ];
-+    maintainers = with maintainers; [ kalbasit ];
-   };
- }
+Merged into master as 012eefa4f2c68686446e88c9171a07a5cc1be423.
