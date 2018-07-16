@@ -1,53 +1,105 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emacsPackagesNg: 2018-07-15 update
-Date: Mon, 16 Jul 2018 12:07:53 +0000
-Message-ID: <43609.patch.d3cea4860862@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] emacsPackagesNg.magit: find Git during build
+Date: Mon, 16 Jul 2018 12:07:54 +0000
+Message-ID: <43609.patch.a5f026f77855@nixpkgs.nixlore.dev>
 In-Reply-To: <43609@nixpkgs.nixlore.dev>
 References: <43609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43609/commits/d3cea4860862754d74f60a4332c24b646f1446c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43609/commits/a5f026f77855c6b2ea782e56b54544ad7095902a
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All package sets are simultaneously updated to accommodate changes to
-package-build. Due to new restrictions in package-build, all packages using
-`melpaBuild` must now provide a recipe file, even those packages which are not
-included in upstream MELPA.
 ---
- .../editors/emacs-modes/elpa-generated.nix    |   768 +-
- .../emacs-modes/filesets-plus/default.nix     |     2 +-
- .../emacs-modes/font-lock-plus/default.nix    |     2 +-
- .../editors/emacs-modes/header2/default.nix   |     2 +-
- .../editors/emacs-modes/hexrgb/default.nix    |     2 +-
- .../emacs-modes/lib-requires/default.nix      |     2 +-
- .../editors/emacs-modes/melpa-generated.nix   | 57454 +++++++++++-----
- .../emacs-modes/melpa-stable-generated.nix    | 27787 +++++---
- .../editors/emacs-modes/org-generated.nix     |    21 +-
- .../emacs-modes/thingatpt-plus/default.nix    |     2 +-
- pkgs/build-support/emacs/melpa.nix            |    85 +-
- pkgs/build-support/emacs/melpa2nix.el         |    38 +-
- pkgs/top-level/all-packages.nix               |     2 +-
- pkgs/top-level/emacs-packages.nix             |    77 +-
- 14 files changed, 58047 insertions(+), 28197 deletions(-)
+ .../editors/emacs-modes/melpa-packages.nix        | 15 ++++++++++-----
+ .../editors/emacs-modes/melpa-stable-packages.nix | 13 ++++++++++++-
+ pkgs/top-level/all-packages.nix                   |  3 ++-
+ pkgs/top-level/emacs-packages.nix                 |  2 +-
+ 4 files changed, 25 insertions(+), 8 deletions(-)
 
-[nixlore: this patch is 7121390 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/emacs-modes/elpa-generated.nix b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
-diff --git a/pkgs/applications/editors/emacs-modes/filesets-plus/default.nix b/pkgs/applications/editors/emacs-modes/filesets-plus/default.nix
-diff --git a/pkgs/applications/editors/emacs-modes/font-lock-plus/default.nix b/pkgs/applications/editors/emacs-modes/font-lock-plus/default.nix
-diff --git a/pkgs/applications/editors/emacs-modes/header2/default.nix b/pkgs/applications/editors/emacs-modes/header2/default.nix
-diff --git a/pkgs/applications/editors/emacs-modes/hexrgb/default.nix b/pkgs/applications/editors/emacs-modes/hexrgb/default.nix
-diff --git a/pkgs/applications/editors/emacs-modes/lib-requires/default.nix b/pkgs/applications/editors/emacs-modes/lib-requires/default.nix
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-generated.nix b/pkgs/applications/editors/emacs-modes/melpa-generated.nix
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix
-diff --git a/pkgs/applications/editors/emacs-modes/org-generated.nix b/pkgs/applications/editors/emacs-modes/org-generated.nix
-diff --git a/pkgs/applications/editors/emacs-modes/thingatpt-plus/default.nix b/pkgs/applications/editors/emacs-modes/thingatpt-plus/default.nix
-diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
-diff --git a/pkgs/build-support/emacs/melpa2nix.el b/pkgs/build-support/emacs/melpa2nix.el
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index c21db447e397..3d4321586515 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -124,11 +124,16 @@ self:
+       # upstream issue: missing file header
+       maxframe = markBroken super.maxframe;
+ 
+-      # version of magit-popup needs to match magit
+-      # https://github.com/magit/magit/issues/3286
+-      magit = super.magit.override {
+-        inherit (self.melpaPackages) magit-popup;
+-      };
++      magit =
++        (super.magit.override {
++          # version of magit-popup needs to match magit
++          # https://github.com/magit/magit/issues/3286
++          inherit (self.melpaPackages) magit-popup;
++        }).overrideAttrs (attrs: {
++          # searches for Git at build time
++          nativeBuildInputs =
++            (attrs.nativeBuildInputs or []) ++ [ external.git ];
++        });
+ 
+       # missing OCaml
+       merlin = markBroken super.merlin;
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+index 33473ecad3f0..bf0d50368972 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+@@ -13,7 +13,7 @@ To update the list of packages from MELPA,
+ 
+ */
+ 
+-{ lib }:
++{ lib, external }:
+ 
+ self:
+ 
+@@ -132,6 +132,17 @@ self:
+       # upstream issue: missing file header
+       maxframe = markBroken super.maxframe;
+ 
++      magit =
++        (super.magit.override {
++          # version of magit-popup needs to match magit
++          # https://github.com/magit/magit/issues/3286
++          inherit (self.melpaStablePackages) magit-popup;
++        }).overrideAttrs (attrs: {
++          # searches for Git at build time
++          nativeBuildInputs =
++            (attrs.nativeBuildInputs or []) ++ [ external.git ];
++        });
++
+       # missing OCaml
+       merlin = markBroken super.merlin;
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 46d0e93752f2..6bb369adb7ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15905,7 +15905,8 @@ with pkgs;
+     external = {
+       inherit (haskellPackages) ghc-mod structured-haskell-mode Agda hindent;
+       inherit (pythonPackages) elpy;
+-      inherit rtags libffi autoconf automake libpng zlib poppler pkgconfig w3m;
++      inherit
++        autoconf automake git libffi libpng pkgconfig poppler rtags w3m zlib;
+     };
+   };
+ 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d3cea4860862754d74f60a4332c24b646f1446c9.patch
+index 1d522f0e9e88..f6c992d5bd5f 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -50,7 +50,7 @@ let
+   };
+ 
+   melpaStablePackages = import ../applications/editors/emacs-modes/melpa-stable-packages.nix {
+-    inherit lib;
++    inherit external lib;
+   };
+ 
+   melpaPackages = import ../applications/editors/emacs-modes/melpa-packages.nix {
