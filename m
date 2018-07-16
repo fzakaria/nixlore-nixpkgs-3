@@ -1,65 +1,36 @@
-From: "Eduard Bopp" <eduard.bopp@aepsil0n.de>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.parsy: init at 1.2.0
-Date: Mon, 16 Jul 2018 18:37:07 +0000
-Message-ID: <43631.patch.2977fb19caba@nixpkgs.nixlore.dev>
-In-Reply-To: <43631@nixpkgs.nixlore.dev>
-References: <43631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: use wrapper for scripts and add mpris script
+Date: Mon, 16 Jul 2018 18:46:37 +0000
+Message-ID: <43632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43631/commits/2977fb19cabaaa1929f77fee7599459252a3849e
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43632
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/parsy/default.nix          | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/parsy/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/parsy/default.nix b/pkgs/development/python-modules/parsy/default.nix
-new file mode 100644
-index 000000000000..4183f30caad9
---- /dev/null
-+++ b/pkgs/development/python-modules/parsy/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "parsy";
-+  version = "1.2.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0mdqg07x5ybmbmj55x75gyhfcjrn7ml0cf3z0jwbskx845j31m6x";
-+  };
-+
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    py.test test/
-+  '';
-+
-+  disabled = pythonOlder "3.4";
-+
-+  meta = with lib; {
-+    homepage = https://github.com/python-parsy/parsy;
-+    description = "Easy-to-use parser combinators, for parsing in pure Python";
-+    license = [ licenses.mit ];
-+    maintainers = with maintainers; [ aepsil0n ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c7b0e838ae6b..253796324cbb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1882,6 +1882,8 @@ in {
-     '';
-   };
- 
-+  parsy = callPackage ../development/python-modules/parsy { };
-+
-   portpicker = callPackage ../development/python-modules/portpicker { };
- 
-   pkginfo = callPackage ../development/python-modules/pkginfo { };
+#14040 added the ability to use Lua scripts with mpv. mpv also supports C scripts/plugins which need to be compiled with libmpv. Thus loading C plugins is not possible by simply modifiying mpv's derivation. I've add a wrapper called `mpv-with-scripts` to solve this problem.
+
+@Profpatsch, could you have a look as the author of #14040?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43632
+base-commit: ecfafb87d6d15ccef213288d42f7d55ca3af3434
