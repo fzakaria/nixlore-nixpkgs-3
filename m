@@ -1,17 +1,22 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospike: init at 4.2.0.4
-Date: Mon, 16 Jul 2018 00:50:38 +0000
-Message-ID: <43428.c405130846@nixpkgs.nixlore.dev>
-In-Reply-To: <43428@nixpkgs.nixlore.dev>
-References: <43428@nixpkgs.nixlore.dev>
+Subject: Re: VLC media player 2.2.8 Vulnerable to Arbitrary Code Execution (CVE-2018-11529)
+Date: Mon, 16 Jul 2018 00:54:52 +0000
+Message-ID: <43307.c405131036@nixpkgs.nixlore.dev>
+In-Reply-To: <43307@nixpkgs.nixlore.dev>
+References: <43307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43428#issuecomment-405130846
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43307#issuecomment-405131036
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz done, PTAL.
+>       not. Backporting master, I have kept the Qt5 default which builds just
 
-BTW, why don't you always Squash merge PRs? It makes the master branch a lot cleaner.
+Sounds good to me.
+
+>       solution. (I could also have 2 commits, but I think they'd have to be
+>       built together anyway).
+
+Please have 2 separate commits even if they both need to be applied.
