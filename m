@@ -1,15 +1,15 @@
-From: "edmundnoble" <edmundnoble@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System mostly broken after nix-channel --update
-Date: Mon, 16 Jul 2018 01:45:34 +0000
-Message-ID: <42831.c405134280@nixpkgs.nixlore.dev>
-In-Reply-To: <42831@nixpkgs.nixlore.dev>
-References: <42831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel: 0.13.0 -> 0.15.0
+Date: Mon, 16 Jul 2018 09:23:35 +0000
+Message-ID: <42735.c405191477@nixpkgs.nixlore.dev>
+In-Reply-To: <42735@nixpkgs.nixlore.dev>
+References: <42735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42831#issuecomment-405134280
-X-GitHub-Login: edmundnoble
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42735#issuecomment-405191477
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, running this on a similar system that isn't a VirtualBox VM has resulted in packages actually being downloaded and installed, in what looks to be a successful update. Perhaps that's the problem.
+@GrahamcOfBorg build bazel
