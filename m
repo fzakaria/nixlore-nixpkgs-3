@@ -1,15 +1,23 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFS tests are broken
-Date: Mon, 16 Jul 2018 21:57:20 +0000
-Message-ID: <43473.c405394381@nixpkgs.nixlore.dev>
-In-Reply-To: <43473@nixpkgs.nixlore.dev>
-References: <43473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] haskell generic-builder: Use strictDeps always, take II
+Date: Mon, 16 Jul 2018 22:00:05 +0000
+Message-ID: <43498.rc202838480@nixpkgs.nixlore.dev>
+In-Reply-To: <43498.patch.4633af7049f8@nixpkgs.nixlore.dev>
+References: <43498@nixpkgs.nixlore.dev> <43498.patch.4633af7049f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-405394381
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43498#discussion_r202838480
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I have to do something special to be able to send mails to the kernel lists? Not sure why it would not show up in the archives...
+> diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
+> @@ -5,7 +5,7 @@
+>  # stripLen acts as the -p parameter when applying a patch.
+>  
+>  { lib, fetchurl, patchutils }:
+> -{ stripLen ? 0, extraPrefix ? null, excludes ? [], ... }@args:
+> +{ stripLen ? 0, extraPrefix ? null, excludes ? [], includes ? [], ... }@args:
+
+Can we leave this out and just merge #43538 first?
