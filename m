@@ -1,15 +1,15 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding Clang to the buildInputs breaks G++/GCC linkage step
-Date: Sun, 24 Jun 2018 12:23:31 +0000
-Message-ID: <29877.c399752826@nixpkgs.nixlore.dev>
-In-Reply-To: <29877@nixpkgs.nixlore.dev>
-References: <29877@nixpkgs.nixlore.dev>
+Subject: Re: mono50 doesn't include msbuild
+Date: Mon, 16 Jul 2018 21:14:46 +0000
+Message-ID: <29817.c405384315@nixpkgs.nixlore.dev>
+In-Reply-To: <29817@nixpkgs.nixlore.dev>
+References: <29817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29877#issuecomment-399752826
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29817#issuecomment-405384315
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ekmecic writes about this problem and that he has developed some workaround for it...
+This should really be fixed.
