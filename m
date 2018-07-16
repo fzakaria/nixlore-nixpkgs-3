@@ -1,12 +1,12 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pulseeffects: depend on hicolor-icon-theme
-Date: Mon, 16 Jul 2018 18:57:40 +0000
-Message-ID: <43633.patch.3d7916824ea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lightdm-gtk-greeter: depend on hicolor-icon-theme
+Date: Mon, 16 Jul 2018 18:57:41 +0000
+Message-ID: <43633.patch.10707eaf438d@nixpkgs.nixlore.dev>
 In-Reply-To: <43633@nixpkgs.nixlore.dev>
 References: <43633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43633/commits/3d7916824ea78eda67604d36fb7599ecb7c6b9f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43633/commits/10707eaf438daac876e8c481e658739c7f4517dc
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 This avoids conflicts on `share/icons/hicolor/icon-theme.cache`.
 ---
- pkgs/applications/audio/pulseeffects/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/display-managers/lightdm/gtk-greeter.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/pulseeffects/default.nix b/pkgs/applications/audio/pulseeffects/default.nix
-index 6a1237dd9b36..c9d4e5ccc5f8 100644
---- a/pkgs/applications/audio/pulseeffects/default.nix
-+++ b/pkgs/applications/audio/pulseeffects/default.nix
-@@ -27,6 +27,7 @@
- , zam-plugins
- , rubberband
- , mda_lv2
-+, hicolor-icon-theme
- }:
+diff --git a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+index 3227151ce21e..7ae854cee3cc 100644
+--- a/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
++++ b/pkgs/applications/display-managers/lightdm/gtk-greeter.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   };
  
- let
-@@ -75,6 +76,7 @@ in stdenv.mkDerivation rec {
-     boost
-     fftwFloat
-     zita-convolver
-+    hicolor-icon-theme
-   ];
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ lightdm exo intltool makeWrapper ]
++  buildInputs = [ lightdm exo intltool makeWrapper hicolor-icon-theme ]
+     ++ (if useGTK2 then [ gtk2 ] else [ gtk3 ]);
  
-   postPatch = ''
+   configureFlags = [
