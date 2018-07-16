@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchpatch: quote excludes
-Date: Mon, 16 Jul 2018 20:23:39 +0000
-Message-ID: <43538.c405369831@nixpkgs.nixlore.dev>
-In-Reply-To: <43538@nixpkgs.nixlore.dev>
-References: <43538@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_network-manager:_1.10.6_=E2=86=92_1.12.0?=
+Date: Mon, 16 Jul 2018 20:35:53 +0000
+Message-ID: <43087.c405373527@nixpkgs.nixlore.dev>
+In-Reply-To: <43087@nixpkgs.nixlore.dev>
+References: <43087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43538#issuecomment-405369831
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43087#issuecomment-405373527
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be useful if a bug was introduced by some commit and the commit isn't reversed yet upstream. I've needed that at least once for sage and ended up downloading & reversing the patch. But its not all that common.
+> Incredibly, the dialogue is displayed fine when nm-connection-editor is running. Opened an upstream issue https://gitlab.gnome.org/GNOME/network-manager-applet/issues/9
+
+Looks like this was fixed upstream? Would it make sense to pick this patch to address the issue (while waiting for next release)?
