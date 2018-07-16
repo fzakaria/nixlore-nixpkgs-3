@@ -1,25 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: simplify some dependency cycles
-Date: Mon, 16 Jul 2018 23:31:56 +0000
-Message-ID: <43627.c405412241@nixpkgs.nixlore.dev>
-In-Reply-To: <43627@nixpkgs.nixlore.dev>
-References: <43627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.60.0 -> 7.61.0
+Date: Mon, 16 Jul 2018 23:43:34 +0000
+Message-ID: <43639.c405414074@nixpkgs.nixlore.dev>
+In-Reply-To: <43639@nixpkgs.nixlore.dev>
+References: <43639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43627#issuecomment-405412241
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43639#issuecomment-405414074
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43627&attempt_id=0837f198-f653-46f4-8edd-180e95d20e4b)
-
-Attempted: libffi
-
-Partial log (click to expand)
-```
-these paths will be fetched (0.02 MiB download, 0.04 MiB unpacked):
-  /nix/store/9659ffz01appc8k4fw4bjdk4jckgl6bf-libffi-3.2.1
-copying path '/nix/store/9659ffz01appc8k4fw4bjdk4jckgl6bf-libffi-3.2.1' from 'https://cache.nixos.org'...
-/nix/store/9659ffz01appc8k4fw4bjdk4jckgl6bf-libffi-3.2.1
-```
+In my testing, no.  I don't think it's considered a "bug" (and so is unlikely to be fixed without some action on our part).
