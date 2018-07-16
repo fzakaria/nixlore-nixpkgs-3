@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_3: 5.3.4 -> 5.3.5
-Date: Mon, 16 Jul 2018 21:29:44 +0000
-Message-ID: <43643.c405388044@nixpkgs.nixlore.dev>
-In-Reply-To: <43643@nixpkgs.nixlore.dev>
-References: <43643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ksonnet: init at 0.11.0
+Date: Mon, 16 Jul 2018 21:33:51 +0000
+Message-ID: <43644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43643#issuecomment-405388044
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43644
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43643&attempt_id=abfcbe3a-16ac-4f82-81f8-fece4fb7a3c0)
+###### Motivation for this change
+This adds ksonnet like #42596, addressing the changes suggested there.
 
-Attempted: lua5_3
+/cc @nlewo
 
-Partial log (click to expand)
-```
-cd src && cp -d liblua.5.3.5.dylib /nix/store/i1spdy2yvhz4vhn0xxi7k313h2ccjahc-lua-5.3.5/lib
-cd doc && cp -d lua.1 luac.1 /nix/store/i1spdy2yvhz4vhn0xxi7k313h2ccjahc-lua-5.3.5/share/man/man1
-ln -s -f liblua.5.3.5.dylib /nix/store/i1spdy2yvhz4vhn0xxi7k313h2ccjahc-lua-5.3.5/lib/liblua.5.3.dylib
-ln -s -f liblua.5.3.dylib /nix/store/i1spdy2yvhz4vhn0xxi7k313h2ccjahc-lua-5.3.5/lib/liblua.dylib
-post-installation fixup
-gzipping man pages under /nix/store/i1spdy2yvhz4vhn0xxi7k313h2ccjahc-lua-5.3.5/share/man/
-strip is /nix/store/qvj6bdvy7vdaxi3my0nq8ghf14njh8wk-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i1spdy2yvhz4vhn0xxi7k313h2ccjahc-lua-5.3.5/lib  /nix/store/i1spdy2yvhz4vhn0xxi7k313h2ccjahc-lua-5.3.5/bin
-patching script interpreter paths in /nix/store/i1spdy2yvhz4vhn0xxi7k313h2ccjahc-lua-5.3.5
-/nix/store/i1spdy2yvhz4vhn0xxi7k313h2ccjahc-lua-5.3.5
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43644
+base-commit: c17decb15cf15fe8c007d1e5e88b935c95e4725c
