@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-4.07: 4.07.0+rc1 -> 4.07.0
-Date: Mon, 16 Jul 2018 19:28:48 +0000
-Message-ID: <43635.c405354514@nixpkgs.nixlore.dev>
-In-Reply-To: <43635@nixpkgs.nixlore.dev>
-References: <43635@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_linux-hardkernel:_4.14.47-139_->_4.14.55-146._Addit?= =?utf-8?q?ionally,_use_vendo=E2=80=A6?=
+Date: Mon, 16 Jul 2018 19:40:49 +0000
+Message-ID: <43637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43635#issuecomment-405354514
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43637
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43635&attempt_id=558b818f-e540-4400-9933-5e7109773275)
+…r defconfig.
 
-Attempted: ocaml-ng.ocamlPackages_latest.ocaml
+###### Motivation for this change
+Update this vendor kernel to the latest release, and adopt the defconfig provided by them.
 
-Partial log (click to expand)
-```
-gzipping man pages under /nix/store/964n9axv8vdpxr07mzqqqafqph5pjny3-ocaml-4.07.0/share/man/
-patching script interpreter paths in /nix/store/964n9axv8vdpxr07mzqqqafqph5pjny3-ocaml-4.07.0
-/nix/store/964n9axv8vdpxr07mzqqqafqph5pjny3-ocaml-4.07.0/bin/ocaml-instr-report: interpreter directive changed from "/bin/awk -f" to "/nix/store/5rj1qia77wm6j68dwf49a30s8qyr6rqs-gawk-4.2.1/bin/awk -f"
-/nix/store/964n9axv8vdpxr07mzqqqafqph5pjny3-ocaml-4.07.0/bin/ocaml-instr-graph: interpreter directive changed from "/bin/bash" to "/nix/store/p0vy17dp9jk2mvqsxsqnb14s3797lay7-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/964n9axv8vdpxr07mzqqqafqph5pjny3-ocaml-4.07.0...
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-/nix/store/964n9axv8vdpxr07mzqqqafqph5pjny3-ocaml-4.07.0
-```
+In order to make this build, I had to disable the `gator` module via `extraConfig`. The build error was of the form of not being able to find a header file related to the mali graphics driver. I've left in (commented out) my attempt to address the problem, but it doesn't work. I can provide more info if anyone is interested, and if anyone knows how to fix this properly, I'm all ears.
+
+In any case, disabling the building of `gator` seems to work fine, and I've had this kernel running on my HC1 for the last few days without incident.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43637
+base-commit: 2527218725ae613bf0cfcb1792afb646e182ac0d
