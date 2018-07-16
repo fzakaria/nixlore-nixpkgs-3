@@ -1,13 +1,13 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Libprefixed to multioutput/heimdal
-Date: Mon, 16 Jul 2018 00:01:27 +0000
-Message-ID: <42295.rc202559274@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jul 2018 00:12:26 +0000
+Message-ID: <42295.rc202559589@nixpkgs.nixlore.dev>
 In-Reply-To: <42295.rc196981363@nixpkgs.nixlore.dev>
 References: <42295@nixpkgs.nixlore.dev> <42295.rc196981363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42295#discussion_r202559274
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42295#discussion_r202559589
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    configureFlagsArray+=(
 > +      "--bindir=$out/bin" # Put binaries to $out, then move them to $bin,
 
-Sounds like the safest thing to do is to have both binaries and libraries in `$out` then.
+So could you find a time, and review/merge please?
