@@ -1,19 +1,32 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Feature/mingw fixes
-Date: Mon, 16 Jul 2018 19:57:54 +0000
-Message-ID: <43559.c405362617@nixpkgs.nixlore.dev>
-In-Reply-To: <43559@nixpkgs.nixlore.dev>
-References: <43559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: 7.60.0 -> 7.61.0
+Date: Mon, 16 Jul 2018 20:04:36 +0000
+Message-ID: <43639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#issuecomment-405362617
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43639
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer, @peti: yes it dropps the `$out/lib`. Having `$out/lib` means that for any haskell dependency it’s `$out/lib` folder will be added to `NIX_LDFLAGS`. This nix feature makes sense when there are `libXXX.ext` or similar libs in that folder and as such linking with `-lXXX` does automatically the right thing.
+https://curl.haxx.se/changes.html#7_61_0
 
-For Haskell libraries however that makes little sense. First of all there aren’t even any libraries on that directory to beging with. They are in a `ghc...` subdirecotry. Also when linking Haskell libraries you usually use tools that inspect and extract the proper library paths from the package db. Those tools will inject the correct `-L` and `-l` flags. Thus when linking Haskell libs you end up with an almost duplicate set of library search paths, half of which are useless.
+(including CVE-2018-0500 fix)
 
-Please also refer to the previous discussion here between @domenkozar and me.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43639
+base-commit: dca7b10fd52371548870f7a8aba90c39574ca89e
