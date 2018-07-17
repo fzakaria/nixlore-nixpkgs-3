@@ -1,15 +1,35 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.60.0 -> 7.61.0
-Date: Tue, 17 Jul 2018 12:20:42 +0000
-Message-ID: <43639.merged.1531830042@nixpkgs.nixlore.dev>
-In-Reply-To: <43639@nixpkgs.nixlore.dev>
-References: <43639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: 5.2.12 -> 5.2.14
+Date: Tue, 17 Jul 2018 12:37:00 +0000
+Message-ID: <43659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43639
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43659
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6075fa8d0c71549821d2a110b84b834048a880a8.
+###### Motivation for this change
+followup of #42934.
+
+/cc @xeji
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ x Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43659
+base-commit: c17decb15cf15fe8c007d1e5e88b935c95e4725c
