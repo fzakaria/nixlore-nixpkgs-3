@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hydron: init at 2018-07-11
-Date: Tue, 17 Jul 2018 00:00:51 +0000
-Message-ID: <43308.c405416817@nixpkgs.nixlore.dev>
-In-Reply-To: <43308@nixpkgs.nixlore.dev>
-References: <43308@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jul 2018 01:17:39 +0000
+Message-ID: <43308.rc202870756@nixpkgs.nixlore.dev>
+In-Reply-To: <43308.patch.38f2a3efbff4@nixpkgs.nixlore.dev>
+References: <43308@nixpkgs.nixlore.dev> <43308.patch.38f2a3efbff4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43308#issuecomment-405416817
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43308#discussion_r202870756
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil How does this look?
+> diff --git a/nixos/modules/services/web-servers/hydron.nix b/nixos/modules/services/web-servers/hydron.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +      type = types.path;
+> +      default = "/var/lib/hydron";
+> +      example = "/home/okina/hydron";
+> +      description = "Location where hydron runs and stores data.";
+> +    };
+> +
+> +    interval = mkOption {
+> +      type = types.string;
+
+Should be `types.str`
