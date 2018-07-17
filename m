@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: 5.2.12 -> 5.2.14
-Date: Tue, 17 Jul 2018 13:03:31 +0000
-Message-ID: <43659.c405574017@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jul 2018 13:03:38 +0000
+Message-ID: <43659.c405574057@nixpkgs.nixlore.dev>
 In-Reply-To: <43659@nixpkgs.nixlore.dev>
 References: <43659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43659#issuecomment-405574017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43659#issuecomment-405574057
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43659&attempt_id=5a74c633-b641-4174-ad06-9f0692f5028c)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43659&attempt_id=5e39c34d-0639-4869-9361-7bcc7049efc0)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: virtualbox
+The following builds were skipped because they don't evaluate on aarch64-linux: virtualbox
 
 Partial log (click to expand)
 ```
