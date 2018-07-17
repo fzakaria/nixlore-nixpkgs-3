@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "unixtools: link instead of copying"
-Date: Tue, 17 Jul 2018 18:11:08 +0000
-Message-ID: <43683.closed.1531851068@nixpkgs.nixlore.dev>
-In-Reply-To: <43683@nixpkgs.nixlore.dev>
-References: <43683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: add shellHook attribute
+Date: Tue, 17 Jul 2018 18:15:38 +0000
+Message-ID: <43657.r137956677@nixpkgs.nixlore.dev>
+In-Reply-To: <43657@nixpkgs.nixlore.dev>
+References: <43657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43683
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43657#pullrequestreview-137956677
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>
