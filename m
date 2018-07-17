@@ -1,39 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] busybox: 1.29.0 -> 1.29.1
-Date: Tue, 17 Jul 2018 01:42:20 +0000
-Message-ID: <43647.patch.583bd3aeb657@nixpkgs.nixlore.dev>
-In-Reply-To: <43647@nixpkgs.nixlore.dev>
-References: <43647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: 2.32 -> 2.32.1
+Date: Tue, 17 Jul 2018 01:45:15 +0000
+Message-ID: <43646.c405432787@nixpkgs.nixlore.dev>
+In-Reply-To: <43646@nixpkgs.nixlore.dev>
+References: <43646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43647/commits/583bd3aeb657101379afb88f42a0ebaafc67ff9a
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43646#issuecomment-405432787
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/busybox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43646&attempt_id=3fdf0326-0a8f-4565-9050-88992bb2ad11)
 
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index 06a2d4301596..e9f5f127dd39 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -33,14 +33,14 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  name = "busybox-1.29.0";
-+  name = "busybox-1.29.1";
- 
-   # Note to whoever is updating busybox: please verify that:
-   # nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
-   # still builds after the update.
-   src = fetchurl {
-     url = "https://busybox.net/downloads/${name}.tar.bz2";
--    sha256 = "10hccqprhr1mwkqc9i3kny44mb6sdmv9hl63wx20cr5yy095c4f8";
-+    sha256 = "1hqlr5b3bsyb6avadz1z4za6pyl32r1krnpcpwwqilhnx8q0f9gw";
-   };
- 
-   hardeningDisable = [ "format" ] ++ lib.optionals enableStatic [ "fortify" ];
+Attempted: utillinux
+
+Partial log (click to expand)
+```
+post-installation fixup
+strip is /nix/store/dxxdqfr7r420ib47npzb1yiwwdac0rhj-Toolchains/XcodeDefault.xctoolchain/usr/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n4ygbspqyxm1xm51wvwgkskf9n2czvgp-text_cmds-osx-10.11.6/bin
+patching script interpreter paths in /nix/store/n4ygbspqyxm1xm51wvwgkskf9n2czvgp-text_cmds-osx-10.11.6
+building '/nix/store/3lxy08a5g8z9fi42m0dr7hjy89wk2hdd-umount-1003.1-2008.drv'...
+building '/nix/store/9zxp88030w0sc3ag8xh814glppssw77z-col-1003.1-2008.drv'...
+building '/nix/store/2av215lq6zfv3s0q2swvigx8zfjw0zsg-whereis-1003.1-2008.drv'...
+building '/nix/store/wvpxp1qw7qhshr7gsa2fba83961a990i-write-1003.1-2008.drv'...
+building '/nix/store/lf43g51cn0b1ma59y3a5y83wb1f3xqvx-utillinux-1003.1-2008.drv'...
+created 12 symlinks in user environment
+```
