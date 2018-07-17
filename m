@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scantailor-advanced: 1.0.15 -> 1.0.16
-Date: Tue, 17 Jul 2018 10:14:37 +0000
-Message-ID: <43653.rc202967501@nixpkgs.nixlore.dev>
-In-Reply-To: <43653.patch.48019ce0511b@nixpkgs.nixlore.dev>
-References: <43653@nixpkgs.nixlore.dev> <43653.patch.48019ce0511b@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jul 2018 10:15:31 +0000
+Message-ID: <43653.rc202967703@nixpkgs.nixlore.dev>
+In-Reply-To: <43653.rc202967501@nixpkgs.nixlore.dev>
+References: <43653@nixpkgs.nixlore.dev> <43653.rc202967501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43653#discussion_r202967501
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43653#discussion_r202967703
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -  desktopItem = makeDesktopItem {
 
-it now includes this file?
+Yes, it does.
