@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/thinkfan: use non-deprecated keywords in config file.
-Date: Sun, 15 Jul 2018 21:29:38 +0000
-Message-ID: <40768.r137278910@nixpkgs.nixlore.dev>
-In-Reply-To: <40768@nixpkgs.nixlore.dev>
-References: <40768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.synergy: Use graphical target (fixes #9468)
+Date: Tue, 17 Jul 2018 11:58:28 +0000
+Message-ID: <40747.rc202992884@nixpkgs.nixlore.dev>
+In-Reply-To: <40747.rc199829294@nixpkgs.nixlore.dev>
+References: <40747@nixpkgs.nixlore.dev> <40747.rc199829294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40768#pullrequestreview-137278910
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40747#discussion_r202992884
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/synergy.nix b/nixos/modules/services/misc/synergy.nix
+> @@ -83,20 +83,20 @@ in
+> [...]
+>          serviceConfig.ExecStart = ''${pkgs.synergy}/bin/synergyc -f ${optionalString (cfgC.screenName != "") "-n ${cfgC.screenName}"} ${cfgC.serverAddress}'';
+>          serviceConfig.Restart = "on-failure";
+>        };
+>      })
+>      (mkIf cfgS.enable {
+> -      systemd.services."synergy-server" = {
+> -        after = [ "network.target" ];
+> +      systemd.user.services."synergy-server" = {
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Alright then :D
