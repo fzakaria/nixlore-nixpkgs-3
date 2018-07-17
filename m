@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nanexcool" <nanexcool@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksonnet: init at 0.11.0
-Date: Tue, 17 Jul 2018 13:04:49 +0000
-Message-ID: <43644.c405574408@nixpkgs.nixlore.dev>
-In-Reply-To: <43644@nixpkgs.nixlore.dev>
-References: <43644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update maintainer-list.nix
+Date: Tue, 17 Jul 2018 13:05:10 +0000
+Message-ID: <43662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43644#issuecomment-405574408
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43662
+X-GitHub-Login: nanexcool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43644&attempt_id=a7b585c8-4ec8-4f75-8140-edd24a694da1)
+###### Motivation for this change
 
-Attempted: ksonnet
+Adding myself to the list of maintainers
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/j71gyc58hvfbid3r1pn25w9bpdlsivbg-ksonnet-0.11.0-bin
-shrinking /nix/store/j71gyc58hvfbid3r1pn25w9bpdlsivbg-ksonnet-0.11.0-bin/bin/ks
-shrinking /nix/store/j71gyc58hvfbid3r1pn25w9bpdlsivbg-ksonnet-0.11.0-bin/bin/generate
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j71gyc58hvfbid3r1pn25w9bpdlsivbg-ksonnet-0.11.0-bin/bin 
-patching script interpreter paths in /nix/store/j71gyc58hvfbid3r1pn25w9bpdlsivbg-ksonnet-0.11.0-bin
-checking for references to /tmp/nix-build-ksonnet-0.11.0.drv-0 in /nix/store/j71gyc58hvfbid3r1pn25w9bpdlsivbg-ksonnet-0.11.0-bin...
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-/nix/store/j71gyc58hvfbid3r1pn25w9bpdlsivbg-ksonnet-0.11.0-bin
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43662
+base-commit: 7682a1f0ec0a6e0c63f6456b9e956255af62ca58
