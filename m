@@ -1,15 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restarting containers is broken
-Date: Tue, 17 Jul 2018 14:29:54 +0000
-Message-ID: <43652.c405602494@nixpkgs.nixlore.dev>
-In-Reply-To: <43652@nixpkgs.nixlore.dev>
-References: <43652@nixpkgs.nixlore.dev>
+Subject: Re: add systemd unit boundBy option
+Date: Tue, 17 Jul 2018 14:30:47 +0000
+Message-ID: <43600.c405602807@nixpkgs.nixlore.dev>
+In-Reply-To: <43600@nixpkgs.nixlore.dev>
+References: <43600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43652#issuecomment-405602494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43600#issuecomment-405602807
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does ```machinectl stop container_name``` wait properly?
+Do you want to give a PR a go?
