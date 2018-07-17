@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sdcc, gputils: add gputils
-Date: Tue, 17 Jul 2018 15:37:12 +0000
-Message-ID: <43673.c405626974@nixpkgs.nixlore.dev>
-In-Reply-To: <43673@nixpkgs.nixlore.dev>
-References: <43673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openvpn: document how to import an external config
+Date: Tue, 17 Jul 2018 15:38:34 +0000
+Message-ID: <43676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43673#issuecomment-405626974
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43676
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43673&attempt_id=48d27368-6ad6-4e82-967b-04b8cda02f55)
+###### Rationale
+1. Increases ease of use when the config is already present as a file, which is a common case:
+     `configFile = ./foo.ovpn`
+     versus
+     `config = builtins.readFile ./foo.ovpn`
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: sdcc
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+2. Practical for building mutable services that allow changing the config without rebuilding NixOS:
+   `configFile = "/etc/my-mutable.ovpn"`
 
 
-```
+###### Things done
+
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43676
+base-commit: 65d209811a8886485c67e4b842f3a1e29b521da1
