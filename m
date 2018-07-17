@@ -1,19 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Feature/mingw fixes
-Date: Tue, 17 Jul 2018 07:08:42 +0000
-Message-ID: <43559.r137698442@nixpkgs.nixlore.dev>
-In-Reply-To: <43559@nixpkgs.nixlore.dev>
-References: <43559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-staging: a release set for the staging branch
+Date: Tue, 17 Jul 2018 07:08:58 +0000
+Message-ID: <43618.c405482303@nixpkgs.nixlore.dev>
+In-Reply-To: <43618@nixpkgs.nixlore.dev>
+References: <43618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#pullrequestreview-137698442
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43618#issuecomment-405482303
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> in the past few days I was thinking a bit about the nixos vs. nixpkgs split we have on Hydra. 
 
-IMHO, this  goes into the wrong direction. The right solution is not to list Haskell packages in `buildInputs` *at all*. They don't belong there because the generic builder has no clue how to use them anyway. Similarly, one could argue that C libraries required by the Haskell build mustn't be included in `buildInputs` either because it's imperative that Cabal finds them through explicitly configured search paths -- not through some magic `$NIX_XYZ` variables that don't exist outside of the Nix builder.
+I think it may be worthwhile to add several NixOS tests here as well, but that's harder due to the split.
 
-Arguably, `buildInputs` should be empty except for `build-tools` that can be discovered through `$PATH`.
+Also, I think we should test basic cross support cc @Ericson2314
