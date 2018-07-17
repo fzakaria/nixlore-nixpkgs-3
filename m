@@ -1,21 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: (re)add forceSystem
-Date: Tue, 17 Jul 2018 22:09:17 +0000
-Message-ID: <43669.c405744624@nixpkgs.nixlore.dev>
-In-Reply-To: <43669@nixpkgs.nixlore.dev>
-References: <43669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Feature/mingw fixes
+Date: Tue, 17 Jul 2018 22:10:51 +0000
+Message-ID: <43559.c405744935@nixpkgs.nixlore.dev>
+In-Reply-To: <43559@nixpkgs.nixlore.dev>
+References: <43559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43669#issuecomment-405744624
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#issuecomment-405744935
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops - yeah the recurseIntoAttrs was meant for a different branch.
+@peti this PR fixes several macos haskell packages in pragmatic way, without sacrificing much. It does not touch buildInputs, just renames paths.
 
-I think x86_64-linux is the only instance where we do support building on another system (i686-linux). Otherwise for forceSystem to work you would need remote builders setup or to luck out and get if from the cache. So we definitely don't want Nixpkgs users to have to rely on that. That creates too much of a situation where it works for one person at one time but breaks for everyone else at other times.
-
-I don't have any problem with people using something like this in their own configs but it's hard to separate the two out. I have opened #43692 that will make it a little easier to enforce this kind of thing. This would make it so that you can use the alias locally but on Hydra & OfBorg there will be an evaluation error.
-
-/cc @ericson2314
+While I agree there should be a discussion about how different haskell dependencies are handled and propagated, I'd prefer we either merge these or revert cross compilation fixes that got us here, to be able to build macos again.
