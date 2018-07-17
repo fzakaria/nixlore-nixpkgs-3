@@ -1,15 +1,23 @@
-From: "whereswaldon" <whereswaldon@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.7 fails to build on darwin
-Date: Tue, 17 Jul 2018 17:57:35 +0000
-Message-ID: <43619.closed.1531850255@nixpkgs.nixlore.dev>
-In-Reply-To: <43619@nixpkgs.nixlore.dev>
-References: <43619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add recurseOnHydra function
+Date: Tue, 17 Jul 2018 18:03:41 +0000
+Message-ID: <43670.rc203122912@nixpkgs.nixlore.dev>
+In-Reply-To: <43670.rc203106137@nixpkgs.nixlore.dev>
+References: <43670@nixpkgs.nixlore.dev> <43670.rc203106137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43619
-X-GitHub-Login: whereswaldon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43670#discussion_r203122912
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -45,7 +49,7 @@ with pkgs;
+>      by Hydra.
+>    '';
+>  
+> -  tests = recurseIntoAttrs (callPackages ../test {});
+> +  tests = callPackages ../test {};
+
+it definitively shouldn't be recursed for nix-env tho, nobody is going to want to install `cc-wrapper-test`. 😄
