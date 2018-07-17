@@ -1,15 +1,19 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sdcc, gputils: add gputils
-Date: Tue, 17 Jul 2018 16:03:55 +0000
-Message-ID: <43673.r137903291@nixpkgs.nixlore.dev>
-In-Reply-To: <43673@nixpkgs.nixlore.dev>
-References: <43673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keybase-gui: fix kbfs mount path check
+Date: Tue, 17 Jul 2018 16:04:22 +0000
+Message-ID: <43677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43673#pullrequestreview-137903291
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43677
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Non-free components in sdcc get compiled in when built with `gputils`. Do not merge yet.
+Backport fix from #40080 to release-18.03, for #31261 
+
+(cherry picked from commit b3c3df40074eaae2621cf6f15dacdae308f51fb2)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43677
+base-commit: be11b88b92869f10a354d9d5200b057436d84853
