@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esptool: 2.4.1 -> 2.5.0
-Date: Tue, 17 Jul 2018 13:26:17 +0000
-Message-ID: <43663.c405580982@nixpkgs.nixlore.dev>
-In-Reply-To: <43663@nixpkgs.nixlore.dev>
-References: <43663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goBuildPackage: Add -x to the go build command if NIX_DEBUG >= 1
+Date: Tue, 17 Jul 2018 13:28:08 +0000
+Message-ID: <43664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43663#issuecomment-405580982
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43664
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43663&attempt_id=cd4a3432-1c04-49d9-924e-9ccc35874100)
+The -x go option prints all intermediate commands used by the Go
+compiler. For instance, this is pretty useful to debug Go LD_FLAGS
+because the used linker command is printed.
 
-Attempted: esptool
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-test_SECP256k1_5 (ecdsa.test_pyecdsa.RFC6979) ... ok
-test_SECP256k1_6 (ecdsa.test_pyecdsa.RFC6979) ... ok
-test_randrange (ecdsa.test_pyecdsa.Util) ... ok
-test_trytryagain (ecdsa.test_pyecdsa.Util) ... ok
+###### Things done
 
-----------------------------------------------------------------------
-Ran 47 tests in 52.356s
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-OK
-/nix/store/01sll89cl8l2n7na1zq8vxk1kidmsqwk-esptool-2.5.0
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43664
+base-commit: c0beb48fa7ca30be0bba228e66b9c1e9064c1742
