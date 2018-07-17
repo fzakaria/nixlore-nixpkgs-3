@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoPackage: add shellHook attribute
-Date: Tue, 17 Jul 2018 18:15:38 +0000
-Message-ID: <43657.r137956677@nixpkgs.nixlore.dev>
-In-Reply-To: <43657@nixpkgs.nixlore.dev>
-References: <43657@nixpkgs.nixlore.dev>
+Subject: Re: staging can't build any NixOS test VM's? (extra-utils references libidn2 unexpectedly?)
+Date: Tue, 17 Jul 2018 18:16:30 +0000
+Message-ID: <43650.c405677553@nixpkgs.nixlore.dev>
+In-Reply-To: <43650@nixpkgs.nixlore.dev>
+References: <43650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43657#pullrequestreview-137956677
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43650#issuecomment-405677553
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+I think merging master into staging did the trick, not sure which commit.  Looks good now! Thanks! :grin:
