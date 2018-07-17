@@ -1,29 +1,29 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] signal-desktop: use top-level gtk
-Date: Tue, 17 Jul 2018 16:25:10 +0000
-Message-ID: <43678.patch.ad29edf8e564@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] signal-desktop: 1.11.0 -> 1.12.0
+Date: Tue, 17 Jul 2018 16:25:11 +0000
+Message-ID: <43678.patch.0e4f91a43cb7@nixpkgs.nixlore.dev>
 In-Reply-To: <43678@nixpkgs.nixlore.dev>
 References: <43678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43678/commits/ad29edf8e564bbb79472871c753f05b11aecaa2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43678/commits/0e4f91a43cb71ebf0887666396b66bade706f082
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ac4be3052c7e78ed07cd6fc8e6150fec4c1db48)
+(cherry picked from commit 507d24a7def2bc16ee3034371c9851ef8ec8843a)
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 8258fa315dbc..b9c1c2a1db0a 100644
+index b9c1c2a1db0a..da862b715147 100644
 --- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, dpkg, gnome3, atk, cairo, pango, gdk_pixbuf, glib, freetype,
-+{ stdenv, lib, fetchurl, dpkg, gnome3, gtk2, atk, cairo, pango, gdk_pixbuf, glib, freetype,
+-{ stdenv, lib, fetchurl, dpkg, gnome3, gtk2, atk, cairo, pango, gdk_pixbuf, glib, freetype,
++{ stdenv, lib, fetchurl, dpkg, gnome3, gtk3, atk, cairo, pango, gdk_pixbuf, glib, freetype,
  fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr,
  libXcomposite, libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss,
  nspr, alsaLib, cups, expat, udev
@@ -31,8 +31,24 @@ index 8258fa315dbc..b9c1c2a1db0a 100644
      gdk_pixbuf
      glib
      gnome3.gconf
--    gnome3.gtk2
-+    gtk2
+-    gtk2
++    gtk3
      pango
      libX11
      libXScrnSaver
+@@ -40,13 +40,13 @@ in
+   stdenv.mkDerivation rec {
+     name = "signal-desktop-${version}";
+ 
+-    version = "1.11.0";
++    version = "1.12.0";
+ 
+     src =
+       if stdenv.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-          sha256 = "0s3qlzm7iy9qxca2hlh1hq0dnjr7y5wxad1ssqgmyhxsif0nqm96";
++          sha256 = "19c9pilx2qkpyqw3p167bfcizrpd4np5jxdcwqmpbcfibmrpmcsk";
+         }
+       else
+         throw "Signal for Desktop is not currently supported on ${stdenv.system}";
