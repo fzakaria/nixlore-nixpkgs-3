@@ -1,18 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.trezor: disable build
-Date: Tue, 17 Jul 2018 21:17:07 +0000
-Message-ID: <43694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.trezor: disable build
+Date: Tue, 17 Jul 2018 21:17:08 +0000
+Message-ID: <43694.patch.ab418335c2ca@nixpkgs.nixlore.dev>
+In-Reply-To: <43694@nixpkgs.nixlore.dev>
+References: <43694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43694/commits/ab418335c2ca73dd438d53d013fe39fa1f37ecce
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 It seems as recent versions of `trezor` don't work with python 2.x:
+
 ```
 /build/trezor-0.9.1/dist /build/trezor-0.9.1
 Processing ./trezor-0.9.1-py2-none-any.whl
@@ -20,21 +21,26 @@ trezor requires Python '>=3.3' but the running Python is 2.7.15
 builder for '/nix/store/aqyxki0ckanjk4r1f0an4kj1w4s3kk4f-python2.7-trezor-0.9.1.drv' failed with exit code 1
 cannot build derivation '/nix/store/gp4smkzc9r87lzajs17jnq4rh2ayc5q0-python2.7-keepkey-4.0.0.drv': 1 dependencies couldn't be built
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/trezor/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43694
-base-commit: 90223e4a4a60556e7b706c69480593557b8a2fb9
+diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+index 9a6a3c39eec1..0f96b100435a 100644
+--- a/pkgs/development/python-modules/trezor/default.nix
++++ b/pkgs/development/python-modules/trezor/default.nix
+@@ -1,11 +1,13 @@
+ { lib, fetchPypi, buildPythonPackage,
+-  protobuf, hidapi, ecdsa, mnemonic, requests, pyblake2, click, libusb1, rlp
++  protobuf, hidapi, ecdsa, mnemonic, requests, pyblake2, click, libusb1, rlp, isPy3k
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "trezor";
+   version = "0.9.1";
+ 
++  disabled = !isPy3k;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "a481191011bade98f1e9f1201e7c72a83945050657bbc90dc4ac32dc8b8b46a4";
