@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-staging: a release set for the staging branch
-Date: Tue, 17 Jul 2018 08:59:26 +0000
-Message-ID: <43618.c405511363@nixpkgs.nixlore.dev>
-In-Reply-To: <43618@nixpkgs.nixlore.dev>
-References: <43618@nixpkgs.nixlore.dev>
+Subject: bazel: builds twice, because cache is not shared
+Date: Tue, 17 Jul 2018 09:17:12 +0000
+Message-ID: <43654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43618#issuecomment-405511363
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43654
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I imagine to have all we care for aggregated in one `release.nix`, for _all_ platforms (which can be restricted via a parameter like now &ndash; useful for platform-specific channels/jobsets).  And a corresponding `release-small.nix` for "important" things (something like this PR).
+Currently (bazel `0.15.1`), it bootstraps (about 10–20 minutes on laptop hardware) and then the nix expression proceeds to build the bash completions, which start another complete build of the bazel project (same amount of targets, protobuf is rebuilt). This has lead to timeouts with ofborg.
+
+The build cache should be shared between the two builds, and the bash completions might also be done in a different derivation. This might be doable by specifying `--disk-cache` with a cache directory for both builds.
+
+Not very high priority for now. cc maintainer @mboes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43654
