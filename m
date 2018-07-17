@@ -1,17 +1,24 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydron: init at 2018-07-11
-Date: Tue, 17 Jul 2018 19:31:51 +0000
-Message-ID: <43308.c405700971@nixpkgs.nixlore.dev>
-In-Reply-To: <43308@nixpkgs.nixlore.dev>
-References: <43308@nixpkgs.nixlore.dev>
+Subject: Re: binutils and gcc manpages hidden by wrappers
+Date: Tue, 17 Jul 2018 19:35:39 +0000
+Message-ID: <43547.c405701974@nixpkgs.nixlore.dev>
+In-Reply-To: <43547@nixpkgs.nixlore.dev>
+References: <43547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43308#issuecomment-405700971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43547#issuecomment-405701974
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, but I mean, if I were to try out hydron, I'd first start the service, it would create the dataDir/images, and touch the once file (in your current implementation). And *then* I will put my 2000 files in there, it imports it via -f and is slow because of that.
+It seems to only propagate man pages via `propagated-user-env-packages`:
+https://github.com/NixOS/nixpkgs/blob/bf2a009380ab57f647f4c2e4cc531721aaa32847/pkgs/build-support/cc-wrapper/default.nix#L261-L269
 
-So this current solution certainly isn't very good. Why does it support 2 ways of doing that anyways (`import -f` and `import; fetch` seem to do the same)? If it's really the case that the user has to decide what to use based on amount of imports, maybe it would be best to choose one of them based on how many new files the import directory contains?
+This has the problem of only working when you actually install it into a profile, see https://github.com/NixOS/nixpkgs/issues/43049.
+
+The fix would be to add something like
+
+```bash
+ln -s ${cc.man}/share $man
+```
