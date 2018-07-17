@@ -1,63 +1,42 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] signal: s/xlibs/xorg/g (#36889)
-Date: Tue, 17 Jul 2018 16:25:08 +0000
-Message-ID: <43678.patch.58df45417a8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] signal-desktop: gnome2 cleanup (#41156)
+Date: Tue, 17 Jul 2018 16:25:09 +0000
+Message-ID: <43678.patch.5d27cfc817d0@nixpkgs.nixlore.dev>
 In-Reply-To: <43678@nixpkgs.nixlore.dev>
 References: <43678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43678/commits/58df45417a8bf4a51c5904b7aa31b9527bc914f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43678/commits/5d27cfc817d079459b612f6514ed8024e8033897
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7ec04712423d47148f98fe3c935c60d181af99c4)
-This isn't a real cherry pick, as I've only applied the changes
-affecting Signal (these changes are required to cherry-pick further
-commits) and customized the subject to avoid confusion.
+(cherry picked from commit e1b501a7f66f5b9ead02db1240da27fc2bb5c6f6)
 ---
- .../networking/instant-messengers/signal-desktop/beta.nix     | 4 ++--
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/beta.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/beta.nix
-index f8594af3f25f..7d6854460d63 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/beta.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/beta.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, dpkg, gnome2, atk, cairo, gdk_pixbuf, glib, freetype,
--fontconfig, dbus, libX11, xlibs, libXi, libXcursor, libXdamage, libXrandr,
-+fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr,
- libXcomposite, libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss,
- nspr, alsaLib, cups, expat, udev
- }:
-@@ -33,7 +33,7 @@ let
-     nss
-     stdenv.cc.cc
-     udev
--    xlibs.libxcb
-+    xorg.libxcb
-   ];
- 
- in
 diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 2ae6de09267f..ca13a8811763 100644
+index ca13a8811763..8258fa315dbc 100644
 --- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, dpkg, gnome2, atk, cairo, gdk_pixbuf, glib, freetype,
--fontconfig, dbus, libX11, xlibs, libXi, libXcursor, libXdamage, libXrandr,
-+fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr,
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, dpkg, gnome2, atk, cairo, gdk_pixbuf, glib, freetype,
++{ stdenv, lib, fetchurl, dpkg, gnome3, atk, cairo, pango, gdk_pixbuf, glib, freetype,
+ fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr,
  libXcomposite, libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss,
  nspr, alsaLib, cups, expat, udev
- }:
-@@ -33,7 +33,7 @@ let
-     nss
-     stdenv.cc.cc
-     udev
--    xlibs.libxcb
-+    xorg.libxcb
-   ];
- 
- in
+@@ -15,9 +15,9 @@ let
+     freetype
+     gdk_pixbuf
+     glib
+-    gnome2.GConf
+-    gnome2.gtk
+-    gnome2.pango
++    gnome3.gconf
++    gnome3.gtk2
++    pango
+     libX11
+     libXScrnSaver
+     libXcomposite
