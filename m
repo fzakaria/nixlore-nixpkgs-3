@@ -1,93 +1,31 @@
-From: "Matthew Bauer" <matthew.bauer@obsidian.systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] treewide: remove bad usages of recurseIntoAttrs
-Date: Tue, 17 Jul 2018 15:15:28 +0000
-Message-ID: <43670.patch.65758cef8e24@nixpkgs.nixlore.dev>
-In-Reply-To: <43670@nixpkgs.nixlore.dev>
-References: <43670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zimg: 2.7.4 -> 2.7.5
+Date: Tue, 17 Jul 2018 15:15:51 +0000
+Message-ID: <43668.c405619472@nixpkgs.nixlore.dev>
+In-Reply-To: <43668@nixpkgs.nixlore.dev>
+References: <43668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43670/commits/65758cef8e24428d7f461605e1e2beb1f0276e55
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43668#issuecomment-405619472
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These either had no effect or didn’t make sense in the context.
----
- nixos/modules/hardware/video/amdgpu-pro.nix | 3 +--
- pkgs/applications/kde/default.nix           | 2 +-
- pkgs/development/compilers/rust/default.nix | 4 ++--
- pkgs/os-specific/bsd/default.nix            | 4 ++--
- pkgs/top-level/all-packages.nix             | 2 +-
- 5 files changed, 7 insertions(+), 8 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43668&attempt_id=82715e83-ab75-43a1-b8a3-9a9b3a0c6a60)
 
-diff --git a/nixos/modules/hardware/video/amdgpu-pro.nix b/nixos/modules/hardware/video/amdgpu-pro.nix
-index 50af022b93c8..d6fb92113269 100644
---- a/nixos/modules/hardware/video/amdgpu-pro.nix
-+++ b/nixos/modules/hardware/video/amdgpu-pro.nix
-@@ -37,8 +37,7 @@ in
- 
-     boot.extraModulePackages = [ package ];
- 
--    boot.kernelPackages =
--      pkgs.recurseIntoAttrs (pkgs.linuxPackagesFor kernel);
-+    boot.kernelPackages = pkgs.linuxPackagesFor kernel;
- 
-     boot.blacklistedKernelModules = [ "radeon" ];
- 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 8f64c8849311..4c5c99f532b4 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -26,7 +26,7 @@ still shows most of the available features is in `./gwenview.nix`.
- */
- 
- {
--  stdenv, lib, libsForQt5, fetchurl, recurseIntoAttrs,
-+  stdenv, lib, libsForQt5, fetchurl,
-   plasma5, attica, phonon,
-   okteta
- }:
-diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-index d368c977f8f8..8d1e6edf45bb 100644
---- a/pkgs/development/compilers/rust/default.nix
-+++ b/pkgs/development/compilers/rust/default.nix
-@@ -1,11 +1,11 @@
--{ stdenv, callPackage, recurseIntoAttrs, makeRustPlatform, llvm, fetchurl
-+{ stdenv, callPackage, makeRustPlatform, llvm, fetchurl
- , targets ? []
- , targetToolchains ? []
- , targetPatches ? []
- }:
- 
- let
--  rustPlatform = recurseIntoAttrs (makeRustPlatform (callPackage ./bootstrap.nix {}));
-+  rustPlatform = makeRustPlatform (callPackage ./bootstrap.nix {});
-   version = "1.27.0";
-   cargoVersion = "1.27.0";
-   src = fetchurl {
-diff --git a/pkgs/os-specific/bsd/default.nix b/pkgs/os-specific/bsd/default.nix
-index a75c132b55a2..13159630cef8 100644
---- a/pkgs/os-specific/bsd/default.nix
-+++ b/pkgs/os-specific/bsd/default.nix
-@@ -1,5 +1,5 @@
--{ callPackages, recurseIntoAttrs }:
-+{ callPackages }:
- 
- rec {
--  netbsd = recurseIntoAttrs (callPackages ./netbsd {});
-+  netbsd = callPackages ./netbsd {};
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1559e0edb6c..07e5e1a55bea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16865,7 +16865,7 @@ with pkgs;
-     let
-       mkApplications = import ../applications/kde;
-       attrs = {
--        inherit stdenv lib libsForQt5 fetchurl recurseIntoAttrs;
-+        inherit stdenv lib libsForQt5 fetchurl;
-         inherit plasma5;
-         inherit attica phonon;
-         inherit okteta;
+Attempted: zimg
+
+Partial log (click to expand)
+```
+ /nix/store/4biv886kklq2jbx8ca23krwn66kcp53a-coreutils-8.29/bin/install -c -m 644 src/zimg/api/zimg.h src/zimg/api/zimg++.hpp '/nix/store/wkp49alqfhshq3jka5mrpc2qd378ldsx-zimg-2.7.5/include'
+ /nix/store/4biv886kklq2jbx8ca23krwn66kcp53a-coreutils-8.29/bin/mkdir -p '/nix/store/wkp49alqfhshq3jka5mrpc2qd378ldsx-zimg-2.7.5/lib/pkgconfig'
+ /nix/store/4biv886kklq2jbx8ca23krwn66kcp53a-coreutils-8.29/bin/install -c -m 644 zimg.pc '/nix/store/wkp49alqfhshq3jka5mrpc2qd378ldsx-zimg-2.7.5/lib/pkgconfig'
+make[2]: Leaving directory '/private/tmp/nix-build-zimg-2.7.5.drv-0/source'
+make[1]: Leaving directory '/private/tmp/nix-build-zimg-2.7.5.drv-0/source'
+post-installation fixup
+strip is /nix/store/8axizw5mf6dx7wip65nbkyrmlkhmjhc5-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wkp49alqfhshq3jka5mrpc2qd378ldsx-zimg-2.7.5/lib
+patching script interpreter paths in /nix/store/wkp49alqfhshq3jka5mrpc2qd378ldsx-zimg-2.7.5
+/nix/store/wkp49alqfhshq3jka5mrpc2qd378ldsx-zimg-2.7.5
+```
