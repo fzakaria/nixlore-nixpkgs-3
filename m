@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: supplicant service fails to start on resume from suspend
-Date: Mon, 09 Jul 2018 15:03:27 +0000
-Message-ID: <19029.c403510659@nixpkgs.nixlore.dev>
-In-Reply-To: <19029@nixpkgs.nixlore.dev>
-References: <19029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: Fix CVE-2015-8863 and CVE-2016-4074
+Date: Tue, 17 Jul 2018 02:54:31 +0000
+Message-ID: <18908.c405443407@nixpkgs.nixlore.dev>
+In-Reply-To: <18908@nixpkgs.nixlore.dev>
+References: <18908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19029#issuecomment-403510659
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18908#issuecomment-405443407
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sudden @iblech
+@fatbearinc jq 1.5 is not safe, but this PR pulls in two patches for jq 1.5 for the CVEs, so the jq package in Nixpkgs is patched against both CVEs.
