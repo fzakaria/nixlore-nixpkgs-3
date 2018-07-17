@@ -1,27 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] (Installation media) Bootloader artwork refresh
-Date: Mon, 16 Jul 2018 20:56:39 +0000
-Message-ID: <33686.rc202822048@nixpkgs.nixlore.dev>
-In-Reply-To: <33686.patch.41e7de42de03@nixpkgs.nixlore.dev>
-References: <33686@nixpkgs.nixlore.dev> <33686.patch.41e7de42de03@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jul 2018 03:27:10 +0000
+Message-ID: <33686.c405448059@nixpkgs.nixlore.dev>
+In-Reply-To: <33686@nixpkgs.nixlore.dev>
+References: <33686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33686#discussion_r202822048
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33686#issuecomment-405448059
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -234,13 +416,45 @@ in
-> [...]
-> -        The splash image to use in the bootloader.
-> +        The splash image to use in the legacy-boot bootloader.
-> +      '';
-> +    };
-> +
-> +    isoImage.grubTheme = mkOption {
-> +      # FIXME : use upstream url, obviously.
-> +      # FIXME : Probably put in all-packages.
+> Looks great! Is there something left to do before this can be merged?
 
-yes please! :-) One might want to use that theme after installation, too.
+There will be something to do! I forgot about all that.
+
+The artwork PRs will need to be merged to the nixos-artwork repo, and the URLs be fixed so they're upstream. A "release" on github may be needed for the files? I'll be checking this soon for a properly laid out plan. (With a rebase, and fixes as needed)
+
+(Thanks @flokli and your review.)
