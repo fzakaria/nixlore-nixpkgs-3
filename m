@@ -1,24 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goBuildPackage: Add -x to the go build command if NIX_DEBUG >= 1
-Date: Tue, 17 Jul 2018 18:19:15 +0000
-Message-ID: <43664.rc203129132@nixpkgs.nixlore.dev>
-In-Reply-To: <43664.patch.05df6d4f6232@nixpkgs.nixlore.dev>
-References: <43664@nixpkgs.nixlore.dev> <43664.patch.05df6d4f6232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msbuild: init at 15.6
+Date: Tue, 17 Jul 2018 18:20:02 +0000
+Message-ID: <43680.c405678920@nixpkgs.nixlore.dev>
+In-Reply-To: <43680@nixpkgs.nixlore.dev>
+References: <43680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43664#discussion_r203129132
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680#issuecomment-405678920
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -151,6 +151,11 @@ go.stdenv.mkDerivation (
->        fi
->      }
->  
-> +    export GO_X=""
-> +    if (( "''${NIX_DEBUG:-0}" >= 1 )); then
-> +      export GO_X="-x"
-
-Please don't export the variable.
+It built, having some difficulty testing it, will push in a few minutes.
