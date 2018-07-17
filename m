@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_3: 5.3.4 -> 5.3.5
-Date: Tue, 17 Jul 2018 01:49:39 +0000
-Message-ID: <43643.c405433503@nixpkgs.nixlore.dev>
-In-Reply-To: <43643@nixpkgs.nixlore.dev>
-References: <43643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: 2.32 -> 2.32.1
+Date: Tue, 17 Jul 2018 01:57:05 +0000
+Message-ID: <43646.c405434623@nixpkgs.nixlore.dev>
+In-Reply-To: <43646@nixpkgs.nixlore.dev>
+References: <43646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43643#issuecomment-405433503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43646#issuecomment-405434623
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43643&attempt_id=cc86f4cd-0b58-4dd1-af58-45ae6706b630)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43646&attempt_id=a1a56064-0848-44fc-a99c-418172889eb4)
 
-Attempted: lua5_3_compat
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: pkgsMusl.lua5_3, pkgsMusl.lua5_3_compat
+Attempted: utillinux
 
 Partial log (click to expand)
 ```
-cd src && cp -d liblua.5.3.5.dylib /nix/store/wpnygdav3grpfk5jx1lbh48bd4ingkcc-lua-5.3.5/lib
-cd doc && cp -d lua.1 luac.1 /nix/store/wpnygdav3grpfk5jx1lbh48bd4ingkcc-lua-5.3.5/share/man/man1
-ln -s -f liblua.5.3.5.dylib /nix/store/wpnygdav3grpfk5jx1lbh48bd4ingkcc-lua-5.3.5/lib/liblua.5.3.dylib
-ln -s -f liblua.5.3.dylib /nix/store/wpnygdav3grpfk5jx1lbh48bd4ingkcc-lua-5.3.5/lib/liblua.dylib
-post-installation fixup
-gzipping man pages under /nix/store/wpnygdav3grpfk5jx1lbh48bd4ingkcc-lua-5.3.5/share/man/
-strip is /nix/store/qvj6bdvy7vdaxi3my0nq8ghf14njh8wk-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wpnygdav3grpfk5jx1lbh48bd4ingkcc-lua-5.3.5/lib  /nix/store/wpnygdav3grpfk5jx1lbh48bd4ingkcc-lua-5.3.5/bin
-patching script interpreter paths in /nix/store/wpnygdav3grpfk5jx1lbh48bd4ingkcc-lua-5.3.5
-/nix/store/wpnygdav3grpfk5jx1lbh48bd4ingkcc-lua-5.3.5
+stripping (with command strip and flags -S) in /nix/store/nas6bx5hjawv9d0hd2dl7jzfhxxym9jh-util-linux-2.32.1/lib
+patching script interpreter paths in /nix/store/nas6bx5hjawv9d0hd2dl7jzfhxxym9jh-util-linux-2.32.1
+/nix/store/nas6bx5hjawv9d0hd2dl7jzfhxxym9jh-util-linux-2.32.1/share/doc/util-linux/getopt/getopt-parse.bash: interpreter directive changed from "/bin/bash" to "/nix/store/xlv8nwq2cbxm2yancb3yk3424ziyb91q-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/nas6bx5hjawv9d0hd2dl7jzfhxxym9jh-util-linux-2.32.1...
+shrinking RPATHs of ELF executables and libraries in /nix/store/557wfyjjmrw3xnm9afka3wlcwvs43p3f-util-linux-2.32.1-man
+gzipping man pages under /nix/store/557wfyjjmrw3xnm9afka3wlcwvs43p3f-util-linux-2.32.1-man/share/man/
+strip is /nix/store/h0nc84ybvb8g724fwysvcghh1675wjli-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/557wfyjjmrw3xnm9afka3wlcwvs43p3f-util-linux-2.32.1-man
+checking for references to /build in /nix/store/557wfyjjmrw3xnm9afka3wlcwvs43p3f-util-linux-2.32.1-man...
+/nix/store/jabmmcr7xbxmkyndz021sds96bxss67c-util-linux-2.32.1-bin
 ```
