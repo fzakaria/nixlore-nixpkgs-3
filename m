@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "phi-gamma" <phi-gamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-applications: 18.04.2 -> 18.04.3
-Date: Tue, 17 Jul 2018 10:44:20 +0000
-Message-ID: <43614.c405540001@nixpkgs.nixlore.dev>
-In-Reply-To: <43614@nixpkgs.nixlore.dev>
-References: <43614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua5_3: 5.3.4 -> 5.3.5
+Date: Tue, 17 Jul 2018 11:11:03 +0000
+Message-ID: <43643.c405545854@nixpkgs.nixlore.dev>
+In-Reply-To: <43643@nixpkgs.nixlore.dev>
+References: <43643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43614#issuecomment-405540001
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43643#issuecomment-405545854
+X-GitHub-Login: phi-gamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+See also: https://github.com/NixOS/nixpkgs/pull/43141
