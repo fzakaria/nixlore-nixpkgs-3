@@ -1,33 +1,34 @@
-From: "nanexcool" <nanexcool@users.noreply.github.com>
+From: "Mariano Conti" <nanexcool@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update maintainer-list.nix
-Date: Tue, 17 Jul 2018 13:05:10 +0000
-Message-ID: <43662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update maintainer-list.nix
+Date: Tue, 17 Jul 2018 13:05:11 +0000
+Message-ID: <43662.patch.71a0e6b629bd@nixpkgs.nixlore.dev>
+In-Reply-To: <43662@nixpkgs.nixlore.dev>
+References: <43662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43662/commits/71a0e6b629bd131f6f012fb91ea8d7bf861bd633
 X-GitHub-Login: nanexcool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding myself to the list of maintainers
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43662
-base-commit: 7682a1f0ec0a6e0c63f6456b9e956255af62ca58
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 67a03de4e6a5..5cfda420944e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2696,6 +2696,11 @@
+     github = "nand0p";
+     name = "Fernando Jose Pando";
+   };
++  nanexcool = {
++    email = "nanexcool@gmail.com";
++    github = "nanexcool";
++    name = "Mariano Conti";
++  };
+   Nate-Devv = {
+     email = "natedevv@gmail.com";
+     name = "Nathan Moore";
