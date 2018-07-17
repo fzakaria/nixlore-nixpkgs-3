@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.29.0 -> 1.29.1
-Date: Tue, 17 Jul 2018 02:05:52 +0000
-Message-ID: <43647.c405435978@nixpkgs.nixlore.dev>
-In-Reply-To: <43647@nixpkgs.nixlore.dev>
-References: <43647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bind: 9.12.1-P2 -> 9.12.2
+Date: Tue, 17 Jul 2018 02:13:39 +0000
+Message-ID: <43648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43647#issuecomment-405435978
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43648
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43647&attempt_id=659e3fdd-864b-4470-b5c4-3615f8cdf88b)
+https://ftp.isc.org/isc/bind9/9.12.2/RELEASE-NOTES-bind-9.12.2.html
 
-Attempted: busybox
+Bug and security fixes, features.  See Release notes linked above.
 
-Partial log (click to expand)
-```
---------------------------------------------------
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8g9yyiq4h2gc167p4djfb1s12dq8xfpz-busybox-1.29.1
-shrinking /nix/store/8g9yyiq4h2gc167p4djfb1s12dq8xfpz-busybox-1.29.1/bin/busybox
-strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8g9yyiq4h2gc167p4djfb1s12dq8xfpz-busybox-1.29.1/bin  /nix/store/8g9yyiq4h2gc167p4djfb1s12dq8xfpz-busybox-1.29.1/sbin 
-patching script interpreter paths in /nix/store/8g9yyiq4h2gc167p4djfb1s12dq8xfpz-busybox-1.29.1
-checking for references to /tmp/nix-build-busybox-1.29.1.drv-0 in /nix/store/8g9yyiq4h2gc167p4djfb1s12dq8xfpz-busybox-1.29.1...
-moving /nix/store/8g9yyiq4h2gc167p4djfb1s12dq8xfpz-busybox-1.29.1/sbin/* to /nix/store/8g9yyiq4h2gc167p4djfb1s12dq8xfpz-busybox-1.29.1/bin
-```
+---
+
+It appears all NixOS tests currently fail
+(`extra-utils` refers to `libidn2` and apparently that's
+bad/new/unexpected, dunno haven't looked into it yet)
+so haven't tried the "bind" NixOS test before/after.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43648
+base-commit: dca7b10fd52371548870f7a8aba90c39574ca89e
