@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] kerberos_server: allow choosing MIT or Heimdal
-Date: Mon, 16 Jul 2018 12:40:58 +0000
-Message-ID: <31832.c405234241@nixpkgs.nixlore.dev>
-In-Reply-To: <31832@nixpkgs.nixlore.dev>
-References: <31832@nixpkgs.nixlore.dev>
+Subject: Re: syncthing for multiple users
+Date: Tue, 17 Jul 2018 04:54:08 +0000
+Message-ID: <31826.c405459101@nixpkgs.nixlore.dev>
+In-Reply-To: <31826@nixpkgs.nixlore.dev>
+References: <31826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31832#issuecomment-405234241
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31826#issuecomment-405459101
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.31832&attempt_id=5228ca4b-da47-4fd6-89ca-668ee1712817)
+I looked into this, but after some quick hacking I was surprised to notice that the emacs doesn't actually do exactly what I was expecting:
 
-Attempted: tests.kerberos.mit, tests.kerberos.heimdal
+```nix
+  config = mkIf (cfg.enable || cfg.install) {. 
+    systemd.user.services.emacs = {
+      ....
+    } // optionalAttrs cfg.enable { wantedBy = [ "default.target" ]; };
+```
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/74xc1gwm6l5vvzgbarpbb6zx2xcfmixm-nixos-test-driver-kerberos_server-mit.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/gi3iv9mxz1j2sijwx75jy25gk9a8d9mw-vm-test-run-kerberos_server-mit.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/zav720dlqlfrnvjfg61zgpsym70y45nb-etc.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/2cwg3k57jdw1v9q0hjdarqbdjjb0cbfq-nixos-system-machine-18.09.git.729b9e6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/bl1k7ggs96s8wj8z8qa1348rcjypsnfb-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/a4l0rk0j522v0ibxbmskdsncrb98c7q9-run-nixos-vm.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/hyfjz4q1fnqkz0cdsv8gkilh9fhjf3d0-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/2mf396p51gznxf3dz7h1gyamvw3qdkkl-nixos-test-driver-kerberos_server-heimdal.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/q43zw0p7gw9w6x88cs54gmqza8gndw1q-vm-test-run-kerberos_server-heimdal.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/gi3iv9mxz1j2sijwx75jy25gk9a8d9mw-vm-test-run-kerberos_server-mit.drv', '/nix/store/q43zw0p7gw9w6x88cs54gmqza8gndw1q-vm-test-run-kerberos_server-heimdal.drv' failed
-```
+Specifically it uses `systemd.user.services` for both scenarios. This doesn't sound right for syncthing: I want to be able to deploy it to the cloud for "non-interactive" use. I may need to retract my initial reaction.
