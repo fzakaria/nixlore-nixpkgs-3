@@ -1,32 +1,42 @@
-From: "tarigo" <tarigo@users.noreply.github.com>
+From: "Igor Tarasov" <i.s.tarasov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtcreator: 4.5.0 -> 4.6.2
-Date: Tue, 17 Jul 2018 09:50:34 +0000
-Message-ID: <43655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtcreator: 4.5.0 -> 4.6.2
+Date: Tue, 17 Jul 2018 09:50:35 +0000
+Message-ID: <43655.patch.69affb8d263c@nixpkgs.nixlore.dev>
+In-Reply-To: <43655@nixpkgs.nixlore.dev>
+References: <43655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43655/commits/69affb8d263c186665300824175610733a374330
 X-GitHub-Login: tarigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/qtcreator/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43655
-base-commit: 75942f96b3f7136cdc9cc7d9704824f17fabec02
+diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+index de94b7a8eff3..38d385d1d553 100644
+--- a/pkgs/development/tools/qtcreator/default.nix
++++ b/pkgs/development/tools/qtcreator/default.nix
+@@ -6,8 +6,8 @@
+ with stdenv.lib;
+ 
+ let
+-  baseVersion = "4.5";
+-  revision = "0";
++  baseVersion = "4.6";
++  revision = "2";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://download.qt-project.org/official_releases/qtcreator/${baseVersion}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+-    sha256 = "1yfrfma23xxzz8hl43g7pk7ay5lg25l9lscjlih617lyv6jmc0hl";
++    sha256 = "1k23i1qsw6d06sy7g0vd699rbvwv6vbw211fy0nn0705a5zndbxv";
+   };
+ 
+   buildInputs = [ qtbase qtscript qtquickcontrols qtdeclarative ];
