@@ -1,20 +1,32 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "tarigo" <tarigo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bazel: builds twice, because cache is not shared
-Date: Tue, 17 Jul 2018 09:17:12 +0000
-Message-ID: <43654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtcreator: 4.5.0 -> 4.6.2
+Date: Tue, 17 Jul 2018 09:50:34 +0000
+Message-ID: <43655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43654
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43655
+X-GitHub-Login: tarigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently (bazel `0.15.1`), it bootstraps (about 10–20 minutes on laptop hardware) and then the nix expression proceeds to build the bash completions, which start another complete build of the bazel project (same amount of targets, protobuf is rebuilt). This has lead to timeouts with ofborg.
+###### Motivation for this change
 
-The build cache should be shared between the two builds, and the bash completions might also be done in a different derivation. This might be doable by specifying `--disk-cache` with a cache directory for both builds.
+###### Things done
 
-Not very high priority for now. cc maintainer @mboes
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/43654
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43655
+base-commit: 75942f96b3f7136cdc9cc7d9704824f17fabec02
