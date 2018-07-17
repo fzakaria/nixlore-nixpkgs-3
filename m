@@ -1,20 +1,48 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.7 fails to build on darwin
-Date: Tue, 17 Jul 2018 17:30:57 +0000
-Message-ID: <43619.c405662978@nixpkgs.nixlore.dev>
-In-Reply-To: <43619@nixpkgs.nixlore.dev>
-References: <43619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/switch-to-configuration: Never stop system.slice
+Date: Tue, 17 Jul 2018 17:31:06 +0000
+Message-ID: <43682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43619#issuecomment-405662978
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43682
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the following link. There are basically several types of names. 
-https://nixos.org/nixpkgs/manual/#sec-package-naming
 
-It is recommended to always use the attribute names. In this case, the non-attribute name is the same for Python 3.4, 3.5, 3.6 and 3.7 and so it seems to pick 3.7.
+###### Motivation for this change
 
-We use the attribute names everywhere through the package set, and there, `python3` points to `python36`, which we consider currently the latest stable Python 3. In some time, likely after `nixos-18.09` we will make it point to `python37`. In any case, if you want Python 3.7, you can install it with `nix-env -iA python37`.
+Problem: Restarting (stopping) system.slice would not only stop X11 but
+also most system units/services. We obviously don't want this happening
+to users when they switch from 18.03 to 18.09 or nixos-unstable.
+
+Reason: The following change in systemd:
+https://github.com/systemd/systemd/commit/d8e5a9338278d6602a0c552f01f298771a384798
+
+The commit adds system.slice to the perpetual units, which means
+removing the unit file and adding it to the source code. This is done so
+that system.slice can't be stopped anymore but in our case it ironically
+would cause this script to stop system.slice because the unit file was
+removed (and an older systemd version is still running).
+
+Related issue: https://github.com/NixOS/nixpkgs/issues/39791
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43682
+base-commit: ffaf902ee34d1c85b98903f1bcc9c573f145fd13
