@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox has broken U2F support
-Date: Wed, 11 Jul 2018 22:08:31 +0000
-Message-ID: <34747.closed.1531346911@nixpkgs.nixlore.dev>
-In-Reply-To: <34747@nixpkgs.nixlore.dev>
-References: <34747@nixpkgs.nixlore.dev>
+Subject: Re: automatically download virtualbox oracle extpack if allowUnfree = true
+Date: Tue, 17 Jul 2018 15:09:09 +0000
+Message-ID: <34796.c405617009@nixpkgs.nixlore.dev>
+In-Reply-To: <34796@nixpkgs.nixlore.dev>
+References: <34796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34747
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34796#issuecomment-405617009
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Well, this all depends on how virtualbox discovers the path to the extpack - didn't dig into the sources yet ;-)
