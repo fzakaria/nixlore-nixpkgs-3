@@ -1,15 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: staging can't build any NixOS test VM's? (extra-utils references libidn2 unexpectedly?)
-Date: Tue, 17 Jul 2018 18:16:30 +0000
-Message-ID: <43650.closed.1531851390@nixpkgs.nixlore.dev>
-In-Reply-To: <43650@nixpkgs.nixlore.dev>
-References: <43650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goBuildPackage: Add -x to the go build command if NIX_DEBUG >= 1
+Date: Tue, 17 Jul 2018 18:19:15 +0000
+Message-ID: <43664.rc203129132@nixpkgs.nixlore.dev>
+In-Reply-To: <43664.patch.05df6d4f6232@nixpkgs.nixlore.dev>
+References: <43664@nixpkgs.nixlore.dev> <43664.patch.05df6d4f6232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43650
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43664#discussion_r203129132
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -151,6 +151,11 @@ go.stdenv.mkDerivation (
+>        fi
+>      }
+>  
+> +    export GO_X=""
+> +    if (( "''${NIX_DEBUG:-0}" >= 1 )); then
+> +      export GO_X="-x"
+
+Please don't export the variable.
