@@ -1,33 +1,39 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoPackage: add shellHook attribute
-Date: Tue, 17 Jul 2018 11:21:11 +0000
-Message-ID: <43657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoPackage: add shellHook attribute
+Date: Tue, 17 Jul 2018 11:21:12 +0000
+Message-ID: <43657.patch.a8a5bf049653@nixpkgs.nixlore.dev>
+In-Reply-To: <43657@nixpkgs.nixlore.dev>
+References: <43657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43657/commits/a8a5bf049653617e8913bfbe65ac7eb44dc5e597
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow user to add shellHook in go packages.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/go-modules/generic/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43657
-base-commit: 7f882b53a08dd3bdd2c873a5e158eaa6a8fce0ef
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index bd047da4c919..bb9aaeb00cf2 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -2,6 +2,7 @@
+ , removeReferencesTo, fetchFromGitHub }:
+ 
+ { name, buildInputs ? [], nativeBuildInputs ? [], passthru ? {}, preFixup ? ""
++, shellHook ? ""
+ 
+ # We want parallel builds by default
+ , enableParallelBuilding ? true
+@@ -198,7 +199,7 @@ go.stdenv.mkDerivation (
+   ''
+   ) goPath) + ''
+     export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
+-  '';
++  '' + shellHook;
+ 
+   disallowedReferences = lib.optional (!allowGoReference) go
+     ++ lib.optional (!dontRenameImports) govers;
