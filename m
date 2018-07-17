@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.60.0 -> 7.61.0
-Date: Tue, 17 Jul 2018 03:29:54 +0000
-Message-ID: <43639.c405448456@nixpkgs.nixlore.dev>
-In-Reply-To: <43639@nixpkgs.nixlore.dev>
-References: <43639@nixpkgs.nixlore.dev>
+Subject: staging: virtglrenderer broken
+Date: Tue, 17 Jul 2018 03:31:22 +0000
+Message-ID: <43651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43639#issuecomment-405448456
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43651
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43639&attempt_id=c08835c4-9a7c-4638-8e3b-315802a2dd2b)
+## Issue description
 
-Attempted: pkgsMusl.curl
+Another cause of being unable to build NixOS VM's (#43650 ).
 
-Partial log (click to expand)
+...What's going on here, folks? :(
+
+### Steps to reproduce
+```console
+$ nix build -I testpkgs=https://github.com/NixOS/nixpkgs/archive/dca7b10fd52371548870f7a8aba90c39574ca89e.tar.gz  '(import <testpkgs> {}).virglrenderer'
 ```
-patching script interpreter paths in /nix/store/9v7lcmcsi4vfa6sr87r8hma4vmrjxvsw-curl-7.61.0-man
-checking for references to /build in /nix/store/9v7lcmcsi4vfa6sr87r8hma4vmrjxvsw-curl-7.61.0-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/l3li12p28m02ggl1amqm864p8yizxxcb-curl-7.61.0-devdoc
-gzipping man pages under /nix/store/l3li12p28m02ggl1amqm864p8yizxxcb-curl-7.61.0-devdoc/share/man/
-patching script interpreter paths in /nix/store/l3li12p28m02ggl1amqm864p8yizxxcb-curl-7.61.0-devdoc
-checking for references to /build in /nix/store/l3li12p28m02ggl1amqm864p8yizxxcb-curl-7.61.0-devdoc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/92y3sdm44sc50jm62ckzk1ha8lvhdxpg-curl-7.61.0-debug
-patching script interpreter paths in /nix/store/92y3sdm44sc50jm62ckzk1ha8lvhdxpg-curl-7.61.0-debug
-checking for references to /build in /nix/store/92y3sdm44sc50jm62ckzk1ha8lvhdxpg-curl-7.61.0-debug...
-/nix/store/kvj81kqgjvwhj3qz6aln72mrjfzc3379-curl-7.61.0-bin
-```
+Build log: https://gist.github.com/dtzWill/eb4bd6cb8738017b9ff8cf3e3fcaaa48
+
+Also seen by ofborg [here](https://github.com/NixOS/nixpkgs/pull/43648#issuecomment-405439267).
+
+## Technical details
+
+See other issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43651
