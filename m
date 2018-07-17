@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_3: 5.3.4 -> 5.3.5
-Date: Tue, 17 Jul 2018 16:18:56 +0000
-Message-ID: <43643.closed.1531844336@nixpkgs.nixlore.dev>
-In-Reply-To: <43643@nixpkgs.nixlore.dev>
-References: <43643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sdcc, gputils: add gputils
+Date: Tue, 17 Jul 2018 16:20:54 +0000
+Message-ID: <43673.c405641953@nixpkgs.nixlore.dev>
+In-Reply-To: <43673@nixpkgs.nixlore.dev>
+References: <43673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43643
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43673#issuecomment-405641953
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build gputils sdcc
