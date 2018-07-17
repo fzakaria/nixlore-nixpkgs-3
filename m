@@ -1,20 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshd: service not restarted after config change
-Date: Tue, 17 Jul 2018 19:17:36 +0000
-Message-ID: <43341.c405697061@nixpkgs.nixlore.dev>
-In-Reply-To: <43341@nixpkgs.nixlore.dev>
-References: <43341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydron: init at 2018-07-11
+Date: Tue, 17 Jul 2018 19:31:51 +0000
+Message-ID: <43308.c405700971@nixpkgs.nixlore.dev>
+In-Reply-To: <43308@nixpkgs.nixlore.dev>
+References: <43308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43341#issuecomment-405697061
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43308#issuecomment-405700971
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg so new connections would use the new config? that would be great.
-I don't use that mode currently. Should i?
+Hmm, but I mean, if I were to try out hydron, I'd first start the service, it would create the dataDir/images, and touch the once file (in your current implementation). And *then* I will put my 2000 files in there, it imports it via -f and is slow because of that.
 
-@nixy maybe it should restart when all connections are closed? then it would cause no problems.
-
-I would not use unattended upgrades, but when i think about this situation, what about an option to reboot the system when necessary (after kernel or glibc update) in that mode? Maybe i create an issue to suggest that.
+So this current solution certainly isn't very good. Why does it support 2 ways of doing that anyways (`import -f` and `import; fetch` seem to do the same)? If it's really the case that the user has to decide what to use based on amount of imports, maybe it would be best to choose one of them based on how many new files the import directory contains?
