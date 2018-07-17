@@ -1,15 +1,20 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msbuild: init at 15.6
-Date: Tue, 17 Jul 2018 17:30:14 +0000
-Message-ID: <43680.c405662749@nixpkgs.nixlore.dev>
-In-Reply-To: <43680@nixpkgs.nixlore.dev>
-References: <43680@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.7 fails to build on darwin
+Date: Tue, 17 Jul 2018 17:30:57 +0000
+Message-ID: <43619.c405662978@nixpkgs.nixlore.dev>
+In-Reply-To: <43619@nixpkgs.nixlore.dev>
+References: <43619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680#issuecomment-405662749
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43619#issuecomment-405662978
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't merge this! It looks for a file in the mono installation whenever it tries to build a project, but it's not there. I'm not sure where that file is supposed to come from.
+See the following link. There are basically several types of names. 
+https://nixos.org/nixpkgs/manual/#sec-package-naming
+
+It is recommended to always use the attribute names. In this case, the non-attribute name is the same for Python 3.4, 3.5, 3.6 and 3.7 and so it seems to pick 3.7.
+
+We use the attribute names everywhere through the package set, and there, `python3` points to `python36`, which we consider currently the latest stable Python 3. In some time, likely after `nixos-18.09` we will make it point to `python37`. In any case, if you want Python 3.7, you can install it with `nix-env -iA python37`.
