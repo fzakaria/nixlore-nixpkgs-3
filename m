@@ -1,47 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-modules: only include glibc locales when using glibc
-Date: Tue, 17 Jul 2018 13:44:56 +0000
-Message-ID: <43666.patch.da5383006d61@nixpkgs.nixlore.dev>
-In-Reply-To: <43666@nixpkgs.nixlore.dev>
-References: <43666@nixpkgs.nixlore.dev>
+Subject: Re: callCabal2nix doesn't work with musl-native
+Date: Tue, 17 Jul 2018 13:49:08 +0000
+Message-ID: <43665.c405588467@nixpkgs.nixlore.dev>
+In-Reply-To: <43665@nixpkgs.nixlore.dev>
+References: <43665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43666/commits/da5383006d61f8f02f67daba529c533354ef75c5
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43665#issuecomment-405588467
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #43665.
-Hopefully. :)
----
- pkgs/development/haskell-modules/generic-stack-builder.nix | 2 +-
- pkgs/development/haskell-modules/make-package-set.nix      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+From IRC:
 
-diff --git a/pkgs/development/haskell-modules/generic-stack-builder.nix b/pkgs/development/haskell-modules/generic-stack-builder.nix
-index 9ea9dae02db1..591de1236d42 100644
---- a/pkgs/development/haskell-modules/generic-stack-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-stack-builder.nix
-@@ -27,7 +27,7 @@ in stdenv.mkDerivation (args // {
- 
-   buildInputs =
-     buildInputs ++
--    optional stdenv.isLinux glibcLocales ++
-+    optional (stdenv.hostPlatform.libc == "glibc") glibcLocales ++
-     [ ghc pkgconfig stack ];
- 
-   STACK_PLATFORM_VARIANT="nix";
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 87ac65307aab..95dac230cc55 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -128,7 +128,7 @@ let
-       preferLocalBuild = true;
-       phases = ["installPhase"];
-       LANG = "en_US.UTF-8";
--      LOCALE_ARCHIVE = pkgs.lib.optionalString buildPlatform.isLinux "${buildPackages.glibcLocales}/lib/locale/locale-archive";
-+      LOCALE_ARCHIVE = pkgs.lib.optionalString (buildPlatform.libc == "glibc") "${buildPackages.glibcLocales}/lib/locale/locale-archive";
-       installPhase = ''
-         export HOME="$TMP"
-         mkdir -p "$out"
+> dtz> nh2: I think I just never got that far previously--other nixpkgs references to using glibcLocales w/haskell on musl are conditional but this isn't
+> dtz> nh2: yeah so in generic-builder we do this: https://github.com/NixOS/nixpkgs/blob/e73a01f3e969c71a1dc02d3251beff04caddcad2/pkgs/development/haskell-modules/generic-builder.nix#L446
+> nh2> comments must have been a bit out of fashion when `LOCALE_ARCHIVE` was added to `haskellSrc2nix` to fix ... something?
+> dtz> nh2: well it probably helps w/glibc! But IIRC musl has some other locale thing that I'm not even sure took off? MUSL_LOCPATH
+> nh2> dtz: I found the commit that added it: https://github.com/NixOS/nixpkgs/commit/69cda1a7c0fa7e0b11eb3648373389f8e06a68d9
+> nh2> it apparently fixed https://github.com/NixOS/nixpkgs/issues/5904
+
+So I suspect that this is very related to some other thing I'm working on in GHC & co: That many Haskell build tools break when you don't force the encoding: https://github.com/commercialhaskell/stack/issues/3988
+
+> {^_^}> [nixpkgs] @dtzWill opened pull request #43666 → haskell-modules: only include glibc locales when using glibc
+> dtz> nh2: well musl is utf8 by default :3 lol
