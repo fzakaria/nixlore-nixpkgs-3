@@ -1,15 +1,15 @@
-From: "whereswaldon" <whereswaldon@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.7 fails to build on darwin
-Date: Tue, 17 Jul 2018 17:22:42 +0000
-Message-ID: <43619.c405660498@nixpkgs.nixlore.dev>
-In-Reply-To: <43619@nixpkgs.nixlore.dev>
-References: <43619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msbuild: init at 15.6
+Date: Tue, 17 Jul 2018 17:30:14 +0000
+Message-ID: <43680.c405662749@nixpkgs.nixlore.dev>
+In-Reply-To: <43680@nixpkgs.nixlore.dev>
+References: <43680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43619#issuecomment-405660498
-X-GitHub-Login: whereswaldon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680#issuecomment-405662749
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is `3.7` the default version when you simply ask for `python3`? I think I have a conceptual gap here. I would have expected the latest "stable" version to be used automatically.
+Don't merge this! It looks for a file in the mono installation whenever it tries to build a project, but it's not there. I'm not sure where that file is supposed to come from.
