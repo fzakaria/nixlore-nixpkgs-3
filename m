@@ -1,36 +1,55 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] sdcc, gputils: add gputils
-Date: Tue, 17 Jul 2018 15:31:47 +0000
-Message-ID: <43673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gputils: init at 1.5.0-1
+Date: Tue, 17 Jul 2018 15:31:48 +0000
+Message-ID: <43673.patch.9ba3b39e4470@nixpkgs.nixlore.dev>
+In-Reply-To: <43673@nixpkgs.nixlore.dev>
+References: <43673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43673/commits/9ba3b39e44705bc5f0638acb30a4c3077a96f7d9
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently, sdcc is built without gputils. This means it can't build for pic14 and pic16.
-I added gputils, and added the dependencies needed for sdcc not to crash at runtime.
-Also added a `disabled` argument for faster builds if you only need one architecture.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/gputils/default.nix | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix                 |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/gputils/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43673
-base-commit: 76e42081c859cf339e41af6577df8c4bbdb9c3de
+diff --git a/pkgs/development/tools/misc/gputils/default.nix b/pkgs/development/tools/misc/gputils/default.nix
+new file mode 100644
+index 000000000000..dc736e2e89ce
+--- /dev/null
++++ b/pkgs/development/tools/misc/gputils/default.nix
+@@ -0,0 +1,16 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  version = "1.5.0-1";
++  name = "gputils-${version}";
++  src = fetchurl {
++    url = "mirror://sourceforge/gputils/${name}.tar.bz2";
++    sha256 = "055v83fdgqljprapf7rmh8x66mr13fj0qypj49xba5spx0ca123g";
++  };
++  meta = with stdenv.lib; {
++    homepage = http://sdcc.sourceforge.net/;
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.yorickvp ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d580ef14f6a7..bb1b064990ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8163,6 +8163,8 @@ with pkgs;
+ 
+   gotty = callPackage ../servers/gotty { };
+ 
++  gputils = callPackage ../development/tools/misc/gputils { };
++
+   gradleGen = callPackage ../development/tools/build-managers/gradle { };
+   gradle = self.gradleGen.gradle_latest;
+   gradle_2_14 = self.gradleGen.gradle_2_14;
