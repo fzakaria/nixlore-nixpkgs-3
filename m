@@ -1,23 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [RFC] add ability to merge structured configs
-Date: Tue, 17 Jul 2018 08:49:38 +0000
-Message-ID: <42838.rc202941102@nixpkgs.nixlore.dev>
-In-Reply-To: <42838.rc202940140@nixpkgs.nixlore.dev>
-References: <42838@nixpkgs.nixlore.dev> <42838.rc202940140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcv-rack: Init at 0.6.2b
+Date: Tue, 17 Jul 2018 11:28:03 +0000
+Message-ID: <42679.rc202985641@nixpkgs.nixlore.dev>
+In-Reply-To: <42679.patch.6878c20af9d5@nixpkgs.nixlore.dev>
+References: <42679@nixpkgs.nixlore.dev> <42679.patch.6878c20af9d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42838#discussion_r202941102
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42679#discussion_r202985641
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/debug.nix b/lib/debug.nix
-> @@ -77,7 +77,7 @@ rec {
->                 (modify depth snip x)) y;
->  
->    /* A combination of `traceVal` and `traceSeq` */
-> -  traceValSeqFn = f: v: traceVal f (builtins.deepSeq v v);
-> +  traceValSeqFn = f: v: traceValFn f (builtins.deepSeq v v);
+> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  version = "0.6.2b";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "VCVRack";
+> +    repo = "Rack";
+> +    rev = "v${version}";
+> +    sha256 = "0mn33aiafvqvds4hf9hywsr6f6y8y25g9vnjksf3cavxvnszy47y";
+> +  };
 
-it's not up to date. I've started modifying the code to adopt somewhat the module backend so it might be best not to review it now
+You can just add `fetchSubodules = true;` here instead of fetching each dependency manually. Will also make it work for future updates. (Note that the hash will have to change).
