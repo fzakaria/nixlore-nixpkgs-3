@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: build and install macOS App Bundle
-Date: Tue, 17 Jul 2018 13:01:59 +0000
-Message-ID: <43612.c405573584@nixpkgs.nixlore.dev>
-In-Reply-To: <43612@nixpkgs.nixlore.dev>
-References: <43612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 5.2.12 -> 5.2.14
+Date: Tue, 17 Jul 2018 13:03:31 +0000
+Message-ID: <43659.c405574017@nixpkgs.nixlore.dev>
+In-Reply-To: <43659@nixpkgs.nixlore.dev>
+References: <43659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43612#issuecomment-405573584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43659#issuecomment-405574017
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43612&attempt_id=8efa6bfe-c94d-4728-b29d-5927df596248)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43659&attempt_id=5a74c633-b641-4174-ad06-9f0692f5028c)
 
-Attempted: mpv
+The following builds were skipped because they don't evaluate on x86_64-darwin: virtualbox
 
 Partial log (click to expand)
 ```
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
-/nix/store/d9i2mdw3ygb9ydjw7vsp1rgwy29zszfn-mpv-0.28.2/lib/libmpv.1.26.0.dylib: fixing dylib
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
