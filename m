@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.29.0 -> 1.29.1
-Date: Tue, 17 Jul 2018 04:13:14 +0000
-Message-ID: <43647.c405454007@nixpkgs.nixlore.dev>
-In-Reply-To: <43647@nixpkgs.nixlore.dev>
-References: <43647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: 2.32 -> 2.32.1
+Date: Tue, 17 Jul 2018 04:13:17 +0000
+Message-ID: <43646.c405454011@nixpkgs.nixlore.dev>
+In-Reply-To: <43646@nixpkgs.nixlore.dev>
+References: <43646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43647#issuecomment-405454007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43646#issuecomment-405454011
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43647&attempt_id=b91ad873-fe65-4de1-9d57-f92b5d00e8a1)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43646&attempt_id=7fe14484-aa1c-4b0d-b9dc-98c5e4d0b7da)
 
 Attempted: pkgsMusl.utillinux
 
 Partial log (click to expand)
 ```
+/nix/store/hbi6shzp028picwn2x7rcjnfq0gkd7kg-glib-2.56.0-dev/bin/glib-gettextize: interpreter directive changed from " /bin/sh" to "/nix/store/m38043hvgbmdfsrwg1dmgf3xj7xg6y29-bash-4.4-p23/bin/sh"
+/nix/store/hbi6shzp028picwn2x7rcjnfq0gkd7kg-glib-2.56.0-dev/bin/gdbus-codegen: interpreter directive changed from "/usr/bin/env /nix/store/d6nkva576d2g9rgya74235dvssp5iws4-python-2.7.15/bin/python" to "/nix/store/d6nkva576d2g9rgya74235dvssp5iws4-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/hbi6shzp028picwn2x7rcjnfq0gkd7kg-glib-2.56.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/vvd1vsb8gchv2srlrpa322cvx2sbbvr8-glib-2.56.0-devdoc
 strip is /nix/store/9xzscgjlx45myl7dc47239wg0y98kc6d-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/a4mrcpnxx82gnsfz4y4d54nk49ryh8w6-libmicrohttpd-0.9.59-devdoc
-checking for references to /build in /nix/store/a4mrcpnxx82gnsfz4y4d54nk49ryh8w6-libmicrohttpd-0.9.59-devdoc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/bm6k4ppa294his79x04h32cyx584s04c-libmicrohttpd-0.9.59-info
-strip is /nix/store/9xzscgjlx45myl7dc47239wg0y98kc6d-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/bm6k4ppa294his79x04h32cyx584s04c-libmicrohttpd-0.9.59-info
-checking for references to /build in /nix/store/bm6k4ppa294his79x04h32cyx584s04c-libmicrohttpd-0.9.59-info...
-cannot build derivation '/nix/store/4fckjz87sddkxn3vvb6s7qgsbng7swkx-systemd-238.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/76i1bd028sghrzl0jhq2vhr9arhnjjqg-util-linux-2.32.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/76i1bd028sghrzl0jhq2vhr9arhnjjqg-util-linux-2.32.drv' failed
+patching script interpreter paths in /nix/store/vvd1vsb8gchv2srlrpa322cvx2sbbvr8-glib-2.56.0-devdoc
+checking for references to /build in /nix/store/vvd1vsb8gchv2srlrpa322cvx2sbbvr8-glib-2.56.0-devdoc...
+cannot build derivation '/nix/store/8kj2v3nfqdcisxi6x6k4gwchkzkrwld1-systemd-238.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/fhmcl62x81fwqhpsy1x71044xc3l8rs1-util-linux-2.32.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/fhmcl62x81fwqhpsy1x71044xc3l8rs1-util-linux-2.32.1.drv' failed
 ```
