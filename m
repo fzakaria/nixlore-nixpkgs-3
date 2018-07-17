@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Emacs package updates
-Date: Tue, 17 Jul 2018 22:53:55 +0000
-Message-ID: <43609.merged.1531868035@nixpkgs.nixlore.dev>
-In-Reply-To: <43609@nixpkgs.nixlore.dev>
-References: <43609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: 3.2.8 -> 3.2.9
+Date: Tue, 17 Jul 2018 22:55:03 +0000
+Message-ID: <43690.c405754117@nixpkgs.nixlore.dev>
+In-Reply-To: <43690@nixpkgs.nixlore.dev>
+References: <43690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43609
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43690#issuecomment-405754117
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cfbef8bf27c93bb7c73bab9d838617c9c926cc2.
+@GrahamcOfBorg eval
