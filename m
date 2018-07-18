@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jlelse" <jlelse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ./lib64 --> ./lib fixup hook not documented in nixpkgs manual
-Date: Wed, 18 Jul 2018 03:54:31 +0000
-Message-ID: <34857.c405800937@nixpkgs.nixlore.dev>
-In-Reply-To: <34857@nixpkgs.nixlore.dev>
-References: <34857@nixpkgs.nixlore.dev>
+Subject: Re: automatically download virtualbox oracle extpack if allowUnfree = true
+Date: Wed, 18 Jul 2018 05:43:02 +0000
+Message-ID: <34796.c405815629@nixpkgs.nixlore.dev>
+In-Reply-To: <34796@nixpkgs.nixlore.dev>
+References: <34796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34857#issuecomment-405800937
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34796#issuecomment-405815629
+X-GitHub-Login: jlelse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The full list of these is available here:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/default.nix#L45-L58
-
-But it would definitely be useful to document them.
+@flokli It's set here I think: https://github.com/NixOS/nixpkgs/blob/b3af2cd9627d717820c96259a878f24687066cf1/pkgs/applications/virtualization/virtualbox/default.nix#L127
