@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] haskell generic-builder: Use strictDeps always, take II
-Date: Wed, 18 Jul 2018 12:35:18 +0000
-Message-ID: <43498.c405915206@nixpkgs.nixlore.dev>
-In-Reply-To: <43498@nixpkgs.nixlore.dev>
-References: <43498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel: Set a sensible strict action environment.
+Date: Wed, 18 Jul 2018 12:54:56 +0000
+Message-ID: <43530.c405920267@nixpkgs.nixlore.dev>
+In-Reply-To: <43530@nixpkgs.nixlore.dev>
+References: <43530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43498#issuecomment-405915206
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43530#issuecomment-405920267
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is this `strictDeps = false` issue attempted to be worked around in Haskell infrastructure? If just plain `strictDeps = false` causes inappropriate things to happen then the bug is in stdenv, not Haskell infra.
+Rebased to master.
+
+@GrahamcOfBorg build bazel
