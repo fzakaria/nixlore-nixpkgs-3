@@ -1,33 +1,39 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lollypop: 0.9.519 -> 0.9.521
-Date: Wed, 18 Jul 2018 11:57:43 +0000
-Message-ID: <43731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lollypop: 0.9.519 -> 0.9.521
+Date: Wed, 18 Jul 2018 11:57:44 +0000
+Message-ID: <43731.patch.ae8b20f442db@nixpkgs.nixlore.dev>
+In-Reply-To: <43731@nixpkgs.nixlore.dev>
+References: <43731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43731/commits/ae8b20f442dbfa1b54b7c7212c3b6dc31d32057b
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-An update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/lollypop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43731
-base-commit: 8432dec854f7e9f622217671958a92b535dc0d51
+diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
+index 96e1c504373e..1c58f4f79cd9 100644
+--- a/pkgs/applications/audio/lollypop/default.nix
++++ b/pkgs/applications/audio/lollypop/default.nix
+@@ -3,14 +3,14 @@
+ , python36Packages, gnome3, glib, gst_all_1 }:
+ 
+ stdenv.mkDerivation rec  {  
+-  version = "0.9.519";
++  version = "0.9.521";
+   name = "lollypop-${version}";
+ 
+   src = fetchgit {
+     url = "https://gitlab.gnome.org/World/lollypop";
+     rev = "refs/tags/${version}";
+     fetchSubmodules = true;
+-    sha256 = "1v4p59w4yf86djk7xv1xwbximpjm64wn42il090w7q1wy04my6fl";
++    sha256 = "1iwv0fj50h0xynv152anisbq29jfbmb9hpm60kaa9a9hdiypskcc";
+   };
+ 
+   nativeBuildInputs = with python36Packages; [
