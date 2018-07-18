@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fastpair: init at 2016-07-05
-Date: Wed, 18 Jul 2018 08:24:08 +0000
-Message-ID: <43722.c405851337@nixpkgs.nixlore.dev>
-In-Reply-To: <43722@nixpkgs.nixlore.dev>
-References: <43722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.image-match: init at 1.1.2
+Date: Wed, 18 Jul 2018 08:24:21 +0000
+Message-ID: <43723.c405851393@nixpkgs.nixlore.dev>
+In-Reply-To: <43723@nixpkgs.nixlore.dev>
+References: <43723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43722#issuecomment-405851337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43723#issuecomment-405851393
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43722&attempt_id=47e8bd37-0f02-4879-a2b3-1b0c9dac8ab8)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43723&attempt_id=0c8de2b2-ee7d-4c00-b41e-d2a7e970b0ea)
 
-Attempted: pythonPackages.fastpair, python3Packages.fastpair
+Attempted: pythonPackages.image-match, python3Packages.image-match
 
 Partial log (click to expand)
 ```
-collected 12 items
-
-fastpair/test/test_fastpair.py ............                              [100%]
-
-========================== 12 passed in 8.21 seconds ===========================
-fastpair/test/test_fastpair.py ............                              [100%]
-
-========================== 12 passed in 10.92 seconds ==========================
-/nix/store/a93m1sxpab54cdmxpnv1qsqnz40nk5r9-python2.7-fastpair-2016-07-05
-/nix/store/prc4r8va8v8fhqa8sqx89x0kksca8vhk-python3.6-fastpair-2016-07-05
+Successfully installed image-match-1.1.2
+/build/source
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/k6whvmybmf3ijnacgqbdldc56r9yakf5-python3.6-image-match-1.1.2
+strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/k6whvmybmf3ijnacgqbdldc56r9yakf5-python3.6-image-match-1.1.2/lib
+patching script interpreter paths in /nix/store/k6whvmybmf3ijnacgqbdldc56r9yakf5-python3.6-image-match-1.1.2
+checking for references to /build in /nix/store/k6whvmybmf3ijnacgqbdldc56r9yakf5-python3.6-image-match-1.1.2...
+/nix/store/4ymx0ysdvlpph3mh7zmx0p4j398q51b0-python2.7-image-match-1.1.2
+/nix/store/k6whvmybmf3ijnacgqbdldc56r9yakf5-python3.6-image-match-1.1.2
 ```
