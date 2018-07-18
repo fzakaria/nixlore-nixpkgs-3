@@ -1,31 +1,51 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bittornado: init at unstable-2018-02-09
-Date: Wed, 18 Jul 2018 21:59:25 +0000
-Message-ID: <43770.c406087512@nixpkgs.nixlore.dev>
-In-Reply-To: <43770@nixpkgs.nixlore.dev>
-References: <43770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] st: add derivation flags to enable some official patches
+Date: Wed, 18 Jul 2018 21:59:54 +0000
+Message-ID: <43579.c406087648@nixpkgs.nixlore.dev>
+In-Reply-To: <43579@nixpkgs.nixlore.dev>
+References: <43579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43770#issuecomment-406087512
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43579#issuecomment-406087648
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43770&attempt_id=ffc64775-ffbb-490b-b3f9-710c45519337)
+Just discovered overlays thanks to you :) .
+Here is what I was able to write:
 
-Attempted: bittornado
+```nix
+self: super:
 
-Partial log (click to expand)
+let
+  stVersion = "0.8.1";
+
+  alphaPatch = self.fetchpatch {
+    name = "st-alpha.patch";
+    url = "https://st.suckless.org/patches/alpha/st-alpha-${stVersion}.diff";
+    sha256 = "18iw0bzmagcchlf5m5dfvdryn47kpdbcs1j1waq8vl1w2wvcg5al";
+  };
+
+  clipboardPatch = self.fetchpatch {
+    name = "clipboard.patch";
+    url = "https://st.suckless.org/patches/clipboard/st-clipboard-${stVersion}.diff";
+    sha256 = "0gdjgzg2a98fph4sn4w210p39401mm4imkrllfyhc836bjyhi5pc";
+  };
+
+  hidecursorPatch = self.fetchpatch {
+    name = "hidecursor.patch";
+    url = "https://st.suckless.org/patches/hidecursor/st-hidecursor-${stVersion}.diff";
+    sha256 = "02b4h375c2vd79f7cagki5fnx1ipygywlxn25c62kg529d7zfck0";
+  };
+
+in
+{
+  st = super.st.override {
+    conf = import ./st.nix;
+    patches = [alphaPatch clipboardPatch hidecursorPatch];
+  };
+}
 ```
-test_parseargs (BitTornado.tests.test_parseargs.ParseArgsTest) ... ok
-test_bdecode (BitTornado.tests.test_bencode.CodecTests)
-Test decoding of valid and erroneous sample strings ... ok
-test_bencode (BitTornado.tests.test_bencode.CodecTests)
-Test encoding of encodable and unencodable data structures ... ok
 
-----------------------------------------------------------------------
-Ran 139 tests in 0.295s
-
-OK
-```
+It seems to work on my side. Can this be improved ? Is there any pattern we could extract and integrate into `st` derivation to make it easier for users to add patches ?
