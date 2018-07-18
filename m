@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.llvmlite: fix build
-Date: Wed, 18 Jul 2018 20:04:31 +0000
-Message-ID: <43766.c406056999@nixpkgs.nixlore.dev>
-In-Reply-To: <43766@nixpkgs.nixlore.dev>
-References: <43766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: 3.2.8 -> 3.2.9
+Date: Wed, 18 Jul 2018 20:05:05 +0000
+Message-ID: <43690.c406057145@nixpkgs.nixlore.dev>
+In-Reply-To: <43690@nixpkgs.nixlore.dev>
+References: <43690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43766#issuecomment-406056999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43690#issuecomment-406057145
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently runnign `nox-review` just to be sure %)
+I'm slightly surprised about the broken test as `tests.osquery` works fine on my machine, will start to investigate %)
