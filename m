@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: Enable new dtags in a way that works with binutils 2.30.
-Date: Wed, 18 Jul 2018 20:34:11 +0000
-Message-ID: <43531.r138427266@nixpkgs.nixlore.dev>
-In-Reply-To: <43531@nixpkgs.nixlore.dev>
-References: <43531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arangodb: 3.3.11 -> 3.3.12
+Date: Wed, 18 Jul 2018 20:35:08 +0000
+Message-ID: <43485.merged.1531946108@nixpkgs.nixlore.dev>
+In-Reply-To: <43485@nixpkgs.nixlore.dev>
+References: <43485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43531#pullrequestreview-138427266
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43485
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great work! Agreed re test.
+Merged into master as 48aa5f348621f81c3b4c79fc569662dbf92388ba.
