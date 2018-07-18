@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.image-match: init at 1.1.2
-Date: Wed, 18 Jul 2018 08:25:31 +0000
-Message-ID: <43723.c405851724@nixpkgs.nixlore.dev>
-In-Reply-To: <43723@nixpkgs.nixlore.dev>
-References: <43723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fastpair: init at 2016-07-05
+Date: Wed, 18 Jul 2018 08:26:07 +0000
+Message-ID: <43722.c405851876@nixpkgs.nixlore.dev>
+In-Reply-To: <43722@nixpkgs.nixlore.dev>
+References: <43722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43723#issuecomment-405851724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43722#issuecomment-405851876
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43723&attempt_id=7fe2ce64-4e76-494e-a28f-f12852f4b455)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43722&attempt_id=d5b99921-8b2e-4a28-ab10-bf2d07c1efb5)
 
-Attempted: pythonPackages.image-match, python3Packages.image-match
+Attempted: pythonPackages.fastpair, python3Packages.fastpair
 
 Partial log (click to expand)
 ```
-Processing ./image_match-1.1.2-py3-none-any.whl
-Installing collected packages: image-match
-Successfully installed image-match-1.1.2
-/private/tmp/nix-build-python3.6-image-match-1.1.2.drv-0/source
-post-installation fixup
-strip is /nix/store/8axizw5mf6dx7wip65nbkyrmlkhmjhc5-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2v0s60m06qkgbm0iska585wcjrw9k6qy-python3.6-image-match-1.1.2/lib
-patching script interpreter paths in /nix/store/2v0s60m06qkgbm0iska585wcjrw9k6qy-python3.6-image-match-1.1.2
-/nix/store/kq70mhdmgqsqk3sq00s2bfb7idf4wbmg-python2.7-image-match-1.1.2
-/nix/store/2v0s60m06qkgbm0iska585wcjrw9k6qy-python3.6-image-match-1.1.2
+============================= test session starts ==============================
+platform darwin -- Python 3.6.6, pytest-3.6.2, py-1.5.3, pluggy-0.6.0
+rootdir: /private/tmp/nix-build-python3.6-fastpair-2016-07-05.drv-0/source, inifile:
+collected 12 items
+
+fastpair/test/test_fastpair.py ............                              [100%]
+
+========================== 12 passed in 1.48 seconds ===========================
+/nix/store/0bscnallykn0f6myxhqmk3964zrn3bzb-python2.7-fastpair-2016-07-05
+/nix/store/xd0mj5alihnbs3ib4j5jdkiyxmpnrh8b-python3.6-fastpair-2016-07-05
 ```
