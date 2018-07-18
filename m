@@ -1,15 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Create config builder to handle default config values
-Date: Wed, 18 Jul 2018 12:21:42 +0000
-Message-ID: <43672.c405911801@nixpkgs.nixlore.dev>
-In-Reply-To: <43672@nixpkgs.nixlore.dev>
-References: <43672@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_volume=5Fkey:_0.3.10_=E2=86=92_0.3.11?=
+Date: Wed, 18 Jul 2018 12:22:10 +0000
+Message-ID: <43709.c405911918@nixpkgs.nixlore.dev>
+In-Reply-To: <43709@nixpkgs.nixlore.dev>
+References: <43709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43672#issuecomment-405911801
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43709#issuecomment-405911918
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43709&attempt_id=bed532b5-f1b8-4246-ae5f-57ad48a9e8f8)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: volume_key
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
