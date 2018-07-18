@@ -1,27 +1,19 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Feature/ghc gmp
-Date: Wed, 18 Jul 2018 04:05:08 +0000
-Message-ID: <43711.rc203245751@nixpkgs.nixlore.dev>
-In-Reply-To: <43711.rc203245604@nixpkgs.nixlore.dev>
-References: <43711@nixpkgs.nixlore.dev> <43711.rc203245604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.trezor: disable build
+Date: Wed, 18 Jul 2018 04:08:51 +0000
+Message-ID: <43694.r138097275@nixpkgs.nixlore.dev>
+In-Reply-To: <43694@nixpkgs.nixlore.dev>
+References: <43694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43711#discussion_r203245751
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43694#pullrequestreview-138097275
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.4.3.nix b/pkgs/development/compilers/ghc/8.4.3.nix
-> @@ -149,9 +150,9 @@ stdenv.mkDerivation (rec {
-> [...]
->      "--datadir=$doc/share/doc/ghc"
->      "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
-> -  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && ! enableIntegerSimple) [
-> -    "--with-gmp-includes=${gmp.dev}/include" "--with-gmp-libraries=${gmp.out}/lib"
-> -  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
-> +  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && !enableIntegerSimple) [
-> +    "--with-gmp-includes=${targetPackages.gmp.dev}/include" "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
-> +  ]) ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
+Approved.
 
-Sorry, fat-fingered that :(
+ACK ab418335c2ca73dd438d53d013fe39fa1f37ecce
+
+Reviewed-by: jb55 <jb55@users.noreply.github.com>
