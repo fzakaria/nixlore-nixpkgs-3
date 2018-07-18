@@ -1,8 +1,8 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Feature/no more haskell libs
-Date: Wed, 18 Jul 2018 04:02:04 +0000
-Message-ID: <43713.closed.1531886524@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jul 2018 04:02:06 +0000
+Message-ID: <43713.reopened.1531886526@nixpkgs.nixlore.dev>
 In-Reply-To: <43713@nixpkgs.nixlore.dev>
 References: <43713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
