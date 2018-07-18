@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: more include fixes
-Date: Wed, 18 Jul 2018 21:48:21 +0000
-Message-ID: <43760.c406084977@nixpkgs.nixlore.dev>
-In-Reply-To: <43760@nixpkgs.nixlore.dev>
-References: <43760@nixpkgs.nixlore.dev>
+Subject: Re: Plasma Wayland
+Date: Wed, 18 Jul 2018 21:49:00 +0000
+Message-ID: <43757.c406085120@nixpkgs.nixlore.dev>
+In-Reply-To: <43757@nixpkgs.nixlore.dev>
+References: <43757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43760#issuecomment-406084977
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43757#issuecomment-406085120
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mesa_drivers
+I think I got this working from a tty. For sddm no though.
