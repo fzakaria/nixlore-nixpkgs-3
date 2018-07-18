@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntl: 9.11.0 -> 11.2.1
-Date: Wed, 18 Jul 2018 18:34:59 +0000
-Message-ID: <43679.c406031640@nixpkgs.nixlore.dev>
-In-Reply-To: <43679@nixpkgs.nixlore.dev>
-References: <43679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] sage: use proper overlays
+Date: Wed, 18 Jul 2018 18:35:50 +0000
+Message-ID: <43755.c406031887@nixpkgs.nixlore.dev>
+In-Reply-To: <43755@nixpkgs.nixlore.dev>
+References: <43755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43679#issuecomment-406031640
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43755#issuecomment-406031887
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to the overlay issue in #43755.
+IMO we'd just continue using packageOverrides in this case. Re-importing nixpkgs is very ugly, and all the user overlays will be lost inside of the reimport, not to mention system and configuration settings.
