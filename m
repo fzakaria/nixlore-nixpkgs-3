@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fastpair: init at 2016-07-05
-Date: Wed, 18 Jul 2018 08:26:07 +0000
-Message-ID: <43722.c405851876@nixpkgs.nixlore.dev>
-In-Reply-To: <43722@nixpkgs.nixlore.dev>
-References: <43722@nixpkgs.nixlore.dev>
+Subject: Eclipse configure a default browser
+Date: Wed, 18 Jul 2018 08:40:43 +0000
+Message-ID: <43724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43722#issuecomment-405851876
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43724
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43722&attempt_id=d5b99921-8b2e-4a28-ab10-bf2d07c1efb5)
+## Issue description
+When trying out Eclipse MAT (installed via update site) from NixOS eclipse platform, I see the following message when clicking a link.
 
-Attempted: pythonPackages.fastpair, python3Packages.fastpair
+![image](https://user-images.githubusercontent.com/34454443/42869716-202e7b28-8a76-11e8-9de0-7287d8b6442d.png)
 
-Partial log (click to expand)
-```
-============================= test session starts ==============================
-platform darwin -- Python 3.6.6, pytest-3.6.2, py-1.5.3, pluggy-0.6.0
-rootdir: /private/tmp/nix-build-python3.6-fastpair-2016-07-05.drv-0/source, inifile:
-collected 12 items
+Any browser (pick a random one if you have to) would be better than an error message. I have multiple graphical browsers installed. 
 
-fastpair/test/test_fastpair.py ............                              [100%]
+Perhaps we need a `programs.eclipse.default_browser` option which is set by default to `programs.default_browser = "${pkgs.firefox}/bin/firefox";` See https://github.com/NixOS/nixpkgs/issues/43733
 
-========================== 12 passed in 1.48 seconds ===========================
-/nix/store/0bscnallykn0f6myxhqmk3964zrn3bzb-python2.7-fastpair-2016-07-05
-/nix/store/xd0mj5alihnbs3ib4j5jdkiyxmpnrh8b-python3.6-fastpair-2016-07-05
-```
+### Steps to reproduce
+
+-  Install Eclipse platform 
+-  In Eclipse install Eclipse MAT via: http://download.eclipse.org/mat/1.8/update-site/
+-  Click on an external link.
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.55, NixOS, 18.03.git.411cc55 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43724
