@@ -1,29 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.image-match: init at 1.1.2
-Date: Wed, 18 Jul 2018 08:14:06 +0000
-Message-ID: <43723.rc203287779@nixpkgs.nixlore.dev>
-In-Reply-To: <43723.rc203285384@nixpkgs.nixlore.dev>
-References: <43723@nixpkgs.nixlore.dev> <43723.rc203285384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [haskell/generic-builder] windows always has an active library
+Date: Wed, 18 Jul 2018 08:14:15 +0000
+Message-ID: <43712.c405848562@nixpkgs.nixlore.dev>
+In-Reply-To: <43712@nixpkgs.nixlore.dev>
+References: <43712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43723#discussion_r203287779
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43712#issuecomment-405848562
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/image-match/default.nix b/pkgs/development/python-modules/image-match/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ascribe";
-> +    repo = "image-match";
-> +    rev = "1c5f3170555540bdf43ff8b8189c4e8c13a8b950";
-> +    sha256 = "0vlmpidmhkpgdzw2k03x5layhijcrjpmyfd93yv2ls77ihz00ix5";
-> +  };
-> +
-> +  buildInputs = [ pytestrunner ];
+@peti, fair point, this is a rather confusing PR. And I'm not even happy with it.
 
-You're correct, `buildInputs` it is.
+Here's the underlying issue: nixpkgs assumes that there is a library if it's either dynamic, or static, or profiling; and it's a library to begin with. This however is not correct. You can have a library that is neither `--enable-static`, nor `--enable-shared`. That is you end up with a library that is just a collection of obejct files as well as an aggregated archive.
 
-Looking at their `setup.py` there seems to be no need for having it in `setup_requires`.
+The underlying issue is that `--enable-static` with `cabal` passes `-staticlib` to ghc, and `-staticlib` does not work on windows, and as such you can't set `enableStaticLibraries`, but at the same time if you don't want `enableSharedLibraries`, you end up with **empty** libraries, which is certainly not what you want.
