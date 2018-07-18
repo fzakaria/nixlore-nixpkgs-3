@@ -1,36 +1,71 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Roger Qiu" <roger.qiu@polyhack.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.fastpair: init at 2016-07-05
-Date: Wed, 18 Jul 2018 07:56:17 +0000
-Message-ID: <43722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.fastpair: init at 2016-07-05
+Date: Wed, 18 Jul 2018 07:56:18 +0000
+Message-ID: <43722.patch.209a6f768b00@nixpkgs.nixlore.dev>
+In-Reply-To: <43722@nixpkgs.nixlore.dev>
+References: <43722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43722/commits/209a6f768b006e4ce8930426ee1fd288286bfa2f
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added python package fastpair. However this does not have a version as it is not released on PyPi.
-
-So I used the date of the last commit as the version. I hope that is correct.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/fastpair/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastpair/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43722
-base-commit: c21b6930bd88e21a391604fbd495829d46189c22
+diff --git a/pkgs/development/python-modules/fastpair/default.nix b/pkgs/development/python-modules/fastpair/default.nix
+new file mode 100644
+index 000000000000..f065bc6ac77f
+--- /dev/null
++++ b/pkgs/development/python-modules/fastpair/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, pytestrunner, pytest, scipy }:
++
++buildPythonPackage {
++  pname = "fastpair";
++  version = "2016-07-05";
++
++  src = fetchFromGitHub {
++    owner = "carsonfarmer";
++    repo = "fastpair";
++    rev = "92364962f6b695661f35a117bf11f96584128a8d";
++    sha256 = "1pv9sxycxdk567s5gs947rhlqngrb9nn9yh4dhdvg1ix1i8dca71";
++  };
++
++  buildInputs = [ pytestrunner ];
++
++  checkInputs = [ pytest ];
++
++  propagatedBuildInputs = [
++    scipy
++  ];
++
++  checkPhase = ''
++    py.test fastpair
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/carsonfarmer/fastpair;
++    description = "Data-structure for the dynamic closest-pair problem";
++    license = licenses.mit;
++    maintainers = with maintainers; [ cmcdragonkai ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6ac09121fac2..7950f57be479 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5352,6 +5352,8 @@ in {
+ 
+   fastimport = callPackage ../development/python-modules/fastimport { };
+ 
++  fastpair = callPackage ../development/python-modules/fastpair { };
++
+   fastrlock = callPackage ../development/python-modules/fastrlock {};
+ 
+   feedgen = callPackage ../development/python-modules/feedgen { };
