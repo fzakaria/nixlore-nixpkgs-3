@@ -1,37 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Eclipse configure a default browser
-Date: Wed, 18 Jul 2018 08:40:43 +0000
-Message-ID: <43724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 9.11.0 -> 11.2.1
+Date: Wed, 18 Jul 2018 08:55:17 +0000
+Message-ID: <43679.c405860347@nixpkgs.nixlore.dev>
+In-Reply-To: <43679@nixpkgs.nixlore.dev>
+References: <43679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43724
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43679#issuecomment-405860347
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When trying out Eclipse MAT (installed via update site) from NixOS eclipse platform, I see the following message when clicking a link.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43679&attempt_id=496a7998-d11d-4d07-b9a5-64ff699ad6ac)
 
-![image](https://user-images.githubusercontent.com/34454443/42869716-202e7b28-8a76-11e8-9de0-7287d8b6442d.png)
+The following builds were skipped because they don't evaluate on x86_64-darwin: ntl
 
-Any browser (pick a random one if you have to) would be better than an error message. I have multiple graphical browsers installed. 
+Partial log (click to expand)
+```
 
-Perhaps we need a `programs.eclipse.default_browser` option which is set by default to `programs.default_browser = "${pkgs.firefox}/bin/firefox";` See https://github.com/NixOS/nixpkgs/issues/43733
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-### Steps to reproduce
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
--  Install Eclipse platform 
--  In Eclipse install Eclipse MAT via: http://download.eclipse.org/mat/1.8/update-site/
--  Click on an external link.
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.55, NixOS, 18.03.git.411cc55 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43724
+```
