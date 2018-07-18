@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podofo: 0.9.5 -> 0.9.6
-Date: Wed, 18 Jul 2018 20:39:54 +0000
-Message-ID: <43744.merged.1531946394@nixpkgs.nixlore.dev>
-In-Reply-To: <43744@nixpkgs.nixlore.dev>
-References: <43744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 4.1.0 -> 4.1.1
+Date: Wed, 18 Jul 2018 20:40:52 +0000
+Message-ID: <43767.c406067095@nixpkgs.nixlore.dev>
+In-Reply-To: <43767@nixpkgs.nixlore.dev>
+References: <43767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43744
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43767#issuecomment-406067095
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a74cf6a8513cb3bd19913e9e6b96a9fd7ff243ec.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43767&attempt_id=c2d3d4d5-14ec-4e57-80d6-222e10840ee9)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: krita
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
