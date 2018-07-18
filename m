@@ -1,16 +1,15 @@
-From: "evelant" <evelant@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Prebuilt lxc/lxd images of nixos?
-Date: Wed, 18 Jul 2018 23:09:34 +0000
-Message-ID: <43781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] diffoscope: 98 -> 99
+Date: Wed, 18 Jul 2018 23:10:22 +0000
+Message-ID: <43769.c406102060@nixpkgs.nixlore.dev>
+In-Reply-To: <43769@nixpkgs.nixlore.dev>
+References: <43769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43781
-X-GitHub-Login: evelant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43769#issuecomment-406102060
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't find much information about running nixos in an lxc container. Are there any images for nixos such as those found on https://us.images.linuxcontainers.org/ ? Would it be difficult to create and list an image there?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43781
+Ok, great. Probably I should document the script so people actually know it exists :).
