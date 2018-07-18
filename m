@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lensfun: 0.3.2 -> 0.3.95
-Date: Wed, 18 Jul 2018 18:46:33 +0000
-Message-ID: <43754.c406035129@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jul 2018 18:46:44 +0000
+Message-ID: <43754.c406035185@nixpkgs.nixlore.dev>
 In-Reply-To: <43754@nixpkgs.nixlore.dev>
 References: <43754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43754#issuecomment-406035129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43754#issuecomment-406035185
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43754&attempt_id=d2b21648-125d-4de1-8110-b612cc1fbb18)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43754&attempt_id=baa33a31-594e-4804-88c4-f9f913f7cea5)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: lensfun
+Attempted: lensfun
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/g87hfflqxrmqmyl3rx5rlfsgxsi5xv3s-lensfun-0.3.95
+shrinking /nix/store/g87hfflqxrmqmyl3rx5rlfsgxsi5xv3s-lensfun-0.3.95/lib/liblensfun.so.0.3.95
+strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/g87hfflqxrmqmyl3rx5rlfsgxsi5xv3s-lensfun-0.3.95/lib  /nix/store/g87hfflqxrmqmyl3rx5rlfsgxsi5xv3s-lensfun-0.3.95/bin
+patching script interpreter paths in /nix/store/g87hfflqxrmqmyl3rx5rlfsgxsi5xv3s-lensfun-0.3.95
+/nix/store/g87hfflqxrmqmyl3rx5rlfsgxsi5xv3s-lensfun-0.3.95/bin/g-lensfun-update-data: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/g87hfflqxrmqmyl3rx5rlfsgxsi5xv3s-lensfun-0.3.95...
+/nix/store/g87hfflqxrmqmyl3rx5rlfsgxsi5xv3s-lensfun-0.3.95
 ```
