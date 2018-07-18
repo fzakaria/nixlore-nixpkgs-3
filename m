@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: Set a sensible strict action environment.
-Date: Wed, 18 Jul 2018 15:09:26 +0000
-Message-ID: <43530.c405965645@nixpkgs.nixlore.dev>
-In-Reply-To: <43530@nixpkgs.nixlore.dev>
-References: <43530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] haskell generic-builder: Use strictDeps always, take II
+Date: Wed, 18 Jul 2018 15:30:40 +0000
+Message-ID: <43498.c405973169@nixpkgs.nixlore.dev>
+In-Reply-To: <43498@nixpkgs.nixlore.dev>
+References: <43498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43530#issuecomment-405965645
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43498#issuecomment-405973169
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43530&attempt_id=0e14a306-5690-4ee1-a042-dd7285b8c9d1)
+> If just plain strictDeps = false causes inappropriate things to happen then the bug is in stdenv, not Haskell infra.
 
-Attempted: bazel
+```strictDeps = false``` alone causes every flag to be listed twice. Setting ```strictDeps = true``` would fix the ARG_MAX problem because we would just have less total args (although other things in Haskell like proposed by @angerman & @peti could also fix the ARG_MAX issue).
 
-Partial log (click to expand)
-```
-copying path '/nix/store/1vmpmfr713fpp8pwvpfqvibhy2hz0dmw-openjdk-8u172b11' from 'https://cache.nixos.org'...
-building '/nix/store/f78ywnwf78ihvncn6hd4s9iyl76crs8n-bazel-0.15.1.drv'...
-unpacking sources
-unpacking source archive /nix/store/62081xrk8ipgcj9a0xm8dvcpk657sjfg-bazel-0.15.1-dist.zip
-source root is .
-setting SOURCE_DATE_EPOCH to timestamp 315532800 of file ./tools/zip/BUILD.tools
-patching sources
-substitute(): ERROR: file 'src/main/java/com/google/devtools/build/lib/bazel/rules/BazelConfiguration.java' does not exist
-builder for '/nix/store/f78ywnwf78ihvncn6hd4s9iyl76crs8n-bazel-0.15.1.drv' failed with exit code 1
-error: build of '/nix/store/f78ywnwf78ihvncn6hd4s9iyl76crs8n-bazel-0.15.1.drv' failed
-```
+The reason ```strictDeps = false``` causes doubled flags is a consequence of the new cross compilation infrastructure. I think only @ericson2314 understands 100% what all is going on but you can see some of how it works in setup.sh: https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L497-L506. It's meant to maintain compatibility with some old cross unfriendly things that are still extensively used in Nixpkgs (most common is listing build tools in buildInputs instead of nativeBuildInputs - but apparently there are also other things that ```strictDeps = true``` will break.
