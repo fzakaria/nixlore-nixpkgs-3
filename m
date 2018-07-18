@@ -1,34 +1,34 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [haskell/generic-builder] windows always has an active library
-Date: Wed, 18 Jul 2018 02:36:41 +0000
-Message-ID: <43712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] [haskell/generic-builder] windows always has an active library
+Date: Wed, 18 Jul 2018 02:36:42 +0000
+Message-ID: <43712.patch.51602907a30a@nixpkgs.nixlore.dev>
+In-Reply-To: <43712@nixpkgs.nixlore.dev>
+References: <43712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43712/commits/51602907a30a49d16eef7c57f87d890ac21a93e3
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Broken out of #43559
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This commit is not really correct. The `hasActiveLibrary` check is wrong.
+We can have an active library even if we do not ask for a static lirbary or
+dynamic one; we can still have just a set of objet files and archives.
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43712
-base-commit: 282bccad4a4131eacb6d322802587c8b360d43c3
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index c68d84bdb8a5..b71308431ad1 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -112,7 +112,7 @@ let
+                      main = defaultMain
+                    '';
+ 
+-  hasActiveLibrary = isLibrary && (enableStaticLibraries || enableSharedLibraries || enableLibraryProfiling);
++  hasActiveLibrary = isLibrary && (enableStaticLibraries || enableSharedLibraries || enableLibraryProfiling || hostPlatform.isWindows);
+ 
+   # We cannot enable -j<n> parallelism for libraries because GHC is far more
+   # likely to generate a non-determistic library ID in that case. Further
