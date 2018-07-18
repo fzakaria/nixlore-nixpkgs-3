@@ -1,17 +1,21 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] st: add derivation flags to enable some official patches
-Date: Wed, 18 Jul 2018 01:30:07 +0000
-Message-ID: <43579.c405779737@nixpkgs.nixlore.dev>
-In-Reply-To: <43579@nixpkgs.nixlore.dev>
-References: <43579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: more fixes to tests
+Date: Wed, 18 Jul 2018 01:51:05 +0000
+Message-ID: <43700.rc203231177@nixpkgs.nixlore.dev>
+In-Reply-To: <43700.patch.5a4780381589@nixpkgs.nixlore.dev>
+References: <43700@nixpkgs.nixlore.dev> <43700.patch.5a4780381589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43579#issuecomment-405779737
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43700#discussion_r203231177
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why add an overlay when you can just add an option? Personally, I like this.
+> diff --git a/pkgs/development/libraries/librdf/default.nix b/pkgs/development/libraries/librdf/default.nix
+> @@ -1,5 +1,6 @@
+>  { stdenv, fetchurl, pkgconfig, autoreconfHook
+>  , librdf_raptor2, ladspaH, openssl, zlib
+> +, doCheck ? stdenv.config.doCheckByDefault or false, ladspaPlugins
 
-The only nitpick I have is that I think that the patches should be moved up into the `let` block because I hope stdenv would eventually reject all unknown attributes.
+I don't really like having this here. Would it be possible to avoid the conditional and always patch like we are potentially going to run the tests?
