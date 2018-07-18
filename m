@@ -1,17 +1,15 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: use wrapper for scripts and add mpris script
-Date: Wed, 18 Jul 2018 21:14:02 +0000
-Message-ID: <43632.c406076454@nixpkgs.nixlore.dev>
-In-Reply-To: <43632@nixpkgs.nixlore.dev>
-References: <43632@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_linux-hardkernel:_4.14.47-139_->_4.14.55-146._A?= =?utf-8?q?dditionally,_use_vendo=E2=80=A6?=
+Date: Wed, 18 Jul 2018 21:18:55 +0000
+Message-ID: <43637.c406077729@nixpkgs.nixlore.dev>
+In-Reply-To: <43637@nixpkgs.nixlore.dev>
+References: <43637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43632#issuecomment-406076454
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43637#issuecomment-406077729
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multiple scripts in a single `--script` don't work for me either. I will file an upstream bug. Also, was there a `--scripts` with an *s* option before? I saw this one in your original PR but it doesn't work at all now.
-
-About `mpv.WithScripts` I don't know what the preferred/better way is. I've done some grepping on the repo and using a seperate attribute seemed more common to me.
+👍 yeah, I remember seeing this myself at some point, though I think I ended up disabling something more specific?  I'm not near my XU4 to check right now, but I _might_ have just disabled `CONFIG_MALI_GATOR_SUPPORT` to get everything to build?  I can test tomorrow evening and report back.
