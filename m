@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] diffoscope: 98 -> 99
-Date: Wed, 18 Jul 2018 21:35:12 +0000
-Message-ID: <43769.c406081823@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jul 2018 21:35:14 +0000
+Message-ID: <43769.c406081833@nixpkgs.nixlore.dev>
 In-Reply-To: <43769@nixpkgs.nixlore.dev>
 References: <43769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43769#issuecomment-406081823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43769#issuecomment-406081833
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43769&attempt_id=9a879658-4486-4298-8fb9-0b2834060b75)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43769&attempt_id=95b83005-9599-45fd-a1bf-9e70ca33b4d0)
 
-Attempted: diffoscope
+The following builds were skipped because they don't evaluate on x86_64-darwin: diffoscope
 
 Partial log (click to expand)
 ```
-make: Leaving directory '/build/diffoscope/doc'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/s4h3969y5f4mkl6fw0fz2f0b5wakmk5l-diffoscope-99
-gzipping man pages under /nix/store/s4h3969y5f4mkl6fw0fz2f0b5wakmk5l-diffoscope-99/share/man/
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s4h3969y5f4mkl6fw0fz2f0b5wakmk5l-diffoscope-99/lib  /nix/store/s4h3969y5f4mkl6fw0fz2f0b5wakmk5l-diffoscope-99/bin
-patching script interpreter paths in /nix/store/s4h3969y5f4mkl6fw0fz2f0b5wakmk5l-diffoscope-99
-checking for references to /build in /nix/store/s4h3969y5f4mkl6fw0fz2f0b5wakmk5l-diffoscope-99...
-wrapping `/nix/store/s4h3969y5f4mkl6fw0fz2f0b5wakmk5l-diffoscope-99/bin/diffoscope'...
-/nix/store/s4h3969y5f4mkl6fw0fz2f0b5wakmk5l-diffoscope-99
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
