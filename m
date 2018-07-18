@@ -1,33 +1,33 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elementary-cmake-modules: add version
-Date: Wed, 18 Jul 2018 12:06:41 +0000
-Message-ID: <43732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elementary-cmake-modules: add version
+Date: Wed, 18 Jul 2018 12:06:42 +0000
+Message-ID: <43732.patch.540cad492deb@nixpkgs.nixlore.dev>
+In-Reply-To: <43732@nixpkgs.nixlore.dev>
+References: <43732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43732/commits/540cad492deb5eeacf21727450596051646987ef
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Part of #43717
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/elementary-cmake-modules/default.nix           | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43732
-base-commit: 8432dec854f7e9f622217671958a92b535dc0d51
+diff --git a/pkgs/development/libraries/elementary-cmake-modules/default.nix b/pkgs/development/libraries/elementary-cmake-modules/default.nix
+index 5287db756094..710338842f8d 100644
+--- a/pkgs/development/libraries/elementary-cmake-modules/default.nix
++++ b/pkgs/development/libraries/elementary-cmake-modules/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv, lib, fetchFromGitHub, cmake, pkgconfig }:
+ 
+-stdenv.mkDerivation {
+-  name = "elementary-cmake-modules";
++stdenv.mkDerivation rec {
++  name = "elementary-cmake-modules-${version}";
++  version = "0.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
