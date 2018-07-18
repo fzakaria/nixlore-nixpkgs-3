@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydron: init at 2018-07-11
-Date: Wed, 18 Jul 2018 20:10:12 +0000
-Message-ID: <43308.merged.1531944612@nixpkgs.nixlore.dev>
-In-Reply-To: <43308@nixpkgs.nixlore.dev>
-References: <43308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: Enable new dtags in a way that works with binutils 2.30.
+Date: Wed, 18 Jul 2018 20:34:11 +0000
+Message-ID: <43531.r138427266@nixpkgs.nixlore.dev>
+In-Reply-To: <43531@nixpkgs.nixlore.dev>
+References: <43531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43308
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43531#pullrequestreview-138427266
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 810f91f46dce9f8fb1ea5bd7d5e323d0cabeeaf7.
+Great work! Agreed re test.
