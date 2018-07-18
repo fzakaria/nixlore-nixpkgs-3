@@ -1,25 +1,29 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Feature/mingw fixes
-Date: Wed, 18 Jul 2018 08:12:48 +0000
-Message-ID: <43559.c405848143@nixpkgs.nixlore.dev>
-In-Reply-To: <43559@nixpkgs.nixlore.dev>
-References: <43559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.image-match: init at 1.1.2
+Date: Wed, 18 Jul 2018 08:14:06 +0000
+Message-ID: <43723.rc203287779@nixpkgs.nixlore.dev>
+In-Reply-To: <43723.rc203285384@nixpkgs.nixlore.dev>
+References: <43723@nixpkgs.nixlore.dev> <43723.rc203285384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#issuecomment-405848143
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43723#discussion_r203287779
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@angerman,
+> diff --git a/pkgs/development/python-modules/image-match/default.nix b/pkgs/development/python-modules/image-match/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "ascribe";
+> +    repo = "image-match";
+> +    rev = "1c5f3170555540bdf43ff8b8189c4e8c13a8b950";
+> +    sha256 = "0vlmpidmhkpgdzw2k03x5layhijcrjpmyfd93yv2ls77ihz00ix5";
+> +  };
+> +
+> +  buildInputs = [ pytestrunner ];
 
-> If we are going to pass `--extra-{include,lib}-dirs` for every c library, I agree.
+You're correct, `buildInputs` it is.
 
-we have to, really, because otherwise the generated packages won't work when used outside of the Nix builder.
-
-@domenkozar,
-
-> I'd prefer we either merge these or revert cross compilation fixes that got us here, to be able to build macos again.
-
-I would prefer to revert the changes that broke Darwin support. We can move those patches into a topic branch and have it compiled by Hydra, IMHO, so that @angerman and @Ericson2314 and others can continue their work there and get it in shape for merging it into `master` with reasonable support by the NixOS infrastructure. We do want those improvements after all! But having Darwin support broken for several weeks on end is not a good idea and we have to do something about it.
+Looking at their `setup.py` there seems to be no need for having it in `setup_requires`.
