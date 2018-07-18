@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntl: 9.11.0 -> 11.2.1
-Date: Wed, 18 Jul 2018 09:50:46 +0000
-Message-ID: <43679.c405876236@nixpkgs.nixlore.dev>
-In-Reply-To: <43679@nixpkgs.nixlore.dev>
-References: <43679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k8s: Don't lose rbac submodule with no explicit options
+Date: Wed, 18 Jul 2018 09:51:47 +0000
+Message-ID: <43728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43679#issuecomment-405876236
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43728
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43679&attempt_id=84cf0136-4d5f-44c4-9b6c-bcf8526ba641)
+###### Motivation for this change
+Fixes #43726
 
-Attempted: ntl
+###### Things done
 
-Partial log (click to expand)
-```
-more information, such as the ld(1) and ld.so(8) manual pages.
-----------------------------------------------------------------------
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1
-shrinking /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1/lib/libntl.so.38.0.0
-strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1/lib
-patching script interpreter paths in /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1
-checking for references to /build in /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1...
-/nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43728
+base-commit: ff49b1e85241fa35a7c019dfdc7b0933be02cea2
