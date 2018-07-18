@@ -1,31 +1,31 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.spatial-rotations: dontCheck for cyclic dependency
-Date: Wed, 18 Jul 2018 11:23:05 +0000
-Message-ID: <43730.patch.b53b5950fcff@nixpkgs.nixlore.dev>
-In-Reply-To: <43730@nixpkgs.nixlore.dev>
-References: <43730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcardiacarrest: 11.0-6 -> 12.1-6
+Date: Wed, 18 Jul 2018 11:35:54 +0000
+Message-ID: <43697.c405900929@nixpkgs.nixlore.dev>
+In-Reply-To: <43697@nixpkgs.nixlore.dev>
+References: <43697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43730/commits/b53b5950fcffe32e62f2e4d290f4a2c3b6afab59
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43697#issuecomment-405900929
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43697&attempt_id=8c4ed704-84b9-42fc-9a69-f4a81fd414bd)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 2e3a8e1c867d..682e1bc91ef8 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -504,7 +504,7 @@ self: super: builtins.intersectAttrs super {
-   # Break cyclic reference that results in an infinite recursion.
-   partial-semigroup = dontCheck super.partial-semigroup;
-   colour = dontCheck super.colour;
--  manifolds = super.manifolds.override { spatial-rotations = dontCheck self.spatial-rotations; };
-+  spatial-rotations = dontCheck super.spatial-rotations;
- 
-   LDAP = dontCheck (overrideCabal super.LDAP (drv: {
-     librarySystemDepends = drv.librarySystemDepends or [] ++ [ pkgs.cyrus_sasl.dev ];
+Attempted: libcardiacarrest
+
+Partial log (click to expand)
+```
+strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/384ai2gzp5k6lj07sa12r4r0khmd8pbx-libcardiacarrest-12.1-6/lib
+patching script interpreter paths in /nix/store/384ai2gzp5k6lj07sa12r4r0khmd8pbx-libcardiacarrest-12.1-6
+checking for references to /build in /nix/store/384ai2gzp5k6lj07sa12r4r0khmd8pbx-libcardiacarrest-12.1-6...
+shrinking RPATHs of ELF executables and libraries in /nix/store/qmcmvp10bpaw42kb9k2dhp1ympn4yqk8-libcardiacarrest-12.1-6-dev
+strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qmcmvp10bpaw42kb9k2dhp1ympn4yqk8-libcardiacarrest-12.1-6-dev/lib
+patching script interpreter paths in /nix/store/qmcmvp10bpaw42kb9k2dhp1ympn4yqk8-libcardiacarrest-12.1-6-dev
+checking for references to /build in /nix/store/qmcmvp10bpaw42kb9k2dhp1ympn4yqk8-libcardiacarrest-12.1-6-dev...
+/nix/store/384ai2gzp5k6lj07sa12r4r0khmd8pbx-libcardiacarrest-12.1-6
+```
