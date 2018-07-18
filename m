@@ -1,39 +1,34 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update default.nix
-Date: Wed, 18 Jul 2018 02:35:54 +0000
-Message-ID: <43710.patch.d9e9af25c5b3@nixpkgs.nixlore.dev>
-In-Reply-To: <43710@nixpkgs.nixlore.dev>
-References: <43710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Feature/ghc gmp
+Date: Wed, 18 Jul 2018 02:36:18 +0000
+Message-ID: <43711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43710/commits/d9e9af25c5b32671aab604f52649f6219be46c83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43711
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreutils/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index b13ba656a8a9..69d751a629ea 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -10,7 +10,6 @@
- 
- assert aclSupport -> acl != null;
- assert selinuxSupport -> libselinux != null && libsepol != null;
--assert hostPlatform.libc != "msvcrt";
- 
- with lib;
- 
-@@ -101,7 +100,7 @@ stdenv.mkDerivation rec {
- 
-     license = licenses.gpl3Plus;
- 
--    platforms = platforms.all;
-+    platforms = platforms.unix;
- 
-     maintainers = [ maintainers.eelco ];
-   };
+Broken out of #43559
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43711
+base-commit: caccc40ad01c4159a5a627b17d3db12ac67fa252
