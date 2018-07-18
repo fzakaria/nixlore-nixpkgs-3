@@ -1,51 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kalarm cannot play an mp3 file
-Date: Wed, 18 Jul 2018 09:27:58 +0000
-Message-ID: <43727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 9.11.0 -> 11.2.1
+Date: Wed, 18 Jul 2018 09:50:46 +0000
+Message-ID: <43679.c405876236@nixpkgs.nixlore.dev>
+In-Reply-To: <43679@nixpkgs.nixlore.dev>
+References: <43679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43727
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43679#issuecomment-405876236
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43679&attempt_id=84cf0136-4d5f-44c4-9b6c-bcf8526ba641)
 
-@rittelle (maintainer)  kalarm cannot play an mp3 file when an alarm has been set and is tried. 
-Relevant shell output:
+Attempted: ntl
 
+Partial log (click to expand)
 ```
-WARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
-ARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
-WARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
-WARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
-WARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
-WARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
-WARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
-WARNING: Phonon::createPath: Cannot connect  Phonon::MediaObject ( no objectName ) to  Phonon::AudioOutput ( no objectName ).
-WARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
-WARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
-WARNING: bool Phonon::FactoryPrivate::createBackend() phonon backend plugin could not be loaded
+more information, such as the ld(1) and ld.so(8) manual pages.
+----------------------------------------------------------------------
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1
+shrinking /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1/lib/libntl.so.38.0.0
+strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1/lib
+patching script interpreter paths in /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1
+checking for references to /build in /nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1...
+/nix/store/mnr81n5rqlqylckcr1qxnj9jwr43rxab-ntl-11.2.1
 ```
-
-### Steps to reproduce
-- Start kalarm on in a terminal
-- Create an event with an mp3 file
-- Test the event (by pressing "the Try" button)
-
-Expected response:
-
-Some audio output
-Actual output: just the visual display of the event instead of an audiovisual event. 
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.55, NixOS, 18.03.git.411cc55 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43727
