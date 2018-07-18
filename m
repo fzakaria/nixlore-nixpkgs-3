@@ -1,20 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add recurseOnHydra function
-Date: Wed, 18 Jul 2018 12:00:15 +0000
-Message-ID: <43670.c405906224@nixpkgs.nixlore.dev>
-In-Reply-To: <43670@nixpkgs.nixlore.dev>
-References: <43670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elementary-cmake-modules: add version
+Date: Wed, 18 Jul 2018 12:06:41 +0000
+Message-ID: <43732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43670#issuecomment-405906224
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43732
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 11:59 <sphalerite> does "all of nixpkgs" for ofborg include haskellPackages?
+###### Motivation for this change
+Part of #43717
 
-> 11:59 <srhb> That's why I'm wondering if we could split it up
-> 11:59 <srhb> Like, everything sans haskellPackages, then just haskellPackages
+###### Things done
 
-an example of how the current situation is very easy to remember
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43732
+base-commit: 8432dec854f7e9f622217671958a92b535dc0d51
