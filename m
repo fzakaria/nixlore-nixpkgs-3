@@ -1,19 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Feature/mingw fixes
-Date: Wed, 18 Jul 2018 07:58:45 +0000
-Message-ID: <43559.c405844388@nixpkgs.nixlore.dev>
-In-Reply-To: <43559@nixpkgs.nixlore.dev>
-References: <43559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fastpair: init at 2016-07-05
+Date: Wed, 18 Jul 2018 07:59:09 +0000
+Message-ID: <43722.rc203283764@nixpkgs.nixlore.dev>
+In-Reply-To: <43722.patch.209a6f768b00@nixpkgs.nixlore.dev>
+References: <43722@nixpkgs.nixlore.dev> <43722.patch.209a6f768b00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#issuecomment-405844388
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43722#discussion_r203283764
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@angerman,
+> diff --git a/pkgs/development/python-modules/fastpair/default.nix b/pkgs/development/python-modules/fastpair/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "carsonfarmer";
+> +    repo = "fastpair";
+> +    rev = "92364962f6b695661f35a117bf11f96584128a8d";
+> +    sha256 = "1pv9sxycxdk567s5gs947rhlqngrb9nn9yh4dhdvg1ix1i8dca71";
+> +  };
+> +
+> +  buildInputs = [ pytestrunner ];
 
-> I agree that haskell lirbaries should not be in `buildInputs`, I do not agree about C libraries though. There is some reasonable expectancy that libraries can be found in the default search paths.
-
-the problem is that Cabal must record the `-I` and `-L` flags required to link the C library into the package's config file, because without that information other packages that try to use the code will fail to compile and/or link. To accomplish that, all those paths must be registered during the configure stage with `--extra-{include,lib}-dirs`. If you do that, then the ability to find those files without giving any explicit search paths -- which `buildInputs` provides -- is unnecessary and arguably even counter-productive.
+checkInputs
