@@ -1,31 +1,34 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update 8.4.3.nix
-Date: Wed, 18 Jul 2018 02:36:22 +0000
-Message-ID: <43711.patch.c034dea090ca@nixpkgs.nixlore.dev>
-In-Reply-To: <43711@nixpkgs.nixlore.dev>
-References: <43711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [haskell/generic-builder] windows always has an active library
+Date: Wed, 18 Jul 2018 02:36:41 +0000
+Message-ID: <43712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43711/commits/c034dea090caf37d8f4973557283cba9b4df0f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43712
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/8.4.3.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/ghc/8.4.3.nix b/pkgs/development/compilers/ghc/8.4.3.nix
-index c0ac16608f81..f5b5a83c57da 100644
---- a/pkgs/development/compilers/ghc/8.4.3.nix
-+++ b/pkgs/development/compilers/ghc/8.4.3.nix
-@@ -152,7 +152,7 @@ stdenv.mkDerivation (rec {
-     "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
-   ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && !enableIntegerSimple) [
-     "--with-gmp-includes=${targetPackages.gmp.dev}/include" "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
--  ]) ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
-+  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
-     "--with-iconv-includes=${libiconv}/include" "--with-iconv-libraries=${libiconv}/lib"
-   ] ++ stdenv.lib.optionals (targetPlatform != hostPlatform) [
-     "--enable-bootstrap-with-devel-snapshot"
+Broken out of #43559
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43712
+base-commit: 282bccad4a4131eacb6d322802587c8b360d43c3
