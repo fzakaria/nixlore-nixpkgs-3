@@ -1,33 +1,30 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kubernetes: Added missing dependency, awk, to kube-addon-manager path
-Date: Wed, 18 Jul 2018 09:06:28 +0000
-Message-ID: <43725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kubernetes: Added missing dependency, awk, to kube-addon-manager path (#43708)
+Date: Wed, 18 Jul 2018 09:06:29 +0000
+Message-ID: <43725.patch.205b54ed9567@nixpkgs.nixlore.dev>
+In-Reply-To: <43725@nixpkgs.nixlore.dev>
+References: <43725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43725/commits/205b54ed956761433a3afc914553c2f85783b5eb
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #43708
-
-That should do it @azazel75 . Thanks for reporting this! :+1: 
-@srhb Care to review please? :-)
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/cluster/kubernetes/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43725
-base-commit: 0ac5637ee960be79e3d5c8c03577c818b885cdac
+diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+index 2707c176efd8..e5aba210b019 100644
+--- a/nixos/modules/services/cluster/kubernetes/default.nix
++++ b/nixos/modules/services/cluster/kubernetes/default.nix
+@@ -1116,6 +1116,7 @@ in {
+         wantedBy = [ "kubernetes.target" ];
+         after = [ "kube-apiserver.service" ];
+         environment.ADDON_PATH = "/etc/kubernetes/addons/";
++        path = [ pkgs.gawk ];
+         serviceConfig = {
+           Slice = "kubernetes.slice";
+           ExecStart = "${cfg.package}/bin/kube-addons";
