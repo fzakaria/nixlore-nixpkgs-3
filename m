@@ -1,34 +1,31 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Feature/mingw coreutils
-Date: Wed, 18 Jul 2018 02:35:51 +0000
-Message-ID: <43710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] [cc-wrapper] no coreutils on with mingw
+Date: Wed, 18 Jul 2018 02:35:52 +0000
+Message-ID: <43710.patch.38157e88d8d2@nixpkgs.nixlore.dev>
+In-Reply-To: <43710@nixpkgs.nixlore.dev>
+References: <43710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43710/commits/38157e88d8d2bc4bcd74642e8a3e15874b1d6225
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Broken out of #43559
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/cc-wrapper/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43710
-base-commit: caccc40ad01c4159a5a627b17d3db12ac67fa252
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index aca96f58ed97..ed8d41be806a 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -40,7 +40,7 @@ let
+   libc_lib = if libc == null then null else getLib libc;
+   cc_solib = getLib cc;
+   # The wrapper scripts use 'cat' and 'grep', so we may need coreutils.
+-  coreutils_bin = if nativeTools then "" else getBin coreutils;
++  coreutils_bin = if (nativeTools || targetPlatform.isWindows) then "" else getBin coreutils;
+ 
+   default_cxx_stdlib_compile = optionalString (targetPlatform.isLinux && !(cc.isGNU or false) && !nativeTools && cc ? gcc)
+     "-isystem $(echo -n ${cc.gcc}/include/c++/*) -isystem $(echo -n ${cc.gcc}/include/c++/*)/$(${cc.gcc}/bin/gcc -dumpmachine)";
