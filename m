@@ -1,33 +1,40 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k8s: Don't lose rbac submodule with no explicit options
-Date: Wed, 18 Jul 2018 09:51:47 +0000
-Message-ID: <43728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kubernetes: Don't lose rbac submodule with no explicit options
+Date: Wed, 18 Jul 2018 09:51:48 +0000
+Message-ID: <43728.patch.6dd6f284153a@nixpkgs.nixlore.dev>
+In-Reply-To: <43728@nixpkgs.nixlore.dev>
+References: <43728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43728/commits/6dd6f284153a72bc13b769b5dddd4b5a5e491959
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #43726
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/cluster/kubernetes/dashboard.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43728
-base-commit: ff49b1e85241fa35a7c019dfdc7b0933be02cea2
+diff --git a/nixos/modules/services/cluster/kubernetes/dashboard.nix b/nixos/modules/services/cluster/kubernetes/dashboard.nix
+index 6d9faada4401..cbd6e8f7bf73 100644
+--- a/nixos/modules/services/cluster/kubernetes/dashboard.nix
++++ b/nixos/modules/services/cluster/kubernetes/dashboard.nix
+@@ -10,8 +10,8 @@ in {
+ 
+     rbac = mkOption {
+       description = "Role-based access control (RBAC) options";
++      default = {};
+       type = types.submodule {
+-
+         options = {
+           enable = mkOption {
+             description = "Whether to enable role based access control is enabled for kubernetes dashboard";
+@@ -24,7 +24,6 @@ in {
+             type = types.bool;
+             default = false;
+           };
+-          
+         };
+       };
+     };
