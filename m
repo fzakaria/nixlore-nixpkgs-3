@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwup: 1.2.1 -> 1.2.3
-Date: Wed, 18 Jul 2018 23:05:51 +0000
-Message-ID: <43777.c406101229@nixpkgs.nixlore.dev>
-In-Reply-To: <43777@nixpkgs.nixlore.dev>
-References: <43777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: more include fixes
+Date: Wed, 18 Jul 2018 23:06:10 +0000
+Message-ID: <43760.c406101287@nixpkgs.nixlore.dev>
+In-Reply-To: <43760@nixpkgs.nixlore.dev>
+References: <43760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43777#issuecomment-406101229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43760#issuecomment-406101287
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43777&attempt_id=2b854c66-df53-4046-a384-6135b7dab205)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43760&attempt_id=884c1ead-3931-4d29-9bce-0bbaddd4bd20)
 
-Attempted: fwup
+Attempted: mesa_drivers
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4g4acp9iig60w08fmyq052wpx7jj62i2-fwup-1.2.3
-shrinking /nix/store/4g4acp9iig60w08fmyq052wpx7jj62i2-fwup-1.2.3/bin/fwup
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4g4acp9iig60w08fmyq052wpx7jj62i2-fwup-1.2.3/bin
-patching script interpreter paths in /nix/store/4g4acp9iig60w08fmyq052wpx7jj62i2-fwup-1.2.3
-/nix/store/4g4acp9iig60w08fmyq052wpx7jj62i2-fwup-1.2.3/bin/img2fwup: interpreter directive changed from "/bin/bash" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/4g4acp9iig60w08fmyq052wpx7jj62i2-fwup-1.2.3...
-/nix/store/4g4acp9iig60w08fmyq052wpx7jj62i2-fwup-1.2.3
+  CC       nouveau_span.lo
+  CC       nouveau_state.lo
+  CC       nouveau_surface.lo
+  CC       nouveau_texture.lo
+  CC       nv04_context.lo
+  CC       nv04_render.lo
+  CC       nv04_state_fb.lo
+  CC       nv04_state_frag.lo
+building of '/nix/store/mkgvlja2if9sl1vk1dy5xr487va3yj5i-mesa-noglu-18.1.4.drv' timed out after 3600 seconds
+error: build of '/nix/store/mkgvlja2if9sl1vk1dy5xr487va3yj5i-mesa-noglu-18.1.4.drv' failed
 ```
