@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: more include fixes
-Date: Wed, 18 Jul 2018 21:52:28 +0000
-Message-ID: <43760.c406085880@nixpkgs.nixlore.dev>
-In-Reply-To: <43760@nixpkgs.nixlore.dev>
-References: <43760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] diffoscope: 98 -> 99
+Date: Wed, 18 Jul 2018 21:53:51 +0000
+Message-ID: <43769.c406086189@nixpkgs.nixlore.dev>
+In-Reply-To: <43769@nixpkgs.nixlore.dev>
+References: <43769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43760#issuecomment-406085880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43769#issuecomment-406086189
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43760&attempt_id=8e51a2a1-3a24-492d-be7f-0e0ffc6a81da)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43769&attempt_id=0829ed48-c643-42fa-acf2-a511fe251f60)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mesa_drivers
+The following builds were skipped because they don't evaluate on x86_64-darwin: diffoscope
 
 Partial log (click to expand)
 ```
