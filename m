@@ -1,27 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.image-match: init at 1.1.2
-Date: Wed, 18 Jul 2018 08:05:29 +0000
-Message-ID: <43723.rc203285438@nixpkgs.nixlore.dev>
-In-Reply-To: <43723.patch.627145ce0707@nixpkgs.nixlore.dev>
-References: <43723@nixpkgs.nixlore.dev> <43723.patch.627145ce0707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Feature/ghc gmp
+Date: Wed, 18 Jul 2018 08:05:38 +0000
+Message-ID: <43711.c405846136@nixpkgs.nixlore.dev>
+In-Reply-To: <43711@nixpkgs.nixlore.dev>
+References: <43711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43723#discussion_r203285438
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43711#issuecomment-405846136
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/image-match/default.nix b/pkgs/development/python-modules/image-match/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    scikitimage
-> +    six
-> +  ];
-> +
-> +  # ignore elasticsearch requirement due to version incompatibility
-> +  installFlags = [ "--no-deps" ];
-> +  doCheck = false;
+I've only tested this with a mingw cross compiler. That is, I built the full ghc on the host:macOS, and a cross compiler:macOS -> mingw.
 
-include motivation for disabling tests
+GHC needs one integer library be it integer-simple or integer-gmp.
+When providing the GMP library, it needs to be the target one (as @Ericson2314 pointed out, `targetPackages` is essentially `id` when build == host == target).
+
+GHC also has an`--in-tree-gmp` option, which is usually the fallback if no GMP library is found.
