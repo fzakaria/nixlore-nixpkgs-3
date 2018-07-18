@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3cmd: 2.0.1 -> 2.0.2
-Date: Wed, 18 Jul 2018 14:53:11 +0000
-Message-ID: <43738.c405959771@nixpkgs.nixlore.dev>
-In-Reply-To: <43738@nixpkgs.nixlore.dev>
-References: <43738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 9.11.0 -> 11.2.1
+Date: Wed, 18 Jul 2018 15:08:44 +0000
+Message-ID: <43679.merged.1531926524@nixpkgs.nixlore.dev>
+In-Reply-To: <43679@nixpkgs.nixlore.dev>
+References: <43679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43738#issuecomment-405959771
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43679
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43738&attempt_id=d458e187-31b5-47a0-afc5-3b099cbed803)
-
-Attempted: s3cmd
-
-Partial log (click to expand)
-```
-reading manifest file 's3cmd.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 's3cmd.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/b2bfpypc1y43a49jzg7na9h31205970p-s3cmd-2.0.2
-```
+Merged into master as 877899fdb911f6dad2a7ca11a62792b31d20146f.
