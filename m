@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osquery: 3.2.8 -> 3.2.9
-Date: Wed, 18 Jul 2018 11:47:56 +0000
-Message-ID: <43690.c405903486@nixpkgs.nixlore.dev>
-In-Reply-To: <43690@nixpkgs.nixlore.dev>
-References: <43690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lollypop: 0.9.519 -> 0.9.521
+Date: Wed, 18 Jul 2018 11:57:43 +0000
+Message-ID: <43731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43690#issuecomment-405903486
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43731
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43690&attempt_id=9137f41b-dbba-4c68-a752-25f8033ab03d)
+###### Motivation for this change
+An update.
 
-Attempted: osquery
+###### Things done
 
-Partial log (click to expand)
-```
-[ 88%] Built target shell
-Scanning dependencies of target osquery_benchmarks
-[ 88%] Building CXX object osquery/CMakeFiles/osquery_benchmarks.dir/main/benchmarks.cpp.o
-<command-line>:0:15: warning: ISO C++11 requires whitespace after the macro name
-[ 88%] Building CXX object osquery/CMakeFiles/osquery_benchmarks.dir/database/benchmarks/database_benchmarks.cpp.o
-<command-line>:0:15: warning: ISO C++11 requires whitespace after the macro name
-[ 89%] Building CXX object osquery/CMakeFiles/osquery_benchmarks.dir/events/benchmarks/events_benchmarks.cpp.o
-<command-line>:0:15: warning: ISO C++11 requires whitespace after the macro name
-building of '/nix/store/k9vlyc66arfnlyi67d1sfzv02ba1hjc4-osquery-3.2.9.drv' timed out after 3600 seconds
-error: build of '/nix/store/k9vlyc66arfnlyi67d1sfzv02ba1hjc4-osquery-3.2.9.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43731
+base-commit: 8432dec854f7e9f622217671958a92b535dc0d51
