@@ -1,34 +1,75 @@
-From: "jglukasik" <jglukasik@users.noreply.github.com>
+From: "Joseph Lukasik" <joseph@jgl.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] urbit: 0.4.5 -> 0.6.0
-Date: Thu, 19 Jul 2018 06:33:41 +0000
-Message-ID: <43799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] urbit: 0.4.5 -> 0.6.0
+Date: Thu, 19 Jul 2018 06:33:42 +0000
+Message-ID: <43799.patch.eea9c9f78c4f@nixpkgs.nixlore.dev>
+In-Reply-To: <43799@nixpkgs.nixlore.dev>
+References: <43799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43799/commits/eea9c9f78c4f6b0f6d11eb10b8539d61bcf3a27b
 X-GitHub-Login: jglukasik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version was out of date, and install procedure has changed (following https://urbit.org/docs/using/install/ )
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Following https://urbit.org/docs/using/install/
 ---
+ pkgs/misc/urbit/default.nix | 30 ++++++++++++++++++------------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43799
-base-commit: 8ab563d4df540c7c4eae8373fe40221b2c500944
+diff --git a/pkgs/misc/urbit/default.nix b/pkgs/misc/urbit/default.nix
+index df13c15562dd..41b5b3b92e6d 100644
+--- a/pkgs/misc/urbit/default.nix
++++ b/pkgs/misc/urbit/default.nix
+@@ -1,20 +1,22 @@
+-{ stdenv, fetchFromGitHub, gcc, gmp, libsigsegv, openssl, automake, autoconf, ragel,
+-  cmake, re2c, libtool, ncurses, perl, zlib, python2, curl }:
++{ autoconf, automake, cmake, curl, fetchFromGitHub, gcc, git, gmp, libsigsegv,
++  libtool, meson, ncurses, ninja, openssl, pkgconfig, python2, ragel, re2c,
++  stdenv, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   name = "urbit-${version}";
+-  version = "0.4.5";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "urbit";
+     repo = "urbit";
+-    rev = "v${version}";
+-    sha256 = "1zgxgqbz74nsgfyrvsnjj6xxpb64mrnby7bb5qy733sy04gmzgik";
++    rev = "urbit-${version}";
++    sha256 = "158mz6c6y5z1b6piid8hvrl5mcqh8q1ny185gz51jayia51azmgs";
++    fetchSubmodules = true;
+   };
+ 
+   buildInputs = with stdenv.lib; [
+-    gcc gmp libsigsegv openssl automake autoconf ragel cmake re2c libtool
+-    ncurses perl zlib python2 curl
++    autoconf automake cmake curl gcc git gmp libsigsegv libtool
++    meson ncurses ninja openssl pkgconfig python2 ragel re2c zlib
+   ];
+ 
+   # uses 'readdir_r' deprecated by glibc 2.24
+@@ -24,12 +26,16 @@ stdenv.mkDerivation rec {
+     :
+   '';
+ 
++  postPatch = ''
++    patchShebangs .
++    substituteInPlace scripts/build --replace 'meson .' 'meson --prefix $out .'
++  '';
++
+   buildPhase = ''
+-    sed -i 's/-lcurses/-lncurses/' Makefile
+-    mkdir -p $out
+-    cp -r . $out/
+-    cd $out
+-    make
++    git init .
++    ./scripts/bootstrap
++    ./scripts/build
++    ninja -C ./build/ install
+   '';
+ 
+   installPhase = ''
