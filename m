@@ -1,54 +1,40 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oraclejdk: 10.0.1 -> 10.0.2
-Date: Thu, 19 Jul 2018 12:07:02 +0000
-Message-ID: <43811.patch.1ae8fabc863f@nixpkgs.nixlore.dev>
-In-Reply-To: <43811@nixpkgs.nixlore.dev>
-References: <43811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] epmd: Introduce erlang port mapper daemon service
+Date: Thu, 19 Jul 2018 12:10:09 +0000
+Message-ID: <43812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43811/commits/1ae8fabc863f07ec9a7a5f4833ecfe14f6dc6c56
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43812
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/oraclejdk/jdk10-linux.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/oraclejdk/jdk10-linux.nix b/pkgs/development/compilers/oraclejdk/jdk10-linux.nix
-index b93a13abc9ca..e6e868fdf41b 100644
---- a/pkgs/development/compilers/oraclejdk/jdk10-linux.nix
-+++ b/pkgs/development/compilers/oraclejdk/jdk10-linux.nix
-@@ -28,7 +28,7 @@
- assert swingSupport -> xorg != null;
- 
- let
--  version = "10.0.1";
-+  version = "10.0.2";
- 
-   downloadUrlBase = http://www.oracle.com/technetwork/java/javase/downloads;
- 
-@@ -51,19 +51,19 @@ let result = stdenv.mkDerivation rec {
-       requireFile {
-         name = "jdk-${version}_linux-x64_bin.tar.gz";
-         url =  "${downloadUrlBase}/jdk10-downloads-4416644.html";
--        sha256 = "1975s6cn2lxb8jmxp236afvq6hhxqrx5jix8aqm46f5gwr2xd3mf";
-+        sha256 = "0arpzac64apji1s8d0gzizkvrjz0fbhz7l34af1j0365ac6w4cv6";
-       }
-     else if packageType == "JRE" then
-       requireFile {
-         name = "jre-${version}_linux-x64_bin.tar.gz";
-         url = "${downloadUrlBase}/jre10-downloads-4417026.html";
--        sha256 = "11pb8cwzmalc6ax735m84g13jh1mrfc8g84b5qypnmqjjdv6fpiq";
-+        sha256 = "0pc4a0a3fl6874vfaflf6jvpm9da647vp41pj0hihkspjyjhjabx";
-       }
-     else if packageType == "ServerJRE" then
-       requireFile {
-         name = "serverjre-${version}_linux-x64_bin.tar.gz";
-         url = "${downloadUrlBase}/sjre10-downloads-4417025.html";
--        sha256 = "0hvfqgr22sq9zyqc496vqgg5ail189h3a4pazp39i8n86brd48lw";
-+        sha256 = "0hbcb4c6ncy0sbz02gyygyqcwkz0xpv4fwrx4sripia6vph9592c";
-       }
-     else abort "unknown package Type ${packageType}";
- 
+ Having socket-activated epmd means that there always be only a single    instance managed centrally. Because Erlang also starts it    automatically if not available, and in worst case scenario 'epmd' can
+    be started by some Erlang application running under systemd. And then    restarting this application unit will cause complete loss of names in     'epmd' (if other Erlang system are also installed on this host).
+
+ E.g. see at which lengths RabbitMQ goes to recover from such    situations:
+    https://github.com/rabbitmq/rabbitmq-server/blame/7741b37b1efa97ac9b17685cc626bd35ee52ca16/src/rabbit_epmd_monitor.erl#L36
+
+Having the only one socket-activated epmd completely solves this    problem.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43812
+base-commit: 0467e8d1f60096e11bda77065c5f99fedd5a27f6
