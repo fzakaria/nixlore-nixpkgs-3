@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel: Set a sensible strict action environment.
-Date: Thu, 19 Jul 2018 07:51:10 +0000
-Message-ID: <43530.merged.1531986670@nixpkgs.nixlore.dev>
-In-Reply-To: <43530@nixpkgs.nixlore.dev>
-References: <43530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchpatch: quote excludes
+Date: Thu, 19 Jul 2018 07:54:35 +0000
+Message-ID: <43538.c406188440@nixpkgs.nixlore.dev>
+In-Reply-To: <43538@nixpkgs.nixlore.dev>
+References: <43538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43530
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43538#issuecomment-406188440
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c27f686a4b4fcd77efb0d332f463b9293b746061.
+> Borg reported this changes the sage* builds
+
+That's because @timokau immediately made use of the new revert feature: https://github.com/NixOS/nixpkgs/pull/43538/files#diff-5bd819821ddc9ac4a654e7ea45752448.
