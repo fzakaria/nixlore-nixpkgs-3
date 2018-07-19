@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Avoid using aliases, disallow aliases in release
-Date: Thu, 19 Jul 2018 03:39:12 +0000
-Message-ID: <43692.c406144679@nixpkgs.nixlore.dev>
-In-Reply-To: <43692@nixpkgs.nixlore.dev>
-References: <43692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 9.11.0 -> 11.2.1
+Date: Thu, 19 Jul 2018 03:53:44 +0000
+Message-ID: <43679.c406146602@nixpkgs.nixlore.dev>
+In-Reply-To: <43679@nixpkgs.nixlore.dev>
+References: <43679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43692#issuecomment-406144679
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43679#issuecomment-406146602
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43692&attempt_id=f2c015f6-6a29-419a-b75b-98200ea52ca7)
+Looks like this introduces an issue:
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: lollypop-portal
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+https://hydra.nixos.org/build/77748343
