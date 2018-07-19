@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goBuildPackage: Add -x to the go build command if NIX_DEBUG >= 1
-Date: Thu, 19 Jul 2018 15:55:38 +0000
-Message-ID: <43664.r138740236@nixpkgs.nixlore.dev>
-In-Reply-To: <43664@nixpkgs.nixlore.dev>
-References: <43664@nixpkgs.nixlore.dev>
+Subject: Re: bazel: shrink output size / closure
+Date: Thu, 19 Jul 2018 16:11:24 +0000
+Message-ID: <43813.c406331823@nixpkgs.nixlore.dev>
+In-Reply-To: <43813@nixpkgs.nixlore.dev>
+References: <43813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43664#pullrequestreview-138740236
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43813#issuecomment-406331823
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: orivej <orivej@users.noreply.github.com>
+Since bazel ships with a full jdk, building the minimal JDK that is mentioned in the document could reduce the size by about `50 MB` if I read that correctly.
