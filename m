@@ -1,68 +1,30 @@
-From: "Brice Waegeneire" <brice.wge@gmail.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty: add terminfo and man
-Date: Thu, 19 Jul 2018 15:03:16 +0000
-Message-ID: <43814.patch.1af7a8357677@nixpkgs.nixlore.dev>
-In-Reply-To: <43814@nixpkgs.nixlore.dev>
-References: <43814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deoplete-nvim: 2018-06-17 -> 2018-07-16
+Date: Thu, 19 Jul 2018 15:08:39 +0000
+Message-ID: <43815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43814/commits/1af7a835767788624bb786e95b47a03d4ad866d6
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43815
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Brice Waegeneire <brice.wge@gmail.com>
----
- pkgs/applications/misc/alacritty/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+###### Things done
 
-diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
-index 8814e2d89c88..089db8e73cb5 100644
---- a/pkgs/applications/misc/alacritty/default.nix
-+++ b/pkgs/applications/misc/alacritty/default.nix
-@@ -4,11 +4,13 @@
-   rustPlatform,
-   cmake,
-   makeWrapper,
-+  ncurses,
-   expat,
-   pkgconfig,
-   freetype,
-   fontconfig,
-   libX11,
-+  gzip,
-   libXcursor,
-   libXxf86vm,
-   libXi,
-@@ -66,11 +68,15 @@ in buildRustPackage rec {
-     cmake
-     makeWrapper
-     pkgconfig
-+    ncurses
-+    gzip
-   ];
- 
-   buildInputs = rpathLibs
-              ++ lib.optionals stdenv.isDarwin darwinFrameworks;
- 
-+ outputs = [ "out" "terminfo" ];
-+
-   postPatch = ''
-     substituteInPlace copypasta/src/x11.rs \
-       --replace Command::new\(\"xclip\"\) Command::new\(\"${xclip}/bin/xclip\"\)
-@@ -95,6 +101,14 @@ in buildRustPackage rec {
-     install -D alacritty-completions.bash "$out/etc/bash_completion.d/alacritty-completions.bash"
-     install -D alacritty-completions.fish "$out/share/fish/vendor_completions.d/alacritty.fish"
- 
-+    install -dm 755 "$out/share/man/man1"
-+    gzip -c alacritty.man > "$out/share/man/man1/alacritty.1.gz"
-+
-+    install -dm 755 "$terminfo/share/terminfo/a/"
-+    tic -x -o "$terminfo/share/terminfo" alacritty.info
-+    mkdir -p $out/nix-support
-+    echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
-+
-     runHook postInstall
-   '';
- 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43815
+base-commit: 0467e8d1f60096e11bda77065c5f99fedd5a27f6
