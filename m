@@ -1,45 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage: use fix' to allow deep overriding of `pkgs` from within Nixpkgs
-Date: Thu, 19 Jul 2018 20:54:11 +0000
-Message-ID: <43828.c406411087@nixpkgs.nixlore.dev>
-In-Reply-To: <43828@nixpkgs.nixlore.dev>
-References: <43828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-python.python: 2018.6.0 -> 2018.7.0
+Date: Thu, 19 Jul 2018 20:56:29 +0000
+Message-ID: <43829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43828#issuecomment-406411087
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43829
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Statistics:
-```
-$ NIX_SHOW_STATS=1 nix-env -f . -qaP --meta --json --drv-path --show-trace >/dev/null
-```
-```
-$ diff before after
-2c2
-<   time elapsed: 6.3265
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
->   time elapsed: 6.12604
-12,14c12,14
-<   sets allocated: 1240804 (393330248 bytes)
-<   right-biased unions: 544820
-<   values copied in right-biased unions: 12181948
+
 ---
->   sets allocated: 1240832 (396424696 bytes)
->   right-biased unions: 544834
->   values copied in right-biased unions: 12310798
-18c18
-<   number of thunks avoided: 5513756
----
->   number of thunks avoided: 5513770
-22c22
-<   total allocations: 734351336 bytes
----
->   total allocations: 737445784 bytes
-24c24
-<   total Boehm heap allocations: 909242384 bytes
----
->   total Boehm heap allocations: 912338480 bytes
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/43829
+base-commit: 6c1e45b00025d112bbcfaf22939c33650a6e8c55
