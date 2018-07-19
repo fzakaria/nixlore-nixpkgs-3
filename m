@@ -1,33 +1,35 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.python: 2018.6.0 -> 2018.7.0
-Date: Thu, 19 Jul 2018 20:56:30 +0000
-Message-ID: <43829.patch.fa94354b986c@nixpkgs.nixlore.dev>
-In-Reply-To: <43829@nixpkgs.nixlore.dev>
-References: <43829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 9.11.0 -> 11.2.1
+Date: Thu, 19 Jul 2018 20:59:16 +0000
+Message-ID: <43679.c406412428@nixpkgs.nixlore.dev>
+In-Reply-To: <43679@nixpkgs.nixlore.dev>
+References: <43679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43829/commits/fa94354b986c30df7dbd14f7ec54d2220099cd6e
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43679#issuecomment-406412428
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@victorshoup (hoping that this is the correct github handle for the ntl author)
 
-diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-index 41db2c1fcea3..b98c16d0057f 100644
---- a/pkgs/misc/vscode-extensions/python/default.nix
-+++ b/pkgs/misc/vscode-extensions/python/default.nix
-@@ -20,8 +20,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "python";
-     publisher = "ms-python";
--    version = "2018.6.0";
--    sha256 = "a157399b45b40caa9e0b3432eaf3e7444ee4cb91497c139bcb740d42d61f9ae8";
-+    version = "2018.7.0";
-+    sha256 = "0ab6ce722b23274a8f70d156f55d02123dd3b686397b11d4eec0831ec69dbec5";
-   };
- 
-   postPatch = ''
+As I recently emailed you, I'm trying to (well actually did) upgrade ntl for the nix package manager. Unfortunately our build servers are [reporting an illegal instruciton during testing](https://nix-cache.s3.amazonaws.com/log/4yqnn871nv88lyfk2349q1b8fv9m917v-ntl-11.2.1.drv):
+
+```
+running tests...............make: *** [makefile:405: check] Illegal instruction
+```
+
+While the build worked fine locally and on our CI. I'm using `TUNE=x86` in this case. The documentation says that that "chooses options that should be well suited for most x86 platforms". Could the "most" in that sentence be the cause for that error? Or can you imagine some other cause?
+
+That build server is x86_64-linux. I think its an intel e5620, but I'm not sure about that. If you think its relevant I'll have to see if I can find out.
+
+The other configure flags I'm using are (with `$(out)` and `${gf2x}` expanded to the proper directories):
+
+```
+DEF_PREFIX=$(out)
+SHARED=on
+NATIVE=off
+NTL_GF2X_LIB=on
+GF2X_PREFIX=${gf2x}
+```
