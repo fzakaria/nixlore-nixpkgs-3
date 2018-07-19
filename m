@@ -1,19 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Rotaerk" <Rotaerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFS tests are broken
-Date: Thu, 19 Jul 2018 02:42:14 +0000
-Message-ID: <43473.c406136660@nixpkgs.nixlore.dev>
-In-Reply-To: <43473@nixpkgs.nixlore.dev>
-References: <43473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: Enable new dtags in a way that works with binutils 2.30.
+Date: Thu, 19 Jul 2018 02:59:57 +0000
+Message-ID: <43531.c406139300@nixpkgs.nixlore.dev>
+In-Reply-To: <43531@nixpkgs.nixlore.dev>
+References: <43531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-406136660
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43531#issuecomment-406139300
+X-GitHub-Login: Rotaerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, bummer. I still suppose this error shows up earlier on, right?:
+Interesting.  That could explain the inconsistency I was seeing.  Particularly, if I built my http://github.com/rotaerk/vulkanTest project with nix-build, the resulting binary contained RUNPATH, and ran fine.  But if I built it using `cabal build` from within a nix-shell, the resulting binary contained RPATH, and threw some `libGL: undefined symbol` error an runtime.
 
-````
-client1# [   13.115644] EXT4-fs error (device vda): ext4_has_uninit_itable:3111: comm mount: Inode table for bg 0 marked as needing zeroing
-````
+This ultimately was made to work _without_ my binutils patch (leaving the RPATH in place) just by switching NixOS to nixos-unstable-small.  I believe this is because it brought the OpenGL driver provided by NixOS up to a version that was in sync with the one in my targeted nixpkgs.  But the issue with binutils still stands, regardless, and was a convenient accidental discovery.
