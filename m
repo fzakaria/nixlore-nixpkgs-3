@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foo2zjs: 20171202 -> 20180519
-Date: Thu, 19 Jul 2018 08:54:28 +0000
-Message-ID: <43775.merged.1531990468@nixpkgs.nixlore.dev>
-In-Reply-To: <43775@nixpkgs.nixlore.dev>
-References: <43775@nixpkgs.nixlore.dev>
+Subject: Re: nix version is not compatible cross linux os
+Date: Thu, 19 Jul 2018 09:00:35 +0000
+Message-ID: <43798.c406206763@nixpkgs.nixlore.dev>
+In-Reply-To: <43798@nixpkgs.nixlore.dev>
+References: <43798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43775
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43798#issuecomment-406206763
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f65c5f5d1341e455213744db1f786564b661589.
+Try unsetting any `LD_LIBRARY_PATH` or `LD_PRELOAD` environment variables.
