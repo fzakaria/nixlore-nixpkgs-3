@@ -1,19 +1,31 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Feature/mingw fixes
-Date: Thu, 19 Jul 2018 00:16:55 +0000
-Message-ID: <43559.c406113490@nixpkgs.nixlore.dev>
-In-Reply-To: <43559@nixpkgs.nixlore.dev>
-References: <43559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appstream-glib: 0.7.9 -> 0.7.10
+Date: Thu, 19 Jul 2018 00:19:43 +0000
+Message-ID: <43785.c406114035@nixpkgs.nixlore.dev>
+In-Reply-To: <43785@nixpkgs.nixlore.dev>
+References: <43785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43559#issuecomment-406113490
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43785#issuecomment-406114035
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I came here to report that the removal of `/lib` patches in this PR fix the `Argument list too long` issue I am running into (note: on Linux!): https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-405782328
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43785&attempt_id=d405b08f-87fe-4e6b-88a6-777c130d7526)
 
-I'm happy to have a workaround now, so thanks @angerman, this came just in time.
+The following builds were skipped because they don't evaluate on x86_64-darwin: appstream-glib
 
-I agree with what @peti says. In the long run, we should make sure that all native libs are provided using `--extra-{include,lib}-dirs` so that Cabal knows about them, and putting Haskell libs there doesn't make much sense. Magic discovery at the last step through the linker wrapper is weird and hard to debug.
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
