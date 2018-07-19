@@ -1,26 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hnix: Fix build
-Date: Thu, 19 Jul 2018 19:08:36 +0000
-Message-ID: <43824.rc203839539@nixpkgs.nixlore.dev>
-In-Reply-To: <43824.rc203831263@nixpkgs.nixlore.dev>
-References: <43824@nixpkgs.nixlore.dev> <43824.rc203831263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk: 8u171 -> 8u181
+Date: Thu, 19 Jul 2018 19:10:12 +0000
+Message-ID: <43816.c406383389@nixpkgs.nixlore.dev>
+In-Reply-To: <43816@nixpkgs.nixlore.dev>
+References: <43816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43824#discussion_r203839539
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43816#issuecomment-406383389
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -244,19 +244,21 @@ self: super: {
->    # base bound
->    digit = doJailbreak super.digit;
->  
-> -  # https://github.com/jwiegley/hnix/issues/98 - tied to an older deriving-compat
-> -  hnix = (overrideCabal super.hnix (old: {
-> +  # dontCheck: Can be removed once https://github.com/haskell-nix/hnix/commit/471712f is in (5.2 probably)
-> +  #   This is due to GenList having been removed from generic-random in 1.2.0.0
-> +  # doJailbreak: Can be removed once https://github.com/haskell-nix/hnix/pull/329 is in (5.2 probably)
-
-I'll do this once we have the Travis builds for hnix working again.
+I've cherry-picked this update to 18.03 as 8ef4368bd661d909dd2fa3cd9bec062c8cdc059c due to security fixes (http://www.oracle.com/technetwork/security-advisory/cpujul2018-4258247.html).
