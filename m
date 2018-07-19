@@ -1,15 +1,21 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS is unable to boot when a disk fails to mount
-Date: Wed, 18 Jul 2018 09:00:49 +0000
-Message-ID: <32588.c405862055@nixpkgs.nixlore.dev>
-In-Reply-To: <32588@nixpkgs.nixlore.dev>
-References: <32588@nixpkgs.nixlore.dev>
+Subject: Re: steam / steam-run: make it possible / document how to override steamrt dependencies
+Date: Thu, 19 Jul 2018 03:37:28 +0000
+Message-ID: <32881.c406144436@nixpkgs.nixlore.dev>
+In-Reply-To: <32881@nixpkgs.nixlore.dev>
+References: <32881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32588#issuecomment-405862055
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32881#issuecomment-406144436
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rardiol If we are talking about the same problem, you probably need to change `boot.initrd.kernelModules`, not `boot.kernelModules`, since this is an initrd issue.
+If I run `steam-run bash` first, I get this strange error:
+```
+~/.steam/steam/steamapps/common/Dead Cells $ steam-run bash
+bash-4.4$ /run/current-system/sw/bin/steam-run ./deadcells.sh
+/nix/store/28xgy33kx88zhqsamwnwjvhz76f5w2ik-chrootenv: symbol lookup error: /nix/store/28xgy33kx88zhqsamwnwjvhz76f5w2ik-chrootenv: undefined symbol: g_strv_contains
+bash-4.4$ 
+```
