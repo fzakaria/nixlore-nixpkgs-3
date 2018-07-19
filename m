@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage: use fix' to allow deep overriding of `pkgs` from within Nixpkgs
-Date: Thu, 19 Jul 2018 22:32:01 +0000
-Message-ID: <43828.c406434401@nixpkgs.nixlore.dev>
-In-Reply-To: <43828@nixpkgs.nixlore.dev>
-References: <43828@nixpkgs.nixlore.dev>
+Subject: Re: Need to prevent a service with startAt from being started on configuration switch
+Date: Thu, 19 Jul 2018 23:13:55 +0000
+Message-ID: <43821.c406441861@nixpkgs.nixlore.dev>
+In-Reply-To: <43821@nixpkgs.nixlore.dev>
+References: <43821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43828#issuecomment-406434401
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43821#issuecomment-406441861
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't you really want `makeExtensible`?  This is what @nbp removed at one point. I'll find commit in a bit.
+I thought using `startAt` was supposed to be equivalent to creating a timer myself.
+
+I think I found my problem though—somehow the link between my version-controlled configuration and the real one got broken.... d'oh! 🤦‍♂️
