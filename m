@@ -1,19 +1,26 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS root pool import in initrd slow - 2 min 25 secs
-Date: Thu, 19 Jul 2018 19:08:07 +0000
-Message-ID: <43797.c406382854@nixpkgs.nixlore.dev>
-In-Reply-To: <43797@nixpkgs.nixlore.dev>
-References: <43797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hnix: Fix build
+Date: Thu, 19 Jul 2018 19:08:36 +0000
+Message-ID: <43824.rc203839539@nixpkgs.nixlore.dev>
+In-Reply-To: <43824.rc203831263@nixpkgs.nixlore.dev>
+References: <43824@nixpkgs.nixlore.dev> <43824.rc203831263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43797#issuecomment-406382854
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43824#discussion_r203839539
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upon clever's suggestion I did again drop to the shell and then run `less /init`
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -244,19 +244,21 @@ self: super: {
+>    # base bound
+>    digit = doJailbreak super.digit;
+>  
+> -  # https://github.com/jwiegley/hnix/issues/98 - tied to an older deriving-compat
+> -  hnix = (overrideCabal super.hnix (old: {
+> +  # dontCheck: Can be removed once https://github.com/haskell-nix/hnix/commit/471712f is in (5.2 probably)
+> +  #   This is due to GenList having been removed from generic-random in 1.2.0.0
+> +  # doJailbreak: Can be removed once https://github.com/haskell-nix/hnix/pull/329 is in (5.2 probably)
 
-The init commands look pretty much the same as I've entered
-
-https://images.sjau.ch/img/eec5d260.jpg
+I'll do this once we have the Travis builds for hnix working again.
