@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove `pythonPackages.flask_cache`
-Date: Thu, 19 Jul 2018 11:58:45 +0000
-Message-ID: <43693.c406251208@nixpkgs.nixlore.dev>
-In-Reply-To: <43693@nixpkgs.nixlore.dev>
-References: <43693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.spatial-rotations: dontCheck for cyclic dependency
+Date: Thu, 19 Jul 2018 12:00:56 +0000
+Message-ID: <43730.merged.1532001656@nixpkgs.nixlore.dev>
+In-Reply-To: <43730@nixpkgs.nixlore.dev>
+References: <43730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43693#issuecomment-406251208
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43730
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-long story short, I wanted to try out `flask_cache`, found `flask_caching` (and it's outdated and broken), so I decided to drop it from my package set and contribute it back to upstream nixpkgs.
-`graphite_api` was just a "fallout" as it depended on `flask_cache`, that's all :)
+Merged into master as b667721ce2c7ed658277f22f53b3f9a8ba35c466.
