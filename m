@@ -1,27 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci: init at 0.0.4705-deba4df
-Date: Thu, 19 Jul 2018 19:13:49 +0000
-Message-ID: <43608.rc203840836@nixpkgs.nixlore.dev>
-In-Reply-To: <43608.patch.c9dbefca5935@nixpkgs.nixlore.dev>
-References: <43608@nixpkgs.nixlore.dev> <43608.patch.c9dbefca5935@nixpkgs.nixlore.dev>
+Subject: Re: ZFS root pool import in initrd slow - 2 min 25 secs
+Date: Thu, 19 Jul 2018 19:17:42 +0000
+Message-ID: <43797.c406385381@nixpkgs.nixlore.dev>
+In-Reply-To: <43797@nixpkgs.nixlore.dev>
+References: <43797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43608#discussion_r203840836
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43797#issuecomment-406385381
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/circleci/default.nix b/pkgs/applications/misc/circleci/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  version = "0.0.4705-deba4df";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/circleci/local-cli/archive/v${version}.tar.gz";
-> +    sha256 = "0an0d4n87zv379lbapk4aa5x83nmfwgqf1w5vgvnlkmza49xij2q";
-> +  };
-> +
-> +  buildInputs = [ bash ];
+I did now try again with `boot.debug1devices` and entered the command `zpool import -d /dev/disk/by-id -N -f tankSubi` immediately after dropping to shell and pool import took about 2-3 seconds.
 
-Why do you need bash as a build input? It seems you only copy files.
+After that I rebooted again and let normal initrd run it's course and I had again that 2m23s wait period.
