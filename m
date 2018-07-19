@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchpatch: quote excludes
-Date: Thu, 19 Jul 2018 07:54:35 +0000
-Message-ID: <43538.c406188440@nixpkgs.nixlore.dev>
-In-Reply-To: <43538@nixpkgs.nixlore.dev>
-References: <43538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: improve unit script drv naming
+Date: Thu, 19 Jul 2018 09:41:42 +0000
+Message-ID: <43534.c406218455@nixpkgs.nixlore.dev>
+In-Reply-To: <43534@nixpkgs.nixlore.dev>
+References: <43534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43538#issuecomment-406188440
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43534#issuecomment-406218455
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Borg reported this changes the sage* builds
-
-That's because @timokau immediately made use of the new revert feature: https://github.com/NixOS/nixpkgs/pull/43538/files#diff-5bd819821ddc9ac4a654e7ea45752448.
+That's a possibility, although I think it's somewhat redundant given that the names already contain `-start` etc. Should I make the change?
