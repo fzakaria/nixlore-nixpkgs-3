@@ -1,31 +1,44 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release: pass individual netboot files through
-Date: Thu, 19 Jul 2018 09:18:59 +0000
-Message-ID: <43805.patch.08c04e0c9ec4@nixpkgs.nixlore.dev>
-In-Reply-To: <43805@nixpkgs.nixlore.dev>
-References: <43805@nixpkgs.nixlore.dev>
+Subject: nm-applet: activation of vpnc connection fails
+Date: Thu, 19 Jul 2018 09:32:43 +0000
+Message-ID: <43806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43805/commits/08c04e0c9ec49897ab9ed6c442ead687877ef6fe
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43806
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/release.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Issue description
+With latest nixpkgs-unstable, I get the following error message when enabling a vpnc connection:
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index f11f372335a0..3f9ddb60cc1f 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -122,6 +122,8 @@ let
-           echo "file ipxe $out/netboot.ipxe" >> $out/nix-support/hydra-build-products
-         '';
-         preferLocalBuild = true;
-+        # Allow acquiring individual files from netboot channel attr
-+        inherit (build) netbootRamdisk kernel netbootIpxeScript;
-       };
- 
- in rec {
+> VPN Connection activation failed: (org.freedesktop.NetworkManager.UnknownDevice) Cannot specify device when activating VPN
+
+manually setting it up via `nmcli con up $name` works. 
+
+### Steps to reproduce
+ - nixos-rebuild switch into nixpkgs-unstable channel.
+ - Configure a VPN connection
+ - Try to activate it through `nm-applet`.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.17.6, NixOS, 18.09.git.b3af2cd (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"home-manager, nixos-18.09pre145524.2a8a5533d18"`
+warning: Nix search path entry '/home/flokli/.nix-defexpr/channels' does not exist, ignoring
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Possibly related to #43087.
+/cc @jtojnar @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43806
