@@ -1,25 +1,15 @@
-From: "clojurians-org" <clojurians-org@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix version is not compatible cross linux os
-Date: Thu, 19 Jul 2018 06:01:02 +0000
-Message-ID: <43798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove `pythonPackages.flask_cache`
+Date: Thu, 19 Jul 2018 06:06:14 +0000
+Message-ID: <43693.merged.1531980374@nixpkgs.nixlore.dev>
+In-Reply-To: <43693@nixpkgs.nixlore.dev>
+References: <43693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43798
-X-GitHub-Login: clojurians-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43693
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i export proxychains closure package from nixos4.14.52 to rhel6.
-
-but it report the error:
-
-```shell
-[op@cms ~] proxychains4 curl www.google.com                                        
-[proxychains] config file found: /home/op/.proxychains/proxychains.conf
-[proxychains] preloading /nix/store/vjly36mdg7gn0hr08mwim37iz8l8khrm-proxychains-4.2.0/lib/libproxychains4.so
-curl: /lib64/libc.so.6: version `GLIBC_2.14' not found (required by /nix/store/vjly36mdg7gn0hr08mwim37iz8l8khrm-proxychains-4.2.0/lib/libproxychains4.so)
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43798
+Merged into master as 8ab563d4df540c7c4eae8373fe40221b2c500944.
