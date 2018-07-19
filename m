@@ -1,35 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntl: 9.11.0 -> 11.2.1
-Date: Thu, 19 Jul 2018 20:59:16 +0000
-Message-ID: <43679.c406412428@nixpkgs.nixlore.dev>
-In-Reply-To: <43679@nixpkgs.nixlore.dev>
-References: <43679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: remove unused LDFLAGS in generic-builder
+Date: Thu, 19 Jul 2018 21:01:22 +0000
+Message-ID: <43825.c406413060@nixpkgs.nixlore.dev>
+In-Reply-To: <43825@nixpkgs.nixlore.dev>
+References: <43825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43679#issuecomment-406412428
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43825#issuecomment-406413060
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@victorshoup (hoping that this is the correct github handle for the ntl author)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43825&attempt_id=0406d4f9-26a6-4b00-a8f3-ba6338d2313b)
 
-As I recently emailed you, I'm trying to (well actually did) upgrade ntl for the nix package manager. Unfortunately our build servers are [reporting an illegal instruciton during testing](https://nix-cache.s3.amazonaws.com/log/4yqnn871nv88lyfk2349q1b8fv9m917v-ntl-11.2.1.drv):
+Attempted: haskellPackages.aeson
 
+Partial log (click to expand)
 ```
-running tests...............make: *** [makefile:405: check] Illegal instruction
-```
-
-While the build worked fine locally and on our CI. I'm using `TUNE=x86` in this case. The documentation says that that "chooses options that should be well suited for most x86 platforms". Could the "most" in that sentence be the cause for that error? Or can you imagine some other cause?
-
-That build server is x86_64-linux. I think its an intel e5620, but I'm not sure about that. If you think its relevant I'll have to see if I can find out.
-
-The other configure flags I'm using are (with `$(out)` and `${gf2x}` expanded to the proper directories):
-
-```
-DEF_PREFIX=$(out)
-SHARED=on
-NATIVE=off
-NTL_GF2X_LIB=on
-GF2X_PREFIX=${gf2x}
+cannot build derivation '/nix/store/11c7ld4ky104pbic8cml42gzvnrmlws9-tasty-quickcheck-0.10.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/yhqzyz5w2zymvh37yx3f1ms7ydqy17d8-base-orphans-0.7.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/r7dqa6kxv4gh9j9zgkazmd8z5ipj4awd-generic-deriving-1.12.2.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/ahpp96yyjdfxdz2qslq2czn9nwm67jag-uuid-types-1.0.3.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/arzpmycwc4kba5idq880mfsnkrhlrry5-tasty-ant-xml-1.1.4.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/rv8xk8wl7vmx4c7y1mjypr7q3bawlhlc-scientific-0.3.6.2.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/yj689hd526j91xaz1xgf9d0414ylgfv8-attoparsec-0.13.2.2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/rmz0jrdi10aknmdxw70h9bh88rlli6hk-quickcheck-instances-0.3.18.drv': 13 dependencies couldn't be built
+cannot build derivation '/nix/store/833as91vmwjv3gqya9invsvrni84ay2n-aeson-1.3.1.1.drv': 25 dependencies couldn't be built
+error: build of '/nix/store/833as91vmwjv3gqya9invsvrni84ay2n-aeson-1.3.1.1.drv' failed
 ```
