@@ -1,17 +1,25 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS root pool import in initrd slow - 2 min 25 secs
-Date: Thu, 19 Jul 2018 18:57:22 +0000
-Message-ID: <43797.c406379878@nixpkgs.nixlore.dev>
-In-Reply-To: <43797@nixpkgs.nixlore.dev>
-References: <43797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: remove unused LDFLAGS in generic-builder
+Date: Thu, 19 Jul 2018 19:03:23 +0000
+Message-ID: <43825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43797#issuecomment-406379878
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43825
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clever and sphalerite said to add boot.debug1devices to the grub kernel line so it drops directly to shell. Importing pool, listing datasets and loading encryption key were all done swiftly.... pool import took about 1 sec or so.
+Once haskell has found a package.conf.d file, it no longer needs the
+traditional -L flag. This commit removes the additional arguments from
+NIX_LDFLAGS to prevent some systems from hitting the ARG_MAX limit.
+This should accomplish the same thing as moving the $libdir somewhere
+else without some of the breakages that would come with.
 
-https://images.sjau.ch/img/5250317d.jpg
+I don't have a macOS machine right now so cannot verify that this fixes the original issue. I can verify that it correctly removes the extra args from NIX_LDFLAGS though.
+
+/cc @angerman @peti @Ericson2314 @domenkozar @nh2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43825
+base-commit: f517b5a8ddcc73319f0dc531cf82d68c6204a500
