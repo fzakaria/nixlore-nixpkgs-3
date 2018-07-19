@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.33 -> 2.4.34
-Date: Thu, 19 Jul 2018 00:40:50 +0000
-Message-ID: <43788.c406117364@nixpkgs.nixlore.dev>
-In-Reply-To: <43788@nixpkgs.nixlore.dev>
-References: <43788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Update: easyjson, hydron, meguca, nodePackages: meguca; Improve: quicktemplate
+Date: Thu, 19 Jul 2018 00:43:31 +0000
+Message-ID: <43792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43788#issuecomment-406117364
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43792
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43788&attempt_id=215721ca-e84b-4f68-a4e6-702d5aecf7d8)
+###### Motivation for this change
+Update 4 packages, make 1 better conform to standards.
 
-Attempted: apacheHttpd
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/c1p77lla4yc7pqvjwya05zz2kdm4lijj-apache-httpd-2.4.34-man
-gzipping man pages under /nix/store/c1p77lla4yc7pqvjwya05zz2kdm4lijj-apache-httpd-2.4.34-man/share/man/
-strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/c1p77lla4yc7pqvjwya05zz2kdm4lijj-apache-httpd-2.4.34-man
-checking for references to /build in /nix/store/c1p77lla4yc7pqvjwya05zz2kdm4lijj-apache-httpd-2.4.34-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/4l35gcb787hd8p5214bjcvxicbl5bdsj-apache-httpd-2.4.34-doc
-strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/4l35gcb787hd8p5214bjcvxicbl5bdsj-apache-httpd-2.4.34-doc
-checking for references to /build in /nix/store/4l35gcb787hd8p5214bjcvxicbl5bdsj-apache-httpd-2.4.34-doc...
-/nix/store/7l59sk2wm7d67mx80z522ssivbdgp4r3-apache-httpd-2.4.34
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43792
+base-commit: a7ea08d60d568be023b0699375421893df4fd569
