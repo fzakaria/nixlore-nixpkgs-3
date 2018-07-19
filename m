@@ -1,33 +1,52 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mightybyte" <mightybyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Avoid using aliases, disallow aliases in release
-Date: Thu, 19 Jul 2018 02:28:50 +0000
-Message-ID: <43692.c406134635@nixpkgs.nixlore.dev>
-In-Reply-To: <43692@nixpkgs.nixlore.dev>
-References: <43692@nixpkgs.nixlore.dev>
+Subject: Nix commands randomly giving "error: opening file '[': No such file or directory"
+Date: Thu, 19 Jul 2018 02:29:37 +0000
+Message-ID: <43796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43692#issuecomment-406134635
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43796
+X-GitHub-Login: mightybyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43692&attempt_id=eb2f0d20-90f0-4af2-9daa-d2ee6aef9aaa)
+## Issue description
 
-Attempted: nixnote2, flacon, dmraid, lollypop-portal
+When I enable nix.sshServe in my `configuration.nix`, I start getting the following error:
 
-The following builds were skipped because they don't evaluate on aarch64-linux: texstudio
+    error: opening file '[': No such file or directory
 
-Partial log (click to expand)
+I get this error when I run `nixos-rebuild switch` and also when I do `nix-env -i ...`.
+
+### Steps to reproduce
+
+Add the following to `configuration.nix`:
+
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/xvhbs7rqajgalyv0kb5rkb4cbm9jckva-lollypop-portal
-strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xvhbs7rqajgalyv0kb5rkb4cbm9jckva-lollypop-portal/libexec
-patching script interpreter paths in /nix/store/xvhbs7rqajgalyv0kb5rkb4cbm9jckva-lollypop-portal
-/nix/store/xvhbs7rqajgalyv0kb5rkb4cbm9jckva-lollypop-portal/libexec/.lollypop-portal-wrapped: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/dn3lkiwcd63r26cq9k5v3vpimn5dw8sl-python3-3.6.6/bin/python3"
-checking for references to /build in /nix/store/xvhbs7rqajgalyv0kb5rkb4cbm9jckva-lollypop-portal...
-/nix/store/yz72j5i4nag6zphqkdxrqpny4hygd9d1-nixnote2-2.0.2
-/nix/store/bvfpa2sq2zmhf4g5n7kp8d2q48pwnmy7-flacon-4.1.0
-/nix/store/iyrjrvllzhf2kk4fm6ymwad98mfbgsy3-dmraid-1.0.0.rc16
-/nix/store/xvhbs7rqajgalyv0kb5rkb4cbm9jckva-lollypop-portal
+    nix.sshServe = {
+      enable = true;
+      keys = [
+        "ssh-rsa ..."
+      ];
+    };
 ```
+
+Then run `nixos-rebuild switch`.
+
+Now run `nix-env -i ripgrep` (or some other package that you haven't installed)
+Alternatively you could make another innocuous change to `configuration.nix` and you should get the same error when you do `nixos-rebuild switch`.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.32, NixOS, 18.03.131792.becbe4dbe16 (Impala)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43796
