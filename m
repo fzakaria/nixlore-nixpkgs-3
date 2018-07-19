@@ -1,30 +1,23 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stage: use fix' to allow deep overriding of `pkgs` from within Nixpkgs
-Date: Thu, 19 Jul 2018 20:47:34 +0000
-Message-ID: <43828.patch.d898fe331750@nixpkgs.nixlore.dev>
-In-Reply-To: <43828@nixpkgs.nixlore.dev>
-References: <43828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vim-plugins: updates, add few plugins I use, colorschemes
+Date: Thu, 19 Jul 2018 20:49:25 +0000
+Message-ID: <43822.rc203866747@nixpkgs.nixlore.dev>
+In-Reply-To: <43822.patch.7e9be731384a@nixpkgs.nixlore.dev>
+References: <43822@nixpkgs.nixlore.dev> <43822.patch.7e9be731384a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43828/commits/d898fe33175005110e45c21146f207f96d3926ae
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43822#discussion_r203866747
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/stage.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+> @@ -192,11 +193,11 @@ let
+>    };
+>  
+>    vim-nix = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+> -    name = "vim-nix-2018-04-24";
+> +    name = "vim-nix-2018-07-01";
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 5b802aea0758..df929797f40a 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -177,4 +177,6 @@ let
- 
- in
-   # Return the complete set of packages.
--  lib.fix toFix
-+  # Note we use fix' instead of fix in order to perform an override
-+  # of the package set from within.
-+  lib.fix' toFix
+I made some changes to the indentation handling, let me know if you notice issues.
