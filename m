@@ -1,17 +1,34 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release-18.03: Update VLC to version 3.0.3
-Date: Thu, 19 Jul 2018 11:30:53 +0000
-Message-ID: <43642.c406244997@nixpkgs.nixlore.dev>
-In-Reply-To: <43642@nixpkgs.nixlore.dev>
-References: <43642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.xgboost: fix build
+Date: Thu, 19 Jul 2018 11:33:34 +0000
+Message-ID: <43809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43642#issuecomment-406244997
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43809
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks all!
+###### Motivation for this change
 
-I was wondering whether it would make sense to add to the title of this PR that we are backporting to version 18.03?
+Fixes the broken path detection of the `xgboost` python package and replaces it with a simple path that substitutes the storepath of `libxgboost.so`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43809
+base-commit: 4fd9ca3a51b2eefad9ed12e57483b69199d6497e
