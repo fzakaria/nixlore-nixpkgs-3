@@ -1,31 +1,17 @@
-From: "James Kay" <james@hadean.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pssh: ensure runtime dependencies are propagated
-Date: Thu, 19 Jul 2018 15:37:12 +0000
-Message-ID: <43820.patch.107f61c98cec@nixpkgs.nixlore.dev>
-In-Reply-To: <43820@nixpkgs.nixlore.dev>
-References: <43820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps: enable systemd support when available
+Date: Thu, 19 Jul 2018 15:43:53 +0000
+Message-ID: <43817.c406322757@nixpkgs.nixlore.dev>
+In-Reply-To: <43817@nixpkgs.nixlore.dev>
+References: <43817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43820/commits/107f61c98cec69c08b9e8cf4b1f67f1fac134c25
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43817#issuecomment-406322757
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/pssh/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Something strange happens with this change, it can be seen in GrahamcOfBorg error message above. And it actually breaks nixos VM tests, with the same message.
 
-diff --git a/pkgs/tools/networking/pssh/default.nix b/pkgs/tools/networking/pssh/default.nix
-index 22c359620507..d8b7950f0440 100644
---- a/pkgs/tools/networking/pssh/default.nix
-+++ b/pkgs/tools/networking/pssh/default.nix
-@@ -20,6 +20,8 @@ pythonPackages.buildPythonApplication rec {
-     done
-   '';
- 
-+  propagatedBuildDependencies = [ openssh rsync ];
-+
-   meta = with stdenv.lib; {
-     description = "Parallel SSH Tools";
-     longDescription = ''
+I've tried to look into this a bit, and it looks like things like `fetchzip` and `fetchpatch` are getting `fetchurlBoot` instead of full-fledged `fetchurl` (where support for all the fancy options really is).
