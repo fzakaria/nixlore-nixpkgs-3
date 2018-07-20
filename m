@@ -1,15 +1,17 @@
-From: "fosskers" <fosskers@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fully static Haskell executables - overview issue
-Date: Fri, 20 Jul 2018 03:16:19 +0000
-Message-ID: <43795.c406477020@nixpkgs.nixlore.dev>
-In-Reply-To: <43795@nixpkgs.nixlore.dev>
-References: <43795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: optionally build gnome-keyring and libsecret credential helpers
+Date: Fri, 20 Jul 2018 03:22:34 +0000
+Message-ID: <43616.c406477863@nixpkgs.nixlore.dev>
+In-Reply-To: <43616@nixpkgs.nixlore.dev>
+References: <43616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-406477020
-X-GitHub-Login: fosskers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43616#issuecomment-406477863
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 Aura isn't yet connected to Nix infrastructure in any way. I suppose I'll pull up my old notes about getting a project set up with Nix and try to build Aura that way at first.
+When I install it using nix-env, I see the following:
+
+warning: skipping dangling symlink '/nix/store/1kj7d2ch4kg3ym0yy5kz02ilnb2dn1pd-user-environment/bin/lgit-credential-libsecret'
