@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to install haskellPackages.greenclip, compilation error.
-Date: Fri, 20 Jul 2018 07:08:58 +0000
-Message-ID: <43684.c406509401@nixpkgs.nixlore.dev>
-In-Reply-To: <43684@nixpkgs.nixlore.dev>
-References: <43684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paraview: 5.4.1 -> 5.5.2
+Date: Fri, 20 Jul 2018 07:11:44 +0000
+Message-ID: <43786.c406509943@nixpkgs.nixlore.dev>
+In-Reply-To: <43786@nixpkgs.nixlore.dev>
+References: <43786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43684#issuecomment-406509401
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43786#issuecomment-406509943
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti v3 was released back in February, and I just noticed the build is using v2.0.1. Maybe we need to update the pkg here?
+@GrahamcOfBorg build paraview
