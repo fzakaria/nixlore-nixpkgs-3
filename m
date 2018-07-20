@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singular: 4.1.1p1 -> 4.1.1p2
-Date: Fri, 20 Jul 2018 16:03:35 +0000
-Message-ID: <43853.c406646113@nixpkgs.nixlore.dev>
-In-Reply-To: <43853@nixpkgs.nixlore.dev>
-References: <43853@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Fri, 20 Jul 2018 16:07:03 +0000
+Message-ID: <43795.c406647040@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43853#issuecomment-406646113
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-406647040
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43853&attempt_id=b4cc38ea-e588-438f-bec2-39a60d8aa790)
+Great work!
 
-Attempted: singular
+My rule of thumb for static vs shared is:
 
-Partial log (click to expand)
-```
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/homolog.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/deform.lib (4.1.1.0,Feb_2018)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/gmssing.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/linalg.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/qhmoduli.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/rinvar.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/zeroset.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/primitiv.lib (4.1.1.0,Dec_2017)
-Auf Wiedersehen.
-/nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2
-```
+- If you're targeting something outside of a Nix store - build static
+- If you're targeting inside of a Nix store - build shared
+
+We pretty much need to support both in Nixpkgs. I can see some of the benefits of always building statically but I think the advantages to shared linking is much greater.
