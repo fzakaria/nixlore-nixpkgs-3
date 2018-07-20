@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvish: 0.11 -> 0.12
-Date: Fri, 20 Jul 2018 19:55:53 +0000
-Message-ID: <43861.c406710245@nixpkgs.nixlore.dev>
-In-Reply-To: <43861@nixpkgs.nixlore.dev>
-References: <43861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP lib.duration: add basic duration functions
+Date: Fri, 20 Jul 2018 20:34:03 +0000
+Message-ID: <43852.c406719401@nixpkgs.nixlore.dev>
+In-Reply-To: <43852@nixpkgs.nixlore.dev>
+References: <43852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43861#issuecomment-406710245
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43852#issuecomment-406719401
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43861&attempt_id=262a3c48-e7ed-441d-ac93-ef24e667d0ed)
+Yeah, the current format is (intentionally) a subset of the systemd.time format and in principle it shouldn't be too tricky to expand to the full format (as far as it is demonstrated in the man page). But looking at the systemd code it does seem like it supports things like "5.5s 0.5ms" which makes things more complicated… For my own purposes a subset of the systemd format is sufficient.
 
-Attempted: elvish
+Another difficulty I'm facing is that I would like to be able to pretty print the duration. I.e., I'd like to have
+```nix
+toString (parse "150h") == "6d 6h"
+```
+but this is a bit tricky without having a remainder operator 😕
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y2mygkzg3x75vapbnl5k58kspbarcmd0-elvish-0.12-bin
-shrinking /nix/store/y2mygkzg3x75vapbnl5k58kspbarcmd0-elvish-0.12-bin/bin/elvish
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y2mygkzg3x75vapbnl5k58kspbarcmd0-elvish-0.12-bin/bin
-patching script interpreter paths in /nix/store/y2mygkzg3x75vapbnl5k58kspbarcmd0-elvish-0.12-bin
-checking for references to /build in /nix/store/y2mygkzg3x75vapbnl5k58kspbarcmd0-elvish-0.12-bin...
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-/nix/store/y2mygkzg3x75vapbnl5k58kspbarcmd0-elvish-0.12-bin
-```
+Also I wish there were some convenient way to convert from a Nix float value to an int value.
