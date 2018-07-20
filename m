@@ -1,31 +1,31 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk-doc: support python3
-Date: Fri, 20 Jul 2018 05:53:16 +0000
-Message-ID: <43838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk-doc: support python3
+Date: Fri, 20 Jul 2018 05:53:17 +0000
+Message-ID: <43838.patch.dddac8b684b9@nixpkgs.nixlore.dev>
+In-Reply-To: <43838@nixpkgs.nixlore.dev>
+References: <43838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43838/commits/dddac8b684b9113666b2c6eee845c59ce4a867df
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Make libbytesize (which depends on gtk-doc) build when using Python3 as default Python.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/43838
-base-commit: a8f2d1f92c955a3a4bc1dc7a4588983d9c918fc6
+ pkgs/development/tools/documentation/gtk-doc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
+index 32025edb3064..8ec6aec9918e 100644
+--- a/pkgs/development/tools/documentation/gtk-doc/default.nix
++++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   # Make six available for binaries, python.withPackages creates a wrapper
+   # but scripts are not allowed in shebangs so we link it into sys.path.
+   postInstall = ''
+-    ln -s ${python.pkgs.six}/lib/python2.7/site-packages/* $out/share/gtk-doc/python/
++    ln -s ${python.pkgs.six}/${python.sitePackages}/* $out/share/gtk-doc/python/
+   '';
+ 
+   doCheck = false; # requires a lot of stuff
