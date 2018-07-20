@@ -1,32 +1,36 @@
-From: "Alexey Lebedeff" <binarin@binarin.ru>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gitlab: Increase systemd timeout for tests
-Date: Fri, 20 Jul 2018 11:09:07 +0000
-Message-ID: <43844.patch.c8721b4c4142@nixpkgs.nixlore.dev>
-In-Reply-To: <43844@nixpkgs.nixlore.dev>
-References: <43844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/home-assistant: do not always override extraComponents
+Date: Fri, 20 Jul 2018 11:14:58 +0000
+Message-ID: <43845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43844/commits/c8721b4c4142c784deff904f5c3126c338337314
-X-GitHub-Login: binarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43845
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because it takes at least 10 minutes even on a good bare-metal server.
----
- nixos/tests/gitlab.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Fixes #43843.
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index e26488629ab9..1d5e6d46171d 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -19,7 +19,7 @@ import ./make-test.nix ({ pkgs, ...} : {
-         };
-       };
- 
--      systemd.services.gitlab.serviceConfig.TimeoutStartSec = "10min";
-+      systemd.services.gitlab.serviceConfig.TimeoutStartSec = "30min";
-       services.gitlab = {
-         enable = true;
-         databasePassword = "dbPassword";
+- Documented that `extraComponents` is overridden.
+- `extraComponents` is now overridden iff `config` is specified and `autoExtraComponents` is not disabled.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43845
+base-commit: 8c98c7f6f706e91d96b472f6d9cbc198064ebd8b
