@@ -1,34 +1,37 @@
-From: "alinnow" <alinnow@users.noreply.github.com>
+From: "Alan Pearce" <alan@alanpearce.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups-toshiba-estudio: 7.51 -> 7.89
-Date: Fri, 20 Jul 2018 14:10:51 +0000
-Message-ID: <43850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups-toshiba-estudio: 7.51 -> 7.89
+Date: Fri, 20 Jul 2018 14:10:52 +0000
+Message-ID: <43850.patch.17573e49fbf5@nixpkgs.nixlore.dev>
+In-Reply-To: <43850@nixpkgs.nixlore.dev>
+References: <43850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43850/commits/17573e49fbf519fd6adf1de43788a403448a480d
 X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding `pkgs.cups-toshiba-estudio` to `services.printing.drivers` no longer works (404 on download URL)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-- [x] Tested printing manually
-
 ---
+ pkgs/misc/cups/drivers/estudio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43850
-base-commit: 491f20533236798e45d9e40ee41c6577f818942d
+diff --git a/pkgs/misc/cups/drivers/estudio/default.nix b/pkgs/misc/cups/drivers/estudio/default.nix
+index a80852bb027d..aca668add374 100644
+--- a/pkgs/misc/cups/drivers/estudio/default.nix
++++ b/pkgs/misc/cups/drivers/estudio/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "cups-toshiba-estudio-${version}";
+-  version = "7.51";
++  version = "7.89";
+ 
+   src = fetchurl {
+-    url = http://business.toshiba.com/downloads/KB/f1Ulds/14079/TOSHIBA_ColorMFP_CUPS.tar;
+-    sha256 = "3741bb79723495da5cb5a3971ae8c6042b6c71a6264af8f25aecf721f1f0752f";
++    url = http://business.toshiba.com/downloads/KB/f1Ulds/15178/TOSHIBA_ColorMFP_CUPS.tar;
++    sha256 = "0qz4r7q55i0adf4fv3aqnfqgi2pz3jb1jixkqm9x6nk4vanyjf4r";
+   };
+ 
+   buildInputs = [ perl ];
