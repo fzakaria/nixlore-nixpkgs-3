@@ -1,15 +1,15 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] msbuild: init at 15.6
-Date: Fri, 20 Jul 2018 16:24:26 +0000
-Message-ID: <43680.closed.1532103866@nixpkgs.nixlore.dev>
-In-Reply-To: <43680@nixpkgs.nixlore.dev>
-References: <43680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: fix module and corresponding test
+Date: Fri, 20 Jul 2018 16:25:00 +0000
+Message-ID: <43844.c406652323@nixpkgs.nixlore.dev>
+In-Reply-To: <43844@nixpkgs.nixlore.dev>
+References: <43844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43844#issuecomment-406652323
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg test gitlab
