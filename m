@@ -1,15 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitlab: fix module and corresponding test
-Date: Fri, 20 Jul 2018 16:03:19 +0000
-Message-ID: <43844.c406646056@nixpkgs.nixlore.dev>
-In-Reply-To: <43844@nixpkgs.nixlore.dev>
-References: <43844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singular: 4.1.1p1 -> 4.1.1p2
+Date: Fri, 20 Jul 2018 16:03:35 +0000
+Message-ID: <43853.c406646113@nixpkgs.nixlore.dev>
+In-Reply-To: <43853@nixpkgs.nixlore.dev>
+References: <43853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43844#issuecomment-406646056
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43853#issuecomment-406646113
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, you can then uncomment this: https://github.com/NixOS/nixpkgs/blob/5f5e3434874c6757504cbd5d48c02678e9851913/nixos/release.nix#L292-L294, was disabled since 61816b06e7f908c1f33c01312218e495f23426f1
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43853&attempt_id=b4cc38ea-e588-438f-bec2-39a60d8aa790)
+
+Attempted: singular
+
+Partial log (click to expand)
+```
+// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/homolog.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/deform.lib (4.1.1.0,Feb_2018)
+// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/gmssing.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/linalg.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/qhmoduli.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/rinvar.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/zeroset.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/primitiv.lib (4.1.1.0,Dec_2017)
+Auf Wiedersehen.
+/nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2
+```
