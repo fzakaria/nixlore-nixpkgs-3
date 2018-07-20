@@ -1,15 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 45 (master)
-Date: Fri, 20 Jul 2018 15:48:45 +0000
-Message-ID: <43846.c406641639@nixpkgs.nixlore.dev>
-In-Reply-To: <43846@nixpkgs.nixlore.dev>
-References: <43846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: optionally build gnome-keyring and libsecret credential helpers
+Date: Fri, 20 Jul 2018 15:51:46 +0000
+Message-ID: <43616.c406642513@nixpkgs.nixlore.dev>
+In-Reply-To: <43616@nixpkgs.nixlore.dev>
+References: <43616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43846#issuecomment-406641639
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43616#issuecomment-406642513
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libsass CVE-2018-11693 fixed in b5b23b39bebb8f4efe9d2448a10ab9bbfef62683
+> When I install it using nix-env, I see the following:
+> warning: skipping dangling symlink '/nix/store/1kj7d2ch4kg3ym0yy5kz02ilnb2dn1pd-user-environment/bin/lgit-credential-libsecret'
+
+Grah, that's because I made a dumb typo.  Fixed, sorry.
