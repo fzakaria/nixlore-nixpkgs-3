@@ -1,21 +1,17 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS 10.14 Mojave
-Date: Fri, 20 Jul 2018 08:49:13 +0000
-Message-ID: <42719.c406533464@nixpkgs.nixlore.dev>
-In-Reply-To: <42719@nixpkgs.nixlore.dev>
-References: <42719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroku: 3.43.16 -> 7.5.7
+Date: Fri, 20 Jul 2018 11:19:31 +0000
+Message-ID: <42869.c406571747@nixpkgs.nixlore.dev>
+In-Reply-To: <42869@nixpkgs.nixlore.dev>
+References: <42869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42719#issuecomment-406533464
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42869#issuecomment-406571747
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-dyld: Symbol not found: ___CFObjCIsCollectable
-  Referenced from: /nix/store/755gx21fb43rrvgmb88smbgagmdnlmmw-libsecurity_utilities-osx-10.7.5/lib/libsecurity_utilities.0.dylib
-  Expected in: /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
- in /nix/store/755gx21fb43rrvgmb88smbgagmdnlmmw-libsecurity_utilities-osx-10.7.5/lib/libsecurity_utilities.0.dylib
-```
-🤔
+yes I have a branch here: https://github.com/zimbatm/nixpkgs/tree/heroku-7.5.10
+
+It fails with `npm ERR! network request to http://www.example.com/@heroku-cli%2fcolor failed, reason: getaddrinfo ENOTFOUND www.example.com www.example.com:80` because I suspect it doesn't get placed in the right location. I suspect that npm2nix doesn't understand the `@team/package` format and places the package in the wrong location.
