@@ -1,39 +1,23 @@
-From: "pandaman64" <kointosudesuyo@infoseek.jp>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qasm2image: 0.5.0 -> 0.7.0
-Date: Fri, 20 Jul 2018 04:05:12 +0000
-Message-ID: <43837.patch.c7fec43ee836@nixpkgs.nixlore.dev>
-In-Reply-To: <43837@nixpkgs.nixlore.dev>
-References: <43837@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Fri, 20 Jul 2018 04:25:11 +0000
+Message-ID: <43795.c406485449@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43837/commits/c7fec43ee83681573c8fdc4bf7c5dceffd9379ff
-X-GitHub-Login: pandaman64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-406485449
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qasm2image/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> It sounds interesting and may be worth a try but there may be the independent questions whether I want "binary black magic" (as wcc calls it) in my production binaries.
+> 
+> Nix is already pretty custom in its build process, I wouldn't want an upstream library author reject my bug report about a segfault with "well you use totally custom tools, if you just used our normally built static libs we would be more eager to look into that". It's a good feature if nix's builds still essentially are a series of "normal" build steps (compiler and linker invocations).
 
-diff --git a/pkgs/development/python-modules/qasm2image/default.nix b/pkgs/development/python-modules/qasm2image/default.nix
-index 174e0871ca2f..5f7cded86fda 100644
---- a/pkgs/development/python-modules/qasm2image/default.nix
-+++ b/pkgs/development/python-modules/qasm2image/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "qasm2image";
--  version = "0.5.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "nelimeee";
-     repo = "qasm2image";
--    rev = "7f3c3e4d1701b8b284ef0352aa3a47722ebbbcaa";
--    sha256 = "129xlpwp36h2czzw1wcl8df2864zg3if2gaad1v18ah1cf68b0f3";
-+    rev = "57a640621bbbc74244f07e2e068a26411b0d9b24";
-+    sha256 = "1ha5vfl4jfwcwbipsq07xlknkrvx79z5bwbzndybclyk9pa69dlz";
-   };
- 
-   propagatedBuildInputs = [
+I understand the concern, yes.
+
+> my intuition tells me I'd rather sponsor Hydra some build servers and HDs than turn dynamic libs into static ones and have the risk of unexpected behaviour.
+
+The problem isn't the disk space or resource usage but rather the effort of fixing packages one-by-one to support static linking and the cost of maintaining that. But maybe Haskell packages don't use too many native dependencies.
