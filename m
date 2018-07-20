@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lollypop-portal: init at 0.9.7
-Date: Fri, 20 Jul 2018 07:30:25 +0000
-Message-ID: <43447.c406513873@nixpkgs.nixlore.dev>
-In-Reply-To: <43447@nixpkgs.nixlore.dev>
-References: <43447@nixpkgs.nixlore.dev>
+Subject: Re: VLC media player 2.2.8 Vulnerable to Arbitrary Code Execution (CVE-2018-11529)
+Date: Fri, 20 Jul 2018 14:51:31 +0000
+Message-ID: <43307.c406624555@nixpkgs.nixlore.dev>
+In-Reply-To: <43307@nixpkgs.nixlore.dev>
+References: <43307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43447#issuecomment-406513873
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43307#issuecomment-406624555
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, thank you!
+PR merged. Closing issue.
