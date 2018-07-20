@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage: use fix' to allow deep overriding of `pkgs` from within Nixpkgs
-Date: Fri, 20 Jul 2018 07:25:16 +0000
-Message-ID: <43828.c406512747@nixpkgs.nixlore.dev>
-In-Reply-To: <43828@nixpkgs.nixlore.dev>
-References: <43828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [WIP] find Haskell dependencies during evaluation rather than at run-time
+Date: Fri, 20 Jul 2018 07:28:08 +0000
+Message-ID: <43804.c406513364@nixpkgs.nixlore.dev>
+In-Reply-To: <43804@nixpkgs.nixlore.dev>
+References: <43804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43828#issuecomment-406512747
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43804#issuecomment-406513364
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are of course different sets to consider:
-- those sets that offer only new packages (`pythonPackages`, `haskellPackages`, `gnome3`), and not `pkgs`
-- those that modify the main package set (`sagePackages`)
-
-Not sure where to put `libsForQt5`.
+I realize that I don't have the time & energy to push this through all by myself at the moment. The code lives in https://github.com/peti/nixpkgs/tree/haskell-update-generic-builder. I may revisit this topic in the future.
