@@ -1,17 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heroku: 3.43.16 -> 7.5.7
-Date: Fri, 20 Jul 2018 11:19:31 +0000
-Message-ID: <42869.c406571747@nixpkgs.nixlore.dev>
-In-Reply-To: <42869@nixpkgs.nixlore.dev>
-References: <42869@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade to Ceph 13
+Date: Fri, 20 Jul 2018 19:56:25 +0000
+Message-ID: <42830.c406710370@nixpkgs.nixlore.dev>
+In-Reply-To: <42830@nixpkgs.nixlore.dev>
+References: <42830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42869#issuecomment-406571747
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42830#issuecomment-406710370
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes I have a branch here: https://github.com/zimbatm/nixpkgs/tree/heroku-7.5.10
+I have put my branch up on https://github.com/nh2/nixpkgs/commit/93a042d89e55d7fa9f8b0faa38a72bb5347de66f (for now just put all my current state into that commit).
 
-It fails with `npm ERR! network request to http://www.example.com/@heroku-cli%2fcolor failed, reason: getaddrinfo ENOTFOUND www.example.com www.example.com:80` because I suspect it doesn't get placed in the right location. I suspect that npm2nix doesn't understand the `@team/package` format and places the package in the wrong location.
+I would appreciate an analysis of whether there are things current nixpkgs master has that I don't have yet.
