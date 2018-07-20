@@ -1,72 +1,50 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulnix: 1.6.3 -> 1.7
-Date: Fri, 20 Jul 2018 14:12:29 +0000
-Message-ID: <43851.patch.69454943b78c@nixpkgs.nixlore.dev>
-In-Reply-To: <43851@nixpkgs.nixlore.dev>
-References: <43851@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Fri, 20 Jul 2018 14:14:23 +0000
+Message-ID: <43795.c406613347@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43851/commits/69454943b78cbf7bb126fe3f2d2b2e6dfeef565b
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-406613347
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The updated version brings selective whitelisting, i.e. when some CVEs
-of a package are whitelisted and others are not, only the new CVEs are
-reported.
+I have given a first run at building all executables on Stackage, statically.
 
-Also correct license to match upstream BSD-3-Clause and clean up source.
----
- pkgs/tools/security/vulnix/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+https://github.com/nh2/static-haskell-nix/blob/09d0eaa605111ea516dfaa0e7341a71ff1a63042/survey/default.nix#L257-L259
 
-diff --git a/pkgs/tools/security/vulnix/default.nix b/pkgs/tools/security/vulnix/default.nix
-index 70640563aa31..6e099e5d7864 100644
---- a/pkgs/tools/security/vulnix/default.nix
-+++ b/pkgs/tools/security/vulnix/default.nix
-@@ -2,16 +2,21 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "vulnix";
--  version = "1.6.3";
-+  version = "1.7";
- 
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "0ia71l0210dgcxf63bg07csx40nmpdghr4mszz91qrri7lsa5qqi";
-+    sha256 = "16228w0vakb515cnrk4akadh0m21abiv8rv574jarcsf7359xslj";
-   };
- 
-   buildInputs = [ ronn ];
- 
--  checkInputs = with pythonPackages; [ freezegun pytest pytestcov pytest-flake8 ];
-+  checkInputs = with pythonPackages; [
-+    freezegun
-+    pytest
-+    pytestcov
-+    pytest-flake8
-+  ];
- 
-   propagatedBuildInputs = [
-     nix
-@@ -27,9 +32,7 @@ pythonPackages.buildPythonApplication rec {
- 
-   outputs = [ "out" "doc" ];
- 
--  postBuild = ''
--    make -C doc
--  '';
-+  postBuild = "make -C doc";
- 
-   checkPhase = "py.test src/vulnix";
- 
-@@ -45,7 +48,7 @@ pythonPackages.buildPythonApplication rec {
-   meta = with stdenv.lib; {
-     description = "NixOS vulnerability scanner";
-     homepage = https://github.com/flyingcircusio/vulnix;
--    license = licenses.bsd2;
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ ckauhaus plumps ];
-   };
- }
+See [this post](https://github.com/nh2/static-haskell-nix/issues/4#issuecomment-406612724) for full build outputs.
+
+It took around 3 hours to get there (I built with 5 machines).
+
+The final status line, `[2/961/963 built (49 failed), 4245 copied (19215.1 MiB), 210.7 MiB DL]` already gives us some information on the success.
+
+The program didn't terminate; right now it's
+
+* stuck on `building darcs-2.14.1`
+* `dist/build/test-courier/test-courier` from the `courier` package is stuck on a 100% CPU loop for the last 11 hours
+
+Insights:
+
+* 6 of the 49 failed executables failed because of https://github.com/NixOS/nixpkgs/issues/43849
+  * this can be fixed by either putting `Cabal = Cabal_patched;` into the `haskellPackagesWithLibsReadyForStaticLinking` `overrides` (I would like to avoid it that unpatched Cabal can be used for most packages)
+  * or putting `useFixedCabal` on all the dependencies used in `Setup.hs` of those 6 packages (as described in the linked ticket, it can be very cumbersome to figure out which are those dependencies)
+* 15 failed because of `cannot find -l*`, so static libs are missing for those libraries. These are:
+  * The libraries in question are:
+    * `bz2`
+    * `crypto`
+    * `curl`
+    * `expat`
+    * `girepository-1.0`
+    * `glib-2.0`
+    * `gobject-2.0`
+    * `mpfr`
+    * `nettle`
+    * `pcre`
+    * `pq`
+    * `ssl`
+    * `xml2`
+  * That's not a lot, fixes for this should be done in [this section](https://github.com/nh2/static-haskell-nix/blob/09d0eaa605111ea516dfaa0e7341a71ff1a63042/survey/default.nix#L171-L176) similar to the other libs we already have overridden there.
