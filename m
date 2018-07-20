@@ -1,17 +1,31 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_linux-hardkernel:_4.14.47-139_->_4.14.55-146._A?= =?utf-8?q?dditionally,_use_vendo=E2=80=A6?=
-Date: Fri, 20 Jul 2018 05:47:38 +0000
-Message-ID: <43637.c406495676@nixpkgs.nixlore.dev>
-In-Reply-To: <43637@nixpkgs.nixlore.dev>
-References: <43637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk-doc: support python3
+Date: Fri, 20 Jul 2018 05:53:16 +0000
+Message-ID: <43838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43637#issuecomment-406495676
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43838
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried `GATOR_MALI_MIDGARD n`. Same error :(
+###### Motivation for this change
+Make libbytesize (which depends on gtk-doc) build when using Python3 as default Python.
 
-How important do you feel this is?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43838
+base-commit: a8f2d1f92c955a3a4bc1dc7a4588983d9c918fc6
