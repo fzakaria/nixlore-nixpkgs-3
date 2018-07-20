@@ -1,15 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zeme-wana" <zeme-wana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meson: cc.find_library doesn't work
-Date: Mon, 16 Jul 2018 10:52:55 +0000
-Message-ID: <39547.c405211187@nixpkgs.nixlore.dev>
-In-Reply-To: <39547@nixpkgs.nixlore.dev>
-References: <39547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix root volume resizing on EC2 KVM instances (M5, C5, etc)
+Date: Fri, 20 Jul 2018 11:08:03 +0000
+Message-ID: <39164.c406569353@nixpkgs.nixlore.dev>
+In-Reply-To: <39164@nixpkgs.nixlore.dev>
+References: <39164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39547#issuecomment-405211187
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39164#issuecomment-406569353
+X-GitHub-Login: zeme-wana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It just might have been wrong library names: https://gitlab.gnome.org/GNOME/tracker-miners/commit/02497b42bab5ff4f2f5a9c956cec0057a2adc7e5 `tracker-miners` 2.0.5 build without manually setting `LIBRARY_PATH`.
+May we have an estimate for when the new AMIs will be published? I tried to build them myself (on NixOS 18.03) with [create-amis.sh](https://nixos.wiki/wiki/Install_NixOS_on_Amazon_EC2), but it crashes with 
+```
+error: attribute 'version' in selection path 'lib.version' not found
+```
