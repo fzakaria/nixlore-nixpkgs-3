@@ -1,22 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: fix homepage
-Date: Fri, 20 Jul 2018 02:03:17 +0000
-Message-ID: <43835.c406466730@nixpkgs.nixlore.dev>
-In-Reply-To: <43835@nixpkgs.nixlore.dev>
-References: <43835@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Fri, 20 Jul 2018 02:05:18 +0000
+Message-ID: <43795.c406467044@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43835#issuecomment-406466730
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-406467044
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43835&attempt_id=9331f170-d644-44c4-8cd3-1edcb4415b52)
+> Having discussed it on IRC, here's a way of building all Haskell executables
 
-Attempted: mercurial
+I have incorporated (a large part of) that into https://github.com/nh2/static-haskell-nix/blob/09d0eaa605111ea516dfaa0e7341a71ff1a63042/survey/default.nix#L47-L124 now.
 
-Partial log (click to expand)
-```
-/nix/store/4fx8kihy986h1pcizhnbrgdd532fswas-mercurial-4.5.2
-```
+So now we can build `survey/default.nix -A allStackageExecutables` and see (with `--keep-going`) how many of those build.
+
+If some binary doesn't build because of dependent libraries making problems, those libraries are supposed to be patched [here](https://github.com/nh2/static-haskell-nix/blob/09d0eaa605111ea516dfaa0e7341a71ff1a63042/survey/default.nix#L179-L202).
+
+Contributors are welcome to help make as many of those build as possible.
