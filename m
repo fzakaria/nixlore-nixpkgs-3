@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS root pool import in initrd slow - 2 min 25 secs
-Date: Fri, 20 Jul 2018 19:09:52 +0000
-Message-ID: <43797.c406699887@nixpkgs.nixlore.dev>
-In-Reply-To: <43797@nixpkgs.nixlore.dev>
-References: <43797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appleseed: Fix non-executable items and Python bindings
+Date: Fri, 20 Jul 2018 19:17:18 +0000
+Message-ID: <43859.c406701610@nixpkgs.nixlore.dev>
+In-Reply-To: <43859@nixpkgs.nixlore.dev>
+References: <43859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43797#issuecomment-406699887
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43859#issuecomment-406701610
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nagisa: When I directly drop to boot shell and import it manually there is no such delay. Also, it worked normal on 4.15 kernel - but I'll try it.
+Please expose the Python bindings through `python-packages.nix`. See `boost` as an example.
