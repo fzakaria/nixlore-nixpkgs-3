@@ -1,39 +1,23 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyre: init at 0.0.8
-Date: Fri, 20 Jul 2018 20:27:46 +0000
-Message-ID: <43212.c406717883@nixpkgs.nixlore.dev>
-In-Reply-To: <43212@nixpkgs.nixlore.dev>
-References: <43212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost167: Add lockfree next_prior patch
+Date: Fri, 20 Jul 2018 21:02:07 +0000
+Message-ID: <43313.c406726118@nixpkgs.nixlore.dev>
+In-Reply-To: <43313@nixpkgs.nixlore.dev>
+References: <43313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43212#issuecomment-406717883
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43313#issuecomment-406726118
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I came across this error when trying to use it:
+@marsam You can use the `stripLen` argument to `fetchpatch`:
 
 ```
-$ pyre check
-Uncaught exception:
-  
-  (Sys_error "/etc/localtime: No such file or directory")
-
-Raised by primitive operation at file "pervasives.ml", line 389, characters 28-54
-Called from file "src/zone.ml", line 343, characters 21-49
-Called from file "src/core_zone.ml", line 160, characters 6-73
-Called from file "camlinternalLazy.ml", line 27, characters 17-27
-Re-raised at file "camlinternalLazy.ml", line 34, characters 4-11
-Called from file "log.ml", line 94, characters 15-36
-Called from file "log.ml", line 113, characters 2-27
-Called from file "src/list.ml", line 557, characters 34-40
-Called from file "service/serviceParser.ml", line 177, characters 6-84
-Called from file "service/serviceParser.ml", line 222, characters 14-50
-Called from file "command/commandCheck.ml", line 89, characters 23-72
-Called from file "command/commandCheck.ml", line 209, characters 22-49
-Called from file "src/command.ml", line 2734, characters 6-97
-Called from file "src/exn.ml", line 113, characters 6-10
++  patches = [ (fetchpatch {
++    url = "https://github.com/boostorg/lockfree/commit/12726cda009a855073b9bedbdce57b6ce7763da2.patch";
++    sha256 = "0x65nkwzv8fdacj8sw5njl3v63jj19dirrpklbwy6qpsncw7fc7h";
++    stripLen = 1;
++  })];
 ```
-
-I can't find many references to `/etc/localtime` in the nix context, which isn't surprising; neither my non-NixOS nix container has it, nor my NixOS VM.
