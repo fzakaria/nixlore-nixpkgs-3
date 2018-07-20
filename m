@@ -1,15 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant module overrides `extraComponents` when `autoExtraComponents` is true
-Date: Fri, 20 Jul 2018 11:15:15 +0000
-Message-ID: <43843.c406570957@nixpkgs.nixlore.dev>
-In-Reply-To: <43843@nixpkgs.nixlore.dev>
-References: <43843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 9.11.0 -> 11.2.1
+Date: Fri, 20 Jul 2018 12:00:36 +0000
+Message-ID: <43679.c406579871@nixpkgs.nixlore.dev>
+In-Reply-To: <43679@nixpkgs.nixlore.dev>
+References: <43679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43843#issuecomment-406570957
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43679#issuecomment-406579871
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etu Sorry for that. That's definitely not intended. In #43845, I changed it so that `extraComponents` is only overridden if `config != null`.
+> Ok. You'll have to send me more details. What's the drv file you sent me? I don't know what a drv file is.
+
+The naming of the file is a bit confusing, but that is the build log of ntl containing the failure.
+
+> That said, I really doubt this is an ntl issue. First, ntl itself does use a few inline asm instructions, but these are very, very old instruction types and have not changed in many years. So that means something is configured wrong in the compiler or in some of the libraries that ntl uses. For example, perhaps the problem is with gmp.
+
+That is possible. Its hard to debug right now because I cannot reproduce the problem locally and don't have direct access to the builder that had the problem. It is just one builder in our build cluster.
+
+I'll have to try to find someone that can reproduce the failure locally.
+
+> Anyway, send me detailed logs.
+
+The build log is the file with the confusing name. Are there other logs that might be helpful?
+
+> You could also try running the test program that crashes in gdb and backtrace. That's probably the quickest way to figure out what's going on.
+
+Again the above issue :/ I'll try to find someone.
+
+@7c6f434c @matthewbauer did you try the build locally?
