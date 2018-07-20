@@ -1,15 +1,21 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord autostart issue
-Date: Thu, 19 Jul 2018 19:35:17 +0000
-Message-ID: <43109.c406389783@nixpkgs.nixlore.dev>
-In-Reply-To: <43109@nixpkgs.nixlore.dev>
-References: <43109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lollypop-portal: init at 0.9.7
+Date: Fri, 20 Jul 2018 06:39:50 +0000
+Message-ID: <43447.c406503909@nixpkgs.nixlore.dev>
+In-Reply-To: <43447@nixpkgs.nixlore.dev>
+References: <43447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43109#issuecomment-406389783
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43447#issuecomment-406503909
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are we really waiting for upstream? In other words: Is there a bug report upstream? If so, please link it here.
+This commit introduces evaluation errors into Nixpkgs:
+
+~~~
+$ nix-env -qaP --meta --json  >/dev/null
+derivation 'lollypop-portal' has invalid meta attribute 'override'
+derivation 'lollypop-portal' has invalid meta attribute 'overrideDerivation'
+~~~
