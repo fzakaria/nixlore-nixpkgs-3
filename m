@@ -1,41 +1,21 @@
-From: "Sage Raflik" <neonfuz@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yaxg: Fixed version number and some formatting
-Date: Fri, 20 Jul 2018 23:01:07 +0000
-Message-ID: <43866.patch.eccd22245744@nixpkgs.nixlore.dev>
-In-Reply-To: <43866@nixpkgs.nixlore.dev>
-References: <43866@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Fri, 20 Jul 2018 23:16:34 +0000
+Message-ID: <43795.c406749157@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43866/commits/eccd222457446d72d008516ac6cb5eb37ac98d22
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-406749157
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/yaxg/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+I've found and PRd a fix for another cabal issue that needs to be merged to make static linking reasonable:
 
-diff --git a/pkgs/tools/graphics/yaxg/default.nix b/pkgs/tools/graphics/yaxg/default.nix
-index 300492300b21..8fbc09a6d82b 100644
---- a/pkgs/tools/graphics/yaxg/default.nix
-+++ b/pkgs/tools/graphics/yaxg/default.nix
-@@ -3,7 +3,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "yaxg-${version}";
--  version = "unstable-2018-07-20";
-+  version = "unstable-2018-05-03";
- 
-   src = fetchFromGitHub {
-     owner = "DanielFGray";
-@@ -19,8 +19,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin/
-     mv yaxg $out/bin/
-     chmod +x $out/bin/yaxg
--    wrapProgram $out/bin/yaxg --prefix PATH : ${
--      stdenv.lib.makeBinPath [ maim slop ffmpeg byzanz libnotify xdpyinfo ]}
-+    wrapProgram $out/bin/yaxg --prefix PATH : ${ stdenv.lib.makeBinPath [ maim slop ffmpeg byzanz libnotify xdpyinfo ]}
-   '';
- 
-   meta = with stdenv.lib; {
+https://github.com/haskell/cabal/pull/5451
+
+This passes `--ld-option` through to GHC so that we can specify extra options in `configureFlags` that are needed only for static linking.
+
+I've also added it to the overview in the issue description.
