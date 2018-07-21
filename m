@@ -1,30 +1,56 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ppx_blob: 0.2 -> 0.4.0
-Date: Sat, 21 Jul 2018 08:12:02 +0000
-Message-ID: <43877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ppx_blob: 0.2 -> 0.4.0
+Date: Sat, 21 Jul 2018 08:12:03 +0000
+Message-ID: <43877.patch.acd100e4b6b8@nixpkgs.nixlore.dev>
+In-Reply-To: <43877@nixpkgs.nixlore.dev>
+References: <43877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43877/commits/acd100e4b6b86ea7d80554b83879160059a66462
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/ppx_blob/default.nix        | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43877
-base-commit: df6534d04a6e9c49327533402ec79c9d725f56f1
+diff --git a/pkgs/development/ocaml-modules/ppx_blob/default.nix b/pkgs/development/ocaml-modules/ppx_blob/default.nix
+index 9d5f4f4e669d..45dd73d4a321 100644
+--- a/pkgs/development/ocaml-modules/ppx_blob/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_blob/default.nix
+@@ -1,15 +1,26 @@
+-{ stdenv, buildOcaml, fetchurl, ppx_tools }:
++{ stdenv, fetchurl, ocaml, findlib, jbuilder, alcotest
++, ocaml-migrate-parsetree
++}:
+ 
+-buildOcaml rec {
+-  name = "ppx_blob";
+-  version = "0.2";
++stdenv.mkDerivation rec {
++  name = "ocaml${ocaml.version}-ppx_blob-${version}";
++  version = "0.4.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/johnwhitington/ppx_blob/archive/v${version}.tar.gz";
+-    sha256 = "0kvqfm47f4xbgz0cl7ayz29myyb24xskm35svqrgakjq12nkpsss";
++    url = "https://github.com/johnwhitington/ppx_blob/releases/download/${version}/ppx_blob-${version}.tbz";
++    sha256 = "1xmslk1mwdzhy1bydgsjlcb7h544c39hvxa8lywp8w72gaggjl16";
+   };
+ 
+-  buildInputs = [ ppx_tools ];
++  unpackCmd = "tar xjf $curSrc";
++
++  buildInputs = [ ocaml findlib jbuilder alcotest ocaml-migrate-parsetree ];
++
++  buildPhase = "dune build -p ppx_blob";
++
++  doCheck = true;
++  checkPhase = "dune runtest -p ppx_blob";
++
++  inherit (jbuilder) installPhase;
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/johnwhitington/ppx_blob;
