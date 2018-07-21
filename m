@@ -1,34 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hcmensch" <hcmensch@umich.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vim-plugin-names/default.nix: data added for vim-ledger
-Date: Sat, 21 Jul 2018 03:12:56 +0000
-Message-ID: <43871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update vim-plugin-names
+Date: Sat, 21 Jul 2018 03:12:57 +0000
+Message-ID: <43871.patch.8993ddf8975f@nixpkgs.nixlore.dev>
+In-Reply-To: <43871@nixpkgs.nixlore.dev>
+References: <43871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43871/commits/8993ddf8975f42ccb1b088c03b2ffda1a266b08f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Expanding variety of plugins available from upstream
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43871
-base-commit: f517b5a8ddcc73319f0dc531cf82d68c6204a500
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 188d87f94849..9e7f70925a20 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -110,6 +110,7 @@
+ "github:lambdalisue/vim-gista"
+ "github:latex-box-team/latex-box"
+ "github:leafgarland/typescript-vim"
++"github:ledger/vim-ledger"
+ "github:lepture/vim-jinja"
+ "github:lervag/vimtex"
+ "github:lfilho/cosco.vim"
