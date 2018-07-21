@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipenv: 2018.5.18 -> 2018.7.1
-Date: Sat, 21 Jul 2018 13:11:46 +0000
-Message-ID: <43823.c406795883@nixpkgs.nixlore.dev>
-In-Reply-To: <43823@nixpkgs.nixlore.dev>
-References: <43823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.31.2 -> 0.33.0
+Date: Sat, 21 Jul 2018 13:13:32 +0000
+Message-ID: <43888.c406795966@nixpkgs.nixlore.dev>
+In-Reply-To: <43888@nixpkgs.nixlore.dev>
+References: <43888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43823#issuecomment-406795883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43888#issuecomment-406795966
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43823&attempt_id=c71b52c0-fb49-4f19-b113-0b8465e9725c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43888&attempt_id=75b88cb0-08c6-42de-874e-f3873fd6bb9d)
 
-Attempted: pipenv
+Attempted: matrix-synapse
 
 Partial log (click to expand)
 ```
-/build/pipenv-2018.7.1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/syh9w99f8f3dylq22i0b5g1pi03ks8kd-pipenv-2018.7.1
-strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/syh9w99f8f3dylq22i0b5g1pi03ks8kd-pipenv-2018.7.1/lib  /nix/store/syh9w99f8f3dylq22i0b5g1pi03ks8kd-pipenv-2018.7.1/bin
-patching script interpreter paths in /nix/store/syh9w99f8f3dylq22i0b5g1pi03ks8kd-pipenv-2018.7.1
-checking for references to /build in /nix/store/syh9w99f8f3dylq22i0b5g1pi03ks8kd-pipenv-2018.7.1...
-wrapping `/nix/store/syh9w99f8f3dylq22i0b5g1pi03ks8kd-pipenv-2018.7.1/bin/pewtwo'...
-wrapping `/nix/store/syh9w99f8f3dylq22i0b5g1pi03ks8kd-pipenv-2018.7.1/bin/pipenv-resolver'...
-wrapping `/nix/store/syh9w99f8f3dylq22i0b5g1pi03ks8kd-pipenv-2018.7.1/bin/pipenv'...
+stripping (with command strip and flags -S) in /nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0/lib  /nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0/bin
+patching script interpreter paths in /nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0
+checking for references to /build in /nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0...
+wrapping `/nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0/bin/move_remote_media_to_new_store.py'...
+wrapping `/nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0/bin/synapse_port_db'...
+wrapping `/nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0/bin/hash_password'...
+wrapping `/nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0/bin/synctl'...
+wrapping `/nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0/bin/register_new_matrix_user'...
+wrapping `/nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0/bin/homeserver'...
+/nix/store/430klgp4m1xvv2w992g2qgfq7017xhdc-matrix-synapse-0.33.0
 ```
