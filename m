@@ -1,19 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: introduce isBootstrap for conditionals
-Date: Sat, 21 Jul 2018 21:12:41 +0000
-Message-ID: <43439.c406823862@nixpkgs.nixlore.dev>
-In-Reply-To: <43439@nixpkgs.nixlore.dev>
-References: <43439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyre: init at 0.0.8
+Date: Sat, 21 Jul 2018 21:25:34 +0000
+Message-ID: <43212.c406824442@nixpkgs.nixlore.dev>
+In-Reply-To: <43212@nixpkgs.nixlore.dev>
+References: <43212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43439#issuecomment-406823862
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43212#issuecomment-406824442
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here's a good example 2badf9a, libffi is part of the stdenv so this pulls in a bunch of new dependencies.
+Hm, that's interesting. I have 
 
-Ok good catch. Can we just disable libffi tests in pkgs/stdenv/darwin overrides? We could even break all of these into an ```isBootstrap``` overlay.
-
-My thinking on this is basically that we don't want packages to know anything about the bootstrapping process. They can have flags that are only turned on in bootstrapping but they should only be about things the package would already know about (doCheck, disable ncurses, use this package version, etc.)
+```
+$ stat /etc/localtime 
+  File: /etc/localtime -> /etc/zoneinfo/Europe/London
+$ uname -a
+Linux nixos 4.15.18 #1-NixOS SMP Thu Apr 19 06:55:13 UTC 2018 x86_64 GNU/Linux
+```
+A quick google didn't tell me whether a system without `/etc/localtime` is a reasonable system. If it is I think we should report this upstream (though I'm also not sure to which specific module)
