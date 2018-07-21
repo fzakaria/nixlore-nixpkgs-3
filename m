@@ -1,33 +1,17 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Exercism Unusable
-Date: Sat, 21 Jul 2018 20:49:51 +0000
-Message-ID: <43923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
+Date: Sat, 21 Jul 2018 20:51:47 +0000
+Message-ID: <43833.c406822849@nixpkgs.nixlore.dev>
+In-Reply-To: <43833@nixpkgs.nixlore.dev>
+References: <43833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43923
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-406822849
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> I would really like to see tests for essential utilities like these, especially with all the ongoing changes such as cross-compilation and, though irrelevant here, musl.
 
-The version of Exercism bundled is so out of date, the CLI doesn't work.
-
-```shell
-2018/07/21 21:49:08 unable to fetch problems (HTTP: 404) - 
--------------------------------------------
-
-We launched a brand new version of Exercism.
-
-Upgrade your client with:
-
-    exercism upgrade
-
-Or delete the old CLI and follow the instructions
-on the new site to get the new one.
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/43923
+I guess my opinion would be that the best way to test this stuff is to build more stuff that depends on it. Right now for cross we do have some cross jobs (https://hydra.nixos.org/jobset/nixpkgs/cross-trunk#tabs-jobs) but they are not blocking right now. To test patchShebangs we would need some runtime tests. NixOS has a lot of good ones for that. Maybe we can cross compile a vm image then run them on QEMU?
