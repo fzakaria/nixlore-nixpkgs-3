@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] why3: 0.88.3 -> 1.0.0
-Date: Sat, 21 Jul 2018 23:03:05 +0000
-Message-ID: <43819.c406828848@nixpkgs.nixlore.dev>
-In-Reply-To: <43819@nixpkgs.nixlore.dev>
-References: <43819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpd: add nfs and smb support
+Date: Sat, 21 Jul 2018 23:03:23 +0000
+Message-ID: <43934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43819#issuecomment-406828848
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43934
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43819&attempt_id=5ed3ca14-2c81-44e7-8f37-684df0b48a2c)
+###### Motivation for this change
 
-Attempted: why3
+MPD supports so-called [storage plugins](https://www.musicpd.org/doc/user/storage_plugins.html). This allows it to directly access NFS and SMB shares without the need for mounting them and is a useful feature in a satellite setup, see also #41367. To make use of them in NixOS the `services.mpd.musicDirectory` option needs to allow for more than just paths.
 
-Partial log (click to expand)
-```
-        lib/why3/META /nix/store/85ldjylddm7y18a3pfpf80b4sqb55jaa-why3-1.0.0/lib/ocaml/4.05.0/site-lib//why3
-/nix/store/4biv886kklq2jbx8ca23krwn66kcp53a-coreutils-8.29/bin/mkdir -p /nix/store/85ldjylddm7y18a3pfpf80b4sqb55jaa-why3-1.0.0/lib/ocaml/4.05.0/site-lib//why3
-/nix/store/4biv886kklq2jbx8ca23krwn66kcp53a-coreutils-8.29/bin/install -c -m 644 lib/why3/why3extract.a lib/why3/why3extract.cmx lib/why3/why3extract.cmi lib/why3/why3extract.cmxa lib/why3/why3extract.cmxs \
-  /nix/store/85ldjylddm7y18a3pfpf80b4sqb55jaa-why3-1.0.0/lib/ocaml/4.05.0/site-lib//why3
-post-installation fixup
-strip is /nix/store/8axizw5mf6dx7wip65nbkyrmlkhmjhc5-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/85ldjylddm7y18a3pfpf80b4sqb55jaa-why3-1.0.0/lib  /nix/store/85ldjylddm7y18a3pfpf80b4sqb55jaa-why3-1.0.0/bin
-patching script interpreter paths in /nix/store/85ldjylddm7y18a3pfpf80b4sqb55jaa-why3-1.0.0
-/nix/store/85ldjylddm7y18a3pfpf80b4sqb55jaa-why3-1.0.0/lib/why3/why3-call-pvs: interpreter directive changed from "/bin/sh" to "/nix/store/mdzgfbangzw62b6cb48dg0q83sxdy12y-bash-4.4-p23/bin/sh"
-/nix/store/85ldjylddm7y18a3pfpf80b4sqb55jaa-why3-1.0.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @andir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43934
+base-commit: f2f28654d507a3646f8340e4f761fbc9f99dbc0a
