@@ -1,33 +1,36 @@
-From: "pinktrink" <pinktrink@users.noreply.github.com>
+From: "Chloe Kever" <lolbummer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jenkins: 2.107.3 -> 2.121.2
-Date: Sat, 21 Jul 2018 23:35:03 +0000
-Message-ID: <43936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jenkins: 2.107.3 -> 2.121.2
+Date: Sat, 21 Jul 2018 23:35:04 +0000
+Message-ID: <43936.patch.875f6b741286@nixpkgs.nixlore.dev>
+In-Reply-To: <43936@nixpkgs.nixlore.dev>
+References: <43936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43936/commits/875f6b7412866a911a02850d43209ea50ede6960
 X-GitHub-Login: pinktrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Multiple security vulnerabilities in Jenkins 2.132 and earlier, and LTS 2.121.1 and earlier
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43936
-base-commit: 0cf09556ebdfe5f393ee1f2033aacd9169853894
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index ebbf5023374f..c6fcaa0a44a0 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jenkins-${version}";
+-  version = "2.107.3";
++  version = "2.121.2";
+ 
+   src = fetchurl {
+     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
+-    sha256 = "1f4sz1dqcfypdywdwcz4byjmir7ismcpzg2hbgg6pcf5pq4yba8p";
++    sha256 = "00ln31ahhsihnxba2hldrjxdpyxl7xw731493a24cqlkdq89s3ys";
+   };
+ 
+   buildCommand = ''
