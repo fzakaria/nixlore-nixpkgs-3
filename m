@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todiff: 0.5.0 -> 0.6.1
-Date: Sat, 21 Jul 2018 15:44:16 +0000
-Message-ID: <43897.c406805015@nixpkgs.nixlore.dev>
-In-Reply-To: <43897@nixpkgs.nixlore.dev>
-References: <43897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orgit: add git to native build inputs
+Date: Sat, 21 Jul 2018 15:46:41 +0000
+Message-ID: <43901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43897#issuecomment-406805015
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43901
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43897&attempt_id=9afe1dbd-96d8-4e81-9c2b-d504bb7e860e)
+###### Motivation for this change
 
-Attempted: todiff
+###### Things done
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/g5p4m50mxpkwvk5kzsk64y7dahvz8fwl-todiff-0.6.1
-shrinking /nix/store/g5p4m50mxpkwvk5kzsk64y7dahvz8fwl-todiff-0.6.1/bin/todiff
-shrinking /nix/store/g5p4m50mxpkwvk5kzsk64y7dahvz8fwl-todiff-0.6.1/bin/todiff-merge
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g5p4m50mxpkwvk5kzsk64y7dahvz8fwl-todiff-0.6.1/bin 
-patching script interpreter paths in /nix/store/g5p4m50mxpkwvk5kzsk64y7dahvz8fwl-todiff-0.6.1
-checking for references to /tmp/nix-build-todiff-0.6.1.drv-0 in /nix/store/g5p4m50mxpkwvk5kzsk64y7dahvz8fwl-todiff-0.6.1...
-/nix/store/g5p4m50mxpkwvk5kzsk64y7dahvz8fwl-todiff-0.6.1
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43901
+base-commit: 139924308181c0ad1b7b27d1e22e15e25b04f7ba
