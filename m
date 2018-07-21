@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdkafka: 0.11.4 -> 0.11.5
-Date: Sat, 21 Jul 2018 23:07:33 +0000
-Message-ID: <43932.c406829049@nixpkgs.nixlore.dev>
-In-Reply-To: <43932@nixpkgs.nixlore.dev>
-References: <43932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Deprecate packageOverrides
+Date: Sat, 21 Jul 2018 23:10:55 +0000
+Message-ID: <43560.c406829184@nixpkgs.nixlore.dev>
+In-Reply-To: <43560@nixpkgs.nixlore.dev>
+References: <43560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43932#issuecomment-406829049
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43560#issuecomment-406829184
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43932&attempt_id=3cf8c853-cf75-4352-bab3-877ef6bc2839)
+@edolstra  :
+> Unless supporting packageOverrides imposes severe hardship on us, we should not remove it. We shouldn't get in the habit of unnecessarily breaking people's configurations.
 
-Attempted: rdkafka
+Simplifying the problem we are working with while moving towards something which has more feature with a simpler model sounds like a good goal.
 
-Partial log (click to expand)
-```
-        install -d $DESTDIR/nix/store/46yk422yirdxjc067yw1ijrshvx4hgrd-rdkafka-0.11.5/lib/pkgconfig ; \
-        install -m 0644 rdkafka++-static.pc $DESTDIR/nix/store/46yk422yirdxjc067yw1ijrshvx4hgrd-rdkafka-0.11.5/lib/pkgconfig \
-) ; \
-(cd $DESTDIR/nix/store/46yk422yirdxjc067yw1ijrshvx4hgrd-rdkafka-0.11.5/lib && ln -sf librdkafka++.1.dylib librdkafka++.dylib)
-make[1]: Leaving directory '/private/tmp/nix-build-rdkafka-0.11.5.drv-0/source/src-cpp'
-post-installation fixup
-strip is /nix/store/8axizw5mf6dx7wip65nbkyrmlkhmjhc5-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/46yk422yirdxjc067yw1ijrshvx4hgrd-rdkafka-0.11.5/lib
-patching script interpreter paths in /nix/store/46yk422yirdxjc067yw1ijrshvx4hgrd-rdkafka-0.11.5
-/nix/store/46yk422yirdxjc067yw1ijrshvx4hgrd-rdkafka-0.11.5
-```
+Deprecating a feature for X versions before removing it is a good way to know what are the problems, and improve the documentation to migrate from the old scheme to the new one.
+
+If we do not allow to change existing features, then we are left with only adding complexity. This can only result in tools which are harder to understand and to use properly.
