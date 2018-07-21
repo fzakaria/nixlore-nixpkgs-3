@@ -1,40 +1,18 @@
-From: "hcmensch" <hcmensch@umich.edu>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] added info for vim-ledger plugin in default.nix
-Date: Sat, 21 Jul 2018 03:12:58 +0000
-Message-ID: <43871.patch.6e878df4513d@nixpkgs.nixlore.dev>
-In-Reply-To: <43871@nixpkgs.nixlore.dev>
-References: <43871@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Sat, 21 Jul 2018 03:23:09 +0000
+Message-ID: <43795.c406767113@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43871/commits/6e878df4513d117f078d04657b4048718570af51
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-406767113
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Update:
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 8428a3b7894a..4e7817c6f7e7 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -1657,6 +1657,17 @@ let
- 
-   };
- 
-+  vim-ledger = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-ledger-2017-12-12";
-+    src = fetchgit {
-+      url = "https://github.com/ledger/vim-ledger";
-+      rev = "6eb3bb21aa979cc295d0480b2179938c12b33d0d";
-+      sha256 = "0rbwyaanvl2bqk8xm4kq8fkv8y92lpf9xx5n8gw54iij7xxhnj01";
-+    };
-+    dependencies = [];
-+
-+  };
-+
-   vim-jinja = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "vim-jinja-2016-11-16";
-     src = fetchgit {
+* [x] `darcs`
+  * This one was a bit [tougher](https://github.com/nh2/static-haskell-nix/blob/ac012a43a230a1a492045946140edfb66c29a953/survey/default.nix#L256-L284) because it requires system dependencies like `libcurl` which itself has [many dependencies](https://github.com/nh2/static-haskell-nix/blob/ac012a43a230a1a492045946140edfb66c29a953/survey/default.nix#L183-L219), and had to [fix](https://github.com/haskell/cabal/pull/5451) a cabal [issue](https://github.com/haskell/cabal/issues/4925) for it, but it's [working](https://github.com/nh2/static-haskell-nix/blob/ac012a43a230a1a492045946140edfb66c29a953/survey/default.nix#L334) now.
