@@ -1,32 +1,37 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.plaid-python: 2.3.0 -> 2.3.3
-Date: Sat, 21 Jul 2018 16:41:26 +0000
-Message-ID: <43905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.plaid-python: 2.3.0 -> 2.3.3
+Date: Sat, 21 Jul 2018 16:41:27 +0000
+Message-ID: <43905.patch.81e4224e7a79@nixpkgs.nixlore.dev>
+In-Reply-To: <43905@nixpkgs.nixlore.dev>
+References: <43905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43905/commits/81e4224e7a798a3c2642f5cbffb87288e713970e
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43905
-base-commit: a8f2d1f92c955a3a4bc1dc7a4588983d9c918fc6
+diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
+index 3676c676cc60..afbb5e2b567c 100644
+--- a/pkgs/development/python-modules/plaid-python/default.nix
++++ b/pkgs/development/python-modules/plaid-python/default.nix
+@@ -1,12 +1,12 @@
+ { lib, buildPythonPackage, fetchPypi, requests, pytest }:
+ 
+ buildPythonPackage rec {
+-  version = "2.3.0";
++  version = "2.3.3";
+   pname = "plaid-python";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0kp0crzjginmga6qvwwppar5b2pbdvwryf6vdpxgx7kkwzv33w97";
++    sha256 = "0jblc0bvzcns1dmsax6n0cvdg8867hm7snvdxa2l7v305h6gssjw";
+   };
+ 
+   checkInputs = [ pytest ];
