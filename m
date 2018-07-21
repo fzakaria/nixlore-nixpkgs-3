@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.25.0 -> 1.25.1
-Date: Sat, 21 Jul 2018 09:27:48 +0000
-Message-ID: <43830.c406783537@nixpkgs.nixlore.dev>
-In-Reply-To: <43830@nixpkgs.nixlore.dev>
-References: <43830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rshell: init at 0.0.14
+Date: Sat, 21 Jul 2018 09:32:22 +0000
+Message-ID: <43881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43830#issuecomment-406783537
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43881
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43830&attempt_id=631e3228-91f3-40f7-8855-dec7ea4b6c2c)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: vscode
+Package is not nixpkgs yet.
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
+Added rshell python application.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+---
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43881
+base-commit: 4758fe7c564bd5cb55c351930201fcafcca1bd4a
