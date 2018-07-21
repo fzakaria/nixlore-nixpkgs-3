@@ -1,36 +1,17 @@
-From: "Chloe Kever" <lolbummer@gmail.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.107.3 -> 2.121.2
-Date: Sat, 21 Jul 2018 23:35:04 +0000
-Message-ID: <43936.patch.875f6b741286@nixpkgs.nixlore.dev>
-In-Reply-To: <43936@nixpkgs.nixlore.dev>
-References: <43936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (WIP) matrix-synapse: 0.31.2 -> 0.33.0
+Date: Sat, 21 Jul 2018 23:37:38 +0000
+Message-ID: <43889.c406830163@nixpkgs.nixlore.dev>
+In-Reply-To: <43889@nixpkgs.nixlore.dev>
+References: <43889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43936/commits/875f6b7412866a911a02850d43209ea50ede6960
-X-GitHub-Login: pinktrink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43889#issuecomment-406830163
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@fpletz @vcunat Any guidelines on whether potentially backwards-compatibility-breaking updates should be backported for highly unstable software? (I'd think the 0.* version is enough to allow us to backport, but I'm not the release manager here :yum:)
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index ebbf5023374f..c6fcaa0a44a0 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "jenkins-${version}";
--  version = "2.107.3";
-+  version = "2.121.2";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
--    sha256 = "1f4sz1dqcfypdywdwcz4byjmir7ismcpzg2hbgg6pcf5pq4yba8p";
-+    sha256 = "00ln31ahhsihnxba2hldrjxdpyxl7xw731493a24cqlkdq89s3ys";
-   };
- 
-   buildCommand = ''
+(BTW, I couldn't find again any guidelines for backporting, even though I'm almost sure I have already read some; if you know where they are I could maybe copy them into the NixOS manual?)
