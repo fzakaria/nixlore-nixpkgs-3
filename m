@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orgit: add git to native build inputs
-Date: Sat, 21 Jul 2018 15:48:41 +0000
-Message-ID: <43901.rc204214000@nixpkgs.nixlore.dev>
-In-Reply-To: <43901.patch.2bf47aa2b8f8@nixpkgs.nixlore.dev>
-References: <43901@nixpkgs.nixlore.dev> <43901.patch.2bf47aa2b8f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pssh: ensure runtime dependencies are propagated
+Date: Sat, 21 Jul 2018 15:50:09 +0000
+Message-ID: <43820.c406805422@nixpkgs.nixlore.dev>
+In-Reply-To: <43820@nixpkgs.nixlore.dev>
+References: <43820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43901#discussion_r204214000
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43820#issuecomment-406805422
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-> @@ -151,6 +151,13 @@ self:
->        # missing OCaml
->        ocp-indent = markBroken super.ocp-indent;
->  
-> +      orgit =
-> +        (super.orgit.overrideAttrs (attrs: {
-> +          # searches for Git at build time
-
-It is not needed at runtime?
+ok :-)
