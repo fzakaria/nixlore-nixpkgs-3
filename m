@@ -1,50 +1,59 @@
 From: "Matthew Bauer" <matthew.bauer@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] windows.libgnurx: init
-Date: Sat, 21 Jul 2018 13:51:47 +0000
-Message-ID: <43890.patch.53cb8dc09e56@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] file: build on windows
+Date: Sat, 21 Jul 2018 13:51:48 +0000
+Message-ID: <43890.patch.09fed91ec8e0@nixpkgs.nixlore.dev>
 In-Reply-To: <43890@nixpkgs.nixlore.dev>
 References: <43890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43890/commits/53cb8dc09e56591fba8db76d3187a99e492f8d56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43890/commits/09fed91ec8e084c4cdfd9e2363d65e8bb7c48091
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/windows/libgnurx/default.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/os-specific/windows/libgnurx/default.nix
+ pkgs/tools/misc/file/default.nix | 7 +++++--
+ pkgs/top-level/all-packages.nix  | 4 +++-
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/windows/libgnurx/default.nix b/pkgs/os-specific/windows/libgnurx/default.nix
-new file mode 100644
-index 000000000000..f50a0d9f503e
---- /dev/null
-+++ b/pkgs/os-specific/windows/libgnurx/default.nix
-@@ -0,0 +1,11 @@
-+{ stdenv, fetchurl }:
-+
-+let
-+  version = "2.5.1";
-+in stdenv.mkDerivation rec {
-+  name = "libgnurx-${version}";
-+  src = fetchurl {
-+    url = "mirror://sourceforge/mingw/Other/UserContributed/regex/mingw-regex-${version}/mingw-${name}-src.tar.gz";
-+    sha256 = "0xjxcxgws3bblybw5zsp9a4naz2v5bs1k3mk8dw00ggc0vwbfivi";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 91d2d5aaa565..de255678ca29 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14546,6 +14546,8 @@ with pkgs;
-     };
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index aeb43d7c1151..485f46d03144 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, file, zlib }:
++{ stdenv, fetchurl, file, zlib, libgnurx }:
  
-     wxMSW = callPackage ../os-specific/windows/wxMSW-2.8 { };
-+
-+    libgnurx = callPackage ../os-specific/windows/libgnurx { };
+ stdenv.mkDerivation rec {
+   name = "file-${version}";
+@@ -13,10 +13,13 @@ stdenv.mkDerivation rec {
    };
  
-   wirelesstools = callPackage ../os-specific/linux/wireless-tools { };
+   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
+-  buildInputs = [ zlib ];
++  buildInputs = [ zlib ]
++              ++ stdenv.lib.optional stdenv.hostPlatform.isWindows libgnurx;
+ 
+   doCheck = true;
+ 
++  makeFlags = if stdenv.hostPlatform.isWindows then "FILE_COMPILE=file"
++              else null;
+ 
+   meta = with stdenv.lib; {
+     homepage = http://darwinsys.com/file;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index de255678ca29..5c0e1ddb26e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2387,7 +2387,9 @@ with pkgs;
+ 
+   figlet = callPackage ../tools/misc/figlet { };
+ 
+-  file = callPackage ../tools/misc/file { };
++  file = callPackage ../tools/misc/file {
++    inherit (windows) libgnurx;
++  };
+ 
+   filegive = callPackage ../tools/networking/filegive { };
+ 
