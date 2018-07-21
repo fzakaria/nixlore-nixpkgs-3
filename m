@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ola: 0.10.6 -> 0.10.7
-Date: Sat, 21 Jul 2018 20:46:30 +0000
-Message-ID: <43920.c406822594@nixpkgs.nixlore.dev>
-In-Reply-To: <43920@nixpkgs.nixlore.dev>
-References: <43920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proselint: 0.8.0 -> 0.9.0
+Date: Sat, 21 Jul 2018 20:46:35 +0000
+Message-ID: <43917.c406822598@nixpkgs.nixlore.dev>
+In-Reply-To: <43917@nixpkgs.nixlore.dev>
+References: <43917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43920#issuecomment-406822594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43917#issuecomment-406822598
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43920&attempt_id=56dfc9b6-d313-4f74-bc1b-8b73cd79313c)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43917&attempt_id=02d56a83-60e1-4cd0-a148-15d1c3755ece)
 
-Attempted: ola
+Attempted: proselint
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib/libolakarate.so.0.0.0
-shrinking /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib/libolae131.so.0.0.0
-shrinking /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib/libolastageprofi.so.0.0.0
-shrinking /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib/libolaartnetconf.so.0.0.0
-gzipping man pages under /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/share/man/
-strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib  /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/bin
-patching script interpreter paths in /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7
-checking for references to /build in /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7...
-/nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7
+Installing collected packages: proselint
+  The script proselint is installed in '/nix/store/y7p5254p8gsmgkjjxvc02wpwxb0b2q38-proselint-0.9.0/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed proselint-0.9.0
+/private/tmp/nix-build-proselint-0.9.0.drv-0/proselint-0.9.0
+post-installation fixup
+strip is /nix/store/8axizw5mf6dx7wip65nbkyrmlkhmjhc5-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y7p5254p8gsmgkjjxvc02wpwxb0b2q38-proselint-0.9.0/lib  /nix/store/y7p5254p8gsmgkjjxvc02wpwxb0b2q38-proselint-0.9.0/bin
+patching script interpreter paths in /nix/store/y7p5254p8gsmgkjjxvc02wpwxb0b2q38-proselint-0.9.0
+wrapping `/nix/store/y7p5254p8gsmgkjjxvc02wpwxb0b2q38-proselint-0.9.0/bin/proselint'...
 ```
