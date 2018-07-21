@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-panel: 1.21.0 -> 1.21.1
-Date: Sat, 21 Jul 2018 10:06:08 +0000
-Message-ID: <43749.merged.1532167568@nixpkgs.nixlore.dev>
-In-Reply-To: <43749@nixpkgs.nixlore.dev>
-References: <43749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport of #43811 jdk updates (help needed)
+Date: Sat, 21 Jul 2018 10:07:14 +0000
+Message-ID: <43842.c406785329@nixpkgs.nixlore.dev>
+In-Reply-To: <43842@nixpkgs.nixlore.dev>
+References: <43842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43749
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43842#issuecomment-406785329
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 153d2241c1137f9bf035c6928a9e89f863779f20.
+Right, I know about the option, but the way the oraclejdks are set up, this would require duplicating the content of the general package since it has no meta parameterization or passthrough.
