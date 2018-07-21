@@ -1,59 +1,117 @@
 From: "Matthew Bauer" <matthew.bauer@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] file: build on windows
-Date: Sat, 21 Jul 2018 13:51:48 +0000
-Message-ID: <43890.patch.09fed91ec8e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] tests: add some cross tests
+Date: Sat, 21 Jul 2018 13:51:49 +0000
+Message-ID: <43890.patch.b98b4eac71cf@nixpkgs.nixlore.dev>
 In-Reply-To: <43890@nixpkgs.nixlore.dev>
 References: <43890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43890/commits/09fed91ec8e084c4cdfd9e2363d65e8bb7c48091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43890/commits/b98b4eac71cfb0ccedc6d909fd58058bc1cb85e7
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/file/default.nix | 7 +++++--
- pkgs/top-level/all-packages.nix  | 4 +++-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ pkgs/test/cross/default.nix | 80 +++++++++++++++++++++++++++++++++++++
+ pkgs/test/default.nix       |  2 +
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/test/cross/default.nix
 
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index aeb43d7c1151..485f46d03144 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, file, zlib }:
-+{ stdenv, fetchurl, file, zlib, libgnurx }:
- 
- stdenv.mkDerivation rec {
-   name = "file-${version}";
-@@ -13,10 +13,13 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
--  buildInputs = [ zlib ];
-+  buildInputs = [ zlib ]
-+              ++ stdenv.lib.optional stdenv.hostPlatform.isWindows libgnurx;
- 
-   doCheck = true;
- 
-+  makeFlags = if stdenv.hostPlatform.isWindows then "FILE_COMPILE=file"
-+              else null;
- 
-   meta = with stdenv.lib; {
-     homepage = http://darwinsys.com/file;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index de255678ca29..5c0e1ddb26e8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2387,7 +2387,9 @@ with pkgs;
- 
-   figlet = callPackage ../tools/misc/figlet { };
- 
--  file = callPackage ../tools/misc/file { };
-+  file = callPackage ../tools/misc/file {
-+    inherit (windows) libgnurx;
+diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+new file mode 100644
+index 000000000000..6f41447ca76a
+--- /dev/null
++++ b/pkgs/test/cross/default.nix
+@@ -0,0 +1,80 @@
++{ pkgs, pkgsCross, lib }:
++
++let
++
++  emulators = {
++    mingw32 = "WINEDEBUG=-all ${pkgs.winePackages.minimal}/bin/wine";
++    mingwW64 = "WINEDEBUG=-all ${pkgs.wineWowPackages.minimal}/bin/wine";
++    # TODO: add some qemu-based emulaltors here
 +  };
++
++  getExecutable = pkgs: pkgFun: exec:
++    "${pkgFun pkgs}${exec}${pkgs.hostPlatform.extensions.executable}";
++
++  compareTest = { emulator, pkgFun, hostPkgs, crossPkgs, exec, args ? [] }: let
++    pkgName = (pkgFun hostPkgs).name;
++    args' = lib.concatStringsSep " " args;
++  in pkgs.runCommand "test-${pkgName}-${crossPkgs.hostPlatform.config}" {
++    nativeBuildInputs = [ pkgs.dos2unix ];
++  } ''
++    HOME=$(pwd)
++    mkdir -p $out
++
++    # We need to remove whitespace, unfortunately
++    # Windows programs use \r but Unix programs use \n
++
++    # find expected value natively
++    ${getExecutable hostPkgs pkgFun exec} ${args'} \
++      | dos2unix > $out/expected
++
++    # run emulator to get actual value
++    ${emulator} ${getExecutable crossPkgs pkgFun exec} ${args'} \
++      | dos2unix > $out/actual
++
++    if [ "$(cat $out/actual)" != "$(cat $out/expected)" ]; then
++      echo "${pkgName} did not output expected value:"
++      cat $out/expected
++      echo "instead it output:"
++      cat $out/actual
++      exit 1
++    else
++      echo "${pkgName} test passed"
++      echo "both produced output:"
++      cat $out/actual
++    fi
++  '';
++
++in
++
++lib.mapAttrs (name: emulator: let
++  crossPkgs = pkgsCross.${name};
++
++  # Apply some transformation on windows to get dlls in the right
++  # place. Unfortunately mingw doesn’t seem to be able to do linking
++  # properly.
++  platformFun = pkg: if crossPkgs.hostPlatform.isWindows then
++    pkgs.buildEnv {
++      name = "${pkg.name}-winlinks";
++      paths = [pkg] ++ pkg.buildInputs;
++    } else pkg;
++in {
++
++  hello = compareTest {
++    inherit emulator crossPkgs;
++    hostPkgs = pkgs;
++    exec = "/bin/hello";
++    pkgFun = pkgs: pkgs.hello;
++  };
++
++  file = compareTest {
++    inherit emulator crossPkgs;
++    hostPkgs = pkgs;
++    exec = "/bin/file";
++    args = [
++      "${pkgs.file}/share/man/man1/file.1.gz"
++      "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuMathTeXGyre.ttf"
++    ];
++    pkgFun = pkgs: platformFun pkgs.file;
++  };
++
++}) emulators
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 38f6cb8e564e..d2e8e1c7314b 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -23,4 +23,6 @@ with pkgs;
+   cc-multilib-clang = callPackage ./cc-wrapper/multilib.nix { stdenv = clangMultiStdenv; };
  
-   filegive = callPackage ../tools/networking/filegive { };
- 
+   macOSSierraShared = callPackage ./macos-sierra-shared {};
++
++  cross = callPackage ./cross {};
+ }
