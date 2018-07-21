@@ -1,63 +1,31 @@
-From: "hlolli" <hlolli@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add fetchclojar
-Date: Sat, 21 Jul 2018 22:12:57 +0000
-Message-ID: <43930.patch.c5ca3423366d@nixpkgs.nixlore.dev>
-In-Reply-To: <43930@nixpkgs.nixlore.dev>
-References: <43930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurialFull: 4.5.2 -> 4.6.2
+Date: Sat, 21 Jul 2018 22:23:18 +0000
+Message-ID: <43929.c406827214@nixpkgs.nixlore.dev>
+In-Reply-To: <43929@nixpkgs.nixlore.dev>
+References: <43929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43930/commits/c5ca3423366db176392fd1c586fe263a590327cf
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43929#issuecomment-406827214
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchclojar/default.nix | 24 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/build-support/fetchclojar/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43929&attempt_id=6dc25093-ee60-4276-98c0-d7d85cd15134)
 
-diff --git a/pkgs/build-support/fetchclojar/default.nix b/pkgs/build-support/fetchclojar/default.nix
-new file mode 100644
-index 000000000000..b1b821bf4d84
---- /dev/null
-+++ b/pkgs/build-support/fetchclojar/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl }:
-+{ version, artifactId, groupId, sha512, type ? "jar", suffix ? "" }:
-+
-+let
-+  name = "${artifactId}-${version}";
-+  m2Path = "${builtins.replaceStrings ["."] ["/"] groupId}/${artifactId}/${version}";
-+  m2File = "${name}${suffix}.${type}";
-+  src = fetchurl rec {
-+      inherit sha512;
-+      urls = [
-+        "https://repo.clojars.org/${m2Path}/${m2File}"
-+        "https://repo1.maven.org/maven2/${m2Path}/${m2File}"
-+      ];
-+  };
-+in stdenv.mkDerivation rec {
-+  inherit name m2Path m2File src;
-+
-+  installPhase = ''
-+    mkdir -p $out/.m2/$m2Path
-+    cp $src $out/.m2/$m2Path/$m2File
-+  '';
-+
-+  phases = "installPhase";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a582ffa2eec4..d46264ec5e58 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -158,6 +158,8 @@ with pkgs;
- 
-   fetchbzr = callPackage ../build-support/fetchbzr { };
- 
-+  fetchclojar = callPackage ../build-support/fetchclojar { };
-+
-   fetchcvs = callPackage ../build-support/fetchcvs { };
- 
-   fetchdarcs = callPackage ../build-support/fetchdarcs { };
+Attempted: mercurialFull
+
+Partial log (click to expand)
+```
+shrinking /nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2/lib/python2.7/site-packages/mercurial/zstd.so
+shrinking /nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2/lib/python2.7/site-packages/hgext/fsmonitor/pywatchman/bser.so
+gzipping man pages under /nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2/share/man/
+strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2/lib  /nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2/bin
+patching script interpreter paths in /nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2
+/nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2/share/cgi-bin/hgweb.cgi: interpreter directive changed from "/usr/bin/env python" to "/nix/store/r99pik3abzrizbka8906ccs7vj837356-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2...
+wrapping `/nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2/bin/.hg-wrapped'...
+/nix/store/zzkgpmh55x6fy1c8vq2g0kha4z6z9l96-mercurial-4.6.2
+```
