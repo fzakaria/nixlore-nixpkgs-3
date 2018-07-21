@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Mingw fixes
-Date: Sat, 21 Jul 2018 16:59:19 +0000
-Message-ID: <43890.c406809752@nixpkgs.nixlore.dev>
-In-Reply-To: <43890@nixpkgs.nixlore.dev>
-References: <43890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bloop: 1.0.0-M11 -> 1.0.0
+Date: Sat, 21 Jul 2018 16:59:44 +0000
+Message-ID: <43879.c406809775@nixpkgs.nixlore.dev>
+In-Reply-To: <43879@nixpkgs.nixlore.dev>
+References: <43879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43890#issuecomment-406809752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43879#issuecomment-406809775
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43890&attempt_id=8ea6507f-e540-4d61-bee0-8d17e82a63fc)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43879&attempt_id=e1a6ce33-26a1-447f-9334-dc79600f257b)
 
-Attempted: file, gettext, libxml2, libxslt, ncurses, openssl
+Attempted: bloop
 
 Partial log (click to expand)
 ```
-/nix/store/yip5dram8rhc17zpnqgq73dj2qcs6mgz-file-5.33
-/nix/store/203vdwnigm91gpqd4smyhg2bhf4gxxq9-gettext-0.19.8.1
-/nix/store/x035cdr5w8wzxs5q08cypyzvikih33in-libxml2-2.9.8-bin
-/nix/store/dylxy2l1n0bbc4af7pnjbf376wjzc94i-libxslt-1.1.32-bin
-/nix/store/ck8c7nb7qg17r26gdxya2gw0q16mai5f-ncurses-6.1
-/nix/store/3i6j84m9zvgb97i5swray2ch5586zmy6-openssl-1.0.2o-bin
+Downloaded https://repo1.maven.org/maven2/ch/epfl/scala/zinc-compile-core_2.12/1.1.7+62-0f4ad9d5/zinc-compile-core_2.12-1.1.7+62-0f4ad9d5.jar.sha1
+Downloading https://repo1.maven.org/maven2/io/circe/circe-jawn_2.12/0.9.3/circe-jawn_2.12-0.9.3.jar
+Downloading https://repo1.maven.org/maven2/io/circe/circe-jawn_2.12/0.9.3/circe-jawn_2.12-0.9.3.jar.sha1
+Downloaded https://repo1.maven.org/maven2/io/circe/circe-jawn_2.12/0.9.3/circe-jawn_2.12-0.9.3.jar
+Downloaded https://repo1.maven.org/maven2/io/circe/circe-jawn_2.12/0.9.3/circe-jawn_2.12-0.9.3.jar.sha1
+https://repo1.maven.org/maven2/org/scalaz/scalaz-core_2.12/7.2… (79.67 %, 64324…
+
+Downloaded https://repo1.maven.org/maven2/org/scalaz/scalaz-core_2.12/7.2.20/scalaz-core_2.12-7.2.20.jar
+building '/nix/store/xplh8lnlbr31jj4jv1i9fsslxdrm9962-bloop-1.0.0.drv'...
+installing
 ```
