@@ -1,27 +1,19 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qvim, vim_configurable: get rid of composableDerivation
-Date: Sat, 21 Jul 2018 14:56:56 +0000
-Message-ID: <43886.rc204212816@nixpkgs.nixlore.dev>
-In-Reply-To: <43886.patch.9cb1e7a1f3f2@nixpkgs.nixlore.dev>
-References: <43886@nixpkgs.nixlore.dev> <43886.patch.9cb1e7a1f3f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Adding ryantm to Haskell codeowners
+Date: Sat, 21 Jul 2018 14:57:22 +0000
+Message-ID: <43894.r139260141@nixpkgs.nixlore.dev>
+In-Reply-To: <43894@nixpkgs.nixlore.dev>
+References: <43894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43886#discussion_r204212816
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43894#pullrequestreview-139260141
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/qvim.nix b/pkgs/applications/editors/vim/qvim.nix
-> @@ -1,110 +1,94 @@
-> [...]
-> +  name = "qvim-7.4." + tag;
->  
-> -    name = "qvim-7.4." + tag;
-> +  enableParallelBuilding = true; # test this
->  
-> -    enableParallelBuilding = true; # test this
-> -
-> -    src = fetchgit {
+Approved.
 
-Is this actually different from vim_configurable? It looks like a copy-paste with a different source and that's already configurable (eg. nox)
+Very cool! I'm glad to have you on board.
+
+Reviewed-by: peti <peti@users.noreply.github.com>
