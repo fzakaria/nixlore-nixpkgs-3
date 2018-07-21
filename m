@@ -1,27 +1,32 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kubernetes 1.10 -> 1.11
-Date: Sat, 21 Jul 2018 10:29:16 +0000
-Message-ID: <43882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotools: 2017-08-08 -> 2018-07-20
+Date: Sat, 21 Jul 2018 10:31:33 +0000
+Message-ID: <43883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43882
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43883
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The kubernetes package should be upgraded from 1.10 to 1.11.
+###### Motivation for this change
 
-With this upgrade will also follow some refactorings of the nixos kubernetes module, because of the many kubenetes API-changes. See: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md
+###### Things done
 
-Changes to module nixos/kubernetes could include:
-
-- Implement use of kubelet auto TLS-bootstrapping: https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet-tls-bootstrapping/, https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet-tls-bootstrapping/
-
-- Removal of access to insecure ports in the cluster
-
-- Replace KubeDNS with CoreDNS
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/43882
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43883
+base-commit: 3572f89bbe154087d8ad83c36674d0c2499c0967
