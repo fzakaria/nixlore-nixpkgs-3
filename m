@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singular: 4.1.1p1 -> 4.1.1p2
-Date: Sat, 21 Jul 2018 16:01:04 +0000
-Message-ID: <43853.c406806132@nixpkgs.nixlore.dev>
-In-Reply-To: <43853@nixpkgs.nixlore.dev>
-References: <43853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix pidgin-with-plugins build
+Date: Sat, 21 Jul 2018 16:07:36 +0000
+Message-ID: <43903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43853#issuecomment-406806132
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43903
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43853&attempt_id=c15acf89-b926-4c37-bc64-1efd7b359b51)
+###### Motivation for this change
+Fix pidgin-wrapper after removing stdenv from derivation in #43863
 
-Attempted: singular
+###### Things done
 
-Partial log (click to expand)
-```
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/homolog.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/deform.lib (4.1.1.0,Feb_2018)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/gmssing.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/linalg.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/qhmoduli.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/rinvar.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/zeroset.lib (4.1.1.0,Dec_2017)
-// ** loaded /nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2/bin/../share/singular/LIB/primitiv.lib (4.1.1.0,Dec_2017)
-Auf Wiedersehen.
-/nix/store/ii0wahs0n8l1p6ad9rmbq8jgzl9bf2d3-singular-4.1.1p2
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43903
+base-commit: a8f2d1f92c955a3a4bc1dc7a4588983d9c918fc6
