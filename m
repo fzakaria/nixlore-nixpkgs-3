@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-fonts: 2017-06-28 -> 2018-07-13
-Date: Sat, 21 Jul 2018 15:07:10 +0000
-Message-ID: <43873.merged.1532185630@nixpkgs.nixlore.dev>
-In-Reply-To: <43873@nixpkgs.nixlore.dev>
-References: <43873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qvim, vim_configurable: get rid of composableDerivation
+Date: Sat, 21 Jul 2018 15:07:26 +0000
+Message-ID: <43886.c406802653@nixpkgs.nixlore.dev>
+In-Reply-To: <43886@nixpkgs.nixlore.dev>
+References: <43886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43873
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43886#issuecomment-406802653
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a79d5c3046e0416e6d7317c792c4586112def54.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43886&attempt_id=2012d24b-e11c-45d5-b6d3-253bd345d2bc)
+
+Attempted: vim_configurable
+
+Partial log (click to expand)
+```
+/nix/store/zx4x3awlz1i6j33hxwhykdppdidx109v-vim_configurable-8.1.0146
+```
