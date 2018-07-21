@@ -1,31 +1,31 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greenclip: 2.0.1 -> 3.0.2
-Date: Sat, 21 Jul 2018 22:24:22 +0000
-Message-ID: <43891.c406827262@nixpkgs.nixlore.dev>
-In-Reply-To: <43891@nixpkgs.nixlore.dev>
-References: <43891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud-client: 2.4.1 -> 2.4.2
+Date: Sat, 21 Jul 2018 22:30:03 +0000
+Message-ID: <43922.c406827496@nixpkgs.nixlore.dev>
+In-Reply-To: <43922@nixpkgs.nixlore.dev>
+References: <43922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43891#issuecomment-406827262
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43922#issuecomment-406827496
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-greenclip got updated on master, but it's still failing for me
-```
-Preprocessing library for wordexp-0.2.0.0..
-Building library for wordexp-0.2.0.0..
-[1 of 2] Compiling System.Wordexp   ( dist/build/System/Wordexp.hs, dist/build/System/Wordexp.o )
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43922&attempt_id=0cbdbce2-af15-426e-abba-4e6dd3a6bcb9)
 
-src/System/Wordexp.chs:26:39: error:
-    Module ‘Data.Semigroup’ does not export ‘Monoid(..)’
-   |
-26 | #include <wordexp.h>
-   |                                       ^^^^^^^^^^
-builder for '/nix/store/hnrazwnxmawfzmqj7wjaka0jg4wr890n-wordexp-0.2.0.0.drv' failed with exit code 1
-cannot build derivation '/nix/store/m4zdmqbcy9llrcdipm68j8mrkys1wl2z-greenclip-3.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/ch9lsibwbdlm4azyfb09l2adjd9x6x63-i3-config.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/6m1yychpv1hznv6qrbwcbfyc6m9dq3ck-all.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/6m1yychpv1hznv6qrbwcbfyc6m9dq3ck-all.drv' failed
+Attempted: owncloud-client
+
+Partial log (click to expand)
+```
+[ 65%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/platform/graphics/texmap/BitmapTextureImageBuffer.cpp.o
+[ 65%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/platform/graphics/qt/ColorQt.cpp.o
+[ 65%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/platform/graphics/qt/FloatPointQt.cpp.o
+[ 65%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/platform/graphics/qt/FloatRectQt.cpp.o
+[ 65%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/platform/graphics/qt/FloatSizeQt.cpp.o
+[ 65%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/platform/graphics/qt/FontCacheQt.cpp.o
+[ 65%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/platform/graphics/qt/FontCascadeQt.cpp.o
+building of '/nix/store/d5658dz3dl79a58334y66gm1n1rk87xc-qtwebkit-5.212-alpha-01-26-2018.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/pfr0nk0ydw23v8fzy4wrzydv6rs1rp83-owncloud-client-2.4.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/pfr0nk0ydw23v8fzy4wrzydv6rs1rp83-owncloud-client-2.4.2.drv' failed
 ```
