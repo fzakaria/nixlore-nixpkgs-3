@@ -1,22 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subversion_1_10: 1.10.0 -> 1.10.2
-Date: Sat, 21 Jul 2018 17:09:54 +0000
-Message-ID: <43906.c406810366@nixpkgs.nixlore.dev>
-In-Reply-To: <43906@nixpkgs.nixlore.dev>
-References: <43906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-doc: support python3
+Date: Sat, 21 Jul 2018 17:11:02 +0000
+Message-ID: <43838.rc204215973@nixpkgs.nixlore.dev>
+In-Reply-To: <43838.rc203981055@nixpkgs.nixlore.dev>
+References: <43838@nixpkgs.nixlore.dev> <43838.rc203981055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43906#issuecomment-406810366
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43838#discussion_r204215973
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43906&attempt_id=109c97d8-a16e-413a-9718-f2b8ebcdada7)
+> diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
+> @@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+>    # Make six available for binaries, python.withPackages creates a wrapper
+>    # but scripts are not allowed in shebangs so we link it into sys.path.
+>    postInstall = ''
+> -    ln -s ${python.pkgs.six}/lib/python2.7/site-packages/* $out/share/gtk-doc/python/
+> +    ln -s ${python.pkgs.six}/lib/python${python.majorVersion}/site-packages/* $out/share/gtk-doc/python/
 
-Attempted: subversion_1_10
-
-Partial log (click to expand)
-```
-/nix/store/0b5z0ygrp4paz3jp90fkr8sgp7vh937i-subversion-1.10.2
-```
+Thanks for the suggestion, I didn't know about that. Updated the PR.
