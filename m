@@ -1,20 +1,33 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: remove unused LDFLAGS in generic-builder
-Date: Sat, 21 Jul 2018 11:48:17 +0000
-Message-ID: <43825.c406790216@nixpkgs.nixlore.dev>
-In-Reply-To: <43825@nixpkgs.nixlore.dev>
-References: <43825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.8.1 -> 1.8.2
+Date: Sat, 21 Jul 2018 11:50:10 +0000
+Message-ID: <43885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43825#issuecomment-406790216
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43885
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you limit yourself to depth 1, lots of packages will break [...]
+###### Motivation for this change
+Update `gopass`
 
-No, it won't break. If you have some package creating `$foo/lib/foo/libfoo.so`, then a linker flag `-L 
-$foo/lib` cannot possibly be used to reach that `.so` file. `gcc -lfoo` won't work since that would look for `$foo/lib/libfoo.so`. And `gcc -lfoo/foo` won't work either since GCC will look for `$foo/lib/libfoo/foo.so`.
+###### Things done
 
-Though now I realize that while this should always work for Linux, I have no idea about other platforms.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43885
+base-commit: 9d724038141f0ff649ae5089d9692939376b4853
