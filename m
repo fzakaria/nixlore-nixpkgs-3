@@ -1,34 +1,75 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipgrep: init at 1.0
-Date: Sat, 21 Jul 2018 12:34:44 +0000
-Message-ID: <43887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipgrep: init at 1.0
+Date: Sat, 21 Jul 2018 12:34:45 +0000
+Message-ID: <43887.patch.8a7b3f48c427@nixpkgs.nixlore.dev>
+In-Reply-To: <43887@nixpkgs.nixlore.dev>
+References: <43887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43887/commits/8a7b3f48c4270bb29c5970f86589ca2cbf746606
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A very useful utility. Just throw some text file at it, and it will tell you lots of things about the domain names and IP addresses in it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/ipgrep/default.nix | 36 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/networking/ipgrep/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43887
-base-commit: 3183e9e32aaa62b864ba571662b0773fb0ae19cc
+diff --git a/pkgs/tools/networking/ipgrep/default.nix b/pkgs/tools/networking/ipgrep/default.nix
+new file mode 100644
+index 000000000000..6052b7d405b5
+--- /dev/null
++++ b/pkgs/tools/networking/ipgrep/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, pythonPackages, makeWrapper }:
++
++pythonPackages.buildPythonApplication rec {
++  version = "1.0";
++  pname = "ipgrep";
++
++  src = fetchFromGitHub {
++    owner = "jedisct1";
++    repo = pname;
++    rev = version;
++    sha256 = "1qaxvbqdalvz05aplhhrg7s4h7yx4clbfd50k46bgavhgcqqv8n3";
++  };
++
++  patchPhase = ''
++    mkdir -p ${pname} 
++    substituteInPlace setup.py \
++      --replace "'scripts': []" "'scripts': { '${pname}.py' }"
++  '';
++
++  propagatedBuildInputs = with pythonPackages; [
++    pycares
++    urllib3
++    requests
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Extract, defang, resolve names and IPs from text";
++    longDescription = ''
++      ipgrep extracts possibly obfuscated host names and IP addresses
++      from text, resolves host names, and prints them, sorted by ASN.
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ leenaars ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91d2d5aaa565..22317f6fc093 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -662,6 +662,8 @@ with pkgs;
+ 
+   imgpatchtools = callPackage ../development/mobile/imgpatchtools { };
+ 
++  ipgrep = callPackage ../tools/networking/ipgrep { };
++
+   lastpass-cli = callPackage ../tools/security/lastpass-cli { };
+ 
+   pacparser = callPackage ../tools/networking/pacparser { };
