@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotools: 2017-08-08 -> 2018-07-20
-Date: Sat, 21 Jul 2018 13:34:31 +0000
-Message-ID: <43883.c406797104@nixpkgs.nixlore.dev>
-In-Reply-To: <43883@nixpkgs.nixlore.dev>
-References: <43883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qvim, vim_configurable: get rid of composableDerivation
+Date: Sat, 21 Jul 2018 13:34:33 +0000
+Message-ID: <43886.c406797106@nixpkgs.nixlore.dev>
+In-Reply-To: <43886@nixpkgs.nixlore.dev>
+References: <43886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43883#issuecomment-406797104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43886#issuecomment-406797106
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43883&attempt_id=30628473-11fa-46ef-bd4e-50181b950f67)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43886&attempt_id=66c1ba96-e8ae-408a-b6f4-1218c0b99601)
 
-Attempted: gotools
+Attempted: vimNox, ezquake, vim_configurable, vimHugeX, vimPlugins.pluginnames2nix
 
 Partial log (click to expand)
 ```
-find: '/nix/store/z75xzmwzl7n982fc0lpxl30bgv2cbkln-gotools-unstable-2018-07-20': No such file or directory
-find: '/nix/store/z75xzmwzl7n982fc0lpxl30bgv2cbkln-gotools-unstable-2018-07-20': No such file or directory
-find: '/nix/store/z75xzmwzl7n982fc0lpxl30bgv2cbkln-gotools-unstable-2018-07-20': No such file or directory
-find: '/nix/store/z75xzmwzl7n982fc0lpxl30bgv2cbkln-gotools-unstable-2018-07-20': No such file or directory
-find: '/nix/store/z75xzmwzl7n982fc0lpxl30bgv2cbkln-gotools-unstable-2018-07-20': No such file or directory
-find: '/nix/store/z75xzmwzl7n982fc0lpxl30bgv2cbkln-gotools-unstable-2018-07-20': No such file or directory
-find: '/nix/store/z75xzmwzl7n982fc0lpxl30bgv2cbkln-gotools-unstable-2018-07-20': No such file or directory
-find: '/nix/store/z75xzmwzl7n982fc0lpxl30bgv2cbkln-gotools-unstable-2018-07-20': No such file or directory
-find: '/nix/store/z75xzmwzl7n982fc0lpxl30bgv2cbkln-gotools-unstable-2018-07-20': No such file or directory
-/nix/store/kg118i8fs8czjm1mgcj68j2h0fr6yc5i-gotools-unstable-2018-07-20-bin
+                 from common.h:35,
+                 from qwsvdef.h:26,
+                 from pr_cmds.c:22:
+/nix/store/ffq01cfahpgz03kvanhiipn3gkab7zxh-glibc-2.27-dev/include/bits/stdio2.h:64:10: note: '__builtin___snprintf_chk' output between 4 and 209 bytes into a destination of size 64
+   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        __bos (__s), __fmt, __va_arg_pack ());
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+builder for '/nix/store/nndrinngaws9mzclimviql2cxaaaa0y1-ezquake-3.0.1.drv' failed with exit code 2
+error: build of '/nix/store/nndrinngaws9mzclimviql2cxaaaa0y1-ezquake-3.0.1.drv' failed
 ```
