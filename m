@@ -1,34 +1,51 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] greenclip: 2.0.1 -> 3.0.2
-Date: Sat, 21 Jul 2018 14:00:10 +0000
-Message-ID: <43891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] greenclip: 2.0.1 -> 3.0.2
+Date: Sat, 21 Jul 2018 14:00:11 +0000
+Message-ID: <43891.patch.fb80a9e5854f@nixpkgs.nixlore.dev>
+In-Reply-To: <43891@nixpkgs.nixlore.dev>
+References: <43891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43891/commits/fb80a9e5854fcddc6b12756822596e3ae0289a94
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/43684
-https://github.com/erebe/greenclip/issues/35
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/hackage-packages.nix         | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43891
-base-commit: d7cce082b09f0a740d867e6ea34ba7b330e94f0c
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 5816f295e0d6..997c5776ad3e 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -87491,18 +87491,22 @@ self: {
+      }) {};
+ 
+   "greenclip" = callPackage
+-    ({ mkDerivation, base, binary, classy-prelude, directory, microlens
+-     , microlens-mtl, text, unix, utf8-string, vector, X11
++    ({ mkDerivation, base, binary, classy-prelude, directory, libXdmcp
++     , microlens, microlens-mtl, pkgconfig, protolude, text, unix
++     , utf8-string, vector, wordexp, x11, X11
+      }:
+      mkDerivation {
+        pname = "greenclip";
+-       version = "2.0.1";
+-       sha256 = "05f146ff9ff4kyaxx92jwb5g0nj0bb2j41hx12b4vjk28vik1x5y";
++       version = "3.0.2";
++       sha256 = "1b1nx2jnwal1fhwh7cq0hv1nrwc2hzzh96yab6cpv0r8bm34qxs7";
+        isLibrary = false;
+        isExecutable = true;
+        executableHaskellDepends = [
+-         base binary classy-prelude directory microlens microlens-mtl text
+-         unix utf8-string vector X11
++         base binary classy-prelude directory microlens microlens-mtl protolude
++         text unix utf8-string vector wordexp X11 pkgconfig
++       ];
++       libraryPkgconfigDepends = [
++         x11 libXdmcp
+        ];
+        description = "Simple clipboard manager to be integrated with rofi";
+        license = stdenv.lib.licenses.bsd3;
