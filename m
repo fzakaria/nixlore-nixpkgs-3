@@ -1,27 +1,33 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perkeep: 20170505 -> 0.10.1
-Date: Sat, 21 Jul 2018 17:23:40 +0000
-Message-ID: <43840.rc204216277@nixpkgs.nixlore.dev>
-In-Reply-To: <43840.patch.928c93ea7bf6@nixpkgs.nixlore.dev>
-References: <43840@nixpkgs.nixlore.dev> <43840.patch.928c93ea7bf6@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Sat, 21 Jul 2018 17:24:00 +0000
+Message-ID: <43795.c406811132@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43840#discussion_r204216277
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-406811132
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/perkeep/default.nix b/pkgs/applications/misc/perkeep/default.nix
-> @@ -1,72 +1,32 @@
-> [...]
-> -    substituteInPlace ./make.go \
-> -      --replace "goVersionMinor  = '8'" "goVersionMinor  = '9'" \
-> -      --replace "gopherJSGoMinor = '8'" "gopherJSGoMinor = '9'"
-> -  '';
-> +  goPackagePath = "perkeep.org";
->  
-> -  buildInputs = [ git go ];
-> +  buildInputs = [ go ];
+@Gabriel439 
 
-@Mic92 `go` was imported in the `stdenv.mkDerivation` because perkeep [insists on using a specific version of Go](https://github.com/perkeep/perkeep/blob/022e7ddd80f3cc7fb24b0d01fa27dbf5c7f511a1/make.go#L765-L800). How to tell `buildGoPackage` to use a specific version of Go? It's always adding `go` to both nativeBuildInputs and buildInputs, so I'm not sure that my setting it here actually makes it use this go version or not.
+```bash
+$ bench './cachix --version'
+benchmarking ./cachix --version
+time                 52.99 ms   (49.53 ms .. 56.51 ms)
+                     0.982 R²   (0.954 R² .. 0.996 R²)
+mean                 51.37 ms   (49.28 ms .. 53.97 ms)
+std dev              4.183 ms   (3.210 ms .. 5.326 ms)
+variance introduced by outliers: 29% (moderately inflated)
+
+$ bench './cachix-upx --version'
+benchmarking ./cachix-upx --version
+time                 88.26 ms   (82.51 ms .. 92.93 ms)
+                     0.996 R²   (0.989 R² .. 0.999 R²)
+mean                 93.80 ms   (91.46 ms .. 98.58 ms)
+std dev              5.019 ms   (2.032 ms .. 8.197 ms)
+variance introduced by outliers: 10% (moderately inflated)
+```
