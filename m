@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Mingw fixes
-Date: Sat, 21 Jul 2018 15:43:11 +0000
-Message-ID: <43890.c406804951@nixpkgs.nixlore.dev>
-In-Reply-To: <43890@nixpkgs.nixlore.dev>
-References: <43890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: get rid of composableDerivation
+Date: Sat, 21 Jul 2018 15:43:25 +0000
+Message-ID: <43900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43890#issuecomment-406804951
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43900
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43890&attempt_id=c8958176-91bc-40ad-8f49-8eb92258c988)
+###### Motivation for this change
 
-Attempted: tests.cross.mingw32, tests.cross.mingwW64, pkgsCross.mingw32.openssl, pkgsCross.mingwW64.openssl, pkgsCross.mingw32.libxslt, pkgsCross.mingwW64.libxslt, pkgsCross.mingw32.ncurses, pkgsCross.mingwW64.ncurses, pkgsCross.mingw32.gettext, pkgsCross.mingwW64.gettext
+I'm not using php so please test. Will merge within a week.
 
-Partial log (click to expand)
-```
-/nix/store/40x82ffad1nsbgcmg30yf3qz9qppz94z-file-5.33/share/man/man1/file.1.gz:                           gzip compressed data, from Unix, original size 21613
-/nix/store/95aj70d0xhsicmv0w9fmgkdqi1r37n08-dejavu-fonts-2.37/share/fonts/truetype/DejaVuMathTeXGyre.ttf: TrueType Font data, 15 tables, 1st "GPOS", 24 names, Macintosh
-building '/nix/store/s5fr65qjwgfjs632i1md77n195jx26fd-test-file-5.33-winlinks-x86_64-pc-mingw32.drv'...
-wine: created the configuration directory '/build/.wine'
-wine: configuration in '/build/.wine' has been updated.
-file-5.33-winlinks test passed
-both produced output:
-/nix/store/40x82ffad1nsbgcmg30yf3qz9qppz94z-file-5.33/share/man/man1/file.1.gz:                           gzip compressed data, from Unix, original size 21613
-/nix/store/95aj70d0xhsicmv0w9fmgkdqi1r37n08-dejavu-fonts-2.37/share/fonts/truetype/DejaVuMathTeXGyre.ttf: TrueType Font data, 15 tables, 1st "GPOS", 24 names, Macintosh
-error: build of '/nix/store/gn96jq5syf1ar8v4f76shh1zsndfj6ac-gettext-0.19.8.1-x86_64-pc-mingw32.drv' failed
-```
+Note that, after https://github.com/NixOS/nixpkgs/pull/43886, this is the last derivation using `composableDerivation`. Therefore, when both have been merged we can remove `composableDerivation` and supporting code in `lib/deprecated.nix`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43900
+base-commit: ea91420675eeedb09a81a3d4e8c76611a8b1c0b0
