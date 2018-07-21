@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pspg: 1.1.1 -> 1.2.1
-Date: Sat, 21 Jul 2018 20:45:39 +0000
-Message-ID: <43916.c406822548@nixpkgs.nixlore.dev>
-In-Reply-To: <43916@nixpkgs.nixlore.dev>
-References: <43916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
+Date: Sat, 21 Jul 2018 20:45:55 +0000
+Message-ID: <43833.rc204221347@nixpkgs.nixlore.dev>
+In-Reply-To: <43833@nixpkgs.nixlore.dev>
+References: <43833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43916#issuecomment-406822548
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#discussion_r204221347
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43916&attempt_id=b7b038fc-238a-408f-929c-5921a56359d9)
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -505,6 +505,10 @@ activatePackage() {
+>          addToSearchPath _PATH "$pkg/bin"
+>      fi
+>  
+> +    if [[ "$hostOffset" -eq 0 && -d "$pkg/bin" ]]; then
+> +        addToSearchPath HOST_PATH "$pkg/bin"
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: pspg
+@Ericson2314 Does the name + logic look correct here? If so I might merge just this part into staging now & leave the patchshebang changes for later.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I wasn't sure whether HOST_PATH was a good name (and should we have a TARGET_PATH as well?)
