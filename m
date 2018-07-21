@@ -1,15 +1,27 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greenclip: 2.0.1 -> 3.0.2
-Date: Sat, 21 Jul 2018 14:07:28 +0000
-Message-ID: <43891.closed.1532182048@nixpkgs.nixlore.dev>
-In-Reply-To: <43891@nixpkgs.nixlore.dev>
-References: <43891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Mingw fixes
+Date: Sat, 21 Jul 2018 14:07:36 +0000
+Message-ID: <43890.c406798977@nixpkgs.nixlore.dev>
+In-Reply-To: <43890@nixpkgs.nixlore.dev>
+References: <43890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43891
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43890#issuecomment-406798977
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43890&attempt_id=3c25f460-e173-48bc-acd8-ae58aa2b1c86)
+
+Attempted: file, gettext, libxml2, libxslt, ncurses, openssl
+
+Partial log (click to expand)
+```
+/nix/store/yip5dram8rhc17zpnqgq73dj2qcs6mgz-file-5.33
+/nix/store/203vdwnigm91gpqd4smyhg2bhf4gxxq9-gettext-0.19.8.1
+/nix/store/x035cdr5w8wzxs5q08cypyzvikih33in-libxml2-2.9.8-bin
+/nix/store/dylxy2l1n0bbc4af7pnjbf376wjzc94i-libxslt-1.1.32-bin
+/nix/store/ck8c7nb7qg17r26gdxya2gw0q16mai5f-ncurses-6.1
+/nix/store/3i6j84m9zvgb97i5swray2ch5586zmy6-openssl-1.0.2o-bin
+```
