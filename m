@@ -1,33 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.base: 0.11.0 -> 0.11.1
-Date: Sat, 21 Jul 2018 22:30:18 +0000
-Message-ID: <43931.patch.1707e604bab3@nixpkgs.nixlore.dev>
-In-Reply-To: <43931@nixpkgs.nixlore.dev>
-References: <43931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurialFull: 4.5.2 -> 4.6.2
+Date: Sat, 21 Jul 2018 22:32:42 +0000
+Message-ID: <43929.c406827602@nixpkgs.nixlore.dev>
+In-Reply-To: <43929@nixpkgs.nixlore.dev>
+References: <43929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43931/commits/1707e604bab318d64c4bb0d544c72d78ccb6fa20
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43929#issuecomment-406827602
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43929&attempt_id=a656c0ec-f21f-40cf-ad75-1bfac855e618)
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/default.nix b/pkgs/development/ocaml-modules/janestreet/default.nix
-index a05d49245b25..7db07e77d84e 100644
---- a/pkgs/development/ocaml-modules/janestreet/default.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/default.nix
-@@ -33,8 +33,9 @@ rec {
-   };
- 
-   base = janePackage {
-+    version = "0.11.1";
-     name = "base";
--    hash = "0ad5xcyds2lwy9dk7gqwygxk5y769ckrgrjcykdalwdh8qfbi6nf";
-+    hash = "0j6xb4265jr41vw4fjzak6yr8s30qrnzapnc6rl1dxy8bjai0nir";
-     propagatedBuildInputs = [ sexplib0 ];
-     meta.description = "Full standard library replacement for OCaml";
-   };
+Attempted: mercurialFull
+
+Partial log (click to expand)
+```
+shrinking /nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2/lib/python2.7/site-packages/mercurial/zstd.so
+shrinking /nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2/lib/python2.7/site-packages/hgext/fsmonitor/pywatchman/bser.so
+gzipping man pages under /nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2/share/man/
+strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2/lib  /nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2/bin
+patching script interpreter paths in /nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2
+/nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2/share/cgi-bin/hgweb.cgi: interpreter directive changed from "/usr/bin/env python" to "/nix/store/0bxsz2pw8n2f11lwwxwwbb8cdzaw2l9j-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2...
+wrapping `/nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2/bin/.hg-wrapped'...
+/nix/store/h8a846jvblpsa7fga8kdw26lwk8b3qjb-mercurial-4.6.2
+```
