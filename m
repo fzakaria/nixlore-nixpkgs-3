@@ -1,15 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: get rid of composableDerivation
-Date: Sat, 21 Jul 2018 15:48:24 +0000
-Message-ID: <43900.c406805290@nixpkgs.nixlore.dev>
-In-Reply-To: <43900@nixpkgs.nixlore.dev>
-References: <43900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orgit: add git to native build inputs
+Date: Sat, 21 Jul 2018 15:48:41 +0000
+Message-ID: <43901.rc204214000@nixpkgs.nixlore.dev>
+In-Reply-To: <43901.patch.2bf47aa2b8f8@nixpkgs.nixlore.dev>
+References: <43901@nixpkgs.nixlore.dev> <43901.patch.2bf47aa2b8f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43900#issuecomment-406805290
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43901#discussion_r204214000
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc contributors @etu @srhb @fpletz @bachp
+> diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+> @@ -151,6 +151,13 @@ self:
+>        # missing OCaml
+>        ocp-indent = markBroken super.ocp-indent;
+>  
+> +      orgit =
+> +        (super.orgit.overrideAttrs (attrs: {
+> +          # searches for Git at build time
+
+It is not needed at runtime?
