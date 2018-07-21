@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard-tools: 2.18.9 -> 2.18.10
-Date: Sat, 21 Jul 2018 20:45:01 +0000
-Message-ID: <43913.c406822518@nixpkgs.nixlore.dev>
-In-Reply-To: <43913@nixpkgs.nixlore.dev>
-References: <43913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peru: 1.1.3 -> 1.1.4
+Date: Sat, 21 Jul 2018 20:45:27 +0000
+Message-ID: <43914.c406822540@nixpkgs.nixlore.dev>
+In-Reply-To: <43914@nixpkgs.nixlore.dev>
+References: <43914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43913#issuecomment-406822518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43914#issuecomment-406822540
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43913&attempt_id=c17a5749-7250-482c-b90f-181aab4944b6)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43914&attempt_id=2c9ac480-ecd1-4259-82ed-0eb7f7806504)
 
-Attempted: picard-tools
+Attempted: peru
 
 Partial log (click to expand)
 ```
-building '/nix/store/n81ypi1xvv5f90k0b6s66k7d1qzd38qv-picard.jar.drv'...
-
-trying https://github.com/broadinstitute/picard/releases/download/2.18.10/picard.jar
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   600    0   600    0     0   1265      0 --:--:-- --:--:-- --:--:--  1265
-100 14.7M  100 14.7M    0     0  4810k      0  0:00:03  0:00:03 --:--:-- 7283k
-building '/nix/store/qc1iqrv6yrgv8i0fmkkx2dn6vhpdjr69-picard-tools-2.18.10.drv'...
-installing
-/nix/store/h7cj2hh8kgzfy320kd1zznvvm3rhnrb5-picard-tools-2.18.10
+/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4/lib/python3.6/site-packages/peru/resources/plugins/curl/curl_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/czlwyfa2w7497xzr9dlf7a6c5zrfvf9b-python3-3.6.6/bin/python3"
+/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4/lib/python3.6/site-packages/peru/resources/plugins/empty/empty_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/czlwyfa2w7497xzr9dlf7a6c5zrfvf9b-python3-3.6.6/bin/python3"
+/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4/lib/python3.6/site-packages/peru/resources/plugins/git/git_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/czlwyfa2w7497xzr9dlf7a6c5zrfvf9b-python3-3.6.6/bin/python3"
+/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4/lib/python3.6/site-packages/peru/resources/plugins/hg/hg_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/czlwyfa2w7497xzr9dlf7a6c5zrfvf9b-python3-3.6.6/bin/python3"
+/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4/lib/python3.6/site-packages/peru/resources/plugins/noop_cache/noop_cache_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/czlwyfa2w7497xzr9dlf7a6c5zrfvf9b-python3-3.6.6/bin/python3"
+/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4/lib/python3.6/site-packages/peru/resources/plugins/print/print_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/czlwyfa2w7497xzr9dlf7a6c5zrfvf9b-python3-3.6.6/bin/python3"
+/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4/lib/python3.6/site-packages/peru/resources/plugins/rsync/rsync_plugin.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/mdzgfbangzw62b6cb48dg0q83sxdy12y-bash-4.4-p23/bin/bash"
+/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4/lib/python3.6/site-packages/peru/resources/plugins/svn/svn_plugin.py: interpreter directive changed from " /usr/bin/env python3" to "/nix/store/czlwyfa2w7497xzr9dlf7a6c5zrfvf9b-python3-3.6.6/bin/python3"
+wrapping `/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4/bin/peru'...
+/nix/store/qd02iggwm5nmnkr2rsl7yfw1wavdgqxg-peru-1.1.4
 ```
