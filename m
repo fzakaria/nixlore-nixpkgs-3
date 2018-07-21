@@ -1,25 +1,31 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "btrfs balance" results in "kernel BUG at ../arch/arm64/kernel/fpsimd.c:1117!"
-Date: Sat, 21 Jul 2018 07:02:16 +0000
-Message-ID: <43808.c406776107@nixpkgs.nixlore.dev>
-In-Reply-To: <43808@nixpkgs.nixlore.dev>
-References: <43808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appleseed: Fix non-executable items and Python bindings
+Date: Sat, 21 Jul 2018 07:07:28 +0000
+Message-ID: <43859.c406776325@nixpkgs.nixlore.dev>
+In-Reply-To: <43859@nixpkgs.nixlore.dev>
+References: <43859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43808#issuecomment-406776107
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43859#issuecomment-406776325
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess it's an aarch64-only problem due to calling hardware-accelerated crypto functions in some context where it's not permitted.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43859&attempt_id=71f964ca-d441-4605-b29c-78e885fc902e)
 
-I'd mail the ARM list (see below) with a title like `BUG_ON(!may_use_simd()); hit in kernel_neon_begin(); on 4.17.5`:
-````
-ARM64 PORT (AARCH64 ARCHITECTURE)
-M:	Catalin Marinas <catalin.marinas@arm.com>
-M:	Will Deacon <will.deacon@arm.com>
-L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-````
+Attempted: appleseed, python.pkgs.appleseed
 
-Also could be worth to try if the same issue happens without btrfs in the loop.
+Partial log (click to expand)
+```
+                 from ../../WebCore/generated/JSSVGMaskElement.h:26,
+                 from ../../WebCore/generated/JSSVGMaskElement.cpp:25:
+../../JavaScriptCore/wtf/NullPtr.h:48:1: warning: identifier 'nullptr' is a keyword in C++11 [-Wc++11-compat]
+ extern std::nullptr_t nullptr;
+ ^~~~~~
+building of '/nix/store/1zzsswwwv4wpkdw297garimd7rm80dvh-qt-4.8.7.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/rnsl83vg3x7aaiq63jryizqb4pzy2p20-python2.7-PyQt-x11-gpl-4.12.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/9idgw05kxriqcmkpc496h7bw45pxjk58-seexpr-2.11.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/icipn6vybrd5l4c17x3qswnisfgn0cr0-appleseed-1.9.0-beta.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/icipn6vybrd5l4c17x3qswnisfgn0cr0-appleseed-1.9.0-beta.drv' failed
+```
