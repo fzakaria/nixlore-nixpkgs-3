@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subversion_1_10: 1.10.0 -> 1.10.2
-Date: Sat, 21 Jul 2018 20:28:56 +0000
-Message-ID: <43906.c406821681@nixpkgs.nixlore.dev>
-In-Reply-To: <43906@nixpkgs.nixlore.dev>
-References: <43906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-doc: support python3
+Date: Sat, 21 Jul 2018 20:29:06 +0000
+Message-ID: <43838.c406821688@nixpkgs.nixlore.dev>
+In-Reply-To: <43838@nixpkgs.nixlore.dev>
+References: <43838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43906#issuecomment-406821681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43838#issuecomment-406821688
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43906&attempt_id=b8401360-eda1-4048-86ff-4ae2073bd605)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43838&attempt_id=62aac516-35ba-4fab-a936-753c2875da74)
 
-Attempted: subversion_1_10
+Attempted: gtk-doc
 
 Partial log (click to expand)
 ```
-/nix/store/dcnm3ynv6fyvmw859nlhjgfmnqv0q0na-subversion-1.10.2
+/nix/store/2n0hjylzh67mj7g15allhmjqzl52q68q-gtk-doc-1.28
 ```
