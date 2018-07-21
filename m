@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poppler_utils: 0.66.0 -> 0.67.0
-Date: Sat, 21 Jul 2018 20:46:11 +0000
-Message-ID: <43915.c406822574@nixpkgs.nixlore.dev>
-In-Reply-To: <43915@nixpkgs.nixlore.dev>
-References: <43915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ola: 0.10.6 -> 0.10.7
+Date: Sat, 21 Jul 2018 20:46:30 +0000
+Message-ID: <43920.c406822594@nixpkgs.nixlore.dev>
+In-Reply-To: <43920@nixpkgs.nixlore.dev>
+References: <43920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43915#issuecomment-406822574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43920#issuecomment-406822594
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43915&attempt_id=c5af8c1d-9d20-40ca-9f1d-4e66d4c11c54)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43920&attempt_id=56dfc9b6-d313-4f74-bc1b-8b73cd79313c)
 
-Attempted: poppler_utils
+Attempted: ola
 
 Partial log (click to expand)
 ```
-setting SOURCE_DATE_EPOCH to timestamp 1532035346 of file poppler-0.67.0/ChangeLog
-patching sources
-applying patch /nix/store/w3gv8xdylcglr9rkp3chcdm56hhq5vna-?id=267228bb071016621c80fc8514927905164aaeea
-patching file utils/pdfsig.cc
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-Skipping patch.
-2 out of 2 hunks ignored -- saving rejects to file utils/pdfsig.cc.rej
-builder for '/nix/store/pw1hzzk14sq3w0qip5ssv6bs89z9jwx3-poppler-utils-0.67.0.drv' failed with exit code 1
-[31;1merror:[0m build of '/nix/store/pw1hzzk14sq3w0qip5ssv6bs89z9jwx3-poppler-utils-0.67.0.drv' failed
+shrinking /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib/libolakarate.so.0.0.0
+shrinking /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib/libolae131.so.0.0.0
+shrinking /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib/libolastageprofi.so.0.0.0
+shrinking /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib/libolaartnetconf.so.0.0.0
+gzipping man pages under /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/share/man/
+strip is /nix/store/90vmpr41dzsx350k5argycaf693hnl1l-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/lib  /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7/bin
+patching script interpreter paths in /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7
+checking for references to /build in /nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7...
+/nix/store/acfk4zwhwzpypana05hals9iqa0871gy-ola-0.10.7
 ```
