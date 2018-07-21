@@ -1,17 +1,22 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "clojurians-org" <clojurians-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: remove unused LDFLAGS in generic-builder
-Date: Sat, 21 Jul 2018 11:28:29 +0000
-Message-ID: <43825.c406789312@nixpkgs.nixlore.dev>
-In-Reply-To: <43825@nixpkgs.nixlore.dev>
-References: <43825@nixpkgs.nixlore.dev>
+Subject: how to access vm created by virtualbox-image.nix?
+Date: Sat, 21 Jul 2018 11:35:37 +0000
+Message-ID: <43884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43825#issuecomment-406789312
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43884
+X-GitHub-Login: clojurians-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually this won't work as you have lib prefix in haskell libs: `/nix/store/566jym0vydcdmpz0li5azwh5cxj36hj6-mmorph-1.1.2/lib/ghc-8.4.3/mmorph-1.1.2/libHSmmorph-1.1.2-u5n0PR0ucK5U9RRLpSUlt`.
+i download the image: http://nixos.org/releases/nixos/virtualbox-nixops-images/virtualbox-nixops-18.03pre131587.b6ddb9913f2.vmdk.xz from nixpkgs/nixos/modules/virtualisation/virtualbox-image.nix
 
-If you limit yourself to depth 1, lots of packages will break since you have `$name/lib/$name/libfoo.hs` as a common pattern as well.
+but i have no idea how to ssh into it as i don't know the password.
+
+i try to execute the following command, it still ask me the password:
+
+ssh -i /etc/ssh/ssh_host_ed25519_key root@192.168.56.101
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/43884
