@@ -1,40 +1,31 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] poppler_utils: remove obsolete darwin patch
-Date: Sat, 21 Jul 2018 19:38:58 +0000
-Message-ID: <43915.patch.906d376ef7f4@nixpkgs.nixlore.dev>
-In-Reply-To: <43915@nixpkgs.nixlore.dev>
-References: <43915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 6.0.2 -> 6.0.3
+Date: Sat, 21 Jul 2018 19:39:31 +0000
+Message-ID: <43912.c406819091@nixpkgs.nixlore.dev>
+In-Reply-To: <43912@nixpkgs.nixlore.dev>
+References: <43912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43915/commits/906d376ef7f48cb60917d20b53fcd81c1e4d9b95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43912#issuecomment-406819091
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/poppler/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43912&attempt_id=427fe77d-da9a-4453-820f-85f678d17e1f)
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index ea6d374cea5e..acfae1fc8883 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, cmake, ninja, pkgconfig, libiconv, libintl, fetchpatch
-+{ stdenv, lib, fetchurl, cmake, ninja, pkgconfig, libiconv, libintl
- , zlib, curl, cairo, freetype, fontconfig, lcms, libjpeg, openjpeg
- , withData ? true, poppler_data
- , qt5Support ? false, qtbase ? null
-@@ -33,11 +33,6 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ninja pkgconfig ];
- 
--  patches = lib.optional stdenv.isDarwin (fetchpatch {
--    url = "https://cgit.freedesktop.org/poppler/poppler/patch/?id=267228bb071016621c80fc8514927905164aaeea";
--    sha256 = "0i2sbxz1mrsnj75qgqaadayjgs48ay2mhrbkij95djy6am44m54k";
--  });
--
-   # Not sure when and how to pass it.  It seems an upstream bug anyway.
-   CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++11";
- 
+Attempted: powershell
+
+Partial log (click to expand)
+```
+searching for dependencies of /nix/store/b653lpkf0lsx00xscr623i37zg3mb965-powershell-6.0.3/share/powershell/System.Security.Cryptography.Native.OpenSsl.so
+  libstdc++.so.6 -> found: /nix/store/i5znwsdi9yybfydd1kbdrsq5s4phjm93-gcc-7.3.0-lib/lib/libstdc++.so.6
+setting RPATH to: /nix/store/i5znwsdi9yybfydd1kbdrsq5s4phjm93-gcc-7.3.0-lib/lib
+searching for dependencies of /nix/store/b653lpkf0lsx00xscr623i37zg3mb965-powershell-6.0.3/share/powershell/libdbgshim.so
+  libunwind.so.8 -> found: /nix/store/0l0wh48q5kccg67wazpbq4mgrvs61r02-libunwind-1.2.1/lib/libunwind.so.8
+  libuuid.so.1 -> found: /nix/store/sm6c44brmpkfbqiami630nn7ijwn5d13-util-linux-2.32/lib/libuuid.so.1
+  libunwind-x86_64.so.8 -> found: /nix/store/0l0wh48q5kccg67wazpbq4mgrvs61r02-libunwind-1.2.1/lib/libunwind-x86_64.so.8
+  libstdc++.so.6 -> found: /nix/store/i5znwsdi9yybfydd1kbdrsq5s4phjm93-gcc-7.3.0-lib/lib/libstdc++.so.6
+setting RPATH to: /nix/store/0l0wh48q5kccg67wazpbq4mgrvs61r02-libunwind-1.2.1/lib:/nix/store/sm6c44brmpkfbqiami630nn7ijwn5d13-util-linux-2.32/lib:/nix/store/0l0wh48q5kccg67wazpbq4mgrvs61r02-libunwind-1.2.1/lib:/nix/store/i5znwsdi9yybfydd1kbdrsq5s4phjm93-gcc-7.3.0-lib/lib
+/nix/store/b653lpkf0lsx00xscr623i37zg3mb965-powershell-6.0.3
+```
