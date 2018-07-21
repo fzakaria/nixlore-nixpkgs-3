@@ -1,28 +1,23 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC fails because argument list created by nix is too long
-Date: Sat, 21 Jul 2018 05:00:42 +0000
-Message-ID: <41340.c406770961@nixpkgs.nixlore.dev>
-In-Reply-To: <41340@nixpkgs.nixlore.dev>
-References: <41340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.vinagre: fix build
+Date: Sat, 21 Jul 2018 09:19:40 +0000
+Message-ID: <41449.c406783144@nixpkgs.nixlore.dev>
+In-Reply-To: <41449@nixpkgs.nixlore.dev>
+References: <41449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-406770961
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41449#issuecomment-406783144
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if anything will be interested in this (other than @i-am-the-slime), but I was able to use GHC-8.0.2 to work around this.
+The same fix was necessary for dxx-rebirth: https://github.com/NixOS/nixpkgs/commit/effbf001b9913f9f12393f290b780296da4c66e0
 
-Here is a way to run the code.  It is using commit [a4fcfdb24](https://github.com/cdepillabout/termonad/tree/a4fcfdb246e2b92058a15b5d3ef2d90213979ef8):
-
-```sh
-$ git clone git@github.com:cdepillabout/termonad.git
-$ cd termonad
-$ git checkout 8d371be175c3bb40c2204fefe538462ff9a5186b
-$ stack --nix build
+Error was
+```
+similar/main/newdemo.cpp:3880:67: error: format not a string literal, format string not checked [-Werror=format-nonliteral]
+    auto a = strftime(&filename[i], sizeof(filename) - i, sbuf, ptm);
 ```
 
-This is using GHC-8.0.2 from the nixpkgs for NixOS-18.03.
-
-In case anyone is interested, GHC-8.2.2 also didn't work for any version of nixpkgs I tested.  I tried a bunch of different ones all the way back to 17.09.
+But `hardeningDisable = [ "format" ]` didn't work, `NIX_CFLAGS_COMPILE = "-Wno-format-nonliteral";` did however. Not sure why.
