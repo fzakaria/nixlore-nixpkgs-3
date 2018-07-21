@@ -1,26 +1,28 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] write_stylus: add desktop icon
-Date: Sat, 21 Jul 2018 16:09:56 +0000
-Message-ID: <43864.rc204214527@nixpkgs.nixlore.dev>
-In-Reply-To: <43864.rc204212758@nixpkgs.nixlore.dev>
-References: <43864@nixpkgs.nixlore.dev> <43864.rc204212758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: get rid of composableDerivation
+Date: Sat, 21 Jul 2018 16:10:02 +0000
+Message-ID: <43900.c406806678@nixpkgs.nixlore.dev>
+In-Reply-To: <43900@nixpkgs.nixlore.dev>
+References: <43900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43864#discussion_r204214527
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43900#issuecomment-406806678
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
-> @@ -16,6 +17,12 @@ stdenv.mkDerivation rec {
->      url = "http://www.styluslabs.com/write/write${version}.tar.gz";
->      sha256 = "1p6glp4vdpwl8hmhypayc4cvs3j9jfmjfhhrgqm2xkgl5bfbv2qd";
->    };
-> +
-> +  icon = fetchurl {
-> +    url = "https://oyra.eu/write/icon.tar.gz";
+@FRidh I've tried to build this and something seems to be very wrong compared to master.
 
-License: Free for commercial use
+It doesn't build the package.
 
-Downloaded from https://www.iconfinder.com/icons/50835/edit_pencil_write_icon
+Example:
+```
+~/code/nixpkgs $ nix-build -A php72
+these paths will be fetched (14.33 MiB download, 14.35 MiB unpacked):
+  /nix/store/p0v3nx2k48qaqhqwqkbbpdyji8n7v3rv-php-7.2.7.tar.bz2
+copying path '/nix/store/p0v3nx2k48qaqhqwqkbbpdyji8n7v3rv-php-7.2.7.tar.bz2' from 'https://cache.nixos.org'...
+/nix/store/p0v3nx2k48qaqhqwqkbbpdyji8n7v3rv-php-7.2.7.tar.bz2
+```
+
+It barely downloaded anything except from the sources. And then I tried to list the `results` symlink but failed at first because `results` is a symlink to `/nix/store/p0v3nx2k48qaqhqwqkbbpdyji8n7v3rv-php-7.2.7.tar.bz2`
