@@ -1,32 +1,44 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todiff: 0.5.0 -> 0.6.1
-Date: Sat, 21 Jul 2018 15:13:30 +0000
-Message-ID: <43897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todiff: 0.5.0 -> 0.6.1
+Date: Sat, 21 Jul 2018 15:13:31 +0000
+Message-ID: <43897.patch.1061ab1ccfd3@nixpkgs.nixlore.dev>
+In-Reply-To: <43897@nixpkgs.nixlore.dev>
+References: <43897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43897/commits/1061ab1ccfd3b943885f88cf8f49b95be3a744c4
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/todiff/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43897
-base-commit: 7f2c89797361d69bf34bc39e370e2cc0ac092ef9
+diff --git a/pkgs/applications/misc/todiff/default.nix b/pkgs/applications/misc/todiff/default.nix
+index 6af7fae34972..148d6b042f7b 100644
+--- a/pkgs/applications/misc/todiff/default.nix
++++ b/pkgs/applications/misc/todiff/default.nix
+@@ -2,16 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "todiff-${version}";
+-  version = "0.5.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Ekleog";
+     repo = "todiff";
+     rev = version;
+-    sha256 = "0xnqw98nccnkqfdmbkblm897v981rw1fagbi5q895bpwfg0p71lk";
++    sha256 = "1y0v8nkaqb8kn61xwarpbyrq019gxx1f5f5p1hzw73nqxadc1rcm";
+   };
+ 
+-  cargoSha256 = "0ih7lw5hbayvc66fjqwga0i7l3sb9qn0m26vnham5li39f5i3rqp";
++  cargoSha256 = "1r7l9zbw6kq8yb5cv6h0qgl2gp71bkn9xv7b2n49a5r7by98jjqr";
++
++  checkPhase = "cargo test --features=integration_tests";
+ 
+   meta = with stdenv.lib; {
+     description = "Human-readable diff for todo.txt files";
