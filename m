@@ -1,36 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python: mutagen: 1.40.0 -> 1.41.0
-Date: Sun, 22 Jul 2018 14:39:15 +0000
-Message-ID: <43969.patch.260b650f7f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python: mypy: 0.610 -> 0.620
+Date: Sun, 22 Jul 2018 14:39:16 +0000
+Message-ID: <43969.patch.e5be2b66a169@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/260b650f7f79c166ecf24fde7fb5b9332f1a7822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/e5be2b66a169c3dc29532e9ed83b743f3b533b34
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mutagen/default.nix | 4 ++--
+ pkgs/development/python-modules/mypy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mutagen/default.nix b/pkgs/development/python-modules/mutagen/default.nix
-index 46658520cb58..054d0247600a 100644
---- a/pkgs/development/python-modules/mutagen/default.nix
-+++ b/pkgs/development/python-modules/mutagen/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index 65cdf79059df..021f3461e535 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -2,14 +2,14 @@
  
  buildPythonPackage rec {
-   pname = "mutagen";
--  version = "1.40.0";
-+  version = "1.41.0";
+   pname = "mypy";
+-  version = "0.610";
++  version = "0.620";
+ 
+   # Tests not included in pip package.
+   doCheck = false;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0ppfmpf60c78p4yp7in3f8y1l1fd34a38vw9swpg2fl6hz7c58mj";
-+    sha256 = "dab6038c7f0e17c1b67fb8f56303e8be21e73ac47760f1a8e716856f1bdf5057";
+-    sha256 = "0fc7h7hf9042nlqczdvj2ngz2hc7rcnd35qz5pb840j38x9n8wpl";
++    sha256 = "c770605a579fdd4a014e9f0a34b6c7a36ce69b08100ff728e96e27445cef3b3c";
    };
  
-   checkInputs = [
+   disabled = !isPy3k;
