@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tesseract: split outputs
-Date: Sun, 22 Jul 2018 21:08:18 +0000
-Message-ID: <43973.c406896831@nixpkgs.nixlore.dev>
-In-Reply-To: <43973@nixpkgs.nixlore.dev>
-References: <43973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: 0.28.2 -> 0.29.0
+Date: Sun, 22 Jul 2018 21:17:04 +0000
+Message-ID: <43977.c406897372@nixpkgs.nixlore.dev>
+In-Reply-To: <43977@nixpkgs.nixlore.dev>
+References: <43977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43973#issuecomment-406896831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43977#issuecomment-406897372
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43973&attempt_id=12c74b09-df4b-44c0-a414-7837e40e2335)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43977&attempt_id=7fea8f7f-130a-462b-8a03-9dae8cf9c4cd)
 
-Attempted: tesseract
+Attempted: mpv
 
 Partial log (click to expand)
 ```
-strip is /nix/store/qvj6bdvy7vdaxi3my0nq8ghf14njh8wk-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8l2myl8cnc4kc6885cj1asr2l0kdsc3b-tesseract-3.05.00/lib
-patching script interpreter paths in /nix/store/8l2myl8cnc4kc6885cj1asr2l0kdsc3b-tesseract-3.05.00
-strip is /nix/store/qvj6bdvy7vdaxi3my0nq8ghf14njh8wk-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l1d30n7pyia5gizid6l349ybyy2vx060-tesseract-3.05.00-dev/lib
-patching script interpreter paths in /nix/store/l1d30n7pyia5gizid6l349ybyy2vx060-tesseract-3.05.00-dev
-gzipping man pages under /nix/store/a0k9rz7sbi8ia6qfqid5xy1abkw0yvrw-tesseract-3.05.00-man/share/man/
-strip is /nix/store/qvj6bdvy7vdaxi3my0nq8ghf14njh8wk-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/a0k9rz7sbi8ia6qfqid5xy1abkw0yvrw-tesseract-3.05.00-man
-/nix/store/344kqc0rqghbxwwvhdqkavjzbhwrgrrz-tesseract-3.05.00-bin
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jsmwzykwch7cppc20fz20y5myw6njcvj-mpv-0.29.0
+shrinking /nix/store/jsmwzykwch7cppc20fz20y5myw6njcvj-mpv-0.29.0/bin/.mpv-wrapped
+shrinking /nix/store/jsmwzykwch7cppc20fz20y5myw6njcvj-mpv-0.29.0/lib/libmpv.so.1.101.0
+gzipping man pages under /nix/store/jsmwzykwch7cppc20fz20y5myw6njcvj-mpv-0.29.0/share/man/
+strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jsmwzykwch7cppc20fz20y5myw6njcvj-mpv-0.29.0/lib  /nix/store/jsmwzykwch7cppc20fz20y5myw6njcvj-mpv-0.29.0/bin
+patching script interpreter paths in /nix/store/jsmwzykwch7cppc20fz20y5myw6njcvj-mpv-0.29.0
+checking for references to /build in /nix/store/jsmwzykwch7cppc20fz20y5myw6njcvj-mpv-0.29.0...
+/nix/store/jsmwzykwch7cppc20fz20y5myw6njcvj-mpv-0.29.0
 ```
