@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python: jedi: 0.12.0 -> 0.12.1
-Date: Sun, 22 Jul 2018 14:38:56 +0000
-Message-ID: <43969.patch.e63889f07a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python: jira: 1.0.15 -> 2.0.0
+Date: Sun, 22 Jul 2018 14:38:57 +0000
+Message-ID: <43969.patch.2a2a275b76ce@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/e63889f07a8ee378b642a3618fac7d0c20f8e333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/2a2a275b76cefd9241e3ebc42e0f06a7a33ce4ec
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jedi/default.nix | 4 ++--
+ pkgs/development/python-modules/jira/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
-index 9522d2099f8b..0664a6cc2943 100644
---- a/pkgs/development/python-modules/jedi/default.nix
-+++ b/pkgs/development/python-modules/jedi/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/jira/default.nix b/pkgs/development/python-modules/jira/default.nix
+index ac4f45f4e9d3..b9bc923e7e08 100644
+--- a/pkgs/development/python-modules/jira/default.nix
++++ b/pkgs/development/python-modules/jira/default.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
-   pname = "jedi";
--  version = "0.12.0";
-+  version = "0.12.1";
+   pname = "jira";
+-  version = "1.0.15";
++  version = "2.0.0";
+ 
+   PBR_VERSION = version;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1bcr7csx4xil1iwmk03d79jis0bkmgi9k0kir3xa4rmwqsagcwhr";
-+    sha256 = "b409ed0f6913a701ed474a614a3bb46e6953639033e31f769ca7581da5bd1ec1";
+-    sha256 = "20108a1d5b0dd058d5d4e0047f2d09ee06aaa413b22ca4d5c249e86167417fe8";
++    sha256 = "e2a94adff98e45b29ded030adc76103eab34fa7d4d57303f211f572bedba0e93";
    };
  
-   postPatch = ''
+   buildInputs = [ glibcLocales pytest pytestcov pytestrunner pbr ];
