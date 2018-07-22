@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batctl: 2018.1 -> 2018.2
-Date: Sun, 22 Jul 2018 09:19:33 +0000
-Message-ID: <43952.c406852400@nixpkgs.nixlore.dev>
-In-Reply-To: <43952@nixpkgs.nixlore.dev>
-References: <43952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptfdisk: 1.0.3 -> 1.0.4
+Date: Sun, 22 Jul 2018 09:20:11 +0000
+Message-ID: <43960.merged.1532251211@nixpkgs.nixlore.dev>
+In-Reply-To: <43960@nixpkgs.nixlore.dev>
+References: <43960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43952#issuecomment-406852400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43960
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in https://github.com/NixOS/nixpkgs/compare/6c72782d3641...5210a073ad70.
+Merged into master as 2c8e87634f1b7568ea33b02713089af50c5a6fc4.
