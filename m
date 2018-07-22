@@ -1,27 +1,31 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] futhark: init at 0.6.2
-Date: Sun, 22 Jul 2018 11:10:24 +0000
-Message-ID: <43865.rc204236462@nixpkgs.nixlore.dev>
-In-Reply-To: <43865@nixpkgs.nixlore.dev>
-References: <43865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 0.73.2 -> 0.74.0
+Date: Sun, 22 Jul 2018 11:30:50 +0000
+Message-ID: <43964.c406859050@nixpkgs.nixlore.dev>
+In-Reply-To: <43964@nixpkgs.nixlore.dev>
+References: <43964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43865#discussion_r204236462
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43964#issuecomment-406859050
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/futhark/update b/pkgs/development/compilers/futhark/update
-> @@ -0,0 +1,15 @@
-> [...]
-> +if cabal2nix "$src" --hpack > tmp.nix; then
-> +	mv tmp.nix package.nix
-> +else
-> +	rm tmp.nix
-> +	exit 1
-> +fi
-> +
-> +echo Updated package.nix file successfully
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43964&attempt_id=d39d1cc4-fece-49dc-8683-5e14cade69a1)
 
-I feel like if you have to use this script then it should be packaged properly and automatically run on whatever `src` you choose rather than just living in the directory.
+Attempted: home-assistant
+
+Partial log (click to expand)
+```
+tests/components/test_init.py ................                           [ 70%]
+tests/components/test_introduction.py .                                  [ 71%]
+tests/components/test_logger.py ......                                   [ 74%]
+tests/components/test_script.py .....                                    [ 77%]
+tests/components/test_shell_command.py ........                          [ 81%]
+tests/components/test_system_log.py ................                     [ 89%]
+tests/components/test_websocket_api.py ...................               [100%]
+
+========================= 189 passed in 24.06 seconds ==========================
+/nix/store/bwl4h027f62flkhrn1zb9fr71khhk443-homeassistant-0.74.0
+```
