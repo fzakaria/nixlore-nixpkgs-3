@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python: ledgerblue: 0.1.17 -> 0.1.19
-Date: Sun, 22 Jul 2018 15:01:25 +0000
-Message-ID: <43972.patch.4efd060a5e6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python: libagent: 0.9.8 -> 0.11.3
+Date: Sun, 22 Jul 2018 15:01:26 +0000
+Message-ID: <43972.patch.44ccbd988c72@nixpkgs.nixlore.dev>
 In-Reply-To: <43972@nixpkgs.nixlore.dev>
 References: <43972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/4efd060a5e6f31fe2172a2e095e58b28a96341a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/44ccbd988c72c5c0394846416dca1388067ca803
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ledgerblue/default.nix | 4 ++--
+ pkgs/development/python-modules/libagent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ledgerblue/default.nix b/pkgs/development/python-modules/ledgerblue/default.nix
-index 47eea033f6e7..4f6c2a96c566 100644
---- a/pkgs/development/python-modules/ledgerblue/default.nix
-+++ b/pkgs/development/python-modules/ledgerblue/default.nix
+diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
+index e606d84ede4f..20312ed81d3e 100644
+--- a/pkgs/development/python-modules/libagent/default.nix
++++ b/pkgs/development/python-modules/libagent/default.nix
 @@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "ledgerblue";
--  version = "0.1.17";
-+  version = "0.1.19";
+   pname = "libagent";
+-  version = "0.9.8";
++  version = "0.11.3";
  
-   src = fetchPypi {
+   src = fetchPypi{
      inherit pname version;
--    sha256 = "ac403b074337b9b58cae97ea00b3d94fc8efeea1717a80c49e79dc8aad6fc58f";
-+    sha256 = "3969b3c375c0f3fb60ff1645621ebf2f39fb697a53851620705f27ed7b283097";
+-    sha256 = "7e7d62cedef9d1291b8e77abc463d50b3d685dfd953611d55a0414c12276aa78";
++    sha256 = "cb6199c3572e1223756465e758fb525e7f406a4808e9d7cfdddf089bec710047";
    };
  
-   buildInputs = [ hidapi pycrypto pillow protobuf future ecpy ];
+   buildInputs = [
