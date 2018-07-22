@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python: ipywidgets: 7.2.1 -> 7.3.0
-Date: Sun, 22 Jul 2018 14:38:54 +0000
-Message-ID: <43969.patch.2c3b23769963@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python: jdatetime: 2.1.0 -> 2.2.0
+Date: Sun, 22 Jul 2018 14:38:55 +0000
+Message-ID: <43969.patch.cfadf05e5180@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/2c3b23769963e87fb6264d83bd74923417607303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/cfadf05e5180a97ba8fe7d363d915a7009b358b1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipywidgets/default.nix | 4 ++--
+ pkgs/development/python-modules/jdatetime/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
-index e65de4ee3ad0..9f15a2fc5c2e 100644
---- a/pkgs/development/python-modules/ipywidgets/default.nix
-+++ b/pkgs/development/python-modules/ipywidgets/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/jdatetime/default.nix b/pkgs/development/python-modules/jdatetime/default.nix
+index eed6a8b979b4..6458fc888e18 100644
+--- a/pkgs/development/python-modules/jdatetime/default.nix
++++ b/pkgs/development/python-modules/jdatetime/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "ipywidgets";
--  version = "7.2.1";
-+  version = "7.3.0";
+   pname = "jdatetime";
+-  version = "2.1.0";
++  version = "2.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ab9869cda5af7ba449d8f707b29b7e97a7db97d6366805d6b733338f51096f54";
-+    sha256 = "3ce93db970a94f06f38121da70757cdbcce884ecd14f79a4dd9bc49a47e0f33b";
+-    sha256 = "ac5646460defa5bf3d062504d870954c77d6234536365baf52433fb845b620d0";
++    sha256 = "0c5983ef1a36b5d98d2b20c16f1d26a52452043d84f3ff1bf8f37e46bc314874";
    };
  
-   # Tests are not distributed
+   propagatedBuildInputs = [ six ];
