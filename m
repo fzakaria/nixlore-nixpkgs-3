@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gptfdisk: 1.0.3 -> 1.0.4
-Date: Sun, 22 Jul 2018 07:50:23 +0000
-Message-ID: <43960.c406848002@nixpkgs.nixlore.dev>
-In-Reply-To: <43960@nixpkgs.nixlore.dev>
-References: <43960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appleseed: Fix non-executable items and Python bindings
+Date: Sun, 22 Jul 2018 07:52:25 +0000
+Message-ID: <43859.c406848084@nixpkgs.nixlore.dev>
+In-Reply-To: <43859@nixpkgs.nixlore.dev>
+References: <43859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43960#issuecomment-406848002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43859#issuecomment-406848084
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43960&attempt_id=e6dbdb92-d179-497d-b10b-5855362dc79d)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43859&attempt_id=f4e92920-0e77-499d-afea-2d46acea3d9d)
 
-Attempted: gptfdisk
+Attempted: appleseed, python.pkgs.appleseed
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4/sbin/fixparts
-shrinking /nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4/sbin/sgdisk
-shrinking /nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4/sbin/gdisk
-gzipping man pages under /nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4/share/man/
-strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4/sbin
-patching script interpreter paths in /nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4
-checking for references to /build in /nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4...
-moving /nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4/sbin/* to /nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4/bin
-/nix/store/c2za31giqv91i4qm2n9hzvfbwczwxkka-gptfdisk-1.0.4
+ QList<QtResourceFile *> QtQrcManager::resourceFilesOf(const QString &resourcePath) const
+                         ^~~~~~~~~~~~
+shared/qtresourceeditordialog.cpp:393:12: warning: '{anonymous}::QtQrcFile* {anonymous}::QtQrcManager::qrcFileOf({anonymous}::QtResourceFile*) const' defined but not used [-Wunused-function]
+ QtQrcFile *QtQrcManager::qrcFileOf(QtResourceFile *resourceFile) const
+            ^~~~~~~~~~~~
+building of '/nix/store/1zzsswwwv4wpkdw297garimd7rm80dvh-qt-4.8.7.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/rnsl83vg3x7aaiq63jryizqb4pzy2p20-python2.7-PyQt-x11-gpl-4.12.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/9idgw05kxriqcmkpc496h7bw45pxjk58-seexpr-2.11.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/icipn6vybrd5l4c17x3qswnisfgn0cr0-appleseed-1.9.0-beta.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/icipn6vybrd5l4c17x3qswnisfgn0cr0-appleseed-1.9.0-beta.drv' failed
 ```
