@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python: Faker: 0.8.16 -> 0.8.17
-Date: Sun, 22 Jul 2018 14:38:32 +0000
-Message-ID: <43969.patch.b043ca900dba@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python: Fiona: 1.7.12 -> 1.7.13
+Date: Sun, 22 Jul 2018 14:38:33 +0000
+Message-ID: <43969.patch.166465ab6263@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/b043ca900dbad9fec0ce00b07acf1354c5c413cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/166465ab6263ef7e9d6545111ca901c1abe4854b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/faker/default.nix | 4 ++--
+ pkgs/development/python-modules/fiona/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
-index 6441db945d7f..74ed13da8b46 100644
---- a/pkgs/development/python-modules/faker/default.nix
-+++ b/pkgs/development/python-modules/faker/default.nix
-@@ -8,11 +8,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
+diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
+index 642111680b37..e6d347b440d3 100644
+--- a/pkgs/development/python-modules/fiona/default.nix
++++ b/pkgs/development/python-modules/fiona/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "Faker";
--  version = "0.8.16";
-+  version = "0.8.17";
+   pname = "Fiona";
+-  version = "1.7.12";
++  version = "1.7.13";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "04645d946256b835c675c1cef7c03817a164b0c4e452018fd50b212ddff08c22";
-+    sha256 = "0e9a1227a3a0f3297a485715e72ee6eb77081b17b629367042b586e38c03c867";
+-    sha256 = "8b54eb8422d7c502bb7776b184018186bede1a489cf438a7a47f992ade6a0e51";
++    sha256 = "a156129f0904cb7eb24aa0745b6075da54f2c31db168ed3bcac8a4bd716d77b2";
    };
  
-   checkInputs = [
+   buildInputs = [
