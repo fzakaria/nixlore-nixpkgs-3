@@ -1,39 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python: mozterm: 0.1.0 -> 1.0.0
-Date: Sun, 22 Jul 2018 14:39:13 +0000
-Message-ID: <43969.patch.ed6ddf0b57b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python: msgpack-numpy: 0.4.3 -> 0.4.3.1
+Date: Sun, 22 Jul 2018 14:39:14 +0000
+Message-ID: <43969.patch.070c7f7e41f0@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/ed6ddf0b57b4058f408795ffcdacb0ee8d80b96a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/070c7f7e41f074d66bfac0ceb26a8a9dbde9c22e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mozterm/default.nix | 4 ++--
+ pkgs/development/python-modules/msgpack-numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mozterm/default.nix b/pkgs/development/python-modules/mozterm/default.nix
-index 98e8d5b4078c..358b21893fa6 100644
---- a/pkgs/development/python-modules/mozterm/default.nix
-+++ b/pkgs/development/python-modules/mozterm/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/python-modules/msgpack-numpy/default.nix b/pkgs/development/python-modules/msgpack-numpy/default.nix
+index cae571fe2f5c..e04e9d1e802d 100644
+--- a/pkgs/development/python-modules/msgpack-numpy/default.nix
++++ b/pkgs/development/python-modules/msgpack-numpy/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "mozterm";
--  version = "0.1.0";
-+  version = "1.0.0";
- 
-   # name 'unicode' is not defined
-   disabled = isPy3k;
+   pname = "msgpack-numpy";
+-  version = "0.4.3";
++  version = "0.4.3.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4ebf8bd772d97c0f557184173f0f96cfca0abfc07e1ae975fbcfa76be50b5561";
-+    sha256 = "b1e91acec188de07c704dbb7b0100a7be5c1e06567b3beb67f6ea11d00a483a4";
+-    sha256 = "9d6da0bbb04d7cab2bf9f08f78232c954f00ac95cf2384149e779a31ce859126";
++    sha256 = "31fd5dd009bbee7f8b107db8c859e3a0a2793acc196f25ffbbae1e71b4c63ca5";
    };
  
-   meta = with lib; {
+   buildInputs = [
