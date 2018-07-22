@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvtop: init at 0.2.2
-Date: Sun, 22 Jul 2018 23:17:12 +0000
-Message-ID: <43909.c406904872@nixpkgs.nixlore.dev>
-In-Reply-To: <43909@nixpkgs.nixlore.dev>
-References: <43909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Openssl in coreutils makes *sum programs much faster (RFC)
+Date: Sun, 22 Jul 2018 23:20:42 +0000
+Message-ID: <43983.rc204258773@nixpkgs.nixlore.dev>
+In-Reply-To: <43983.patch.322b2043f92b@nixpkgs.nixlore.dev>
+References: <43983@nixpkgs.nixlore.dev> <43983.patch.322b2043f92b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43909#issuecomment-406904872
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43983#discussion_r204258773
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43909&attempt_id=4cd52627-490d-4fae-906c-e366ec07123f)
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -1,5 +1,6 @@
+>  { stdenv, lib, buildPackages
+>  , autoreconfHook, texinfo, fetchurl, perl, xz, libiconv, gmp ? null
+> +, openssl ? null
 
-The following builds were skipped because they don't evaluate on x86_64-linux: nvtop
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+You shouldn't need the default. openssl will always be defined in a callPackage.
