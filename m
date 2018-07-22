@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python: dropbox: 8.9.0 -> 9.0.0
-Date: Sun, 22 Jul 2018 14:38:30 +0000
-Message-ID: <43969.patch.a403029c7317@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python: dulwich: 0.19.3 -> 0.19.5
+Date: Sun, 22 Jul 2018 14:38:31 +0000
+Message-ID: <43969.patch.09738d229fcd@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/a403029c73170267a21ede86dcd7607cdc92f645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/09738d229fcde701bcaada3a9a53de3fff500df0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dropbox/default.nix | 4 ++--
+ pkgs/development/python-modules/dulwich/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
-index 8a5f23de8998..5d344f180590 100644
---- a/pkgs/development/python-modules/dropbox/default.nix
-+++ b/pkgs/development/python-modules/dropbox/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
+index 61b1d0d1cd98..2617249b75a9 100644
+--- a/pkgs/development/python-modules/dulwich/default.nix
++++ b/pkgs/development/python-modules/dulwich/default.nix
+@@ -4,12 +4,12 @@
+ , git, glibcLocales }:
  
  buildPythonPackage rec {
-   pname = "dropbox";
--  version = "8.9.0";
-+  version = "9.0.0";
+-  version = "0.19.3";
++  version = "0.19.5";
+   pname = "dulwich";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e7eeac47f35e73b34023b7a3089380e74bacd0cce4b57e1e347539dfb53681d2";
-+    sha256 = "385c62c2983c3804ba0064762f9e5f4753ea20a132c727b4961d3b68e1372ac8";
+-    sha256 = "0d1ab6adf5e8e9bc30cce6e2f924ca06e50241fb1bb17a585fc8d98e3c09c4a4";
++    sha256 = "34f99e575fe1f1e89cca92cec1ddd50b4991199cb00609203b28df9eb83ce259";
    };
  
-   # Set DROPBOX_TOKEN environment variable to a valid token.
+   LC_ALL = "en_US.UTF-8";
