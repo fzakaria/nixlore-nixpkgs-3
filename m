@@ -1,32 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.pyyaml: 3.12 -> 3.13
-Date: Sun, 22 Jul 2018 07:45:58 +0000
-Message-ID: <43961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python.pkgs.pyyaml: 3.12 -> 3.13
+Date: Sun, 22 Jul 2018 07:45:59 +0000
+Message-ID: <43961.patch.c7f00e6f768a@nixpkgs.nixlore.dev>
+In-Reply-To: <43961@nixpkgs.nixlore.dev>
+References: <43961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43961/commits/c7f00e6f768a57ba89aa3b92aa0b921ec4efe439
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pyyaml/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43961
-base-commit: b21994d4ac9c2c8d372bf011668401ee31972c0b
+diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
+index a4918bf352dc..e66ca0df5b91 100644
+--- a/pkgs/development/python-modules/pyyaml/default.nix
++++ b/pkgs/development/python-modules/pyyaml/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "PyYAML";
+-  version = "3.12";
++  version = "3.13";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "592766c6303207a20efc445587778322d7f73b161bd994f227adaa341ba212ab";
++    sha256 = "3ef3092145e9b70e3ddd2c7ad59bdd0252a94dfe3949721633e41344de00a6bf";
+   };
+ 
+   propagatedBuildInputs = [ libyaml ];
