@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python: dill: 0.2.8.1 -> 0.2.8.2
-Date: Sun, 22 Jul 2018 14:38:24 +0000
-Message-ID: <43969.patch.c68cdb1079dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python: Django: 2.0.6 -> 2.0.7
+Date: Sun, 22 Jul 2018 14:38:25 +0000
+Message-ID: <43969.patch.871c7fa808ad@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/c68cdb1079ddda1fdb01e6df53c78e7c4a992785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/871c7fa808ad183d8d13df8d9d4769f21b1ee7ce
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dill/default.nix | 4 ++--
+ pkgs/development/python-modules/django/2_0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
-index 5473d85b5765..3f01d56ac915 100644
---- a/pkgs/development/python-modules/dill/default.nix
-+++ b/pkgs/development/python-modules/dill/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/django/2_0.nix b/pkgs/development/python-modules/django/2_0.nix
+index 545eba8360a7..3c35b74bab61 100644
+--- a/pkgs/development/python-modules/django/2_0.nix
++++ b/pkgs/development/python-modules/django/2_0.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
-   pname = "dill";
--  version = "0.2.8.1";
-+  version = "0.2.8.2";
+   pname = "Django";
+-  version = "2.0.6";
++  version = "2.0.7";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "53a6d7bf74f737a514cb89f72d0cb8b80dbd44a9cbbffaa14bffb57f4d7c3822";
-+    sha256 = "624dc244b94371bb2d6e7f40084228a2edfff02373fe20e018bef1ee92fdd5b3";
+-    sha256 = "3eb25c99df1523446ec2dc1b00e25eb2ecbdf42c9d8b0b8b32a204a8db9011f8";
++    sha256 = "97886b8a13bbc33bfeba2ff133035d3eca014e2309dff2b6da0bdfc0b8656613";
    };
  
-   # Messy test suite. Even when running the tests like tox does, it fails
+   patches = stdenv.lib.optionals withGdal [
