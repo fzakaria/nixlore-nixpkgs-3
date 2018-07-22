@@ -1,40 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python: mysqlclient: 1.3.12 -> 1.3.13
-Date: Sun, 22 Jul 2018 14:39:17 +0000
-Message-ID: <43969.patch.004b451f701f@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python: natsort: 5.3.2 -> 5.3.3
+Date: Sun, 22 Jul 2018 14:39:18 +0000
+Message-ID: <43969.patch.07011c70458d@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/004b451f701f54b57437923ed6b2d2747e308f36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/07011c70458dd6c40f59a96d80ea5ff13117a407
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mysqlclient/default.nix | 4 ++--
+ pkgs/development/python-modules/natsort/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mysqlclient/default.nix b/pkgs/development/python-modules/mysqlclient/default.nix
-index 9aabd6d94e2c..41e1d4cb10bb 100644
---- a/pkgs/development/python-modules/mysqlclient/default.nix
-+++ b/pkgs/development/python-modules/mysqlclient/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
+index e32c712560a5..e952129f15d9 100644
+--- a/pkgs/development/python-modules/natsort/default.nix
++++ b/pkgs/development/python-modules/natsort/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "mysqlclient";
--  version = "1.3.12";
-+  version = "1.3.13";
+   pname = "natsort";
+-  version = "5.3.2";
++  version = "5.3.3";
  
-   buildInputs = [
-     mysql.connector-c
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   checkInputs = [
+     hypothesis
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2d9ec33de39f4d9c64ad7322ede0521d85829ce36a76f9dd3d6ab76a9c8648e5";
-+    sha256 = "ff8ee1be84215e6c30a746b728c41eb0701a46ca76e343af445b35ce6250644f";
+-    sha256 = "94056276c41be501d9fad3ade61d4eb4edf3b37fea53829b3294b75dc1d23708";
++    sha256 = "da930bfddce941526955dea8d35a44243c96adf919ceb758ba7bbd1ba5b0a39a";
    };
  
-   meta = with stdenv.lib; {
+   # testing based on project's tox.ini
