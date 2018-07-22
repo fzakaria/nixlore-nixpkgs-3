@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python: cx_Oracle: 6.3.1 -> 6.4.1
-Date: Sun, 22 Jul 2018 14:38:20 +0000
-Message-ID: <43969.patch.685c008b1cf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python: dask: 0.18.0 -> 0.18.1
+Date: Sun, 22 Jul 2018 14:38:21 +0000
+Message-ID: <43969.patch.6ff63fd461f0@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/685c008b1cf01f9c201d2bf9fa88491ab640b40e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/6ff63fd461f01c374fba48d54fc5ef87cc9ddfce
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cx_oracle/default.nix | 4 ++--
+ pkgs/development/python-modules/dask/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cx_oracle/default.nix b/pkgs/development/python-modules/cx_oracle/default.nix
-index 7c0fa32eb99f..a4ad178cb349 100644
---- a/pkgs/development/python-modules/cx_oracle/default.nix
-+++ b/pkgs/development/python-modules/cx_oracle/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 0d69edcf9cea..7de2eeb5a198 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "cx_Oracle";
--  version = "6.3.1";
-+  version = "6.4.1";
- 
-   buildInputs = [ odpic ];
+   pname = "dask";
+-  version = "0.18.0";
++  version = "0.18.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0200j6jh80rpgzxmvgcxmkshaj4zadq32g2i97nlwiq3f7q374l7";
-+    sha256 = "3519bf3263c9892aaadc844735aca02d3773ed9b92f97e069cd1726882a7d1b6";
+-    sha256 = "ebaa0f144b43a00e7b9b3b9cb557e8ebada5fcbb982cdaba1802cd8c4c5720f0";
++    sha256 = "b50b435c51bf5ca30c2667d0d92649765b732a2e6bebe7e219e6dd3fe8d7ac4e";
    };
  
-   preConfigure = ''
+   checkInputs = [ pytest ];
