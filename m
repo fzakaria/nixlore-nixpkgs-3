@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python: cryptography: 2.2.2 -> 2.3
-Date: Sun, 22 Jul 2018 14:38:17 +0000
-Message-ID: <43969.patch.b942b9209f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python: cryptography_vectors: 2.2.2 -> 2.3
+Date: Sun, 22 Jul 2018 14:38:18 +0000
+Message-ID: <43969.patch.51a0ca97badd@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/b942b9209f826ff703262d33099321ff0385b2c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/51a0ca97badda88b77e8467c5d385ffb9e5f8f67
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cryptography/default.nix | 4 ++--
+ .../python-modules/cryptography_vectors/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 8fe8ccc31a95..2a8736e29de3 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -21,7 +21,7 @@
- }:
- 
- let
+diff --git a/pkgs/development/python-modules/cryptography_vectors/default.nix b/pkgs/development/python-modules/cryptography_vectors/default.nix
+index 6285ac28fce1..ba896d29fc57 100644
+--- a/pkgs/development/python-modules/cryptography_vectors/default.nix
++++ b/pkgs/development/python-modules/cryptography_vectors/default.nix
+@@ -5,11 +5,11 @@
+ buildPythonPackage rec {
+   # also bump cryptography
+   pname = "cryptography_vectors";
 -  version = "2.2.2";
 +  version = "2.3";
- in assert version == cryptography_vectors.version; buildPythonPackage rec {
-   # also bump cryptography_vectors
-   pname = "cryptography";
-@@ -29,7 +29,7 @@ in assert version == cryptography_vectors.version; buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9fc295bf69130a342e7a19a39d7bbeb15c0bcaabc7382ec33ef3b2b7d18d2f63";
-+    sha256 = "c132bab45d4bd0fff1d3fe294d92b0a6eb8404e93337b3127bdec9f21de117e6";
+-    sha256 = "28b52c84bae3a564ce51bfb0753cbe360218bd648c64efa2808c886c18505688";
++    sha256 = "356a2ded84ae379e556515eec9b68dd74957651a38465d10605bb9fbae280f15";
    };
  
-   outputs = [ "out" "dev" ];
+   # No tests included
