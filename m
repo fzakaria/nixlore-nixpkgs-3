@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python: msgpack-numpy: 0.4.3 -> 0.4.3.1
-Date: Sun, 22 Jul 2018 15:01:34 +0000
-Message-ID: <43972.patch.e264d92932e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python: mutagen: 1.40.0 -> 1.41.0
+Date: Sun, 22 Jul 2018 15:01:35 +0000
+Message-ID: <43972.patch.73ba0b24fc41@nixpkgs.nixlore.dev>
 In-Reply-To: <43972@nixpkgs.nixlore.dev>
 References: <43972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/e264d92932e50d195db62d8bac45ca1d82e227d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/73ba0b24fc4121ac6a9a556363d8ea098e3cbe4c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msgpack-numpy/default.nix | 4 ++--
+ pkgs/development/python-modules/mutagen/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgpack-numpy/default.nix b/pkgs/development/python-modules/msgpack-numpy/default.nix
-index cae571fe2f5c..e04e9d1e802d 100644
---- a/pkgs/development/python-modules/msgpack-numpy/default.nix
-+++ b/pkgs/development/python-modules/msgpack-numpy/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/mutagen/default.nix b/pkgs/development/python-modules/mutagen/default.nix
+index 46658520cb58..054d0247600a 100644
+--- a/pkgs/development/python-modules/mutagen/default.nix
++++ b/pkgs/development/python-modules/mutagen/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "msgpack-numpy";
--  version = "0.4.3";
-+  version = "0.4.3.1";
+   pname = "mutagen";
+-  version = "1.40.0";
++  version = "1.41.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9d6da0bbb04d7cab2bf9f08f78232c954f00ac95cf2384149e779a31ce859126";
-+    sha256 = "31fd5dd009bbee7f8b107db8c859e3a0a2793acc196f25ffbbae1e71b4c63ca5";
+-    sha256 = "0ppfmpf60c78p4yp7in3f8y1l1fd34a38vw9swpg2fl6hz7c58mj";
++    sha256 = "dab6038c7f0e17c1b67fb8f56303e8be21e73ac47760f1a8e716856f1bdf5057";
    };
  
-   buildInputs = [
+   checkInputs = [
