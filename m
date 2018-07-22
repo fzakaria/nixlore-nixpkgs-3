@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python: ncclient: 0.5.3 -> 0.6.0
-Date: Sun, 22 Jul 2018 15:01:39 +0000
-Message-ID: <43972.patch.154c08861477@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python: nipype: 1.0.4 -> 1.1.0
+Date: Sun, 22 Jul 2018 15:01:40 +0000
+Message-ID: <43972.patch.6cb00d57ac62@nixpkgs.nixlore.dev>
 In-Reply-To: <43972@nixpkgs.nixlore.dev>
 References: <43972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/154c08861477bd450454c681cad7e9334e1bfc9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/6cb00d57ac62b11576b0ce53819aa590fc209704
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ncclient/default.nix | 4 ++--
+ pkgs/development/python-modules/nipype/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ncclient/default.nix b/pkgs/development/python-modules/ncclient/default.nix
-index 27fc7d11e751..d8a6499d136d 100644
---- a/pkgs/development/python-modules/ncclient/default.nix
-+++ b/pkgs/development/python-modules/ncclient/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index ccfd35dc646b..aca430028980 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -33,11 +33,11 @@ assert !isPy3k -> configparser != null;
  
  buildPythonPackage rec {
-   pname = "ncclient";
--  version = "0.5.3";
-+  version = "0.6.0";
+   pname = "nipype";
+-  version = "1.0.4";
++  version = "1.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fe6b9c16ed5f1b21f5591da74bfdd91a9bdf69eb4e918f1c06b3c8db307bd32b";
-+    sha256 = "da7f7dfb8a60711610139e894b41ebcab3cd7103b78439ad5e9e91c2d3cfa423";
+-    sha256 = "4c3c1eb15fc016457525d1f7eb701d1bbe595eb48a036ae8dc2d21b843f9e525";
++    sha256 = "2a5ebbc9244a18e3b2d83a9639da09248e92bc0742b81a86550ef1a18c1fccbc";
    };
  
-   checkInputs = [ nose rednose ];
+   # see https://github.com/nipy/nipype/issues/2240
