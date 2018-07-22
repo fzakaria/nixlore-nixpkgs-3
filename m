@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python: cheroot: 6.3.2 -> 6.3.3
-Date: Sun, 22 Jul 2018 14:38:11 +0000
-Message-ID: <43969.patch.775458331123@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python: CherryPy: 16.0.2 -> 17.0.0
+Date: Sun, 22 Jul 2018 14:38:12 +0000
+Message-ID: <43969.patch.78272725943e@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/775458331123f3297afcd68a996617e64ffd235e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/78272725943e9b426b110ce4f35ad7e91ba67ab4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cheroot/default.nix | 4 ++--
+ pkgs/development/python-modules/cherrypy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cheroot/default.nix b/pkgs/development/python-modules/cheroot/default.nix
-index 7a7d44339ba4..d7e6abf3eb6c 100644
---- a/pkgs/development/python-modules/cheroot/default.nix
-+++ b/pkgs/development/python-modules/cheroot/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/cherrypy/default.nix b/pkgs/development/python-modules/cherrypy/default.nix
+index 47aca123998f..e9ae4bde8cc7 100644
+--- a/pkgs/development/python-modules/cherrypy/default.nix
++++ b/pkgs/development/python-modules/cherrypy/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "cheroot";
--  version = "6.3.2";
-+  version = "6.3.3";
+   pname = "CherryPy";
+-  version = "16.0.2";
++  version = "17.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "52f915d077ce6201e59c95c4a2ef89617d9b90e6185defb40c03ff3515d2066f";
-+    sha256 = "8e3ac15e1efffc81425a693e99b3c09d7ea4bf947255d8d4c38e2cf76f3a4d25";
+-    sha256 = "858fbff27235a392026b1d821ad815b587815c94fbb14312e2e64cc23766b9c3";
++    sha256 = "3cdb5fbae183db49ab1f1a90643d521aa060c93f90001cc99c19d8d15b7a3fb7";
    };
  
-   propagatedBuildInputs = [ more-itertools six ];
+   propagatedBuildInputs = [ cheroot portend routes six ];
