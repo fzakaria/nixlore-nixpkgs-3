@@ -1,76 +1,88 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python.pkgs.appnope: move expression
-Date: Sun, 22 Jul 2018 15:00:05 +0000
-Message-ID: <43972.patch.865ffc16ceab@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python.pkgs.audiotools: move expression
+Date: Sun, 22 Jul 2018 15:00:06 +0000
+Message-ID: <43972.patch.a5e1da3df123@nixpkgs.nixlore.dev>
 In-Reply-To: <43972@nixpkgs.nixlore.dev>
 References: <43972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/865ffc16ceab2c58badfaa63033234c696aa2b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/a5e1da3df1230308562e914a62858365bf8d435a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/appnope/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +--------------
- 2 files changed, 22 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/appnope/default.nix
+ .../python-modules/audiotools/default.nix     | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +--------------
+ 2 files changed, 29 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/audiotools/default.nix
 
-diff --git a/pkgs/development/python-modules/appnope/default.nix b/pkgs/development/python-modules/appnope/default.nix
+diff --git a/pkgs/development/python-modules/audiotools/default.nix b/pkgs/development/python-modules/audiotools/default.nix
 new file mode 100644
-index 000000000000..08f6fa529ca7
+index 000000000000..ee029726d1c6
 --- /dev/null
-+++ b/pkgs/development/python-modules/appnope/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/audiotools/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchurl
++, stdenv
++, darwin
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "appnope";
-+  version = "0.1.0";
++  pname = "audiotools";
++  version = "3.1.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "8b995ffe925347a2138d7ac0fe77155e4311a0ea6d6da4f5128fe4b3cbe5ed71";
++  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++    AudioToolbox
++    AudioUnit
++    CoreServices
++  ]);
++
++  src = fetchurl {
++    url = "https://github.com/tuffy/python-audio-tools/archive/v${version}.tar.gz";
++    sha256 = "0ymlxvqkqhzk4q088qwir3dq0zgwqlrrdfnq7f0iq97g05qshm2c";
 +  };
 +
 +  meta = {
-+    description = "Disable App Nap on macOS";
-+    homepage    = https://pypi.python.org/pypi/appnope;
-+    platforms   = lib.platforms.darwin;
-+    license     = lib.licenses.bsd3;
++    description = "Utilities and Python modules for handling audio";
++    homepage = "http://audiotools.sourceforge.net/";
++    license = lib.licenses.gpl2Plus;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3350fad20068..5b8639edce79 100644
+index 5b8639edce79..bd92733bdfaf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -571,22 +571,7 @@ in {
+@@ -634,27 +634,7 @@ in {
  
-   application = callPackage ../development/python-modules/application { };
+   audioread = callPackage ../development/python-modules/audioread { };
  
--  appnope = buildPythonPackage rec {
--    version = "0.1.0";
--    name = "appnope-${version}";
+-  audiotools = buildPythonPackage rec {
+-    name = "audiotools-${version}";
+-    version = "3.1.1";
+-
+-    buildInputs = optionals stdenv.isDarwin (with pkgs.darwin.apple_sdk.frameworks; [
+-      AudioToolbox
+-      AudioUnit
+-      CoreServices
+-    ]);
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/appnope/${name}.tar.gz";
--      sha256 = "8b995ffe925347a2138d7ac0fe77155e4311a0ea6d6da4f5128fe4b3cbe5ed71";
+-      url = "https://github.com/tuffy/python-audio-tools/archive/v${version}.tar.gz";
+-      sha256 = "0ymlxvqkqhzk4q088qwir3dq0zgwqlrrdfnq7f0iq97g05qshm2c";
 -    };
 -
 -    meta = {
--      description = "Disable App Nap on macOS";
--      homepage    = https://pypi.python.org/pypi/appnope;
--      platforms   = platforms.darwin;
--      license     = licenses.bsd3;
+-      description = "Utilities and Python modules for handling audio";
+-      homepage = "http://audiotools.sourceforge.net/";
+-      license = licenses.gpl2Plus;
 -    };
 -  };
-+  appnope = callPackage ../development/python-modules/appnope { };
++  audiotools = callPackage ../development/python-modules/audiotools { };
  
-   apsw = callPackage ../development/python-modules/apsw {};
+   autopep8 = callPackage ../development/python-modules/autopep8 { };
  
