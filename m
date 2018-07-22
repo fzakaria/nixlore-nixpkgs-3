@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python: dbf: 0.97.7 -> 0.97.11
-Date: Sun, 22 Jul 2018 14:38:22 +0000
-Message-ID: <43969.patch.71fbb014bdd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python: deprecation: 2.0.4 -> 2.0.5
+Date: Sun, 22 Jul 2018 14:38:23 +0000
+Message-ID: <43969.patch.163bbf9a5d25@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/71fbb014bdd0461c8069519552ac34b6e2c6ea9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/163bbf9a5d252df51e22573842df35cc803e22b4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dbf/default.nix | 4 ++--
+ pkgs/development/python-modules/deprecation/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbf/default.nix b/pkgs/development/python-modules/dbf/default.nix
-index 4ebb9a336908..5a27e2b746fd 100644
---- a/pkgs/development/python-modules/dbf/default.nix
-+++ b/pkgs/development/python-modules/dbf/default.nix
+diff --git a/pkgs/development/python-modules/deprecation/default.nix b/pkgs/development/python-modules/deprecation/default.nix
+index d1ec79210990..10e0d79dddf5 100644
+--- a/pkgs/development/python-modules/deprecation/default.nix
++++ b/pkgs/development/python-modules/deprecation/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-     pname = "dbf";
--    version = "0.97.7";
-+    version = "0.97.11";
+   pname = "deprecation";
+-  version = "2.0.4";
++  version = "2.0.5";
  
-     src = fetchPypi {
-       inherit pname version;
--      sha256 = "855800d12df87855096eeafc58f34c9092407e8faf197f48073e7bc2b1938de0";
-+      sha256 = "8aa5a73d8b140aa3c511a3b5b204a67d391962e90c66b380dd048fcae6ddbb68";
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2c259bfc0237f16bbe36cb32b6d81addd919b8f4bc7253738576816e82841b96";
++    sha256 = "cbe7d15006bc339709be5e02b14884ecc479639c1a3714a908de3a8ca13b5ca9";
+   };
  
-     propagatedBuildInputs = [ aenum ] ++ stdenv.lib.optional (pythonOlder "3.4") [ enum34 ];
+   propagatedBuildInputs = [ packaging ];
