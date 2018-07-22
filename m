@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python: hdbscan: 0.8.13 -> 0.8.15
-Date: Sun, 22 Jul 2018 15:01:10 +0000
-Message-ID: <43972.patch.0da1f197f702@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python: howdoi: 1.1.7 -> 1.1.13
+Date: Sun, 22 Jul 2018 15:01:11 +0000
+Message-ID: <43972.patch.89a4204af585@nixpkgs.nixlore.dev>
 In-Reply-To: <43972@nixpkgs.nixlore.dev>
 References: <43972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/0da1f197f702cbeb3796e21cbfb7a5fb68d1fdb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/89a4204af5856f266bf8a731c529538b8610c92c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hdbscan/default.nix | 4 ++--
+ pkgs/development/python-modules/howdoi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
-index 94b9861daa97..3c86563adac2 100644
---- a/pkgs/development/python-modules/hdbscan/default.nix
-+++ b/pkgs/development/python-modules/hdbscan/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/howdoi/default.nix b/pkgs/development/python-modules/howdoi/default.nix
+index a72338143a14..dc9c79781f11 100644
+--- a/pkgs/development/python-modules/howdoi/default.nix
++++ b/pkgs/development/python-modules/howdoi/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "hdbscan";
--  version = "0.8.13";
-+  version = "0.8.15";
+   pname = "howdoi";
+-  version = "1.1.7";
++  version = "1.1.13";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "31874db29375816688b5541287a051c9bd768f2499ccf1f6a4d88d266530e2a6";
-+    sha256 = "446f98e1ea622a39c1f396d839fa2b1c35db98234e373336de61c3bd6ffaec78";
+-    sha256 = "1dx9ms0b3z3bx02paj78cyi788d8l6cpd3jqbn3j88w736i4jknz";
++    sha256 = "96f5e057fd45a84379d77e46233165d95211e6b3ea869cb5c0df172aa322b566";
    };
  
-   checkInputs = [ nose ];
+   propagatedBuildInputs = [ six requests-cache pygments pyquery ];
