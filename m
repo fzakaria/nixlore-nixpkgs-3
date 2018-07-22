@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skarnet software: Rename attributes & split outputs
-Date: Sun, 22 Jul 2018 19:57:13 +0000
-Message-ID: <43980.c406892334@nixpkgs.nixlore.dev>
-In-Reply-To: <43980@nixpkgs.nixlore.dev>
-References: <43980@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Sun, 22 Jul 2018 19:58:37 +0000
+Message-ID: <43795.c406892414@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43980#issuecomment-406892334
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-406892414
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43980&attempt_id=f67957f5-5bd0-4942-87c9-e1fc9b4117ec)
+@nh2: In can confirm that in my CI build (which is derived from your code), I have `justStaticExecutables` set and once you do that then the build passes `--check` (since it doesn't generate any library code or interface files):
 
-Attempted: skalibs, s6-linux-utils, execline, s6-portable-utils, s6-dns, s6-networking, s6-rc, s6
+```bash
+$ nix-store --realise --check /nix/store/vr213i033l681p4is3c2l3729kacwfsf-dhall-1.16.1.drv
+...
+warning: rewriting hashes in '/nix/store/vhdpfa4dmi4n9j8pqfz61n1lrr7wcv62-dhall-1.16.1'; cross fingers
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/vhdpfa4dmi4n9j8pqfz61n1lrr7wcv62-dhall-1.16.1
+```
 
-Partial log (click to expand)
+```bash
+$ nix-store --realise --check /nix/store/s33rwklhbilijccdzgq9i5gbr60y0j1w-dhall-json-1.2.2.drv
+...
+warning: rewriting hashes in '/nix/store/h79vgw9d9dn4m3jicbnhs96gm90hhsdd-dhall-json-1.2.2'; cross fingers
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/h79vgw9d9dn4m3jicbnhs96gm90hhsdd-dhall-json-1.2.2
 ```
-patching script interpreter paths in /nix/store/1sgsdsln0xariggz6bwriskvxx6ksk91-s6-rc-0.3.0.0
-checking for references to /build in /nix/store/1sgsdsln0xariggz6bwriskvxx6ksk91-s6-rc-0.3.0.0...
-/nix/store/nrkm39r86iasgzxbp5g84x772wm4cwam-skalibs-2.6.0.1-lib
-/nix/store/qci2k3b8cslfl0q3saqpsvsh69b1cpld-s6-linux-utils-2.4.0.2-bin
-/nix/store/6pq3ryjsxy3lamvb1mj3476ni9p4qsj1-execline-2.3.0.3-bin
-/nix/store/5mjc8dn6mkq5wlykvq773798frqm38m1-s6-portable-utils-2.2.1.1-bin
-/nix/store/rsjmrbhjqp8vn37ph0yk798w0ihf5ckp-s6-dns-2.2.0.1-bin
-/nix/store/m4wj0prlq6nfz0an9j4w6cvczj37k7qs-s6-networking-2.3.0.2-bin
-/nix/store/drplvsgah9nswz2jf1l6fkrvif8dvzvm-s6-rc-0.3.0.0-bin
-/nix/store/c697ccyws0dhimq57kp45i05kd7hj6sc-s6-2.6.1.1
-```
+
+Relevant code here in case anybody wants to reproduce on their end:
+
+* https://github.com/dhall-lang/dhall-haskell/blob/8b61990d6e627725f74a7805d01968143cfe28ab/default.nix
+* https://github.com/dhall-lang/dhall-json/blob/fa277f47f62faed36385ad8b5a27688d9f830e32/default.nix
