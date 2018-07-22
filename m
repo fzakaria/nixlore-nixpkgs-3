@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python: billiard: 3.5.0.3 -> 3.5.0.4
-Date: Sun, 22 Jul 2018 15:00:26 +0000
-Message-ID: <43972.patch.7f19f1ea632f@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python: biopython: 1.71 -> 1.72
+Date: Sun, 22 Jul 2018 15:00:27 +0000
+Message-ID: <43972.patch.0692580f2728@nixpkgs.nixlore.dev>
 In-Reply-To: <43972@nixpkgs.nixlore.dev>
 References: <43972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/7f19f1ea632f4e017c3e55d01e6452ffa752774a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/0692580f272893d389e8f6279ee6fca33a95af40
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/billiard/default.nix | 4 ++--
+ pkgs/development/python-modules/biopython/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/billiard/default.nix b/pkgs/development/python-modules/billiard/default.nix
-index 6b21a1492bd1..42e38d0babe1 100644
---- a/pkgs/development/python-modules/billiard/default.nix
-+++ b/pkgs/development/python-modules/billiard/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/biopython/default.nix b/pkgs/development/python-modules/biopython/default.nix
+index 8229c1edce8a..39be67e6e51f 100644
+--- a/pkgs/development/python-modules/biopython/default.nix
++++ b/pkgs/development/python-modules/biopython/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "billiard";
--  version = "3.5.0.3";
-+  version = "3.5.0.4";
-   disabled = isPyPy;
+   pname = "biopython";
+-  version = "1.71";
++  version = "1.72";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1d7b22bdc47aa52841120fcd22a74ae4fc8c13e9d3935643098184f5788c3ce6";
-+    sha256 = "ed65448da5877b5558f19d2f7f11f8355ea76b3e63e1c0a6059f47cfae5f1c84";
+-    sha256 = "4f1770a29a5b18fcaca759bbc888083cdde2b301f073439ff640570d4a93e033";
++    sha256 = "ab6b492443adb90c66267b3d24d602ae69a93c68f4b9f135ba01cb06d36ce5a2";
    };
  
-   buildInputs = [ pytest case ];
+   propagatedBuildInputs = [ numpy ];
