@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python: idna-ssl: 1.0.1 -> 1.1.0
-Date: Sun, 22 Jul 2018 15:01:13 +0000
-Message-ID: <43972.patch.c75ddbfeeef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python: ipyparallel: 6.2.1 -> 6.2.2
+Date: Sun, 22 Jul 2018 15:01:14 +0000
+Message-ID: <43972.patch.63b5053447ce@nixpkgs.nixlore.dev>
 In-Reply-To: <43972@nixpkgs.nixlore.dev>
 References: <43972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/c75ddbfeeef5bd223edaa4c51785443e48375318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/63b5053447ce20b56e9ecac1bf1df4681576f0a6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/idna-ssl/default.nix | 4 ++--
+ pkgs/development/python-modules/ipyparallel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/idna-ssl/default.nix b/pkgs/development/python-modules/idna-ssl/default.nix
-index b324705a152f..a8a040d39e29 100644
---- a/pkgs/development/python-modules/idna-ssl/default.nix
-+++ b/pkgs/development/python-modules/idna-ssl/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/ipyparallel/default.nix b/pkgs/development/python-modules/ipyparallel/default.nix
+index 665d08980dca..a469ad468838 100644
+--- a/pkgs/development/python-modules/ipyparallel/default.nix
++++ b/pkgs/development/python-modules/ipyparallel/default.nix
+@@ -16,11 +16,11 @@
  
  buildPythonPackage rec {
-   pname = "idna-ssl";
--  version = "1.0.1";
-+  version = "1.1.0";
+   pname = "ipyparallel";
+-  version = "6.2.1";
++  version = "6.2.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1293f030bc608e9aa9cdee72aa93c1521bbb9c7698068c61c9ada6772162b979";
-+    sha256 = "a933e3bb13da54383f9e8f35dc4f9cb9eb9b3b78c6b36f311254d6d0d92c6c7c";
+-    sha256 = "9afb0001d6fa2eca9340e9daab5da021db05211987868f47ab5b305d701cb12d";
++    sha256 = "02b225966d5c20f12b1fba0b6b10aa5d352a6b492e075f137ff0ff6e95b9358e";
    };
  
-   propagatedBuildInputs = [ idna ];
+   buildInputs = [ nose ];
