@@ -1,28 +1,48 @@
 From: "snaar" <snaar@snaar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lesspipe: add missing dependency on 'file'
-Date: Sun, 22 Jul 2018 21:17:28 +0000
-Message-ID: <43985.patch.e0d5f644ac0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lesspipe: add dependency on ncurses; actually pull in deps and put them on path
+Date: Sun, 22 Jul 2018 21:17:29 +0000
+Message-ID: <43985.patch.c6bc77d30e39@nixpkgs.nixlore.dev>
 In-Reply-To: <43985@nixpkgs.nixlore.dev>
 References: <43985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43985/commits/e0d5f644ac0b63570f5aa989072e71312cadbb5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43985/commits/c6bc77d30e39cc345f36d0c33979819dcb305d2a
 X-GitHub-Login: snaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lesspipe/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/lesspipe/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/lesspipe/default.nix b/pkgs/tools/misc/lesspipe/default.nix
-index 46324f912c52..25c5e826648f 100644
+index 25c5e826648f..b3433be58292 100644
 --- a/pkgs/tools/misc/lesspipe/default.nix
 +++ b/pkgs/tools/misc/lesspipe/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, perl }:
-+{ stdenv, fetchFromGitHub, perl, file }:
+@@ -1,11 +1,12 @@
+-{ stdenv, fetchFromGitHub, perl, file }:
++{ stdenv, lib, fetchFromGitHub, makeWrapper, perl, file, ncurses }:
  
  stdenv.mkDerivation rec {
    name = "lesspipe-${version}";
+   version = "1.82";
+ 
+-  buildInputs = [ perl ];
++  buildInputs = [ makeWrapper perl ];
+   preConfigure = "patchShebangs .";
++  preFixupPhases = ["wrapWithDepsPhase"];
+ 
+   src = fetchFromGitHub {
+     owner = "wofr06";
+@@ -14,6 +15,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0vb7bpap8vy003ha10hc7hxl17y47sgdnrjpihgqxkn8k0bfqbbq";
+   };
+ 
++  wrapWithDepsPhase = ''
++    wrapProgram $out/bin/lesspipe.sh --prefix PATH ":" ${lib.makeBinPath [ file ncurses ]}
++  '';
++
+   meta = with stdenv.lib; {
+     description = "A preprocessor for less";
+     longDescription = ''
