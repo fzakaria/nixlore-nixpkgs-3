@@ -1,40 +1,20 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove default for openssl
-Date: Sun, 22 Jul 2018 20:08:47 +0000
-Message-ID: <43983.patch.322b2043f92b@nixpkgs.nixlore.dev>
-In-Reply-To: <43983@nixpkgs.nixlore.dev>
-References: <43983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Deprecate packageOverrides
+Date: Sun, 22 Jul 2018 20:10:41 +0000
+Message-ID: <43560.c406893271@nixpkgs.nixlore.dev>
+In-Reply-To: <43560@nixpkgs.nixlore.dev>
+References: <43560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43983/commits/322b2043f92b00a74246772349fd03c6c3513a15
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43560#issuecomment-406893271
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggested by matthewbauer review.
----
- pkgs/tools/misc/coreutils/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+One valid objection to overlays in general, voiced by @grahamc on IRC, summarised by me (see https://logs.nix.samueldr.com/nixos-chat/2018-07-16#1380939 for what he wrote himself):
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index d904cbcd449f..146b5b5110c1 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -1,6 +1,5 @@
- { stdenv, lib, buildPackages
--, autoreconfHook, texinfo, fetchurl, perl, xz, libiconv, gmp ? null
--, openssl ? null
-+, autoreconfHook, texinfo, fetchurl, perl, xz, libiconv, openssl, gmp ? null
- , hostPlatform, buildPlatform
- , aclSupport ? false, acl ? null
- , attrSupport ? false, attr ? null
-@@ -38,7 +37,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "info" ];
- 
-   nativeBuildInputs = [ perl xz.bin ];
--  configureFlags = optional (openssl != null) "--with-openssl"
-+  configureFlags = [ "--with-openssl" ]
-     ++ optional (singleBinary != false)
-       ("--enable-single-binary" + optionalString (isString singleBinary) "=${singleBinary}")
-     ++ optional hostPlatform.isSunOS "ac_cv_func_inotify_init=no"
+Overlays invariably work in the scope of all of nixpkgs, and can thus have wide-reaching, potentially undesirable effects. In addition, the composability encourages mixing and matching overlays from arbitrary sources, while an individually curated `packageOverrides` function forces a user to define what modifications are applied to nixpkgs more precisely.
+`</attempt-at-paraphrasing-graham>`
+
+Personally I think that in practice this isn't much of an issue — poor-quality overlays aren't *too* likely to become popular I suspect, and malicious individual packages can do just as much damage as a malicious overlay.
