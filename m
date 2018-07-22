@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Introduce "wrapCommand" builder
-Date: Sun, 22 Jul 2018 06:19:30 +0000
-Message-ID: <43074.rc204229236@nixpkgs.nixlore.dev>
-In-Reply-To: <43074.patch.808c1f48778e@nixpkgs.nixlore.dev>
-References: <43074@nixpkgs.nixlore.dev> <43074.patch.808c1f48778e@nixpkgs.nixlore.dev>
+Subject: Re: [meta][administrative] Create musl team, please? :D
+Date: Sun, 22 Jul 2018 13:01:06 +0000
+Message-ID: <43265.c406864951@nixpkgs.nixlore.dev>
+In-Reply-To: <43265@nixpkgs.nixlore.dev>
+References: <43265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43074#discussion_r204229236
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43265#issuecomment-406864951
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -206,20 +206,35 @@ rec {
-> [...]
->        # Pointless to do this on a remote machine.
->        preferLocalBuild = true;
->        allowSubstitutes = false;
->      }) ''
->        local -a args="($makeWrapperArgs)"
-> -      makeWrapper ${executable} $out/bin/${name} ''${args[@]}
-> -  '';
-> +      makeWrapper ${executable} $out ''${args[@]}
-
-Why not keep it in `/bin`?
+The point is to have a common mention?  In any case, I think the person with the rights will need a list of people to put into the team ;-)  (or is it just you?)
