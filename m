@@ -1,42 +1,31 @@
-From: "Jonathan Curran" <joncfoo@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustracer: 2.0.12 -> 2.0.14
-Date: Sun, 22 Jul 2018 02:50:25 +0000
-Message-ID: <43947.patch.979f10f70474@nixpkgs.nixlore.dev>
-In-Reply-To: <43947@nixpkgs.nixlore.dev>
-References: <43947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] closurecompiler: 20180610 -> 20180716
+Date: Sun, 22 Jul 2018 02:53:46 +0000
+Message-ID: <43945.c406837282@nixpkgs.nixlore.dev>
+In-Reply-To: <43945@nixpkgs.nixlore.dev>
+References: <43945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43947/commits/979f10f70474af32e62ea807ae077333a139267d
-X-GitHub-Login: joncfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43945#issuecomment-406837282
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/racer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43945&attempt_id=6bf50318-a658-4888-97f8-e328ebebd5b9)
 
-diff --git a/pkgs/development/tools/rust/racer/default.nix b/pkgs/development/tools/rust/racer/default.nix
-index 77ab75d1446c..7be1a9777c02 100644
---- a/pkgs/development/tools/rust/racer/default.nix
-+++ b/pkgs/development/tools/rust/racer/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   name = "racer-${version}";
--  version = "2.0.12";
-+  version = "2.0.14";
- 
-   src = fetchFromGitHub {
-     owner = "racer-rust";
-     repo = "racer";
-     rev = version;
--    sha256 = "0y1xlpjr8y8gsmmrjlykx4vwzf8akk42g35kg3kc419ry4fli945";
-+    sha256 = "0kgax74qa09axq7b175ph3psprgidwgsml83wm1qwdq16gpxiaif";
-   };
- 
--  cargoSha256 = "1h3jv4hajdv6k309kjr6b6298kxmd0faw081i3788sl794k9mp0j";
-+  cargoSha256 = "1j3fviimdxn6xa75z0l9wkgdnznp8q20jjs42mql6ql782dga5lk";
- 
-   # rustup is required for test
-   buildInputs = [ makeWrapper rustup ];
+Attempted: closurecompiler
+
+Partial log (click to expand)
+```
+configuring
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+strip is /nix/store/8axizw5mf6dx7wip65nbkyrmlkhmjhc5-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/myg7fvbwr5n3ygna012ykd3336pc4hj7-closure-compiler-20180716/bin
+patching script interpreter paths in /nix/store/myg7fvbwr5n3ygna012ykd3336pc4hj7-closure-compiler-20180716
+/nix/store/myg7fvbwr5n3ygna012ykd3336pc4hj7-closure-compiler-20180716
+```
