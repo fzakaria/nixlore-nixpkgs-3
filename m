@@ -1,15 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.doctest-discover: Disable tests
-Date: Sun, 22 Jul 2018 13:46:24 +0000
-Message-ID: <43959.c406867939@nixpkgs.nixlore.dev>
-In-Reply-To: <43959@nixpkgs.nixlore.dev>
-References: <43959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.labltk: init at 8.06
+Date: Sun, 22 Jul 2018 14:14:16 +0000
+Message-ID: <43963.rc204241713@nixpkgs.nixlore.dev>
+In-Reply-To: <43963.patch.6a45638291d8@nixpkgs.nixlore.dev>
+References: <43963@nixpkgs.nixlore.dev> <43963.patch.6a45638291d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43959#issuecomment-406867939
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43963#discussion_r204241713
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Process question: How do we remind ourselves to remove this again once upstream has patched the problem?
+> diff --git a/pkgs/development/ocaml-modules/labltk/default.nix b/pkgs/development/ocaml-modules/labltk/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  createFindlibDestdir = true;
+> +
+> +  postInstall = ''
+> +    mkdir -p $OCAMLFIND_DESTDIR/stublibs
+> +    mv $OCAMLFIND_DESTDIR/labltk/dlllabltk.so $OCAMLFIND_DESTDIR/stublibs/
+> +  '';
+> +
+> +  meta = {
+
+Mind adding yourself as a maintainer=?
