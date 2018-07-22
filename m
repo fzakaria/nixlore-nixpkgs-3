@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python: python-can: 2.1.0 -> 2.2.1
-Date: Sun, 22 Jul 2018 14:38:08 +0000
-Message-ID: <43969.patch.a641e101e2c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python: cement: 2.10.2 -> 2.10.12
+Date: Sun, 22 Jul 2018 14:38:09 +0000
+Message-ID: <43969.patch.b23376ea84c7@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/a641e101e2c72e08e22dde8d56a0cac3244846a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/b23376ea84c721685c9b68e514c4e55b03685d49
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/can/default.nix | 4 ++--
+ pkgs/development/python-modules/cement/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
-index f85f80ea2399..1ca4cee347ca 100644
---- a/pkgs/development/python-modules/can/default.nix
-+++ b/pkgs/development/python-modules/can/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/cement/default.nix b/pkgs/development/python-modules/cement/default.nix
+index 36cc20e027bb..9b744957540f 100644
+--- a/pkgs/development/python-modules/cement/default.nix
++++ b/pkgs/development/python-modules/cement/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "python-can";
--  version = "2.1.0";
-+  version = "2.2.1";
+   pname = "cement";
+-  version = "2.10.2";
++  version = "2.10.12";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4a5c01dd67feeda35f88e6c12ea14ac8cabd426b9be0cc5f9fd083fe90a9dbfc";
-+    sha256 = "b5e93b2ee32bdd597d9d908afe5171c402a04c9678ba47b60f33506738b1375b";
+-    sha256 = "d50c5980bf3e2456e515178ba097d16e36be0fbcab7811a60589d22f45b64f55";
++    sha256 = "58efb4eacd9ec977ce797a364a13851de6e42392bbde5287d44294f06c5a2f70";
    };
  
-   propagatedBuildInputs = [ pyserial ];
+   # Disable test tests since they depend on a memcached server running on
