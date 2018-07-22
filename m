@@ -1,15 +1,30 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-staging: a release set for the staging branch
-Date: Sun, 22 Jul 2018 19:35:58 +0000
-Message-ID: <43618.c406891004@nixpkgs.nixlore.dev>
-In-Reply-To: <43618@nixpkgs.nixlore.dev>
-References: <43618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yakuake: fix meta
+Date: Sun, 22 Jul 2018 19:47:59 +0000
+Message-ID: <43979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43618#issuecomment-406891004
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43979
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid https://github.com/NixOS/nixpkgs/commit/6c72782d364149c7cfea1ea69fdbc1133acc80b5#commitcomment-29793883 in the future we might include some nixos tests?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43979
+base-commit: bb3986a5fcb34f4ddb87fe88be44dea9a76283c0
