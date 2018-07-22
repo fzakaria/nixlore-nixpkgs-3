@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python: numba: 0.38.1 -> 0.39.0
-Date: Sun, 22 Jul 2018 15:01:42 +0000
-Message-ID: <43972.patch.8c02abd20824@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python: numexpr: 2.6.5 -> 2.6.6
+Date: Sun, 22 Jul 2018 15:01:43 +0000
+Message-ID: <43972.patch.dc92b5d4fe74@nixpkgs.nixlore.dev>
 In-Reply-To: <43972@nixpkgs.nixlore.dev>
 References: <43972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/8c02abd208241edb01e44f2f5c8cb46f98a5cf12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/dc92b5d4fe746d28f46495fdc482770ddb9203fb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numba/default.nix | 4 ++--
+ pkgs/development/python-modules/numexpr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-index 33d044c41aa0..48ca5a80addf 100644
---- a/pkgs/development/python-modules/numba/default.nix
-+++ b/pkgs/development/python-modules/numba/default.nix
-@@ -14,12 +14,12 @@
- }:
+diff --git a/pkgs/development/python-modules/numexpr/default.nix b/pkgs/development/python-modules/numexpr/default.nix
+index 8ba4e0061fa3..09f6c6636c1a 100644
+--- a/pkgs/development/python-modules/numexpr/default.nix
++++ b/pkgs/development/python-modules/numexpr/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
--  version = "0.38.1";
-+  version = "0.39.0";
-   pname = "numba";
+   pname = "numexpr";
+-  version = "2.6.5";
++  version = "2.6.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "48fb76b8dcde868d6426c7c7836b76a0b2b20861547770c27b6307f712c09bc5";
-+    sha256 = "07749d1ddac8c4c0ce8b22bf3dec52ef2fd4922174c71447126807f5f8dc2bae";
+-    sha256 = "f8ad8014085628eab91bc82fb9d10cf9ab8e04ede4884e4a1061445d395b36bb";
++    sha256 = "97c1f7fa409439ae933494014cd41d43de84cfe6c98b7f93392f94d54de1b453";
    };
  
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+   propagatedBuildInputs = [ numpy ];
