@@ -1,36 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python.pkgs.pyyaml: 3.12 -> 3.13
-Date: Sun, 22 Jul 2018 15:00:11 +0000
-Message-ID: <43972.patch.130d8035f559@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python.pkgs.sip: 4.19.6 -> 4.19.8
+Date: Sun, 22 Jul 2018 15:00:12 +0000
+Message-ID: <43972.patch.fb7b8948f4c2@nixpkgs.nixlore.dev>
 In-Reply-To: <43972@nixpkgs.nixlore.dev>
 References: <43972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/130d8035f5591ddd9db770101aa3402420598a2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972/commits/fb7b8948f4c2551cdfbac23cbe92a6f1ba5d5b36
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyyaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sip/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
-index a4918bf352dc..e66ca0df5b91 100644
---- a/pkgs/development/python-modules/pyyaml/default.nix
-+++ b/pkgs/development/python-modules/pyyaml/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+index 0503e2ef04fe..bfca2a6f6982 100644
+--- a/pkgs/development/python-modules/sip/default.nix
++++ b/pkgs/development/python-modules/sip/default.nix
+@@ -1,13 +1,15 @@
+ { lib, fetchurl, buildPythonPackage, python, isPyPy }:
  
- buildPythonPackage rec {
-   pname = "PyYAML";
--  version = "3.12";
-+  version = "3.13";
+-if isPyPy then throw "sip not supported for interpreter ${python.executable}" else buildPythonPackage rec {
++buildPythonPackage rec {
+   pname = "sip";
+-  version = "4.19.6";
++  version = "4.19.8";
+   format = "other";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "592766c6303207a20efc445587778322d7f73b161bd994f227adaa341ba212ab";
-+    sha256 = "3ef3092145e9b70e3ddd2c7ad59bdd0252a94dfe3949721633e41344de00a6bf";
++  disabled = isPyPy;
++
+   src = fetchurl {
+     url = "mirror://sourceforge/pyqt/sip/${pname}-${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0nlj0zbvmzliyhhspqwf2bjvcnpq4agx4s47php7ishv32p2gnlx";
++    sha256 = "1g4pq9vj753r2s061jc4y9ydzgb48ibhc9bdvmb8mlyllwp7mbvy";
    };
  
-   propagatedBuildInputs = [ libyaml ];
+   configurePhase = ''
