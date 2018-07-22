@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] facter: 3.11.2 -> 3.11.3
-Date: Sun, 22 Jul 2018 02:36:29 +0000
-Message-ID: <43944.c406836780@nixpkgs.nixlore.dev>
-In-Reply-To: <43944@nixpkgs.nixlore.dev>
-References: <43944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
+Date: Sun, 22 Jul 2018 02:39:23 +0000
+Message-ID: <43833.c406836859@nixpkgs.nixlore.dev>
+In-Reply-To: <43833@nixpkgs.nixlore.dev>
+References: <43833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43944#issuecomment-406836780
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-406836859
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43944&attempt_id=34b0116f-f408-436e-ba27-771958243c19)
+FWIW these days I do the vast majority of musl-based work using musl-native, it makes it a lot simpler to separate out what's because of using musl vs what's a cross-compilation problem.
 
-Attempted: facter
+I'd love to have many more tests for all of this-- honestly I probably would have introduced quite a bit of testing for these things but I was concerned about it not being the preferred use of the shared builder resources.  Especially because the magic of Nix makes it all too easy to generate tests for the cross-product of every option :D :P.  This was one of the concerns folks rightfully expressed on the musl RFC/discussion.
 
-Partial log (click to expand)
-```
-In file included from /build/source/lib/inc/internal/detectors/nspawn_detector.hpp:3:0,
-                 from /build/source/lib/src/detectors/nspawn_detector.cc:1:
-/build/source/lib/inc/whereami/result.hpp:61:45: warning: dynamic exception specifications are deprecated in C++11 [-Wdeprecated]
-         T get(std::string const& key) const throw(boost::bad_get)
-                                             ^~~~~
-make[1]: *** [CMakeFiles/Makefile2:159: lib/CMakeFiles/libprojectsrc.dir/all] Error 2
-make: *** [Makefile:141: all] Error 2
-builder for '/nix/store/sa412qhvm49rfqxapdvgr58az6c46vnb-libwhereami-0.2.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/0dsjkhnx7jahdw9qx58mxs3i27mallpw-facter-3.11.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/0dsjkhnx7jahdw9qx58mxs3i27mallpw-facter-3.11.3.drv' failed
-```
+A targeted test-case for this shouldn't be hard-- I think what's holding things back there is largely a consensus on the testing proposal (proposals?) that have been given lots of love but held back for various reasons.  That is to say, I think a number of people would love to add tests for this and many other things but we need
+a) structure! Where are they put, who maintains the testing infra (fighting constant redesign and providing a clear vision/answer for what/how/why)
+b) decision/statement on how resources can/should be committed to these sorts of builds/testing.
+
+Just some thoughts :).
