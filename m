@@ -1,84 +1,31 @@
-From: "snaar" <snaar@snaar.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lesspipe: fix paths via patch and substitution
-Date: Sun, 22 Jul 2018 21:17:30 +0000
-Message-ID: <43985.patch.93207805b8e1@nixpkgs.nixlore.dev>
-In-Reply-To: <43985@nixpkgs.nixlore.dev>
-References: <43985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: 0.28.2 -> 0.29.0
+Date: Sun, 22 Jul 2018 21:20:48 +0000
+Message-ID: <43977.c406897621@nixpkgs.nixlore.dev>
+In-Reply-To: <43977@nixpkgs.nixlore.dev>
+References: <43977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43985/commits/93207805b8e1332f45d49e94010a4d5803166c6e
-X-GitHub-Login: snaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43977#issuecomment-406897621
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lesspipe/default.nix     | 15 +++++++++------
- pkgs/tools/misc/lesspipe/fix-paths.patch | 22 ++++++++++++++++++++++
- 2 files changed, 31 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/tools/misc/lesspipe/fix-paths.patch
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43977&attempt_id=a8eb7461-8a1c-481d-89bb-06aefbe0208c)
 
-diff --git a/pkgs/tools/misc/lesspipe/default.nix b/pkgs/tools/misc/lesspipe/default.nix
-index b3433be58292..d5352ec26dcd 100644
---- a/pkgs/tools/misc/lesspipe/default.nix
-+++ b/pkgs/tools/misc/lesspipe/default.nix
-@@ -1,12 +1,11 @@
--{ stdenv, lib, fetchFromGitHub, makeWrapper, perl, file, ncurses }:
-+{ stdenv, fetchFromGitHub, substituteAll, perl, file, ncurses }:
- 
- stdenv.mkDerivation rec {
-   name = "lesspipe-${version}";
-   version = "1.82";
- 
--  buildInputs = [ makeWrapper perl ];
-+  buildInputs = [ perl ];
-   preConfigure = "patchShebangs .";
--  preFixupPhases = ["wrapWithDepsPhase"];
- 
-   src = fetchFromGitHub {
-     owner = "wofr06";
-@@ -15,9 +14,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0vb7bpap8vy003ha10hc7hxl17y47sgdnrjpihgqxkn8k0bfqbbq";
-   };
- 
--  wrapWithDepsPhase = ''
--    wrapProgram $out/bin/lesspipe.sh --prefix PATH ":" ${lib.makeBinPath [ file ncurses ]}
--  '';
-+  patches = [
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      file = "${file}/bin/file";
-+      tput = "${ncurses}/bin/tput";
-+    })
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "A preprocessor for less";
-diff --git a/pkgs/tools/misc/lesspipe/fix-paths.patch b/pkgs/tools/misc/lesspipe/fix-paths.patch
-new file mode 100644
-index 000000000000..1bffcf53c827
---- /dev/null
-+++ b/pkgs/tools/misc/lesspipe/fix-paths.patch
-@@ -0,0 +1,22 @@
-+--- a/lesspipe.sh.in
-++++ b/lesspipe.sh.in
-+@@ -48,8 +48,8 @@ if [[ "$LESS_ADVANCED_PREPROCESSOR" = '' ]]; then
-+ fi
-+ 
-+ filecmd() {
-+-  file -L -s "$@"
-+-  file -L -s -i "$@" 2> /dev/null | sed -n 's/.*charset=/;/p' | tr a-z A-Z
-++  @file@ -L -s "$@"
-++  @file@ -L -s -i "$@" 2> /dev/null | sed -n 's/.*charset=/;/p' | tr a-z A-Z
-+ }
-+ 
-+ sep=:						# file name separator
-+@@ -546,7 +546,7 @@ isfinal() {
-+ 
-+   # color requires -r or -R when calling less
-+   typeset COLOR
-+-  if [[ $(tput colors) -ge 8 && ("$LESS" = *-*r* || "$LESS" = *-*R*) ]]; then
-++  if [[ $(@tput@ colors) -ge 8 && ("$LESS" = *-*r* || "$LESS" = *-*R*) ]]; then
-+     COLOR="--color=always"
-+   fi
-+ 
+Attempted: mpv
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5r7840v3nnqb6w32hwgla4dykagbl1wd-mpv-0.29.0
+shrinking /nix/store/5r7840v3nnqb6w32hwgla4dykagbl1wd-mpv-0.29.0/lib/libmpv.so.1.101.0
+shrinking /nix/store/5r7840v3nnqb6w32hwgla4dykagbl1wd-mpv-0.29.0/bin/.mpv-wrapped
+gzipping man pages under /nix/store/5r7840v3nnqb6w32hwgla4dykagbl1wd-mpv-0.29.0/share/man/
+strip is /nix/store/h0nc84ybvb8g724fwysvcghh1675wjli-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5r7840v3nnqb6w32hwgla4dykagbl1wd-mpv-0.29.0/lib  /nix/store/5r7840v3nnqb6w32hwgla4dykagbl1wd-mpv-0.29.0/bin
+patching script interpreter paths in /nix/store/5r7840v3nnqb6w32hwgla4dykagbl1wd-mpv-0.29.0
+checking for references to /build in /nix/store/5r7840v3nnqb6w32hwgla4dykagbl1wd-mpv-0.29.0...
+/nix/store/5r7840v3nnqb6w32hwgla4dykagbl1wd-mpv-0.29.0
+```
