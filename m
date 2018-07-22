@@ -1,47 +1,29 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mupdf: fix on darwin
-Date: Sun, 22 Jul 2018 23:31:55 +0000
-Message-ID: <43988.patch.95fccf9acaa8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: fix on darwin
+Date: Sun, 22 Jul 2018 23:43:20 +0000
+Message-ID: <43988.c406906369@nixpkgs.nixlore.dev>
 In-Reply-To: <43988@nixpkgs.nixlore.dev>
 References: <43988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43988/commits/95fccf9acaa8b89852a985ef23933b253f0de011
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43988#issuecomment-406906369
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mupdf/darwin.patch | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43988&attempt_id=944350c0-edd9-447a-88f0-058759ca2485)
 
-diff --git a/pkgs/applications/misc/mupdf/darwin.patch b/pkgs/applications/misc/mupdf/darwin.patch
-index e0c7d6a7a676..7466fc2ca62b 100644
---- a/pkgs/applications/misc/mupdf/darwin.patch
-+++ b/pkgs/applications/misc/mupdf/darwin.patch
-@@ -21,7 +21,7 @@ diff --git a/Makerules b/Makerules
- -SYS_GLUT_CFLAGS :=
- -SYS_GLUT_LIBS := -lglut -lGL
- -
-- ifeq "$(shell pkg-config --exists 'libcrypto <= 1.0.1t' && echo yes)" "yes"
-+ ifeq "$(shell pkg-config --exists 'libcrypto >= 1.1.0' && echo yes)" "yes"
-  HAVE_LIBCRYPTO := yes
-  SYS_LIBCRYPTO_CFLAGS := -DHAVE_LIBCRYPTO $(shell pkg-config --cflags libcrypto)
- @@ -113,7 +101,7 @@ SYS_CURL_CFLAGS += $(shell pkg-config --cflags openssl)
-@@ -33,3 +33,15 @@ diff --git a/Makerules b/Makerules
-  
-  ifeq "$(shell pkg-config --exists x11 xext && echo yes)" "yes"
-  HAVE_X11 := yes
-+diff --git a/platform/gl/gl-main.c b/platform/gl/gl-main.c
-+index d58f7ba..808af18 100644
-+--- a/platform/gl/gl-main.c
-++++ b/platform/gl/gl-main.c
-+@@ -16,6 +16,7 @@ void glutExit(void) {}
-+ void glutMouseWheelFunc(void *fn) {}
-+ void glutInitErrorFunc(void *fn) {}
-+ void glutInitWarningFunc(void *fn) {}
-++#define glutSetOption(X,Y)
-+ #endif
-+ 
-+ enum
+Attempted: mupdf
+
+Partial log (click to expand)
+```
+these paths will be fetched (19.89 MiB download, 44.15 MiB unpacked):
+  /nix/store/4bb1zfnjfbz0xw9bnbaszdy7hgj2wycs-jbig2dec-0.14
+  /nix/store/z1n0nwrrnf75k87gjczc8qxagd7k3ry9-mupdf-1.13.0
+  /nix/store/zq1kc8h9y8qzvpyr722wlxym3m1fmdn1-mupdf-1.13.0-bin
+copying path '/nix/store/4bb1zfnjfbz0xw9bnbaszdy7hgj2wycs-jbig2dec-0.14' from 'https://cache.nixos.org'...
+copying path '/nix/store/z1n0nwrrnf75k87gjczc8qxagd7k3ry9-mupdf-1.13.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/zq1kc8h9y8qzvpyr722wlxym3m1fmdn1-mupdf-1.13.0-bin' from 'https://cache.nixos.org'...
+/nix/store/zq1kc8h9y8qzvpyr722wlxym3m1fmdn1-mupdf-1.13.0-bin
+```
