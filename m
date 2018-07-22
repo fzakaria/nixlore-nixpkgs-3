@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python: mozinfo: 0.9 -> 0.10
-Date: Sun, 22 Jul 2018 14:39:11 +0000
-Message-ID: <43969.patch.5e4be57111e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python: mozlog: 3.7 -> 3.8
+Date: Sun, 22 Jul 2018 14:39:12 +0000
+Message-ID: <43969.patch.0fbedda20be2@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/5e4be57111e834ee85505a0866f02d52474ac9ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/0fbedda20be2b5724e2853e65437d083dee837da
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/marionette-harness/mozinfo.nix | 4 ++--
+ pkgs/development/python-modules/marionette-harness/mozlog.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marionette-harness/mozinfo.nix b/pkgs/development/python-modules/marionette-harness/mozinfo.nix
-index 1515c050a3f0..d44dc108ff3d 100644
---- a/pkgs/development/python-modules/marionette-harness/mozinfo.nix
-+++ b/pkgs/development/python-modules/marionette-harness/mozinfo.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/marionette-harness/mozlog.nix b/pkgs/development/python-modules/marionette-harness/mozlog.nix
+index bc4b9e914653..ce24fd48dd4b 100644
+--- a/pkgs/development/python-modules/marionette-harness/mozlog.nix
++++ b/pkgs/development/python-modules/marionette-harness/mozlog.nix
+@@ -10,13 +10,13 @@
  
  buildPythonPackage rec {
-   pname = "mozinfo";
--  version = "0.9";
-+  version = "0.10";
+   pname = "mozlog";
+-  version = "3.7";
++  version = "3.8";
+ 
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1jwhnhbj7xipwh33wf7m12pw5g662dpr1chkp6p2fmy0mwpn2y4z";
-+    sha256 = "dcd53a1b1793340418e1ae42bf300e3e56d8f12047972378c6f9318b220b1023";
+-    sha256 = "414141131c4f5e7242e69a939d2b74f4ed8dbac12bef93eee4e7125cd1a131e9";
++    sha256 = "af3a3252bc58f8642a641601ba59096c22e4aa49cdc1ed4b0df2314f4f027f0d";
    };
  
-   disabled = isPy3k;
+   propagatedBuildInputs = [ blessings mozterm six ];
