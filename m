@@ -1,29 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.labltk: add meta.maintainers
-Date: Sun, 22 Jul 2018 10:03:07 +0000
-Message-ID: <43963.patch.6a45638291d8@nixpkgs.nixlore.dev>
-In-Reply-To: <43963@nixpkgs.nixlore.dev>
-References: <43963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: 0.73.2 -> 0.74.0
+Date: Sun, 22 Jul 2018 10:10:20 +0000
+Message-ID: <43964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43963/commits/6a45638291d8772371227f772b78d6fbaf52e7a4
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43964
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/labltk/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/labltk/default.nix b/pkgs/development/ocaml-modules/labltk/default.nix
-index cfac28c5cf09..10555771feef 100644
---- a/pkgs/development/ocaml-modules/labltk/default.nix
-+++ b/pkgs/development/ocaml-modules/labltk/default.nix
-@@ -52,5 +52,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://labltk.forge.ocamlcore.org/";
-     license = stdenv.lib.licenses.lgpl21;
-     inherit (ocaml.meta) platforms;
-+    maintainers = [ stdenv.lib.maintainers.vbgl ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) **Test fails because `extra-utils` fails to build**
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @peterhoeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43964
+base-commit: 3a0c4a8bf8282d1e9e959780de6fcca936ee9f44
