@@ -1,21 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Openssl in coreutils makes *sum programs much faster (RFC)
-Date: Sun, 22 Jul 2018 23:20:42 +0000
-Message-ID: <43983.rc204258773@nixpkgs.nixlore.dev>
-In-Reply-To: <43983.patch.322b2043f92b@nixpkgs.nixlore.dev>
-References: <43983@nixpkgs.nixlore.dev> <43983.patch.322b2043f92b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mupdf: fix on darwin
+Date: Sun, 22 Jul 2018 23:31:54 +0000
+Message-ID: <43988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43983#discussion_r204258773
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43988
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -1,5 +1,6 @@
->  { stdenv, lib, buildPackages
->  , autoreconfHook, texinfo, fetchurl, perl, xz, libiconv, gmp ? null
-> +, openssl ? null
+###### Motivation for this change
 
-You shouldn't need the default. openssl will always be defined in a callPackage.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The fix for non-freglut is from upstream: http://git.ghostscript.com/?p=mupdf.git;a=blob;f=platform/gl/gl-ui.c;h=7ce94500922f5b8158fba2db484fb13a202fb272;hb=HEAD
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43988
+base-commit: 18d0ed20e8a7a99fcbf05ce79439c00238ee1d44
