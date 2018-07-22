@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme-sh: 2.7.8 -> 2.7.9
-Date: Sun, 22 Jul 2018 04:03:49 +0000
-Message-ID: <43951.c406839484@nixpkgs.nixlore.dev>
-In-Reply-To: <43951@nixpkgs.nixlore.dev>
-References: <43951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batctl: 2018.1 -> 2018.2
+Date: Sun, 22 Jul 2018 04:05:25 +0000
+Message-ID: <43952.c406839532@nixpkgs.nixlore.dev>
+In-Reply-To: <43952@nixpkgs.nixlore.dev>
+References: <43952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43951#issuecomment-406839484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43952#issuecomment-406839532
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43951&attempt_id=c27729be-42d8-4487-b93d-8e1690ac428b)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43952&attempt_id=246e1d0b-56cd-4103-918f-82387d9eb128)
 
-Attempted: acme-sh
+The following builds were skipped because they don't evaluate on x86_64-darwin: batctl
 
 Partial log (click to expand)
 ```
-/nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9/libexec/dnsapi/dns_da.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/sh"
-/nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9/libexec/dnsapi/dns_lexicon.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/sh"
-/nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9/libexec/dnsapi/dns_namesilo.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/sh"
-/nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9/libexec/dnsapi/dns_vscale.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/sh"
-/nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9/libexec/dnsapi/dns_do.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/sh"
-/nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9/libexec/dnsapi/dns_myapi.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/sh"
-/nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9/libexec/dnsapi/dns_dp.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/sh"
-/nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9/libexec/acme.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/z9qg7lpkrajdnlgw5pxp9yx984prl1fi-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9...
-/nix/store/c8fgg86m331qvdxihly2zsm8v40flcnh-acme.sh-2.7.9
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
