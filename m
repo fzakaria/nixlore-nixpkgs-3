@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages: bigstringaf init; angstrom update; httpaf init
-Date: Sun, 22 Jul 2018 07:31:02 +0000
-Message-ID: <43958.c406847166@nixpkgs.nixlore.dev>
-In-Reply-To: <43958@nixpkgs.nixlore.dev>
-References: <43958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gptfdisk: 1.0.3 -> 1.0.4
+Date: Sun, 22 Jul 2018 07:35:16 +0000
+Message-ID: <43960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43958#issuecomment-406847166
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43960
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43958&attempt_id=1717d5b7-5a36-42a8-817a-6fdce36c0b30)
+###### Things done
 
-Attempted: ocamlPackages.httpaf
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-Processing file httpaf.install as httpaf.
-post-installation fixup
-moving /nix/store/2ixcyxzcjavkg942i8d4pgqba4zrsi7m-ocaml4.06.1-httpaf-0.4.1/doc to /nix/store/2ixcyxzcjavkg942i8d4pgqba4zrsi7m-ocaml4.06.1-httpaf-0.4.1/share/doc
-shrinking RPATHs of ELF executables and libraries in /nix/store/2ixcyxzcjavkg942i8d4pgqba4zrsi7m-ocaml4.06.1-httpaf-0.4.1
-shrinking /nix/store/2ixcyxzcjavkg942i8d4pgqba4zrsi7m-ocaml4.06.1-httpaf-0.4.1/lib/ocaml/4.06.1/site-lib/httpaf/httpaf.cmxs
-strip is /nix/store/7iyn7gn33i7xxjgmwf25k20246y6nd9d-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2ixcyxzcjavkg942i8d4pgqba4zrsi7m-ocaml4.06.1-httpaf-0.4.1/lib
-patching script interpreter paths in /nix/store/2ixcyxzcjavkg942i8d4pgqba4zrsi7m-ocaml4.06.1-httpaf-0.4.1
-checking for references to /build in /nix/store/2ixcyxzcjavkg942i8d4pgqba4zrsi7m-ocaml4.06.1-httpaf-0.4.1...
-/nix/store/2ixcyxzcjavkg942i8d4pgqba4zrsi7m-ocaml4.06.1-httpaf-0.4.1
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/43960
+base-commit: b21994d4ac9c2c8d372bf011668401ee31972c0b
