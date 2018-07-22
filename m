@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python: logilab-common: 1.4.1 -> 1.4.2
-Date: Sun, 22 Jul 2018 14:39:08 +0000
-Message-ID: <43969.patch.dd72a03c5daa@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python: lxml: 4.2.1 -> 4.2.3
+Date: Sun, 22 Jul 2018 14:39:09 +0000
+Message-ID: <43969.patch.eae9e93f0a9f@nixpkgs.nixlore.dev>
 In-Reply-To: <43969@nixpkgs.nixlore.dev>
 References: <43969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/dd72a03c5daa352726e4abb85fc9263d98e69645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43969/commits/eae9e93f0a9f5eccb21552d38aa07d6e37a95e9c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/logilab/common.nix | 4 ++--
+ pkgs/development/python-modules/lxml/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/logilab/common.nix b/pkgs/development/python-modules/logilab/common.nix
-index 6d3b81488b95..9f932b81e7ab 100644
---- a/pkgs/development/python-modules/logilab/common.nix
-+++ b/pkgs/development/python-modules/logilab/common.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
+index 8b321b911ccd..8589e47be210 100644
+--- a/pkgs/development/python-modules/lxml/default.nix
++++ b/pkgs/development/python-modules/lxml/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "logilab-common";
--  version = "1.4.1";
-+  version = "1.4.2";
+   pname = "lxml";
+-  version = "4.2.1";
++  version = "4.2.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "02in5555iak50gzn35bnnha9s85idmh0wwxaxz13v81z5krn077d";
-+    sha256 = "cdda9ed0deca7c68f87f7a404ad742e47aaa1ca5956d12988236a5ec3bda13a0";
+-    sha256 = "e2629cdbcad82b83922a3488937632a4983ecc0fed3e5cfbf430d069382eeb9b";
++    sha256 = "622f7e40faef13d232fb52003661f2764ce6cdef3edb0a59af7c1559e4cc36d1";
    };
  
-   propagatedBuildInputs = [ unittest2 six ];
+   buildInputs = [ libxml2 libxslt ];
