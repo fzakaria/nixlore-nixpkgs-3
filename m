@@ -1,17 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: 7.2.7 -> 7.2.8
-Date: Mon, 23 Jul 2018 08:32:32 +0000
-Message-ID: <43740.r139376797@nixpkgs.nixlore.dev>
-In-Reply-To: <43740@nixpkgs.nixlore.dev>
-References: <43740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: fix module and corresponding test
+Date: Mon, 23 Jul 2018 08:46:53 +0000
+Message-ID: <43844.c406985230@nixpkgs.nixlore.dev>
+In-Reply-To: <43844@nixpkgs.nixlore.dev>
+References: <43844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43740#pullrequestreview-139376797
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43844#issuecomment-406985230
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: etu <etu@users.noreply.github.com>
+@GrahamcOfBorg test gitlab
