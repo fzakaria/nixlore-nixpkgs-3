@@ -1,39 +1,31 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gitea: 1.4.2 -> 1.4.3
-Date: Mon, 23 Jul 2018 10:46:00 +0000
-Message-ID: <44005.patch.e850302491d4@nixpkgs.nixlore.dev>
-In-Reply-To: <44005@nixpkgs.nixlore.dev>
-References: <44005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singular: 4.1.1p1 -> 4.1.1p2
+Date: Mon, 23 Jul 2018 10:46:04 +0000
+Message-ID: <43853.c407016461@nixpkgs.nixlore.dev>
+In-Reply-To: <43853@nixpkgs.nixlore.dev>
+References: <43853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44005/commits/e850302491d42db75c5ae3eeef73ea34746ca804
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43853#issuecomment-407016461
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b695a73538b0af67b7ebd886f98f7d9e3686576)
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43853&attempt_id=9a81b326-d8fb-450f-a744-d8c7436a32a0)
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 917deac6daa3..a36128ca0da5 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   name = "gitea-${version}";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "15iqvfvijg46444pybi7vg7xhl2x0pr5p1416qlc2nakkn3drpi1";
-+    sha256 = "0rl20dhj3in8w3ngix42qly077zrwg578aa2nxxznmn9k8xdvfpd";
-   };
- 
-   patches = [ ./static-root-path.patch ];
+Attempted: singular
+
+Partial log (click to expand)
+```
+// ** loaded /nix/store/rvmdwp45y1npirsq8bsj9ggzmxxjdddv-singular-4.1.1p2/bin/../share/singular/LIB/homolog.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/rvmdwp45y1npirsq8bsj9ggzmxxjdddv-singular-4.1.1p2/bin/../share/singular/LIB/deform.lib (4.1.1.0,Feb_2018)
+// ** loaded /nix/store/rvmdwp45y1npirsq8bsj9ggzmxxjdddv-singular-4.1.1p2/bin/../share/singular/LIB/gmssing.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/rvmdwp45y1npirsq8bsj9ggzmxxjdddv-singular-4.1.1p2/bin/../share/singular/LIB/linalg.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/rvmdwp45y1npirsq8bsj9ggzmxxjdddv-singular-4.1.1p2/bin/../share/singular/LIB/qhmoduli.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/rvmdwp45y1npirsq8bsj9ggzmxxjdddv-singular-4.1.1p2/bin/../share/singular/LIB/rinvar.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/rvmdwp45y1npirsq8bsj9ggzmxxjdddv-singular-4.1.1p2/bin/../share/singular/LIB/zeroset.lib (4.1.1.0,Dec_2017)
+// ** loaded /nix/store/rvmdwp45y1npirsq8bsj9ggzmxxjdddv-singular-4.1.1p2/bin/../share/singular/LIB/primitiv.lib (4.1.1.0,Dec_2017)
+Auf Wiedersehen.
+/nix/store/rvmdwp45y1npirsq8bsj9ggzmxxjdddv-singular-4.1.1p2
+```
