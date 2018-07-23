@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_CFLAGS_LINK doesn't have any effect anymore
-Date: Mon, 23 Jul 2018 17:36:58 +0000
-Message-ID: <43994.closed.1532367418@nixpkgs.nixlore.dev>
-In-Reply-To: <43994@nixpkgs.nixlore.dev>
-References: <43994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cntlm: add support for darwin
+Date: Mon, 23 Jul 2018 17:40:53 +0000
+Message-ID: <43993.rc204493762@nixpkgs.nixlore.dev>
+In-Reply-To: <43993.rc204390356@nixpkgs.nixlore.dev>
+References: <43993@nixpkgs.nixlore.dev> <43993.rc204390356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43994
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43993#discussion_r204493762
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/networking/cntlm/default.nix b/pkgs/tools/networking/cntlm/default.nix
+> @@ -21,11 +26,17 @@ stdenv.mkDerivation rec {
+> [...]
+> -    platforms = platforms.linux;
+> +    platforms = platforms.linux ++ stdenv.lib.platforms.darwin;
+>    };
+> +} // stdenv.lib.optionalAttrs stdenv.isDarwin {
+> +  CXX = "clang++";
+> +  CC = "clang";
+> +  CPP = "clang -E";
+> +  CXXCPP = "clang++ -E";
+
+The CPP variants are not, the others are set by default yes.
