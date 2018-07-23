@@ -1,37 +1,27 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Minor cleanup
-Date: Mon, 23 Jul 2018 20:37:28 +0000
-Message-ID: <44029.patch.7aa1e37b2e64@nixpkgs.nixlore.dev>
-In-Reply-To: <44029@nixpkgs.nixlore.dev>
-References: <44029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] revelation: init at 0.4.14
+Date: Mon, 23 Jul 2018 20:38:48 +0000
+Message-ID: <44022.rc204546144@nixpkgs.nixlore.dev>
+In-Reply-To: <44022.patch.390d2bc0d15b@nixpkgs.nixlore.dev>
+References: <44022@nixpkgs.nixlore.dev> <44022.patch.390d2bc0d15b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44029/commits/7aa1e37b2e64a4bb284370c58ecdc04e50c7d170
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44022#discussion_r204546144
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/cplex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cracklib/default.nix b/pkgs/development/python-modules/cracklib/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "15ivsi7plmhyzgcyblqxsli42iyg0finhnf94dq3699vj10076b9";
+> +  };
+> +
+> +  # No tests available
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
-index 8a16682ee517..fe3913648f87 100644
---- a/pkgs/applications/science/math/cplex/default.nix
-+++ b/pkgs/applications/science/math/cplex/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, makeWrapper, openjdk, gtk2, xorg, glibcLocales, config, pkgs, releasePath }:
-+{ stdenv, makeWrapper, openjdk, gtk2, xorg, glibcLocales, releasePath }:
- 
- # To use this package, you need to download your own cplex installer from IBM
- # and override the releasePath attribute to point to the location of the file.  
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   version = "128";
-   
-   src =
--    if builtins.isNull releasePath then 
-+    if builtins.isNull releasePath then
-       throw ''
-         This nix expression requires that the cplex installer is already
-         downloaded to your machine. Get it from IBM: 
+Wouldn't it make sense to enable tests for the case upstream adds tests?
