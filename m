@@ -1,40 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/44] utillinux: 2.32 -> 2.32.1
-Date: Mon, 23 Jul 2018 12:36:30 +0000
-Message-ID: <44009.patch.429d9988a339@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/44] busybox: 1.29.0 -> 1.29.1
+Date: Mon, 23 Jul 2018 12:36:31 +0000
+Message-ID: <44009.patch.583bd3aeb657@nixpkgs.nixlore.dev>
 In-Reply-To: <44009@nixpkgs.nixlore.dev>
 References: <44009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/429d9988a3397e69505dbc432c758728cf0483a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/583bd3aeb657101379afb88f42a0ebaafc67ff9a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lkml.org/lkml/2018/7/16/532
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 4 ++--
+ pkgs/os-specific/linux/busybox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index 9ec6c22d32a5..5290c398b2f0 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -5,14 +5,14 @@ let
-   version = lib.concatStringsSep "." ([ majorVersion ]
-     ++ lib.optional (patchVersion != "") patchVersion);
-   majorVersion = "2.32";
--  patchVersion = "";
-+  patchVersion = "1";
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 06a2d4301596..e9f5f127dd39 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -33,14 +33,14 @@ let
+ in
  
- in stdenv.mkDerivation rec {
-   name = "util-linux-${version}";
+ stdenv.mkDerivation rec {
+-  name = "busybox-1.29.0";
++  name = "busybox-1.29.1";
  
+   # Note to whoever is updating busybox: please verify that:
+   # nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
+   # still builds after the update.
    src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${majorVersion}/${name}.tar.xz";
--    sha256 = "0d2758kjll5xqm5fpp3sww1h66aahx161sf2b60jxqv4qymrfwvc";
-+    sha256 = "1ck7d8srw5szpjq7v0gpmjahnjs6wgqzm311ki4gazww6xx71rl6";
+     url = "https://busybox.net/downloads/${name}.tar.bz2";
+-    sha256 = "10hccqprhr1mwkqc9i3kny44mb6sdmv9hl63wx20cr5yy095c4f8";
++    sha256 = "1hqlr5b3bsyb6avadz1z4za6pyl32r1krnpcpwwqilhnx8q0f9gw";
    };
  
-   patches = [
+   hardeningDisable = [ "format" ] ++ lib.optionals enableStatic [ "fortify" ];
