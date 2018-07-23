@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.25.0 -> 1.25.1
-Date: Mon, 23 Jul 2018 20:52:16 +0000
-Message-ID: <43830.closed.1532379136@nixpkgs.nixlore.dev>
-In-Reply-To: <43830@nixpkgs.nixlore.dev>
-References: <43830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyre: 0.0.8 -> 0.0.10
+Date: Mon, 23 Jul 2018 20:58:38 +0000
+Message-ID: <44023.c407198990@nixpkgs.nixlore.dev>
+In-Reply-To: <44023@nixpkgs.nixlore.dev>
+References: <44023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43830
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44023#issuecomment-407198990
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+cc @teh
