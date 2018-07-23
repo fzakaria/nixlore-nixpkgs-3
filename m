@@ -1,27 +1,32 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] revelation: init at 0.4.14
-Date: Mon, 23 Jul 2018 20:36:53 +0000
-Message-ID: <44022.rc204545679@nixpkgs.nixlore.dev>
-In-Reply-To: <44022.patch.f2c16e3ff9f7@nixpkgs.nixlore.dev>
-References: <44022@nixpkgs.nixlore.dev> <44022.patch.f2c16e3ff9f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] cplex: init at 12.8
+Date: Mon, 23 Jul 2018 20:37:20 +0000
+Message-ID: <44029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44022#discussion_r204545679
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44029
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/revelation/default.nix b/pkgs/applications/misc/revelation/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  version = "0.4.14";
-> +
-> +  src = fetchurl {
-> +    url = https://bitbucket.org/erikg/revelation/downloads/revelation-0.4.14.tar.bz2;
-> +    sha256 = "2ab3d1d8bcc2f441feb58122ee6a0fe4070412228194843a180a7b1c9e910019";
-> +  };
-> +
-> +  patches = [ ./remove-randpool.patch ];
+###### Motivation for this change
 
-What is the reason behind removing randpool? Is the patch available upstream? If so please fetch it from there.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44029
+base-commit: 29387fbbe98c6ad0c554dd2ccfc81456b2ec5419
