@@ -1,85 +1,81 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python.pkgs.pystemmer: fix compilation with python3.7
-Date: Mon, 23 Jul 2018 09:55:39 +0000
-Message-ID: <44004.patch.18ea894b0073@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python.pkgs.snowballstemmer: move out of python-packages.nix
+Date: Mon, 23 Jul 2018 09:55:40 +0000
+Message-ID: <44004.patch.2d1950a87895@nixpkgs.nixlore.dev>
 In-Reply-To: <44004@nixpkgs.nixlore.dev>
 References: <44004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44004/commits/18ea894b00734e045feaf194571a3e443dc3f277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44004/commits/2d1950a87895c951fa584deea5826059b974f820
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pystemmer/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +------------
- 2 files changed, 29 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pystemmer/default.nix
+ .../snowballstemmer/default.nix               | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +----------------
+ 2 files changed, 24 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/snowballstemmer/default.nix
 
-diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
+diff --git a/pkgs/development/python-modules/snowballstemmer/default.nix b/pkgs/development/python-modules/snowballstemmer/default.nix
 new file mode 100644
-index 000000000000..e569042f729a
+index 000000000000..9b7481a62a64
 --- /dev/null
-+++ b/pkgs/development/python-modules/pystemmer/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, python, fetchPypi, buildPythonPackage, cython }:
++++ b/pkgs/development/python-modules/snowballstemmer/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, PyStemmer, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "PyStemmer";
-+  version = "1.3.0";
++  pname = "snowballstemmer";
++  version = "1.2.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "d1ac14eb64978c1697fcfba76e3ac7ebe24357c9428e775390f634648947cb91";
++    sha256 = "919f26a68b2c17a7634da993d91339e288964f93c274f1343e3bbbe2096e1128";
 +  };
 +
-+  nativeBuildInputs = [ cython ];
++  # No tests included
++  doCheck = false;
 +
-+  preBuild = ''
-+    cython src/Stemmer.pyx
-+  '';
-+
-+  checkPhase = ''
-+    ${python.interpreter} runtests.py
-+  '';
++  propagatedBuildInputs = [ PyStemmer ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Snowball stemming algorithms, for information retrieval";
-+    homepage = http://snowball.tartarus.org/;
-+    license = licenses.mit;
++    description = "16 stemmer algorithms (15 + Poerter English stemmer) generated from Snowball algorithms";
++    homepage = http://sigal.saimon.org/en/latest/index.html;
++    license = licenses.bsd3;
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 281f90a73ef4..68328b7ca775 100644
+index 68328b7ca775..049ed6e43f54 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10966,25 +10966,7 @@ in {
+@@ -12573,26 +12573,7 @@ in {
      };
    };
  
--  PyStemmer = buildPythonPackage (rec {
--    name = "PyStemmer-1.3.0";
+-  snowballstemmer = buildPythonPackage rec {
+-    name = "snowballstemmer-1.2.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/P/PyStemmer/${name}.tar.gz";
--      sha256 = "d1ac14eb64978c1697fcfba76e3ac7ebe24357c9428e775390f634648947cb91";
+-      url = "mirror://pypi/s/snowballstemmer/${name}.tar.gz";
+-      sha256 = "919f26a68b2c17a7634da993d91339e288964f93c274f1343e3bbbe2096e1128";
 -    };
 -
--    checkPhase = ''
--      ${python.interpreter} runtests.py
--    '';
+-    # No tests included
+-    doCheck = false;
+-
+-    propagatedBuildInputs = with self; [ PyStemmer ];
 -
 -    meta = {
--      description = "Snowball stemming algorithms, for information retrieval";
--      homepage = http://snowball.tartarus.org/;
--      license = licenses.mit;
+-      description = "16 stemmer algorithms (15 + Poerter English stemmer) generated from Snowball algorithms";
+-      homepage = http://sigal.saimon.org/en/latest/index.html;
+-      license = licenses.bsd3;
 -      platforms = platforms.unix;
 -    };
--  });
-+  PyStemmer = callPackage ../development/python-modules/pystemmer {};
+-  };
++  snowballstemmer = callPackage ../development/python-modules/snowballstemmer { };
  
-   Pyro = callPackage ../development/python-modules/pyro { };
+   spake2 = callPackage ../development/python-modules/spake2 { };
  
