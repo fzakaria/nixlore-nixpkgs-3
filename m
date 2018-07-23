@@ -1,38 +1,49 @@
-From: "carlosdagos" <carlosdagos@users.noreply.github.com>
+From: "Carlos D" <carlos.dagostino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cntlm: add support for darwin
-Date: Mon, 23 Jul 2018 04:04:46 +0000
-Message-ID: <43993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cntlm: add support for darwin
+Date: Mon, 23 Jul 2018 04:04:47 +0000
+Message-ID: <43993.patch.8b306bab12b1@nixpkgs.nixlore.dev>
+In-Reply-To: <43993@nixpkgs.nixlore.dev>
+References: <43993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43993/commits/8b306bab12b10a207fccd50f66b24e6cfdda673f
 X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hi all,
-
-This adds Darwin support to cntlm 😄
-
-Thanks
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/cntlm/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/43993
-base-commit: a6ede9f46e54a3bba8e9cd60b3a884687c3a8336
+diff --git a/pkgs/tools/networking/cntlm/default.nix b/pkgs/tools/networking/cntlm/default.nix
+index efd2c17a43e3..6267e3a7790d 100644
+--- a/pkgs/tools/networking/cntlm/default.nix
++++ b/pkgs/tools/networking/cntlm/default.nix
+@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ which ];
+ 
++  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace configure --replace "xlc_r gcc" "xlc_r gcc $CC"
++    substitute Makefile Makefile.$CC --replace "CC=gcc" "CC=$CC"
++  '';
++
+   installPhase = ''
+     mkdir -p $out/bin; cp cntlm $out/bin/;
+     mkdir -p $out/share/; cp COPYRIGHT README VERSION doc/cntlm.conf $out/share/;
+@@ -21,11 +26,12 @@ stdenv.mkDerivation rec {
+     description = "NTLM/NTLMv2 authenticating HTTP proxy";
+     homepage = http://cntlm.sourceforge.net/;
+     license = licenses.gpl2;
+-    maintainers = 
++    maintainers =
+       [
+         maintainers.qknight
+         maintainers.markWot
++        maintainers.carlosdagos
+       ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
