@@ -1,15 +1,15 @@
-From: "dmalikov" <dmalikov@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Referencing source dependencies lead to shadowed dependency error
-Date: Mon, 23 Jul 2018 10:49:37 +0000
-Message-ID: <44001.c407017308@nixpkgs.nixlore.dev>
-In-Reply-To: <44001@nixpkgs.nixlore.dev>
-References: <44001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37.pkgs.{pycodestyle,pyflakes,flake8,pystemmer}
+Date: Mon, 23 Jul 2018 10:52:27 +0000
+Message-ID: <44004.c407017915@nixpkgs.nixlore.dev>
+In-Reply-To: <44004@nixpkgs.nixlore.dev>
+References: <44004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44001#issuecomment-407017308
-X-GitHub-Login: dmalikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44004#issuecomment-407017915
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar could you please link the related issue that was already fixed in staged-master?
+The remaining changes are trivial.
