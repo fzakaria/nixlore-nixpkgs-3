@@ -1,85 +1,93 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] melpaBuild: use Emacs package names to satisfy package-build
-Date: Mon, 23 Jul 2018 11:53:48 +0000
-Message-ID: <44007.patch.7131e353e62f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] melpa-packages: Fix evaluation
+Date: Mon, 23 Jul 2018 11:53:49 +0000
+Message-ID: <44007.patch.648911fee3b6@nixpkgs.nixlore.dev>
 In-Reply-To: <44007@nixpkgs.nixlore.dev>
 References: <44007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44007/commits/7131e353e62f28c57e5ecad0fb60201ffca32e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44007/commits/648911fee3b6147c1d544f9fa65073077366b6bb
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-package-build expects the recipe file name to match the Emacs package
-name. `melpaBuild` takes an extra argument `ename` for the Emacs package
-name (default: `pname`, the Nix package name) which is used to name the recipe
-file.
-
-Fixes: #43893
-See also: #43609
 ---
- pkgs/build-support/emacs/melpa.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ .../editors/emacs-modes/melpa-packages.nix    | 27 ++++---------------
+ 1 file changed, 5 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
-index 5fa45b154a37..4ceaf77373e6 100644
---- a/pkgs/build-support/emacs/melpa.nix
-+++ b/pkgs/build-support/emacs/melpa.nix
-@@ -5,7 +5,15 @@
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index e8e69dcfbb30..2e474ed3410c 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -75,28 +75,16 @@ self:
+       # upstream issue: missing file header
+       elmine = markBroken super.elmine;
  
- with lib;
+-      # upstream issue: missing dependency redshank
+-      emr = markBroken super.emr;
+-
+       ess-R-data-view = super.ess-R-data-view.override {
+         inherit (self.melpaPackages) ess ctable popup;
+       };
  
--{ pname
-+{ /*
-+    pname: Nix package name without special symbols and without version or
-+    "emacs-" prefix.
-+  */
-+  pname
-+  /*
-+    ename: Original Emacs package name, possibly containing special symbols.
-+  */
-+, ename ? pname
- , version
- , recipe
- , meta ? {}
-@@ -35,7 +43,7 @@ import ./generic.nix { inherit lib stdenv emacs texinfo; } ({
-   preUnpack = ''
-     mkdir -p "$NIX_BUILD_TOP/recipes"
-     if [ -n "$recipe" ]; then
--      cp "$recipe" "$NIX_BUILD_TOP/recipes/$pname"
-+      cp "$recipe" "$NIX_BUILD_TOP/recipes/$ename"
-     fi
+-      # upstream issue: missing dependency highlight
+-      evil-search-highlight-persist = markBroken super.evil-search-highlight-persist;
+-
+-      # upstream issue: missing dependency highlight
+-      floobits  = markBroken super.floobits;
+-
+       # missing OCaml
+       flycheck-ocaml = markBroken super.flycheck-ocaml;
  
-     ln -s "$melpa/package-build" "$NIX_BUILD_TOP/package-build"
-@@ -45,7 +53,7 @@ import ./generic.nix { inherit lib stdenv emacs texinfo; } ({
+       # Expects bash to be at /bin/bash
+       flycheck-rtags = markBroken super.flycheck-rtags;
  
-   postUnpack = ''
-     mkdir -p "$NIX_BUILD_TOP/working"
--    ln -s "$NIX_BUILD_TOP/$sourceRoot" "$NIX_BUILD_TOP/working/$pname"
-+    ln -s "$NIX_BUILD_TOP/$sourceRoot" "$NIX_BUILD_TOP/working/$ename"
-   '';
+-      # upstream issue: missing dependency
+-      fold-dwim-org = markBroken super.fold-dwim-org;
+-
+       # build timeout
+       graphene = markBroken super.graphene;
  
-   buildPhase =
-@@ -58,7 +66,7 @@ import ./generic.nix { inherit lib stdenv emacs texinfo; } ({
-           -L "$melpa/package-build" \
-           -l "$melpa2nix" \
-           -f melpa2nix-build-package \
--          $pname $version
-+          $ename $version
+@@ -158,9 +146,6 @@ self:
+             (attrs.nativeBuildInputs or []) ++ [ external.git ];
+          }));
  
-       runHook postBuild
-     '';
-@@ -66,9 +74,9 @@ import ./generic.nix { inherit lib stdenv emacs texinfo; } ({
-   installPhase = ''
-     runHook preInstall
+-      # upstream issue: missing dependency
+-      org-readme = markBroken super.org-readme;
+-
+       # upstream issue: truncated file
+       powershell = markBroken super.powershell;
  
--    archive="$NIX_BUILD_TOP/packages/$pname-$version.el"
-+    archive="$NIX_BUILD_TOP/packages/$ename-$version.el"
-     if [ ! -f "$archive" ]; then
--        archive="$NIX_BUILD_TOP/packages/$pname-$version.tar"
-+        archive="$NIX_BUILD_TOP/packages/$ename-$version.tar"
-     fi
+@@ -173,9 +158,6 @@ self:
+       # upstream issue: missing file footer
+       seoul256-theme = markBroken super.seoul256-theme;
  
-     emacs --batch -Q \
+-      # upstream issue: missing dependency highlight
+-      sonic-pi  = markBroken super.sonic-pi;
+-
+       spaceline = super.spaceline.override {
+         inherit (self.melpaPackages) powerline;
+       };
+@@ -198,9 +180,6 @@ self:
+       # upstream issue: missing file header
+       voca-builder = markBroken super.voca-builder;
+ 
+-      # upstream issue: missing dependency
+-      weechat-alert = markBroken super.weechat-alert;
+-
+       # upstream issue: missing file header
+       window-numbering = markBroken super.window-numbering;
+ 
+@@ -216,6 +195,10 @@ self:
+       });
+     };
+ 
+-    melpaPackages = super // overrides;
++    melpaPackages =
++      removeAttrs (super // overrides)
++      [
++        "show-marks"  # missing dependency: fm
++      ];
+   in
+     melpaPackages // { inherit melpaPackages; }
