@@ -1,71 +1,48 @@
 From: "Fatih Altinok" <photonia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.ppx_gen_rec: init at 1.0.0
-Date: Mon, 23 Jul 2018 13:00:31 +0000
-Message-ID: <44010.patch.83bf072974d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] flow: 0.76.0 -> 0.77.0
+Date: Mon, 23 Jul 2018 13:00:32 +0000
+Message-ID: <44010.patch.2087a6c91abb@nixpkgs.nixlore.dev>
 In-Reply-To: <44010@nixpkgs.nixlore.dev>
 References: <44010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44010/commits/83bf072974d387b09361037a109e238a9256fc7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44010/commits/2087a6c91abb59e4492231ad6b77bee313f05490
 X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ppx_gen_rec/default.nix     | 32 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
+ pkgs/development/tools/analysis/flow/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
-new file mode 100644
-index 000000000000..74023560a843
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchurl, ocaml, findlib, jbuilder, ocaml-migrate-parsetree }:
-+
-+assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.01";
-+
-+stdenv.mkDerivation rec {
-+  pname = "ppx_gen_rec";
-+  name = "ocaml-${pname}-${version}";
-+  version = "1.0.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/flowtype/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
-+    sha256 = "0qy0wa3rd5yh1612jijadi1yddfslpsmmmf69phi2dhr3vmkhza7";
-+  };
-+
-+  unpackCmd = "tar xjf $src";
-+
-+  buildInputs = [ ocaml findlib jbuilder ocaml-migrate-parsetree ];
-+
-+  buildPhase = "jbuilder build -p ppx_gen_rec";
-+
-+  inherit (jbuilder) installPhase;
-+
-+  createFindLibDestdir = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/flowtype/ocaml-ppx_gen_rec;
-+    description = "ocaml preprocessor that generates a recursive module";
-+    license = licenses.mit;
-+    platforms = ocaml.meta.platforms or [];
-+    maintainers = [];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 89df8c1efb8f..9bfb2f97c6e4 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -640,6 +640,8 @@ let
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 70e476c4572d..481247a41c4e 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -3,14 +3,14 @@
+ with lib;
  
-     ppx_deriving_yojson = callPackage ../development/ocaml-modules/ppx_deriving_yojson {};
+ stdenv.mkDerivation rec {
+-  version = "0.76.0";
++  version = "0.77.0";
+   name = "flow-${version}";
  
-+    ppx_gen_rec = callPackage ../development/ocaml-modules/ppx_gen_rec {};
-+
-     ppx_import = callPackage ../development/ocaml-modules/ppx_import {};
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "flow";
+     rev = "v${version}";
+-    sha256 = "0r3yl4m7dhm1h4c431zp8hd2gg6k1d9bwd2371xav5q7hviwmjl6";
++    sha256 = "1wcbqw5vwb3wsz9dkhi2k159ms98kn1nw3g9lc2j9w1m8ki41lql";
+   };
  
-     ppx_tools =
+   installPhase = ''
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libelf
+   ] ++ (with ocamlPackages; [
+-    ocaml findlib camlp4 sedlex ocamlbuild lwt_ppx lwt_log wtf8 dtoa
++    ocaml findlib camlp4 sedlex ocamlbuild lwt_ppx ppx_deriving ppx_gen_rec lwt_log wtf8 dtoa
+   ]) ++ optionals stdenv.isDarwin [ cf-private CoreServices ];
+ 
+   meta = with stdenv.lib; {
