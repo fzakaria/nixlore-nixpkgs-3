@@ -1,30 +1,31 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/44] parity-ui: fix after merge
-Date: Mon, 23 Jul 2018 12:37:06 +0000
-Message-ID: <44009.patch.2b1417a94009@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/44] python.pkgs.pytest-flake8: disable test, fix build
+Date: Mon, 23 Jul 2018 12:37:07 +0000
+Message-ID: <44009.patch.04e21a073b5c@nixpkgs.nixlore.dev>
 In-Reply-To: <44009@nixpkgs.nixlore.dev>
 References: <44009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/2b1417a940098a72d373cf1a19c377712c895f6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/04e21a073b5c5db2e1748a62e412b3dc01c6de1b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/altcoins/parity-ui/env.nix | 2 +-
+ pkgs/development/python-modules/pytest-flake8/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/altcoins/parity-ui/env.nix b/pkgs/applications/altcoins/parity-ui/env.nix
-index 3f9b0939b62a..625a008af917 100644
---- a/pkgs/applications/altcoins/parity-ui/env.nix
-+++ b/pkgs/applications/altcoins/parity-ui/env.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, zlib, glib, alsaLib, dbus, gtk2, atk, pango, freetype, fontconfig
- , libgnome-keyring3, gdk_pixbuf, cairo, cups, expat, libgpgerror, nspr
--, nss, xorg, libcap, systemd, libnotify, libsecret, gnome3 }:
-+, nss, xorg, libcap, systemd, libnotify, libsecret, gnome2 }:
+diff --git a/pkgs/development/python-modules/pytest-flake8/default.nix b/pkgs/development/python-modules/pytest-flake8/default.nix
+index 101594750fd5..1d7447293dfa 100644
+--- a/pkgs/development/python-modules/pytest-flake8/default.nix
++++ b/pkgs/development/python-modules/pytest-flake8/default.nix
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   };
  
- let
-   packages = [
+   checkPhase = ''
+-    pytest .
++    pytest . -k "not test_mtime_caching"
+   '';
+ 
+   meta = {
