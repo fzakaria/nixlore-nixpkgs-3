@@ -1,39 +1,71 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "dmalikov" <dmalikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circleci-cli: 2018-05-12 -> 0.1.0
-Date: Mon, 23 Jul 2018 07:39:04 +0000
-Message-ID: <44000.patch.af987c670700@nixpkgs.nixlore.dev>
-In-Reply-To: <44000@nixpkgs.nixlore.dev>
-References: <44000@nixpkgs.nixlore.dev>
+Subject: Referencing source dependencies lead to shadowed dependency error
+Date: Mon, 23 Jul 2018 07:43:02 +0000
+Message-ID: <44001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44000/commits/af987c6707009b7ff917395db5c4d3f31f2eb1f3
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44001
+X-GitHub-Login: dmalikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/circleci-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
-index 2bd12b409f19..62c7cf3d8774 100644
---- a/pkgs/development/tools/misc/circleci-cli/default.nix
-+++ b/pkgs/development/tools/misc/circleci-cli/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "circleci-cli";
--  version = "2018-05-12";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "circleci";
-     repo = "local-cli";
--    rev = "2c7c1a74e3c3ffb8eebc03fccd782b1bfe9e940a";
--    sha256 = "0fp0fz0xr7ynp32lqcmaigl9p45wk1hd2gv9i5q5bj9syj3g7qzm";
-+    rev = "v${version}";
-+    sha256 = "1bv1ck5zvyl6pyvbfglizg8ybna4yg2nz441kiv5rmp4g27n6db2";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+According to https://github.com/Gabriel439/haskell-nix/blob/master/project1/README.md#source-dependencies and https://nixos.org/nixpkgs/manual/#how-to-build-projects-that-depend-on-each-other it's possible to reference a local source dependency via `release.nix`.
+
+However, sometimes it leads to dependency shadowing (if I'm getting this error right):
+```
+$> nix-shell --command zsh
+these derivations will be built:
+  /nix/store/2ddm8i6my675a7lncm4frkcasprf5gxl-liba-0.1.0.0.drv
+  /nix/store/7wmsgz49759pff7ikky2nksxn8cckr63-ghc-8.4.3-with-packages.drv
+building '/nix/store/2ddm8i6my675a7lncm4frkcasprf5gxl-liba-0.1.0.0.drv'...
+setupCompilerEnvironmentPhase
+Build with /nix/store/nv4h00ma4lmwj9bnc8dhf9nzyj28d6ds-ghc-8.4.3.
+ignoring (possibly broken) abi-depends field for packages
+ignoring (possibly broken) abi-depends field for packages
+unpacking sources
+unpacking source archive /nix/store/nf0yf8xsi7l92ark5q08ddhrkh2syy9b-hi
+source root is hi
+patching sources
+compileBuildDriverPhase
+setupCompileFlags: -package-db=/private/tmp/nix-build-liba-0.1.0.0.drv-0/setup-package.conf.d -j1 -threaded
+Loaded package environment from /private/tmp/nix-build-liba-0.1.0.0.drv-0/hi/.ghc.environment.x86_64-darwin-8.4.3
+<command line>: cannot satisfy -package-id liba-0.1.0.0-inplace:
+    liba-0.1.0.0-inplace is unusable due to missing dependencies:
+      aeson-1.2.4.0-KPiiXcK6dELrtdAOauWhV
+    (use -v for more information)
+builder for '/nix/store/2ddm8i6my675a7lncm4frkcasprf5gxl-liba-0.1.0.0.drv' failed with exit code 1
+cannot build derivation '/nix/store/7wmsgz49759pff7ikky2nksxn8cckr63-ghc-8.4.3-with-packages.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/7wmsgz49759pff7ikky2nksxn8cckr63-ghc-8.4.3-with-packages.drv' failed
+```
+Related issue: https://github.com/Gabriel439/haskell-nix/issues/56
+
+### Steps to reproduce
+
+I've tried to reproduce it in a minimal repo - https://github.com/dmalikov/repro-shadowed-deps
+```
+$> cd libb
+$> nix-shell --command zsh
+```
+## Technical details
+```
+$> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 16.7.0, macOS 10.12.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(m): `""`
+ - channels(root): `"nixpkgs-18.09pre144939.14a9ca27e69, nixpkgs-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+ ```
+ ```
+ >> cabal --version
+cabal-install version 2.2.0.0
+compiled using version 2.2.0.1 of the Cabal library
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44001
