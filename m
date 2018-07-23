@@ -1,17 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyre: init at 0.0.8
-Date: Mon, 23 Jul 2018 20:38:09 +0000
-Message-ID: <43212.c407193129@nixpkgs.nixlore.dev>
-In-Reply-To: <43212@nixpkgs.nixlore.dev>
-References: <43212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_network-manager:_1.10.6_=E2=86=92_1.12.0?=
+Date: Mon, 23 Jul 2018 23:23:25 +0000
+Message-ID: <43087.c407231345@nixpkgs.nixlore.dev>
+In-Reply-To: <43087@nixpkgs.nixlore.dev>
+References: <43087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43212#issuecomment-407193129
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43087#issuecomment-407231345
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's provided here: https://github.com/NixOS/nixpkgs/blob/55bc53d1dd9f99e59a8f218e98b5e484e2e6eae8/nixos/modules/config/timezone.nix
-
-and indeed I have `time.timeZone = "Europe/London";` in my `configuration.nix`. I think this needs to be fixed upstream, but happy to accept PR with patch that stops ocaml logging from failing over if `/etc/localtime` doesn't exist.
+Could someone try https://gitlab.gnome.org/GNOME/network-manager-applet/issues/12#note_272894 and https://gitlab.gnome.org/GNOME/network-manager-applet/merge_requests/15? I am away this week.
