@@ -1,34 +1,85 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python37.pkgs.{pycodestyle,pyflakes,flake8,pystemmer}
-Date: Mon, 23 Jul 2018 09:55:38 +0000
-Message-ID: <44004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.pystemmer: fix compilation with python3.7
+Date: Mon, 23 Jul 2018 09:55:39 +0000
+Message-ID: <44004.patch.18ea894b0073@nixpkgs.nixlore.dev>
+In-Reply-To: <44004@nixpkgs.nixlore.dev>
+References: <44004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44004/commits/18ea894b00734e045feaf194571a3e443dc3f277
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-flake8 was bumped to a pre-release since it already contains fixes for pyflakes, but the author is too busy making a new release. This fixes were required to get basic linter infrastructure ready for python37.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pystemmer/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +------------
+ 2 files changed, 29 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pystemmer/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44004
-base-commit: 483fc6f01d59bf151e41b833a2ac2bce989520f3
+diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
+new file mode 100644
+index 000000000000..e569042f729a
+--- /dev/null
++++ b/pkgs/development/python-modules/pystemmer/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, python, fetchPypi, buildPythonPackage, cython }:
++
++buildPythonPackage rec {
++  pname = "PyStemmer";
++  version = "1.3.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "d1ac14eb64978c1697fcfba76e3ac7ebe24357c9428e775390f634648947cb91";
++  };
++
++  nativeBuildInputs = [ cython ];
++
++  preBuild = ''
++    cython src/Stemmer.pyx
++  '';
++
++  checkPhase = ''
++    ${python.interpreter} runtests.py
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Snowball stemming algorithms, for information retrieval";
++    homepage = http://snowball.tartarus.org/;
++    license = licenses.mit;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 281f90a73ef4..68328b7ca775 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10966,25 +10966,7 @@ in {
+     };
+   };
+ 
+-  PyStemmer = buildPythonPackage (rec {
+-    name = "PyStemmer-1.3.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/P/PyStemmer/${name}.tar.gz";
+-      sha256 = "d1ac14eb64978c1697fcfba76e3ac7ebe24357c9428e775390f634648947cb91";
+-    };
+-
+-    checkPhase = ''
+-      ${python.interpreter} runtests.py
+-    '';
+-
+-    meta = {
+-      description = "Snowball stemming algorithms, for information retrieval";
+-      homepage = http://snowball.tartarus.org/;
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-    };
+-  });
++  PyStemmer = callPackage ../development/python-modules/pystemmer {};
+ 
+   Pyro = callPackage ../development/python-modules/pyro { };
+ 
