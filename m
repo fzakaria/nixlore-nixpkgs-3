@@ -1,48 +1,31 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeromq: 4.2.3 -> 4.2.5
-Date: Mon, 23 Jul 2018 19:59:39 +0000
-Message-ID: <44027.patch.f5581b74d2c3@nixpkgs.nixlore.dev>
-In-Reply-To: <44027@nixpkgs.nixlore.dev>
-References: <44027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 1.9.4 -> 1.10.1
+Date: Mon, 23 Jul 2018 20:01:46 +0000
+Message-ID: <44026.c407182589@nixpkgs.nixlore.dev>
+In-Reply-To: <44026@nixpkgs.nixlore.dev>
+References: <44026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44027/commits/f5581b74d2c35834f7b247adcac3bf8668d45608
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44026#issuecomment-407182589
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/zeromq/4.x.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44026&attempt_id=3ec6e81b-dd82-4ba0-b74a-fb9a5b490d7a)
 
-diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
-index 333a37ba85d9..79bebd87dbc2 100644
---- a/pkgs/development/libraries/zeromq/4.x.nix
-+++ b/pkgs/development/libraries/zeromq/4.x.nix
-@@ -2,23 +2,19 @@
- 
- stdenv.mkDerivation rec {
-   name = "zeromq-${version}";
--  version = "4.2.3";
-+  version = "4.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "zeromq";
-     repo = "libzmq";
-     rev = "v${version}";
--    sha256 = "1yadf4vz4m49lpwwwscxs6wf4v9dgqgxkwgwpby9lvb4pv8qbmaf";
-+    sha256 = "18mjmbhvfhr4463dqayl5hdjfy5rx7na1xsq9dsvlaz9qlr5fskw";
-   };
- 
-   nativeBuildInputs = [ cmake asciidoc ];
- 
-   enableParallelBuilding = true;
- 
--  postPatch = ''
--    sed -i 's,''${PACKAGE_PREFIX_DIR}/,,g' ZeroMQConfig.cmake.in
--  '';
--
-   doCheck = false; # fails all the tests (ctest)
- 
-   meta = with stdenv.lib; {
+Attempted: mutt
+
+Partial log (click to expand)
+```
+shrinking /nix/store/r19s11x2q7cgv3pnw8zjvy3n9mizjv36-mutt-1.10.1/bin/mutt
+gzipping man pages under /nix/store/r19s11x2q7cgv3pnw8zjvy3n9mizjv36-mutt-1.10.1/share/man/
+strip is /nix/store/hy39vplmzpwckvzxgyhr54dwz0mnfv2p-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r19s11x2q7cgv3pnw8zjvy3n9mizjv36-mutt-1.10.1/bin
+patching script interpreter paths in /nix/store/r19s11x2q7cgv3pnw8zjvy3n9mizjv36-mutt-1.10.1
+/nix/store/r19s11x2q7cgv3pnw8zjvy3n9mizjv36-mutt-1.10.1/bin/smime_keys: interpreter directive changed from " /usr/bin/perl -w" to "/nix/store/l77x5q2wlgyklkgbd6x9ngyzpkb3k8i1-perl-5.24.3/bin/perl -w"
+/nix/store/r19s11x2q7cgv3pnw8zjvy3n9mizjv36-mutt-1.10.1/bin/flea: interpreter directive changed from "/bin/sh" to "/nix/store/i7pgaclm3qrcm9gpqxb5mbw9wsn7prd0-bash-4.4-p12/bin/sh"
+/nix/store/r19s11x2q7cgv3pnw8zjvy3n9mizjv36-mutt-1.10.1/bin/muttbug: interpreter directive changed from "/bin/sh" to "/nix/store/i7pgaclm3qrcm9gpqxb5mbw9wsn7prd0-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/r19s11x2q7cgv3pnw8zjvy3n9mizjv36-mutt-1.10.1...
+/nix/store/r19s11x2q7cgv3pnw8zjvy3n9mizjv36-mutt-1.10.1
+```
