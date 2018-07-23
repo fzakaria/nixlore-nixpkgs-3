@@ -1,15 +1,32 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Referencing source dependencies lead to shadowed dependency error
-Date: Mon, 23 Jul 2018 23:21:09 +0000
-Message-ID: <44001.c407230972@nixpkgs.nixlore.dev>
-In-Reply-To: <44001@nixpkgs.nixlore.dev>
-References: <44001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: init ephemeral_port_reserve at v1.1.0
+Date: Mon, 23 Jul 2018 23:23:56 +0000
+Message-ID: <44036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44001#issuecomment-407230972
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44036
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix doesn't do anything itself about those files, but it is intended and documented behavior that GHC would pay attention to them. They're supposed to make it so you can invoke `ghc` directly after using `cabal` and still get all the installed libraries available. Obviously these are installed in your users home directory, and the file itself is not relocatable, so it's an impurity if GHC tries to use these files (which it will, if they exist). So you should use `lib.cleanSourceWith` to filter them out of your source tree or you should make sure to delete them.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44036
+base-commit: 4639d5556218381847b5b745caf3ec4d5cfef979
