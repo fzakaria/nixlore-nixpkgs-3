@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 2018-05-12 -> 0.1.0
-Date: Mon, 23 Jul 2018 07:58:36 +0000
-Message-ID: <44000.c406972803@nixpkgs.nixlore.dev>
-In-Reply-To: <44000@nixpkgs.nixlore.dev>
-References: <44000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.4.2 -> 1.4.3
+Date: Mon, 23 Jul 2018 08:26:12 +0000
+Message-ID: <43997.c406979814@nixpkgs.nixlore.dev>
+In-Reply-To: <43997@nixpkgs.nixlore.dev>
+References: <43997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44000#issuecomment-406972803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43997#issuecomment-406979814
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44000&attempt_id=877f9b3e-f457-41c4-83bb-ed0ef619a6ea)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43997&attempt_id=b03045fd-b4c8-49e0-8432-08f1bb62eed1)
 
-Attempted: circleci-cli
+Attempted: gitea
 
 Partial log (click to expand)
 ```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/82wxfb1zj2kbj44x2rfw9h9zw7alc28z-circleci-cli-0.1.0
-strip is /nix/store/h0nc84ybvb8g724fwysvcghh1675wjli-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/82wxfb1zj2kbj44x2rfw9h9zw7alc28z-circleci-cli-0.1.0/bin
-patching script interpreter paths in /nix/store/82wxfb1zj2kbj44x2rfw9h9zw7alc28z-circleci-cli-0.1.0
-/nix/store/82wxfb1zj2kbj44x2rfw9h9zw7alc28z-circleci-cli-0.1.0/bin/circleci: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/xlv8nwq2cbxm2yancb3yk3424ziyb91q-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/82wxfb1zj2kbj44x2rfw9h9zw7alc28z-circleci-cli-0.1.0...
-/nix/store/82wxfb1zj2kbj44x2rfw9h9zw7alc28z-circleci-cli-0.1.0
+checking for references to /build in /nix/store/mj54p478a3f99jbk0gb6hyi4f7dnlkww-gitea-1.4.3-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/xqw745z4rdjb39sziskz2dd31d36f01r-gitea-1.4.3
+strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/xqw745z4rdjb39sziskz2dd31d36f01r-gitea-1.4.3
+checking for references to /build in /nix/store/xqw745z4rdjb39sziskz2dd31d36f01r-gitea-1.4.3...
+shrinking RPATHs of ELF executables and libraries in /nix/store/b0gjd25qdd5q023ll4p6q4iw1nls8sps-gitea-1.4.3-data
+strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/b0gjd25qdd5q023ll4p6q4iw1nls8sps-gitea-1.4.3-data
+checking for references to /build in /nix/store/b0gjd25qdd5q023ll4p6q4iw1nls8sps-gitea-1.4.3-data...
+/nix/store/mj54p478a3f99jbk0gb6hyi4f7dnlkww-gitea-1.4.3-bin
 ```
