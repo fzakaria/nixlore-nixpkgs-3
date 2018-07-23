@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perkeep: 20170505 -> 0.10.1
-Date: Mon, 23 Jul 2018 20:05:42 +0000
-Message-ID: <43840.c407183729@nixpkgs.nixlore.dev>
-In-Reply-To: <43840@nixpkgs.nixlore.dev>
-References: <43840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: depsHostBuild -> depsHostHost
+Date: Mon, 23 Jul 2018 20:08:04 +0000
+Message-ID: <44025.c407184382@nixpkgs.nixlore.dev>
+In-Reply-To: <44025@nixpkgs.nixlore.dev>
+References: <44025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43840#issuecomment-407183729
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44025#issuecomment-407184382
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 PTAL.
+I thought the purpose was not *breaking* everything, not just rebuilding. My bad; retargetted.
