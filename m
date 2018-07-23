@@ -1,25 +1,19 @@
-From: "dmjio" <dmjio@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GHCJS versioning
-Date: Sun, 22 Jul 2018 13:34:47 +0000
-Message-ID: <34217.c406867114@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jul 2018 07:57:56 +0000
+Message-ID: <34217.c406972625@nixpkgs.nixlore.dev>
 In-Reply-To: <34217@nixpkgs.nixlore.dev>
 References: <34217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34217#issuecomment-406867114
-X-GitHub-Login: dmjio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34217#issuecomment-406972625
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, understandable. Can you assign ownership of the derivation to me instead ? And I’ll perform the maintenance. I’d like to keep it around because GHCJS 7.10.3 is the only version that has a working GHCJSi.
+> Can you assign ownership of the derivation to me instead?
 
-Sent from my iPhone
+Such a thing as "assigning ownership" does not exist. Nixpkgs is a collaborative effort and people who make changes that affect other derivations, say, because they're changing stdenv for cross-compiling and whatnot, cannot just leave other packages in a broken state and say "someone else should fix that". If you're changing stdenv or updating binutils or updating gcc, then you have to fix the fallout from your change, too. This means that derivations we keep in Nixpkgs impose a cost on the team as a whole, especially if those are complex builds that are hard to understand, debug, and maintain. Keeping ghc-7.x around in Nixpkgs is too expensive from that PoV.
 
-> On Jul 22, 2018, at 6:13 AM, Peter Simons <notifications@github.com> wrote:
->
-> @dmjio, because ghc-7.10.x is old and I don't want to maintain it.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub, or mute the thread.
+If you feel strongly about ghc 7.10.3, then I'd recommend that you maintain it in a separate repo and document how people who'd like to use it can register that repo as an overlay.
