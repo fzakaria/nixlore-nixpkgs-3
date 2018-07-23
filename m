@@ -1,39 +1,40 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/44] busybox: 1.29.0 -> 1.29.1
-Date: Mon, 23 Jul 2018 12:36:31 +0000
-Message-ID: <44009.patch.583bd3aeb657@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/44] bind: 9.12.1-P2 -> 9.12.2
+Date: Mon, 23 Jul 2018 12:36:32 +0000
+Message-ID: <44009.patch.d6a9a93a6243@nixpkgs.nixlore.dev>
 In-Reply-To: <44009@nixpkgs.nixlore.dev>
 References: <44009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/583bd3aeb657101379afb88f42a0ebaafc67ff9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/d6a9a93a6243ee42cf63b7c8dfcfb6fb1f0a9c9c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://ftp.isc.org/isc/bind9/9.12.2/RELEASE-NOTES-bind-9.12.2.html
 ---
- pkgs/os-specific/linux/busybox/default.nix | 4 ++--
+ pkgs/servers/dns/bind/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index 06a2d4301596..e9f5f127dd39 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -33,14 +33,14 @@ let
- in
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index ff99f7a7cbf6..f72ec76cc649 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -8,14 +8,14 @@
+ assert enableSeccomp -> libseccomp != null;
+ assert enablePython -> python3 != null;
+ 
+-let version = "9.12.1-P2"; in
++let version = "9.12.2"; in
  
  stdenv.mkDerivation rec {
--  name = "busybox-1.29.0";
-+  name = "busybox-1.29.1";
+   name = "bind-${version}";
  
-   # Note to whoever is updating busybox: please verify that:
-   # nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
-   # still builds after the update.
    src = fetchurl {
-     url = "https://busybox.net/downloads/${name}.tar.bz2";
--    sha256 = "10hccqprhr1mwkqc9i3kny44mb6sdmv9hl63wx20cr5yy095c4f8";
-+    sha256 = "1hqlr5b3bsyb6avadz1z4za6pyl32r1krnpcpwwqilhnx8q0f9gw";
+     url = "https://ftp.isc.org/isc/bind9/${version}/${name}.tar.gz";
+-    sha256 = "0a9dvyg1dk7vpqn9gz7p5jas3bz7z22bjd66b98g1qk16i2w7rqd";
++    sha256 = "0ll46igs9xfq2qclc5wzqsnj3zv7ssga0544gm24s1m7765lqslz";
    };
  
-   hardeningDisable = [ "format" ] ++ lib.optionals enableStatic [ "fortify" ];
+   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
