@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate using upstream desktop session files
-Date: Sun, 22 Jul 2018 21:44:59 +0000
-Message-ID: <39871.c406899239@nixpkgs.nixlore.dev>
-In-Reply-To: <39871@nixpkgs.nixlore.dev>
-References: <39871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Implement standardized "use flags" for Nixpkgs
+Date: Mon, 23 Jul 2018 00:31:06 +0000
+Message-ID: <39580.c406909412@nixpkgs.nixlore.dev>
+In-Reply-To: <39580@nixpkgs.nixlore.dev>
+References: <39580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39871#issuecomment-406899239
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39580#issuecomment-406909412
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/43984
+Closing for now. I think custom overlays are the way to go for this.
