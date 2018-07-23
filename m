@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flow: 0.76.0 -> 0.77.0
-Date: Mon, 23 Jul 2018 14:01:26 +0000
-Message-ID: <44010.c407068277@nixpkgs.nixlore.dev>
-In-Reply-To: <44010@nixpkgs.nixlore.dev>
-References: <44010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atlassian-jira: 7.9.2 -> 7.11.0
+Date: Mon, 23 Jul 2018 14:01:49 +0000
+Message-ID: <44013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44010#issuecomment-407068277
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44013
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44010&attempt_id=beb8fa64-db98-401a-b63a-90ec9d563842)
+###### Motivation for this change
+Standard version bump, added myself to maintainers.
 
-Attempted: flow
+###### Things done
 
-Partial log (click to expand)
-```
-cp _build/src/flow.native bin/flow
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sx0fac0a27hg4q4miqd1p7ggsh3pl780-flow-0.77.0
-shrinking /nix/store/sx0fac0a27hg4q4miqd1p7ggsh3pl780-flow-0.77.0/bin/flow
-strip is /nix/store/fzsyclvxz1p2ia83caniy93v8cwarg0j-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sx0fac0a27hg4q4miqd1p7ggsh3pl780-flow-0.77.0/bin
-patching script interpreter paths in /nix/store/sx0fac0a27hg4q4miqd1p7ggsh3pl780-flow-0.77.0
-checking for references to /build in /nix/store/sx0fac0a27hg4q4miqd1p7ggsh3pl780-flow-0.77.0...
-/nix/store/sx0fac0a27hg4q4miqd1p7ggsh3pl780-flow-0.77.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44013
+base-commit: b80c56ed903c9066a1365689ebda64a78fcd00c9
