@@ -1,48 +1,52 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/44] libffi: simplify using `checkInputs`
-Date: Mon, 23 Jul 2018 12:36:28 +0000
-Message-ID: <44009.patch.2badf9a6f88e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/44] pythonPackges.hypothesis, pythonPackages.pytest: simpify dependency cycle fix
+Date: Mon, 23 Jul 2018 12:36:29 +0000
+Message-ID: <44009.patch.acbee90e2bec@nixpkgs.nixlore.dev>
 In-Reply-To: <44009@nixpkgs.nixlore.dev>
 References: <44009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/2badf9a6f88e5620f428b55f3bdedfe041ebf76c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/acbee90e2becd4aa90412094df55c7a629da1435
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libffi/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/hypothesis/default.nix | 2 +-
+ pkgs/top-level/python-packages.nix                     | 7 ++-----
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
-index 1c7c0715e75b..c35448066eea 100644
---- a/pkgs/development/libraries/libffi/default.nix
-+++ b/pkgs/development/libraries/libffi/default.nix
-@@ -1,5 +1,6 @@
--{ stdenv, fetchurl, fetchpatch,  dejagnu, doCheck ? false
-+{ stdenv, fetchurl, fetchpatch
- , buildPlatform, hostPlatform, autoreconfHook
-+, doCheck ? true, dejagnu
- }:
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index d5ee59ac2d92..83e369ec0fcd 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -20,9 +20,9 @@ buildPythonPackage rec {
+     sha256 = "063sn5m1966gvm3wrlxczdq4vw0r94h3nd9xpr94qxahpg2r4bpb";
+   };
  
- stdenv.mkDerivation rec {
-@@ -40,8 +41,6 @@ stdenv.mkDerivation rec {
+-  checkInputs = [ pytest pytest_xdist flaky mock ];
+   propagatedBuildInputs = [ attrs coverage ] ++ lib.optional (!isPy3k) [ enum34 ];
  
-   outputs = [ "out" "dev" "man" "info" ];
- 
--  buildInputs = stdenv.lib.optional doCheck dejagnu;
--
-   nativeBuildInputs = stdenv.lib.optional hostPlatform.isRiscV autoreconfHook;
- 
-   configureFlags = [
-@@ -54,6 +53,8 @@ stdenv.mkDerivation rec {
-     NIX_HARDENING_ENABLE=''${NIX_HARDENING_ENABLE/fortify/}
-   '';
- 
-+  checkInputs = [ dejagnu ];
-+
++  checkInputs = [ pytest pytest_xdist flaky mock ];
    inherit doCheck;
  
-   dontStrip = hostPlatform != buildPlatform; # Don't run the native `strip' when cross-compiling.
+   # https://github.com/DRMacIver/hypothesis/issues/300
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index de4966ec9539..fd62c3adb949 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1923,11 +1923,8 @@ in {
+   pytest = self.pytest_36;
+ 
+   pytest_36 = callPackage ../development/python-modules/pytest {
+-    hypothesis = self.hypothesis.override {
+-      # hypothesis requires pytest that causes dependency cycle
+-      doCheck = false;
+-      pytest = null;
+-    };
++    # hypothesis tests require pytest that causes dependency cycle
++    hypothesis = self.hypothesis.override { doCheck = false; };
+   };
+ 
+   # Needed for celery
