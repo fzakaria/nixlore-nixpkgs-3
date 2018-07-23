@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] Merge staging-next into master
-Date: Mon, 23 Jul 2018 19:42:23 +0000
-Message-ID: <44009.c407177216@nixpkgs.nixlore.dev>
-In-Reply-To: <44009@nixpkgs.nixlore.dev>
-References: <44009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] neomutt: 20180223 -> 20180716
+Date: Mon, 23 Jul 2018 19:49:57 +0000
+Message-ID: <44024.c407179254@nixpkgs.nixlore.dev>
+In-Reply-To: <44024@nixpkgs.nixlore.dev>
+References: <44024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009#issuecomment-407177216
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44024#issuecomment-407179254
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently all VM tests and the tarball job fail on master: https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents. That should be fixed on master first...
+@GrahamcOfBorg build neomutt
+
+retrying to see if that darwin builder error is gone
