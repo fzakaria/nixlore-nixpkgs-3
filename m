@@ -1,40 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/44] curl: 7.60.0 -> 7.61.0
-Date: Mon, 23 Jul 2018 12:36:33 +0000
-Message-ID: <44009.patch.6075fa8d0c71@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/44] mdds: fix tests
+Date: Mon, 23 Jul 2018 12:36:34 +0000
+Message-ID: <44009.patch.a96380527f5f@nixpkgs.nixlore.dev>
 In-Reply-To: <44009@nixpkgs.nixlore.dev>
 References: <44009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/6075fa8d0c71549821d2a110b84b834048a880a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44009/commits/a96380527f5fdf4ae9db48d19f8db188f5569fe4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/curl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/mdds/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 2ebae0b0c17f..06798bdcc281 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -24,14 +24,14 @@ assert brotliSupport -> brotli != null;
- assert gssSupport -> kerberos != null;
+diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
+index 90d86ea9165c..43fee9ccead8 100644
+--- a/pkgs/development/libraries/mdds/default.nix
++++ b/pkgs/development/libraries/mdds/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, boost }:
  
  stdenv.mkDerivation rec {
--  name = "curl-7.60.0";
-+  name = "curl-7.61.0";
+   version = "1.3.1";
+@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
+    cp "$out/share/pkgconfig/"* "$out/lib/pkgconfig"
+   '';
  
-   src = fetchurl {
-     urls = [
--      "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
-       "https://curl.haxx.se/download/${name}.tar.bz2"
-+      "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
-     ];
--    sha256 = "16qyhy9alq2wk6zgqhh5dchr45f6nxaqzy3rh8rbx6dx0hignzc9";
-+    sha256 = "173ccmnnr4qcawzgn7vm0ciyzphanzghigdgavg88nyg45lk6vsz";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
++  checkInputs = [ boost ];
++
+   meta = {
+     inherit version;
+     homepage = https://gitlab.com/mdds/mdds;
