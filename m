@@ -1,35 +1,32 @@
-From: "Alexander Shpilkin" <ashpilkin@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networking: include local Unbound in resolv.conf
-Date: Mon, 23 Jul 2018 14:20:25 +0000
-Message-ID: <44015.patch.81fa1ceeee3b@nixpkgs.nixlore.dev>
-In-Reply-To: <44015@nixpkgs.nixlore.dev>
-References: <44015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stumpish: init at 0.0.1
+Date: Mon, 23 Jul 2018 14:43:19 +0000
+Message-ID: <44016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44015/commits/81fa1ceeee3b21e1d20e40f924a05fc1bb58e16c
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44016
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, only BIND, dnsmasq and resolved were included in
-resolv.conf. Recognize an Unbound installation as well.
----
- nixos/modules/config/networking.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-index 48c3b41bc091..1ef5313d3fdd 100644
---- a/nixos/modules/config/networking.nix
-+++ b/nixos/modules/config/networking.nix
-@@ -9,7 +9,9 @@ let
-   cfg = config.networking;
-   dnsmasqResolve = config.services.dnsmasq.enable &&
-                    config.services.dnsmasq.resolveLocalQueries;
--  hasLocalResolver = config.services.bind.enable || dnsmasqResolve;
-+  hasLocalResolver = config.services.bind.enable ||
-+                     config.services.unbound.enable ||
-+                     dnsmasqResolve;
- 
-   resolvconfOptions = cfg.resolvconfOptions
-     ++ optional cfg.dnsSingleRequest "single-request"
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44016
+base-commit: fd81a2ecb6b85594dc79ad53566c822849d4e47a
