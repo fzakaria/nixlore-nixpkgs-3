@@ -1,16 +1,27 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.17.0 -> 0.18.0
-Date: Mon, 23 Jul 2018 15:00:11 +0000
-Message-ID: <43978.c407088623@nixpkgs.nixlore.dev>
-In-Reply-To: <43978@nixpkgs.nixlore.dev>
-References: <43978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Skarnet software: Rename attributes & split outputs
+Date: Mon, 23 Jul 2018 15:00:51 +0000
+Message-ID: <43980.rc204435097@nixpkgs.nixlore.dev>
+In-Reply-To: <43980.patch.7f6716e6de97@nixpkgs.nixlore.dev>
+References: <43980@nixpkgs.nixlore.dev> <43980.patch.7f6716e6de97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43978#issuecomment-407088623
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43980#discussion_r204435097
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the OCR in the plasma5 test is breaking again... Anyone an idea how we could get the OCR back working?
-Maybe we need to create our own SDDM theme, with a predefined font and colours that are good for OCR.
+> diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+> @@ -362,6 +362,15 @@ inherit (pkgs.nixos {
+> [...]
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +      <varname>s6Dns</varname>, <varname>s6Networking</varname>,
+> +      <varname>s6LinuxUtils</varname> and <varname>s6PortableUtils</varname>
+> +      renamed to
+> +      <varname>s6-dns</varname>, <varname>s6-networking</varname>,
+> +      <varname>s6-linux-utils</varname> and <varname>s6-portable-utils</varname> respectively.
+
+Should be `pkgs/top-level/aliases.nix` not more intuitive then reading release notes?
