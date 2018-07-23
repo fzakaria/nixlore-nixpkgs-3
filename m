@@ -1,21 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] solaar: add unreleased but supported master branch version
-Date: Mon, 23 Jul 2018 13:47:00 +0000
-Message-ID: <43991.rc204406447@nixpkgs.nixlore.dev>
-In-Reply-To: <43991.rc204268341@nixpkgs.nixlore.dev>
-References: <43991@nixpkgs.nixlore.dev> <43991.rc204268341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulnix: 1.7 -> 1.7.1
+Date: Mon, 23 Jul 2018 13:49:17 +0000
+Message-ID: <44012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43991#discussion_r204406447
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44012
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/solaar-master/default.nix b/pkgs/applications/misc/solaar-master/default.nix
-> @@ -0,0 +1,42 @@
-> +{fetchFromGitHub, stdenv, gtk3, python34Packages, gobjectIntrospection}:
-> +python34Packages.buildPythonApplication rec {
-> +  name = "solaar-${version}";
+###### Motivation for this change
 
-Given the age of the current release it might be better to upgrade the current stable package to master rather maintaining two packages.
+Install failures since 3a0c4a8 due to a too restrictive requirements declaration.
+
+Closes #43999
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44012
+base-commit: 0015c34f9c1be8776a3ca86d2ce86b3304c34525
