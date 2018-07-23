@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
-Date: Mon, 23 Jul 2018 17:40:59 +0000
-Message-ID: <43833.c407141218@nixpkgs.nixlore.dev>
-In-Reply-To: <43833@nixpkgs.nixlore.dev>
-References: <43833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Skarnet software: Rename attributes & split outputs
+Date: Mon, 23 Jul 2018 17:41:25 +0000
+Message-ID: <43980.rc204493935@nixpkgs.nixlore.dev>
+In-Reply-To: <43980.rc204435097@nixpkgs.nixlore.dev>
+References: <43980@nixpkgs.nixlore.dev> <43980.rc204435097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-407141218
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43980#discussion_r204493935
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should go to staging when ready.
+> diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+> @@ -362,6 +362,15 @@ inherit (pkgs.nixos {
+> [...]
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +      <varname>s6Dns</varname>, <varname>s6Networking</varname>,
+> +      <varname>s6LinuxUtils</varname> and <varname>s6PortableUtils</varname>
+> +      renamed to
+> +      <varname>s6-dns</varname>, <varname>s6-networking</varname>,
+> +      <varname>s6-linux-utils</varname> and <varname>s6-portable-utils</varname> respectively.
+
+Good idea.
