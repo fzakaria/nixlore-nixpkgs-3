@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python package set: major updates
-Date: Sat, 21 Jul 2018 13:35:11 +0000
-Message-ID: <41894.c406797143@nixpkgs.nixlore.dev>
-In-Reply-To: <41894@nixpkgs.nixlore.dev>
-References: <41894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Allow building systemd without libmicrohttpd
+Date: Mon, 23 Jul 2018 15:24:15 +0000
+Message-ID: <41970.merged.1532359455@nixpkgs.nixlore.dev>
+In-Reply-To: <41970@nixpkgs.nixlore.dev>
+References: <41970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41894#issuecomment-406797143
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41970
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess if it isn't, it should be deleted.
-
-Done in d7cce082b09.
+Merged into master as ca0522a8424ef5305227681ceb345b61f31f0633.
