@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singular: 4.1.1p1 -> 4.1.1p2
-Date: Mon, 23 Jul 2018 10:18:06 +0000
-Message-ID: <43853.c407009784@nixpkgs.nixlore.dev>
-In-Reply-To: <43853@nixpkgs.nixlore.dev>
-References: <43853@nixpkgs.nixlore.dev>
+Subject: Re: vulnix 1.7: build broken on master due to pyyaml bump
+Date: Mon, 23 Jul 2018 10:20:38 +0000
+Message-ID: <43999.c407010606@nixpkgs.nixlore.dev>
+In-Reply-To: <43999@nixpkgs.nixlore.dev>
+References: <43999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43853#issuecomment-407009784
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43999#issuecomment-407010606
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've squashed this (I hope @Mic92 doesn't mind) because I think we should avoid intermediate commits that break eval. I also amended the comment text.
+This is strange as I've tested it on my Mac. I'll have a look at it.
