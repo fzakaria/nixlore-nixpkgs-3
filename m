@@ -1,75 +1,64 @@
 From: "Bernard Fortz" <bernard.fortz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] More refactoring
-Date: Mon, 23 Jul 2018 20:37:26 +0000
-Message-ID: <44029.patch.ba2d7e874149@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] Added config option for releasePath
+Date: Mon, 23 Jul 2018 20:37:27 +0000
+Message-ID: <44029.patch.f702057151fc@nixpkgs.nixlore.dev>
 In-Reply-To: <44029@nixpkgs.nixlore.dev>
 References: <44029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44029/commits/ba2d7e874149236c0866423354037dad93788d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44029/commits/f702057151fc57f5dbae355b8882a40c01db5785
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/cplex/default.nix            | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/applications/science/math/cplex/default.nix | 13 +++++++------
+ pkgs/top-level/all-packages.nix                  |  2 +-
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
-index b0093bbbde3a..94bd666858cf 100644
+index 94bd666858cf..8a16682ee517 100644
 --- a/pkgs/applications/science/math/cplex/default.nix
 +++ b/pkgs/applications/science/math/cplex/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, coreutils, requireFile, patchelf, makeWrapper, openjdk, gtk2, xorg, glibcLocales, releasePath ? null }:
-+{ stdenv, makeWrapper, openjdk, gtk2, xorg, glibcLocales, releasePath ? null }:
+-{ stdenv, makeWrapper, openjdk, gtk2, xorg, glibcLocales, releasePath ? null }:
++{ stdenv, makeWrapper, openjdk, gtk2, xorg, glibcLocales, config, pkgs, releasePath }:
  
  # To use this package, you need to download your own cplex installer from IBM
  # and override the releasePath attribute to point to the location of the file.  
-@@ -14,20 +14,24 @@ stdenv.mkDerivation rec {
+@@ -12,15 +12,16 @@ stdenv.mkDerivation rec {
+   version = "128";
+   
    src =
-     if builtins.isNull releasePath then
+-    if builtins.isNull releasePath then
++    if builtins.isNull releasePath then 
        throw ''
-+       
+-       
          This nix expression requires that the cplex installer is already
--        downloaded to your machine. Get it from IBM and override the
--        releasePath attribute to point to the location of the file. 
-+        downloaded to your machine. Get it from IBM 
-+        https://developer.ibm.com/docloud/blog/2017/12/20/cplex-optimization-studio-12-8-now-available/ 
-+        and override the releasePath attribute to point to the location of the
-+        file. 
-+
+-        downloaded to your machine. Get it from IBM 
++        downloaded to your machine. Get it from IBM: 
+         https://developer.ibm.com/docloud/blog/2017/12/20/cplex-optimization-studio-12-8-now-available/ 
+-        and override the releasePath attribute to point to the location of the
+-        file. 
+ 
++        Set `cplex.releasePath = /path/to/download;` in your
++        ~/.config/nixpkgs/config.nix for `nix-*` commands, or
++        `config.cplex.releasePath = /path/to/download;` in your
++        `configuration.nix` for NixOS.
        ''
      else
        releasePath;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a802170b4dcc..736f5f263e10 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1111,7 +1111,7 @@ with pkgs;
+     flex = flex_2_5_35;
+   };
  
--  nativeBuildInputs = [ coreutils makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ openjdk gtk2 xorg.libXtst glibcLocales ];
+-  cplex = callPackage ../applications/science/math/cplex { };
++  cplex = callPackage ../applications/science/math/cplex { releasePath = config.cplex.releasePath or null; };
  
--  phases = "patchPhase buildPhase installPhase fixupPhase";
-+  unpackPhase = "cp $src $name";
+   cpulimit = callPackage ../tools/misc/cpulimit { };
  
-   patchPhase = ''
--    sed -e 's|/usr/bin/tr"|tr"         |' $src > $name
-+    sed -i -e 's|/usr/bin/tr"|tr"         |' $name
-   '';
- 
-   buildPhase = ''
-@@ -36,10 +40,12 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    for pgm in $out/opl/bin/x86-64_linux/oplrun $out/opl/bin/x86-64_linux/oplrunjava $out/opl/oplide/oplide $out/cplex/bin/x86-64_linux/cplex $out/cpoptimizer/bin/x86-64_linux/cpoptimizer;
--    do
--      ln -s $pgm $out/bin;
--    done
-+    ln -s $out/opl/bin/x86-64_linux/oplrun\
-+      $out/opl/bin/x86-64_linux/oplrunjava\
-+      $out/opl/oplide/oplide\
-+      $out/cplex/bin/x86-64_linux/cplex\
-+      $out/cpoptimizer/bin/x86-64_linux/cpoptimizer\
-+      $out/bin
-   '';
- 
-   fixupPhase = 
