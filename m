@@ -1,34 +1,71 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "Fatih Altinok" <photonia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] flow: 0.76.0 -> 0.77.0
-Date: Mon, 23 Jul 2018 13:00:30 +0000
-Message-ID: <44010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.ppx_gen_rec: init at 1.0.0
+Date: Mon, 23 Jul 2018 13:00:31 +0000
+Message-ID: <44010.patch.83bf072974d3@nixpkgs.nixlore.dev>
+In-Reply-To: <44010@nixpkgs.nixlore.dev>
+References: <44010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44010/commits/83bf072974d387b09361037a109e238a9256fc7e
 X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream release. Facebook added yet another dependency they've built. It's my first attempt at adding an OCaml package, let me know if I did something wrong so I can fix it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/ppx_gen_rec/default.nix     | 32 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44010
-base-commit: 2f25e085d0872ac9ce0c0f2b40e7965de8384a34
+diff --git a/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
+new file mode 100644
+index 000000000000..74023560a843
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl, ocaml, findlib, jbuilder, ocaml-migrate-parsetree }:
++
++assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.01";
++
++stdenv.mkDerivation rec {
++  pname = "ppx_gen_rec";
++  name = "ocaml-${pname}-${version}";
++  version = "1.0.0";
++
++  src = fetchurl {
++    url = "https://github.com/flowtype/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
++    sha256 = "0qy0wa3rd5yh1612jijadi1yddfslpsmmmf69phi2dhr3vmkhza7";
++  };
++
++  unpackCmd = "tar xjf $src";
++
++  buildInputs = [ ocaml findlib jbuilder ocaml-migrate-parsetree ];
++
++  buildPhase = "jbuilder build -p ppx_gen_rec";
++
++  inherit (jbuilder) installPhase;
++
++  createFindLibDestdir = true;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/flowtype/ocaml-ppx_gen_rec;
++    description = "ocaml preprocessor that generates a recursive module";
++    license = licenses.mit;
++    platforms = ocaml.meta.platforms or [];
++    maintainers = [];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 89df8c1efb8f..9bfb2f97c6e4 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -640,6 +640,8 @@ let
+ 
+     ppx_deriving_yojson = callPackage ../development/ocaml-modules/ppx_deriving_yojson {};
+ 
++    ppx_gen_rec = callPackage ../development/ocaml-modules/ppx_gen_rec {};
++
+     ppx_import = callPackage ../development/ocaml-modules/ppx_import {};
+ 
+     ppx_tools =
