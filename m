@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
-Date: Mon, 23 Jul 2018 16:52:20 +0000
-Message-ID: <43833.c407126023@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jul 2018 17:02:48 +0000
+Message-ID: <43833.c407129562@nixpkgs.nixlore.dev>
 In-Reply-To: <43833@nixpkgs.nixlore.dev>
 References: <43833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-407126023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-407129562
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43833&attempt_id=f51d2fb2-8118-4c7c-9559-c20e8ac7f2b2)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43833&attempt_id=4946428f-c35e-493b-9757-2c2cf76a8994)
 
 Attempted: stdenv
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/cgjhj405hn4vqjdkkpq0vl5p741dxrlb-gnutar-1.30.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/3ivkas9asm1h8fjhng2jnjyafcm599ia-lzip-1.20.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/png6cqp088g3z1ygknjpwjwrllkwkw45-binutils-wrapper-2.30.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/kvcv7rmh6cn37c74zd7q9006hmkmsj3y-diffutils-3.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/2b1ns74wdjs3n4b7gfqsgkmxcd6dd39m-ed-1.14.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/2sb8vaxp46v1sncl1mgdww07nvvsqb0v-findutils-4.6.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/fv4d5pzf4f1cdq6ilmf9595j9jmngq1l-gcc-wrapper-7.3.0.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/f855vncmb644mnqp3899g5947vbh53j3-patch-2.7.6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/s3z7wb7hp19wlha3wxdxhhdlchfxcglv-stdenv-linux.drv': 26 dependencies couldn't be built
-error: build of '/nix/store/s3z7wb7hp19wlha3wxdxhhdlchfxcglv-stdenv-linux.drv' failed
+cannot build derivation '/nix/store/09xpml9bai3vx1h6izmr3cgm7fba6bii-cctools-port-895.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/agq2f7idijd0bj6airc6119kbnxh4sih-hook.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/9ki7pypmm2f4z1md0388v8s4x0nh8idc-ICU-osx-10.10.5.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/dyncpkc0nv3kxrin6dv86rb5kxgh0b2b-cctools-binutils-darwin.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/5mic8iywwcpdnfxvvrlbyc188h5n606w-gnutar-1.30.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/dgjipz8r74xbwbfcnmlla6r1ldjs3qgy-CF-osx-10.10.5.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/gnywqwh3pg0f7dgf03qvv8wcs8vfbcm6-cctools-binutils-darwin-wrapper.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/v1maka74jnqn5l5lqqcyg9hai4q3vc4y-clang-wrapper-5.0.2.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/kvcw2wp4dlmfmhzfgvm9sjhvw97dazg7-stdenv-darwin.drv': 36 dependencies couldn't be built
+[31;1merror:[0m build of '/nix/store/kvcw2wp4dlmfmhzfgvm9sjhvw97dazg7-stdenv-darwin.drv' failed
 ```
