@@ -1,25 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flow: 0.76.0 -> 0.77.0
-Date: Mon, 23 Jul 2018 13:32:45 +0000
-Message-ID: <44010.rc204401458@nixpkgs.nixlore.dev>
-In-Reply-To: <44010.patch.f60241626e1c@nixpkgs.nixlore.dev>
-References: <44010@nixpkgs.nixlore.dev> <44010.patch.f60241626e1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perkeep: 20170505 -> 0.10.1
+Date: Mon, 23 Jul 2018 13:34:24 +0000
+Message-ID: <43840.rc204401992@nixpkgs.nixlore.dev>
+In-Reply-To: <43840.rc204216277@nixpkgs.nixlore.dev>
+References: <43840@nixpkgs.nixlore.dev> <43840.rc204216277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44010#discussion_r204401458
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43840#discussion_r204401992
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
-> @@ -0,0 +1,32 @@
-> +{ stdenv, fetchurl, ocaml, findlib, jbuilder, ocaml-migrate-parsetree }:
-> +
-> +assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.01";
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "ppx_gen_rec";
-> +  name = "ocaml-${pname}-${version}";
+> diff --git a/pkgs/applications/misc/perkeep/default.nix b/pkgs/applications/misc/perkeep/default.nix
+> @@ -1,72 +1,32 @@
+> [...]
+> -    substituteInPlace ./make.go \
+> -      --replace "goVersionMinor  = '8'" "goVersionMinor  = '9'" \
+> -      --replace "gopherJSGoMinor = '8'" "gopherJSGoMinor = '9'"
+> -  '';
+> +  goPackagePath = "perkeep.org";
+>  
+> -  buildInputs = [ git go ];
+> +  buildInputs = [ go ];
 
-Can you please add the OCaml version in the name string?
+Use `buildGo110Package` instead of `buildGoPackage` for example
