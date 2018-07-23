@@ -1,32 +1,56 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: init ephemeral_port_reserve at v1.1.0
-Date: Mon, 23 Jul 2018 23:23:56 +0000
-Message-ID: <44036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: init ephemeral_port_reserve at v1.1.0
+Date: Mon, 23 Jul 2018 23:23:57 +0000
+Message-ID: <44036.patch.fa5ac501c8f9@nixpkgs.nixlore.dev>
+In-Reply-To: <44036@nixpkgs.nixlore.dev>
+References: <44036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44036/commits/fa5ac501c8f921b8a4e26dac67f4714f550e50a9
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: William Casarin <jb55@jb55.com>
 ---
+ .../ephemeral-port-reserve/default.nix           | 16 ++++++++++++++++
+ pkgs/top-level/python-packages.nix               |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ephemeral-port-reserve/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44036
-base-commit: 4639d5556218381847b5b745caf3ec4d5cfef979
+diff --git a/pkgs/development/python-modules/ephemeral-port-reserve/default.nix b/pkgs/development/python-modules/ephemeral-port-reserve/default.nix
+new file mode 100644
+index 000000000000..f1e8569b8534
+--- /dev/null
++++ b/pkgs/development/python-modules/ephemeral-port-reserve/default.nix
+@@ -0,0 +1,16 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
++buildPythonPackage rec {
++  version = "1.1.0";
++  pname = "ephemeral_port_reserve";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "28790de943c1bceaf33e0f29eda3533e91231e42e1da683eabc0ae8e2498d070";
++  };
++
++  meta = with stdenv.lib; {
++    maintainers = with maintainers; [ jb55 ];
++    platforms = platforms.unix;
++    description = "Find an unused port, reliably";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 789a9076772b..636cd914e8ab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17872,6 +17872,8 @@ EOF
+ 
+   ephem = callPackage ../development/python-modules/ephem { };
+ 
++  ephemeral_port_reserve = callPackage ../development/python-modules/ephemeral-port-reserve { };
++
+   voluptuous = callPackage ../development/python-modules/voluptuous { };
+ 
+   voluptuous-serialize = callPackage ../development/python-modules/voluptuous-serialize { };
