@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage: use fix' to allow deep overriding of `pkgs` from within Nixpkgs
-Date: Mon, 23 Jul 2018 15:51:54 +0000
-Message-ID: <43828.c407106659@nixpkgs.nixlore.dev>
-In-Reply-To: <43828@nixpkgs.nixlore.dev>
-References: <43828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 0.88.3 -> 1.0.0
+Date: Mon, 23 Jul 2018 15:52:14 +0000
+Message-ID: <43819.c407106782@nixpkgs.nixlore.dev>
+In-Reply-To: <43819@nixpkgs.nixlore.dev>
+References: <43819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43828#issuecomment-407106659
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43819#issuecomment-407106782
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh can you re-open this? And are you still interested in helping me with this? I don't quite understand the underlying issues and the advantages of @nbp's version yet, but if I have to I'll try to work my way through it.
+Ah, I think I was incorrect: I can see in the configure script that `zarith` can replace `num`, but it seems that even then, `num` is still required. Perhaps `num` was somehow being propagated on `x86-64` and that's why the configure script didn't fail for me, even though `num` wasn't explicitly added to the `buildInputs`.
+
+So I think you were right in adding `num`. Thanks and sorry for the noise!
