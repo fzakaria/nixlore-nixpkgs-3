@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] security.sudo.extraRules: documentation fix
-Date: Mon, 23 Jul 2018 15:29:19 +0000
-Message-ID: <42834.merged.1532359759@nixpkgs.nixlore.dev>
-In-Reply-To: <42834@nixpkgs.nixlore.dev>
-References: <42834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.sip: 4.19.6 -> 4.19.8
+Date: Mon, 23 Jul 2018 18:44:17 +0000
+Message-ID: <42917.c407160774@nixpkgs.nixlore.dev>
+In-Reply-To: <42917@nixpkgs.nixlore.dev>
+References: <42917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42834
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42917#issuecomment-407160774
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b40dda8a707a8de8eec3f5cbef7028cde931f8e.
+Included in https://github.com/NixOS/nixpkgs/pull/43972.
