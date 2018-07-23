@@ -1,27 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] revelation: init at 0.4.14
-Date: Mon, 23 Jul 2018 20:35:10 +0000
-Message-ID: <44022.rc204545227@nixpkgs.nixlore.dev>
-In-Reply-To: <44022.patch.f2c16e3ff9f7@nixpkgs.nixlore.dev>
-References: <44022@nixpkgs.nixlore.dev> <44022.patch.f2c16e3ff9f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 1.9.4 -> 1.10.1
+Date: Mon, 23 Jul 2018 20:35:12 +0000
+Message-ID: <44026.merged.1532378112@nixpkgs.nixlore.dev>
+In-Reply-To: <44026@nixpkgs.nixlore.dev>
+References: <44026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44022#discussion_r204545227
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44026
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/revelation/default.nix b/pkgs/applications/misc/revelation/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  src = fetchurl {
-> +    url = https://bitbucket.org/erikg/revelation/downloads/revelation-0.4.14.tar.bz2;
-> +    sha256 = "2ab3d1d8bcc2f441feb58122ee6a0fe4070412228194843a180a7b1c9e910019";
-> +  };
-> +
-> +  patches = [ ./remove-randpool.patch ];
-> +
-> +  buildInputs = [ pkgconfig gnome2.GConf intltool ];
-
-`pkgconfig` belongs to `nativeBuildInputs`.
+Merged into release-18.03 as d6691935ebb48dfe444604cb661b2916b55d0c67.
