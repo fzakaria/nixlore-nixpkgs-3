@@ -1,34 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Loads qt plugin paths as registered...
-Date: Tue, 24 Jul 2018 20:06:32 +0000
-Message-ID: <44047.c407534704@nixpkgs.nixlore.dev>
-In-Reply-To: <44047@nixpkgs.nixlore.dev>
-References: <44047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyre: 0.0.8 -> 0.0.10
+Date: Tue, 24 Jul 2018 20:34:59 +0000
+Message-ID: <44023.rc204901772@nixpkgs.nixlore.dev>
+In-Reply-To: <44023.rc204556897@nixpkgs.nixlore.dev>
+References: <44023@nixpkgs.nixlore.dev> <44023.rc204556897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44047#issuecomment-407534704
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44023#discussion_r204901772
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... I don't think it should have to be so much extra stuff. You should be able to reuse qtbase.patch and do something like:
+> diff --git a/pkgs/development/tools/pyre/default.nix b/pkgs/development/tools/pyre/default.nix
+> @@ -33,6 +33,7 @@ in stdenv.mkDerivation {
+>      ppx_deriving_yojson
+>      ocamlbuild
+>      ppxlib
+> +    # python36Packages.python36Full # TODO
 
-```
-app_libpaths->append(#QTBASEDIR "/lib"));
-```
-
-Here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-5/5.11/qtbase.patch#L893
-
-and a definition for QTBASEDIR here:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-5/modules/qtbase.nix#L186
-
-On closure size, I actually don't think this will have a huge effect. IIRC qtbase is leaking into it anyway so I wouldn't worry about it much:
-
-```
-$ nix why-depends /nix/store/b9pqh1m7a5rdfl6khn6zb38w2m9qc58a-wireshark-qt-2.4.7 /nix/store/jlci4w1ssyspjv0waz0z7lzbgiy9svhp-qtbase-5.10.1-dev
-/nix/store/b9pqh1m7a5rdfl6khn6zb38w2m9qc58a-wireshark-qt-2.4.7
-╚═══bin/wireshark: …ber in DLT sentence../nix/store/jlci4w1ssyspjv0waz0z7lzbgiy9svhp-qtbase-5.10.1-dev/include/QtCor…
-    => /nix/store/jlci4w1ssyspjv0waz0z7lzbgiy9svhp-qtbase-5.10.1-dev
-```
+Cool - LGTM after additional comment or removal. Thanks for the update!
