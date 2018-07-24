@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 1.6.2 -> 1.6.5
-Date: Tue, 24 Jul 2018 20:41:19 +0000
-Message-ID: <44042.c407544865@nixpkgs.nixlore.dev>
-In-Reply-To: <44042@nixpkgs.nixlore.dev>
-References: <44042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: init ephemeral_port_reserve at v1.1.0
+Date: Tue, 24 Jul 2018 20:42:03 +0000
+Message-ID: <44036.c407545087@nixpkgs.nixlore.dev>
+In-Reply-To: <44036@nixpkgs.nixlore.dev>
+References: <44036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44042#issuecomment-407544865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44036#issuecomment-407545087
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44042&attempt_id=d959a080-7ddc-4b97-aebc-8fd4c6517f12)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44036&attempt_id=0902f7ab-fbb8-48f5-a812-a3f8066d7c80)
 
-Attempted: traefik
+Attempted: python2.pkgs.ephemeral_port_reserve, python3.pkgs.ephemeral_port_reserve
 
 Partial log (click to expand)
 ```
-find: '/nix/store/01wbmmhs99jlx4vp5agqrx748xfpj6yp-traefik-1.6.5': No such file or directory
-find: '/nix/store/01wbmmhs99jlx4vp5agqrx748xfpj6yp-traefik-1.6.5': No such file or directory
-find: '/nix/store/01wbmmhs99jlx4vp5agqrx748xfpj6yp-traefik-1.6.5': No such file or directory
-find: '/nix/store/01wbmmhs99jlx4vp5agqrx748xfpj6yp-traefik-1.6.5': No such file or directory
-find: '/nix/store/01wbmmhs99jlx4vp5agqrx748xfpj6yp-traefik-1.6.5': No such file or directory
-find: '/nix/store/01wbmmhs99jlx4vp5agqrx748xfpj6yp-traefik-1.6.5': No such file or directory
-find: '/nix/store/01wbmmhs99jlx4vp5agqrx748xfpj6yp-traefik-1.6.5': No such file or directory
-find: '/nix/store/01wbmmhs99jlx4vp5agqrx748xfpj6yp-traefik-1.6.5': No such file or directory
-find: '/nix/store/01wbmmhs99jlx4vp5agqrx748xfpj6yp-traefik-1.6.5': No such file or directory
-/nix/store/1xgqw0wp28479c3cnrs7qs08dl1i8kh9-traefik-1.6.5-bin
+reading manifest file 'ephemeral_port_reserve.egg-info/SOURCES.txt'
+writing manifest file 'ephemeral_port_reserve.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/nmzhd15nk9y26d4kabwkqzrw0hl9bwcl-python2.7-ephemeral_port_reserve-1.1.0
+/nix/store/fbljsw7iszmrvnvys7735frfrzv8x73z-python3.6-ephemeral_port_reserve-1.1.0
 ```
