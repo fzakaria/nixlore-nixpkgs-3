@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmysofa: init at 0.6 and enable in ffmpeg-full
-Date: Tue, 24 Jul 2018 21:51:03 +0000
-Message-ID: <43641.c407563810@nixpkgs.nixlore.dev>
-In-Reply-To: <43641@nixpkgs.nixlore.dev>
-References: <43641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cplex: init at 12.8
+Date: Tue, 24 Jul 2018 21:54:22 +0000
+Message-ID: <44029.rc204924116@nixpkgs.nixlore.dev>
+In-Reply-To: <44029.patch.7aa1e37b2e64@nixpkgs.nixlore.dev>
+References: <44029@nixpkgs.nixlore.dev> <44029.patch.7aa1e37b2e64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43641#issuecomment-407563810
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44029#discussion_r204924116
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43641&attempt_id=72432240-7ca2-42e1-bd61-f9554557afe9)
+> diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    '';
+> +    sha256 = "ce8a597a11c73a0a3d49f3fa82930c47b6ac2adf7bc6779ad197ff0355023838";
+> +  };
+> +
+> +  nativeBuildInputs = [ coreutils makeWrapper ];
+> +  buildInputs = [ openjdk gtk2 xorg.libXtst glibcLocales ];
+> +
+> +  phases = "installPhase";
 
-Attempted: mpv
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2yyw98rk6zplkgafq1dqsmhihzzyx0jw-mpv-0.29.0
-shrinking /nix/store/2yyw98rk6zplkgafq1dqsmhihzzyx0jw-mpv-0.29.0/lib/libmpv.so.1.101.0
-shrinking /nix/store/2yyw98rk6zplkgafq1dqsmhihzzyx0jw-mpv-0.29.0/bin/.mpv-wrapped
-gzipping man pages under /nix/store/2yyw98rk6zplkgafq1dqsmhihzzyx0jw-mpv-0.29.0/share/man/
-strip is /nix/store/a245zacjzf3qw0davhvlfarihcy2yyrc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2yyw98rk6zplkgafq1dqsmhihzzyx0jw-mpv-0.29.0/lib  /nix/store/2yyw98rk6zplkgafq1dqsmhihzzyx0jw-mpv-0.29.0/bin
-patching script interpreter paths in /nix/store/2yyw98rk6zplkgafq1dqsmhihzzyx0jw-mpv-0.29.0
-checking for references to /build in /nix/store/2yyw98rk6zplkgafq1dqsmhihzzyx0jw-mpv-0.29.0...
-/nix/store/2yyw98rk6zplkgafq1dqsmhihzzyx0jw-mpv-0.29.0
-```
+Don't assign phases directly, instead assign the parts of the script the role they have: The first `sed` is patchPhase, the `sh` buildPhase, put the `ln`'s in installPhase and the `patchelf`/`wrapProgram` in fixupPhase.
