@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipgrep: init at 1.0
-Date: Tue, 24 Jul 2018 21:48:05 +0000
-Message-ID: <43887.r140087307@nixpkgs.nixlore.dev>
-In-Reply-To: <43887@nixpkgs.nixlore.dev>
-References: <43887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: fix VPN activation through nm-applet
+Date: Tue, 24 Jul 2018 21:49:24 +0000
+Message-ID: <44037.c407563384@nixpkgs.nixlore.dev>
+In-Reply-To: <44037@nixpkgs.nixlore.dev>
+References: <44037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43887#pullrequestreview-140087307
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44037#issuecomment-407563384
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@GrahamcOfBorg build networkmanagerapplet
