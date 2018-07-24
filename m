@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pakcs: 1.14.0 -> 2.0.2
-Date: Tue, 24 Jul 2018 17:21:00 +0000
-Message-ID: <43971.c407484664@nixpkgs.nixlore.dev>
-In-Reply-To: <43971@nixpkgs.nixlore.dev>
-References: <43971@nixpkgs.nixlore.dev>
+Subject: Re: LibreOffice: theme is not applied & fonts are broken
+Date: Tue, 24 Jul 2018 17:31:55 +0000
+Message-ID: <43801.c407488273@nixpkgs.nixlore.dev>
+In-Reply-To: <43801@nixpkgs.nixlore.dev>
+References: <43801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43971#issuecomment-407484664
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43801#issuecomment-407488273
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43971&attempt_id=a3d44129-dd6d-47fd-a360-8aeef3b85423)
-
-Attempted: pakcs
-
-Partial log (click to expand)
-```
-/nix/store/cglapswlkv4dhjpy2abydji4ygf8w05j-swi-prolog-7.6.4/lib/swipl-7.6.4/doc/packages/examples/jpl/java/SemWeb/run.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fcyxw5aslw3a82p33x5lhckj0mr6g1s4-bash-4.4-p23/bin/sh"
-/nix/store/cglapswlkv4dhjpy2abydji4ygf8w05j-swi-prolog-7.6.4/lib/swipl-7.6.4/doc/packages/examples/jpl/java/Zahed/run.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fcyxw5aslw3a82p33x5lhckj0mr6g1s4-bash-4.4-p23/bin/sh"
-/nix/store/cglapswlkv4dhjpy2abydji4ygf8w05j-swi-prolog-7.6.4/lib/swipl-7.6.4/doc/packages/examples/jpl/java/Exceptions/run.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fcyxw5aslw3a82p33x5lhckj0mr6g1s4-bash-4.4-p23/bin/sh"
-/nix/store/cglapswlkv4dhjpy2abydji4ygf8w05j-swi-prolog-7.6.4/lib/swipl-7.6.4/doc/packages/examples/jpl/java/Test/run.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fcyxw5aslw3a82p33x5lhckj0mr6g1s4-bash-4.4-p23/bin/sh"
-/nix/store/cglapswlkv4dhjpy2abydji4ygf8w05j-swi-prolog-7.6.4/lib/swipl-7.6.4/doc/packages/examples/jpl/java/FamilyMT/run.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fcyxw5aslw3a82p33x5lhckj0mr6g1s4-bash-4.4-p23/bin/sh"
-/nix/store/cglapswlkv4dhjpy2abydji4ygf8w05j-swi-prolog-7.6.4/lib/swipl-7.6.4/doc/packages/examples/http/linux-init-script: interpreter directive changed from "/bin/sh" to "/nix/store/fcyxw5aslw3a82p33x5lhckj0mr6g1s4-bash-4.4-p23/bin/sh"
-/nix/store/cglapswlkv4dhjpy2abydji4ygf8w05j-swi-prolog-7.6.4/lib/swipl-7.6.4/customize/edit: interpreter directive changed from "/bin/sh -f" to "/nix/store/fcyxw5aslw3a82p33x5lhckj0mr6g1s4-bash-4.4-p23/bin/sh -f"
-checking for references to /build in /nix/store/cglapswlkv4dhjpy2abydji4ygf8w05j-swi-prolog-7.6.4...
-cannot build derivation '/nix/store/cbcmnias00lkn1ykialb4mlsw5fzfk7a-pakcs-2.0.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/cbcmnias00lkn1ykialb4mlsw5fzfk7a-pakcs-2.0.2.drv' failed
-```
+https://github.com/NixOS/nixpkgs/blob/95a819c0026a7a3c0dd2099e1c53fea95430c505/pkgs/applications/office/libreoffice/wrapper.sh#L3 seems to be the issue. Maybe we could add an optional thing (I don't know what they're called; something like `nix-shell -p "libreoffice.override{vclPlugin=\"kde4\"}"`), because right now the actual value is `gen`, which stands for "generic".
