@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: use tested version when `doCheckByDefault` is set
-Date: Tue, 24 Jul 2018 00:58:31 +0000
-Message-ID: <43702.c407245727@nixpkgs.nixlore.dev>
-In-Reply-To: <43702@nixpkgs.nixlore.dev>
-References: <43702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: fix VPN activation through nm-applet
+Date: Tue, 24 Jul 2018 00:59:23 +0000
+Message-ID: <44037.c407245882@nixpkgs.nixlore.dev>
+In-Reply-To: <44037@nixpkgs.nixlore.dev>
+References: <44037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43702#issuecomment-407245727
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44037#issuecomment-407245882
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg glib
-
-I just want to make sure the darwin build still works.
+added a patch on top that fixes the initial connection setup from file (in case there's no other VPN connection already configured)
