@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "meson: 0.46.1 -> 0.47.0"
-Date: Tue, 24 Jul 2018 00:40:53 +0000
-Message-ID: <44040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "meson: 0.46.1 -> 0.47.0"
+Date: Tue, 24 Jul 2018 00:40:54 +0000
+Message-ID: <44040.patch.273d68eff8f7@nixpkgs.nixlore.dev>
+In-Reply-To: <44040@nixpkgs.nixlore.dev>
+References: <44040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44040/commits/273d68eff8f7b6cd4ebed3718e5078a0f43cb55d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -48,26 +50,26 @@ that entirely crippled NixOS on master
 Fixes #43650.
 
 This reverts commit 305ac4dade5758c58e8ab1666ad0197fd305828d.
-
--------------
-
-cc #43546
-
--------------
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/meson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44040
-base-commit: f30bfcd6235a34768aebd3244cb7c175af39a821
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 2ccd6637d088..3cb906d50edf 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -2,12 +2,12 @@
+   targetPrefix = lib.optionalString stdenv.isCross
+                    (targetPlatform.config + "-");
+ in python3Packages.buildPythonApplication rec {
+-  version = "0.47.0";
++  version = "0.46.1";
+   pname = "meson";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1mxsvsw7mg3q4yj8qrkrwv79qwws14qnbihryn2i7504b3r204h6";
++    sha256 = "1jdxs2mkniy1hpdjc4b4jb95axsjp6j5fzphmm6d4gqmqyykjvqc";
+   };
+ 
+   postFixup = ''
