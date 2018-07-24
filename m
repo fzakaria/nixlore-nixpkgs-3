@@ -1,25 +1,32 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pet: init at 0.3.2
-Date: Tue, 24 Jul 2018 16:19:02 +0000
-Message-ID: <44033.c407465760@nixpkgs.nixlore.dev>
-In-Reply-To: <44033@nixpkgs.nixlore.dev>
-References: <44033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] solaar: add unreleased but supported master branch version
+Date: Tue, 24 Jul 2018 16:29:33 +0000
+Message-ID: <43991.rc204824897@nixpkgs.nixlore.dev>
+In-Reply-To: <43991.rc204268417@nixpkgs.nixlore.dev>
+References: <43991@nixpkgs.nixlore.dev> <43991.rc204268417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44033#issuecomment-407465760
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43991#discussion_r204824897
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm Thanks for the tip, I'll file a PR to add myself there.
+> diff --git a/pkgs/applications/misc/solaar-master/default.nix b/pkgs/applications/misc/solaar-master/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    rev = "master";
+> +    sha256 = "0zy5vmjzdybnjf0mpp8rny11sc43gmm8172svsm9s51h7x0v83y3";
+> +  };
+> +
+> +  propagatedBuildInputs = [python34Packages.pygobject3 python34Packages.pyudev gobjectIntrospection gtk3];
+> +  postInstall = ''
+> +    wrapProgram "$out/bin/solaar" \
+> +      --prefix PYTHONPATH : "$PYTHONPATH" \
 
-I don't understand why would this PR breaks the eval of arena.
-
+do you mean 
+```bash
+wrapProgram "$out/bin/solaar" \
+    --set PYTHONPATH : "$PYTHONPATH" \
 ```
-evaluation aborted with the following error message: 'Package ‘arena-1.1’ in /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/eval-0-gleber.ewr1.nix.ci/pkgs/games/arena/default.nix:62 has an invalid meta attrset:
-	 - key 'hydryPlatforms' is unrecognized; expected one of: 
-	      ['available', 'badPlatforms', 'branch', 'broken', 'description', 'downloadPage', 'downloadURLRegexp', 'executables', 'homepage', 'hydraPlatforms', 'isBuildPythonPackage', 'isFcitxEngine', 'isGutenprint', 'isIbusEngine', 'knownVulnerabilities', 'license', 'longDescription', 'maintainers', 'name', 'outputsToInstall', 'platforms', 'position', 'priority', 'repositories', 'schedulingPriority', 'tag', 'timeout', 'updateWalker', 'version']
-	 - key 'synopsis' is unrecognized; expected one of: 
-	      ['available', 'badPlatforms', 'branch', 'broken', 'description', 'downloadPage', 'downloadURLRegexp', 'executables', 'homepage', 'hydraPlatforms', 'isBuildPythonPackage', 'isFcitxEngine', 'isGutenprint', 'isIbusEngine', 'knownVulnerabilities', 'license', 'longDescription', 'maintainers', 'name', 'outputsToInstall', 'platforms', 'position', 'priority', 'repositories', 'schedulingPriority', 'tag', 'timeout', 'updateWalker', 'version'], refusing to evaluate.
-```
+?
