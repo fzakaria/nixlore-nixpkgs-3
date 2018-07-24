@@ -1,17 +1,22 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyre: 0.0.8 -> 0.0.10
-Date: Tue, 24 Jul 2018 20:35:06 +0000
-Message-ID: <44023.r140068269@nixpkgs.nixlore.dev>
-In-Reply-To: <44023@nixpkgs.nixlore.dev>
-References: <44023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: init ephemeral_port_reserve at v1.1.0
+Date: Tue, 24 Jul 2018 20:36:42 +0000
+Message-ID: <44036.c407543506@nixpkgs.nixlore.dev>
+In-Reply-To: <44036@nixpkgs.nixlore.dev>
+References: <44036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44023#pullrequestreview-140068269
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44036#issuecomment-407543506
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44036&attempt_id=1124f7d6-ae62-48fa-991e-3c7b069b5db4)
 
-Reviewed-by: teh <teh@users.noreply.github.com>
+Attempted: python
+
+Partial log (click to expand)
+```
+/nix/store/lwrc1yjzasmgh4k43s6pz49kbc099yl6-python-2.7.15
+```
