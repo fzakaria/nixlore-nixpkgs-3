@@ -1,35 +1,20 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos: initrd/luks: allow to reuse passphrases, cleanup
-Date: Tue, 24 Jul 2018 08:16:02 +0000
-Message-ID: <29441.c407321758@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jul 2018 08:41:22 +0000
+Message-ID: <29441.c407328850@nixpkgs.nixlore.dev>
 In-Reply-To: <29441@nixpkgs.nixlore.dev>
 References: <29441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441#issuecomment-407321758
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441#issuecomment-407328850
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij is there a reason why you are not using keyfiles? I currently have a `3MB` partition encrypted with LUKS and once it's unlocked, the corresponding `/dev/mapper` device is used for the rest of my partitions. Relevant hardware section:
+1) I agree that `cryptkey` has its uses, but it feels like a hack to me, as it works only because attsets get sorted by nix.
+   (SLNOS has a toposorting patch for that, but I didn't get around to contributing it to nixos.)
 
-```nix
-  boot.initrd.luks.devices = {
-    cryptkey = {
-      device = "/dev/disk/by-uuid/3830842b-a589-45e0-a51d-4ed516472575";
-    };
+2) This PR gives more freedom than `cryptkey` approach, with this PR I can still change passphrases to LUKS containers independently.
 
-    cryptroot = {
-      device = "/dev/disk/by-uuid/ec133595-6294-4756-95ea-3891297f6477";
-      keyFile = "/dev/mapper/cryptkey";
-    };
-
-    cryptswap = {
-      device = "/dev/disk/by-uuid/71aab354-3872-4316-a26c-b4090d73275c";
-      keyFile = "/dev/mapper/cryptkey";
-    };
-  };
-```
-
-With this technique, I only have to type my password once and the rest of the devices use the shared partition as the key-file.
+This PR also adds some useful things like syntax checking initrd scripts and disabling tty echo for the whole passphrase entry part of the initrd so that you won't leak characters between cryptsetup invocations even if you type at the speed of light.
