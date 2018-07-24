@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate packageOverrides?
-Date: Tue, 24 Jul 2018 18:38:22 +0000
-Message-ID: <43266.c407509655@nixpkgs.nixlore.dev>
-In-Reply-To: <43266@nixpkgs.nixlore.dev>
-References: <43266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix neovim PYTHONPATH handling
+Date: Tue, 24 Jul 2018 19:26:11 +0000
+Message-ID: <43388.c407523445@nixpkgs.nixlore.dev>
+In-Reply-To: <43388@nixpkgs.nixlore.dev>
+References: <43388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43266#issuecomment-407509655
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388#issuecomment-407523445
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got random GC errors like "out of memory" or "too many heap sections" while using overlays (something similar to #40456). After converting overlays to packageOverrides, the errors disappeared. Actually no idea if this was just luck or a real solution.
+I have resolved the merge conflict and but only tested a little.
