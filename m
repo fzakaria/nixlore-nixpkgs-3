@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] somatic-sniper: init 1.0.5.0
-Date: Tue, 24 Jul 2018 23:41:30 +0000
-Message-ID: <43403.c407586494@nixpkgs.nixlore.dev>
-In-Reply-To: <43403@nixpkgs.nixlore.dev>
-References: <43403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mesa: free up floating point textures (patents expired), 8.1.2 -> 8.1.4
+Date: Tue, 24 Jul 2018 23:53:37 +0000
+Message-ID: <43378.c407588562@nixpkgs.nixlore.dev>
+In-Reply-To: <43378@nixpkgs.nixlore.dev>
+References: <43378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43403#issuecomment-407586494
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43378#issuecomment-407588562
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any more feedback?
+@vcunat I updated the main post. It precisely reflects what is in changes, so you don't need to re-read the thread.
+
+Also with my finishing work on Nix POSIX installer epic https://github.com/NixOS/nix/pull/1565, in nearest time I woul reach-out to you through `E-mail`. As it is said - I am finishing self-testing PR phase before 31 July.
