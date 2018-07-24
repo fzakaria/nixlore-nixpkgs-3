@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python packages: major updates
-Date: Tue, 24 Jul 2018 07:43:52 +0000
-Message-ID: <43972.rc204653935@nixpkgs.nixlore.dev>
-In-Reply-To: <43972@nixpkgs.nixlore.dev>
-References: <43972@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jul 2018 07:55:40 +0000
+Message-ID: <43972.rc204657161@nixpkgs.nixlore.dev>
+In-Reply-To: <43972.rc204653935@nixpkgs.nixlore.dev>
+References: <43972@nixpkgs.nixlore.dev> <43972.rc204653935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972#discussion_r204653935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972#discussion_r204657161
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    });
 
-@FRidh Do you have any idea why this overriding doesn't work?
-
-> astroid-2.0.1 not supported for interpreter python2.7
+Seems to work when I use `python3`. So, `packageOverrides` must be broken for `python2`.
