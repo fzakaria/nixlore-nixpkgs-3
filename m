@@ -1,29 +1,31 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Polish keyboard layout is not working under Gnome out of the blue
-Date: Tue, 24 Jul 2018 02:51:34 +0000
-Message-ID: <42987.c407263620@nixpkgs.nixlore.dev>
-In-Reply-To: <42987@nixpkgs.nixlore.dev>
-References: <42987@nixpkgs.nixlore.dev>
+Subject: Re: [Package Request] Gradle (auto) completion
+Date: Tue, 24 Jul 2018 14:24:26 +0000
+Message-ID: <42799.c407425265@nixpkgs.nixlore.dev>
+In-Reply-To: <42799@nixpkgs.nixlore.dev>
+References: <42799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42987#issuecomment-407263620
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42799#issuecomment-407425265
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Jul 23 19:48:38 spinlock.dpc.pw org.gnome.Shell.desktop[2163]: #7 0x7ffe98473b90 I   resource:///org/gnome/gjs/modules/signals.js:128 (0x7f9d502d0f78 @ 386)
-Jul 23 19:48:38 spinlock.dpc.pw org.gnome.Shell.desktop[2163]: #8 0x7ffe98473c40 b   resource:///org/gnome/shell/ui/tweener.js:207 (0x7f9d502d05e8 @ 159)
-Jul 23 19:48:38 spinlock.dpc.pw org.gnome.Shell.desktop[2163]: #9 0x7ffe98473cb0 I   resource:///org/gnome/gjs/modules/_legacy.js:82 (0x7f9d502b5de0 @ 71)
-Jul 23 19:48:38 spinlock.dpc.pw org.gnome.Shell.desktop[2163]: #10 0x7ffe98473cb0 I   resource:///org/gnome/shell/ui/tweener.js:182 (0x7f9d502d0560 @ 15)
-Jul 23 19:48:45 spinlock.dpc.pw /nix/store/adbikl92im12ypjbqb3axx2sbx5z6bjn-gdm-3.28.2/libexec/gdm-x-session[2046]: syntax error: line 500 of pl
-Jul 23 19:48:45 spinlock.dpc.pw /nix/store/adbikl92im12ypjbqb3axx2sbx5z6bjn-gdm-3.28.2/libexec/gdm-x-session[2046]: The XKEYBOARD keymap compiler (xkbcomp) reports:
-Jul 23 19:48:45 spinlock.dpc.pw /nix/store/adbikl92im12ypjbqb3axx2sbx5z6bjn-gdm-3.28.2/libexec/gdm-x-session[2046]: > Error:            Error interpreting include file "pl"
-Jul 23 19:48:45 spinlock.dpc.pw /nix/store/adbikl92im12ypjbqb3axx2sbx5z6bjn-gdm-3.28.2/libexec/gdm-x-session[2046]: >                   Exiting
-Jul 23 19:48:45 spinlock.dpc.pw /nix/store/adbikl92im12ypjbqb3axx2sbx5z6bjn-gdm-3.28.2/libexec/gdm-x-session[2046]: >                   Abandoning symbols file "default"
-Jul 23 19:48:45 spinlock.dpc.pw /nix/store/adbikl92im12ypjbqb3axx2sbx5z6bjn-gdm-3.28.2/libexec/gdm-x-session[2046]: Errors from xkbcomp are not fatal to the X server
-Jul 23 19:48:45 spinlock.dpc.pw /nix/store/adbikl92im12ypjbqb3axx2sbx5z6bjn-gdm-3.28.2/libexec/gdm-x-session[2046]: (EE) Error loading keymap /tmp/server-0.xkm
-```
+Hi, I installed `gradle-completion-1.3.1` on Arch Linux `4.14.56-1-lts #1 SMP Tue Jul 17 20:11:42 CEST 2018 x86_64 GNU/Linux`, but whenever I go into any Gradle-based project it doesn't work – as it works in macOS when I install it using Brew. It just doesn't discover, nor auto-completes any of the (currently available) tasks.
 
-Doesn't work again.
+Maybe it's not getting sourced into the shell? I do have `bash-completion-2.8` also installed, not sure if that's an impediment (or not):
+
+```shell
+[gorre@uplink ~]$ nix-env -q
+bash-completion-2.8
+dep-0.4.1
+flatpak-builder-0.99.3
+git-2.18.0
+gradle-completion-1.3.1
+hugo-0.42.1
+jq-1.5
+netstat-1003.1-2008
+nix-2.0.4
+nmap-7.70
+```
