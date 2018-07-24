@@ -1,34 +1,46 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] treewide: Remove some crossAttrs
-Date: Tue, 24 Jul 2018 22:11:51 +0000
-Message-ID: <44065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nlohmann_json: No more crossAttrs
+Date: Tue, 24 Jul 2018 22:11:52 +0000
+Message-ID: <44065.patch.40c33cbd4e07@nixpkgs.nixlore.dev>
+In-Reply-To: <44065@nixpkgs.nixlore.dev>
+References: <44065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44065/commits/40c33cbd4e079173388dfdaf8e34b555be6b0a73
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Progress towards #33302. Packages here picked so as to not cause a mass-rebuild.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/nlohmann_json/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44065
-base-commit: 4295da8af4bf330c79031645ca650caf3cc5b625
+diff --git a/pkgs/development/libraries/nlohmann_json/default.nix b/pkgs/development/libraries/nlohmann_json/default.nix
+index 59cc9438a9f1..0e9ff5d9105e 100644
+--- a/pkgs/development/libraries/nlohmann_json/default.nix
++++ b/pkgs/development/libraries/nlohmann_json/default.nix
+@@ -15,17 +15,16 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  doCheck = true;
++  doCheck = stdenv.buildPlatform == stdenv.hostPlatform;
+   checkTarget = "test";
+ 
+   enableParallelBuilding = true;
+ 
+-  crossAttrs = {
+-    cmakeFlags = "-DBuildTests=OFF";
+-    doCheck = false;
+-  } // stdenv.lib.optionalAttrs (hostPlatform.libc == "msvcrt") {
+-    cmakeFlags = "-DBuildTests=OFF -DCMAKE_SYSTEM_NAME=Windows";
+-  };
++  cmakeFlags = [
++    "-DBuildTests=${if doCheck then "ON" else "OFF"}"
++  ] ++ stdenv.lib.optionals (hostPlatform.libc == "msvcrt") [
++    "-DCMAKE_SYSTEM_NAME=Windows"
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "Header only C++ library for the JSON file format";
