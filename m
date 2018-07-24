@@ -1,15 +1,15 @@
-From: "snaar" <snaar@users.noreply.github.com>
+From: "ktf" <ktf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lesspipe: add missing dependency on 'file'
-Date: Tue, 24 Jul 2018 05:36:45 +0000
-Message-ID: <43985.c407286842@nixpkgs.nixlore.dev>
-In-Reply-To: <43985@nixpkgs.nixlore.dev>
-References: <43985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doing: init at 1.0.10pre
+Date: Tue, 24 Jul 2018 06:05:07 +0000
+Message-ID: <44034.c407291546@nixpkgs.nixlore.dev>
+In-Reply-To: <44034@nixpkgs.nixlore.dev>
+References: <44034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43985#issuecomment-407286842
-X-GitHub-Login: snaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44034#issuecomment-407291546
+X-GitHub-Login: ktf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy with the result now, thank you.
+right... I've it in my own overlay... Will fix it...
