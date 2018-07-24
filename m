@@ -1,65 +1,42 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] prboom: Don't use crossAttrs
-Date: Tue, 24 Jul 2018 22:11:56 +0000
-Message-ID: <44065.patch.ef93b82d4332@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] jom: Remove crossAttrs
+Date: Tue, 24 Jul 2018 22:11:57 +0000
+Message-ID: <44065.patch.1f9838ea3441@nixpkgs.nixlore.dev>
 In-Reply-To: <44065@nixpkgs.nixlore.dev>
 References: <44065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44065/commits/ef93b82d433237a64ce2150ecffa46362cb4dbba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44065/commits/1f9838ea344198e2119ed791ea52acedf1f3c6d9
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Untested, but I don't think this has ever built.
 ---
- pkgs/games/prboom/default.nix | 33 ++++++++++++++++++++++-----------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+ pkgs/os-specific/windows/jom/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/games/prboom/default.nix b/pkgs/games/prboom/default.nix
-index 4babc1caea5a..520f6503edfd 100644
---- a/pkgs/games/prboom/default.nix
-+++ b/pkgs/games/prboom/default.nix
-@@ -1,20 +1,31 @@
--{stdenv, fetchurl, SDL, SDL_mixer, SDL_net, libGLU_combined}:
-+{ stdenv, fetchurl, SDL, SDL_mixer, SDL_net
-+, libGLU_combined ? assert false; null
-+, useOpenGL ? stdenv.hostPlatform == stdenv.buildPlatform
-+}:
+diff --git a/pkgs/os-specific/windows/jom/default.nix b/pkgs/os-specific/windows/jom/default.nix
+index 8befa51566de..1b64ad745991 100644
+--- a/pkgs/os-specific/windows/jom/default.nix
++++ b/pkgs/os-specific/windows/jom/default.nix
+@@ -17,13 +17,11 @@ stdenv.mkDerivation {
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   name = "prboom-2.5.0";
-   src = fetchurl {
-     url = mirror://sourceforge/prboom/prboom-2.5.0.tar.gz;
-     sha256 = "1bjb04q8dk232956k30qlpq6q0hxb904yh1nflr87jcc1x3iqv12";
-   };
- 
--  buildInputs = [ SDL SDL_mixer SDL_net libGLU_combined ];
+   QTDIR = qt48;
+   
 -  crossAttrs = {
--    propagatedBuildInputs = [ SDL.crossDrv SDL_mixer.crossDrv SDL_net.crossDrv ];
--    configureFlags = "--disable-gl --disable-cpu-opt --without-x --disable-sdltest
--      ac_cv_type_uid_t=yes ac_cv_type_gid_t=yes";
-+  buildInputs = [ SDL SDL_mixer SDL_net ]
-+    ++ stdenv.lib.optional useOpenGL libGLU_combined;
- 
--    postInstall = ''
--      mv $out/games/ $out/bin
+-    # cmakeFlags = "-DWIN32=1 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_RC_COMPILER=${stdenv.cc.targetPrefix}windres";
+-    QTDIR = qt48.crossDrv;
+-    preBuild = ''
+-      export NIX_CROSS_CFLAGS_COMPILE=-fpermissive
 -    '';
 -  };
-+  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
++  # cmakeFlags = "-DWIN32=1 -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_RC_COMPILER=${stdenv.cc.targetPrefix}windres";
 +
-+  configureFlags = [
-+    (stdenv.lib.enableFeature useOpenGL "gl")
-+    (stdenv.lib.enableFeature doCheck "sdltest")
-+  ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "--disable-cpu-opt"
-+    "--without-x"
-+    "ac_cv_type_uid_t=yes"
-+    "ac_cv_type_gid_t=yes"
-+  ];
-+
-+  postInstall = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+    mv $out/games/ $out/bin
++  preBuild = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++    export NIX_CROSS_CFLAGS_COMPILE=-fpermissive
 +  '';
- }
+ 
+   meta = {
+     homepage = http://qt-project.org/wiki/jom;
