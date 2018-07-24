@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: use tested version when `doCheckByDefault` is set
-Date: Tue, 24 Jul 2018 03:05:39 +0000
-Message-ID: <43702.c407265709@nixpkgs.nixlore.dev>
-In-Reply-To: <43702@nixpkgs.nixlore.dev>
-References: <43702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "meson: 0.46.1 -> 0.47.0"
+Date: Tue, 24 Jul 2018 03:46:03 +0000
+Message-ID: <44040.c407271707@nixpkgs.nixlore.dev>
+In-Reply-To: <44040@nixpkgs.nixlore.dev>
+References: <44040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43702#issuecomment-407265709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44040#issuecomment-407271707
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43702&attempt_id=c9bdd4a6-fcf3-4c03-981a-d9ee01b3bd9f)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44040&attempt_id=65f463af-167d-47a4-8b77-d08cc18bdd91)
 
-Attempted: glib
+Attempted: tests.systemd
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/1dqvny6h55ifl5dkam6lg8rw1aah6hwl-glib-2.56.0-dev/lib  /nix/store/1dqvny6h55ifl5dkam6lg8rw1aah6hwl-glib-2.56.0-dev/bin
-patching script interpreter paths in /nix/store/1dqvny6h55ifl5dkam6lg8rw1aah6hwl-glib-2.56.0-dev
-/nix/store/1dqvny6h55ifl5dkam6lg8rw1aah6hwl-glib-2.56.0-dev/bin/glib-gettextize: interpreter directive changed from " /bin/sh" to "/nix/store/fhi9bc7lrin07sbcwxz2j18q3aqqsrxp-bash-4.4-p23/bin/sh"
-/nix/store/1dqvny6h55ifl5dkam6lg8rw1aah6hwl-glib-2.56.0-dev/bin/gdbus-codegen: interpreter directive changed from "/usr/bin/env /nix/store/y191p8q4z6bx2iy2zy4hcma7zs28g0f1-python-2.7.15/bin/python" to "/nix/store/y191p8q4z6bx2iy2zy4hcma7zs28g0f1-python-2.7.15/bin/python"
-checking for references to /build in /nix/store/1dqvny6h55ifl5dkam6lg8rw1aah6hwl-glib-2.56.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/sxkd5cpjhddmv57f66yrcz2inhrx811f-glib-2.56.0-devdoc
-strip is /nix/store/q46yyr9dcz9i9rdgn93x227qxrhym4id-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/sxkd5cpjhddmv57f66yrcz2inhrx811f-glib-2.56.0-devdoc
-checking for references to /build in /nix/store/sxkd5cpjhddmv57f66yrcz2inhrx811f-glib-2.56.0-devdoc...
-/nix/store/pkh3dhndsdvsfaqxyz4krwrkhwcnsy3n-glib-2.56.0
+machine# [   25.815009] display-manager[698]: (II) Module glx: vendor="X.Org Foundation"
+machine# [   25.829322] display-manager[698]:   compiled for 1.19.6, module version = 1.0.0
+machine: exit status 0
+2 out of 2 tests succeeded
+test script finished in 73.12s
+cleaning up
+killing machine (pid 649)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/nm3lacblnq4khcr6w8m13wd7qx8d3xh8-vm-test-run-systemd
 ```
