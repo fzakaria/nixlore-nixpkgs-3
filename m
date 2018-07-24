@@ -1,41 +1,34 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] jetbrains.rider: 2018.1.2 -> 2018.1.3
-Date: Tue, 24 Jul 2018 21:43:38 +0000
-Message-ID: <44064.patch.7ef948cff1c8@nixpkgs.nixlore.dev>
-In-Reply-To: <44064@nixpkgs.nixlore.dev>
-References: <44064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] treewide: Remove some crossAttrs
+Date: Tue, 24 Jul 2018 22:11:51 +0000
+Message-ID: <44065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44064/commits/7ef948cff1c88a4d93236ff389081a91c4edc102
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44065
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 89f1cee22f19..ef7a1b4b6b41 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -341,15 +341,15 @@ in
- 
-   rider = buildRider rec {
-     name = "rider-${version}";
--    version = "2018.1.2"; /* updated by script */
-+    version = "2018.1.3"; /* updated by script */
-     description = "A cross-platform .NET IDE based on the IntelliJ platform and ReSharper";
-     license = stdenv.lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/rider/JetBrains.Rider-${version}.tar.gz";
--      sha256 = "1jsj0g4mv7fci3jgwx9skaz2m40g3ray2n17djaln08731rls5cc"; /* updated by script */
-+      sha256 = "00wskr60mjipyp44wrpc3pn6awc92djn7rwhc08nrar3zv0j4mgg"; /* updated by script */
-     };
-     wmClass = "jetbrains-rider";
--    update-channel = "Rider 2018.1.2";
-+    update-channel = "Rider 2018.1.3";
-   };
- 
-   ruby-mine = buildRubyMine rec {
+Progress towards #33302. Packages here picked so as to not cause a mass-rebuild.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44065
+base-commit: 4295da8af4bf330c79031645ca650caf3cc5b625
