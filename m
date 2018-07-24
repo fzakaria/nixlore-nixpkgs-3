@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sieve-connect: Init at 0.89
-Date: Tue, 24 Jul 2018 21:06:41 +0000
-Message-ID: <43976.c407552309@nixpkgs.nixlore.dev>
-In-Reply-To: <43976@nixpkgs.nixlore.dev>
-References: <43976@nixpkgs.nixlore.dev>
+Subject: Re: Bazel with rules_typescript does not work
+Date: Tue, 24 Jul 2018 21:06:58 +0000
+Message-ID: <43955.c407552382@nixpkgs.nixlore.dev>
+In-Reply-To: <43955@nixpkgs.nixlore.dev>
+References: <43955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43976#issuecomment-407552309
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43955#issuecomment-407552382
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43976&attempt_id=fa4751ac-c6f9-4aaf-a30e-a120d523842e)
+@mboes the following patch to `rules_typescript` worked, I will submit the patch upstream but I'm unsure if they will merge it.
 
-Attempted: sieve-connect
+```diff
+diff --git a/internal/build_defs.bzl b/internal/build_defs.bzl
+index ee3b32d..f3a01c2 100644
+--- a/internal/build_defs.bzl
++++ b/internal/build_defs.bzl
+@@ -74,6 +74,7 @@ def _compile_action(ctx, inputs, outputs, tsconfig_file, node_opts, description
+         execution_requirements = {
+             "supports-workers": str(int(ctx.attr.supports_workers)),
+         },
++        use_default_shell_env = True,
+     )
 
-Partial log (click to expand)
-```
-build flags: SHELL=/nix/store/ryb1pmpqm7xiznq5574lifykqrr30hg6-bash-4.4-p23/bin/bash
-sed <"sieve-connect.pl" >"sieve-connect" "1s:/.*:`sh ./find-perl58.sh`:"
-chmod +x "sieve-connect"
-installing
-post-installation fixup
-gzipping man pages under /nix/store/9nq7xmrvjapv8mam0zh979qmm25av0av-sieve-connect-0.89/share/man/
-strip is /nix/store/sixx1lfy97125f6hxymbwn64cb8z62p3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9nq7xmrvjapv8mam0zh979qmm25av0av-sieve-connect-0.89/bin
-patching script interpreter paths in /nix/store/9nq7xmrvjapv8mam0zh979qmm25av0av-sieve-connect-0.89
-/nix/store/9nq7xmrvjapv8mam0zh979qmm25av0av-sieve-connect-0.89
+     # Enable the replay_params in case an aspect needs to re-build this library.
 ```
