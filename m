@@ -1,33 +1,43 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Periklis Tsirakidis" <periklis.tsirakidis@holidaycheck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix pname to ename propagation if null
-Date: Tue, 24 Jul 2018 18:33:11 +0000
-Message-ID: <44060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix pname to ename propagation if null
+Date: Tue, 24 Jul 2018 18:33:12 +0000
+Message-ID: <44060.patch.04f0c2522294@nixpkgs.nixlore.dev>
+In-Reply-To: <44060@nixpkgs.nixlore.dev>
+References: <44060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44060/commits/04f0c2522294c75e298ed756ffa8ad14e841d4e6
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix for #44049
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/emacs/melpa.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44060
-base-commit: f8e8ecde51b49132d7f8d5adb971c0e37eddcdc2
+diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
+index 4ceaf77373e6..2ee99ce973ef 100644
+--- a/pkgs/build-support/emacs/melpa.nix
++++ b/pkgs/build-support/emacs/melpa.nix
+@@ -13,7 +13,7 @@ with lib;
+   /*
+     ename: Original Emacs package name, possibly containing special symbols.
+   */
+-, ename ? pname
++, ename ? null
+ , version
+ , recipe
+ , meta ? {}
+@@ -30,6 +30,11 @@ in
+ 
+ import ./generic.nix { inherit lib stdenv emacs texinfo; } ({
+ 
++  ename =
++    if isNull(ename)
++    then pname
++    else ename;
++
+   melpa = fetchFromGitHub {
+     owner = "melpa";
+     repo = "melpa";
