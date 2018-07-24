@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: Remove some crossAttrs
-Date: Tue, 24 Jul 2018 22:42:35 +0000
-Message-ID: <44065.c407575571@nixpkgs.nixlore.dev>
-In-Reply-To: <44065@nixpkgs.nixlore.dev>
-References: <44065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] treewide: Remove some more crossAttrs
+Date: Tue, 24 Jul 2018 22:44:04 +0000
+Message-ID: <44066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44065#issuecomment-407575571
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44066
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44065&attempt_id=664be3a5-8c4e-43e4-89a2-3b8ec1ad8f21)
+###### Motivation for this change
 
-Attempted: nlohmann_json, prboom
+Progress towards #33302. Packages here picked so as to not cause a mass-rebuild.
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/7g685wwh0zvgdj0y261ymm07zdhgqkqd-nlohmann_json-3.1.2/lib/cmake/nlohmann_json/nlohmann_jsonConfigVersion.cmake
--- Installing: /nix/store/7g685wwh0zvgdj0y261ymm07zdhgqkqd-nlohmann_json-3.1.2/lib/cmake/nlohmann_json/nlohmann_jsonTargets.cmake
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7g685wwh0zvgdj0y261ymm07zdhgqkqd-nlohmann_json-3.1.2
-strip is /nix/store/a245zacjzf3qw0davhvlfarihcy2yyrc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7g685wwh0zvgdj0y261ymm07zdhgqkqd-nlohmann_json-3.1.2/lib
-patching script interpreter paths in /nix/store/7g685wwh0zvgdj0y261ymm07zdhgqkqd-nlohmann_json-3.1.2
-checking for references to /build in /nix/store/7g685wwh0zvgdj0y261ymm07zdhgqkqd-nlohmann_json-3.1.2...
-/nix/store/7g685wwh0zvgdj0y261ymm07zdhgqkqd-nlohmann_json-3.1.2
-/nix/store/q83rp4g021vw0pgs50dds3gv36jsgj8n-prboom-2.5.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44066
+base-commit: d4f5ee8199cedb03b1a81379e2019a29484d3625
