@@ -1,22 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ecr-credential-helper: init at 0.1.0
-Date: Tue, 24 Jul 2018 21:09:12 +0000
-Message-ID: <44050.c407552973@nixpkgs.nixlore.dev>
-In-Reply-To: <44050@nixpkgs.nixlore.dev>
-References: <44050@nixpkgs.nixlore.dev>
+Subject: Re: LibreOffice: theme is not applied & fonts are broken
+Date: Tue, 24 Jul 2018 21:10:30 +0000
+Message-ID: <43801.c407553274@nixpkgs.nixlore.dev>
+In-Reply-To: <43801@nixpkgs.nixlore.dev>
+References: <43801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44050#issuecomment-407552973
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43801#issuecomment-407553274
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44050&attempt_id=25bd00c1-54ea-4e40-a259-0b31bab14f8f)
-
-Attempted: amazon-ecr-credential-helper
-
-Partial log (click to expand)
-```
-/nix/store/r71cri5z05svwdb34xigh6hpfv59axpp-amazon-ecr-credential-helper-0.1.0-bin
-```
+Actually, it seems like it's already fixed, the fix just didn't make it to release yet: https://github.com/NixOS/nixpkgs/commit/1f52bfb67cfb0c2ceec862e1aab9f5667c9100ee
+cc @7c6f434c : when will this be merged into release?
