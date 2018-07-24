@@ -1,22 +1,17 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] solaar: add unreleased but supported master branch version
-Date: Tue, 24 Jul 2018 16:31:28 +0000
-Message-ID: <43991.rc204825545@nixpkgs.nixlore.dev>
-In-Reply-To: <43991.rc204268341@nixpkgs.nixlore.dev>
-References: <43991@nixpkgs.nixlore.dev> <43991.rc204268341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pet: init at 0.3.2
+Date: Tue, 24 Jul 2018 16:31:42 +0000
+Message-ID: <44033.c407469680@nixpkgs.nixlore.dev>
+In-Reply-To: <44033@nixpkgs.nixlore.dev>
+References: <44033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43991#discussion_r204825545
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44033#issuecomment-407469680
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/solaar-master/default.nix b/pkgs/applications/misc/solaar-master/default.nix
-> @@ -0,0 +1,42 @@
-> +{fetchFromGitHub, stdenv, gtk3, python34Packages, gobjectIntrospection}:
-> +python34Packages.buildPythonApplication rec {
-> +  name = "solaar-${version}";
+@kalbasit It probably doesn't, it's much more likely someone broke eval on master. Maybe @peti in https://github.com/NixOS/nixpkgs/commit/2c72d70970baa52d28ab1ce2282d5669b40aa36f
 
-thats what I thought as well
-would we go and remove that stable package or alter it to point to the master branch?
+Edit: Fixed it in https://github.com/NixOS/nixpkgs/commit/bc52706a044a229960d9d37deb6b1fdde688d777 and https://github.com/NixOS/nixpkgs/commit/e7be6e0d00ad6e25350ba70c2c8138d43482aab7
