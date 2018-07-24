@@ -1,31 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: Remove some crossAttrs
-Date: Tue, 24 Jul 2018 22:51:55 +0000
-Message-ID: <44065.c407577359@nixpkgs.nixlore.dev>
-In-Reply-To: <44065@nixpkgs.nixlore.dev>
-References: <44065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: Remove some more crossAttrs
+Date: Tue, 24 Jul 2018 22:58:38 +0000
+Message-ID: <44066.c407578622@nixpkgs.nixlore.dev>
+In-Reply-To: <44066@nixpkgs.nixlore.dev>
+References: <44066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44065#issuecomment-407577359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44066#issuecomment-407578622
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44065&attempt_id=450ad91d-27a6-4bac-8ce2-b5979e9fffde)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44066&attempt_id=c9ff4abb-dddf-4c30-b56d-78307d36b87d)
 
-Attempted: nlohmann_json, prboom
+Attempted: curl, kmod, libxml2, newt, sharutils
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/5022gzwr7by6jva3256azvd5f4vkjj77-nlohmann_json-3.1.2/lib/cmake/nlohmann_json/nlohmann_jsonConfigVersion.cmake
--- Installing: /nix/store/5022gzwr7by6jva3256azvd5f4vkjj77-nlohmann_json-3.1.2/lib/cmake/nlohmann_json/nlohmann_jsonTargets.cmake
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5022gzwr7by6jva3256azvd5f4vkjj77-nlohmann_json-3.1.2
-strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5022gzwr7by6jva3256azvd5f4vkjj77-nlohmann_json-3.1.2/lib
-patching script interpreter paths in /nix/store/5022gzwr7by6jva3256azvd5f4vkjj77-nlohmann_json-3.1.2
-checking for references to /build in /nix/store/5022gzwr7by6jva3256azvd5f4vkjj77-nlohmann_json-3.1.2...
-/nix/store/5022gzwr7by6jva3256azvd5f4vkjj77-nlohmann_json-3.1.2
-/nix/store/zfziac57wd5nxmxna5mzfbnw3hpg47pv-prboom-2.5.0
+these paths will be fetched (0.24 MiB download, 1.37 MiB unpacked):
+  /nix/store/834gppliwhn90aspxywl8zk71r8fa1hd-sharutils-4.15.2
+copying path '/nix/store/834gppliwhn90aspxywl8zk71r8fa1hd-sharutils-4.15.2' from 'https://cache.nixos.org'...
+/nix/store/ghbljn615xjslw8xp36j0yrxnhs7bhcn-curl-7.61.0-bin
+/nix/store/k6pn35lzq6k5d6clzbkf2rkl08hfkr4b-kmod-25
+/nix/store/ykxqvw7340aqvrj5vv71f845y1rb74z4-libxml2-2.9.8-bin
+/nix/store/4vjgszyqr72z565dwnx6pzswy3cdqc92-newt-0.52.20
+/nix/store/834gppliwhn90aspxywl8zk71r8fa1hd-sharutils-4.15.2
 ```
