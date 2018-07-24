@@ -1,22 +1,31 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: add optional support for MySQL and the Dovecot authenticator
-Date: Tue, 24 Jul 2018 11:27:53 +0000
-Message-ID: <44030.rc204718423@nixpkgs.nixlore.dev>
-In-Reply-To: <44030.rc204557639@nixpkgs.nixlore.dev>
-References: <44030@nixpkgs.nixlore.dev> <44030.rc204557639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minicom: Add macOS support
+Date: Tue, 24 Jul 2018 11:30:33 +0000
+Message-ID: <44051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44030#discussion_r204718423
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44051
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
-> @@ -1,5 +1,7 @@
-> -{ coreutils, db, fetchurl, openldap, openssl, pcre, perl, pkgconfig, stdenv
-> -, enableLDAP ? false
-> +{ coreutils, db, fetchurl, openssl, pcre, perl, pkgconfig, stdenv
-> +, enableLDAP ? false, openldap
+###### Things done
 
-Maybe, but considering nobody else seems to have needed them so far, I am not sure that is necessary.
+- [x] Tested without sandboxing on macOS
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44051
+base-commit: cc700ad55b3fc4bc257826b3167c3a1247b50a5b
