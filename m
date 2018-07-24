@@ -1,46 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vim-youcompleteme: 2018-06-20 -> 2018-07-24
-Date: Tue, 24 Jul 2018 20:26:14 +0000
-Message-ID: <44063.patch.4eb70fbd2221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ycmd: 2018-06-14 -> 2018-07-24
+Date: Tue, 24 Jul 2018 20:55:46 +0000
+Message-ID: <44063.c407549110@nixpkgs.nixlore.dev>
 In-Reply-To: <44063@nixpkgs.nixlore.dev>
 References: <44063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44063/commits/4eb70fbd22217e35e3970c664f975f1674155826
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44063#issuecomment-407549110
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44063&attempt_id=a5413943-11fc-43a3-a4da-bf41fed7ba72)
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index b52e63241990..8a9580d99e17 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -2848,11 +2848,11 @@ let
-   };
- 
-   youcompleteme = buildVimPluginFrom2Nix { # created by nix#NixDerivation
--    name = "youcompleteme-2018-06-20";
-+    name = "youcompleteme-2018-07-24";
-     src = fetchgit {
-       url = "https://github.com/valloric/youcompleteme";
--      rev = "e1ead995c13fe20989ee3d69fd76b20c5fff5d5b";
--      sha256 = "01my9m7a5m24zrh6i867fhqz42jxs0ai2pl4pra8wzvyk4ai1p5f";
-+      rev = "459b3e620e45191b15c48c66b02ff89f1a0674db";
-+      sha256 = "0s4sndx0mm13xcb559agfcqqdwhp2sr7kpp4ksc9gx41k7626rdr";
-     };
-     dependencies = [];
-     buildPhase = ''
-@@ -3259,7 +3259,7 @@ let
-       sha256 = "0hj5bhfhd9am11ixaxad370p982bjig53mbm74fi6slhjpikdrdq";
-     };
-     dependencies = [];
--    buildInputs = [ python3 ]; 
-+    buildInputs = [ python3 ];
-     buildPhase = ''
-       pushd ./rplugin/python3/deoplete/ujson
-       python3 setup.py build --build-base=$PWD/build --build-lib=$PWD/build
+Attempted: ycmd
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24/lib  /nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24/bin
+patching script interpreter paths in /nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24
+/nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24/lib/ycmd/third_party/python-future/check_rst.sh: interpreter directive changed from "/bin/sh" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/sh"
+/nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24/lib/ycmd/third_party/parso/deploy-master.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/bash"
+/nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24/lib/ycmd/third_party/bottle/test/travis_setup.sh: interpreter directive changed from "/bin/bash" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/bash"
+/nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24/lib/ycmd/third_party/bottle/docs/_locale/update.sh: interpreter directive changed from "/bin/bash" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/bash"
+/nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24/lib/ycmd/third_party/jedi/travis_install.sh: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/bash"
+/nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24/lib/ycmd/third_party/jedi/deploy-master.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24...
+/nix/store/day485z05pvry2p4zw5avcx13iwk8ind-ycmd-2018-07-24
+```
