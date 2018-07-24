@@ -1,33 +1,62 @@
-From: "borisbabic" <borisbabic@users.noreply.github.com>
+From: "Boris Babic" <boris.ivan.babic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trackpoint: Make the device name configurable
-Date: Tue, 24 Jul 2018 16:16:10 +0000
-Message-ID: <44058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trackpoint: Make the device name configurable
+Date: Tue, 24 Jul 2018 16:16:11 +0000
+Message-ID: <44058.patch.0ef3119c6953@nixpkgs.nixlore.dev>
+In-Reply-To: <44058@nixpkgs.nixlore.dev>
+References: <44058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44058/commits/0ef3119c69532d783c38b22e90649b0922cfd307
 X-GitHub-Login: borisbabic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow usage of trackpoint configuration with other devices instead of hardcoding the name.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/trackpoint.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44058
-base-commit: 9748d7c60ba4fd94a5be3d2c5783608e65baea95
+diff --git a/nixos/modules/tasks/trackpoint.nix b/nixos/modules/tasks/trackpoint.nix
+index 3575a291b2b4..b154cf9f5f08 100644
+--- a/nixos/modules/tasks/trackpoint.nix
++++ b/nixos/modules/tasks/trackpoint.nix
+@@ -55,6 +55,15 @@ with lib;
+         '';
+       };
+ 
++      device = mkOption {
++        default = "TPPS/2 IBM TrackPoint";
++        type = types.str;
++        description = ''
++          The device name of the trackpoint. You can check with xinput.
++          Some newer devices (example x1c6) use "TPPS/2 Elan TrackPoint".
++        '';
++      };
++
+     };
+ 
+   };
+@@ -68,12 +77,12 @@ with lib;
+     (mkIf cfg.enable {
+       services.udev.extraRules =
+       ''
+-        ACTION=="add|change", SUBSYSTEM=="input", ATTR{name}=="TPPS/2 IBM TrackPoint", ATTR{device/speed}="${toString cfg.speed}", ATTR{device/sensitivity}="${toString cfg.sensitivity}"
++        ACTION=="add|change", SUBSYSTEM=="input", ATTR{name}=="${cfg.device}", ATTR{device/speed}="${toString cfg.speed}", ATTR{device/sensitivity}="${toString cfg.sensitivity}"
+       '';
+ 
+       system.activationScripts.trackpoint =
+         ''
+-          ${config.systemd.package}/bin/udevadm trigger --attr-match=name="TPPS/2 IBM TrackPoint"
++          ${config.systemd.package}/bin/udevadm trigger --attr-match=name="${cfg.device}"
+         '';
+     })
+ 
+@@ -81,7 +90,7 @@ with lib;
+       services.xserver.inputClassSections =
+         [''
+         Identifier "Trackpoint Wheel Emulation"
+-          MatchProduct "${if cfg.fakeButtons then "PS/2 Generic Mouse" else "ETPS/2 Elantech TrackPoint|Elantech PS/2 TrackPoint|TPPS/2 IBM TrackPoint|DualPoint Stick|Synaptics Inc. Composite TouchPad / TrackPoint|ThinkPad USB Keyboard with TrackPoint|USB Trackpoint pointing device|Composite TouchPad / TrackPoint"}"
++          MatchProduct "${if cfg.fakeButtons then "PS/2 Generic Mouse" else "ETPS/2 Elantech TrackPoint|Elantech PS/2 TrackPoint|TPPS/2 IBM TrackPoint|DualPoint Stick|Synaptics Inc. Composite TouchPad / TrackPoint|ThinkPad USB Keyboard with TrackPoint|USB Trackpoint pointing device|Composite TouchPad / TrackPoint|${cfg.device}"}"
+           MatchDevicePath "/dev/input/event*"
+           Option "EmulateWheel" "true"
+           Option "EmulateWheelButton" "2"
