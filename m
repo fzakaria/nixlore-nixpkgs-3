@@ -1,24 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] networkmanager: fix VPN activation through nm-applet
-Date: Tue, 24 Jul 2018 01:04:00 +0000
-Message-ID: <44037.rc204597200@nixpkgs.nixlore.dev>
-In-Reply-To: <44037.patch.e63ef63c93c9@nixpkgs.nixlore.dev>
-References: <44037@nixpkgs.nixlore.dev> <44037.patch.e63ef63c93c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 1.6.2 -> 1.6.5
+Date: Tue, 24 Jul 2018 01:07:11 +0000
+Message-ID: <44042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44037#discussion_r204597200
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44042
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/network-manager/applet.nix b/pkgs/tools/networking/network-manager/applet.nix
-> @@ -20,8 +20,18 @@ in stdenv.mkDerivation rec {
->        url = https://gitlab.gnome.org/GNOME/network-manager-applet/merge_requests/12.patch;
->        sha256 = "0q5qbjpbrfvhqsprnwjwz4c42nly59cgnbn41w2zlxvqf29gjvwk";
->      })
-> +    (fetchpatch {
-> +      # https://gitlab.gnome.org/GNOME/network-manager-applet/issues/11
-> +      # should be fixed in 1.8.15
+###### Motivation for this change
 
-1.8.15 is a dev version (unlike rest of GNOME, NM stable versions need to have even patches in addition to even minors), next release will be 1.8.16.
+This bumps Traefik to version 1.6.5, containing [many improvements](https://github.com/containous/traefik/releases).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44042
+base-commit: f30bfcd6235a34768aebd3244cb7c175af39a821
