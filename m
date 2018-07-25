@@ -1,57 +1,41 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "justinwoo" <justinwoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] postgresql: Fix nits after cross fixes
-Date: Wed, 25 Jul 2018 08:46:29 +0000
-Message-ID: <44083.patch.f539c300954a@nixpkgs.nixlore.dev>
-In-Reply-To: <44083@nixpkgs.nixlore.dev>
-References: <44083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] psc-package: 0.3.2 -> 0.4.1
+Date: Wed, 25 Jul 2018 09:04:31 +0000
+Message-ID: <44084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083/commits/f539c300954af9b71b3a49b541f1f6692840ca55
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44084
+X-GitHub-Login: justinwoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libossp-uuid/default.nix | 8 +++-----
- pkgs/servers/sql/postgresql/default.nix             | 5 ++---
- 2 files changed, 5 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libossp-uuid/default.nix b/pkgs/development/libraries/libossp-uuid/default.nix
-index fc727f39238f..952509acc2ee 100644
---- a/pkgs/development/libraries/libossp-uuid/default.nix
-+++ b/pkgs/development/libraries/libossp-uuid/default.nix
-@@ -10,14 +10,12 @@ stdenv.mkDerivation {
-     sha256= "11a615225baa5f8bb686824423f50e4427acd3f70d394765bdff32801f0fd5b0";
-   };
- 
--  configureFlags = stdenv.lib.optional stdenv.isFreeBSD "--with-pic";
-+  configureFlags = [
-+    "ac_cv_va_copy=yes"
-+  ] ++ stdenv.lib.optional stdenv.isFreeBSD "--with-pic";
- 
-   patches = [ ./shtool.patch ];
- 
--  preConfigure = ''
--  export ac_cv_va_copy=yes
--  '';
--
-   meta = with stdenv.lib; {
-     homepage = http://www.ossp.org/pkg/lib/uuid/;
-     description = "OSSP uuid ISO-C and C++ shared library";
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index f4aabb971a6d..4eb8d717309d 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -30,9 +30,8 @@ let
-       "--sysconfdir=/etc"
-       "--libdir=$(lib)/lib"
-       "--with-system-tzdata=${tzdata}"
--    ] ++ (
--      if stdenv.isDarwin then [ "--with-uuid=e2fs" ] else [ "--with-ossp-uuid" ]
--    );
-+      (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
-+    ];
- 
-     patches =
-       [ (if atLeast "9.4" then ./disable-resolve_symlinks-94.patch else ./disable-resolve_symlinks.patch)
+psc-package: 0.3.2 -> 0.4.1
+
+Updates that remove features and improve user experience.
+
+Adds warnings for trying to install packages without (purescript/psc-package#126 by @Dretch)
+Filters "installing" messages for build (purescript/psc-package#130 by @Dretch)
+Adds options for limiting jobs for install (purescript/psc-package#127 by @vladciobanu)
+Per purescript/psc-package#121, removes the confusing misfeature "add-from-bower", which led to many users thinking this command was for adding "extra-deps" like Stack. See the thread for details on how you could readily replace this command if you used it before.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44084
+base-commit: 0fa2cbf59f7f68a8b9213a9cf9d2cd6dd2e518cc
