@@ -1,15 +1,27 @@
-From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Home option to Hoogle Server
-Date: Wed, 25 Jul 2018 21:37:19 +0000
-Message-ID: <44103.c407904283@nixpkgs.nixlore.dev>
-In-Reply-To: <44103@nixpkgs.nixlore.dev>
-References: <44103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add qcomicbook.
+Date: Wed, 25 Jul 2018 21:57:43 +0000
+Message-ID: <44074.rc205275323@nixpkgs.nixlore.dev>
+In-Reply-To: <44074.rc205088811@nixpkgs.nixlore.dev>
+References: <44074@nixpkgs.nixlore.dev> <44074.rc205088811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44103#issuecomment-407904283
-X-GitHub-Login: Fresheyeball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44074#discussion_r205275323
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil fixed
+> diff --git a/pkgs/applications/graphics/qcomicbook/default.nix b/pkgs/applications/graphics/qcomicbook/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/stolowski/QComicBook;
+> +    description = "Comic book reader in Qt5";
+> +    license = licenses.gpl2;
+> +
+> +    longDescription = ''QComicBook is a viewer for PDF files and comic book archives containing
+
+Fixed.
