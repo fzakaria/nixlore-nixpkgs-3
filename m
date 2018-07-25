@@ -1,22 +1,30 @@
-From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli: delete empty nix file
-Date: Wed, 25 Jul 2018 21:14:18 +0000
-Message-ID: <44109.patch.7ca34b2bdd37@nixpkgs.nixlore.dev>
-In-Reply-To: <44109@nixpkgs.nixlore.dev>
-References: <44109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyserial: fix build on Darwin
+Date: Wed, 25 Jul 2018 21:20:44 +0000
+Message-ID: <44073.c407899819@nixpkgs.nixlore.dev>
+In-Reply-To: <44073@nixpkgs.nixlore.dev>
+References: <44073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44109/commits/7ca34b2bdd37584ae33b7685ef199873ddac19d6
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44073#issuecomment-407899819
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/azure-cli/default.nix | 0
- 1 file changed, 0 insertions(+), 0 deletions(-)
- delete mode 100644 pkgs/tools/admin/azure-cli/default.nix
+Thanks! :)
 
-diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
-deleted file mode 100644
-index e69de29bb2d1..000000000000
+On Wed, Jul 25, 2018, 13:38 Matthew Bauer <notifications@github.com> wrote:
+
+> Merged #44073 <https://github.com/NixOS/nixpkgs/pull/44073>.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/44073#event-1753323154>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/ADWHbf3yAykiRVpAfHBtQdMb07CZbbP-ks5uKLsigaJpZM4VfWZl>
+> .
+>
+--
+Luke Adams
