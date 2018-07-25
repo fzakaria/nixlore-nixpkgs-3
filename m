@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] urbit: 0.4.5 -> 0.6.0
-Date: Wed, 25 Jul 2018 17:26:36 +0000
-Message-ID: <43799.c407832796@nixpkgs.nixlore.dev>
-In-Reply-To: <43799@nixpkgs.nixlore.dev>
-References: <43799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-shell: init at 0.0.21
+Date: Wed, 25 Jul 2018 17:28:15 +0000
+Message-ID: <43802.c407833259@nixpkgs.nixlore.dev>
+In-Reply-To: <43802@nixpkgs.nixlore.dev>
+References: <43802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43799#issuecomment-407832796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43802#issuecomment-407833259
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43799&attempt_id=3ba9c1bb-1dcd-41f0-bb00-ee8f031fdc78)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43802&attempt_id=4cb46705-708a-4ee6-8428-aaa48684d99c)
 
-Attempted: urbit
+Attempted: kube-shell
 
 Partial log (click to expand)
 ```
-Installing softfloat_types.h to /nix/store/qk7pv1by8x2804zixa05xi9nzqd6ckag-urbit-0.6.0/include/softfloat3
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qk7pv1by8x2804zixa05xi9nzqd6ckag-urbit-0.6.0
-shrinking /nix/store/qk7pv1by8x2804zixa05xi9nzqd6ckag-urbit-0.6.0/bin/urbit
-strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qk7pv1by8x2804zixa05xi9nzqd6ckag-urbit-0.6.0/lib  /nix/store/qk7pv1by8x2804zixa05xi9nzqd6ckag-urbit-0.6.0/bin
-patching script interpreter paths in /nix/store/qk7pv1by8x2804zixa05xi9nzqd6ckag-urbit-0.6.0
-checking for references to /build in /nix/store/qk7pv1by8x2804zixa05xi9nzqd6ckag-urbit-0.6.0...
-/nix/store/qk7pv1by8x2804zixa05xi9nzqd6ckag-urbit-0.6.0
+Reading https://pypi.org/simple/kubernetes/
+Download error on https://pypi.org/simple/kubernetes/: [Errno -2] Name or service not known -- Some packages may not be found!
+Couldn't find index page for 'kubernetes' (maybe misspelled?)
+Scanning index of all packages (this may take a while)
+Reading https://pypi.org/simple/
+Download error on https://pypi.org/simple/: [Errno -2] Name or service not known -- Some packages may not be found!
+No local packages or working download links found for kubernetes<3.0.0,>=0.10.0
+error: Could not find suitable distribution for Requirement.parse('kubernetes<3.0.0,>=0.10.0')
+builder for '/nix/store/d2lby71mdysch4frj7kpb93n94rs0012-kube-shell-0.0.21.drv' failed with exit code 1
+error: build of '/nix/store/d2lby71mdysch4frj7kpb93n94rs0012-kube-shell-0.0.21.drv' failed
 ```
