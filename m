@@ -1,15 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Home option to Hoogle Server
-Date: Wed, 25 Jul 2018 20:32:19 +0000
-Message-ID: <44103.r140487453@nixpkgs.nixlore.dev>
-In-Reply-To: <44103@nixpkgs.nixlore.dev>
-References: <44103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: fix capybara-webkit on Darwin
+Date: Wed, 25 Jul 2018 20:36:46 +0000
+Message-ID: <44098.rc205253841@nixpkgs.nixlore.dev>
+In-Reply-To: <44098.patch.14e5e8a15a79@nixpkgs.nixlore.dev>
+References: <44098@nixpkgs.nixlore.dev> <44098.patch.14e5e8a15a79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44103#pullrequestreview-140487453
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44098#discussion_r205253841
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -69,7 +69,8 @@ in
+>    };
+>  
+>    capybara-webkit = attrs: {
+> -    buildInputs = [ qt48 ];
+> +    buildInputs = [ qt48 ] ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
+> +    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+
+Strange, libcxx is part of the darwin stdenv. I would expect it to work without this.
