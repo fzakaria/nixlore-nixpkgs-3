@@ -1,30 +1,25 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyserial: fix build on Darwin
-Date: Wed, 25 Jul 2018 21:20:44 +0000
-Message-ID: <44073.c407899819@nixpkgs.nixlore.dev>
-In-Reply-To: <44073@nixpkgs.nixlore.dev>
-References: <44073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: delete empty nix file
+Date: Wed, 25 Jul 2018 21:26:18 +0000
+Message-ID: <44109.c407901248@nixpkgs.nixlore.dev>
+In-Reply-To: <44109@nixpkgs.nixlore.dev>
+References: <44109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44073#issuecomment-407899819
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44109#issuecomment-407901248
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44109&attempt_id=e5036aca-0cc8-485c-a542-7e26fb093e30)
 
-On Wed, Jul 25, 2018, 13:38 Matthew Bauer <notifications@github.com> wrote:
+Attempted: azure-cli
 
-> Merged #44073 <https://github.com/NixOS/nixpkgs/pull/44073>.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/44073#event-1753323154>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/ADWHbf3yAykiRVpAfHBtQdMb07CZbbP-ks5uKLsigaJpZM4VfWZl>
-> .
->
---
-Luke Adams
+Partial log (click to expand)
+```
+these paths will be fetched (8.16 MiB download, 97.32 MiB unpacked):
+  /nix/store/7b7ldgwq1zzahr34jnshxzpcrkjc0xgp-node-azure-cli-0.10.19
+copying path '/nix/store/7b7ldgwq1zzahr34jnshxzpcrkjc0xgp-node-azure-cli-0.10.19' from 'https://cache.nixos.org'...
+/nix/store/7b7ldgwq1zzahr34jnshxzpcrkjc0xgp-node-azure-cli-0.10.19
+```
