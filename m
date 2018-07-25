@@ -1,59 +1,61 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pythonPackages.pdftotext: init at 2.1.1
-Date: Wed, 25 Jul 2018 11:44:39 +0000
-Message-ID: <44086.patch.0babb25bb3b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] pythonPackages.inotify-simple: init at 1.1.8
+Date: Wed, 25 Jul 2018 11:44:40 +0000
+Message-ID: <44086.patch.e40166650308@nixpkgs.nixlore.dev>
 In-Reply-To: <44086@nixpkgs.nixlore.dev>
 References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086/commits/0babb25bb3b4d6209bc81e30a59b67171ccae096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086/commits/e401666503082a1ba4dd73f35c3fbbbdca783a26
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pdftotext/default.nix      | 20 +++++++++++++++++++
+ .../python-modules/inotify-simple/default.nix | 22 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/pdftotext/default.nix
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/inotify-simple/default.nix
 
-diff --git a/pkgs/development/python-modules/pdftotext/default.nix b/pkgs/development/python-modules/pdftotext/default.nix
+diff --git a/pkgs/development/python-modules/inotify-simple/default.nix b/pkgs/development/python-modules/inotify-simple/default.nix
 new file mode 100644
-index 000000000000..6c3b1c0cb925
+index 000000000000..2d5e9d780945
 --- /dev/null
-+++ b/pkgs/development/python-modules/pdftotext/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, poppler }:
++++ b/pkgs/development/python-modules/inotify-simple/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "pdftotext";
-+  version = "2.1.1";
++  pname = "inotify-simple";
++  version = "1.1.8";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1jwc2zpss0983wqqi0kpichasljsxar9c4ma8vycn8maw3pi3bg3";
++    pname = "inotify_simple";
++    inherit version;
++    sha256 = "1pfqvnynwh318cakldhg7535kbs02asjsgv6s0ki12i7fgfi0b7w";
 +  };
 +
-+  buildInputs = [ poppler ];
++  # The package has no tests
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Simple PDF text extraction";
-+    homepage = https://github.com/jalan/pdftotext;
-+    license = licenses.mit;
++    description = "A simple Python wrapper around inotify";
++    homepage = https://github.com/chrisjbillington/inotify_simple;
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ earvstedt ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 50320973698e..ad7f47b0ccad 100644
+index ad7f47b0ccad..f1d0fc6200d2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -582,6 +582,8 @@ in {
+@@ -472,6 +472,8 @@ in {
  
-   pdfminer = callPackage ../development/python-modules/pdfminer_six { };
+   imutils = callPackage ../development/python-modules/imutils { };
  
-+  pdftotext = callPackage ../development/python-modules/pdftotext { };
++  inotify-simple = callPackage ../development/python-modules/inotify-simple { };
 +
-   pdfx = callPackage ../development/python-modules/pdfx { };
+   intake = callPackage ../development/python-modules/intake { };
  
-   perf = callPackage ../development/python-modules/perf { };
+   intelhex = callPackage ../development/python-modules/intelhex { };
