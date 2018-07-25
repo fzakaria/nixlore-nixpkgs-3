@@ -1,15 +1,15 @@
-From: "Janiczek" <Janiczek@users.noreply.github.com>
+From: "Rizvanov-Rinat" <Rizvanov-Rinat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autojump: rework
-Date: Tue, 24 Jul 2018 15:39:37 +0000
-Message-ID: <40725.c407452322@nixpkgs.nixlore.dev>
-In-Reply-To: <40725@nixpkgs.nixlore.dev>
-References: <40725@nixpkgs.nixlore.dev>
+Subject: Re: (Important) ib-tws: out of date
+Date: Wed, 25 Jul 2018 11:44:24 +0000
+Message-ID: <40784.c407726052@nixpkgs.nixlore.dev>
+In-Reply-To: <40784@nixpkgs.nixlore.dev>
+References: <40784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40725#issuecomment-407452322
-X-GitHub-Login: Janiczek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40784#issuecomment-407726052
+X-GitHub-Login: Rizvanov-Rinat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can I make this work with `bash`? Currently I'm not sure what to put into my `~/.bashrc` instead of the `autojump-share` script. Do I need to have `bash-completions` installed?
+I solved the problem after installing new versions ib-controller and tws. I installed on a linux and used [this](https://dimon.ca/how-to-setup-ibcontroller-and-tws-on-headless-ubuntu-in-10-minutes/) guide.
