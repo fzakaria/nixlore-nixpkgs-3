@@ -1,46 +1,69 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] stdenv: Remove crossAttrs, now that it is no longer used
-Date: Wed, 25 Jul 2018 00:00:45 +0000
-Message-ID: <44068.patch.87b4a5d6a70d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] stdenv cross adapter: Use `extraNativeBuildInputs`
+Date: Wed, 25 Jul 2018 00:00:46 +0000
+Message-ID: <44068.patch.c12b50b267d9@nixpkgs.nixlore.dev>
 In-Reply-To: <44068@nixpkgs.nixlore.dev>
 References: <44068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068/commits/87b4a5d6a70dc08168edf81f4cbcfccc2c1dd919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068/commits/c12b50b267d9ac578ada7b268ffc2aa6b574c4a3
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #33302
+This means we don't need to hackily avoid overwriting `mkDerivation`.
 ---
- pkgs/stdenv/adapters.nix                | 2 +-
- pkgs/stdenv/generic/make-derivation.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/adapters.nix | 33 ++++++++++++---------------------
+ 1 file changed, 12 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 18a9c7f38098..8268dd5b0896 100644
+index 8268dd5b0896..c05b6a05f4d8 100644
 --- a/pkgs/stdenv/adapters.nix
 +++ b/pkgs/stdenv/adapters.nix
-@@ -87,7 +87,7 @@ rec {
-                  (hostPlatform.isAarch64 || hostPlatform.isMips || hostPlatform.libc == "musl")
-                  pkgs.updateAutotoolsGnuConfigScriptsHook
-             ;
--        } // args.crossAttrs or {});
-+        });
-   };
+@@ -63,33 +63,24 @@ rec {
+                       # with this run on a different platform, so disable by
+                       # default.
+                       overrides ? _: _: {}
+-                    } @ overrideArgs: let
+-    stdenv = overrideArgs.stdenv.override {
++                    } @ overrideArgs:
++    overrideArgs.stdenv.override (old: {
+       inherit
+         buildPlatform hostPlatform targetPlatform
+         cc overrides;
  
+       allowedRequisites = null;
+-      extraBuildInputs = [ ]; # Old ones run on wrong platform
+-    };
+-  in stdenv // {
+-    mkDerivation =
+-      { nativeBuildInputs ? []
+-      , ...
+-      } @ args:
+-
+-        stdenv.mkDerivation (args // {
+-          nativeBuildInputs = nativeBuildInputs
+-              # without proper `file` command, libtool sometimes fails
+-              # to recognize 64-bit DLLs
+-            ++ stdenv.lib.optional (hostPlatform.config == "x86_64-w64-mingw32") pkgs.file
+-            ++ stdenv.lib.optional
+-                 (hostPlatform.isAarch64 || hostPlatform.isMips || hostPlatform.libc == "musl")
+-                 pkgs.updateAutotoolsGnuConfigScriptsHook
+-            ;
+-        });
+-  };
++      extraNativeBuildInputs = old.extraNativeBuildInputs
++           # without proper `file` command, libtool sometimes fails
++           # to recognize 64-bit DLLs
++        ++ stdenv.lib.optional (hostPlatform.config == "x86_64-w64-mingw32") pkgs.file
++        ++ stdenv.lib.optional
++             (hostPlatform.isAarch64 || hostPlatform.isMips || hostPlatform.libc == "musl")
++             pkgs.updateAutotoolsGnuConfigScriptsHook
++        ;
  
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 778f107f71e1..6afd4e3a05eb 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -164,7 +164,7 @@ rec {
++      extraBuildInputs = [ ]; # Old ones run on wrong platform
++    });
  
-       derivationArg =
-         (removeAttrs attrs
--          ["meta" "passthru" "crossAttrs" "pos"
-+          ["meta" "passthru" "pos"
-            "doCheck" "doInstallCheck"
-            "checkInputs" "installCheckInputs"
-            "__impureHostDeps" "__propagatedImpureHostDeps"
+   /* Modify a stdenv so that the specified attributes are added to
+      every derivation returned by its mkDerivation function.
