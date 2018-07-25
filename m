@@ -1,68 +1,60 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.filemagic: init at 1.6
-Date: Wed, 25 Jul 2018 11:44:35 +0000
-Message-ID: <44086.patch.071f3b34e62a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.langdetect: init at 1.0.7
+Date: Wed, 25 Jul 2018 11:44:36 +0000
+Message-ID: <44086.patch.72aec3e01c8f@nixpkgs.nixlore.dev>
 In-Reply-To: <44086@nixpkgs.nixlore.dev>
 References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086/commits/071f3b34e62a7142cd3d3310af2ad7e11fe528d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086/commits/72aec3e01c8f54bc0b976e41a696ff0d5a0d6f05
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/filemagic/default.nix      | 29 +++++++++++++++++++
+ .../python-modules/langdetect/default.nix     | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/filemagic/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/langdetect/default.nix
 
-diff --git a/pkgs/development/python-modules/filemagic/default.nix b/pkgs/development/python-modules/filemagic/default.nix
+diff --git a/pkgs/development/python-modules/langdetect/default.nix b/pkgs/development/python-modules/langdetect/default.nix
 new file mode 100644
-index 000000000000..731b83294a8f
+index 000000000000..dcd90dd89bdd
 --- /dev/null
-+++ b/pkgs/development/python-modules/filemagic/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, lib, buildPythonPackage, fetchFromGitHub, file
-+, isPy3k, mock, unittest2 }:
++++ b/pkgs/development/python-modules/langdetect/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchPypi, six }:
 +
 +buildPythonPackage rec {
-+  pname = "filemagic";
-+  version = "1.6";
++  pname = "langdetect";
++  version = "1.0.7";
 +
-+  # Don't use the PyPI source because it's missing files required for testing
-+  src = fetchFromGitHub {
-+    owner = "aliles";
-+    repo = "filemagic";
-+    rev = "138649062f769fb10c256e454a3e94ecfbf3017b";
-+    sha256 = "1jxf928jjl2v6zv8kdnfqvywdwql1zqkm1v5xn1d5w0qjcg38d4n";
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip";
++    sha256 = "0c5zm6c7xzsigbb9c7v4r33fcpz911zscfwvh3dq1qxdy3ap18ci";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace magic/api.py --replace "ctypes.util.find_library('magic')" \
-+      "'${file}/lib/libmagic${stdenv.hostPlatform.extensions.sharedLibrary}'"
-+  '';
-+
-+  checkInputs = [ (if isPy3k then mock else unittest2) ];
++  propagatedBuildInputs = [ six ];
 +
 +  meta = with lib; {
-+    description = "File type identification using libmagic";
-+    homepage = https://github.com/aliles/filemagic;
++    description = "Python port of Google's language-detection library";
++    homepage = https://github.com/Mimino666/langdetect;
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ earvstedt ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 85c961a40e94..ec543c755976 100644
+index ec543c755976..69b3061577e4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -408,6 +408,8 @@ in {
- 
-   fdint = callPackage ../development/python-modules/fdint { };
- 
-+  filemagic = callPackage ../development/python-modules/filemagic { };
-+
-   fuse = callPackage ../development/python-modules/fuse-python {
-     inherit (pkgs) fuse pkgconfig;
+@@ -484,6 +484,8 @@ in {
+     mpi = pkgs.openmpi;
    };
+ 
++  langdetect = callPackage ../development/python-modules/langdetect { };
++
+   libmr = callPackage ../development/python-modules/libmr { };
+ 
+   limitlessled = callPackage ../development/python-modules/limitlessled { };
