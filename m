@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-shell: init at 0.0.21
-Date: Wed, 25 Jul 2018 19:21:27 +0000
-Message-ID: <43802.c407866433@nixpkgs.nixlore.dev>
-In-Reply-To: <43802@nixpkgs.nixlore.dev>
-References: <43802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] urbit: 0.4.5 -> 0.6.0
+Date: Wed, 25 Jul 2018 19:21:40 +0000
+Message-ID: <43799.c407866491@nixpkgs.nixlore.dev>
+In-Reply-To: <43799@nixpkgs.nixlore.dev>
+References: <43799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43802#issuecomment-407866433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43799#issuecomment-407866491
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43802&attempt_id=f9914261-c61c-4841-bbcb-807debd536bd)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43799&attempt_id=afe5bcfb-2af3-482c-a2ba-bcc3200a4a52)
 
-Attempted: kube-shell
+The following builds were skipped because they don't evaluate on x86_64-darwin: urbit
 
 Partial log (click to expand)
 ```
-wrapping `/nix/store/mrj8972g4hpy1anhsclvh6apy7hwhx3d-kube-shell-0.0.21/bin/pyrsa-sign'...
-wrapping `/nix/store/mrj8972g4hpy1anhsclvh6apy7hwhx3d-kube-shell-0.0.21/bin/pyrsa-verify'...
-wrapping `/nix/store/mrj8972g4hpy1anhsclvh6apy7hwhx3d-kube-shell-0.0.21/bin/wsdump.py'...
-running install tests
-.
-----------------------------------------------------------------------
-Ran 1 test in 3.611s
 
-OK
-/nix/store/mrj8972g4hpy1anhsclvh6apy7hwhx3d-kube-shell-0.0.21
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
