@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ycmd: 2018-06-14 -> 2018-07-24
-Date: Wed, 25 Jul 2018 21:26:37 +0000
-Message-ID: <44063.merged.1532553997@nixpkgs.nixlore.dev>
-In-Reply-To: <44063@nixpkgs.nixlore.dev>
-References: <44063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: delete empty nix file
+Date: Wed, 25 Jul 2018 21:28:18 +0000
+Message-ID: <44109.merged.1532554098@nixpkgs.nixlore.dev>
+In-Reply-To: <44109@nixpkgs.nixlore.dev>
+References: <44109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44063
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44109
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3290f1d42acad22b4735367747305e6e1c9250f4.
+Merged into master as 060f53e0d40cc9bd205f741205a732a09464a7a2.
