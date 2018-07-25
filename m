@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kube-shell: init at 0.0.21
-Date: Wed, 25 Jul 2018 17:28:18 +0000
-Message-ID: <43802.c407833279@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jul 2018 17:28:36 +0000
+Message-ID: <43802.c407833379@nixpkgs.nixlore.dev>
 In-Reply-To: <43802@nixpkgs.nixlore.dev>
 References: <43802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43802#issuecomment-407833279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43802#issuecomment-407833379
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43802&attempt_id=bf1fa473-5894-4cc7-a5c5-3b9992b99a3d)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43802&attempt_id=235880a6-3407-4d6d-b222-64c410acd54c)
 
 Attempted: kube-shell
 
