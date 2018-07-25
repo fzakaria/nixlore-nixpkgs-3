@@ -1,76 +1,56 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] flex: Don't use crossAttrs
-Date: Wed, 25 Jul 2018 00:00:42 +0000
-Message-ID: <44068.patch.1833a04aed4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] util-linux: No more crossAttrs
+Date: Wed, 25 Jul 2018 00:00:43 +0000
+Message-ID: <44068.patch.519e87a44995@nixpkgs.nixlore.dev>
 In-Reply-To: <44068@nixpkgs.nixlore.dev>
 References: <44068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068/commits/1833a04aed4ba5658b71bf7a88492829fc882d6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068/commits/519e87a44995ba33916075655bd0b2966747417b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+More cleanup will come later
 ---
- .../development/tools/parsing/flex/2.5.35.nix | 10 ++++-----
- pkgs/development/tools/parsing/flex/2.6.1.nix | 21 ++++++++-----------
- 2 files changed, 13 insertions(+), 18 deletions(-)
+ pkgs/os-specific/linux/util-linux/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/flex/2.5.35.nix b/pkgs/development/tools/parsing/flex/2.5.35.nix
-index 4f78b0c71c16..1062a361413c 100644
---- a/pkgs/development/tools/parsing/flex/2.5.35.nix
-+++ b/pkgs/development/tools/parsing/flex/2.5.35.nix
-@@ -12,12 +12,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index 87741d29f8e5..d2f75f5875ea 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkgconfig, zlib, shadow
+-, ncurses ? null, perl ? null, pam, systemd, minimal ? false }:
++, ncurses ? null, perl ? null, pam, systemd ? null, minimal ? false }:
  
-   propagatedBuildInputs = [ m4 ];
- 
--  crossAttrs = {
--    preConfigure = ''
--      export ac_cv_func_malloc_0_nonnull=yes
--      export ac_cv_func_realloc_0_nonnull=yes
--    '';
--  };
-+  preConfigure = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "ac_cv_func_malloc_0_nonnull=yes"
-+    "ac_cv_func_realloc_0_nonnull=yes"
-+  ];
- 
-   meta = {
-     branch = "2.5.35";
-diff --git a/pkgs/development/tools/parsing/flex/2.6.1.nix b/pkgs/development/tools/parsing/flex/2.6.1.nix
-index f27fac9bcb5d..954c2bbcb245 100644
---- a/pkgs/development/tools/parsing/flex/2.6.1.nix
-+++ b/pkgs/development/tools/parsing/flex/2.6.1.nix
-@@ -12,22 +12,19 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = [ m4 ];
- 
-+  preConfigure = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "ac_cv_func_malloc_0_nonnull=yes"
-+    "ac_cv_func_realloc_0_nonnull=yes"
-+  ];
-+
-   postConfigure = stdenv.lib.optionalString (stdenv.isDarwin || stdenv.isCygwin) ''
-     sed -i Makefile -e 's/-no-undefined//;'
+ let
+   version = lib.concatStringsSep "." ([ majorVersion ]
+@@ -28,12 +28,6 @@ in stdenv.mkDerivation rec {
+       --replace "/bin/umount" "$out/bin/umount"
    '';
  
 -  crossAttrs = {
--
--    # disable tests which can't run on build machine
--    postPatch = ''
--      substituteInPlace Makefile.in --replace "tests" " ";
--    '';
--
--    preConfigure = ''
--      export ac_cv_func_malloc_0_nonnull=yes
--      export ac_cv_func_realloc_0_nonnull=yes
--    '';
+-    # Work around use of `AC_RUN_IFELSE'.
+-    preConfigure = "export scanf_cv_type_modifier=ms" + lib.optionalString (systemd != null)
+-      "\nconfigureFlags+=\" --with-systemd --with-systemdsystemunitdir=$bin/lib/systemd/system/\"";
 -  };
-+  # disable tests which can't run on build machine
-+  postPatch = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+    substituteInPlace Makefile.in --replace "tests" " ";
-+  '';
+-
+   preConfigure = lib.optionalString (systemd != null) ''
+     configureFlags+=" --with-systemd --with-systemdsystemunitdir=$bin/lib/systemd/system/"
+   '';
+@@ -49,8 +43,10 @@ in stdenv.mkDerivation rec {
+     "--disable-use-tty-group"
+     "--enable-fs-paths-default=/run/wrappers/bin:/var/run/current-system/sw/bin:/sbin"
+     "--disable-makeinstall-setuid" "--disable-makeinstall-chown"
+-  ]
+-    ++ lib.optional (ncurses == null) "--without-ncurses";
++  ] ++ lib.optional (ncurses == null) "--without-ncurses"
++    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
++       "scanf_cv_type_modifier=ms"
++  ;
  
-   meta = {
-     homepage = https://github.com/westes/flex;
+   makeFlags = "usrbin_execdir=$(bin)/bin usrsbin_execdir=$(bin)/sbin";
+ 
