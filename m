@@ -1,61 +1,67 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] pythonPackages.inotify-simple: init at 1.1.8
-Date: Wed, 25 Jul 2018 11:44:40 +0000
-Message-ID: <44086.patch.e40166650308@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] pythonPackages.djangoql: init at 0.12.6
+Date: Wed, 25 Jul 2018 11:44:41 +0000
+Message-ID: <44086.patch.76218fdc3a02@nixpkgs.nixlore.dev>
 In-Reply-To: <44086@nixpkgs.nixlore.dev>
 References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086/commits/e401666503082a1ba4dd73f35c3fbbbdca783a26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086/commits/76218fdc3a021940ad0acafd1547e61bd3c2c07b
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/inotify-simple/default.nix | 22 +++++++++++++++++++
+ .../python-modules/djangoql/default.nix       | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/inotify-simple/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/djangoql/default.nix
 
-diff --git a/pkgs/development/python-modules/inotify-simple/default.nix b/pkgs/development/python-modules/inotify-simple/default.nix
+diff --git a/pkgs/development/python-modules/djangoql/default.nix b/pkgs/development/python-modules/djangoql/default.nix
 new file mode 100644
-index 000000000000..2d5e9d780945
+index 000000000000..98f9c04c09fc
 --- /dev/null
-+++ b/pkgs/development/python-modules/inotify-simple/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/djangoql/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildPythonPackage, fetchPypi, python
++, django, ply }:
 +
 +buildPythonPackage rec {
-+  pname = "inotify-simple";
-+  version = "1.1.8";
++  pname = "djangoql";
++  version = "0.12.6";
 +
 +  src = fetchPypi {
-+    pname = "inotify_simple";
-+    inherit version;
-+    sha256 = "1pfqvnynwh318cakldhg7535kbs02asjsgv6s0ki12i7fgfi0b7w";
++    inherit pname version;
++    sha256 = "1mwv1ljznj9mn74ncvcyfmj6ygs8xm2rajpxm88gcac9hhdmk5gs";
 +  };
 +
-+  # The package has no tests
-+  doCheck = false;
++  propagatedBuildInputs = [ ply ];
++
++  checkInputs = [ django ];
++
++  checkPhase = ''
++    export PYTHONPATH=test_project:$PYTHONPATH
++    ${python.executable} test_project/manage.py test core.tests
++  '';
 +
 +  meta = with lib; {
-+    description = "A simple Python wrapper around inotify";
-+    homepage = https://github.com/chrisjbillington/inotify_simple;
-+    license = licenses.bsd2;
++    description = "Advanced search language for Django";
++    homepage = https://github.com/ivelum/djangoql;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ earvstedt ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad7f47b0ccad..f1d0fc6200d2 100644
+index f1d0fc6200d2..4991c12da115 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -472,6 +472,8 @@ in {
+@@ -2489,6 +2489,8 @@ in {
  
-   imutils = callPackage ../development/python-modules/imutils { };
+   django_pipeline = callPackage ../development/python-modules/django-pipeline { };
  
-+  inotify-simple = callPackage ../development/python-modules/inotify-simple { };
++  djangoql = callPackage ../development/python-modules/djangoql { };
 +
-   intake = callPackage ../development/python-modules/intake { };
+   dj-database-url = callPackage ../development/python-modules/dj-database-url { };
  
-   intelhex = callPackage ../development/python-modules/intelhex { };
+   dj-email-url = callPackage ../development/python-modules/dj-email-url { };
