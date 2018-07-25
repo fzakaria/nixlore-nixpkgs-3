@@ -1,101 +1,76 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] elfutils: Don't use crossAttrs
-Date: Wed, 25 Jul 2018 00:00:41 +0000
-Message-ID: <44068.patch.4116754f4583@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] flex: Don't use crossAttrs
+Date: Wed, 25 Jul 2018 00:00:42 +0000
+Message-ID: <44068.patch.1833a04aed4b@nixpkgs.nixlore.dev>
 In-Reply-To: <44068@nixpkgs.nixlore.dev>
 References: <44068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068/commits/4116754f4583b2f7502c05aa52d4fe09eafad253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068/commits/1833a04aed4ba5658b71bf7a88492829fc882d6d
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/elfutils/default.nix           | 70 +++++++++----------
- 1 file changed, 32 insertions(+), 38 deletions(-)
+ .../development/tools/parsing/flex/2.5.35.nix | 10 ++++-----
+ pkgs/development/tools/parsing/flex/2.6.1.nix | 21 ++++++++-----------
+ 2 files changed, 13 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-index 2ee573e4ba18..af140bfb1d65 100644
---- a/pkgs/development/tools/misc/elfutils/default.nix
-+++ b/pkgs/development/tools/misc/elfutils/default.nix
-@@ -28,46 +28,40 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/parsing/flex/2.5.35.nix b/pkgs/development/tools/parsing/flex/2.5.35.nix
+index 4f78b0c71c16..1062a361413c 100644
+--- a/pkgs/development/tools/parsing/flex/2.5.35.nix
++++ b/pkgs/development/tools/parsing/flex/2.5.35.nix
+@@ -12,12 +12,10 @@ stdenv.mkDerivation rec {
  
-   enableParallelBuilding = true;
+   propagatedBuildInputs = [ m4 ];
  
 -  crossAttrs = {
-+  # This program does not cross-build fine. So I only cross-build some parts
-+  # I need for the linux perf tool.
-+  # On the awful cross-building:
-+  # http://comments.gmane.org/gmane.comp.sysutils.elfutils.devel/2005
-+  #
-+  # I wrote this testing for the nanonote.
- 
--    /* Having bzip2 will harm, because anything using elfutils
--       as buildInput cross-building, will not be able to run 'bzip2' */
--    propagatedBuildInputs = [ zlib.crossDrv ];
-+  buildPhase = if stdenv.hostPlatform == stdenv.buildPlatform then null else ''
-+    pushd libebl
-+    make
-+    popd
-+    pushd libelf
-+    make
-+    popd
-+    pushd libdwfl
-+    make
-+    popd
-+    pushd libdw
-+    make
-+    popd
-+  '';
- 
--    # This program does not cross-build fine. So I only cross-build some parts
--    # I need for the linux perf tool.
--    # On the awful cross-building:
--    # http://comments.gmane.org/gmane.comp.sysutils.elfutils.devel/2005
--    #
--    # I wrote this testing for the nanonote.
--    buildPhase = ''
--      pushd libebl
--      make
--      popd
--      pushd libelf
--      make
--      popd
--      pushd libdwfl
--      make
--      popd
--      pushd libdw
--      make
--      popd
--    '';
--
--    installPhase = ''
--      pushd libelf
--      make install
--      popd
--      pushd libdwfl
--      make install
--      popd
--      pushd libdw
--      make install
--      popd
--      cp version.h $out/include
+-    preConfigure = ''
+-      export ac_cv_func_malloc_0_nonnull=yes
+-      export ac_cv_func_realloc_0_nonnull=yes
 -    '';
 -  };
-+  installPhase = if stdenv.hostPlatform == stdenv.buildPlatform then null else ''
-+    pushd libelf
-+    make install
-+    popd
-+    pushd libdwfl
-+    make install
-+    popd
-+    pushd libdw
-+    make install
-+    popd
-+    cp version.h $out/include
++  preConfigure = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "ac_cv_func_malloc_0_nonnull=yes"
++    "ac_cv_func_realloc_0_nonnull=yes"
++  ];
+ 
+   meta = {
+     branch = "2.5.35";
+diff --git a/pkgs/development/tools/parsing/flex/2.6.1.nix b/pkgs/development/tools/parsing/flex/2.6.1.nix
+index f27fac9bcb5d..954c2bbcb245 100644
+--- a/pkgs/development/tools/parsing/flex/2.6.1.nix
++++ b/pkgs/development/tools/parsing/flex/2.6.1.nix
+@@ -12,22 +12,19 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ m4 ];
+ 
++  preConfigure = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "ac_cv_func_malloc_0_nonnull=yes"
++    "ac_cv_func_realloc_0_nonnull=yes"
++  ];
++
+   postConfigure = stdenv.lib.optionalString (stdenv.isDarwin || stdenv.isCygwin) ''
+     sed -i Makefile -e 's/-no-undefined//;'
+   '';
+ 
+-  crossAttrs = {
+-
+-    # disable tests which can't run on build machine
+-    postPatch = ''
+-      substituteInPlace Makefile.in --replace "tests" " ";
+-    '';
+-
+-    preConfigure = ''
+-      export ac_cv_func_malloc_0_nonnull=yes
+-      export ac_cv_func_realloc_0_nonnull=yes
+-    '';
+-  };
++  # disable tests which can't run on build machine
++  postPatch = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++    substituteInPlace Makefile.in --replace "tests" " ";
 +  '';
  
    meta = {
-     homepage = https://sourceware.org/elfutils/;
+     homepage = https://github.com/westes/flex;
