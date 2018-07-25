@@ -1,33 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: Remove some more crossAttrs
-Date: Wed, 25 Jul 2018 01:29:57 +0000
-Message-ID: <44066.c407603449@nixpkgs.nixlore.dev>
-In-Reply-To: <44066@nixpkgs.nixlore.dev>
-References: <44066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: Get rid off `crossAttrs`, and `makeStdenvCross`
+Date: Wed, 25 Jul 2018 01:30:09 +0000
+Message-ID: <44068.c407603514@nixpkgs.nixlore.dev>
+In-Reply-To: <44068@nixpkgs.nixlore.dev>
+References: <44068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44066#issuecomment-407603449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068#issuecomment-407603514
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44066&attempt_id=83e97a59-4968-488a-b780-35163b422bb2)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44068&attempt_id=c531b0d1-5223-4ea5-8a2c-cf7157b26540)
 
-Attempted: curl, libxml2, sharutils
+Attempted: flex, stdenv
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: kmod, newt
+The following builds were skipped because they don't evaluate on x86_64-darwin: elfutils
 
 Partial log (click to expand)
 ```
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
 
-these paths will be fetched (0.28 MiB download, 1.47 MiB unpacked):
-  /nix/store/5f41a0b7j8p68wnpm1lcba0mk1a9825g-sharutils-4.15.2
-  /nix/store/ql8m0v44i00kyrrs64fv6slffcxqs6jj-curl-7.61.0-bin
-copying path '/nix/store/ql8m0v44i00kyrrs64fv6slffcxqs6jj-curl-7.61.0-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/5f41a0b7j8p68wnpm1lcba0mk1a9825g-sharutils-4.15.2' from 'https://cache.nixos.org'...
-/nix/store/ql8m0v44i00kyrrs64fv6slffcxqs6jj-curl-7.61.0-bin
-/nix/store/5wsv6yj86r8wfjaqivfq6xcb3vi9mmzz-libxml2-2.9.8-bin
-/nix/store/5f41a0b7j8p68wnpm1lcba0mk1a9825g-sharutils-4.15.2
+these paths will be fetched (0.25 MiB download, 1.12 MiB unpacked):
+  /nix/store/k43kp4g5v6czq1jap9qrvz1rakg33sk6-flex-2.6.4
+copying path '/nix/store/k43kp4g5v6czq1jap9qrvz1rakg33sk6-flex-2.6.4' from 'https://cache.nixos.org'...
+/nix/store/k43kp4g5v6czq1jap9qrvz1rakg33sk6-flex-2.6.4
+/nix/store/ffxfrqynir083mrmgdjlcs5yaikpmhl1-stdenv-darwin
 ```
