@@ -1,27 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "justinwoo" <justinwoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
-Date: Wed, 25 Jul 2018 10:12:35 +0000
-Message-ID: <44083.rc205054762@nixpkgs.nixlore.dev>
-In-Reply-To: <44083.patch.f539c300954a@nixpkgs.nixlore.dev>
-References: <44083@nixpkgs.nixlore.dev> <44083.patch.f539c300954a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psc-package: 0.3.2 -> 0.4.1
+Date: Wed, 25 Jul 2018 10:19:07 +0000
+Message-ID: <44084.c407706964@nixpkgs.nixlore.dev>
+In-Reply-To: <44084@nixpkgs.nixlore.dev>
+References: <44084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#discussion_r205054762
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44084#issuecomment-407706964
+X-GitHub-Login: justinwoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -14,8 +14,15 @@ let
->      outputs = [ "out" "lib" "doc" "man" ];
->      setOutputFlags = false; # $out retains configureFlags :-/
->  
-> +    combinedLibXML2 = symlinkJoin {
-
-Hmm, why is this needed? Why doesn`t 
-
-````
-nativeBuildInputs = [ libxml2 ];
-````
-work?
+Fixed the commit message with the format and added changes
