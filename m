@@ -1,28 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] atom: cleanup unused arguments
-Date: Tue, 24 Jul 2018 23:21:33 +0000
-Message-ID: <44067.patch.d2595782ca55@nixpkgs.nixlore.dev>
-In-Reply-To: <44067@nixpkgs.nixlore.dev>
-References: <44067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] treewide: Get rid off `crossAttrs`, and `makeStdenvCross`
+Date: Wed, 25 Jul 2018 00:00:40 +0000
+Message-ID: <44068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44067/commits/d2595782ca555a89fdab03e79d2443b1862788f2
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/atom/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index 43b9d16a6415..eeac7149b251 100644
---- a/pkgs/applications/editors/atom/default.nix
-+++ b/pkgs/applications/editors/atom/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, pkgs, fetchurl, makeWrapper, wrapGAppsHook, gvfs, atomEnv, gsettings_desktop_schemas, gtk3}:
-+{ stdenv, pkgs, fetchurl, makeWrapper, wrapGAppsHook, gvfs, atomEnv, gtk3}:
- 
- let
-   common = pname: {version, sha256}: stdenv.mkDerivation rec {
+Fixes #33302. `makeStdenvCross` is no good because it is useless on its own (the stages aren't set up).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44068
+base-commit: 46b03cd5b2ed13cd9534192cefa1396ca861a835
