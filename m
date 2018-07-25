@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [fatal urgent buggy] nix openjdk 8 can't run on Linux 2.6.32-431.el6.x86_64
-Date: Wed, 25 Jul 2018 08:25:32 +0000
-Message-ID: <44070.c407675469@nixpkgs.nixlore.dev>
-In-Reply-To: <44070@nixpkgs.nixlore.dev>
-References: <44070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome2.gconf: Adds python that is required by scripts in GConf
+Date: Wed, 25 Jul 2018 08:28:00 +0000
+Message-ID: <44082.c407676187@nixpkgs.nixlore.dev>
+In-Reply-To: <44082@nixpkgs.nixlore.dev>
+References: <44082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44070#issuecomment-407675469
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44082#issuecomment-407676187
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It _might_ be some imperfection in https://github.com/NixOS/nixpkgs/pull/32954 &ndash; I'm far from really understanding glibc :-)  You may try to LD_PRELOAD the system libc, for example.
+Ah sorry, I did the same concurrently in b619e0b016c5c79920aa06b78ccf936e56eaf45d..
