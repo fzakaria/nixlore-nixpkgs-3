@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eot_utilities: change platforms to unix
-Date: Wed, 25 Jul 2018 19:32:06 +0000
-Message-ID: <44071.merged.1532547126@nixpkgs.nixlore.dev>
-In-Reply-To: <44071@nixpkgs.nixlore.dev>
-References: <44071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python docs: improve override examples
+Date: Wed, 25 Jul 2018 19:38:47 +0000
+Message-ID: <44104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44071
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44104
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b7396271c98d37aaccce120292e34f3ee83e19a.
+Please see the individual commit messages for explanations of all changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44104
+base-commit: 7b7396271c98d37aaccce120292e34f3ee83e19a
