@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yaxg: init at 2018-07-20
-Date: Wed, 25 Jul 2018 04:50:16 +0000
-Message-ID: <43866.c407632374@nixpkgs.nixlore.dev>
-In-Reply-To: <43866@nixpkgs.nixlore.dev>
-References: <43866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: init at 1.0.4
+Date: Wed, 25 Jul 2018 04:50:51 +0000
+Message-ID: <43841.rc204980394@nixpkgs.nixlore.dev>
+In-Reply-To: <43841.patch.7d9182c80031@nixpkgs.nixlore.dev>
+References: <43841@nixpkgs.nixlore.dev> <43841.patch.7d9182c80031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43866#issuecomment-407632374
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43841#discussion_r204980394
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43866&attempt_id=f5c03276-71c5-4578-8eac-cff737510d71)
+> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Customization of kubernetes YAML configurations";
+> +    longDescription = ''
+> +      kustomize lets you customize raw, template-free YAML files for
+> +      multiple purposes, leaving the original YAML untouched and usable
+> +      as is.
+> +    '';
+> +    homepage = "https://github.com/kubernetes-sigs/kustomize";
 
-Attempted: yaxg
-
-Partial log (click to expand)
-```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/l372vlv7dldnfngswdr3pisc4lv37w4m-yaxg-unstable-2018-05-03
-strip is /nix/store/a245zacjzf3qw0davhvlfarihcy2yyrc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l372vlv7dldnfngswdr3pisc4lv37w4m-yaxg-unstable-2018-05-03/bin
-patching script interpreter paths in /nix/store/l372vlv7dldnfngswdr3pisc4lv37w4m-yaxg-unstable-2018-05-03
-/nix/store/l372vlv7dldnfngswdr3pisc4lv37w4m-yaxg-unstable-2018-05-03/bin/.yaxg-wrapped: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/l372vlv7dldnfngswdr3pisc4lv37w4m-yaxg-unstable-2018-05-03...
-/nix/store/l372vlv7dldnfngswdr3pisc4lv37w4m-yaxg-unstable-2018-05-03
-```
+URLs don't need quotes around them in Nix, can you remove them?
