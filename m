@@ -1,99 +1,34 @@
-From: "Lana Black" <lanablack@amok.cc>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcomicbook: init at 0.9.1.
-Date: Wed, 25 Jul 2018 03:40:45 +0000
-Message-ID: <44074.patch.c28ab4b4f364@nixpkgs.nixlore.dev>
-In-Reply-To: <44074@nixpkgs.nixlore.dev>
-References: <44074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] singularity-tools: create required bind points
+Date: Wed, 25 Jul 2018 03:41:14 +0000
+Message-ID: <44075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44074/commits/c28ab4b4f364263fd81d2af8ef836909ab6f19fc
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44075
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  5 +++
- .../graphics/qcomicbook/default.nix           | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 50 insertions(+)
- create mode 100644 pkgs/applications/graphics/qcomicbook/default.nix
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1800c6d8f49a..fb6057448bef 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1570,6 +1570,11 @@
-     github = "grburst";
-     name = "Julius Elias";
-   };
-+  greydot = {
-+    email = "lanablack@amok.cc";
-+    github = "greydot";
-+    name = "Lana Black";
-+  };
-   gridaphobe = {
-     email = "eric@seidel.io";
-     github = "gridaphobe";
-diff --git a/pkgs/applications/graphics/qcomicbook/default.nix b/pkgs/applications/graphics/qcomicbook/default.nix
-new file mode 100644
-index 000000000000..d67c8ef9b025
---- /dev/null
-+++ b/pkgs/applications/graphics/qcomicbook/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, cmake, qtbase, qttools, qtx11extras, poppler_qt5 }:
-+
-+stdenv.mkDerivation rec {
-+  name = "qcomicbook-${version}";
-+  version = "0.9.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "stolowski";
-+    repo = "QComicBook";
-+    rev = version;
-+    sha256 = "1b769lp6gfwds4jb2g7ymhdm9c06zg57zpyz3zpdb40w07zfsjzv";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake pkgconfig
-+  ];
-+
-+  buildInputs = [
-+    qtbase qttools qtx11extras poppler_qt5
-+  ];
-+
-+  postInstall = ''
-+    substituteInPlace $out/share/applications/*.desktop \
-+      --replace "Exec=qcomicbook" "Exec=$out/bin/qcomicbook"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/stolowski/QComicBook;
-+    description = "Comic book reader in Qt5";
-+    license = licenses.gpl2;
-+
-+    longDescription = ''
-+      QComicBook is a viewer for PDF files and comic book archives containing
-+      jpeg/png/xpm/gif/bmp images, which aims at convenience and simplicity.
-+      Features include: automatic unpacking of archive files, full-screen mode, continuous
-+      scrolling mode, double-pages viewing, manga mode, thumbnails view, page scaling,
-+      mouse or keyboard navigation etc.
-+    '';
-+
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ greydot ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c21a0c41eba8..1143fe8de01b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18160,6 +18160,8 @@ with pkgs;
- 
-   qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent { };
- 
-+  qcomicbook = libsForQt5.callPackage ../applications/graphics/qcomicbook { };
-+
-   eiskaltdcpp = callPackage ../applications/networking/p2p/eiskaltdcpp {
-     lua5 = lua5_1;
-     miniupnpc = miniupnpc_1;
+Latest version of singularity requires the creation of /root and two bind points in /etc/.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44075
+base-commit: bcf736b325cbc577ed083995366396656e93e96c
