@@ -1,45 +1,32 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cross stdenv: Forget `allowedRequisites = nulll;` on inline
-Date: Wed, 25 Jul 2018 07:59:56 +0000
-Message-ID: <44081.patch.87357fc39c17@nixpkgs.nixlore.dev>
-In-Reply-To: <44081@nixpkgs.nixlore.dev>
-References: <44081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome2.gconf: Adds python that is required by scripts in GConf
+Date: Wed, 25 Jul 2018 08:05:07 +0000
+Message-ID: <44082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44081/commits/87357fc39c170c16b83d07fa24063a12534e8097
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44082
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/cross/default.nix   | 1 +
- pkgs/top-level/all-packages.nix | 3 ++-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index 29521874d1eb..bc8d772530a1 100644
---- a/pkgs/stdenv/cross/default.nix
-+++ b/pkgs/stdenv/cross/default.nix
-@@ -43,6 +43,7 @@ in lib.init bootStages ++ [
-       # a different platform, and so are disabled.
-       overrides = _: _: {};
-       extraBuildInputs = [ ]; # Old ones run on wrong platform
-+      allowedRequisites = null;
- 
-       cc = if crossSystem.useiOSPrebuilt or false
-              then buildPackages.darwin.iosSdkPkgs.clang
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 38ffc52b2bab..e96e3977e022 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34,7 +34,8 @@ with pkgs;
-       extraPackages = [];
-       inherit bintools;
-     };
--    allowedRequisites = stdenv.allowedRequisites ++ [ bintools ];
-+    allowedRequisites =
-+      lib.mapNullable (rs: rs ++ [ bintools ]) (stdenv.allowedRequisites or null);
-   };
- 
-   # For convenience, allow callers to get the path to Nixpkgs.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44082
+base-commit: db557aab7b690f5e0e3348459f2e4dc8fd0d9298
