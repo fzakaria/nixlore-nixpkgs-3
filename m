@@ -1,16 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "brodul" <brodul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cherry-pick commit that fixes libreoffice wrapper to release-18.04
-Date: Wed, 25 Jul 2018 13:30:03 +0000
-Message-ID: <44090.c407754443@nixpkgs.nixlore.dev>
-In-Reply-To: <44090@nixpkgs.nixlore.dev>
-References: <44090@nixpkgs.nixlore.dev>
+Subject: Re: KiCAD/Pcbnew crashes in OpenGL mode
+Date: Wed, 25 Jul 2018 14:01:09 +0000
+Message-ID: <44057.c407764443@nixpkgs.nixlore.dev>
+In-Reply-To: <44057@nixpkgs.nixlore.dev>
+References: <44057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44090#issuecomment-407754443
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44057#issuecomment-407764443
+X-GitHub-Login: brodul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what it looks like:
-![image](https://user-images.githubusercontent.com/18467667/43203794-ddc3ffee-9027-11e8-930f-6a70e710243e.png)
+Also crashes when `3D viewer` is started.
