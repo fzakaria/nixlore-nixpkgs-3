@@ -1,15 +1,15 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rshell: init at 0.0.14
-Date: Wed, 25 Jul 2018 19:46:27 +0000
-Message-ID: <43881.c407872948@nixpkgs.nixlore.dev>
-In-Reply-To: <43881@nixpkgs.nixlore.dev>
-References: <43881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfilezilla: 0.12.3 -> 0.13.0
+Date: Wed, 25 Jul 2018 19:54:33 +0000
+Message-ID: <43933.merged.1532548473@nixpkgs.nixlore.dev>
+In-Reply-To: <43933@nixpkgs.nixlore.dev>
+References: <43933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43881#issuecomment-407872948
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43933
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I can do that :) Added myself as maintainer.
+Merged into master as 8d630b308752dbdb8b746d2ae986b7c388dd8ac3.
