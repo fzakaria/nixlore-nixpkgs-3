@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] networkmanager: fix VPN activation through nm-applet
-Date: Wed, 25 Jul 2018 00:15:50 +0000
-Message-ID: <44037.c407592304@nixpkgs.nixlore.dev>
-In-Reply-To: <44037@nixpkgs.nixlore.dev>
-References: <44037@nixpkgs.nixlore.dev>
+Subject: Re: generic-haskell-builder: Overridden Cabal package to be used by Setup.hs is ignored
+Date: Wed, 25 Jul 2018 00:28:41 +0000
+Message-ID: <43849.c407594199@nixpkgs.nixlore.dev>
+In-Reply-To: <43849@nixpkgs.nixlore.dev>
+References: <43849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44037#issuecomment-407592304
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43849#issuecomment-407594199
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44037&attempt_id=9d21e7ad-4585-4387-a82b-015a0450f5b1)
+Yes, this is pretty similar to #42069, but, I think, in this specific case there is really nothing that could help. Overriding a dependency version for a single Haskell package is pretty much impossible in the current implementation of Haskell infra, what you should do is override it globally in your entire package set.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: networkmanagerapplet
+The reason is simply that all transitive dependencies get unconditionally propagated into the pkgdb, so, e.g. if you are trying to override some package with an older version and one of your dependencies depends on a more recent version, you’ll end up having two config files for the same package in your pkgdb and the newer version will always win.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Dependency propagation logic should really be Haskell-specific instead of relying on default `setup.sh` and it should take into account the fact that our dependencies can depend on the same package that we depend on and put only one config file in pkgdb, the one we asked for.
