@@ -1,17 +1,21 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS hangs on shutdown
-Date: Wed, 25 Jul 2018 09:26:48 +0000
-Message-ID: <44021.c407692708@nixpkgs.nixlore.dev>
-In-Reply-To: <44021@nixpkgs.nixlore.dev>
-References: <44021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Upstream sessions
+Date: Wed, 25 Jul 2018 10:22:39 +0000
+Message-ID: <43992.c407708011@nixpkgs.nixlore.dev>
+In-Reply-To: <43992@nixpkgs.nixlore.dev>
+References: <43992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44021#issuecomment-407692708
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43992#issuecomment-407708011
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this happened to me a few times too, but i had no time to debug it.
+> It appears you've done (at least well enough) what you've set out to do and retain legacy support :)
 
-@nulluminare i'd recommend you try [reisub](https://wiki.archlinux.org/index.php/Keyboard_shortcuts#Kernel) before you force-off your pc.
+Yeah, mostly moved some code around so things should hopefully work the same as before.
+
+On the GPaste/sessionPath issue; We could keep `gnome3.sessionPath` by adding the code to `displayManager.sessionCommands`. Checking against eg. `$XDG_CURRENT_DESKTOP` would keep the current behavior of only applying the `sessionPath` when launching a gnome session too. 
+
+That should keep any potential breakage down, making it easier to land this PR? Does that make sense @jtojnar ?
