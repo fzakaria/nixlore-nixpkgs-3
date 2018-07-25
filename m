@@ -1,15 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "clojurians-org" <clojurians-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgcc: Init at 7.3.0
-Date: Wed, 25 Jul 2018 07:10:06 +0000
-Message-ID: <44069.merged.1532502606@nixpkgs.nixlore.dev>
-In-Reply-To: <44069@nixpkgs.nixlore.dev>
-References: <44069@nixpkgs.nixlore.dev>
+Subject: kibana permission denied
+Date: Wed, 25 Jul 2018 07:18:32 +0000
+Message-ID: <44080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44069
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44080
+X-GitHub-Login: clojurians-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dabbf4273231414cb5455f69b00ff4dd0f7bc8f.
+[op@srm ~] /nix/store/nx4qmh1l4llsdyr0r65lwkidp2k2fxlv-kibana-6.2.4/bin/kibana --config test -l test
+fs.js:642
+  return binding.open(pathModule._makeLong(path), stringToFlags(flags), mode);
+                 ^
+
+Error: EACCES: permission denied, open '/nix/store/nx4qmh1l4llsdyr0r65lwkidp2k2fxlv-kibana-6.2.4/libexec/kibana/optimize/.babelcache.json'
+    at Error (native)
+    at Object.fs.openSync (fs.js:642:18)
+    at Object.fs.writeFileSync (fs.js:1356:33)
+    at save (/nix/store/nx4qmh1l4llsdyr0r65lwkidp2k2fxlv-kibana-6.2.4/libexec/kibana/node_modules/babel-register/lib/cache.js:45:16)
+    at _combinedTickCallback (internal/process/next_tick.js:73:7)
+    at process._tickCallback (internal/process/next_tick.js:104:9)
+    at Module.runMain (module.js:613:11)
+    at run (bootstrap_node.js:394:7)
+    at startup (bootstrap_node.js:160:9)
+    at bootstrap_node.js:507:3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44080
