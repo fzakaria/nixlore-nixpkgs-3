@@ -1,15 +1,34 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyserial: fix build on Darwin
-Date: Wed, 25 Jul 2018 18:26:21 +0000
-Message-ID: <44073.c407850726@nixpkgs.nixlore.dev>
-In-Reply-To: <44073@nixpkgs.nixlore.dev>
-References: <44073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add Home option to Hoogle Server
+Date: Wed, 25 Jul 2018 18:32:27 +0000
+Message-ID: <44103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44073#issuecomment-407850726
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44103
+X-GitHub-Login: Fresheyeball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't even think to check but yeah, only the doCheck portion is necessary. Should be pushed now!
+###### Motivation for this change
+
+Its confusing to click on the hoogle logo and end up on a different hoogle.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44103
+base-commit: 202e270bbfe65baf16e585caa57a91affbdd48a0
