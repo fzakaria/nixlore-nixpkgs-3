@@ -1,31 +1,15 @@
-From: "Isaac Shapira" <fresheyeball@gmail.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Infinisil
-Date: Wed, 25 Jul 2018 18:32:30 +0000
-Message-ID: <44103.patch.fefaf3bbe48b@nixpkgs.nixlore.dev>
-In-Reply-To: <44103@nixpkgs.nixlore.dev>
-References: <44103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMaven: Check for authenticated attribute
+Date: Wed, 25 Jul 2018 18:34:45 +0000
+Message-ID: <44091.c407853169@nixpkgs.nixlore.dev>
+In-Reply-To: <44091@nixpkgs.nixlore.dev>
+References: <44091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44103/commits/fefaf3bbe48bdc6a9cc3e37444c64f085a7119f8
-X-GitHub-Login: Fresheyeball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44091#issuecomment-407853169
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/development/hoogle.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/development/hoogle.nix b/nixos/modules/services/development/hoogle.nix
-index 9f17135a393d..1a98f005602a 100644
---- a/nixos/modules/services/development/hoogle.nix
-+++ b/nixos/modules/services/development/hoogle.nix
-@@ -44,7 +44,7 @@ in {
-     };
- 
-     home = mkOption {
--      type = types.string;
-+      type = types.str;
-       description = "Url for hoogle logo";
-       default = "https://hoogle.haskell.org";
-     };
+There is actually a deeper problem here, which is that if `authenticated` is not set, then `mvn2nix` doesn't know what remote repository the dependency belongs to.
