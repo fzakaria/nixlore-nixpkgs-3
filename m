@@ -1,27 +1,19 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add qcomicbook.
-Date: Wed, 25 Jul 2018 21:57:43 +0000
-Message-ID: <44074.rc205275323@nixpkgs.nixlore.dev>
-In-Reply-To: <44074.rc205088811@nixpkgs.nixlore.dev>
-References: <44074@nixpkgs.nixlore.dev> <44074.rc205088811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Improve lib/trivial docstrings & formatting
+Date: Wed, 25 Jul 2018 22:13:21 +0000
+Message-ID: <44110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44074#discussion_r205275323
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44110
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/qcomicbook/default.nix b/pkgs/applications/graphics/qcomicbook/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/stolowski/QComicBook;
-> +    description = "Comic book reader in Qt5";
-> +    license = licenses.gpl2;
-> +
-> +    longDescription = ''QComicBook is a viewer for PDF files and comic book archives containing
+Improve the documentation of the library. See commit messages for details.
 
-Fixed.
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44110
+base-commit: 1f47fe8442be601109bc9ccd108e92f15c3c7d9a
