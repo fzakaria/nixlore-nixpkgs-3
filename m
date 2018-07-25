@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubetail: init at 1.6.1
-Date: Wed, 25 Jul 2018 04:34:27 +0000
-Message-ID: <44062.c407630382@nixpkgs.nixlore.dev>
-In-Reply-To: <44062@nixpkgs.nixlore.dev>
-References: <44062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: patch runfiles.bash to include defaultShellPath in PATH
+Date: Wed, 25 Jul 2018 05:16:12 +0000
+Message-ID: <44079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44062#issuecomment-407630382
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44079
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44062&attempt_id=f55a9852-585c-48ae-94c9-951011684097)
+###### Motivation for this change
 
-Attempted: kubetail
+[rules_typescript](https://github.com/bazelbuild/rules_typescript/blob/a8bc2ee4db7dc85aeeb42983aafd0a6dee5a4623/internal/build_defs.bzl#L67-L77) invokes a shell without passing the `use_default_shell_env=True` and this ends up not using the [custom bash](https://github.com/NixOS/nixpkgs/blob/0d8076b99cce5c6638abeb28153c42f698e1bc18/pkgs/development/tools/build-managers/bazel/default.nix#L52-L75) that we create for Bazel.
 
-Partial log (click to expand)
-```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k107si5xf1dlbhxjg9xv97axqzmi004r-kubetail-1.6.1
-strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k107si5xf1dlbhxjg9xv97axqzmi004r-kubetail-1.6.1/bin
-patching script interpreter paths in /nix/store/k107si5xf1dlbhxjg9xv97axqzmi004r-kubetail-1.6.1
-/nix/store/k107si5xf1dlbhxjg9xv97axqzmi004r-kubetail-1.6.1/bin/kubetail: interpreter directive changed from "/bin/bash" to "/nix/store/fcyxw5aslw3a82p33x5lhckj0mr6g1s4-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/k107si5xf1dlbhxjg9xv97axqzmi004r-kubetail-1.6.1...
-/nix/store/k107si5xf1dlbhxjg9xv97axqzmi004r-kubetail-1.6.1
-```
+This PR patches [runfiles.bash](https://github.com/bazelbuild/bazel/blob/fe187cb2d5dde1448500201eb762b161a5fa238e/tools/bash/runfiles/runfiles.bash) to include the `defaultShellPath` that we create to the known PATH.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+closes #43955
+
+cc @mboes @Profpatsch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44079
+base-commit: 52e7494186d336c4d413c6a7081a387740a02b3d
