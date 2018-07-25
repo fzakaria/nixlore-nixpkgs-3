@@ -1,21 +1,18 @@
-From: "carlosdagos" <carlosdagos@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-shell: init at 0.0.21
-Date: Wed, 25 Jul 2018 22:14:11 +0000
-Message-ID: <43802.c407913796@nixpkgs.nixlore.dev>
-In-Reply-To: <43802@nixpkgs.nixlore.dev>
-References: <43802@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 45 (release-18.03)
+Date: Wed, 25 Jul 2018 22:19:34 +0000
+Message-ID: <43847.c407914894@nixpkgs.nixlore.dev>
+In-Reply-To: <43847@nixpkgs.nixlore.dev>
+References: <43847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43802#issuecomment-407913796
-X-GitHub-Login: carlosdagos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43847#issuecomment-407914894
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the build failures were due to some network error?
+If someone has time for it:
 
-```
-Download error on https://pypi.org/simple/kubernetes/: [Errno -2] Name or service not known -- Some packages may not be found!
-```
-
-Still kind of weird that it only succeeded in Darwin 😕
+### fuse and fuse3
+- [x] [CVE-2018-1115](https://nvd.nist.gov/vuln/detail/CVE-2018-10906)
