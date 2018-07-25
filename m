@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kustomize: init at 1.0.4
-Date: Wed, 25 Jul 2018 04:54:44 +0000
-Message-ID: <43841.c407633010@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jul 2018 04:57:08 +0000
+Message-ID: <43841.c407633360@nixpkgs.nixlore.dev>
 In-Reply-To: <43841@nixpkgs.nixlore.dev>
 References: <43841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43841#issuecomment-407633010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43841#issuecomment-407633360
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43841&attempt_id=689eb8aa-25bb-49e9-b1f7-6fd6664a7e83)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43841&attempt_id=ea622afa-12bc-4201-8fbd-1b8620362af8)
 
 Attempted: kustomize
 
 Partial log (click to expand)
 ```
-find: '/nix/store/g965r4vvb00828m802k5gs4pklhdj89r-kustomize-1.0.4': No such file or directory
-find: '/nix/store/g965r4vvb00828m802k5gs4pklhdj89r-kustomize-1.0.4': No such file or directory
-find: '/nix/store/g965r4vvb00828m802k5gs4pklhdj89r-kustomize-1.0.4': No such file or directory
-find: '/nix/store/g965r4vvb00828m802k5gs4pklhdj89r-kustomize-1.0.4': No such file or directory
-find: '/nix/store/g965r4vvb00828m802k5gs4pklhdj89r-kustomize-1.0.4': No such file or directory
-find: '/nix/store/g965r4vvb00828m802k5gs4pklhdj89r-kustomize-1.0.4': No such file or directory
-find: '/nix/store/g965r4vvb00828m802k5gs4pklhdj89r-kustomize-1.0.4': No such file or directory
-find: '/nix/store/g965r4vvb00828m802k5gs4pklhdj89r-kustomize-1.0.4': No such file or directory
-find: '/nix/store/g965r4vvb00828m802k5gs4pklhdj89r-kustomize-1.0.4': No such file or directory
-/nix/store/99vws4211ldzj3dxzjhsmf5dfgsd9rr9-kustomize-1.0.4-bin
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/q5lwilwyf19q7j237qrk08dgy6cqcvxn-kustomize-1.0.4-bin
+shrinking /nix/store/q5lwilwyf19q7j237qrk08dgy6cqcvxn-kustomize-1.0.4-bin/bin/kustomize
+strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q5lwilwyf19q7j237qrk08dgy6cqcvxn-kustomize-1.0.4-bin/bin
+patching script interpreter paths in /nix/store/q5lwilwyf19q7j237qrk08dgy6cqcvxn-kustomize-1.0.4-bin
+checking for references to /build in /nix/store/q5lwilwyf19q7j237qrk08dgy6cqcvxn-kustomize-1.0.4-bin...
+strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
+/nix/store/q5lwilwyf19q7j237qrk08dgy6cqcvxn-kustomize-1.0.4-bin
 ```
