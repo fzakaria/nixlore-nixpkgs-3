@@ -1,26 +1,67 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: Get rid off `crossAttrs`, and `makeStdenvCross`
-Date: Wed, 25 Jul 2018 11:18:58 +0000
-Message-ID: <44068.c407720563@nixpkgs.nixlore.dev>
-In-Reply-To: <44068@nixpkgs.nixlore.dev>
-References: <44068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] paperless: add package and service
+Date: Wed, 25 Jul 2018 11:44:34 +0000
+Message-ID: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068#issuecomment-407720563
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Cross compilation fails on this nix-build command on `master` branch.
+###### Notes for reviewers
+[Paperless](https://github.com/danielquinn/paperless) has no setup.py, the main way to use it is to call `manage.py` in a properly setup
+Python environment. That's what `${paperless}/bin/paperless` does.
+
+Paperless requires some Python packages that are missing from `nixpkgs`. Currently, they are defined in `extra-python-packages.nix`. Should I add them all to `python-packages.nix`? Do we need an extra git commit for each package?
+
+Here's a sample script for testing:
+```bash
+dataDir=/tmp/paperless-data
+rm -rf $dataDir
+
+nix-build --out-link ./paperless - <<EOF
+(import <nixpkgs> {}).paperless.withConfig {
+  dataDir = $dataDir;
+  config = {
+    PAPERLESS_DISABLE_LOGIN = "true";
+  };
+}
+EOF
+
+# Setup DB
+./paperless migrate
+
+# Create a test document
+$(nix-build --no-out-link '<nixpkgs>' -A imagemagick)/bin/convert \
+  -size 400x40 xc:white -font "DejaVu-Sans" -pointsize 20 -fill black -annotate +5+20 \
+  "hello world 16-10-2005" $dataDir/consume/doc.png
+
+# Consume document
+./paperless document_consumer --oneshot
+
+# Start webinterface
+./paperless runserver --noreload localhost:8000
+
+# Cleanup
+rm -rf $dataDir ./paperless
 ```
-nix-build -A hello --arg crossSystem '(import <nixpkgs> {}).lib.systems.examples.musl64'
-```
-On NixOS 18.03 x86_64 system, this produces the following error message:
-```
-building '/nix/store/xmyzfpqgarfv57lmzj6msc5jhj9k8jkr-stdenv-linux.drv'...
-output '/nix/store/zsikvf1x93awxyjmcd4bmad19crfwhrc-stdenv-linux' is not allowed to refer to the following paths:
-      /nix/store/mcd0fhq24c634znlryhqwk3qd7f6ijy1-gnu-config-2016-12-31
-cannot build derivation '/nix/store/nsnai7yxgdy8b5va4rczs19gahirl49p-linux-headers-4.15-x86_64-unknown-linux-musl.drv': 1 dependencies couldn't be built
-```
-Other platforms do not work as well.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44086
+base-commit: 5964b3a2e21c9d9369b55bbf48dff71ff0671f25
