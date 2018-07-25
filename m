@@ -1,76 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.potr: 1.0.1 -> 1.0.2
-Date: Wed, 25 Jul 2018 16:21:48 +0000
-Message-ID: <44096.patch.20993e123b6d@nixpkgs.nixlore.dev>
-In-Reply-To: <44096@nixpkgs.nixlore.dev>
-References: <44096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: fix bash completion, halve build time
+Date: Wed, 25 Jul 2018 16:26:03 +0000
+Message-ID: <44097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44096/commits/20993e123b6da1a6633e67ca90fde665e111d90f
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44097
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/potr/default.nix           | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +-----------------
- 2 files changed, 21 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/potr/default.nix
+This finally fixes the build to avoid having to completely rebuild
+bazel from source a second time just to generate the bash completion
+script!
 
-diff --git a/pkgs/development/python-modules/potr/default.nix b/pkgs/development/python-modules/potr/default.nix
-new file mode 100644
-index 000000000000..ba5ede1ad771
---- /dev/null
-+++ b/pkgs/development/python-modules/potr/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchPypi, buildPythonPackage, pycrypto }:
-+
-+buildPythonPackage rec {
-+  pname = "python-potr";
-+  version = "1.0.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "f95b9a7feaf8e3a6aaa898609f8a2ada55518cf52fc09152775c4c59c99b8ea6";
-+  };
-+
-+  propagatedBuildInputs = [ pycrypto ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A pure Python OTR implementation";
-+    homepage = "http://python-otr.pentabarf.de/";
-+    license = licenses.lgpl3Plus;
-+    maintainers = with maintainers; [ globin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 450a21f34631..391fe8cd9fe9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16935,24 +16935,7 @@ EOF
-     };
-   };
- 
--  potr = buildPythonPackage rec {
--    version = "1.0.1";
--    name = "potr-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-potr/python-${name}.zip";
--      sha256 = "1b3vjbv8hvynwj6amw3rg5zj8bagynbj0ipy09xwksf1mb0kz8m8";
--    };
--
--    propagatedBuildInputs = with self ; [ pycrypto ];
--
--    meta = {
--      description = "A pure Python OTR implementation";
--      homepage = "http://python-otr.pentabarf.de/";
--      license = licenses.lgpl3Plus;
--      maintainers = with maintainers; [ globin ];
--    };
--  };
-+  potr = callPackage ../development/python-modules/potr {};
- 
-   pluggy = callPackage ../development/python-modules/pluggy {};
- 
+It also makes completion actually _work_ for bash users by
+correcting the name of the installed script.
+
+###### Motivation for this change
+bazel takes forEVER to build
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44097
+base-commit: a0383ffec82244cef7f72d71759c674f5bb30d97
