@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bazel with rules_typescript does not work
-Date: Wed, 25 Jul 2018 05:19:37 +0000
-Message-ID: <43955.c407636346@nixpkgs.nixlore.dev>
-In-Reply-To: <43955@nixpkgs.nixlore.dev>
-References: <43955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rshell: init at 0.0.14
+Date: Wed, 25 Jul 2018 06:26:12 +0000
+Message-ID: <43881.c407647274@nixpkgs.nixlore.dev>
+In-Reply-To: <43881@nixpkgs.nixlore.dev>
+References: <43881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43955#issuecomment-407636346
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43881#issuecomment-407647274
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mboes @Profpatsch with the above PR, Bazel works with rules_typescript unchanged.
+What are the responsibilities of maintainers?
