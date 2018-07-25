@@ -1,69 +1,39 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] stdenv cross adapter: Use `extraNativeBuildInputs`
-Date: Wed, 25 Jul 2018 00:00:46 +0000
-Message-ID: <44068.patch.c12b50b267d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] crossLibcStdenv: Just use `overrideCC`
+Date: Wed, 25 Jul 2018 00:00:47 +0000
+Message-ID: <44068.patch.839f96a4c5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <44068@nixpkgs.nixlore.dev>
 References: <44068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068/commits/c12b50b267d9ac578ada7b268ffc2aa6b574c4a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068/commits/839f96a4c5c4e5565239adbdf8a40667056a2652
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This means we don't need to hackily avoid overwriting `mkDerivation`.
+Now that we don't hackily override `mkDerivation`, the TODO is solved
+and we just can!
 ---
- pkgs/stdenv/adapters.nix | 33 ++++++++++++---------------------
- 1 file changed, 12 insertions(+), 21 deletions(-)
+ pkgs/top-level/all-packages.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 8268dd5b0896..c05b6a05f4d8 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -63,33 +63,24 @@ rec {
-                       # with this run on a different platform, so disable by
-                       # default.
-                       overrides ? _: _: {}
--                    } @ overrideArgs: let
--    stdenv = overrideArgs.stdenv.override {
-+                    } @ overrideArgs:
-+    overrideArgs.stdenv.override (old: {
-       inherit
-         buildPlatform hostPlatform targetPlatform
-         cc overrides;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da44294f6379..f078a901c8bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6334,13 +6334,7 @@ with pkgs;
+     { substitutions = { gcc = gcc-unwrapped; }; }
+     ../development/compilers/gcc/libstdc++-hook.sh;
  
-       allowedRequisites = null;
--      extraBuildInputs = [ ]; # Old ones run on wrong platform
--    };
--  in stdenv // {
--    mkDerivation =
--      { nativeBuildInputs ? []
--      , ...
--      } @ args:
--
--        stdenv.mkDerivation (args // {
--          nativeBuildInputs = nativeBuildInputs
--              # without proper `file` command, libtool sometimes fails
--              # to recognize 64-bit DLLs
--            ++ stdenv.lib.optional (hostPlatform.config == "x86_64-w64-mingw32") pkgs.file
--            ++ stdenv.lib.optional
--                 (hostPlatform.isAarch64 || hostPlatform.isMips || hostPlatform.libc == "musl")
--                 pkgs.updateAutotoolsGnuConfigScriptsHook
--            ;
--        });
+-  # Can't just overrideCC, because then the stdenv-cross mkDerivation will be
+-  # thrown away. TODO: find a better solution for this.
+-  crossLibcStdenv = buildPackages.makeStdenvCross {
+-    inherit (buildPackages.buildPackages) stdenv;
+-    inherit buildPlatform hostPlatform targetPlatform;
+-    cc = buildPackages.gccCrossStageStatic;
 -  };
-+      extraNativeBuildInputs = old.extraNativeBuildInputs
-+           # without proper `file` command, libtool sometimes fails
-+           # to recognize 64-bit DLLs
-+        ++ stdenv.lib.optional (hostPlatform.config == "x86_64-w64-mingw32") pkgs.file
-+        ++ stdenv.lib.optional
-+             (hostPlatform.isAarch64 || hostPlatform.isMips || hostPlatform.libc == "musl")
-+             pkgs.updateAutotoolsGnuConfigScriptsHook
-+        ;
++  crossLibcStdenv = overrideCC stdenv buildPackages.gccCrossStageStatic;
  
-+      extraBuildInputs = [ ]; # Old ones run on wrong platform
-+    });
- 
-   /* Modify a stdenv so that the specified attributes are added to
-      every derivation returned by its mkDerivation function.
+   # The GCC used to build libc for the target platform. Normal gccs will be
+   # built with, and use, that cross-compiled libc.
