@@ -1,19 +1,25 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psc-package: 0.3.2 -> 0.4.1
-Date: Wed, 25 Jul 2018 09:09:44 +0000
-Message-ID: <44084.c407687857@nixpkgs.nixlore.dev>
-In-Reply-To: <44084@nixpkgs.nixlore.dev>
-References: <44084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
+Date: Wed, 25 Jul 2018 10:12:11 +0000
+Message-ID: <44083.rc205054645@nixpkgs.nixlore.dev>
+In-Reply-To: <44083.patch.f539c300954a@nixpkgs.nixlore.dev>
+References: <44083@nixpkgs.nixlore.dev> <44083.patch.f539c300954a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44084#issuecomment-407687857
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#discussion_r205054645
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please read https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes and amend your commit message to follow the commit message format.
+> diff --git a/pkgs/development/libraries/libossp-uuid/default.nix b/pkgs/development/libraries/libossp-uuid/default.nix
+> @@ -12,6 +12,12 @@ stdenv.mkDerivation {
+>  
+>    configureFlags = stdenv.lib.optional stdenv.isFreeBSD "--with-pic";
+>  
+> +  patches = [ ./shtool.patch ];
+> +
+> +  preConfigure = ''
+> +  export ac_cv_va_copy=yes
 
-A link to a changelog/changelogs for the relevant changes is always nice as well. This can be included in the commit message to make it easier for people reading the git history to understand what the change in the version actually means.
-
-And the title of the PR is nice if it's following the format of the commit message.
+I think conventionally in Nixpkgs, this sort of stuff is not exported but added to `configureFlags` instead.
