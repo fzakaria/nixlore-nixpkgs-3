@@ -1,17 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Upstream sessions
-Date: Tue, 24 Jul 2018 23:50:46 +0000
-Message-ID: <43992.c407588080@nixpkgs.nixlore.dev>
-In-Reply-To: <43992@nixpkgs.nixlore.dev>
-References: <43992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: fix VPN activation through nm-applet
+Date: Wed, 25 Jul 2018 00:15:50 +0000
+Message-ID: <44037.c407592304@nixpkgs.nixlore.dev>
+In-Reply-To: <44037@nixpkgs.nixlore.dev>
+References: <44037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43992#issuecomment-407588080
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44037#issuecomment-407592304
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested my not so secret project with this too ([elementary](https://elementary.io/)) and it works there as well.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44037&attempt_id=9d21e7ad-4585-4387-a82b-015a0450f5b1)
 
-It appears you've done (at least well enough) what you've set out to do and retain legacy support :)
+The following builds were skipped because they don't evaluate on x86_64-darwin: networkmanagerapplet
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
