@@ -1,39 +1,38 @@
-From: "hlolli" <hlolli@gmail.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Lumo init at 1.9.0
-Date: Wed, 25 Jul 2018 04:22:10 +0000
-Message-ID: <44076.patch.0e134bfa3425@nixpkgs.nixlore.dev>
-In-Reply-To: <44076@nixpkgs.nixlore.dev>
-References: <44076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] slic3r-prusa3d: 1.40.1 -> 1.41.0
+Date: Wed, 25 Jul 2018 04:31:53 +0000
+Message-ID: <44077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44076/commits/0e134bfa34255b80f2d4bba34dacc6e64cf746e8
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44077
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
+~~1.41.0 isn't out yet, but I want to document what needs to be updated for the final release.~~
+
+The latest alpha needs a few more dependencies. Also NLOPT needs to be set manually, as the package isn't found otherwise. :/
+
+`gtest` is needed although it seems unittests aren't even build by default. Might be worth it to report that to upstream.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../clojurescript/lumo/default.nix            |  257 +
- .../interpreters/clojurescript/lumo/deps.edn  |   12 +
- .../interpreters/clojurescript/lumo/deps.nix  |  392 ++
- .../clojurescript/lumo/package.json           |   42 +
- .../node-packages/node-packages-v8.json       |    1 +
- .../node-packages/node-packages-v8.nix        | 4395 ++++++++++++++---
- pkgs/top-level/all-packages.nix               |    4 +
- 7 files changed, 4444 insertions(+), 659 deletions(-)
- create mode 100644 pkgs/development/interpreters/clojurescript/lumo/default.nix
- create mode 100644 pkgs/development/interpreters/clojurescript/lumo/deps.edn
- create mode 100644 pkgs/development/interpreters/clojurescript/lumo/deps.nix
- create mode 100644 pkgs/development/interpreters/clojurescript/lumo/package.json
 
-[nixlore: this patch is 292570 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/interpreters/clojurescript/lumo/default.nix b/pkgs/development/interpreters/clojurescript/lumo/default.nix
-diff --git a/pkgs/development/interpreters/clojurescript/lumo/deps.edn b/pkgs/development/interpreters/clojurescript/lumo/deps.edn
-diff --git a/pkgs/development/interpreters/clojurescript/lumo/deps.nix b/pkgs/development/interpreters/clojurescript/lumo/deps.nix
-diff --git a/pkgs/development/interpreters/clojurescript/lumo/package.json b/pkgs/development/interpreters/clojurescript/lumo/package.json
-diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
-diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/0e134bfa34255b80f2d4bba34dacc6e64cf746e8.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44077
+base-commit: 24cc141afdb1531264688fcc68bbaa5e2eb6a8c5
