@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [fatal urgent buggy] nix openjdk 8 can't run on Linux 2.6.32-431.el6.x86_64
-Date: Thu, 26 Jul 2018 13:47:56 +0000
-Message-ID: <44070.c408103362@nixpkgs.nixlore.dev>
-In-Reply-To: <44070@nixpkgs.nixlore.dev>
-References: <44070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine{Unstable,Staging,-mono,tricks}: update to latest version
+Date: Thu, 26 Jul 2018 14:11:32 +0000
+Message-ID: <44119.c408110941@nixpkgs.nixlore.dev>
+In-Reply-To: <44119@nixpkgs.nixlore.dev>
+References: <44119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44070#issuecomment-408103362
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44119#issuecomment-408110941
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, thanks.  I knew I've read a related topic but I couldn't find it here on GitHub :-)
+wineWowUnstable works, as does winetricks, so this is probably merge-able.
