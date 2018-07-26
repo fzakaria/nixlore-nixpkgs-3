@@ -1,15 +1,31 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep: 0.4.1 -> 0.5.0
-Date: Thu, 26 Jul 2018 09:28:49 +0000
-Message-ID: <44113.merged.1532597329@nixpkgs.nixlore.dev>
-In-Reply-To: <44113@nixpkgs.nixlore.dev>
-References: <44113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfssl: 20170527 -> 1.3.2
+Date: Thu, 26 Jul 2018 09:29:11 +0000
+Message-ID: <44114.c408036862@nixpkgs.nixlore.dev>
+In-Reply-To: <44114@nixpkgs.nixlore.dev>
+References: <44114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44113
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44114#issuecomment-408036862
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ab2be786250f99eeefd9a2d3c53c76d698061db.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44114&attempt_id=549a7f0f-f5d6-4f69-b6d7-99ed62c13e30)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: cfssl
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
