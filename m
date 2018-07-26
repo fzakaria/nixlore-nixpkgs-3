@@ -1,33 +1,31 @@
-From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <balazs.lengyel@tuwien.ac.at>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] winetricks: 20180513 -> 20180603
-Date: Thu, 26 Jul 2018 11:40:50 +0000
-Message-ID: <44119.patch.8c8f0c80583a@nixpkgs.nixlore.dev>
-In-Reply-To: <44119@nixpkgs.nixlore.dev>
-References: <44119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Enable mysqlnd as default
+Date: Thu, 26 Jul 2018 11:42:14 +0000
+Message-ID: <44117.c408069228@nixpkgs.nixlore.dev>
+In-Reply-To: <44117@nixpkgs.nixlore.dev>
+References: <44117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44119/commits/8c8f0c80583adad4e4fe0f1140e4e14037b88f12
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44117#issuecomment-408069228
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44117&attempt_id=a6b84bbe-70eb-4148-958a-55a16d504ba9)
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index d091bcbd47cf..a6b59fc4aca4 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -56,8 +56,8 @@ in rec {
- 
-   winetricks = fetchFromGitHub rec {
-     # https://github.com/Winetricks/winetricks/releases
--    version = "20180513";
--    sha256 = "0ijjqvx2110mfcfyj3rvw53phqbay91vsp5ncv40szx0d259jbw4";
-+    version = "20180603";
-+    sha256 = "02valprlb64cc40ivd8sxgxy2hsgqn22s49a47inl6pknj5nmvar";
-     owner = "Winetricks";
-     repo = "winetricks";
-     rev = version;
+Attempted: php
+
+Partial log (click to expand)
+```
+/nix/store/mq49nzix08asryi8d005i4g1v633f0ii-php-7.2.7/bin/pear: interpreter directive changed from "/bin/sh" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/sh"
+/nix/store/mq49nzix08asryi8d005i4g1v633f0ii-php-7.2.7/bin/php-config: interpreter directive changed from " /bin/sh" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/sh"
+/nix/store/mq49nzix08asryi8d005i4g1v633f0ii-php-7.2.7/bin/phpize: interpreter directive changed from "/bin/sh" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/mq49nzix08asryi8d005i4g1v633f0ii-php-7.2.7...
+moving /nix/store/mq49nzix08asryi8d005i4g1v633f0ii-php-7.2.7/sbin/* to /nix/store/mq49nzix08asryi8d005i4g1v633f0ii-php-7.2.7/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/qfz3prgw0zskcfjs55mk6wdpa31j92f7-php-7.2.7-dev
+strip is /nix/store/a245zacjzf3qw0davhvlfarihcy2yyrc-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/qfz3prgw0zskcfjs55mk6wdpa31j92f7-php-7.2.7-dev
+checking for references to /build in /nix/store/qfz3prgw0zskcfjs55mk6wdpa31j92f7-php-7.2.7-dev...
+/nix/store/mq49nzix08asryi8d005i4g1v633f0ii-php-7.2.7
+```
