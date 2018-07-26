@@ -1,64 +1,66 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib/trivial: add assertMsg
-Date: Thu, 26 Jul 2018 18:47:44 +0000
-Message-ID: <44136.patch.1e6af87238d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lib/trivial: add assertOneOf
+Date: Thu, 26 Jul 2018 18:47:45 +0000
+Message-ID: <44136.patch.0f178f6d9ed3@nixpkgs.nixlore.dev>
 In-Reply-To: <44136@nixpkgs.nixlore.dev>
 References: <44136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136/commits/1e6af87238d9b03f600a8be6409c3bff525de02f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136/commits/0f178f6d9ed3cec827bcd28e0518e3aaf2d4bda6
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/default.nix |  3 ++-
- lib/trivial.nix | 20 ++++++++++++++++++++
- 2 files changed, 22 insertions(+), 1 deletion(-)
+ lib/default.nix |  2 +-
+ lib/trivial.nix | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
 
 diff --git a/lib/default.nix b/lib/default.nix
-index c1a4a1e39a81..fbe6255ffd86 100644
+index fbe6255ffd86..b5da31f07b84 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
-@@ -59,7 +59,8 @@ let
-     inherit (trivial) id const concat or and bitAnd bitOr bitXor bitNot
+@@ -60,7 +60,7 @@ let
        boolToString mergeAttrs flip mapNullable inNixShell min max
        importJSON warn info nixpkgsVersion version mod compare
--      splitByAndCompare functionArgs setFunctionArgs isFunction;
-+      splitByAndCompare functionArgs setFunctionArgs isFunction
-+      assertMsg;
+       splitByAndCompare functionArgs setFunctionArgs isFunction
+-      assertMsg;
++      assertMsg assertOneOf;
  
      inherit (fixedPoints) fix fix' extends composeExtensions
        makeExtensible makeExtensibleWithCustomName;
 diff --git a/lib/trivial.nix b/lib/trivial.nix
-index b75e81eb7352..43dc8d4c758e 100644
+index 43dc8d4c758e..216625b5c460 100644
 --- a/lib/trivial.nix
 +++ b/lib/trivial.nix
-@@ -188,6 +188,26 @@ rec {
-   warn = msg: builtins.trace "WARNING: ${msg}";
-   info = msg: builtins.trace "INFO: ${msg}";
+@@ -203,11 +203,29 @@ rec {
+      Type:
+        assertMsg :: Bool -> String -> Bool
+   */
++  # TODO(Profpatsch): add tests that check stderr
+   assertMsg = pred: msg:
+     if pred
+     then true
+     else builtins.trace msg false;
  
-+  /* Print a trace message if pred is false.
-+     Intended to be used to augment asserts with helpful error messages.
++  /* Specialized `assertMsg` for checking if val is one of the elements
++     of a list. Useful for checking enums.
 +
 +     Example:
-+       assertMsg false "nope"
++       let sslLibrary = "libressl"
++       in assertOneOf "sslLibrary" sslLibrary [ "openssl" "bearssl" ]
 +       => false
-+       stderr> trace: nope
-+
-+       assert (assertMsg ("foo" == "bar") "foo is not bar, silly"); ""
-+       stderr> trace: foo is not bar, silly
-+       stderr> assert failed at …
++       stderr> trace: sslLibrary must be one of "openssl", "bearssl", but is: "libressl"
 +
 +     Type:
-+       assertMsg :: Bool -> String -> Bool
++       assertOneOf :: String -> ComparableVal -> List ComparableVal -> Bool
 +  */
-+  assertMsg = pred: msg:
-+    if pred
-+    then true
-+    else builtins.trace msg false;
-+
++  assertOneOf = name: val: xs: assertMsg
++    (lib.elem val xs)
++    "${name} must be one of ${
++      lib.generators.toPretty {} xs}, but is: ${
++        lib.generators.toPretty {} val}";
  
    ## Function annotations
  
