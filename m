@@ -1,41 +1,31 @@
-From: "Jiri Danek" <jdanek@redhat.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] jetbrains.ruby-mine: 2018.1.4 -> 2018.2
-Date: Thu, 26 Jul 2018 11:31:18 +0000
-Message-ID: <44118.patch.35e6e9282c7a@nixpkgs.nixlore.dev>
-In-Reply-To: <44118@nixpkgs.nixlore.dev>
-References: <44118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Enable mysqlnd as default
+Date: Thu, 26 Jul 2018 11:32:43 +0000
+Message-ID: <44117.c408067069@nixpkgs.nixlore.dev>
+In-Reply-To: <44117@nixpkgs.nixlore.dev>
+References: <44117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44118/commits/35e6e9282c7ac2d7851f95e51fcfca2e03d3686f
-X-GitHub-Login: jirkadanek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44117#issuecomment-408067069
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44117&attempt_id=968f9083-d9e2-47e6-8118-88bf596e0c2c)
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 3b4b551f9393..d77f8f2e7a6a 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -366,15 +366,15 @@ in
- 
-   ruby-mine = buildRubyMine rec {
-     name = "ruby-mine-${version}";
--    version = "2018.1.4"; /* updated by script */
-+    version = "2018.2"; /* updated by script */
-     description = "The Most Intelligent Ruby and Rails IDE";
-     license = stdenv.lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/ruby/RubyMine-${version}.tar.gz";
--      sha256 = "0pjmr6g4wcqgxci4f3a4n6x1dqyabhzw886l7faj33nwdk9i2gv3"; /* updated by script */
-+      sha256 = "0la83cqf3aknrc62ddpij0gg50rws5l2g4iasyrvfhn4wnmj6n4q"; /* updated by script */
-     };
-     wmClass = "jetbrains-rubymine";
--    update-channel = "RubyMine 2018.1";
-+    update-channel = "RubyMine 2018.2";
-   };
- 
-   webstorm = buildWebStorm rec {
+Attempted: php56, php70, php71
+
+Partial log (click to expand)
+```
+/nix/store/q5m62m2k2jqcc21p5qsb36n7l5a5zcs8-php-7.1.19/bin/phpize: interpreter directive changed from "/bin/sh" to "/nix/store/n86k15k75jfjqx7k4lzprj055pm7ssjn-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/q5m62m2k2jqcc21p5qsb36n7l5a5zcs8-php-7.1.19...
+moving /nix/store/q5m62m2k2jqcc21p5qsb36n7l5a5zcs8-php-7.1.19/sbin/* to /nix/store/q5m62m2k2jqcc21p5qsb36n7l5a5zcs8-php-7.1.19/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/98ydmdkm5v9gg0k4a0d8qpxl84qcv4cp-php-7.1.19-dev
+strip is /nix/store/a245zacjzf3qw0davhvlfarihcy2yyrc-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/98ydmdkm5v9gg0k4a0d8qpxl84qcv4cp-php-7.1.19-dev
+checking for references to /build in /nix/store/98ydmdkm5v9gg0k4a0d8qpxl84qcv4cp-php-7.1.19-dev...
+/nix/store/yr9fci7ar1mjf6q0608zx9sfskzvjd38-php-5.6.36
+/nix/store/8izflwahbzl7zm6fgx4hhdhv82mjvnvl-php-7.0.30
+/nix/store/q5m62m2k2jqcc21p5qsb36n7l5a5zcs8-php-7.1.19
+```
