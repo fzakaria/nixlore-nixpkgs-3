@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pari: 2.9.5 -> 2.11.0
-Date: Thu, 26 Jul 2018 15:02:54 +0000
-Message-ID: <44129.c408127943@nixpkgs.nixlore.dev>
-In-Reply-To: <44129@nixpkgs.nixlore.dev>
-References: <44129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plano-theme: 3.28-1 -> 3.28-2
+Date: Thu, 26 Jul 2018 15:03:58 +0000
+Message-ID: <44128.c408128267@nixpkgs.nixlore.dev>
+In-Reply-To: <44128@nixpkgs.nixlore.dev>
+References: <44128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44129#issuecomment-408127943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44128#issuecomment-408128267
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44129&attempt_id=5981e5f5-e1fd-496d-a047-178f060cc40f)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44128&attempt_id=1b02c5d0-cc3c-41e3-9583-574e1067d312)
 
-Attempted: giac
+The following builds were skipped because they don't evaluate on x86_64-darwin: plano-theme
 
 Partial log (click to expand)
 ```
-strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7ld77v2nhjyf21513drysaimfk7lg0jr-giac-1.4.9-59/lib  /nix/store/7ld77v2nhjyf21513drysaimfk7lg0jr-giac-1.4.9-59/bin
-patching script interpreter paths in /nix/store/7ld77v2nhjyf21513drysaimfk7lg0jr-giac-1.4.9-59
-/nix/store/7ld77v2nhjyf21513drysaimfk7lg0jr-giac-1.4.9-59/bin/pgiac: interpreter directive changed from "/usr/bin/perl" to "/nix/store/814lpj8pm3y5zfm6z68qr7bmdfxssbpz-perl-5.24.4/bin/perl"
-checking for references to /build in /nix/store/7ld77v2nhjyf21513drysaimfk7lg0jr-giac-1.4.9-59...
-shrinking RPATHs of ELF executables and libraries in /nix/store/pibf3va5hjsqmz98di3jk934msqlym5q-giac-1.4.9-59-doc
-strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/pibf3va5hjsqmz98di3jk934msqlym5q-giac-1.4.9-59-doc
-checking for references to /build in /nix/store/pibf3va5hjsqmz98di3jk934msqlym5q-giac-1.4.9-59-doc...
-/nix/store/7ld77v2nhjyf21513drysaimfk7lg0jr-giac-1.4.9-59
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
