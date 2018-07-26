@@ -1,15 +1,15 @@
-From: "mbrgm" <mbrgm@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: incorrect hostname --fqdn
-Date: Thu, 26 Jul 2018 13:09:01 +0000
-Message-ID: <10183.c408091420@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jul 2018 21:21:55 +0000
+Message-ID: <10183.c408239134@nixpkgs.nixlore.dev>
 In-Reply-To: <10183@nixpkgs.nixlore.dev>
 References: <10183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10183#issuecomment-408091420
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10183#issuecomment-408239134
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem as @srhb ... any fixes?
+I can confirm that this is currently broken again in stable 18.03.
