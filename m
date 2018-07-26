@@ -2,14 +2,14 @@ From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: LibreOffice: theme is not applied & fonts are broken
 Date: Thu, 26 Jul 2018 15:47:03 +0000
-Message-ID: <43801.c408142851@nixpkgs.nixlore.dev>
+Message-ID: <43801.closed.1532620023@nixpkgs.nixlore.dev>
 In-Reply-To: <43801@nixpkgs.nixlore.dev>
 References: <43801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43801#issuecomment-408142851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43801
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good, should be fixed with #44090 . It should appear in channels in a day or two.
+Closed.
