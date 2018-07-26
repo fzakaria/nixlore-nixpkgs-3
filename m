@@ -1,16 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] networkmanager: fix VPN activation through nm-applet
-Date: Thu, 26 Jul 2018 13:05:04 +0000
-Message-ID: <44037.c408090354@nixpkgs.nixlore.dev>
-In-Reply-To: <44037@nixpkgs.nixlore.dev>
-References: <44037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rshell: init at 0.0.14
+Date: Thu, 26 Jul 2018 13:12:07 +0000
+Message-ID: <43881.merged.1532610727@nixpkgs.nixlore.dev>
+In-Reply-To: <43881@nixpkgs.nixlore.dev>
+References: <43881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44037#issuecomment-408090354
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43881
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-networkmanagerapplet doesn't build anymore with the bumped networkmanager.
-Upstream issue: https://gitlab.gnome.org/GNOME/network-manager-applet/issues/13
+Merged into master as 812f4749ae76262490e5e3984f8676953da1f5dc.
