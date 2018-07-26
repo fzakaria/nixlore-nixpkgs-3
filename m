@@ -1,16 +1,33 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KiCAD/Pcbnew crashes in OpenGL mode
-Date: Thu, 26 Jul 2018 07:06:57 +0000
-Message-ID: <44057.c407998715@nixpkgs.nixlore.dev>
-In-Reply-To: <44057@nixpkgs.nixlore.dev>
-References: <44057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dep: 0.4.1 -> 0.5.0
+Date: Thu, 26 Jul 2018 08:06:01 +0000
+Message-ID: <44113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44057#issuecomment-407998715
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44113
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi,
-My problem with kicad at the moment is, that it fails to install altogether.
+###### Motivation for this change
+Upstream update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44113
+base-commit: 4758fe7c564bd5cb55c351930201fcafcca1bd4a
