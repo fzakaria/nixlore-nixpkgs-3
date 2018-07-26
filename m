@@ -1,15 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Distribute `nixos-rebuild` with non-nixos nix distribution
-Date: Thu, 26 Jul 2018 18:17:11 +0000
-Message-ID: <44135.c408188123@nixpkgs.nixlore.dev>
-In-Reply-To: <44135@nixpkgs.nixlore.dev>
-References: <44135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systems: Allow detection of powerpc and sparc
+Date: Thu, 26 Jul 2018 18:20:31 +0000
+Message-ID: <44124.r140850912@nixpkgs.nixlore.dev>
+In-Reply-To: <44124@nixpkgs.nixlore.dev>
+References: <44124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44135#issuecomment-408188123
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44124#pullrequestreview-140850912
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that at the very least we should expose it at top-level.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
