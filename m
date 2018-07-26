@@ -1,33 +1,48 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dep: 0.4.1 -> 0.5.0
-Date: Thu, 26 Jul 2018 08:06:01 +0000
-Message-ID: <44113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dep: 0.4.1 -> 0.5.0
+Date: Thu, 26 Jul 2018 08:06:02 +0000
+Message-ID: <44113.patch.7b1632c84138@nixpkgs.nixlore.dev>
+In-Reply-To: <44113@nixpkgs.nixlore.dev>
+References: <44113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44113/commits/7b1632c84138a0c232ed46dcd5f31e5d9a240627
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/dep/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44113
-base-commit: 4758fe7c564bd5cb55c351930201fcafcca1bd4a
+diff --git a/pkgs/development/tools/dep/default.nix b/pkgs/development/tools/dep/default.nix
+index 0d4f72fad80a..283193a485cd 100644
+--- a/pkgs/development/tools/dep/default.nix
++++ b/pkgs/development/tools/dep/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "dep-${version}";
+-  version = "0.4.1";
++  version = "0.5.0";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/golang/dep";
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "golang";
+     repo = "dep";
+-    sha256 = "0183xq5l4sinnclynv6xi85vmk69mqpy5wjfsgh8bxwziq3vkd7y";
++    sha256 = "1p35995w2f8rp4cxhcwnhdv26ajx6gxx9pm2ijb5sjy2pwhw5c6j";
+   };
+ 
+   buildFlagsArray = ("-ldflags=-s -w -X main.commitHash=${rev} -X main.version=${version}");
+@@ -22,6 +22,6 @@ buildGoPackage rec {
+     description = "Go dependency management tool";
+     license = licenses.bsd3;
+     platforms = platforms.all;
+-    maintainers = [ maintainers.carlsverre ];
++    maintainers = with maintainers; [ carlsverre rvolosatovs ];
+   };
+ }
