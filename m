@@ -1,17 +1,15 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stack (haskell tool) docker fails on nixos
-Date: Thu, 26 Jul 2018 12:12:53 +0000
-Message-ID: <44120.c408076754@nixpkgs.nixlore.dev>
-In-Reply-To: <44120@nixpkgs.nixlore.dev>
-References: <44120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-docs: minor typo and grammar fixes
+Date: Thu, 26 Jul 2018 12:30:08 +0000
+Message-ID: <44121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44120#issuecomment-408076754
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44121
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@regnat Thanks for the solution.
-
-Do you think it may be a good idea to set this value by default on the `stack` provided in nixpkgs?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44121
+base-commit: 443cbd782c252a12c4bdaa1f8dc35d7bcee8900a
