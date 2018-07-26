@@ -1,15 +1,27 @@
-From: "nulluminare" <nulluminare@users.noreply.github.com>
+From: "carlosdagos" <carlosdagos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS hangs on shutdown
-Date: Wed, 25 Jul 2018 23:37:02 +0000
-Message-ID: <44021.closed.1532561822@nixpkgs.nixlore.dev>
-In-Reply-To: <44021@nixpkgs.nixlore.dev>
-References: <44021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: init at 1.0.4
+Date: Thu, 26 Jul 2018 02:43:30 +0000
+Message-ID: <43841.rc205316796@nixpkgs.nixlore.dev>
+In-Reply-To: <43841.rc204980394@nixpkgs.nixlore.dev>
+References: <43841@nixpkgs.nixlore.dev> <43841.rc204980394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44021
-X-GitHub-Login: nulluminare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43841#discussion_r205316796
+X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Customization of kubernetes YAML configurations";
+> +    longDescription = ''
+> +      kustomize lets you customize raw, template-free YAML files for
+> +      multiple purposes, leaving the original YAML untouched and usable
+> +      as is.
+> +    '';
+> +    homepage = "https://github.com/kubernetes-sigs/kustomize";
+
+Didn't know that. Will do so 😄
