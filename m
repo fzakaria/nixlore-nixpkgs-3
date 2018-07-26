@@ -1,24 +1,22 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improve lib/trivial docstrings & formatting
-Date: Thu, 26 Jul 2018 17:55:28 +0000
-Message-ID: <44110.rc205548208@nixpkgs.nixlore.dev>
-In-Reply-To: <44110.patch.d3daa7f102cc@nixpkgs.nixlore.dev>
-References: <44110@nixpkgs.nixlore.dev> <44110.patch.d3daa7f102cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
+Date: Thu, 26 Jul 2018 17:56:34 +0000
+Message-ID: <44083.rc205548598@nixpkgs.nixlore.dev>
+In-Reply-To: <44083.rc205054762@nixpkgs.nixlore.dev>
+References: <44083@nixpkgs.nixlore.dev> <44083.rc205054762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44110#discussion_r205548208
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#discussion_r205548598
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -69,13 +37,16 @@ rec {
->    and = x: y: x && y;
+> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+> @@ -14,8 +14,15 @@ let
+>      outputs = [ "out" "lib" "doc" "man" ];
+>      setOutputFlags = false; # $out retains configureFlags :-/
 >  
->    /* bitwise “and” */
-> -  bitAnd = builtins.bitAnd or zipIntBits (a: b: if a==1 && b==1 then 1 else 0);
-> +  bitAnd = builtins.bitAnd
-> +    or zipIntBits (a: b: if a==1 && b==1 then 1 else 0);
+> +    combinedLibXML2 = symlinkJoin {
 
-Done.
+If you pass it as a `buildInput`, its dev outputs will be passed with the headers, and the `-L` to the libs added by cc-wrapper will probably leave the configure script unable to notice the difference. If you make it just a nativeBuildInput you will not get the `-L`.
