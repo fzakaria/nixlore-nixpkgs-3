@@ -1,77 +1,48 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libgit2_0_27: init
-Date: Thu, 26 Jul 2018 20:37:43 +0000
-Message-ID: <44137.patch.a9300b2b6ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] grv: 0.1.2 -> 0.2.0
+Date: Thu, 26 Jul 2018 20:37:44 +0000
+Message-ID: <44137.patch.c9d79c639ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <44137@nixpkgs.nixlore.dev>
 References: <44137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44137/commits/a9300b2b6ba8161187e19f944602dca868defdb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44137/commits/c9d79c639ff2236226c3dfbb2d06a7be461f4c9e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Needs libgit2 0.27 apparently,
+doesn't build with 0.26 or 0.25 in-tree.
 ---
- pkgs/development/libraries/git2/0.27.nix | 36 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  4 +++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/git2/0.27.nix
+ .../version-management/git-and-tools/grv/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/git2/0.27.nix b/pkgs/development/libraries/git2/0.27.nix
-new file mode 100644
-index 000000000000..8d9ff3cfe43c
---- /dev/null
-+++ b/pkgs/development/libraries/git2/0.27.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, python
-+, zlib, libssh2, openssl, http-parser, curl
-+, libiconv, Security
-+}:
-+
-+stdenv.mkDerivation rec {
-+  version = "0.27.3";
-+  name = "libgit2-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "libgit2";
-+    repo = "libgit2";
-+    rev = "v${version}";
-+    sha256 = "044dzwgl8zf1i1mk2g1z07hzxz46gma9sh63x09hswhw8j6zqx61";
-+  };
-+
-+  cmakeFlags = [ "-DTHREADSAFE=ON" ];
-+
-+  nativeBuildInputs = [ cmake python pkgconfig ];
-+
-+  buildInputs = [ zlib libssh2 openssl http-parser curl ]
-+    ++ stdenv.lib.optional stdenv.isDarwin Security;
-+
-+  propagatedBuildInputs = stdenv.lib.optional (!stdenv.isLinux) libiconv;
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = false; # hangs. or very expensive?
-+
-+  meta = {
-+    description = "The Git linkable library";
-+    homepage = https://libgit2.github.com/;
-+    license = stdenv.lib.licenses.gpl2;
-+    platforms = with stdenv.lib.platforms; all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1bcfaced0ad..554667148e36 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9339,6 +9339,10 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
+diff --git a/pkgs/applications/version-management/git-and-tools/grv/default.nix b/pkgs/applications/version-management/git-and-tools/grv/default.nix
+index be5b58c57334..cfb028004c70 100644
+--- a/pkgs/applications/version-management/git-and-tools/grv/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/grv/default.nix
+@@ -1,11 +1,11 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub, curl, libgit2_0_25, ncurses, pkgconfig, readline }:
++{ stdenv, buildGoPackage, fetchFromGitHub, curl, libgit2_0_27, ncurses, pkgconfig, readline }:
+ let
+-  version = "0.1.2";
++  version = "0.2.0";
+ in
+ buildGoPackage {
+   name = "grv-${version}";
+ 
+-  buildInputs = [ ncurses readline curl libgit2_0_25 ];
++  buildInputs = [ ncurses readline curl libgit2_0_27 ];
+   nativeBuildInputs = [ pkgconfig ];
+ 
+   goPackagePath = "github.com/rgburke/grv";
+@@ -14,7 +14,7 @@ buildGoPackage {
+     owner = "rgburke";
+     repo = "grv";
+     rev = "v${version}";
+-    sha256 = "1i8cr5xxdacpby60nqfyj8ijyc0h62029kbds2lq26rb8nn9qih2";
++    sha256 = "0hlqw6b51jglqzzjgazncckpgarp25ghshl0lxv1mff80jg8wd1a";
+     fetchSubmodules = true;
    };
  
-+  libgit2_0_27 = callPackage ../development/libraries/git2/0.27.nix {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   glbinding = callPackage ../development/libraries/glbinding { };
- 
-   gle = callPackage ../development/libraries/gle { };
