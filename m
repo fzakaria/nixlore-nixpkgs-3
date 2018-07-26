@@ -1,82 +1,41 @@
 From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] jetbrains.clion: fix paths to patched binaries and fix gdb binary
-Date: Thu, 26 Jul 2018 11:31:15 +0000
-Message-ID: <44118.patch.435e663eae49@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] jetbrains.datagrip: 2018.1.5 -> 2018.2
+Date: Thu, 26 Jul 2018 11:31:16 +0000
+Message-ID: <44118.patch.d3a94427f5d0@nixpkgs.nixlore.dev>
 In-Reply-To: <44118@nixpkgs.nixlore.dev>
 References: <44118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44118/commits/435e663eae49a4faa737c5ea0a0c795b968bfb50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44118/commits/d3a94427f5d000316abb63948d4a29dad6ebadf2
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/jetbrains/default.nix             | 34 +++++++++++++------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index bc3e53353b48..b28b47454649 100644
+index b28b47454649..6f5e24dfa3fe 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -29,36 +29,48 @@ let
-         (
-           cd $out/clion-${version}
-           # bundled cmake does not find libc
--          rm -rf bin/cmake
--          ln -s ${cmake} bin/cmake
-+          rm -rf bin/cmake/linux
-+          ln -s ${cmake} bin/cmake/linux
+@@ -262,15 +262,15 @@ in
  
--          lldbLibPath=$out/clion-${version}/bin/lldb/lib
-+          lldbLibPath=$out/clion-${version}/bin/lldb/linux/lib
-           interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
-           ln -s ${ncurses.out}/lib/libncurses.so $lldbLibPath/libtinfo.so.5
+   datagrip = buildDataGrip rec {
+     name = "datagrip-${version}";
+-    version = "2018.1.5"; /* updated by script */
++    version = "2018.2"; /* updated by script */
+     description = "Your Swiss Army Knife for Databases and SQL";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/datagrip/${name}.tar.gz";
+-      sha256 = "0jqkqiml7v1m9hkcjwmx866vrn5myxcg4zqzyghviyx5i7jrvx3c"; /* updated by script */
++      sha256 = "1byf46vni8s6qf3wlsnscxipgndl6ic48nizwiaqasnhhszqssxs"; /* updated by script */
+     };
+     wmClass = "jetbrains-datagrip";
+-    update-channel = "DataGrip 2018.1";
++    update-channel = "DataGrip 2018.2";
+   };
  
-           patchelf --set-interpreter $interp \
-             --set-rpath "${lib.makeLibraryPath [ libxml2 zlib stdenv.cc.cc.lib ]}:$lldbLibPath" \
--            bin/lldb/bin/lldb-server
-+            bin/lldb/linux/bin/lldb-server
- 
-           for i in LLDBFrontend lldb lldb-argdumper; do
-             patchelf --set-interpreter $interp \
-               --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$lldbLibPath" \
--              "bin/lldb/bin/$i"
-+              "bin/lldb/linux/bin/$i"
-           done
- 
-           patchelf \
-             --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$lldbLibPath" \
--            bin/lldb/lib/python3.*/lib-dynload/zlib.cpython-*m-x86_64-linux-gnu.so
-+            bin/lldb/linux/lib/python3.*/lib-dynload/zlib.cpython-*m-x86_64-linux-gnu.so
- 
-           patchelf \
-             --set-rpath "${lib.makeLibraryPath [ libxml2 zlib stdenv.cc.cc.lib python3 ]}:$lldbLibPath" \
--            bin/lldb/lib/liblldb.so
-+            bin/lldb/linux/lib/liblldb.so
- 
--          patchelf --set-interpreter $interp bin/gdb/bin/gdb
--          patchelf --set-interpreter $interp bin/gdb/bin/gdbserver
-+          gdbLibPath=$out/clion-${version}/bin/gdb/linux/lib
-+          patchelf \
-+            --set-rpath "$gdbLibPath" \
-+            bin/gdb/linux/lib/python3.*/lib-dynload/zlib.cpython-*m-x86_64-linux-gnu.so
-+          patchelf --set-interpreter $interp \
-+            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}:$gdbLibPath" \
-+            bin/gdb/linux/bin/gdb
-+          patchelf --set-interpreter $interp \
-+            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$gdbLibPath" \
-+            bin/gdb/linux/bin/gdbserver
-+
-+          patchelf --set-interpreter $interp \
-+            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}" \
-+            bin/clang/linux/clangd
-           patchelf --set-interpreter $interp \
--            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}:$lldbLibPath" \
--            bin/clang/clang-tidy
-+            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}" \
-+            bin/clang/linux/clang-tidy
- 
-           wrapProgram $out/bin/clion \
-             --set CL_JDK "${jdk}"
+   goland = buildGoland rec {
