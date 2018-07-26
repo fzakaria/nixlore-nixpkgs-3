@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages: major updates
-Date: Thu, 26 Jul 2018 14:16:11 +0000
-Message-ID: <43972.merged.1532614571@nixpkgs.nixlore.dev>
-In-Reply-To: <43972@nixpkgs.nixlore.dev>
-References: <43972@nixpkgs.nixlore.dev>
+Subject: Re: LibreOffice: theme is not applied & fonts are broken
+Date: Thu, 26 Jul 2018 15:47:03 +0000
+Message-ID: <43801.c408142851@nixpkgs.nixlore.dev>
+In-Reply-To: <43801@nixpkgs.nixlore.dev>
+References: <43801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43801#issuecomment-408142851
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 38ac3b34373f1eb75ce85edca60f22ee6a2bcd85.
+All good, should be fixed with #44090 . It should appear in channels in a day or two.
