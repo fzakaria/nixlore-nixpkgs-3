@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] javacard-devkit: init at 2.2.2
-Date: Fri, 27 Jul 2018 11:02:43 +0000
-Message-ID: <44148.c408386503@nixpkgs.nixlore.dev>
-In-Reply-To: <44148@nixpkgs.nixlore.dev>
-References: <44148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] grv: 0.1.2 -> 0.2.0
+Date: Fri, 27 Jul 2018 11:35:12 +0000
+Message-ID: <44137.rc205745726@nixpkgs.nixlore.dev>
+In-Reply-To: <44137.patch.f026e85080ba@nixpkgs.nixlore.dev>
+References: <44137@nixpkgs.nixlore.dev> <44137.patch.f026e85080ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44148#issuecomment-408386503
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44137#discussion_r205745726
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44148&attempt_id=2cb53977-d47b-44cd-80b8-c4ce925d2534)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9339,6 +9339,10 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  libgit2_0_27 = callPackage ../development/libraries/git2/0.27.nix {
 
-The following builds were skipped because they don't evaluate on x86_64-linux: javacard-devkit
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Does `blsd` also support `libgit2_0_27`? Then `libgit2_0_25` can be dropped.
