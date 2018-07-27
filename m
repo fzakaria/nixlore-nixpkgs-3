@@ -1,31 +1,24 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: remove deprecation warning for nixpkgsVersion
-Date: Fri, 27 Jul 2018 20:48:43 +0000
-Message-ID: <44165.patch.c12a9e8460e0@nixpkgs.nixlore.dev>
-In-Reply-To: <44165@nixpkgs.nixlore.dev>
-References: <44165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: fix capybara-webkit on Darwin
+Date: Fri, 27 Jul 2018 20:59:12 +0000
+Message-ID: <44098.rc205898053@nixpkgs.nixlore.dev>
+In-Reply-To: <44098.rc205253841@nixpkgs.nixlore.dev>
+References: <44098@nixpkgs.nixlore.dev> <44098.rc205253841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44165/commits/c12a9e8460e03a7c0d9123d3f47c023d92ebb73b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44098#discussion_r205898053
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -69,7 +69,8 @@ in
+>    };
+>  
+>    capybara-webkit = attrs: {
+> -    buildInputs = [ qt48 ];
+> +    buildInputs = [ qt48 ] ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
+> +    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index b75e81eb7352..161e976c9860 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -105,7 +105,7 @@ rec {
-     then lib.strings.fileContents suffixFile
-     else "pre-git";
- 
--  nixpkgsVersion = builtins.trace "`lib.nixpkgsVersion` is deprecated, use `lib.version` instead!" version;
-+  nixpkgsVersion = version;
- 
-   # Whether we're being called by nix-shell.
-   inNixShell = builtins.getEnv "IN_NIX_SHELL" != "";
+For llvm it's expected since we want the version that matches the llvm version we're building, the others I don't understand.
