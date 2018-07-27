@@ -1,16 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pari: 2.9.5 -> 2.11.0
-Date: Thu, 26 Jul 2018 23:14:45 +0000
-Message-ID: <44129.c408263288@nixpkgs.nixlore.dev>
-In-Reply-To: <44129@nixpkgs.nixlore.dev>
-References: <44129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scrcpy: init at 1.2
+Date: Fri, 27 Jul 2018 00:54:14 +0000
+Message-ID: <44101.c408278754@nixpkgs.nixlore.dev>
+In-Reply-To: <44101@nixpkgs.nixlore.dev>
+References: <44101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44129#issuecomment-408263288
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44101#issuecomment-408278754
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I reread the tests and threads more carefully and the failure is indeed spurious.
-So I give you my LGTM label :)
+Did you investigate building the server from src? That would be preferable if possible.
