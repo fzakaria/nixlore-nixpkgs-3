@@ -1,17 +1,19 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "kindaro" <kindaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stack (haskell tool) docker fails on nixos
-Date: Fri, 27 Jul 2018 08:56:45 +0000
-Message-ID: <44120.c408357096@nixpkgs.nixlore.dev>
-In-Reply-To: <44120@nixpkgs.nixlore.dev>
-References: <44120@nixpkgs.nixlore.dev>
+Subject: Re: zlib headers are not linked in ~/.nix-profile/include.
+Date: Fri, 27 Jul 2018 09:38:55 +0000
+Message-ID: <44144.c408367758@nixpkgs.nixlore.dev>
+In-Reply-To: <44144@nixpkgs.nixlore.dev>
+References: <44144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44120#issuecomment-408357096
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44144#issuecomment-408367758
+X-GitHub-Login: kindaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think it may be a good idea to set this value by default on the stack provided in nixpkgs?
+@teto There must be a misunderstanding. I am not defining a package or derivation myself. What I am doing is manually building stuff using `cabal` that happens to be installed via Nix. So I do not think your advices are applicable.
 
-@guibou That seems legit indeed, except that this must be done in such a way that it doesn't override whichever value is set in the `stack.yaml` since the option can take other values (so we can't do that by just wrapping the executable, but we probably have to patch the source to change the default)
+By the way, when I say `nix-env --query --available '.*zlib.*'`, nothing similar to `zlib.dev` would appear.
+
+Is there a particular reason to refrain from symlinking those files?
