@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvm-packages: fix manpages on darwin
-Date: Fri, 27 Jul 2018 20:40:31 +0000
-Message-ID: <44164.c408532991@nixpkgs.nixlore.dev>
-In-Reply-To: <44164@nixpkgs.nixlore.dev>
-References: <44164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: remove deprecation warning for nixpkgsVersion
+Date: Fri, 27 Jul 2018 20:48:42 +0000
+Message-ID: <44165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44164#issuecomment-408532991
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44165
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44164&attempt_id=9d8676a1-c8fa-4858-b50e-b4e791545adf)
+###### Motivation for this change
 
-Attempted: llvm-manpages
+Why was this renamed? I have similar concerns as https://github.com/NixOS/nixpkgs/pull/44107 about this. Either way `lib.version` doesn't even exist in 18.03 yet, it shouldn't be deprecated yet.
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/5miplc1fhxxbcm1mzgwyvhjljp175902-llvm-manpages-5.0.2/share/man/man1/llvm-dis.1
--- Installing: /nix/store/5miplc1fhxxbcm1mzgwyvhjljp175902-llvm-manpages-5.0.2/share/man/man1/llvm-ar.1
-make: Leaving directory '/build/llvm/build/docs'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5miplc1fhxxbcm1mzgwyvhjljp175902-llvm-manpages-5.0.2
-gzipping man pages under /nix/store/5miplc1fhxxbcm1mzgwyvhjljp175902-llvm-manpages-5.0.2/share/man/
-strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/5miplc1fhxxbcm1mzgwyvhjljp175902-llvm-manpages-5.0.2
-checking for references to /build in /nix/store/5miplc1fhxxbcm1mzgwyvhjljp175902-llvm-manpages-5.0.2...
-/nix/store/5miplc1fhxxbcm1mzgwyvhjljp175902-llvm-manpages-5.0.2
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44165
+base-commit: 28e11a0b6ba740aedcc8be27ff8ef334d187bd37
