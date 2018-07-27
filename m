@@ -1,36 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] llvm-packages: fix manpages on darwin
-Date: Fri, 27 Jul 2018 20:11:33 +0000
-Message-ID: <44164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python-boot: add error message when accessing python.pkgs
+Date: Fri, 27 Jul 2018 20:11:34 +0000
+Message-ID: <44164.patch.cacf0925a569@nixpkgs.nixlore.dev>
+In-Reply-To: <44164@nixpkgs.nixlore.dev>
+References: <44164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44164/commits/cacf0925a569a8958c1a5012641a43a2009319fd
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes manpages and removes `.man` attribute.
-
-/cc @Ericson2314 @jwiegley
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/cpython/2.7/boot.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44164
-base-commit: e7d57853b036239ef32b8b2c634d63719ca5a35e
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/boot.nix b/pkgs/development/interpreters/python/cpython/2.7/boot.nix
+index 66f358e4b95b..7d6f2541d3d1 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/boot.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/boot.nix
+@@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru.pkgs = builtins.throw "python-boot does not support packages, this package is only intended for bootstrapping." {};
++
+   meta = {
+     homepage = http://python.org;
+     description = "A high-level dynamically-typed programming language";
