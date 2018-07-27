@@ -1,24 +1,35 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
-Date: Fri, 27 Jul 2018 05:53:25 +0000
-Message-ID: <44083.rc205674210@nixpkgs.nixlore.dev>
-In-Reply-To: <44083.rc205054762@nixpkgs.nixlore.dev>
-References: <44083@nixpkgs.nixlore.dev> <44083.rc205054762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] phpPackages.phpc(s|bf): 3.3.0 -> 3.3.1
+Date: Fri, 27 Jul 2018 05:58:19 +0000
+Message-ID: <44143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#discussion_r205674210
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44143
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -14,8 +14,15 @@ let
->      outputs = [ "out" "lib" "doc" "man" ];
->      setOutputFlags = false; # $out retains configureFlags :-/
->  
-> +    combinedLibXML2 = symlinkJoin {
+###### Motivation for this change
+Changelog: https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.3.1
 
-@Ericson2314 I just confirmed that if `libxml2` is added to `buildInputs`, the static library is visible to the cross compilers. However, the headers are not picked up by the `configure` script.
+###### Things done
 
-Sorry that I am new to this cross compiling business. Should we modify `CFLAGS` to point to the headers?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @javaguirre @CMCDragonkai
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44143
+base-commit: f8e8ecde51b49132d7f8d5adb971c0e37eddcdc2
