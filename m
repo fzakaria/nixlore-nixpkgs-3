@@ -1,77 +1,31 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] s6-networking: add ssl support (libressl by default)
-Date: Fri, 27 Jul 2018 07:13:45 +0000
-Message-ID: <44145.patch.ec0465760a68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update skarnet packages & add ssl support to s6-networking
+Date: Fri, 27 Jul 2018 07:28:15 +0000
+Message-ID: <44145.c408336230@nixpkgs.nixlore.dev>
 In-Reply-To: <44145@nixpkgs.nixlore.dev>
 References: <44145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44145/commits/ec0465760a68c94cddbab41dda5f9d61d70cd59d
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44145#issuecomment-408336230
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now there’s only support for libressl, but it is built in a way that makes
-adding support for e.g. bearssl trivial.
----
- .../networking/s6-networking/default.nix      | 30 +++++++++++++++----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44145&attempt_id=4578e4d6-9744-4c4c-bf49-32e52b5347c4)
 
-diff --git a/pkgs/tools/networking/s6-networking/default.nix b/pkgs/tools/networking/s6-networking/default.nix
-index c70e8273163a..1971bbffa406 100644
---- a/pkgs/tools/networking/s6-networking/default.nix
-+++ b/pkgs/tools/networking/s6-networking/default.nix
-@@ -1,10 +1,25 @@
--{ stdenv, execline, fetchgit, s6, s6-dns, skalibs }:
-+{ stdenv, execline, fetchgit, s6, s6-dns, skalibs
-+
-+# Whether to build the TLS/SSL tools and what library to use
-+# acceptable values: "libressl", false
-+# TODO: add bearssl
-+, sslSupport ? "libressl" , libressl
-+}:
- 
- let
-+  inherit (stdenv) lib;
- 
-   version = "2.3.0.2";
- 
--in stdenv.mkDerivation rec {
-+  sslSupportEnabled = sslSupport != false;
-+  sslLibs = {
-+    "libressl" = libressl;
-+  };
-+
-+in
-+assert sslSupportEnabled -> sslLibs ? ${sslSupport};
-+
-+stdenv.mkDerivation rec {
- 
-   name = "s6-networking-${version}";
- 
-@@ -41,7 +56,12 @@ in stdenv.mkDerivation rec {
-     "--with-dynlib=${s6.out}/lib"
-     "--with-dynlib=${s6-dns.lib}/lib"
-   ]
--  ++ (stdenv.lib.optional stdenv.isDarwin "--build=${stdenv.system}");
-+  ++ (lib.optionals sslSupportEnabled [
-+       "--enable-ssl=${sslSupport}"
-+       "--with-include=${lib.getDev sslLibs.${sslSupport}}/include"
-+       "--with-lib=${lib.getLib sslLibs.${sslSupport}}/lib"
-+     ])
-+  ++ (lib.optional stdenv.isDarwin "--build=${stdenv.system}");
- 
-   postInstall = ''
-     mkdir -p $doc/share/doc/s6-networking/
-@@ -51,8 +71,8 @@ in stdenv.mkDerivation rec {
-   meta = {
-     homepage = http://www.skarnet.org/software/s6-networking/;
-     description = "A suite of small networking utilities for Unix systems";
--    platforms = stdenv.lib.platforms.all;
--    license = stdenv.lib.licenses.isc;
-+    platforms = lib.platforms.all;
-+    license = lib.licenses.isc;
-     maintainers = with stdenv.lib.maintainers; [ pmahoney Profpatsch ];
-   };
- 
+Attempted: execline, s6, s6-dns, s6-networking, s6-rc, skalibs
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/6amh3nr938zf1m10x4w1i6v3isf9dgqj-s6-rc-0.4.0.1
+strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/6amh3nr938zf1m10x4w1i6v3isf9dgqj-s6-rc-0.4.0.1
+checking for references to /build in /nix/store/6amh3nr938zf1m10x4w1i6v3isf9dgqj-s6-rc-0.4.0.1...
+/nix/store/x6c0jigq999wm6m7b0q7v6kaavi58lgd-execline-2.5.0.0-bin
+/nix/store/64zjapm93g549mp6l5p7sqa5mz5qzxv3-s6-2.7.1.1
+/nix/store/xzl8dpsrs3asldbq7d6pg7mm8xq98c74-s6-dns-2.3.0.0-bin
+/nix/store/1x6n1xshns43bzlb1h0922djs0d9p0v0-s6-networking-2.3.0.2-bin
+/nix/store/va15mb9n88vjg6f6b7gqr17c9nivm7wj-s6-rc-0.4.0.1-bin
+/nix/store/yzbjjpdhk5376579i0ldzskm9gvk3qdd-skalibs-2.6.4.0-lib
+```
