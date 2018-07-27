@@ -1,15 +1,32 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMaven: Check for authenticated attribute
-Date: Fri, 27 Jul 2018 16:19:48 +0000
-Message-ID: <44091.c408468402@nixpkgs.nixlore.dev>
-In-Reply-To: <44091@nixpkgs.nixlore.dev>
-References: <44091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.slackclient:1.0.0 -> 1.2.1 | refactor
+Date: Fri, 27 Jul 2018 16:22:00 +0000
+Message-ID: <44155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44091#issuecomment-408468402
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44155
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the confusion -- my script in #19741 is meant for after running a regular build, not `dependency:go-offline`.  My experience was that go-offline didn't always download everything you really needed, only an actual build would do that.  I've updated over there to reflect that.
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44155
+base-commit: ff75efc953b5d72e88ed960b8a4c64e4d4fe732d
