@@ -1,15 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix commands randomly giving "error: opening file '[': No such file or directory"
-Date: Fri, 27 Jul 2018 15:21:51 +0000
-Message-ID: <43796.c408451624@nixpkgs.nixlore.dev>
-In-Reply-To: <43796@nixpkgs.nixlore.dev>
-References: <43796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: 1.24.0 -> 1.26.0
+Date: Fri, 27 Jul 2018 15:25:59 +0000
+Message-ID: <43681.rc205811884@nixpkgs.nixlore.dev>
+In-Reply-To: <43681.patch.ed8fbbbfa958@nixpkgs.nixlore.dev>
+References: <43681@nixpkgs.nixlore.dev> <43681.patch.ed8fbbbfa958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43796#issuecomment-408451624
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43681#discussion_r205811884
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It depends on your deployment. Somehow <nixpkgs> has to point to the modified nixpkgs checkout.
+> diff --git a/pkgs/applications/display-managers/lightdm/default.nix b/pkgs/applications/display-managers/lightdm/default.nix
+> @@ -1,34 +1,65 @@
+> [...]
+> -, qt4 ? null
+> +{ stdenv, fetchFromGitHub, pam, pkgconfig, autoconf, automake, libtool, which
+> +, libxcb, glib, libXdmcp, itstool, libxml2, intltool, libxklavier
+> +, libgcrypt, audit, busybox, polkit
+> +, accountsservice
+> +, gtk-doc, gnome3
+> +, gobjectIntrospection
+> +, vala
+
+Please collapse these on to fewer lines like  before.
