@@ -1,39 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] universal-ctags: 2018-01-0 -> 2018-07-23
-Date: Fri, 27 Jul 2018 13:14:57 +0000
-Message-ID: <44150.patch.28b2c8b27ac3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-ctags: 2018-01-0 -> 2018-07-23
+Date: Fri, 27 Jul 2018 13:32:36 +0000
+Message-ID: <44150.c408419412@nixpkgs.nixlore.dev>
 In-Reply-To: <44150@nixpkgs.nixlore.dev>
 References: <44150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44150/commits/28b2c8b27ac3c98e1f7db7569b9ae80076b1c5cc
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44150#issuecomment-408419412
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/universal-ctags/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44150&attempt_id=e9e2c6b7-75c9-4cc7-99f7-09c97fb20ab6)
 
-diff --git a/pkgs/development/tools/misc/universal-ctags/default.nix b/pkgs/development/tools/misc/universal-ctags/default.nix
-index eb51abe03214..57de59605f30 100644
---- a/pkgs/development/tools/misc/universal-ctags/default.nix
-+++ b/pkgs/development/tools/misc/universal-ctags/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "universal-ctags-${version}";
--  version = "2018-01-05";
-+  version = "2018-07-23";
- 
-   src = fetchFromGitHub {
-     owner = "universal-ctags";
-     repo = "ctags";
--    rev = "c66bdfb4db99977c1bd0568e33e60853a48dca65";
--    sha256 = "0fdzhr0704cj84ym00plkl5l9w83haal6i6w70lx6f4968pcliyi";
-+    rev = "3522685695ad3312cf4b19399e0c44f3395dd089";
-+    sha256 = "1f67hy8c2yr9z4ydsqd7wg8iagzn01qjw2ccx6g8mngv3i3jz9mv";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig pythonPackages.docutils ];
+Attempted: universal-ctags
+
+Partial log (click to expand)
+```
+ /nix/store/qm5zn979n56z1vwhf3wh1r7zkw6z581j-coreutils-8.29/bin/mkdir -p '/nix/store/bcnc8kwyrg8s7j2p9x8pwrvgbyjlb8d8-universal-ctags-2018-07-23/share/man/man7'
+ /nix/store/qm5zn979n56z1vwhf3wh1r7zkw6z581j-coreutils-8.29/bin/install -c -m 644 man/ctags-incompatibilities.7 man/ctags-optlib.7 '/nix/store/bcnc8kwyrg8s7j2p9x8pwrvgbyjlb8d8-universal-ctags-2018-07-23/share/man/man7'
+make[2]: Leaving directory '/private/tmp/nix-build-universal-ctags-2018-07-23.drv-0/source'
+make[1]: Leaving directory '/private/tmp/nix-build-universal-ctags-2018-07-23.drv-0/source'
+post-installation fixup
+gzipping man pages under /nix/store/bcnc8kwyrg8s7j2p9x8pwrvgbyjlb8d8-universal-ctags-2018-07-23/share/man/
+strip is /nix/store/sixx1lfy97125f6hxymbwn64cb8z62p3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bcnc8kwyrg8s7j2p9x8pwrvgbyjlb8d8-universal-ctags-2018-07-23/bin
+patching script interpreter paths in /nix/store/bcnc8kwyrg8s7j2p9x8pwrvgbyjlb8d8-universal-ctags-2018-07-23
+/nix/store/bcnc8kwyrg8s7j2p9x8pwrvgbyjlb8d8-universal-ctags-2018-07-23
+```
