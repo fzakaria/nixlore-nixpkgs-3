@@ -1,21 +1,27 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Fri, 27 Jul 2018 00:46:43 +0000
-Message-ID: <40399.c408277754@nixpkgs.nixlore.dev>
-In-Reply-To: <40399@nixpkgs.nixlore.dev>
-References: <40399@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jul 2018 07:26:41 +0000
+Message-ID: <40399.rc205688640@nixpkgs.nixlore.dev>
+In-Reply-To: <40399.patch.924016f45f0f@nixpkgs.nixlore.dev>
+References: <40399@nixpkgs.nixlore.dev> <40399.patch.924016f45f0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-408277754
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#discussion_r205688640
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes OK let's get this in.
+> diff --git a/pkgs/tools/networking/dd-agent/6.nix b/pkgs/tools/networking/dd-agent/6.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    mkdir -p $bin/${python.sitePackages} $bin/share/datadog-agent
+> +    cp -R $src/cmd/agent/dist/{conf.d,trace-agent.conf} $bin/share/datadog-agent
+> +    cp -R $src/cmd/agent/dist/{checks,utils,config.py} $bin/${python.sitePackages}
+> +
+> +    cp -R $src/pkg/status/dist/templates $bin/share/datadog-agent
+> +
+> +    wrapProgram "$bin/bin/agent" \
+> +        --prefix PYTHONPATH : "$bin/${python.sitePackages}"
 
-* I will fix the log file/journal thing that @tazjin noted.
-
-* Making integrations more extensible should be a future PR. For this PR I just want to have the integrations which are available in the dd-agent v5 NixOS module.
-
-* With `integrations-core.nix` I wanted to make a Python package set with DataDog integrations layered on top. Does this look right, or is there a simpler way to do it?
+Set is recommended over prefix.
