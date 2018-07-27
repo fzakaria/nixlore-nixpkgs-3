@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-file-transfer: init at 3.4
-Date: Fri, 27 Jul 2018 22:18:35 +0000
-Message-ID: <44017.c408552680@nixpkgs.nixlore.dev>
-In-Reply-To: <44017@nixpkgs.nixlore.dev>
-References: <44017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elk: 6.2.4 -> 6.3.2
+Date: Fri, 27 Jul 2018 22:33:19 +0000
+Message-ID: <44038.merged.1532730799@nixpkgs.nixlore.dev>
+In-Reply-To: <44038@nixpkgs.nixlore.dev>
+References: <44038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44017#issuecomment-408552680
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44038
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, linux only then for now.
+Merged into master as 72f3a5cf5ce77ac8c4d431f104e06fe94cdf7366.
