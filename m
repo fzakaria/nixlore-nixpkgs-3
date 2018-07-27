@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to install haskellPackages.greenclip, compilation error.
-Date: Fri, 27 Jul 2018 16:03:06 +0000
-Message-ID: <43684.c408464000@nixpkgs.nixlore.dev>
-In-Reply-To: <43684@nixpkgs.nixlore.dev>
-References: <43684@nixpkgs.nixlore.dev>
+Subject: Re: emacs-package updates: No propagation of pname as default to ename for self-declared packages
+Date: Fri, 27 Jul 2018 16:29:32 +0000
+Message-ID: <44049.c408470938@nixpkgs.nixlore.dev>
+In-Reply-To: <44049@nixpkgs.nixlore.dev>
+References: <44049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43684#issuecomment-408464000
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44049#issuecomment-408470938
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti @erebe has pushed greenclip 3.1 which dependencies are fixed with ghc843. How frequently do the hackagePackages get updated? Can you trigger an update?
+Closed by #44060
