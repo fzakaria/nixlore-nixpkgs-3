@@ -1,27 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jacobjwebber" <jacobjwebber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Fri, 27 Jul 2018 07:26:41 +0000
-Message-ID: <40399.rc205688640@nixpkgs.nixlore.dev>
-In-Reply-To: <40399.patch.924016f45f0f@nixpkgs.nixlore.dev>
-References: <40399@nixpkgs.nixlore.dev> <40399.patch.924016f45f0f@nixpkgs.nixlore.dev>
+Subject: Re: Release Notes for 18.03 do not tell how to upgrade
+Date: Fri, 27 Jul 2018 13:42:41 +0000
+Message-ID: <40351.c408422196@nixpkgs.nixlore.dev>
+In-Reply-To: <40351@nixpkgs.nixlore.dev>
+References: <40351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#discussion_r205688640
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40351#issuecomment-408422196
+X-GitHub-Login: jacobjwebber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dd-agent/6.nix b/pkgs/tools/networking/dd-agent/6.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    mkdir -p $bin/${python.sitePackages} $bin/share/datadog-agent
-> +    cp -R $src/cmd/agent/dist/{conf.d,trace-agent.conf} $bin/share/datadog-agent
-> +    cp -R $src/cmd/agent/dist/{checks,utils,config.py} $bin/${python.sitePackages}
-> +
-> +    cp -R $src/pkg/status/dist/templates $bin/share/datadog-agent
-> +
-> +    wrapProgram "$bin/bin/agent" \
-> +        --prefix PYTHONPATH : "$bin/${python.sitePackages}"
+Hello I am a beginner user of NixOS.
+First of all thank you for all the work you are doing on this. I did find it annoying not to find the instructions on how to upgrade not included in the release notes - I found the instructions via googling, coming here and seeing the link in @vcunat 's comment. Also (not sure if this is the correct place to raise it) the upgrade instructions did not work for me. The 
+```
+# nixos-rebuild switch --upgrade
+```
+command required sudo privileges. However, if you add the 18.03 channel as a normal user then it wont upgrade the channel for the super user.
 
-Set is recommended over prefix.
+There is the following note
+> Note: Channels are set per user. This means that running nix-channel --add as a non root user (or without sudo) will not affect configuration in /etc/nixos/configuration.nix
+
+but it still doesn't make the commands correct (or, in my opinion, make what is going on particularly clear). Perhaps the manual should tell you to switch to super user before running the channel commands?
+
+It would have made my upgrade faster in smoother to have precise upgrade commands in the release notes (with priveleges required).
+
+Apologies if I am doing it all wrong - I appreciate this is not a support forum. But there does seem to be a bug in the documentation and I thought a beginners perspective might be useful.
