@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: patch shebang for macOS
-Date: Fri, 27 Jul 2018 10:13:51 +0000
-Message-ID: <44147.c408375975@nixpkgs.nixlore.dev>
-In-Reply-To: <44147@nixpkgs.nixlore.dev>
-References: <44147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pari: 2.9.5 -> 2.11.0
+Date: Fri, 27 Jul 2018 10:41:01 +0000
+Message-ID: <44129.c408381920@nixpkgs.nixlore.dev>
+In-Reply-To: <44129@nixpkgs.nixlore.dev>
+References: <44129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44147#issuecomment-408375975
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44129#issuecomment-408381920
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44147&attempt_id=4ca2ef2f-7844-4dc8-8bef-d920024501b5)
-
-Attempted: mpv
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/a1dcgnlsh0al708nv742mkh94rcfyr0b-mpv-0.29.0
-shrinking /nix/store/a1dcgnlsh0al708nv742mkh94rcfyr0b-mpv-0.29.0/lib/libmpv.so.1.101.0
-shrinking /nix/store/a1dcgnlsh0al708nv742mkh94rcfyr0b-mpv-0.29.0/bin/.mpv-wrapped
-gzipping man pages under /nix/store/a1dcgnlsh0al708nv742mkh94rcfyr0b-mpv-0.29.0/share/man/
-strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a1dcgnlsh0al708nv742mkh94rcfyr0b-mpv-0.29.0/lib  /nix/store/a1dcgnlsh0al708nv742mkh94rcfyr0b-mpv-0.29.0/bin
-patching script interpreter paths in /nix/store/a1dcgnlsh0al708nv742mkh94rcfyr0b-mpv-0.29.0
-checking for references to /build in /nix/store/a1dcgnlsh0al708nv742mkh94rcfyr0b-mpv-0.29.0...
-/nix/store/a1dcgnlsh0al708nv742mkh94rcfyr0b-mpv-0.29.0
-```
+@symphorien in case you still want a forum account, this is relevant: https://trac.sagemath.org/ticket/25567#comment:46
