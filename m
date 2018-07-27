@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add system.nixos.stateVersion alias (18.03)
-Date: Fri, 27 Jul 2018 21:14:49 +0000
-Message-ID: <42749.closed.1532726089@nixpkgs.nixlore.dev>
-In-Reply-To: <42749@nixpkgs.nixlore.dev>
-References: <42749@nixpkgs.nixlore.dev>
+Subject: Re: Example Python overlay doesn't evaluate
+Date: Fri, 27 Jul 2018 21:44:32 +0000
+Message-ID: <42823.c408546311@nixpkgs.nixlore.dev>
+In-Reply-To: <42823@nixpkgs.nixlore.dev>
+References: <42823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42749
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42823#issuecomment-408546311
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by https://github.com/NixOS/nixpkgs/pull/44104
