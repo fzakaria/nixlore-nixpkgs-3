@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK3 apps have no widget themes
-Date: Sun, 24 Jun 2018 00:42:43 +0000
-Message-ID: <5053.c399720402@nixpkgs.nixlore.dev>
-In-Reply-To: <5053@nixpkgs.nixlore.dev>
-References: <5053@nixpkgs.nixlore.dev>
+Subject: Re: NixOS cross-compile support
+Date: Fri, 27 Jul 2018 14:57:21 +0000
+Message-ID: <4963.c408444302@nixpkgs.nixlore.dev>
+In-Reply-To: <4963@nixpkgs.nixlore.dev>
+References: <4963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5053#issuecomment-399720402
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4963#issuecomment-408444302
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) has it been fixed by now?
+@shlevy we can close this now, right?
