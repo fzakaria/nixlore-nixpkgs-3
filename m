@@ -1,8 +1,8 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lightdm: 1.24.0 -> 1.26.0
-Date: Fri, 27 Jul 2018 15:30:58 +0000
-Message-ID: <43681.closed.1532705458@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jul 2018 15:31:27 +0000
+Message-ID: <43681.reopened.1532705487@nixpkgs.nixlore.dev>
 In-Reply-To: <43681@nixpkgs.nixlore.dev>
 References: <43681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
