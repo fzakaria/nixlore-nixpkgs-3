@@ -1,22 +1,45 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvm-packages: fix manpages on darwin
-Date: Fri, 27 Jul 2018 22:19:57 +0000
-Message-ID: <44164.c408552904@nixpkgs.nixlore.dev>
-In-Reply-To: <44164@nixpkgs.nixlore.dev>
-References: <44164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-configurable: fix python support
+Date: Fri, 27 Jul 2018 22:20:02 +0000
+Message-ID: <44167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44164#issuecomment-408552904
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44167
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44164&attempt_id=10a069e1-28ba-46ae-bfea-4663e6e0cb3c)
+###### Motivation for this change
 
-Attempted: llvm-manpages
+This seems to be a regression since https://github.com/NixOS/nixpkgs/pull/43886, python support currently only works on darwin.
 
-Partial log (click to expand)
+/cc @FRidh
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+```diff
+ VIM - Vi IMproved 8.1 (2018 May 18, compiled Jan  1 1970 00:00:01)
+ Included patches: 1-146
+ Compiled by nixbld
+ Huge version without GUI.  Features included (+) or not (-):
+-+comments          +libcall           -python            +viminfo
+++comments          +libcall           +python            +viminfo
+ +conceal           +linebreak         -python3           +vreplace
 ```
-/nix/store/5miplc1fhxxbcm1mzgwyvhjljp175902-llvm-manpages-5.0.2
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44167
+base-commit: 782342cf301a4e4fd6a840c37a8826af9344f818
