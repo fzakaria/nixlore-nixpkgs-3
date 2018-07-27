@@ -1,22 +1,25 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvm-packages: fix manpages on darwin
-Date: Fri, 27 Jul 2018 23:32:00 +0000
-Message-ID: <44164.rc205921321@nixpkgs.nixlore.dev>
-In-Reply-To: <44164.rc205902918@nixpkgs.nixlore.dev>
-References: <44164@nixpkgs.nixlore.dev> <44164.rc205902918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] make-derivation: install all outputs
+Date: Fri, 27 Jul 2018 23:36:57 +0000
+Message-ID: <44168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44164#discussion_r205921321
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44168
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6213,6 +6213,7 @@ with pkgs;
->    };
->  
->    clang = llvmPackages.clang;
-> +  clang-manpages = llvmPackages.clang-manpages;
+This confuses users too much and the old behavior to me seems
+to have very little benefit. Since it only effect “declarative” installation,
+it doesn’t seem helpful to not give every output available. In this case, users
+want what would normally be included in the /zlib/ package, not just
+one output. Individual packages can still specify what outputs to install
+with ```meta.outputsToInstall```.
 
-I'm a bit reluctant to do that given the problems it's caused so far. But yes, that's an option.
+Fixes #44144
+Fixes #24717
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44168
+base-commit: e7581c2976e335cee38ab712dadac50e0a3a3fc0
