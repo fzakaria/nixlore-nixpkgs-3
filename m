@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python: gitdb2: 2.0.3 -> 2.0.4
-Date: Sat, 28 Jul 2018 10:33:43 +0000
-Message-ID: <44173.patch.0c96df34722a@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python: GitPython: 2.1.9 -> 2.1.11
+Date: Sat, 28 Jul 2018 10:33:44 +0000
+Message-ID: <44173.patch.dd51be2730f9@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/0c96df34722af24bbb358a2214fb69d18f2614f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/dd51be2730f96a6ea747b64226dde265d2052482
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gitdb2/default.nix | 4 ++--
+ pkgs/development/python-modules/GitPython/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gitdb2/default.nix b/pkgs/development/python-modules/gitdb2/default.nix
-index 1ebbd3de7850..f5812c62e13e 100644
---- a/pkgs/development/python-modules/gitdb2/default.nix
-+++ b/pkgs/development/python-modules/gitdb2/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
+index 89b941c34fc2..aef59ba2ab91 100644
+--- a/pkgs/development/python-modules/GitPython/default.nix
++++ b/pkgs/development/python-modules/GitPython/default.nix
+@@ -1,12 +1,12 @@
+ { lib, buildPythonPackage, fetchPypi, git, gitdb2, mock, nose, ddt }:
  
  buildPythonPackage rec {
-   pname = "gitdb2";
--  version = "2.0.3";
-+  version = "2.0.4";
+-  version = "2.1.9";
++  version = "2.1.11";
+   pname = "GitPython";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "02azg62mr99b7cllyjrly77np3vw32y8nrxpa2xjapiyaga2j3mn";
-+    sha256 = "bb4c85b8a58531c51373c89f92163b92f30f81369605a67cd52d1fc21246c044";
+-    sha256 = "0a9in1jfv9ssxhckl6sasw45bhm762y2r5ikgb2pk2g8yqdc6z64";
++    sha256 = "8237dc5bfd6f1366abeee5624111b9d6879393d84745a507de0fda86043b65a8";
    };
  
-   propagatedBuildInputs = [ smmap2 ];
+   checkInputs = [ mock nose ddt ];
