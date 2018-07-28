@@ -1,36 +1,32 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/trivial: add assertMsg and assertMsgOneOf
-Date: Sat, 28 Jul 2018 10:07:38 +0000
-Message-ID: <44136.rc205939466@nixpkgs.nixlore.dev>
-In-Reply-To: <44136.rc205931267@nixpkgs.nixlore.dev>
-References: <44136@nixpkgs.nixlore.dev> <44136.rc205931267@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Merge staging-next into master
+Date: Sat, 28 Jul 2018 10:32:54 +0000
+Message-ID: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136#discussion_r205939466
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -188,6 +188,26 @@ rec {
-> [...]
-> +
-> +     Type:
-> +       assertMsg :: Bool -> String -> Bool
-> +  */
-> +  assertMsg = pred: msg:
-> +    if pred
-> +    then true
-> +    else builtins.trace msg false;
+###### Motivation for this change
 
-```
-let
-  assertMsgIf = pred: msg: v:
-    if pred v then v else builtins.trace msg; assert false; /*never reached*/ {};
-  assertMsg = pred: assertMsgIf (const pred)
-in
-  (assertMsg (bar != borz)) /*where to put the derivation?*/
-```
+###### Things done
 
-It kind of inverts the flow; one could use reverse application, but it’s not clear to me what values to pipe through.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44173
+base-commit: 782342cf301a4e4fd6a840c37a8826af9344f818
