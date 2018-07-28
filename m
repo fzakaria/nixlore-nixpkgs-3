@@ -1,41 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] grv: 0.1.2 -> 0.2.0
-Date: Sat, 28 Jul 2018 08:57:19 +0000
-Message-ID: <44137.c408593532@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jul 2018 09:05:11 +0000
+Message-ID: <44137.c408593943@nixpkgs.nixlore.dev>
 In-Reply-To: <44137@nixpkgs.nixlore.dev>
 References: <44137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44137#issuecomment-408593532
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44137#issuecomment-408593943
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-julia fails it's libgit test with the new version:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44137&attempt_id=1b249343-7a31-420f-8b5e-39e36bf845e4)
 
+Attempted: julia_05, gitAndTools.grv, blsd, expect, julia, time
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: (I, to, out...)
+
+Partial log (click to expand)
 ```
-Exception running test libgit2 :
-On worker 8:
-LoadError: There was an error during testing
- in record at ./test.jl:397
- in do_test at ./test.jl:281
- in #351 at /build/source/test/libgit2.jl:209
- in mktempdir at ./file.jl:286
- in mktempdir at ./file.jl:284
- in macro expansion at ./util.jl:230 [inlined]
- in runtests at /build/source/test/testdefs.jl:7
- in #16 at /build/source/test/runtests.jl:44
- in #645 at ./multi.jl:1421
- in run_work_thunk at ./multi.jl:1001
- in macro expansion at ./multi.jl:1421 [inlined]
- in #644 at ./event.jl:68
-while loading /build/source/test/libgit2.jl, in expression starting on line 130
-ERROR: LoadError: Some tests exited with errors.
- in (::##11#19)() at /build/source/test/runtests.jl:72
- in cd(::##11#19, ::String) at ./file.jl:59
-while loading /build/source/test/runtests.jl, in expression starting on line 26
-make[1]: *** [Makefile:12: all] Error 1
-make[1]: Leaving directory '/build/source/test'
-make: *** [Makefile:577: testall] Error 2
+find: '/nix/store/wz30784li5ys6sbamkc0y5mdpxvzib2a-grv-0.2.0': No such file or directory
+find: '/nix/store/wz30784li5ys6sbamkc0y5mdpxvzib2a-grv-0.2.0': No such file or directory
+find: '/nix/store/wz30784li5ys6sbamkc0y5mdpxvzib2a-grv-0.2.0': No such file or directory
+find: '/nix/store/wz30784li5ys6sbamkc0y5mdpxvzib2a-grv-0.2.0': No such file or directory
+/nix/store/8aafbvq28b4599zgv824ny6f2gfsd5k4-julia-0.5.2
+/nix/store/y832xkbk13jrvc97vw65rk6jfrl64g4h-grv-0.2.0-bin
+/nix/store/hvnx5lfb64zgrjjrqpwx9zl01k51s4yy-blsd-2017-07-27-bin
+/nix/store/x8qc15psx2kbzg8bnb2sddkcs5ydwl0j-expect-5.45.4
+/nix/store/n1lnsl0wm3qpx6hlk6791i8fx28af4b3-julia-0.6.4
+/nix/store/9kbfhqb73hnnxy3yp70dr7rjcmghm083-time-1.9
 ```
