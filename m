@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python: greenlet: 0.4.13 -> 0.4.14
-Date: Sat, 28 Jul 2018 10:33:48 +0000
-Message-ID: <44173.patch.80c4984a294f@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python: gssapi: 1.5.0 -> 1.5.1
+Date: Sat, 28 Jul 2018 10:33:49 +0000
+Message-ID: <44173.patch.43e93b8a75d1@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/80c4984a294f44deb93583430f7dc59a7ca3de4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/43e93b8a75d13d7934f490db3051838d5efeac31
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/greenlet/default.nix | 4 ++--
+ pkgs/development/python-modules/gssapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/greenlet/default.nix b/pkgs/development/python-modules/greenlet/default.nix
-index 91b075163018..58b240297cfd 100644
---- a/pkgs/development/python-modules/greenlet/default.nix
-+++ b/pkgs/development/python-modules/greenlet/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
+index 5ceadcc0f91b..698da6dc91a1 100644
+--- a/pkgs/development/python-modules/gssapi/default.nix
++++ b/pkgs/development/python-modules/gssapi/default.nix
+@@ -3,11 +3,11 @@ nose, shouldbe, gss, krb5Full, which, darwin }:
  
  buildPythonPackage rec {
-   pname = "greenlet";
--  version = "0.4.13";
-+  version = "0.4.14";
-   disabled = isPyPy;  # builtin for pypy
+   pname = "gssapi";
+-  version = "1.5.0";
++  version = "1.5.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0fef83d43bf87a5196c91e73cb9772f945a4caaff91242766c5916d1dd1381e4";
-+    sha256 = "f1cc268a15ade58d9a0c04569fe6613e19b8b0345b64453064e2c3c6d79051af";
+-    sha256 = "be715cb74ac56db2dd888b016097aaa29ab7d7d34c1f8c706ff63f76b3553f71";
++    sha256 = "76c9fda88a7178f41bf6454a06d64054c56b46f0dcbc73307f2e57bb8c25d8cc";
    };
  
-   propagatedBuildInputs = [ six ];
+   # It's used to locate headers
