@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python: pandas: 0.23.1 -> 0.23.3
-Date: Sat, 28 Jul 2018 10:34:27 +0000
-Message-ID: <44173.patch.2b3f304bba23@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python: paramz: 0.9.1 -> 0.9.2
+Date: Sat, 28 Jul 2018 10:34:28 +0000
+Message-ID: <44173.patch.7b6a42f3a90f@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/2b3f304bba238738b768dc0e37b83b2b4c022f71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/7b6a42f3a90f8fb0b82a73d55611db4c5518e8ff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pandas/default.nix | 4 ++--
+ pkgs/development/python-modules/paramz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index ef07f2a36e32..962ba60a734c 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -28,11 +28,11 @@ let
+diff --git a/pkgs/development/python-modules/paramz/default.nix b/pkgs/development/python-modules/paramz/default.nix
+index daca12f66c09..718393b5e1e1 100644
+--- a/pkgs/development/python-modules/paramz/default.nix
++++ b/pkgs/development/python-modules/paramz/default.nix
+@@ -2,12 +2,12 @@
  
- in buildPythonPackage rec {
-   pname = "pandas";
--  version = "0.23.1";
-+  version = "0.23.3";
+ buildPythonPackage rec {
+   pname = "paramz";
+-  version = "0.9.1";
++  version = "0.9.2";
+   name  = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "50b52af2af2e15f4aeb2fe196da073a8c131fa02e433e105d95ce40016df5690";
-+    sha256 = "9cd3614b4e31a0889388ff1bd19ae857ad52658b33f776065793c293a29cf612";
+-    sha256 = "8a5a2fe5cdb033eb869c49e81fde2a9d0055fadb53a8af1665a7f48f320179cf";
++    sha256 = "7b38c2487602c423ac402214c3b3fa6bbe22b294e2f9e5f9f3842182e1541599";
    };
  
-   LC_ALL = "en_US.UTF-8";
+   propagatedBuildInputs = [ numpy scipy six decorator ];
