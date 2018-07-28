@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python: lxml: 4.2.1 -> 4.2.3
-Date: Sat, 28 Jul 2018 10:34:10 +0000
-Message-ID: <44173.patch.f245d167c3e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python: m2r: 0.1.14 -> 0.1.15
+Date: Sat, 28 Jul 2018 10:34:11 +0000
+Message-ID: <44173.patch.e3ffc1bd47ed@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/f245d167c3e5221bf948866342335fbdb110d546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/e3ffc1bd47edb89ee6dd83e3acc2546a5f535aa2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lxml/default.nix | 4 ++--
+ pkgs/development/python-modules/m2r/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
-index 8b321b911ccd..8589e47be210 100644
---- a/pkgs/development/python-modules/lxml/default.nix
-+++ b/pkgs/development/python-modules/lxml/default.nix
-@@ -7,11 +7,11 @@
- 
+diff --git a/pkgs/development/python-modules/m2r/default.nix b/pkgs/development/python-modules/m2r/default.nix
+index 823c86818738..4cb7744f3d92 100644
+--- a/pkgs/development/python-modules/m2r/default.nix
++++ b/pkgs/development/python-modules/m2r/default.nix
+@@ -2,11 +2,11 @@
+   mistune, docutils } :
  buildPythonPackage rec {
-   pname = "lxml";
--  version = "4.2.1";
-+  version = "4.2.3";
+   pname = "m2r";
+-  version = "0.1.14";
++  version = "0.1.15";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e2629cdbcad82b83922a3488937632a4983ecc0fed3e5cfbf430d069382eeb9b";
-+    sha256 = "622f7e40faef13d232fb52003661f2764ce6cdef3edb0a59af7c1559e4cc36d1";
+-    sha256 = "a14635cdeedb125f0f85e014eb5898fd634e2da358a160c124818e9c9f851add";
++    sha256 = "1c358d8bf21ff70e569968d604a0e3c9b05fe01b5f362389235e97bc7c0cd542";
    };
  
-   buildInputs = [ libxml2 libxslt ];
+   propagatedBuildInputs = [ mistune docutils ];
