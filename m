@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python: aioconsole: 0.1.8 -> 0.1.9
-Date: Sat, 28 Jul 2018 10:32:56 +0000
-Message-ID: <44173.patch.070cba0dc893@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python: alembic: 0.9.10 -> 1.0.0
+Date: Sat, 28 Jul 2018 10:32:57 +0000
+Message-ID: <44173.patch.b2c657d3be28@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/070cba0dc893040abb06c31788c33c2e490914da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/b2c657d3be2836047dc2687ade6303cffd59cc6a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioconsole/default.nix | 4 ++--
+ pkgs/development/python-modules/alembic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioconsole/default.nix b/pkgs/development/python-modules/aioconsole/default.nix
-index 49d0bc6c6377..f594b66285db 100644
---- a/pkgs/development/python-modules/aioconsole/default.nix
-+++ b/pkgs/development/python-modules/aioconsole/default.nix
-@@ -10,11 +10,11 @@
- # wrapped to be able to find aioconsole and any other packages.
+diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
+index 7becf1cffc41..cb70d3760c8c 100644
+--- a/pkgs/development/python-modules/alembic/default.nix
++++ b/pkgs/development/python-modules/alembic/default.nix
+@@ -5,11 +5,11 @@
+ 
  buildPythonPackage rec {
-   pname = "aioconsole";
--  version = "0.1.8";
-+  version = "0.1.9";
+   pname = "alembic";
+-  version = "0.9.10";
++  version = "1.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5d2c60c0cbf87c663ef3a0b394980ff86f56ebd3c47cc87df6c410e774216c50";
-+    sha256 = "f263eb4f5eaee9f5e86f7b34fea3b50b3a4ff77b9f23ffcd3c4cb204c3b3fccc";
+-    sha256 = "1cd32df9a3b8c1749082ef60ffbe05ff16617b6afadfdabc680dcb9344af33d7";
++    sha256 = "52d73b1d750f1414fa90c25a08da47b87de1e4ad883935718a8f36396e19e78e";
    };
  
-   # hardcodes a test dependency on an old version of pytest-asyncio
+   buildInputs = [ pytest pytestcov mock coverage ];
