@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python: docker: 3.4.0 -> 3.4.1
-Date: Sat, 28 Jul 2018 10:33:33 +0000
-Message-ID: <44173.patch.34538061cb2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python: dogpile.cache: 0.6.5 -> 0.6.6
+Date: Sat, 28 Jul 2018 10:33:34 +0000
+Message-ID: <44173.patch.fdfa4bede6e2@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/34538061cb2f3c601ba6ba84bcee417c8b42ae5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/fdfa4bede6e221c2bee837e6cc0c4692434f0b60
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/docker/default.nix | 4 ++--
+ pkgs/development/python-modules/dogpile.cache/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docker/default.nix b/pkgs/development/python-modules/docker/default.nix
-index 0eedf4f01a6e..dd4aafe1aa90 100644
---- a/pkgs/development/python-modules/docker/default.nix
-+++ b/pkgs/development/python-modules/docker/default.nix
-@@ -3,12 +3,12 @@
- , ipaddress, backports_ssl_match_hostname, docker_pycreds
- }:
+diff --git a/pkgs/development/python-modules/dogpile.cache/default.nix b/pkgs/development/python-modules/dogpile.cache/default.nix
+index 88dc6b0fc750..9a840e5112af 100644
+--- a/pkgs/development/python-modules/dogpile.cache/default.nix
++++ b/pkgs/development/python-modules/dogpile.cache/default.nix
+@@ -4,11 +4,11 @@
+ 
  buildPythonPackage rec {
--  version = "3.4.0";
-+  version = "3.4.1";
-   pname = "docker";
+   pname = "dogpile.cache";
+-  version = "0.6.5";
++  version = "0.6.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e9cc39e24905e67ba9e2df14c94488f5cf030fb72ae1c60de505ce5ea90503f7";
-+    sha256 = "ad077b49660b711d20f50f344f70cfae014d635ef094bf21b0d7df5f0aeedf99";
+-    sha256 = "631197e78b4471bb0e93d0a86264c45736bc9ae43b4205d581dcc34fbe9b5f31";
++    sha256 = "044d4ea0a0abc72491044f3d3df8e1fc9e8fa7a436c6e9a0da5850d23a0d16c1";
    };
  
-   propagatedBuildInputs = [
+   # Disable concurrency tests that often fail,
