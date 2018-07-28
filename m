@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python: pip: 10.0.1 -> 18.0
-Date: Sat, 28 Jul 2018 10:34:33 +0000
-Message-ID: <44173.patch.f0a0672040ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python: plaster_pastedeploy: 0.5 -> 0.6
+Date: Sat, 28 Jul 2018 10:34:34 +0000
+Message-ID: <44173.patch.c13d800b2c29@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/f0a0672040ed377894f3ec7f41c80caa4c4be19b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/c13d800b2c298104b0d60909d2f57d23e7ffd751
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pip/default.nix | 4 ++--
+ .../python-modules/plaster-pastedeploy/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-index 20558312f290..f5732d2cb953 100644
---- a/pkgs/development/python-modules/pip/default.nix
-+++ b/pkgs/development/python-modules/pip/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/plaster-pastedeploy/default.nix b/pkgs/development/python-modules/plaster-pastedeploy/default.nix
+index 5675be323973..ac6cdc31f485 100644
+--- a/pkgs/development/python-modules/plaster-pastedeploy/default.nix
++++ b/pkgs/development/python-modules/plaster-pastedeploy/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "pip";
--  version = "10.0.1";
-+  version = "18.0";
+   pname = "plaster_pastedeploy";
+-  version = "0.5";
++  version = "0.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f2bd08e0cd1b06e10218feaf6fef299f473ba706582eb3bd9d52203fdbd7ee68";
-+    sha256 = "a0e11645ee37c90b40c46d607070c4fd583e2cd46231b1c06e389c5e814eed76";
+-    sha256 = "70a3185b2a3336996a26e9987968cf35e84cf13390b7e8a0a9a91eb8f6f85ba9";
++    sha256 = "c231130cb86ae414084008fe1d1797db7e61dc5eaafb5e755de21387c27c6fae";
    };
  
-   # pip detects that we already have bootstrapped_pip "installed", so we need
+   checkPhase = ''
