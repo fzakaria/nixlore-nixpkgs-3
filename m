@@ -1,17 +1,17 @@
-From: "tenten8401" <tenten8401@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lutris: init at 0.4.18
-Date: Thu, 26 Jul 2018 04:04:01 +0000
-Message-ID: <42075.c407969778@nixpkgs.nixlore.dev>
-In-Reply-To: <42075@nixpkgs.nixlore.dev>
-References: <42075@nixpkgs.nixlore.dev>
+Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
+Date: Sat, 28 Jul 2018 22:52:55 +0000
+Message-ID: <42127.c408639829@nixpkgs.nixlore.dev>
+In-Reply-To: <42127@nixpkgs.nixlore.dev>
+References: <42127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075#issuecomment-407969778
-X-GitHub-Login: tenten8401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-408639829
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I'm at the point where my lack of knowledge of the Nix package management system is what's stopping me from working on this further.
+I have looked into signing in Nixpkgs (#38624) and basically came to the conclusion it is not a good idea right now. The problem is that we can't safely put private stuff in the Nix store (https://github.com/NixOS/nix/issues/8). The private key will end up getting leaked into the .drv file which is available to anyone with access to your Nix store. When we start doing this on Hydra the key becomes pretty much worthless.
 
-I'd be willing to send $10 PayPal to anyone who can successfully get this package fully working as intended, since I think this point we're basically stuck on Lutris versions of Wine not being able to find the libraries correctly.
+I think this is a pretty important thing to work towards, though. More and more computers are using secure boot.
