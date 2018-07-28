@@ -1,35 +1,61 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mustache-go: init at 1.0.1
-Date: Sat, 28 Jul 2018 11:13:32 +0000
-Message-ID: <44175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mustache-go: init at 1.0.1
+Date: Sat, 28 Jul 2018 11:13:33 +0000
+Message-ID: <44175.patch.392f3b8a167d@nixpkgs.nixlore.dev>
+In-Reply-To: <44175@nixpkgs.nixlore.dev>
+References: <44175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44175/commits/392f3b8a167dc9c3ebe9251e5f7cea63e0f550b6
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-AFAIK there was no packaged CLI mustache, only programming languages library.
-I choose the go implementation because that was the easiest one to package among the implementations that provided a CLI.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/tools/mustache-go/default.nix | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/tools/mustache-go/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44175
-base-commit: 782342cf301a4e4fd6a840c37a8826af9344f818
+diff --git a/pkgs/development/tools/mustache-go/default.nix b/pkgs/development/tools/mustache-go/default.nix
+new file mode 100644
+index 000000000000..0b060624de3d
+--- /dev/null
++++ b/pkgs/development/tools/mustache-go/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage rec {
++  name = "mustache-go-${version}";
++  version = "1.0.1";
++
++  goPackagePath = "github.com/cbroglie/mustache";
++
++  src = fetchFromGitHub {
++    owner = "cbroglie";
++    repo = "mustache";
++    rev = "v${version}";
++    sha256 = "1aywj4fijsv66n6gjiz3l8g1vg0fqzwbf8dcdcgfsvsdb056p90v";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/cbroglie/mustache;
++    description = "The mustache template language in Go";
++    license = [ licenses.mit ];
++    maintainers = [ maintainers.Zimmi48 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 013573a1a618..52a2f56181dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14833,6 +14833,8 @@ with pkgs;
+ 
+   mustache-spec = callPackage ../data/documentation/mustache-spec { };
+ 
++  mustache-go = callPackage ../development/tools/mustache-go { };
++
+   myrica = callPackage ../data/fonts/myrica { };
+ 
+   nafees = callPackage ../data/fonts/nafees { };
