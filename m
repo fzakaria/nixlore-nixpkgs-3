@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.17.0 -> 0.18.0
-Date: Sat, 28 Jul 2018 18:06:56 +0000
-Message-ID: <43978.c408625355@nixpkgs.nixlore.dev>
-In-Reply-To: <43978@nixpkgs.nixlore.dev>
-References: <43978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Never stop system.slice
+Date: Sat, 28 Jul 2018 18:42:23 +0000
+Message-ID: <43682.merged.1532803343@nixpkgs.nixlore.dev>
+In-Reply-To: <43682@nixpkgs.nixlore.dev>
+References: <43682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43978#issuecomment-408625355
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43682
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bkchr I think that's a good idea. Also I noticed that sddm now when it's inactive hides the information the test would normally be looking for.
-
-Edit: I think that might only be when you're already logged and it functions as a screensaver
+Merged into master as 01cfa808ff3dac60cf21f0fd8f22ff52ebc33820.
