@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase-gui: fix kbfs mount path check
-Date: Tue, 17 Jul 2018 15:47:56 +0000
-Message-ID: <40080.merged.1531842476@nixpkgs.nixlore.dev>
-In-Reply-To: <40080@nixpkgs.nixlore.dev>
-References: <40080@nixpkgs.nixlore.dev>
+Subject: Re: Package `azure-cli` (aka, the new python one)
+Date: Sat, 28 Jul 2018 15:43:14 +0000
+Message-ID: <40073.c408616416@nixpkgs.nixlore.dev>
+In-Reply-To: <40073@nixpkgs.nixlore.dev>
+References: <40073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40080
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40073#issuecomment-408616416
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3c3df40074eaae2621cf6f15dacdae308f51fb2.
+hi @colemickens is there any progress on this? since what I got re recent commit, it removes azure-cli folder in [here](https://github.com/NixOS/nixpkgs/tree/master/pkgs/tools/admin.)
