@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python: flake8-import-order: 0.17.1 -> 0.18
-Date: Sat, 28 Jul 2018 10:33:39 +0000
-Message-ID: <44173.patch.25a6b57b29db@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python: Flask-PyMongo: 0.5.2 -> 2.0.1
+Date: Sat, 28 Jul 2018 10:33:40 +0000
+Message-ID: <44173.patch.b2cf1a2e7923@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/25a6b57b29db7decd4b2d1c32544cbd893ae895f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/b2cf1a2e79230f1cf8677d8aea364908790b64e1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flake8-import-order/default.nix            | 4 ++--
+ pkgs/development/python-modules/Flask-PyMongo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flake8-import-order/default.nix b/pkgs/development/python-modules/flake8-import-order/default.nix
-index 79ad50a63ffe..5709b17c524a 100644
---- a/pkgs/development/python-modules/flake8-import-order/default.nix
-+++ b/pkgs/development/python-modules/flake8-import-order/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/Flask-PyMongo/default.nix b/pkgs/development/python-modules/Flask-PyMongo/default.nix
+index 55b059cd7fa2..6a14607ad27f 100644
+--- a/pkgs/development/python-modules/Flask-PyMongo/default.nix
++++ b/pkgs/development/python-modules/Flask-PyMongo/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "flake8-import-order";
--  version = "0.17.1";
-+  version = "0.18";
+   pname = "Flask-PyMongo";
+-  version = "0.5.2";
++  version = "2.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "68d430781a9ef15c85a0121500cf8462f1a4bc7672acb2a32bfdbcab044ae0b7";
-+    sha256 = "9be5ca10d791d458eaa833dd6890ab2db37be80384707b0f76286ddd13c16cbf";
+-    sha256 = "aab5ddab8f443e8a011e024f618bb89e078bdcc2274597079469fdf5ddc032b5";
++    sha256 = "6a02add52ac245064720c2bb8b02074b9a5a0d9498279510ea2a537512fd3fa5";
    };
  
-   propagatedBuildInputs = [ pycodestyle ] ++ lib.optional (!isPy3k) enum34;
+   checkInputs = [ pytest ];
