@@ -1,37 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python: GitPython: 2.1.9 -> 2.1.11
-Date: Sat, 28 Jul 2018 10:33:44 +0000
-Message-ID: <44173.patch.dd51be2730f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python: GooCalendar: 0.3 -> 0.4
+Date: Sat, 28 Jul 2018 10:33:45 +0000
+Message-ID: <44173.patch.95fdec0a678e@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/dd51be2730f96a6ea747b64226dde265d2052482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/95fdec0a678e86d773caa7f78ea991a660bef695
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/GitPython/default.nix | 4 ++--
+ pkgs/development/python-modules/goocalendar/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
-index 89b941c34fc2..aef59ba2ab91 100644
---- a/pkgs/development/python-modules/GitPython/default.nix
-+++ b/pkgs/development/python-modules/GitPython/default.nix
-@@ -1,12 +1,12 @@
- { lib, buildPythonPackage, fetchPypi, git, gitdb2, mock, nose, ddt }:
+diff --git a/pkgs/development/python-modules/goocalendar/default.nix b/pkgs/development/python-modules/goocalendar/default.nix
+index f6e67ad43923..4324b357f29d 100644
+--- a/pkgs/development/python-modules/goocalendar/default.nix
++++ b/pkgs/development/python-modules/goocalendar/default.nix
+@@ -14,13 +14,13 @@ with stdenv.lib;
  
  buildPythonPackage rec {
--  version = "2.1.9";
-+  version = "2.1.11";
-   pname = "GitPython";
+   pname = "GooCalendar";
+-  version = "0.3";
++  version = "0.4";
+ 
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0a9in1jfv9ssxhckl6sasw45bhm762y2r5ikgb2pk2g8yqdc6z64";
-+    sha256 = "8237dc5bfd6f1366abeee5624111b9d6879393d84745a507de0fda86043b65a8";
+-    sha256 = "1p7qbcv06xipg48sgpdlqf72ajl3n1qlypcc0giyi1a72zpyf823";
++    sha256 = "ca3950c2728916d9fb703c886f3940ac9b76739f99ec840b0e1c2c282510e1ab";
    };
- 
-   checkInputs = [ mock nose ddt ];
+   nativeBuildInputs = [ pkgconfig gobjectIntrospection ];
+   propagatedBuildInputs = [
