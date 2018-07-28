@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python: aws-xray-sdk: 1.1.1 -> 1.1.2
-Date: Sat, 28 Jul 2018 10:33:04 +0000
-Message-ID: <44173.patch.000b9ce78d66@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python: backports.lzma: 0.0.9 -> 0.0.13
+Date: Sat, 28 Jul 2018 10:33:05 +0000
+Message-ID: <44173.patch.205e1dbdfd96@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/000b9ce78d66ad9cabe17a4670ffacf9d35a6d05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/205e1dbdfd96ebd6a8645804dbff9a95f53813ba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aws-xray-sdk/default.nix | 4 ++--
+ pkgs/development/python-modules/backports_lzma/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-xray-sdk/default.nix b/pkgs/development/python-modules/aws-xray-sdk/default.nix
-index 9dbd20cd6eef..a16f6c7415f2 100644
---- a/pkgs/development/python-modules/aws-xray-sdk/default.nix
-+++ b/pkgs/development/python-modules/aws-xray-sdk/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/backports_lzma/default.nix b/pkgs/development/python-modules/backports_lzma/default.nix
+index a0643e82ae03..c650076d4c00 100644
+--- a/pkgs/development/python-modules/backports_lzma/default.nix
++++ b/pkgs/development/python-modules/backports_lzma/default.nix
+@@ -9,13 +9,13 @@
  
- buildPythonPackage rec {
-   pname = "aws-xray-sdk";
--  version = "1.1.1";
-+  version = "1.1.2";
+ if !(pythonOlder "3.3") then null else buildPythonPackage rec {
+   pname = "backports.lzma";
+-  version = "0.0.9";
++  version = "0.0.13";
+ 
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "13470b95a2f55036a5d7b6642250d8f3a519a6c454cd91f55778b1bb4bf5b89d";
-+    sha256 = "8ec3c6c82e76c03799ec209ed59642d78f62218db6a430f7e2d20491cac3c5ef";
+-    sha256 = "9ba5d94214a79900ee297a594b8e154cd8e4a54d26eb06243c0e2f3ad5286539";
++    sha256 = "50829db66f0445442f6c796bba0ca62d1f87f54760c4682b6d1489e729a43744";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [ lzma ];
