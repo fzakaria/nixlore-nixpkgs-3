@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python: Pillow: 5.1.0 -> 5.2.0
-Date: Sat, 28 Jul 2018 10:34:32 +0000
-Message-ID: <44173.patch.4a41d0fd81da@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python: pip: 10.0.1 -> 18.0
+Date: Sat, 28 Jul 2018 10:34:33 +0000
+Message-ID: <44173.patch.f0a0672040ed@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/4a41d0fd81daef995db4c4baf2dda3068c89df5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/f0a0672040ed377894f3ec7f41c80caa4c4be19b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
+ pkgs/development/python-modules/pip/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 44399f34bda1..22bd2fd82467 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -6,11 +6,11 @@
- }:
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index 20558312f290..f5732d2cb953 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -10,11 +10,11 @@
+ 
  buildPythonPackage rec {
-   pname = "Pillow";
--  version = "5.1.0";
-+  version = "5.2.0";
+   pname = "pip";
+-  version = "10.0.1";
++  version = "18.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "cee9bc75bff455d317b6947081df0824a8f118de2786dc3d74a3503fd631f4ef";
-+    sha256 = "f8b3d413c5a8f84b12cd4c5df1d8e211777c9852c6be3ee9c094b626644d3eab";
+-    sha256 = "f2bd08e0cd1b06e10218feaf6fef299f473ba706582eb3bd9d52203fdbd7ee68";
++    sha256 = "a0e11645ee37c90b40c46d607070c4fd583e2cd46231b1c06e389c5e814eed76";
    };
  
-   doCheck = !stdenv.isDarwin && !isPyPy;
+   # pip detects that we already have bootstrapped_pip "installed", so we need
