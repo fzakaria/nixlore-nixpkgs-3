@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python: ldappool: 2.2.0 -> 2.3.0
-Date: Sat, 28 Jul 2018 10:34:05 +0000
-Message-ID: <44173.patch.29acc8339fd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python: ledgerblue: 0.1.17 -> 0.1.19
+Date: Sat, 28 Jul 2018 10:34:06 +0000
+Message-ID: <44173.patch.4efd060a5e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/29acc8339fd5eb1f84ed99d9b71381269ec67a04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/4efd060a5e6f31fe2172a2e095e58b28a96341a7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ldappool/default.nix | 4 ++--
+ pkgs/development/python-modules/ledgerblue/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ldappool/default.nix b/pkgs/development/python-modules/ldappool/default.nix
-index 02d10b832ff2..a09fa75ce349 100644
---- a/pkgs/development/python-modules/ldappool/default.nix
-+++ b/pkgs/development/python-modules/ldappool/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/python-modules/ledgerblue/default.nix b/pkgs/development/python-modules/ledgerblue/default.nix
+index 47eea033f6e7..4f6c2a96c566 100644
+--- a/pkgs/development/python-modules/ledgerblue/default.nix
++++ b/pkgs/development/python-modules/ledgerblue/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   name = "ldappool-${version}";
--  version = "2.2.0";
-+  version = "2.3.0";
+   pname = "ledgerblue";
+-  version = "0.1.17";
++  version = "0.1.19";
  
    src = fetchPypi {
-     pname = "ldappool";
-     inherit version;
--    sha256 = "1akmzf51cjfvmd0nvvm562z1w9vq45zsx6fa72kraqgsgxhnrhqz";
-+    sha256 = "899d38e891372981166350c813ff5ce2ad8ac383311edccda8102362c1d60952";
+     inherit pname version;
+-    sha256 = "ac403b074337b9b58cae97ea00b3d94fc8efeea1717a80c49e79dc8aad6fc58f";
++    sha256 = "3969b3c375c0f3fb60ff1645621ebf2f39fb697a53851620705f27ed7b283097";
    };
  
-   nativeBuildInputs = [ pbr ];
+   buildInputs = [ hidapi pycrypto pillow protobuf future ecpy ];
