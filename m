@@ -1,38 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python: Django: 2.0.6 -> 2.0.7
-Date: Sat, 28 Jul 2018 10:33:30 +0000
-Message-ID: <44173.patch.99b739ecddac@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python: django-sites: 0.9 -> 0.10
+Date: Sat, 28 Jul 2018 10:33:31 +0000
+Message-ID: <44173.patch.1650883b9622@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/99b739ecddacd50a47a747cf116b6b6ce760c71d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/1650883b96225f94f230579ca6c9a3202a96c108
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django/2_0.nix | 4 ++--
+ pkgs/development/python-modules/django-sites/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/2_0.nix b/pkgs/development/python-modules/django/2_0.nix
-index 545eba8360a7..3c35b74bab61 100644
---- a/pkgs/development/python-modules/django/2_0.nix
-+++ b/pkgs/development/python-modules/django/2_0.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/django-sites/default.nix b/pkgs/development/python-modules/django-sites/default.nix
+index 831dbbc4a6c9..63c61131261d 100644
+--- a/pkgs/development/python-modules/django-sites/default.nix
++++ b/pkgs/development/python-modules/django-sites/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
-   pname = "Django";
--  version = "2.0.6";
-+  version = "2.0.7";
+   pname = "django-sites";
+-  version = "0.9";
++  version = "0.10";
  
-   disabled = !isPy3k;
+   meta = {
+     description = ''
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3eb25c99df1523446ec2dc1b00e25eb2ecbdf42c9d8b0b8b32a204a8db9011f8";
-+    sha256 = "97886b8a13bbc33bfeba2ff133035d3eca014e2309dff2b6da0bdfc0b8656613";
+-    sha256 = "05nrydk4a5a99qrxjrcnacs8nbbq5pfjikdpj4w9yn5yfayp057s";
++    sha256 = "f6f9ae55a05288a95567f5844222052b6b997819e174f4bde4e7c23763be6fc3";
    };
  
-   patches = stdenv.lib.optionals withGdal [
+   propagatedBuildInputs = [ django ];
