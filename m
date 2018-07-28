@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backports: onboard: fix missing typelibs
-Date: Sat, 28 Jul 2018 04:34:00 +0000
-Message-ID: <44169.c408581950@nixpkgs.nixlore.dev>
-In-Reply-To: <44169@nixpkgs.nixlore.dev>
-References: <44169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] parity: 1.10.8 -> 1.11.8; parity-beta: init at 2.0.1
+Date: Sat, 28 Jul 2018 05:29:28 +0000
+Message-ID: <44170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44169#issuecomment-408581950
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44170
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44169&attempt_id=9a300e98-a2bb-4196-b93b-cd8b8fa7c9ac)
+###### Motivation for this change
 
-Attempted: onboard
+* https://github.com/paritytech/parity-ethereum/releases/tag/v2.0.0
+* https://github.com/paritytech/parity-ethereum/releases/tag/v1.11.7
 
-Partial log (click to expand)
-```
-gzipping man pages under /nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1/share/man/
-strip is /nix/store/hy39vplmzpwckvzxgyhr54dwz0mnfv2p-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1/lib  /nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1/bin
-patching script interpreter paths in /nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1
-checking for references to /build in /nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1...
-Wrapping program /nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1/bin/onboard
-Wrapping program /nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1/bin/onboard-settings
-wrapping `/nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1/bin/.onboard-settings-wrapped'...
-wrapping `/nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1/bin/.onboard-wrapped'...
-/nix/store/1i33cyw2vvvlhkkadc0dj7v62kzk9psm-onboard-1.4.1
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44170
+base-commit: 01cfa808ff3dac60cf21f0fd8f22ff52ebc33820
