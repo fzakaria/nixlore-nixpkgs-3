@@ -1,15 +1,16 @@
-From: "zeme-wana" <zeme-wana@users.noreply.github.com>
+From: "sheganinans" <sheganinans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix root volume resizing on EC2 KVM instances (M5, C5, etc)
-Date: Tue, 24 Jul 2018 19:57:50 +0000
-Message-ID: <39164.c407532177@nixpkgs.nixlore.dev>
-In-Reply-To: <39164@nixpkgs.nixlore.dev>
-References: <39164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pijul: 0.8 -> 0.10
+Date: Sat, 28 Jul 2018 23:37:35 +0000
+Message-ID: <39317.c408641649@nixpkgs.nixlore.dev>
+In-Reply-To: <39317@nixpkgs.nixlore.dev>
+References: <39317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39164#issuecomment-407532177
-X-GitHub-Login: zeme-wana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39317#issuecomment-408641649
+X-GitHub-Login: sheganinans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @edolstra
+I've closed #40622 
+Please merge this branch of Pijul 0.8 -> 0.10
