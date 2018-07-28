@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-derivation: install all outputs
-Date: Sat, 28 Jul 2018 20:57:42 +0000
-Message-ID: <44168.c408634440@nixpkgs.nixlore.dev>
-In-Reply-To: <44168@nixpkgs.nixlore.dev>
-References: <44168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psc-package: 0.3.2 -> 0.4.1
+Date: Sat, 28 Jul 2018 21:03:44 +0000
+Message-ID: <44084.merged.1532811824@nixpkgs.nixlore.dev>
+In-Reply-To: <44084@nixpkgs.nixlore.dev>
+References: <44084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44168#issuecomment-408634440
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44084
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Merged into master as 7dadfbda1f06b78a4c64c19252cf305ffbb2269a.
