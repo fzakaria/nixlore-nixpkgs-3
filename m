@@ -1,29 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nix tests fails with darwin on staging-next
-Date: Sat, 28 Jul 2018 08:28:58 +0000
-Message-ID: <44172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] grv: 0.1.2 -> 0.2.0
+Date: Sat, 28 Jul 2018 08:31:36 +0000
+Message-ID: <44137.c408592305@nixpkgs.nixlore.dev>
+In-Reply-To: <44137@nixpkgs.nixlore.dev>
+References: <44137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44172
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44137#issuecomment-408592305
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+It looks fine and grv works as expected.
 
-```
-running test tests/dump-db.sh... [FAIL]
-    + clearStore
-    + echo 'clearing store...'
-    clearing store...
-    + chmod -R +w /private/tmp/nix-test/store
-    chmod: cannot access '/private/tmp/nix-test/store': No such file or directory
-```
+The bumped deps don't seem to cause an outbreak of breakage.
 
-https://hydra.nixos.org/build/78200134
+@dtzWill one minor nitpick is that `grv` should be reffered to as `gitAndTools.grv` in the commit messages.
 
-cc @NixOS/darwin-maintainers
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44172
+I've built the affected packages locally. They look ok. Lets see what ofBorg says before I merge this just to be sure (about aarch64 and darwin…)
+@GrahamcOfBorg build julia_05 gitAndTools.grv blsd (I expect julia to time out...)
