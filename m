@@ -1,29 +1,19 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/trivial: add assertMsg and assertMsgOneOf
-Date: Sat, 28 Jul 2018 09:52:52 +0000
-Message-ID: <44136.rc205938944@nixpkgs.nixlore.dev>
-In-Reply-To: <44136.rc205931267@nixpkgs.nixlore.dev>
-References: <44136@nixpkgs.nixlore.dev> <44136.rc205931267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-derivation: install all outputs
+Date: Sat, 28 Jul 2018 10:04:45 +0000
+Message-ID: <44168.c408596701@nixpkgs.nixlore.dev>
+In-Reply-To: <44168@nixpkgs.nixlore.dev>
+References: <44168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136#discussion_r205938944
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44168#issuecomment-408596701
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -188,6 +188,26 @@ rec {
-> [...]
-> +
-> +     Type:
-> +       assertMsg :: Bool -> String -> Bool
-> +  */
-> +  assertMsg = pred: msg:
-> +    if pred
-> +    then true
-> +    else builtins.trace msg false;
+This will regress closure sizes since now anything in `systemPackages` will install the dev outputs and other pointless stuff.
 
-Hm, it has to do with the fact that `assert` is not really an expression (it doesn’t return a value) but a statement (that influences the state of evaluation) of sorts.
+Regarding #44144, compiling outside nix-shell isn't really supported anyway.
 
-We could change it to include an assert, but that means it can’t appear in statement position any longer. Maybe that’s not bad, though.
+As for having manpages installed by `nix-env`, I think nix-env should call into Nixpkgs `buildEnv` (or some new dedicated custom function) to decide what outputs to install. That way you could e.g. disable installation of manpages or info pages based on `~/.nixpkgs/.config.nix`.
