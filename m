@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python: buttersink: 0.6.8 -> 0.6.9
-Date: Sat, 28 Jul 2018 10:33:12 +0000
-Message-ID: <44173.patch.22cac57e0125@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python: python-can: 2.1.0 -> 2.2.1
+Date: Sat, 28 Jul 2018 10:33:13 +0000
+Message-ID: <44173.patch.54b6ac6ec454@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/22cac57e0125e9f8433d06ca58cb136d2b01dbc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/54b6ac6ec4548b7344f3be78197c5c36acfaec7e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/buttersink/default.nix | 4 ++--
+ pkgs/development/python-modules/can/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/buttersink/default.nix b/pkgs/development/python-modules/buttersink/default.nix
-index 29f5ff5dccd2..b13251e1ca75 100644
---- a/pkgs/development/python-modules/buttersink/default.nix
-+++ b/pkgs/development/python-modules/buttersink/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
+index f85f80ea2399..1ca4cee347ca 100644
+--- a/pkgs/development/python-modules/can/default.nix
++++ b/pkgs/development/python-modules/can/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "buttersink";
--  version = "0.6.8";
-+  version = "0.6.9";
-   disabled = isPy3k;
+   pname = "python-can";
+-  version = "2.1.0";
++  version = "2.2.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "04gc63kfcqkw4qba5rijqk01xiphf04yk7hky9180ii64v2ip0j3";
-+    sha256 = "c9c05982c44fbb85f17b7ef0e8bee11f375c03d89bcba50cbc2520013512107a";
+-    sha256 = "4a5c01dd67feeda35f88e6c12ea14ac8cabd426b9be0cc5f9fd083fe90a9dbfc";
++    sha256 = "b5e93b2ee32bdd597d9d908afe5171c402a04c9678ba47b60f33506738b1375b";
    };
  
-   propagatedBuildInputs = [ boto crcmod psutil ];
+   propagatedBuildInputs = [ pyserial ];
