@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python: dask: 0.18.0 -> 0.18.1
-Date: Sat, 28 Jul 2018 10:33:26 +0000
-Message-ID: <44173.patch.37ac63d89936@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python: dbf: 0.97.7 -> 0.97.11
+Date: Sat, 28 Jul 2018 10:33:27 +0000
+Message-ID: <44173.patch.29e48a2ec35a@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/37ac63d899364cd97b6b36861cac30cdf4433847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/29e48a2ec35a1fb51b97e671db6dc0c4a957fefd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 4 ++--
+ pkgs/development/python-modules/dbf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 0d69edcf9cea..7de2eeb5a198 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/dbf/default.nix b/pkgs/development/python-modules/dbf/default.nix
+index 4ebb9a336908..5a27e2b746fd 100644
+--- a/pkgs/development/python-modules/dbf/default.nix
++++ b/pkgs/development/python-modules/dbf/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "dask";
--  version = "0.18.0";
-+  version = "0.18.1";
+     pname = "dbf";
+-    version = "0.97.7";
++    version = "0.97.11";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ebaa0f144b43a00e7b9b3b9cb557e8ebada5fcbb982cdaba1802cd8c4c5720f0";
-+    sha256 = "b50b435c51bf5ca30c2667d0d92649765b732a2e6bebe7e219e6dd3fe8d7ac4e";
-   };
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "855800d12df87855096eeafc58f34c9092407e8faf197f48073e7bc2b1938de0";
++      sha256 = "8aa5a73d8b140aa3c511a3b5b204a67d391962e90c66b380dd048fcae6ddbb68";
+     };
  
-   checkInputs = [ pytest ];
+     propagatedBuildInputs = [ aenum ] ++ stdenv.lib.optional (pythonOlder "3.4") [ enum34 ];
