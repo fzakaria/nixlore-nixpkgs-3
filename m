@@ -1,32 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Merge staging-next into master
-Date: Sat, 28 Jul 2018 10:32:54 +0000
-Message-ID: <44173@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python: adal: 1.0.1 -> 1.0.2
+Date: Sat, 28 Jul 2018 10:32:55 +0000
+Message-ID: <44173.patch.f48cc618f145@nixpkgs.nixlore.dev>
+In-Reply-To: <44173@nixpkgs.nixlore.dev>
+References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/f48cc618f14518ca3de536040073eebae21b63f9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/adal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44173
-base-commit: 782342cf301a4e4fd6a840c37a8826af9344f818
+diff --git a/pkgs/development/python-modules/adal/default.nix b/pkgs/development/python-modules/adal/default.nix
+index 2f4c020eb974..ab9839a21031 100644
+--- a/pkgs/development/python-modules/adal/default.nix
++++ b/pkgs/development/python-modules/adal/default.nix
+@@ -3,11 +3,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "adal";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "71b0e9b479320f76af4bcd268f7359580ba2e217228e83ff7529f51a9845f393";
++    sha256 = "4c020807b3f3cfd90f59203077dd5e1f59671833f8c3c5028ec029ed5072f9ce";
+   };
+ 
+   propagatedBuildInputs =  [ requests pyjwt dateutil ];
