@@ -1,33 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] grv: 0.1.2 -> 0.2.0
-Date: Sat, 28 Jul 2018 08:47:54 +0000
-Message-ID: <44137.c408593105@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jul 2018 08:57:19 +0000
+Message-ID: <44137.c408593532@nixpkgs.nixlore.dev>
 In-Reply-To: <44137@nixpkgs.nixlore.dev>
 References: <44137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44137#issuecomment-408593105
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44137#issuecomment-408593532
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44137&attempt_id=9665ced1-c669-4ebf-8ab0-00444feb78f7)
+julia fails it's libgit test with the new version:
 
-Attempted: julia_05, gitAndTools.grv, blsd, expect, julia, time
-
-The following builds were skipped because they don't evaluate on x86_64-linux: (I, to, out...)
-
-Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/w6xblzhl2xj224hh5g8ank5z7jqnrxhy-grv-0.2.0-bin
-shrinking /nix/store/w6xblzhl2xj224hh5g8ank5z7jqnrxhy-grv-0.2.0-bin/bin/grv
-strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w6xblzhl2xj224hh5g8ank5z7jqnrxhy-grv-0.2.0-bin/bin
-patching script interpreter paths in /nix/store/w6xblzhl2xj224hh5g8ank5z7jqnrxhy-grv-0.2.0-bin
-checking for references to /build in /nix/store/w6xblzhl2xj224hh5g8ank5z7jqnrxhy-grv-0.2.0-bin...
-strip is /nix/store/a3nk8z2i7m7wa3jdckgv710n7j3yx4b5-binutils-2.30/bin/strip
-error: build of '/nix/store/hg28sfm1hwfdnqzhgk2xpkpjfgl85x86-julia-0.5.2.drv' failed
+Exception running test libgit2 :
+On worker 8:
+LoadError: There was an error during testing
+ in record at ./test.jl:397
+ in do_test at ./test.jl:281
+ in #351 at /build/source/test/libgit2.jl:209
+ in mktempdir at ./file.jl:286
+ in mktempdir at ./file.jl:284
+ in macro expansion at ./util.jl:230 [inlined]
+ in runtests at /build/source/test/testdefs.jl:7
+ in #16 at /build/source/test/runtests.jl:44
+ in #645 at ./multi.jl:1421
+ in run_work_thunk at ./multi.jl:1001
+ in macro expansion at ./multi.jl:1421 [inlined]
+ in #644 at ./event.jl:68
+while loading /build/source/test/libgit2.jl, in expression starting on line 130
+ERROR: LoadError: Some tests exited with errors.
+ in (::##11#19)() at /build/source/test/runtests.jl:72
+ in cd(::##11#19, ::String) at ./file.jl:59
+while loading /build/source/test/runtests.jl, in expression starting on line 26
+make[1]: *** [Makefile:12: all] Error 1
+make[1]: Leaving directory '/build/source/test'
+make: *** [Makefile:577: testall] Error 2
 ```
