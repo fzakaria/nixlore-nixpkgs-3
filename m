@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: fix darwin build on hydra
-Date: Sat, 28 Jul 2018 21:07:07 +0000
-Message-ID: <44181.c408634959@nixpkgs.nixlore.dev>
-In-Reply-To: <44181@nixpkgs.nixlore.dev>
-References: <44181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: 0.3 -> 0.4
+Date: Sat, 28 Jul 2018 21:07:35 +0000
+Message-ID: <44115.merged.1532812055@nixpkgs.nixlore.dev>
+In-Reply-To: <44115@nixpkgs.nixlore.dev>
+References: <44115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44181#issuecomment-408634959
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44115
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will take a look on Monday. Please ping me if I forget.
+Merged into master as c835591870bb54d1d3f43e34bea9f158d40195e4.
