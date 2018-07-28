@@ -1,15 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "patrl" <patrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.31.2 -> 0.33.0
-Date: Sat, 28 Jul 2018 08:13:53 +0000
-Message-ID: <43888.merged.1532765633@nixpkgs.nixlore.dev>
-In-Reply-To: <43888@nixpkgs.nixlore.dev>
-References: <43888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Package scuttlebot
+Date: Sat, 28 Jul 2018 10:11:26 +0000
+Message-ID: <43661.c408596982@nixpkgs.nixlore.dev>
+In-Reply-To: <43661@nixpkgs.nixlore.dev>
+References: <43661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43888
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43661#issuecomment-408596982
+X-GitHub-Login: patrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 782342cf301a4e4fd6a840c37a8826af9344f818.
+@taku0 I followed the current instructions for packaging node packages [here](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/node.section.md). The pertinent line:
+
+> Run the script: `cd pkgs/development/node-packages && ./generate.sh`.
+
+`generate.sh` triggers a rerun of `node2nix` on the package sets, which leads to this merge conflict.
