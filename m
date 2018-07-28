@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python: notebook: 5.5.0 -> 5.6.0
-Date: Sat, 28 Jul 2018 10:34:22 +0000
-Message-ID: <44173.patch.06fd9d6a2655@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python: numba: 0.38.1 -> 0.39.0
+Date: Sat, 28 Jul 2018 10:34:23 +0000
+Message-ID: <44173.patch.8c02abd20824@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/06fd9d6a265581c77df9083b8796bbe08f393abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/8c02abd208241edb01e44f2f5c8cb46f98a5cf12
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/notebook/default.nix | 4 ++--
+ pkgs/development/python-modules/numba/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
-index 15f93878ab71..8a9a82b25698 100644
---- a/pkgs/development/python-modules/notebook/default.nix
-+++ b/pkgs/development/python-modules/notebook/default.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index 33d044c41aa0..48ca5a80addf 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -14,12 +14,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "notebook";
--  version = "5.5.0";
-+  version = "5.6.0";
+-  version = "0.38.1";
++  version = "0.39.0";
+   pname = "numba";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fa915c231e64a30d19cc2c70ccab6444cbaa93e44e92b5f8233dd9147ad0e664";
-+    sha256 = "e2c8e931cc19db4f8c63e6a396efbc13a228b2cb5b2919df011b946f28239a08";
+-    sha256 = "48fb76b8dcde868d6426c7c7836b76a0b2b20861547770c27b6307f712c09bc5";
++    sha256 = "07749d1ddac8c4c0ce8b22bf3dec52ef2fd4922174c71447126807f5f8dc2bae";
    };
  
-   LC_ALL = "en_US.utf8";
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
