@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python: adal: 1.0.1 -> 1.0.2
-Date: Sat, 28 Jul 2018 10:32:55 +0000
-Message-ID: <44173.patch.f48cc618f145@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python: aioconsole: 0.1.8 -> 0.1.9
+Date: Sat, 28 Jul 2018 10:32:56 +0000
+Message-ID: <44173.patch.070cba0dc893@nixpkgs.nixlore.dev>
 In-Reply-To: <44173@nixpkgs.nixlore.dev>
 References: <44173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/f48cc618f14518ca3de536040073eebae21b63f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44173/commits/070cba0dc893040abb06c31788c33c2e490914da
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/adal/default.nix | 4 ++--
+ pkgs/development/python-modules/aioconsole/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/adal/default.nix b/pkgs/development/python-modules/adal/default.nix
-index 2f4c020eb974..ab9839a21031 100644
---- a/pkgs/development/python-modules/adal/default.nix
-+++ b/pkgs/development/python-modules/adal/default.nix
-@@ -3,11 +3,11 @@
- 
+diff --git a/pkgs/development/python-modules/aioconsole/default.nix b/pkgs/development/python-modules/aioconsole/default.nix
+index 49d0bc6c6377..f594b66285db 100644
+--- a/pkgs/development/python-modules/aioconsole/default.nix
++++ b/pkgs/development/python-modules/aioconsole/default.nix
+@@ -10,11 +10,11 @@
+ # wrapped to be able to find aioconsole and any other packages.
  buildPythonPackage rec {
-   pname = "adal";
--  version = "1.0.1";
-+  version = "1.0.2";
+   pname = "aioconsole";
+-  version = "0.1.8";
++  version = "0.1.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "71b0e9b479320f76af4bcd268f7359580ba2e217228e83ff7529f51a9845f393";
-+    sha256 = "4c020807b3f3cfd90f59203077dd5e1f59671833f8c3c5028ec029ed5072f9ce";
+-    sha256 = "5d2c60c0cbf87c663ef3a0b394980ff86f56ebd3c47cc87df6c410e774216c50";
++    sha256 = "f263eb4f5eaee9f5e86f7b34fea3b50b3a4ff77b9f23ffcd3c4cb204c3b3fccc";
    };
  
-   propagatedBuildInputs =  [ requests pyjwt dateutil ];
+   # hardcodes a test dependency on an old version of pytest-asyncio
