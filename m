@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glpk: adopt error recovery patch
-Date: Sun, 29 Jul 2018 18:53:57 +0000
-Message-ID: <44201.merged.1532890437@nixpkgs.nixlore.dev>
-In-Reply-To: <44201@nixpkgs.nixlore.dev>
-References: <44201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: seperate weechat-unwrapped from wrapper
+Date: Sun, 29 Jul 2018 18:55:41 +0000
+Message-ID: <44102.c408697905@nixpkgs.nixlore.dev>
+In-Reply-To: <44102@nixpkgs.nixlore.dev>
+References: <44102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44201
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44102#issuecomment-408697905
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae821e09e7c039d72ed633d345576c467cf4d712.
+Not tested or read this in detail but :+1:  on the concept!
