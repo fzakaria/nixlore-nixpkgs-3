@@ -1,34 +1,40 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stog: 0.17.0 -> 0.18.0
-Date: Sun, 29 Jul 2018 14:11:55 +0000
-Message-ID: <44193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.ptime: 0.8.3 -> 0.8.4
+Date: Sun, 29 Jul 2018 14:11:56 +0000
+Message-ID: <44193.patch.562a264be499@nixpkgs.nixlore.dev>
+In-Reply-To: <44193@nixpkgs.nixlore.dev>
+References: <44193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44193/commits/562a264be499f9ffdeab9fa03efdc0a7c90d4959
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.06
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/ptime/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44193
-base-commit: 846d8f8305192dcc3a63139102698b4ac6b9ef9f
+diff --git a/pkgs/development/ocaml-modules/ptime/default.nix b/pkgs/development/ocaml-modules/ptime/default.nix
+index 2e3a627a3d1c..b0067d44911f 100644
+--- a/pkgs/development/ocaml-modules/ptime/default.nix
++++ b/pkgs/development/ocaml-modules/ptime/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchurl, buildOcaml, ocaml, findlib, ocamlbuild, topkg, result, js_of_ocaml }:
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, result, js_of_ocaml }:
+ 
+-buildOcaml rec {
+-  version = "0.8.3";
+-  name = "ptime";
++stdenv.mkDerivation rec {
++  version = "0.8.4";
++  name = "ocaml${ocaml.version}-ptime-${version}";
+ 
+   src = fetchurl {
+     url = "http://erratique.ch/software/ptime/releases/ptime-${version}.tbz";
+-    sha256 = "18jimskgnd9izg7kn6zk6sk35adgjm605dkv13plwslbb90kqr44";
++    sha256 = "0z2snhda8bg136xkw2msw6k2dz84vb49p8bgzrxfs8mawdlk0kkg";
+   };
+ 
+   unpackCmd = "tar -xf $curSrc";
