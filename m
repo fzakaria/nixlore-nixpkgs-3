@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_pulseaudio:_11.1_=E2=86=92_12.2?=
-Date: Sun, 29 Jul 2018 19:45:49 +0000
-Message-ID: <43160.c408700930@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jul 2018 19:53:11 +0000
+Message-ID: <43160.c408701396@nixpkgs.nixlore.dev>
 In-Reply-To: <43160@nixpkgs.nixlore.dev>
 References: <43160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43160#issuecomment-408700930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43160#issuecomment-408701396
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43160&attempt_id=d0f115c2-af64-477a-a65e-5b8756e4ea83)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43160&attempt_id=30223ca0-d422-435b-94ab-78f4d472fda9)
 
 Attempted: paprefs, pulseaudio
 
