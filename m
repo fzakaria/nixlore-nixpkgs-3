@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kicad: 4.0.7 -> 5.0.0
-Date: Sun, 29 Jul 2018 12:09:18 +0000
-Message-ID: <44122.rc205971239@nixpkgs.nixlore.dev>
-In-Reply-To: <44122.patch.71b579f9d49e@nixpkgs.nixlore.dev>
-References: <44122@nixpkgs.nixlore.dev> <44122.patch.71b579f9d49e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: 67.0.3396.87 -> 68.0.3440.75 (18.03 backport)
+Date: Sun, 29 Jul 2018 12:46:25 +0000
+Message-ID: <44163.merged.1532868385@nixpkgs.nixlore.dev>
+In-Reply-To: <44163@nixpkgs.nixlore.dev>
+References: <44163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44122#discussion_r205971239
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44163
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-> @@ -1,72 +1,56 @@
-> [...]
->  
->    meta = {
->      description = "Free Software EDA Suite";
->      homepage = http://www.kicad-pcb.org/;
-> -    license = stdenv.lib.licenses.gpl2;
-> -    maintainers = with stdenv.lib.maintainers; [viric];
-> -    platforms = with stdenv.lib.platforms; linux;
-> -    hydraPlatforms = []; # 'output limit exceeded' error on hydra
-
-Was the package size reduced?
+Merged into release-18.03 as 30f7cd981f3c4b88cb77eca96c18b9b8e1ffc3cb.
