@@ -1,31 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] javacard-devkit: init at 2.2.2
-Date: Sun, 29 Jul 2018 08:35:45 +0000
-Message-ID: <44148.c408661165@nixpkgs.nixlore.dev>
-In-Reply-To: <44148@nixpkgs.nixlore.dev>
-References: <44148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix gobject-introspection, and package gnome-builder and dependencies
+Date: Sun, 29 Jul 2018 08:54:13 +0000
+Message-ID: <44187.c408662057@nixpkgs.nixlore.dev>
+In-Reply-To: <44187@nixpkgs.nixlore.dev>
+References: <44187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44148#issuecomment-408661165
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44187#issuecomment-408662057
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44148&attempt_id=4cd121f8-8d92-4b33-b89a-c401370a2d12)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: javacard-devkit
-
-Partial log (click to expand)
+```diff
+$ less $(nix-build -A atk.dev)/share/gir-1.0/Atk-1.0.gir | grep shared
+             shared-library="libatk-1.0.so.0"
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Does not look working to me. We want absolute paths.
