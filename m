@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] lxqt: 0.12.0 -> 0.13.0
-Date: Sun, 29 Jul 2018 18:28:49 +0000
-Message-ID: <40982.c408696216@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jul 2018 18:42:45 +0000
+Message-ID: <40982.c408697148@nixpkgs.nixlore.dev>
 In-Reply-To: <40982@nixpkgs.nixlore.dev>
 References: <40982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40982#issuecomment-408696216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40982#issuecomment-408697148
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40982&attempt_id=236d3fc1-27b9-4363-ac09-e1fdaf3937cd)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40982&attempt_id=e058d303-ccbd-4a53-96ab-596669d85973)
 
 Attempted: lxqt.lxqt-panel, lxqt.lxqt-session, pcmanfm-qt, lxqt.lxqt-config
 
 Partial log (click to expand)
 ```
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/23y90v21d3pdbgjkddnr3fw9bcxbycmj-lxqt-panel-0.13.0/lib  /nix/store/23y90v21d3pdbgjkddnr3fw9bcxbycmj-lxqt-panel-0.13.0/bin
-patching script interpreter paths in /nix/store/23y90v21d3pdbgjkddnr3fw9bcxbycmj-lxqt-panel-0.13.0
-checking for references to /build in /nix/store/23y90v21d3pdbgjkddnr3fw9bcxbycmj-lxqt-panel-0.13.0...
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/h6vkh1r2c19g96ya3kf0sdkz1s24bpj0-lxqt-panel-0.13.0/lib  /nix/store/h6vkh1r2c19g96ya3kf0sdkz1s24bpj0-lxqt-panel-0.13.0/bin
+patching script interpreter paths in /nix/store/h6vkh1r2c19g96ya3kf0sdkz1s24bpj0-lxqt-panel-0.13.0
+checking for references to /build in /nix/store/h6vkh1r2c19g96ya3kf0sdkz1s24bpj0-lxqt-panel-0.13.0...
 postPatchMkspecs
 postPatchMkspecs
-/nix/store/23y90v21d3pdbgjkddnr3fw9bcxbycmj-lxqt-panel-0.13.0
-/nix/store/2yjc747xhw6wvy3yayzj7w4xjjk92alv-lxqt-session-0.13.0
-/nix/store/14n6xy3zspg97rk1qa1kyyn0irxl2r38-pcmanfm-qt-0.13.0
-/nix/store/0z8rf7jav3nl16mrg8nf8bdp6r09w9a7-lxqt-config-0.13.0
+/nix/store/h6vkh1r2c19g96ya3kf0sdkz1s24bpj0-lxqt-panel-0.13.0
+/nix/store/2xmknl1arxlc10ns3xgxi491cqfn6h11-lxqt-session-0.13.0
+/nix/store/h772jnpfi567zgpmfmasqm97g8ds96bv-pcmanfm-qt-0.13.0
+/nix/store/y246m6grswd3g9gpxwkji6nvmlqj9wim-lxqt-config-0.13.0
 ```
