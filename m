@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: init at 1.9.2
-Date: Sun, 29 Jul 2018 17:50:38 +0000
-Message-ID: <44205.c408694017@nixpkgs.nixlore.dev>
-In-Reply-To: <44205@nixpkgs.nixlore.dev>
-References: <44205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm 3.8, 3.9, 4: WIP split out compiler-rt for other versions
+Date: Sun, 29 Jul 2018 17:59:13 +0000
+Message-ID: <44206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44205#issuecomment-408694017
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44206
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44205&attempt_id=9b505a4f-1c31-4744-bf7a-3787bde0d281)
+###### Motivation for this change
 
-Attempted: golangci-lint
+This is good for build parallelism and cross compilation.
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/xprz8dgzi2my2ppvrhpk38s79lisjrm5-golangci-lint-1.9.2-bin
-shrinking /nix/store/xprz8dgzi2my2ppvrhpk38s79lisjrm5-golangci-lint-1.9.2-bin/bin/golangci-lint
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xprz8dgzi2my2ppvrhpk38s79lisjrm5-golangci-lint-1.9.2-bin/bin
-patching script interpreter paths in /nix/store/xprz8dgzi2my2ppvrhpk38s79lisjrm5-golangci-lint-1.9.2-bin
-checking for references to /build in /nix/store/xprz8dgzi2my2ppvrhpk38s79lisjrm5-golangci-lint-1.9.2-bin...
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-/nix/store/xprz8dgzi2my2ppvrhpk38s79lisjrm5-golangci-lint-1.9.2-bin
-```
+6 was already done, 5 is is Darwin's stdenv so holding off to avoid mass
+rebuild, <3.9 is too old for separate compiler-rt.
+
+###### Things done
+
+There are some build failures to track down, however. I'm opening this so others can possibly assist.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44206
+base-commit: 89a89ddfb3665561a3410420634ada773dfea691
