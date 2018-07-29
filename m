@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Upstream sessions
-Date: Sun, 29 Jul 2018 10:41:05 +0000
-Message-ID: <43992.c408667620@nixpkgs.nixlore.dev>
-In-Reply-To: <43992@nixpkgs.nixlore.dev>
-References: <43992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix keymapping.node rpath
+Date: Sun, 29 Jul 2018 12:10:49 +0000
+Message-ID: <44055.merged.1532866249@nixpkgs.nixlore.dev>
+In-Reply-To: <44055@nixpkgs.nixlore.dev>
+References: <44055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43992#issuecomment-408667620
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44055
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I can open a separate PR for the `xsession` split if that's preferable to cherry picking commits?
+Merged into release-18.03 as 84d9355dde72e29f03cbac417138dff22c1c6121.
