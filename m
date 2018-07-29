@@ -1,34 +1,31 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php71: 7.1.19 -> 7.1.20
-Date: Sun, 29 Jul 2018 20:35:59 +0000
-Message-ID: <44211.patch.6e65384bbc76@nixpkgs.nixlore.dev>
-In-Reply-To: <44211@nixpkgs.nixlore.dev>
-References: <44211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-top: init at 0.1.0 -> 0.2.0
+Date: Sun, 29 Jul 2018 20:36:08 +0000
+Message-ID: <44209.c408704123@nixpkgs.nixlore.dev>
+In-Reply-To: <44209@nixpkgs.nixlore.dev>
+References: <44209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44211/commits/6e65384bbc76f41444414dda52e60cd9b973b190
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44209#issuecomment-408704123
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://secure.php.net/ChangeLog-7.php#7.1.20
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44209&attempt_id=ddaeeff5-640e-4983-af53-186308f4844f)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index a77ee4256179..cc50edecf602 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -231,8 +231,8 @@ in {
-   };
- 
-   php71 = generic {
--    version = "7.1.19";
--    sha256 = "1wvhsxzmb78pcr36ginz93iv7rcrxp3p01rb34zxa2h4wdxkxi0k";
-+    version = "7.1.20";
-+    sha256 = "0i8xd6p4zdg8fl6f0j430raanlshsshr3s3jlm72b0gvi1n4f6rs";
-   };
- 
-   php72 = generic {
+Attempted: nix-top
+
+Partial log (click to expand)
+```
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/z5wkm2ssfm20jpkix764km8d4wv1ql7z-nix-top-0.1.0
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z5wkm2ssfm20jpkix764km8d4wv1ql7z-nix-top-0.1.0/bin
+patching script interpreter paths in /nix/store/z5wkm2ssfm20jpkix764km8d4wv1ql7z-nix-top-0.1.0
+/nix/store/z5wkm2ssfm20jpkix764km8d4wv1ql7z-nix-top-0.1.0/bin/.nix-top-wrapped: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/syr8k8mhzi90nmqbz8jsnv0izihrfy6l-ruby-2.4.4/bin/ruby"
+checking for references to /build in /nix/store/z5wkm2ssfm20jpkix764km8d4wv1ql7z-nix-top-0.1.0...
+/nix/store/z5wkm2ssfm20jpkix764km8d4wv1ql7z-nix-top-0.1.0
+```
