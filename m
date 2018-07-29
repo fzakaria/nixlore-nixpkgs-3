@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: use tested version when `doCheckByDefault` is set
-Date: Sun, 29 Jul 2018 19:19:44 +0000
-Message-ID: <43702.merged.1532891984@nixpkgs.nixlore.dev>
-In-Reply-To: <43702@nixpkgs.nixlore.dev>
-References: <43702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyre: 0.0.8 -> 0.0.10
+Date: Sun, 29 Jul 2018 19:22:11 +0000
+Message-ID: <44023.c408699535@nixpkgs.nixlore.dev>
+In-Reply-To: <44023@nixpkgs.nixlore.dev>
+References: <44023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43702
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44023#issuecomment-408699535
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c5f1717a19df96585f0d513fb9907ec01ab23d6b.
+@GrahamcOfBorg build pyre
