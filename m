@@ -1,34 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Replace xcodebuild hacks/patches
-Date: Sun, 29 Jul 2018 16:09:29 +0000
-Message-ID: <44199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequeler: 0.5.5 -> 0.5.9
+Date: Sun, 29 Jul 2018 16:10:22 +0000
+Message-ID: <44198.r141352579@nixpkgs.nixlore.dev>
+In-Reply-To: <44198@nixpkgs.nixlore.dev>
+References: <44198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44199
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44198#pullrequestreview-141352579
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-The xcbuild stuff is now at a place where it can pretty easily act as a drop in replacement for xcodebuild. There are still a number of packages that have hacks around the missing xcodebuild, we can now remove those and replace them with:
-
-```
-nativeBuildInputs = [ xcodebuild ];
-```
-
-## Packages
-### Packages using /usr/bin/xcodebuild
-
-- [ ] chuck
-- [ ] macvim
-- [ ] nodePackages.ios-deploy
-
-### Other packages needing xc* commands
-- [ ] qt5 base
-- [ ] v8
-- [ ] nodejs
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44199
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
