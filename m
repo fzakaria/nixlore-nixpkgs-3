@@ -1,22 +1,15 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] parity: 1.10.8 -> 1.11.8; parity-beta: init at 2.0.1
-Date: Sun, 29 Jul 2018 19:41:23 +0000
-Message-ID: <44170.rc205984923@nixpkgs.nixlore.dev>
-In-Reply-To: <44170.rc205969998@nixpkgs.nixlore.dev>
-References: <44170@nixpkgs.nixlore.dev> <44170.rc205969998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine{Unstable,Staging,-mono,tricks}: update to latest version
+Date: Sun, 29 Jul 2018 20:01:09 +0000
+Message-ID: <44119.merged.1532894469@nixpkgs.nixlore.dev>
+In-Reply-To: <44119@nixpkgs.nixlore.dev>
+References: <44119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44170#discussion_r205984923
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44119
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
-> @@ -86,6 +86,7 @@ rec {
->    };
->  
->    parity = callPackage ./parity { };
-> +  parity-beta = callPackage ./parity/beta.nix { };
-
-Yes, I'll update beta according to paritytech release policy in the same time as stable release.
+Merged into master as ab19473a2176b1a1d63e448e121a9389731dfd63.
