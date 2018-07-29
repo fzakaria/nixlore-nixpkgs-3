@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nginx modules
-Date: Sun, 29 Jul 2018 11:55:42 +0000
-Message-ID: <44161.c408671306@nixpkgs.nixlore.dev>
-In-Reply-To: <44161@nixpkgs.nixlore.dev>
-References: <44161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix darwin build on hydra
+Date: Sun, 29 Jul 2018 11:56:02 +0000
+Message-ID: <44181.c408671315@nixpkgs.nixlore.dev>
+In-Reply-To: <44181@nixpkgs.nixlore.dev>
+References: <44181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44161#issuecomment-408671306
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44181#issuecomment-408671315
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix commit.
+Found out I misunderstood the purpose of the absolute paths in `CROSSTOOL`, they're just defaults. Also found out about `BAZEL_USE_CPP_ONLY_TOOLCHAIN` which disables the whole xcode locator part.
