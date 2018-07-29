@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages: bigstringaf init; angstrom update; httpaf init
-Date: Sun, 29 Jul 2018 07:47:22 +0000
-Message-ID: <43958.merged.1532850442@nixpkgs.nixlore.dev>
-In-Reply-To: <43958@nixpkgs.nixlore.dev>
-References: <43958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: patch for CVE-2018-10360
+Date: Sun, 29 Jul 2018 08:07:28 +0000
+Message-ID: <43856.c408659706@nixpkgs.nixlore.dev>
+In-Reply-To: <43856@nixpkgs.nixlore.dev>
+References: <43856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43958
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43856#issuecomment-408659706
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1747b29a4ce7c757bf8388fed6f7e492b954171c.
+Should this be backported? Note the version in stable is 5.32.
