@@ -1,33 +1,38 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet-sdk: 2.0.3 -> 2.1.302
-Date: Sun, 29 Jul 2018 15:18:04 +0000
-Message-ID: <44195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnet-sdk: 2.0.3 -> 2.1.302
+Date: Sun, 29 Jul 2018 15:18:05 +0000
+Message-ID: <44195.patch.2da2e626e5d0@nixpkgs.nixlore.dev>
+In-Reply-To: <44195@nixpkgs.nixlore.dev>
+References: <44195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44195/commits/2da2e626e5d03c773d2424655c4f65eac82462bd
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New minor release has been available for a while already.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/dotnet/sdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44195
-base-commit: 3390678545a61b2e1b19def40748044d12cfaa91
+diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+index f16be1b28225..50057f91e804 100644
+--- a/pkgs/development/compilers/dotnet/sdk/default.nix
++++ b/pkgs/development/compilers/dotnet/sdk/default.nix
+@@ -12,12 +12,12 @@ let
+   rpath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc libunwind libuuid icu openssl zlib curl ];
+ in
+   stdenv.mkDerivation rec {
+-    version = "2.0.3";
++    version = "2.1.302";
+     name = "dotnet-sdk-${version}";
+ 
+     src = fetchurl {
+-      url = "https://dotnetcli.azureedge.net/dotnet/Sdk/2.0.3-servicing-007037/dotnet-sdk-2.0.3-servicing-007037-linux-x64.tar.gz";
+-      sha256 = "0kqk1f0vfdfyb9mp7d4y83airkxyixmxb7lrx0h0hym2a9661ch8";
++      url = "https://dotnetcli.azureedge.net/dotnet/Sdk/${version}/dotnet-sdk-${version}-linux-x64.tar.gz";
++      sha256 = "1a8z9q69cd9a33j7fr7907abm5z4qiivw5k379cgsjmmvxwyvjia";
+     };
+ 
+     unpackPhase = "tar xvzf $src";
