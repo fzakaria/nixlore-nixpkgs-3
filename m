@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [wip] haskell: add core libraries logic to remove need for global package db
-Date: Sat, 28 Jul 2018 23:08:53 +0000
-Message-ID: <43300.c408640513@nixpkgs.nixlore.dev>
-In-Reply-To: <43300@nixpkgs.nixlore.dev>
-References: <43300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libphonenumber: init at 8.9.9
+Date: Sun, 29 Jul 2018 19:01:57 +0000
+Message-ID: <43397.rc205983907@nixpkgs.nixlore.dev>
+In-Reply-To: <43397.patch.eca17c4a7f36@nixpkgs.nixlore.dev>
+References: <43397@nixpkgs.nixlore.dev> <43397.patch.eca17c4a7f36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43300#issuecomment-408640513
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43397#discussion_r205983907
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I honestly have no idea how to fix the ```unknown package: rts```. Any debugging points to it being some sort of Cabal thing. I filed an issue here: https://github.com/haskell/cabal/issues/5445. Does anyone else have experience with using ```-no-global-package-db```?
+> diff --git a/pkgs/development/libraries/libphonenumber/default.nix b/pkgs/development/libraries/libphonenumber/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  name = "phonenumber-${version}";
+> +  inherit version;
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/googlei18n/libphonenumber/archive/v${version}.tar.gz";
+> +    sha256 = "1m2z5hk2yg99sqi70wf26biprhppklwxwyk0g717c1x6yybch13g";
+> +  };
+
+Use `fetchFromGitHub` instead.
