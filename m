@@ -1,15 +1,32 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-derivation: install all outputs
-Date: Sun, 29 Jul 2018 18:11:42 +0000
-Message-ID: <44168.c408695217@nixpkgs.nixlore.dev>
-In-Reply-To: <44168@nixpkgs.nixlore.dev>
-References: <44168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] capitaine-cursors: init at r2.1
+Date: Sun, 29 Jul 2018 18:28:13 +0000
+Message-ID: <44208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44168#issuecomment-408695217
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44208
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we need to do this without any changes to nix-env we could perhaps retcon `outputsToInstall` to make it only apply to nix-env (i.e. replace all other usages of that in nixpkgs with say, `propagatedUserEnvPackages` except the one in mk-derivation that sets it). But https://github.com/NixOS/nixpkgs/pull/44168#issuecomment-408596701 is still more preferable.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44208
+base-commit: 78a988b9746ff8e581a108e68c888e84856274b2
