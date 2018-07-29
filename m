@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt: 0.12.0 -> 0.13.0 [WIP]
-Date: Sun, 29 Jul 2018 18:45:02 +0000
-Message-ID: <40899.closed.1532889902@nixpkgs.nixlore.dev>
-In-Reply-To: <40899@nixpkgs.nixlore.dev>
-References: <40899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: 2017 -> 2017-final
+Date: Sun, 29 Jul 2018 21:59:45 +0000
+Message-ID: <40826.c408708896@nixpkgs.nixlore.dev>
+In-Reply-To: <40826@nixpkgs.nixlore.dev>
+References: <40826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40899
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40826#issuecomment-408708896
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ping! It'd be great to get this (if not 2018!) in before 18.09!
