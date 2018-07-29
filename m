@@ -1,15 +1,34 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 10.6.0 -> 10.7.0
-Date: Sun, 29 Jul 2018 08:03:34 +0000
-Message-ID: <44153.c408659513@nixpkgs.nixlore.dev>
-In-Reply-To: <44153@nixpkgs.nixlore.dev>
-References: <44153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexget: 2.14.5 -> 2.14.9
+Date: Sun, 29 Jul 2018 08:04:20 +0000
+Message-ID: <44189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44153#issuecomment-408659513
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44189
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build succeeds here on NixOS as well, and the outputs work. (applied onto e46e7f44c22fcf328d62c10152926852e6e4b896)
+###### Motivation for this change
+
+Update Flexget
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44189
+base-commit: 1747b29a4ce7c757bf8388fed6f7e492b954171c
