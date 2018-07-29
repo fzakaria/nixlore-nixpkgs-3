@@ -1,34 +1,31 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "AmineChikhaoui" <amine.chikhaoui91@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsemanage: fix bad meta.outputsToInstall (same as 57b9719e4cf601c617f02f59365e7218eefb9b0f)
-Date: Sun, 29 Jul 2018 21:30:50 +0000
-Message-ID: <44212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] same as 57b9719e4cf601c617f02f59365e7218eefb9b0f. libsemanage: fix bad meta.outputsToInstall
+Date: Sun, 29 Jul 2018 21:30:51 +0000
+Message-ID: <44212.patch.5659d6949cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <44212@nixpkgs.nixlore.dev>
+References: <44212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44212/commits/5659d6949cbdc517c37aab2e4d0956bcd91a814b
 X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libsemanage: fix bad meta.outputsToInstall
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/libsemanage/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44212
-base-commit: cd4fcf85b05af600715fe065643de2c3b2382750
+diff --git a/pkgs/os-specific/linux/libsemanage/default.nix b/pkgs/os-specific/linux/libsemanage/default.nix
+index 1664a2afac5e..59f5f11d0769 100644
+--- a/pkgs/os-specific/linux/libsemanage/default.nix
++++ b/pkgs/os-specific/linux/libsemanage/default.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   installTargets = [ "install" ] ++ optionals enablePython [ "install-pywrap" ];
+ 
+-  meta = libsepol.meta // {
++  meta = removeAttrs libsepol.meta ["outputsToInstall"] // {
+     description = "Policy management tools for SELinux";
+     license = stdenv.lib.licenses.lgpl21;
+   };
