@@ -1,38 +1,31 @@
-From: "Russell O'Connor" <roconnor@theorem.ca>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bitcoin: 0.16.1 -> 0.16.2
-Date: Mon, 30 Jul 2018 03:03:51 +0000
-Message-ID: <44214.patch.75d567e8a508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update Bitcoin and its MiniUPnPc dependency
+Date: Mon, 30 Jul 2018 03:41:56 +0000
+Message-ID: <44214.c408738165@nixpkgs.nixlore.dev>
 In-Reply-To: <44214@nixpkgs.nixlore.dev>
 References: <44214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44214/commits/75d567e8a5089540cb88adc55490f909c03ad372
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44214#issuecomment-408738165
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/bitcoin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44214&attempt_id=de0c094d-2a58-47f8-8ee4-3530e7b18159)
 
-diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
-index 25f223d57441..24bc3875dd5e 100644
---- a/pkgs/applications/altcoins/bitcoin.nix
-+++ b/pkgs/applications/altcoins/bitcoin.nix
-@@ -5,13 +5,13 @@
- with stdenv.lib;
- stdenv.mkDerivation rec{
-   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-" + version;
--  version = "0.16.1";
-+  version = "0.16.2";
- 
-   src = fetchurl {
-     urls = [ "https://bitcoincore.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
-              "https://bitcoin.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
-            ];
--    sha256 = "1zkqp93yircd3pbxczxfnibkpq0sgcv5r7wg6d196b9pwgr9zd39";
-+    sha256 = "1n07qykx5hc0ph8fwn7hfrbsrjv19fdzvs5h0nysq4wfgn5wa40r";
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+Attempted: bitcoin, miniupnpc_2
+
+Partial log (click to expand)
+```
+shrinking /nix/store/8xmyqlfb9c90nd6xk9yb8zmh87vwspci-bitcoin-0.16.2/bin/bitcoind
+shrinking /nix/store/8xmyqlfb9c90nd6xk9yb8zmh87vwspci-bitcoin-0.16.2/bin/bitcoin-tx
+gzipping man pages under /nix/store/8xmyqlfb9c90nd6xk9yb8zmh87vwspci-bitcoin-0.16.2/share/man/
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8xmyqlfb9c90nd6xk9yb8zmh87vwspci-bitcoin-0.16.2/lib  /nix/store/8xmyqlfb9c90nd6xk9yb8zmh87vwspci-bitcoin-0.16.2/bin
+patching script interpreter paths in /nix/store/8xmyqlfb9c90nd6xk9yb8zmh87vwspci-bitcoin-0.16.2
+checking for references to /build in /nix/store/8xmyqlfb9c90nd6xk9yb8zmh87vwspci-bitcoin-0.16.2...
+postPatchMkspecs
+/nix/store/8xmyqlfb9c90nd6xk9yb8zmh87vwspci-bitcoin-0.16.2
+/nix/store/5zx8dghhhg3yy0i25wjc8dzji6c1s8dj-miniupnpc-2.0.20180203
+```
