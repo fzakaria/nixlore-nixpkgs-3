@@ -1,24 +1,34 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update Bitcoin and its MiniUPnPc dependency
-Date: Mon, 30 Jul 2018 15:56:26 +0000
-Message-ID: <44214.rc206224882@nixpkgs.nixlore.dev>
-In-Reply-To: <44214.rc206014852@nixpkgs.nixlore.dev>
-References: <44214@nixpkgs.nixlore.dev> <44214.rc206014852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkd: add missing options
+Date: Mon, 30 Jul 2018 16:17:54 +0000
+Message-ID: <44233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44214#discussion_r206224882
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44233
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/miniupnpc/default.nix b/pkgs/tools/networking/miniupnpc/default.nix
-> @@ -27,8 +27,8 @@ let
->      };
->  in {
->    miniupnpc_2 = generic {
-> -    version = "2.0.20171212";
-> -    sha256 = "0za7pr6hrr3ajkifirhhxfn3hlhl06f622g8hnj5h8y18sp3bwff";
-> +    version = "2.0.20180203";
+###### Motivation for this change
 
-Right, I should have written about this.  I'm being somewhat conservative here.  This isn't the latest version of miniupnpc; however it is the version of miniupnpc that Bitcoin Core currently ships with (see https://github.com/bitcoin/bitcoin/blob/master/doc/dependencies.md).  I'm not opposed to moving to the latest, but this was the minimum version bump that is needed to bring it inline with what Bitcoin Core is using.
+The networkd module misses quite a few options which I'd like to use.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44233
+base-commit: a5cffb9ec86672d0486c3243556caeb1373f83fa
