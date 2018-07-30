@@ -1,29 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr: enable on 32bit x86
-Date: Mon, 30 Jul 2018 12:49:22 +0000
-Message-ID: <44229.rc206120026@nixpkgs.nixlore.dev>
-In-Reply-To: <44229.rc206117542@nixpkgs.nixlore.dev>
-References: <44229@nixpkgs.nixlore.dev> <44229.rc206117542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unixODBCDrivers.msodbcsql17: init at 17.2.0.1
+Date: Mon, 30 Jul 2018 12:49:57 +0000
+Message-ID: <44140.rc206120161@nixpkgs.nixlore.dev>
+In-Reply-To: <44140.patch.c3be53203f7f@nixpkgs.nixlore.dev>
+References: <44140@nixpkgs.nixlore.dev> <44140.patch.c3be53203f7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44229#discussion_r206120026
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44140#discussion_r206120161
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
-> @@ -51,6 +51,6 @@ stdenv.mkDerivation rec {
->  
->      license = "custom";
->      maintainers = with stdenv.lib.maintainers; [ pierron thoughtpolice ];
-> -    platforms = ["x86_64-linux"];
-> +    platforms = stdenv.lib.platforms.x86;
+> diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
+> @@ -119,4 +119,46 @@
+> [...]
+> +    installPhase = ''
+> +      mkdir -p $out
+> +      mkdir -p $out/libshim
+> +      ln -s ${lib.makeLibraryPath [openssl]}/libssl.so.1.0.0 $out/libshim/libssl.so.1.0.2
+> +      ln -s ${lib.makeLibraryPath [openssl]}/libcrypto.so.1.0.0 $out/libshim/libcrypto.so.1.0.2
+> +      cp -r opt/microsoft/msodbcsql${versionMajor}/lib64 opt/microsoft/msodbcsql${versionMajor}/share $out/
+> +      patchelf --set-rpath ${lib.makeLibraryPath [ openssl unixODBC kerberos curl libuuid stdenv.cc.cc]}:$out/libshim \
+> +        $out/lib64/libmsodbcsql-${versionMajor}.${versionMinor}.so.${versionAdditional}
 
-Hmm.
-
-*looks*
-
-hahaha: from the 5.1.0 release notes:
-
-> No 32-bit release packages included because my 32-bit VM broke. Let's see if anyone complains.
+Have you tried `autoPatchelfHook`? It might simplify future maintenance of this package: https://github.com/NixOS/nixpkgs/commit/ea5787ad5291ee1c131326cb9c9fec03d359edff
