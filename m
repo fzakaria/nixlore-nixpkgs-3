@@ -1,23 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Restic fixes: pruning, process substitution
-Date: Mon, 30 Jul 2018 09:26:17 +0000
-Message-ID: <44203.rc206067145@nixpkgs.nixlore.dev>
-In-Reply-To: <44203.rc205983927@nixpkgs.nixlore.dev>
-References: <44203@nixpkgs.nixlore.dev> <44203.rc205983927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 13.04 -> 13.05
+Date: Mon, 30 Jul 2018 09:27:31 +0000
+Message-ID: <44112.merged.1532942851@nixpkgs.nixlore.dev>
+In-Reply-To: <44112@nixpkgs.nixlore.dev>
+References: <44112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44203#discussion_r206067145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44112
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -132,7 +151,7 @@ with lib;
->            restartIfChanged = false;
->            serviceConfig = {
->              Type = "oneshot";
-> -            ExecStart = "${resticCmd} backup ${concatStringsSep " " backup.extraBackupArgs} ${concatStringsSep " " backup.paths}";
-> +            ExecStart = [ "${pkgs.bash}/bin/bash -c '${resticCmd} backup ${concatStringsSep " " backup.extraBackupArgs} ${concatStringsSep " " backup.paths}'" ] ++ pruneCmd;
-
-This could be also formalized with `preHook` and `postCreate` like the borg module does.
+Merged into master as 9250c264d82388ebab00015527e349177f700616.
