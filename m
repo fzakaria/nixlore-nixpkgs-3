@@ -1,32 +1,38 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skopeo: 0.1.30 -> 0.1.31
-Date: Mon, 30 Jul 2018 08:15:17 +0000
-Message-ID: <44222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skopeo: 0.1.30 -> 0.1.31
+Date: Mon, 30 Jul 2018 08:15:18 +0000
+Message-ID: <44222.patch.34a10d65a17c@nixpkgs.nixlore.dev>
+In-Reply-To: <44222@nixpkgs.nixlore.dev>
+References: <44222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44222/commits/34a10d65a17c323e5dc0fba73b6e4263c8a4a309
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/skopeo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44222
-base-commit: 408bd2b80ed198004311c9bb638e776dafffa908
+diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+index dc157b672530..85c4f39b87a0 100644
+--- a/pkgs/development/tools/skopeo/default.nix
++++ b/pkgs/development/tools/skopeo/default.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
+ 
+ let
+-  version = "0.1.30";
++  version = "0.1.31";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "projectatomic";
+     repo = "skopeo";
+-    sha256 = "10lpiiki7mlhrp4bid40wys3lch7fars1whxsa5gy0frfgp89ghn";
++    sha256 = "02z46wxhms8yph03ksl7i4hbqy15v3y1r43js9dxn0a45vxkm7lb";
+   };
+ 
+   defaultPolicyFile = runCommand "skopeo-default-policy.json" {} "cp ${src}/default-policy.json $out";
