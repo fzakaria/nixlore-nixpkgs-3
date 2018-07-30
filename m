@@ -1,31 +1,165 @@
 From: "Jamey Sharp" <jamey@minilop.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] gnome-builder: split devdoc to a separate output
-Date: Mon, 30 Jul 2018 05:26:45 +0000
-Message-ID: <44217.patch.e0180052a740@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] gnome-builder: remove no-longer-used patches
+Date: Mon, 30 Jul 2018 05:26:46 +0000
+Message-ID: <44217.patch.4ab66373f072@nixpkgs.nixlore.dev>
 In-Reply-To: <44217@nixpkgs.nixlore.dev>
 References: <44217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217/commits/e0180052a7403e385b4307386bbed1bcbaf3afec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217/commits/4ab66373f0727353b05f81f12a189a82c9ebf3a5
 X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Whoops!
 ---
- pkgs/applications/editors/gnome-builder/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ...ibide-s-install_dir-an-absolute-path.patch | 29 --------
+ ...gers-to-specify-the-Python-libprefix.patch | 70 -------------------
+ ...stree-1-dependency-to-flatpak-plugin.patch | 24 -------
+ 3 files changed, 123 deletions(-)
+ delete mode 100644 pkgs/applications/editors/gnome-builder/0001-Make-libide-s-install_dir-an-absolute-path.patch
+ delete mode 100644 pkgs/applications/editors/gnome-builder/0002-Allow-packagers-to-specify-the-Python-libprefix.patch
+ delete mode 100644 pkgs/applications/editors/gnome-builder/0003-Add-missing-ostree-1-dependency-to-flatpak-plugin.patch
 
-diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-index 4adcc3b3dfec..2203fb0d6996 100644
---- a/pkgs/applications/editors/gnome-builder/default.nix
-+++ b/pkgs/applications/editors/gnome-builder/default.nix
-@@ -78,7 +78,7 @@ in stdenv.mkDerivation {
-     webkitgtk
-   ];
- 
--  outputDevdoc = "out";
-+  outputs = [ "out" "devdoc" ];
- 
-   prePatch = ''
-     patchShebangs build-aux/meson/post_install.py
+diff --git a/pkgs/applications/editors/gnome-builder/0001-Make-libide-s-install_dir-an-absolute-path.patch b/pkgs/applications/editors/gnome-builder/0001-Make-libide-s-install_dir-an-absolute-path.patch
+deleted file mode 100644
+index 96192416c5ac..000000000000
+--- a/pkgs/applications/editors/gnome-builder/0001-Make-libide-s-install_dir-an-absolute-path.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-From 6d2edb1635465dc226bc7e05fd33c9ee456e2430 Mon Sep 17 00:00:00 2001
+-From: Jamey Sharp <jamey@minilop.net>
+-Date: Mon, 30 Jul 2018 13:26:28 -0700
+-Subject: [PATCH 1/3] Make libide's install_dir an absolute path.
+-
+-As far as I know, this change should be a no-op on all systems where
+-Builder works today. However, it is necessary for getting the correct
+-shared-library path into generated .gir and typelib files when building
+-on Nix, so I'm hoping this is an acceptable change for upstream.
+----
+- src/libide/meson.build | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/src/libide/meson.build b/src/libide/meson.build
+-index e0643eda4..e27e0e43a 100644
+---- a/src/libide/meson.build
+-+++ b/src/libide/meson.build
+-@@ -229,7 +229,7 @@ libide = shared_library('ide-' + libide_api_version,
+-   dependencies: libide_deps,
+-         c_args: libide_args,
+-        install: true,
+--   install_dir: pkglibdir,
+-+   install_dir: pkglibdir_abs,
+-  install_rpath: pkglibdir_abs,
+- )
+- 
+--- 
+-2.16.4
+-
+diff --git a/pkgs/applications/editors/gnome-builder/0002-Allow-packagers-to-specify-the-Python-libprefix.patch b/pkgs/applications/editors/gnome-builder/0002-Allow-packagers-to-specify-the-Python-libprefix.patch
+deleted file mode 100644
+index f0414de873f3..000000000000
+--- a/pkgs/applications/editors/gnome-builder/0002-Allow-packagers-to-specify-the-Python-libprefix.patch
++++ /dev/null
+@@ -1,70 +0,0 @@
+-From 4c5d544772920c774e99388ca4e8457f0c0a4ba4 Mon Sep 17 00:00:00 2001
+-From: Jamey Sharp <jamey@minilop.net>
+-Date: Mon, 30 Jul 2018 13:30:15 -0700
+-Subject: [PATCH 2/3] Allow packagers to specify the Python libprefix.
+-
+-When packaging for Nix, the directory that pygobject finds its overrides
+-in is not writable. It'll usually look something like this, and can only
+-contain files built by the pygobject package itself:
+-
+-/nix/store/58qam3zgdcvvsz4g081pp98kg9i5v7rb-python3.6-pygobject-3.26.1/lib/python3.6/site-packages/gi/overrides
+-
+-This makes Builder's pygobject_override_dir heuristic fail, because
+-Builder's libdir is not a prefix of pygobject's libdir.
+-
+-Fortunately, what Builder actually needs is for its overrides to be on
+-the Python import path when it runs, and that's easier to arrange. We
+-just need to be sure that Ide.py gets installed to
+-
+-<libdir>/python<version>/site-packages/gi/overrides
+-
+-So this patch allows packagers to optionally specify the
+-"python<version>" portion of the path, and just constructs the rest of
+-the path using Builder's libdir.
+-
+-The existing auto-detection code is still used unless the
+--Dpython_libprefix option is explicitly specified to override it.
+----
+- meson_options.txt      | 2 ++
+- src/libide/meson.build | 5 +++++
+- 2 files changed, 7 insertions(+)
+-
+-diff --git a/meson_options.txt b/meson_options.txt
+-index 1ee96f23e..ca94bcd62 100644
+---- a/meson_options.txt
+-+++ b/meson_options.txt
+-@@ -19,6 +19,8 @@ option('with_docs', type: 'boolean', value: false)
+- 
+- option('ctags_path', type: 'string', value: '')
+- 
+-+option('python_libprefix', type: 'string')
+-+
+- # Plugins
+- # Ideally we want many of these to be defined in the plugin dir:
+- #   https://github.com/mesonbuild/meson/issues/707
+-diff --git a/src/libide/meson.build b/src/libide/meson.build
+-index e27e0e43a..b245c855a 100644
+---- a/src/libide/meson.build
+-+++ b/src/libide/meson.build
+-@@ -164,6 +164,10 @@ if get_option('with_editorconfig')
+- endif
+- 
+- # We want to find the subdirectory to install our override into:
+-+python_libprefix = get_option('python_libprefix')
+-+if python_libprefix != ''
+-+  pygobject_override_dir = join_paths(get_option('libdir'), python_libprefix, 'site-packages', 'gi', 'overrides')
+-+else
+- python3 = find_program('python3')
+- 
+- get_overridedir = '''
+-@@ -193,6 +197,7 @@ if ret.returncode() != 0
+- else
+-   pygobject_override_dir = join_paths(get_option('libdir'), ret.stdout().strip())
+- endif
+-+endif
+- 
+- install_data('Ide.py', install_dir: pygobject_override_dir)
+- 
+--- 
+-2.16.4
+-
+diff --git a/pkgs/applications/editors/gnome-builder/0003-Add-missing-ostree-1-dependency-to-flatpak-plugin.patch b/pkgs/applications/editors/gnome-builder/0003-Add-missing-ostree-1-dependency-to-flatpak-plugin.patch
+deleted file mode 100644
+index 05f3e6743459..000000000000
+--- a/pkgs/applications/editors/gnome-builder/0003-Add-missing-ostree-1-dependency-to-flatpak-plugin.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-From 8d4d251bb613feb2c4aad3d9aef77d9691c0a882 Mon Sep 17 00:00:00 2001
+-From: Jamey Sharp <jamey@minilop.net>
+-Date: Mon, 30 Jul 2018 15:22:30 -0700
+-Subject: [PATCH 3/3] Add missing ostree-1 dependency to flatpak plugin
+-
+----
+- src/plugins/flatpak/meson.build | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/src/plugins/flatpak/meson.build b/src/plugins/flatpak/meson.build
+-index 657f7939b..28982bb74 100644
+---- a/src/plugins/flatpak/meson.build
+-+++ b/src/plugins/flatpak/meson.build
+-@@ -52,6 +52,7 @@ flatpak_sources = [
+- 
+- gnome_builder_plugins_deps += [
+-   dependency('flatpak', version: '>= 0.8.0'),
+-+  dependency('ostree-1'),
+-   dependency('libsoup-2.4', version: '>= 2.52.0'),
+-   libgit_dep,
+- ]
+--- 
+-2.16.4
+-
