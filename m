@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skopeo: 0.1.30 -> 0.1.31
-Date: Mon, 30 Jul 2018 08:30:50 +0000
-Message-ID: <44222.c408787720@nixpkgs.nixlore.dev>
-In-Reply-To: <44222@nixpkgs.nixlore.dev>
-References: <44222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] javacard-devkit: init at 2.2.2
+Date: Mon, 30 Jul 2018 08:44:29 +0000
+Message-ID: <44148.rc206054996@nixpkgs.nixlore.dev>
+In-Reply-To: <44148.rc205969979@nixpkgs.nixlore.dev>
+References: <44148@nixpkgs.nixlore.dev> <44148.rc205969979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44222#issuecomment-408787720
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44148#discussion_r206054996
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44222&attempt_id=a00b7c51-76b5-4a5b-9417-d42935dc0366)
+> diff --git a/pkgs/development/compilers/javacard-devkit/default.nix b/pkgs/development/compilers/javacard-devkit/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    unzip $src
+> +
+> +    cd "java_card_kit-${underscoreVersion}"
+> +    unzip "java_card_kit-${underscoreVersion}-rr-bin-linux-do.zip"
+> +
+> +    chmod +x bin/{apdutool,capdump,capgen,converter,cref,exp2text,jcwde,scriptgen,verifycap,verifyexp,verifyrev}
+> +    chmod u+w bin/cref
+> +    patchelf --set-interpreter "$(cat "$NIX_CC/nix-support/dynamic-linker")" bin/cref
 
-Attempted: skopeo
+I don't know where that's used either…
 
-Partial log (click to expand)
-```
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7pxhi26aa4ghpkf5vhknas1biqks9l9d-skopeo-0.1.31-bin/bin
-patching script interpreter paths in /nix/store/7pxhi26aa4ghpkf5vhknas1biqks9l9d-skopeo-0.1.31-bin
-checking for references to /build in /nix/store/7pxhi26aa4ghpkf5vhknas1biqks9l9d-skopeo-0.1.31-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/f961gxbj4zmcz0a2sya9zi8h1d6scaia-skopeo-0.1.31-man
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/f961gxbj4zmcz0a2sya9zi8h1d6scaia-skopeo-0.1.31-man
-checking for references to /build in /nix/store/f961gxbj4zmcz0a2sya9zi8h1d6scaia-skopeo-0.1.31-man...
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-/nix/store/7pxhi26aa4ghpkf5vhknas1biqks9l9d-skopeo-0.1.31-bin
-```
+Good catch for noticing it needs `libpcsclite.so`! it also appears to need `libnsl.so.1` and `libc.so.6`. However, for some reason I can't understand, adding `glibc` to the `buildInputs` doesn't appear to make `autoPatchelfHook` auto-correct it. I've now tried quite a number of variations of it, so if you have any idea about what's going wrong…
+
+(the fact that `libnsl-1.1.0` appears to package `libnsl.so.2.0.0` and the fact I'm not even sure it is used somewhere are probably just as important reasons for my decision to ragequit this issue after a few hours, though :°)
