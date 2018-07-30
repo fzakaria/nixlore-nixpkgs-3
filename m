@@ -1,44 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hplipWithPlugin: ppdc not found
-Date: Mon, 30 Jul 2018 12:42:46 +0000
-Message-ID: <44230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.1.3 -> 5.1.4
+Date: Mon, 30 Jul 2018 12:42:55 +0000
+Message-ID: <44231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44230
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44231
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I expect all of these to not return "No such file or directory" and I expect the "bad interpreter" to be patched.
+###### Motivation for this change
 
-I think it still "works", but compilation output should be clean such that when debugging something in the future there is not first a mess of other warnings to go through.
+ * [Updates dbeaver 5.1.4](https://dbeaver.io/2018/07/29/dbeaver-5-1-4/).
 
-Multiple issues:
-```
-ppdc: Unable to find include file "<font.defs>" on line 261 of prnt/drv/hpcups.drv.
-gzip: ppd/hpcups/*.ppd: No such file or directory
-ppdc: Unable to find include file "<font.defs>" on line 60 of prnt/drv/hpijs.drv.
-gzip: ppd/hpijs/*.ppd: No such file or directory
-./createPPD.sh: ./hpijs-drv: /usr/bin/perl: bad interpreter: No such file or directory
-./configure: line 16070: test: too many arguments
-```
-### Steps to reproduce
-```
-  services.printing = {
-      enable = true;
-      drivers = [ pkgs.hplipWithPlugin ];
-  };
-```
-## Technical details
+###### Things done
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.55, NixOS, 18.03.git.6115f47 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44230
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44231
+base-commit: 0349f796f2fc94cba2e04ea442ee29f7b3f8127c
