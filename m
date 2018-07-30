@@ -1,46 +1,33 @@
-From: "d3rped" <derped@c3d2.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Added optional lcms2 support to mpv.
-Date: Mon, 30 Jul 2018 19:27:08 +0000
-Message-ID: <44243.patch.4afacff73d1a@nixpkgs.nixlore.dev>
-In-Reply-To: <44243@nixpkgs.nixlore.dev>
-References: <44243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] package GNOME Builder
+Date: Mon, 30 Jul 2018 19:31:54 +0000
+Message-ID: <44217.c408982860@nixpkgs.nixlore.dev>
+In-Reply-To: <44217@nixpkgs.nixlore.dev>
+References: <44217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44243/commits/4afacff73d1ac72f47637dfe2ad78f88d8a1f027
-X-GitHub-Login: d3rped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217#issuecomment-408982860
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> I finally figured out that I just needed to patch `src/libide/meson.build` to replace `pkglibdir` with `pkglibdir_abs` instead of messing around with changes to the `gobjectIntrospection` package.
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index a6f7f55cad74..d994bd971dc2 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -21,6 +21,7 @@
- , sdl2Support        ? true,  SDL2          ? null
- , alsaSupport        ? true,  alsaLib       ? null
- , screenSaverSupport ? true,  libXScrnSaver ? null
-+, cmsSupport         ? true,  lcms2         ? null
- , vdpauSupport       ? true,  libvdpau      ? null
- , dvdreadSupport     ? true,  libdvdread    ? null
- , dvdnavSupport      ? true,  libdvdnav     ? null
-@@ -53,6 +54,7 @@ assert xvSupport          -> x11Support && available libXv;
- assert sdl2Support        -> available SDL2;
- assert alsaSupport        -> available alsaLib;
- assert screenSaverSupport -> available libXScrnSaver;
-+assert cmsSupport         -> available lcms2;
- assert vdpauSupport       -> available libvdpau;
- assert dvdreadSupport     -> available libdvdread;
- assert dvdnavSupport      -> available libdvdnav;
-@@ -136,6 +138,7 @@ in stdenv.mkDerivation rec {
-     ++ optional pulseSupport       libpulseaudio
-     ++ optional rubberbandSupport  rubberband
-     ++ optional screenSaverSupport libXScrnSaver
-+    ++ optional cmsSupport        lcms2
-     ++ optional vdpauSupport       libvdpau
-     ++ optional speexSupport       speex
-     ++ optional bs2bSupport        libbs2b
+Sounds good.
+
+> This build works okay for me except that Builder seems to carefully clear the environment before running build steps, which is a behavior that I think needs to be patched somehow. I'm not sure how yet.
+
+What do you mean?
+
+> In particular, I'm more fond of my approach of passing the Nix value `python3.libPrefix` (which currently evaluates to "python3.6") in as a Meson config option rather than substituting `python3.sitePackages` into a patch. One advantage is that I think my patch could be accepted upstream, possibly with whitespace changes. Also it doesn't run a Python command whose result it then ignores.
+
+I am all for it if upstream accepts it.
+
+> #33270 also patched all the plugins to use hard-coded paths, which is a very invasive patch, and difficult to verify that it's correct. I see what problem that exists to solve, but I'm wondering if there's an easier way... If that's the best we can do, it's probably not hard to apply that patch to my branch too.
+
+I like to make everything explicit in patches because they make it easier to track changes but I agree that there are downsides. Instead of patch, we could also use something like `gappsWrapperArgs+=(--prefix PATH : "${stdenv.lib.makeBinPath [ meson ninja … ]}")`.
+
+> My suspicion is, though, that upstream Builder should do a better job of handling per-project environment variables, possibly by supporting tools like https://direnv.net/ (or nix-shell directly). Then if you want to use a particular plugin with a particular project, you'd include that plugin's dependencies in your project's environment. That should help keep the closure for Builder be not quite so huge...
+
+We could make the binpath overridable and have a `gnome-builderLight` package that would set it to empty list.
