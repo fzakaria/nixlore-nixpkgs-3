@@ -1,12 +1,12 @@
 From: "eddyb" <eddyb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
-Date: Mon, 30 Jul 2018 07:35:17 +0000
-Message-ID: <27672.rc206037445@nixpkgs.nixlore.dev>
-In-Reply-To: <27672.patch.42f35503b56e@nixpkgs.nixlore.dev>
-References: <27672@nixpkgs.nixlore.dev> <27672.patch.42f35503b56e@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jul 2018 07:36:33 +0000
+Message-ID: <27672.rc206037754@nixpkgs.nixlore.dev>
+In-Reply-To: <27672.rc206037445@nixpkgs.nixlore.dev>
+References: <27672@nixpkgs.nixlore.dev> <27672.rc206037445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#discussion_r206037445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#discussion_r206037754
 X-GitHub-Login: eddyb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        set +u
 > +        export ${outputVar}+="${delimiter}${!inputVar}"
 
-This appears to be setting the variables unconditionally, which broke #6688 (standalone `clang++`). I'm not sure what the exact interactions here are but `nix run nixpkgs.clang` can't find the C++ standard library headers and I've tracked it down to this variable assignment.
+Probably the right fix is to use `${NIX_CXXSTDLIB_COMPILE:-@default_cxx_stdlib_compile@}` instead of `${NIX_CXXSTDLIB_COMPILE-@default_cxx_stdlib_compile@}`, in `cc-wrapper.sh` to treat the empty variable the same way as if it was uninitialized, IIRC.
+
+**EDIT**: opened as #44221.
