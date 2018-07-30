@@ -1,51 +1,69 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] lua*Packages.luaoss: init at 20170903
-Date: Mon, 30 Jul 2018 17:06:40 +0000
-Message-ID: <44235.patch.837a9a467715@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] lua*Packages.compat53: init at 0.7
+Date: Mon, 30 Jul 2018 17:06:41 +0000
+Message-ID: <44235.patch.597a5936d325@nixpkgs.nixlore.dev>
 In-Reply-To: <44235@nixpkgs.nixlore.dev>
 References: <44235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44235/commits/837a9a467715e1fe67d672ae005d7ec1a929885c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44235/commits/597a5936d325ca594f7cf9654d65c4ce03ac0472
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The manual compilation is weird, but there's only a rockspec upstream,
+and I don't know how to use that well inside the nix build.
 ---
- pkgs/top-level/lua-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/top-level/lua-packages.nix | 38 +++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
 diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 3c9e8ba481b2..e7c947ca4d26 100644
+index e7c947ca4d26..42b5a0de08cb 100644
 --- a/pkgs/top-level/lua-packages.nix
 +++ b/pkgs/top-level/lua-packages.nix
-@@ -347,6 +347,28 @@ let
+@@ -72,6 +72,44 @@ let
      };
    };
  
-+  luaossl = buildLuaPackage rec {
-+    name = "luaossl-${version}";
-+    version = "20170903";
++  compat53 = buildLuaPackage rec {
++    version = "0.7";
++    name = "compat53-${version}";
 +
-+    src = fetchurl {
-+      url = "https://www.25thandclement.com/~william/projects/releases/${name}.tgz";
-+      sha256 = "10392bvd0lzyibipblgiss09zlqh3a5zgqg1b9lgbybpqb9cv2k3";
++    src = fetchFromGitHub {
++      owner = "keplerproject";
++      repo = "lua-compat-5.3";
++      rev = "v${version}";
++      sha256 = "02a14nvn7aggg1yikj9h3dcf8aqjbxlws1bfvqbpfxv9d5phnrpz";
 +    };
 +
-+    preConfigure = ''export prefix=$out'';
++    nativeBuildInputs = [ pkgconfig ];
 +
-+    buildInputs = [ openssl ];
++    postConfigure = ''
++      CFLAGS+=" -shared $(pkg-config --libs ${if isLuaJIT then "luajit" else "lua"})"
++    '';
++
++    buildPhase = ''
++      cc lstrlib.c $CFLAGS -o string.so
++      cc ltablib.c $CFLAGS -o table.so
++      cc lutf8lib.c $CFLAGS -o utf8.so
++    '';
++
++    # There's no need to separate *.lua and *.so, I guess?  TODO: conventions?
++    installPhase = ''
++      install -Dt "$out/lib/lua/${lua.luaversion}/compat53" \
++        compat53/*.lua *.so
++    '';
 +
 +    meta = with stdenv.lib; {
-+      description = "Comprehensive binding to OpenSSL for Lua 5.1+";
-+      homepage = "https://www.25thandclement.com/~william/projects/luaossl.html";
++      description = "Compatibility module providing Lua-5.3-style APIs for Lua 5.2 and 5.1";
++      homepage = "https://github.com/keplerproject/lua-compat-5.3";
 +      license = licenses.mit;
 +      maintainers = with maintainers; [ vcunat ];
-+      platforms = platforms.unix;
++      platforms = platforms.all;
 +    };
 +  };
 +
-   luaposix = buildLuaPackage rec {
-     name = "posix-${version}";
-     version = "34.0.4";
+   cqueues = buildLuaPackage rec {
+     name = "cqueues-${version}";
+     version = "20171014";
