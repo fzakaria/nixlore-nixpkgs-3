@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] unixODBCDrivers.msodbcsql17: init at 17.2.0.1
-Date: Mon, 30 Jul 2018 12:49:57 +0000
-Message-ID: <44140.rc206120161@nixpkgs.nixlore.dev>
-In-Reply-To: <44140.patch.c3be53203f7f@nixpkgs.nixlore.dev>
-References: <44140@nixpkgs.nixlore.dev> <44140.patch.c3be53203f7f@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jul 2018 12:50:44 +0000
+Message-ID: <44140.rc206120382@nixpkgs.nixlore.dev>
+In-Reply-To: <44140.rc206120161@nixpkgs.nixlore.dev>
+References: <44140@nixpkgs.nixlore.dev> <44140.rc206120161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44140#discussion_r206120161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44140#discussion_r206120382
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      patchelf --set-rpath ${lib.makeLibraryPath [ openssl unixODBC kerberos curl libuuid stdenv.cc.cc]}:$out/libshim \
 > +        $out/lib64/libmsodbcsql-${versionMajor}.${versionMinor}.so.${versionAdditional}
 
-Have you tried `autoPatchelfHook`? It might simplify future maintenance of this package: https://github.com/NixOS/nixpkgs/commit/ea5787ad5291ee1c131326cb9c9fec03d359edff
+Basically it tries to match libraries from `buildInputs` with required libraries in the package. It automatically handle transitive dependencies which means that the `buildInputs` list get smaller as only direct dependencies needs to be specified.
