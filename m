@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/trivial: add assertMsg and assertMsgOneOf
-Date: Mon, 30 Jul 2018 20:21:18 +0000
-Message-ID: <44136.r141700138@nixpkgs.nixlore.dev>
-In-Reply-To: <44136@nixpkgs.nixlore.dev>
-References: <44136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fluent-logger: init at 0.9.3
+Date: Mon, 30 Jul 2018 20:23:57 +0000
+Message-ID: <44236.rc206308795@nixpkgs.nixlore.dev>
+In-Reply-To: <44236.patch.a32ba6651bdc@nixpkgs.nixlore.dev>
+References: <44236@nixpkgs.nixlore.dev> <44236.patch.a32ba6651bdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136#pullrequestreview-141700138
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44236#discussion_r206308795
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there places where it could be used in nixpkgs?
+> diff --git a/pkgs/development/python-modules/fluent-logger/default.nix b/pkgs/development/python-modules/fluent-logger/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  # Tests fail because absent in package
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "A structured logger for Fluentd (Python)";
+> +    homepage = https://github.com/fluent/fluent-logger-python;
+> +    license = licenses.asl20;
+> +  };
+
+Do you want to add yourself as a maintainer?
