@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 5.5.3 -> 6.1.4
-Date: Mon, 30 Jul 2018 14:29:28 +0000
-Message-ID: <44052.c408883477@nixpkgs.nixlore.dev>
-In-Reply-To: <44052@nixpkgs.nixlore.dev>
-References: <44052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: fix VPN activation through nm-applet
+Date: Mon, 30 Jul 2018 14:38:17 +0000
+Message-ID: <44037.c408886555@nixpkgs.nixlore.dev>
+In-Reply-To: <44037@nixpkgs.nixlore.dev>
+References: <44037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44052#issuecomment-408883477
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44037#issuecomment-408886555
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44052&attempt_id=139b7cc2-e263-4993-b74a-abfc553d4a22)
+Yes, see above comment - I didn't receive any feedback on the upstream issue so far...
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: postman
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I could flip this PR back to just apply the patches as before, but we'll then still need to figure out how to bump networkmanager at a later time...
