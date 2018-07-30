@@ -1,15 +1,15 @@
-From: "snaar" <snaar@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lesspipe: add missing dependency on 'file'
-Date: Mon, 30 Jul 2018 19:12:45 +0000
-Message-ID: <43985.c408977469@nixpkgs.nixlore.dev>
-In-Reply-To: <43985@nixpkgs.nixlore.dev>
-References: <43985@nixpkgs.nixlore.dev>
+Subject: Re: nm-applet: not working in taffybar
+Date: Mon, 30 Jul 2018 19:14:32 +0000
+Message-ID: <43836.c408977989@nixpkgs.nixlore.dev>
+In-Reply-To: <43836@nixpkgs.nixlore.dev>
+References: <43836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43985#issuecomment-408977469
-X-GitHub-Login: snaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43836#issuecomment-408977989
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are the procedures for getting a change into current release branch by the way? I'd like to try it for this change just to see how that works.
+The issue seems to be that the icon will not appear unless the gnome3 is installed and set to be enabled. Does anyone have any idea why this might be happening?
