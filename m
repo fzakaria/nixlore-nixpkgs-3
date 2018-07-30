@@ -1,15 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rr: enable on 32bit x86
-Date: Mon, 30 Jul 2018 13:20:23 +0000
-Message-ID: <44229.merged.1532956823@nixpkgs.nixlore.dev>
-In-Reply-To: <44229@nixpkgs.nixlore.dev>
-References: <44229@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jul 2018 13:21:15 +0000
+Message-ID: <44229.rc206129695@nixpkgs.nixlore.dev>
+In-Reply-To: <44229.rc206117542@nixpkgs.nixlore.dev>
+References: <44229@nixpkgs.nixlore.dev> <44229.rc206117542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44229#discussion_r206129695
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67e2de195a4aa0a50ffb1e1ba0b4fb531dca67dc.
+> diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+> @@ -51,6 +51,6 @@ stdenv.mkDerivation rec {
+>  
+>      license = "custom";
+>      maintainers = with stdenv.lib.maintainers; [ pierron thoughtpolice ];
+> -    platforms = ["x86_64-linux"];
+> +    platforms = stdenv.lib.platforms.x86;
+
+This will probably bit-rot over time, but then hopefully nobody will care about 32-bit.
