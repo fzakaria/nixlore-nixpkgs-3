@@ -1,15 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq fix darwin build
-Date: Mon, 30 Jul 2018 12:39:23 +0000
-Message-ID: <44228.c408849080@nixpkgs.nixlore.dev>
-In-Reply-To: <44228@nixpkgs.nixlore.dev>
-References: <44228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rr: enable on 32bit x86
+Date: Mon, 30 Jul 2018 12:40:54 +0000
+Message-ID: <44229.rc206117542@nixpkgs.nixlore.dev>
+In-Reply-To: <44229.patch.541d30a3a932@nixpkgs.nixlore.dev>
+References: <44229@nixpkgs.nixlore.dev> <44229.patch.541d30a3a932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44228#issuecomment-408849080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44229#discussion_r206117542
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is also https://github.com/NixOS/nixpkgs/pull/44200 which seems a proper fix.
+> diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+> @@ -51,6 +51,6 @@ stdenv.mkDerivation rec {
+>  
+>      license = "custom";
+>      maintainers = with stdenv.lib.maintainers; [ pierron thoughtpolice ];
+> -    platforms = ["x86_64-linux"];
+> +    platforms = stdenv.lib.platforms.x86;
+
+Are you sure that it actually works? Upstream seems not to build for 32bit: https://github.com/mozilla/rr/releases
