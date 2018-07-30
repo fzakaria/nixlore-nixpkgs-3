@@ -1,24 +1,34 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update Bitcoin and its MiniUPnPc dependency
-Date: Mon, 30 Jul 2018 04:55:29 +0000
-Message-ID: <44214.rc206014852@nixpkgs.nixlore.dev>
-In-Reply-To: <44214.patch.ae669ad68d0c@nixpkgs.nixlore.dev>
-References: <44214@nixpkgs.nixlore.dev> <44214.patch.ae669ad68d0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.cheroot: fix build
+Date: Mon, 30 Jul 2018 05:08:48 +0000
+Message-ID: <44216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44214#discussion_r206014852
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44216
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/miniupnpc/default.nix b/pkgs/tools/networking/miniupnpc/default.nix
-> @@ -27,8 +27,8 @@ let
->      };
->  in {
->    miniupnpc_2 = generic {
-> -    version = "2.0.20171212";
-> -    sha256 = "0za7pr6hrr3ajkifirhhxfn3hlhl06f622g8hnj5h8y18sp3bwff";
-> +    version = "2.0.20180203";
+###### Motivation for this change
+`python3.pkgs.backports_functools_lru_cache` is `null`,
+so we cannot require this for python3
 
-any reason this version in particular ?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44216
+base-commit: bd05e877dc0997bcae7c183aaea31d1681f63318
