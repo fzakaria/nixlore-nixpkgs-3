@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: init ephemeral_port_reserve at v1.1.0
-Date: Mon, 30 Jul 2018 17:09:13 +0000
-Message-ID: <44036.c408938664@nixpkgs.nixlore.dev>
-In-Reply-To: <44036@nixpkgs.nixlore.dev>
-References: <44036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-control-center: 1.20.3 -> 1.21.0
+Date: Mon, 30 Jul 2018 18:44:10 +0000
+Message-ID: <43748.merged.1532976250@nixpkgs.nixlore.dev>
+In-Reply-To: <43748@nixpkgs.nixlore.dev>
+References: <43748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44036#issuecomment-408938664
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43748
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jb55 Why did you close?
+Merged into master as ca4ed1c3d24bed5a936d02001ca7ec030015fa52.
