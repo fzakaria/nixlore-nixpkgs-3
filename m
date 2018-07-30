@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [bug] nixos-rebuild switch fails on systemd-udev-settle.service
-Date: Mon, 30 Jul 2018 21:12:04 +0000
-Message-ID: <44053.closed.1532985124@nixpkgs.nixlore.dev>
-In-Reply-To: <44053@nixpkgs.nixlore.dev>
-References: <44053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurialFull: 4.5.2 -> 4.6.2
+Date: Mon, 30 Jul 2018 21:28:16 +0000
+Message-ID: <43929.c409017285@nixpkgs.nixlore.dev>
+In-Reply-To: <43929@nixpkgs.nixlore.dev>
+References: <43929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44053
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43929#issuecomment-409017285
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@volth the latest release of tortoisehg is 4.6.1
