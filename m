@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gem-config: fix capybara-webkit on Darwin
-Date: Mon, 30 Jul 2018 10:29:17 +0000
-Message-ID: <44098.rc206084263@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jul 2018 10:30:12 +0000
+Message-ID: <44098.rc206084488@nixpkgs.nixlore.dev>
 In-Reply-To: <44098.rc205253841@nixpkgs.nixlore.dev>
 References: <44098@nixpkgs.nixlore.dev> <44098.rc205253841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44098#discussion_r206084263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44098#discussion_r206084488
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    buildInputs = [ qt48 ] ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
 > +    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
 
-Maybe ruby's build system uses the c compiler to compile c++ so the libcxx flags are not added?
+In Python it might be a similar problem.
