@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.25.0 -> 0.25.1; mint 0.1.0 -> 0.2.0
-Date: Mon, 30 Jul 2018 18:49:39 +0000
-Message-ID: <44237.c408970518@nixpkgs.nixlore.dev>
-In-Reply-To: <44237@nixpkgs.nixlore.dev>
-References: <44237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fluent-logger: init at 0.9.3
+Date: Mon, 30 Jul 2018 18:49:57 +0000
+Message-ID: <44236.rc206282158@nixpkgs.nixlore.dev>
+In-Reply-To: <44236.patch.a32ba6651bdc@nixpkgs.nixlore.dev>
+References: <44236@nixpkgs.nixlore.dev> <44236.patch.a32ba6651bdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44237#issuecomment-408970518
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44236#discussion_r206282158
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build crystal
+> diff --git a/pkgs/development/python-modules/fluent-logger/default.nix b/pkgs/development/python-modules/fluent-logger/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ msgpack ];
+> +  doCheck = false;
+> +
+> +  meta = with pkgs.stdenv.lib; {
+> +    description = "A structured logger for Fluentd (Python)";
+> +    homepage = "https://github.com/fluent/fluent-logger-python";
+
+no quotes
