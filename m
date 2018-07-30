@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitLab module doesn't work with remote Postgres server
-Date: Mon, 30 Jul 2018 17:44:53 +0000
-Message-ID: <41476.closed.1532972693@nixpkgs.nixlore.dev>
-In-Reply-To: <41476@nixpkgs.nixlore.dev>
-References: <41476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: Support keyfile offsets
+Date: Mon, 30 Jul 2018 22:46:30 +0000
+Message-ID: <41425.c409036586@nixpkgs.nixlore.dev>
+In-Reply-To: <41425@nixpkgs.nixlore.dev>
+References: <41425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41476
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41425#issuecomment-409036586
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@andrew-d Fixed and rebased
