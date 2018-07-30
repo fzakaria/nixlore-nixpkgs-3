@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pidgin: Audio/Voice does not work
-Date: Mon, 30 Jul 2018 17:29:46 +0000
-Message-ID: <32015.c408945284@nixpkgs.nixlore.dev>
-In-Reply-To: <32015@nixpkgs.nixlore.dev>
-References: <32015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Automatic modDirVersion / branch
+Date: Mon, 30 Jul 2018 17:45:06 +0000
+Message-ID: <31610.c408950120@nixpkgs.nixlore.dev>
+In-Reply-To: <31610@nixpkgs.nixlore.dev>
+References: <31610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32015#issuecomment-408945284
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31610#issuecomment-408950120
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I see, I was confused and thought the information was posted recently.
+If somebody wants to give this a shot, you are most welcome. I am closing this as it is far outdated...
