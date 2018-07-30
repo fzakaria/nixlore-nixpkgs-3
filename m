@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rr: enable on 32bit x86
-Date: Mon, 30 Jul 2018 12:40:54 +0000
-Message-ID: <44229.rc206117542@nixpkgs.nixlore.dev>
-In-Reply-To: <44229.patch.541d30a3a932@nixpkgs.nixlore.dev>
-References: <44229@nixpkgs.nixlore.dev> <44229.patch.541d30a3a932@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jul 2018 12:41:57 +0000
+Message-ID: <44229.rc206117830@nixpkgs.nixlore.dev>
+In-Reply-To: <44229.rc206117542@nixpkgs.nixlore.dev>
+References: <44229@nixpkgs.nixlore.dev> <44229.rc206117542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44229#discussion_r206117542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44229#discussion_r206117830
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,10 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = ["x86_64-linux"];
 > +    platforms = stdenv.lib.platforms.x86;
 
-Are you sure that it actually works? Upstream seems not to build for 32bit: https://github.com/mozilla/rr/releases
+For one release they said:
+
+```
+ No 32-bit release packages included because my 32-bit VM broke. Let's see if anyone complains.
+```
+
+so it could still work.
