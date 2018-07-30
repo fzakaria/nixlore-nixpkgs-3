@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "erincandescent" <erincandescent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr: enable on 32bit x86
-Date: Mon, 30 Jul 2018 13:21:15 +0000
-Message-ID: <44229.rc206129695@nixpkgs.nixlore.dev>
-In-Reply-To: <44229.rc206117542@nixpkgs.nixlore.dev>
-References: <44229@nixpkgs.nixlore.dev> <44229.rc206117542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 0.9.3 -> 1.2.2
+Date: Mon, 30 Jul 2018 13:22:10 +0000
+Message-ID: <44192.c408861009@nixpkgs.nixlore.dev>
+In-Reply-To: <44192@nixpkgs.nixlore.dev>
+References: <44192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44229#discussion_r206129695
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44192#issuecomment-408861009
+X-GitHub-Login: erincandescent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
-> @@ -51,6 +51,6 @@ stdenv.mkDerivation rec {
->  
->      license = "custom";
->      maintainers = with stdenv.lib.maintainers; [ pierron thoughtpolice ];
-> -    platforms = ["x86_64-linux"];
-> +    platforms = stdenv.lib.platforms.x86;
-
-This will probably bit-rot over time, but then hopefully nobody will care about 32-bit.
+The NixOS module works (that's how I tested it). I presume I should amend this commit to switch back to buildGoPackage?
