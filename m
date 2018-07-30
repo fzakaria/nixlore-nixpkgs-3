@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.jingoo: 1.2.7 -> 1.2.18
-Date: Mon, 30 Jul 2018 14:20:28 +0000
-Message-ID: <44106.c408880382@nixpkgs.nixlore.dev>
-In-Reply-To: <44106@nixpkgs.nixlore.dev>
-References: <44106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphinEmuMaster: 2018-07-02 -> 2018-07-22
+Date: Mon, 30 Jul 2018 14:27:49 +0000
+Message-ID: <44072.c408882824@nixpkgs.nixlore.dev>
+In-Reply-To: <44072@nixpkgs.nixlore.dev>
+References: <44072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44106#issuecomment-408880382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44072#issuecomment-408882824
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44106&attempt_id=0d8fdcef-007f-43d2-8955-b08bb1875808)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44072&attempt_id=e9ac93e6-a09b-4b0c-88ae-c4501e7e2035)
 
-Attempted: ocamlPackages.jingoo
+Attempted: dolphinEmuMaster
 
 Partial log (click to expand)
 ```
-Installed /nix/store/cn557z30wym8jpf5hdp97rfwqpc363ww-ocaml4.05.0-jingoo-1.2.18/lib/ocaml/4.05.0/site-lib/jingoo/jg_cmdline.cmi
-Installed /nix/store/cn557z30wym8jpf5hdp97rfwqpc363ww-ocaml4.05.0-jingoo-1.2.18/lib/ocaml/4.05.0/site-lib/jingoo/jingoo.cma
-Installed /nix/store/cn557z30wym8jpf5hdp97rfwqpc363ww-ocaml4.05.0-jingoo-1.2.18/lib/ocaml/4.05.0/site-lib/jingoo/jingoo.a
-Installed /nix/store/cn557z30wym8jpf5hdp97rfwqpc363ww-ocaml4.05.0-jingoo-1.2.18/lib/ocaml/4.05.0/site-lib/jingoo/META
-make[1]: Leaving directory '/private/tmp/nix-build-ocaml4.05.0-jingoo-1.2.18.drv-0/source/src'
-post-installation fixup
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cn557z30wym8jpf5hdp97rfwqpc363ww-ocaml4.05.0-jingoo-1.2.18/lib
-patching script interpreter paths in /nix/store/cn557z30wym8jpf5hdp97rfwqpc363ww-ocaml4.05.0-jingoo-1.2.18
-/nix/store/cn557z30wym8jpf5hdp97rfwqpc363ww-ocaml4.05.0-jingoo-1.2.18
+                                  ^
+/tmp/nix-build-dolphin-emu-2018-07-22.drv-0/source/Externals/lzo/lzoconf.h:146:33: note: 'lzo_uint32' declared here
+     typedef unsigned int       lzo_uint32;
+                                ^
+2 errors generated.
+make[2]: *** [Source/Core/Core/CMakeFiles/core.dir/build.make:245: Source/Core/Core/CMakeFiles/core.dir/NetPlayServer.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:906: Source/Core/Core/CMakeFiles/core.dir/all] Error 2
+make: *** [Makefile:152: all] Error 2
+builder for '/nix/store/q97z4pgic8155bdwimplfa179iza1bnw-dolphin-emu-2018-07-22.drv' failed with exit code 2
+error: build of '/nix/store/q97z4pgic8155bdwimplfa179iza1bnw-dolphin-emu-2018-07-22.drv' failed
 ```
