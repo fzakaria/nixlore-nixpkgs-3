@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: 0.4.0 -> 0.5.0
-Date: Mon, 30 Jul 2018 14:32:38 +0000
-Message-ID: <44219.c408884607@nixpkgs.nixlore.dev>
-In-Reply-To: <44219@nixpkgs.nixlore.dev>
-References: <44219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.{uunf,uucp,uuseg}: 10.0 -> 11.0.0
+Date: Mon, 30 Jul 2018 14:34:47 +0000
+Message-ID: <44220.c408885349@nixpkgs.nixlore.dev>
+In-Reply-To: <44220@nixpkgs.nixlore.dev>
+References: <44220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44219#issuecomment-408884607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44220#issuecomment-408885349
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44219&attempt_id=a236257b-1aae-4373-bc3b-da4b68f2fdda)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44220&attempt_id=a82eeb65-21af-49d1-9cf6-f5c7355a01b1)
 
-Attempted: aws-sam-cli
+Attempted: stog, jackline
 
 Partial log (click to expand)
 ```
-Installing collected packages: aws-sam-cli
-  The script sam is installed in '/nix/store/358y29q3hd4h88753zhpabiscxyzn39z-aws-sam-cli-0.5.0/bin' which is not on PATH.
-  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
-Successfully installed aws-sam-cli-0.5.0
-/private/tmp/nix-build-aws-sam-cli-0.5.0.drv-0/aws-sam-cli-0.5.0
+  mk-stog mk-stog.byte mk-stog-ocaml-session \
+  latex2stog latex2stog.byte \
+  /nix/store/5ifj480lbl9ibq8pnjhf5i3xzp10fna6-stog-0.18.0/bin
+make[1]: Leaving directory '/private/tmp/nix-build-stog-0.18.0.drv-0/source/src'
 post-installation fixup
 strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/358y29q3hd4h88753zhpabiscxyzn39z-aws-sam-cli-0.5.0/lib  /nix/store/358y29q3hd4h88753zhpabiscxyzn39z-aws-sam-cli-0.5.0/bin
-patching script interpreter paths in /nix/store/358y29q3hd4h88753zhpabiscxyzn39z-aws-sam-cli-0.5.0
-wrapping `/nix/store/358y29q3hd4h88753zhpabiscxyzn39z-aws-sam-cli-0.5.0/bin/sam'...
+stripping (with command strip and flags -S) in /nix/store/5ifj480lbl9ibq8pnjhf5i3xzp10fna6-stog-0.18.0/lib  /nix/store/5ifj480lbl9ibq8pnjhf5i3xzp10fna6-stog-0.18.0/bin
+patching script interpreter paths in /nix/store/5ifj480lbl9ibq8pnjhf5i3xzp10fna6-stog-0.18.0
+/nix/store/5ifj480lbl9ibq8pnjhf5i3xzp10fna6-stog-0.18.0
+/nix/store/nx3dkb200p3sgv6ib4mv13jac0kk9lgg-jackline-2017-12-24
 ```
