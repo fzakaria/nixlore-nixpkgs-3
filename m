@@ -1,59 +1,59 @@
 From: "Boris Babic" <boris.ivan.babic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.identify: init at 1.1.4
-Date: Mon, 30 Jul 2018 18:39:14 +0000
-Message-ID: <44239.patch.632d3b5d7d70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pythonPackages.nodeenv: init at 1.3.2
+Date: Mon, 30 Jul 2018 18:39:15 +0000
+Message-ID: <44239.patch.a1f03c09af17@nixpkgs.nixlore.dev>
 In-Reply-To: <44239@nixpkgs.nixlore.dev>
 References: <44239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44239/commits/632d3b5d7d70c997db4956c96e26dc908929f484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44239/commits/a1f03c09af17c21c2f9130a813c5a61fccae8acd
 X-GitHub-Login: borisbabic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/identify/default.nix       | 20 +++++++++++++++++++
+ .../python-modules/nodeenv/default.nix        | 20 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/identify/default.nix
+ create mode 100644 pkgs/development/python-modules/nodeenv/default.nix
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
+diff --git a/pkgs/development/python-modules/nodeenv/default.nix b/pkgs/development/python-modules/nodeenv/default.nix
 new file mode 100644
-index 000000000000..b4b5d9c87275
+index 000000000000..ce4a2772d501
 --- /dev/null
-+++ b/pkgs/development/python-modules/identify/default.nix
++++ b/pkgs/development/python-modules/nodeenv/default.nix
 @@ -0,0 +1,20 @@
 +{ lib, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "identify";
-+  version = "1.1.4";
++  pname = "nodeenv";
++  version = "1.3.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0hvwfpf6fmgn93abrvj88pi7sbcib32s4c5r99lw67kbziq5x129";
++    sha256 = "0vs9nyf9w3655j1vv3abxj4vbig61c0hjmhpfb91gblv32shl15a";
 +  };
 +
 +  # Tests not included in PyPI tarball
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "File identification library for Python";
-+    homepage = https://github.com/chriskuehl/identify;
-+    license = licenses.mit;
++    description = "Node.js virtual environment builder";
++    homepage = https://github.com/ekalinin/nodeenv;
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 76af703b8f91..5f9c9c219aae 100644
+index 5f9c9c219aae..83e0a353f85b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3046,6 +3046,8 @@ in {
+@@ -8428,6 +8428,8 @@ in {
+     inherit (pkgs) which;
+   };
  
-   idna-ssl = callPackage ../development/python-modules/idna-ssl { };
- 
-+  identify = callPackage ../development/python-modules/identify { };
++  nodeenv = callPackage ../development/python-modules/nodeenv { };
 +
-   ijson = callPackage ../development/python-modules/ijson {};
- 
-   imagesize = buildPythonPackage rec {
+   nose = buildPythonPackage rec {
+     version = "1.3.7";
+     name = "nose-${version}";
