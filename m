@@ -1,27 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: fix darwin build
-Date: Mon, 30 Jul 2018 17:10:10 +0000
-Message-ID: <44200.rc206251058@nixpkgs.nixlore.dev>
-In-Reply-To: <44200.rc206148438@nixpkgs.nixlore.dev>
-References: <44200@nixpkgs.nixlore.dev> <44200.rc206148438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.contextvars: 2.2 -> 2.3
+Date: Mon, 30 Jul 2018 17:11:33 +0000
+Message-ID: <44234.c408939399@nixpkgs.nixlore.dev>
+In-Reply-To: <44234@nixpkgs.nixlore.dev>
+References: <44234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44200#discussion_r206251058
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44234#issuecomment-408939399
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-> @@ -29,17 +29,20 @@ stdenv.mkDerivation rec {
-> [...]
->      ]
-> -  # jq is linked to libjq:
-> +    # jq is linked to libjq:
->      ++ stdenv.lib.optional (!stdenv.isDarwin) "LDFLAGS=-Wl,-rpath,\\\${libdir}";
->  
-> -  installCheckPhase = "$bin/bin/jq --help >/dev/null";
->    doInstallCheck = true;
-> -  doCheck = true;
-
-I don't know what you mean by that, this doesn't disable any tests.
+@dotlambda we could add it but it shouldn't be necessary. The only reason we add these things is because packages don't always express their dependencies correctly.
