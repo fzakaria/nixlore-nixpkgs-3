@@ -1,27 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: fix darwin build
-Date: Mon, 30 Jul 2018 18:53:25 +0000
-Message-ID: <44200.rc206283188@nixpkgs.nixlore.dev>
-In-Reply-To: <44200.rc206148438@nixpkgs.nixlore.dev>
-References: <44200@nixpkgs.nixlore.dev> <44200.rc206148438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] mariadb: add v10.3.8
+Date: Mon, 30 Jul 2018 19:06:46 +0000
+Message-ID: <44241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44200#discussion_r206283188
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44241
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-> @@ -29,17 +29,20 @@ stdenv.mkDerivation rec {
-> [...]
->      ]
-> -  # jq is linked to libjq:
-> +    # jq is linked to libjq:
->      ++ stdenv.lib.optional (!stdenv.isDarwin) "LDFLAGS=-Wl,-rpath,\\\${libdir}";
->  
-> -  installCheckPhase = "$bin/bin/jq --help >/dev/null";
->    doInstallCheck = true;
-> -  doCheck = true;
+###### Motivation for this change
+Could you please add MariaDB version 10.3.8. It is latest release of 10.3 branch, which is stable (GA). I've split the package into two parts: client and server. This was done  at postInstall stage. The goal for the split is to avoid duplicating binary files in client and server packages. Could you please fix, in case I've done something incorrectly. Thank you in advance.
 
-The way libraries are linked is a bit different on darwin, we link directly against libraries using their absolute path instead of using RPATH. I could have worked around it with DYLD_LIBRARY_PATH, but that's a bit harder and probably more brittle.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44241
+base-commit: 03e47c388aca8202ee72d2d546067cb5250bfe4b
