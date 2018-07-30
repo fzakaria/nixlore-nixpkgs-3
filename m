@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 13.04 -> 13.05
-Date: Mon, 30 Jul 2018 14:30:08 +0000
-Message-ID: <44112.c408883719@nixpkgs.nixlore.dev>
-In-Reply-To: <44112@nixpkgs.nixlore.dev>
-References: <44112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scrcpy: init at 1.2
+Date: Mon, 30 Jul 2018 14:30:24 +0000
+Message-ID: <44101.c408883819@nixpkgs.nixlore.dev>
+In-Reply-To: <44101@nixpkgs.nixlore.dev>
+References: <44101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44112#issuecomment-408883719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44101#issuecomment-408883819
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44112&attempt_id=926edc77-6a17-4495-9d50-b79656a6a30b)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44101&attempt_id=dc26673b-21c4-4d9c-9442-3ca5a115d939)
 
-Attempted: nextcloud
+The following builds were skipped because they don't evaluate on x86_64-darwin: scrcpy
 
 Partial log (click to expand)
 ```
-these paths will be fetched (34.80 MiB download, 155.64 MiB unpacked):
-  /nix/store/winvchh1wv7v212yvy9cgkjni7jy20dz-nextcloud-13.0.5
-copying path '/nix/store/winvchh1wv7v212yvy9cgkjni7jy20dz-nextcloud-13.0.5' from 'https://cache.nixos.org'...
-/nix/store/winvchh1wv7v212yvy9cgkjni7jy20dz-nextcloud-13.0.5
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
