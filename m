@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_pulseaudio:_11.1_=E2=86=92_12.2?=
-Date: Mon, 30 Jul 2018 14:28:53 +0000
-Message-ID: <43160.c408883245@nixpkgs.nixlore.dev>
-In-Reply-To: <43160@nixpkgs.nixlore.dev>
-References: <43160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electron-cash: 3.1.6 -> 3.3.1
+Date: Mon, 30 Jul 2018 14:30:38 +0000
+Message-ID: <43390.c408883912@nixpkgs.nixlore.dev>
+In-Reply-To: <43390@nixpkgs.nixlore.dev>
+References: <43390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43160#issuecomment-408883245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43390#issuecomment-408883912
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43160&attempt_id=7e4c28b2-8db4-4562-bcf3-471942315c80)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43390&attempt_id=d4966962-49b1-4385-8453-0dfce8cd5308)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: paprefs, pulseaudio
+The following builds were skipped because they don't evaluate on x86_64-darwin: electron-cash
 
 Partial log (click to expand)
 ```
