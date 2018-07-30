@@ -1,24 +1,30 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.reportlab: remove test files that require network for the tests to pass
-Date: Mon, 30 Jul 2018 21:13:07 +0000
-Message-ID: <44244.rc206323539@nixpkgs.nixlore.dev>
-In-Reply-To: <44244.rc206322827@nixpkgs.nixlore.dev>
-References: <44244@nixpkgs.nixlore.dev> <44244.rc206322827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bukubrow: Init at 2.4.0
+Date: Mon, 30 Jul 2018 21:14:34 +0000
+Message-ID: <44245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44244#discussion_r206323539
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44245
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
-> @@ -25,6 +25,9 @@ in buildPythonPackage rec {
->    postPatch = ''
->      rm tests/test_graphics_barcode.py
->      rm tests/test_graphics_render.py
-> +    rm tests/test_lib_utils.py
-> +    rm tests/test_platypus_breaking.py
-> +    rm tests/test_platypus_general.py
+###### Motivation for this change
+This adds https://github.com/SamHH/bukubrow, a web extension for the bookmark manager [buku](https://github.com/jarun/Buku), which is usually invoked from the CLI.
 
-done
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44245
+base-commit: 7474362af274ccf1ff5b01457bddfcfb94163a68
