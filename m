@@ -1,55 +1,31 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] lua*Packages.lpeg_patterns: init at 0.5
-Date: Mon, 30 Jul 2018 17:06:38 +0000
-Message-ID: <44235.patch.4aa324ac5a9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] fixup! lua*Packages.cqueues: init at 20171014
+Date: Mon, 30 Jul 2018 17:06:39 +0000
+Message-ID: <44235.patch.05df84715085@nixpkgs.nixlore.dev>
 In-Reply-To: <44235@nixpkgs.nixlore.dev>
 References: <44235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44235/commits/4aa324ac5a9e1df58ba1c08f14888fe04c36fac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44235/commits/05df8471508538af01625f67ecc1bf467eeb6f2b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/lua-packages.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ pkgs/top-level/lua-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index d073ea96c939..073174954d3d 100644
+index 073174954d3d..3c9e8ba481b2 100644
 --- a/pkgs/top-level/lua-packages.nix
 +++ b/pkgs/top-level/lua-packages.nix
-@@ -737,6 +737,32 @@ let
-     };
-   };
+@@ -77,7 +77,7 @@ let
+     version = "20171014";
  
-+  lpeg_patterns = buildLuaPackage rec {
-+    version = "0.5";
-+    name = "lpeg_patterns-${version}";
-+
-+    src = fetchFromGitHub {
-+      owner = "daurnimator";
-+      repo = "lpeg_patterns";
-+      rev = "v${version}";
-+      sha256 = "1s3c179a64r45ffkawv9dnxw4mzwkzj00nr9z2gs5haajgpjivw6";
-+    };
-+
-+    buildPhase = ":";
-+    installPhase = ''
-+      mkdir -p "$out/lib/lua/${lua.luaversion}"
-+      mv lpeg_patterns "$out/lib/lua/${lua.luaversion}/"
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      description = "A collection of LPEG patterns";
-+      homepage = "https://github.com/daurnimator/lpeg_patterns";
-+      license = licenses.mit;
-+      maintainers = with maintainers; [ vcunat ];
-+      inherit (lpeg.meta) platforms;
-+    };
-+  };
-+
-   cjson = buildLuaPackage rec {
-     name = "cjson-${version}";
-     version = "2.1.0";
+     src = fetchurl {
+-      url = "http://www.25thandclement.com/~william/projects/releases/${name}.tgz";
++      url = "https://www.25thandclement.com/~william/projects/releases/${name}.tgz";
+       sha256 = "1dabhpn6r0hlln8vx9hxm34pfcm46qzgpb2apmziwg5z51fi4ksb";
+     };
+ 
