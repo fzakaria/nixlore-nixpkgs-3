@@ -1,32 +1,68 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add darwin installCheckTarget example
-Date: Mon, 30 Jul 2018 21:59:05 +0000
-Message-ID: <44248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add darwin installCheckTarget example
+Date: Mon, 30 Jul 2018 21:59:06 +0000
+Message-ID: <44248.patch.61a1b20d2313@nixpkgs.nixlore.dev>
+In-Reply-To: <44248@nixpkgs.nixlore.dev>
+References: <44248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44248/commits/61a1b20d23132639f556346d1a27436db506cc04
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/platform-notes.xml | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44248
-base-commit: e090fb29672530c14bb14b153fabdca2280835b0
+diff --git a/doc/platform-notes.xml b/doc/platform-notes.xml
+index b2c20c2d35c0..ea581421547d 100644
+--- a/doc/platform-notes.xml
++++ b/doc/platform-notes.xml
+@@ -29,6 +29,7 @@
+       }
+     </programlisting>
+    </listitem>
++
+    <listitem>
+     <para>
+      On darwin libraries are linked using absolute paths, libraries are
+@@ -46,6 +47,37 @@
+       }
+     </programlisting>
+    </listitem>
++
++   <listitem>
++    <para>
++     Even if the libraries are linked using absolute paths and resolved via
++     their <literal>install_name</literal> correctly, tests can sometimes fail
++     to run binaries.  This happens because the <varname>checkPhase</varname>
++     runs before the libraries are installed.
++    </para>
++    <para>
++     This can usually be solved by running the tests after the
++     <varname>installPhase</varname> or alternatively by using
++     <varname>DYLD_LIBRARY_PATH</varname>. More information about this variable
++     can be found in the <citerefentry><refentrytitle>dyld</refentrytitle>
++     <manvolnum>1</manvolnum></citerefentry> manpage.
++    </para>
++<programlisting>
++      dyld: Library not loaded: /nix/store/7hnmbscpayxzxrixrgxvvlifzlxdsdir-jq-1.5-lib/lib/libjq.1.dylib
++      Referenced from: /private/tmp/nix-build-jq-1.5.drv-0/jq-1.5/tests/../jq
++      Reason: image not found
++      ./tests/jqtest: line 5: 75779 Abort trap: 6
++    </programlisting>
++<programlisting>
++      stdenv.mkDerivation {
++        name = "libfoo-1.2.3";
++        # ...
++        doInstallCheck = true;
++        installCheckTarget = "check";
++      }
++    </programlisting>
++   </listitem>
++
+    <listitem>
+     <para>
+      Some packages assume xcode is available and use <command>xcrun</command>
