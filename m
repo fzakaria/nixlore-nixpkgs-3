@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
-Date: Mon, 30 Jul 2018 13:01:28 +0000
-Message-ID: <44083.rc206123623@nixpkgs.nixlore.dev>
-In-Reply-To: <44083.patch.f539c300954a@nixpkgs.nixlore.dev>
-References: <44083@nixpkgs.nixlore.dev> <44083.patch.f539c300954a@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jul 2018 13:05:45 +0000
+Message-ID: <44083.rc206125027@nixpkgs.nixlore.dev>
+In-Reply-To: <44083.rc206123623@nixpkgs.nixlore.dev>
+References: <44083@nixpkgs.nixlore.dev> <44083.rc206123623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#discussion_r206123623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#discussion_r206125027
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +    preConfigure = ''
 > +    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${libxml2.dev}/include/libxml2"
 
-Does postgresql also picks this up, when `pkgconfig` is included in `nativeBuildInputs`?
+Now I see why this fails: 
+
+  https://github.com/postgres/postgres/blob/master/configure.in#L896
+
+It needs `xml2-config` compiled for the build platform.
