@@ -1,37 +1,16 @@
-From: "Spencer Baugh" <sbaugh@catern.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.contextvars: 2.2 -> 2.3
-Date: Mon, 30 Jul 2018 16:53:20 +0000
-Message-ID: <44234.patch.f4e1c3d815a2@nixpkgs.nixlore.dev>
-In-Reply-To: <44234@nixpkgs.nixlore.dev>
-References: <44234@nixpkgs.nixlore.dev>
+Subject: Re: python36Packages.rlp fails to build
+Date: Mon, 30 Jul 2018 16:55:00 +0000
+Message-ID: <44224.c408934248@nixpkgs.nixlore.dev>
+In-Reply-To: <44224@nixpkgs.nixlore.dev>
+References: <44224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44234/commits/f4e1c3d815a23a10b6d0f582638e01d36db9f4bf
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44224#issuecomment-408934248
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/contextvars/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/contextvars/default.nix b/pkgs/development/python-modules/contextvars/default.nix
-index d8ee3b1ca9ef..12914617b8f5 100644
---- a/pkgs/development/python-modules/contextvars/default.nix
-+++ b/pkgs/development/python-modules/contextvars/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "contextvars";
--  version = "2.2";
-+  version = "2.3";
-   disabled = !isPy36;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "046b385nfzkjh0wqmd268p2jkgn9fg6hz40npq7j1w3c8aqzhwvx";
-+    sha256 = "09fnni8cyxm070bfv9ay030qbyk0dfds5nq77s0p38h33hp08h93";
-   };
- 
-   propagatedBuildInputs = [ immutables ];
+Seems like `eth-utils` is not yet packaged in nixpkgs. It would be best to create a PR that adds that to nixpkgs and updates the expression for `python3Packages.rlp`.
+Btw, last time `rlp` was updated to 1.0.1, it was first marked as broken in e00ddc62b2737304ade27d04da5a5d5751ae9ae6 by @FRidh and then reverted to 0.6.0 in 367a7ae138b55193d4ddea60940d01f2b10a5cb0 by @Profpatsch. However, packaging the new dependency is preferable.
