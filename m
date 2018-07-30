@@ -1,22 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitAndTools.pre-commit: init at 1.10.4
-Date: Mon, 30 Jul 2018 20:33:54 +0000
-Message-ID: <44239.rc206311812@nixpkgs.nixlore.dev>
-In-Reply-To: <44239.rc206310864@nixpkgs.nixlore.dev>
-References: <44239@nixpkgs.nixlore.dev> <44239.rc206310864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release: use real paths of netboot files
+Date: Mon, 30 Jul 2018 20:41:52 +0000
+Message-ID: <44089.c409003021@nixpkgs.nixlore.dev>
+In-Reply-To: <44089@nixpkgs.nixlore.dev>
+References: <44089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44239#discussion_r206311812
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44089#issuecomment-409003021
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -186,6 +186,8 @@ in {
->  
->    asn1crypto = callPackage ../development/python-modules/asn1crypto { };
->  
-> +  aspy.yaml = callPackage ../development/python-modules/aspy.yaml { };
+Looks like you're okay to use outside build products:
 
-preferable even a `-`, so to follow the PEP on normalized names.
+https://github.com/NixOS/hydra/blob/a3efdcdfd910aabd3001467864eaf2990f6c57a2/src/hydra-queue-runner/build-result.cc#L64-L7
+
+at least for now. Maybe just get rid of the symlinkJoin stuff and just do runCommand though?
