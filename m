@@ -1,29 +1,44 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr: enable on 32bit x86
-Date: Mon, 30 Jul 2018 12:41:57 +0000
-Message-ID: <44229.rc206117830@nixpkgs.nixlore.dev>
-In-Reply-To: <44229.rc206117542@nixpkgs.nixlore.dev>
-References: <44229@nixpkgs.nixlore.dev> <44229.rc206117542@nixpkgs.nixlore.dev>
+Subject: hplipWithPlugin: ppdc not found
+Date: Mon, 30 Jul 2018 12:42:46 +0000
+Message-ID: <44230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44229#discussion_r206117830
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44230
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
-> @@ -51,6 +51,6 @@ stdenv.mkDerivation rec {
->  
->      license = "custom";
->      maintainers = with stdenv.lib.maintainers; [ pierron thoughtpolice ];
-> -    platforms = ["x86_64-linux"];
-> +    platforms = stdenv.lib.platforms.x86;
+## Issue description
+I expect all of these to not return "No such file or directory" and I expect the "bad interpreter" to be patched.
 
-For one release they said:
+I think it still "works", but compilation output should be clean such that when debugging something in the future there is not first a mess of other warnings to go through.
 
+Multiple issues:
 ```
- No 32-bit release packages included because my 32-bit VM broke. Let's see if anyone complains.
+ppdc: Unable to find include file "<font.defs>" on line 261 of prnt/drv/hpcups.drv.
+gzip: ppd/hpcups/*.ppd: No such file or directory
+ppdc: Unable to find include file "<font.defs>" on line 60 of prnt/drv/hpijs.drv.
+gzip: ppd/hpijs/*.ppd: No such file or directory
+./createPPD.sh: ./hpijs-drv: /usr/bin/perl: bad interpreter: No such file or directory
+./configure: line 16070: test: too many arguments
 ```
+### Steps to reproduce
+```
+  services.printing = {
+      enable = true;
+      drivers = [ pkgs.hplipWithPlugin ];
+  };
+```
+## Technical details
 
-so it could still work.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.55, NixOS, 18.03.git.6115f47 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44230
