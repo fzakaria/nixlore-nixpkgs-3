@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php71: 7.1.19 -> 7.1.20
-Date: Mon, 30 Jul 2018 18:27:42 +0000
-Message-ID: <44211.c408963532@nixpkgs.nixlore.dev>
-In-Reply-To: <44211@nixpkgs.nixlore.dev>
-References: <44211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] paperless: add package and service
+Date: Mon, 30 Jul 2018 18:28:58 +0000
+Message-ID: <44086.c408963901@nixpkgs.nixlore.dev>
+In-Reply-To: <44086@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44211#issuecomment-408963532
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-408963901
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 18.03 in 044a807a45e
+Python packages should be globally available. Nowadays each package gets one directory/file. One commit per package would be nice but it may be ok to put them all in one.
+
+Have you thought about creating a matching NixOS module?
