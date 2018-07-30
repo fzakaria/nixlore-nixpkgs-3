@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages: major updates
-Date: Mon, 30 Jul 2018 04:23:28 +0000
-Message-ID: <43972.c408742857@nixpkgs.nixlore.dev>
-In-Reply-To: <43972@nixpkgs.nixlore.dev>
-References: <43972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.imgaug: init at 0.2.6
+Date: Mon, 30 Jul 2018 04:40:38 +0000
+Message-ID: <43720.c408744914@nixpkgs.nixlore.dev>
+In-Reply-To: <43720@nixpkgs.nixlore.dev>
+References: <43720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43972#issuecomment-408742857
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43720#issuecomment-408744914
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andreabedini I think the simplest thing is to add a `postPatch` hook, where you use `substituteInPlace` to replace `==1.6.0` by `>=1.6.0`. Plus, you should make upstream aware of it.
+@FRidh Is this ready to be merged?
