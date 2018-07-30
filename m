@@ -1,15 +1,38 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release: use real paths of netboot files
-Date: Mon, 30 Jul 2018 21:01:52 +0000
-Message-ID: <44089.c409009165@nixpkgs.nixlore.dev>
-In-Reply-To: <44089@nixpkgs.nixlore.dev>
-References: <44089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.reportlab: remove test files that require network for the tests to pass
+Date: Mon, 30 Jul 2018 21:07:44 +0000
+Message-ID: <44244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44089#issuecomment-409009165
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44244
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any good reason to get rid of the `symlinkJoin` really. Thanks for hunting down the outside build products thing!
+###### Motivation for this change
+
+This PR removes the tests that require the network to pass.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+closes #44204
+
+cc @FRidh @eadwu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44244
+base-commit: 5afe87ed7a75e99c3b68f255562dc82b3e3c7d4e
