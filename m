@@ -1,15 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.fluent-logger: init at 0.9.3 (#44236)
-Date: Tue, 31 Jul 2018 18:51:14 +0000
-Message-ID: <44270.merged.1533063074@nixpkgs.nixlore.dev>
-In-Reply-To: <44270@nixpkgs.nixlore.dev>
-References: <44270@nixpkgs.nixlore.dev>
+Subject: Re: Amdgpu driver with newest kernel has no display at all
+Date: Tue, 31 Jul 2018 18:51:28 +0000
+Message-ID: <44183.c409328969@nixpkgs.nixlore.dev>
+In-Reply-To: <44183@nixpkgs.nixlore.dev>
+References: <44183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44270
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-409328969
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 0d788554090fdac23e0058a3601f0038982cf94f.
+@Chiiruno I've been bisecting it in my spare time, no culprit yet though.
+
+I had no luck with sysrq other than rebooting and possibly disk sync.  I couldn't get back control or get any output.  In the case that journald writes something out, it just looks like xorg is failing to start without any error messages.
+
+`drm.debug=0x3f` will be my next step if I don't find anything obvious in bisection.
