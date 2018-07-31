@@ -1,12 +1,12 @@
 From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
-Date: Tue, 31 Jul 2018 18:46:37 +0000
-Message-ID: <43833.rc206642198@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jul 2018 18:49:33 +0000
+Message-ID: <43833.rc206643164@nixpkgs.nixlore.dev>
 In-Reply-To: <43833.patch.f06942327ab6@nixpkgs.nixlore.dev>
 References: <43833@nixpkgs.nixlore.dev> <43833.patch.f06942327ab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#discussion_r206642198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#discussion_r206643164
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
 > @@ -5,10 +5,21 @@
-> [...]
-> +
-> +# Run patch shebangs on a directory. The optional second argument is
-> +# the name of the variable to use to look up commands in shebang. The
-> +# second argument should be HOST_PATH for scripts that will be run at
-> +# runtime, and PATH for scripts that will be run at build-time.
-> +
-> +# For example,
-> +# $ patchShebangs /nix/store/...-hello-1.0/bin HOST_PATH
+>  # rewritten to /nix/store/<hash>/bin/python.  Interpreters that are
+>  # already in the store are left untouched.
+> 
+> -fixupOutputHooks+=('if [ -z "$dontPatchShebangs" -a -e "$prefix" ]; then patchShebangs "$prefix"; fi')
+> +fixupOutputHooks+=('if [ -z "$dontPatchShebangs" -a -e "$prefix" ]; then patchShebangs "$prefix" HOST_PATH; fi')
 
-IMO the interface should resemble more like normal commands (just like `substitute` does). That is, one of:
-
+This auto-logic should take into account that `dev` outputs will hold binaries for the buildPlatform. So something like:
 ````
-patchShebangs /foo/bar/baz
-patchShebangs --host /foo/bar/baz
-patchShebangs --build /foo/bar/baz
+if [ "$output" != out ] && [ "$output" = "${!outputDev}" ]; then
+    patchShebangs --build ...
+else
+    patchShebangs --host ...
+fi
 ````
-
-(or `--native'`, `--cross` sounds just as fine)
