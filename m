@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.25.0 -> 0.25.1; mint 0.1.0 -> 0.2.0
-Date: Tue, 31 Jul 2018 10:31:06 +0000
-Message-ID: <44237.c409174135@nixpkgs.nixlore.dev>
-In-Reply-To: <44237@nixpkgs.nixlore.dev>
-References: <44237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencollada: include pcre.h (KhronosGroup/OpenCOLLADA#570)
+Date: Tue, 31 Jul 2018 10:53:50 +0000
+Message-ID: <44126.c409179534@nixpkgs.nixlore.dev>
+In-Reply-To: <44126@nixpkgs.nixlore.dev>
+References: <44126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44237#issuecomment-409174135
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44126#issuecomment-409179534
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44237&attempt_id=ef4adbbe-de33-4532-b599-53fcd3850e18)
+attached patch fails against latest master
 
-Attempted: mint, shards, crystal
+```
+building '/nix/store/8fpiy3j76r10zs33r7ixp87s3n6d03xa-opencollada-1.6.63.drv'...
+unpacking sources
+unpacking source archive /nix/store/r1hcnhfaa8yjpxk6np664qypsh1c2aa5-source
+source root is source
+patching sources
+applying patch /nix/store/baqax7h47drcc4iy2dn9kgyklad5pxn1-pcre.patch
+patching file COLLADABaseUtils/include/COLLADABUPcreCompiledPattern.h
+Hunk #1 FAILED at 3 (different line endings).
+Hunk #2 FAILED at 13 (different line endings).
+Hunk #3 FAILED at 25 (different line endings).
+Hunk #4 FAILED at 36 (different line endings).
+4 out of 4 hunks FAILED -- saving rejects to file COLLADABaseUtils/include/COLLADABUPcreCompiledPattern.h.rej
+builder for '/nix/store/8fpiy3j76r10zs33r7ixp87s3n6d03xa-opencollada-1.6.63.drv' failed with exit code 1
+cannot build derivation '/nix/store/l82m8j90a0wd78z9y0hs6g6sxdgn34rj-blender-2.79b.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/l82m8j90a0wd78z9y0hs6g6sxdgn34rj-blender-2.79b.drv' failed
+```
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/v2rqpv5vw19b6ad1v70xd8p0p4kcgixw-mint-0.2.0
-shrinking /nix/store/v2rqpv5vw19b6ad1v70xd8p0p4kcgixw-mint-0.2.0/bin/mint
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v2rqpv5vw19b6ad1v70xd8p0p4kcgixw-mint-0.2.0/bin
-patching script interpreter paths in /nix/store/v2rqpv5vw19b6ad1v70xd8p0p4kcgixw-mint-0.2.0
-checking for references to /build in /nix/store/v2rqpv5vw19b6ad1v70xd8p0p4kcgixw-mint-0.2.0...
-/nix/store/v2rqpv5vw19b6ad1v70xd8p0p4kcgixw-mint-0.2.0
-/nix/store/lz50fwsrw7cv05yacfm5l6pp95xp603v-shards-0.8.1
-/nix/store/2g4yl2ls0lrna8n3ndp9irpw9yzhm9a7-crystal-0.25.1
-```
+Looking at it, there seem to be some superflous whitespace changes in the attached patch. Maybe the merge conflict can be resolved, by just adding the PCRE include?
+
+Could you link the original ticket(s), for reference?
