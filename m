@@ -1,15 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stumpish: init at 0.0.1
-Date: Tue, 31 Jul 2018 09:03:32 +0000
-Message-ID: <44016.c409149681@nixpkgs.nixlore.dev>
-In-Reply-To: <44016@nixpkgs.nixlore.dev>
-References: <44016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lesspipe: add missing dependency on 'file'
+Date: Tue, 31 Jul 2018 09:29:31 +0000
+Message-ID: <43985.c409157338@nixpkgs.nixlore.dev>
+In-Reply-To: <43985@nixpkgs.nixlore.dev>
+References: <43985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44016#issuecomment-409149681
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43985#issuecomment-409157338
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Thanks!
+```console
+# branch of from the release branch
+$ git checkout release-18.03
+# create a new local branch based on that
+$ git checkout -b less-pipe-backport
+# cherry pick the commits that were merged in nixpkgs master
+$ git cherry-pick -x <commits-from-master...>
+# upload to your own nixpkgs fork
+$ git push origin less-pipe-backport
+```
+and then open a pull request for your `less-pipe-backport` branch.
