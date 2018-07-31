@@ -1,15 +1,31 @@
-From: "mat8913" <mat8913@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 3.4.3 -> 3.4.4 (bugfix)
-Date: Tue, 31 Jul 2018 23:07:47 +0000
-Message-ID: <44267.c409396605@nixpkgs.nixlore.dev>
-In-Reply-To: <44267@nixpkgs.nixlore.dev>
-References: <44267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 3.12.4 -> 3.12.12
+Date: Tue, 31 Jul 2018 23:08:47 +0000
+Message-ID: <44279.c409396774@nixpkgs.nixlore.dev>
+In-Reply-To: <44279@nixpkgs.nixlore.dev>
+References: <44279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44267#issuecomment-409396605
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44279#issuecomment-409396774
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh oops, I just realized `ffmpeg-full` is 4.0.1 on master. This commit only changes `ffmpeg` then, not `ffmpeg-full`.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44279&attempt_id=23cbd35b-de6f-4050-b002-2f3248d960f4)
+
+Attempted: glusterfs
+
+Partial log (click to expand)
+```
+optional arguments:
+  -h, --help            show this help message and exit
+
+usage: .eventsdash.py-wrapped [-h] [--port PORT] [--debug]
+
+optional arguments:
+  -h, --help   show this help message and exit
+  --port PORT  Port
+  --debug      Run Server in debug mode
+/nix/store/qzfz008xqkxvsrsvin121ix5kkwhp9i9-glusterfs-3.12.12
+```
