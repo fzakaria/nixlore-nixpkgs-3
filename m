@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capitaine-cursors: init at r2.1
-Date: Tue, 31 Jul 2018 21:43:44 +0000
-Message-ID: <44208.c409377817@nixpkgs.nixlore.dev>
-In-Reply-To: <44208@nixpkgs.nixlore.dev>
-References: <44208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mustache-go: init at 1.0.1
+Date: Tue, 31 Jul 2018 21:44:08 +0000
+Message-ID: <44175.c409377917@nixpkgs.nixlore.dev>
+In-Reply-To: <44175@nixpkgs.nixlore.dev>
+References: <44175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44208#issuecomment-409377817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44175#issuecomment-409377917
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44208&attempt_id=88459a01-61f9-40c2-8ce2-d37baad51461)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44175&attempt_id=c61eddd0-9f60-49ba-8ade-7dc92f25627e)
 
-Attempted: capitaine-cursors
+Attempted: mustache-go
 
 Partial log (click to expand)
 ```
-Generating cursor theme... DONE
-Generating shortcuts... DONE
-Generating Theme Index... DONE
 installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zbg5x25wfjw9wfg00wpbzsd2ihs7nxjc-capitaine-cursors-2.1
+shrinking RPATHs of ELF executables and libraries in /nix/store/qh276f9pagi3hy9y5l8li9akbf04941h-mustache-go-1.0.1-bin
+shrinking /nix/store/qh276f9pagi3hy9y5l8li9akbf04941h-mustache-go-1.0.1-bin/bin/mustache
 strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/zbg5x25wfjw9wfg00wpbzsd2ihs7nxjc-capitaine-cursors-2.1
-checking for references to /build in /nix/store/zbg5x25wfjw9wfg00wpbzsd2ihs7nxjc-capitaine-cursors-2.1...
-/nix/store/zbg5x25wfjw9wfg00wpbzsd2ihs7nxjc-capitaine-cursors-2.1
+stripping (with command strip and flags -S) in /nix/store/qh276f9pagi3hy9y5l8li9akbf04941h-mustache-go-1.0.1-bin/bin
+patching script interpreter paths in /nix/store/qh276f9pagi3hy9y5l8li9akbf04941h-mustache-go-1.0.1-bin
+checking for references to /build in /nix/store/qh276f9pagi3hy9y5l8li9akbf04941h-mustache-go-1.0.1-bin...
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+/nix/store/qh276f9pagi3hy9y5l8li9akbf04941h-mustache-go-1.0.1-bin
 ```
