@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glusterfs: 3.12.4 -> 3.12.12
-Date: Tue, 31 Jul 2018 23:19:25 +0000
-Message-ID: <44279.c409398686@nixpkgs.nixlore.dev>
-In-Reply-To: <44279@nixpkgs.nixlore.dev>
-References: <44279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add darwin installCheckTarget example
+Date: Tue, 31 Jul 2018 23:19:45 +0000
+Message-ID: <44248.rc206713522@nixpkgs.nixlore.dev>
+In-Reply-To: <44248.patch.61a1b20d2313@nixpkgs.nixlore.dev>
+References: <44248@nixpkgs.nixlore.dev> <44248.patch.61a1b20d2313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44279#issuecomment-409398686
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44248#discussion_r206713522
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44279&attempt_id=49f7eaa1-1df9-4a38-97d5-770dcf245e2e)
+> diff --git a/doc/platform-notes.xml b/doc/platform-notes.xml
+> @@ -46,6 +47,36 @@
+> [...]
+>     </listitem>
+> +
+> +   <listitem>
+> +    <para>
+> +     The fact that libraries are liked using the absolute paths of their final
+> +     installation target can, even tho the <literal>install_name</literal> like
+> +     mentioned above is set correctly, sometimes cause problems when running
+> +     tests.
 
-Attempted: glusterfs
-
-Partial log (click to expand)
+This sentence has some spelling issues:
+Let me rephrase:
 ```
-optional arguments:
-  -h, --help            show this help message and exit
-
-usage: .eventsdash.py-wrapped [-h] [--port PORT] [--debug]
-
-optional arguments:
-  -h, --help   show this help message and exit
-  --port PORT  Port
-  --debug      Run Server in debug mode
-/nix/store/ncn93dyyl09y3lwhil5kqaf3n1ymcz2c-glusterfs-3.12.12
+Even so libraries are linked using absolute paths and resolved via their <literal>install_name</literal> on darwin, running tests can cause problems.
 ```
