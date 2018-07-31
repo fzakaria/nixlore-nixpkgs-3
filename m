@@ -1,15 +1,26 @@
-From: "stepcut" <stepcut@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stm missing when building with ghcjs 8.4
-Date: Tue, 31 Jul 2018 18:45:09 +0000
-Message-ID: <43492.closed.1533062709@nixpkgs.nixlore.dev>
-In-Reply-To: <43492@nixpkgs.nixlore.dev>
-References: <43492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs: initialConfig option + fixes
+Date: Tue, 31 Jul 2018 19:54:40 +0000
+Message-ID: <43089.rc206662432@nixpkgs.nixlore.dev>
+In-Reply-To: <43089.rc206287585@nixpkgs.nixlore.dev>
+References: <43089@nixpkgs.nixlore.dev> <43089.rc206287585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43492
-X-GitHub-Login: stepcut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43089#discussion_r206662432
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -45,12 +50,14 @@ let
+>        ipfs --local config Mounts.IPNS ${cfg.ipnsMountDir}
+>      '' + concatStringsSep "\n" (collect
+>            isString
+> -          (mapAttrsRecursive
+> -            (path: value:
+> +          (mapAttrsRecursiveCond (value: ! value ? _type)
+> +            (path: value: let
+> +              value' = if value ? _type then value.content else value;
+
+I don't get it, can you add a comment explaining this with an example of what wouldn't work without it?
