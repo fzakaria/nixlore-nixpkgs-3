@@ -1,34 +1,38 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Keras broken with commit aaf4d12
-Date: Tue, 31 Jul 2018 20:21:48 +0000
-Message-ID: <44274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix libgpg-error cross build on armv7
+Date: Tue, 31 Jul 2018 20:22:47 +0000
+Message-ID: <44275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44274
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44275
+X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+libgpg-error fails to cross build for armv7:
 
-@FRidh seem the Keras preprocessing routines were split off into their own package in 2.0.
+    ./gpg-error.h.in:476: error including `./syscfg/lock-obj-pub.linux-gnueabihf.h': No such file or directory
 
-The Nix version was then updated to 2.0 in commit aaf4d125ef55b596595ba7ff9ac6a07afd453e94 without verifying that it worked.  This broke the package as it is now necessary to also package the new `keras-preprocessing` package and provide it as a dependency to `keras`
+the change in this PR allows it to build.
+please say if there is a better way to fix this!
 
-### Steps to reproduce
+###### Things done
 
-```
-...
-Processing ./Keras-2.2.0-py2-none-any.whl
-Requirement already satisfied: pyyaml in /nix/store/8lac5rzgwn3kp1vijmpykl6gc56fic2d-python2.7-PyYAML-3.13/lib/python2.7/site-packages (from Keras==2.2.0) (3.13)
-Collecting keras-preprocessing==1.0.1 (from Keras==2.2.0)
-  Could not find a version that satisfies the requirement keras-preprocessing==1.0.1 (from Keras==2.2.0) (from versions: )
-No matching distribution found for keras-preprocessing==1.0.1 (from Keras==2.2.0)
-builder for '/nix/store/s0cb3f99xvkbwlkjwscp9rbwbxajnx47-python2.7-Keras-2.2.0.drv' failed with exit code 1
-```
-
-https://hydra.nixos.org/build/78808924
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44274
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44275
+base-commit: d1ae60cbad7a49874310de91cd17708b042400c8
