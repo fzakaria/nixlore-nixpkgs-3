@@ -1,33 +1,33 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] package GNOME Builder
-Date: Tue, 31 Jul 2018 00:03:01 +0000
-Message-ID: <44217.rc206359553@nixpkgs.nixlore.dev>
-In-Reply-To: <44217.rc206351503@nixpkgs.nixlore.dev>
-References: <44217@nixpkgs.nixlore.dev> <44217.rc206351503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: 0.25.0 -> 0.25.1; mint 0.1.0 -> 0.2.0
+Date: Tue, 31 Jul 2018 00:05:16 +0000
+Message-ID: <44237.c409051002@nixpkgs.nixlore.dev>
+In-Reply-To: <44237@nixpkgs.nixlore.dev>
+References: <44237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217#discussion_r206359553
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44237#issuecomment-409051002
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    gobjectIntrospection
-> +    meson
-> +    ninja
-> +    pkgconfig
-> +
-> +    appstream-glib
-> +    desktop-file-utils
-> +  ];
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44237&attempt_id=91121da8-9834-4f6f-a8de-66991a413cc9)
 
-Oh, I see. But appstream-glib and desktop-file-utils are only used in tests, and with `doCheck` unspecified, we aren't actually running the tests, are we? I mean, maybe we should be, but the other PR didn't either. I'm going to try a build with `doCheck = true`...
+Attempted: shards, crystal
 
-Hmm, turns out desktop-file-utils is actually required by `build-aux/meson/post_install.py` as well, so I definitely can't remove that.
+The following builds were skipped because they don't evaluate on x86_64-darwin: mint
 
-Anyway, I'm turning on the documentation building too. I didn't think it was particularly important since it's only documentation for gnome-builder's plugin API, but I guess that's worth having.
-
-Should we have multiple outputs for this package? I can see value in some combination of 'lib', 'dev', and 'devdoc'...
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/892lcqjw1zh2nsv84gkwvlnlpz7s5rcs-openssl-1.0.2o.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/flxd4fgx73cl9ljq65p06rsicczvm71v-libevent-2.1.8.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/w4n4vjakqjz3a65f59hx8nqxh3hr1523-libssh2-1.8.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/ssrww5b810b92b21ihn3wkgyyam4s3ff-nghttp2-1.32.0.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/jv3r1rsxnzsd9iyhdrqxk2xsa9p04bn5-curl-7.61.0.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/sdjjzf350rqsjyr4ci9p4d12mxfljfm3-0.25.1.tar.gz.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/nyhjacapy6v4fyrn9d42b2vq9965b684-crystal-0.25.1-1-darwin-x86_64.tar.gz.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/bwj20zlb5av2i4qb9w9dy6rzhw7kh4bz-crystal-0.25.1.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/0l4930fvpjb48p709jg6h722qribpr50-shards-0.8.1.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/0l4930fvpjb48p709jg6h722qribpr50-shards-0.8.1.drv', '/nix/store/bwj20zlb5av2i4qb9w9dy6rzhw7kh4bz-crystal-0.25.1.drv' failed
+```
