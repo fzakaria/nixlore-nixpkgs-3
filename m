@@ -1,32 +1,34 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "Luke Adams" <luke.adams@belljar.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] scrcpy: init at v1.2
-Date: Tue, 31 Jul 2018 02:57:17 +0000
-Message-ID: <44249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add lukeadams as maintainer
+Date: Tue, 31 Jul 2018 02:57:18 +0000
+Message-ID: <44249.patch.12042577a135@nixpkgs.nixlore.dev>
+In-Reply-To: <44249@nixpkgs.nixlore.dev>
+References: <44249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44249/commits/12042577a13551a64d5a64659189f6daa8494e51
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44249
-base-commit: 65c43b44684506b629fd4effeeca59412344eea6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2b5fbd67dfb1..bea6016ddd36 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2264,6 +2264,11 @@
+     github = "luispedro";
+     name = "Luis Pedro Coelho";
+   };
++  lukeadams = {
++    email = "luke.adams@belljar.io";
++    github = "lukeadams";
++    name = "Luke Adams";
++  };
+   lukego = {
+     email = "luke@snabb.co";
+     github = "lukego";
