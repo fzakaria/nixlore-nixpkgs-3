@@ -1,107 +1,27 @@
-From: "Bignaux Ronan" <ronan@aimao.org>
+From: "DeltaEvo" <DeltaEvo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] photon: init at 1.0.7
-Date: Tue, 31 Jul 2018 18:08:26 +0000
-Message-ID: <44269.patch.228b38e90946@nixpkgs.nixlore.dev>
-In-Reply-To: <44269@nixpkgs.nixlore.dev>
-References: <44269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scrcpy: init at v1.2
+Date: Tue, 31 Jul 2018 18:14:04 +0000
+Message-ID: <44249.rc206631668@nixpkgs.nixlore.dev>
+In-Reply-To: <44249.rc206524192@nixpkgs.nixlore.dev>
+References: <44249@nixpkgs.nixlore.dev> <44249.rc206524192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44269/commits/228b38e90946a49b7adea639b7f673df6cc67d2d
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44249#discussion_r206631668
+X-GitHub-Login: DeltaEvo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/photon/default.nix   | 40 ++++++++++++++++++++++
- pkgs/tools/networking/photon/destdir.patch | 20 +++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 3 files changed, 62 insertions(+)
- create mode 100644 pkgs/tools/networking/photon/default.nix
- create mode 100644 pkgs/tools/networking/photon/destdir.patch
+> diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ makeWrapper meson ninja pkgconfig];
+> +
+> +  buildInputs = [ ffmpeg SDL2 ];
+> +
+> +  # Manually install the server jar to prevent Meson from "fixing" it
+> +  preConfigure = ''
+> +    echo -n > server/meson.build
 
-diff --git a/pkgs/tools/networking/photon/default.nix b/pkgs/tools/networking/photon/default.nix
-new file mode 100644
-index 000000000000..aa5a3e9f6f11
---- /dev/null
-+++ b/pkgs/tools/networking/photon/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, pythonPackages, fetchurl, makeWrapper }:
-+
-+with pythonPackages;
-+buildPythonApplication rec {
-+  pname = "photon";
-+  version = "1.0.7";
-+
-+  src = fetchurl {
-+    url = "https://github.com/s0md3v/Photon/archive/v${version}.tar.gz";
-+    sha256 = "0c5l1sbkkagfxmh8v7yvi6z58mhqbwjyr7fczb5qwxm7la42ah9y";
-+  };
-+
-+  patches = [ ./destdir.patch ];
-+  postPatch = ''
-+       substituteInPlace photon.py --replace DESTDIR $out/share/photon 
-+  '';
-+
-+  dontBuild = true;
-+  doCheck = false;
-+  propagatedBuildInputs = [
-+    requests
-+    urllib3
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p "$out"/{bin,share/photon}
-+    cp -R photon.py core plugins $out/share/photon
-+ 
-+    makeWrapper ${python.interpreter} $out/bin/photon \
-+      --set PYTHONPATH "$PYTHONPATH:$out/share/photon" \
-+      --add-flags "-O $out/share/photon/photon.py"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "a lightning fast web crawler which extracts URLs, files, intel & endpoints from a target";
-+    homepage = https://github.com/s0md3v/Photon;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ genesis ];
-+  };
-+}
-diff --git a/pkgs/tools/networking/photon/destdir.patch b/pkgs/tools/networking/photon/destdir.patch
-new file mode 100644
-index 000000000000..e6cf997f2e7c
---- /dev/null
-+++ b/pkgs/tools/networking/photon/destdir.patch
-@@ -0,0 +1,20 @@
-+diff --git a/photon.py.old b/photon.py
-+index 92498e4..f7e2c3d 100644
-+--- a/photon.py.old
-++++ b/photon.py
-+@@ -185,7 +185,7 @@ if args.user_agent:
-+     user_agents = args.user_agent.split(',')
-+ else:
-+     user_agents = []
-+-    with open(os.getcwd() + '/core/user-agents.txt', 'r') as uas:
-++    with open('DESTDIR/core/user-agents.txt', 'r') as uas:
-+         for agent in uas:
-+             user_agents.append(agent.strip('\n'))
-+ 
-+@@ -534,4 +534,4 @@ if args.export:
-+ if not colors: # if colors are disabled
-+     print ('%s Results saved in %s directory' % (good, output_dir))
-+ else:
-+-    print ('%s Results saved in \033[;1m%s\033[0m directory' % (good, output_dir))
-+\ No newline at end of file
-++    print ('%s Results saved in \033[;1m%s\033[0m directory' % (good, output_dir))
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ce802c2fb73..23538665c596 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1438,6 +1438,8 @@ with pkgs;
- 
-   pbzx = callPackage ../tools/compression/pbzx { };
- 
-+  photon = callPackage ../tools/networking/photon { };
-+
-   playerctl = callPackage ../tools/audio/playerctl { };
- 
-   ps_mem = callPackage ../tools/system/ps_mem { };
+Aw we we are not at 0.47.1 :thinking:, even if we update I think we still will have issues because with 0.47.1 it will try to rewrite the jarfile, and fail like `fix_rpath` because the file is not writtable
