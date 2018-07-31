@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] package GNOME Builder
-Date: Tue, 31 Jul 2018 07:45:59 +0000
-Message-ID: <44217.rc206425263@nixpkgs.nixlore.dev>
-In-Reply-To: <44217.patch.f2434d120855@nixpkgs.nixlore.dev>
-References: <44217@nixpkgs.nixlore.dev> <44217.patch.f2434d120855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use the default for NIX_CXXSTDLIB_COMPILE even if defined (but empty).
+Date: Tue, 31 Jul 2018 07:49:14 +0000
+Message-ID: <44221.c409128637@nixpkgs.nixlore.dev>
+In-Reply-To: <44221@nixpkgs.nixlore.dev>
+References: <44221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217#discussion_r206425263
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44221#issuecomment-409128637
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-> @@ -73,6 +73,8 @@ in stdenv.mkDerivation {
->      webkitgtk
->    ];
->  
-> +  outputDevdoc = "out";
-
-I would just use devdoc output  his is optional.
+Moved to staging.
