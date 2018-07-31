@@ -1,15 +1,27 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pulseeffects, lightdm-gtk-greeter, gxmessage, viking: depend on hicolor-icon-theme
-Date: Tue, 31 Jul 2018 18:27:05 +0000
-Message-ID: <43633.c409321347@nixpkgs.nixlore.dev>
-In-Reply-To: <43633@nixpkgs.nixlore.dev>
-References: <43633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
+Date: Tue, 31 Jul 2018 18:40:16 +0000
+Message-ID: <43833.rc206640323@nixpkgs.nixlore.dev>
+In-Reply-To: <43833.patch.f06942327ab6@nixpkgs.nixlore.dev>
+References: <43833@nixpkgs.nixlore.dev> <43833.patch.f06942327ab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43633#issuecomment-409321347
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#discussion_r206640323
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinging @jtojnar as the maintainer of pulseeffects
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -35,14 +55,19 @@ patchShebangs() {
+> [...]
+>              if [ "$oldPath" = "" ]; then
+>                  # If no interpreter is specified linux will use /bin/sh. Set
+>                  # oldpath="/bin/sh" so that we get /nix/store/.../sh.
+>                  oldPath="/bin/sh"
+>              fi
+> -            newPath="$(command -v "$(basename "$oldPath")" || true)"
+> +
+> +	    oldCmd="$(basename "$oldPath")"
+
+Whitespace seems strange here.
