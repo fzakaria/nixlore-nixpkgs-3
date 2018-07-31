@@ -1,16 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP: add gnome3.gnome-builder
-Date: Mon, 30 Jul 2018 16:14:56 +0000
-Message-ID: <33270.c408920914@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jul 2018 06:16:10 +0000
+Message-ID: <33270.c409107389@nixpkgs.nixlore.dev>
 In-Reply-To: <33270@nixpkgs.nixlore.dev>
 References: <33270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270#issuecomment-408920914
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270#issuecomment-409107389
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* `template-glib` cherry-picked as b2c565eee5fae658e53f12792141507e063de748
-* `jsonrpc-glib` cherry-picked as 80b5f5227e4a801bc9da70ba68d59aad54618e7c
+Thanks for your work on this @jtojnar++. I know those are probably just because other things might need them but it seems like in the long run we might end up with most of the dependencies of `gnome-builder` in nixpkgs. :+1:
+
+Do you have an idea what the major missing parts are? Should we try to make a ToDo-List with things that are missing?
