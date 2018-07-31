@@ -1,15 +1,15 @@
-From: "mat8913" <mat8913@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv segfaults when I try to take a screenshot
-Date: Tue, 31 Jul 2018 14:54:08 +0000
-Message-ID: <44256.c409250288@nixpkgs.nixlore.dev>
-In-Reply-To: <44256@nixpkgs.nixlore.dev>
-References: <44256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: 0.25.0 -> 0.25.1; mint 0.1.0 -> 0.2.0
+Date: Tue, 31 Jul 2018 14:54:33 +0000
+Message-ID: <44237.c409250437@nixpkgs.nixlore.dev>
+In-Reply-To: <44237@nixpkgs.nixlore.dev>
+References: <44237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44256#issuecomment-409250288
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44237#issuecomment-409250437
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mpv-player/mpv#5989
+In the future, please make a separate commit for each package you change to provide a nicer history. Thank you.
