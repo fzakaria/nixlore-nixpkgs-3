@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.python-jose: 2.0.2 -> 3.0.0
-Date: Tue, 31 Jul 2018 23:06:04 +0000
-Message-ID: <44261.c409396249@nixpkgs.nixlore.dev>
-In-Reply-To: <44261@nixpkgs.nixlore.dev>
-References: <44261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 3.12.4 -> 3.12.12
+Date: Tue, 31 Jul 2018 23:06:16 +0000
+Message-ID: <44279.c409396300@nixpkgs.nixlore.dev>
+In-Reply-To: <44279@nixpkgs.nixlore.dev>
+References: <44279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44261#issuecomment-409396249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44279#issuecomment-409396300
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44261&attempt_id=845c158e-0f08-4b3d-a886-1fb7268c16b2)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44279&attempt_id=addb7e1b-ef99-4c12-a236-a47c27518020)
 
-Attempted: python.pkgs.python-jose
+The following builds were skipped because they don't evaluate on x86_64-darwin: glusterfs
 
 Partial log (click to expand)
 ```
-tests/test_utils.py ..                                                   [ 53%]
-tests/algorithms/test_EC.py .........................                    [ 67%]
-tests/algorithms/test_HMAC.py ...                                        [ 68%]
-tests/algorithms/test_RSA.py ........................................... [ 93%]
-.......                                                                  [ 97%]
-tests/algorithms/test_base.py ..                                         [ 98%]
-tests/rfc/test_rfc7520.py ...                                            [100%]
 
-========================== 177 passed in 9.64 seconds ==========================
-/nix/store/p3hhg6qnjs0cian2gw77cm575gzblzww-python2.7-python-jose-3.0.0
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
