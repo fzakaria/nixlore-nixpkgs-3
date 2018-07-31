@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages: remove unmaintained graphite-related stuff
-Date: Tue, 31 Jul 2018 13:31:52 +0000
-Message-ID: <44246.c409221769@nixpkgs.nixlore.dev>
-In-Reply-To: <44246@nixpkgs.nixlore.dev>
-References: <44246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kicad: 4.0.7 -> 5.0.0
+Date: Tue, 31 Jul 2018 13:39:46 +0000
+Message-ID: <44122.rc206531074@nixpkgs.nixlore.dev>
+In-Reply-To: <44122.rc205971239@nixpkgs.nixlore.dev>
+References: <44122@nixpkgs.nixlore.dev> <44122.rc205971239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44246#issuecomment-409221769
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44122#discussion_r206531074
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, if you are willing to maintain these packages feel free to create a PR in which you move them and correct everything that was mentioned in #30891. This PR was created because those in the `maintainers` field did not react to above mentioned issue and also because nobody else seemed to care about the massively outdated packages.
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -1,72 +1,56 @@
+> [...]
+>  
+>    meta = {
+>      description = "Free Software EDA Suite";
+>      homepage = http://www.kicad-pcb.org/;
+> -    license = stdenv.lib.licenses.gpl2;
+> -    maintainers = with stdenv.lib.maintainers; [viric];
+> -    platforms = with stdenv.lib.platforms; linux;
+> -    hydraPlatforms = []; # 'output limit exceeded' error on hydra
+
+It is 55mb large. This is fine.
