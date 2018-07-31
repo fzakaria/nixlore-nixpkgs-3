@@ -1,52 +1,134 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3b: separate wrapper derivation to easily override cdrtools (e.g. with cdrkit)
-Date: Tue, 31 Jul 2018 17:23:37 +0000
-Message-ID: <44268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3b: wrapper as separate derivation
+Date: Tue, 31 Jul 2018 17:23:38 +0000
+Message-ID: <44268.patch.51163cd2c163@nixpkgs.nixlore.dev>
+In-Reply-To: <44268@nixpkgs.nixlore.dev>
+References: <44268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44268/commits/51163cd2c16314c00f1ddc1dbd4cd610b4cde1e6
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit replaces the dependency on
-cdrtools with a dependency on cdrkit.
-The change affects the PATH seen by k3b (set by a wrapper);
-k3b finds the required binaries by itself.
+The k3b package uses a wrapper script to inject binaries
+that are called by k3b and do the actual work into PATH.
+Most of those binaries are beyond reproach.
+There are, however, legitimate reasons to replace
+cdrtools with cdrkit, or with nothing at all to encourage
+k3b to use suid wrappers from the surrounding PATH.
 
-Advantage of cdrkit:
-Based on experiment (by committer),
-it permits writing optical media without superuser privileges.
+To ease the use of such cdrtools replacements,
+this commit moves the wrapper script into its
+own derivation (created with symlinkJoin).
+To use k3b with cdrkit, this line in configuration.nix
+suffices and won't trigger a rebuild of k3b itself:
+> environment.systemPackages = with pkgs; [ k3b.override { cdrtools = cdrkit; } ];
+Using "null" for cdrtools is possible and will skip
+the addition of cdrtools to PATH in the wrapper script.
 
-Advantage of cdrtools:
-It seems well supported and allows writing blu-ray media
-(at least that's what the k3b feature list claims).
-
-This commit should fix
+This commit is motivated by
 https://github.com/NixOS/nixpkgs/issues/19154 .
-
-###### Motivation for this change
-
-Writing optical media should work without superuser privileges.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`): k3b fails with same error that also occurs without this commit, which is probably due to NixOS 18.03 environment: `qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/k3b.nix | 82 ++++++++++++++++++++---------------
+ 1 file changed, 46 insertions(+), 36 deletions(-)
 
-cc @Phreedom @svanderburg
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44268
-base-commit: 558c032e53141f0f53536f0f2a5ac4741ba024b9
+diff --git a/pkgs/applications/kde/k3b.nix b/pkgs/applications/kde/k3b.nix
+index 9b16485cfa77..1e8a968f6876 100644
+--- a/pkgs/applications/kde/k3b.nix
++++ b/pkgs/applications/kde/k3b.nix
+@@ -1,5 +1,5 @@
+ { mkDerivation, lib
+-, extra-cmake-modules, kdoctools, makeWrapper, shared-mime-info
++, extra-cmake-modules, kdoctools, makeWrapper, shared-mime-info, symlinkJoin
+ , qtwebkit
+ , libkcddb, karchive, kcmutils, kfilemetadata, knewstuff, knotifyconfig, solid, kxmlgui
+ , flac, lame, libmad, libmpcdec, libvorbis
+@@ -8,41 +8,51 @@
+ , ffmpeg, libmusicbrainz3, normalize, sox, transcode, kinit
+ }:
+ 
+-mkDerivation {
+-  name = "k3b";
+-  meta = with lib; {
+-    license = with licenses; [ gpl2Plus ];
+-    maintainers = with maintainers; [ sander phreedom ];
+-    platforms = platforms.linux;
++let
++
++  unwrapped = mkDerivation {
++    name = "k3b";
++    meta = with lib; {
++      license = with licenses; [ gpl2Plus ];
++      maintainers = with maintainers; [ sander phreedom ];
++      platforms = platforms.linux;
++    };
++    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++    buildInputs = [
++      # qt
++      qtwebkit
++      # kde
++      libkcddb karchive kcmutils kfilemetadata knewstuff knotifyconfig solid kxmlgui
++      # formats
++      flac lame libmad libmpcdec libvorbis
++      # sound utilities
++      libsamplerate libsndfile taglib
++      # cd/dvd
++      cdparanoia libdvdcss libdvdread
++      # others
++      ffmpeg libmusicbrainz3 shared-mime-info
++    ];
++    propagatedUserEnvPkgs = [ (lib.getBin kinit) ];
+   };
+-  nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper ];
+-  buildInputs = [
+-    # qt
+-    qtwebkit
+-    # kde
+-    libkcddb karchive kcmutils kfilemetadata knewstuff knotifyconfig solid kxmlgui
+-    # formats
+-    flac lame libmad libmpcdec libvorbis
+-    # sound utilities
+-    libsamplerate libsndfile taglib
+-    # cd/dvd
+-    cdparanoia libdvdcss libdvdread
+-    # others
+-    ffmpeg libmusicbrainz3 shared-mime-info
++
++  binPath = lib.makeBinPath ( lib.remove null [
++    cdrdao cdrtools dvdplusrwtools libburn normalize sox transcode
++    vcdimager flac
++  ]);
++
++  libraryPath = lib.makeLibraryPath [
++    cdparanoia
+   ];
+-  propagatedUserEnvPkgs = [ (lib.getBin kinit) ];
+-  postFixup =
+-    let
+-      binPath = lib.makeBinPath [
+-        cdrdao cdrtools dvdplusrwtools libburn normalize sox transcode
+-        vcdimager flac
+-      ];
+-      libraryPath = lib.makeLibraryPath [
+-        cdparanoia
+-      ];
+-    in ''
+-      wrapProgram "$out/bin/k3b"     \
+-        --prefix PATH : "${binPath}" \
+-        --prefix LD_LIBRARY_PATH : ${libraryPath}
+-    '';
++
++in
++
++symlinkJoin {
++  inherit (unwrapped) name meta;
++  paths = [ unwrapped ];
++  nativeBuildInputs = [ makeWrapper ];
++  postBuild = ''
++    wrapProgram "$out/bin/k3b"     \
++      --prefix PATH : "${binPath}" \
++      --prefix LD_LIBRARY_PATH : ${libraryPath}
++  '';
+ }
