@@ -1,31 +1,52 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: 2.18.20 -> 2.18.22
-Date: Tue, 31 Jul 2018 17:18:33 +0000
-Message-ID: <44266.c409299515@nixpkgs.nixlore.dev>
-In-Reply-To: <44266@nixpkgs.nixlore.dev>
-References: <44266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3b: separate wrapper derivation to easily override cdrtools (e.g. with cdrkit)
+Date: Tue, 31 Jul 2018 17:23:37 +0000
+Message-ID: <44268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44266#issuecomment-409299515
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44268
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44266&attempt_id=992ad60e-19b0-443e-984d-a996645afb41)
+This commit replaces the dependency on
+cdrtools with a dependency on cdrkit.
+The change affects the PATH seen by k3b (set by a wrapper);
+k3b finds the required binaries by itself.
 
-Attempted: qgis
+Advantage of cdrkit:
+Based on experiment (by committer),
+it permits writing optical media without superuser privileges.
 
-Partial log (click to expand)
-```
- ^~~~~~~~~~~~~~~~~~~~~~~~
-/build/qgis-2.18.22/src/gui/../core/qgis.h:507:32: warning: extra ';' [-Wpedantic]
-   _Pragma("GCC diagnostic pop");
-                                ^
-/build/qgis-2.18.22/src/gui/../core/qgsexpression.h:1602:1: note: in expansion of macro 'Q_NOWARN_DEPRECATED_POP'
- Q_NOWARN_DEPRECATED_POP
- ^~~~~~~~~~~~~~~~~~~~~~~
-[ 31%] Building CXX object src/gui/CMakeFiles/qgis_gui.dir/editorwidgets/qgsdoublespinbox.cpp.o
-building of '/nix/store/abpkqyq9iwyx7mh3k5x0jp10q1w3k7v6-qgis-2.18.22.drv' timed out after 3600 seconds
-error: build of '/nix/store/abpkqyq9iwyx7mh3k5x0jp10q1w3k7v6-qgis-2.18.22.drv' failed
-```
+Advantage of cdrtools:
+It seems well supported and allows writing blu-ray media
+(at least that's what the k3b feature list claims).
+
+This commit should fix
+https://github.com/NixOS/nixpkgs/issues/19154 .
+
+###### Motivation for this change
+
+Writing optical media should work without superuser privileges.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`): k3b fails with same error that also occurs without this commit, which is probably due to NixOS 18.03 environment: `qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Phreedom @svanderburg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44268
+base-commit: 558c032e53141f0f53536f0f2a5ac4741ba024b9
