@@ -1,27 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.imgaug: init at 0.2.6
-Date: Tue, 31 Jul 2018 22:07:45 +0000
-Message-ID: <43720.rc206699234@nixpkgs.nixlore.dev>
-In-Reply-To: <43720.patch.cd38c557a0d7@nixpkgs.nixlore.dev>
-References: <43720@nixpkgs.nixlore.dev> <43720.patch.cd38c557a0d7@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jul 2018 22:07:48 +0000
+Message-ID: <43720.c409384184@nixpkgs.nixlore.dev>
+In-Reply-To: <43720@nixpkgs.nixlore.dev>
+References: <43720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43720#discussion_r206699234
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43720#issuecomment-409384184
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imgaug/default.nix b/pkgs/development/python-modules/imgaug/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    numpy
-> +    scipy
-> +    scikitimage
-> +    opencv3
-> +    six
-> +  ];
-> +
-> +  # disable tests due to python 3 segmentation fault
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43720&attempt_id=be7dd766-0226-43f2-a91f-bba6dbb9fb05)
 
-If there are no tests, that's what the comment should say.
+Partial log (click to expand)
+```
+Merge failed
+```
