@@ -1,17 +1,15 @@
-From: "borisbabic" <borisbabic@users.noreply.github.com>
+From: "AveryLychee" <AveryLychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitAndTools.pre-commit: init at 1.10.4
-Date: Tue, 31 Jul 2018 12:51:48 +0000
-Message-ID: <44239.c409209625@nixpkgs.nixlore.dev>
-In-Reply-To: <44239@nixpkgs.nixlore.dev>
-References: <44239@nixpkgs.nixlore.dev>
+Subject: Re: treesheets segfaults when built from source, but not when installed from cache
+Date: Tue, 31 Jul 2018 12:53:08 +0000
+Message-ID: <44259.c409210012@nixpkgs.nixlore.dev>
+In-Reply-To: <44259@nixpkgs.nixlore.dev>
+References: <44259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44239#issuecomment-409209625
-X-GitHub-Login: borisbabic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44259#issuecomment-409210012
+X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I forgot to change `pre-commit` to `gitAndTools.pre-commit`.
-
-Thanks everybody for your help and patience!
+(Sorry for the daft question, but because nixos has already built a version of treesheets with the same hash, it's just installing that - how do I force it to rebuild from source?)
