@@ -1,38 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_01/12]_gnome3.evolution:_3.28.3_=E2=86=92_3.28.5?=
-Date: Tue, 31 Jul 2018 22:56:08 +0000
-Message-ID: <44278.patch.c5d8e70a42ed@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_02/12]_gnome3.file-roller:_3.28.0_=E2=86=92_3.28.1?=
+Date: Tue, 31 Jul 2018 22:56:09 +0000
+Message-ID: <44278.patch.30e535a93fd1@nixpkgs.nixlore.dev>
 In-Reply-To: <44278@nixpkgs.nixlore.dev>
 References: <44278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44278/commits/c5d8e70a42eda2fbe2b09c12c50b2654f1fa6873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44278/commits/30e535a93fd16527434ba360b7675295a1ac3b31
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/evolution/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/file-roller/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/evolution/default.nix b/pkgs/desktops/gnome-3/apps/evolution/default.nix
-index 6c7f57b0162a..fab175526b1c 100644
---- a/pkgs/desktops/gnome-3/apps/evolution/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/evolution/default.nix
-@@ -5,13 +5,13 @@
- , libcanberra-gtk3, bogofilter, gst_all_1, procps, p11-kit, openldap }:
+diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+index 80f2a825c122..45aab553c418 100644
+--- a/pkgs/desktops/gnome-3/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+@@ -3,11 +3,11 @@
  
- let
--  version = "3.28.3";
-+  version = "3.28.5";
- in stdenv.mkDerivation rec {
-   name = "evolution-${version}";
+ stdenv.mkDerivation rec {
+   name = "file-roller-${version}";
+-  version = "3.28.0";
++  version = "3.28.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${gnome3.versionBranch version}/${name}.tar.xz";
--    sha256 = "1s1vlznc22q1f8fm8fhggi8xak52b6n952s562f3kpv6g0dm2x6k";
-+    sha256 = "1q1nfga39f44knrcvcxk8ivhl6fvg92g71cq3hcp4a7krb3jwa5v";
+     url = "mirror://gnome/sources/file-roller/${gnome3.versionBranch version}/${name}.tar.xz";
+-    sha256 = "15pn2m80x45bzibig4zrqybnbr0n1f9wpqx7f2p6difldns3jwf1";
++    sha256 = "09y2blmlsccfxc2npcayhicq00r9n03897s1aizkahn1m970hjsp";
    };
  
-   propagatedUserEnvPkgs = [ gnome3.evolution-data-server ];
+   LANG = "en_US.UTF-8"; # postinstall.py
