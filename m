@@ -1,44 +1,25 @@
-From: "mat8913" <mat8913@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam cannot connect to friends network
-Date: Tue, 31 Jul 2018 08:02:50 +0000
-Message-ID: <44254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] package GNOME Builder
+Date: Tue, 31 Jul 2018 08:06:39 +0000
+Message-ID: <44217.c409133550@nixpkgs.nixlore.dev>
+In-Reply-To: <44217@nixpkgs.nixlore.dev>
+References: <44217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44254
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217#issuecomment-409133550
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> I'm never quite sure when GitHub sends notifications, either. Did it tell you that I pushed my changes so far when you asked for them an hour ago, or should I have written a comment saying so...?
 
-The Steam client cannot connect to the friends network. I'm still able to browse the Steam store and download games. I tried disabling the firewall, that had no effect.
+Simple build fixes are unaffected by the freezes: https://wiki.gnome.org/ReleasePlanning/Freezes
 
-### Steps to reproduce
+> The patches in this branch are now exactly the patches that are on master upstream, which I hope will make them easy to evaluate when upgrading.
 
-1. Install Steam: `nix-env -iA nixos.steam`
-2. Open Steam and log in
-3. Wait a little bit, and a new window will open attempting to connect to Steam friends network
-4. Get message:
+I would use `fetchpatch` then.
 
-    ```
-    FRIENDS NETWORK UNREACHABLE
-    This failure may indicate that your local network is offline or that the Steam Friends servers are currently offline.
-    ```
+> I'm never quite sure when GitHub sends notifications, either. Did it tell you that I pushed my changes so far when you asked for them an hour ago, or should I have written a comment saying so...?
 
-## Technical details 
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.56, NixOS, 18.03.132915.d6c6c7fcec6 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(matthew): `"nixos-18.03"`
- - channels(root): `"nixos-18.03.132915.d6c6c7fcec6"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44254
+I am not sure either, this time I received a notification but sometimes I do not. The difference seems to be that other projects use `appstream-util validate` command, whereas Builder uses `appstream-util validate-relaxng`. Ignoring it for now is probably the best choice of action.
