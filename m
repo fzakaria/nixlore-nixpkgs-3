@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camlp4: init at 4.07+1
-Date: Tue, 31 Jul 2018 20:21:31 +0000
-Message-ID: <44272.c409354853@nixpkgs.nixlore.dev>
-In-Reply-To: <44272@nixpkgs.nixlore.dev>
-References: <44272@nixpkgs.nixlore.dev>
+Subject: Keras broken with commit aaf4d12
+Date: Tue, 31 Jul 2018 20:21:48 +0000
+Message-ID: <44274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44272#issuecomment-409354853
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44274
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44272&attempt_id=91ee76ea-4146-42c8-82a6-b95980a3a48e)
+## Issue description
 
-Attempted: ocaml-ng.ocamlPackages_latest.camlp4
+@FRidh seem the Keras preprocessing routines were split off into their own package in 2.0.
 
-Partial log (click to expand)
+The Nix version was then updated to 2.0 in commit aaf4d125ef55b596595ba7ff9ac6a07afd453e94 without verifying that it worked.  This broke the package as it is now necessary to also package the new `keras-preprocessing` package and provide it as a dependency to `keras`
+
+### Steps to reproduce
+
 ```
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-/nix/store/nkcxwkzfvrpadj46mz5x3gk562k6f229-camlp4-4.07+1
+...
+Processing ./Keras-2.2.0-py2-none-any.whl
+Requirement already satisfied: pyyaml in /nix/store/8lac5rzgwn3kp1vijmpykl6gc56fic2d-python2.7-PyYAML-3.13/lib/python2.7/site-packages (from Keras==2.2.0) (3.13)
+Collecting keras-preprocessing==1.0.1 (from Keras==2.2.0)
+  Could not find a version that satisfies the requirement keras-preprocessing==1.0.1 (from Keras==2.2.0) (from versions: )
+No matching distribution found for keras-preprocessing==1.0.1 (from Keras==2.2.0)
+builder for '/nix/store/s0cb3f99xvkbwlkjwscp9rbwbxajnx47-python2.7-Keras-2.2.0.drv' failed with exit code 1
 ```
+
+https://hydra.nixos.org/build/78808924
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44274
