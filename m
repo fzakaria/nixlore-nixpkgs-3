@@ -1,15 +1,19 @@
-From: "rened" <rened@users.noreply.github.com>
+From: "dmjio" <dmjio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] [WIP] julia 0.7
-Date: Tue, 31 Jul 2018 13:38:40 +0000
-Message-ID: <41499.c409223962@nixpkgs.nixlore.dev>
-In-Reply-To: <41499@nixpkgs.nixlore.dev>
-References: <41499@nixpkgs.nixlore.dev>
+Subject: Re: GCC fails because argument list created by nix is too long
+Date: Tue, 31 Jul 2018 16:20:05 +0000
+Message-ID: <41340.c409280778@nixpkgs.nixlore.dev>
+In-Reply-To: <41340@nixpkgs.nixlore.dev>
+References: <41340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#issuecomment-409223962
-X-GitHub-Login: rened
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-409280778
+X-GitHub-Login: dmjio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nico202 I will test it, but could you please use `beta2` instead of `beta`?
+I'm on darwin and still hitting this issue, but with `hsc2hs`.
+
+```bash
+/nix/store/nc6wvwy7skyz2nsh7hyhgshg5a0y56j5-ghc-8.4.3/bin/hsc2hs: createProcess: runInteractiveProcess: exec: resource exhausted (Argument list too long)
+```
