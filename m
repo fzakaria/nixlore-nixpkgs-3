@@ -1,15 +1,25 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "DeltaEvo" <DeltaEvo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.25.0 -> 0.25.1; mint 0.1.0 -> 0.2.0
-Date: Tue, 31 Jul 2018 14:54:38 +0000
-Message-ID: <44237.merged.1533048878@nixpkgs.nixlore.dev>
-In-Reply-To: <44237@nixpkgs.nixlore.dev>
-References: <44237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scrcpy: init at v1.2
+Date: Tue, 31 Jul 2018 14:59:36 +0000
+Message-ID: <44249.rc206563433@nixpkgs.nixlore.dev>
+In-Reply-To: <44249.rc206523738@nixpkgs.nixlore.dev>
+References: <44249@nixpkgs.nixlore.dev> <44249.rc206523738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44237
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44249#discussion_r206563433
+X-GitHub-Login: DeltaEvo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f3eaa0bd5b2b8e52beabe0615b5044b508b6999.
+> diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+> @@ -0,0 +1,51 @@
+> +{ stdenv, fetchurl, fetchFromGitHub, makeWrapper
+> +, meson
+> +, ninja
+> +, pkgconfig
+> +
+> +, androidsdk
+> +, ffmpeg
+
+Ah yes your right :joy:  https://github.com/haasn/mpvhq-old/wiki/FFmpeg-versus-Libav
