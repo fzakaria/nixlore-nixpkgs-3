@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
-Date: Mon, 30 Jul 2018 23:59:50 +0000
-Message-ID: <36621.merged.1532995190@nixpkgs.nixlore.dev>
-In-Reply-To: <36621@nixpkgs.nixlore.dev>
-References: <36621@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.XMLParser fails to cross-compile
+Date: Tue, 31 Jul 2018 15:31:31 +0000
+Message-ID: <36675.c409263786@nixpkgs.nixlore.dev>
+In-Reply-To: <36675@nixpkgs.nixlore.dev>
+References: <36675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36675#issuecomment-409263786
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09fcfb6168c01fbc843788b9aa26b16110e00d39.
+I don't mean to instigate a scripting-language-war but it seems like a nice way around this issue would be to reimplement these scripts in a language more suitable to cross-compilation (e.g. Python). Continuing to use perl in this capacity is almost certain to be a persistent source of cross-compilation headaches.
