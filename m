@@ -1,33 +1,17 @@
-From: "Matthew Harm Bekkema" <mbekkema97@gmail.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: 3.4.3 -> 3.4.4 (bugfix)
-Date: Tue, 31 Jul 2018 16:24:19 +0000
-Message-ID: <44267.patch.e0f3a6765330@nixpkgs.nixlore.dev>
-In-Reply-To: <44267@nixpkgs.nixlore.dev>
-References: <44267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add missing options
+Date: Tue, 31 Jul 2018 16:34:33 +0000
+Message-ID: <44233.c409285253@nixpkgs.nixlore.dev>
+In-Reply-To: <44233@nixpkgs.nixlore.dev>
+References: <44233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44267/commits/e0f3a67653304517d5b53242a637a25e6e5fa35a
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44233#issuecomment-409285253
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #44256
----
- pkgs/development/libraries/ffmpeg/3.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yes, I have been using the man pages and mostly been going through by hand and some XML queries on their sources using xq from the [yq](https://github.com/kislyuk/yq) package. Diffing would be the best way to go when thinking about updating it. I have actually used the man pages from systemd 239 which means that there are some options which are not yet supported but not the other way around I think. I hope that 239 comes to NixOS in the near future anyway.
 
-diff --git a/pkgs/development/libraries/ffmpeg/3.4.nix b/pkgs/development/libraries/ffmpeg/3.4.nix
-index 05da9e18c594..b99c7240daec 100644
---- a/pkgs/development/libraries/ffmpeg/3.4.nix
-+++ b/pkgs/development/libraries/ffmpeg/3.4.nix
-@@ -6,7 +6,7 @@
- 
- callPackage ./generic.nix (args // rec {
-   version = "${branch}";
--  branch = "3.4.3";
--  sha256 = "0s2p2bcrywlya4wjlyzi1382vngkiijjvjr6ms64xww5jplwmhmk";
-+  branch = "3.4.4";
-+  sha256 = "0xmcijcpa7b59ws5ycmnp0a3pjmnpgly0zv8yff6if4p7pw7406f";
-   darwinFrameworks = [ Cocoa CoreMedia ];
- })
+Personally I have mixed feelings about replicating all those options in Nix. It is a tedious process and oftentimes not clear which NixOS option to use when looking at the systemd man pages, especially when systemd allows specifying an option more than once which needs to be abstracted into a list in Nix. Take for example `systemd.network.networks.<name>.address` and `systemd.network.networks.<name>.addresses`: One goes into [Network], the other contains [Address] sections and both are lists. I'd prefer on option tree which more closely resembles systemd units but that is difficult.
