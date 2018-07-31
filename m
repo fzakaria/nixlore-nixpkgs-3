@@ -1,50 +1,39 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package duplicate dependencies and overriding nixpkgs pkgs
-Date: Tue, 31 Jul 2018 08:11:53 +0000
-Message-ID: <44255@nixpkgs.nixlore.dev>
+Subject: mpv segfaults when I try to take a screenshot
+Date: Tue, 31 Jul 2018 08:13:52 +0000
+Message-ID: <44256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44255
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44256
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that when attempting to build a complex Python application where itself and its dependencies uses matplotlib, it is possible to get this problem:
-```
-Found duplicated packages in closure for dependency 'matplotlib':
-  matplotlib 2.1.2 (/nix/store/38fz59rmqxq1l43y0k2v40d36vv6hr5w-python3.6-matplotlib-2.1.2/lib/python3.6/site-packages)
-  matplotlib 2.1.2 (/nix/store/bcrnikk3vfsl7vxzgvhjnlw7rlc72kkj-python3.6-matplotlib-2.1.2/lib/python3.6/site-packages)
+## Issue description
 
-Package duplicates found in closure, see above. Usually this happens if two packages depend on different version of the same dependency.
-```
-The main reason is when you use:
-```
-matplotlib.override { enableQt = true; }
-```
-In your `propagatedBuildInputs`.
-The problem is that your dependencies may rely on the default `pkgs.matplotlib`, whereas your top level package may actually expect to use the `qt` backend.
+While mpv is playing a video, you can press 's' to take a screenshot of that video. On NixOS, this causes mpv to segfault.
 
-I found that the solution to this was to create an override at the `nixpkgs` level:
-```
-  let
-    pkgs = (import <nixpkgs>) {
-      config = {
-        packageOverrides = pkgs: {
-          python36 = pkgs.python36.override {
-            packageOverrides = self: super: {
-              matplotlib = super.matplotlib.override { enableQt = true; };
-            };
-          };
-        };
-      };
-    };
-  in
-    with pkgs;
-```
-From there, every subsequent expression will reuse the same `pkgs`, and all packages will be using the overridden matplotlib.
+### Steps to reproduce
 
-My question here is, is this way that's expected to work? Is there no better way to do this? It seems overly verbose to achieve this. Furthermore, this requires you to have the `nixpkgs` function, instead of the `pkgs` attribute. I could not find a way to override the `pkgs` attribute instead of passing it as a the `config` attribute to the `nixpkgs` function.
+1. Install mpv: `nix-env -iA nixos.mpv`
+2. Play a video in mpv
+3. Press 's' (or whatever key you have bound to screenshot)
+4. mpv will crash and no screenshot will be saved
+
+## Technical details
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.56, NixOS, 18.03.132915.d6c6c7fcec6 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(matthew): `"nixos-18.03.132921.6115f477703"`
+ - channels(root): `"nixos-18.03.132915.d6c6c7fcec6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44255
+GitHub: https://github.com/NixOS/nixpkgs/issues/44256
