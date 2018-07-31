@@ -1,32 +1,32 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "Jean-Philippe Braun" <eon@patapon.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kubernetes: fix kubelet cgroup stats
-Date: Tue, 31 Jul 2018 14:37:07 +0000
-Message-ID: <44264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kubernetes: fix kubelet cgroup stats
+Date: Tue, 31 Jul 2018 14:37:08 +0000
+Message-ID: <44264.patch.76c7cc0f30d6@nixpkgs.nixlore.dev>
+In-Reply-To: <44264@nixpkgs.nixlore.dev>
+References: <44264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44264/commits/76c7cc0f30d6b0bcd690e2d22b180e8b171ce544
 X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/kubernetes/kubernetes/issues/56850
 ---
+ nixos/modules/services/cluster/kubernetes/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Closes #44263
-
-See also https://github.com/kubernetes/kubernetes/issues/56850
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44264
-base-commit: 9cff865230d65cbb650187ca0d1cb6034e37ecd6
+diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+index f56a529afdf6..aeaa6bd66c99 100644
+--- a/nixos/modules/services/cluster/kubernetes/default.nix
++++ b/nixos/modules/services/cluster/kubernetes/default.nix
+@@ -838,6 +838,8 @@ in {
+         path = with pkgs; [ gitMinimal openssh docker utillinux iproute ethtool thin-provisioning-tools iptables socat ] ++ cfg.path;
+         serviceConfig = {
+           Slice = "kubernetes.slice";
++          CPUAccounting = true;
++          MemoryAccounting = true;
+           ExecStart = ''${cfg.package}/bin/kubelet \
+             ${optionalString (taints != "")
+               "--register-with-taints=${taints}"} \
