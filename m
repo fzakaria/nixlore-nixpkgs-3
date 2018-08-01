@@ -1,15 +1,27 @@
-From: "clojurians-org" <clojurians-org@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: springboot run with Invalid value for MonthOfYear[jarsigner error]
-Date: Wed, 01 Aug 2018 21:33:16 +0000
-Message-ID: <44304.c409731216@nixpkgs.nixlore.dev>
-In-Reply-To: <44304@nixpkgs.nixlore.dev>
-References: <44304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix androidndk "ensure unaffected test"
+Date: Wed, 01 Aug 2018 21:38:03 +0000
+Message-ID: <44308.rc207040420@nixpkgs.nixlore.dev>
+In-Reply-To: <44308.rc206974350@nixpkgs.nixlore.dev>
+References: <44308@nixpkgs.nixlore.dev> <44308.rc206974350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44304#issuecomment-409731216
-X-GitHub-Login: clojurians-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44308#discussion_r207040420
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth  can you help look into this problem?
+> diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
+> @@ -4,14 +4,15 @@ stdenv.mkDerivation rec {
+> [...]
+>    src = fetchurl {
+>      url = "mirror://savannah/lzip/${name}.tar.gz";
+>      sha256 = "0319q59kb8g324wnj7xzbr7vvlx5bcs13lr34j0zb3kqlyjq2fy9";
+>    };
+>  
+> -  configureFlags = "CPPFLAGS=-DNDEBUG CFLAGS=-O3 CXXFLAGS=-O3" + stdenv.lib.optionalString stdenv.isCross " CXX=${stdenv.cc.targetPrefix}c++";
+> +  configureFlags = "CPPFLAGS=-DNDEBUG CFLAGS=-O3 CXXFLAGS=-O3"
+> +                 + stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) " CXX=${stdenv.cc.targetPrefix}c++";
+
+Looks like it. I think it makes sense to make it unconditional though.
