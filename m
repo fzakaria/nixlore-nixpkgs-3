@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "q3k" <q3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
-Date: Wed, 01 Aug 2018 23:06:09 +0000
-Message-ID: <44083.c409753836@nixpkgs.nixlore.dev>
-In-Reply-To: <44083@nixpkgs.nixlore.dev>
-References: <44083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trellis: init 2018.08.01
+Date: Wed, 01 Aug 2018 23:09:23 +0000
+Message-ID: <44328.c409754498@nixpkgs.nixlore.dev>
+In-Reply-To: <44328@nixpkgs.nixlore.dev>
+References: <44328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#issuecomment-409753836
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44328#issuecomment-409754498
+X-GitHub-Login: q3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44083&attempt_id=f9324e21-d921-4f97-9c90-c8ff4c1d1d1d)
-
-Attempted: pkgsCross.raspberryPi.postgresql
-
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/qzjamw6aqcwvkqhyhx7k1hy8z3nf1xv2-glibc-2.27-armv6l-unknown-linux-gnueabihf.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/s7332499ac3asclvyybvrhgza6jgyfyp-libossp-uuid-1.6.2-armv6l-unknown-linux-gnueabihf.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/h545x6lmpcsm7ck1a5hj73xyys4pdngx-ncurses-6.1-armv6l-unknown-linux-gnueabihf.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/0x87jzvg1md8frwnw057rp3py6x6imh9-openssl-1.0.2o-armv6l-unknown-linux-gnueabihf.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/mr1m8xib82kn7j8wshmbfq5x6kl38srg-tzdata-2018e-armv6l-unknown-linux-gnueabihf.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/zx6hbxkdjd4386bvz39zllkn0ibpdbm4-zlib-1.2.11-armv6l-unknown-linux-gnueabihf.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/5phkdfxcganmkd7yjx3jn63vdh1kp3k8-libxml2-2.9.8-armv6l-unknown-linux-gnueabihf.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/l3gf8scvvf1532yw66gxflzymn316p8v-readline-6.3p08-armv6l-unknown-linux-gnueabihf.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/wwv27pmy7n40gwqwlsfpfvd2yiyk60f4-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf.drv': 9 dependencies couldn't be built
-[31;1merror:[0m build of '/nix/store/wwv27pmy7n40gwqwlsfpfvd2yiyk60f4-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf.drv' failed
-```
+Ready for review.
