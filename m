@@ -1,10 +1,12 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-nm: fix path to mobile broadband provider file
-Date: Wed, 01 Aug 2018 11:52:00 +0000
-Message-ID: <44302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-nm: fix path to mobile broadband provider file
+Date: Wed, 01 Aug 2018 11:52:01 +0000
+Message-ID: <44302.patch.f00e76590d2d@nixpkgs.nixlore.dev>
+In-Reply-To: <44302@nixpkgs.nixlore.dev>
+References: <44302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44302/commits/f00e76590d2d23356b6a7ac72e1feb8ae9c57d63
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,28 +36,34 @@ the connection creator silently exited and logged the error
 This commit keeps the dashes in package names, but it
 restores the underscores in the variable used by substituteAll,
 thereby ensuring the variable gets resolved properly.
-
-###### Motivation for this change
-
-Restore ability to create mobile broadband connections with the plasma network manager frontend.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS: on 18.03
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`): there are none
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../plasma-nm/0001-mobile-broadband-provider-info-path.patch    | 2 +-
+ pkgs/desktops/plasma-5/plasma-nm/default.nix                    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-cc @ttuegel (sorry, you are the last one who touched this according to git log ... there is no maintainer given in the build recipe)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44302
-base-commit: 3ea0322f635a6b34b52c532609e5e285bcfd98e3
+diff --git a/pkgs/desktops/plasma-5/plasma-nm/0001-mobile-broadband-provider-info-path.patch b/pkgs/desktops/plasma-5/plasma-nm/0001-mobile-broadband-provider-info-path.patch
+index 75144d352223..79b5cfb437e2 100644
+--- a/pkgs/desktops/plasma-5/plasma-nm/0001-mobile-broadband-provider-info-path.patch
++++ b/pkgs/desktops/plasma-5/plasma-nm/0001-mobile-broadband-provider-info-path.patch
+@@ -16,7 +16,7 @@ index 568cb34..98a5992 100644
+  #include <KLocale>
+  
+ -const QString MobileProviders::ProvidersFile = "/usr/share/mobile-broadband-provider-info/serviceproviders.xml";
+-+const QString MobileProviders::ProvidersFile = "@mobile-broadband-provider-info@/share/mobile-broadband-provider-info/serviceproviders.xml";
+++const QString MobileProviders::ProvidersFile = "@mobile_broadband_provider_info@/share/mobile-broadband-provider-info/serviceproviders.xml";
+  
+  bool localeAwareCompare(const QString & one, const QString & two) {
+      return one.localeAwareCompare(two) < 0;
+diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+index 214dbd9cc042..8296d549782f 100644
+--- a/pkgs/desktops/plasma-5/plasma-nm/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+@@ -21,7 +21,7 @@ mkDerivation {
+   patches = [
+     (substituteAll {
+       src = ./0001-mobile-broadband-provider-info-path.patch;
+-      inherit mobile-broadband-provider-info;
++      mobile_broadband_provider_info = mobile-broadband-provider-info;
+     })
+     (substituteAll {
+       src = ./0002-openvpn-binary-path.patch;
