@@ -1,15 +1,15 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tomcat: add purifyOnStart option
-Date: Wed, 01 Aug 2018 14:41:19 +0000
-Message-ID: <44303.c409599125@nixpkgs.nixlore.dev>
-In-Reply-To: <44303@nixpkgs.nixlore.dev>
-References: <44303@nixpkgs.nixlore.dev>
+Subject: Re: dwm configuration file
+Date: Wed, 01 Aug 2018 14:49:24 +0000
+Message-ID: <44300.c409601952@nixpkgs.nixlore.dev>
+In-Reply-To: <44300@nixpkgs.nixlore.dev>
+References: <44300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44303#issuecomment-409599125
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44300#issuecomment-409601952
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new version specifically keeps logs in place. Not sure if `find` is the best way to do it (with all the options), but it works fine.
+I just use a fork which I then set as the src in an overlay.
