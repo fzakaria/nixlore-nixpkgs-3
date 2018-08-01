@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memo: 0.4 -> 0.5
-Date: Wed, 01 Aug 2018 08:48:52 +0000
-Message-ID: <44273.c409500723@nixpkgs.nixlore.dev>
-In-Reply-To: <44273@nixpkgs.nixlore.dev>
-References: <44273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix build packages edk2 and bazaar
+Date: Wed, 01 Aug 2018 08:50:06 +0000
+Message-ID: <44298.c409501056@nixpkgs.nixlore.dev>
+In-Reply-To: <44298@nixpkgs.nixlore.dev>
+References: <44298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44273#issuecomment-409500723
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44298#issuecomment-409501056
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, thanks for catching this. Looks like the  `eval-release.nix` check doesn't provide aliases. Not sure if this is a bug or feature. Fixed in 26210f556af7e598eb10f14ebe4445a724e85c56 .
+Issue - https://github.com/NixOS/nixpkgs/issues/44260
