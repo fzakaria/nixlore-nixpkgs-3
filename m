@@ -1,17 +1,15 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tomcat: add purifyOnStart option
-Date: Wed, 01 Aug 2018 14:50:50 +0000
-Message-ID: <44303.c409602497@nixpkgs.nixlore.dev>
-In-Reply-To: <44303@nixpkgs.nixlore.dev>
-References: <44303@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs tarball: using ag alias breaks eval-release.nix check
+Date: Wed, 01 Aug 2018 14:52:30 +0000
+Message-ID: <44299.c409603095@nixpkgs.nixlore.dev>
+In-Reply-To: <44299@nixpkgs.nixlore.dev>
+References: <44299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44303#issuecomment-409602497
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44299#issuecomment-409603095
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now, it *is* possible that people added their own files into baseDir and expect them to stay there after restart or reconfiguration; this patch will break their configuration. However, leaving bits of old configuration (especially old libraries or old webapps) may be even worse. Not sure how to handle this.
-
-This PR, while it very much makes sense by itself, is a pre-requisite of another PR which would add management of the `tomcat-users.xml` file.
+Yes this was intentional. The relevant config is allowAliases: https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/release.nix#L19. My opinion is that it's fine to use aliases /outside/ of Nixpkgs but inside we should always refer to the real name. The hope is that all of them are pretty straightforward to fix - but it looks like OfBorg is not yet catching them for some reason? Perhaps it was just an older PR.
