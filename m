@@ -1,80 +1,198 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] fixup: points mentioned by timokau
-Date: Wed, 01 Aug 2018 04:55:49 +0000
-Message-ID: <44288.patch.a52ad2569ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] fixup: reindent
+Date: Wed, 01 Aug 2018 04:55:50 +0000
+Message-ID: <44288.patch.39cd3f370d66@nixpkgs.nixlore.dev>
 In-Reply-To: <44288@nixpkgs.nixlore.dev>
 References: <44288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288/commits/a52ad2569ab9183837bf73cb03e643d331dfbbd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288/commits/39cd3f370d66840bd22d2733a56fe9035e12fd09
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/global-platform-pro/default.nix     | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ .../tools/global-platform-pro/default.nix     | 162 +++++++++---------
+ 1 file changed, 81 insertions(+), 81 deletions(-)
 
 diff --git a/pkgs/development/tools/global-platform-pro/default.nix b/pkgs/development/tools/global-platform-pro/default.nix
-index fdbeb82cf206..ccf4632ad6ec 100644
+index ccf4632ad6ec..20c17e77d6e1 100644
 --- a/pkgs/development/tools/global-platform-pro/default.nix
 +++ b/pkgs/development/tools/global-platform-pro/default.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
-         sha256 = "0rk81x2y7vx1caxm6wa59fjrfxmjn7s8yxaxm764p8m2qxk3m4y2";
-     };
+@@ -2,94 +2,94 @@
  
-+    # This patch hardcodes the return of a git command the build system tries to
-+    # run. As `fetchFromGitHub` doesn't fetch a full-fledged git repository,
-+    # this command can only fail at build-time. As a consequence, we include the
-+    # `describeVersion` variable defined above here.
-     patches = [ (writeText "${name}-version.patch" ''
-         diff --git a/pom.xml b/pom.xml
-         index 1e5a82d..1aa01fe 100644
-@@ -43,12 +47,16 @@ stdenv.mkDerivation rec {
-         inherit src patches;
-         nativeBuildInputs = [ jdk maven ];
-         buildPhase = ''
--            while mvn package -Dmaven.repo.local=$out/.m2 -Dmaven.wagon.rto=5000; [ $? = 1 ]; do
-+            while ! mvn package "-Dmaven.repo.local=$out/.m2" -Dmaven.wagon.rto=5000; do
-                 echo "timeout, restart maven to continue downloading"
-             done
-         '';
-         # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
--        installPhase = ''find $out/.m2 -type f -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' -delete'';
-+        installPhase = ''
-+            find "$out/.m2" -type f \
-+                -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' \
-+                -delete
-+        '';
-         outputHashAlgo = "sha256";
-         outputHashMode = "recursive";
-         outputHash = "15bbi7z9v601all9vr2azh8nk8rpz2vd91yvvw8id6birnbhn3if";
-@@ -57,19 +65,17 @@ stdenv.mkDerivation rec {
-     nativeBuildInputs = [ jdk maven makeWrapper ];
+ # TODO: This is quite a bit of duplicated logic with gephy. Factor it out?
+ stdenv.mkDerivation rec {
+-    pname = "global-platform-pro";
+-    version = "0.3.10-rc11";
+-    describeVersion = "v0.3.10-rc11-0-g8923747"; # git describe --tags --always --long --dirty
+-    name = "${pname}-${version}";
++  pname = "global-platform-pro";
++  version = "0.3.10-rc11";
++  describeVersion = "v0.3.10-rc11-0-g8923747"; # git describe --tags --always --long --dirty
++  name = "${pname}-${version}";
  
+-    src = fetchFromGitHub {
+-        owner = "martinpaljak";
+-        repo = "GlobalPlatformPro";
+-        rev = "v${version}";
+-        sha256 = "0rk81x2y7vx1caxm6wa59fjrfxmjn7s8yxaxm764p8m2qxk3m4y2";
+-    };
++  src = fetchFromGitHub {
++    owner = "martinpaljak";
++    repo = "GlobalPlatformPro";
++    rev = "v${version}";
++    sha256 = "0rk81x2y7vx1caxm6wa59fjrfxmjn7s8yxaxm764p8m2qxk3m4y2";
++  };
+ 
+-    # This patch hardcodes the return of a git command the build system tries to
+-    # run. As `fetchFromGitHub` doesn't fetch a full-fledged git repository,
+-    # this command can only fail at build-time. As a consequence, we include the
+-    # `describeVersion` variable defined above here.
+-    patches = [ (writeText "${name}-version.patch" ''
+-        diff --git a/pom.xml b/pom.xml
+-        index 1e5a82d..1aa01fe 100644
+-        --- a/pom.xml
+-        +++ b/pom.xml
+-        @@ -121,14 +121,10 @@
+-                             </execution>
+-                         </executions>
+-                         <configuration>
+-        -                    <executable>git</executable>
+-        +                    <executable>echo</executable>
+-                             <outputFile>target/generated-resources/pro/javacard/gp/pro_version.txt</outputFile>
+-                             <arguments>
+-        -                        <argument>describe</argument>
+-        -                        <argument>--tags</argument>
+-        -                        <argument>--always</argument>
+-        -                        <argument>--long</argument>
+-        -                        <argument>--dirty</argument>
+-        +                        <argument>${describeVersion}</argument>
+-                             </arguments>
+-                         </configuration>
+-                     </plugin>
+-    '') ];
+-
+-    deps = stdenv.mkDerivation {
+-        name = "${name}-deps";
+-        inherit src patches;
+-        nativeBuildInputs = [ jdk maven ];
+-        buildPhase = ''
+-            while ! mvn package "-Dmaven.repo.local=$out/.m2" -Dmaven.wagon.rto=5000; do
+-                echo "timeout, restart maven to continue downloading"
+-            done
+-        '';
+-        # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
+-        installPhase = ''
+-            find "$out/.m2" -type f \
+-                -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' \
+-                -delete
+-        '';
+-        outputHashAlgo = "sha256";
+-        outputHashMode = "recursive";
+-        outputHash = "15bbi7z9v601all9vr2azh8nk8rpz2vd91yvvw8id6birnbhn3if";
+-    };
+-
+-    nativeBuildInputs = [ jdk maven makeWrapper ];
++  # This patch hardcodes the return of a git command the build system tries to
++  # run. As `fetchFromGitHub` doesn't fetch a full-fledged git repository,
++  # this command can only fail at build-time. As a consequence, we include the
++  # `describeVersion` variable defined above here.
++  patches = [ (writeText "${name}-version.patch" ''
++    diff --git a/pom.xml b/pom.xml
++    index 1e5a82d..1aa01fe 100644
++    --- a/pom.xml
++    +++ b/pom.xml
++    @@ -121,14 +121,10 @@
++                         </execution>
++                     </executions>
++                     <configuration>
++    -                    <executable>git</executable>
++    +                    <executable>echo</executable>
++                         <outputFile>target/generated-resources/pro/javacard/gp/pro_version.txt</outputFile>
++                         <arguments>
++    -                        <argument>describe</argument>
++    -                        <argument>--tags</argument>
++    -                        <argument>--always</argument>
++    -                        <argument>--long</argument>
++    -                        <argument>--dirty</argument>
++    +                        <argument>${describeVersion}</argument>
++                         </arguments>
++                     </configuration>
++                 </plugin>
++  '') ];
+ 
++  deps = stdenv.mkDerivation {
++    name = "${name}-deps";
++    inherit src patches;
++    nativeBuildInputs = [ jdk maven ];
      buildPhase = ''
--        mvn package --offline -Dmaven.repo.local=$( \
--            cp -dpR ${deps}/.m2 ./ && \
--            chmod +w -R .m2 && \
--            pwd \
--        )/.m2
-+        cp -dpR "${deps}/.m2" ./
-+        chmod -R +w .m2
-+        mvn package --offline -Dmaven.repo.local="$(pwd)/.m2"
+-        cp -dpR "${deps}/.m2" ./
+-        chmod -R +w .m2
+-        mvn package --offline -Dmaven.repo.local="$(pwd)/.m2"
++      while ! mvn package "-Dmaven.repo.local=$out/.m2" -Dmaven.wagon.rto=5000; do
++        echo "timeout, restart maven to continue downloading"
++      done
      '';
- 
+-
++    # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
      installPhase = ''
--        mkdir -p $out/lib/java $out/share/java
--        cp -R target/apidocs $out/doc
--        cp target/gp.jar $out/share/java
--        makeWrapper ${jre_headless}/bin/java $out/bin/gp \
--            --add-flags "-jar $out/share/java/gp.jar" \
-+        mkdir -p "$out/lib/java" "$out/share/java"
-+        cp -R target/apidocs "$out/doc"
-+        cp target/gp.jar "$out/share/java"
-+        makeWrapper "${jre_headless}/bin/java" "$out/bin/gp" \
-+            --add-flags "-jar '$out/share/java/gp.jar'" \
-             --prefix LD_LIBRARY_PATH : "${pcsclite.out}/lib"
+-        mkdir -p "$out/lib/java" "$out/share/java"
+-        cp -R target/apidocs "$out/doc"
+-        cp target/gp.jar "$out/share/java"
+-        makeWrapper "${jre_headless}/bin/java" "$out/bin/gp" \
+-            --add-flags "-jar '$out/share/java/gp.jar'" \
+-            --prefix LD_LIBRARY_PATH : "${pcsclite.out}/lib"
++      find "$out/.m2" -type f \
++        -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' \
++        -delete
      '';
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = "15bbi7z9v601all9vr2azh8nk8rpz2vd91yvvw8id6birnbhn3if";
++  };
++
++  nativeBuildInputs = [ jdk maven makeWrapper ];
  
+-    meta = with stdenv.lib; {
+-        description = "Command-line utility for managing applets and keys on Java Cards";
+-        longDescription = ''
+-            This command-line utility can be used to manage applets and keys
+-            on Java Cards. It is made available as the `gp` executable.
++  buildPhase = ''
++    cp -dpR "${deps}/.m2" ./
++    chmod -R +w .m2
++    mvn package --offline -Dmaven.repo.local="$(pwd)/.m2"
++  '';
+ 
+-            The executable requires the PC/SC daemon running for correct execution.
+-            If you run NixOS, it can be enabled with `services.pcscd.enable = true;`.
+-        '';
+-        homepage = https://github.com/martinpaljak/GlobalPlatformPro;
+-        license = with licenses; [ lgpl3 ];
+-        platforms = platforms.all;
+-    };
++  installPhase = ''
++    mkdir -p "$out/lib/java" "$out/share/java"
++    cp -R target/apidocs "$out/doc"
++    cp target/gp.jar "$out/share/java"
++    makeWrapper "${jre_headless}/bin/java" "$out/bin/gp" \
++      --add-flags "-jar '$out/share/java/gp.jar'" \
++      --prefix LD_LIBRARY_PATH : "${pcsclite.out}/lib"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Command-line utility for managing applets and keys on Java Cards";
++    longDescription = ''
++      This command-line utility can be used to manage applets and keys
++      on Java Cards. It is made available as the `gp` executable.
++
++      The executable requires the PC/SC daemon running for correct execution.
++      If you run NixOS, it can be enabled with `services.pcscd.enable = true;`.
++    '';
++    homepage = https://github.com/martinpaljak/GlobalPlatformPro;
++    license = with licenses; [ lgpl3 ];
++    platforms = platforms.all;
++  };
+ }
