@@ -1,24 +1,25 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs tarball: using ag alias breaks eval-release.nix check
-Date: Wed, 01 Aug 2018 08:57:42 +0000
-Message-ID: <44299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite: 1.0.2 -> 1.1.3 & moved dependencies to python-modules
+Date: Wed, 01 Aug 2018 09:07:40 +0000
+Message-ID: <44276.rc206805970@nixpkgs.nixlore.dev>
+In-Reply-To: <44276.patch.f4e759b066d1@nixpkgs.nixlore.dev>
+References: <44276@nixpkgs.nixlore.dev> <44276.patch.f4e759b066d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44299
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44276#discussion_r206805970
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
+> @@ -0,0 +1,55 @@
+> +{ stdenv, buildPythonPackage, fetchPypi, isPy3k, which
+> +, django, django_1_8
+> +, django_tagging, django_tagging_0_4_3
+> +, whisper, pycairo, cairocffi, ldap, memcached, pytz, urllib3, scandir
+> +}:
+> +if django         != django_1_8
+> +|| django_tagging != django_tagging_0_4_3
 
-Merging #44273 broke the nixpkgs tarball with [this error](https://hydra.nixos.org/build/78901153/nixlog/1)  in `eval-release.nix`, apparently because the alias `ag` for `silver-searcher` is not known in that context.
-
-Bug or feature? If this behavior is intended, does it mean that aliases cannot be used in derivations?
-
-### Steps to reproduce
-
-`nix-build pkgs/top-level/release.nix -A tarball` on  master 696b42696327f1d8a900e9c58259476f2ad1d5a4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44299
+Can we instead use something like `django.version != "1.8"`?
