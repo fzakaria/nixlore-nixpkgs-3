@@ -1,27 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: 1.0.2 -> 1.1.3 & moved dependencies to python-modules
-Date: Wed, 01 Aug 2018 04:58:26 +0000
-Message-ID: <44276.rc206755244@nixpkgs.nixlore.dev>
-In-Reply-To: <44276.patch.f4e759b066d1@nixpkgs.nixlore.dev>
-References: <44276@nixpkgs.nixlore.dev> <44276.patch.f4e759b066d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] openmw: update hash missed in update to 0.43.0
+Date: Wed, 01 Aug 2018 05:06:00 +0000
+Message-ID: <44285.c409450601@nixpkgs.nixlore.dev>
+In-Reply-To: <44285@nixpkgs.nixlore.dev>
+References: <44285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44276#discussion_r206755244
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44285#issuecomment-409450601
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -29,7 +29,14 @@ let
-> [...]
->  
-> -  callPackage = pkgs.newScope self;
-> +  callPackage = pkgs.newScope (self // sharedVersions);
-> +
-> +  # Some Python packages are released together and share the same version.
-> +  # These versions are collected in the sharedVersions attribute set and are
-> +  # added to the callPackage scope so that packages can refer to these versions.
-> +  sharedVersions = {
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44285&attempt_id=3238cf6e-9989-430d-a042-2ace8006859b)
 
-I like the idea, but as there currently is only one version I don't think we should have this. If we were to have this, I think this should go to top-level so we could also use it with say `mercurial` and `tortoisehg` and other cases there.
+Attempted: openmw
+
+Partial log (click to expand)
+```
+/build/hdf-4.2.12/hdf/src/bitvect.h:375:11: error: unknown type name 'intn'
+ HDFLIBAPI intn bv_clear(bv_ptr b, bv_bool value);
+           ^~~~
+/build/hdf-4.2.12/hdf/src/hfile.h:559:15: error: unknown type name 'int32'
+     HDFLIBAPI int32 HXPread
+building of '/nix/store/ljqj8pf9p6yf3a4fmcvi24kdla99xawm-hdf-4.2.12.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/7fnagf971q7r4i4f4k1hxnky6286nnhp-gdal-2.2.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/3z6psf0kzp4ymxi7vsgxs0183z02c7ny-openscenegraph-3.4.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/chr33i9f0962ihr9yisbz3s3pc221wxs-openmw-0.43.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/chr33i9f0962ihr9yisbz3s3pc221wxs-openmw-0.43.0.drv' failed
+```
