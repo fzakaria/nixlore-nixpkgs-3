@@ -1,30 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amdgpu driver with newest kernel has no display at all
-Date: Wed, 01 Aug 2018 05:44:10 +0000
-Message-ID: <44183.c409456207@nixpkgs.nixlore.dev>
-In-Reply-To: <44183@nixpkgs.nixlore.dev>
-References: <44183@nixpkgs.nixlore.dev>
+Subject: Export buildRPackage
+Date: Wed, 01 Aug 2018 05:46:13 +0000
+Message-ID: <44290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-409456207
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44290
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose affected people can work around it on never systems via:
-```nix
-let # just fix higlighting
-nixpkgs.config.packageOverrides = super: {
-  mesa_drivers = (super.mesa_drivers.overrideAttrs (attrs: rec {
-    version = "18.0.5";
-    name = "mesa-noglu-${version}";
-    src =  fetchurl {
-      url = "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz";
-      sha256 = "5187bba8d72aea78f2062d134ec6079a508e8216062dce9ec9048b5eb2c4fc6b";
-    };
-    passthru = attrs.passthru // { inherit version; };
-  })).drivers;
-};
+## Issue description
+
+I often make a local R package and use it with nix. To do this, every time I have to do something like
 ```
-(assuming 18.0.5 isn't worse than 18.0.3 in this respect).  This should rebuild only the drivers and nothing else in the system.
+let
+  buildRPackage = callPackage <nixpkgs/pkgs/development/r-modules/generic-builder.nix> {
+    inherit (darwin.apple_sdk.frameworks) Cocoa Foundation;
+  };
+in
+buildRPackage {
+  name = "foo";
+  src = ./.;
+  ...
+}
+```
+So I think it is convenient if `buildRPackage` in `pkgs/development/r-modules/default.nix` is exported.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44290
