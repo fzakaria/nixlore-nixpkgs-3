@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-nm: fix path to mobile broadband provider file
-Date: Wed, 01 Aug 2018 13:10:51 +0000
-Message-ID: <44302.c409569169@nixpkgs.nixlore.dev>
-In-Reply-To: <44302@nixpkgs.nixlore.dev>
-References: <44302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 3.4.3 -> 3.4.4 (bugfix)
+Date: Wed, 01 Aug 2018 13:11:07 +0000
+Message-ID: <44267.c409569250@nixpkgs.nixlore.dev>
+In-Reply-To: <44267@nixpkgs.nixlore.dev>
+References: <44267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44302#issuecomment-409569169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44267#issuecomment-409569250
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44302&attempt_id=03a76a60-e9d8-4fa5-9139-b32ec41f265c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44267&attempt_id=ecbee604-af18-4701-a424-f871c3fbee3c)
 
-Attempted: plasma-nm
+Attempted: mpv
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/b6cq2p4ya0c2nfjfhc165h4prsmwxn6c-plasma-nm-5.13.2/lib/qt-5.11/plugins/libplasmanetworkmanagement_iodineui.so
-shrinking /nix/store/b6cq2p4ya0c2nfjfhc165h4prsmwxn6c-plasma-nm-5.13.2/lib/qt-5.11/plugins/libplasmanetworkmanagement_fortisslvpnui.so
-shrinking /nix/store/b6cq2p4ya0c2nfjfhc165h4prsmwxn6c-plasma-nm-5.13.2/lib/qt-5.11/plugins/kcm_networkmanagement.so
-shrinking /nix/store/b6cq2p4ya0c2nfjfhc165h4prsmwxn6c-plasma-nm-5.13.2/lib/qt-5.11/plugins/kf5/kded/networkmanagement.so
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/b6cq2p4ya0c2nfjfhc165h4prsmwxn6c-plasma-nm-5.13.2/lib
-patching script interpreter paths in /nix/store/b6cq2p4ya0c2nfjfhc165h4prsmwxn6c-plasma-nm-5.13.2
-checking for references to /build in /nix/store/b6cq2p4ya0c2nfjfhc165h4prsmwxn6c-plasma-nm-5.13.2...
-postPatchMkspecs
-postPatchMkspecs
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/hn0wcm02f1bvdzcqrzyhnwjs9a3ldp4c-mpv-0.29.0
+shrinking /nix/store/hn0wcm02f1bvdzcqrzyhnwjs9a3ldp4c-mpv-0.29.0/bin/.mpv-wrapped
+shrinking /nix/store/hn0wcm02f1bvdzcqrzyhnwjs9a3ldp4c-mpv-0.29.0/lib/libmpv.so.1.101.0
+gzipping man pages under /nix/store/hn0wcm02f1bvdzcqrzyhnwjs9a3ldp4c-mpv-0.29.0/share/man/
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hn0wcm02f1bvdzcqrzyhnwjs9a3ldp4c-mpv-0.29.0/lib  /nix/store/hn0wcm02f1bvdzcqrzyhnwjs9a3ldp4c-mpv-0.29.0/bin
+patching script interpreter paths in /nix/store/hn0wcm02f1bvdzcqrzyhnwjs9a3ldp4c-mpv-0.29.0
+checking for references to /build in /nix/store/hn0wcm02f1bvdzcqrzyhnwjs9a3ldp4c-mpv-0.29.0...
+/nix/store/hn0wcm02f1bvdzcqrzyhnwjs9a3ldp4c-mpv-0.29.0
 ```
