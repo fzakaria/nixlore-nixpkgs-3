@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tesseract: split outputs
-Date: Wed, 01 Aug 2018 20:31:52 +0000
-Message-ID: <43973.c409712251@nixpkgs.nixlore.dev>
+Date: Wed, 01 Aug 2018 20:33:26 +0000
+Message-ID: <43973.c409712729@nixpkgs.nixlore.dev>
 In-Reply-To: <43973@nixpkgs.nixlore.dev>
 References: <43973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43973#issuecomment-409712251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43973#issuecomment-409712729
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43973&attempt_id=726e5c8d-dc8c-4a76-8c5f-4a763749db87)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43973&attempt_id=28ab0c75-38f1-439b-9480-c0a3279a2811)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: python36Packages.pyocr
+Attempted: python36Packages.pyocr
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+writing pyocr.egg-info/PKG-INFO
+writing dependency_links to pyocr.egg-info/dependency_links.txt
+writing requirements to pyocr.egg-info/requires.txt
+writing top-level names to pyocr.egg-info/top_level.txt
+reading manifest file 'pyocr.egg-info/SOURCES.txt'
+writing manifest file 'pyocr.egg-info/SOURCES.txt'
+running build_ext
+error: /nix/store/jghn81pr8xnisrvn8sizalnz7sddigcq-tesseract-3.05.00-bin/lib/libtesseract.so: cannot open shared object file: No such file or directory
+builder for '/nix/store/40zgwkj1bm75n71rjy1jqpf8rldp46zx-python3.6-pyocr-0.4.7.drv' failed with exit code 1
+error: build of '/nix/store/40zgwkj1bm75n71rjy1jqpf8rldp46zx-python3.6-pyocr-0.4.7.drv' failed
 ```
