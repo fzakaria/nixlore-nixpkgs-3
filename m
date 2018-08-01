@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] somatic-sniper: init 1.0.5.0
-Date: Wed, 01 Aug 2018 19:35:15 +0000
-Message-ID: <43403.c409695415@nixpkgs.nixlore.dev>
-In-Reply-To: <43403@nixpkgs.nixlore.dev>
-References: <43403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confluent: init at 4.1.1-2.11
+Date: Wed, 01 Aug 2018 19:35:42 +0000
+Message-ID: <43137.merged.1533152142@nixpkgs.nixlore.dev>
+In-Reply-To: <43137@nixpkgs.nixlore.dev>
+References: <43137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43403#issuecomment-409695415
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43137
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43403&attempt_id=6fe72c8e-df30-4f82-b75d-e14765f43858)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: somatic-sniper
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as e4ca48c224a10b906cd9689e4531b39741f5b8fd.
