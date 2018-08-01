@@ -1,44 +1,31 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: default `nix.useSandbox` to `true`.
-Date: Wed, 01 Aug 2018 18:06:16 +0000
-Message-ID: <44190.rc206978260@nixpkgs.nixlore.dev>
-In-Reply-To: <44190.patch.4f6df27aee0a@nixpkgs.nixlore.dev>
-References: <44190@nixpkgs.nixlore.dev> <44190.patch.4f6df27aee0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Android Studio improvements
+Date: Wed, 01 Aug 2018 18:06:54 +0000
+Message-ID: <44310.c409668112@nixpkgs.nixlore.dev>
+In-Reply-To: <44310@nixpkgs.nixlore.dev>
+References: <44310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44190#discussion_r206978260
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44310#issuecomment-409668112
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-> @@ -370,7 +370,9 @@ inherit (pkgs.nixos {
->        <varname>s6-dns</varname>, <varname>s6-networking</varname>,
->        <varname>s6-linux-utils</varname> and <varname>s6-portable-utils</varname> respectively.
->      </para>
-> -   </listitem>
-> +  </listitem>
-> +  <listitem>
-> +    <para>The module option <option>nix.useSandbox</option> is now defaulted to <literal>true</literal>.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44310&attempt_id=eff2ec8a-326c-42d0-92ac-ef91d962c3a6)
 
-I got the following error:
+The following builds were skipped because they don't evaluate on x86_64-darwin: android-studio-preview
+
+Partial log (click to expand)
 ```
-release-notes/rl-1809.xml:376: parser error : Opening and ending tag mismatch: para line 375 and itemizedlist
-  </itemizedlist>
-                 ^
-release-notes/rl-1809.xml:377: parser error : Opening and ending tag mismatch: listitem line 374 and section
- </section>
-           ^
-release-notes/rl-1809.xml:378: parser error : Opening and ending tag mismatch: itemizedlist line 167 and section
-</section>
-          ^
-release-notes/rl-1809.xml:379: parser error : Premature end of data in tag section line 160
 
-^
-release-notes/rl-1809.xml:379: parser error : Premature end of data in tag section line 1
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-^
-release-notes/release-notes.xml:11: element include: XInclude error : could not load release-notes/rl-1809.xml, and no fallback was found
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
-It needs closing tags `</para></listitem>`.
