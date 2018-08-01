@@ -1,31 +1,15 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Export buildRPackage
-Date: Wed, 01 Aug 2018 05:46:13 +0000
-Message-ID: <44290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] package GNOME Builder
+Date: Wed, 01 Aug 2018 05:48:15 +0000
+Message-ID: <44217.c409456828@nixpkgs.nixlore.dev>
+In-Reply-To: <44217@nixpkgs.nixlore.dev>
+References: <44217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44290
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217#issuecomment-409456828
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I often make a local R package and use it with nix. To do this, every time I have to do something like
-```
-let
-  buildRPackage = callPackage <nixpkgs/pkgs/development/r-modules/generic-builder.nix> {
-    inherit (darwin.apple_sdk.frameworks) Cocoa Foundation;
-  };
-in
-buildRPackage {
-  name = "foo";
-  src = ./.;
-  ...
-}
-```
-So I think it is convenient if `buildRPackage` in `pkgs/development/r-modules/default.nix` is exported.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44290
+Okay, I've pushed a `longDescription`. I'm going to bed now, but I'll check in tomorrow if there's anything else you'd like me to change. Thank you for your help getting this package into shape!
