@@ -1,43 +1,36 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea: fix undefined variable 'gitea'.
-Date: Wed, 01 Aug 2018 06:19:51 +0000
-Message-ID: <44293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: fix undefined variable 'gitea'.
+Date: Wed, 01 Aug 2018 06:19:52 +0000
+Message-ID: <44293.patch.717e9e41237a@nixpkgs.nixlore.dev>
+In-Reply-To: <44293@nixpkgs.nixlore.dev>
+References: <44293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44293/commits/717e9e41237aa44ad201198e68c7d7991378a31d
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 42c35dea37b9ca521c796a2ecc26347bae62051e, which is a cherry-pick of 28c20a4731da9d5ba539e2d1ef6bcf3ddf1026ac uses the variable 'gitea', which is not defined in the 18.03 module.
+Commit 42c35dea37b9ca521c796a2ecc26347bae62051e, which is a cherry-pick
+of 28c20a4731da9d5ba539e2d1ef6bcf3ddf1026ac uses the variable 'gitea',
+which is not defined in the 18.03 module.
 
 Fix this by: gitea -> pkgs.gitea
-
-###### Motivation for this change
-
-System updates fail with:
-
-~~~
-error: undefined variable 'gitea' at /nix/store/q7bai1bixvpmqv5v5mkr2aw40znx8yhi-nixos-18.03.tar.gz/nixos/modules/services/misc/gitea.nix:269:57
-(use '--show-trace' to show detailed location information)
-~~~
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitea.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44293
-base-commit: 60fe648295f52fc640451262771146b22d1bfb40
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index aec20d8f2b67..4bc317a6d190 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -266,7 +266,7 @@ in
+         # update command option in authorized_keys
+         if [ -r ${cfg.stateDir}/.ssh/authorized_keys ]
+         then
+-          sed -ri 's,/nix/store/[a-z0-9.-]+/bin/gitea,${gitea.bin}/bin/gitea,g' ${cfg.stateDir}/.ssh/authorized_keys
++          sed -ri 's,/nix/store/[a-z0-9.-]+/bin/gitea,${pkgs.gitea.bin}/bin/gitea,g' ${cfg.stateDir}/.ssh/authorized_keys
+         fi
+       '' + optionalString (usePostgresql && cfg.database.createDatabase) ''
+         if ! test -e "${cfg.stateDir}/db-created"; then
