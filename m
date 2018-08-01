@@ -1,32 +1,33 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix build packages edk2 and bazaar
-Date: Wed, 01 Aug 2018 08:48:13 +0000
-Message-ID: <44298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] edk2: fix buid
+Date: Wed, 01 Aug 2018 08:48:14 +0000
+Message-ID: <44298.patch.c83eff902285@nixpkgs.nixlore.dev>
+In-Reply-To: <44298@nixpkgs.nixlore.dev>
+References: <44298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44298/commits/c83eff902285e9beb703f7440947035515b4c41e
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/edk2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44298
-base-commit: 26210f556af7e598eb10f14ebe4445a724e85c56
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index 1dc4430dc6a7..809fc6a4cf1a 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -25,8 +25,8 @@ edk2 = stdenv.mkDerivation {
+   patches = [
+     (fetchpatch {
+       name = "short-circuit-the-transfer-of-an-empty-S3_CONTEXT.patch";
+-      url = "https://github.com/tianocore/edk2/commit/9e2a8e928995c3b1bb664b73fd59785055c6b5f6";
+-      sha256 = "0mdqa9w1p6cmli6976v4wi0sw9r4p5prkj7lzfd1877wk11c9c73";
++      url = "https://github.com/tianocore/edk2/commit/9e2a8e928995c3b1bb664b73fd59785055c6b5f6.diff";
++      sha256 = "0x24npijhgpjpsn3n74wayf8qcbaj97vi4z2iyf4almavqq8qaz4";
+     })
+   ];
+ 
