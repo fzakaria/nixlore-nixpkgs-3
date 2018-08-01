@@ -1,25 +1,29 @@
 From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tensorflow build fails on master
-Date: Wed, 01 Aug 2018 02:28:52 +0000
-Message-ID: <31492.c409428739@nixpkgs.nixlore.dev>
+Date: Wed, 01 Aug 2018 03:23:45 +0000
+Message-ID: <31492.c409437021@nixpkgs.nixlore.dev>
 In-Reply-To: <31492@nixpkgs.nixlore.dev>
 References: <31492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31492#issuecomment-409428739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31492#issuecomment-409437021
 X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jyp @timsears the `bin.nix` build in `master` also fails to work with `python.withPackages`.  Checking out `master` and then doing
+@jyp @timsears unpacked the tensorflow wheel and poked around in it. Found this `purelib/tensorflow/tools/pip_package/setup.py`
 ```
-nix-build -E 'with import ./. { }; python.withPackages (p: with p; [tensorflow])'
+CONSOLE_SCRIPTS = [
+    'freeze_graph = tensorflow.python.tools.freeze_graph:main',
+    'toco_from_protos = tensorflow.contrib.lite.toco.python.toco_from_protos:main',
+    'toco = tensorflow.contrib.lite.toco.python.toco_wrapper:main',
+    'saved_model_cli = tensorflow.python.tools.saved_model_cli:main',
+    # We need to keep the TensorBoard command, even though the console script
+    # is now declared by the tensorboard pip package. If we remove the
+    # TensorBoard command, pip will inappropriately remove it during install,
+    # even though the command is not removed, just moved to a different wheel.
+    'tensorboard = tensorboard.main:run_main',
+]
 ```
-```
-building '/nix/store/zj8adg9ri2jfmr0xg86rlk0i9nk0sw85-python-2.7.15-env.drv'...
-collision between `/nix/store/z9a2y31akz53df8g9d6f5klr7kdzgmvb-python2.7-tensorflow-tensorboard-1.7.0/bin/.tensorboard-wrapped' and `/nix/store/wmxg0d5zw88a9m8zk1pmza3ga05npgzc-python2.7-tensorflow-1.7.1/bin/.tensorboard-wrapped'
-builder for '/nix/store/zj8adg9ri2jfmr0xg86rlk0i9nk0sw85-python-2.7.15-env.drv' failed with exit code 25
-error: build of '/nix/store/zj8adg9ri2jfmr0xg86rlk0i9nk0sw85-python-2.7.15-env.drv' failed
-```
-I'm guessing this is due to `tensorflow-tensorboard` being a propagated-build-input of `tensorflow`.
+From the sounds of that, possibly the tensorboard executable should just be erased as a post step?
