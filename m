@@ -1,15 +1,31 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] package GNOME Builder
-Date: Wed, 01 Aug 2018 05:07:39 +0000
-Message-ID: <44217.c409450914@nixpkgs.nixlore.dev>
-In-Reply-To: <44217@nixpkgs.nixlore.dev>
-References: <44217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] global-platform-pro: init at 0.3.10-rc11
+Date: Wed, 01 Aug 2018 05:07:48 +0000
+Message-ID: <44288.c409450929@nixpkgs.nixlore.dev>
+In-Reply-To: <44288@nixpkgs.nixlore.dev>
+References: <44288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217#issuecomment-409450914
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288#issuecomment-409450929
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think the comment explaining why it doesn't work without a nix-shell should go in `meta.longDescription`, perhaps?
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44288&attempt_id=a771c463-d714-4f30-9b7c-a26b8d63d22f)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: global-platform-pro
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
