@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.core_kernel: 0.11.0 -> 0.11.1
-Date: Wed, 01 Aug 2018 09:52:12 +0000
-Message-ID: <44289.c409519645@nixpkgs.nixlore.dev>
-In-Reply-To: <44289@nixpkgs.nixlore.dev>
-References: <44289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix build packages edk2 and bazaar
+Date: Wed, 01 Aug 2018 09:53:47 +0000
+Message-ID: <44298.merged.1533117227@nixpkgs.nixlore.dev>
+In-Reply-To: <44298@nixpkgs.nixlore.dev>
+References: <44298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44289#issuecomment-409519645
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44298
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.core_kernel
+Merged into master as c7c3c1663ffdc209843a53e74f845328af7f42c9.
