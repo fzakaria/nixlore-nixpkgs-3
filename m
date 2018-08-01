@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halide: init at 2018_02_15
-Date: Wed, 01 Aug 2018 10:08:47 +0000
-Message-ID: <44207.c409524005@nixpkgs.nixlore.dev>
-In-Reply-To: <44207@nixpkgs.nixlore.dev>
-References: <44207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/tests: Add test for LD_LIBRARY_PATH
+Date: Wed, 01 Aug 2018 10:10:04 +0000
+Message-ID: <44301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44207#issuecomment-409524005
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44301
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44207&attempt_id=92db4713-a0a3-4fa9-95a9-447d69596087)
+The latest binutils upgrade silently broke this until it was fixed by
+https://github.com/NixOS/nixpkgs/pull/43531.
 
-Attempted: halide
+So add a test.
 
-Partial log (click to expand)
-```
-./CMakeFiles/CMakeOutput.log
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vksf91j43jzdkmxb23gl0li9ww6jb4y5-halide-2018.02.15
-shrinking /nix/store/vksf91j43jzdkmxb23gl0li9ww6jb4y5-halide-2018.02.15/bin/HalideTraceViz
-shrinking /nix/store/vksf91j43jzdkmxb23gl0li9ww6jb4y5-halide-2018.02.15/bin/HalideTraceDump
-shrinking /nix/store/vksf91j43jzdkmxb23gl0li9ww6jb4y5-halide-2018.02.15/lib/libHalide.so
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vksf91j43jzdkmxb23gl0li9ww6jb4y5-halide-2018.02.15/lib  /nix/store/vksf91j43jzdkmxb23gl0li9ww6jb4y5-halide-2018.02.15/bin
-patching script interpreter paths in /nix/store/vksf91j43jzdkmxb23gl0li9ww6jb4y5-halide-2018.02.15
-checking for references to /build in /nix/store/vksf91j43jzdkmxb23gl0li9ww6jb4y5-halide-2018.02.15...
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44301
+base-commit: c7c3c1663ffdc209843a53e74f845328af7f42c9
