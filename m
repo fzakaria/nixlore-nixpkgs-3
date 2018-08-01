@@ -1,10 +1,12 @@
-From: "sleexyz" <sleexyz@users.noreply.github.com>
+From: "Sean Lee" <freshdried@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Supercollider: fix MIDI support on Linux
-Date: Wed, 01 Aug 2018 16:47:38 +0000
-Message-ID: <44306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Supercollider: add alsaLib as a dependency
+Date: Wed, 01 Aug 2018 16:47:39 +0000
+Message-ID: <44306.patch.23d2944ace75@nixpkgs.nixlore.dev>
+In-Reply-To: <44306@nixpkgs.nixlore.dev>
+References: <44306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44306/commits/23d2944ace7564a6f79f6ae49be1f653c0bcbcc0
 X-GitHub-Login: sleexyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 This PR fixes broken MIDI functionality in the Supercollider IDE.
 
-###### Motivation for this change
-
-Supercollider's IDE's MIDI support only works on Linux if compiled with ALSA.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Supercollider's IDE's MIDI support only works if compiled with ALSA as it uses ALSA for MIDI on Linux.
 ---
+ pkgs/development/interpreters/supercollider/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44306
-base-commit: e94fcbcd01a7adc532d1081d3232e143efa422fe
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index 2737fd6fae04..a5ab75cdc96b 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, pkgconfig
++{ stdenv, fetchurl, cmake, pkgconfig, alsaLib
+ , libjack2, libsndfile, fftw, curl, gcc
+ , libXt, qtbase, qttools, qtwebkit, readline
+ , useSCEL ? false, emacs
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkgconfig qttools ];
+ 
+   buildInputs = [
+-    gcc libjack2 libsndfile fftw curl libXt qtbase qtwebkit readline ]
++    gcc libjack2 libsndfile alsaLib fftw curl libXt qtbase qtwebkit readline ]
+       ++ optional useSCEL emacs;
+ 
+   meta = {
