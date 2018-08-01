@@ -1,81 +1,111 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] globalarrays: init at 5.7
-Date: Wed, 01 Aug 2018 22:30:43 +0000
-Message-ID: <44325.patch.b908b7d68d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openmolcas: init at 20180529
+Date: Wed, 01 Aug 2018 22:30:44 +0000
+Message-ID: <44325.patch.484473b184ca@nixpkgs.nixlore.dev>
 In-Reply-To: <44325@nixpkgs.nixlore.dev>
 References: <44325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44325/commits/b908b7d68d17d872cd5befa30a69f0844e0d48fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44325/commits/484473b184ca087f57303be901139d01f142db56
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/globalarrays/default.nix        | 42 +++++++++++++++++++
+ .../science/chemistry/openmolcas/default.nix  | 72 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/libraries/globalarrays/default.nix
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/applications/science/chemistry/openmolcas/default.nix
 
-diff --git a/pkgs/development/libraries/globalarrays/default.nix b/pkgs/development/libraries/globalarrays/default.nix
+diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
 new file mode 100644
-index 000000000000..2da5474eb9d1
+index 000000000000..5e1628a4fba7
 --- /dev/null
-+++ b/pkgs/development/libraries/globalarrays/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, pkgs, fetchFromGitHub, automake, autoconf, libtool
-+, openblas, gfortran, openssh, openmpi
++++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
+@@ -0,0 +1,72 @@
++{ stdenv, pkgs, fetchFromGitLab, cmake, gfortran, perl
++, openblas, hdf5-cpp, python3, texlive
++, armadillo, openmpi, globalarrays, openssh
++, makeWrapper
 +} :
 +
 +let
-+  version = "5.7";
++  version = "20180529";
++  gitLabRev = "b6b9ceffccae0dd7f14c099468334fee0b1071fc";
++
++  python = python3.withPackages (ps : with ps; [ six pyparsing ]);
 +
 +in stdenv.mkDerivation {
-+  name = "globalarrays-${version}";
++  name = "openmolcas-${version}";
 +
-+  src = fetchFromGitHub {
-+    owner = "GlobalArrays";
-+    repo = "ga";
-+    rev = "v${version}";
-+    sha256 = "07i2idaas7pq3in5mdqq5ndvxln5q87nyfgk3vzw85r72c4fq5jh";
++  src = fetchFromGitLab {
++    owner = "Molcas";
++    repo = "OpenMolcas";
++    rev = gitLabRev;
++    sha256 = "1wbjjdv07lg1x4kdnf28anyrjgy33gdgrd5d7zi1c97nz7vhdjaz";
 +  };
 +
-+  nativeBuildInputs = [ automake autoconf libtool ];
-+  buildInputs = [ openmpi openblas gfortran openssh ];
-+
-+  preConfigure = ''
-+    autoreconf -ivf
-+    configureFlagsArray+=( "--enable-i8" \
-+                           "--with-mpi" \
-+                           "--with-mpi3" \
-+                           "--enable-eispack" \
-+                           "--enable-underscoring" \
-+                           "--with-blas8=${openblas}/lib -lopenblas" )
-+  '';
++  nativeBuildInputs = [ perl cmake texlive.combined.scheme-minimal makeWrapper ];
++  buildInputs = [
++    gfortran
++    openblas
++    hdf5-cpp
++    python
++    armadillo
++    openmpi
++    globalarrays
++    openssh
++  ];
 +
 +  enableParallelBuilding = true;
 +
++  cmakeFlags = [
++    "-DOPENMP=ON"
++    "-DGA=ON"
++    "-DMPI=ON"
++    "-DLINALG=OpenBLAS"
++    "-DTOOLS=ON"
++    "-DHDF5=ON"
++    "-DFDE=ON"
++    "-DOPENBLASROOT=${openblas}"
++  ];
++
++  GAROOT=globalarrays;
++
++  postConfigure = ''
++    # The Makefile will install pymolcas during the build grrr.
++    mkdir -p $out/bin
++    export PATH=$PATH:$out/bin
++  '';
++
++  postFixup = ''
++    # Wrong store path in shebang (no Python pkgs), force re-patching
++    sed -i "1s:/.*:/usr/bin/env python:" $out/bin/pymolcas
++    patchShebangs $out/bin
++
++    wrapProgram $out/bin/pymolcas --set MOLCAS $out
++  '';
++
 +  meta = with stdenv.lib; {
-+    description = "Global Arrays Programming Models";
-+    homepage = http://hpc.pnl.gov/globalarrays/;
++    description = "Advanced quantum chemistry software package";
++    homepage = https://gitlab.com/Molcas/OpenMolcas;
 +    maintainers = [ maintainers.markuskowa ];
-+    license = licenses.bsd3;
++    license = licenses.lgpl21;
 +    platforms = platforms.linux;
 +  };
 +}
 +
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42d38772772c..5b179ef8490e 100644
+index 5b179ef8490e..e09406cdefe9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1314,6 +1314,8 @@ with pkgs;
+@@ -20278,6 +20278,8 @@ with pkgs;
  
-   glide = callPackage ../development/tools/glide { };
+   octopus = callPackage ../applications/science/chemistry/octopus { openblas=openblasCompat; };
  
-+  globalarrays = callPackage ../development/libraries/globalarrays { };
++  openmolcas = callPackage ../applications/science/chemistry/openmolcas { };
 +
-   glock = callPackage ../development/tools/glock { };
+   pymol = callPackage ../applications/science/chemistry/pymol { };
  
-   glslviewer = callPackage ../development/tools/glslviewer {
+   ### SCIENCE/GEOMETRY
