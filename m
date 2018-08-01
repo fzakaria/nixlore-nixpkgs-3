@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "galaxite" <galaxite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadence: init at 0.9.0
-Date: Wed, 01 Aug 2018 02:59:05 +0000
-Message-ID: <44281.c409433553@nixpkgs.nixlore.dev>
-In-Reply-To: <44281@nixpkgs.nixlore.dev>
-References: <44281@nixpkgs.nixlore.dev>
+Subject: Nvidia Driver Failure on GeForce GTX 1050 Ti
+Date: Wed, 01 Aug 2018 03:40:32 +0000
+Message-ID: <44284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44281#issuecomment-409433553
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44284
+X-GitHub-Login: galaxite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44281&attempt_id=67c38c7e-a04a-4917-ad0f-f141360331f3)
+## Issue description
+Attempting to start X on a dell xps 9570 laptop with a nvidia geforce 1050 Ti graphics card results in failure despite multiple attempts to fix the issue. In the `services.xserver.videoDrivers` section of configuration.nix, I have tried loading just nvidia, just intel, and both nvidia and intel. These all resulted in screen flickering with no x server. I have tried both the bumblebee and official nvidia PRIME solution to this problem described [here](https://nixos.wiki/wiki/Nvidia) in the wiki. These resulted in the system hanging when it attempts to start the display manager, still without seeming to start x server. I attempted to use the fix described by ambrop72 in issue #24711, but trying to rebuild nixos resulted in an error saying that `hardware.nvidia` wasn't found. Additionally, I've been having a problem where my system won't shut down because mdadm-shutdown.service hangs, and my snooping has led me to believe that this is also because the graphics card can't be shut off. I've attached my configuration.nix and hardware-configuration.nix in case they would be helpful; you can see some of my failed attempts at fixing the problem commented out by the xservices section.
+[configuration.nix.txt](https://github.com/NixOS/nixpkgs/files/2247936/configuration.nix.txt)
+[hardware-configuration.nix.txt](https://github.com/NixOS/nixpkgs/files/2247938/hardware-configuration.nix.txt)
 
-Attempted: cadence
 
-Partial log (click to expand)
-```
-[6893/16620] CXX obj/third_party/webrtc/p2p/libstunprober/stunprober.o
-[6894/16620] CXX obj/third_party/webrtc/p2p/rtc_p2p/stun.o
-[6895/16620] CXX obj/third_party/webrtc/p2p/rtc_p2p/stunrequest.o
-[6896/16620] CXX obj/third_party/webrtc/p2p/rtc_p2p/pseudotcp.o
-[6897/16620] CXX obj/third_party/webrtc/p2p/rtc_p2p/portallocator.o
-[6898/16620] CXX obj/third_party/webrtc/p2p/rtc_p2p/dtlstransport.o
-building of '/nix/store/3kd7fwwh5jbqajjir6q7zc1ra1c03qvy-qtwebengine-5.11.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/s97r7fq8p8in3blhz0vqi6iy8k7rgxkj-python3.6-PyQt-5.10.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/v8rydvyg812zr59symkm23biskfyqqfz-cadence.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/v8rydvyg812zr59symkm23biskfyqqfz-cadence.drv' failed
-```
+
+
+### Steps to reproduce
+Attempt to start X on NixOS using a dell xps 9570 laptop.
+
+
+## Technical details
+
+- system: x68_64-linux
+- host os: Linux 4.14.59, NixOS, 18.09pre147696. 7c585235ff6 (Jellyfish)
+- multi-user?: no
+- sandbox: yes
+- version: nix-env (Nix) 2.0.4
+- channels(root): nixos-18.09pre147696. 7c585235ff6
+- nixpkgs: /nix/var/nix.profiles/per-user/root/channels/nixos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44284
