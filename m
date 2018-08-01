@@ -1,27 +1,16 @@
 From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] scrcpy: init at v1.2
-Date: Wed, 01 Aug 2018 02:36:14 +0000
-Message-ID: <44249.rc206739856@nixpkgs.nixlore.dev>
-In-Reply-To: <44249.rc206524338@nixpkgs.nixlore.dev>
-References: <44249@nixpkgs.nixlore.dev> <44249.rc206524338@nixpkgs.nixlore.dev>
+Date: Wed, 01 Aug 2018 02:57:39 +0000
+Message-ID: <44249.c409433294@nixpkgs.nixlore.dev>
+In-Reply-To: <44249@nixpkgs.nixlore.dev>
+References: <44249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44249#discussion_r206739856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44249#issuecomment-409433294
 X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    echo -n > server/meson.build
-> +  '';
-> +
-> +  postInstall = ''
-> +    mkdir -p "$out/share/scrcpy"
-> +    ln -s "${prebuilt_server}" "$out/share/scrcpy/scrcpy-server.jar"
-> +
-> +    wrapProgram "$out/bin/scrcpy" --prefix PATH : "${androidsdk}/bin"
-
-awesome! changed
+* changed adb package to androidenv.platformTools
+* added deltaevo as maintainer
