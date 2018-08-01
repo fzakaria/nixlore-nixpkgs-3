@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocserv: init at 0.12.1
-Date: Wed, 01 Aug 2018 19:39:10 +0000
-Message-ID: <42871.merged.1533152350@nixpkgs.nixlore.dev>
-In-Reply-To: <42871@nixpkgs.nixlore.dev>
-References: <42871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python.pkgs.tensorflow-tensorboard: 1.7.0 -> 1.9.0
+Date: Wed, 01 Aug 2018 19:46:18 +0000
+Message-ID: <42783.c409698467@nixpkgs.nixlore.dev>
+In-Reply-To: <42783@nixpkgs.nixlore.dev>
+References: <42783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42871
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42783#issuecomment-409698467
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd5e01edd9c18405eef429590f4b72d283db9e74.
+@dotlambda I tried to update to tensorflow 1.9.0, but unfortunately it does not work. It has a dependency on setuptools <=39.1.0. But, apparently, setuptools has a special status and we can't install an older version along the current one. I am out of ideas.
