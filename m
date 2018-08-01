@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: add gnome3.gnome-builder
-Date: Tue, 31 Jul 2018 07:50:43 +0000
-Message-ID: <33270.c409129027@nixpkgs.nixlore.dev>
-In-Reply-To: <33270@nixpkgs.nixlore.dev>
-References: <33270@nixpkgs.nixlore.dev>
+Subject: Re: Windows Cross Compilation
+Date: Wed, 01 Aug 2018 20:54:02 +0000
+Message-ID: <33182.c409719292@nixpkgs.nixlore.dev>
+In-Reply-To: <33182@nixpkgs.nixlore.dev>
+References: <33182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33270#issuecomment-409129027
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33182#issuecomment-409719292
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what else is missing, but there has been some progress in #44217.
+I think this has been fixed.
+
+https://hydra.nixos.org/build/78784001
