@@ -1,40 +1,39 @@
-From: "Sean Lee" <freshdried@gmail.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Supercollider: add alsaLib as a dependency
-Date: Wed, 01 Aug 2018 16:47:39 +0000
-Message-ID: <44306.patch.23d2944ace75@nixpkgs.nixlore.dev>
-In-Reply-To: <44306@nixpkgs.nixlore.dev>
-References: <44306@nixpkgs.nixlore.dev>
+Subject: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
+Date: Wed, 01 Aug 2018 16:49:33 +0000
+Message-ID: <44307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44306/commits/23d2944ace7564a6f79f6ae49be1f653c0bcbcc0
-X-GitHub-Login: sleexyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes broken MIDI functionality in the Supercollider IDE.
+## Importance
+Low
 
-Supercollider's IDE's MIDI support only works if compiled with ALSA as it uses ALSA for MIDI on Linux.
+## Issue description
+`systemctl status teamviewerd.service` returns the non-critical
+
+```
+teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
+```
+
+A properly configured system knows when it is the first time that the daemon runs in which case it would never try to open the file in the first place. A valid response could also be "you cannot restart something which hasn't been started yet" (although that lacks in usability). The current situation is that it exposes an implementation detail (/run/teamviewerd.pid), which is always undesirable.
+
+This is applicable to other services as well and perhaps it should be solved by the systemd project.
+
+### Steps to reproduce
+Unknown, but I think it was just `systemctl restart teamviewer.service`.
+
+## Technical details
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.14.55, NixOS, 18.03.git.a1299c9 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- pkgs/development/interpreters/supercollider/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-index 2737fd6fae04..a5ab75cdc96b 100644
---- a/pkgs/development/interpreters/supercollider/default.nix
-+++ b/pkgs/development/interpreters/supercollider/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake, pkgconfig
-+{ stdenv, fetchurl, cmake, pkgconfig, alsaLib
- , libjack2, libsndfile, fftw, curl, gcc
- , libXt, qtbase, qttools, qtwebkit, readline
- , useSCEL ? false, emacs
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig qttools ];
- 
-   buildInputs = [
--    gcc libjack2 libsndfile fftw curl libXt qtbase qtwebkit readline ]
-+    gcc libjack2 libsndfile alsaLib fftw curl libXt qtbase qtwebkit readline ]
-       ++ optional useSCEL emacs;
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/issues/44307
