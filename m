@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amdgpu driver with newest kernel has no display at all
-Date: Wed, 01 Aug 2018 17:35:23 +0000
-Message-ID: <44183.c409658034@nixpkgs.nixlore.dev>
-In-Reply-To: <44183@nixpkgs.nixlore.dev>
-References: <44183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Firefox on Darwin
+Date: Wed, 01 Aug 2018 17:38:49 +0000
+Message-ID: <44186.c409659111@nixpkgs.nixlore.dev>
+In-Reply-To: <44186@nixpkgs.nixlore.dev>
+References: <44186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-409658034
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44186#issuecomment-409659111
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a new version of libdrm since today and mesa 18.1.5 was released a few days ago, but I don't expect there's a good chance that either fixes this.
+I don't have a problem with adding GUI applications. That said they generally seem to be much harder to maintain so if it's too much of a burden we shouldn't keep it in the release blockers, but let's just see how it goes.
