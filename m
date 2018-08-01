@@ -1,36 +1,42 @@
-From: "galaxite" <galaxite@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nvidia Driver Failure on GeForce GTX 1050 Ti
-Date: Wed, 01 Aug 2018 03:40:32 +0000
-Message-ID: <44284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.03] openmw: update hash missed in update to 0.43.0
+Date: Wed, 01 Aug 2018 03:43:46 +0000
+Message-ID: <44285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44284
-X-GitHub-Login: galaxite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44285
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Attempting to start X on a dell xps 9570 laptop with a nvidia geforce 1050 Ti graphics card results in failure despite multiple attempts to fix the issue. In the `services.xserver.videoDrivers` section of configuration.nix, I have tried loading just nvidia, just intel, and both nvidia and intel. These all resulted in screen flickering with no x server. I have tried both the bumblebee and official nvidia PRIME solution to this problem described [here](https://nixos.wiki/wiki/Nvidia) in the wiki. These resulted in the system hanging when it attempts to start the display manager, still without seeming to start x server. I attempted to use the fix described by ambrop72 in issue #24711, but trying to rebuild nixos resulted in an error saying that `hardware.nvidia` wasn't found. Additionally, I've been having a problem where my system won't shut down because mdadm-shutdown.service hangs, and my snooping has led me to believe that this is also because the graphics card can't be shut off. I've attached my configuration.nix and hardware-configuration.nix in case they would be helpful; you can see some of my failed attempts at fixing the problem commented out by the xservices section.
-[configuration.nix.txt](https://github.com/NixOS/nixpkgs/files/2247936/configuration.nix.txt)
-[hardware-configuration.nix.txt](https://github.com/NixOS/nixpkgs/files/2247938/hardware-configuration.nix.txt)
+Fixes #39712
 
+(cherry picked from commit a8f3b1ad752c6552245f42e7428319642d7ca627)
 
+###### Motivation for this change
 
+ * https://logs.nix.samueldr.com/nixos/2018-08-01#1533094570-1533094336;
 
-### Steps to reproduce
-Attempt to start X on NixOS using a dell xps 9570 laptop.
+As discussed on IRC, there was a bungled up update to openmw, it was fixed in unstable, but not backported.
 
+###### Things done
 
-## Technical details
-
-- system: x68_64-linux
-- host os: Linux 4.14.59, NixOS, 18.09pre147696. 7c585235ff6 (Jellyfish)
-- multi-user?: no
-- sandbox: yes
-- version: nix-env (Nix) 2.0.4
-- channels(root): nixos-18.09pre147696. 7c585235ff6
-- nixpkgs: /nix/var/nix.profiles/per-user/root/channels/nixos
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - ⬜ macOS
+   - ⬜ other Linux distributions
+- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- ⬜ Tested execution of all binary files (usually in `./result/bin/`)
+- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44284
+
+cc @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44285
+base-commit: 9647aca655231d370a54ef09efb40019c7e99870
