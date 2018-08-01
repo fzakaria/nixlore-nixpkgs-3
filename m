@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual build: manual-combined.xml fails to validate
-Date: Wed, 01 Aug 2018 19:20:15 +0000
-Message-ID: <44312.c409691417@nixpkgs.nixlore.dev>
-In-Reply-To: <44312@nixpkgs.nixlore.dev>
-References: <44312@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia Driver Failure on GeForce GTX 1050 Ti
+Date: Wed, 01 Aug 2018 19:30:28 +0000
+Message-ID: <44284.c409693997@nixpkgs.nixlore.dev>
+In-Reply-To: <44284@nixpkgs.nixlore.dev>
+References: <44284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44312#issuecomment-409691417
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44284#issuecomment-409693997
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, I hope you're not using 17.03 anymore :-)
+@galaxite it should work with no issues. I have not tried `acpi_rev_override=5`, but this might actually work for you. However, since you are fully disabling the Nvidia card, maybe you should consider another laptop that comes without it. I went with a Precision 7530, Intel card, 32Gb RAM and a Xeon 6 cores and never looked back, it's heavier but it's worth it.
