@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestorm: 2018.05.03 -> 2018.08.01
-Date: Wed, 01 Aug 2018 21:13:10 +0000
-Message-ID: <44321.c409725282@nixpkgs.nixlore.dev>
-In-Reply-To: <44321@nixpkgs.nixlore.dev>
-References: <44321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix androidndk "ensure unaffected test"
+Date: Wed, 01 Aug 2018 21:15:48 +0000
+Message-ID: <44308.c409726083@nixpkgs.nixlore.dev>
+In-Reply-To: <44308@nixpkgs.nixlore.dev>
+References: <44308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44321#issuecomment-409725282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44308#issuecomment-409726083
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44321&attempt_id=2397f0e6-7cac-4d22-9d06-b46acf14e88c)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44308&attempt_id=c51c541c-1e2a-4e5d-b20d-52577bd4f551)
 
-Attempted: icestorm
+Attempted: libapparmor, libgcrypt, libtasn1, llvm, lzip
 
 Partial log (click to expand)
 ```
-/nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01/bin/icebox_maps: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/grlcs2s6hzmra5r6sdb2l612q3002ssn-python3-3.6.6/bin/python3"
-/nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01/bin/icebox_html: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/grlcs2s6hzmra5r6sdb2l612q3002ssn-python3-3.6.6/bin/python3"
-/nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01/bin/icebox_colbuf: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/grlcs2s6hzmra5r6sdb2l612q3002ssn-python3-3.6.6/bin/python3"
-/nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01/bin/icebox_hlc2asc: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/grlcs2s6hzmra5r6sdb2l612q3002ssn-python3-3.6.6/bin/python3"
-/nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01/bin/icebox_asc2hlc: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/grlcs2s6hzmra5r6sdb2l612q3002ssn-python3-3.6.6/bin/python3"
-/nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01/bin/icebox_explain: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/grlcs2s6hzmra5r6sdb2l612q3002ssn-python3-3.6.6/bin/python3"
-/nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01/bin/icebox_diff: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/grlcs2s6hzmra5r6sdb2l612q3002ssn-python3-3.6.6/bin/python3"
-/nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01/bin/icebox_chipdb: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/grlcs2s6hzmra5r6sdb2l612q3002ssn-python3-3.6.6/bin/python3"
-checking for references to /build in /nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01...
-/nix/store/68l8kilg2wc62nj05mvs4vp5y51x2ps0-icestorm-2018.08.01
+/build/llvm/lib/CodeGen/WinEHPrepare.cpp:1017:6: warning: 'void {anonymous}::WinEHPrepare::verifyPreparedFunclets(llvm::Function&)' defined but not used [-Wunused-function]
+ void WinEHPrepare::verifyPreparedFunclets(Function &F) {
+      ^~~~~~~~~~~~
+[ 17%] Building CXX object lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/XRayInstrumentation.cpp.o
+[ 17%] Linking CXX static library ../libLLVMCodeGen.a
+[ 17%] Built target LLVMCodeGen
+Scanning dependencies of target LLVMSelectionDAG
+[ 17%] Building CXX object lib/CodeGen/SelectionDAG/CMakeFiles/LLVMSelectionDAG.dir/DAGCombiner.cpp.o
+building of '/nix/store/8z8zqhifpbfqq8iqni5l9m66fqs6ram1-llvm-5.0.2.drv' timed out after 3600 seconds
+error: build of '/nix/store/8z8zqhifpbfqq8iqni5l9m66fqs6ram1-llvm-5.0.2.drv' failed
 ```
