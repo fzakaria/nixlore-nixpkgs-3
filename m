@@ -1,27 +1,24 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix androidndk "ensure unaffected test"
-Date: Wed, 01 Aug 2018 21:38:03 +0000
-Message-ID: <44308.rc207040420@nixpkgs.nixlore.dev>
-In-Reply-To: <44308.rc206974350@nixpkgs.nixlore.dev>
-References: <44308@nixpkgs.nixlore.dev> <44308.rc206974350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: Put config builder into pkgs
+Date: Wed, 01 Aug 2018 21:46:45 +0000
+Message-ID: <44322.rc207042726@nixpkgs.nixlore.dev>
+In-Reply-To: <44322.rc207035799@nixpkgs.nixlore.dev>
+References: <44322@nixpkgs.nixlore.dev> <44322.rc207035799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44308#discussion_r207040420
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44322#discussion_r207042726
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
-> @@ -4,14 +4,15 @@ stdenv.mkDerivation rec {
-> [...]
->    src = fetchurl {
->      url = "mirror://savannah/lzip/${name}.tar.gz";
->      sha256 = "0319q59kb8g324wnj7xzbr7vvlx5bcs13lr34j0zb3kqlyjq2fy9";
->    };
->  
-> -  configureFlags = "CPPFLAGS=-DNDEBUG CFLAGS=-O3 CXXFLAGS=-O3" + stdenv.lib.optionalString stdenv.isCross " CXX=${stdenv.cc.targetPrefix}c++";
-> +  configureFlags = "CPPFLAGS=-DNDEBUG CFLAGS=-O3 CXXFLAGS=-O3"
-> +                 + stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) " CXX=${stdenv.cc.targetPrefix}c++";
+> diff --git a/pkgs/tools/package-management/nix/config.nix b/pkgs/tools/package-management/nix/config.nix
+> @@ -0,0 +1,69 @@
+> +{ runtimeShell, writeReferencesToFile, runCommand
+> +, nix, lib
+> +}:
+> +
+> +{ cfg }:
 
-Looks like it. I think it makes sense to make it unconditional though.
+If this is intended to be used outside of the module system it currently means that all config options must be defined, unlike with the module system there are no default values in this case.
+Using instead `{ extraOptions ? '', maxJobs }:` etc. makes the arguments explicit and simplifies usage outside of nixos for options that make sense without a value.
