@@ -1,27 +1,27 @@
-From: "spencerjanssen" <spencerjanssen@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unixODBCDrivers.msodbcsql17: init at 17.2.0.1
-Date: Wed, 01 Aug 2018 02:31:16 +0000
-Message-ID: <44140.rc206738603@nixpkgs.nixlore.dev>
-In-Reply-To: <44140.rc206120161@nixpkgs.nixlore.dev>
-References: <44140@nixpkgs.nixlore.dev> <44140.rc206120161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scrcpy: init at v1.2
+Date: Wed, 01 Aug 2018 02:36:14 +0000
+Message-ID: <44249.rc206739856@nixpkgs.nixlore.dev>
+In-Reply-To: <44249.rc206524338@nixpkgs.nixlore.dev>
+References: <44249@nixpkgs.nixlore.dev> <44249.rc206524338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44140#discussion_r206738603
-X-GitHub-Login: spencerjanssen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44249#discussion_r206739856
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-> @@ -119,4 +119,46 @@
+> diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +    installPhase = ''
-> +      mkdir -p $out
-> +      mkdir -p $out/libshim
-> +      ln -s ${lib.makeLibraryPath [openssl]}/libssl.so.1.0.0 $out/libshim/libssl.so.1.0.2
-> +      ln -s ${lib.makeLibraryPath [openssl]}/libcrypto.so.1.0.0 $out/libshim/libcrypto.so.1.0.2
-> +      cp -r opt/microsoft/msodbcsql${versionMajor}/lib64 opt/microsoft/msodbcsql${versionMajor}/share $out/
-> +      patchelf --set-rpath ${lib.makeLibraryPath [ openssl unixODBC kerberos curl libuuid stdenv.cc.cc]}:$out/libshim \
-> +        $out/lib64/libmsodbcsql-${versionMajor}.${versionMinor}.so.${versionAdditional}
+> +    echo -n > server/meson.build
+> +  '';
+> +
+> +  postInstall = ''
+> +    mkdir -p "$out/share/scrcpy"
+> +    ln -s "${prebuilt_server}" "$out/share/scrcpy/scrcpy-server.jar"
+> +
+> +    wrapProgram "$out/bin/scrcpy" --prefix PATH : "${androidsdk}/bin"
 
-Thanks for the tip!  `autoPatchelfHook` works quite nicely.
+awesome! changed
