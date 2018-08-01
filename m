@@ -1,33 +1,31 @@
-From: "markuskowa" <markus.kowalewski@gmail.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beegfs/module: Fix a typo in meta.conf generation (#40979)
-Date: Wed, 01 Aug 2018 22:48:07 +0000
-Message-ID: <44326.patch.d7518737b57a@nixpkgs.nixlore.dev>
-In-Reply-To: <44326@nixpkgs.nixlore.dev>
-References: <44326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.13.0 -> 1.13.4
+Date: Wed, 01 Aug 2018 22:57:27 +0000
+Message-ID: <44327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44326/commits/d7518737b57ad07ca56e2886a971b883c3eca25c
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44327
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This typo places mgtmd.extraConf in meta.conf
-leading to meta.extraConf being ignored.
----
- nixos/modules/services/network-filesystems/beegfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
 
-diff --git a/nixos/modules/services/network-filesystems/beegfs.nix b/nixos/modules/services/network-filesystems/beegfs.nix
-index a6a2ec6cbc36..182fabf6405f 100644
---- a/nixos/modules/services/network-filesystems/beegfs.nix
-+++ b/nixos/modules/services/network-filesystems/beegfs.nix
-@@ -31,7 +31,7 @@ let
-     connPortShift = ${toString cfg.connPortShift}
-     storeAllowFirstRunInit = false
- 
--    ${cfg.mgmtd.extraConfig}
-+    ${cfg.meta.extraConfig}
-   '';
- 
-   configStorage = name: cfg: pkgs.writeText "storage-${name}.conf" ''
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested streaming video from the Plex server.
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44327
+base-commit: 90e0428d5d65d7ab3b28038ace2573617157ed33
