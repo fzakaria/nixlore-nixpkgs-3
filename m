@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cups-filters: fix the build with poppler-0.67.0
-Date: Wed, 01 Aug 2018 07:48:12 +0000
-Message-ID: <44283.c409483062@nixpkgs.nixlore.dev>
+Date: Wed, 01 Aug 2018 07:48:24 +0000
+Message-ID: <44283.c409483131@nixpkgs.nixlore.dev>
 In-Reply-To: <44283@nixpkgs.nixlore.dev>
 References: <44283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44283#issuecomment-409483062
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44283#issuecomment-409483131
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hash mismatch of the patch.
+@xeji I fixed the hash, please rebuild. Sorry about that.
