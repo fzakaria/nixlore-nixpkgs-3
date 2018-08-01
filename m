@@ -1,38 +1,15 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos manual: add missing closing tags
-Date: Wed, 01 Aug 2018 18:15:16 +0000
-Message-ID: <44311.patch.32d900ef2727@nixpkgs.nixlore.dev>
-In-Reply-To: <44311@nixpkgs.nixlore.dev>
-References: <44311@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia Driver Failure on GeForce GTX 1050 Ti
+Date: Wed, 01 Aug 2018 18:18:36 +0000
+Message-ID: <44284.c409672025@nixpkgs.nixlore.dev>
+In-Reply-To: <44284@nixpkgs.nixlore.dev>
+References: <44284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44311/commits/32d900ef272787256732e30e075ac58732334183
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44284#issuecomment-409672025
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1809.xml | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-index b80f30f01118..101f90e202c8 100644
---- a/nixos/doc/manual/release-notes/rl-1809.xml
-+++ b/nixos/doc/manual/release-notes/rl-1809.xml
-@@ -370,9 +370,12 @@ inherit (pkgs.nixos {
-       <varname>s6-dns</varname>, <varname>s6-networking</varname>,
-       <varname>s6-linux-utils</varname> and <varname>s6-portable-utils</varname> respectively.
-     </para>
--  </listitem>
--  <listitem>
--    <para>The module option <option>nix.useSandbox</option> is now defaulted to <literal>true</literal>.
-+   </listitem>
-+   <listitem>
-+    <para>
-+     The module option <option>nix.useSandbox</option> is now defaulted to <literal>true</literal>.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
+For the shutdown issue, you can try `acpi_rev_override=5` as a kernel parameter (if I remember correctly, I got it from a Arch thread and then another source which said 5 fixed some power management problems), never had any major problems on my 9570 for nixOS. Suspend and resume also works fine on mine.
