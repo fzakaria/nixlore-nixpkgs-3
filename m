@@ -1,15 +1,15 @@
-From: "sleexyz" <sleexyz@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Supercollider: fix MIDI support on Linux
-Date: Wed, 01 Aug 2018 16:57:32 +0000
-Message-ID: <44306.closed.1533142652@nixpkgs.nixlore.dev>
-In-Reply-To: <44306@nixpkgs.nixlore.dev>
-References: <44306@nixpkgs.nixlore.dev>
+Subject: Re: Amdgpu driver with newest kernel has no display at all
+Date: Wed, 01 Aug 2018 17:01:10 +0000
+Message-ID: <44183.c409647082@nixpkgs.nixlore.dev>
+In-Reply-To: <44183@nixpkgs.nixlore.dev>
+References: <44183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44306
-X-GitHub-Login: sleexyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-409647082
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@acowley I got xorg 1.20 working by adding xorgproto, but it didn't change the behaviour: mesa 18.0 worked, 18.1 hung.  We are already on the lastest video-amdgpu I think, so I guess bisecting mesa is my next step.
