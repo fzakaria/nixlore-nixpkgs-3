@@ -1,32 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: 1.0.2 -> 1.1.3 & moved dependencies to python-modules
-Date: Wed, 01 Aug 2018 15:07:59 +0000
-Message-ID: <44276.rc206917919@nixpkgs.nixlore.dev>
-In-Reply-To: <44276.rc206806287@nixpkgs.nixlore.dev>
-References: <44276@nixpkgs.nixlore.dev> <44276.rc206806287@nixpkgs.nixlore.dev>
+Subject: Re: Amdgpu driver with newest kernel has no display at all
+Date: Wed, 01 Aug 2018 15:39:36 +0000
+Message-ID: <44183.c409619598@nixpkgs.nixlore.dev>
+In-Reply-To: <44183@nixpkgs.nixlore.dev>
+References: <44183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44276#discussion_r206917919
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-409619598
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/graphite_beacon/default.nix b/pkgs/development/python-modules/graphite_beacon/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "03bp4wyfn3xhcqyvs5hnk1n87m4smsmm1p7qp459m7j8hwpbq2ks";
-> +  };
-> +
-> +  propagatedBuildInputs = [ tornado pyyaml funcparserlib ];
-> +
-> +  patchPhase = "> requirements.txt";
+Using mesa 18.0.5 works great with the latest kernel, but @vcunat 's solution needed a few tweaks to work in my global configuration. Put this into `nixpkgs.config` if you already have it defined:
+```
+packageOverrides = super: with pkgs; rec {
+    mesa_drivers = (super.mesa_drivers.overrideAttrs (attrs: rec {
+        version = "18.0.5";
+        name = "mesa-noglu-${version}";
+        passthru = attrs.passthru // { inherit version; };
 
-How about using
+        src =  fetchurl {
+            url = "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz";
+            sha256 = "5187bba8d72aea78f2062d134ec6079a508e8216062dce9ec9048b5eb2c4fc6b";
+        };
+    })).drivers;
+};
 ```
-substituteInPlace requirements.txt "==" ">="
-```
-instead?
-Also, this should be put into `postPatch`.
