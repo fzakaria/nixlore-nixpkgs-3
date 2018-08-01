@@ -1,27 +1,15 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.slackclient:1.0.0 -> 1.2.1 | refactor
-Date: Wed, 01 Aug 2018 11:06:33 +0000
-Message-ID: <44155.rc206838761@nixpkgs.nixlore.dev>
-In-Reply-To: <44155.rc205969901@nixpkgs.nixlore.dev>
-References: <44155@nixpkgs.nixlore.dev> <44155.rc205969901@nixpkgs.nixlore.dev>
+Subject: Re: Amdgpu driver with newest kernel has no display at all
+Date: Wed, 01 Aug 2018 11:06:37 +0000
+Message-ID: <44183.c409538334@nixpkgs.nixlore.dev>
+In-Reply-To: <44183@nixpkgs.nixlore.dev>
+References: <44183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44155#discussion_r206838761
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-409538334
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/slackclient/default.nix b/pkgs/development/python-modules/slackclient/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ websocket_client requests six ];
-> +
-> +  checkInputs = [ pytest codecov coverage mock pytestcov pytest-mock responses flake8 ];
-> +  # test_server.py fails because it needs connection (I think);
-> +  checkPhase = ''
-> +    flake8 slackclient
-
-Done, Thanks for the help
+That sounds like hitting multiple bugs at once.
