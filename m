@@ -1,15 +1,15 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memo: 0.4 -> 0.5
-Date: Wed, 01 Aug 2018 13:35:38 +0000
-Message-ID: <44273.c409576702@nixpkgs.nixlore.dev>
-In-Reply-To: <44273@nixpkgs.nixlore.dev>
-References: <44273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photon: init at 1.0.7
+Date: Wed, 01 Aug 2018 13:42:39 +0000
+Message-ID: <44269.c409578900@nixpkgs.nixlore.dev>
+In-Reply-To: <44269@nixpkgs.nixlore.dev>
+References: <44269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44273#issuecomment-409576702
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44269#issuecomment-409578900
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah :D
+@GrahamcOfBorg build photon
