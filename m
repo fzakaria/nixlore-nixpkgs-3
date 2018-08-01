@@ -1,15 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ia-writer-duospace: init at 20180721
-Date: Wed, 01 Aug 2018 13:13:50 +0000
-Message-ID: <43937.merged.1533129230@nixpkgs.nixlore.dev>
-In-Reply-To: <43937@nixpkgs.nixlore.dev>
-References: <43937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Upstream sessions
+Date: Wed, 01 Aug 2018 13:14:44 +0000
+Message-ID: <43992.rc206872898@nixpkgs.nixlore.dev>
+In-Reply-To: <43992.patch.efa27d33cf32@nixpkgs.nixlore.dev>
+References: <43992@nixpkgs.nixlore.dev> <43992.patch.efa27d33cf32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43937
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43992#discussion_r206872898
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc4abdfd869596ea2d9fd4a48a4309632ee36368.
+> diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+> @@ -91,9 +99,15 @@ in
+>          example = "none";
+>          description = "Default desktop manager loaded if none have been chosen.";
+>          apply = defaultDM:
+> +          let
+> +            extraNames = concatMap (extraPackage: concatMap (d: builtins.match "(.*).desktop" d)
+> +              (builtins.attrNames (builtins.readDir "${extraPackage}/share/xsessions")))
+
+Build during evaluation is frowned upon for performance reasons, we will probably need to switch to a checking in later phase.
