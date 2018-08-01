@@ -1,81 +1,91 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] androidStudioPackages: Use more intuitive names for the derivations
-Date: Wed, 01 Aug 2018 17:53:04 +0000
-Message-ID: <44310.patch.d8b44edd8fda@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] android-studio-preview: Print a deprecation warning
+Date: Wed, 01 Aug 2018 17:53:05 +0000
+Message-ID: <44310.patch.88bfbf6c7d23@nixpkgs.nixlore.dev>
 In-Reply-To: <44310@nixpkgs.nixlore.dev>
 References: <44310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44310/commits/d8b44edd8fda0d03a71d7f3482ec5df11f1c3a2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44310/commits/88bfbf6c7d2308b59f1ca69169c8c9853815ae6b
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Hope this is ok... :)
 ---
- pkgs/applications/editors/android-studio/common.nix  | 10 ++++++----
- pkgs/applications/editors/android-studio/default.nix |  4 +---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ .../editors/android-studio/common.nix            | 16 ++++++++++++++--
+ .../editors/android-studio/default.nix           |  8 ++++++--
+ pkgs/top-level/all-packages.nix                  |  2 +-
+ 3 files changed, 21 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index 698602085fe9..cd031ce5ac8c 100644
+index cd031ce5ac8c..c980999dc6ba 100644
 --- a/pkgs/applications/editors/android-studio/common.nix
 +++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -37,8 +37,9 @@
+@@ -1,4 +1,4 @@
+-{ channel, pname, version, build, sha256Hash }:
++{ channel, pname, version, build, sha256Hash, deprecated ? false }:
+ 
+ { bash
+ , buildFHSUserEnv
+@@ -37,6 +37,18 @@
  }:
  
  let
-+  drvName = "android-studio-${channel}-${version}";
++  # TODO: This is a bit stupid to be honest...
++  # The problem is that we have to make sure this is only executed if the
++  # derivation is actually build to avoid always printing this warning (e.g.
++  # "nix-env -qaP"). Since this will always evaluate to "" it won't actually
++  # change the derivation (only generate a side-effect) but we have to make
++  # sure this expression is evaluated lazily!
++  printDeprecationWarning = if deprecated then (builtins.trace ''
++    android-studio-preview and androidStudioPackages.preview are old aliases
++    and will be dropped at some point, please use androidStudioPackages.beta
++    instead (corresponds to the correct channel name).''
++    "")
++    else "";
+   drvName = "android-studio-${channel}-${version}";
    androidStudio = stdenv.mkDerivation {
--    name = "${pname}-${version}";
-+    name = drvName;
- 
-     src = fetchurl {
-       url = "https://dl.google.com/dl/android/studio/ide-zips/${version}/android-studio-ide-${build}-linux.zip";
-@@ -116,18 +117,19 @@ let
-   # (e.g. `mksdcard`) have `/lib/ld-linux.so.2` set as the interpreter. An FHS
-   # environment is used as a work around for that.
-   fhsEnv = buildFHSUserEnv {
--    name = "${pname}-fhs-env";
-+    name = "${drvName}-fhs-env";
-     multiPkgs = pkgs: [ pkgs.ncurses5 ];
-   };
- 
- in
-   writeTextFile {
--    name = "${pname}-${version}";
-+    name = "${drvName}-wrapper";
-+    # TODO: Rename preview -> beta (and add -stable suffix?):
-     destination = "/bin/${pname}";
-     executable = true;
+     name = drvName;
+@@ -130,7 +142,7 @@ in
      text = ''
        #!${bash}/bin/bash
--      ${fhsEnv}/bin/${pname}-fhs-env ${androidStudio}/bin/studio.sh
-+      ${fhsEnv}/bin/${drvName}-fhs-env ${androidStudio}/bin/studio.sh
-     '';
+       ${fhsEnv}/bin/${drvName}-fhs-env ${androidStudio}/bin/studio.sh
+-    '';
++    '' + printDeprecationWarning;
    } // {
      meta = with stdenv.lib; {
+       description = "The Official IDE for Android (${channel} channel)";
 diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 73f2724f0e1d..b60687c50bac 100644
+index b60687c50bac..af58611bddf4 100644
 --- a/pkgs/applications/editors/android-studio/default.nix
 +++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -26,18 +26,16 @@ in rec {
-   # Old alias
-   preview = beta;
+@@ -23,8 +23,12 @@ let
+     sha256Hash = "0r93yzw87cgzz60p60gknij5vaqmv1a1kyd4cr9gx8cbxw46lhwh";
+   };
+ in rec {
+-  # Old alias
+-  preview = beta;
++  # TODO: Drop old alias after 18.09
++  preview = mkStudio (betaVersion // {
++    channel = "beta";
++    pname = "android-studio-preview";
++    deprecated = true;
++  });
  
--  # Attributes are named by the corresponding release channels
-+  # Attributes are named by their corresponding release channels
+   # Attributes are named by their corresponding release channels
  
-   stable = mkStudio (stableVersion // {
-     channel = "stable";
-     pname = "android-studio";
--    #pname = "android-studio-stable"; # TODO: Rename and provide symlink
-   });
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ce802c2fb73..940f6f60be47 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15170,7 +15170,7 @@ with pkgs;
  
-   beta = mkStudio (betaVersion // {
-     channel = "beta";
-     pname = "android-studio-preview";
--    #pname = "android-studio-beta"; # TODO: Rename and provide symlink
-   });
+   androidStudioPackages = callPackage ../applications/editors/android-studio { };
+   android-studio = androidStudioPackages.stable;
+-  android-studio-preview = androidStudioPackages.beta;
++  android-studio-preview = androidStudioPackages.preview; # TODO: Drop old alias after 18.09
  
-   dev = mkStudio (latestVersion // {
+   antfs-cli = callPackage ../applications/misc/antfs-cli {};
+ 
