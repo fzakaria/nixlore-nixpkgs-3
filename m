@@ -1,27 +1,24 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipgrep: init at 1.0
-Date: Wed, 01 Aug 2018 00:16:19 +0000
-Message-ID: <43887.rc206722241@nixpkgs.nixlore.dev>
-In-Reply-To: <43887.rc204917841@nixpkgs.nixlore.dev>
-References: <43887@nixpkgs.nixlore.dev> <43887.rc204917841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Feature/mingw coreutils
+Date: Wed, 01 Aug 2018 01:51:44 +0000
+Message-ID: <43710.c409422607@nixpkgs.nixlore.dev>
+In-Reply-To: <43710@nixpkgs.nixlore.dev>
+References: <43710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43887#discussion_r206722241
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43710#issuecomment-409422607
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ipgrep/default.nix b/pkgs/tools/networking/ipgrep/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jedisct1";
-> +    repo = pname;
-> +    rev = "${version}";
-> +    sha256 = "1qaxvbqdalvz05aplhhrg7s4h7yx4clbfd50k46bgavhgcqqv8n3";
-> +  };
-> +
-> +  phases = "unpackPhase installPhase fixupPhase";
+@angerman Did you ever run into this bug:
 
-I patched the setup.py file, now it works without defining the phases.
+```
+libraries/Win32/ghc.mk:4: libraries/Win32/dist-install/build/.depend-v-p.haskell: No such file or directory
+make[1]: *** [libraries/Win32/ghc.mk:4: libraries/Win32/dist-install/build/Graphics/Win32/GDI/Types.hs] Error 1
+```
+
+? Here is the build:
+
+https://hydra.nixos.org/build/78166084
