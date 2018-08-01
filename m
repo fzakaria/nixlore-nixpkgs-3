@@ -1,15 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestorm: 2018.05.03 -> 2018.08.01
-Date: Wed, 01 Aug 2018 21:20:39 +0000
-Message-ID: <44321.merged.1533158439@nixpkgs.nixlore.dev>
-In-Reply-To: <44321@nixpkgs.nixlore.dev>
-References: <44321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: Put config builder into pkgs
+Date: Wed, 01 Aug 2018 21:21:48 +0000
+Message-ID: <44322.rc207035799@nixpkgs.nixlore.dev>
+In-Reply-To: <44322.patch.6857db02bddc@nixpkgs.nixlore.dev>
+References: <44322@nixpkgs.nixlore.dev> <44322.patch.6857db02bddc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44321
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44322#discussion_r207035799
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7826a3155a8853b543df69eb046cbca9d0fa761b.
+> diff --git a/pkgs/tools/package-management/nix/config.nix b/pkgs/tools/package-management/nix/config.nix
+> @@ -0,0 +1,69 @@
+> +{ runtimeShell, writeReferencesToFile, runCommand
+> +, nix, lib
+> +}:
+> +
+> +{ cfg }:
+
+is `cfg` here a regular attrset, or a NixOS module style option variable?
