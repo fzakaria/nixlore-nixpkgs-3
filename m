@@ -1,15 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update: easyjson, hydron, meguca, nodePackages: meguca; Improve: quicktemplate
-Date: Wed, 01 Aug 2018 20:31:36 +0000
-Message-ID: <43792.c409712167@nixpkgs.nixlore.dev>
-In-Reply-To: <43792@nixpkgs.nixlore.dev>
-References: <43792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tesseract: split outputs
+Date: Wed, 01 Aug 2018 20:31:52 +0000
+Message-ID: <43973.c409712251@nixpkgs.nixlore.dev>
+In-Reply-To: <43973@nixpkgs.nixlore.dev>
+References: <43973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43792#issuecomment-409712167
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43973#issuecomment-409712251
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't merge yet, please.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43973&attempt_id=726e5c8d-dc8c-4a76-8c5f-4a763749db87)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: python36Packages.pyocr
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
