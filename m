@@ -1,17 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] package GNOME Builder
-Date: Wed, 01 Aug 2018 04:45:39 +0000
-Message-ID: <44217.c409447906@nixpkgs.nixlore.dev>
-In-Reply-To: <44217@nixpkgs.nixlore.dev>
-References: <44217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] global-platform-pro: init at 0.3.10-rc11
+Date: Wed, 01 Aug 2018 04:55:47 +0000
+Message-ID: <44288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217#issuecomment-409447906
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried running it with `nix-shell -p gnome-builder autoconf clang clang-tools cmake ctags flatpak-builder gnome3.gjs gnumake indent meson packagekit pkgconfig python3 python3.pkgs.jedi python3.pkgs.lxml python3.pkgs.sphinx python3.pkgs.sphinx_rtd_theme rustup unzip which --run gnome-builder` and it works, except for getting `jedi not found, python auto-completion not possible.`
+###### Motivation for this change
 
-Also, since we have decided to use it with `nix-shell`/`direnv`, comment explaining why it does not work from the get-go and redirecting users to one of these solutions should be added to the top of the file.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44288
+base-commit: 65c43b44684506b629fd4effeeca59412344eea6
