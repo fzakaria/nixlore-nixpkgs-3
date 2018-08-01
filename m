@@ -1,17 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "clojurians-org" <clojurians-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Upstream sessions
-Date: Wed, 01 Aug 2018 15:28:32 +0000
-Message-ID: <43992.c409615777@nixpkgs.nixlore.dev>
-In-Reply-To: <43992@nixpkgs.nixlore.dev>
-References: <43992@nixpkgs.nixlore.dev>
+Subject: Re: zookeeper 3.4.12 Epoll bug: Function not implemented
+Date: Wed, 01 Aug 2018 16:51:45 +0000
+Message-ID: <43803.closed.1533142305@nixpkgs.nixlore.dev>
+In-Reply-To: <43803@nixpkgs.nixlore.dev>
+References: <43803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43992#issuecomment-409615777
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43803
+X-GitHub-Login: clojurians-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed the `throw` to `trace` change, and added back `sessionPath` and `debug` implementations (did some rebasing and rewording): https://github.com/hedning/nixpkgs/commits/upstream-sessions
-
-Feel free to sqaush or fixup any code as you see fit btw.
+Closed.
