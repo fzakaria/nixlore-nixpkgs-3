@@ -1,35 +1,34 @@
-From: "Anders Lundstedt" <git@anderslundstedt.se>
+From: "q3k" <q3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Plex: 1.13.0 -> 1.13.4
-Date: Wed, 01 Aug 2018 22:57:28 +0000
-Message-ID: <44327.patch.b3dbc10026d8@nixpkgs.nixlore.dev>
-In-Reply-To: <44327@nixpkgs.nixlore.dev>
-References: <44327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] trellis: init 2018.08.01
+Date: Wed, 01 Aug 2018 23:02:02 +0000
+Message-ID: <44328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44327/commits/b3dbc10026d85a6df10452dc1bbe9969f126fad8
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44328
+X-GitHub-Login: q3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-index 57de5281fdfc..6f7f9e74ec5b 100644
---- a/pkgs/servers/plex/default.nix
-+++ b/pkgs/servers/plex/default.nix
-@@ -6,9 +6,9 @@
- let
-   plexPass = throw "Plex pass has been removed at upstream's request; please unset nixpkgs.config.plex.pass";
-   plexpkg = if enablePlexPass then plexPass else {
--    version = "1.13.0.5023";
--    vsnHash = "31d3c0c65";
--    sha256 = "b94d571bcd47bc3201fd7f54b910f5693cabd1b543d5d0b4705668b7b7c24602";
-+    version = "1.13.4.5271";
-+    vsnHash = "200287a06";
-+    sha256 = "c8aa459f680ad9db92f285dae2f3dcffbf082324e1b7ea2f356bdbe745fe6b8e";
-   };
- 
- in stdenv.mkDerivation rec {
+This adds a package for Project Trellis, a prerequisite for the open-source verilog-to-bistream flow for Lattice ECP5 FPGAs.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44328
+base-commit: 90e0428d5d65d7ab3b28038ace2573617157ed33
