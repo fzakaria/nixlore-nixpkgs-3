@@ -1,64 +1,36 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "sleexyz" <sleexyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cups-filters fail to build
-Date: Wed, 01 Aug 2018 16:34:28 +0000
-Message-ID: <44305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Supercollider: fix MIDI support on Linux
+Date: Wed, 01 Aug 2018 16:47:38 +0000
+Message-ID: <44306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44305
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44306
+X-GitHub-Login: sleexyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This PR fixes broken MIDI functionality in the Supercollider IDE.
 
-```
-  CC       pdftops-common.o
-  CC       pdftops-pdftops.o
-  CCLD     pdftops
-  CC       rastertoescpx-rastertoescpx.o
-  CCLD     rastertoescpx
-  CC       rastertopclx-pcl-common.o
-  CC       rastertopclx-rastertopclx.o
-  CCLD     rastertopclx
-  CC       texttopdf-common.o
-  CC       texttopdf-pdfutils.o
-  CC       texttopdf-textcommon.o
-  CC       texttopdf-texttopdf.o
-  CCLD     texttopdf
-  CXX      rastertopdf-rastertopdf.o
-  CXXLD    rastertopdf
-  CC       rastertops-rastertops.o
-  CCLD     rastertops
-  CC       bannertopdf-banner.o
-  CC       bannertopdf-bannertopdf.o
-  CXX      bannertopdf-pdf.o
-filter/pdf.cxx: In function 'int pdf_fill_form(pdf_t*, opt_t*)':
-filter/pdf.cxx:740:44: error: invalid conversion from 'const GooString*' to 'GooString*' [-fpermissive]
-             field_name = ff->getPartialName();
-                          ~~~~~~~~~~~~~~~~~~^~
-make[1]: *** [Makefile:3937: bannertopdf-pdf.o] Error 1
-make[1]: Leaving directory '/tmp/nix-build-cups-filters-1.20.4.drv-0/cups-filters-1.20.4'
-make: *** [Makefile:1975: all] Error 2
-builder for '/nix/store/bshxw2d6zg5cw134nv5zch9favrn7gqp-cups-filters-1.20.4.drv' failed with exit code 2
-cannot build derivation '/nix/store/dmsyjfllcxp0ppxqqi0lnsvi502fkmh6-cups-progs.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/jgkjj5fqm7lfmzsh37zpczfzpgdpzky2-system-config-printer-1.5.11.drv': 1 dependencies couldn't be built                                                                                                    
-cannot build derivation '/nix/store/219wcb4lz5fkp2idg6lsc8hhivnlnff6-unit-cups-browsed.service.drv': 1 dependencies couldn't be built    
-```
+###### Motivation for this change
 
-## Technical details
+Supercollider's IDE's MIDI support only works on Linux if compiled with ALSA.
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+###### Things done
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.6, NixOS, 18.09pre146020.e8ec91bb595 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(hyper): `"nixos-18.03pre123638.1258d9a4914"`
- - channels(root): `"nixos-18.09pre147769.333a6646a8b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44305
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44306
+base-commit: e94fcbcd01a7adc532d1081d3232e143efa422fe
