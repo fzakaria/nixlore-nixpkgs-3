@@ -1,38 +1,39 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdbm: 1.15 -> 1.17
-Date: Wed, 01 Aug 2018 07:45:12 +0000
-Message-ID: <44296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdbm: 1.15 -> 1.17
+Date: Wed, 01 Aug 2018 07:45:13 +0000
+Message-ID: <44296.patch.113e53554abb@nixpkgs.nixlore.dev>
+In-Reply-To: <44296@nixpkgs.nixlore.dev>
+References: <44296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44296/commits/113e53554abb164f312c25b3a4c6fe12fb5d9c95
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See release informatinos:
 - http://lists.gnu.org/archive/html/info-gnu/2018-06/msg00013.html
 - http://lists.gnu.org/archive/html/info-gnu/2018-07/msg00009.html
-
-This MR is for staging (mass rebuild)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gdbm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44296
-base-commit: d56b54cb3c5cb361fe7e44a12979bf8a36f2aadf
+diff --git a/pkgs/development/libraries/gdbm/default.nix b/pkgs/development/libraries/gdbm/default.nix
+index a1980d62490a..ecab75fb0ea9 100644
+--- a/pkgs/development/libraries/gdbm/default.nix
++++ b/pkgs/development/libraries/gdbm/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, lib, buildPlatform, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gdbm-1.15";
++  name = "gdbm-1.17";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gdbm/${name}.tar.gz";
+-    sha256 = "03nwsbixdp3nx3fzn3gjy0n7rcppmkkxb2nxbmd8mvb7gwhf7zgr";
++    sha256 = "0zcp2iv5dbab18859a5fvacg8lkp8k4pr9af13kfvami6lpcrn3w";
+   };
+ 
+   doCheck = true; # not cross;
