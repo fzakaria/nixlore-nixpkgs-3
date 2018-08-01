@@ -1,24 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix: atom crash on Glib-GIO-ERROR
-Date: Wed, 01 Aug 2018 11:52:10 +0000
-Message-ID: <44067.rc206849521@nixpkgs.nixlore.dev>
-In-Reply-To: <44067.patch.d2595782ca55@nixpkgs.nixlore.dev>
-References: <44067@nixpkgs.nixlore.dev> <44067.patch.d2595782ca55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memo: 0.4 -> 0.5
+Date: Wed, 01 Aug 2018 11:52:49 +0000
+Message-ID: <44273.c409548846@nixpkgs.nixlore.dev>
+In-Reply-To: <44273@nixpkgs.nixlore.dev>
+References: <44273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44067#discussion_r206849521
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44273#issuecomment-409548846
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-> @@ -24,7 +24,9 @@ let
->        sed -i "s/${pname})/.${pname}-wrapped)/" $out/bin/${pname}
->        # sed -i "s/'${pname}'/'.${pname}-wrapped'/" $out/bin/${pname}
->        wrapProgram $out/bin/${pname} \
-> -        --prefix "PATH" : "${gvfs}/bin"
-> +        --prefix "PATH" : "${gvfs}/bin" \
-> +        --suffix "XDG_DATA_DIRS" : "${gtk3}/share/gsettings-schemas/${gtk3.name}/";
+No need, I already fixed it, see comment above.
 
-@jtojnar I guess wrapGAppsHook is more robust here?
+On August 1, 2018 1:51:43 PM GMT+02:00, Ingolf Wagner <notifications@github.com> wrote:
+>@xeji @tkerber  will create a fix for it today.
+>
+>
+>--
+>You are receiving this because you were mentioned.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/44273#issuecomment-409548593
