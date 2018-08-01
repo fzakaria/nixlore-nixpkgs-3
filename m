@@ -1,19 +1,15 @@
-From: "dmjio" <dmjio@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC fails because argument list created by nix is too long
-Date: Tue, 31 Jul 2018 16:20:05 +0000
-Message-ID: <41340.c409280778@nixpkgs.nixlore.dev>
-In-Reply-To: <41340@nixpkgs.nixlore.dev>
-References: <41340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [WIP] julia 0.7
+Date: Wed, 01 Aug 2018 04:01:10 +0000
+Message-ID: <41499.c409441961@nixpkgs.nixlore.dev>
+In-Reply-To: <41499@nixpkgs.nixlore.dev>
+References: <41499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-409280778
-X-GitHub-Login: dmjio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41499#issuecomment-409441961
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on darwin and still hitting this issue, but with `hsc2hs`.
-
-```bash
-/nix/store/nc6wvwy7skyz2nsh7hyhgshg5a0y56j5-ghc-8.4.3/bin/hsc2hs: createProcess: runInteractiveProcess: exec: resource exhausted (Argument list too long)
-```
+@dotlambda I think there was a branch reset, and Github has some detection of manual merges, and their code detects every situation where you push a commit that is a descendant of all commits currently in the PR branch. If PR branch is reset to master, GitHub considers _any_ push to master a merge of the PR.
