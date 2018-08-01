@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdbm: 1.15 -> 1.17
-Date: Wed, 01 Aug 2018 07:57:53 +0000
-Message-ID: <44296.c409485649@nixpkgs.nixlore.dev>
-In-Reply-To: <44296@nixpkgs.nixlore.dev>
-References: <44296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 3.12.4 -> 3.12.12
+Date: Wed, 01 Aug 2018 07:59:29 +0000
+Message-ID: <44279.merged.1533110369@nixpkgs.nixlore.dev>
+In-Reply-To: <44279@nixpkgs.nixlore.dev>
+References: <44279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44296#issuecomment-409485649
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44279
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44296&attempt_id=0979e661-c3eb-4bf0-8303-e8937b15e819)
-
-Attempted: gdbm
-
-Partial log (click to expand)
-```
-shrinking /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/bin/gdbm_load
-shrinking /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/bin/gdbmtool
-shrinking /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/lib/libgdbm_compat.so.4.0.0
-shrinking /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/lib/libgdbm.so.6.0.0
-gzipping man pages under /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/share/man/
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/lib  /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/bin
-patching script interpreter paths in /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17
-checking for references to /build in /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17...
-/nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17
-```
+Merged into master as 980b68dd14cf0f1fc2cb2ce5438fea1c9c1b7e56.
