@@ -1,15 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix build packages edk2 and bazaar
-Date: Wed, 01 Aug 2018 08:50:06 +0000
-Message-ID: <44298.c409501056@nixpkgs.nixlore.dev>
-In-Reply-To: <44298@nixpkgs.nixlore.dev>
-References: <44298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
+Date: Wed, 01 Aug 2018 08:52:04 +0000
+Message-ID: <44083.rc206801287@nixpkgs.nixlore.dev>
+In-Reply-To: <44083.rc206123623@nixpkgs.nixlore.dev>
+References: <44083@nixpkgs.nixlore.dev> <44083.rc206123623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44298#issuecomment-409501056
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#discussion_r206801287
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue - https://github.com/NixOS/nixpkgs/issues/44260
+> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+> @@ -22,14 +22,18 @@ let
+>  
+>      makeFlags = [ "world" ];
+>  
+> +    preConfigure = ''
+> +    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${libxml2.dev}/include/libxml2"
+
+Should I do it in a separate pull request? Or this one?
