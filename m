@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Lightgbm
-Date: Wed, 01 Aug 2018 19:02:00 +0000
-Message-ID: <31954.c409686306@nixpkgs.nixlore.dev>
+Date: Wed, 01 Aug 2018 19:04:08 +0000
+Message-ID: <31954.c409686975@nixpkgs.nixlore.dev>
 In-Reply-To: <31954@nixpkgs.nixlore.dev>
 References: <31954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31954#issuecomment-409686306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31954#issuecomment-409686975
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.31954&attempt_id=af82bfc4-65e1-4025-ba73-59f4535f2256)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.31954&attempt_id=c1bcd663-d86e-428b-8058-3e35707717d6)
 
 Attempted: python36Packages.lightgbm, python27Packages.lightgbm
 
 Partial log (click to expand)
 ```
-    cmd_obj.run()
-  File "setup.py", line 162, in run
-    compile_cpp(use_mingw=self.mingw, use_gpu=self.gpu)
-  File "setup.py", line 128, in compile_cpp
-    silent_call(cmake_cmd, raise_error=True, error_msg='Please install CMake first')
-  File "setup.py", line 73, in silent_call
-    raise Exception(error_msg)
-Exception: Please install CMake first
-builder for '/nix/store/7zdfs7zy4mjvgarw5vrd4rx1vak3zv8l-python3.6-lightgbm-2.0.10.drv' failed with exit code 1
-error: build of '/nix/store/7zdfs7zy4mjvgarw5vrd4rx1vak3zv8l-python3.6-lightgbm-2.0.10.drv', '/nix/store/j99jvk1xv5whd5i2w32p03185gadwxky-python2.7-lightgbm-2.0.10.drv' failed
+/build/lightgbm-2.0.10
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/lv09c56h365lli9zj75b41isqmxa2rg6-python3.6-lightgbm-2.0.10
+shrinking /nix/store/lv09c56h365lli9zj75b41isqmxa2rg6-python3.6-lightgbm-2.0.10/lib/python3.6/site-packages/lightgbm/lib_lightgbm.so
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lv09c56h365lli9zj75b41isqmxa2rg6-python3.6-lightgbm-2.0.10/lib
+patching script interpreter paths in /nix/store/lv09c56h365lli9zj75b41isqmxa2rg6-python3.6-lightgbm-2.0.10
+checking for references to /build in /nix/store/lv09c56h365lli9zj75b41isqmxa2rg6-python3.6-lightgbm-2.0.10...
+/nix/store/lv09c56h365lli9zj75b41isqmxa2rg6-python3.6-lightgbm-2.0.10
+/nix/store/7w5zyac26d3bzccm2jlyf3hlc1pr0fdc-python2.7-lightgbm-2.0.10
 ```
