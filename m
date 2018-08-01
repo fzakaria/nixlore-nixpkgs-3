@@ -1,39 +1,31 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdbm: 1.15 -> 1.17
-Date: Wed, 01 Aug 2018 07:45:13 +0000
-Message-ID: <44296.patch.113e53554abb@nixpkgs.nixlore.dev>
-In-Reply-To: <44296@nixpkgs.nixlore.dev>
-References: <44296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: fix the build with poppler-0.67.0
+Date: Wed, 01 Aug 2018 07:45:36 +0000
+Message-ID: <44283.c409482353@nixpkgs.nixlore.dev>
+In-Reply-To: <44283@nixpkgs.nixlore.dev>
+References: <44283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44296/commits/113e53554abb164f312c25b3a4c6fe12fb5d9c95
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44283#issuecomment-409482353
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See release informatinos:
-- http://lists.gnu.org/archive/html/info-gnu/2018-06/msg00013.html
-- http://lists.gnu.org/archive/html/info-gnu/2018-07/msg00009.html
----
- pkgs/development/libraries/gdbm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44283&attempt_id=5113746f-5534-41d4-a911-875e01d9ba30)
 
-diff --git a/pkgs/development/libraries/gdbm/default.nix b/pkgs/development/libraries/gdbm/default.nix
-index a1980d62490a..ecab75fb0ea9 100644
---- a/pkgs/development/libraries/gdbm/default.nix
-+++ b/pkgs/development/libraries/gdbm/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, lib, buildPlatform, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "gdbm-1.15";
-+  name = "gdbm-1.17";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gdbm/${name}.tar.gz";
--    sha256 = "03nwsbixdp3nx3fzn3gjy0n7rcppmkkxb2nxbmd8mvb7gwhf7zgr";
-+    sha256 = "0zcp2iv5dbab18859a5fvacg8lkp8k4pr9af13kfvami6lpcrn3w";
-   };
- 
-   doCheck = true; # not cross;
+The following builds were skipped because they don't evaluate on x86_64-darwin: cups-filters, system-config-printer
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
