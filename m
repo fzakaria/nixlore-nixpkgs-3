@@ -1,19 +1,35 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: 1.0.2 -> 1.1.3 & moved dependencies to python-modules
-Date: Tue, 31 Jul 2018 23:53:09 +0000
-Message-ID: <44276.c409404361@nixpkgs.nixlore.dev>
-In-Reply-To: <44276@nixpkgs.nixlore.dev>
-References: <44276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pkgs.overrideWithScope
+Date: Wed, 01 Aug 2018 00:19:14 +0000
+Message-ID: <44196.rc206722673@nixpkgs.nixlore.dev>
+In-Reply-To: <44196.patch.dd2962357e9b@nixpkgs.nixlore.dev>
+References: <44196@nixpkgs.nixlore.dev> <44196.patch.dd2962357e9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44276#issuecomment-409404361
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44196#discussion_r206722673
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda it could be possible that different versions of `graphite-web`, `carbon` and `whisper` can work together. However, since they share the same version, are published on the same date and [share the same release notes](https://graphite.readthedocs.io/en/latest/releases/1_1_3.html) I think upstream intends them to be used together. Having a shared `graphiteVersion` ensures this in `nixpkgs`. 
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -64,20 +65,25 @@ rec {
+> [...]
+> -  makeOverridable = f: origArgs:
+> +  makeOverridable = f: origArgs: makeOverridableWithArgs f (lib.functionArgs f) origArgs;
+> +  makeOverridableWithArgs = f: fnArgs: origArgs:
+>      let
+>        ff = f origArgs;
+>        overrideWith = newArgs: origArgs // (if lib.isFunction newArgs then newArgs origArgs else newArgs);
+> +      intersectArgs = if fnArgs != {} then builtins.intersectAttrs fnArgs else (a: a);
+> +      overrideWithScope = newScope: overrideWith (intersectArgs newScope);
 
-Note that we do [something similar with the Elasticsearch stack](https://github.com/NixOS/nixpkgs/blob/e8d6ceaf397959250b56fc5600144f9e25840b71/pkgs/top-level/all-packages.nix#L2263).
+Very cool, now I can finally get rid of a bit of churn in some of my Nix expressions, thanks :-)
 
-Having support for batch upgrades would also be nice of course. I guess batch upgrades can also ensure we upgrade all graphite packages together. What needs to be done to get the graphite packages to batch upgrade?
+One minor nitpick however:
+
+If my assumption is correct that `newScope` should always be an attribute set (`intersectAttrs` would bail out if not), there is no need to go through `isFunction` in `overrideWith` above again, so removing `intersectArgs` and changing `overrideWithScope` to the following would avoid that:
+
+```nix
+newScope: origArgs // (if fnArgs != {} then builtins.intersectAttrs fnArgs newScope else newScope)
+```
