@@ -1,28 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photon: init at 1.0.7
-Date: Wed, 01 Aug 2018 13:52:05 +0000
-Message-ID: <44269.c409581969@nixpkgs.nixlore.dev>
-In-Reply-To: <44269@nixpkgs.nixlore.dev>
-References: <44269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tomcat: add purifyOnStart option
+Date: Wed, 01 Aug 2018 13:54:22 +0000
+Message-ID: <44303.rc206888223@nixpkgs.nixlore.dev>
+In-Reply-To: <44303.patch.a57bbf4e6319@nixpkgs.nixlore.dev>
+References: <44303@nixpkgs.nixlore.dev> <44303.patch.a57bbf4e6319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44269#issuecomment-409581969
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44303#discussion_r206888223
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After installing this with `nix-env`, it seems to look for `user-agents.txt` in the wrong place
-```
-[~/nixpkgs]$ photon -u http://nixos.org
-      ____  __          __            
-     / __ \/ /_  ____  / /_____  ____ 
-    / /_/ / __ \/ __ \/ __/ __ \/ __ \
-   / ____/ / / / /_/ / /_/ /_/ / / / /
-  /_/   /_/ /_/\____/\__/\____/_/ /_/ 
+> diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
+> @@ -185,6 +188,10 @@ in
+>        after = [ "network.target" ];
+>  
+>        preStart = ''
+> +        # Delete the existing base directory, if any
+> +        # (we don't want remainders of old configuration!)
+> +        rm -rf ${cfg.baseDir}
 
-Traceback (most recent call last):
-  File "/nix/store/rbcakz87lxldn5a8blxvhbp2k7fx93xa-photon-1.0.7/share/photon/photon.py", line 188, in <module>
-    with open(os.getcwd() + '/core/user-agents.txt', 'r') as uas:
-IOError: [Errno 2] No such file or directory: '/home/me/nixpkgs/core/user-agents.txt'
-```
+Would this not also delete logs?
