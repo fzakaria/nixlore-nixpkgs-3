@@ -1,37 +1,19 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sarasa-gothic: 0.5.2 -> 0.6.0
-Date: Wed, 01 Aug 2018 03:58:14 +0000
-Message-ID: <44286.patch.047c460bab3a@nixpkgs.nixlore.dev>
-In-Reply-To: <44286@nixpkgs.nixlore.dev>
-References: <44286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fluent-logger: init at 0.9.3 (#44236)
+Date: Wed, 01 Aug 2018 04:01:25 +0000
+Message-ID: <44270.c409442003@nixpkgs.nixlore.dev>
+In-Reply-To: <44270@nixpkgs.nixlore.dev>
+References: <44270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44286/commits/047c460bab3a3d5da50ca432c5368a1e35737b2c
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44270#issuecomment-409442003
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/sarasa-gothic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This broke eval because it expected `pythonPackages.python-forecastio` to exist.
 
-diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
-index 0d0ff700a303..32de9798cf99 100644
---- a/pkgs/data/fonts/sarasa-gothic/default.nix
-+++ b/pkgs/data/fonts/sarasa-gothic/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, p7zip }:
- 
- stdenv.mkDerivation rec {
--  version = "0.5.2";
-+  version = "0.6.0";
-   name = "sarasa-gothic-${version}";
- 
-   package = fetchurl {
-     url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${version}/sarasa-gothic-ttf-${version}.7z";
--    sha256 = "18ycw57k7yhrbb8njzhzk6x32xnjal61wr48qxkqy4lh9zfy0p22";
-+    sha256 = "00kyx03lpgycxaw0cyx96hhrx8gwkcmy3qs35q7r09y60vg5i0nv";
-   };
- 
-   nativeBuildInputs = [ p7zip ];
+Fixed by backporting ecac42bd87eb6882dec84ec97ae890c61008689e as 60fe648295f52fc640451262771146b22d1bfb40.
+
+I haven't actually tested the packages involved, but at least it evals.
