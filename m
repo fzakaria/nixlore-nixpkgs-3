@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] package GNOME Builder
-Date: Wed, 01 Aug 2018 06:35:46 +0000
-Message-ID: <44217.c409465399@nixpkgs.nixlore.dev>
-In-Reply-To: <44217@nixpkgs.nixlore.dev>
-References: <44217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
+Date: Wed, 01 Aug 2018 06:36:57 +0000
+Message-ID: <44292.rc206768295@nixpkgs.nixlore.dev>
+In-Reply-To: <44292.patch.9321785bab48@nixpkgs.nixlore.dev>
+References: <44292@nixpkgs.nixlore.dev> <44292.patch.9321785bab48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44217#issuecomment-409465399
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#discussion_r206768295
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, that was I meant. I have seen it in an expression or two but it is highly irregular and consistency is probably more important.
+> diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
+> @@ -0,0 +1,38 @@
+> [...]
+> +  VER=$(get_ver $OWNER $EXT)
+> +
+> +  if [ -z "$VER" ]; then
+> +    EXT2="vscode-$(echo $EXT | tr '[:upper:]' '[:lower:]')"
+> +    VER=$(get_ver $OWNER $EXT2)
+> +  fi
+> +  if [ -z "$VER" ]; then
+> +    VER="unknown"
+
+Should the script not rather fail in the case the version could not be retrieved?
