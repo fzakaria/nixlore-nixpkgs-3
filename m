@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inriafonts: init at 1.200
-Date: Wed, 01 Aug 2018 07:57:33 +0000
-Message-ID: <44280.merged.1533110253@nixpkgs.nixlore.dev>
-In-Reply-To: <44280@nixpkgs.nixlore.dev>
-References: <44280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdbm: 1.15 -> 1.17
+Date: Wed, 01 Aug 2018 07:57:53 +0000
+Message-ID: <44296.c409485649@nixpkgs.nixlore.dev>
+In-Reply-To: <44296@nixpkgs.nixlore.dev>
+References: <44296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44280
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44296#issuecomment-409485649
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 184a30bdc26bb0ba3d72917ffa1711ee0b76c326.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44296&attempt_id=0979e661-c3eb-4bf0-8303-e8937b15e819)
+
+Attempted: gdbm
+
+Partial log (click to expand)
+```
+shrinking /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/bin/gdbm_load
+shrinking /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/bin/gdbmtool
+shrinking /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/lib/libgdbm_compat.so.4.0.0
+shrinking /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/lib/libgdbm.so.6.0.0
+gzipping man pages under /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/share/man/
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/lib  /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17/bin
+patching script interpreter paths in /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17
+checking for references to /build in /nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17...
+/nix/store/p9srgm8kp92sq094chsyh07bvspsz60j-gdbm-1.17
+```
