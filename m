@@ -1,17 +1,27 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amdgpu driver with newest kernel has no display at all
-Date: Wed, 01 Aug 2018 14:15:53 +0000
-Message-ID: <44183.c409590280@nixpkgs.nixlore.dev>
-In-Reply-To: <44183@nixpkgs.nixlore.dev>
-References: <44183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite: 1.0.2 -> 1.1.3 & moved dependencies to python-modules
+Date: Wed, 01 Aug 2018 14:18:39 +0000
+Message-ID: <44276.rc206897589@nixpkgs.nixlore.dev>
+In-Reply-To: <44276.rc206806287@nixpkgs.nixlore.dev>
+References: <44276@nixpkgs.nixlore.dev> <44276.rc206806287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-409590280
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44276#discussion_r206897589
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was completely wrong: @vcunat's suggestion fixed things for me. I mistakenly put the override in my user's `packageOverrides`, but putting it in my system configuration got things working again for me. Thank you!
+> diff --git a/pkgs/development/python-modules/graphite_beacon/default.nix b/pkgs/development/python-modules/graphite_beacon/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "03bp4wyfn3xhcqyvs5hnk1n87m4smsmm1p7qp459m7j8hwpbq2ks";
+> +  };
+> +
+> +  propagatedBuildInputs = [ tornado pyyaml funcparserlib ];
+> +
+> +  patchPhase = "> requirements.txt";
 
-@corngood I did briefly try, but it is challenging since the repo structure has changed so much; see [here](https://bugs.freedesktop.org/show_bug.cgi?id=105287). The `xorgserver` build fails quite quickly due to an insufficiently new `randrproto`, but to get that I think we'd need to change to use the `xorgproto` mono-repository. This will ultimately simplify things, but it's more than a version bump for the packaging.
+This was in the [original package](https://github.com/NixOS/nixpkgs/pull/44276/files#diff-2afbba83e1b14f9e0c304c769831a0e2L15670) and without it the build fails at the dependency checking phase. I do feel a bit uneasy about just ignoring dependency version ranges.
