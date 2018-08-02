@@ -1,19 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update simgrid 3.19.1 -> 3.20 + parallel tests + enable darwin
-Date: Thu, 02 Aug 2018 18:43:47 +0000
-Message-ID: <42721.c410028459@nixpkgs.nixlore.dev>
-In-Reply-To: <42721@nixpkgs.nixlore.dev>
-References: <42721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: 8.29 -> 8.30
+Date: Thu, 02 Aug 2018 18:46:40 +0000
+Message-ID: <42880.c410029354@nixpkgs.nixlore.dev>
+In-Reply-To: <42880@nixpkgs.nixlore.dev>
+References: <42880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42721#issuecomment-410028459
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42880#issuecomment-410029354
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I think the ctest stuff is good just that it shouldn't need the if statement. Just like this is what we do in other places:
+> Bah, anyone know what's going on with env-S.pl?
 
-```
-     ctest -j $NIX_BUILD_CORES --output-on-failure -E smpi-replay-multiple
-```
+Not yet but I just found out that the tests pass with sandboxing disabled, so at least we have a hint what to look for.
