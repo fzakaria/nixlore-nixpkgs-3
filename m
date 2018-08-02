@@ -1,36 +1,30 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencollada: add license
-Date: Thu, 02 Aug 2018 10:08:58 +0000
-Message-ID: <44345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencollada: add license
+Date: Thu, 02 Aug 2018 10:08:59 +0000
+Message-ID: <44345.patch.4979fef9e722@nixpkgs.nixlore.dev>
+In-Reply-To: <44345@nixpkgs.nixlore.dev>
+References: <44345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44345/commits/4979fef9e722c877d87fbb5958d4be6eae03a935
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 see issue #43716
-
-###### Motivation for this change
-
-add missing license
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/opencollada/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44345
-base-commit: cd794f42161f1ebe31c8254be006dc5715562606
+diff --git a/pkgs/development/libraries/opencollada/default.nix b/pkgs/development/libraries/opencollada/default.nix
+index a0a39980d45d..404a62c5fbcf 100644
+--- a/pkgs/development/libraries/opencollada/default.nix
++++ b/pkgs/development/libraries/opencollada/default.nix
+@@ -31,5 +31,6 @@ stdenv.mkDerivation rec {
+     homepage = https://github.com/KhronosGroup/OpenCOLLADA/;
+     maintainers = [ stdenv.lib.maintainers.eelco ];
+     platforms = stdenv.lib.platforms.unix;
++    license = stdenv.lib.licenses.mit;
+   };
+ }
