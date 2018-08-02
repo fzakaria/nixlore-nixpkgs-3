@@ -1,15 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix broken packges that do not build
-Date: Thu, 02 Aug 2018 20:03:24 +0000
-Message-ID: <44378.c410050586@nixpkgs.nixlore.dev>
-In-Reply-To: <44378@nixpkgs.nixlore.dev>
-References: <44378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Remove stdenv.isCross
+Date: Thu, 02 Aug 2018 20:08:10 +0000
+Message-ID: <44367.rc207356680@nixpkgs.nixlore.dev>
+In-Reply-To: <44367.rc207289231@nixpkgs.nixlore.dev>
+References: <44367@nixpkgs.nixlore.dev> <44367.rc207289231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44378#issuecomment-410050586
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44367#discussion_r207356680
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem. `git cherry-pick -x` is our preferred method for backporting changes but it doesn't  always work well. Just give it a try first before you do something else.
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -1,7 +1,6 @@
+> -{ lib, python3Packages, stdenv, targetPlatform, writeTextDir, substituteAll }: let
+> -  targetPrefix = lib.optionalString stdenv.isCross
+> -                   (targetPlatform.config + "-");
+> -in python3Packages.buildPythonApplication rec {
+> +{ lib, python3Packages, stdenv, targetPlatform, writeTextDir, substituteAll }:
+
+Also I don't understand what "Meson is a bit confused with cross" means. Based on my reading, it has mostly the same semantics and names for everything as autoconf?
