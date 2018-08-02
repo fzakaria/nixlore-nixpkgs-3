@@ -1,58 +1,27 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/tomcat: regression in master: type specification for services.tomcat.virtualHosts is wrong
-Date: Thu, 02 Aug 2018 15:20:16 +0000
-Message-ID: <44361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix androidndk "ensure unaffected test"
+Date: Thu, 02 Aug 2018 15:26:34 +0000
+Message-ID: <44308.rc207270570@nixpkgs.nixlore.dev>
+In-Reply-To: <44308.rc206974356@nixpkgs.nixlore.dev>
+References: <44308@nixpkgs.nixlore.dev> <44308.rc206974356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44361
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44308#discussion_r207270570
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
+> @@ -78,9 +78,9 @@ in stdenv.mkDerivation (rec {
+>      "-DLLVM_ENABLE_FFI=ON"
+>      "-DLLVM_ENABLE_RTTI=ON"
+>  
+> -    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+> -    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+> -    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
+> +    "-DLLVM_HOST_TRIPLE=${stdenv.buildPlatform.config}"
 
-Commit https://github.com/NixOS/nixpkgs/commit/472f16d7fbcd19211f6d0e88a773b4445a49b46e introduced type specification for `services.tomcat.virtualHosts` (which was absent before), but this specification is wrong.
-
-### Steps to reproduce
-
-From within release-18.03, import the tomcat module from the master branch, and create a minimal Tomcat configuration that uses `virtualHosts`:
-
-```
-  imports = [
-    /home/paul/nixpkgs-unstable/nixos/modules/services/web-servers/tomcat.nix
-  ];
-  disabledModules = [ "services/web-servers/tomcat.nix" ];
-
-  services.tomcat.enable = true;
-  services.tomcat.virtualHosts = [
-    { name = "nixos";
-      webapps = [ /deploy/testhost ];
-    }
-  ];
-```
-
-And see it fails:
-
-```
-paul@nixos> sudo nixos-rebuild switch
-building Nix...
-building the system configuration...
-error: The option `services.tomcat.virtualHosts.[definition 1-entry 1].webapps' defined in `/etc/nixos/play.nix' does not exist.
-```
-
-When using the native module from release-18.03, everything works.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.59, NixOS, 18.03.133004.a1299c9951b (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(paul): `""`
- - channels(root): `"nixos-18.03.133004.a1299c9951b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44361
+ - `LLVM_DEFAULT_TARGET_TRIPLE` is just the default. It would be the host for `ensureUnaffected`'s sake.
+ - [`LLVM_TARGETS_TO_BUILD`](https://llvm.org/docs/CMake.html#llvm-specific-variables) we keep unset to build them all
+ - `TARGET_TRIPLE` I don't even know whether it exists, or why we used it. @dtzWill can we remove it? `
