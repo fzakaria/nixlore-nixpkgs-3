@@ -1,19 +1,30 @@
-From: "philipcristiano" <philipcristiano@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unfree software is unintuitively hidden for new users
-Date: Wed, 18 Jul 2018 14:43:24 +0000
-Message-ID: <17126.c405956101@nixpkgs.nixlore.dev>
-In-Reply-To: <17126@nixpkgs.nixlore.dev>
-References: <17126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: set default for boot.tmpOnTmpfs to true
+Date: Thu, 02 Aug 2018 22:56:24 +0000
+Message-ID: <17494.c410093191@nixpkgs.nixlore.dev>
+In-Reply-To: <17494@nixpkgs.nixlore.dev>
+References: <17494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126#issuecomment-405956101
-X-GitHub-Login: philipcristiano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17494#issuecomment-410093191
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just switched over to NixOS and ran into this issue. The original steps to reproduce are what I went through, but also went trying to use unstable thinking that the packages might be new. 
+Adopting into 18.09 not for definitive inclusion, but since it previously was part of release milestones.
 
-It would have helped me if the packages came up when searching, maybe when trying to install get a message saying it's unfree and that I need to enable unfree to get it installed. 
+* * *
 
-Eventually reached step 5, and had to ask someone in Slack.
+I would like to know if the previous concerns are still relevant, and what work is being done to fix them, if any.
+
+* * *
+
+And while I was sending this, something related popped-up
+
+>[18:54:47] &lt;symphorien> Nix is already ram hungry enough that I wouldn't like some ram to be used for /tmp  
+> [18:55:46] &lt;infinisil> Good point heh 
+
+ * https://logs.nix.samueldr.com/nixos/2018-08-02#1533250370-1533250311;
+
+This may be a valid concern, with the previously shared concerns.
