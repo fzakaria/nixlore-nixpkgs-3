@@ -1,66 +1,44 @@
-From: "David Smith" <shmish111@gmail.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] elasticsearch-curator: add test
-Date: Thu, 02 Aug 2018 08:28:43 +0000
-Message-ID: <44340.patch.842000566b5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] elasticsearch-curator: include the module in the module-list & fix bug
+Date: Thu, 02 Aug 2018 08:28:44 +0000
+Message-ID: <44340.patch.32200033a632@nixpkgs.nixlore.dev>
 In-Reply-To: <44340@nixpkgs.nixlore.dev>
 References: <44340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340/commits/842000566b5d7cab0a7ed5b1cd1ee00962175a2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340/commits/32200033a632c3eed1edab14b832297a1b2e0df6
 X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/elk.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ nixos/modules/module-list.nix                           | 1 +
+ nixos/modules/services/search/elasticsearch-curator.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
-index 4c5c441ca265..665e27a05534 100644
---- a/nixos/tests/elk.nix
-+++ b/nixos/tests/elk.nix
-@@ -63,6 +63,33 @@ let
-                 package = elk.kibana;
-                 elasticsearch.url = esUrl;
-               };
-+
-+              elasticsearch-curator = {
-+                enable = true;
-+                actionYAML = ''
-+                ---
-+                actions:
-+                  1:
-+                    action: delete_indices
-+                    description: >-
-+                      Delete indices older than 1 minute (based on index name), for logstash-
-+                      prefixed indices. Ignore the error if the filter does not result in an
-+                      actionable list of indices (ignore_empty_list) and exit cleanly.
-+                    options:
-+                      ignore_empty_list: True
-+                      disable_action: False
-+                    filters:
-+                    - filtertype: pattern
-+                      kind: prefix
-+                      value: logstash-
-+                    - filtertype: age
-+                      source: name
-+                      direction: older
-+                      timestring: '%Y.%m.%d'
-+                      unit: minutes
-+                      unit_count: 1
-+                '';
-+              };
-             };
-           };
-       };
-@@ -91,6 +118,9 @@ let
-       # See if logstash messages arive in elasticsearch.
-       $one->waitUntilSucceeds("curl --silent --show-error '${esUrl}/_search' -H 'Content-Type: application/json' -d '{\"query\" : { \"match\" : { \"message\" : \"flowers\"}}}' | jq .hits.total | grep -v 0");
-       $one->waitUntilSucceeds("curl --silent --show-error '${esUrl}/_search' -H 'Content-Type: application/json' -d '{\"query\" : { \"match\" : { \"message\" : \"dragons\"}}}' | jq .hits.total | grep 0");
-+      $one->systemctl("stop logstash");
-+      $one->systemctl("start elasticsearch-curator");
-+      $one->waitUntilSucceeds("! curl --silent --show-error '${esUrl}/_cat/indices' | grep logstash | grep -q ^$1");
-     '';
-   };
- in mapAttrs mkElkTest {
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2846afea8fbc..85440a8025c9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -623,6 +623,7 @@
+   ./services/scheduling/fcron.nix
+   ./services/scheduling/marathon.nix
+   ./services/search/elasticsearch.nix
++  ./services/search/elasticsearch-curator.nix
+   ./services/search/hound.nix
+   ./services/search/kibana.nix
+   ./services/search/solr.nix
+diff --git a/nixos/modules/services/search/elasticsearch-curator.nix b/nixos/modules/services/search/elasticsearch-curator.nix
+index 63ffe10d21f0..43785c392fee 100644
+--- a/nixos/modules/services/search/elasticsearch-curator.nix
++++ b/nixos/modules/services/search/elasticsearch-curator.nix
+@@ -12,7 +12,7 @@ let
+         # not a Python "NoneType"
+         client:
+           hosts: ${builtins.toJSON cfg.hosts}
+-          port: ${cfg.port}
++          port: ${toString cfg.port}
+           url_prefix:
+           use_ssl: False
+           certificate:
