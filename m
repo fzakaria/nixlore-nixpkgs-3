@@ -1,37 +1,31 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia Driver Failure on GeForce GTX 1050 Ti
-Date: Thu, 02 Aug 2018 20:29:29 +0000
-Message-ID: <44284.c410057994@nixpkgs.nixlore.dev>
-In-Reply-To: <44284@nixpkgs.nixlore.dev>
-References: <44284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix androidndk "ensure unaffected test"
+Date: Thu, 02 Aug 2018 20:31:22 +0000
+Message-ID: <44308.c410058505@nixpkgs.nixlore.dev>
+In-Reply-To: <44308@nixpkgs.nixlore.dev>
+References: <44308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44284#issuecomment-410057994
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44308#issuecomment-410058505
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try `sudo nixos-rebuild -I nixpkgs=/home/[my name]/nixpkgs switch`. You don't need to add upstream through that method since the remote origin should point to the same url. So something like this
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44308&attempt_id=468b35e8-ae04-4ffa-bed5-e5d1fe1cc29b)
 
-```sh
-git clone git@github.com:NixOS/nixpkgs.git
-cd nixpkgs
-git remote add channels git://github.com/NixOS/nixpkgs-channels.git
-git remote update channels
-git checkout channels/nixos-unstable
-git fetch origin pull/42846/head
-git cherry-pick f26153754a1b6ac0d72adde9c75e1473463b4dbb
-cd
-sudo nixos-rebuild -I nixpkgs=/home/[my name]/nixpkgs switch
+Attempted: libtasn1, llvm, lzip
+
+Partial log (click to expand)
 ```
-
-To then update your repository fetch then rebase if there's an update.
-
-```sh
-cd nixpkgs
-git fetch channels nixos-unstable
-git rebase channels/nixos-unstable
+Dependee "/build/llvm/build/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/build/llvm/build/CMakeFiles/check-all.dir/depend.internal".
+Scanning dependencies of target check-all
+make[3]: Leaving directory '/build/llvm/build'
+make -f CMakeFiles/check-all.dir/build.make CMakeFiles/check-all.dir/build
+make[3]: Entering directory '/build/llvm/build'
+[100%] Running all regression tests
+/nix/store/l3ggfcs45wa8n14j7hrgc2hfz3shhr36-python-2.7.15/bin/python2.7 /build/llvm/utils/lit/lit.py -sv --param llvm_site_config=/build/llvm/build/test/lit.site.cfg --param llvm_unit_site_config=/build/llvm/build/test/Unit/lit.site.cfg /build/llvm/build/test
+-- Testing: 21449 tests, 4 threads --
+building of '/nix/store/a5pdqam4a5v2fcmi4fr9ck0wlb2hyyfl-llvm-5.0.2.drv' timed out after 1800 seconds
+error: build of '/nix/store/a5pdqam4a5v2fcmi4fr9ck0wlb2hyyfl-llvm-5.0.2.drv' failed
 ```
-
-Using Nvidia Prime requires a reboot as well if I'm not mistaken.
