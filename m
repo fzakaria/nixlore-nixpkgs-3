@@ -1,17 +1,29 @@
-From: "mankyKitty" <mankyKitty@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
-Date: Thu, 02 Aug 2018 01:05:28 +0000
-Message-ID: <44292.c409772337@nixpkgs.nixlore.dev>
-In-Reply-To: <44292@nixpkgs.nixlore.dev>
-References: <44292@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia Driver Failure on GeForce GTX 1050 Ti
+Date: Thu, 02 Aug 2018 01:10:28 +0000
+Message-ID: <44284.c409773019@nixpkgs.nixlore.dev>
+In-Reply-To: <44284@nixpkgs.nixlore.dev>
+References: <44284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#issuecomment-409772337
-X-GitHub-Login: mankyKitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44284#issuecomment-409773019
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried to account for all the suggestions and just make the script more portable and robust. Thanks for the tip about the nix-shell shebang, that's awesome! 
-
-My sh-fu isn't the best, but I think these changes have made it much more reliable. :+1:
+ambrop72's solution hasn't been merged into nixpkgs yet (https://github.com/NixOS/nixpkgs/pull/42846), you need a local nixpkgs to use that. You then reference it through `nixos-rebuild -I nixpkgs=PATH_TO_NIXPKGS`. Since I normally don't use the channels anymore I made an alias for it, `nixos-rebuild-local`:
+```
+which nixos-rebuild-local
+nixos-rebuild-local: aliased to nixos-rebuild -I nixpkgs=/home/xxxx/Downloads/nixpkgs
+```
+Clone repo (EDIT: easier instructions?)
+```shell
+git clone https://github.com/NixOS/nixpkgs-channels.git
+cd nixpkgs-channels
+git checkout CHANNEL
+git remote add upstream https://github.com/NixOS/nixpkgs.git
+git remote -v
+git fetch upstream pull/42846/head
+git cherry-pick f26153754a1b6ac0d72adde9c75e1473463b4dbb
+```
