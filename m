@@ -1,20 +1,20 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
-Date: Thu, 02 Aug 2018 08:40:37 +0000
-Message-ID: <44292.rc207145111@nixpkgs.nixlore.dev>
-In-Reply-To: <44292.patch.9321785bab48@nixpkgs.nixlore.dev>
-References: <44292@nixpkgs.nixlore.dev> <44292.patch.9321785bab48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix darwin build on hydra
+Date: Thu, 02 Aug 2018 08:56:20 +0000
+Message-ID: <44181.c409856295@nixpkgs.nixlore.dev>
+In-Reply-To: <44181@nixpkgs.nixlore.dev>
+References: <44181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#discussion_r207145111
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44181#issuecomment-409856295
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
-> @@ -0,0 +1,65 @@
-> +#! /usr/bin/env nix-shell
-> +#! nix-shell -i sh -p curl jq coreutils
+tbh I can’t say much about Darwin patches (no machine). But it looks like at least it builds on Darwin now. Adding a test might be a good idea.
 
-You are specifying that you use `sh`, but you use keywords like `function`, which are not in `sh`.
+Can you please add some comments to the bash code lines, explaining why the respective lines are needed? It seems to require some pretty arcane knowledge, so better document too much then too little.
+Like basically everything in the comments here should go to the source code comments, otherwise it’s just lost information and time.
+
+If you can, please shorten the lines a bit as well.
