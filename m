@@ -1,15 +1,25 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge: init at 1.0.5-1
-Date: Thu, 02 Aug 2018 12:22:06 +0000
-Message-ID: <44346.c409907351@nixpkgs.nixlore.dev>
-In-Reply-To: <44346@nixpkgs.nixlore.dev>
-References: <44346@nixpkgs.nixlore.dev>
+Subject: Hydra evals of nixpkgs:trunk fail (heap size error)
+Date: Thu, 02 Aug 2018 12:26:04 +0000
+Message-ID: <44354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44346#issuecomment-409907351
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44354
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I'm not sure if the icon (in the Desktop Entry) is working, i'll check that.~~
+For over 24hrs now, hydra evals of  `nixpkgs:trunk` have failed due to what looks (again) like memory-related issues, see https://hydra.nixos.org/jobset/nixpkgs/trunk#tabs-errors
+
+```
+hydra-eval-jobs returned signal -1:
+restarting hydra-eval-jobs after job 'AMB-plugins.aarch64-linux' because heap size is at 10737418240 bytes
+restarting hydra-eval-jobs after job 'AMB-plugins.x86_64-linux' because heap size is at 10737418240 bytes
+restarting hydra-eval-jobs after job 'AgdaStdlib.x86_64-linux' because heap size is at 10737418240 bytes
+restarting hydra-eval-jobs after job 'CoinMP.aarch64-linux' because heap size is at 10737418240 bytes
+...
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44354
