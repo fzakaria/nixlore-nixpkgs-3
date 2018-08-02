@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.42.1 -> 0.46
-Date: Thu, 02 Aug 2018 18:49:19 +0000
-Message-ID: <44363.merged.1533235759@nixpkgs.nixlore.dev>
-In-Reply-To: <44363@nixpkgs.nixlore.dev>
-References: <44363@nixpkgs.nixlore.dev>
+Subject: Re: Hydra evals of nixpkgs:trunk fail (heap size error)
+Date: Thu, 02 Aug 2018 18:53:16 +0000
+Message-ID: <44354.c410031239@nixpkgs.nixlore.dev>
+In-Reply-To: <44354@nixpkgs.nixlore.dev>
+References: <44354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44363
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44354#issuecomment-410031239
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81e65071bbc586a0c6622beecd482b69f5a02172.
+That's really high! I think we may just have too many packages? Maybe need to remove a few ```recurseIntoAttrs``` uses.
