@@ -1,27 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "mankyKitty" <mankyKitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix androidndk "ensure unaffected test"
-Date: Thu, 02 Aug 2018 01:03:56 +0000
-Message-ID: <44308.rc207075749@nixpkgs.nixlore.dev>
-In-Reply-To: <44308.rc206974350@nixpkgs.nixlore.dev>
-References: <44308@nixpkgs.nixlore.dev> <44308.rc206974350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
+Date: Thu, 02 Aug 2018 01:05:28 +0000
+Message-ID: <44292.c409772337@nixpkgs.nixlore.dev>
+In-Reply-To: <44292@nixpkgs.nixlore.dev>
+References: <44292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44308#discussion_r207075749
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#issuecomment-409772337
+X-GitHub-Login: mankyKitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
-> @@ -4,14 +4,15 @@ stdenv.mkDerivation rec {
-> [...]
->    src = fetchurl {
->      url = "mirror://savannah/lzip/${name}.tar.gz";
->      sha256 = "0319q59kb8g324wnj7xzbr7vvlx5bcs13lr34j0zb3kqlyjq2fy9";
->    };
->  
-> -  configureFlags = "CPPFLAGS=-DNDEBUG CFLAGS=-O3 CXXFLAGS=-O3" + stdenv.lib.optionalString stdenv.isCross " CXX=${stdenv.cc.targetPrefix}c++";
-> +  configureFlags = "CPPFLAGS=-DNDEBUG CFLAGS=-O3 CXXFLAGS=-O3"
-> +                 + stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) " CXX=${stdenv.cc.targetPrefix}c++";
+I've tried to account for all the suggestions and just make the script more portable and robust. Thanks for the tip about the nix-shell shebang, that's awesome! 
 
-If you make it unconditional, there's a risk that someone notices it native-compiles fine and removes it completely. So I would keep it conditional.
+My sh-fu isn't the best, but I think these changes have made it much more reliable. :+1:
