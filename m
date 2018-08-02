@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cataclysm-dda-git: fix desktop launcher installation
-Date: Thu, 02 Aug 2018 18:21:19 +0000
-Message-ID: <44364.c410021826@nixpkgs.nixlore.dev>
-In-Reply-To: <44364@nixpkgs.nixlore.dev>
-References: <44364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lbdb: 0.46 -> 0.47
+Date: Thu, 02 Aug 2018 18:22:29 +0000
+Message-ID: <44376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44364#issuecomment-410021826
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44376
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44364&attempt_id=20bafa0f-b739-47de-a71e-9825f4796552)
+###### Motivation for this change
+Update to latest upstream version
 
-Attempted: cataclysm-dda-git
+###### Things done
 
-Partial log (click to expand)
-```
-mkdir -p /nix/store/2xxv7r0mf7qgl4rsbn1503kyy2k43vjk-cataclysm-dda-git-2018-07-15/share/locale
-LOCALE_DIR=/nix/store/2xxv7r0mf7qgl4rsbn1503kyy2k43vjk-cataclysm-dda-git-2018-07-15/share/locale lang/compile_mo.sh all
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2xxv7r0mf7qgl4rsbn1503kyy2k43vjk-cataclysm-dda-git-2018-07-15
-shrinking /nix/store/2xxv7r0mf7qgl4rsbn1503kyy2k43vjk-cataclysm-dda-git-2018-07-15/bin/cataclysm-tiles
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2xxv7r0mf7qgl4rsbn1503kyy2k43vjk-cataclysm-dda-git-2018-07-15/bin
-patching script interpreter paths in /nix/store/2xxv7r0mf7qgl4rsbn1503kyy2k43vjk-cataclysm-dda-git-2018-07-15
-checking for references to /build in /nix/store/2xxv7r0mf7qgl4rsbn1503kyy2k43vjk-cataclysm-dda-git-2018-07-15...
-/nix/store/2xxv7r0mf7qgl4rsbn1503kyy2k43vjk-cataclysm-dda-git-2018-07-15
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44376
+base-commit: 705f0bc0d4a96ed83cad2a93373cc7fa1be52360
