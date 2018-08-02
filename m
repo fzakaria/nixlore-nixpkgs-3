@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencollada: include pcre.h (KhronosGroup/OpenCOLLADA#570)
-Date: Thu, 02 Aug 2018 20:26:42 +0000
-Message-ID: <44126.c410057206@nixpkgs.nixlore.dev>
-In-Reply-To: <44126@nixpkgs.nixlore.dev>
-References: <44126@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia Driver Failure on GeForce GTX 1050 Ti
+Date: Thu, 02 Aug 2018 20:29:29 +0000
+Message-ID: <44284.c410057994@nixpkgs.nixlore.dev>
+In-Reply-To: <44284@nixpkgs.nixlore.dev>
+References: <44284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44126#issuecomment-410057206
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44284#issuecomment-410057994
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44126&attempt_id=169c8c02-a1c4-4c1b-9ec6-bb4477aa5ad3)
+Try `sudo nixos-rebuild -I nixpkgs=/home/[my name]/nixpkgs switch`. You don't need to add upstream through that method since the remote origin should point to the same url. So something like this
 
-Attempted: opencollada
+```sh
+git clone git@github.com:NixOS/nixpkgs.git
+cd nixpkgs
+git remote add channels git://github.com/NixOS/nixpkgs-channels.git
+git remote update channels
+git checkout channels/nixos-unstable
+git fetch origin pull/42846/head
+git cherry-pick f26153754a1b6ac0d72adde9c75e1473463b4dbb
+cd
+sudo nixos-rebuild -I nixpkgs=/home/[my name]/nixpkgs switch
+```
 
-Partial log (click to expand)
+To then update your repository fetch then rebase if there's an update.
+
+```sh
+cd nixpkgs
+git fetch channels nixos-unstable
+git rebase channels/nixos-unstable
 ```
--- Installing: /nix/store/k0zg0yxl1jic228x9a1j5lbrbzzydy3w-opencollada-1.6.63/include/opencollada/COLLADAStreamWriter/COLLADASWTechnique.h
--- Installing: /nix/store/k0zg0yxl1jic228x9a1j5lbrbzzydy3w-opencollada-1.6.63/include/opencollada/COLLADAStreamWriter/COLLADASWTechniqueFX.h
--- Installing: /nix/store/k0zg0yxl1jic228x9a1j5lbrbzzydy3w-opencollada-1.6.63/include/opencollada/COLLADAStreamWriter/COLLADASWTexture.h
--- Installing: /nix/store/k0zg0yxl1jic228x9a1j5lbrbzzydy3w-opencollada-1.6.63/include/opencollada/COLLADAStreamWriter/COLLADASWValueType.h
--- Installing: /nix/store/k0zg0yxl1jic228x9a1j5lbrbzzydy3w-opencollada-1.6.63/include/opencollada/COLLADAStreamWriter/COLLADASWVertices.h
-post-installation fixup
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k0zg0yxl1jic228x9a1j5lbrbzzydy3w-opencollada-1.6.63/lib
-patching script interpreter paths in /nix/store/k0zg0yxl1jic228x9a1j5lbrbzzydy3w-opencollada-1.6.63
-/nix/store/k0zg0yxl1jic228x9a1j5lbrbzzydy3w-opencollada-1.6.63
-```
+
+Using Nvidia Prime requires a reboot as well if I'm not mistaken.
