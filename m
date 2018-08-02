@@ -1,27 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: module openvpn: Document @-symbol usage in ExecStart
-Date: Thu, 02 Aug 2018 18:06:30 +0000
-Message-ID: <44374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.42.1 -> 0.46
+Date: Thu, 02 Aug 2018 18:06:54 +0000
+Message-ID: <44363.c410017535@nixpkgs.nixlore.dev>
+In-Reply-To: <44363@nixpkgs.nixlore.dev>
+References: <44363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44374
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44363#issuecomment-410017535
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Module openvpn contains:
-```
-serviceConfig.ExecStart = "@${openvpn}/sbin/openvpn openvpn --suppress-timestamps --config ${configFile}";
-```
-, which certainly *looks* wrong, although it probably isn't. It can use a comment explaining what is happening. 
-
-Possibly documented here: https://www.freedesktop.org/software/systemd/man/systemd.unit.html#Description
-
-## Technical details
-
-`master` and `18.03`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44374
+@GrahamcOfBorg build hugo
