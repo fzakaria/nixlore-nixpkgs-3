@@ -1,15 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cataclysm-dda-git: fix desktop launcher installation
-Date: Thu, 02 Aug 2018 18:09:19 +0000
-Message-ID: <44364.c410018261@nixpkgs.nixlore.dev>
-In-Reply-To: <44364@nixpkgs.nixlore.dev>
-References: <44364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: Don't hardcode flatpak binary path in launchers
+Date: Thu, 02 Aug 2018 18:10:58 +0000
+Message-ID: <44366.r142913723@nixpkgs.nixlore.dev>
+In-Reply-To: <44366@nixpkgs.nixlore.dev>
+References: <44366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44364#issuecomment-410018261
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44366#pullrequestreview-142913723
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cataclysm-dda-git
+Approved.
+
+Test succeeds with 0 for me.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
