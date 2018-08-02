@@ -1,34 +1,31 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphql-cli: init at 2.16.5
-Date: Thu, 02 Aug 2018 11:34:41 +0000
-Message-ID: <44353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphql-cli: init at 2.16.5
+Date: Thu, 02 Aug 2018 11:34:42 +0000
+Message-ID: <44353.patch.e6077f3afaec@nixpkgs.nixlore.dev>
+In-Reply-To: <44353@nixpkgs.nixlore.dev>
+References: <44353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44353/commits/e6077f3afaec23de5388761e4ed7857603670894
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-graphql-cli is a command-line tool to make GraphQL requests.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/node-packages/node-env.nix   |    4 +-
+ .../node-packages/node-packages-v10.nix       |    6 +-
+ .../node-packages/node-packages-v6.json       |    1 +
+ .../node-packages/node-packages-v6.nix        | 5561 +++++++++++------
+ .../node-packages/node-packages-v8.nix        |  207 +-
+ 5 files changed, 3917 insertions(+), 1862 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44353
-base-commit: 3af85571bf8062b5a7a6b884df0dbaa4d9008f54
+[nixlore: this patch is 374257 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v6.json b/pkgs/development/node-packages/node-packages-v6.json
+diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
+diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e6077f3afaec23de5388761e4ed7857603670894.patch
