@@ -1,24 +1,31 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencollada: include pcre.h (KhronosGroup/OpenCOLLADA#570)
-Date: Thu, 02 Aug 2018 02:03:22 +0000
-Message-ID: <44126.rc207083008@nixpkgs.nixlore.dev>
-In-Reply-To: <44126.rc207081104@nixpkgs.nixlore.dev>
-References: <44126@nixpkgs.nixlore.dev> <44126.rc207081104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unixODBCDrivers.msodbcsql17: init at 17.2.0.1
+Date: Thu, 02 Aug 2018 02:17:51 +0000
+Message-ID: <44140.rc207084735@nixpkgs.nixlore.dev>
+In-Reply-To: <44140.patch.c3be53203f7f@nixpkgs.nixlore.dev>
+References: <44140@nixpkgs.nixlore.dev> <44140.patch.c3be53203f7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44126#discussion_r207083008
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44140#discussion_r207084735
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencollada/default.nix b/pkgs/development/libraries/opencollada/default.nix
-> @@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
->  
->    enableParallelBuilding = true;
->  
-> +  patches = [ ./pcre.patch ];
+> diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
+> @@ -119,4 +119,45 @@
+> [...]
 > +
->    patchPhase = lib.optionalString stdenv.isDarwin ''
+> +    unpackPhase = "dpkg -x $src ./";
+> +    buildPhase = "";
+> +
+> +    installPhase = ''
+> +      mkdir -p $out
+> +      mkdir -p $out/lib
+> +      ln -s ${lib.makeLibraryPath [openssl]}/libssl.so.1.0.0 $out/lib/libssl.so.1.0.2
 
-Oh didn't see patchPhase, just added it to patchPhase
+This is probably not what you want. I think you want to do:
+
+```
+ln -s ${lib.getLib openssl}/lib/libssl.so.1.0.0 $out/lib/libssl.so.1.0.2
+```
