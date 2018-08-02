@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pakcs: 1.14.0 -> 2.0.2
-Date: Thu, 02 Aug 2018 14:16:32 +0000
-Message-ID: <43971.merged.1533219392@nixpkgs.nixlore.dev>
-In-Reply-To: <43971@nixpkgs.nixlore.dev>
-References: <43971@nixpkgs.nixlore.dev>
+Subject: Re: Add missing licenses
+Date: Thu, 02 Aug 2018 14:35:22 +0000
+Message-ID: <43716.c409948657@nixpkgs.nixlore.dev>
+In-Reply-To: <43716@nixpkgs.nixlore.dev>
+References: <43716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43971
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-409948657
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7bfe3c5f56409a68ea4c7ddbd944a677d488819.
+I still find it a bit strange we add the license info to the derivation instead of the source. If one modifies the derivation to compile statically, then quite likely the license may be invalid for the produced store path.
