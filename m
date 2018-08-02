@@ -1,41 +1,46 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python35: 3.5.5 -> 3.5.6
-Date: Thu, 02 Aug 2018 14:48:52 +0000
-Message-ID: <44359.patch.6c1efbcaffaa@nixpkgs.nixlore.dev>
-In-Reply-To: <44359@nixpkgs.nixlore.dev>
-References: <44359@nixpkgs.nixlore.dev>
+Subject: Should nixos-rebuild switch --upgrade update all channels?
+Date: Thu, 02 Aug 2018 14:48:58 +0000
+Message-ID: <44360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44359/commits/6c1efbcaffaa42845edb778a2ed30f3ecee06631
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44360
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a61a9478973c62fc3c17d7d49e85cf6104926da)
----
- pkgs/development/interpreters/python/cpython/3.5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/interpreters/python/cpython/3.5/default.nix b/pkgs/development/interpreters/python/cpython/3.5/default.nix
-index 6dbf9a09cf56..0e2b645fbf22 100644
---- a/pkgs/development/interpreters/python/cpython/3.5/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/3.5/default.nix
-@@ -27,7 +27,7 @@ with stdenv.lib;
- 
- let
-   majorVersion = "3.5";
--  minorVersion = "5";
-+  minorVersion = "6";
-   minorVersionSuffix = "";
-   pythonVersion = majorVersion;
-   version = "${majorVersion}.${minorVersion}${minorVersionSuffix}";
-@@ -48,7 +48,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.python.org/ftp/python/${majorVersion}.${minorVersion}/Python-${version}.tar.xz";
--    sha256 = "02ahsijk3a42sdzfp2il49shx0v4birhy7kkj0dikmh20hxjqg86";
-+    sha256 = "0pqmf51zy2lzhbaj4yya2py2qr653j9152d0rg3p7wi1yl2dwp7m";
-   };
- 
-   NIX_LDFLAGS = optionalString stdenv.isLinux "-lgcc_s";
+I expected it would update all channels and struggled with problems due to other channels are not updated.
+
+The docs are clear that it only updates the nixos channel. https://nixos.org/nixos/manual/#sec-upgrading
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/tools/nixos-rebuild.sh#L197
+
+I had to use `nix-channel --update` in addition to rebuild the system.
+
+So i suggest to change this to actually update all channels.
+
+In 2015, this change was already proposed by @aszlig, but @edolstra had concerns that users might not want to update all channels. What do you think now? https://github.com/NixOS/nixpkgs/pull/7349#discussion_r28225135
+
+Maybe in that case such users can use `nix-channel --update nixos; nixos-rebuild switch` and a user that just want to update everything runs `nixos-rebuild switch --upgrade`?
+
+### Steps to reproduce
+
+1. have packages from unstable https://github.com/davidak/nixos-config/commit/a1241ef3abe6469455991a75781ca2096ac21928
+2. `nixos-rebuild switch --upgrade`
+3. wonder why packages from unstable are not updated
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.59, NixOS, 18.03.133017.0e55dde2eaa (Impala)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.133023.18401b99f3f, nixos-hardware, nixos-unstable-18.09pre147850.2428f5dda13"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44360
