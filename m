@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Python interpreter updates
-Date: Thu, 02 Aug 2018 14:50:53 +0000
-Message-ID: <44357.c409954102@nixpkgs.nixlore.dev>
+Date: Thu, 02 Aug 2018 14:55:26 +0000
+Message-ID: <44357.c409955782@nixpkgs.nixlore.dev>
 In-Reply-To: <44357@nixpkgs.nixlore.dev>
 References: <44357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44357#issuecomment-409954102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44357#issuecomment-409955782
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44357&attempt_id=a005f88d-3d39-49b9-a08b-130e53a67ea2)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44357&attempt_id=7c6d9737-4327-4f8a-82d5-54accf987d5a)
 
 Attempted: python34, python35
 
 Partial log (click to expand)
 ```
-gzipping man pages under /nix/store/l9s27dw50ngmifxw96i1h0y188b9ksqa-python3-3.5.6/share/man/
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l9s27dw50ngmifxw96i1h0y188b9ksqa-python3-3.5.6/lib  /nix/store/l9s27dw50ngmifxw96i1h0y188b9ksqa-python3-3.5.6/bin
-patching script interpreter paths in /nix/store/l9s27dw50ngmifxw96i1h0y188b9ksqa-python3-3.5.6
-/nix/store/l9s27dw50ngmifxw96i1h0y188b9ksqa-python3-3.5.6/lib/python3.5/config-3.5m/install-sh: interpreter directive changed from "/bin/sh" to "/nix/store/qb76s7s3p6pnsi7082sjfc7rb64f3s6a-bash-4.4-p23/bin/sh"
-/nix/store/l9s27dw50ngmifxw96i1h0y188b9ksqa-python3-3.5.6/lib/python3.5/config-3.5m/makesetup: interpreter directive changed from " /bin/sh" to "/nix/store/qb76s7s3p6pnsi7082sjfc7rb64f3s6a-bash-4.4-p23/bin/sh"
-/nix/store/l9s27dw50ngmifxw96i1h0y188b9ksqa-python3-3.5.6/lib/python3.5/ctypes/macholib/fetch_macholib: interpreter directive changed from "/bin/sh" to "/nix/store/qb76s7s3p6pnsi7082sjfc7rb64f3s6a-bash-4.4-p23/bin/sh"
-/nix/store/l9s27dw50ngmifxw96i1h0y188b9ksqa-python3-3.5.6/lib/python3.5/plat-darwin/regen: interpreter directive changed from " /bin/sh" to "/nix/store/qb76s7s3p6pnsi7082sjfc7rb64f3s6a-bash-4.4-p23/bin/sh"
-/nix/store/4209p3farzkh4gv5lbp7yvr29sxl6ih4-python3-3.4.9
-/nix/store/l9s27dw50ngmifxw96i1h0y188b9ksqa-python3-3.5.6
+patching script interpreter paths in /nix/store/3a1gjkx183m4cxvgj4jpjvck4nqy6naj-python3-3.4.9
+/nix/store/3a1gjkx183m4cxvgj4jpjvck4nqy6naj-python3-3.4.9/lib/python3.4/ctypes/macholib/fetch_macholib: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+/nix/store/3a1gjkx183m4cxvgj4jpjvck4nqy6naj-python3-3.4.9/lib/python3.4/config-3.4m/install-sh: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+/nix/store/3a1gjkx183m4cxvgj4jpjvck4nqy6naj-python3-3.4.9/lib/python3.4/config-3.4m/makesetup: interpreter directive changed from " /bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+/nix/store/3a1gjkx183m4cxvgj4jpjvck4nqy6naj-python3-3.4.9/lib/python3.4/plat-linux/regen: interpreter directive changed from " /bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+/nix/store/3a1gjkx183m4cxvgj4jpjvck4nqy6naj-python3-3.4.9/bin/python3.4m-config: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/3a1gjkx183m4cxvgj4jpjvck4nqy6naj-python3-3.4.9...
+wrong ELF type
+/nix/store/3a1gjkx183m4cxvgj4jpjvck4nqy6naj-python3-3.4.9
+/nix/store/m1pvaz4dn6kyd9l2yjjnsx1kxhsq0612-python3-3.5.6
 ```
