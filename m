@@ -1,27 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix androidndk "ensure unaffected test"
-Date: Thu, 02 Aug 2018 15:26:34 +0000
-Message-ID: <44308.rc207270570@nixpkgs.nixlore.dev>
-In-Reply-To: <44308.rc206974356@nixpkgs.nixlore.dev>
-References: <44308@nixpkgs.nixlore.dev> <44308.rc206974356@nixpkgs.nixlore.dev>
+Subject: [bug]datadog v5: custom checks not idempotent
+Date: Thu, 02 Aug 2018 15:27:59 +0000
+Message-ID: <44362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44308#discussion_r207270570
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44362
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/5/llvm.nix b/pkgs/development/compilers/llvm/5/llvm.nix
-> @@ -78,9 +78,9 @@ in stdenv.mkDerivation (rec {
->      "-DLLVM_ENABLE_FFI=ON"
->      "-DLLVM_ENABLE_RTTI=ON"
->  
-> -    "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
-> -    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
-> -    "-DTARGET_TRIPLE=${stdenv.targetPlatform.config}"
-> +    "-DLLVM_HOST_TRIPLE=${stdenv.buildPlatform.config}"
+## Issue description
+When writing a custom check, and running it at least once a pyc file is generated. After a redeployment, these generated files linger around and are used by Datadog resulting in the compiled file corresponding to an old file being used, breaking idempotency. 
 
- - `LLVM_DEFAULT_TARGET_TRIPLE` is just the default. It would be the host for `ensureUnaffected`'s sake.
- - [`LLVM_TARGETS_TO_BUILD`](https://llvm.org/docs/CMake.html#llvm-specific-variables) we keep unset to build them all
- - `TARGET_TRIPLE` I don't even know whether it exists, or why we used it. @dtzWill can we remove it? `
+## Relevant actions to take
+Check that datadog v6 won't have this problem.
+
+## Technical details
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.14.57, NixOS, 18.03.git.18401b9 (Impala)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44362
