@@ -1,30 +1,30 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pakcs: 1.14.0 -> 2.0.2
-Date: Thu, 02 Aug 2018 13:26:21 +0000
-Message-ID: <43971.c409925321@nixpkgs.nixlore.dev>
+Date: Thu, 02 Aug 2018 13:26:34 +0000
+Message-ID: <43971.c409925379@nixpkgs.nixlore.dev>
 In-Reply-To: <43971@nixpkgs.nixlore.dev>
 References: <43971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43971#issuecomment-409925321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43971#issuecomment-409925379
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43971&attempt_id=f73cfb63-fe02-4d2d-96ee-7aba4fecbfa0)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43971&attempt_id=92a054f5-9189-4bb8-b8e3-2c18766d7096)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: pakcs
+The following builds were skipped because they don't evaluate on x86_64-darwin: pakcs
 
 Partial log (click to expand)
 ```
 
 a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
+  { nixpkgs.config.allowUnsupportedSystem = true; }
 in configuration.nix to override this.
 
 b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
+  { allowUnsupportedSystem = true; }
 to ~/.config/nixpkgs/config.nix.
 
 
