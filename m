@@ -1,33 +1,54 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "georgewhewell" <georgerw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raspberrypifw: fix cross 'builds'
-Date: Thu, 02 Aug 2018 10:18:15 +0000
-Message-ID: <44349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix rasperrypifw cross build
+Date: Thu, 02 Aug 2018 10:18:16 +0000
+Message-ID: <44349.patch.22ce4affb312@nixpkgs.nixlore.dev>
+In-Reply-To: <44349@nixpkgs.nixlore.dev>
+References: <44349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44349/commits/22ce4affb31243b8557d554a38ddab05fb1a713c
 X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-unprefixed `ar` is not found when cross compiling. the change in this PR allows it to build
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../linux/firmware/raspberrypi-wireless/default.nix   | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44349
-base-commit: 08c82ad24cfa5f9105981731b8ed9e9fbd2bdf37
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+index 0918279cc9a9..eb5b0bd294c8 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, dpkg }:
+ 
+ stdenv.mkDerivation rec {
+   name = "raspberrypi-wireless-firmware-${version}";
+@@ -20,11 +20,12 @@ stdenv.mkDerivation rec {
+   # Firmware blobs do not need fixing and should not be modified
+   dontFixup = true;
+ 
++
+   # Unpack the debian package
++  nativeBuildInputs = [ dpkg ];
+   unpackCmd = ''
+     if ! [[ "$curSrc" =~ \.deb$ ]]; then return 1; fi
+-    ar -xf "$curSrc"
+-    tar -xf data.tar.xz
++    dpkg -x "$curSrc" .
+   '';
+ 
+   installPhase = ''
+@@ -39,6 +40,10 @@ stdenv.mkDerivation rec {
+     cp broadcom/*.hcd "$out/lib/firmware/brcm"
+   '';
+ 
++  outputHashMode = "recursive";
++  outputHashAlgo = "sha256";
++  outputHash = "1gwzasl5w5nc0awqv3w2081ns63wd1yds0xh0dg95dc6brnqhhf8";
++
+   meta = with stdenv.lib; {
+     description = "Firmware for builtin Wifi/Bluetooth devices in the Raspberry Pi 3 and Zero W";
+     homepage = https://archive.raspberrypi.org/debian/pool/main/f/firmware-nonfree/;
