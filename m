@@ -1,25 +1,25 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix: atom crash on Glib-GIO-ERROR
-Date: Thu, 02 Aug 2018 16:46:15 +0000
-Message-ID: <44067.rc207296983@nixpkgs.nixlore.dev>
-In-Reply-To: <44067.rc206849521@nixpkgs.nixlore.dev>
-References: <44067@nixpkgs.nixlore.dev> <44067.rc206849521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
+Date: Thu, 02 Aug 2018 17:16:15 +0000
+Message-ID: <44083.rc207306189@nixpkgs.nixlore.dev>
+In-Reply-To: <44083.rc206123623@nixpkgs.nixlore.dev>
+References: <44083@nixpkgs.nixlore.dev> <44083.rc206123623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44067#discussion_r207296983
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#discussion_r207306189
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-> @@ -24,7 +24,9 @@ let
->        sed -i "s/${pname})/.${pname}-wrapped)/" $out/bin/${pname}
->        # sed -i "s/'${pname}'/'.${pname}-wrapped'/" $out/bin/${pname}
->        wrapProgram $out/bin/${pname} \
-> -        --prefix "PATH" : "${gvfs}/bin"
-> +        --prefix "PATH" : "${gvfs}/bin" \
-> +        --suffix "XDG_DATA_DIRS" : "${gtk3}/share/gsettings-schemas/${gtk3.name}/";
+> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+> @@ -22,14 +22,18 @@ let
+>  
+>      makeFlags = [ "world" ];
+>  
+> +    preConfigure = ''
+> +    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${libxml2.dev}/include/libxml2"
 
-alright, will use  `wrapGAppsHook` then
-about `gappsWrapperArgs`: what is supposed to be put in there? like `--prefix "PATH" : "${gvfs}/bin"?`
+Yes I agree it can be done later.
+
+Let's however conditionalize it on cross, so that someone doesn't break it by noticing it native-compiles fine with it.
