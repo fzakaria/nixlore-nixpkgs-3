@@ -1,12 +1,12 @@
 From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] psmisc: add license
-Date: Thu, 02 Aug 2018 14:34:36 +0000
-Message-ID: <44358.patch.f6b1f03f34d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] rambox: inherit meta from bare derivation
+Date: Thu, 02 Aug 2018 14:34:37 +0000
+Message-ID: <44358.patch.fec4795f00b3@nixpkgs.nixlore.dev>
 In-Reply-To: <44358@nixpkgs.nixlore.dev>
 References: <44358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358/commits/f6b1f03f34d55871bbf8bb5dbb5531abf8dfe78d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358/commits/fec4795f00b3fe4b60a208a0d1c8a66ac483908e
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 see issue #43716
 ---
- pkgs/os-specific/linux/psmisc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../networking/instant-messengers/rambox/default.nix            | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/psmisc/default.nix b/pkgs/os-specific/linux/psmisc/default.nix
-index 358fa700382f..1eec10860f72 100644
---- a/pkgs/os-specific/linux/psmisc/default.nix
-+++ b/pkgs/os-specific/linux/psmisc/default.nix
-@@ -14,5 +14,6 @@ stdenv.mkDerivation rec {
-     homepage = http://psmisc.sourceforge.net/;
-     description = "A set of small useful utilities that use the proc filesystem (such as fuser, killall and pstree)";
-     platforms = stdenv.lib.platforms.linux;
-+    license = stdenv.lib.licenses.gpl2Plus;
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+index b6e9c9210251..ed8a105c34c2 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+@@ -37,4 +37,6 @@ stdenv.mkDerivation {
+     mkdir -p $out/share/applications
+     ln -s ${desktopItem}/share/applications/* $out/share/applications
+   '';
++
++  inherit (rambox-bare) meta;
  }
