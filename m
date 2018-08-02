@@ -1,25 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hydra evals of nixpkgs:trunk fail (heap size error)
-Date: Thu, 02 Aug 2018 12:26:04 +0000
-Message-ID: <44354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mariadb: 10.2.17 -> 10.3.15
+Date: Thu, 02 Aug 2018 13:15:49 +0000
+Message-ID: <44343.c409922071@nixpkgs.nixlore.dev>
+In-Reply-To: <44343@nixpkgs.nixlore.dev>
+References: <44343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44354
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44343#issuecomment-409922071
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For over 24hrs now, hydra evals of  `nixpkgs:trunk` have failed due to what looks (again) like memory-related issues, see https://hydra.nixos.org/jobset/nixpkgs/trunk#tabs-errors
-
-```
-hydra-eval-jobs returned signal -1:
-restarting hydra-eval-jobs after job 'AMB-plugins.aarch64-linux' because heap size is at 10737418240 bytes
-restarting hydra-eval-jobs after job 'AMB-plugins.x86_64-linux' because heap size is at 10737418240 bytes
-restarting hydra-eval-jobs after job 'AgdaStdlib.x86_64-linux' because heap size is at 10737418240 bytes
-restarting hydra-eval-jobs after job 'CoinMP.aarch64-linux' because heap size is at 10737418240 bytes
-...
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44354
+Comments were removed by mistake.I will try to fix and split the PR to separate commits soon.
