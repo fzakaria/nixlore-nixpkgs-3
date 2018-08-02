@@ -1,30 +1,30 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lift version restrictions on language-ecmascript inputs
-Date: Thu, 02 Aug 2018 02:49:20 +0000
-Message-ID: <44331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-language-ecmascript: jailbreak to fix the build
+Date: Thu, 02 Aug 2018 02:49:21 +0000
+Message-ID: <44331.patch.afaaac243251@nixpkgs.nixlore.dev>
+In-Reply-To: <44331@nixpkgs.nixlore.dev>
+References: <44331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44331/commits/afaaac243251ab5c37f3ce312ac7ca67d0c938d9
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed for testing-feat >=0.4.0.2 && <1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/44331
-base-commit: 3af85571bf8062b5a7a6b884df0dbaa4d9008f54
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8c1c2fac2507..f2c2d8b2243f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1125,4 +1125,7 @@ self: super: {
+   # Tests require a browser: https://github.com/ku-fpg/blank-canvas/issues/73
+   blank-canvas = dontCheck super.blank-canvas;
+   blank-canvas_0_6_2 = dontCheck super.blank-canvas_0_6_2;
++
++  # needed because of testing-feat >=0.4.0.2 && <1.1
++  language-ecmascript = doJailbreak super.language-ecmascript;
+ }
