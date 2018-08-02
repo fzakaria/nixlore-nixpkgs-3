@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Android Studio improvements
-Date: Thu, 02 Aug 2018 14:41:45 +0000
-Message-ID: <44310.c409950882@nixpkgs.nixlore.dev>
-In-Reply-To: <44310@nixpkgs.nixlore.dev>
-References: <44310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python interpreter updates
+Date: Thu, 02 Aug 2018 14:44:18 +0000
+Message-ID: <44357.c409951809@nixpkgs.nixlore.dev>
+In-Reply-To: <44357@nixpkgs.nixlore.dev>
+References: <44357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44310#issuecomment-409950882
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44357#issuecomment-409951809
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK we don't yet have a good way of deprecating attribute paths in nixpkgs.  (We do for NixOS options.)  I've tried to fight this at some point, but I haven't managed a way (yet).  It usually boils down to the inability to differentiate between explicit usage of an attribute and listing via `nix-env -qa`.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44357&attempt_id=08bcec7b-85d9-48d7-9ec6-4646eaac3840)
+
+Attempted: python34, python35
+
+Partial log (click to expand)
+```
+/nix/store/xdbjradyba2fpkydv60sicry41jslk5q-python3-3.4.9
+/nix/store/kk2g4gani0nhjmzwbgkckygmdyw1c5b6-python3-3.5.6
+```
