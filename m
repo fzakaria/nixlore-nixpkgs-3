@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-builder is not packaged
-Date: Thu, 02 Aug 2018 00:42:07 +0000
-Message-ID: <30616.c409769043@nixpkgs.nixlore.dev>
-In-Reply-To: <30616@nixpkgs.nixlore.dev>
-References: <30616@nixpkgs.nixlore.dev>
+Subject: Re: Graphite-related packages should move out of pythonPackages
+Date: Thu, 02 Aug 2018 14:39:58 +0000
+Message-ID: <30891.closed.1533220798@nixpkgs.nixlore.dev>
+In-Reply-To: <30891@nixpkgs.nixlore.dev>
+References: <30891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30616#issuecomment-409769043
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30891
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added in #44217.
+Closed.
