@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] polkit: 0.113 -> 0.115
-Date: Thu, 02 Aug 2018 22:37:05 +0000
-Message-ID: <43127.c410089436@nixpkgs.nixlore.dev>
+Date: Thu, 02 Aug 2018 22:37:50 +0000
+Message-ID: <43127.c410089585@nixpkgs.nixlore.dev>
 In-Reply-To: <43127@nixpkgs.nixlore.dev>
 References: <43127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43127#issuecomment-410089436
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43127#issuecomment-410089585
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build polkit
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43127&attempt_id=2195f22a-03d0-4cf5-9083-719a7bff1961)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: polkit
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
