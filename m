@@ -1,40 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python.pkgs.anyjson: update meta
-Date: Thu, 02 Aug 2018 14:33:32 +0000
-Message-ID: <44358.patch.1ea27eb720a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python.pkgs.application: add meta
+Date: Thu, 02 Aug 2018 14:33:33 +0000
+Message-ID: <44358.patch.c2cf345b4c78@nixpkgs.nixlore.dev>
 In-Reply-To: <44358@nixpkgs.nixlore.dev>
 References: <44358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358/commits/1ea27eb720a27faa23020d9a92cce0e22b5a9a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358/commits/c2cf345b4c786554765646e3277b6b06d6569cf8
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/anyjson/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/application/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/anyjson/default.nix b/pkgs/development/python-modules/anyjson/default.nix
-index 6db4bbdc3148..65476b47f8fd 100644
---- a/pkgs/development/python-modules/anyjson/default.nix
-+++ b/pkgs/development/python-modules/anyjson/default.nix
+diff --git a/pkgs/development/python-modules/application/default.nix b/pkgs/development/python-modules/application/default.nix
+index 584eb3ae2c52..520e01723e6c 100644
+--- a/pkgs/development/python-modules/application/default.nix
++++ b/pkgs/development/python-modules/application/default.nix
 @@ -1,4 +1,4 @@
--{ buildPythonPackage, fetchPypi, isPy3k, nose }:
-+{ lib, buildPythonPackage, fetchPypi, isPy3k, nose }:
+-{ buildPythonPackage, fetchdarcs, zope_interface, isPy3k }:
++{ lib, buildPythonPackage, fetchdarcs, zope_interface, isPy3k }:
  
  buildPythonPackage rec {
-   pname = "anyjson";
-@@ -14,8 +14,9 @@ buildPythonPackage rec {
- 
-   buildInputs = [ nose ];
- 
--  meta = {
--    homepage = https://pypi.python.org/pypi/anyjson/;
-+  meta = with lib; {
-+    homepage = https://bitbucket.org/runeh/anyjson/;
-     description = "Wrapper that selects the best available JSON implementation";
-+    license = licenses.bsd2;
+   pname = "python-application";
+@@ -12,4 +12,10 @@ buildPythonPackage rec {
    };
+ 
+   buildInputs = [ zope_interface ];
++
++  meta = with lib; {
++    description = "Basic building blocks for python applications";
++    homepage = https://github.com/AGProjects/python-application;
++    license = licenses.lgpl2Plus;
++  };
  }
