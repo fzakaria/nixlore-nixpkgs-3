@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tesseract: split outputs
-Date: Wed, 01 Aug 2018 20:42:47 +0000
-Message-ID: <43973.c409715658@nixpkgs.nixlore.dev>
-In-Reply-To: <43973@nixpkgs.nixlore.dev>
-References: <43973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Feature/mingw coreutils
+Date: Thu, 02 Aug 2018 01:20:04 +0000
+Message-ID: <43710.c409774498@nixpkgs.nixlore.dev>
+In-Reply-To: <43710@nixpkgs.nixlore.dev>
+References: <43710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43973#issuecomment-409715658
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43710#issuecomment-409774498
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to break pyocr.
+Applied in acaa6c92fb91bdf0b41471376d31efb39f884f05.
