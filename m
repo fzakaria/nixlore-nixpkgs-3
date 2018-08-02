@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "lightdiscord" <lightdiscord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.spglib:1.10.3.75->1.10.4.1 | Fix failing tests
-Date: Thu, 02 Aug 2018 12:14:37 +0000
-Message-ID: <44352.merged.1533212077@nixpkgs.nixlore.dev>
-In-Reply-To: <44352@nixpkgs.nixlore.dev>
-References: <44352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-bridge: init at 1.0.5-1
+Date: Thu, 02 Aug 2018 12:22:06 +0000
+Message-ID: <44346.c409907351@nixpkgs.nixlore.dev>
+In-Reply-To: <44346@nixpkgs.nixlore.dev>
+References: <44346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44352
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44346#issuecomment-409907351
+X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b349976fcb53fbb88652158db4478e075ef8ce5.
+~~I'm not sure if the icon (in the Desktop Entry) is working, i'll check that.~~
