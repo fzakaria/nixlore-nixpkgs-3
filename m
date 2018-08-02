@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
-Date: Thu, 02 Aug 2018 22:46:41 +0000
-Message-ID: <43833.c410091259@nixpkgs.nixlore.dev>
-In-Reply-To: <43833@nixpkgs.nixlore.dev>
-References: <43833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update: easyjson, hydron, meguca, nodePackages: meguca; Improve: quicktemplate
+Date: Thu, 02 Aug 2018 22:58:10 +0000
+Message-ID: <43792.rc207399264@nixpkgs.nixlore.dev>
+In-Reply-To: <43792.rc207376825@nixpkgs.nixlore.dev>
+References: <43792@nixpkgs.nixlore.dev> <43792.rc207376825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-410091259
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43792#discussion_r207399264
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sure, but that's not a breaking change as flags weren't accepted before?
+> diff --git a/nixos/modules/services/web-servers/meguca.nix b/nixos/modules/services/web-servers/meguca.nix
+> @@ -1,65 +1,72 @@
+> [...]
+> -in
+> -{
+> +in with lib; {
+>    options.services.meguca = {
+>      enable = mkEnableOption "meguca";
+>  
+> -    baseDir = mkOption {
+> +    dataDir = mkOption {
+
+Yup, but you need to use the full paths to the options
