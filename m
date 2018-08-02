@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmolcas: init at 20180529
-Date: Thu, 02 Aug 2018 08:21:44 +0000
-Message-ID: <44325.c409846727@nixpkgs.nixlore.dev>
-In-Reply-To: <44325@nixpkgs.nixlore.dev>
-References: <44325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elasticsearch6: refactor plugins
+Date: Thu, 02 Aug 2018 08:23:12 +0000
+Message-ID: <44339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44325#issuecomment-409846727
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44339
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44325&attempt_id=7096f80a-579d-4cc7-85d6-ea6482f705b3)
+The plugins command didn't actually work with elasticsearch6 so
+I have added a new derivation for elasticsearch6 plugins. This
+also means there won't be problems with versions of plugins that
+only work for ES5 and not ES6.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: openmolcas
+Unfortunately it is down to the user to use the elasticsearch6Plugins
+packages when setting up an elasticsearch server but I couldn't
+think of a way around this.
 
-Partial log (click to expand)
-```
+Currently there is only 1 plugin, the discovery ec2 plugin since
+this is the one I am using.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+###### Motivation for this change
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+elasticsearchPlugins doesn't work with ES 6
 
+###### Things done
 
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44339
+base-commit: 742a50dafdb7dd9bd16fd6c400e145e62b8b295a
