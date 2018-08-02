@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix androidndk "ensure unaffected test"
-Date: Thu, 02 Aug 2018 20:31:22 +0000
-Message-ID: <44308.c410058505@nixpkgs.nixlore.dev>
-In-Reply-To: <44308@nixpkgs.nixlore.dev>
-References: <44308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add missing licenses
+Date: Thu, 02 Aug 2018 20:31:30 +0000
+Message-ID: <44358.rc207363556@nixpkgs.nixlore.dev>
+In-Reply-To: <44358.patch.0fa1ffd17f0f@nixpkgs.nixlore.dev>
+References: <44358@nixpkgs.nixlore.dev> <44358.patch.0fa1ffd17f0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44308#issuecomment-410058505
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358#discussion_r207363556
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44308&attempt_id=468b35e8-ae04-4ffa-bed5-e5d1fe1cc29b)
+> diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+> @@ -2526,6 +2526,7 @@ let
+>      nativeBuildInputs = [ pkgconfig ];
+>      buildInputs = [ libX11 xproto ];
+>      meta.platforms = stdenv.lib.platforms.unix;
+> +    meta.license = stdenv.lib.licenses.mit;
 
-Attempted: libtasn1, llvm, lzip
-
-Partial log (click to expand)
-```
-Dependee "/build/llvm/build/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/build/llvm/build/CMakeFiles/check-all.dir/depend.internal".
-Scanning dependencies of target check-all
-make[3]: Leaving directory '/build/llvm/build'
-make -f CMakeFiles/check-all.dir/build.make CMakeFiles/check-all.dir/build
-make[3]: Entering directory '/build/llvm/build'
-[100%] Running all regression tests
-/nix/store/l3ggfcs45wa8n14j7hrgc2hfz3shhr36-python-2.7.15/bin/python2.7 /build/llvm/utils/lit/lit.py -sv --param llvm_site_config=/build/llvm/build/test/lit.site.cfg --param llvm_unit_site_config=/build/llvm/build/test/Unit/lit.site.cfg /build/llvm/build/test
--- Testing: 21449 tests, 4 threads --
-building of '/nix/store/a5pdqam4a5v2fcmi4fr9ck0wlb2hyyfl-llvm-5.0.2.drv' timed out after 1800 seconds
-error: build of '/nix/store/a5pdqam4a5v2fcmi4fr9ck0wlb2hyyfl-llvm-5.0.2.drv' failed
-```
+This one is generated. You have to edit overrides.nix here: https://github.com/NixOS/nixpkgs/blob/274f091b9531bb1efc446c3f05be91d5ebca372f/pkgs/servers/x11/xorg/overrides.nix#L37
