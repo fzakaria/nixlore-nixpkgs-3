@@ -1,47 +1,36 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: X11 crash at end of nixos-rebuild switch --upgrade
-Date: Thu, 02 Aug 2018 10:03:45 +0000
-Message-ID: <44344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencollada: add license
+Date: Thu, 02 Aug 2018 10:08:58 +0000
+Message-ID: <44345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44344
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44345
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+see issue #43716
 
-```
-Fatal server error:
-(EE) Caught signal 6 (Aborted). Server aborting
-(EE)
-Please consult the The X.Org Foundation support
-        at http://wiki.x.org
-for help.
-```
+###### Motivation for this change
 
-See [syslog.txt](https://github.com/NixOS/nixpkgs/files/2253026/syslog2.txt) for more informations. 
-Maybe related to https://github.com/NixOS/nixpkgs/issues/39791 https://github.com/NixOS/nixpkgs/issues/40218
+add missing license
 
-### Steps to reproduce
+###### Things done
 
-1. `nixos-rebuild switch --upgrade`
-2. at the end of the rebuild where the services get restartet, my GNOME 3 session crashes and i get to tty1, after some seconds the GDM login screen is visible and i can login again to GNOME
-
-It happens on some upgrades on my Lenovo Thinkpad L470. (my X230 don't have this problem)
-
-Also happens on rollback to a version where it happened.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.59, NixOS, 18.03.133004.a1299c9951b (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03, nixos-hardware, nixos-unstable-18.09pre143771.a8c71037e04"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44344
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44345
+base-commit: cd794f42161f1ebe31c8254be006dc5715562606
