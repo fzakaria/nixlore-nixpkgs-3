@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupg: 2.2.8 -> 2.2.9
-Date: Thu, 02 Aug 2018 18:24:36 +0000
-Message-ID: <43431.c410022792@nixpkgs.nixlore.dev>
+Date: Thu, 02 Aug 2018 18:25:05 +0000
+Message-ID: <43431.c410022936@nixpkgs.nixlore.dev>
 In-Reply-To: <43431@nixpkgs.nixlore.dev>
 References: <43431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43431#issuecomment-410022792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43431#issuecomment-410022936
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43431&attempt_id=93299d1d-ca75-4e32-ae08-c672ebc69ecc)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43431&attempt_id=5bb80c5b-14d7-4fea-9d05-d9116b5ea9e3)
 
 Attempted: gnupg
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/bin/gpg
-shrinking /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/bin/gpgsm
-gzipping man pages under /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/share/man/
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/lib  /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/libexec  /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/bin  /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/sbin
-patching script interpreter paths in /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9
-/nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/sbin/addgnupghome: interpreter directive changed from "/bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
-/nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/sbin/applygnupgdefaults: interpreter directive changed from "/bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9...
-moving /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/sbin/* to /nix/store/w6ka8gymsfhfmmfs6b4cjf1w6ph4i71q-gnupg-2.2.9/bin
+cannot build derivation '/nix/store/05mn4b9dqm8cj0nl8qlm8d5ypjvyh3fa-apple-framework-QuartzCore.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/hdagmg7iahfb00mhwg16div8rvqqaq1a-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/v1cl48ladxlj4qw6wa1xaf3mhlwj0dxy-apple-framework-Carbon.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/mjkc7hrgr233fpn75i4z58n375i3f3cn-apple-framework-AudioUnit.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/pd7q1zn9mjxxyira8hhp297saxqi4hps-apple-framework-AudioToolbox.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/qyicybba0zdn7qxvvlsfy5lafcwfaqv1-apple-framework-AppKit.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/lwvl9jqxgiajqs18wxx0zwfx7n0mzzk2-apple-framework-Cocoa.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/qzcnll7jhnqg9gjvswmdqh5dqwiy4sqx-pinentry-mac-0.9.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/hpfxipmj96mmshq3vcfh6dfrfzmzqh0s-gnupg-2.2.9.drv': 3 dependencies couldn't be built
+error: build of '/nix/store/hpfxipmj96mmshq3vcfh6dfrfzmzqh0s-gnupg-2.2.9.drv' failed
 ```
