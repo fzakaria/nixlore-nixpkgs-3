@@ -1,12 +1,12 @@
 From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] dosfstools: add license
-Date: Thu, 02 Aug 2018 14:34:23 +0000
-Message-ID: <44358.patch.9119cd2a9efa@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] ekiga: add license
+Date: Thu, 02 Aug 2018 14:34:24 +0000
+Message-ID: <44358.patch.a62fa4020930@nixpkgs.nixlore.dev>
 In-Reply-To: <44358@nixpkgs.nixlore.dev>
 References: <44358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358/commits/9119cd2a9efaa8d03668f1abf4dc8d0b838ec6cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358/commits/a62fa40209307933d1a09665b25491163b669b48
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 see issue #43716
 ---
- pkgs/tools/filesystems/dosfstools/default.nix | 1 +
+ .../applications/networking/instant-messengers/ekiga/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/filesystems/dosfstools/default.nix b/pkgs/tools/filesystems/dosfstools/default.nix
-index dc6bcca597bd..bc79577ab2b5 100644
---- a/pkgs/tools/filesystems/dosfstools/default.nix
-+++ b/pkgs/tools/filesystems/dosfstools/default.nix
-@@ -21,5 +21,6 @@ stdenv.mkDerivation rec {
-     repositories.git = git://daniel-baumann.ch/git/software/dosfstools.git;
-     homepage = https://www.daniel-baumann.ch/software/dosfstools/;
-     platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
-+    license = stdenv.lib.licenses.gpl3;
+diff --git a/pkgs/applications/networking/instant-messengers/ekiga/default.nix b/pkgs/applications/networking/instant-messengers/ekiga/default.nix
+index f831ac0847ce..bcabdf43cd22 100644
+--- a/pkgs/applications/networking/instant-messengers/ekiga/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ekiga/default.nix
+@@ -55,6 +55,7 @@ stdenv.mkDerivation rec {
+     description = "VOIP/Videoconferencing app with full SIP and H.323 support";
+     maintainers = [ maintainers.raskin ];
+     platforms = platforms.linux;
++    license = licenses.gpl2Plus;
    };
- }
+ 
+   passthru = {
