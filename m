@@ -1,23 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphql-cli: init at 2.16.5
-Date: Thu, 02 Aug 2018 21:47:08 +0000
-Message-ID: <44353.rc207385254@nixpkgs.nixlore.dev>
-In-Reply-To: <44353.patch.e6077f3afaec@nixpkgs.nixlore.dev>
-References: <44353@nixpkgs.nixlore.dev> <44353.patch.e6077f3afaec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Remove stdenv.isCross
+Date: Thu, 02 Aug 2018 21:49:19 +0000
+Message-ID: <44367.rc207385731@nixpkgs.nixlore.dev>
+In-Reply-To: <44367.rc207289784@nixpkgs.nixlore.dev>
+References: <44367@nixpkgs.nixlore.dev> <44367.rc207289784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44353#discussion_r207385254
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44367#discussion_r207385731
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-> @@ -56,7 +56,7 @@ let
->        ) dependencies);
+> diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+> @@ -92,11 +94,14 @@ let
 >  
->    # Recursively composes the dependencies of a package
-> -  composePackage = { name, packageName, src, dependencies ? [], ... }:
-> +  composePackage = { name, packageName, src, dependencies ? [], ... }@args:
+>      postPatch = "cd ./libraries/libapparmor";
+>      # https://gitlab.com/apparmor/apparmor/issues/1
+> -    configureFlags = stdenv.lib.optionalString (!stdenv.isCross) "--with-python --with-perl";
+> +    configureFlags = [
+> +      (stdenv.lib.withFeature withPerl "perl")
 
-Why this? Was just removed recently because `args` isn't used.
+I figured since `enableFeature` exists, it's OK, but happy to bring in more people. @aneeshusa was pushing for things like this.
