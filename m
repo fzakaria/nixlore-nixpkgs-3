@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Sage on nixos
-Date: Sun, 29 Jul 2018 17:16:54 +0000
-Message-ID: <39981.c408691962@nixpkgs.nixlore.dev>
-In-Reply-To: <39981@nixpkgs.nixlore.dev>
-References: <39981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] firefox, firefox-bin: 59.0.2 -> 59.0.3, firefox-esr: 2.7.3esr -> 52.7.4esr
+Date: Thu, 02 Aug 2018 15:27:59 +0000
+Message-ID: <40006.c409967248@nixpkgs.nixlore.dev>
+In-Reply-To: <40006@nixpkgs.nixlore.dev>
+References: <40006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39981#issuecomment-408691962
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40006#issuecomment-409967248
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rbvermaa @domenkozar was this ever discussed?
+Guys, I'm disappointed about removal of `firefox-esr-unwrapped` top-level attribute. Not that it is bad, but that somehow jumped into `18.03` branch and broke stable API assumptions.
