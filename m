@@ -1,18 +1,31 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tesseract: split outputs
-Date: Thu, 02 Aug 2018 08:44:19 +0000
-Message-ID: <43973.c409852953@nixpkgs.nixlore.dev>
+Date: Thu, 02 Aug 2018 08:45:19 +0000
+Message-ID: <43973.c409853234@nixpkgs.nixlore.dev>
 In-Reply-To: <43973@nixpkgs.nixlore.dev>
 References: <43973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43973#issuecomment-409852953
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43973#issuecomment-409853234
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji: Good catch! I’ve adjusted the input of `pyocr`, but it seems to have problems running the tests now. Can you take a look at it?
-cc @aszlig 
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43973&attempt_id=9cc5c774-8faa-48b9-97e5-7f0f8e5612b5)
 
-@GrahamcOfBorg build python36Packages.pyocr
+The following builds were skipped because they don't evaluate on x86_64-darwin: python36Packages.pyocr
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
