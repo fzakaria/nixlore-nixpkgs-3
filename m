@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: add missing default for s3CredentialsFile
-Date: Thu, 02 Aug 2018 02:56:13 +0000
-Message-ID: <44332.merged.1533178573@nixpkgs.nixlore.dev>
-In-Reply-To: <44332@nixpkgs.nixlore.dev>
-References: <44332@nixpkgs.nixlore.dev>
+Subject: Re: Package duplicate dependencies and overriding nixpkgs pkgs
+Date: Thu, 02 Aug 2018 03:01:07 +0000
+Message-ID: <44255.c409790400@nixpkgs.nixlore.dev>
+In-Reply-To: <44255@nixpkgs.nixlore.dev>
+References: <44255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44332
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44255#issuecomment-409790400
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb1afe452af8a04cfbc98ceb60acb2f92553af68.
+Oh that method doesn't actually work.
+
+I can't find a way to override the package set, when I already have the package set.
