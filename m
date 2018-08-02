@@ -1,17 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "galaxite" <galaxite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
-Date: Thu, 02 Aug 2018 01:12:52 +0000
-Message-ID: <44292.r142615983@nixpkgs.nixlore.dev>
-In-Reply-To: <44292@nixpkgs.nixlore.dev>
-References: <44292@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia Driver Failure on GeForce GTX 1050 Ti
+Date: Thu, 02 Aug 2018 01:18:05 +0000
+Message-ID: <44284.c409774122@nixpkgs.nixlore.dev>
+In-Reply-To: <44284@nixpkgs.nixlore.dev>
+References: <44284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#pullrequestreview-142615983
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44284#issuecomment-409774122
+X-GitHub-Login: galaxite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+@eadwu I see, will that affect my ability to do other system upgrades or install other packages?
