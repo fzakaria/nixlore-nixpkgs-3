@@ -1,44 +1,44 @@
-From: "Carlos D" <carlos.dagostino@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tldr: add support for darwin
-Date: Fri, 03 Aug 2018 00:04:25 +0000
-Message-ID: <44384.patch.dc8aa01c9154@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tldr: override makeFlags to set CC
+Date: Fri, 03 Aug 2018 00:04:26 +0000
+Message-ID: <44384.patch.ed5531383e66@nixpkgs.nixlore.dev>
 In-Reply-To: <44384@nixpkgs.nixlore.dev>
 References: <44384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44384/commits/dc8aa01c91545c53431473039236dec0983aabd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44384/commits/ed5531383e6610f2db659c7a145565d03c9209a5
 X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/tldr/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/tldr/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/misc/tldr/default.nix b/pkgs/tools/misc/tldr/default.nix
-index bb03b9a809bf..91dae68bebc8 100644
+index 91dae68bebc8..fcd556c55966 100644
 --- a/pkgs/tools/misc/tldr/default.nix
 +++ b/pkgs/tools/misc/tldr/default.nix
-@@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
-   buildInputs = [ curl clang libzip ];
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, clang, curl, libzip, pkgconfig }:
++{ stdenv, fetchFromGitHub, curl, libzip, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+   name = "tldr-${version}";
+@@ -11,13 +11,10 @@ stdenv.mkDerivation rec {
+     sha256 = "10ylpiqc06p0qpma72vwksd7hd107s0vlx9c6s9rz4vc3i274lb6";
+   };
+ 
+-  buildInputs = [ curl clang libzip ];
++  buildInputs = [ curl libzip ];
    nativeBuildInputs = [ pkgconfig ];
  
-+  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace Makefile --replace "gcc" "$CC"
-+    substituteInPlace Makefile --replace "gcc" "$CC"
-+  '';
-+
+-  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace Makefile --replace "gcc" "$CC"
+-    substituteInPlace Makefile --replace "gcc" "$CC"
+-  '';
++  makeFlags = ["CC=cc" "LD=cc" "CFLAGS="];
+ 
    installFlags = [ "PREFIX=$(out)" ];
  
-   meta = with stdenv.lib; {
-@@ -24,7 +29,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = http://tldr-pages.github.io;
-     license = licenses.mit;
--    maintainers = with maintainers; [ taeer ];
--    platforms = platforms.linux;
-+    maintainers = with maintainers; [ taeer carlosdagos ];
-+    platforms = platforms.all;
-   };
- }
