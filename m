@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: 1.16.2 -> 1.16.3
-Date: Fri, 03 Aug 2018 15:21:36 +0000
-Message-ID: <44404.c410287160@nixpkgs.nixlore.dev>
-In-Reply-To: <44404@nixpkgs.nixlore.dev>
-References: <44404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certmgr: init at 1.6.1
+Date: Fri, 03 Aug 2018 15:21:51 +0000
+Message-ID: <44406.rc207580118@nixpkgs.nixlore.dev>
+In-Reply-To: <44406.patch.505007471d0a@nixpkgs.nixlore.dev>
+References: <44406@nixpkgs.nixlore.dev> <44406.patch.505007471d0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44404#issuecomment-410287160
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44406#discussion_r207580118
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44404&attempt_id=49a3b667-6862-4a32-b960-c326464a9185)
+> diff --git a/pkgs/tools/security/certmgr/default.nix b/pkgs/tools/security/certmgr/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +buildGoPackage rec {
+> +  version = "1.6.1";
+> +  name = "certmgr-${version}";
+> +
+> +  goPackagePath = "github.com/cloudflare/certmgr/";
+> +
+> +  nativeBuildInputs = [ ];
 
-Attempted: bundler
-
-Partial log (click to expand)
-```
-WARNING:  You build with buildroot.
-  Build root: /
-  Bin dir: /nix/store/bff52xb0yd64yg57jcid7n6r953xrs21-bundler-1.16.3/lib/ruby/gems/2.4.0/bin
-  Gem home: /nix/store/bff52xb0yd64yg57jcid7n6r953xrs21-bundler-1.16.3/lib/ruby/gems/2.4.0
-Successfully installed bundler-1.16.3
-1 gem installed
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/bff52xb0yd64yg57jcid7n6r953xrs21-bundler-1.16.3
-checking for references to /build in /nix/store/bff52xb0yd64yg57jcid7n6r953xrs21-bundler-1.16.3...
-/nix/store/bff52xb0yd64yg57jcid7n6r953xrs21-bundler-1.16.3
-```
+Can be removed
