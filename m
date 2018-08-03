@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejabberd: 18.01 -> 18.06
-Date: Fri, 03 Aug 2018 21:39:27 +0000
-Message-ID: <44158.c410383209@nixpkgs.nixlore.dev>
-In-Reply-To: <44158@nixpkgs.nixlore.dev>
-References: <44158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] treewide: All configureFlags are lists
+Date: Fri, 03 Aug 2018 21:49:02 +0000
+Message-ID: <44423.merged.1533332942@nixpkgs.nixlore.dev>
+In-Reply-To: <44423@nixpkgs.nixlore.dev>
+References: <44423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44158#issuecomment-410383209
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44423
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @abbradar @svanderburg
+Merged into staging as 7a337cde318020a0f91702bfefee85a7b31be06f.
