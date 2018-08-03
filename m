@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: make systemd create /run directory for us
-Date: Fri, 03 Aug 2018 22:58:24 +0000
-Message-ID: <44392.c410396727@nixpkgs.nixlore.dev>
-In-Reply-To: <44392@nixpkgs.nixlore.dev>
-References: <44392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: explicitly use python2Packages
+Date: Fri, 03 Aug 2018 22:59:53 +0000
+Message-ID: <44413.c410396947@nixpkgs.nixlore.dev>
+In-Reply-To: <44413@nixpkgs.nixlore.dev>
+References: <44413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44392#issuecomment-410396727
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44413#issuecomment-410396947
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44392&attempt_id=92a370f5-955f-4be5-ac8e-e7b092bc2943)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.graphite
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Travis indicates it support both: https://github.com/willthames/ansible-lint/blob/master/.travis.yml
