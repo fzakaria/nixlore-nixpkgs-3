@@ -1,20 +1,15 @@
-From: "calvertvl" <calvertvl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 44 (master)
-Date: Fri, 03 Aug 2018 02:51:48 +0000
-Message-ID: <42882.c410128817@nixpkgs.nixlore.dev>
-In-Reply-To: <42882@nixpkgs.nixlore.dev>
-References: <42882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
+Date: Fri, 03 Aug 2018 10:06:40 +0000
+Message-ID: <42846.c410208701@nixpkgs.nixlore.dev>
+In-Reply-To: <42846@nixpkgs.nixlore.dev>
+References: <42846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42882#issuecomment-410128817
-X-GitHub-Login: calvertvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846#issuecomment-410208701
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For ffmpeg, master is currently on 3.4.4. Per http://ffmpeg.org/security.html, the following CVEs listed above are fixed:
-CVE-2018-7557
-CVE-2018-7751
-CVE-2018-10001
-
-CVE-2018-6912 is only listed as fixed in ffmpeg 4.0.
+/cc maintainer @jtojnar about the `gdm` patches (though they appear good at a superficial look by me).
