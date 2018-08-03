@@ -1,15 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix libgpg-error cross build on armv7
-Date: Fri, 03 Aug 2018 13:09:19 +0000
-Message-ID: <44275.merged.1533301759@nixpkgs.nixlore.dev>
-In-Reply-To: <44275@nixpkgs.nixlore.dev>
-References: <44275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix: atom crash on Glib-GIO-ERROR
+Date: Fri, 03 Aug 2018 13:11:38 +0000
+Message-ID: <44067.rc207539270@nixpkgs.nixlore.dev>
+In-Reply-To: <44067.rc206849521@nixpkgs.nixlore.dev>
+References: <44067@nixpkgs.nixlore.dev> <44067.rc206849521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44067#discussion_r207539270
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30b3f277b6854b18f6dc06e39e66b638bf945efd.
+> diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+> @@ -24,7 +24,9 @@ let
+>        sed -i "s/${pname})/.${pname}-wrapped)/" $out/bin/${pname}
+>        # sed -i "s/'${pname}'/'.${pname}-wrapped'/" $out/bin/${pname}
+>        wrapProgram $out/bin/${pname} \
+> -        --prefix "PATH" : "${gvfs}/bin"
+> +        --prefix "PATH" : "${gvfs}/bin" \
+> +        --suffix "XDG_DATA_DIRS" : "${gtk3}/share/gsettings-schemas/${gtk3.name}/";
+
+it takes the same arguments as `wrapProgram`.
