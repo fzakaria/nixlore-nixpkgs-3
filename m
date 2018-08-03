@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NFS tests are broken
-Date: Fri, 03 Aug 2018 19:14:53 +0000
-Message-ID: <43473.c410349997@nixpkgs.nixlore.dev>
+Date: Fri, 03 Aug 2018 21:53:09 +0000
+Message-ID: <43473.c410385824@nixpkgs.nixlore.dev>
 In-Reply-To: <43473@nixpkgs.nixlore.dev>
 References: <43473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-410349997
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-410385824
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is presumably fixed in commit "ext4: fix check to prevent initializing reserved inodes" which should be in 4.17.12, 4.14.60, and 4.9.117.
+I tested locally both tests before 4.14.60 and after (on 18.03), and the results support that.
