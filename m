@@ -1,27 +1,15 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba: allow dummy conf file to be overridden
-Date: Fri, 03 Aug 2018 06:10:48 +0000
-Message-ID: <44238.rc207449030@nixpkgs.nixlore.dev>
-In-Reply-To: <44238.rc207391385@nixpkgs.nixlore.dev>
-References: <44238@nixpkgs.nixlore.dev> <44238.rc207391385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bukubrow: Init at 2.4.0
+Date: Fri, 03 Aug 2018 06:19:31 +0000
+Message-ID: <44245.c410156410@nixpkgs.nixlore.dev>
+In-Reply-To: <44245@nixpkgs.nixlore.dev>
+References: <44245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44238#discussion_r207449030
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44245#issuecomment-410156410
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-> @@ -214,12 +214,9 @@ in
-> [...]
-> -          { source =
-> -              if cfg.enable then configFile
-> -              else pkgs.writeText "smb-dummy.conf" "# Samba is disabled.";
-> -            target = "samba/smb.conf";
-> -          };
-> +        environment.etc."samba/smb.conf".source =
-> +          if cfg.enable then configFile
-> +          else mkOptionDefault (pkgs.writeText "smb-dummy.conf" "# Samba is disabled.");
-
-See #31860 for reference.
+is there any example on how to enable it for firefox ? couldn't find on wiki and this doesn't appear as options in configuration.nix
