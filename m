@@ -1,34 +1,69 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scriptaculous: Init at 1.9.0
-Date: Fri, 03 Aug 2018 21:35:39 +0000
-Message-ID: <44429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scriptaculous: Init at 1.9.0
+Date: Fri, 03 Aug 2018 21:35:40 +0000
+Message-ID: <44429.patch.019eece0b970@nixpkgs.nixlore.dev>
+In-Reply-To: <44429@nixpkgs.nixlore.dev>
+References: <44429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44429/commits/019eece0b9701d4e09e6fcbbc5f7f61591236146
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm currently packaging [FusionDirectory](https://www.fusiondirectory.org/), and this is a dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/scriptaculous/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/scriptaculous/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44429
-base-commit: 32bda9a1129bf71757bcf710cbaa2d64380aa5c6
+diff --git a/pkgs/development/libraries/scriptaculous/default.nix b/pkgs/development/libraries/scriptaculous/default.nix
+new file mode 100644
+index 000000000000..ba291dc97ff2
+--- /dev/null
++++ b/pkgs/development/libraries/scriptaculous/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, unzip, ... }: stdenv.mkDerivation rec {
++  name = "scriptaculous-${version}";
++  version = "1.9.0";
++
++  src = fetchurl {
++    url = "https://script.aculo.us/dist/scriptaculous-js-${version}.zip";
++    sha256 = "1xpnk3cq8n07lxd69k5jxh48s21zh41ihq10z4a6lcnk238rp8qz";
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  installPhase = ''
++    mkdir $out
++    cp src/*.js $out
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A set of JavaScript libraries to enhance the user interface of web sites";
++    longDescription = ''
++      script.aculo.us provides you with
++      easy-to-use, cross-browser user
++      interface JavaScript libraries to make
++      your web sites and web applications fly.
++    '';
++    homepage = https://script.aculo.us/;
++    downloadPage = https://script.aculo.us/dist/;
++    license = licenses.mit;
++    maintainers = with maintainers; [ das_j ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc1ecf53ab6d..cafc4c12ddbc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5050,6 +5050,8 @@ with pkgs;
+ 
+   scfbuild = python2.pkgs.callPackage ../tools/misc/scfbuild { };
+ 
++  scriptaculous = callPackage ../development/libraries/scriptaculous { };
++
+   scrot = callPackage ../tools/graphics/scrot { };
+ 
+   scrypt = callPackage ../tools/security/scrypt { };
