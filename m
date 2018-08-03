@@ -1,19 +1,27 @@
 From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix vlan interface bring up on boot
-Date: Fri, 03 Aug 2018 06:21:23 +0000
-Message-ID: <44347.c410156706@nixpkgs.nixlore.dev>
-In-Reply-To: <44347@nixpkgs.nixlore.dev>
-References: <44347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
+Date: Fri, 03 Aug 2018 06:24:49 +0000
+Message-ID: <44292.rc207450976@nixpkgs.nixlore.dev>
+In-Reply-To: <44292.patch.9321785bab48@nixpkgs.nixlore.dev>
+References: <44292@nixpkgs.nixlore.dev> <44292.patch.9321785bab48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44347#issuecomment-410156706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#discussion_r207450976
 X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hack doesn't even explain why it's doing what it is doing in a comment in the source code. As such anyone who ever wants to implement a better method can only break everything else or hunt down GitHub (if that still is being used by the time someone gets around to implementing this). 
+> diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +    if [[ $RES != 404* ]]; then
+> +        echo $RES
+> +    fi
+> +}
+> +
+> +function get_ver() {
+> +    fetch "https://raw.githubusercontent.com/$1/$2/master/package.json" | jq '.version' | tr -d '"'
 
-Just because the code is bad doesn't mean we need to make it worse. 
-
-I am not a code owner, but that's how I -- as one of its users -- think about it.
+`jq '.version' | tr -d '"'` -> `jq -r .version`
