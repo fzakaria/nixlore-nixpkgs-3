@@ -1,23 +1,37 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: add patch file to the repo
-Date: Fri, 03 Aug 2018 13:40:35 +0000
-Message-ID: <44396.rc207547326@nixpkgs.nixlore.dev>
-In-Reply-To: <44396.rc207545717@nixpkgs.nixlore.dev>
-References: <44396@nixpkgs.nixlore.dev> <44396.rc207545717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdf-redact-tools: explicitly use python2Packages
+Date: Fri, 03 Aug 2018 13:42:05 +0000
+Message-ID: <44400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44396#discussion_r207547326
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44400
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/bazaar/default.nix b/pkgs/applications/version-management/bazaar/default.nix
-> @@ -21,11 +20,7 @@ python2Packages.buildPythonApplication rec {
->    patches = [
->      # Bazaar can't find the certificates alone
->      ./add_certificates.patch
-> -    (fetchpatch {
-> -      url = "https://bazaar.launchpad.net/~brz/brz/trunk/revision/6754";
+Python2-only syntax, e.g. print without paratheses, is used in the pdf-redact-tools script.
 
-Ah, it looks like @Izorkin did that in master. I guess we can just carry it over then, but in general I'd treat embedding literal patches in the repo as a last resort
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/18185
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @leenaars
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44400
+base-commit: cb691b987fc51763733b3817588f148073d43052
