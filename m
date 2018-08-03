@@ -1,28 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update: easyjson, hydron, meguca, nodePackages: meguca; Improve: quicktemplate
-Date: Fri, 03 Aug 2018 14:43:43 +0000
-Message-ID: <43792.rc207567741@nixpkgs.nixlore.dev>
-In-Reply-To: <43792.rc207562944@nixpkgs.nixlore.dev>
-References: <43792@nixpkgs.nixlore.dev> <43792.rc207562944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cplex: init at 12.8
+Date: Fri, 03 Aug 2018 14:43:46 +0000
+Message-ID: <44029.rc207567754@nixpkgs.nixlore.dev>
+In-Reply-To: <44029.patch.7aa1e37b2e64@nixpkgs.nixlore.dev>
+References: <44029@nixpkgs.nixlore.dev> <44029.patch.7aa1e37b2e64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43792#discussion_r207567741
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44029#discussion_r207567754
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/hydron.nix b/nixos/modules/services/web-servers/hydron.nix
-> @@ -43,9 +44,24 @@ in with lib; {
+> diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
+> @@ -0,0 +1,75 @@
 > [...]
-> +          "connection": "user=hydron password='' + cfg.password + " " + ''dbname=hydron sslmode=disable"
-> +      '' + "}";
-> +      
-> +      defaultText = ''
-> +        {
-> +          "driver": "postgres",
-> +          "connection": "user=hydron password='' + cfg.password + " " + ''dbname=hydron sslmode=disable"
-> +      '' + "}";
+> +        This nix expression requires that the cplex installer is already
+> +        downloaded to your machine. Get it from IBM and override the
+> +        releasePath attribute to point to the location of the file. 
+> +      ''
+> +    else
+> +      releasePath;
+> +
+> +  nativeBuildInputs = [ coreutils makeWrapper ];
 
-db_conf.json is a json string, so I'd rather just put the string directly, and we avoid a lot of cruft this way.
-The weird quotes are just to make it look pretty on-disk, since for some reason the last `}` keeps it's tabbing and doesn't strip white space.
+Pretty sure coreutils are present by default, no need to add them here
