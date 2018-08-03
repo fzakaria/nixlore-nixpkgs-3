@@ -1,66 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python.pkgs.keras-applications: init at 1.0.4
-Date: Fri, 03 Aug 2018 09:48:34 +0000
-Message-ID: <44390.patch.148f0746ab7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python.pkgs.Keras: 2.2.0 -> 2.2.2
+Date: Fri, 03 Aug 2018 09:48:35 +0000
+Message-ID: <44390.patch.0f8185e3fcec@nixpkgs.nixlore.dev>
 In-Reply-To: <44390@nixpkgs.nixlore.dev>
 References: <44390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44390/commits/148f0746ab7f1481db5307e8bbad85f282c26b61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44390/commits/0f8185e3fcec403b30fdc07e0a28bf6f2408a079
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../keras-applications/default.nix            | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/keras-applications/default.nix
+ pkgs/development/python-modules/keras/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keras-applications/default.nix b/pkgs/development/python-modules/keras-applications/default.nix
-new file mode 100644
-index 000000000000..e06a0b75b504
---- /dev/null
-+++ b/pkgs/development/python-modules/keras-applications/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchPypi, numpy, h5py }:
-+
-+buildPythonPackage rec {
-+  pname = "Keras_Applications";
-+  version = "1.0.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "8c95300328630ae74fb0828b6fa38269a25c0228a02f1e5181753bfd48961f49";
-+  };
-+
-+  # Cyclic dependency: keras-applications requires keras, which requires keras-applications
-+  postPatch = ''
-+    sed -i "s/keras>=[^']*//" setup.py
-+  '';
-+
-+  # No tests in PyPI tarball
-+  doCheck = false;
-+
-+  propagatedBuildInputs = [ numpy h5py ];
-+
-+  meta = with lib; {
-+    description = "Reference implementations of popular deep learning models";
-+    homepage = https://github.com/keras-team/keras-applications;
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9d7a392c0685..8ef327ee4425 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17082,6 +17082,8 @@ EOF
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index 3b221238f3af..ea699c9c04a9 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -1,15 +1,16 @@
+ { stdenv, buildPythonPackage, fetchPypi
+ , pytest, pytestcov, pytestpep8, pytest_xdist
+ , six, numpy, scipy, pyyaml, h5py
++, keras-applications, keras-preprocessing
+ }:
  
-   Keras = callPackage ../development/python-modules/keras { };
+ buildPythonPackage rec {
+   pname = "Keras";
+-  version = "2.2.0";
++  version = "2.2.2";
  
-+  keras-applications = callPackage ../development/python-modules/keras-applications { };
-+
-   keras-preprocessing = callPackage ../development/python-modules/keras-preprocessing { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5b8499d157af217f1a5ee33589e774127ebc3e266c833c22cb5afbb0ed1734bf";
++    sha256 = "468d98da104ec5c3dbb10c2ef6bb345ab154f6ca2d722d4c250ef4d6105de17a";
+   };
  
-   Lasagne = buildPythonPackage rec {
+   checkInputs = [
+@@ -21,6 +22,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     six pyyaml numpy scipy h5py
++    keras-applications keras-preprocessing
+   ];
+ 
+   # Couldn't get tests working
