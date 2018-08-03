@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluez: use python3
-Date: Fri, 03 Aug 2018 13:43:18 +0000
-Message-ID: <44398.c410258242@nixpkgs.nixlore.dev>
-In-Reply-To: <44398@nixpkgs.nixlore.dev>
-References: <44398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazaar: add patch file to the repo
+Date: Fri, 03 Aug 2018 13:43:25 +0000
+Message-ID: <44396.rc207548073@nixpkgs.nixlore.dev>
+In-Reply-To: <44396.rc207545717@nixpkgs.nixlore.dev>
+References: <44396@nixpkgs.nixlore.dev> <44396.rc207545717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44398#issuecomment-410258242
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44396#discussion_r207548073
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44398&attempt_id=64ca0590-0987-4cb5-bf5f-ed7b4fb7a784)
+> diff --git a/pkgs/applications/version-management/bazaar/default.nix b/pkgs/applications/version-management/bazaar/default.nix
+> @@ -21,11 +20,7 @@ python2Packages.buildPythonApplication rec {
+>    patches = [
+>      # Bazaar can't find the certificates alone
+>      ./add_certificates.patch
+> -    (fetchpatch {
+> -      url = "https://bazaar.launchpad.net/~brz/brz/trunk/revision/6754";
 
-Attempted: blueman
-
-Partial log (click to expand)
-```
-wrapping `/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5/bin/.blueman-browse-wrapped'...
-wrapping `/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5/bin/.blueman-assistant-wrapped'...
-wrapping `/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5/bin/.blueman-sendto-wrapped'...
-wrapping `/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5/bin/.blueman-services-wrapped'...
-wrapping `/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5/bin/.blueman-manager-wrapped'...
-wrapping `/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5/bin/.blueman-applet-wrapped'...
-wrapping `/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5/bin/.blueman-adapters-wrapped'...
-wrapping `/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5/libexec/.blueman-mechanism-wrapped'...
-wrapping `/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5/libexec/.blueman-rfcomm-watcher-wrapped'...
-/nix/store/zxi0b38vz6pcavmzxaln35qw8f6l105l-blueman-2.0.5
-```
+Another thought: if this could stay a FO derivation as `fetchpatch`, it wouldn't cause a giant rebuild 😄
