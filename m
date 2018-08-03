@@ -1,33 +1,59 @@
-From: "aswan89" <aswan89@users.noreply.github.com>
+From: "Andrew Swanson" <andrew@swanso.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Hangups 0.4.5
-Date: Fri, 03 Aug 2018 21:17:56 +0000
-Message-ID: <44425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.readlike: init at 0.1.2
+Date: Fri, 03 Aug 2018 21:17:57 +0000
+Message-ID: <44425.patch.d0f94db87270@nixpkgs.nixlore.dev>
+In-Reply-To: <44425@nixpkgs.nixlore.dev>
+References: <44425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44425/commits/d0f94db872706289d19fb937c1d298ead4f0bf98
 X-GitHub-Login: aswan89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds Google Hangouts terminal client to NixPkgs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/readlike/default.nix       | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/readlike/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44425
-base-commit: f0dba3f598ffa6083b18958002c8df91cc6b72c7
+diff --git a/pkgs/development/python-modules/readlike/default.nix b/pkgs/development/python-modules/readlike/default.nix
+new file mode 100644
+index 000000000000..52a48ef442fc
+--- /dev/null
++++ b/pkgs/development/python-modules/readlike/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi, python }:
++
++buildPythonPackage rec {
++  pname = "readlike";
++  version = "0.1.2";
++  
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "08645493a24eecbcad70a5ed7fbf1a3820ba5e57e9690297edc485c2992f66b2";
++  };
++
++  # no tests included in PyPi package
++  doCheck = false;
++
++  meta = {
++    description = "GNU Readline-like line editing module";
++    license = stdenv.lib.licenses.mit;
++    homepage = https://github.com/jangler/readlike;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6fc3a140eb81..4413b931bad5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11845,6 +11845,8 @@ in {
+ 
+   readme_renderer = callPackage ../development/python-modules/readme_renderer { };
+ 
++  readlike = callPackage ../development/python-modules/readlike { };
++
+   rivet = disabledIf isPy3k (toPythonModule (pkgs.rivet.override {
+     python2 = python;
+   }));
