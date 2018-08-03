@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MMA: use python3
-Date: Fri, 03 Aug 2018 16:00:50 +0000
-Message-ID: <44407.c410298834@nixpkgs.nixlore.dev>
-In-Reply-To: <44407@nixpkgs.nixlore.dev>
-References: <44407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazaar: add patch file to the repo
+Date: Fri, 03 Aug 2018 16:01:34 +0000
+Message-ID: <44396.c410299039@nixpkgs.nixlore.dev>
+In-Reply-To: <44396@nixpkgs.nixlore.dev>
+References: <44396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44407#issuecomment-410298834
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44396#issuecomment-410299039
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44407&attempt_id=11e9beb0-dad5-402c-a011-df6571f73453)
-
-Attempted: MMA
-
-Partial log (click to expand)
-```
-     Files processed: 225
-     Total number of grooves: 1622
-
-shrinking RPATHs of ELF executables and libraries in /nix/store/3hfld4s3jdpw3xk0iprzqhl19bpy2b0g-mma-16.06
-gzipping man pages under /nix/store/3hfld4s3jdpw3xk0iprzqhl19bpy2b0g-mma-16.06/share/man/
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3hfld4s3jdpw3xk0iprzqhl19bpy2b0g-mma-16.06/bin
-patching script interpreter paths in /nix/store/3hfld4s3jdpw3xk0iprzqhl19bpy2b0g-mma-16.06
-checking for references to /build in /nix/store/3hfld4s3jdpw3xk0iprzqhl19bpy2b0g-mma-16.06...
-/nix/store/3hfld4s3jdpw3xk0iprzqhl19bpy2b0g-mma-16.06
-```
+I screwed it up, fixed now in release-18.03: https://github.com/NixOS/nixpkgs/commit/8de1206d0c89f9753260e72652641c86963e3a5a
