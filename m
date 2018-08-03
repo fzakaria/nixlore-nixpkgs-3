@@ -1,15 +1,36 @@
-From: "mboes" <mboes@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: patch runfiles.bash to include defaultShellPath in PATH
-Date: Fri, 03 Aug 2018 17:52:41 +0000
-Message-ID: <44079.c410329014@nixpkgs.nixlore.dev>
-In-Reply-To: <44079@nixpkgs.nixlore.dev>
-References: <44079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awslogs: use python3Packages
+Date: Fri, 03 Aug 2018 17:55:15 +0000
+Message-ID: <44420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44079#issuecomment-410329014
-X-GitHub-Login: mboes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44420
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch no I think @kalbasit's fix is the right way forward. rules_typescript was just one example of something that was broken, but others will hit the same problem on other rule sets without this patch.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/18185
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @dbrock
+Note that this has not been tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44420
+base-commit: 0cd86e1e9d1df4e3c2bb7bffdc479ebcc252d9bb
