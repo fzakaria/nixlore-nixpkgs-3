@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-redact-tools: explicitly use python2Packages
-Date: Fri, 03 Aug 2018 13:54:33 +0000
-Message-ID: <44400.c410261252@nixpkgs.nixlore.dev>
-In-Reply-To: <44400@nixpkgs.nixlore.dev>
-References: <44400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doitlive: use python3Packages
+Date: Fri, 03 Aug 2018 13:55:27 +0000
+Message-ID: <44402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44400#issuecomment-410261252
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44402
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44400&attempt_id=ddbdc19c-6603-43d5-9698-1c6c52d60218)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/18185
 
-Attempted: pdf-redact-tools
+###### Things done
 
-Partial log (click to expand)
-```
-  /nix/store/kzvi64f41zi39w4mcx7jxyz1m16wmbl1-libheif-1.3.2
-  /nix/store/md3h8r4d624v5cpqjxgmr91sr7yc7amm-imagemagick-6.9.9-34-dev
-  /nix/store/p376i1hf34c1ik55mcncbzcczbwmnbva-libXt-1.1.5-dev
-copying path '/nix/store/9lzrvlfgcyiw2khh2192wa9xbkrxfnq4-imagemagick-6.9.9-34-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/p376i1hf34c1ik55mcncbzcczbwmnbva-libXt-1.1.5-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/kzvi64f41zi39w4mcx7jxyz1m16wmbl1-libheif-1.3.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/6fqba7gbkscrk0p14zimyqnza7mj54gm-perl-Image-ExifTool-11.01' from 'https://cache.nixos.org'...
-copying path '/nix/store/md3h8r4d624v5cpqjxgmr91sr7yc7amm-imagemagick-6.9.9-34-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/ixkh428ndimzdsm71ldva7dwf8nq2wx3-pdf-redact-tools-0.1.2' from 'https://cache.nixos.org'...
-/nix/store/ixkh428ndimzdsm71ldva7dwf8nq2wx3-pdf-redact-tools-0.1.2
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @mbode
+Not that this was not tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44402
+base-commit: cb691b987fc51763733b3817588f148073d43052
