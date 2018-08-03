@@ -1,17 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openvpn: enable pkcs11Support
-Date: Fri, 03 Aug 2018 08:16:04 +0000
-Message-ID: <44382.c410180729@nixpkgs.nixlore.dev>
-In-Reply-To: <44382@nixpkgs.nixlore.dev>
-References: <44382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/trivial: add assertMsg and assertMsgOneOf
+Date: Fri, 03 Aug 2018 08:21:00 +0000
+Message-ID: <44136.c410181923@nixpkgs.nixlore.dev>
+In-Reply-To: <44136@nixpkgs.nixlore.dev>
+References: <44136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44382#issuecomment-410180729
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136#issuecomment-410181923
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am pretty sure this was my mistake. The tooling could have helped against this human failure and I might open an issue about this in Nixops. 
-
-Thanks for the help.
+It would be good to start using it in nixpkgs, otherwise it will be removed by dead code elimination analysis.
