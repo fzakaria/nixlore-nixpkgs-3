@@ -1,21 +1,26 @@
-From: "mickours" <mickours@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update simgrid 3.19.1 -> 3.20 + parallel tests + enable darwin
-Date: Fri, 03 Aug 2018 13:17:40 +0000
-Message-ID: <42721.c410250101@nixpkgs.nixlore.dev>
-In-Reply-To: <42721@nixpkgs.nixlore.dev>
-References: <42721@nixpkgs.nixlore.dev>
+Subject: Re: [Package Request] Gradle (auto) completion
+Date: Fri, 03 Aug 2018 15:37:54 +0000
+Message-ID: <42799.c410292116@nixpkgs.nixlore.dev>
+In-Reply-To: <42799@nixpkgs.nixlore.dev>
+References: <42799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42721#issuecomment-410250101
-X-GitHub-Login: mickours
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42799#issuecomment-410292116
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I desagree because ``ctest -j 0`` is not understand by cmake so I need to compute the number of cores to get the intended behavior that is documented  in the manual  (https://nixos.org/nix/manual/#sec-common-options) 
+I'm fairly confused, are you sure that it's not caused by something else?
+I tested it with a VM from `nixpkgs` master and inside `gradle` and `./gradlew` work perfectly fine:
 
-> The value 0 means that the builder should use all available CPU cores in the system.
+```nix
+{
+  gradle = { pkgs, ... }: {
+    environment.systemPackages = with pkgs; [ gradle gradle-completion ];
+  };
+}
+```
 
-Also, If the ``enableParallelBuilding`` is disable I want it to be disabled for the tests too, which is not the case with the simple one-liner.
-
-By the way, this way of doing things is not coming from me, I get this implementation from here: https://github.com/NixOS/nixpkgs/blob/caccc40ad01c4159a5a627b17d3db12ac67fa252/pkgs/build-support/vm/default.nix#L218-L222
+What I suspect now is that it could be caused by your user profile. I'm not sure if `bash-completion` actually pulls completion scripts from `~/.nix-profile`. Would you mind checking this with a VM or by adding `gradle-completion` to `environment.systemPackages` in your `configuration.nix`?
