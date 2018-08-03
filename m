@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ams-lv2: use python3
-Date: Fri, 03 Aug 2018 16:31:43 +0000
-Message-ID: <44412.c410307363@nixpkgs.nixlore.dev>
-In-Reply-To: <44412@nixpkgs.nixlore.dev>
-References: <44412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3b: separate wrapper derivation to easily override cdrtools (e.g. with cdrkit)
+Date: Fri, 03 Aug 2018 16:31:50 +0000
+Message-ID: <44268.c410307401@nixpkgs.nixlore.dev>
+In-Reply-To: <44268@nixpkgs.nixlore.dev>
+References: <44268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44412#issuecomment-410307363
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44268#issuecomment-410307401
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44412&attempt_id=a7e3b340-8a44-437b-addc-c1d190569309)
+@coretemp That's interesting .. do you run cdrtools as root or at least with special capabilities (k3b as root, or cdrecord as setuid or modified with setcap)?
 
-Attempted: ams-lv2
+Given your observation, I see three possible scenarios here:
+* Run k3b with cdrtools installed with special capabilities: This seems to be the official way to do it, see http://cdrtools.sourceforge.net/private/man/cdrecord/cdrecord.1.html or https://negativo17.org/cdrtools/ .
+* Run k3b with cdrtools without any special privileges: this fails on my machine
+* Run k3b with cdrkit: works on my machine
 
-Partial log (click to expand)
-```
-shrinking /nix/store/ca1a26fsrwzvx4zmq3q6z9ajiaia8m70-ams-lv2-1.2.1/lib/lv2/ams.lv2/seq_8.so
-shrinking /nix/store/ca1a26fsrwzvx4zmq3q6z9ajiaia8m70-ams-lv2-1.2.1/lib/lv2/ams.lv2/seq_12.so
-shrinking /nix/store/ca1a26fsrwzvx4zmq3q6z9ajiaia8m70-ams-lv2-1.2.1/lib/lv2/ams.lv2/mixer_4ch.so
-shrinking /nix/store/ca1a26fsrwzvx4zmq3q6z9ajiaia8m70-ams-lv2-1.2.1/lib/lv2/ams.lv2/lfo2_tempo_gui.so
-shrinking /nix/store/ca1a26fsrwzvx4zmq3q6z9ajiaia8m70-ams-lv2-1.2.1/lib/lv2/ams.lv2/vcenvii.so
-shrinking /nix/store/ca1a26fsrwzvx4zmq3q6z9ajiaia8m70-ams-lv2-1.2.1/lib/lv2/ams.lv2/lfo.so
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ca1a26fsrwzvx4zmq3q6z9ajiaia8m70-ams-lv2-1.2.1/lib
-patching script interpreter paths in /nix/store/ca1a26fsrwzvx4zmq3q6z9ajiaia8m70-ams-lv2-1.2.1
-checking for references to /build in /nix/store/ca1a26fsrwzvx4zmq3q6z9ajiaia8m70-ams-lv2-1.2.1...
-```
+I hesitate to add both cdrtools and cdrkit to the PATH: k3b lets the user decide which to use, but it stores this choice as an absolute path (/nix/store/123abc..-cdrtools/bin/cdrecord) in its configuration file. Therefore I expect k3b to get confused if those paths change due to an update.
+
+I'm wondering if it makes sense to create three k3b derivations for the scenarios above, or one without a wrapper that can easily be extended with a wrapper containing cdrtools or cdrkit or maybe nothing so that k3b finds wrappers in /run/wrappers/bin . Would that be a good idea?
