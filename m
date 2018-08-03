@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia Driver Failure on GeForce GTX 1050 Ti
-Date: Fri, 03 Aug 2018 14:56:52 +0000
-Message-ID: <44284.c410279586@nixpkgs.nixlore.dev>
-In-Reply-To: <44284@nixpkgs.nixlore.dev>
-References: <44284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadence: init at 0.9.0
+Date: Fri, 03 Aug 2018 14:59:39 +0000
+Message-ID: <44281.r143216849@nixpkgs.nixlore.dev>
+In-Reply-To: <44281@nixpkgs.nixlore.dev>
+References: <44281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44284#issuecomment-410279586
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44281#pullrequestreview-143216849
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-env -f /home/[my name]/nixpkgs -iA [package]` would use the local nixpkgs but since the only change you did to your nixpkgs is merging the PR, it really wouldn't matter whether or not you used `-f` since the PR didn't add any new packages that should be useful to your needs. If you want to be consistent just alias `nix-env` and `nixos-rebuild` to `nix-env -f /home/[my name]/nixpkgs` and `nixos-rebuild -I nixpkgs=/home/[my name]/nixpkgs`. Though upgrading will need you to manually rebase the local repository.
+Please modify according to nixpkgs [conventions for qt applications](https://nixos.org/nixpkgs/manual/#ssec-qt-applications).
