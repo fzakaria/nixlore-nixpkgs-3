@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: make systemd create /run directory for us
-Date: Fri, 03 Aug 2018 12:29:21 +0000
-Message-ID: <44392.c410238655@nixpkgs.nixlore.dev>
-In-Reply-To: <44392@nixpkgs.nixlore.dev>
-References: <44392@nixpkgs.nixlore.dev>
+Subject: Re: Prune unused/unneeded/old versions of llvm
+Date: Fri, 03 Aug 2018 12:31:31 +0000
+Message-ID: <44372.c410239139@nixpkgs.nixlore.dev>
+In-Reply-To: <44372@nixpkgs.nixlore.dev>
+References: <44372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44392#issuecomment-410238655
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44372#issuecomment-410239139
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about using `systemd.tmpfiles.rules` for more declarative approach?
+So... we delete all unreferenced versions (after some time) and then see if someone minds?  Is there some other way to find which are likely to be useful?
