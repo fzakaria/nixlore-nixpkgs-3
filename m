@@ -1,39 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adb-sync: use python3
-Date: Fri, 03 Aug 2018 15:38:33 +0000
-Message-ID: <44409.patch.2c7977650054@nixpkgs.nixlore.dev>
-In-Reply-To: <44409@nixpkgs.nixlore.dev>
-References: <44409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] EmptyEpsilon: use python3
+Date: Fri, 03 Aug 2018 15:40:27 +0000
+Message-ID: <44405.c410292858@nixpkgs.nixlore.dev>
+In-Reply-To: <44405@nixpkgs.nixlore.dev>
+References: <44405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44409/commits/2c79776500545aa6ae81d2bde60fc3f244b3e188
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44405#issuecomment-410292858
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/google/adb-sync/pull/2#commitcomment-11399661,
-it should work with python2 and python3. Using python3 is prefered in nixpkgs.
----
- pkgs/development/mobile/adb-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44405&attempt_id=cbd7f56c-c1a0-46be-b4ee-5f4a877ca13b)
 
-diff --git a/pkgs/development/mobile/adb-sync/default.nix b/pkgs/development/mobile/adb-sync/default.nix
-index 68f7e6c49cec..ee6ff3cecd59 100644
---- a/pkgs/development/mobile/adb-sync/default.nix
-+++ b/pkgs/development/mobile/adb-sync/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, python, androidsdk, makeWrapper }:
-+{ stdenv, fetchgit, python3, androidsdk, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   name = "adb-sync-${version}";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1y016bjky5sn58v91jyqfz7vw8qfqnfhb9s9jd32k8y29hy5vy4d";
-   };
- 
--  buildInputs = [ python androidsdk makeWrapper ];
-+  buildInputs = [ python3 androidsdk makeWrapper ];
- 
-   phases = "installPhase";
- 
+Attempted: EmptyEpsilon
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/yjar1jr63spf4z0wa5liwxx8cqx51hy0-empty-epsilon-2018.02.15/bin/EmptyEpsilon
+-- Installing: /nix/store/yjar1jr63spf4z0wa5liwxx8cqx51hy0-empty-epsilon-2018.02.15/./script_reference.html
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/yjar1jr63spf4z0wa5liwxx8cqx51hy0-empty-epsilon-2018.02.15
+shrinking /nix/store/yjar1jr63spf4z0wa5liwxx8cqx51hy0-empty-epsilon-2018.02.15/bin/EmptyEpsilon
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yjar1jr63spf4z0wa5liwxx8cqx51hy0-empty-epsilon-2018.02.15/bin
+patching script interpreter paths in /nix/store/yjar1jr63spf4z0wa5liwxx8cqx51hy0-empty-epsilon-2018.02.15
+checking for references to /build in /nix/store/yjar1jr63spf4z0wa5liwxx8cqx51hy0-empty-epsilon-2018.02.15...
+/nix/store/yjar1jr63spf4z0wa5liwxx8cqx51hy0-empty-epsilon-2018.02.15
+```
