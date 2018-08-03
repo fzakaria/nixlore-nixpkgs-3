@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pius: introduce perl as buildInput
-Date: Fri, 03 Aug 2018 17:06:40 +0000
-Message-ID: <44415.merged.1533316000@nixpkgs.nixlore.dev>
-In-Reply-To: <44415@nixpkgs.nixlore.dev>
-References: <44415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix darwin build on hydra
+Date: Fri, 03 Aug 2018 17:07:06 +0000
+Message-ID: <44181.c410316956@nixpkgs.nixlore.dev>
+In-Reply-To: <44181@nixpkgs.nixlore.dev>
+References: <44181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44415
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44181#issuecomment-410316956
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 4dbf327d924d454a931c93da3eb4c6e8a13935a2.
+> What kind of test? Doesn't the darwin build cover testing this?
+
+Ah, I mean some test that runs a simple build with bazel to check if it actually runs, not just builds.
