@@ -1,22 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
-Date: Fri, 03 Aug 2018 19:17:20 +0000
-Message-ID: <44083.c410350595@nixpkgs.nixlore.dev>
+Date: Fri, 03 Aug 2018 19:17:59 +0000
+Message-ID: <44083.c410350751@nixpkgs.nixlore.dev>
 In-Reply-To: <44083@nixpkgs.nixlore.dev>
 References: <44083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#issuecomment-410350595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#issuecomment-410350751
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44083&attempt_id=8206daf1-6698-4fbb-86c2-f9ad942569ea)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44083&attempt_id=94477387-9307-406f-a65e-6e97279b4072)
 
 Attempted: pkgsCross.raspberryPi.postgresql
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: retroactively...
 
 Partial log (click to expand)
 ```
