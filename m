@@ -1,39 +1,62 @@
-From: "mstarzyk" <mstarzyk@users.noreply.github.com>
+From: "Maciek Starzyk" <mstarzyk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obnam: removed
-Date: Fri, 03 Aug 2018 19:01:46 +0000
-Message-ID: <44422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obnam: removed
+Date: Fri, 03 Aug 2018 19:01:47 +0000
+Message-ID: <44422.patch.8bb5c76365c3@nixpkgs.nixlore.dev>
+In-Reply-To: <44422@nixpkgs.nixlore.dev>
+References: <44422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44422/commits/8bb5c76365c3178c77980ffe7e1e5edb35d2f8d7
 X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Obnam has been retired for a year. See: https://obnam.org/
-
-> NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE!
->
-> The Obnam project is retired. See https://blog.liw.fi/posts/2017/08/13/retiring_obnam/ for more information. Please use another backup solution instead.
->
-> NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE! NOTE!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/obnam/default.nix | 23 -----------------------
+ pkgs/top-level/all-packages.nix     |  2 --
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/tools/backup/obnam/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44422
-base-commit: ce4e1a15bc3fa0179eac7d654be8830a27ed7ea8
+diff --git a/pkgs/tools/backup/obnam/default.nix b/pkgs/tools/backup/obnam/default.nix
+deleted file mode 100644
+index 5e1d1ab30687..000000000000
+--- a/pkgs/tools/backup/obnam/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ stdenv, fetchurl, pythonPackages, attr }:
+-
+-pythonPackages.buildPythonApplication rec {
+-  name = "obnam-${version}";
+-  version = "1.22";
+-
+-  src = fetchurl rec {
+-    url = "http://code.liw.fi/debian/pool/main/o/obnam/obnam_${version}.orig.tar.xz";
+-    sha256 = "0z3absbcpdk8zmmi6n3vwmwyv0pnzy7lp1rcsymb292p04alcn3x";
+-  };
+-
+-  buildInputs = [ pythonPackages.sphinx attr ];
+-  propagatedBuildInputs = with pythonPackages; [ pycrypto paramiko tracing ttystatus cliapp larch pyyaml fuse ];
+-
+-  doCheck = false;
+-
+-  meta = {
+-    homepage = http://obnam.org;
+-    description = "Backup program supporting deduplication, compression and encryption";
+-    maintainers = [ stdenv.lib.maintainers.rickynils ];
+-    platforms = stdenv.lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b6afdce4be4..3cc8560ba60a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4270,8 +4270,6 @@ with pkgs;
+ 
+   objconv = callPackage ../development/tools/misc/objconv {};
+ 
+-  obnam = callPackage ../tools/backup/obnam { };
+-
+   odpdown = callPackage ../tools/typesetting/odpdown { };
+ 
+   odpic = callPackage ../development/libraries/odpic { };
