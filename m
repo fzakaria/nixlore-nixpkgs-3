@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] elasticsearch: use 6.x as default version, remove unsupported releases
-Date: Fri, 03 Aug 2018 11:53:19 +0000
-Message-ID: <44389.c410231026@nixpkgs.nixlore.dev>
-In-Reply-To: <44389@nixpkgs.nixlore.dev>
-References: <44389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] documentation: change git:// links to https://
+Date: Fri, 03 Aug 2018 12:26:46 +0000
+Message-ID: <44395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389#issuecomment-410231026
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44395
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44389&attempt_id=d647837c-004c-40b9-b72b-60fad7b49912)
+###### Motivation for this change
 
-Attempted: tests.elk.ELK-5
+The server is not verified over the git:// transfer protocol. If you
+clone a repository over git://, you should check if the latest commit's
+hash is correct.
 
-Partial log (click to expand)
-```
-one: exit status 1
-syncing
-one: running command: sync
-one: exit status 0
-test script finished in 79.98s
-cleaning up
-killing one (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/h9isl5ilmffz9357hjkj0m8fp40kd30j-vm-test-run-ELK-5
-```
+On the other hand, https:// will always verify the server automatically,
+using certificate authorities.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44395
+base-commit: f735d6a38d7b30bec586cef0138e4a77e286fb36
