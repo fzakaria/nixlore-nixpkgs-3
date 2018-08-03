@@ -1,27 +1,31 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certmgr: init at 1.6.1
-Date: Fri, 03 Aug 2018 15:24:53 +0000
-Message-ID: <44406.rc207581237@nixpkgs.nixlore.dev>
-In-Reply-To: <44406.rc207580118@nixpkgs.nixlore.dev>
-References: <44406@nixpkgs.nixlore.dev> <44406.rc207580118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] MMA: use python3
+Date: Fri, 03 Aug 2018 15:25:10 +0000
+Message-ID: <44407.c410288269@nixpkgs.nixlore.dev>
+In-Reply-To: <44407@nixpkgs.nixlore.dev>
+References: <44407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44406#discussion_r207581237
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44407#issuecomment-410288269
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/certmgr/default.nix b/pkgs/tools/security/certmgr/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +buildGoPackage rec {
-> +  version = "1.6.1";
-> +  name = "certmgr-${version}";
-> +
-> +  goPackagePath = "github.com/cloudflare/certmgr/";
-> +
-> +  nativeBuildInputs = [ ];
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44407&attempt_id=dfe6d765-f48d-475e-9691-9708adfec2c2)
 
-Of course. Though I already did that. Apparently not.. Removed now :)
+Attempted: MMA
+
+Partial log (click to expand)
+```
+     Files processed: 225
+     Total number of grooves: 1622
+
+shrinking RPATHs of ELF executables and libraries in /nix/store/m96bfmnz7dm1v0z07yk3wq5z9lsr5kzn-mma-16.06
+gzipping man pages under /nix/store/m96bfmnz7dm1v0z07yk3wq5z9lsr5kzn-mma-16.06/share/man/
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/m96bfmnz7dm1v0z07yk3wq5z9lsr5kzn-mma-16.06/bin
+patching script interpreter paths in /nix/store/m96bfmnz7dm1v0z07yk3wq5z9lsr5kzn-mma-16.06
+checking for references to /build in /nix/store/m96bfmnz7dm1v0z07yk3wq5z9lsr5kzn-mma-16.06...
+/nix/store/m96bfmnz7dm1v0z07yk3wq5z9lsr5kzn-mma-16.06
+```
