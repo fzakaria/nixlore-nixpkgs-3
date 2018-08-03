@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] terraform: update providers
-Date: Fri, 03 Aug 2018 23:13:28 +0000
-Message-ID: <44430.c410398739@nixpkgs.nixlore.dev>
+Date: Fri, 03 Aug 2018 23:15:04 +0000
+Message-ID: <44430.c410398966@nixpkgs.nixlore.dev>
 In-Reply-To: <44430@nixpkgs.nixlore.dev>
 References: <44430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44430#issuecomment-410398739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44430#issuecomment-410398966
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44430&attempt_id=b38642fb-a190-4f11-aa68-53464c16caa4)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44430&attempt_id=b07b7d0f-4c77-4835-961e-4853b84c7f82)
 
-Attempted: terraform
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: terraform-provider-libvirt
+Attempted: terraform, terraform-provider-libvirt
 
 Partial log (click to expand)
 ```
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-/nix/store/q20hs348cl1nx2vlj3dbkq0mf40bcrrg-terraform-0.11.7-bin
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/fsr9w3l9dcmfns5j97cd6wszh4mm07cq-terraform-provider-libvirt-0.4-bin
+shrinking /nix/store/fsr9w3l9dcmfns5j97cd6wszh4mm07cq-terraform-provider-libvirt-0.4-bin/bin/terraform-provider-libvirt
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fsr9w3l9dcmfns5j97cd6wszh4mm07cq-terraform-provider-libvirt-0.4-bin/bin
+patching script interpreter paths in /nix/store/fsr9w3l9dcmfns5j97cd6wszh4mm07cq-terraform-provider-libvirt-0.4-bin
+checking for references to /build in /nix/store/fsr9w3l9dcmfns5j97cd6wszh4mm07cq-terraform-provider-libvirt-0.4-bin...
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+/nix/store/rwxz82n1b2jvqyv1x827kpzrxiw4fk75-terraform-0.11.7-bin
+/nix/store/fsr9w3l9dcmfns5j97cd6wszh4mm07cq-terraform-provider-libvirt-0.4-bin
 ```
