@@ -1,36 +1,86 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphite: make systemd create /run directory for us
-Date: Fri, 03 Aug 2018 11:03:26 +0000
-Message-ID: <44392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphite: make systemd create /run directory for us
+Date: Fri, 03 Aug 2018 11:03:27 +0000
+Message-ID: <44392.patch.069a34a96856@nixpkgs.nixlore.dev>
+In-Reply-To: <44392@nixpkgs.nixlore.dev>
+References: <44392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44392/commits/069a34a9685661bc7438304333e5e9ae993de4e6
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Part of https://github.com/NixOS/nixpkgs/issues/41092.
-
-@peterhoeg I tested your commit and it seems to work fine. If you approve the PR I'll merge it in.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../modules/services/monitoring/graphite.nix  | 20 ++++++-------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44392
-base-commit: da53c1248ba3c56d0ee67d8ab1d0849f9453bbb5
+diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
+index cdfd746bc5a3..cdc98b407e90 100644
+--- a/nixos/modules/services/monitoring/graphite.nix
++++ b/nixos/modules/services/monitoring/graphite.nix
+@@ -57,12 +57,6 @@ let
+     --nodaemon --syslog --prefix=${name} --pidfile /run/${name}/${name}.pid ${name}
+   '';
+ 
+-  mkPidFileDir = name: ''
+-    mkdir -p /run/${name}
+-    chmod 0700 /run/${name}
+-    chown -R graphite:graphite /run/${name}
+-  '';
+-
+   carbonEnv = {
+     PYTHONPATH = let
+       cenv = pkgs.python.buildEnv.override {
+@@ -412,18 +406,16 @@ in {
+         after = [ "network.target" ];
+         environment = carbonEnv;
+         serviceConfig = {
++          RuntimeDirectory = name;
+           ExecStart = "${pkgs.pythonPackages.twisted}/bin/twistd ${carbonOpts name}";
+           User = "graphite";
+           Group = "graphite";
+           PermissionsStartOnly = true;
+           PIDFile="/run/${name}/${name}.pid";
+         };
+-        preStart = mkPidFileDir name + ''
+-
+-          mkdir -p ${cfg.dataDir}/whisper
+-          chmod 0700 ${cfg.dataDir}/whisper
+-          chown graphite:graphite ${cfg.dataDir}
+-          chown graphite:graphite ${cfg.dataDir}/whisper
++        preStart = ''
++          install -dm0700 -o graphite -g graphite ${cfg.dataDir}
++          install -dm0700 -o graphite -g graphite ${cfg.dataDir}/whisper
+         '';
+       };
+     })
+@@ -436,12 +428,12 @@ in {
+         after = [ "network.target" ];
+         environment = carbonEnv;
+         serviceConfig = {
++          RuntimeDirectory = name;
+           ExecStart = "${pkgs.pythonPackages.twisted}/bin/twistd ${carbonOpts name}";
+           User = "graphite";
+           Group = "graphite";
+           PIDFile="/run/${name}/${name}.pid";
+         };
+-        preStart = mkPidFileDir name;
+       };
+     })
+ 
+@@ -452,12 +444,12 @@ in {
+         after = [ "network.target" ];
+         environment = carbonEnv;
+         serviceConfig = {
++          RuntimeDirectory = name;
+           ExecStart = "${pkgs.pythonPackages.twisted}/bin/twistd ${carbonOpts name}";
+           User = "graphite";
+           Group = "graphite";
+           PIDFile="/run/${name}/${name}.pid";
+         };
+-        preStart = mkPidFileDir name;
+       };
+     })
+ 
