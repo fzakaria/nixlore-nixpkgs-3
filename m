@@ -1,35 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bashplotlib: use python3Packages
-Date: Fri, 03 Aug 2018 14:04:33 +0000
-Message-ID: <44403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bashplotlib: use python3Packages
+Date: Fri, 03 Aug 2018 14:04:34 +0000
+Message-ID: <44403.patch.c5fb1d70ca53@nixpkgs.nixlore.dev>
+In-Reply-To: <44403@nixpkgs.nixlore.dev>
+References: <44403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44403/commits/c5fb1d70ca53935fa69dd10cd18a920a362a138c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/18185
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/bashplotlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-cc @dtzWill
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44403
-base-commit: cb691b987fc51763733b3817588f148073d43052
+diff --git a/pkgs/tools/misc/bashplotlib/default.nix b/pkgs/tools/misc/bashplotlib/default.nix
+index 2757f5f3e215..c334ee77634c 100644
+--- a/pkgs/tools/misc/bashplotlib/default.nix
++++ b/pkgs/tools/misc/bashplotlib/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, pythonPackages, fetchFromGitHub }:
++{ stdenv, python3Packages, fetchFromGitHub }:
+ 
+-pythonPackages.buildPythonApplication rec {
+-  pname = "bashplotlib-${version}";
++python3Packages.buildPythonApplication rec {
++  pname = "bashplotlib";
+   version = "2017-10-11";
+ 
+   src = fetchFromGitHub {
