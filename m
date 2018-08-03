@@ -1,15 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] run-scaled: init at 2018-06-03
-Date: Fri, 03 Aug 2018 15:07:12 +0000
-Message-ID: <44385.c410282893@nixpkgs.nixlore.dev>
-In-Reply-To: <44385@nixpkgs.nixlore.dev>
-References: <44385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphql-cli: init at 2.16.5
+Date: Fri, 03 Aug 2018 15:07:19 +0000
+Message-ID: <44353.rc207575540@nixpkgs.nixlore.dev>
+In-Reply-To: <44353.rc207385254@nixpkgs.nixlore.dev>
+References: <44353@nixpkgs.nixlore.dev> <44353.rc207385254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44385#issuecomment-410282893
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44353#discussion_r207575540
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  build run-scaled
+> diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+> @@ -56,7 +56,7 @@ let
+>        ) dependencies);
+>  
+>    # Recursively composes the dependencies of a package
+> -  composePackage = { name, packageName, src, dependencies ? [], ... }:
+> +  composePackage = { name, packageName, src, dependencies ? [], ... }@args:
+
+Oh I see, it's auto-generated. Never mind then
