@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afflib: use python3
-Date: Fri, 03 Aug 2018 16:14:07 +0000
-Message-ID: <44410.c410302551@nixpkgs.nixlore.dev>
-In-Reply-To: <44410@nixpkgs.nixlore.dev>
-References: <44410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ams-lv2: use python3
+Date: Fri, 03 Aug 2018 16:16:15 +0000
+Message-ID: <44412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44410#issuecomment-410302551
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44412
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44410&attempt_id=3c526f28-fbed-4100-af08-329163867bed)
+It is python3-compatible since 1.1.5.
 
-Attempted: sleuthkit
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/18185
 
-Partial log (click to expand)
-```
-shrinking /nix/store/wz22gaqz38sxab64smvl2qjnk7vi3nph-sleuthkit-4.6.1/lib/libtsk.so.13.4.2
-gzipping man pages under /nix/store/wz22gaqz38sxab64smvl2qjnk7vi3nph-sleuthkit-4.6.1/share/man/
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wz22gaqz38sxab64smvl2qjnk7vi3nph-sleuthkit-4.6.1/lib  /nix/store/wz22gaqz38sxab64smvl2qjnk7vi3nph-sleuthkit-4.6.1/bin
-patching script interpreter paths in /nix/store/wz22gaqz38sxab64smvl2qjnk7vi3nph-sleuthkit-4.6.1
-basename: invalid option -- 'w'
-Try 'basename --help' for more information.
-basename: invalid option -- 'w'
-Try 'basename --help' for more information.
-checking for references to /build in /nix/store/wz22gaqz38sxab64smvl2qjnk7vi3nph-sleuthkit-4.6.1...
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @cillianderoiste
+Note that this was not tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44412
+base-commit: 30783a52bc047257c8b2aedb16b54b6315db2951
