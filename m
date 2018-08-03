@@ -1,27 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge: init at 1.0.5-1
-Date: Fri, 03 Aug 2018 14:37:53 +0000
-Message-ID: <44346.rc207565853@nixpkgs.nixlore.dev>
-In-Reply-To: <44346.rc207383082@nixpkgs.nixlore.dev>
-References: <44346@nixpkgs.nixlore.dev> <44346.rc207383082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cfssl: Add new module for cfssl
+Date: Fri, 03 Aug 2018 14:39:12 +0000
+Message-ID: <44127.merged.1533307152@nixpkgs.nixlore.dev>
+In-Reply-To: <44127@nixpkgs.nixlore.dev>
+References: <44127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44346#discussion_r207565853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44127
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    name = "Desktop-Bridge";
-> +    exec = "Desktop-Bridge";
-> +    icon = "desktop-bridge";
-> +    comment = stdenv.lib.replaceStrings ["\n"] [" "] meta.description;
-> +    desktopName = "ProtonMail Bridge";
-> +    genericName = "ProtonMail Bridge for Linux";
-> +    categories = "Utility;Security;Network;Email";
-> +  };
-
-Oh I see, didn't notice, well it's fine either way
+Merged into master as d31f89df44666fcd0c854a1cc8da434929e73832.
