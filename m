@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] networkmanager: fix VPN activation through nm-applet
-Date: Fri, 03 Aug 2018 23:38:06 +0000
-Message-ID: <44037.c410402054@nixpkgs.nixlore.dev>
+Date: Fri, 03 Aug 2018 23:46:06 +0000
+Message-ID: <44037.c410402943@nixpkgs.nixlore.dev>
 In-Reply-To: <44037@nixpkgs.nixlore.dev>
 References: <44037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44037#issuecomment-410402054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44037#issuecomment-410402943
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44037&attempt_id=e12dac7b-3e0f-4ec7-bae7-7f0e2f11abea)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44037&attempt_id=e7b8d38c-2cc6-42ea-be1f-a712e77f86d9)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: networkmanagerapplet
+The following builds were skipped because they don't evaluate on x86_64-darwin: networkmanager
 
 Partial log (click to expand)
 ```
