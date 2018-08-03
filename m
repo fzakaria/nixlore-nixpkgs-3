@@ -1,33 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bashplotlib: use python3Packages
-Date: Fri, 03 Aug 2018 14:04:34 +0000
-Message-ID: <44403.patch.c5fb1d70ca53@nixpkgs.nixlore.dev>
-In-Reply-To: <44403@nixpkgs.nixlore.dev>
-References: <44403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: use python3Packages
+Date: Fri, 03 Aug 2018 14:05:28 +0000
+Message-ID: <44401.c410264274@nixpkgs.nixlore.dev>
+In-Reply-To: <44401@nixpkgs.nixlore.dev>
+References: <44401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44403/commits/c5fb1d70ca53935fa69dd10cd18a920a362a138c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44401#issuecomment-410264274
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bashplotlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44401&attempt_id=84a37156-c8e9-4d4a-8302-bcfee7485664)
 
-diff --git a/pkgs/tools/misc/bashplotlib/default.nix b/pkgs/tools/misc/bashplotlib/default.nix
-index 2757f5f3e215..c334ee77634c 100644
---- a/pkgs/tools/misc/bashplotlib/default.nix
-+++ b/pkgs/tools/misc/bashplotlib/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, pythonPackages, fetchFromGitHub }:
-+{ stdenv, python3Packages, fetchFromGitHub }:
- 
--pythonPackages.buildPythonApplication rec {
--  pname = "bashplotlib-${version}";
-+python3Packages.buildPythonApplication rec {
-+  pname = "bashplotlib";
-   version = "2017-10-11";
- 
-   src = fetchFromGitHub {
+Attempted: svtplay-dl
+
+Partial log (click to expand)
+```
+install -m 755 svtplay-dl /nix/store/h5x263crfq3h8c73q74fjhfvpbsk3pms-svtplay-dl-1.9.11/bin
+install -m 644 svtplay-dl.1 /nix/store/h5x263crfq3h8c73q74fjhfvpbsk3pms-svtplay-dl-1.9.11/share/man/man1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/h5x263crfq3h8c73q74fjhfvpbsk3pms-svtplay-dl-1.9.11
+gzipping man pages under /nix/store/h5x263crfq3h8c73q74fjhfvpbsk3pms-svtplay-dl-1.9.11/share/man/
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/h5x263crfq3h8c73q74fjhfvpbsk3pms-svtplay-dl-1.9.11/bin
+patching script interpreter paths in /nix/store/h5x263crfq3h8c73q74fjhfvpbsk3pms-svtplay-dl-1.9.11
+checking for references to /build in /nix/store/h5x263crfq3h8c73q74fjhfvpbsk3pms-svtplay-dl-1.9.11...
+/nix/store/h5x263crfq3h8c73q74fjhfvpbsk3pms-svtplay-dl-1.9.11
+```
