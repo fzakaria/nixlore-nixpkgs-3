@@ -1,34 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blueman: use python3Packages
-Date: Fri, 03 Aug 2018 13:27:26 +0000
-Message-ID: <44398.patch.0fd688a1a5d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bluez: use python3
+Date: Fri, 03 Aug 2018 13:27:27 +0000
+Message-ID: <44398.patch.413d7f4425e3@nixpkgs.nixlore.dev>
 In-Reply-To: <44398@nixpkgs.nixlore.dev>
 References: <44398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44398/commits/0fd688a1a5d51030c913e814b07ad69009e9bfa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44398/commits/413d7f4425e3e3e1fa00becad89bb389f90b2413
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/bluetooth/blueman/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/bluez/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
-index da562fde1603..29c9a21465c7 100644
---- a/pkgs/tools/bluetooth/blueman/default.nix
-+++ b/pkgs/tools/bluetooth/blueman/default.nix
-@@ -1,9 +1,10 @@
--{ stdenv, lib, fetchurl, intltool, pkgconfig, pythonPackages, bluez, gtk3
-+{ stdenv, lib, fetchurl, intltool, pkgconfig, python3Packages, bluez, gtk3
- , obex_data_server, xdg_utils, libnotify, dnsmasq, dhcp
- , hicolor-icon-theme, librsvg, wrapGAppsHook, gobjectIntrospection
- , withPulseAudio ? true, libpulseaudio }:
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+index b095096caa76..3882a7425869 100644
+--- a/pkgs/os-specific/linux/bluez/default.nix
++++ b/pkgs/os-specific/linux/bluez/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, dbus, glib, alsaLib,
+-  pythonPackages, readline, udev, libical,
++  python3, readline, udev, libical,
+   systemd, enableWiimote ? false, enableMidi ? false }:
  
- let
-+  pythonPackages = python3Packages;
-   binPath = lib.makeBinPath [ xdg_utils dnsmasq dhcp ];
+ stdenv.mkDerivation rec {
+@@ -10,12 +10,12 @@ stdenv.mkDerivation rec {
+     sha256 = "048r91vx9gs5nwwbah2s0xig04nwk14c5s0vb7qmaqdvighsmz2z";
+   };
  
- in stdenv.mkDerivation rec {
+-  pythonPath = with pythonPackages; [
++  pythonPath = with python3.pkgs; [
+     dbus-python pygobject2 pygobject3 recursivePthLoader
+   ];
+ 
+   buildInputs = [
+-    dbus glib alsaLib pythonPackages.python pythonPackages.wrapPython
++    dbus glib alsaLib python3 python3.pkgs.wrapPython
+     readline udev libical
+   ];
+ 
