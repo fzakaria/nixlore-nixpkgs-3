@@ -1,32 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdf-redact-tools: explicitly use python2Packages
-Date: Fri, 03 Aug 2018 13:42:06 +0000
-Message-ID: <44400.patch.bf256564f948@nixpkgs.nixlore.dev>
-In-Reply-To: <44400@nixpkgs.nixlore.dev>
-References: <44400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluez: use python3
+Date: Fri, 03 Aug 2018 13:42:45 +0000
+Message-ID: <44398.c410258085@nixpkgs.nixlore.dev>
+In-Reply-To: <44398@nixpkgs.nixlore.dev>
+References: <44398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44400/commits/bf256564f9489417696e1986483068f1ae6e07f4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44398#issuecomment-410258085
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python2-only syntax, e.g. print without paratheses, is used in the pdf-redact-tools script.
----
- pkgs/tools/graphics/pdfredacttools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44398&attempt_id=b7919ee9-c24d-440b-93dd-19d4342159b3)
 
-diff --git a/pkgs/tools/graphics/pdfredacttools/default.nix b/pkgs/tools/graphics/pdfredacttools/default.nix
-index d66c0b0a9451..28b13c782b91 100644
---- a/pkgs/tools/graphics/pdfredacttools/default.nix
-+++ b/pkgs/tools/graphics/pdfredacttools/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, pythonPackages, imagemagick, exiftool, file, ghostscript }:
-+{ stdenv, fetchFromGitHub, python2Packages, imagemagick, exiftool, file, ghostscript }:
- 
--pythonPackages.buildPythonApplication rec {
-+python2Packages.buildPythonApplication rec {
-   pname = "pdf-redact-tools";
-   version = "0.1.2";
- 
+Attempted: blueman
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-applet-wrapped'...
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-assistant-wrapped'...
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-browse-wrapped'...
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-report-wrapped'...
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-sendto-wrapped'...
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-adapters-wrapped'...
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-manager-wrapped'...
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-services-wrapped'...
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/libexec/.blueman-mechanism-wrapped'...
+wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/libexec/.blueman-rfcomm-watcher-wrapped'...
+```
