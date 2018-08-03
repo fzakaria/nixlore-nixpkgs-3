@@ -1,24 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lightdiscord" <lightdiscord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] elasticsearch: use 6.x as default version, remove unsupported releases
-Date: Fri, 03 Aug 2018 10:56:13 +0000
-Message-ID: <44389.c410218940@nixpkgs.nixlore.dev>
-In-Reply-To: <44389@nixpkgs.nixlore.dev>
-References: <44389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-bridge: init at 1.0.5-1
+Date: Fri, 03 Aug 2018 10:56:38 +0000
+Message-ID: <44346.c410219023@nixpkgs.nixlore.dev>
+In-Reply-To: <44346@nixpkgs.nixlore.dev>
+References: <44346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389#issuecomment-410218940
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44346#issuecomment-410219023
+X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44389&attempt_id=e3009738-bb2b-46bb-aad2-baa37f3ae539)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.elk.ELK-6
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `tests.elk.ELK-6' because:
-error: attribute 'ELK-6' in selection path 'tests.elk.ELK-6' not found
-
-```
+cc @xeji
