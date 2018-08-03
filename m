@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't pass extra arguments to cabal2nix
-Date: Fri, 03 Aug 2018 08:00:10 +0000
-Message-ID: <44377.c410177041@nixpkgs.nixlore.dev>
-In-Reply-To: <44377@nixpkgs.nixlore.dev>
-References: <44377@nixpkgs.nixlore.dev>
+Subject: Re: openvpn: enable pkcs11Support
+Date: Fri, 03 Aug 2018 08:02:28 +0000
+Message-ID: <44382.c410177580@nixpkgs.nixlore.dev>
+In-Reply-To: <44382@nixpkgs.nixlore.dev>
+References: <44382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44377#issuecomment-410177041
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44382#issuecomment-410177580
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I think `callCabal2nixWithOptions` works. Care to submit a PR?
+Then I suggest you move this issue over to nixops.
