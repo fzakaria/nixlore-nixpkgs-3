@@ -1,203 +1,165 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] elasticsearch6: new default version
-Date: Fri, 03 Aug 2018 09:03:52 +0000
-Message-ID: <44389.patch.bedf471a089a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] elasticsearch2: drop unsupported version
+Date: Fri, 03 Aug 2018 09:03:53 +0000
+Message-ID: <44389.patch.1b2b62ba79b4@nixpkgs.nixlore.dev>
 In-Reply-To: <44389@nixpkgs.nixlore.dev>
 References: <44389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389/commits/bedf471a089adb1b12d483f8d3672bb4070ebab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389/commits/1b2b62ba79b453dc648362cd2f6cc51e5a9a3ce8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/search/elasticsearch.nix |  4 +-
- pkgs/servers/search/elasticsearch/6.x.nix     | 65 -------------------
- pkgs/servers/search/elasticsearch/default.nix | 65 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  8 ++-
- 4 files changed, 72 insertions(+), 70 deletions(-)
- delete mode 100644 pkgs/servers/search/elasticsearch/6.x.nix
- create mode 100644 pkgs/servers/search/elasticsearch/default.nix
+ pkgs/servers/search/elasticsearch/2.x.nix     | 40 -------------------
+ .../elasticsearch/es-classpath-2.x.patch      | 38 ------------------
+ .../search/elasticsearch/es-home-2.x.patch    | 31 --------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 111 deletions(-)
+ delete mode 100644 pkgs/servers/search/elasticsearch/2.x.nix
+ delete mode 100644 pkgs/servers/search/elasticsearch/es-classpath-2.x.patch
+ delete mode 100644 pkgs/servers/search/elasticsearch/es-home-2.x.patch
 
-diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
-index b0831dcd1ca8..5af82e01d21f 100644
---- a/nixos/modules/services/search/elasticsearch.nix
-+++ b/nixos/modules/services/search/elasticsearch.nix
-@@ -58,8 +58,8 @@ in {
- 
-     package = mkOption {
-       description = "Elasticsearch package to use.";
--      default = pkgs.elasticsearch2;
--      defaultText = "pkgs.elasticsearch2";
-+      default = pkgs.elasticsearch;
-+      defaultText = "pkgs.elasticsearch";
-       type = types.package;
-     };
- 
-diff --git a/pkgs/servers/search/elasticsearch/6.x.nix b/pkgs/servers/search/elasticsearch/6.x.nix
+diff --git a/pkgs/servers/search/elasticsearch/2.x.nix b/pkgs/servers/search/elasticsearch/2.x.nix
 deleted file mode 100644
-index 84872649c492..000000000000
---- a/pkgs/servers/search/elasticsearch/6.x.nix
+index 28244d1b3dcd..000000000000
+--- a/pkgs/servers/search/elasticsearch/2.x.nix
 +++ /dev/null
-@@ -1,65 +0,0 @@
--{ elk6Version
--, enableUnfree ? true
--, stdenv
--, fetchurl
--, makeWrapper
--, jre_headless
--, utillinux
--, autoPatchelfHook
--, zlib
--}:
+@@ -1,40 +0,0 @@
+-{ stdenv, fetchurl, makeWrapper, jre, utillinux }:
 -
 -with stdenv.lib;
 -
--stdenv.mkDerivation (rec {
--  version = elk6Version;
--  name = "elasticsearch-${optionalString (!enableUnfree) "oss-"}${version}";
+-stdenv.mkDerivation rec {
+-  version = "2.4.4";
+-  name = "elasticsearch-${version}";
 -
 -  src = fetchurl {
--    url = "https://artifacts.elastic.co/downloads/elasticsearch/${name}.tar.gz";
--    sha256 =
--      if enableUnfree
--      then "0960ak602pm95p2mha9cb1mrwdky8pfw3y89r2v4zpr5n730hmnh"
--      else "1i4i1ai75bf8k0zd1qf8x0bavrm8rcw13xdim443zza09w95ypk4";
+-    url = "https://download.elasticsearch.org/elasticsearch/release/org/elasticsearch/distribution/tar/elasticsearch/${version}/${name}.tar.gz";
+-    sha256 = "1qjq04sfqb35pf2xpvr8j5p27chfxpjp8ymrp1h5bfk5rbk9444q";
 -  };
 -
--  patches = [ ./es-home-6.x.patch ];
+-  patches = [ ./es-home-2.x.patch ./es-classpath-2.x.patch ];
 -
--  postPatch = ''
--    sed -i "s|ES_CLASSPATH=\"\$ES_HOME/lib/\*\"|ES_CLASSPATH=\"$out/lib/*\"|" ./bin/elasticsearch-env
--  '';
--
--  buildInputs = [ makeWrapper jre_headless utillinux ];
+-  buildInputs = [ makeWrapper jre utillinux ];
 -
 -  installPhase = ''
 -    mkdir -p $out
--    cp -R bin config lib modules plugins $out
+-    cp -R bin config lib modules $out
 -
--    chmod -x $out/bin/*.*
--
+-    # don't want to have binary with name plugin
+-    mv $out/bin/plugin $out/bin/elasticsearch-plugin
 -    wrapProgram $out/bin/elasticsearch \
--      --prefix PATH : "${utillinux}/bin/" \
--      --set JAVA_HOME "${jre_headless}"
--
--    wrapProgram $out/bin/elasticsearch-plugin --set JAVA_HOME "${jre_headless}"
+-      --prefix ES_CLASSPATH : "$out/lib/${name}.jar":"$out/lib/*" \
+-      --prefix PATH : "${utillinux}/bin" \
+-      --set JAVA_HOME "${jre}"
+-    wrapProgram $out/bin/elasticsearch-plugin --set JAVA_HOME "${jre}"
 -  '';
--
--  passthru = { inherit enableUnfree; };
 -
 -  meta = {
 -    description = "Open Source, Distributed, RESTful Search Engine";
--    license = if enableUnfree then licenses.elastic else licenses.asl20;
+-    license = licenses.asl20;
 -    platforms = platforms.unix;
--    maintainers = with maintainers; [ apeschar basvandijk ];
+-    maintainers = [
+-      maintainers.offline
+-      maintainers.markWot
+-    ];
 -  };
--} // optionalAttrs enableUnfree {
--  dontPatchELF = true;
--  nativeBuildInputs = [ autoPatchelfHook ];
--  runtimeDependencies = [ zlib ];
--  postFixup = ''
--    for exe in $(find $out/modules/x-pack/x-pack-ml/platform/linux-x86_64/bin -executable -type f); do
--      echo "patching $exe..."
--      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$exe"
--    done
--  '';
--})
-diff --git a/pkgs/servers/search/elasticsearch/default.nix b/pkgs/servers/search/elasticsearch/default.nix
-new file mode 100644
-index 000000000000..84872649c492
---- /dev/null
-+++ b/pkgs/servers/search/elasticsearch/default.nix
-@@ -0,0 +1,65 @@
-+{ elk6Version
-+, enableUnfree ? true
-+, stdenv
-+, fetchurl
-+, makeWrapper
-+, jre_headless
-+, utillinux
-+, autoPatchelfHook
-+, zlib
-+}:
-+
-+with stdenv.lib;
-+
-+stdenv.mkDerivation (rec {
-+  version = elk6Version;
-+  name = "elasticsearch-${optionalString (!enableUnfree) "oss-"}${version}";
-+
-+  src = fetchurl {
-+    url = "https://artifacts.elastic.co/downloads/elasticsearch/${name}.tar.gz";
-+    sha256 =
-+      if enableUnfree
-+      then "0960ak602pm95p2mha9cb1mrwdky8pfw3y89r2v4zpr5n730hmnh"
-+      else "1i4i1ai75bf8k0zd1qf8x0bavrm8rcw13xdim443zza09w95ypk4";
-+  };
-+
-+  patches = [ ./es-home-6.x.patch ];
-+
-+  postPatch = ''
-+    sed -i "s|ES_CLASSPATH=\"\$ES_HOME/lib/\*\"|ES_CLASSPATH=\"$out/lib/*\"|" ./bin/elasticsearch-env
-+  '';
-+
-+  buildInputs = [ makeWrapper jre_headless utillinux ];
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    cp -R bin config lib modules plugins $out
-+
-+    chmod -x $out/bin/*.*
-+
-+    wrapProgram $out/bin/elasticsearch \
-+      --prefix PATH : "${utillinux}/bin/" \
-+      --set JAVA_HOME "${jre_headless}"
-+
-+    wrapProgram $out/bin/elasticsearch-plugin --set JAVA_HOME "${jre_headless}"
-+  '';
-+
-+  passthru = { inherit enableUnfree; };
-+
-+  meta = {
-+    description = "Open Source, Distributed, RESTful Search Engine";
-+    license = if enableUnfree then licenses.elastic else licenses.asl20;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ apeschar basvandijk ];
-+  };
-+} // optionalAttrs enableUnfree {
-+  dontPatchELF = true;
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+  runtimeDependencies = [ zlib ];
-+  postFixup = ''
-+    for exe in $(find $out/modules/x-pack/x-pack-ml/platform/linux-x86_64/bin -executable -type f); do
-+      echo "patching $exe..."
-+      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$exe"
-+    done
-+  '';
-+})
+-}
+diff --git a/pkgs/servers/search/elasticsearch/es-classpath-2.x.patch b/pkgs/servers/search/elasticsearch/es-classpath-2.x.patch
+deleted file mode 100644
+index 46a3f0be71b7..000000000000
+--- a/pkgs/servers/search/elasticsearch/es-classpath-2.x.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-diff -rupN a/bin/elasticsearch b/bin/elasticsearch
+---- a/bin/elasticsearch	2017-02-08 18:32:28.000298543 -0500
+-+++ b/bin/elasticsearch	2017-02-08 19:10:45.692916675 -0500
+-@@ -81,12 +81,7 @@ ES_HOME=`cd "$ES_HOME"; pwd`
+- # If an include wasn't specified in the environment, then search for one...
+- if [ "x$ES_INCLUDE" = "x" ]; then
+-     # Locations (in order) to use when searching for an include file.
+--    for include in /usr/share/elasticsearch/elasticsearch.in.sh \
+--                   /usr/local/share/elasticsearch/elasticsearch.in.sh \
+--                   /opt/elasticsearch/elasticsearch.in.sh \
+--                   ~/.elasticsearch.in.sh \
+--                   "$ES_HOME/bin/elasticsearch.in.sh" \
+--                   "`dirname "$0"`"/elasticsearch.in.sh; do
+-+    for include in "`dirname "$0"`"/elasticsearch.in.sh; do
+-         if [ -r "$include" ]; then
+-             . "$include"
+-             break
+-diff -rupN a/bin/elasticsearch.in.sh b/bin/elasticsearch.in.sh
+---- a/bin/elasticsearch.in.sh	2017-02-08 18:32:28.000298543 -0500
+-+++ b/bin/elasticsearch.in.sh	2017-02-08 18:33:46.816634599 -0500
+-@@ -1,17 +1,5 @@
+- #!/bin/sh
+- 
+--# check in case a user was using this mechanism
+--if [ "x$ES_CLASSPATH" != "x" ]; then
+--    cat >&2 << EOF
+--Error: Don't modify the classpath with ES_CLASSPATH. Best is to add
+--additional elements via the plugin mechanism, or if code must really be
+--added to the main classpath, add jars to lib/ (unsupported).
+--EOF
+--    exit 1
+--fi
+--
+--ES_CLASSPATH="$ES_HOME/lib/elasticsearch-2.4.4.jar:$ES_HOME/lib/*"
+--
+- if [ "x$ES_MIN_MEM" = "x" ]; then
+-     ES_MIN_MEM=256m
+- fi
+diff --git a/pkgs/servers/search/elasticsearch/es-home-2.x.patch b/pkgs/servers/search/elasticsearch/es-home-2.x.patch
+deleted file mode 100644
+index 0c80e8651145..000000000000
+--- a/pkgs/servers/search/elasticsearch/es-home-2.x.patch
++++ /dev/null
+@@ -1,31 +0,0 @@
+-diff -rupN a/bin/elasticsearch b/bin/elasticsearch
+---- a/bin/elasticsearch	2015-11-18 21:48:18.000000000 +0100
+-+++ b/bin/elasticsearch	2015-12-04 00:52:21.032475098 +0100
+-@@ -72,7 +72,11 @@ while [ -h "$SCRIPT" ] ; do
+- done
+- 
+- # determine elasticsearch home
+--ES_HOME=`dirname "$SCRIPT"`/..
+-+
+-+if [ -z "$ES_HOME" ]; then
+-+    echo "You must set the ES_HOME var" >&2
+-+    exit 1
+-+fi
+- 
+- # make ELASTICSEARCH_HOME absolute
+- ES_HOME=`cd "$ES_HOME"; pwd`
+-diff -rupN a/bin/plugin b/bin/plugin
+---- a/bin/plugin	2015-11-18 21:48:18.000000000 +0100
+-+++ b/bin/plugin	2015-12-04 00:52:55.947453619 +0100
+-@@ -17,7 +17,10 @@ while [ -h "$SCRIPT" ] ; do
+- done
+- 
+- # determine elasticsearch home
+--ES_HOME=`dirname "$SCRIPT"`/..
+-+if [ -z "$ES_HOME" ]; then
+-+    echo "You must set the ES_HOME var" >&2
+-+    exit 1
+-+fi
+- 
+- # make ELASTICSEARCH_HOME absolute
+- ES_HOME=`cd "$ES_HOME"; pwd`
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa555153e572..5db219dbcddf 100644
+index 5db219dbcddf..6753ab584ab5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2272,13 +2272,15 @@ with pkgs;
+@@ -2272,9 +2272,7 @@ with pkgs;
    elk5Version = "5.6.9";
    elk6Version = "6.3.2";
  
--  elasticsearch = callPackage ../servers/search/elasticsearch { };
-   elasticsearch2 = callPackage ../servers/search/elasticsearch/2.x.nix { };
+-  elasticsearch2 = callPackage ../servers/search/elasticsearch/2.x.nix { };
    elasticsearch5 = callPackage ../servers/search/elasticsearch/5.x.nix { };
--  elasticsearch6 = callPackage ../servers/search/elasticsearch/6.x.nix { };
--  elasticsearch6-oss = callPackage ../servers/search/elasticsearch/6.x.nix {
-+
-+  elasticsearch6 = callPackage ../servers/search/elasticsearch { };
-+  elasticsearch6-oss = callPackage ../servers/search/elasticsearch {
+-
+   elasticsearch6 = callPackage ../servers/search/elasticsearch { };
+   elasticsearch6-oss = callPackage ../servers/search/elasticsearch {
      enableUnfree = false;
-   };
-+  elasticsearch = elasticsearch6;
-+  elasticsearch-oss = elasticsearch6-oss;
- 
-   elasticsearchPlugins = recurseIntoAttrs (
-     callPackage ../servers/search/elasticsearch/plugins.nix { }
