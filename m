@@ -1,47 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ams-lv2: use python3
-Date: Fri, 03 Aug 2018 16:16:16 +0000
-Message-ID: <44412.patch.974cb36abda5@nixpkgs.nixlore.dev>
-In-Reply-To: <44412@nixpkgs.nixlore.dev>
-References: <44412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afflib: use python3
+Date: Fri, 03 Aug 2018 16:16:19 +0000
+Message-ID: <44410.merged.1533312979@nixpkgs.nixlore.dev>
+In-Reply-To: <44410@nixpkgs.nixlore.dev>
+References: <44410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44412/commits/974cb36abda578a7551406aeb99dd6f7d8901085
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44410
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is python3-compatible since 1.1.5.
----
- pkgs/applications/audio/ams-lv2/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/audio/ams-lv2/default.nix b/pkgs/applications/audio/ams-lv2/default.nix
-index bc72c3e13144..7858631f7973 100644
---- a/pkgs/applications/audio/ams-lv2/default.nix
-+++ b/pkgs/applications/audio/ams-lv2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cairo, fftw, gtkmm2, lv2, lvtk, pkgconfig, python }:
-+{ stdenv, fetchFromGitHub, cairo, fftw, gtkmm2, lv2, lvtk, pkgconfig, python3 }:
- 
- stdenv.mkDerivation  rec {
-   name = "ams-lv2-${version}";
-@@ -12,13 +12,13 @@ stdenv.mkDerivation  rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ cairo fftw gtkmm2 lv2 lvtk python ];
-+  buildInputs = [ cairo fftw gtkmm2 lv2 lvtk ];
- 
--  configurePhase = "python waf configure --prefix=$out";
-+  configurePhase = "${python3.interpreter} waf configure --prefix=$out";
- 
--  buildPhase = "python waf";
-+  buildPhase = "${python3.interpreter} waf";
- 
--  installPhase = "python waf install";
-+  installPhase = "${python3.interpreter} waf install";
- 
-   meta = with stdenv.lib; {
-     description = "An LV2 port of the internal modules found in Alsa Modular Synth";
+Merged into master as 82bce290f5133d05a0c3ef5eb9ae45f5030a0d89.
