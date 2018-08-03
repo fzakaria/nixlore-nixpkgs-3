@@ -1,19 +1,15 @@
-From: "kliu128" <kliu128@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amdgpu driver with newest kernel has no display at all
-Date: Fri, 03 Aug 2018 01:32:10 +0000
-Message-ID: <44183.c410116775@nixpkgs.nixlore.dev>
-In-Reply-To: <44183@nixpkgs.nixlore.dev>
-References: <44183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: 10.6.0 -> 10.7.0
+Date: Fri, 03 Aug 2018 01:55:46 +0000
+Message-ID: <44153.c410120462@nixpkgs.nixlore.dev>
+In-Reply-To: <44153@nixpkgs.nixlore.dev>
+References: <44153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-410116775
-X-GitHub-Login: kliu128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44153#issuecomment-410120462
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, that worked immediately - the display manager started up as soon as I removed that.
-
-Thanks for the dedicated testing!
-
-edit: kernel 4.14.59 ;)
+@GrahamcOfBorg build nodejs-10_x
