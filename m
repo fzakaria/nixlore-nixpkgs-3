@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tesseract: split outputs
-Date: Fri, 03 Aug 2018 16:06:40 +0000
-Message-ID: <43973.c410300440@nixpkgs.nixlore.dev>
-In-Reply-To: <43973@nixpkgs.nixlore.dev>
-References: <43973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update: easyjson, hydron, meguca, nodePackages: meguca; Improve: quicktemplate
+Date: Fri, 03 Aug 2018 16:10:13 +0000
+Message-ID: <43792.merged.1533312613@nixpkgs.nixlore.dev>
+In-Reply-To: <43792@nixpkgs.nixlore.dev>
+References: <43792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43973#issuecomment-410300440
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43792
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe  `pyocr` needs some additional patching in  https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pyocr/paths.patch to use the correct value of `NIX_TESSDATA_PREFIX` everywhere. I don't know the package well enough to know exactly what to look for.
+Merged into master as a35a4884c7c63e8639677147a37c7e8a51d7956b.
