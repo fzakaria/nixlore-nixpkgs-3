@@ -1,31 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] elasticsearch: use 6.x as default version, remove unsupported releases
-Date: Fri, 03 Aug 2018 14:09:55 +0000
-Message-ID: <44389.rc207556594@nixpkgs.nixlore.dev>
-In-Reply-To: <44389.patch.3f889f30bee9@nixpkgs.nixlore.dev>
-References: <44389@nixpkgs.nixlore.dev> <44389.patch.3f889f30bee9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashplotlib: use python3Packages
+Date: Fri, 03 Aug 2018 14:15:52 +0000
+Message-ID: <44403.c410267228@nixpkgs.nixlore.dev>
+In-Reply-To: <44403@nixpkgs.nixlore.dev>
+References: <44403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389#discussion_r207556594
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44403#issuecomment-410267228
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-> @@ -154,6 +154,39 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
-> [...]
-> +    </para>
-> +    <para>
-> +     The ELK-6.3 stack now comes with
-> +     <link xlink:href="https://www.elastic.co/products/x-pack/open">X-Pack by default</link>.
-> +     Since X-Pack is licensed under the
-> +     <link xlink:href="https://github.com/elastic/elasticsearch/blob/master/licenses/ELASTIC-LICENSE.txt">Elastic License</link>
-> +     the ELK packages now have an unfree license. To use them you need to specify
-> +     <literal>allowUnfree = true;</literal> in your nixpkgs configuration.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44403&attempt_id=904aeffa-0332-47f2-94a9-05d670cf39f1)
 
-Did you mean?
+Attempted: bashplotlib
 
+Partial log (click to expand)
 ```
-nixpkgs.config.allowUnfree = true;
+/build/source
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0vfshhblwmwd55mqlmzh064kna5fby7i-bashplotlib-2017-10-11
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0vfshhblwmwd55mqlmzh064kna5fby7i-bashplotlib-2017-10-11/lib  /nix/store/0vfshhblwmwd55mqlmzh064kna5fby7i-bashplotlib-2017-10-11/bin
+patching script interpreter paths in /nix/store/0vfshhblwmwd55mqlmzh064kna5fby7i-bashplotlib-2017-10-11
+checking for references to /build in /nix/store/0vfshhblwmwd55mqlmzh064kna5fby7i-bashplotlib-2017-10-11...
+wrapping `/nix/store/0vfshhblwmwd55mqlmzh064kna5fby7i-bashplotlib-2017-10-11/bin/scatter'...
+wrapping `/nix/store/0vfshhblwmwd55mqlmzh064kna5fby7i-bashplotlib-2017-10-11/bin/hist'...
+/nix/store/0vfshhblwmwd55mqlmzh064kna5fby7i-bashplotlib-2017-10-11
 ```
