@@ -1,46 +1,35 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] elasticsearchPlugins.elasticsearch_kopf: remove
-Date: Fri, 03 Aug 2018 09:03:57 +0000
-Message-ID: <44389.patch.0bbf90e1b466@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] elasticsearchPlugins.elasticsearch_analysis_lemmagen: 0.1 -> 6.3.2
+Date: Fri, 03 Aug 2018 09:03:58 +0000
+Message-ID: <44389.patch.dab5fd5f5679@nixpkgs.nixlore.dev>
 In-Reply-To: <44389@nixpkgs.nixlore.dev>
 References: <44389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389/commits/0bbf90e1b466e503f616bdaa94b9810bad695459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389/commits/dab5fd5f567933d03313909f810e0b608397ea18
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-deprecated by upstream, https://github.com/lmenezes/cerebro is recommend
-instead (but not packaged in nixpkgs)
 ---
- pkgs/servers/search/elasticsearch/plugins.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+ pkgs/servers/search/elasticsearch/plugins.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
-index f44e1a4e640a..b7791e1c0470 100644
+index b7791e1c0470..51f18c213bf7 100644
 --- a/pkgs/servers/search/elasticsearch/plugins.nix
 +++ b/pkgs/servers/search/elasticsearch/plugins.nix
-@@ -39,21 +39,6 @@ in {
-   };
- 
- 
--  elasticsearch_kopf = esPlugin rec {
--    name = "elasticsearch-kopf-${version}";
--    pluginName = "elasticsearch-kopf";
--    version = "2.1.1";
--    src = fetchurl {
--      url = "https://github.com/lmenezes/elasticsearch-kopf/archive/v${version}.zip";
--      sha256 = "1nwwd92g0jxhfpkxb1a9z5a62naa1y7hvlx400dm6mwwav3mrf4v";
--    };
--    meta = {
--      homepage = https://github.com/lmenezes/elasticsearch-kopf;
--      description = "Web administration tool for ElasticSearch";
--      license = licenses.mit;
--    };
--  };
--
-   search_guard = esPlugin rec {
-     name = "elastic-search-guard-${version}";
-     pluginName = "search-guard";
+@@ -26,10 +26,10 @@ in {
+   elasticsearch_analysis_lemmagen = esPlugin rec {
+     name = "elasticsearch-analysis-lemmagen-${version}";
+     pluginName = "elasticsearch-analysis-lemmagen";
+-    version = "0.1";
++    version = "${elk6Version}";
+     src = fetchurl {
+       url = "https://github.com/vhyza/elasticsearch-analysis-lemmagen/releases/download/v${version}/${name}-plugin.zip";
+-      sha256 = "bf7bf5ce3ccdd3afecd0e18cd6fce1ef56f824e41f4ef50553ae598caa5c366d";
++      sha256 = "1m4z05wixjrq4nlbdjyhvprkrwxjym8aba18scmzfn25fhbjgvkz";
+     };
+     meta = {
+       homepage = https://github.com/vhyza/elasticsearch-analysis-lemmagen;
