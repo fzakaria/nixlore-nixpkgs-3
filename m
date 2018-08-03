@@ -1,36 +1,51 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] *diag: use python3 and toPythonApplication
-Date: Fri, 03 Aug 2018 15:28:23 +0000
-Message-ID: <44408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.actdiag: run tests
+Date: Fri, 03 Aug 2018 15:28:24 +0000
+Message-ID: <44408.patch.95134fb939d1@nixpkgs.nixlore.dev>
+In-Reply-To: <44408@nixpkgs.nixlore.dev>
+References: <44408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44408/commits/95134fb939d198b64a515d205ea29ad3ac7cf83b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-~Actdiag is only an application, not a Python module.~
-This makes the actdiag package use python3 instead of python2 (https://github.com/NixOS/nixpkgs/issues/18185).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/actdiag/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-cc @bjornfor
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44408
-base-commit: da53c1248ba3c56d0ee67d8ab1d0849f9453bbb5
+diff --git a/pkgs/development/python-modules/actdiag/default.nix b/pkgs/development/python-modules/actdiag/default.nix
+index 2172aa1165a6..27a9a455c47f 100644
+--- a/pkgs/development/python-modules/actdiag/default.nix
++++ b/pkgs/development/python-modules/actdiag/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, buildPythonPackage, fetchPypi
+-, pep8, nose, unittest2, docutils, blockdiag  }:
++{ stdenv, buildPythonPackage, fetchPypi, fetchpatch
++, pep8, nose, unittest2, docutils, blockdiag, reportlab }:
+ 
+ buildPythonPackage rec {
+   pname = "actdiag";
+@@ -10,13 +10,17 @@ buildPythonPackage rec {
+     sha256 = "983071777d9941093aaef3be1f67c198a8ac8d2bba264cdd1f337ca415ab46af";
+   };
+ 
++  patches = fetchpatch {
++    name = "drop_test_pep8.py.patch";
++    url = https://bitbucket.org/blockdiag/actdiag/commits/c1f2ed5947a1e93291f5860e4e30cee098bd635d/raw;
++    sha256 = "1zxzwb0fvwlc8xgs45fx65341sjhb3h6l2p6rdj6i127vg1hsxb4";
++  };
++
+   buildInputs = [ pep8 nose unittest2 docutils ];
+ 
+   propagatedBuildInputs = [ blockdiag ];
+ 
+-  # One test fails:
+-  #   UnicodeEncodeError: 'ascii' codec can't encode character u'\u3042' in position 0: ordinal not in range(128)
+-  doCheck = false;
++  checkInputs = [ reportlab ];
+ 
+   meta = with stdenv.lib; {
+     description = "Generate activity-diagram image from spec-text file (similar to Graphviz)";
