@@ -1,33 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] antfs-cli: use python3Packages
-Date: Fri, 03 Aug 2018 16:38:38 +0000
-Message-ID: <44414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] antfs-cli: use python3Packages
+Date: Fri, 03 Aug 2018 16:38:39 +0000
+Message-ID: <44414.patch.e6fc21af9cce@nixpkgs.nixlore.dev>
+In-Reply-To: <44414@nixpkgs.nixlore.dev>
+References: <44414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44414/commits/e6fc21af9cce0e50443fff5b032ab8a251cb5d02
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/18185
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/antfs-cli/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44414
-base-commit: 82bce290f5133d05a0c3ef5eb9ae45f5030a0d89
+diff --git a/pkgs/applications/misc/antfs-cli/default.nix b/pkgs/applications/misc/antfs-cli/default.nix
+index 30b8a435f906..f21438dfcec5 100644
+--- a/pkgs/applications/misc/antfs-cli/default.nix
++++ b/pkgs/applications/misc/antfs-cli/default.nix
+@@ -1,7 +1,8 @@
+-{ stdenv, fetchFromGitHub, pythonPackages }:
++{ stdenv, fetchFromGitHub, python3Packages }:
+ 
+-pythonPackages.buildPythonApplication rec {
+-  name = "antfs-cli-unstable-2017-02-11";
++python3Packages.buildPythonApplication rec {
++  pname = "antfs-cli";
++  version = "unstable-2017-02-11";
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/Tigge/antfs-cli;
+@@ -17,5 +18,5 @@ pythonPackages.buildPythonApplication rec {
+     sha256 = "0v8y64kldfbs809j1g9d75dd1vxq7mfxnp4b45pz8anpxhjf64fy";
+   };
+ 
+-  propagatedBuildInputs = [ pythonPackages.openant ];
++  propagatedBuildInputs = [ python3Packages.openant ];
+ }
