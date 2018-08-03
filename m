@@ -1,17 +1,20 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: 8.29 -> 8.30
-Date: Thu, 02 Aug 2018 18:46:40 +0000
-Message-ID: <42880.c410029354@nixpkgs.nixlore.dev>
-In-Reply-To: <42880@nixpkgs.nixlore.dev>
-References: <42880@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 44 (master)
+Date: Fri, 03 Aug 2018 02:51:48 +0000
+Message-ID: <42882.c410128817@nixpkgs.nixlore.dev>
+In-Reply-To: <42882@nixpkgs.nixlore.dev>
+References: <42882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42880#issuecomment-410029354
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42882#issuecomment-410128817
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bah, anyone know what's going on with env-S.pl?
+For ffmpeg, master is currently on 3.4.4. Per http://ffmpeg.org/security.html, the following CVEs listed above are fixed:
+CVE-2018-7557
+CVE-2018-7751
+CVE-2018-10001
 
-Not yet but I just found out that the tests pass with sandboxing disabled, so at least we have a hint what to look for.
+CVE-2018-6912 is only listed as fixed in ffmpeg 4.0.
