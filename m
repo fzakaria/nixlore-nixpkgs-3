@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluez: use python3
-Date: Fri, 03 Aug 2018 13:42:45 +0000
-Message-ID: <44398.c410258085@nixpkgs.nixlore.dev>
-In-Reply-To: <44398@nixpkgs.nixlore.dev>
-References: <44398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] elasticsearch: use 6.x as default version, remove unsupported releases
+Date: Fri, 03 Aug 2018 13:43:11 +0000
+Message-ID: <44389.c410258212@nixpkgs.nixlore.dev>
+In-Reply-To: <44389@nixpkgs.nixlore.dev>
+References: <44389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44398#issuecomment-410258085
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389#issuecomment-410258212
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44398&attempt_id=b7919ee9-c24d-440b-93dd-19d4342159b3)
-
-Attempted: blueman
-
-Partial log (click to expand)
-```
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-applet-wrapped'...
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-assistant-wrapped'...
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-browse-wrapped'...
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-report-wrapped'...
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-sendto-wrapped'...
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-adapters-wrapped'...
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-manager-wrapped'...
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/bin/.blueman-services-wrapped'...
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/libexec/.blueman-mechanism-wrapped'...
-wrapping `/nix/store/vq06c17a74mifizah860cawnzhsp0ccs-blueman-2.0.5/libexec/.blueman-rfcomm-watcher-wrapped'...
-```
+@Mic92 In https://github.com/NixOS/nixpkgs/compare/master...LumiGuide:es6 I've added a commit that updates the 18.09 release notes. You may want to pull that into your PR.
