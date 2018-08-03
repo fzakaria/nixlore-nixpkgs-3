@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] cplex: init at 12.8
-Date: Fri, 03 Aug 2018 17:36:51 +0000
-Message-ID: <44029.rc207616539@nixpkgs.nixlore.dev>
-In-Reply-To: <44029.rc207567613@nixpkgs.nixlore.dev>
-References: <44029@nixpkgs.nixlore.dev> <44029.rc207567613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mfcl8690cdw: init lpdr and cupswrapper at 1.0.2/1.0.3
+Date: Fri, 03 Aug 2018 18:18:33 +0000
+Message-ID: <43968.merged.1533320313@nixpkgs.nixlore.dev>
+In-Reply-To: <43968@nixpkgs.nixlore.dev>
+References: <43968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44029#discussion_r207616539
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43968
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      ''
-> +    else
-> +      releasePath;
-> +
-> +  nativeBuildInputs = [ coreutils makeWrapper ];
-> +  buildInputs = [ openjdk gtk2 xorg.libXtst glibcLocales ];
-> +
-> +  phases = "patchPhase buildPhase installPhase fixupPhase";
-
-Maybe `unpackPhase = "cp $src ."` will work
+Merged into master as 7e60f1c678ff336a68721cd5dfbda489e8c8a8e2.
