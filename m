@@ -1,264 +1,263 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] logstash: update default version to v6
-Date: Fri, 03 Aug 2018 09:04:02 +0000
-Message-ID: <44389.patch.13db07a092a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] kibana: update default version to v6
+Date: Fri, 03 Aug 2018 09:04:03 +0000
+Message-ID: <44389.patch.c3055ab3ce6e@nixpkgs.nixlore.dev>
 In-Reply-To: <44389@nixpkgs.nixlore.dev>
 References: <44389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389/commits/13db07a092a05f1f692c1f3429fced80d2904526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389/commits/c3055ab3ce6eeed037d0a396432cc90748d734b5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/rename.nix                    |  1 +
- nixos/modules/services/logging/logstash.nix | 43 +++--------------
- pkgs/tools/misc/logstash/6.x.nix            | 53 ---------------------
- pkgs/tools/misc/logstash/default.nix        | 33 ++++++++-----
- pkgs/top-level/all-packages.nix             |  6 +--
- 5 files changed, 32 insertions(+), 104 deletions(-)
- delete mode 100644 pkgs/tools/misc/logstash/6.x.nix
+ nixos/modules/services/search/kibana.nix      | 38 +---------
+ pkgs/development/tools/misc/kibana/6.x.nix    | 75 -------------------
+ .../development/tools/misc/kibana/default.nix | 60 +++++++++++----
+ pkgs/top-level/all-packages.nix               |  7 +-
+ 4 files changed, 50 insertions(+), 130 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/kibana/6.x.nix
 
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 40f66ccb26b2..fe395c4256bd 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -257,6 +257,7 @@ with lib;
-     (mkRemovedOptionModule [ "fonts" "fontconfig" "forceAutohint" ] "")
-     (mkRemovedOptionModule [ "fonts" "fontconfig" "renderMonoTTFAsBitmap" ] "")
-     (mkRemovedOptionModule [ "virtualisation" "xen" "qemu" ] "You don't need this option anymore, it will work without it.")
-+    (mkRemovedOptionModule [ "services" "logstash" "enableWeb" ] "The web interface was removed from logstash")
- 
-     # ZSH
-     (mkRenamedOptionModule [ "programs" "zsh" "enableSyntaxHighlighting" ] [ "programs" "zsh" "syntaxHighlighting" "enable" ])
-diff --git a/nixos/modules/services/logging/logstash.nix b/nixos/modules/services/logging/logstash.nix
-index 28d89a7463ab..aa019d855ea9 100644
---- a/nixos/modules/services/logging/logstash.nix
-+++ b/nixos/modules/services/logging/logstash.nix
-@@ -4,25 +4,12 @@ with lib;
- 
+diff --git a/nixos/modules/services/search/kibana.nix b/nixos/modules/services/search/kibana.nix
+index 5885a72c6628..ca36bba58c02 100644
+--- a/nixos/modules/services/search/kibana.nix
++++ b/nixos/modules/services/search/kibana.nix
+@@ -5,43 +5,7 @@ with lib;
  let
-   cfg = config.services.logstash;
+   cfg = config.services.kibana;
+ 
 -  atLeast54 = versionAtLeast (builtins.parseDrvName cfg.package.name).version "5.4";
-   pluginPath = lib.concatStringsSep ":" cfg.plugins;
-   havePluginPath = lib.length cfg.plugins > 0;
-   ops = lib.optionalString;
--  verbosityFlag =
--    if atLeast54
--    then "--log.level " + cfg.logLevel
--    else {
--      debug = "--debug";
--      info  = "--verbose";
--      warn  = ""; # intentionally empty
--      error = "--quiet";
--      fatal = "--silent";
--    }."${cfg.logLevel}";
 -
--  pluginsPath =
--    if atLeast54
--    then "--path.plugins ${pluginPath}"
--    else "--pluginpath ${pluginPath}";
-+  verbosityFlag = "--log.level " + cfg.logLevel;
-+
-+  pluginsPath = "--path.plugins ${pluginPath}";
- 
-   logstashConf = pkgs.writeText "logstash.conf" ''
-     input {
-@@ -63,7 +50,7 @@ in
-         type = types.package;
-         default = pkgs.logstash;
-         defaultText = "pkgs.logstash";
--        example = literalExample "pkgs.logstash";
-+        example = literalExample "pkgs.logstash5";
-         description = "Logstash package to use.";
-       };
- 
-@@ -95,12 +82,6 @@ in
-         description = "The quantity of filter workers to run.";
-       };
- 
--      enableWeb = mkOption {
--        type = types.bool;
--        default = false;
--        description = "Enable the logstash web interface.";
--      };
+-  cfgFile = if atLeast54 then cfgFile5 else cfgFile4;
 -
-       listenAddress = mkOption {
-         type = types.str;
-         default = "127.0.0.1";
-@@ -174,16 +155,6 @@ in
-   ###### implementation
- 
-   config = mkIf cfg.enable {
--    assertions = [
--      { assertion = atLeast54 -> !cfg.enableWeb;
--        message = ''
--          The logstash web interface is only available for versions older than 5.4.
--          So either set services.logstash.enableWeb = false,
--          or set services.logstash.package to an older logstash.
--        '';
--      }
--    ];
+-  cfgFile4 = pkgs.writeText "kibana.json" (builtins.toJSON (
+-    (filterAttrsRecursive (n: v: v != null) ({
+-      host = cfg.listenAddress;
+-      port = cfg.port;
+-      ssl_cert_file = cfg.cert;
+-      ssl_key_file = cfg.key;
 -
-     systemd.services.logstash = with pkgs; {
-       description = "Logstash Daemon";
-       wantedBy = [ "multi-user.target" ];
-@@ -193,14 +164,12 @@ in
-         ExecStartPre = ''${pkgs.coreutils}/bin/mkdir -p "${cfg.dataDir}" ; ${pkgs.coreutils}/bin/chmod 700 "${cfg.dataDir}"'';
-         ExecStart = concatStringsSep " " (filter (s: stringLength s != 0) [
-           "${cfg.package}/bin/logstash"
--          (ops (!atLeast54) "agent")
-           "-w ${toString cfg.filterWorkers}"
-           (ops havePluginPath pluginsPath)
-           "${verbosityFlag}"
-           "-f ${logstashConf}"
--          (ops atLeast54 "--path.settings ${logstashSettingsDir}")
--          (ops atLeast54 "--path.data ${cfg.dataDir}")
--          (ops cfg.enableWeb "-- web -a ${cfg.listenAddress} -p ${cfg.port}")
-+          "--path.settings ${logstashSettingsDir}"
-+          "--path.data ${cfg.dataDir}"
-         ]);
-       };
-     };
-diff --git a/pkgs/tools/misc/logstash/6.x.nix b/pkgs/tools/misc/logstash/6.x.nix
+-      kibana_index = cfg.index;
+-      default_app_id = cfg.defaultAppId;
+-
+-      elasticsearch_url = cfg.elasticsearch.url;
+-      kibana_elasticsearch_username = cfg.elasticsearch.username;
+-      kibana_elasticsearch_password = cfg.elasticsearch.password;
+-      kibana_elasticsearch_cert = cfg.elasticsearch.cert;
+-      kibana_elasticsearch_key = cfg.elasticsearch.key;
+-      ca = cfg.elasticsearch.ca;
+-
+-      bundled_plugin_ids = [
+-        "plugins/dashboard/index"
+-        "plugins/discover/index"
+-        "plugins/doc/index"
+-        "plugins/kibana/index"
+-        "plugins/markdown_vis/index"
+-        "plugins/metric_vis/index"
+-        "plugins/settings/index"
+-        "plugins/table_vis/index"
+-        "plugins/vis_types/index"
+-        "plugins/visualize/index"
+-      ];
+-    } // cfg.extraConf)
+-  )));
+-
+-  cfgFile5 = pkgs.writeText "kibana.json" (builtins.toJSON (
++  cfgFile = pkgs.writeText "kibana.json" (builtins.toJSON (
+     (filterAttrsRecursive (n: v: v != null) ({
+       server.host = cfg.listenAddress;
+       server.port = cfg.port;
+diff --git a/pkgs/development/tools/misc/kibana/6.x.nix b/pkgs/development/tools/misc/kibana/6.x.nix
 deleted file mode 100644
-index 4f15ba90d39d..000000000000
---- a/pkgs/tools/misc/logstash/6.x.nix
+index 1fd52f435574..000000000000
+--- a/pkgs/development/tools/misc/kibana/6.x.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
+@@ -1,75 +0,0 @@
 -{ elk6Version
 -, enableUnfree ? true
 -, stdenv
--, fetchurl
 -, makeWrapper
--, jre
+-, fetchzip
+-, fetchurl
+-, nodejs
+-, coreutils
+-, which
 -}:
 -
 -with stdenv.lib;
+-let
+-  inherit (builtins) elemAt;
+-  info = splitString "-" stdenv.system;
+-  arch = elemAt info 0;
+-  plat = elemAt info 1;
+-  shas =
+-    if enableUnfree
+-    then {
+-      "x86_64-linux"  = "1kk97ggpzmblhqm6cfd2sv5940f58h323xcyg6rba1njj7lzanv0";
+-      "x86_64-darwin" = "1xvwffk8d8br92h0laf4b1m76kvki6cj0pbgcvirfcj1r70vk6c3";
+-    }
+-    else {
+-      "x86_64-linux"  = "0m81ki1v61gpwb3s6zf84azqrirlm9pdfx65g3xmvdp3d3wii5ly";
+-      "x86_64-darwin" = "0zh9p6vsq1d0gh6ks7z6bh8sbhn6rm4jshjcfp3c9k7n2qa8vv9b";
+-    };
 -
--stdenv.mkDerivation rec {
+-  # For the correct phantomjs version see:
+-  # https://github.com/elastic/kibana/blob/master/x-pack/plugins/reporting/server/browsers/phantom/paths.js
+-  phantomjs = rec {
+-    name = "phantomjs-${version}-linux-x86_64";
+-    version = "2.1.1";
+-    src = fetchzip {
+-      inherit name;
+-      url = "https://github.com/Medium/phantomjs/releases/download/v${version}/${name}.tar.bz2";
+-      sha256 = "0g2dqjzr2daz6rkd6shj6rrlw55z4167vqh7bxadl8jl6jk7zbfv";
+-    };
+-  };
+-
+-in stdenv.mkDerivation rec {
+-  name = "kibana-${optionalString (!enableUnfree) "oss-"}${version}";
 -  version = elk6Version;
--  name = "logstash-${optionalString (!enableUnfree) "oss-"}${version}";
 -
 -  src = fetchurl {
--    url = "https://artifacts.elastic.co/downloads/logstash/${name}.tar.gz";
--    sha256 =
--      if enableUnfree
--      then "0yx9hpiav4d5z1b52x2h5i0iknqs9lmxy8vmz0wkb23mjiz8njdr"
--      else "1ir8pbq706mxr56k5cgc9ajn2jp603zrqj66dimx6xxf2nfamw0w";
+-    url = "https://artifacts.elastic.co/downloads/kibana/${name}-${plat}-${arch}.tar.gz";
+-    sha256 = shas."${stdenv.system}" or (throw "Unknown architecture");
 -  };
 -
--  dontBuild         = true;
--  dontPatchELF      = true;
--  dontStrip         = true;
--  dontPatchShebangs = true;
--
--  buildInputs = [
--    makeWrapper jre
--  ];
+-  buildInputs = [ makeWrapper ];
 -
 -  installPhase = ''
--    mkdir -p $out
--    cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api} $out
--
--    patchShebangs $out/bin/logstash
--    patchShebangs $out/bin/logstash-plugin
--
--    wrapProgram $out/bin/logstash \
--       --set JAVA_HOME "${jre}"
--
--    wrapProgram $out/bin/logstash-plugin \
--       --set JAVA_HOME "${jre}"
+-    mkdir -p $out/libexec/kibana $out/bin
+-    mv * $out/libexec/kibana/
+-    rm -r $out/libexec/kibana/node
+-    makeWrapper $out/libexec/kibana/bin/kibana $out/bin/kibana \
+-      --prefix PATH : "${stdenv.lib.makeBinPath [ nodejs coreutils which ]}"
+-    sed -i 's@NODE=.*@NODE=${nodejs}/bin/node@' $out/libexec/kibana/bin/kibana
+-  '' +
+-  # phantomjs is needed in the unfree version. When phantomjs doesn't exist in
+-  # $out/libexec/kibana/data kibana will try to download and unpack it during
+-  # runtime which will fail because the nix store is read-only. So we make sure
+-  # it already exist in the nix store.
+-  optionalString enableUnfree ''
+-    ln -s ${phantomjs.src} $out/libexec/kibana/data/${phantomjs.name}
 -  '';
 -
--  meta = with stdenv.lib; {
--    description = "Logstash is a data pipeline that helps you process logs and other event data from a variety of systems";
--    homepage    = https://www.elastic.co/products/logstash;
--    license     = if enableUnfree then licenses.elastic else licenses.asl20;
--    platforms   = platforms.unix;
--    maintainers = with maintainers; [ wjlroe offline basvandijk ];
+-  meta = {
+-    description = "Visualize logs and time-stamped data";
+-    homepage = http://www.elasticsearch.org/overview/kibana;
+-    license = if enableUnfree then licenses.elastic else licenses.asl20;
+-    maintainers = with maintainers; [ offline rickynils basvandijk ];
+-    platforms = with platforms; unix;
 -  };
 -}
-diff --git a/pkgs/tools/misc/logstash/default.nix b/pkgs/tools/misc/logstash/default.nix
-index 079e5c7a93bf..4f15ba90d39d 100644
---- a/pkgs/tools/misc/logstash/default.nix
-+++ b/pkgs/tools/misc/logstash/default.nix
-@@ -1,12 +1,23 @@
--{ stdenv, fetchurl, makeWrapper, jre  }:
+diff --git a/pkgs/development/tools/misc/kibana/default.nix b/pkgs/development/tools/misc/kibana/default.nix
+index fc1ac9323387..1fd52f435574 100644
+--- a/pkgs/development/tools/misc/kibana/default.nix
++++ b/pkgs/development/tools/misc/kibana/default.nix
+@@ -1,26 +1,49 @@
+-{ stdenv, makeWrapper, fetchurl, nodejs, coreutils, which }:
 +{ elk6Version
 +, enableUnfree ? true
 +, stdenv
-+, fetchurl
 +, makeWrapper
-+, jre
++, fetchzip
++, fetchurl
++, nodejs
++, coreutils
++, which
 +}:
-+
-+with stdenv.lib;
  
- stdenv.mkDerivation rec {
--  version = "2.4.0";
--  name = "logstash-${version}";
+ with stdenv.lib;
+ let
+   inherit (builtins) elemAt;
+-  archOverrides = {
+-    "i686" = "x86";
+-  };
+   info = splitString "-" stdenv.system;
+-  arch = (elemAt info 0);
+-  elasticArch = archOverrides."${arch}" or arch;
++  arch = elemAt info 0;
+   plat = elemAt info 1;
+-  shas = {
+-    "x86_64-linux"  = "1wnnrhhpgc58s09p99cmi8r2jmwsd5lmh2inb0k8nmizz5v1sjz0";
+-    "i686-linux"    = "0sdx59jlfrf7r9793xpn2vxaxjdczgn3qfw8yny03dcs6fjaxi2y";
+-    "x86_64-darwin" = "0rmp536kn001g52lxngpj6x6d0j3qj0r11d4djbz7h6s5ml03kza";
++  shas =
++    if enableUnfree
++    then {
++      "x86_64-linux"  = "1kk97ggpzmblhqm6cfd2sv5940f58h323xcyg6rba1njj7lzanv0";
++      "x86_64-darwin" = "1xvwffk8d8br92h0laf4b1m76kvki6cj0pbgcvirfcj1r70vk6c3";
++    }
++    else {
++      "x86_64-linux"  = "0m81ki1v61gpwb3s6zf84azqrirlm9pdfx65g3xmvdp3d3wii5ly";
++      "x86_64-darwin" = "0zh9p6vsq1d0gh6ks7z6bh8sbhn6rm4jshjcfp3c9k7n2qa8vv9b";
++    };
++
++  # For the correct phantomjs version see:
++  # https://github.com/elastic/kibana/blob/master/x-pack/plugins/reporting/server/browsers/phantom/paths.js
++  phantomjs = rec {
++    name = "phantomjs-${version}-linux-x86_64";
++    version = "2.1.1";
++    src = fetchzip {
++      inherit name;
++      url = "https://github.com/Medium/phantomjs/releases/download/v${version}/${name}.tar.bz2";
++      sha256 = "0g2dqjzr2daz6rkd6shj6rrlw55z4167vqh7bxadl8jl6jk7zbfv";
++    };
+   };
++
+ in stdenv.mkDerivation rec {
+-  name = "kibana-${version}";
+-  version = "4.6.5";
++  name = "kibana-${optionalString (!enableUnfree) "oss-"}${version}";
 +  version = elk6Version;
-+  name = "logstash-${optionalString (!enableUnfree) "oss-"}${version}";
  
    src = fetchurl {
--    url = "https://download.elasticsearch.org/logstash/logstash/logstash-${version}.tar.gz";
--    sha256 = "1k27hb6q1r26rp3y9pb2ry92kicw83mi352dzl2y4h0gbif46b32";
-+    url = "https://artifacts.elastic.co/downloads/logstash/${name}.tar.gz";
-+    sha256 =
-+      if enableUnfree
-+      then "0yx9hpiav4d5z1b52x2h5i0iknqs9lmxy8vmz0wkb23mjiz8njdr"
-+      else "1ir8pbq706mxr56k5cgc9ajn2jp603zrqj66dimx6xxf2nfamw0w";
+-    url = "https://download.elastic.co/kibana/kibana/${name}-${plat}-${elasticArch}.tar.gz";
++    url = "https://artifacts.elastic.co/downloads/kibana/${name}-${plat}-${arch}.tar.gz";
+     sha256 = shas."${stdenv.system}" or (throw "Unknown architecture");
    };
  
-   dontBuild         = true;
-@@ -20,12 +31,12 @@ stdenv.mkDerivation rec {
+@@ -33,13 +56,20 @@ in stdenv.mkDerivation rec {
+     makeWrapper $out/libexec/kibana/bin/kibana $out/bin/kibana \
+       --prefix PATH : "${stdenv.lib.makeBinPath [ nodejs coreutils which ]}"
+     sed -i 's@NODE=.*@NODE=${nodejs}/bin/node@' $out/libexec/kibana/bin/kibana
++  '' +
++  # phantomjs is needed in the unfree version. When phantomjs doesn't exist in
++  # $out/libexec/kibana/data kibana will try to download and unpack it during
++  # runtime which will fail because the nix store is read-only. So we make sure
++  # it already exist in the nix store.
++  optionalString enableUnfree ''
++    ln -s ${phantomjs.src} $out/libexec/kibana/data/${phantomjs.name}
+   '';
  
-   installPhase = ''
-     mkdir -p $out
--    cp -r {Gemfile*,vendor,lib,bin} $out
-+    cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api} $out
- 
--    wrapProgram $out/bin/logstash \
--       --set JAVA_HOME "${jre}"
-+    patchShebangs $out/bin/logstash
-+    patchShebangs $out/bin/logstash-plugin
- 
--    wrapProgram $out/bin/rspec \
-+    wrapProgram $out/bin/logstash \
-        --set JAVA_HOME "${jre}"
- 
-     wrapProgram $out/bin/logstash-plugin \
-@@ -35,8 +46,8 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Logstash is a data pipeline that helps you process logs and other event data from a variety of systems";
-     homepage    = https://www.elastic.co/products/logstash;
--    license     = licenses.asl20;
-+    license     = if enableUnfree then licenses.elastic else licenses.asl20;
-     platforms   = platforms.unix;
--    maintainers = [ maintainers.wjlroe maintainers.offline ];
-+    maintainers = with maintainers; [ wjlroe offline basvandijk ];
+   meta = {
+     description = "Visualize logs and time-stamped data";
+     homepage = http://www.elasticsearch.org/overview/kibana;
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ offline rickynils ];
++    license = if enableUnfree then licenses.elastic else licenses.asl20;
++    maintainers = with maintainers; [ offline rickynils basvandijk ];
+     platforms = with platforms; unix;
    };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6753ab584ab5..e44799b99845 100644
+index e44799b99845..5d1f4d347b32 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3468,12 +3468,12 @@ with pkgs;
+@@ -3386,12 +3386,13 @@ with pkgs;
  
-   lockfileProgs = callPackage ../tools/misc/lockfile-progs { };
+   keyfuzz = callPackage ../tools/inputmethods/keyfuzz { };
  
--  logstash  = callPackage ../tools/misc/logstash { };
-   logstash5 = callPackage ../tools/misc/logstash/5.x.nix { };
--  logstash6 = callPackage ../tools/misc/logstash/6.x.nix { };
--  logstash6-oss = callPackage ../tools/misc/logstash/6.x.nix {
-+  logstash6 = callPackage ../tools/misc/logstash { };
-+  logstash6-oss = callPackage ../tools/misc/logstash {
+-  kibana  = callPackage ../development/tools/misc/kibana { };
+   kibana5 = callPackage ../development/tools/misc/kibana/5.x.nix { };
+-  kibana6 = callPackage ../development/tools/misc/kibana/6.x.nix { };
+-  kibana6-oss = callPackage ../development/tools/misc/kibana/6.x.nix {
++  kibana6 = callPackage ../development/tools/misc/kibana/default.nix { };
++  kibana6-oss = callPackage ../development/tools/misc/kibana/default.nix {
      enableUnfree = false;
    };
-+  logstash = logstash6;
++  kibana = kibana6;
++  kibana-oss = kibana6-oss;
  
-   logstash-contrib = callPackage ../tools/misc/logstash/contrib.nix { };
+   kismet = callPackage ../applications/networking/sniffers/kismet { };
  
