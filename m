@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry: fix patch file url
-Date: Fri, 03 Aug 2018 14:47:43 +0000
-Message-ID: <44397.c410276810@nixpkgs.nixlore.dev>
-In-Reply-To: <44397@nixpkgs.nixlore.dev>
-References: <44397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] parity: 1.10.8 -> 1.11.8; parity-beta: init at 2.0.1
+Date: Fri, 03 Aug 2018 14:54:09 +0000
+Message-ID: <44170.c410278769@nixpkgs.nixlore.dev>
+In-Reply-To: <44170@nixpkgs.nixlore.dev>
+References: <44170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44397#issuecomment-410276810
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44170#issuecomment-410278769
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, much easier to merge when it causes no rebuilds. For any onlookers, the borg labels about rebuilds are on an earlier commit that actually caused a rebuild.
+Let's merge anyway and see what happens on Hydra.
