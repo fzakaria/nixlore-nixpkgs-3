@@ -1,46 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] MMA: use python3
-Date: Fri, 03 Aug 2018 15:10:44 +0000
-Message-ID: <44407.patch.dc629c64c9c3@nixpkgs.nixlore.dev>
-In-Reply-To: <44407@nixpkgs.nixlore.dev>
-References: <44407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphql-cli: init at 2.16.5
+Date: Fri, 03 Aug 2018 15:11:58 +0000
+Message-ID: <44353.c410284308@nixpkgs.nixlore.dev>
+In-Reply-To: <44353@nixpkgs.nixlore.dev>
+References: <44353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44407/commits/dc629c64c9c36cbe809c175512818f017727a7ca
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44353#issuecomment-410284308
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/MMA/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44353&attempt_id=1b077b47-e6d0-49b3-9686-cdf9c51561bd)
 
-diff --git a/pkgs/applications/audio/MMA/default.nix b/pkgs/applications/audio/MMA/default.nix
-index d21c3fd5efbd..ed7a8481f693 100644
---- a/pkgs/applications/audio/MMA/default.nix
-+++ b/pkgs/applications/audio/MMA/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, makeWrapper, python, alsaUtils, timidity }:
-+{ stdenv, fetchurl, makeWrapper, python3, alsaUtils, timidity }:
- 
-   stdenv.mkDerivation rec {
-   version = "16.06";
-@@ -9,7 +9,7 @@
-     sha256 = "1g4gvc0nr0qjc0fyqrnx037zpaasgymgmrm5s7cdxqnld9wqw8ww";
-   };
- 
--  buildInputs = [ makeWrapper python alsaUtils timidity ];
-+  buildInputs = [ makeWrapper python3 alsaUtils timidity ];
- 
-   patchPhase = ''
-     sed -i 's@/usr/bin/aplaymidi@/${alsaUtils}/bin/aplaymidi@g' mma-splitrec
-@@ -18,7 +18,7 @@
-     sed -i 's@/usr/bin/arecord@/${alsaUtils}/bin/arecord@g' util/mma-splitrec.py
-     sed -i 's@/usr/bin/timidity@/${timidity}/bin/timidity@g' mma-splitrec
-     sed -i 's@/usr/bin/timidity@/${timidity}/bin/timidity@g' util/mma-splitrec.py
--    find . -type f | xargs sed -i 's@/usr/bin/env python@${python}/bin/python@g'
-+    find . -type f | xargs sed -i 's@/usr/bin/env python@${python3.interpreter}@g'
-   '';
- 
-   installPhase = ''
+Attempted: nodePackages.graphql-cli
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5
+patching script interpreter paths in /nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5
+/nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5/lib/node_modules/graphql-cli/dist/bin.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/77kg9gk7yr4gv4qafl862s8vfd6nbp57-nodejs-6.14.3/bin/node"
+/nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5/lib/node_modules/graphql-cli/node_modules/mime/cli.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/77kg9gk7yr4gv4qafl862s8vfd6nbp57-nodejs-6.14.3/bin/node"
+/nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5/lib/node_modules/graphql-cli/node_modules/z-schema/bin/z-schema: interpreter directive changed from "/usr/bin/env node" to "/nix/store/77kg9gk7yr4gv4qafl862s8vfd6nbp57-nodejs-6.14.3/bin/node"
+/nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5/lib/node_modules/graphql-cli/node_modules/apollo-codegen/lib/cli.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/77kg9gk7yr4gv4qafl862s8vfd6nbp57-nodejs-6.14.3/bin/node"
+/nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5/lib/node_modules/graphql-cli/node_modules/graphql-schema-linter/lib/cli.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/77kg9gk7yr4gv4qafl862s8vfd6nbp57-nodejs-6.14.3/bin/node"
+/nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5/lib/node_modules/graphql-cli/node_modules/npm-path/bin/npm-path: interpreter directive changed from "/usr/bin/env node" to "/nix/store/77kg9gk7yr4gv4qafl862s8vfd6nbp57-nodejs-6.14.3/bin/node"
+checking for references to /build in /nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5...
+/nix/store/lk2hnqym0vpv21qizry9ffc96mpp8ajw-node-graphql-cli-2.16.5
+```
