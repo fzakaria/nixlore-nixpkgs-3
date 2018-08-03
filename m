@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] antfs-cli: use python3Packages
-Date: Fri, 03 Aug 2018 16:52:02 +0000
-Message-ID: <44414.c410312822@nixpkgs.nixlore.dev>
+Date: Fri, 03 Aug 2018 16:52:11 +0000
+Message-ID: <44414.c410312863@nixpkgs.nixlore.dev>
 In-Reply-To: <44414@nixpkgs.nixlore.dev>
 References: <44414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44414#issuecomment-410312822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44414#issuecomment-410312863
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44414&attempt_id=ca15878e-87f9-40fa-baed-b331b2d76f9d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44414&attempt_id=2517530b-8d5e-46d0-b3f1-c6f94a96cf7e)
 
 Attempted: antfs-cli
 
@@ -27,5 +27,5 @@ Test if operating system-appropriate data directory is located ... ok
 Ran 2 tests in 0.001s
 
 OK
-/nix/store/sddwglsv8wrywf10v5nbhrkr8vwkg7gq-antfs-cli-unstable-2017-02-11
+/nix/store/l2xdr248nnwjsiw3sj7n82h8y15njx38-antfs-cli-unstable-2017-02-11
 ```
