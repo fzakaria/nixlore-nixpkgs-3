@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sage: 8.2 -> 8.3
-Date: Fri, 03 Aug 2018 15:31:50 +0000
-Message-ID: <43281.c410290364@nixpkgs.nixlore.dev>
-In-Reply-To: <43281@nixpkgs.nixlore.dev>
-References: <43281@nixpkgs.nixlore.dev>
+Subject: Re: NFS tests are broken
+Date: Fri, 03 Aug 2018 19:14:53 +0000
+Message-ID: <43473.c410349997@nixpkgs.nixlore.dev>
+In-Reply-To: <43473@nixpkgs.nixlore.dev>
+References: <43473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43281#issuecomment-410290364
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43473#issuecomment-410349997
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau I think so. Note I don't maintain the Python 2 version of IPython.
+This is presumably fixed in commit "ext4: fix check to prevent initializing reserved inodes" which should be in 4.17.12, 4.14.60, and 4.9.117.
