@@ -1,15 +1,15 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: 18.1.5->18.1.2 [revert]
-Date: Fri, 03 Aug 2018 08:02:56 +0000
-Message-ID: <44383.c410177678@nixpkgs.nixlore.dev>
-In-Reply-To: <44383@nixpkgs.nixlore.dev>
-References: <44383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearch6: refactor plugins
+Date: Fri, 03 Aug 2018 08:04:33 +0000
+Message-ID: <44339.c410178068@nixpkgs.nixlore.dev>
+In-Reply-To: <44339@nixpkgs.nixlore.dev>
+References: <44339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44383#issuecomment-410177678
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44339#issuecomment-410178068
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I seem to have some issues here and there, such as mpv not being able to use the GPU for decoding, or flickering in Electron apps, but these are not because of 18.1.2. I'd been running 18.1.2 for weeks without an issue, but the recent rebuild of my system off staging seems to have borked something else.
+I think we should drop elasticsearch 1.7 and elasticsearch2 before the next release. Both are end of life: https://www.elastic.co/support/eol
