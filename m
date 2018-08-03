@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] run-scaled: init at 2018-06-03
-Date: Fri, 03 Aug 2018 15:08:37 +0000
-Message-ID: <44385.c410283312@nixpkgs.nixlore.dev>
-In-Reply-To: <44385@nixpkgs.nixlore.dev>
-References: <44385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] EmptyEpsilon: use python3
+Date: Fri, 03 Aug 2018 15:09:38 +0000
+Message-ID: <44405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44385#issuecomment-410283312
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44405
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44385&attempt_id=e0230b8b-f8d1-430d-9622-5b3be60abb85)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/18185
 
-Attempted: run-scaled
+###### Things done
 
-Partial log (click to expand)
-```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4ny68jh56qbbqx0qs6l2pmby1ih013is-run-scaled-git-2018-06-03
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4ny68jh56qbbqx0qs6l2pmby1ih013is-run-scaled-git-2018-06-03/bin
-patching script interpreter paths in /nix/store/4ny68jh56qbbqx0qs6l2pmby1ih013is-run-scaled-git-2018-06-03
-/nix/store/4ny68jh56qbbqx0qs6l2pmby1ih013is-run-scaled-git-2018-06-03/bin/.run_scaled-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/4ny68jh56qbbqx0qs6l2pmby1ih013is-run-scaled-git-2018-06-03...
-/nix/store/4ny68jh56qbbqx0qs6l2pmby1ih013is-run-scaled-git-2018-06-03
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @fpletz
+Note that this was not tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44405
+base-commit: fcb425427688c4849e8cbb32582d124b79b9bb44
