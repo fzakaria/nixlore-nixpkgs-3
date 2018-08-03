@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imgaug: init at 0.2.6
-Date: Fri, 03 Aug 2018 12:58:47 +0000
-Message-ID: <43720.c410245619@nixpkgs.nixlore.dev>
-In-Reply-To: <43720@nixpkgs.nixlore.dev>
-References: <43720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update: easyjson, hydron, meguca, nodePackages: meguca; Improve: quicktemplate
+Date: Fri, 03 Aug 2018 14:29:42 +0000
+Message-ID: <43792.rc207562944@nixpkgs.nixlore.dev>
+In-Reply-To: <43792.patch.d49b5bdfb9f7@nixpkgs.nixlore.dev>
+References: <43792@nixpkgs.nixlore.dev> <43792.patch.d49b5bdfb9f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43720#issuecomment-410245619
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43792#discussion_r207562944
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43720&attempt_id=095fdb69-06a5-4eb7-b3db-ce69688ef5bf)
+> diff --git a/nixos/modules/services/web-servers/hydron.nix b/nixos/modules/services/web-servers/hydron.nix
+> @@ -43,9 +44,24 @@ in with lib; {
+> [...]
+> +          "connection": "user=hydron password='' + cfg.password + " " + ''dbname=hydron sslmode=disable"
+> +      '' + "}";
+> +      
+> +      defaultText = ''
+> +        {
+> +          "driver": "postgres",
+> +          "connection": "user=hydron password='' + cfg.password + " " + ''dbname=hydron sslmode=disable"
+> +      '' + "}";
 
-Attempted: python2.pkgs.imgaug, python3.pkgs.imgaug
+The manual will prefer `defaultText` over `default`, so using the same for both doesn't do anything. You'll want to use something like `password=\${cfg.password}` to not have Nix actually insert the password. Or use `password=${options.services.hydron.password.default}`. But on second thought, it might be better to not set the default here, but instead use `mkDefault` in the config section, such that nothing is duplicated, up to you.
 
-Partial log (click to expand)
-```
-    return self._engine.get_loc(key)
+And what's up with the weird quotes? I'd prefer to only use one type everywhere, you can use string interpolation `foo=${foo}` as well.
 
--- Docs: http://doc.pytest.org/en/latest/warnings.html
- 5 failed, 16889 passed, 1036 skipped, 11894 deselected, 37 xfailed, 2 xpassed, 6 warnings in 1520.07 seconds
-builder for '/nix/store/v9g5l67xxd9vna2qljywd6kzkyihzkd7-python3.6-pandas-0.23.3.drv' failed with exit code 1
-cannot build derivation '/nix/store/f4h17md0advik19jayq3izawhipgyc2i-python3.6-partd-0.3.8.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/iw12nkmh5n4r9klsqyd5z96aqn10z86x-python3.6-dask-0.18.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/6lzmz31fhxwdiysm7dza8h25691whp77-python3.6-scikit-image-0.14.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/g9iabmwclxy7lsn7c9h2i186aibznyv7-python3.6-imgaug-0.2.6.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/5bi6ca2gbwal42k2rahnl86611q89lpn-python2.7-imgaug-0.2.6.drv', '/nix/store/g9iabmwclxy7lsn7c9h2i186aibznyv7-python3.6-imgaug-0.2.6.drv' failed
-```
+Also why is this a json string now?
