@@ -1,67 +1,70 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] terraform: filter out azure-classic while generating data.nix
-Date: Fri, 03 Aug 2018 21:58:53 +0000
-Message-ID: <44430.patch.5bf656e33b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] terraform-provider-libvirt: 0.3 -> 0.4
+Date: Fri, 03 Aug 2018 21:58:54 +0000
+Message-ID: <44430.patch.0a772e3c0457@nixpkgs.nixlore.dev>
 In-Reply-To: <44430@nixpkgs.nixlore.dev>
 References: <44430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44430/commits/5bf656e33b5a1a445c5144b77965c790de2cd286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44430/commits/0a772e3c045717c2c00511a50169720833a109db
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+goDeps isn't used anymore
+add note about why cdrtools is propagated
 ---
- .../networking/cluster/terraform/providers/data.nix        | 7 -------
- .../networking/cluster/terraform/providers/default.nix     | 7 +------
- .../networking/cluster/terraform/providers/update-all      | 2 +-
- 3 files changed, 2 insertions(+), 14 deletions(-)
+ .../cluster/terraform-provider-libvirt/default.nix   |  8 ++++----
+ .../cluster/terraform-provider-libvirt/deps.nix      | 12 ------------
+ 2 files changed, 4 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/terraform-provider-libvirt/deps.nix
 
-diff --git a/pkgs/applications/networking/cluster/terraform/providers/data.nix b/pkgs/applications/networking/cluster/terraform/providers/data.nix
-index d6d29d7863c3..4ae44cafbf44 100644
---- a/pkgs/applications/networking/cluster/terraform/providers/data.nix
-+++ b/pkgs/applications/networking/cluster/terraform/providers/data.nix
-@@ -35,13 +35,6 @@
-       version = "1.30.0";
-       sha256  = "1si2fm5nm7gad90lf410zwjf2q5kd8mv6nkkbfnfdzkpkchavr95";
-     };
--  azure-classic =
--    {
--      owner   = "terraform-providers";
--      repo    = "terraform-provider-azure-classic";
--      version = "0.1.1";
--      sha256  = "11myqq3wnxvpysjycvwg7b14ll8d9vkn06xb3r26kmc42fkl5xv1";
--    };
-   azurerm =
-     {
-       owner   = "terraform-providers";
-diff --git a/pkgs/applications/networking/cluster/terraform/providers/default.nix b/pkgs/applications/networking/cluster/terraform/providers/default.nix
-index cf1649f7bb39..a535ab06f453 100644
---- a/pkgs/applications/networking/cluster/terraform/providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/providers/default.nix
-@@ -16,10 +16,5 @@ let
-       # if the versions are not provided via file paths.
-       postBuild = "mv go/bin/${repo}{,_v${version}}";
-     };
+diff --git a/pkgs/applications/networking/cluster/terraform-provider-libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-provider-libvirt/default.nix
+index 34a3be55f305..2beceddc7fba 100644
+--- a/pkgs/applications/networking/cluster/terraform-provider-libvirt/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-provider-libvirt/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildGoPackage rec {
+   name = "terraform-provider-libvirt-${version}";
+-  version = "0.3";
++  version = "0.4";
+ 
+   goPackagePath = "github.com/dmacvicar/terraform-provider-libvirt";
+ 
+@@ -27,13 +27,13 @@ buildGoPackage rec {
+     owner = "dmacvicar";
+     repo = "terraform-provider-libvirt";
+     rev = "v${version}";
+-    sha256 = "004gxy55p5cf39f2zpah0i2zhvs4x6ixnxy8z9v7314604ggpkna";
++    sha256 = "05jkjp1kis4ncryv34pkb9cz2yhzbwg62x9qmlqsqlxwz9hqny3r";
+   };
+ 
+   buildInputs = [ libvirt pkgconfig makeWrapper ];
+ 
+-  goDeps = ./deps.nix;
 -
--  maybeDrv = name: data:
--    # azure-classic is an archived repo
--    if name == "azure-classic" then null
--    else toDrv data;
- in
--  lib.mapAttrs maybeDrv list
-+  lib.mapAttrs (n: v: toDrv v) list
-diff --git a/pkgs/applications/networking/cluster/terraform/providers/update-all b/pkgs/applications/networking/cluster/terraform/providers/update-all
-index 24695066fa28..31a5a4a750dc 100755
---- a/pkgs/applications/networking/cluster/terraform/providers/update-all
-+++ b/pkgs/applications/networking/cluster/terraform/providers/update-all
-@@ -71,7 +71,7 @@ fi
++  # mkisofs needed to create ISOs holding cloud-init data,
++  # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
+   propagatedBuildInputs = [ cdrtools ];
  
- org=terraform-providers
- 
--repos=$(get_org_repos "$org" | grep terraform-provider- | grep -v terraform-provider-scaffolding | sort)
-+repos=$(get_org_repos "$org" | grep terraform-provider- | grep -v terraform-provider-scaffolding | grep -v terraform-provider-azure-classic | sort)
- 
- 
- # Get all the providers with index
+   meta = with stdenv.lib; {
+diff --git a/pkgs/applications/networking/cluster/terraform-provider-libvirt/deps.nix b/pkgs/applications/networking/cluster/terraform-provider-libvirt/deps.nix
+deleted file mode 100644
+index fdf394073ab8..000000000000
+--- a/pkgs/applications/networking/cluster/terraform-provider-libvirt/deps.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
+-[
+-  {
+-    goPackagePath = "github.com/aws/aws-sdk-go";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/aws/aws-sdk-go";
+-      rev = "c861d27d0304a79f727e9a8a4e2ac1e74602fdc0";
+-      sha256 = "023cyg551dvm2l50dx1qsikkj77lk2dhiya7by8in7h65av6hjgl";
+-    };
+-  }
+-]
