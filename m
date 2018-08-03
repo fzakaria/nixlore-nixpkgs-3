@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ansible-lint: explicitly use python2Packages
-Date: Fri, 03 Aug 2018 16:32:02 +0000
-Message-ID: <44413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansible-lint: explicitly use python2Packages
+Date: Fri, 03 Aug 2018 16:32:03 +0000
+Message-ID: <44413.patch.3a73a68dcfb5@nixpkgs.nixlore.dev>
+In-Reply-To: <44413@nixpkgs.nixlore.dev>
+References: <44413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44413/commits/3a73a68dcfb57069cc90df564578cbda815b59b5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 The README tells us to use `pip2`. I infer that this package is not python3-compatible.
 Also, the build fails when using `python3Packages`.
-
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/18185
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ansible-lint/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-cc @sengaya
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44413
-base-commit: 82bce290f5133d05a0c3ef5eb9ae45f5030a0d89
+diff --git a/pkgs/development/tools/ansible-lint/default.nix b/pkgs/development/tools/ansible-lint/default.nix
+index 16d2782b7340..306dd1924621 100644
+--- a/pkgs/development/tools/ansible-lint/default.nix
++++ b/pkgs/development/tools/ansible-lint/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchFromGitHub, pythonPackages, ansible }:
++{ stdenv, fetchFromGitHub, python2Packages, ansible }:
+ 
+-pythonPackages.buildPythonPackage rec {
++python2Packages.buildPythonPackage rec {
+   pname = "ansible-lint";
+   version = "3.4.20";
+ 
+@@ -11,9 +11,9 @@ pythonPackages.buildPythonPackage rec {
+     sha256 = "0wgczijrg5azn2f63hjbkas1w0f5hbvxnk3ia53w69mybk0gy044";
+   };
+ 
+-  propagatedBuildInputs = with pythonPackages; [ pyyaml six ] ++ [ ansible ];
++  propagatedBuildInputs = with python2Packages; [ pyyaml six ] ++ [ ansible ];
+ 
+-  checkInputs = [ pythonPackages.nose ];
++  checkInputs = [ python2Packages.nose ];
+ 
+   postPatch = ''
+     patchShebangs bin/ansible-lint
