@@ -1,62 +1,33 @@
-From: "Maciek Starzyk" <mstarzyk@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obnam: removed
-Date: Fri, 03 Aug 2018 19:01:47 +0000
-Message-ID: <44422.patch.8bb5c76365c3@nixpkgs.nixlore.dev>
-In-Reply-To: <44422@nixpkgs.nixlore.dev>
-References: <44422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Allow postgresql to cross compile
+Date: Fri, 03 Aug 2018 19:12:04 +0000
+Message-ID: <44083.c410349368@nixpkgs.nixlore.dev>
+In-Reply-To: <44083@nixpkgs.nixlore.dev>
+References: <44083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44422/commits/8bb5c76365c3178c77980ffe7e1e5edb35d2f8d7
-X-GitHub-Login: mstarzyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44083#issuecomment-410349368
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/obnam/default.nix | 23 -----------------------
- pkgs/top-level/all-packages.nix     |  2 --
- 2 files changed, 25 deletions(-)
- delete mode 100644 pkgs/tools/backup/obnam/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44083&attempt_id=182c1962-d281-4358-b304-f392790c11f9)
 
-diff --git a/pkgs/tools/backup/obnam/default.nix b/pkgs/tools/backup/obnam/default.nix
-deleted file mode 100644
-index 5e1d1ab30687..000000000000
---- a/pkgs/tools/backup/obnam/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ stdenv, fetchurl, pythonPackages, attr }:
--
--pythonPackages.buildPythonApplication rec {
--  name = "obnam-${version}";
--  version = "1.22";
--
--  src = fetchurl rec {
--    url = "http://code.liw.fi/debian/pool/main/o/obnam/obnam_${version}.orig.tar.xz";
--    sha256 = "0z3absbcpdk8zmmi6n3vwmwyv0pnzy7lp1rcsymb292p04alcn3x";
--  };
--
--  buildInputs = [ pythonPackages.sphinx attr ];
--  propagatedBuildInputs = with pythonPackages; [ pycrypto paramiko tracing ttystatus cliapp larch pyyaml fuse ];
--
--  doCheck = false;
--
--  meta = {
--    homepage = http://obnam.org;
--    description = "Backup program supporting deduplication, compression and encryption";
--    maintainers = [ stdenv.lib.maintainers.rickynils ];
--    platforms = stdenv.lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b6afdce4be4..3cc8560ba60a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4270,8 +4270,6 @@ with pkgs;
- 
-   objconv = callPackage ../development/tools/misc/objconv {};
- 
--  obnam = callPackage ../tools/backup/obnam { };
--
-   odpdown = callPackage ../tools/typesetting/odpdown { };
- 
-   odpic = callPackage ../development/libraries/odpic { };
+Attempted: pkgsCross.raspberryPi.postgresql
+
+The following builds were skipped because they don't evaluate on x86_64-linux: retroactively...
+
+Partial log (click to expand)
+```
+checking for references to /tmp/nix-build-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf.drv-0 in /nix/store/zz1n4x7hlrxr059gif1q0y1ax85dmq67-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf-lib...
+shrinking RPATHs of ELF executables and libraries in /nix/store/6s3x2rngd7vnd4wzlw53za1syisin1ww-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf-doc
+armv6l-unknown-linux-gnueabihf-strip is /nix/store/7az0hzy9vvnv4h0krlgckgpf9jrxyavc-armv6l-unknown-linux-gnueabihf-binutils-2.30/bin/armv6l-unknown-linux-gnueabihf-strip
+patching script interpreter paths in /nix/store/6s3x2rngd7vnd4wzlw53za1syisin1ww-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf-doc
+checking for references to /tmp/nix-build-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf.drv-0 in /nix/store/6s3x2rngd7vnd4wzlw53za1syisin1ww-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/aajxm8w6ks62kw1lk202fvzn1nk601gx-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf-man
+gzipping man pages under /nix/store/aajxm8w6ks62kw1lk202fvzn1nk601gx-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf-man/share/man/
+armv6l-unknown-linux-gnueabihf-strip is /nix/store/7az0hzy9vvnv4h0krlgckgpf9jrxyavc-armv6l-unknown-linux-gnueabihf-binutils-2.30/bin/armv6l-unknown-linux-gnueabihf-strip
+patching script interpreter paths in /nix/store/aajxm8w6ks62kw1lk202fvzn1nk601gx-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf-man
+checking for references to /tmp/nix-build-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf.drv-0 in /nix/store/aajxm8w6ks62kw1lk202fvzn1nk601gx-postgresql-9.6.9-armv6l-unknown-linux-gnueabihf-man...
+```
