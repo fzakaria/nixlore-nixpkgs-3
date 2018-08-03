@@ -1,48 +1,23 @@
-From: "Thunderbottom" <Thunderbottom@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: soulseekqt: cannot enter characters in any textbox
-Date: Fri, 03 Aug 2018 17:47:41 +0000
-Message-ID: <44419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] almonds: use python3
+Date: Fri, 03 Aug 2018 17:48:16 +0000
+Message-ID: <44411.rc207619451@nixpkgs.nixlore.dev>
+In-Reply-To: <44411.rc207595704@nixpkgs.nixlore.dev>
+References: <44411@nixpkgs.nixlore.dev> <44411.rc207595704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44419
-X-GitHub-Login: Thunderbottom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44411#discussion_r207619451
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20461,7 +20461,7 @@ with pkgs;
+>  
+>    ### SCIENCE/MATH
+>  
+> -  almonds = pythonPackages.callPackage ../applications/science/math/almonds { };
+> +  almonds = callPackage ../applications/science/math/almonds { };
 
-SoulseekQT does not allow typing in text in any of the textboxes. Running `soulseekqt` from the command line shows the following error:
-
-```
-xkbcommon: ERROR: failed to add default include path /usr/share/X11/xkb
-Qt: Failed to create XKB context!
-Use QT_XKB_CONFIG_ROOT environmental variable to provide an additional search path, add ':' as separator to provide several search paths and/or make sure that XKB configuration data directory contains recent enough contents, to update please see http://cgit.freedesktop.org/xkeyboard-config/ .
-```
-The application still continues to execute, but no characters can be entered in any textbox.
-
-### Steps to reproduce
-
-1. Install soulseekqt
-```sh
-    $ nix-env -i soulseekqt
-```
-
-2. Run soulseekqt from command line
-```sh
-    $ soulseekqt
-```
-
-## Technical details
-
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.54, NixOS, 18.03.132847.aec217852f2 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(smolboye): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44419
+But for Python applications, it's common to require a specific version of a dependency. This can be done by overriding `pythonPackages` inside the application's expression.
