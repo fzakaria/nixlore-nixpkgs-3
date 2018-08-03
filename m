@@ -1,47 +1,37 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] util-linux: Clean up to use less bash
-Date: Fri, 03 Aug 2018 19:49:51 +0000
-Message-ID: <44423.patch.f83b5e4f7a7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] flex: Clean up to use less bash
+Date: Fri, 03 Aug 2018 19:49:52 +0000
+Message-ID: <44423.patch.25348b27c5b7@nixpkgs.nixlore.dev>
 In-Reply-To: <44423@nixpkgs.nixlore.dev>
 References: <44423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44423/commits/f83b5e4f7a7e1136237b434811914f3c79f43c46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44423/commits/25348b27c5b78877800eb0ec77b8e26219002b75
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/tools/parsing/flex/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index d2f75f5875ea..1a7232afedb3 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -28,10 +28,6 @@ in stdenv.mkDerivation rec {
-       --replace "/bin/umount" "$out/bin/umount"
-   '';
+diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
+index 17323a06cc18..1bff2076b9ab 100644
+--- a/pkgs/development/tools/parsing/flex/default.nix
++++ b/pkgs/development/tools/parsing/flex/default.nix
+@@ -30,10 +30,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ bison ];
+   propagatedBuildInputs = [ m4 ];
  
--  preConfigure = lib.optionalString (systemd != null) ''
--    configureFlags+=" --with-systemd --with-systemdsystemunitdir=$bin/lib/systemd/system/"
+-  preConfigure = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+-    export ac_cv_func_malloc_0_nonnull=yes
+-    export ac_cv_func_realloc_0_nonnull=yes
 -  '';
--
-   # !!! It would be better to obtain the path to the mount helpers
-   # (/sbin/mount.*) through an environment variable, but that's
-   # somewhat risky because we have to consider that mount can setuid
-@@ -43,8 +39,11 @@ in stdenv.mkDerivation rec {
-     "--disable-use-tty-group"
-     "--enable-fs-paths-default=/run/wrappers/bin:/var/run/current-system/sw/bin:/sbin"
-     "--disable-makeinstall-setuid" "--disable-makeinstall-chown"
--  ] ++ lib.optional (ncurses == null) "--without-ncurses"
--    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-+    (lib.withFeature (ncurses != null) "ncurses")
-+    (lib.withFeature (systemd != null) "systemd")
-+    (lib.withFeatureAs (systemd != null)
-+       "systemdsystemunitdir" "$bin/lib/systemd/system/")
-+  ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-        "scanf_cv_type_modifier=ms"
-   ;
++  preConfigure = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "ac_cv_func_malloc_0_nonnull=yes"
++    "ac_cv_func_realloc_0_nonnull=yes"
++  ];
  
+   postConfigure = stdenv.lib.optionalString (stdenv.isDarwin || stdenv.isCygwin) ''
+     sed -i Makefile -e 's/-no-undefined//;'
