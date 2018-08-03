@@ -1,36 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] MMA: use python3
-Date: Fri, 03 Aug 2018 15:10:43 +0000
-Message-ID: <44407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] MMA: use python3
+Date: Fri, 03 Aug 2018 15:10:44 +0000
+Message-ID: <44407.patch.dc629c64c9c3@nixpkgs.nixlore.dev>
+In-Reply-To: <44407@nixpkgs.nixlore.dev>
+References: <44407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44407/commits/dc629c64c9c36cbe809c175512818f017727a7ca
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/18185
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/MMA/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-cc @magnetophon
-Note that this was not tested.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44407
-base-commit: da53c1248ba3c56d0ee67d8ab1d0849f9453bbb5
+diff --git a/pkgs/applications/audio/MMA/default.nix b/pkgs/applications/audio/MMA/default.nix
+index d21c3fd5efbd..ed7a8481f693 100644
+--- a/pkgs/applications/audio/MMA/default.nix
++++ b/pkgs/applications/audio/MMA/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeWrapper, python, alsaUtils, timidity }:
++{ stdenv, fetchurl, makeWrapper, python3, alsaUtils, timidity }:
+ 
+   stdenv.mkDerivation rec {
+   version = "16.06";
+@@ -9,7 +9,7 @@
+     sha256 = "1g4gvc0nr0qjc0fyqrnx037zpaasgymgmrm5s7cdxqnld9wqw8ww";
+   };
+ 
+-  buildInputs = [ makeWrapper python alsaUtils timidity ];
++  buildInputs = [ makeWrapper python3 alsaUtils timidity ];
+ 
+   patchPhase = ''
+     sed -i 's@/usr/bin/aplaymidi@/${alsaUtils}/bin/aplaymidi@g' mma-splitrec
+@@ -18,7 +18,7 @@
+     sed -i 's@/usr/bin/arecord@/${alsaUtils}/bin/arecord@g' util/mma-splitrec.py
+     sed -i 's@/usr/bin/timidity@/${timidity}/bin/timidity@g' mma-splitrec
+     sed -i 's@/usr/bin/timidity@/${timidity}/bin/timidity@g' util/mma-splitrec.py
+-    find . -type f | xargs sed -i 's@/usr/bin/env python@${python}/bin/python@g'
++    find . -type f | xargs sed -i 's@/usr/bin/env python@${python3.interpreter}@g'
+   '';
+ 
+   installPhase = ''
