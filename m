@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] protonmail-bridge: init at 1.0.5-1
-Date: Fri, 03 Aug 2018 13:11:41 +0000
-Message-ID: <44346.c410248721@nixpkgs.nixlore.dev>
+Date: Fri, 03 Aug 2018 13:12:16 +0000
+Message-ID: <44346.c410248857@nixpkgs.nixlore.dev>
 In-Reply-To: <44346@nixpkgs.nixlore.dev>
 References: <44346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44346#issuecomment-410248721
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44346#issuecomment-410248857
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build protonmail-bridge
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44346&attempt_id=2f188380-4d96-4cc5-9c7f-f8f4068fd98b)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: protonmail-bridge
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
