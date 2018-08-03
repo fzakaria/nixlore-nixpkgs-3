@@ -1,23 +1,36 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pg_journal: init at 0.2.0 & fixed some PostgreSQL plugins related issues
-Date: Fri, 03 Aug 2018 17:11:34 +0000
-Message-ID: <44379.c410318092@nixpkgs.nixlore.dev>
-In-Reply-To: <44379@nixpkgs.nixlore.dev>
-References: <44379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apt-offline: 1.3 -> 1.8.1
+Date: Fri, 03 Aug 2018 17:15:22 +0000
+Message-ID: <44417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44379#issuecomment-410318092
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44417
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice it's probably best to rebase my work on your #38698 right?
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/18185
 
-* This commit can probably be dropped since you now have `postgresqlPackages`:
-[postgresql: override every plugin with the configured postgresql package](https://github.com/NixOS/nixpkgs/pull/44379/commits/e0c8246170e5cbde37b23bc9557c11970e729ffa)
+###### Things done
 
-* You don't seem to be doing what I'm doing in
-[postgresql: always create the bin directory in the postgresql-and-plugins derivation]( https://github.com/NixOS/nixpkgs/pull/44379/commits/062d8e9d8f66a677ef83766f71d75d260ee718ec) which fixes https://github.com/NixOS/nixpkgs/issues/22653 so this probably needs to be kept.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* [pg_journal: init at 0.2.0](https://github.com/NixOS/nixpkgs/pull/44379/commits/305398534d231545e56cb2a5e9e8e5de7afbdf79) can just be integrated in your new `pkgs/servers/sql/postgresql/ext` directory.
+---
+
+cc @falsifian
+Note that this was not tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44417
+base-commit: 82bce290f5133d05a0c3ef5eb9ae45f5030a0d89
