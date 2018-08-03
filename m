@@ -1,31 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nwdiag: use python3Packages and toPythonApplication
-Date: Fri, 03 Aug 2018 15:28:28 +0000
-Message-ID: <44408.patch.5acb3f577475@nixpkgs.nixlore.dev>
-In-Reply-To: <44408@nixpkgs.nixlore.dev>
-References: <44408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] EmptyEpsilon: use python3
+Date: Fri, 03 Aug 2018 15:28:30 +0000
+Message-ID: <44405.c410289332@nixpkgs.nixlore.dev>
+In-Reply-To: <44405@nixpkgs.nixlore.dev>
+References: <44405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44408/commits/5acb3f5774759d9eff3dc66f7cc8195dccab777d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44405#issuecomment-410289332
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44405&attempt_id=456e91ba-0635-4411-bbe0-bc8f0da34bf7)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 448ff8fd6221..9ad932bdb979 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4242,7 +4242,7 @@ with pkgs;
- 
-   nssmdns = callPackage ../tools/networking/nss-mdns { };
- 
--  nwdiag = pythonPackages.nwdiag;
-+  nwdiag = with python3Packages; toPythonApplication nwdiag;
- 
-   nylon = callPackage ../tools/networking/nylon { };
- 
+Attempted: EmptyEpsilon
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/bgg90r592j3idqc35zag93lqkgkh8q1d-empty-epsilon-2018.02.15/bin/EmptyEpsilon
+-- Installing: /nix/store/bgg90r592j3idqc35zag93lqkgkh8q1d-empty-epsilon-2018.02.15/./script_reference.html
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/bgg90r592j3idqc35zag93lqkgkh8q1d-empty-epsilon-2018.02.15
+shrinking /nix/store/bgg90r592j3idqc35zag93lqkgkh8q1d-empty-epsilon-2018.02.15/bin/EmptyEpsilon
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bgg90r592j3idqc35zag93lqkgkh8q1d-empty-epsilon-2018.02.15/bin
+patching script interpreter paths in /nix/store/bgg90r592j3idqc35zag93lqkgkh8q1d-empty-epsilon-2018.02.15
+checking for references to /build in /nix/store/bgg90r592j3idqc35zag93lqkgkh8q1d-empty-epsilon-2018.02.15...
+/nix/store/bgg90r592j3idqc35zag93lqkgkh8q1d-empty-epsilon-2018.02.15
+```
