@@ -1,72 +1,34 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python's packageOverrides isn't composable
-Date: Fri, 03 Aug 2018 21:25:46 +0000
-Message-ID: <44426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smarty3: Init at 3.1.32
+Date: Fri, 03 Aug 2018 21:26:04 +0000
+Message-ID: <44427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44426
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44427
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-@FRidh the `packageOverrides` function argument approach to overriding package used in the base python function ([here is the 2.7 one](../blob/master/pkgs/development/interpreters/python/cpython/2.7/default.nix)) doesn't compose in overlays.  Specifically, if you follow the [directions in the nixpkgs manual](https://nixos.org/nixpkgs/manual/#how-to-override-a-python-package-using-overlays) only the last declared override winds up being applied.
+I'm currently packaging [FusionDirectory](https://www.fusiondirectory.org/), and this is a dependency.
 
-I haven't actually thought of a solution to this yet, other than determining that it is pretty much impossible to work around as you can only get a hold of a closed version of the previous package set via `python.pkgs`.  Perhaps looking into the haskell infrastructure might give some directions (haven't looked at it in a while, but the fixpoint stuff looks like it came from there)?
+###### Things done
 
-### Steps to reproduce
-
-Put the following into `~/.config/nixpkgs/overlays/1.nix`
-```
-self: super:
-rec {
-  python27 = super.python27.override {
-    packageOverrides = python-self: python-super: {
-      one = "definition from 1.nix";
-    };
-  };
-}
-```
-and this into `~/.config/nixpkgs/overlays/2.nix`
-```
-self: super:
-rec {
-  python27 = super.python27.override {
-    packageOverrides = python-self: python-super: {
-      two = "definition from 2.nix";
-    };
-  };
-}
-```
-Ideally both of these would get applied.  This is not the case though as you can see from the following
-```
-nix-instantiate --eval -E 'with import <nixpkgs> { }; pythonPackages.one'
-```
-```
-error: attribute 'one' missing, at (string):1:28
-```
-```
-nix-instantiate --eval -E 'with import <nixpkgs> { }; pythonPackages.two'
-```
-```
-"definition from 2.nix"
-```
-If you move the `2.nix` file aside then you see the override from `1.nix` but not `2.nix`
-```
-mv ~/.config/nixpkgs/overlays/2.nix{,-inactive}
-nix-instantiate --eval -E 'with import <nixpkgs> { }; pythonPackages.one'
-```
-```
-"definition from 1.nix"
-```
-```
-nix-instantiate --eval -E 'with import <nixpkgs> { }; pythonPackages.two'
-```
-```
-error: attribute 'two' missing, at (string):1:28
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44426
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44427
+base-commit: 32bda9a1129bf71757bcf710cbaa2d64380aa5c6
