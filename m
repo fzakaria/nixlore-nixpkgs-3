@@ -1,33 +1,29 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vim appears no longer to be built with GUI
-Date: Sat, 04 Aug 2018 03:34:22 +0000
-Message-ID: <44440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
+Date: Sat, 04 Aug 2018 03:46:48 +0000
+Message-ID: <44292.rc207698925@nixpkgs.nixlore.dev>
+In-Reply-To: <44292.rc207698081@nixpkgs.nixlore.dev>
+References: <44292@nixpkgs.nixlore.dev> <44292.rc207698081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44440
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#discussion_r207698925
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
+> @@ -2,23 +2,41 @@
+> [...]
+> +        echo ""
+> +    else
+> +        # boo!
+> +        fail "Received $STATUS response when requesting package.json for $1.$2"
+> +    fi
+>  }
+>  
+> +# Try to fetch the SHA256 of the extension bundle via the VisualStudio Marketplace "API".
 
-nixpkgs's Vim packages appear no longer to be built with GUI support. Packages affected include `vim`, uncustomized `vim_configurable`, and customized `vim_configurable`, even if the last has its `gui` parameter explicitly set (`vim_configurable.override {gui = "gtk3";}`).
+We get some really good code reviews in here at nixpkgs. :smile: 
 
-### Steps to reproduce
-
-    nix-build '<nixpkgs>' -A vim
-    ./result/bin/vim -g
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.48, NixOS, 18.09pre147850.2428f5dda13 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.09pre147850.2428f5dda13"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44440
+In the event that the extensions version can't be found it would be nice if it didn't fail and continued on to the next extension. Maybe just leave that particular expression incomplete (missing the version) and then print at the end what extension/s a version couldn't be found?
