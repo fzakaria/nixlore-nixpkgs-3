@@ -1,38 +1,39 @@
 From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nginxModules.url: init at rev 9299816
-Date: Sat, 04 Aug 2018 17:57:00 +0000
-Message-ID: <44467.patch.29b3e1154137@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nginxModules.lua-upstream: init at v0.07
+Date: Sat, 04 Aug 2018 17:57:01 +0000
+Message-ID: <44467.patch.e0de8354b9f0@nixpkgs.nixlore.dev>
 In-Reply-To: <44467@nixpkgs.nixlore.dev>
 References: <44467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44467/commits/29b3e115413724384c8b01eaab7372ca9838c2ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44467/commits/e0de8354b9f09e7919b01fad97975d5040c67a0d
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/nginx/modules.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/servers/http/nginx/modules.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index c41dd5931d89..ddce996cb95a 100644
+index ddce996cb95a..0501bcc9e58b 100644
 --- a/pkgs/servers/http/nginx/modules.nix
 +++ b/pkgs/servers/http/nginx/modules.nix
-@@ -261,6 +261,15 @@
-     inputs = [ pkgs.msgpuck.dev pkgs.yajl ];
+@@ -94,6 +94,16 @@
+     '';
    };
  
-+  url = {
++  lua-upstream = {
 +    src = fetchFromGitHub {
-+      owner = "vozlt";
-+      repo = "nginx-module-url";
-+      rev = "9299816ca6bc395625c3683fbd2aa7b916bfe91e";
-+      sha256 = "0mk1gjmfnry6hgdsnlavww9bn7223idw50jlkhh5k00q5509w4ip";
++      owner = "openresty";
++      repo = "lua-upstream-nginx-module";
++      rev = "v0.07";
++      sha256 = "1gqccg8airli3i9103zv1zfwbjm27h235qjabfbfqk503rjamkpk";
 +    };
++    inputs = [ pkgs.luajit ];
 +  };
 +
-   vts = {
-     src = fetchFromGitHub {
-       owner = "vozlt";
+   modsecurity = {
+     src = "${pkgs.modsecurity_standalone.nginx}/nginx/modsecurity";
+     inputs = [ pkgs.curl pkgs.apr pkgs.aprutil pkgs.apacheHttpd pkgs.yajl ];
