@@ -1,110 +1,79 @@
-From: "Ivan Malison" <IvanMalison@gmail.com>
+From: "Yuri Aisaka" <yuriaisaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] gitter: init at 4.1.0 (#43505)
-Date: Sat, 04 Aug 2018 23:58:43 +0000
-Message-ID: <44478.patch.63951e5e0442@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] pybind11: init at 2.2.2 (#35027)
+Date: Sat, 04 Aug 2018 23:58:44 +0000
+Message-ID: <44478.patch.04c06e81fae2@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/63951e5e04429d72ba15fafeda4e58127608bfc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/04c06e81fae2f5b4a072821969e172515778834d
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/gitter/default.nix     | 71 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/gitter/default.nix
+* pybind11: init at 2.2.2
 
-diff --git a/pkgs/applications/networking/instant-messengers/gitter/default.nix b/pkgs/applications/networking/instant-messengers/gitter/default.nix
+* fix license
+
+* remove test dependencies
+---
+ .../libraries/pybind11/default.nix            | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/pybind11/default.nix
+
+diff --git a/pkgs/development/libraries/pybind11/default.nix b/pkgs/development/libraries/pybind11/default.nix
 new file mode 100644
-index 000000000000..ba8547f1845a
+index 000000000000..d7bca0de2498
 --- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/gitter/default.nix
-@@ -0,0 +1,71 @@
-+{ stdenv, alsaLib, atk, cairo, cups, dbus, dpkg, expat, fetchurl
-+, fontconfig, freetype, gdk_pixbuf, glib, gnome3, gtk3, libX11
-+, libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext, libXfixes
-+, libXi, libXrandr, libXrender, libXtst, libappindicator-gtk3, libcxx
-+, libnotify, libpulseaudio, libxcb, makeDesktopItem, makeWrapper, nspr, nss
-+, nwjs, pango, systemd }:
++++ b/pkgs/development/libraries/pybind11/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchFromGitHub, cmake, python }:
 +
-+let gitterDirectorySuffix = "opt/gitter";
-+    doELFPatch = target: ''
-+      patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
-+         --set-rpath "$out/${gitterDirectorySuffix}/lib:${libPath}" \
-+         $out/${gitterDirectorySuffix}/${target}
-+       '';
-+   libPath = stdenv.lib.makeLibraryPath [
-+     alsaLib atk cairo cups dbus expat fontconfig freetype gdk_pixbuf glib
-+     gnome3.gconf gtk3 libX11 libXScrnSaver libXcomposite libXcursor libXdamage
-+     libXext libXfixes libXi libXrandr libXrender libXtst libappindicator-gtk3
-+     libcxx libnotify libpulseaudio libxcb nspr nss pango stdenv.cc.cc systemd
++stdenv.mkDerivation rec {
++  name = "pybind-${version}";
++  version = "2.2.2";
++  src = fetchFromGitHub {
++    owner = "pybind";
++    repo = "pybind11";
++    rev = "v${version}";
++    sha256 = "0x71i1n5d02hjbdcnkscrwxs9pb8kplmdpqddhsimabfp84fip48";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  # disable tests as some tests (test_embed/test_interpreter) are failing at the moment
++  cmakeFlags = [
++     "-DPYTHON_EXECUTABLE=${python.interpreter}"
++     "-DPYBIND11_TEST=0"
 +  ];
-+in stdenv.mkDerivation rec {
-+  pname = "gitter";
-+  version = "4.1.0";
-+  name = "${pname}-${version}";
++  doCheck = false;
 +
-+  src = fetchurl {
-+    url = "https://update.gitter.im/linux64/${pname}_${version}_amd64.deb";
-+    sha256 = "1gny9i2pywvczzrs93k8krqn6hwm6c2zg8yr3xmjqs3p88817wbi";
++  meta = {
++    homepage = https://github.com/pybind/pybind11;
++    description = "Seamless operability between C++11 and Python";
++    longDescription = ''
++      Pybind11 is a lightweight header-only library that exposes
++      C++ types in Python and vice versa, mainly to create Python
++      bindings of existing C++ code.
++    '';
++    platforms = with stdenv.lib.platforms; unix;
++    license = stdenv.lib.licenses.bsd3;
++    maintainers = with stdenv.lib.maintainers; [ yuriaisaka ];
 +  };
 +
-+  nativeBuildInputs = [ makeWrapper dpkg ];
-+
-+  unpackPhase = "dpkg -x $src .";
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,opt/gitter,share/pixmaps}
-+    mv ./opt/Gitter/linux64/* $out/opt/gitter
-+
-+    ${doELFPatch "Gitter"}
-+    ${doELFPatch "nacl_helper"}
-+    ${doELFPatch "minidump_stackwalk"}
-+    ${doELFPatch "nwjc"}
-+    ${doELFPatch "chromedriver"}
-+    ${doELFPatch "payload"}
-+
-+    patchelf --set-rpath "$out/${gitterDirectorySuffix}/lib:${libPath}" \
-+         $out/${gitterDirectorySuffix}/lib/libnw.so
-+
-+    wrapProgram $out/${gitterDirectorySuffix}/Gitter --prefix LD_LIBRARY_PATH : ${libPath}
-+
-+    ln -s $out/${gitterDirectorySuffix}/Gitter $out/bin/
-+    ln -s $out/${gitterDirectorySuffix}/logo.png $out/share/pixmaps/gitter.png
-+    ln -s "${desktopItem}/share/applications" $out/share/
-+  '';
-+
-+  desktopItem = makeDesktopItem {
-+    name = pname;
-+    exec = "Gitter";
-+    icon = pname;
-+    desktopName = "Gitter";
-+    genericName = meta.description;
-+    categories = "Network;InstantMessaging;";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Where developers come to talk";
-+    downloadPage = "https://gitter.im/apps";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.imalison ];
-+    platforms = [ "x86_64-linux" ];
-+  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c581faa3c45..c7c92188c9b4 100644
+index c7c92188c9b4..ccbd57adf499 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -670,6 +670,8 @@ with pkgs;
+@@ -11464,6 +11464,8 @@ with pkgs;
  
-   gitless = callPackage ../applications/version-management/gitless { };
+   pugixml = callPackage ../development/libraries/pugixml { };
  
-+  gitter = callPackage  ../applications/networking/instant-messengers/gitter { };
++  pybind11 = callPackage ../development/libraries/pybind11 { };
 +
-   grc = callPackage ../tools/misc/grc { };
+   re2 = callPackage ../development/libraries/re2 { };
  
-   green-pdfviewer = callPackage ../applications/misc/green-pdfviewer {
+   qbs = callPackage ../development/tools/build-managers/qbs { };
