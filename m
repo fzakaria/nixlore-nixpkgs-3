@@ -1,36 +1,51 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php*Packages.oci8: init at 2.1.8
-Date: Sat, 04 Aug 2018 02:07:04 +0000
-Message-ID: <44435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] added the pecl oci8 library for php had to make an adjustment to the oracle instantclient to make it compile
+Date: Sat, 04 Aug 2018 02:07:05 +0000
+Message-ID: <44435.patch.4cc3a5a6c922@nixpkgs.nixlore.dev>
+In-Reply-To: <44435@nixpkgs.nixlore.dev>
+References: <44435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44435/commits/4cc3a5a6c922513a8f4ebe6ff959045a3fd2fdd1
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added the pecl oci8 library for php
-had to make an adjustment to the oracle instantclient to make it compile
-
-###### Motivation for this change
-the php pecl oci8 library was missing from nixpkgs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/oracle-instantclient/default.nix | 3 +++
+ pkgs/top-level/php-packages.nix                            | 7 +++++++
+ 2 files changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44435
-base-commit: cb4263a7a8a70af53aad181ad13c37485cab65e6
+diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
+index 56f0cc084d14..a4196e0dc9f0 100644
+--- a/pkgs/development/libraries/oracle-instantclient/default.nix
++++ b/pkgs/development/libraries/oracle-instantclient/default.nix
+@@ -52,6 +52,9 @@ in stdenv.mkDerivation rec {
+     install -Dm644 *.jar $out/share/java
+     install -Dm644 sdk/include/* $out/include
+     install -Dm644 sdk/demo/* $out/share/${name}/demo
++
++    # PECL::oci8 will not build without this
++    ln -s $out/lib/libclntsh.so.12.1 $out/lib/libclntsh.so
+   '';
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 0057353c3e0b..8592e3136aee 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -160,6 +160,13 @@ let
+     buildInputs = with pkgs; [ cyrus_sasl zlib ];
+   };
+ 
++  oci8 = buildPecl rec {
++    name = "oci8-2.1.8";
++    sha256 = "1bp6fss2f2qmd5bdk7x22j8vx5qivrdhz4x7csf29vjgj6gvchxy";
++    buildInputs = [ pkgs.re2c pkgs.oracle-instantclient ];
++    configureFlags = [ "--with-oci8=shared,instantclient,${pkgs.oracle-instantclient}/lib" ];
++  };
++
+   pcs = buildPecl rec {
+     name = "pcs-1.3.3";
+ 
