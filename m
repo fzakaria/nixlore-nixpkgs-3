@@ -1,33 +1,38 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Nginx modules
-Date: Sat, 04 Aug 2018 17:56:56 +0000
-Message-ID: <44467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nginxModules.sts: init at v0.1.1
+Date: Sat, 04 Aug 2018 17:56:57 +0000
+Message-ID: <44467.patch.9958868dfdba@nixpkgs.nixlore.dev>
+In-Reply-To: <44467@nixpkgs.nixlore.dev>
+References: <44467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44467/commits/9958868dfdba2b8c7602ab06444fadd2ae7fa2c5
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add nginx modules - sts, stream-sts, sysguard, url and lua-upstream. Module lua-upstream need module lua.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/modules.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44467
-base-commit: 1258e6dd3a19e24e3dd4c08bca516abfa3d997aa
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 9f2cd319f0e7..864e08beaa6f 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -215,6 +215,15 @@
+     };
+   };
+ 
++  sts = {
++    src = fetchFromGitHub {
++      owner = "vozlt";
++      repo = "nginx-module-sts";
++      rev = "v0.1.1";
++      sha256 = "0nvb29641x1i7mdbydcny4qwlvdpws38xscxirajd2x7nnfdflrk";
++    };
++  };
++
+   upstream-check = {
+     src = fetchFromGitHub {
+       owner = "yaoweibin";
