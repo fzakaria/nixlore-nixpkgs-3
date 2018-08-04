@@ -1,38 +1,31 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: soulseekqt: does not take keyboard input
-Date: Sat, 04 Aug 2018 13:31:05 +0000
-Message-ID: <44454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fetch spotify from snapcraft
+Date: Sat, 04 Aug 2018 13:32:07 +0000
+Message-ID: <44123.c410449741@nixpkgs.nixlore.dev>
+In-Reply-To: <44123@nixpkgs.nixlore.dev>
+References: <44123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44454
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44123#issuecomment-410449741
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44123&attempt_id=bf8cc71b-9576-4206-a6ec-b46649866774)
 
-The program SoulseekQt does not take keyboard input.
+The following builds were skipped because they don't evaluate on x86_64-darwin: spotify
 
-### Steps to reproduce
-
-Open `soulseekqt` from the `soulseekqt` package. Mouse input, clicking at things, works properly. However, typing anything in a box or even trying to navigate (scrolling etc) or any other of keyboard interaction does not work -- i.e. the program seems to not receive the input at all.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.59, NixOS, 18.03.133029.d0c868ec17c (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03, nixos-unstable-18.09pre147850.2428f5dda13"`
- - channels(raskolnikov): `"nixos-18.03.133029.d0c868ec17c, nixos-unstable, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+Partial log (click to expand)
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44454
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
