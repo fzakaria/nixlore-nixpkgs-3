@@ -1,32 +1,35 @@
-From: "Moritz Angermann" <moritz.angermann@gmail.com>
+From: "Udo Spallek" <udono@virtual-things.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] coreutils: unix-only
-Date: Sat, 04 Aug 2018 23:59:11 +0000
-Message-ID: <44478.patch.f735743cce48@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] tryton: 4.8.2 -> 4.8.3
+Date: Sat, 04 Aug 2018 23:59:12 +0000
+Message-ID: <44478.patch.6105a160ef9a@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/f735743cce4840ae0b487df1a83d876241b1c105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/6105a160ef9ab997dee7d2eb419d9d76aca8241c
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Windows is not supported & we currently define "all" to be "unix" + "windows".
 ---
- pkgs/tools/misc/coreutils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/office/tryton/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 589c58d0acc0..69d751a629ea 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -100,7 +100,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/office/tryton/default.nix b/pkgs/applications/office/tryton/default.nix
+index e44106f7b65e..ec9528bdbf0c 100644
+--- a/pkgs/applications/office/tryton/default.nix
++++ b/pkgs/applications/office/tryton/default.nix
+@@ -14,10 +14,10 @@ with stdenv.lib;
  
-     license = licenses.gpl3Plus;
- 
--    platforms = platforms.all;
-+    platforms = platforms.unix;
- 
-     maintainers = [ maintainers.eelco ];
+ python2Packages.buildPythonApplication rec {
+   pname = "tryton";
+-  version = "4.8.2";
++  version = "4.8.3";
+   src = python2Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "02jnqxwsqk7hn52hc4jd59nd94d810i4psaa3lqqig3br5blp8yx";
++    sha256 = "1e2862bbe7c943afbbdf2232cdc55f75d2357640115c7f1483f0814b2c5a6882";
    };
+   nativeBuildInputs = [ pkgconfig gobjectIntrospection ];
+   propagatedBuildInputs = with python2Packages; [
