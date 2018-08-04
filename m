@@ -1,34 +1,38 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] youtube-dl: use python3
-Date: Sat, 04 Aug 2018 09:14:17 +0000
-Message-ID: <44446.patch.873663b65095@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] btfs: use python3
+Date: Sat, 04 Aug 2018 09:14:18 +0000
+Message-ID: <44446.patch.55c4269c0934@nixpkgs.nixlore.dev>
 In-Reply-To: <44446@nixpkgs.nixlore.dev>
 References: <44446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446/commits/873663b6509579e184d7eda12cb9d2365589e124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446/commits/55c4269c0934737bef9b37bc69a178d70137e081
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
+ pkgs/os-specific/linux/btfs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1340020d5b9c..93804e0ea1da 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19384,9 +19384,9 @@ with pkgs;
+diff --git a/pkgs/os-specific/linux/btfs/default.nix b/pkgs/os-specific/linux/btfs/default.nix
+index 83c442618b8e..9c2692b037ef 100644
+--- a/pkgs/os-specific/linux/btfs/default.nix
++++ b/pkgs/os-specific/linux/btfs/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig,
+-  python, boost, fuse, libtorrentRasterbar, curl }:
++  python3, boost, fuse, libtorrentRasterbar, curl }:
  
-   yoshimi = callPackage ../applications/audio/yoshimi { };
+ stdenv.mkDerivation rec {
+   name = "btfs-${version}";
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
--  youtube-dl = with pythonPackages; toPythonApplication youtube-dl;
-+  youtube-dl = with python3Packages; toPythonApplication youtube-dl;
+   preInstall = ''
+     substituteInPlace scripts/btplay \
+-      --replace "/usr/bin/env python" "${python}/bin/python"
++      --replace "/usr/bin/env python" "${python3.interpreter}"
+   '';
  
--  youtube-dl-light = with pythonPackages; toPythonApplication youtube-dl-light;
-+  youtube-dl-light = with python3Packages; toPythonApplication youtube-dl-light;
- 
-   youtube-viewer = perlPackages.WWWYoutubeViewer;
- 
+   meta = with stdenv.lib; {
