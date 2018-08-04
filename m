@@ -1,166 +1,65 @@
-From: "markuskowa" <markus.kowalewski@gmail.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@github.danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] halide: init at 2018_02_15 (#44207)
-Date: Sat, 04 Aug 2018 23:58:23 +0000
-Message-ID: <44478.patch.2125f8933b29@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] cargo-asm: init at 0.1.16 (#44182)
+Date: Sat, 04 Aug 2018 23:58:24 +0000
+Message-ID: <44478.patch.a83f814bed5c@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/2125f8933b29f788914314f95bedf1f6fd330e8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/a83f814bed5c60f94677b47557ea5437436ab311
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/halide/default.nix | 64 +++++++++++++++++++
- pkgs/development/compilers/halide/nix.patch   | 55 ++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 121 insertions(+)
- create mode 100644 pkgs/development/compilers/halide/default.nix
- create mode 100644 pkgs/development/compilers/halide/nix.patch
+ .../tools/rust/cargo-asm/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-asm/default.nix
 
-diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-asm/default.nix b/pkgs/development/tools/rust/cargo-asm/default.nix
 new file mode 100644
-index 000000000000..44af8f4bf236
+index 000000000000..ca793bf49080
 --- /dev/null
-+++ b/pkgs/development/compilers/halide/default.nix
-@@ -0,0 +1,64 @@
-+{ llvmPackages, lib, fetchFromGitHub, cmake
-+, libpng, libjpeg, mesa_noglu, eigen3_3, openblas
-+}:
++++ b/pkgs/development/tools/rust/cargo-asm/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, rustPlatform }:
 +
-+let
-+  version = "2018_02_15";
-+
-+in llvmPackages.stdenv.mkDerivation {
-+
-+  name = "halide-${builtins.replaceStrings ["_"] ["."] version}";
++rustPlatform.buildRustPackage rec {
++  name = "cargo-asm-${version}";
++  version = "0.1.16";
 +
 +  src = fetchFromGitHub {
-+    owner = "halide";
-+    repo = "Halide";
-+    rev = "release_${version}";
-+    sha256 = "14lmpbxydx7ii0pxds6rgq5vw4i6yfjsq0bai1l5wwpv1rnwmbxd";
++    owner = "gnzlbg";
++    repo = "cargo-asm";
++    rev = "7d0ece74657edb002bd8530227b829b31fd19dcd";
++    sha256 = "0mzbh5zw5imlaagm5zjbjk9kqdnglm398rxkqisd22h6569ppqpc";
 +  };
 +
-+  patches = [ ./nix.patch ];
++  cargoSha256 = "1m2j6i8hc8isdlj77gv9m6sk6q0x3bvzpva2k16g27i1ngy1989b";
 +
-+  # clang fails to compile intermediate code because
-+  # of unused "--gcc-toolchain" option
-+  postPatch = ''
-+    sed -i "s/-Werror//" src/CMakeLists.txt
-+  '';
++  # Test checks against machine code output, which fails with some
++  # LLVM/compiler versions.
++  doCheck = false;
 +
-+  cmakeFlags = [ "-DWARNINGS_AS_ERRORS=OFF" ];
-+
-+  # To handle the lack of 'local' RPATH; required, as they call one of
-+  # their built binaries requiring their libs, in the build process.
-+  preBuild = ''
-+    export LD_LIBRARY_PATH="$(pwd)/lib:$LD_LIBRARY_PATH"
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  # Note: only openblas and not atlas part of this Nix expression
-+  # see pkgs/development/libraries/science/math/liblapack/3.5.0.nix
-+  # to get a hint howto setup atlas instead of openblas
-+  buildInputs = [ llvmPackages.llvm libpng libjpeg mesa_noglu eigen3_3 openblas ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  # No install target for cmake available.
-+  # Calling install target in Makefile causes complete rebuild
-+  # and the library rpath is broken, because libncursesw.so.6 is missing.
-+  # Another way is using "make halide_archive", but the tarball is not easy
-+  # to disassemble.
-+  installPhase = ''
-+    find
-+    mkdir -p "$out/lib" "$out/bin"
-+    cp bin/HalideTrace* "$out/bin"
-+    cp lib/libHalide.so "$out/lib"
-+    cp -r include "$out"
-+  '';
-+
-+  meta = with lib; {
-+    description = "C++ based language for image processing and computational photography";
-+    homepage = "https://halide-lang.org";
++  meta = with stdenv.lib; {
++    description = "Display the assembly or LLVM-IR generated for Rust source code";
++    homepage = https://github.com/gnzlbg/cargo-asm;
 +    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.ck3d ];
++    maintainers = [ maintainers.danieldk ];
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/development/compilers/halide/nix.patch b/pkgs/development/compilers/halide/nix.patch
-new file mode 100644
-index 000000000000..2ab1e31adeb4
---- /dev/null
-+++ b/pkgs/development/compilers/halide/nix.patch
-@@ -0,0 +1,55 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 40a685b7e..c452efd09 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -49,10 +49,10 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
-+
-+ set(LLVM_VERSION "${LLVM_VERSION_MAJOR}${LLVM_VERSION_MINOR}")
-+
-+-file(TO_NATIVE_PATH "${LLVM_TOOLS_BINARY_DIR}/llvm-as${CMAKE_EXECUTABLE_SUFFIX}" LLVM_AS)
-+-file(TO_NATIVE_PATH "${LLVM_TOOLS_BINARY_DIR}/llvm-nm${CMAKE_EXECUTABLE_SUFFIX}" LLVM_NM)
-+-file(TO_NATIVE_PATH "${LLVM_TOOLS_BINARY_DIR}/clang${CMAKE_EXECUTABLE_SUFFIX}" CLANG)
-+-file(TO_NATIVE_PATH "${LLVM_TOOLS_BINARY_DIR}/llvm-config${CMAKE_EXECUTABLE_SUFFIX}" LLVM_CONFIG)
-++find_program(LLVM_AS llvm-as HINTS ${LLVM_TOOLS_BINARY_DIR})
-++find_program(LLVM_NM llvm-nm HINTS ${LLVM_TOOLS_BINARY_DIR})
-++find_program(CLANG clang HINTS ${LLVM_TOOLS_BINARY_DIR})
-++find_program(LLVM_CONFIG llvm-config HINTS ${LLVM_TOOLS_BINARY_DIR})
-+
-+ # LLVM doesn't appear to expose --system-libs via its CMake interface,
-+ # so we must shell out to llvm-config to find this info
-+diff --git a/apps/linear_algebra/CMakeLists.txt b/apps/linear_algebra/CMakeLists.txt
-+index 132c80e6a..36ce865f2 100644
-+--- a/apps/linear_algebra/CMakeLists.txt
-++++ b/apps/linear_algebra/CMakeLists.txt
-+@@ -26,7 +26,7 @@ if (CBLAS_FOUND)
-+   #  Atlas requires also linking against its provided libcblas for cblas symbols
-+   set(ATLAS_EXTRA_LIBS cblas) # XXX fragile
-+   set(OpenBLAS_EXTRA_LIBS)
-+-  set(BLAS_VENDORS OpenBLAS ATLAS)
-++  set(BLAS_VENDORS OpenBLAS)
-+
-+   # TODO
-+   # there are more vendors we could add here that support the cblas interface
-+@@ -41,6 +41,7 @@ if (CBLAS_FOUND)
-+       message(STATUS " ${BLAS_VENDOR}: Missing")
-+     else()
-+       message(STATUS " ${BLAS_VENDOR}: Found")
-++      set(BLAS_LIBRARIES "${BLAS_LIBRARIES}" CACHE FILEPATH "BLAS library to use")
-+       list(APPEND BLAS_VENDORS ${NAME})
-+     endif()
-+   endforeach()
-+diff --git a/apps/linear_algebra/tests/CMakeLists.txt b/apps/linear_algebra/tests/CMakeLists.txt
-+index 4b95eb3bb..1daa97437 100644
-+--- a/apps/linear_algebra/tests/CMakeLists.txt
-++++ b/apps/linear_algebra/tests/CMakeLists.txt
-+@@ -19,6 +19,6 @@ target_compile_options(test_halide_blas PRIVATE -Wno-unused-variable)
-+ target_link_libraries(test_halide_blas
-+   PRIVATE
-+    halide_blas
-+-   cblas # XXX fragile
-++   ${BLAS_LIBRARIES}
-+    Halide
-+ )
-+--
-+2.15.0
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce9e9ea824b3..0ca11a6c2c8c 100644
+index 0ca11a6c2c8c..b2b98a9d1751 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3004,6 +3004,8 @@ with pkgs;
+@@ -7110,6 +7110,7 @@ with pkgs;
+   cargo-release = callPackage ../tools/package-management/cargo-release { };
+   cargo-tree = callPackage ../tools/package-management/cargo-tree { };
  
-   halibut = callPackage ../tools/typesetting/halibut { };
++  cargo-asm = callPackage ../development/tools/rust/cargo-asm { };
+   cargo-fuzz = callPackage ../development/tools/rust/cargo-fuzz { };
  
-+  halide = callPackage ../development/compilers/halide {};
-+
-   hardinfo = callPackage ../tools/system/hardinfo { };
- 
-   hdapsd = callPackage ../os-specific/linux/hdapsd { };
+   rainicorn = callPackage ../development/tools/rust/rainicorn { };
