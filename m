@@ -1,30 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prototypejs: Init at 1.7.3.0
-Date: Sat, 04 Aug 2018 08:41:07 +0000
-Message-ID: <44428.c410434368@nixpkgs.nixlore.dev>
-In-Reply-To: <44428@nixpkgs.nixlore.dev>
-References: <44428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC] Use `meta.tests` to link from packages to the tests that test them
+Date: Sat, 04 Aug 2018 08:50:15 +0000
+Message-ID: <44439.c410434777@nixpkgs.nixlore.dev>
+In-Reply-To: <44439@nixpkgs.nixlore.dev>
+References: <44439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44428#issuecomment-410434368
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44439#issuecomment-410434777
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since you're not really building but just downloading a single file here, an alternative is to use `fetchurl` as a derivation directly:
+I'm not quite sure whether this really should belong together, because the NixOS VM tests are more tailured towards the NixOS service, so tests should ideally be linked to the NixOS module (possibly in a way so you can easily say "run all tests for the current configuration", prototype [here](https://github.com/openlab-aux/vuizvui/blob/3b3f645bbf6f55cb19a1aac3374940f4fa91ddfb/modules/core/tests.nix)) rather than to the package. If the test is really a test for the package itself (like unit tests etc.), then something like this sounds more appropriate.
 
-```
-{ stdenv, fetchurl, ... }:
-let
-  version = "1.7.3.0";
-in
-  fetchurl {
-    name = "prototypejs-${version}.js";
-    url = "https://ajax.googleapis.com/ajax/libs/prototype/${version}/prototype.js";
-    sha256 = "...";
-    meta = with stdenv.lib; { ... };
-  }
-```
-
-Building this puts the downloaded file directly in the nix store under `name`. Just showing you this so you know about it. The way you did it is fine as well.
+If this is only for running tests on pull requests, this sounds better, but I also don't like the `../../...`, maybe use a list of attribute paths instead?
