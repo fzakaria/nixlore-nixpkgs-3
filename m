@@ -1,24 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simp_le: use python3Packages
-Date: Sat, 04 Aug 2018 22:05:59 +0000
-Message-ID: <44476.c410480882@nixpkgs.nixlore.dev>
+Date: Sat, 04 Aug 2018 22:07:48 +0000
+Message-ID: <44476.c410480958@nixpkgs.nixlore.dev>
 In-Reply-To: <44476@nixpkgs.nixlore.dev>
 References: <44476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44476#issuecomment-410480882
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44476#issuecomment-410480958
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Seems like one of the builders is outdated:
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44476&attempt_id=1b5a7a3e-fc4c-4d3e-a29d-0c0c851b5fba)
 
-> assertion failed at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/build-support/closure-info.nix:11:1
+The following builds were skipped because they don't evaluate on aarch64-linux: tests.acme
 
-This line contains
-```nix
-assert builtins.langVersion >= 5;
+Partial log (click to expand)
 ```
 
-@GrahamcOfBorg test acme
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
