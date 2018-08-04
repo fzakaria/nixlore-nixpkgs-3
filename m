@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn: 1.9.2 -> 1.9.4
-Date: Sat, 04 Aug 2018 22:22:36 +0000
-Message-ID: <44477.c410481549@nixpkgs.nixlore.dev>
-In-Reply-To: <44477@nixpkgs.nixlore.dev>
-References: <44477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gutenberg: 0.3.4 -> 0.4.0
+Date: Sat, 04 Aug 2018 22:23:16 +0000
+Message-ID: <44475.c410481576@nixpkgs.nixlore.dev>
+In-Reply-To: <44475@nixpkgs.nixlore.dev>
+References: <44475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44477#issuecomment-410481549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44475#issuecomment-410481576
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44477&attempt_id=24508ed5-dd5c-46d2-99e1-ce05b1453c12)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44475&attempt_id=5f6b7474-a4fb-41bd-a1a4-24aff2fb5910)
 
-Attempted: yarn, yarn2nix
+Attempted: gutenberg
 
 Partial log (click to expand)
 ```
-Linked yarn2nix
+
+installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ckvqmqkasmxp3bnzfwzndl26bksmz13z-yarn2nix-1.0.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/xzqpqwba4p4p0w336v40bzy3l07h255r-gutenberg-0.4.0
+shrinking /nix/store/xzqpqwba4p4p0w336v40bzy3l07h255r-gutenberg-0.4.0/bin/gutenberg
 strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ckvqmqkasmxp3bnzfwzndl26bksmz13z-yarn2nix-1.0.0/bin
-patching script interpreter paths in /nix/store/ckvqmqkasmxp3bnzfwzndl26bksmz13z-yarn2nix-1.0.0
-/nix/store/ckvqmqkasmxp3bnzfwzndl26bksmz13z-yarn2nix-1.0.0/node_modules/yarn2nix/bin/yarn2nix.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/mq94qwi3si7x5ii3z7p5isrf0lfwsgqs-nodejs-8.11.3/bin/node"
-checking for references to /build in /nix/store/ckvqmqkasmxp3bnzfwzndl26bksmz13z-yarn2nix-1.0.0...
-/nix/store/khcxzskn136qiz79l0rbj8pz1czvfdzx-yarn-1.9.4
-/nix/store/ckvqmqkasmxp3bnzfwzndl26bksmz13z-yarn2nix-1.0.0
+stripping (with command strip and flags -S) in /nix/store/xzqpqwba4p4p0w336v40bzy3l07h255r-gutenberg-0.4.0/bin
+patching script interpreter paths in /nix/store/xzqpqwba4p4p0w336v40bzy3l07h255r-gutenberg-0.4.0
+checking for references to /build in /nix/store/xzqpqwba4p4p0w336v40bzy3l07h255r-gutenberg-0.4.0...
+/nix/store/xzqpqwba4p4p0w336v40bzy3l07h255r-gutenberg-0.4.0
 ```
