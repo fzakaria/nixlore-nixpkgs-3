@@ -1,55 +1,33 @@
-From: "Matthew Harm Bekkema" <mbekkema97@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg{,-full}: 3.4.3 -> 3.4.4 (bugfix)
-Date: Sat, 04 Aug 2018 09:55:59 +0000
-Message-ID: <44448.patch.70c0b6ffe96e@nixpkgs.nixlore.dev>
-In-Reply-To: <44448@nixpkgs.nixlore.dev>
-References: <44448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Staging next
+Date: Sat, 04 Aug 2018 09:56:17 +0000
+Message-ID: <44447.c410438025@nixpkgs.nixlore.dev>
+In-Reply-To: <44447@nixpkgs.nixlore.dev>
+References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44448/commits/70c0b6ffe96e8795e32070c6e916053b46e6ae45
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-410438025
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #44256
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44447&attempt_id=27890ef4-1440-44f6-a5eb-8f2c6db15995)
 
-(cherry picked from commit 4f505d7267afc0c9164b8aa4fd61e0a2bef01195)
----
- pkgs/development/libraries/ffmpeg-full/default.nix | 6 +++---
- pkgs/development/libraries/ffmpeg/3.4.nix          | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Attempted: darwin.objc4, glib, libuv
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 464ac5212510..49a7b6cd2e58 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -231,11 +231,11 @@ assert nvenc -> nvidia-video-sdk != null && nonfreeLicensing;
- 
- stdenv.mkDerivation rec {
-   name = "ffmpeg-full-${version}";
--  version = "3.4.3";
-+  version = "3.4.4";
- 
-   src = fetchurl {
--    url = "https://www.ffmpeg.org/releases/ffmpeg-${version}.tar.xz";
--    sha256 = "0p45s3h7mg7v0jm77bymw2617i08f086dlcdmaylnk7795yind3b";
-+    url = "https://www.ffmpeg.org/releases/ffmpeg-${version}.tar.bz2";
-+    sha256 = "0xmcijcpa7b59ws5ycmnp0a3pjmnpgly0zv8yff6if4p7pw7406f";
-   };
- 
-   prePatch = ''
-diff --git a/pkgs/development/libraries/ffmpeg/3.4.nix b/pkgs/development/libraries/ffmpeg/3.4.nix
-index 05da9e18c594..b99c7240daec 100644
---- a/pkgs/development/libraries/ffmpeg/3.4.nix
-+++ b/pkgs/development/libraries/ffmpeg/3.4.nix
-@@ -6,7 +6,7 @@
- 
- callPackage ./generic.nix (args // rec {
-   version = "${branch}";
--  branch = "3.4.3";
--  sha256 = "0s2p2bcrywlya4wjlyzi1382vngkiijjvjr6ms64xww5jplwmhmk";
-+  branch = "3.4.4";
-+  sha256 = "0xmcijcpa7b59ws5ycmnp0a3pjmnpgly0zv8yff6if4p7pw7406f";
-   darwinFrameworks = [ Cocoa CoreMedia ];
- })
+The following builds were skipped because they don't evaluate on x86_64-darwin: hydra, mesa_drivers, paprefs, pulseaudio, wxGTK30
+
+Partial log (click to expand)
+```
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+these paths will be fetched (1.87 MiB download, 10.88 MiB unpacked):
+  /nix/store/i02v4z9m5nfwvq1kqvk5qlbhmyhrfwy2-glib-2.56.0
+copying path '/nix/store/i02v4z9m5nfwvq1kqvk5qlbhmyhrfwy2-glib-2.56.0' from 'https://cache.nixos.org'...
+/nix/store/zbzli5qxrsycnmq62ncw40l0m8bxjjwq-objc4-osx-10.11.6
+/nix/store/i02v4z9m5nfwvq1kqvk5qlbhmyhrfwy2-glib-2.56.0
+/nix/store/knvgv3823pn0k4rlwa52zz9i023l4831-libuv-1.21.0
+```
