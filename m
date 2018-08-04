@@ -1,111 +1,72 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "volth" <volth@webmaster.ms>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] openmolcas: init at 20180529
-Date: Sat, 04 Aug 2018 23:59:34 +0000
-Message-ID: <44478.patch.66fc9ba58564@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] xfce4-13.xfce4-session: init at 4.13.0 (#44336)
+Date: Sat, 04 Aug 2018 23:59:35 +0000
+Message-ID: <44478.patch.03ff38856cdd@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/66fc9ba58564225ab810e6550670ea33914f0830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/03ff38856cdd990d0537245df648584609b6161d
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/chemistry/openmolcas/default.nix  | 72 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/openmolcas/default.nix
+ pkgs/desktops/xfce4-13/default.nix            |  5 +++-
+ .../xfce4-13/xfce4-session/default.nix        | 27 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/xfce4-13/xfce4-session/default.nix
 
-diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
+diff --git a/pkgs/desktops/xfce4-13/default.nix b/pkgs/desktops/xfce4-13/default.nix
+index 0ce8450724ee..13c1cb3ca695 100644
+--- a/pkgs/desktops/xfce4-13/default.nix
++++ b/pkgs/desktops/xfce4-13/default.nix
+@@ -74,10 +74,13 @@ makeScope newScope (self: with self; {
+     inherit (gnome3) libsoup;
+   };
+ 
+-  xfce4-taskmanager = callPackage ./xfce4-taskmanager { };
++  xfce4-session = callPackage ./xfce4-session { };
++  xinitrc = "${xfce4-session}/etc/xdg/xfce4/xinitrc";
+ 
+   xfce4-settings = callPackage ./xfce4-settings { };
+ 
++  xfce4-taskmanager = callPackage ./xfce4-taskmanager { };
++
+   xfce4-terminal = callPackage ./xfce4-terminal {
+     inherit (gnome3) vte;
+   };
+diff --git a/pkgs/desktops/xfce4-13/xfce4-session/default.nix b/pkgs/desktops/xfce4-13/xfce4-session/default.nix
 new file mode 100644
-index 000000000000..5e1628a4fba7
+index 000000000000..ecf1f6ac505e
 --- /dev/null
-+++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
-@@ -0,0 +1,72 @@
-+{ stdenv, pkgs, fetchFromGitLab, cmake, gfortran, perl
-+, openblas, hdf5-cpp, python3, texlive
-+, armadillo, openmpi, globalarrays, openssh
-+, makeWrapper
-+} :
++++ b/pkgs/desktops/xfce4-13/xfce4-session/default.nix
+@@ -0,0 +1,27 @@
++{ mkXfceDerivation, polkit, exo, libxfce4util, libxfce4ui, xfconf, dbus-glib, dbus, iceauth, gtk3, libwnck3, xorg }:
 +
-+let
-+  version = "20180529";
-+  gitLabRev = "b6b9ceffccae0dd7f14c099468334fee0b1071fc";
++mkXfceDerivation rec {
++  category = "xfce";
++  pname = "xfce4-session";
++  version = "4.13.0";
 +
-+  python = python3.withPackages (ps : with ps; [ six pyparsing ]);
++  sha256 = "0d6h1kgqq6g084jrxx4jxw98h5g0vwsxqrvk0bmapyxh2sbrg07y";
 +
-+in stdenv.mkDerivation {
-+  name = "openmolcas-${version}";
++  buildInputs = [ exo dbus-glib dbus gtk3 libxfce4ui libxfce4util libwnck3 xfconf polkit iceauth ];
 +
-+  src = fetchFromGitLab {
-+    owner = "Molcas";
-+    repo = "OpenMolcas";
-+    rev = gitLabRev;
-+    sha256 = "1wbjjdv07lg1x4kdnf28anyrjgy33gdgrd5d7zi1c97nz7vhdjaz";
-+  };
++  configureFlags = [ "--with-xsession-prefix=$(out)" ];
 +
-+  nativeBuildInputs = [ perl cmake texlive.combined.scheme-minimal makeWrapper ];
-+  buildInputs = [
-+    gfortran
-+    openblas
-+    hdf5-cpp
-+    python
-+    armadillo
-+    openmpi
-+    globalarrays
-+    openssh
-+  ];
++  NIX_CFLAGS_COMPILE = [ "-I${dbus-glib.dev}/include/dbus-1.0"
++                         "-I${dbus.dev}/include/dbus-1.0"
++                         "-I${dbus.lib}/lib/dbus-1.0/include"
++                       ];
 +
-+  enableParallelBuilding = true;
-+
-+  cmakeFlags = [
-+    "-DOPENMP=ON"
-+    "-DGA=ON"
-+    "-DMPI=ON"
-+    "-DLINALG=OpenBLAS"
-+    "-DTOOLS=ON"
-+    "-DHDF5=ON"
-+    "-DFDE=ON"
-+    "-DOPENBLASROOT=${openblas}"
-+  ];
-+
-+  GAROOT=globalarrays;
-+
-+  postConfigure = ''
-+    # The Makefile will install pymolcas during the build grrr.
-+    mkdir -p $out/bin
-+    export PATH=$PATH:$out/bin
++  postPatch = ''
++    substituteInPlace configure.ac.in --replace gio-2.0 gio-unix-2.0
++    substituteInPlace scripts/xflock4 --replace PATH=/bin:/usr/bin "PATH=\$PATH:$out/bin:${xorg.xset}/bin"
 +  '';
 +
-+  postFixup = ''
-+    # Wrong store path in shebang (no Python pkgs), force re-patching
-+    sed -i "1s:/.*:/usr/bin/env python:" $out/bin/pymolcas
-+    patchShebangs $out/bin
-+
-+    wrapProgram $out/bin/pymolcas --set MOLCAS $out
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Advanced quantum chemistry software package";
-+    homepage = https://gitlab.com/Molcas/OpenMolcas;
-+    maintainers = [ maintainers.markuskowa ];
-+    license = licenses.lgpl21;
-+    platforms = platforms.linux;
++  meta =  {
++    description = "Session manager for Xfce";
 +  };
 +}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7fca32d80d99..80121a728c38 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20387,6 +20387,8 @@ with pkgs;
- 
-   octopus = callPackage ../applications/science/chemistry/octopus { openblas=openblasCompat; };
- 
-+  openmolcas = callPackage ../applications/science/chemistry/openmolcas { };
-+
-   pymol = callPackage ../applications/science/chemistry/pymol { };
- 
-   ### SCIENCE/GEOMETRY
