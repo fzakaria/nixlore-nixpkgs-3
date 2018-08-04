@@ -1,17 +1,31 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perf can't find docs
-Date: Sat, 04 Aug 2018 15:00:37 +0000
-Message-ID: <44393.c410455465@nixpkgs.nixlore.dev>
-In-Reply-To: <44393@nixpkgs.nixlore.dev>
-References: <44393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorrent: 20161212 -> 0.13.7, rtorrent: 20161023 -> 0.9.7
+Date: Sat, 04 Aug 2018 15:02:17 +0000
+Message-ID: <44455.c410455584@nixpkgs.nixlore.dev>
+In-Reply-To: <44455@nixpkgs.nixlore.dev>
+References: <44455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44393#issuecomment-410455465
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44455#issuecomment-410455584
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this is fixed in `-unstable` thanks to @Mic92 but these patches weren't backported to 18.03.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44455&attempt_id=7ce61610-0e7e-408b-95ff-c8ec6882856d)
 
-Probably 0e2b222c246b1b93619d8ff1ca8c0bbb082facad and f28bf68bc4f93193d296718a37f94189f91ab14d are the ticket.
+Attempted: rtorrent
+
+Partial log (click to expand)
+```
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/private/tmp/nix-build-rtorrent-0.9.7.drv-0/source'
+make[1]: Leaving directory '/private/tmp/nix-build-rtorrent-0.9.7.drv-0/source'
+post-installation fixup
+gzipping man pages under /nix/store/5vv33amnpcyjvd02vcw9bbbcimgy1grg-rtorrent-0.9.7/share/man/
+strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5vv33amnpcyjvd02vcw9bbbcimgy1grg-rtorrent-0.9.7/bin
+patching script interpreter paths in /nix/store/5vv33amnpcyjvd02vcw9bbbcimgy1grg-rtorrent-0.9.7
+/nix/store/5vv33amnpcyjvd02vcw9bbbcimgy1grg-rtorrent-0.9.7
+```
