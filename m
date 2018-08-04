@@ -1,27 +1,104 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "nixos: rename system.{stateVersion,defaultChannel} -> system.nixos.\1"
-Date: Sat, 04 Aug 2018 00:39:27 +0000
-Message-ID: <44107.c410408564@nixpkgs.nixlore.dev>
-In-Reply-To: <44107@nixpkgs.nixlore.dev>
-References: <44107@nixpkgs.nixlore.dev>
+Subject: bash-completion package doesn't work on (non-NixOS) Linuxes
+Date: Sat, 04 Aug 2018 01:12:16 +0000
+Message-ID: <44434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44107#issuecomment-410408564
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44434
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could have mentioned me here... Seriously, can we get the mention bot back? This is not the first time something I find useful is reverted and I get "notified" only by a broken evaluation after a rebase.
+## Issue description
 
-Motivation behind 095fe5b43def40279a243e663c662b02caac5318:
+I installed `bash-completion-2.8` via Nix Packages in Arch Linux. I've noticed that, even though that's installed, Git auto-completion (**not** `gitflow-autocompletion`) doesn't work. Moreover, I also installed `gradle-completion-1.3.1` and it doesn't work either; so it looks like there is an issue with the integration of `bash-completion` into `~/.nix-profile` – at least on non-NixOS linuxes.
 
-- `system` namespace is overloaded, I think having those under `nixos` makes the manual easier to read;
-- while `defaultChannel` is IMO kinda okay on the top level semantically, `stateVersion` IMO is not: `stateVersion` is a very `nixos`-specific thing; `slnos`, for instance, does monoidal services and they have their own monoidal way to do versioning; when using `nixos` modules in `slnos` it makes sense to clearly separate those;
-- note however, that the only use of `defaultChannel` in `nixos` tree (in `shells.nix`) is `nixos`-specific too (neither `slnos`, nor `nixops`, strictly speaking, use `nixos-rebuild`);
+I tried that also on Ubuntu `18.04.1 LTS`. Refer to the discussion for #42799.
 
-hence that patch.
+### Steps to reproduce
 
-I'd liked this to go even further: `system.copySystemConfiguration` to be moved under `system.nixos` too, `system.nixos` to become simply `nixos` and `system.autoUpdate` to become `service.nixosAutoUpdate` or something, this way `system` namespace would've become, literally, "a namespace for very low-level system things", not a mashup it is now.
+On Linux (not NixOS), install `bash-completion` and `gradle-completion` via `nix-env --install --prebuilt-package bash-completion gradle-completion`.
 
-But if you're like "meh, who cares about composing nixos with obscure projects and keeping the option namespaces structured", then fine, I can just revert the revert in SLNOS =/, but I think that at the very least 095fe5b43def40279a243e663c662b02caac5318 was not "a useless rename".
+Go to any Git project, try to auto-complete any command. Additionally, go to any Java/Kotlin project that uses Gradle as a build tool...and it won't auto-complete any Gradle task either.
+
+## Technical details
+
+```shell
+[gorre@uplink kotlin-grpc]$ nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (59.35 MiB download, 372.91 MiB unpacked):
+  /nix/store/18ll3cxv888pmyhhkq68a8cd1d06kn42-bash-interactive-4.4-p23-info
+  /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30
+  /nix/store/4z04ym7w3vhk16h11a2fss25mb4ymg0j-bash-interactive-4.4-p23-doc
+  /nix/store/517mx0hmmmhcl2f20g3lw96azixc6dl5-patchelf-0.9
+  /nix/store/5d2njc16vdwq5ivc8y53cdlr63vmbzpf-gcc-7.3.0
+  /nix/store/5yl80a6mvrvs7qjpacv2w8hfkvi5y7f6-findutils-4.6.0
+  /nix/store/7s1s2brv9jkwy2m5crw1q9405dmp267g-gnumake-4.2.1
+  /nix/store/7x63bxivrk58xwqxh3yzxa257dy1r769-gnugrep-3.1
+  /nix/store/81q180k8ajw13fw22vglbvga3l9wblhj-xz-5.2.4
+  /nix/store/a1zsyfbci72sa7j1jhqwjxnhzv99gppf-readline-7.0p5
+  /nix/store/aa16jcadyam5r1zjy7fs4zi86vgm56lf-linux-headers-4.15
+  /nix/store/ai2z7yrsy9h13ns3nhqzcx0010kvvvdg-pcre-8.42
+  /nix/store/cbj1vh1b9yk7h724ync6ps7g7aiijiwb-ed-1.14.2
+  /nix/store/d2r0ha0m1sk9bsh29snnbprfyhgmwllv-binutils-wrapper-2.30
+  /nix/store/dbcn3vixwb892gzg0i8snpdqbnxfqd23-diffutils-3.6
+  /nix/store/dxjnkd3rd244ipkc05xdpk6wgjzhlvzl-paxctl-0.9
+  /nix/store/dzdm3n08sbb3g2ih2p3758ap68zd100v-stdenv-linux
+  /nix/store/fz0s16k0lwb07fzh7j0rwwa0qpmnffqj-gawk-4.2.1
+  /nix/store/g9mbwrsn10llm968hlaqvwnlb4frs984-gnused-4.5
+  /nix/store/igrs1ns8i2vc1lifapyjxpn6xc53hk1k-gnutar-1.30
+  /nix/store/ixsxalncig84f4157g2cykb8gp66dap0-expand-response-params
+  /nix/store/m2mwfr63zh28wxy6zzmgns4vhjmyw0p1-nix-info
+  /nix/store/mb1wy0rc4x8gj9lvdypfid6xil799wyz-patch-2.7.6
+  /nix/store/qicx06y64b0mjwf60wwl3qz8py1ify01-gzip-1.9
+  /nix/store/rzfwir2wavpf474jgixzm3jdyxnksf86-xz-5.2.4-bin
+  /nix/store/slm6059ll30pawd22wwlj013cnkncifb-bzip2-1.0.6.0.1-bin
+  /nix/store/wfq1z9jm9pdkmn43z6z893h1yylgpbmr-bash-interactive-4.4-p23
+  /nix/store/wkfafgwgs1na5f808wybs8l6v8yjrvqz-gcc-wrapper-7.3.0
+  /nix/store/y75amg1fc859ppgmvdg2klp0bi38v7x4-glibc-2.27-bin
+  /nix/store/yr516apbvjbl5r5xiwzj9z72v77smw4y-bash-interactive-4.4-p23-dev
+  /nix/store/z10kkr081zb02kyjw8ybf2s9zll49cvx-glibc-2.27-dev
+  /nix/store/zb7zl93fr0k6gcz09lyv46war6xyjn1n-bash-interactive-4.4-p23-man
+copying path '/nix/store/4z04ym7w3vhk16h11a2fss25mb4ymg0j-bash-interactive-4.4-p23-doc' from 'https://cache.nixos.org'...
+copying path '/nix/store/18ll3cxv888pmyhhkq68a8cd1d06kn42-bash-interactive-4.4-p23-info' from 'https://cache.nixos.org'...
+copying path '/nix/store/zb7zl93fr0k6gcz09lyv46war6xyjn1n-bash-interactive-4.4-p23-man' from 'https://cache.nixos.org'...
+copying path '/nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30' from 'https://cache.nixos.org'...
+copying path '/nix/store/slm6059ll30pawd22wwlj013cnkncifb-bzip2-1.0.6.0.1-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/dbcn3vixwb892gzg0i8snpdqbnxfqd23-diffutils-3.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/cbj1vh1b9yk7h724ync6ps7g7aiijiwb-ed-1.14.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/ixsxalncig84f4157g2cykb8gp66dap0-expand-response-params' from 'https://cache.nixos.org'...
+copying path '/nix/store/5yl80a6mvrvs7qjpacv2w8hfkvi5y7f6-findutils-4.6.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/fz0s16k0lwb07fzh7j0rwwa0qpmnffqj-gawk-4.2.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/y75amg1fc859ppgmvdg2klp0bi38v7x4-glibc-2.27-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/7s1s2brv9jkwy2m5crw1q9405dmp267g-gnumake-4.2.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/g9mbwrsn10llm968hlaqvwnlb4frs984-gnused-4.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/igrs1ns8i2vc1lifapyjxpn6xc53hk1k-gnutar-1.30' from 'https://cache.nixos.org'...
+copying path '/nix/store/qicx06y64b0mjwf60wwl3qz8py1ify01-gzip-1.9' from 'https://cache.nixos.org'...
+copying path '/nix/store/aa16jcadyam5r1zjy7fs4zi86vgm56lf-linux-headers-4.15' from 'https://cache.nixos.org'...
+copying path '/nix/store/mb1wy0rc4x8gj9lvdypfid6xil799wyz-patch-2.7.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/z10kkr081zb02kyjw8ybf2s9zll49cvx-glibc-2.27-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/517mx0hmmmhcl2f20g3lw96azixc6dl5-patchelf-0.9' from 'https://cache.nixos.org'...
+copying path '/nix/store/d2r0ha0m1sk9bsh29snnbprfyhgmwllv-binutils-wrapper-2.30' from 'https://cache.nixos.org'...
+copying path '/nix/store/5d2njc16vdwq5ivc8y53cdlr63vmbzpf-gcc-7.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/dxjnkd3rd244ipkc05xdpk6wgjzhlvzl-paxctl-0.9' from 'https://cache.nixos.org'...
+copying path '/nix/store/ai2z7yrsy9h13ns3nhqzcx0010kvvvdg-pcre-8.42' from 'https://cache.nixos.org'...
+copying path '/nix/store/a1zsyfbci72sa7j1jhqwjxnhzv99gppf-readline-7.0p5' from 'https://cache.nixos.org'...
+copying path '/nix/store/7x63bxivrk58xwqxh3yzxa257dy1r769-gnugrep-3.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/wfq1z9jm9pdkmn43z6z893h1yylgpbmr-bash-interactive-4.4-p23' from 'https://cache.nixos.org'...
+copying path '/nix/store/wkfafgwgs1na5f808wybs8l6v8yjrvqz-gcc-wrapper-7.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/yr516apbvjbl5r5xiwzj9z72v77smw4y-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/m2mwfr63zh28wxy6zzmgns4vhjmyw0p1-nix-info' from 'https://cache.nixos.org'...
+copying path '/nix/store/81q180k8ajw13fw22vglbvga3l9wblhj-xz-5.2.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/rzfwir2wavpf474jgixzm3jdyxnksf86-xz-5.2.4-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/dzdm3n08sbb3g2ih2p3758ap68zd100v-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.56-1-lts, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(gorre): `"nixpkgs-18.09pre147772.d1ae60cbad7"`
+ - nixpkgs: `/home/gorre/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44434
