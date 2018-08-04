@@ -1,41 +1,31 @@
-From: "Travis Whitaker" <pi.boy.travis@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.llvm-hs: Use LLVM 6 with llvm-hs, don't run tests on Darwin.
-Date: Sat, 04 Aug 2018 19:44:01 +0000
-Message-ID: <44468.patch.4389a836fdc2@nixpkgs.nixlore.dev>
-In-Reply-To: <44468@nixpkgs.nixlore.dev>
-References: <44468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotcut: 18.06.02 -> 18.08
+Date: Sat, 04 Aug 2018 20:01:16 +0000
+Message-ID: <44463.c410474116@nixpkgs.nixlore.dev>
+In-Reply-To: <44463@nixpkgs.nixlore.dev>
+References: <44463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44468/commits/4389a836fdc2dd2a42a26b60a361d9baabd1d768
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44463#issuecomment-410474116
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-nix.nix            | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44463&attempt_id=e38d4835-a018-4c83-8454-f007f470dc54)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index a6cfef6f45f6..3164d23ca53e 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -264,11 +264,13 @@ self: super: builtins.intersectAttrs super {
-       }
-     );
- 
--  llvm-hs = super.llvm-hs.override { llvm-config = pkgs.llvm; };
--  llvm-hs_6_3_0 = super.llvm-hs_6_3_0.override {
--    llvm-config = pkgs.llvm_6;
--    llvm-hs-pure = super.llvm-hs-pure_6_2_1;
--  };
-+  llvm-hs =
-+      let dontCheckDarwin = if pkgs.stdenv.isDarwin
-+                            then dontCheck
-+                            else pkgs.lib.id;
-+      in dontCheckDarwin (super.llvm-hs.override {
-+        llvm-config = pkgs.llvm_6;
-+      });
- 
-   # Needs help finding LLVM.
-   spaceprobe = addBuildTool super.spaceprobe self.llvmPackages.llvm;
+Attempted: shotcut
+
+Partial log (click to expand)
+```
+[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGDesiredWeakReferences.cpp.o
+[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGDisassembler.cpp.o
+[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGDoesGC.cpp.o
+[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGDriver.cpp.o
+[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGEdge.cpp.o
+[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGEpoch.cpp.o
+[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGFailedFinalizer.cpp.o
+building of '/nix/store/hs3biwp3dqq5xdp6v6p35fqhzsnxg5rs-qtwebkit-5.212-alpha-01-26-2018.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/1d7q3rfyj1yggxr543jznidadrpnljlg-shotcut-18.08.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/1d7q3rfyj1yggxr543jznidadrpnljlg-shotcut-18.08.drv' failed
+```
