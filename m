@@ -1,47 +1,49 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "volth" <volth@webmaster.ms>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] xca: 2.0.1 -> 2.1.0
-Date: Sat, 04 Aug 2018 23:59:24 +0000
-Message-ID: <44478.patch.3d267bf82488@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] xfce4-13.xfce4-xkb-plugin: init at 0.8.1 (#44320)
+Date: Sat, 04 Aug 2018 23:59:25 +0000
+Message-ID: <44478.patch.ca74aa64cd5d@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/3d267bf82488a3c7571e3de9206410853578bec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/ca74aa64cd5d58cab6e5c005e352316aa9635293
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xca/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/desktops/xfce4-13/default.nix                  |  2 ++
+ pkgs/desktops/xfce4-13/xfce4-xkb-plugin/default.nix | 11 +++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/desktops/xfce4-13/xfce4-xkb-plugin/default.nix
 
-diff --git a/pkgs/applications/misc/xca/default.nix b/pkgs/applications/misc/xca/default.nix
-index ee07401d4846..ee4300cde0f5 100644
---- a/pkgs/applications/misc/xca/default.nix
-+++ b/pkgs/applications/misc/xca/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/desktops/xfce4-13/default.nix b/pkgs/desktops/xfce4-13/default.nix
+index 9ccaa3bec6a6..893803079adc 100644
+--- a/pkgs/desktops/xfce4-13/default.nix
++++ b/pkgs/desktops/xfce4-13/default.nix
+@@ -84,5 +84,7 @@ makeScope newScope (self: with self; {
  
- mkDerivation rec {
-   name = "xca-${version}";
--  version = "2.0.1";
-+  version = "2.1.0";
+   xfce4-whiskermenu-plugin = callPackage ./xfce4-whiskermenu-plugin { };
  
-   src = fetchFromGitHub {
-     owner  = "chris2511";
-     repo   = "xca";
-     rev    = "RELEASE.${version}";
--    sha256 = "0906xnmqzd9q5irxzm19361vhzig9yqsmf6wsc3rggniix5bk3a8";
-+    sha256 = "039qz6hh43hx8dcw2bq71mgy95zk09jyd3xxpldmxxd5d69zcr8m";
-   };
- 
-   postPatch = ''
-@@ -23,8 +23,6 @@ mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  configureFlags = [ "CXXFLAGS=-std=c++11" ];
--
-   meta = with lib; {
-     description = "Interface for managing asymetric keys like RSA or DSA";
-     homepage    = http://xca.sourceforge.net/;
++  xfce4-xkb-plugin = callPackage ./xfce4-xkb-plugin { };
++
+   xfwm4 = callPackage ./xfwm4 { };
+ })
+diff --git a/pkgs/desktops/xfce4-13/xfce4-xkb-plugin/default.nix b/pkgs/desktops/xfce4-13/xfce4-xkb-plugin/default.nix
+new file mode 100644
+index 000000000000..a024d3a88ba0
+--- /dev/null
++++ b/pkgs/desktops/xfce4-13/xfce4-xkb-plugin/default.nix
+@@ -0,0 +1,11 @@
++{ mkXfceDerivation, gtk3, librsvg, libwnck3, libxklavier, garcon, libxfce4ui, libxfce4util, xfce4-panel, xfconf }:
++
++mkXfceDerivation rec {
++  category = "panel-plugins";
++  pname = "xfce4-xkb-plugin";
++  version = "0.8.1";
++  rev = version;
++  sha256 = "1gyky4raynp2ggdnq0g96c6646fjm679fzipcsmf1q0aymr8d5ky";
++
++  buildInputs = [ garcon gtk3 librsvg libxfce4ui libxfce4util libxklavier libwnck3 xfce4-panel xfconf ];
++}
