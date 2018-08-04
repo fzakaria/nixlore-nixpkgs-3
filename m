@@ -1,31 +1,40 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] speedtest-cli: use python3
-Date: Sat, 04 Aug 2018 09:14:27 +0000
-Message-ID: <44446.patch.43bb45136f33@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] pythonPackages.robotframework: enable python3 build
+Date: Sat, 04 Aug 2018 09:14:28 +0000
+Message-ID: <44446.patch.beeb973b93b2@nixpkgs.nixlore.dev>
 In-Reply-To: <44446@nixpkgs.nixlore.dev>
 References: <44446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446/commits/43bb45136f332ef0cca961f7114bc54b9042b615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446/commits/beeb973b93b20e74efc37a36770a422d196270ac
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/speedtest-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/robotframework/default.nix          | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/speedtest-cli/default.nix b/pkgs/tools/networking/speedtest-cli/default.nix
-index 623081fbb4ef..eedea841356d 100644
---- a/pkgs/tools/networking/speedtest-cli/default.nix
-+++ b/pkgs/tools/networking/speedtest-cli/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, pythonPackages }:
-+{ stdenv, fetchFromGitHub, python3Packages }:
+diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
+index f07d0208167c..6d19feed3fb7 100644
+--- a/pkgs/development/python-modules/robotframework/default.nix
++++ b/pkgs/development/python-modules/robotframework/default.nix
+@@ -1,13 +1,11 @@
+-{ stdenv, fetchurl, buildPythonPackage, isPy3k }:
++{ stdenv, fetchPypi, buildPythonPackage }:
  
--pythonPackages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   name = "speedtest-cli-${version}";
-   version = "2.0.2";
+ buildPythonPackage rec {
+-  version = "3.0.4";
+   pname = "robotframework";
+-  disabled = isPy3k;
+-  name = pname + "-" + version;
++  version = "3.0.4";
+ 
+-  src = fetchurl {
+-    url = "mirror://pypi/r/robotframework/${name}.tar.gz";
++  src = fetchPypi {
++    inherit pname version;
+     sha256 = "ab94257cbd848dfca7148e092d233a12853cc7e840ce8231af9cbb5e7f51aa47";
+   };
  
