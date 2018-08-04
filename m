@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] environment.shellAliases: change default behavior
-Date: Sat, 04 Aug 2018 06:57:25 +0000
-Message-ID: <44441.rc207701722@nixpkgs.nixlore.dev>
-In-Reply-To: <44441.patch.c941577dcb68@nixpkgs.nixlore.dev>
-References: <44441@nixpkgs.nixlore.dev> <44441.patch.c941577dcb68@nixpkgs.nixlore.dev>
+Date: Sat, 04 Aug 2018 07:06:48 +0000
+Message-ID: <44441.rc207701901@nixpkgs.nixlore.dev>
+In-Reply-To: <44441.rc207701722@nixpkgs.nixlore.dev>
+References: <44441@nixpkgs.nixlore.dev> <44441.rc207701722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44441#discussion_r207701722
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44441#discussion_r207701901
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      environment.shellAliases = mkOption {
 > -      default = {};
 
-Are these defaults intentional?
+I just moved these aliases that were in `nixos/modules/programs/shell.nix` to here without any specific reason. Empty default is fine or better I think though.
