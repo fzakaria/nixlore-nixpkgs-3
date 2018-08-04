@@ -1,15 +1,22 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default composer does not work with default php
-Date: Sat, 04 Aug 2018 06:54:14 +0000
-Message-ID: <44257.closed.1533365654@nixpkgs.nixlore.dev>
-In-Reply-To: <44257@nixpkgs.nixlore.dev>
-References: <44257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] environment.shellAliases: change default behavior
+Date: Sat, 04 Aug 2018 06:57:25 +0000
+Message-ID: <44441.rc207701722@nixpkgs.nixlore.dev>
+In-Reply-To: <44441.patch.c941577dcb68@nixpkgs.nixlore.dev>
+References: <44441@nixpkgs.nixlore.dev> <44441.patch.c941577dcb68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44441#discussion_r207701722
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+> @@ -107,7 +107,11 @@ in
+>      };
+>  
+>      environment.shellAliases = mkOption {
+> -      default = {};
+
+Are these defaults intentional?
