@@ -1,27 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "smithtim" <smithtim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
-Date: Sat, 04 Aug 2018 04:39:42 +0000
-Message-ID: <44292.rc207699740@nixpkgs.nixlore.dev>
-In-Reply-To: <44292.rc207698081@nixpkgs.nixlore.dev>
-References: <44292@nixpkgs.nixlore.dev> <44292.rc207698081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add MATE to list of desktop managers in manual
+Date: Sat, 04 Aug 2018 04:41:26 +0000
+Message-ID: <44442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#discussion_r207699740
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44442
+X-GitHub-Login: smithtim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
-> @@ -2,23 +2,41 @@
-> [...]
-> +        echo ""
-> +    else
-> +        # boo!
-> +        fail "Received $STATUS response when requesting package.json for $1.$2"
-> +    fi
->  }
->  
-> +# Try to fetch the SHA256 of the extension bundle via the VisualStudio Marketplace "API".
+###### Motivation for this change
 
-Yeah absolutely. Maybe call it `--keep-going`.
+NixOS supports the MATE desktop environment, per https://discourse.nixos.org/t/mate-desktop-environment/608.  But MATE is not in the manual's list of desktop managers.
+
+###### Things done
+
+Added MATE to the manual's list of desktop managers.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44442
+base-commit: cb4263a7a8a70af53aad181ad13c37485cab65e6
