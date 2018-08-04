@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Introduce concept of NixOS support states
-Date: Sat, 04 Aug 2018 14:30:59 +0000
-Message-ID: <23590.rc207709942@nixpkgs.nixlore.dev>
-In-Reply-To: <23590.patch.23e033901618@nixpkgs.nixlore.dev>
-References: <23590@nixpkgs.nixlore.dev> <23590.patch.23e033901618@nixpkgs.nixlore.dev>
+Date: Sat, 04 Aug 2018 15:29:32 +0000
+Message-ID: <23590.rc207711465@nixpkgs.nixlore.dev>
+In-Reply-To: <23590.rc207709942@nixpkgs.nixlore.dev>
+References: <23590@nixpkgs.nixlore.dev> <23590.rc207709942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23590#discussion_r207709942
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23590#discussion_r207711465
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +  state = "supported";
 > +}
 
-Oh and this file should probably be in the nixos folder instead
+Should it be in the `nixos` folder, if it also affects the Darwin channels and stable channels used outside NixOS? (Even though this PR doesn't add anything for those right now)
