@@ -1,27 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: Allow overriding the spell checker language
-Date: Sat, 04 Aug 2018 14:04:48 +0000
-Message-ID: <44456.rc207709409@nixpkgs.nixlore.dev>
-In-Reply-To: <44456.patch.b6665f02ac65@nixpkgs.nixlore.dev>
-References: <44456@nixpkgs.nixlore.dev> <44456.patch.b6665f02ac65@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add missing licenses
+Date: Sat, 04 Aug 2018 14:05:44 +0000
+Message-ID: <44358.rc207709420@nixpkgs.nixlore.dev>
+In-Reply-To: <44358.rc207363556@nixpkgs.nixlore.dev>
+References: <44358@nixpkgs.nixlore.dev> <44358.rc207363556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44456#discussion_r207709409
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358#discussion_r207709420
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -3,9 +3,24 @@
-> [...]
-> +      # E.g. "de_DE" -> "de-de" (spellcheckerLanguage -> hunspellDict)
-> +      spellLangComponents = splitString "_" spellcheckerLanguage;
-> +      hunspellDict = elemAt spellLangComponents 0 + "-" + toLower (elemAt spellLangComponents 1);
-> +    in if spellcheckerLanguage != null
-> +      then ''
-> +        --set HUNSPELL_DICTIONARIES "${hunspellDicts.${hunspellDict}}/share/hunspell" \
-> +        --set LC_MESSAGES "${spellcheckerLanguage}"''
-> +      else "");
+> diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+> @@ -2526,6 +2526,7 @@ let
+>      nativeBuildInputs = [ pkgconfig ];
+>      buildInputs = [ libX11 xproto ];
+>      meta.platforms = stdenv.lib.platforms.unix;
+> +    meta.license = stdenv.lib.licenses.mit;
 
-You already merged it, but these parens are unnecessary
+Thank you. Should be fixed now.
