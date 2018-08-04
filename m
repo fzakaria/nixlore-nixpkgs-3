@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inter-ui: init at 2.5
-Date: Sat, 04 Aug 2018 08:58:28 +0000
-Message-ID: <44433.c410435156@nixpkgs.nixlore.dev>
+Date: Sat, 04 Aug 2018 08:58:31 +0000
+Message-ID: <44433.c410435159@nixpkgs.nixlore.dev>
 In-Reply-To: <44433@nixpkgs.nixlore.dev>
 References: <44433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44433#issuecomment-410435156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44433#issuecomment-410435159
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44433&attempt_id=afbc6064-239d-4e08-a8a7-55b9c585fad8)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44433&attempt_id=362fed92-1e97-4470-8377-bd79e150a06e)
 
 Attempted: inter-ui
 
