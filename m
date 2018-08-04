@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 18.06.02 -> 18.08
-Date: Sat, 04 Aug 2018 20:01:16 +0000
-Message-ID: <44463.c410474116@nixpkgs.nixlore.dev>
-In-Reply-To: <44463@nixpkgs.nixlore.dev>
-References: <44463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] simp_le: 0.8.0 -> 0.9.0
+Date: Sat, 04 Aug 2018 20:05:01 +0000
+Message-ID: <44469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44463#issuecomment-410474116
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44469
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44463&attempt_id=e38d4835-a018-4c83-8454-f007f470dc54)
+Builds, simp_le's own tests pass.
 
-Attempted: shotcut
-
-Partial log (click to expand)
-```
-[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGDesiredWeakReferences.cpp.o
-[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGDisassembler.cpp.o
-[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGDoesGC.cpp.o
-[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGDriver.cpp.o
-[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGEdge.cpp.o
-[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGEpoch.cpp.o
-[  9%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/dfg/DFGFailedFinalizer.cpp.o
-building of '/nix/store/hs3biwp3dqq5xdp6v6p35fqhzsnxg5rs-qtwebkit-5.212-alpha-01-26-2018.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/1d7q3rfyj1yggxr543jznidadrpnljlg-shotcut-18.08.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1d7q3rfyj1yggxr543jznidadrpnljlg-shotcut-18.08.drv' failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44469
+base-commit: 8fe5b457a4a3b88c5481101f27acec6d6c50a173
