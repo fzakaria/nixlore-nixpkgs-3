@@ -1,22 +1,15 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] environment.shellAliases: change default behavior
-Date: Sat, 04 Aug 2018 12:31:51 +0000
-Message-ID: <44441.rc207707648@nixpkgs.nixlore.dev>
-In-Reply-To: <44441.rc207701722@nixpkgs.nixlore.dev>
-References: <44441@nixpkgs.nixlore.dev> <44441.rc207701722@nixpkgs.nixlore.dev>
+Subject: Re: Prune unused/unneeded/old versions of llvm
+Date: Sat, 04 Aug 2018 12:47:11 +0000
+Message-ID: <44372.c410447200@nixpkgs.nixlore.dev>
+In-Reply-To: <44372@nixpkgs.nixlore.dev>
+References: <44372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44441#discussion_r207707648
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44372#issuecomment-410447200
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-> @@ -107,7 +107,11 @@ in
->      };
->  
->      environment.shellAliases = mkOption {
-> -      default = {};
-
-Never mind. It just reflected my preference.
+See also https://github.com/NixOS/nixpkgs/issues/30229
