@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtl_433: 2018-02-23 -> 18.05
-Date: Sat, 04 Aug 2018 14:57:36 +0000
-Message-ID: <44453.c410455251@nixpkgs.nixlore.dev>
+Date: Sat, 04 Aug 2018 14:58:49 +0000
+Message-ID: <44453.c410455326@nixpkgs.nixlore.dev>
 In-Reply-To: <44453@nixpkgs.nixlore.dev>
 References: <44453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44453#issuecomment-410455251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44453#issuecomment-410455326
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44453&attempt_id=a59563e2-6f28-4aa9-8eea-7ee11de17017)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44453&attempt_id=a09f0e11-92c4-4551-b175-93e3847fd82e)
 
 Attempted: rtl_433
 
 Partial log (click to expand)
 ```
-make[4]: Nothing to be done for 'install-data-hook'.
-make[4]: Leaving directory '/private/tmp/nix-build-rtl_433-18.05.drv-0/source'
-make[3]: Leaving directory '/private/tmp/nix-build-rtl_433-18.05.drv-0/source'
-make[2]: Leaving directory '/private/tmp/nix-build-rtl_433-18.05.drv-0/source'
-make[1]: Leaving directory '/private/tmp/nix-build-rtl_433-18.05.drv-0/source'
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
 post-installation fixup
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l07ijwc1gjfnmdhsv1pl47ny8cb7c5iq-rtl_433-18.05/lib  /nix/store/l07ijwc1gjfnmdhsv1pl47ny8cb7c5iq-rtl_433-18.05/bin
-patching script interpreter paths in /nix/store/l07ijwc1gjfnmdhsv1pl47ny8cb7c5iq-rtl_433-18.05
-/nix/store/l07ijwc1gjfnmdhsv1pl47ny8cb7c5iq-rtl_433-18.05
+shrinking RPATHs of ELF executables and libraries in /nix/store/a9bglymxci51ll50b0blhvjss8666i3a-rtl_433-18.05
+shrinking /nix/store/a9bglymxci51ll50b0blhvjss8666i3a-rtl_433-18.05/bin/rtl_433
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a9bglymxci51ll50b0blhvjss8666i3a-rtl_433-18.05/lib  /nix/store/a9bglymxci51ll50b0blhvjss8666i3a-rtl_433-18.05/bin
+patching script interpreter paths in /nix/store/a9bglymxci51ll50b0blhvjss8666i3a-rtl_433-18.05
+checking for references to /build in /nix/store/a9bglymxci51ll50b0blhvjss8666i3a-rtl_433-18.05...
+/nix/store/a9bglymxci51ll50b0blhvjss8666i3a-rtl_433-18.05
 ```
