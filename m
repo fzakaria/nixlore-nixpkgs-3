@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtorrent: 20161212 -> 0.13.7, rtorrent: 20161023 -> 0.9.7
-Date: Sat, 04 Aug 2018 15:02:17 +0000
-Message-ID: <44455.c410455584@nixpkgs.nixlore.dev>
-In-Reply-To: <44455@nixpkgs.nixlore.dev>
-References: <44455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soulseekqt: 2016-1-17 -> 2018-1-30
+Date: Sat, 04 Aug 2018 15:02:29 +0000
+Message-ID: <44460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44455#issuecomment-410455584
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44460
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44455&attempt_id=7ce61610-0e7e-408b-95ff-c8ec6882856d)
+###### Motivation for this change
 
-Attempted: rtorrent
+###### Things done
 
-Partial log (click to expand)
-```
-make[2]: Nothing to be done for 'install-exec-am'.
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-rtorrent-0.9.7.drv-0/source'
-make[1]: Leaving directory '/private/tmp/nix-build-rtorrent-0.9.7.drv-0/source'
-post-installation fixup
-gzipping man pages under /nix/store/5vv33amnpcyjvd02vcw9bbbcimgy1grg-rtorrent-0.9.7/share/man/
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5vv33amnpcyjvd02vcw9bbbcimgy1grg-rtorrent-0.9.7/bin
-patching script interpreter paths in /nix/store/5vv33amnpcyjvd02vcw9bbbcimgy1grg-rtorrent-0.9.7
-/nix/store/5vv33amnpcyjvd02vcw9bbbcimgy1grg-rtorrent-0.9.7
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44460
+base-commit: 6b0451c060f93dc5dd4f21778ea1dab1c8144c56
