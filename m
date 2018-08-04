@@ -1,35 +1,53 @@
-From: "Anders Lundstedt" <git@anderslundstedt.se>
+From: "Vladyslav M" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] Plex: 1.13.0 -> 1.13.4 (#44327)
-Date: Sat, 04 Aug 2018 23:59:27 +0000
-Message-ID: <44478.patch.ece88b6da373@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] libtorrentRasterbar: 1.1.7 -> 1.1.9 (#44335)
+Date: Sat, 04 Aug 2018 23:59:28 +0000
+Message-ID: <44478.patch.2786faef3b6b@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/ece88b6da3736016edfd4c97bfe79e873a8291a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/2786faef3b6b2500d0d6e5f1ee2b7f1024178abb
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/plex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../libraries/libtorrent-rasterbar/default.nix    | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-index 57de5281fdfc..6f7f9e74ec5b 100644
---- a/pkgs/servers/plex/default.nix
-+++ b/pkgs/servers/plex/default.nix
-@@ -6,9 +6,9 @@
+diff --git a/pkgs/development/libraries/libtorrent-rasterbar/default.nix b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
+index 1cc426138598..39860414791c 100644
+--- a/pkgs/development/libraries/libtorrent-rasterbar/default.nix
++++ b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
+@@ -2,7 +2,7 @@
+ , boost, openssl, libtool, python, libiconv, geoip }:
+ 
  let
-   plexPass = throw "Plex pass has been removed at upstream's request; please unset nixpkgs.config.plex.pass";
-   plexpkg = if enablePlexPass then plexPass else {
--    version = "1.13.0.5023";
--    vsnHash = "31d3c0c65";
--    sha256 = "b94d571bcd47bc3201fd7f54b910f5693cabd1b543d5d0b4705668b7b7c24602";
-+    version = "1.13.4.5271";
-+    vsnHash = "200287a06";
-+    sha256 = "c8aa459f680ad9db92f285dae2f3dcffbf082324e1b7ea2f356bdbe745fe6b8e";
+-  version = "1.1.7";
++  version = "1.1.9";
+   formattedVersion = lib.replaceChars ["."] ["_"] version;
+ 
+   boostPython = boost.override { enablePython = true; };
+@@ -14,20 +14,9 @@ in stdenv.mkDerivation {
+     owner = "arvidn";
+     repo = "libtorrent";
+     rev = "libtorrent-${formattedVersion}";
+-    sha256 = "073nb7yca5jg1i8z5h76qrmddl2hdy8fc1pnchkg574087an31r3";
++    sha256 = "04w3pjzd6q9wplj1dcphylxn1i2b2x0iw1l0ma58ymh14swdah7a";
    };
  
- in stdenv.mkDerivation rec {
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/arvidn/libtorrent/commit/64d6b4900448097b0157abb328621dd211e2947d.patch";
+-      sha256 = "1bdv0icqzbg1il60sckcly4y22lkdbkkwdjadwdzxv7cdj586bzd";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/arvidn/libtorrent/commit/9cd0ae67e74a507c1b9ff9c057ee97dda38ccb81.patch";
+-      sha256 = "1cscqpc6fq9iwspww930dsxf0yb01bgrghzf5hdhl09a87r6q2zg";
+-    })
+-  ];
+-
+   enableParallelBuilding = true;
+   nativeBuildInputs = [ automake autoconf libtool pkgconfig ];
+   buildInputs = [ boostPython openssl zlib python libiconv geoip ];
