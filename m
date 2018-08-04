@@ -1,19 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.Apache-AuthCookie: init at 3.27
-Date: Sat, 04 Aug 2018 12:00:43 +0000
-Message-ID: <44437.c410444691@nixpkgs.nixlore.dev>
-In-Reply-To: <44437@nixpkgs.nixlore.dev>
-References: <44437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_34: remove unused
+Date: Sat, 04 Aug 2018 12:03:55 +0000
+Message-ID: <44452.c410444857@nixpkgs.nixlore.dev>
+In-Reply-To: <44452@nixpkgs.nixlore.dev>
+References: <44452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44437#issuecomment-410444691
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44452#issuecomment-410444857
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit confused here as why this built on my machine without failing. I cloned the nixpkgs repo, made my changes, and then rebuilt the system using my branch (via nixops deploy -I nixpkgs=path/to/my/branch). There were no errors and I ran code to test that this worked. Is there anything obvious I did wrong?
-
-Regardless, I appreciate your fix and merge.
-
-Thank you!
+cc @dtzWill 
+In research often old versions are needed because projects cannot keep up with the development speed of llvm. Outside of that community there are probably not to many users of those packages. That being said we probably should not remove all old llvm packages. I don't have a particular opinion on that one.
