@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/64] [cpan2nix] perlPackages.BusinessISMN: 1.131 -> 1.132
-Date: Sat, 04 Aug 2018 09:44:39 +0000
-Message-ID: <44447.patch.97bb88eedbdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/64] [cpan2nix] perlPackages.IOSocketSSL: 2.056 -> 2.058
+Date: Sat, 04 Aug 2018 09:44:40 +0000
+Message-ID: <44447.patch.090253642d65@nixpkgs.nixlore.dev>
 In-Reply-To: <44447@nixpkgs.nixlore.dev>
 References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447/commits/97bb88eedbdb255789a75a884b604c3a87f0813b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447/commits/090253642d65189ef9f888c90e88da092595c5b6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 25e79e99a662..79fe161f70d3 100644
+index 79fe161f70d3..ae766f993831 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -878,10 +878,10 @@ let self = _self // overrides; _self = with self; {
+@@ -7711,10 +7711,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   BusinessISMN = buildPerlPackage rec {
--    name = "Business-ISMN-1.131";
-+    name = "Business-ISMN-1.132";
+   IOSocketSSL = buildPerlPackage rec {
+-    name = "IO-Socket-SSL-2.056";
++    name = "IO-Socket-SSL-2.058";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/B/BD/BDFOY/${name}.tar.gz";
--      sha256 = "1xyc7x4c4xl930rz7grs1l52f1vg4rbiv0c6xlxdsim8qsh7k94g";
-+      sha256 = "009dbkjx1s918qn6hm5qmc0rlqagiazhwg3m7rrfci7mw80hyb6g";
+       url = "mirror://cpan/authors/id/S/SU/SULLR/${name}.tar.gz";
+-      sha256 = "91451ecc28b243a78b438f0a42db24c4b60a86f088879b38e40bdbd697818259";
++      sha256 = "746cd17c292cfc206b394497a060b0582d0b06a1040e6bb27e6530d56786e40b";
      };
-     propagatedBuildInputs = [ TieCycle ];
-     meta = {
+     propagatedBuildInputs = [ NetSSLeay ];
+     # Fix path to default certificate store.
