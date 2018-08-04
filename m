@@ -1,35 +1,44 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.Apache-AuthCookie: init at 3.27
-Date: Sat, 04 Aug 2018 02:52:14 +0000
-Message-ID: <44437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] added the apache auth cookie perl module to nixpkgs
+Date: Sat, 04 Aug 2018 02:52:15 +0000
+Message-ID: <44437.patch.83796b097aa6@nixpkgs.nixlore.dev>
+In-Reply-To: <44437@nixpkgs.nixlore.dev>
+References: <44437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44437/commits/83796b097aa64c18808bd3df5d5d927c77c59f61
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added the apache auth cookie perl module
-
-###### Motivation for this change
-the apache auth cookie perl module was missing from nixpkgs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44437
-base-commit: cb4263a7a8a70af53aad181ad13c37485cab65e6
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index dcc17cd71242..ca3326cfa680 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -206,6 +206,21 @@ let self = _self // overrides; _self = with self; {
+     propagatedBuildInputs = [ Moose Mouse ];
+   };
+ 
++  ApacheAuthCookie = buildPerlPackage rec {
++    name = "Apache-AuthCookie-3.27";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MS/MSCHOUT/${name}.tar.gz";
++      sha256 = "58daeb3e44c681ff88f8fb00e4aabaa7a40cbee73dbdb84fcf6c285b15d357bd";
++    };
++    buildInputs = [ ApacheTest URI ];
++    propagatedBuildInputs = [ ClassLoad HTTPBody HashMultiValue WWWFormUrlEncoded ];
++    meta = {
++      homepage = http://search.cpan.org/dist/Apache-AuthCookie/;
++      description = "Perl Authentication and Authorization via cookies";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   ApacheLogFormatCompiler = buildPerlModule rec {
+     name = "Apache-LogFormat-Compiler-0.35";
+     src = fetchurl {
