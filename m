@@ -1,25 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Various elementary necessaries
-Date: Sat, 04 Aug 2018 21:58:42 +0000
-Message-ID: <44471.rc207720579@nixpkgs.nixlore.dev>
-In-Reply-To: <44471.rc207720411@nixpkgs.nixlore.dev>
-References: <44471@nixpkgs.nixlore.dev> <44471.rc207720411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simp_le: use python3Packages
+Date: Sat, 04 Aug 2018 21:58:51 +0000
+Message-ID: <44476.c410480145@nixpkgs.nixlore.dev>
+In-Reply-To: <44476@nixpkgs.nixlore.dev>
+References: <44476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44471#discussion_r207720579
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44476#issuecomment-410480145
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-> @@ -30,15 +30,15 @@ stdenv.mkDerivation rec {
->    ];
->  
->    propagatedBuildInputs = [
-> -    # required for pkgconfig to detect mutter-clutter
-> -    libXtst
-> +    libXtst # required for pkgconfig to detect mutter-clutter
-> +    clutter
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44476&attempt_id=6f35b57a-f0d2-4324-a3d6-c0e3d799041d)
 
-I would try dropping 76fa11b and adding clutter directly to gala. From nix point of view, it should be the same.
+The following builds were skipped because they don't evaluate on aarch64-linux: tests.acme
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
