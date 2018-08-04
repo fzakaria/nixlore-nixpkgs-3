@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: Allow overriding the spell checker language
-Date: Sat, 04 Aug 2018 13:54:56 +0000
-Message-ID: <44456.c410451129@nixpkgs.nixlore.dev>
+Date: Sat, 04 Aug 2018 13:54:57 +0000
+Message-ID: <44456.c410451132@nixpkgs.nixlore.dev>
 In-Reply-To: <44456@nixpkgs.nixlore.dev>
 References: <44456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44456#issuecomment-410451129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44456#issuecomment-410451132
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44456&attempt_id=6c174db5-ac6b-457f-a916-b5c572a14186)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44456&attempt_id=ab5788b6-1546-4751-8e20-c8e1626a9aea)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: signal-desktop
+The following builds were skipped because they don't evaluate on x86_64-darwin: signal-desktop
 
 Partial log (click to expand)
 ```
