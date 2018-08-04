@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra evals of nixpkgs:trunk fail (heap size error)
-Date: Sat, 04 Aug 2018 13:46:54 +0000
-Message-ID: <44354.c410450635@nixpkgs.nixlore.dev>
-In-Reply-To: <44354@nixpkgs.nixlore.dev>
-References: <44354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Allow overriding the spell checker language
+Date: Sat, 04 Aug 2018 13:54:56 +0000
+Message-ID: <44456.c410451129@nixpkgs.nixlore.dev>
+In-Reply-To: <44456@nixpkgs.nixlore.dev>
+References: <44456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44354#issuecomment-410450635
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44456#issuecomment-410451129
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall the evaluation on Hydra seems going too slow in the past few days &ndash; it easily goes over half an hour.  I hope there's not some hidden case of rebuild during evaluation.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44456&attempt_id=6c174db5-ac6b-457f-a916-b5c572a14186)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: signal-desktop
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
