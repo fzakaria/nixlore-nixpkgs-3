@@ -1,15 +1,33 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] Use `meta.tests` to link from packages to the tests that test them
-Date: Sat, 04 Aug 2018 09:02:59 +0000
-Message-ID: <44439.c410435399@nixpkgs.nixlore.dev>
-In-Reply-To: <44439@nixpkgs.nixlore.dev>
-References: <44439@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] Make python{2,3} version explicit
+Date: Sat, 04 Aug 2018 09:14:15 +0000
+Message-ID: <44446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44439#issuecomment-410435399
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using attribute paths btw. also has the benefit that `nix-instantiate --eval --strict '<nixpkgs>' -A dovecot.meta` will work, IIRC something like this was (or is) used in Hydra (edit: [hydra-eval-jobs.cc:37](https://github.com/NixOS/hydra/blob/e122d3bef3a34860588c4b444958feacf34be493/src/hydra-eval-jobs/hydra-eval-jobs.cc#L37)).
+###### Motivation for this change
+Changes for issue #18185
+
+###### Things done
+
+- [ ] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
+- [ ] Tested compilation of all pkgs that depend on this change
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44446
+base-commit: b55c02e878b7b0677cd3f7ca3d041c07f8b58051
