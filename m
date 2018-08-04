@@ -1,31 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tenten8401" <tenten8401@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: make systemd create /run directory for us
-Date: Sat, 04 Aug 2018 16:01:37 +0000
-Message-ID: <44392.c410459188@nixpkgs.nixlore.dev>
-In-Reply-To: <44392@nixpkgs.nixlore.dev>
-References: <44392@nixpkgs.nixlore.dev>
+Subject: Nvidia 396 Drivers
+Date: Sat, 04 Aug 2018 16:02:16 +0000
+Message-ID: <44461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44392#issuecomment-410459188
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44461
+X-GitHub-Login: tenten8401
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44392&attempt_id=ebe22891-2535-4adf-92b5-1f51d257512d)
+The drivers in Nixpkgs need to be updated to 396 since it's been out of beta for some time now and comes with lots of performance and bugfixes. With this release nvidia is also dropping 32-bit support entirely so we may need to branch off the latest 390 drivers for 32-bit systems and 396 for 64-bit.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.graphite
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44461
