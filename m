@@ -1,28 +1,66 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] b2sum: init at 20160619
-Date: Sat, 04 Aug 2018 14:51:45 +0000
-Message-ID: <44459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] b2sum: init at 20160619
+Date: Sat, 04 Aug 2018 14:51:46 +0000
+Message-ID: <44459.patch.74732ec29895@nixpkgs.nixlore.dev>
+In-Reply-To: <44459@nixpkgs.nixlore.dev>
+References: <44459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44459/commits/74732ec29895236e587386f690d2ebb1722e0f96
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/b2sum/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  4 ++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/security/b2sum/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44459
-base-commit: 6b0451c060f93dc5dd4f21778ea1dab1c8144c56
+diff --git a/pkgs/tools/security/b2sum/default.nix b/pkgs/tools/security/b2sum/default.nix
+new file mode 100644
+index 000000000000..9c14ad974b69
+--- /dev/null
++++ b/pkgs/tools/security/b2sum/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchurl, openmp }:
++
++stdenv.mkDerivation rec {
++  version = "20160619";
++  name = "b2sum-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/BLAKE2/BLAKE2/archive/${version}.tar.gz";
++    sha256 = "0csnlp6kwlyla5s4r6bsrx2jgcwrm9qzisnvfdhmqsz5r8y87b6b";
++  };
++  postUnpack = "sourceRoot=$sourceRoot/b2sum";
++
++  buildInputs = [ openmp ];
++
++  makeFlags = stdenv.lib.optional (isNull openmp) "NO_OPENMP=1";
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    description = "The b2sum utility is similar to the md5sum or shasum utilities but for BLAKE2";
++    homepage = "https://blake2.net";
++    license = with licenses; [ asl20 cc0 openssl ];
++    maintainers = with maintainers; [ kirelagin ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90576e34da08..35542e052e07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1579,6 +1579,10 @@ with pkgs;
+ 
+   asynk = callPackage ../tools/networking/asynk { };
+ 
++  b2sum = callPackage ../tools/security/b2sum {
++    inherit (llvmPackages) openmp;
++  };
++
+   bacula = callPackage ../tools/backup/bacula { };
+ 
+   bareos = callPackage ../tools/backup/bareos { };
