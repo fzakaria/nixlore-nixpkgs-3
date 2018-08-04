@@ -1,79 +1,88 @@
-From: "Yuri Aisaka" <yuriaisaka@users.noreply.github.com>
+From: "Jaka Hudoklin" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] pybind11: init at 2.2.2 (#35027)
-Date: Sat, 04 Aug 2018 23:58:44 +0000
-Message-ID: <44478.patch.04c06e81fae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] confluent: init at 4.1.1-2.11 (#43137)
+Date: Sat, 04 Aug 2018 23:58:45 +0000
+Message-ID: <44478.patch.b5561344b48f@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/04c06e81fae2f5b4a072821969e172515778834d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/b5561344b48f161c771bd90c7191479bb43a9ec5
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* pybind11: init at 2.2.2
-
-* fix license
-
-* remove test dependencies
 ---
- .../libraries/pybind11/default.nix            | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/pybind11/default.nix
+ pkgs/servers/confluent/default.nix | 49 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/servers/confluent/default.nix
 
-diff --git a/pkgs/development/libraries/pybind11/default.nix b/pkgs/development/libraries/pybind11/default.nix
+diff --git a/pkgs/servers/confluent/default.nix b/pkgs/servers/confluent/default.nix
 new file mode 100644
-index 000000000000..d7bca0de2498
+index 000000000000..dd42f38f62ab
 --- /dev/null
-+++ b/pkgs/development/libraries/pybind11/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchFromGitHub, cmake, python }:
++++ b/pkgs/servers/confluent/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv, lib, fetchurl, jre, makeWrapper, bash, gnused }:
 +
-+stdenv.mkDerivation rec {
-+  name = "pybind-${version}";
-+  version = "2.2.2";
-+  src = fetchFromGitHub {
-+    owner = "pybind";
-+    repo = "pybind11";
-+    rev = "v${version}";
-+    sha256 = "0x71i1n5d02hjbdcnkscrwxs9pb8kplmdpqddhsimabfp84fip48";
++with lib;
++
++let
++  confluentVersion = "4.1.1";
++  scalaVersion = "2.11";
++  sha256 = "e00eb4c6c7445ad7a43c9cd237778d1cd184322aebf5ff64a8e9806ba2cc27aa";
++in stdenv.mkDerivation rec {
++  name = "confluent-${version}";
++  version = "${confluentVersion}-${scalaVersion}";
++
++  src = fetchurl {
++    url = "http://packages.confluent.io/archive/${versions.majorMinor confluentVersion}/confluent-oss-${version}.tar.gz";
++    inherit sha256;
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
++  buildInputs = [ jre makeWrapper bash ];
 +
-+  # disable tests as some tests (test_embed/test_interpreter) are failing at the moment
-+  cmakeFlags = [
-+     "-DPYTHON_EXECUTABLE=${python.interpreter}"
-+     "-DPYBIND11_TEST=0"
-+  ];
-+  doCheck = false;
++  installPhase = ''
++    mkdir -p $out
++    cp -R bin etc share src $out
++    rm -rf $out/bin/windows
 +
-+  meta = {
-+    homepage = https://github.com/pybind/pybind11;
-+    description = "Seamless operability between C++11 and Python";
-+    longDescription = ''
-+      Pybind11 is a lightweight header-only library that exposes
-+      C++ types in Python and vice versa, mainly to create Python
-+      bindings of existing C++ code.
-+    '';
-+    platforms = with stdenv.lib.platforms; unix;
-+    license = stdenv.lib.licenses.bsd3;
-+    maintainers = with stdenv.lib.maintainers; [ yuriaisaka ];
++    patchShebangs $out/bin
++
++    # allow us the specify logging directory using env
++    substituteInPlace $out/bin/kafka-run-class \
++      --replace 'LOG_DIR="$base_dir/logs"' 'LOG_DIR="$KAFKA_LOG_DIR"'
++
++    substituteInPlace $out/bin/ksql-run-class \
++      --replace 'LOG_DIR="$base_dir/logs"' 'LOG_DIR="$KAFKA_LOG_DIR"'
++
++    for p in $out/bin\/*; do
++      wrapProgram $p \
++        --set JAVA_HOME "${jre}" \
++        --set KAFKA_LOG_DIR "/tmp/apache-kafka-logs" \
++        --prefix PATH : "${bash}/bin:${gnused}/bin"
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://www.confluent.io/;
++    description = "Confluent platform";
++    license = licenses.asl20;
++    maintainers = [ maintainers.offline ];
++    platforms = platforms.unix;
 +  };
-+
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7c92188c9b4..ccbd57adf499 100644
+index ccbd57adf499..820ff976f899 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11464,6 +11464,8 @@ with pkgs;
+@@ -8012,6 +8012,8 @@ with pkgs;
  
-   pugixml = callPackage ../development/libraries/pugixml { };
+   corundum = callPackage ../development/tools/corundum { };
  
-+  pybind11 = callPackage ../development/libraries/pybind11 { };
++  confluent = callPackage ../servers/confluent {};
 +
-   re2 = callPackage ../development/libraries/re2 { };
+   ctags = callPackage ../development/tools/misc/ctags { };
  
-   qbs = callPackage ../development/tools/build-managers/qbs { };
+   ctagsWrapped = callPackage ../development/tools/misc/ctags/wrapped.nix {};
