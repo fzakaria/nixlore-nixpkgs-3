@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 238 -> 239
-Date: Sat, 04 Aug 2018 14:35:09 +0000
-Message-ID: <44451.c410453792@nixpkgs.nixlore.dev>
-In-Reply-To: <44451@nixpkgs.nixlore.dev>
-References: <44451@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 46 (master)
+Date: Sat, 04 Aug 2018 14:47:50 +0000
+Message-ID: <44457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44451#issuecomment-410453792
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44457
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44451&attempt_id=ac26f9a9-1e7a-4803-820d-8a491ef4ee13)
+Scanned nixos/release-combined.nix @ 2428f5d. Filtered out previously reported CVEs. May contain false positives.
 
-Attempted: systemd
+### exiv2-0.26 ([search](https://search.nix.gsc.io/?q=exiv2&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=exiv2+in%3Apath&type=Code))
+ - [ ] [CVE-2018-12264](https://nvd.nist.gov/vuln/detail/CVE-2018-12264)
+ - [ ] [CVE-2018-12265](https://nvd.nist.gov/vuln/detail/CVE-2018-12265)
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/wp1sqd9zicjmnn98livpd2z6c48rrw90-libmicrohttpd-0.9.59.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/x2pzl19j76yg9ivsxhrp6i8cfc74kzi4-meson-0.46.1.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/6ibhg5gcz67r9r1xdn1r2armxndwfhiz-python3.6-lxml-4.2.3.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/8d51zvp8sdizmzspgvi9xxlx4x30s1yj-gnome-doc-utils-0.20.10.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/yc64gr5wb7180x217avlzrvcsr8w7s6s-python3-3.6.6-env.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/pr8s1yiypyv89gvb5k3pf8i6jgxlz740-shadow-4.5.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/f1ixb3i6zn1r4k5vxfh4xiwhhn9jg1x8-util-linux-2.32.1.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/c7m1gr6d9973s021is1jc095hl8cgr6x-glib-2.56.0.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/8r0ghrdydqxdc80g8fzycgrlzf448hvg-systemd-239.drv': 43 dependencies couldn't be built
-error: build of '/nix/store/8r0ghrdydqxdc80g8fzycgrlzf448hvg-systemd-239.drv' failed
-```
+### file-5.33 ([search](https://search.nix.gsc.io/?q=file&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=file+in%3Apath&type=Code))
+ - [x] [CVE-2018-10360](https://nvd.nist.gov/vuln/detail/CVE-2018-10360)
+
+### graphviz-2.40.1 ([search](https://search.nix.gsc.io/?q=graphviz&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=graphviz+in%3Apath&type=Code))
+ - [x] [CVE-2018-10196](https://nvd.nist.gov/vuln/detail/CVE-2018-10196)
+
+### libsass-3.5.4 ([search](https://search.nix.gsc.io/?q=libsass&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libsass+in%3Apath&type=Code))
+ - [x] [CVE-2018-11499](https://nvd.nist.gov/vuln/detail/CVE-2018-11499)
+ - [x] [CVE-2018-11693](https://nvd.nist.gov/vuln/detail/CVE-2018-11693)
+ - [x] [CVE-2018-11694](https://nvd.nist.gov/vuln/detail/CVE-2018-11694)
+ - [x] [CVE-2018-11696](https://nvd.nist.gov/vuln/detail/CVE-2018-11696)
+ - [x] [CVE-2018-11697](https://nvd.nist.gov/vuln/detail/CVE-2018-11697)
+ - [x] [CVE-2018-11698](https://nvd.nist.gov/vuln/detail/CVE-2018-11698)
+
+### postgresql-9.6.9 ([search](https://search.nix.gsc.io/?q=postgresql&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=postgresql+in%3Apath&type=Code))
+ - [x] [CVE-2018-1058](https://nvd.nist.gov/vuln/detail/CVE-2018-1058)
+
+Cc: @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @LnL7, @grahamc, @adisbladis, @fpletz, @vcunat
+
+Contact @ckauhaus for any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44457
