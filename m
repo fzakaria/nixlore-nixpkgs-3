@@ -1,87 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gdm: fix session chooser
-Date: Sat, 04 Aug 2018 10:48:46 +0000
-Message-ID: <44449.patch.c75ef82187e5@nixpkgs.nixlore.dev>
-In-Reply-To: <44449@nixpkgs.nixlore.dev>
-References: <44449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Staging next
+Date: Sat, 04 Aug 2018 10:53:26 +0000
+Message-ID: <44447.c410441317@nixpkgs.nixlore.dev>
+In-Reply-To: <44447@nixpkgs.nixlore.dev>
+References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44449/commits/c75ef82187e5c3c295c9aed724353853f01b024c
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-410441317
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are patching GDM to respect GDM_SESSIONS_DIR environment
-variable, which we are setting in the GDM module. Previously, we
-only took care of a single code path, the one that handled session
-start-up; missing the one obtaining the list of sessions.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44447&attempt_id=f386248f-919c-4b7e-9a16-8a990e325a48)
 
-This commit patches the second code path, and also whitelists the
-GDM_SESSIONS_DIR so that it can be passed to the greeter.
+Attempted: glib, libuv, mesa_drivers, paprefs, pulseaudio, wxGTK30
 
-Fixes #34101
----
- .../gnome-3/core/gdm/sessions_dir.patch       | 39 ++++++++++++++++---
- 1 file changed, 34 insertions(+), 5 deletions(-)
+The following builds were skipped because they don't evaluate on aarch64-linux: darwin.objc4, hydra
 
-diff --git a/pkgs/desktops/gnome-3/core/gdm/sessions_dir.patch b/pkgs/desktops/gnome-3/core/gdm/sessions_dir.patch
-index bbc803d49c19..7722e2550bdb 100644
---- a/pkgs/desktops/gnome-3/core/gdm/sessions_dir.patch
-+++ b/pkgs/desktops/gnome-3/core/gdm/sessions_dir.patch
-@@ -1,8 +1,17 @@
--diff --git a/daemon/gdm-session.c b/daemon/gdm-session.c
--index ff3a1acb..b8705d8f 100644
-+--- a/daemon/gdm-launch-environment.c
-++++ b/daemon/gdm-launch-environment.c
-+@@ -126,7 +126,7 @@
-+                 "LC_COLLATE", "LC_MONETARY", "LC_MESSAGES", "LC_PAPER",
-+                 "LC_NAME", "LC_ADDRESS", "LC_TELEPHONE", "LC_MEASUREMENT",
-+                 "LC_IDENTIFICATION", "LC_ALL", "WINDOWPATH", "XCURSOR_PATH",
-+-                "XDG_CONFIG_DIRS", NULL
-++                "XDG_CONFIG_DIRS", "GDM_SESSIONS_DIR", NULL
-+         };
-+         char *system_data_dirs;
-+         int i;
- --- a/daemon/gdm-session.c
- +++ b/daemon/gdm-session.c
--@@ -344,6 +344,7 @@ get_system_session_dirs (GdmSession *self)
-+@@ -345,12 +345,17 @@
-          char **search_dirs;
-  
-          static const char *x_search_dirs[] = {
-@@ -10,8 +19,7 @@ index ff3a1acb..b8705d8f 100644
-                  "/etc/X11/sessions/",
-                  DMCONFDIR "/Sessions/",
-                  DATADIR "/gdm/BuiltInSessions/",
--@@ -351,6 +352,10 @@ get_system_session_dirs (GdmSession *self)
--                 NULL
-+                 DATADIR "/xsessions/",
-          };
-  
- +        if (getenv("GDM_SESSIONS_DIR") != NULL) {
-@@ -21,3 +29,24 @@ index ff3a1acb..b8705d8f 100644
-          static const char *wayland_search_dir = DATADIR "/wayland-sessions/";
-  
-          search_array = g_array_new (TRUE, TRUE, sizeof (char *));
-+--- a/libgdm/gdm-sessions.c
-++++ b/libgdm/gdm-sessions.c
-+@@ -217,6 +217,7 @@
-+ {
-+         int         i;
-+         const char *xorg_search_dirs[] = {
-++                "/var/empty/",
-+                 "/etc/X11/sessions/",
-+                 DMCONFDIR "/Sessions/",
-+                 DATADIR "/gdm/BuiltInSessions/",
-+@@ -224,6 +225,10 @@
-+                 NULL
-+         };
-+ 
-++        if (g_getenv("GDM_SESSIONS_DIR") != NULL) {
-++                xorg_search_dirs[0] = g_getenv("GDM_SESSIONS_DIR");
-++        };
-++
-+ #ifdef ENABLE_WAYLAND_SUPPORT
-+         const char *wayland_search_dirs[] = {
-+                 DATADIR "/wayland-sessions/",
+Partial log (click to expand)
+```
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pfwa0i366sspmy7hsd25q7dgcb4z2yb1-paprefs-1.0/bin
+patching script interpreter paths in /nix/store/pfwa0i366sspmy7hsd25q7dgcb4z2yb1-paprefs-1.0
+checking for references to /build in /nix/store/pfwa0i366sspmy7hsd25q7dgcb4z2yb1-paprefs-1.0...
+/nix/store/giqpyv4zxq6krz15hgwj7gmnilz5fqz0-glib-2.56.0
+/nix/store/6w56ng8h00cyvqhjavwj1q1c1r9aqash-libuv-1.21.0
+/nix/store/9x234jrpx3j4wdmsyr5gk9a8cngi4kdk-mesa-noglu-18.1.5
+/nix/store/pfwa0i366sspmy7hsd25q7dgcb4z2yb1-paprefs-1.0
+/nix/store/iki8pnc5xk7jy6pvmswx544p48032jkz-pulseaudio-12.2
+/nix/store/a9sp852rzms8bi528d5ixlqlv8g7nh45-wxwidgets-3.0.4
+```
