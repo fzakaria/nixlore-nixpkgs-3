@@ -1,95 +1,144 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exiv2: include recent Debian security patches
-Date: Sat, 04 Aug 2018 17:09:07 +0000
-Message-ID: <44464.patch.18e0d4f711f9@nixpkgs.nixlore.dev>
-In-Reply-To: <44464@nixpkgs.nixlore.dev>
-References: <44464@nixpkgs.nixlore.dev>
+Subject: buildRustpackage: failed to load source for a dependency on $x
+Date: Sat, 04 Aug 2018 17:17:01 +0000
+Message-ID: <44465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44464/commits/18e0d4f711f9ed3483c18efa498b1592c5f9c3f6
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44465
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patchset contains patches against:
+## Issue description
 
-* CVE-2018-10998
-* CVE-2018-11531
-* CVE-2018-12264
-* CVE-2018-12265
+I'm trying to package [`sequoia-pgp`](https://gitlab.com/sequoia-pgp/sequoia). Building it with Cargo works fine, but I fail to build it with Nix.
 
-Also adding GPL2 license.
+Sequoia is a multi-crate project, which pulls some dependencies directly from GitLab. For some reason, `cargo` doesn't find the `nettle-rs` sources, but they are in `/nix/store/1ypg6q4rxaw0v5w4wysmslsgaklwrq9l-sequoia-pgp-2018-06-24-vendor`.
 
-Re #44457 (vulnerability roundup 46 - master)
-Re #43716 (add missing licenses)
+### Steps to reproduce
 
-Please cherry pick to 18.03 if build on master is successful.
+This is what I have so far. Upstream doesn't provide a `Cargo.lock`, so I generated a working one with `cargo build`.
+```diff
+commit a39cd2dd5467fd1cffcb48d7b98e3bb1d6c58827 (HEAD -> sequoia-pgp-init)
+Author: Justin Humm <justin.humm@posteo.de>
+Date:   Thu Apr 12 19:29:55 2018 +0200
 
-Re #44458 (vulnerability roundup 46 - 18.03)
----
- pkgs/development/libraries/exiv2/default.nix | 39 +++++++++++++++-----
- 1 file changed, 29 insertions(+), 10 deletions(-)
+    sequoia-pgp: init
 
-diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-index 7f5f19035179..4b09242095be 100644
---- a/pkgs/development/libraries/exiv2/default.nix
-+++ b/pkgs/development/libraries/exiv2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, zlib, expat, gettext }:
-+{ stdenv, fetchurl, fetchpatch, runCommand, zlib, expat, gettext }:
- 
- stdenv.mkDerivation rec {
-   name = "exiv2-0.26";
-@@ -17,13 +17,31 @@ stdenv.mkDerivation rec {
-       sha512 = "3f9242dbd4bfa9dcdf8c9820243b13dc14990373a800c4ebb6cf7eac5653cfef"
-              + "e6f2c47a94fbee4ed24f0d8c2842729d721f6100a2b215e0f663c89bfefe9e32";
-      })
--     (fetchpatch {
--       # many CVEs - see https://github.com/Exiv2/exiv2/pull/120
--       url = "https://patch-diff.githubusercontent.com/raw/Exiv2/exiv2/pull/120.patch";
--       sha256 = "1szl22xmh12hibzaqf2zi8zl377x841m52x4jm5lziw6j8g81sj8";
--       excludes = [ "test/bugfixes-test.sh" ];
--     })
--  ];
-+    (fetchpatch {
-+      # many CVEs - see https://github.com/Exiv2/exiv2/pull/120
-+      url = "https://patch-diff.githubusercontent.com/raw/Exiv2/exiv2/pull/120.patch";
-+      sha256 = "1szl22xmh12hibzaqf2zi8zl377x841m52x4jm5lziw6j8g81sj8";
-+      excludes = [ "test/bugfixes-test.sh" ];
-+    })
-+  ] ++
-+  (let
-+    debian = fetchurl {
-+      url = http://http.debian.net/debian/pool/main/e/exiv2/exiv2_0.25-4.debian.tar.xz;
-+      sha256 = "0dp9y0d8pbsys5r4j1xyhn5liv6x0p4gncf90bcgnsp5shipzsr1";
-+    };
-+    patches = runCommand "exiv2-debian-patches" {} ''
-+      mkdir $out
-+      tar xf ${debian} -C $out --strip-components=2 debian/patches
+diff --git a/pkgs/tools/security/sequoia-pgp/default.nix b/pkgs/tools/security/sequoia-pgp/default.nix
+new file mode 100644
+index 00000000000..1d9a5bd4681
+--- /dev/null
++++ b/pkgs/tools/security/sequoia-pgp/default.nix
+@@ -0,0 +1,56 @@
++{ stdenv, fetchFromGitLab, fetchurl, runCommand, rustPlatform
++, pkgconfig
++, gcc
++, openssl
++, capnproto
++, nettle
++, clang
++, llvmPackages
++, sqlite
++}:
++
++
++rustPlatform.buildRustPackage rec {
++  name = "sequoia-pgp-${version}";
++  version = "2018-06-24";
++
++  src =
++    let
++      source = fetchFromGitLab {
++        owner = "sequoia-pgp";
++        repo = "sequoia";
++        rev = "2897cfc02ad67c920cf82898bdba27eb296f12ef";
++        sha256 = "0yb37lka2ddbykc4gsc5f30ycq59ss2wygdmnvq00idxylwcddql";
++      };
++      cargo-lock = fetchurl {
++        url = "https://gist.githubusercontent.com/erictapen/d5486b923efdbe933d633b0826749914/raw/049c08893b039e33c2086b36779631c0bab01c63/Cargo.lock";
++        sha256 = "0m8xhysrp55qh560a69yylbcrz9gz8ja9svjs3qw58vglszchgbw";
++      };
++    in
++    runCommand "cargo-sequoia-src" {} ''
++      cp -R ${source} $out
++      chmod +w $out
++      cp ${cargo-lock} $out/Cargo.lock
 +    '';
-+  in [
-+    "${patches}/CVE-2018-10998.patch"
-+    "${patches}/CVE-2018-11531_1_of_3.patch"
-+    "${patches}/CVE-2018-11531_2_of_3.patch"
-+    "${patches}/CVE-2018-11531_3_of_3.patch"
-+    "${patches}/CVE-2018-12264.patch"
-+    "${patches}/CVE-2018-12265_prereq.patch"
-+    "${patches}/CVE-2018-12265.patch"
-+  ]);
- 
-   postPatch = "patchShebangs ./src/svn_version.sh";
- 
-@@ -32,9 +50,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ gettext ];
-   propagatedBuildInputs = [ zlib expat ];
- 
--  meta = {
++
++  buildInputs = [
++    pkgconfig
++    gcc
++    openssl
++    capnproto
++    nettle
++    clang
++    llvmPackages.libclang
++    sqlite
++  ];
++
++  cargoSha256 = "0i128q53p01glk6aij9lpxmcadz0fr941yqdk295k8fz7jrvmyh4";
++
 +  meta = with stdenv.lib; {
-     homepage = http://www.exiv2.org/;
-     description = "A library and command-line utility to manage image metadata";
--    platforms = stdenv.lib.platforms.all;
-+    platforms = platforms.all;
-+    license = licenses.gpl2;
-   };
- }
++    description = "PGP implementation in Rust";
++    homepage = https://gitlab.com/sequoia-pgp/sequoia;
++    license = with licenses; [ gpl3 ];
++    maintainers = [ maintainers.erictapen ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5474ef98e58..d7c1b2c02a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5078,6 +5078,8 @@ with pkgs;
+
+   seqdiag = with python3Packages; toPythonApplication seqdiag;
+
++  sequoia-pgp = callPackage ../tools/security/sequoia-pgp { };
++
+   screenfetch = callPackage ../tools/misc/screenfetch { };
+
+   sg3_utils = callPackage ../tools/system/sg3_utils { };
+
+```
+When trying to build this on `master`, I get the following:
+```
+$ nix-build -A sequoia-pgp
+these derivations will be built:
+  /nix/store/2f9ins0yj462dwvfhkb7h3xjf1dng379-sequoia-pgp-2018-06-24.drv
+building '/nix/store/2f9ins0yj462dwvfhkb7h3xjf1dng379-sequoia-pgp-2018-06-24.drv'...
+unpacking sources
+unpacking source archive /nix/store/r9ji1rqz17zyf62zbn7jpd2lc67fqkql-cargo-sequoia-src
+source root is cargo-sequoia-src
+unpacking source archive /nix/store/1ypg6q4rxaw0v5w4wysmslsgaklwrq9l-sequoia-pgp-2018-06-24-vendor
+patching sources
+configuring
+building
+Running cargo build --release
+error: failed to load source for a dependency on `nettle`
+
+Caused by:
+  Unable to update https://gitlab.com/sequoia-pgp/nettle-rs.git#28f92f80
+
+Caused by:
+  failed to open: /homeless-shelter/.cargo/git/.cargo-lock-git
+
+Caused by:
+  Permission denied (os error 13)
+builder for '/nix/store/2f9ins0yj462dwvfhkb7h3xjf1dng379-sequoia-pgp-2018-06-24.drv' failed with exit code 101
+error: build of '/nix/store/2f9ins0yj462dwvfhkb7h3xjf1dng379-sequoia-pgp-2018-06-24.drv' failed
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.59, NixOS, 18.03 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(justin): `"nixos-18.03-18.03.132915.d6c6c7fcec6"`
+ - nixpkgs: `/home/justin/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44465
