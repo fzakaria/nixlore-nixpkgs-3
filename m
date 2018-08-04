@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] simp_le: 0.8.0 -> 0.9.0
-Date: Sat, 04 Aug 2018 21:22:41 +0000
-Message-ID: <44469.c410478412@nixpkgs.nixlore.dev>
+Date: Sat, 04 Aug 2018 21:23:23 +0000
+Message-ID: <44469.c410478444@nixpkgs.nixlore.dev>
 In-Reply-To: <44469@nixpkgs.nixlore.dev>
 References: <44469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44469#issuecomment-410478412
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44469#issuecomment-410478444
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build simp_le
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44469&attempt_id=bf59f302-0056-405e-9221-a04a16f0000d)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: simp_le
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
