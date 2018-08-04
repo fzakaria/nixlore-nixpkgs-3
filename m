@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simp_le: use python3Packages
-Date: Sat, 04 Aug 2018 22:00:23 +0000
-Message-ID: <44476.c410480229@nixpkgs.nixlore.dev>
-In-Reply-To: <44476@nixpkgs.nixlore.dev>
-References: <44476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gutenberg: 0.3.4 -> 0.4.0
+Date: Sat, 04 Aug 2018 22:02:23 +0000
+Message-ID: <44475.c410480743@nixpkgs.nixlore.dev>
+In-Reply-To: <44475@nixpkgs.nixlore.dev>
+References: <44475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44476#issuecomment-410480229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44475#issuecomment-410480743
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44476&attempt_id=54b0686f-d930-4f0c-9157-3e3b02f89da2)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44475&attempt_id=c9c54fc8-08bb-4235-abde-fea3bd547774)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.acme
+Attempted: gutenberg
 
 Partial log (click to expand)
 ```
-while evaluating ‘hydraJob’ at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/lib/customisation.nix:157:14, called from /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/release.nix:23:16:
-while evaluating the attribute ‘drvPath’ at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/lib/customisation.nix:174:13:
-while evaluating the attribute ‘drvPath’ at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/lib/customisation.nix:141:13:
-while evaluating the attribute ‘buildCommand’ of the derivation ‘vm-test-run-acme’ at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/stdenv/generic/make-derivation.nix:175:11:
-while evaluating the attribute ‘buildCommand’ of the derivation ‘nixos-test-driver-acme’ at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/stdenv/generic/make-derivation.nix:175:11:
-while evaluating the attribute ‘buildCommand’ of the derivation ‘nixos-vm’ at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/stdenv/generic/make-derivation.nix:175:11:
-while evaluating the attribute ‘text’ of the derivation ‘run-nixos-vm’ at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/stdenv/generic/make-derivation.nix:175:11:
-while evaluating anonymous function at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/build-support/closure-info.nix:9:1, called from /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/modules/virtualisation/qemu-vm.nix:121:13:
-assertion failed at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/pkgs/build-support/closure-info.nix:11:1
 
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xpql7fjmcfhpgpm8kn1r63mj5lic2zwn-gutenberg-0.4.0
+shrinking /nix/store/xpql7fjmcfhpgpm8kn1r63mj5lic2zwn-gutenberg-0.4.0/bin/gutenberg
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xpql7fjmcfhpgpm8kn1r63mj5lic2zwn-gutenberg-0.4.0/bin
+patching script interpreter paths in /nix/store/xpql7fjmcfhpgpm8kn1r63mj5lic2zwn-gutenberg-0.4.0
+checking for references to /build in /nix/store/xpql7fjmcfhpgpm8kn1r63mj5lic2zwn-gutenberg-0.4.0...
+/nix/store/xpql7fjmcfhpgpm8kn1r63mj5lic2zwn-gutenberg-0.4.0
 ```
