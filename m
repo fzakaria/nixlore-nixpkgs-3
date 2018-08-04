@@ -1,27 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Various elementary necessaries
-Date: Sat, 04 Aug 2018 21:57:18 +0000
-Message-ID: <44471.rc207720558@nixpkgs.nixlore.dev>
-In-Reply-To: <44471.rc207720411@nixpkgs.nixlore.dev>
-References: <44471@nixpkgs.nixlore.dev> <44471.rc207720411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 1.9.2 -> 1.9.4
+Date: Sat, 04 Aug 2018 21:57:50 +0000
+Message-ID: <44477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44471#discussion_r207720558
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44477
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-> @@ -30,15 +30,15 @@ stdenv.mkDerivation rec {
->    ];
->  
->    propagatedBuildInputs = [
-> -    # required for pkgconfig to detect mutter-clutter
-> -    libXtst
-> +    libXtst # required for pkgconfig to detect mutter-clutter
-> +    clutter
+###### Motivation for this change
 
-I recall that I did this because of something weird with https://github.com/elementary/gala/blob/master/meson.build
+###### Things done
 
-I'll drop this from my branch and see what it was exactly.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44477
+base-commit: f42f0a1c48de7df84b3220bd72ecd3eb2b85e5a2
