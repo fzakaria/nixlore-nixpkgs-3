@@ -1,73 +1,47 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] matrix-synapse: use python2
-Date: Sat, 04 Aug 2018 09:14:19 +0000
-Message-ID: <44446.patch.cdb3e689f6b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] pythonPackages.selenium: 3.6.0 -> 3.8.1
+Date: Sat, 04 Aug 2018 09:14:20 +0000
+Message-ID: <44446.patch.3c212d9271f6@nixpkgs.nixlore.dev>
 In-Reply-To: <44446@nixpkgs.nixlore.dev>
 References: <44446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446/commits/cdb3e689f6b37a6d4bbdc883f322f30cd112999b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446/commits/3c212d9271f60526f1483a534749743a7b725192
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/matrix-synapse/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/selenium/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 62fd3397cb63..d0c496d38577 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
+diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
+index 1661dd2cf3aa..cd4a6389a351 100644
+--- a/pkgs/development/python-modules/selenium/default.nix
++++ b/pkgs/development/python-modules/selenium/default.nix
 @@ -1,6 +1,6 @@
--{ stdenv, pythonPackages, fetchurl, fetchFromGitHub }:
-+{ stdenv, python2Packages, fetchurl, fetchFromGitHub }:
- let
--  matrix-angular-sdk = pythonPackages.buildPythonPackage rec {
-+  matrix-angular-sdk = python2Packages.buildPythonPackage rec {
-     name = "matrix-angular-sdk-${version}";
-     version = "0.6.8";
+ { lib
+ , stdenv
+-, fetchurl
++, fetchPypi
+ , fetchFromGitHub
+ , buildPythonPackage
+ , geckodriver
+@@ -22,12 +22,11 @@ in
  
-@@ -9,7 +9,7 @@ let
-       sha256 = "0gmx4y5kqqphnq3m7xk2vpzb0w2a4palicw7wfdr1q2schl9fhz2";
-     };
+ buildPythonPackage rec {
+   pname = "selenium";
+-  version = "3.6.0";
+-  name = pname + "-" + version;
++  version = "3.8.1";
+ 
+-  src = fetchurl {
+-    url = "mirror://pypi/s/selenium/${name}.tar.gz";
+-    sha256 = "15qpvz0bdwjvpcj11fm0rw6r5inr66sqw89ww50l025sbhf04qwm";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1lqm2md84g11g7lqi94xqb5lydm93vgmlznfhf27g6sy9ayjvgcs";
    };
--  matrix-synapse-ldap3 = pythonPackages.buildPythonPackage rec {
-+  matrix-synapse-ldap3 = python2Packages.buildPythonPackage rec {
-     pname = "matrix-synapse-ldap3";
-     version = "0.1.3";
  
-@@ -20,11 +20,11 @@ let
-       sha256 = "0ss7ld3bpmqm8wcs64q1kb7vxlpmwk9lsgq0mh21a9izyfc7jb2l";
-     };
- 
--    propagatedBuildInputs = with pythonPackages; [ service-identity ldap3 twisted ];
-+    propagatedBuildInputs = with python2Packages; [ service-identity ldap3 twisted ];
- 
--    checkInputs = with pythonPackages; [ ldaptor mock ];
-+    checkInputs = with python2Packages; [ ldaptor mock ];
-   };
--in pythonPackages.buildPythonApplication rec {
-+in python2Packages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
-   version = "0.33.0";
- 
-@@ -39,7 +39,7 @@ in pythonPackages.buildPythonApplication rec {
-     ./matrix-synapse.patch
-   ];
- 
--  propagatedBuildInputs = with pythonPackages; [
-+  propagatedBuildInputs = with python2Packages; [
-     blist canonicaljson daemonize dateutil frozendict pillow pyasn1
-     pydenticon pymacaroons-pynacl pynacl pyopenssl pysaml2 pytz requests
-     signedjson systemd twisted ujson unpaddedbase64 pyyaml prometheus_client
-@@ -51,7 +51,7 @@ in pythonPackages.buildPythonApplication rec {
-   # Checks fail because of Tox.
-   doCheck = false;
- 
--  buildInputs = with pythonPackages; [
-+  buildInputs = with python2Packages; [
-     mock setuptoolsTrial
-   ];
- 
+   buildInputs = [xorg.libX11];
