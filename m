@@ -1,42 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] pythonPackages.robotsuite: enable python3 build
-Date: Sat, 04 Aug 2018 09:14:29 +0000
-Message-ID: <44446.patch.f0aa5654eeb4@nixpkgs.nixlore.dev>
-In-Reply-To: <44446@nixpkgs.nixlore.dev>
-References: <44446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Make python{2,3} version explicit
+Date: Sat, 04 Aug 2018 09:39:24 +0000
+Message-ID: <44446.rc207704438@nixpkgs.nixlore.dev>
+In-Reply-To: <44446.patch.55c4269c0934@nixpkgs.nixlore.dev>
+References: <44446@nixpkgs.nixlore.dev> <44446.patch.55c4269c0934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446/commits/f0aa5654eeb405f4a0a5a06b0a259be153d62b55
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446#discussion_r207704438
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/robotsuite/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/btfs/default.nix b/pkgs/os-specific/linux/btfs/default.nix
+> @@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+>  
+>    preInstall = ''
+>      substituteInPlace scripts/btplay \
+> -      --replace "/usr/bin/env python" "${python}/bin/python"
+> +      --replace "/usr/bin/env python" "${python3}/bin/python"
 
-diff --git a/pkgs/development/python-modules/robotsuite/default.nix b/pkgs/development/python-modules/robotsuite/default.nix
-index 9fcced49b925..59ef766adf11 100644
---- a/pkgs/development/python-modules/robotsuite/default.nix
-+++ b/pkgs/development/python-modules/robotsuite/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, buildPythonPackage, fetchPypi, unittest2, robotframework, lxml }:
-+{ stdenv, buildPythonPackage, fetchPypi
-+, unittest2, lxml, robotframework
-+}:
- 
- buildPythonPackage rec {
-   pname = "robotsuite";
-@@ -12,6 +14,11 @@ buildPythonPackage rec {
-   buildInputs = [ unittest2 ];
-   propagatedBuildInputs = [ robotframework lxml ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace robotframework-python3 robotframework
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Python unittest test suite for Robot Framework";
-     homepage = https://github.com/collective/robotsuite/;
+${python.3.interpreter}
