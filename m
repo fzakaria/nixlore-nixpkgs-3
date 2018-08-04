@@ -1,65 +1,65 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@github.danieldk.eu>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] cargo-asm: init at 0.1.16 (#44182)
-Date: Sat, 04 Aug 2018 23:58:24 +0000
-Message-ID: <44478.patch.a83f814bed5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] ia-writer-duospace: init at 20180721 (#43937)
+Date: Sat, 04 Aug 2018 23:58:25 +0000
+Message-ID: <44478.patch.c8c84258a646@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/a83f814bed5c60f94677b47557ea5437436ab311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/c8c84258a6462793eba645e98a2e3524674a0c40
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/rust/cargo-asm/default.nix          | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
+ .../data/fonts/ia-writer-duospace/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/tools/rust/cargo-asm/default.nix
+ create mode 100644 pkgs/data/fonts/ia-writer-duospace/default.nix
 
-diff --git a/pkgs/development/tools/rust/cargo-asm/default.nix b/pkgs/development/tools/rust/cargo-asm/default.nix
+diff --git a/pkgs/data/fonts/ia-writer-duospace/default.nix b/pkgs/data/fonts/ia-writer-duospace/default.nix
 new file mode 100644
-index 000000000000..ca793bf49080
+index 000000000000..a042a31f1d02
 --- /dev/null
-+++ b/pkgs/development/tools/rust/cargo-asm/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, rustPlatform }:
++++ b/pkgs/data/fonts/ia-writer-duospace/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchFromGitHub }:
 +
-+rustPlatform.buildRustPackage rec {
-+  name = "cargo-asm-${version}";
-+  version = "0.1.16";
++let
++  version = "20180721";
++in fetchFromGitHub rec {
++  name = "ia-writer-duospace-${version}";
 +
-+  src = fetchFromGitHub {
-+    owner = "gnzlbg";
-+    repo = "cargo-asm";
-+    rev = "7d0ece74657edb002bd8530227b829b31fd19dcd";
-+    sha256 = "0mzbh5zw5imlaagm5zjbjk9kqdnglm398rxkqisd22h6569ppqpc";
-+  };
++  owner = "iaolo";
++  repo = "iA-Fonts";
++  rev = "55edf60f544078ab1e14987bc67e9029a200e0eb";
++  sha256 = "0932lcxf861vb3hz52z1xj8r99ag9sdyqsnq9brv7gc4kp2l339c";
 +
-+  cargoSha256 = "1m2j6i8hc8isdlj77gv9m6sk6q0x3bvzpva2k16g27i1ngy1989b";
++  postFetch = ''
++    tar --strip-components=1 -xzvf $downloadedFile
++    mkdir -p $out/share/fonts/opentype
++    cp "iA Writer Duospace/OTF (Mac)/"*.otf $out/share/fonts/opentype/
++  '';
 +
-+  # Test checks against machine code output, which fails with some
-+  # LLVM/compiler versions.
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Display the assembly or LLVM-IR generated for Rust source code";
-+    homepage = https://github.com/gnzlbg/cargo-asm;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.danieldk ];
++  meta = with lib; {
++    description = "iA Writer Duospace Typeface";
++    homepage = https://ia.net/topics/in-search-of-the-perfect-writing-font;
++    license = licenses.ofl;
 +    platforms = platforms.all;
++    maintainers = [ maintainers.marsam ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ca11a6c2c8c..b2b98a9d1751 100644
+index b2b98a9d1751..936890b0f5fa 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7110,6 +7110,7 @@ with pkgs;
-   cargo-release = callPackage ../tools/package-management/cargo-release { };
-   cargo-tree = callPackage ../tools/package-management/cargo-tree { };
+@@ -14816,6 +14816,8 @@ with pkgs;
  
-+  cargo-asm = callPackage ../development/tools/rust/cargo-asm { };
-   cargo-fuzz = callPackage ../development/tools/rust/cargo-fuzz { };
+   hanazono = callPackage ../data/fonts/hanazono { };
  
-   rainicorn = callPackage ../development/tools/rust/rainicorn { };
++  ia-writer-duospace = callPackage ../data/fonts/ia-writer-duospace { };
++
+   ibm-plex = callPackage ../data/fonts/ibm-plex { };
+ 
+   iconpack-obsidian = callPackage ../data/icons/iconpack-obsidian { };
