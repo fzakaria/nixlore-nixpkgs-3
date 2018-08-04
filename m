@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfuse : unstable-2018-02-20 -> 0.1.103
-Date: Sat, 04 Aug 2018 14:09:27 +0000
-Message-ID: <44450.r143383435@nixpkgs.nixlore.dev>
-In-Reply-To: <44450@nixpkgs.nixlore.dev>
-References: <44450@nixpkgs.nixlore.dev>
+Subject: Re: soulseekqt: does not take keyboard input
+Date: Sat, 04 Aug 2018 14:32:21 +0000
+Message-ID: <44454.c410453643@nixpkgs.nixlore.dev>
+In-Reply-To: <44454@nixpkgs.nixlore.dev>
+References: <44454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44450#pullrequestreview-143383435
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44454#issuecomment-410453643
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Duplicate of #44419.
