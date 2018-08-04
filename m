@@ -1,39 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_006/100]_gnome3.grilo-plugins:_0.3.5_=E2=86=92_0.3.7?=
-Date: Sat, 04 Aug 2018 23:58:18 +0000
-Message-ID: <44478.patch.9ca9d44c3781@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_007/100]_gnome3.grilo:_0.3.4_=E2=86=92_0.3.6?=
+Date: Sat, 04 Aug 2018 23:58:19 +0000
+Message-ID: <44478.patch.d84d34f0d97e@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/9ca9d44c378194cd53901e5a52781e69a8f6af63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/d84d34f0d97e3429ec94abeed95b1becf2ed7d59
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/grilo-plugins/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/grilo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix b/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
-index c6000352ab06..8ebf9a0efbbf 100644
---- a/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
-+++ b/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/desktops/gnome-3/core/grilo/default.nix b/pkgs/desktops/gnome-3/core/grilo/default.nix
+index ab35a3bd35ac..5554cddd043b 100644
+--- a/pkgs/desktops/gnome-3/core/grilo/default.nix
++++ b/pkgs/desktops/gnome-3/core/grilo/default.nix
+@@ -4,7 +4,7 @@
  
  let
-   pname = "grilo-plugins";
--  version = "0.3.5";
-+  version = "0.3.7";
-   major = gnome3.versionBranch version;
+   pname = "grilo";
+-  version = "0.3.4"; # if you change minor, also change ./setup-hook.sh
++  version = "0.3.6"; # if you change minor, also change ./setup-hook.sh
  in stdenv.mkDerivation rec {
    name = "${pname}-${version}";
  
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation rec {
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${major}/${name}.tar.xz";
--    sha256 = "1yv8a0mfd5qmdbdrnd0is5c51s1mvibhw61na99iagnbirxq4xr9";
-+    sha256 = "0838mm7sdfwsiw022rjb27dlbbxncpx5jrpv3qzfadli66y3nbzw";
+     url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
+-    sha256 = "0vh67gja6yn7czh77ssmx6ncp99fl2926pbi2hplqms27c2n8sbw";
++    sha256 = "14cwpk9jxi8rfjcmkav37zf0m52b1lqpkpkz858h80jqvn1clr8y";
    };
  
-   installFlags = [ "GRL_PLUGINS_DIR=$(out)/lib/grilo-${major}" ];
+   setupHook = ./setup-hook.sh;
