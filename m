@@ -1,34 +1,38 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Newtonsoft.Json: 6.0.8 -> 11.0.2
-Date: Sat, 04 Aug 2018 23:58:12 +0000
-Message-ID: <44478@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_gnome3.polari:_3.28.0_=E2=86=92_3.28.1?=
+Date: Sat, 04 Aug 2018 23:58:13 +0000
+Message-ID: <44478.patch.df6318647587@nixpkgs.nixlore.dev>
+In-Reply-To: <44478@nixpkgs.nixlore.dev>
+References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/df63186475878c4b2a9166f2679e9c409f3ae06b
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package was outdated and needed for OpenRA.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/apps/polari/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44478
-base-commit: c2cf0c5f4ce0457728d9c674dde9a598974be130
+diff --git a/pkgs/desktops/gnome-3/apps/polari/default.nix b/pkgs/desktops/gnome-3/apps/polari/default.nix
+index 4ae67f9b41d6..e8c493a27947 100644
+--- a/pkgs/desktops/gnome-3/apps/polari/default.nix
++++ b/pkgs/desktops/gnome-3/apps/polari/default.nix
+@@ -5,13 +5,13 @@
+ 
+ let
+   pname = "polari";
+-  version = "3.28.0";
++  version = "3.28.1";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${gnome3.versionBranch version}/${name}.tar.xz";
+-    sha256 = "08zgdqrnxl752nv0gac1k7wvjd4j7h5n4c0flrq7q337p40k3dd5";
++    sha256 = "1066j1lbrkpcxhvrg3gcv7gv8dzqv5ny9qi9dnm8r1dsx2hil9yc";
+   };
+ 
+   propagatedUserEnvPkgs = [ telepathy-idle telepathy-logger ];
