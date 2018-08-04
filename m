@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn: 1.9.2 -> 1.9.4
-Date: Sat, 04 Aug 2018 22:21:53 +0000
-Message-ID: <44477.c410481507@nixpkgs.nixlore.dev>
-In-Reply-To: <44477@nixpkgs.nixlore.dev>
-References: <44477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Various elementary necessaries
+Date: Sat, 04 Aug 2018 22:21:58 +0000
+Message-ID: <44471.c410481513@nixpkgs.nixlore.dev>
+In-Reply-To: <44471@nixpkgs.nixlore.dev>
+References: <44471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44477#issuecomment-410481507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44471#issuecomment-410481513
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44477&attempt_id=8da319bc-d285-4817-8c4e-69e36fc48584)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44471&attempt_id=7652b367-082a-41d1-91a6-9aa5a574797c)
 
-Attempted: yarn, yarn2nix
+Attempted: scour
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: libunity, appstream
 
 Partial log (click to expand)
 ```
-Linked yarn2nix
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5ipsz338170ims9cybydlpjh8x60kl2x-yarn2nix-1.0.0
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5ipsz338170ims9cybydlpjh8x60kl2x-yarn2nix-1.0.0/bin
-patching script interpreter paths in /nix/store/5ipsz338170ims9cybydlpjh8x60kl2x-yarn2nix-1.0.0
-/nix/store/5ipsz338170ims9cybydlpjh8x60kl2x-yarn2nix-1.0.0/node_modules/yarn2nix/bin/yarn2nix.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/cfb5x2nxr6jvfhnbaq8xlz6s89lmnyv8-nodejs-8.11.3/bin/node"
-checking for references to /build in /nix/store/5ipsz338170ims9cybydlpjh8x60kl2x-yarn2nix-1.0.0...
-/nix/store/iyjizpgkz3basp7rrs8w974w2ph10w59-yarn-1.9.4
-/nix/store/5ipsz338170ims9cybydlpjh8x60kl2x-yarn2nix-1.0.0
+writing top-level names to scour.egg-info/top_level.txt
+reading manifest file 'scour.egg-info/SOURCES.txt'
+writing manifest file 'scour.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/yhn2qm1lgbydnca7d2y4vvnxbgc333w9-scour-0.37
 ```
