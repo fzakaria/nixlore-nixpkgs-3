@@ -1,17 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use LLVM 6 with llvm-hs, don't run tests on Darwin.
-Date: Sat, 04 Aug 2018 21:29:21 +0000
-Message-ID: <44468.r143394449@nixpkgs.nixlore.dev>
-In-Reply-To: <44468@nixpkgs.nixlore.dev>
-References: <44468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfuse : unstable-2018-02-20 -> 0.1.103
+Date: Sat, 04 Aug 2018 21:33:20 +0000
+Message-ID: <44450.c410478967@nixpkgs.nixlore.dev>
+In-Reply-To: <44450@nixpkgs.nixlore.dev>
+References: <44450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44468#pullrequestreview-143394449
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44450#issuecomment-410478967
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Can you please change the commit message to match the contributing guidelines? I think it should be something like haskellPackages.llvm-hs: use llvm 6, don't run tests on darwin. Also currently OfBorg says this doesn't evaluate, so please take a look at that.
+@GrahamcOfBorg  build squashfuse
