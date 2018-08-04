@@ -1,27 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: Allow overriding the spell checker language
-Date: Sat, 04 Aug 2018 16:11:15 +0000
-Message-ID: <44456.rc207712946@nixpkgs.nixlore.dev>
-In-Reply-To: <44456.rc207709409@nixpkgs.nixlore.dev>
-References: <44456@nixpkgs.nixlore.dev> <44456.rc207709409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 238 -> 239
+Date: Sat, 04 Aug 2018 16:11:20 +0000
+Message-ID: <44451.c410459835@nixpkgs.nixlore.dev>
+In-Reply-To: <44451@nixpkgs.nixlore.dev>
+References: <44451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44456#discussion_r207712946
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44451#issuecomment-410459835
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -3,9 +3,24 @@
-> [...]
-> +      # E.g. "de_DE" -> "de-de" (spellcheckerLanguage -> hunspellDict)
-> +      spellLangComponents = splitString "_" spellcheckerLanguage;
-> +      hunspellDict = elemAt spellLangComponents 0 + "-" + toLower (elemAt spellLangComponents 1);
-> +    in if spellcheckerLanguage != null
-> +      then ''
-> +        --set HUNSPELL_DICTIONARIES "${hunspellDicts.${hunspellDict}}/share/hunspell" \
-> +        --set LC_MESSAGES "${spellcheckerLanguage}"''
-> +      else "");
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44451&attempt_id=48c884a6-07a5-4744-b4f6-46245598530a)
 
-Oh, nvm, you've probably meant the parentheses around the if, yeah, I've missed that...
+Attempted: systemd
+
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/55c10hb3j8b7nh6wdhpyhsr2byl3fp9x-systemd-239-man/share/man/
+strip is /nix/store/9j0pcdyfj2lmp9p4532h9n8wzrj1ms8p-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/55c10hb3j8b7nh6wdhpyhsr2byl3fp9x-systemd-239-man
+checking for references to /build in /nix/store/55c10hb3j8b7nh6wdhpyhsr2byl3fp9x-systemd-239-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/yfl943xhiks3xhn2szyacfc632768p8n-systemd-239-dev
+strip is /nix/store/9j0pcdyfj2lmp9p4532h9n8wzrj1ms8p-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yfl943xhiks3xhn2szyacfc632768p8n-systemd-239-dev/lib
+patching script interpreter paths in /nix/store/yfl943xhiks3xhn2szyacfc632768p8n-systemd-239-dev
+checking for references to /build in /nix/store/yfl943xhiks3xhn2szyacfc632768p8n-systemd-239-dev...
+/nix/store/mzkfn3x0fs09qmhfj5n3cp2cy1w10whl-systemd-239
+```
