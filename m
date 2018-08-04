@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prune unused/unneeded/old versions of llvm
-Date: Sat, 04 Aug 2018 12:47:11 +0000
-Message-ID: <44372.c410447200@nixpkgs.nixlore.dev>
-In-Reply-To: <44372@nixpkgs.nixlore.dev>
-References: <44372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_34: remove unused
+Date: Sat, 04 Aug 2018 12:53:26 +0000
+Message-ID: <44452.c410447551@nixpkgs.nixlore.dev>
+In-Reply-To: <44452@nixpkgs.nixlore.dev>
+References: <44452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44372#issuecomment-410447200
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44452#issuecomment-410447551
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/issues/30229
+:+1: 3.5 is almost four years old, so I'd expect that's sufficient time for projects having moved on.
