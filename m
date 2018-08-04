@@ -1,24 +1,34 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Remove stdenv.isCross
-Date: Sat, 04 Aug 2018 23:39:39 +0000
-Message-ID: <44367.rc207722013@nixpkgs.nixlore.dev>
-In-Reply-To: <44367.rc207289784@nixpkgs.nixlore.dev>
-References: <44367@nixpkgs.nixlore.dev> <44367.rc207289784@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Newtonsoft.Json: 6.0.8 -> 11.0.2
+Date: Sat, 04 Aug 2018 23:58:12 +0000
+Message-ID: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44367#discussion_r207722013
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-> @@ -92,11 +94,14 @@ let
->  
->      postPatch = "cd ./libraries/libapparmor";
->      # https://gitlab.com/apparmor/apparmor/issues/1
-> -    configureFlags = stdenv.lib.optionalString (!stdenv.isCross) "--with-python --with-perl";
-> +    configureFlags = [
-> +      (stdenv.lib.withFeature withPerl "perl")
+###### Motivation for this change
 
-My main interest was using structured data for `configureFlags`, `cmakeFlags` and the like; in the `cmakeFlags` case this makes a bunch of these helpers unnecessary. No strong opinions about `withFeature` and friends in the `configureFlags` case but seems reasonable enough.
+Package was outdated and needed for OpenRA.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44478
+base-commit: c2cf0c5f4ce0457728d9c674dde9a598974be130
