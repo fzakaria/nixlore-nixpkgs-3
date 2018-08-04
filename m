@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] Staging next
-Date: Sat, 04 Aug 2018 10:12:40 +0000
-Message-ID: <44447.c410438888@nixpkgs.nixlore.dev>
-In-Reply-To: <44447@nixpkgs.nixlore.dev>
-References: <44447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg{,-full}: 3.4.3 -> 3.4.4 (18.03 backport)
+Date: Sat, 04 Aug 2018 10:13:39 +0000
+Message-ID: <44448.c410438927@nixpkgs.nixlore.dev>
+In-Reply-To: <44448@nixpkgs.nixlore.dev>
+References: <44448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-410438888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44448#issuecomment-410438927
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44447&attempt_id=1f3e8199-3c2c-43ea-b139-cbc9640b409b)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44448&attempt_id=bfabff35-024e-4d72-8293-f1839f2c602c)
 
-Attempted: glib, hydra, libuv, mesa_drivers, paprefs, pulseaudio, wxGTK30
-
-The following builds were skipped because they don't evaluate on x86_64-linux: darwin.objc4
+Attempted: ffmpeg
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zikd9hbg5ahgih2k2z4yr1wmsfrw13yp-hydra-2017-11-21
-shrinking /nix/store/zikd9hbg5ahgih2k2z4yr1wmsfrw13yp-hydra-2017-11-21/bin/hydra-eval-jobs
-shrinking /nix/store/zikd9hbg5ahgih2k2z4yr1wmsfrw13yp-hydra-2017-11-21/bin/hydra-evaluator
-shrinking /nix/store/zikd9hbg5ahgih2k2z4yr1wmsfrw13yp-hydra-2017-11-21/bin/hydra-queue-runner
-patching script interpreter paths in /nix/store/zikd9hbg5ahgih2k2z4yr1wmsfrw13yp-hydra-2017-11-21
-checking for references to /build in /nix/store/zikd9hbg5ahgih2k2z4yr1wmsfrw13yp-hydra-2017-11-21...
-finalPhase
-build time elapsed:  0m0.618s 0m0.557s 1m36.535s 0m9.897s
+find: '/nix/store/7iipb0q2nmxdmrf64cickp54svipvv26-ffmpeg-3.4.4-doc': No such file or directory
+find: '/nix/store/7iipb0q2nmxdmrf64cickp54svipvv26-ffmpeg-3.4.4-doc': No such file or directory
+find: '/nix/store/7iipb0q2nmxdmrf64cickp54svipvv26-ffmpeg-3.4.4-doc': No such file or directory
+find: '/nix/store/7iipb0q2nmxdmrf64cickp54svipvv26-ffmpeg-3.4.4-doc': No such file or directory
+find: '/nix/store/7iipb0q2nmxdmrf64cickp54svipvv26-ffmpeg-3.4.4-doc': No such file or directory
+Moving /nix/store/9v67jb67icfsafd8rs735d2ban2n7m54-ffmpeg-3.4.4/bin to /nix/store/lm8xg4dl4qp1ynsfdxqik72ykm9yn5sk-ffmpeg-3.4.4-bin/bin
+rmdir: failed to remove '/nix/store/9v67jb67icfsafd8rs735d2ban2n7m54-ffmpeg-3.4.4': Directory not empty
+Moving /nix/store/9v67jb67icfsafd8rs735d2ban2n7m54-ffmpeg-3.4.4/share/ffmpeg/examples to /nix/store/7iipb0q2nmxdmrf64cickp54svipvv26-ffmpeg-3.4.4-doc/share/ffmpeg/examples
+rmdir: failed to remove '/nix/store/9v67jb67icfsafd8rs735d2ban2n7m54-ffmpeg-3.4.4/share/ffmpeg': Directory not empty
+/nix/store/lm8xg4dl4qp1ynsfdxqik72ykm9yn5sk-ffmpeg-3.4.4-bin
 ```
