@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simp_le: use python3Packages
-Date: Sat, 04 Aug 2018 21:58:51 +0000
-Message-ID: <44476.c410480145@nixpkgs.nixlore.dev>
-In-Reply-To: <44476@nixpkgs.nixlore.dev>
-References: <44476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: 1.0 -> 1.1
+Date: Sat, 04 Aug 2018 22:00:19 +0000
+Message-ID: <44474.c410480224@nixpkgs.nixlore.dev>
+In-Reply-To: <44474@nixpkgs.nixlore.dev>
+References: <44474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44476#issuecomment-410480145
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44474#issuecomment-410480224
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44476&attempt_id=6f35b57a-f0d2-4324-a3d6-c0e3d799041d)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.acme
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Seems spurious. It's a pretty big build, with some big bundled dependencies.
