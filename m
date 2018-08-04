@@ -1,49 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] abcm2ps: 8.13.23 -> 8.13.24
-Date: Sat, 04 Aug 2018 23:59:37 +0000
-Message-ID: <44478.patch.256d74e70af0@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] cabextract: 1.6 -> 1.7
+Date: Sat, 04 Aug 2018 23:59:38 +0000
+Message-ID: <44478.patch.b8e1413df26d@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/256d74e70af00e52ebb0b9ebdb1943f4a8feea35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/b8e1413df26d956f6369e66ce50ff0b23f2e091c
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/abcm2ps/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/archivers/cabextract/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/audio/abcm2ps/default.nix b/pkgs/tools/audio/abcm2ps/default.nix
-index 1fd092577f74..023d03f0414d 100644
---- a/pkgs/tools/audio/abcm2ps/default.nix
-+++ b/pkgs/tools/audio/abcm2ps/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/archivers/cabextract/default.nix b/pkgs/tools/archivers/cabextract/default.nix
+index 782e0f461ece..238ee3646071 100644
+--- a/pkgs/tools/archivers/cabextract/default.nix
++++ b/pkgs/tools/archivers/cabextract/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
  
  stdenv.mkDerivation rec {
-   name = "abcm2ps-${version}";
--  version = "8.13.23";
-+  version = "8.13.24";
+-  name = "cabextract-1.6";
++  name = "cabextract-1.7";
  
-   src = fetchFromGitHub {
-     owner = "leesavide";
-     repo = "abcm2ps";
-     rev = "v${version}";
--    sha256 = "00bc4vsdvnyznfwcrkij02n2736nsbjlrh0rng96zv00p4abv4ad";
-+    sha256 = "0xb0gdxbagy6bzrh61s667svab43r06d6yi20gw52dh022mj99ag";
+   src = fetchurl {
+     url = "https://www.cabextract.org.uk/${name}.tar.gz";
+-    sha256 = "1ysmmz25fjghq7mxb2anyyvr1ljxqxzi4piwjhk0sdamcnsn3rnf";
++    sha256 = "1g86wmb8lkjiv2jarfz979ngbgg7d3si8x5il4g801604v406wi9";
    };
  
-   prePatch = ''
-@@ -23,7 +23,9 @@ stdenv.mkDerivation rec {
-     "CC=${stdenv.cc}/bin/cc"
-   ];
- 
--  buildInputs = [ which pkgconfig freetype pango ];
-+  nativeBuildInputs = [ which pkgconfig ];
-+
-+  buildInputs = [ freetype pango ];
- 
    meta = with stdenv.lib; {
-     homepage = http://moinejf.free.fr/;
