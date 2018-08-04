@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl_433: 2018-02-23 -> 18.05
-Date: Sat, 04 Aug 2018 14:59:34 +0000
-Message-ID: <44453.c410455368@nixpkgs.nixlore.dev>
-In-Reply-To: <44453@nixpkgs.nixlore.dev>
-References: <44453@nixpkgs.nixlore.dev>
+Subject: Re: perf can't find docs
+Date: Sat, 04 Aug 2018 15:00:37 +0000
+Message-ID: <44393.c410455465@nixpkgs.nixlore.dev>
+In-Reply-To: <44393@nixpkgs.nixlore.dev>
+References: <44393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44453#issuecomment-410455368
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44393#issuecomment-410455465
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44453&attempt_id=61f2cca0-198a-4c55-a7a5-e95f19c1717e)
+Note: this is fixed in `-unstable` thanks to @Mic92 but these patches weren't backported to 18.03.
 
-Attempted: rtl_433
-
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qmnz6kxs8mmgdsqnz2s1n5byz0r5j04c-rtl_433-18.05
-shrinking /nix/store/qmnz6kxs8mmgdsqnz2s1n5byz0r5j04c-rtl_433-18.05/bin/rtl_433
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qmnz6kxs8mmgdsqnz2s1n5byz0r5j04c-rtl_433-18.05/lib  /nix/store/qmnz6kxs8mmgdsqnz2s1n5byz0r5j04c-rtl_433-18.05/bin
-patching script interpreter paths in /nix/store/qmnz6kxs8mmgdsqnz2s1n5byz0r5j04c-rtl_433-18.05
-checking for references to /build in /nix/store/qmnz6kxs8mmgdsqnz2s1n5byz0r5j04c-rtl_433-18.05...
-/nix/store/qmnz6kxs8mmgdsqnz2s1n5byz0r5j04c-rtl_433-18.05
-```
+Probably 0e2b222c246b1b93619d8ff1ca8c0bbb082facad and f28bf68bc4f93193d296718a37f94189f91ab14d are the ticket.
