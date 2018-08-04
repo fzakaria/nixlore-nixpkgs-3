@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/64] [cpan2nix] perlPackages.ThreadQueue: 3.12 -> 3.13
-Date: Sat, 04 Aug 2018 09:44:37 +0000
-Message-ID: <44447.patch.b0cb7d45b2e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/64] [cpan2nix] perlPackages.YAMLLibYAML: 0.70 -> 0.72
+Date: Sat, 04 Aug 2018 09:44:38 +0000
+Message-ID: <44447.patch.f386aad50556@nixpkgs.nixlore.dev>
 In-Reply-To: <44447@nixpkgs.nixlore.dev>
 References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447/commits/b0cb7d45b2e3899719c19796b3c410e7e6bb7ac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447/commits/f386aad50556a4f6bc12937da5b9c76e2347025d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1711db16af45..cdee71efe607 100644
+index cdee71efe607..25e79e99a662 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16509,10 +16509,10 @@ let self = _self // overrides; _self = with self; {
+@@ -17753,10 +17753,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   ThreadQueue = buildPerlPackage rec {
--    name = "Thread-Queue-3.12";
-+    name = "Thread-Queue-3.13";
+   YAMLLibYAML = buildPerlPackage rec {
+-    name = "YAML-LibYAML-0.70";
++    name = "YAML-LibYAML-0.72";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/J/JD/JDHEDDEN/${name}.tar.gz";
--      sha256 = "0wpqdbdfa4mw8lpcaw1lp2d553gl65cl8mli1srj8wrg0kaxshhx";
-+      sha256 = "1s6wpxy07mr03krkzjr5r02cswsj18dd38aa5f16dfrgvp6xm8vb";
+       url = "mirror://cpan/authors/id/T/TI/TINITA/${name}.tar.gz";
+-      sha256 = "1lqgal20v79ij68jhrpg57vxsv4sdahgmqdv88vg0388y776n95j";
++      sha256 = "0dn50pranjyai4gclb501m29y0ks03y87g132wqpb469rb3sjd0g";
      };
-     meta = {
-       description = "Thread-safe queues";
+   };
+ 
