@@ -1,29 +1,63 @@
-From: "mankyKitty" <mankyKitty@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
-Date: Sat, 04 Aug 2018 03:23:21 +0000
-Message-ID: <44292.rc207698500@nixpkgs.nixlore.dev>
-In-Reply-To: <44292.rc207698081@nixpkgs.nixlore.dev>
-References: <44292@nixpkgs.nixlore.dev> <44292.rc207698081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [RFC] Use `meta.tests` to link from packages to the tests that test them
+Date: Sat, 04 Aug 2018 03:34:05 +0000
+Message-ID: <44439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#discussion_r207698500
-X-GitHub-Login: mankyKitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44439
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
-> @@ -2,23 +2,41 @@
-> [...]
-> +        echo ""
-> +    else
-> +        # boo!
-> +        fail "Received $STATUS response when requesting package.json for $1.$2"
-> +    fi
->  }
->  
-> +# Try to fetch the SHA256 of the extension bundle via the VisualStudio Marketplace "API".
+Rationale
+---------
 
-I spent some time trying to do exactly that and I haven't been able to manage it. I couldn't find an API for interrogating the package information either. The thing I haven't pursued is pulling apart the package once it's been downloaded. Mainly because that felt like tugging on the thread of creating proper derivations for extensions, which I haven't felt up to just yet.
+Currently, tests are hard to discover. For instance, someone updating
+`dovecot` might not notice that the interaction of `dovecot` with
+`opensmtpd` is handled in the `opensmtpd.nix` test.
 
-Sorry this is sort of turning into a bit of an epic PR for something so unremarkable, I do appreciate all the help and patience. 👍
+And even for someone updating `opensmtpd`, it requires manual work to go
+check in `nixos/tests` whether there is actually a test, especially
+given not so many packages in `nixpkgs` have tests and this is thus most
+of the time useless.
+
+Finally, for the reviewer, it is much easier to check that the “Tested
+via one or more NixOS test(s)” has been checked if the file modified
+already includes the list of relevant tests.
+
+Implementation
+--------------
+
+Currently, this commit only adds the metadata in the package. Each
+element of the `meta.tests` attribute is a derivation, that, when it
+builds successfully, means the test has passed (ie. following the same
+convention as NixOS tests).
+
+Future Work
+-----------
+
+In the future, the tools could be made aware of this `meta.tests`
+attribute, and for instance a `--with-tests` could be added to
+`nix-build` so that it also builds all the tests. Or a `--without-tests`
+to build without all the tests. @Profpatsch described in his NixCon talk
+such systems.
+
+Another thing that would help in the future would be the possibility to
+reasonably easily have cross-derivation nix tests without the whole
+NixOS VM stack. @7c6f434c already proposed such a system.
+
+This RFC currently handles none of these concerns. Only the addition of
+`meta.tests` as metadata to be used by maintainers to remember to run
+relevant tests.
+
+Still to do before merge
+-----------------
+
+- [x] Use attribute paths instead of raw imports with `../../..` (likely requires a refactoring of `release.nix` to put it inside the fix-point)
+- [x] Add documentation
+- [x] Add metadata in the `meta.tests` checker like @Profpatsch's [code](https://github.com/Profpatsch/nixpkgs/commit/d74203a73651d2d404a4da5ae9b0bf87d5d4218d#diff-096a3f0fd04e519accb1cde6c483e72bR179)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44439
+base-commit: 2380f6a4faa57c6b91fed26c496e1c8ca5d91982
