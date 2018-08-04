@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simp_le: use python3Packages
-Date: Sat, 04 Aug 2018 21:51:58 +0000
-Message-ID: <44476.c410479831@nixpkgs.nixlore.dev>
-In-Reply-To: <44476@nixpkgs.nixlore.dev>
-References: <44476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Various elementary necessaries
+Date: Sat, 04 Aug 2018 21:52:41 +0000
+Message-ID: <44471.rc207720494@nixpkgs.nixlore.dev>
+In-Reply-To: <44471.rc207720411@nixpkgs.nixlore.dev>
+References: <44471@nixpkgs.nixlore.dev> <44471.rc207720411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44476#issuecomment-410479831
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44471#discussion_r207720494
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44476&attempt_id=a237729b-d619-4860-b8e3-f14f34d8c6fe)
+> diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
+> @@ -30,15 +30,15 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    propagatedBuildInputs = [
+> -    # required for pkgconfig to detect mutter-clutter
+> -    libXtst
+> +    libXtst # required for pkgconfig to detect mutter-clutter
+> +    clutter
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.acme
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Actually, I do not see the clutter requirement. `libmutter-2` requires `mutter-clutter-2` and `x11`. `mutter-clutter-2` requires `mutter-cogl-2` and `xtst` (among others), but `rg clutter $(nix-build -A gnome3.mutter)/lib/pkgconfig/` leaves me empty handed.
