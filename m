@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: 0.8.1 -> 0.9.0
-Date: Sat, 04 Aug 2018 20:47:22 +0000
-Message-ID: <44473.c410476624@nixpkgs.nixlore.dev>
-In-Reply-To: <44473@nixpkgs.nixlore.dev>
-References: <44473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Staging next
+Date: Sat, 04 Aug 2018 20:51:55 +0000
+Message-ID: <44447.c410476873@nixpkgs.nixlore.dev>
+In-Reply-To: <44447@nixpkgs.nixlore.dev>
+References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44473#issuecomment-410476624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-410476873
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44473&attempt_id=871b3440-a35c-4989-879b-028959c69f72)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44447&attempt_id=d9e99489-06f2-4c96-a19d-9df43d6308a6)
 
-Attempted: ripgrep
+Attempted: darwin.objc4, file, glib, libuv
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: hydra, mesa_drivers, paprefs, pulseaudio, wxGTK30
 
 Partial log (click to expand)
 ```
-post-installation fixup
-moving /nix/store/wkg7dlanlrfzj9j0ni13fy11wpkz2glz-ripgrep-0.9.0/man to /nix/store/wkg7dlanlrfzj9j0ni13fy11wpkz2glz-ripgrep-0.9.0/share/man
-shrinking RPATHs of ELF executables and libraries in /nix/store/wkg7dlanlrfzj9j0ni13fy11wpkz2glz-ripgrep-0.9.0
-shrinking /nix/store/wkg7dlanlrfzj9j0ni13fy11wpkz2glz-ripgrep-0.9.0/bin/rg
-gzipping man pages under /nix/store/wkg7dlanlrfzj9j0ni13fy11wpkz2glz-ripgrep-0.9.0/share/man/
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wkg7dlanlrfzj9j0ni13fy11wpkz2glz-ripgrep-0.9.0/bin
-patching script interpreter paths in /nix/store/wkg7dlanlrfzj9j0ni13fy11wpkz2glz-ripgrep-0.9.0
-checking for references to /build in /nix/store/wkg7dlanlrfzj9j0ni13fy11wpkz2glz-ripgrep-0.9.0...
-/nix/store/wkg7dlanlrfzj9j0ni13fy11wpkz2glz-ripgrep-0.9.0
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+/nix/store/zbzli5qxrsycnmq62ncw40l0m8bxjjwq-objc4-osx-10.11.6
+/nix/store/6jyza5jbwwyh4rk7r0kzxdd5p7jb4wsz-file-5.34
+/nix/store/i02v4z9m5nfwvq1kqvk5qlbhmyhrfwy2-glib-2.56.0
+/nix/store/knvgv3823pn0k4rlwa52zz9i023l4831-libuv-1.21.0
 ```
