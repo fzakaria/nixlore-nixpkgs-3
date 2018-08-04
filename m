@@ -1,27 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mariadb: 10.2.17 -> 10.3.15
-Date: Sat, 04 Aug 2018 08:25:53 +0000
-Message-ID: <44343.rc207703217@nixpkgs.nixlore.dev>
-In-Reply-To: <44343.rc207702882@nixpkgs.nixlore.dev>
-References: <44343@nixpkgs.nixlore.dev> <44343.rc207702882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.15.1 -> 1.15.2
+Date: Sat, 04 Aug 2018 08:31:33 +0000
+Message-ID: <44431.c410433881@nixpkgs.nixlore.dev>
+In-Reply-To: <44431@nixpkgs.nixlore.dev>
+References: <44431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44343#discussion_r207703217
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44431#issuecomment-410433881
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-> @@ -98,28 +96,24 @@ common = rec { # attributes common to both builds
-> [...]
-> -  # prevent cycle; it needs to reference $dev
-> -  postInstall = common.postInstall + ''
-> -    moveToOutput bin/mysql_config "$dev"
-> -    moveToOutput bin/mariadb_config "$dev"
-> +  postInstall = ''
-> +    rm -r "$out"/share/mysql
-> +    rm -r "$out"/share/doc/mysql/{policy,systemd}
-> +    rm "$out"/bin/{galera_new_cluster,galera_recovery,mariadb-service-convert,msql2mysql,my_print_defaults,mysql_convert_table_format,mysqld_safe_helper,mysql_install_db,mysql_plugin,mysql_secure_installation,mysql_setpermission,mysql_upgrade,mytop,perror,replace,resolveip,resolve_stack_dump,wsrep_sst_rsync_wan,mysql_config,mariadb_config}
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44431&attempt_id=5f9579e0-1b8d-41a6-ae81-0e1130b3d96a)
 
-Fixed
+Attempted: tests.nginx
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/dqbxbfrj1k9z8mx9aqc9lq40yndhn30a-etc.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/krphhfzyajjlz1n125hdv5igbcsa6p1s-stage-1-init.sh.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/n6d0nxbl1wygcgvn2rwgzhqy5bblq3ry-initrd.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/xgrr2gsdn74c7cqq6hq5cd7pff6ahbd3-nixos-system-webserver-18.09.git.10a6b80.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/5fr84l0gcnqbd9qc0jdvpnq0m96hl248-closure-info.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/1p0w6fidbnhlx2z9z2z7b3bmg0libyc2-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/0d9q2mb9kaixsmnvs2a8kcjl08i6ljhn-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/a1v969lh50q3ydv1ivb3q6djf6pr9c0v-nixos-test-driver-nginx.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/flibx0vvnz49c8sr7sw599kd7bmqf1rz-vm-test-run-nginx.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/flibx0vvnz49c8sr7sw599kd7bmqf1rz-vm-test-run-nginx.drv' failed
+```
