@@ -1,107 +1,98 @@
-From: "Anton-Latukha" <anton.latukha@gmail.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/64] mesa: cleanup: rm defunct glx-rts & sysfs flags, grsec/PaX patch
-Date: Sat, 04 Aug 2018 09:44:27 +0000
-Message-ID: <44447.patch.7ebc3ab2a62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/64] glib: use tested version when `doCheckByDefault` is set
+Date: Sat, 04 Aug 2018 09:44:28 +0000
+Message-ID: <44447.patch.456d3e3192e0@nixpkgs.nixlore.dev>
 In-Reply-To: <44447@nixpkgs.nixlore.dev>
 References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447/commits/7ebc3ab2a62b7099a5d67b13ba94a2f6574fe90d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447/commits/456d3e3192e0b87fdf4337628715f1f7f4e70f82
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Config log:
+This changes the way how the `glib` dependecy cycles are broken to make
+the tested `glib` the default.
 
-```
-configure: WARNING: unrecognized options: --disable-glx-rts, --enable-sysfs
-```
+`glib-tested` is no longer needed as packages now use the checked version when
+`doCheckByDefault` is set, since it was not used anywhere, I removed it.
 ---
- pkgs/development/libraries/mesa/default.nix   |  4 ---
- .../libraries/mesa/glx_ro_text_segm.patch     | 25 -------------------
- pkgs/top-level/all-packages.nix               |  3 ---
- 3 files changed, 32 deletions(-)
- delete mode 100644 pkgs/development/libraries/mesa/glx_ro_text_segm.patch
+ pkgs/development/libraries/glib/default.nix | 15 +++++++++------
+ pkgs/top-level/all-packages.nix             | 16 ++++++++++------
+ 2 files changed, 19 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 93354dc9a71f..ab2aa0ce3ae8 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -4,7 +4,6 @@
- , llvmPackages, libffi, libomxil-bellagio, libva-minimal
- , libelf, libvdpau, valgrind-light, python2
- , libglvnd
--, grsecEnabled ? false
- , enableRadv ? true
- , galliumDrivers ? null
- , driDrivers ? null
-@@ -87,7 +86,6 @@ let self = stdenv.mkDerivation {
-   #  revive ./dricore-gallium.patch when it gets ported (from Ubuntu), as it saved
-   #  ~35 MB in $drivers; watch https://launchpad.net/ubuntu/+source/mesa/+changelog
-   patches = [
--    ./glx_ro_text_segm.patch # fix for grsecurity/PaX
-     ./symlink-drivers.patch
-     ./missing-includes.patch # dev_t needs sys/stat.h, time_t needs time.h, etc.-- fixes build w/musl
-   ];
-@@ -112,7 +110,6 @@ let self = stdenv.mkDerivation {
-       ("--with-vulkan-drivers=" +
-         builtins.concatStringsSep "," vulkanDrivers))
-   ++ [
--    (enableFeature grsecEnabled "glx-rts")
-     (enableFeature stdenv.isLinux "dri3")
-     (enableFeature stdenv.isLinux "nine") # Direct3D in Wine
-     "--enable-libglvnd"
-@@ -131,7 +128,6 @@ let self = stdenv.mkDerivation {
-     "--enable-xvmc"
-     "--enable-vdpau"
-     "--enable-shared-glapi"
--    "--enable-sysfs"
-     "--enable-llvm-shared-libs"
-     "--enable-omx-bellagio"
-     "--enable-va"
-diff --git a/pkgs/development/libraries/mesa/glx_ro_text_segm.patch b/pkgs/development/libraries/mesa/glx_ro_text_segm.patch
-deleted file mode 100644
-index 95f01ba9e52c..000000000000
---- a/pkgs/development/libraries/mesa/glx_ro_text_segm.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--diff --git a/configure.ac b/configure.ac
--index 5068913..3d4271e 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -429,6 +429,20 @@ AC_SUBST([GLESv2_LIB_GLOB])
-- AC_SUBST([VG_LIB_GLOB])
-- AC_SUBST([GLAPI_LIB_GLOB])
-- 
--+
--+dnl readonly text segment on x86 hardened platforms
--+AC_ARG_ENABLE([glx_rts],
--+    [AS_HELP_STRING([--enable-glx-rts],
--+        [on x86, use a readonly text segment for libGL @<:@default=disabled@:>@])],
--+    [enable_glx_rts="$enableval"],
--+    [enable_glx_rts=no])
--+if test "x$enable_glx_rts" = xyes; then
--+    DEFINES="$DEFINES -DGLX_X86_READONLY_TEXT"
--+else
--+    enable_glx_rts=no
--+fi
--+
--+
-- dnl
-- dnl Arch/platform-specific settings
-- dnl
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 8a07a9f9f227..428b9ee482ec 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -3,9 +3,10 @@
+ # use utillinuxMinimal to avoid circular dependency (utillinux, systemd, glib)
+ , utillinuxMinimal ? null
+ 
+-# this is just for tests (not in closure of any regular package)
+-, coreutils, dbus, libxml2, tzdata, desktop-file-utils
+-, shared-mime-info, doCheck ? false
++# this is just for tests (not in the closure of any regular package)
++, doCheck ? stdenv.config.doCheckByDefault or false
++, coreutils, dbus, libxml2, tzdata
++, desktop-file-utils, shared-mime-info
+ }:
+ 
+ with stdenv.lib;
+@@ -66,8 +67,7 @@ stdenv.mkDerivation rec {
+   setupHook = ./setup-hook.sh;
+ 
+   buildInputs = [ libelf setupHook pcre ]
+-    ++ optionals stdenv.isLinux [ utillinuxMinimal ] # for libmount
+-    ++ optionals doCheck [ tzdata libxml2 desktop-file-utils shared-mime-info ];
++    ++ optionals stdenv.isLinux [ utillinuxMinimal ]; # for libmount
+ 
+   nativeBuildInputs = [ pkgconfig perl python gettext ];
+ 
+@@ -114,7 +114,8 @@ stdenv.mkDerivation rec {
+       -i "$dev"/include/glib-2.0/gobject/gobjectnotifyqueue.c
+   '';
+ 
+-  inherit doCheck;
++  checkInputs = [ tzdata libxml2 desktop-file-utils shared-mime-info ];
++
+   preCheck = optionalString doCheck ''
+     export LD_LIBRARY_PATH="$NIX_BUILD_TOP/${name}/glib/.libs:$LD_LIBRARY_PATH"
+     export TZDIR="${tzdata}/share/zoneinfo"
+@@ -139,6 +140,8 @@ stdenv.mkDerivation rec {
+     sed -e '/g_subprocess_launcher_set_environ (launcher, envp);/a g_subprocess_launcher_setenv (launcher, "PATH", g_getenv("PATH"), TRUE);' -i gio/tests/gsubprocess.c
+   '';
+ 
++  inherit doCheck;
++
+   passthru = {
+     gioModuleDir = "lib/gio/modules";
+     inherit flattenInclude;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1d9799ad451..ae3c4dc5ba76 100644
+index add4e0f4e235..04d5f55fd5b9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10952,9 +10952,6 @@ with pkgs;
-   libGLDarwinOr = alternative: if stdenv.isDarwin then libGLDarwin else alternative;
+@@ -9521,12 +9521,16 @@ with pkgs;
  
-   mesa_noglu = callPackage ../development/libraries/mesa {
--    # makes it slower, but during runtime we link against just mesa_drivers
--    # through /run/opengl-driver*, which is overriden according to config.grsecurity
--    # grsecEnabled = true; # no more support in nixpkgs ATM
-     llvmPackages = llvmPackages_6;
-   };
+   gtkmathview = callPackage ../development/libraries/gtkmathview { };
  
+-  glib = callPackage ../development/libraries/glib {
+-  };
+-  glib-tested = glib.override { # checked version separate to break cycles
+-    doCheck = true;
+-    libffi = libffi.override { doCheck = true; };
+-  };
++  glib = callPackage ../development/libraries/glib (let
++    glib-untested = glib.override { doCheck = false; };
++  in {
++    # break dependency cycles
++    # these things are only used for tests, they don't get into the closure
++    shared-mime-info = shared-mime-info.override { glib = glib-untested; };
++    desktop-file-utils = desktop-file-utils.override { glib = glib-untested; };
++    dbus = dbus.override { systemd = null; };
++  });
++
+   glibmm = callPackage ../development/libraries/glibmm { };
+ 
+   glib-networking = callPackage ../development/libraries/glib-networking {};
