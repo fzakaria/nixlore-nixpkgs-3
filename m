@@ -1,22 +1,27 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add missing licenses
-Date: Sat, 04 Aug 2018 14:05:44 +0000
-Message-ID: <44358.rc207709420@nixpkgs.nixlore.dev>
-In-Reply-To: <44358.rc207363556@nixpkgs.nixlore.dev>
-References: <44358@nixpkgs.nixlore.dev> <44358.rc207363556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfuse : unstable-2018-02-20 -> 0.1.103
+Date: Sat, 04 Aug 2018 14:09:23 +0000
+Message-ID: <44450.rc207709489@nixpkgs.nixlore.dev>
+In-Reply-To: <44450.patch.3f0decd822ea@nixpkgs.nixlore.dev>
+References: <44450@nixpkgs.nixlore.dev> <44450.patch.3f0decd822ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358#discussion_r207709420
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44450#discussion_r207709489
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-> @@ -2526,6 +2526,7 @@ let
->      nativeBuildInputs = [ pkgconfig ];
->      buildInputs = [ libX11 xproto ];
->      meta.platforms = stdenv.lib.platforms.unix;
-> +    meta.license = stdenv.lib.licenses.mit;
+> diff --git a/pkgs/tools/filesystems/squashfuse/default.nix b/pkgs/tools/filesystems/squashfuse/default.nix
+> @@ -21,11 +21,9 @@ stdenv.mkDerivation rec {
+> [...]
+> -  src = fetchFromGitHub {
+> -    owner = "vasi";
+> -    repo  = "${pname}";
+> -    rev = "3f4a93f373796e88f7eee3a0c005ef60cb395d30";
+> -    sha256 = "07jv4qjjz9ky3mw3p5prgs19g1bna9dcd7jjdz8083s1wyipdgcq";
+> +  src = fetchurl {
+> +    url = "https://github.com/vasi/squashfuse/archive/${version}.tar.gz";
+> +    sha256 = "1pfh46b6r2pd0i12sgf6w9hb0n3wcx3m2a9clfar33sx8gz319dv";
 
-Thank you. Should be fixed now.
+No need to switch to fetchurl, use fetchFromGitHub
