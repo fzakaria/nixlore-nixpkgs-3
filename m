@@ -1,59 +1,110 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] jq: disable strptime test on darwin
-Date: Sat, 04 Aug 2018 23:58:42 +0000
-Message-ID: <44478.patch.2b0304980228@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] gitter: init at 4.1.0 (#43505)
+Date: Sat, 04 Aug 2018 23:58:43 +0000
+Message-ID: <44478.patch.63951e5e0442@nixpkgs.nixlore.dev>
 In-Reply-To: <44478@nixpkgs.nixlore.dev>
 References: <44478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/2b0304980228593bd646324779253c9cfaa8c3ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/63951e5e04429d72ba15fafeda4e58127608bfc5
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to fail depending on the machine's configuration, probably
-something locale or timezone related.
 ---
- .../tools/jq/darwin-strptime-test.patch          | 16 ++++++++++++++++
- pkgs/development/tools/jq/default.nix            |  4 +++-
- 2 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/tools/jq/darwin-strptime-test.patch
+ .../instant-messengers/gitter/default.nix     | 71 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/gitter/default.nix
 
-diff --git a/pkgs/development/tools/jq/darwin-strptime-test.patch b/pkgs/development/tools/jq/darwin-strptime-test.patch
+diff --git a/pkgs/applications/networking/instant-messengers/gitter/default.nix b/pkgs/applications/networking/instant-messengers/gitter/default.nix
 new file mode 100644
-index 000000000000..4ea83fc164a3
+index 000000000000..ba8547f1845a
 --- /dev/null
-+++ b/pkgs/development/tools/jq/darwin-strptime-test.patch
-@@ -0,0 +1,16 @@
-+diff --git a/tests/jq.test b/tests/jq.test
-+index 4a4018b..f5aa7d5 100644
-+--- a/src/tests/jq.test
-++++ b/src/tests/jq.test
-+@@ -1144,9 +1144,9 @@ bsearch(4)
-+ [1,2,3]
-+ -4
-+ 
-+-[strptime("%Y-%m-%dT%H:%M:%SZ")|(.,mktime)]
-++[strptime("%Y-%m-%dT%H:%M:%SZ")|mktime]
-+ "2015-03-05T23:51:47Z"
-+-[[2015,2,5,23,51,47,4,63],1425599507]
-++[1425599507]
-+ 
-+ strftime("%Y-%m-%dT%H:%M:%SZ")
-+ [2015,2,5,23,51,47,4,63]
-diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-index 93c465ce844a..712ec64bd416 100644
---- a/pkgs/development/tools/jq/default.nix
-+++ b/pkgs/development/tools/jq/default.nix
-@@ -24,7 +24,9 @@ stdenv.mkDerivation rec {
-       url = https://patch-diff.githubusercontent.com/raw/stedolan/jq/pull/1214.diff;
-       sha256 = "1w8bapnyp56di6p9casbfczfn8258rw0z16grydavdjddfm280l9";
-     })
--  ];
-+  ]
-+    ++ stdenv.lib.optional stdenv.isDarwin ./darwin-strptime-test.patch;
++++ b/pkgs/applications/networking/instant-messengers/gitter/default.nix
+@@ -0,0 +1,71 @@
++{ stdenv, alsaLib, atk, cairo, cups, dbus, dpkg, expat, fetchurl
++, fontconfig, freetype, gdk_pixbuf, glib, gnome3, gtk3, libX11
++, libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext, libXfixes
++, libXi, libXrandr, libXrender, libXtst, libappindicator-gtk3, libcxx
++, libnotify, libpulseaudio, libxcb, makeDesktopItem, makeWrapper, nspr, nss
++, nwjs, pango, systemd }:
 +
-   patchFlags = [ "-p2" ]; # `src` subdir was introduced after v1.5 was released
++let gitterDirectorySuffix = "opt/gitter";
++    doELFPatch = target: ''
++      patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
++         --set-rpath "$out/${gitterDirectorySuffix}/lib:${libPath}" \
++         $out/${gitterDirectorySuffix}/${target}
++       '';
++   libPath = stdenv.lib.makeLibraryPath [
++     alsaLib atk cairo cups dbus expat fontconfig freetype gdk_pixbuf glib
++     gnome3.gconf gtk3 libX11 libXScrnSaver libXcomposite libXcursor libXdamage
++     libXext libXfixes libXi libXrandr libXrender libXtst libappindicator-gtk3
++     libcxx libnotify libpulseaudio libxcb nspr nss pango stdenv.cc.cc systemd
++  ];
++in stdenv.mkDerivation rec {
++  pname = "gitter";
++  version = "4.1.0";
++  name = "${pname}-${version}";
++
++  src = fetchurl {
++    url = "https://update.gitter.im/linux64/${pname}_${version}_amd64.deb";
++    sha256 = "1gny9i2pywvczzrs93k8krqn6hwm6c2zg8yr3xmjqs3p88817wbi";
++  };
++
++  nativeBuildInputs = [ makeWrapper dpkg ];
++
++  unpackPhase = "dpkg -x $src .";
++
++  installPhase = ''
++    mkdir -p $out/{bin,opt/gitter,share/pixmaps}
++    mv ./opt/Gitter/linux64/* $out/opt/gitter
++
++    ${doELFPatch "Gitter"}
++    ${doELFPatch "nacl_helper"}
++    ${doELFPatch "minidump_stackwalk"}
++    ${doELFPatch "nwjc"}
++    ${doELFPatch "chromedriver"}
++    ${doELFPatch "payload"}
++
++    patchelf --set-rpath "$out/${gitterDirectorySuffix}/lib:${libPath}" \
++         $out/${gitterDirectorySuffix}/lib/libnw.so
++
++    wrapProgram $out/${gitterDirectorySuffix}/Gitter --prefix LD_LIBRARY_PATH : ${libPath}
++
++    ln -s $out/${gitterDirectorySuffix}/Gitter $out/bin/
++    ln -s $out/${gitterDirectorySuffix}/logo.png $out/share/pixmaps/gitter.png
++    ln -s "${desktopItem}/share/applications" $out/share/
++  '';
++
++  desktopItem = makeDesktopItem {
++    name = pname;
++    exec = "Gitter";
++    icon = pname;
++    desktopName = "Gitter";
++    genericName = meta.description;
++    categories = "Network;InstantMessaging;";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Where developers come to talk";
++    downloadPage = "https://gitter.im/apps";
++    license = licenses.mit;
++    maintainers = [ maintainers.imalison ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c581faa3c45..c7c92188c9b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -670,6 +670,8 @@ with pkgs;
  
-   configureFlags =
+   gitless = callPackage ../applications/version-management/gitless { };
+ 
++  gitter = callPackage  ../applications/networking/instant-messengers/gitter { };
++
+   grc = callPackage ../tools/misc/grc { };
+ 
+   green-pdfviewer = callPackage ../applications/misc/green-pdfviewer {
