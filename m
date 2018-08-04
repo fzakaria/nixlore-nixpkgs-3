@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simp_le: use python3Packages
-Date: Sat, 04 Aug 2018 21:50:03 +0000
-Message-ID: <44476.c410479736@nixpkgs.nixlore.dev>
+Date: Sat, 04 Aug 2018 21:51:58 +0000
+Message-ID: <44476.c410479831@nixpkgs.nixlore.dev>
 In-Reply-To: <44476@nixpkgs.nixlore.dev>
 References: <44476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44476#issuecomment-410479736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44476#issuecomment-410479831
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44476&attempt_id=2bd4b453-580d-4d13-a657-d05b5364ba47)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44476&attempt_id=a237729b-d619-4860-b8e3-f14f34d8c6fe)
 
-Attempted: simp_le
+The following builds were skipped because they don't evaluate on aarch64-linux: tests.acme
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/sshjk4zfap7acnja2xjbypnbczlxj8py-simp_le-client-0.9.0
-checking for references to /build in /nix/store/sshjk4zfap7acnja2xjbypnbczlxj8py-simp_le-client-0.9.0...
-wrapping `/nix/store/sshjk4zfap7acnja2xjbypnbczlxj8py-simp_le-client-0.9.0/bin/simp_le'...
-running install tests
-...................................
-----------------------------------------------------------------------
-Ran 35 tests in 2.636s
 
-OK
-/nix/store/sshjk4zfap7acnja2xjbypnbczlxj8py-simp_le-client-0.9.0
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
