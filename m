@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perlPackages.Apache-AuthCookie: init at 3.27
-Date: Sat, 04 Aug 2018 11:18:56 +0000
-Message-ID: <44437.c410442569@nixpkgs.nixlore.dev>
+Date: Sat, 04 Aug 2018 11:19:13 +0000
+Message-ID: <44437.c410442579@nixpkgs.nixlore.dev>
 In-Reply-To: <44437@nixpkgs.nixlore.dev>
 References: <44437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44437#issuecomment-410442569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44437#issuecomment-410442579
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44437&attempt_id=0a6ac815-5638-4189-98d6-0a323e29c189)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44437&attempt_id=92b697bd-7a57-4f52-baa2-ccd257e80bd0)
 
 Attempted: perlPackages.ApacheAuthCookie
 
 Partial log (click to expand)
 ```
-post-installation fixup
-Moving /nix/store/in8sz1i4d66y8xgyam78q1w3xhz0gv34-perl-Apache-AuthCookie-3.27/share/man/man3 to /nix/store/2gxm4xvaxfrsaxmq1kl9rwspfkyvz2w1-perl-Apache-AuthCookie-3.27-devdoc/share/man/man3
-Removing empty /nix/store/in8sz1i4d66y8xgyam78q1w3xhz0gv34-perl-Apache-AuthCookie-3.27/share/man/ and (possibly) its parents
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/in8sz1i4d66y8xgyam78q1w3xhz0gv34-perl-Apache-AuthCookie-3.27/lib
-patching script interpreter paths in /nix/store/in8sz1i4d66y8xgyam78q1w3xhz0gv34-perl-Apache-AuthCookie-3.27
-gzipping man pages under /nix/store/2gxm4xvaxfrsaxmq1kl9rwspfkyvz2w1-perl-Apache-AuthCookie-3.27-devdoc/share/man/
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/2gxm4xvaxfrsaxmq1kl9rwspfkyvz2w1-perl-Apache-AuthCookie-3.27-devdoc
-/nix/store/in8sz1i4d66y8xgyam78q1w3xhz0gv34-perl-Apache-AuthCookie-3.27
+running tests
+check flags: SHELL=/nix/store/6vqgi9d49smsbr2qxra52yhipg0yxf9f-bash-4.4-p23/bin/bash VERBOSE=y test
+"/nix/store/k15ac8wk8h7r30y6g6z5j6rahc28aanm-perl-5.24.4/bin/perl" -Iblib/arch -Iblib/lib \
+t/TEST  -clean
+[warning] setting ulimit to allow core files
+ulimit -c unlimited; /nix/store/k15ac8wk8h7r30y6g6z5j6rahc28aanm-perl-5.24.4/bin/perl /build/Apache-AuthCookie-3.27/t/TEST -clean
+Use of uninitialized value $proto in socket at /nix/store/2bayjm0h6py5ska3jg229lrqyiijfj8h-perl-Apache-Test-1.40/lib/perl5/site_perl/5.24.4/aarch64-linux-thread-multi/Apache/TestServer.pm line 383.
+make: *** [Makefile:910: test_clean] Error 2
+builder for '/nix/store/jhdwkmfm21hhrm5a53gdzbl4x2pqpb24-perl-Apache-AuthCookie-3.27.drv' failed with exit code 2
+error: build of '/nix/store/jhdwkmfm21hhrm5a53gdzbl4x2pqpb24-perl-Apache-AuthCookie-3.27.drv' failed
 ```
