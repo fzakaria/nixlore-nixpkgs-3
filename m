@@ -1,35 +1,65 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/64] [cpan2nix] perlPackages.IOSocketSSL: 2.056 -> 2.058
-Date: Sat, 04 Aug 2018 09:44:40 +0000
-Message-ID: <44447.patch.090253642d65@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/64] [cpan2nix] perlPackages.TestTempDirTiny: 0.017 -> 0.018
+Date: Sat, 04 Aug 2018 09:44:41 +0000
+Message-ID: <44447.patch.da069a87aa79@nixpkgs.nixlore.dev>
 In-Reply-To: <44447@nixpkgs.nixlore.dev>
 References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447/commits/090253642d65189ef9f888c90e88da092595c5b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447/commits/da069a87aa79ff32564e1884339df9da00080e59
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+dependencies:
+perlPackages.FileTemp: init at 0.2308
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 79fe161f70d3..ae766f993831 100644
+index ae766f993831..39b5f3201062 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7711,10 +7711,10 @@ let self = _self // overrides; _self = with self; {
+@@ -6129,6 +6129,19 @@ let self = _self // overrides; _self = with self; {
+     };
    };
  
-   IOSocketSSL = buildPerlPackage rec {
--    name = "IO-Socket-SSL-2.056";
-+    name = "IO-Socket-SSL-2.058";
++  FileTemp = buildPerlPackage {
++    name = "File-Temp-0.2308";
++    src = fetchurl {
++      url = mirror://cpan/authors/id/E/ET/ETHER/File-Temp-0.2308.tar.gz;
++      sha256 = "1m6iz26znn85r7pnnwlqsda0x5mm2c8qcz5ickl945dbw8icp88w";
++    };
++    meta = {
++      description = "return name and handle of a temporary file safely";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      homepage = "https://github.com/Perl-Toolchain-Gang/File-Temp";
++    };
++  };
++
+   FileTouch = buildPerlPackage rec {
+     name = "File-Touch-0.11";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SU/SULLR/${name}.tar.gz";
--      sha256 = "91451ecc28b243a78b438f0a42db24c4b60a86f088879b38e40bdbd697818259";
-+      sha256 = "746cd17c292cfc206b394497a060b0582d0b06a1040e6bb27e6530d56786e40b";
+@@ -15726,16 +15739,17 @@ let self = _self // overrides; _self = with self; {
+   };
+ 
+   TestTempDirTiny = buildPerlPackage rec {
+-    name = "Test-TempDir-Tiny-0.017";
++    name = "Test-TempDir-Tiny-0.018";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/D/DA/DAGOLDEN/Test-TempDir-Tiny-0.017.tar.gz;
+-      sha256 = "0y2km1lbvp4hhsah2yc8vacp705zi1ijflsf7lkvqh640q6p5m55";
++      url = mirror://cpan/authors/id/D/DA/DAGOLDEN/Test-TempDir-Tiny-0.018.tar.gz;
++      sha256 = "10ay3zbihyxn4nbb1f0fmr4szag8iy8pd27v8j6idq6cgzys3dyp";
      };
-     propagatedBuildInputs = [ NetSSLeay ];
-     # Fix path to default certificate store.
+     meta = {
+       description = "Temporary directories that stick around when tests fail";
+       license = with stdenv.lib.licenses; [ asl20 ];
+       homepage = "https://github.com/dagolden/Test-TempDir-Tiny";
+     };
++    propagatedBuildInputs = [ FileTemp ];
+   };
+ 
+   TestTCP = buildPerlPackage rec {
