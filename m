@@ -1,93 +1,41 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Revert "android-studio-preview: Print a deprecation warning"
-Date: Sat, 04 Aug 2018 23:59:52 +0000
-Message-ID: <44478.patch.eba3c90c5073@nixpkgs.nixlore.dev>
-In-Reply-To: <44478@nixpkgs.nixlore.dev>
-References: <44478@nixpkgs.nixlore.dev>
+Subject: Collision in python packages due to test caches
+Date: Sun, 05 Aug 2018 00:28:04 +0000
+Message-ID: <44479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478/commits/eba3c90c5073ed9d1ccc8d72d26bddcd9daf7f0c
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44479
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 88bfbf6c7d2308b59f1ca69169c8c9853815ae6b.
-It broke the tarball job.  Discussion:
-https://github.com/NixOS/nixpkgs/pull/44310#issuecomment-409690460
----
- .../editors/android-studio/common.nix            | 16 ++--------------
- .../editors/android-studio/default.nix           |  8 ++------
- pkgs/top-level/all-packages.nix                  |  2 +-
- 3 files changed, 5 insertions(+), 21 deletions(-)
+## Issue description
+Installing a derivation that has some python3.6 packages as buildInputs, it fails with the following error:
 
-diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index c980999dc6ba..cd031ce5ac8c 100644
---- a/pkgs/applications/editors/android-studio/common.nix
-+++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -1,4 +1,4 @@
--{ channel, pname, version, build, sha256Hash, deprecated ? false }:
-+{ channel, pname, version, build, sha256Hash }:
- 
- { bash
- , buildFHSUserEnv
-@@ -37,18 +37,6 @@
- }:
- 
- let
--  # TODO: This is a bit stupid to be honest...
--  # The problem is that we have to make sure this is only executed if the
--  # derivation is actually build to avoid always printing this warning (e.g.
--  # "nix-env -qaP"). Since this will always evaluate to "" it won't actually
--  # change the derivation (only generate a side-effect) but we have to make
--  # sure this expression is evaluated lazily!
--  printDeprecationWarning = if deprecated then (builtins.trace ''
--    android-studio-preview and androidStudioPackages.preview are old aliases
--    and will be dropped at some point, please use androidStudioPackages.beta
--    instead (corresponds to the correct channel name).''
--    "")
--    else "";
-   drvName = "android-studio-${channel}-${version}";
-   androidStudio = stdenv.mkDerivation {
-     name = drvName;
-@@ -142,7 +130,7 @@ in
-     text = ''
-       #!${bash}/bin/bash
-       ${fhsEnv}/bin/${drvName}-fhs-env ${androidStudio}/bin/studio.sh
--    '' + printDeprecationWarning;
-+    '';
-   } // {
-     meta = with stdenv.lib; {
-       description = "The Official IDE for Android (${channel} channel)";
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 370e55e74b62..e6a68c321c71 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -23,12 +23,8 @@ let
-     sha256Hash = "0r93yzw87cgzz60p60gknij5vaqmv1a1kyd4cr9gx8cbxw46lhwh";
-   };
- in rec {
--  # TODO: Drop old alias after 18.09
--  preview = mkStudio (betaVersion // {
--    channel = "beta";
--    pname = "android-studio-preview";
--    deprecated = true;
--  });
-+  # Old alias
-+  preview = beta;
- 
-   # Attributes are named by their corresponding release channels
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfe8202096f6..963734fb6023 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15254,7 +15254,7 @@ with pkgs;
-   androidStudioPackages = recurseIntoAttrs
-     (callPackage ../applications/editors/android-studio { });
-   android-studio = androidStudioPackages.stable;
--  android-studio-preview = androidStudioPackages.preview; # TODO: Drop old alias after 18.09
-+  android-studio-preview = androidStudioPackages.beta;
- 
-   antfs-cli = callPackage ../applications/misc/antfs-cli {};
- 
+```
+building '/nix/store/30akhvz6d921h8kj30d2m1qqvm86bls0-python3-3.6.6-env.drv'...
+collision between `/nix/store/j9zhsaci7jw4z0ki1nwchvh7pra7dars-python3.6-cairocffi-0.8.1/lib/python3.6/site-packages/.pytest_cache/v/cache/nodeids' and `/nix/store/hnwfl6f04nvhgg733iyjaqs5sf6q9n5c-python3.6-tinycss-0.3/lib/python3.6/site-packages/.pytest_cache/v/cache/nodeids'
+builder for '/nix/store/30akhvz6d921h8kj30d2m1qqvm86bls0-python3-3.6.6-env.drv' failed with exit code 25
+error: build of '/nix/store/30akhvz6d921h8kj30d2m1qqvm86bls0-python3-3.6.6-env.drv' failed
+```
+
+It seems that some unneeded paths have find their way into the packages  (the .pytest_cache/... entry). Those are just subproducts of the testing machinery.
+
+I wasn't unable to find if these packages are obsolete as i'm using unstable 
+### Steps to reproduce
+I'm trying to reduce my code to something short that shows the error, but I failed until now, sorry... newbie here... I'll update this issue asap
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.17.5, NixOS, 18.09pre145679.dae9cf6106d (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.09pre147850.2428f5dda13"`
+ - channels(azazel): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44479
