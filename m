@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ccid: 1.4.27 -> 1.4.29
-Date: Sun, 05 Aug 2018 14:31:18 +0000
-Message-ID: <44503.c410524019@nixpkgs.nixlore.dev>
+Date: Sun, 05 Aug 2018 14:31:23 +0000
+Message-ID: <44503.c410524026@nixpkgs.nixlore.dev>
 In-Reply-To: <44503@nixpkgs.nixlore.dev>
 References: <44503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44503#issuecomment-410524019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44503#issuecomment-410524026
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44503&attempt_id=17154bc0-cc41-4d11-b073-e5c437f8b90f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44503&attempt_id=1ab5c1e1-aef1-4fda-a955-f8ff5832fc19)
 
 Attempted: ccid
 
@@ -22,10 +22,10 @@ make[2]: Nothing to be done for 'install-data-am'.
 make[2]: Leaving directory '/build/ccid-1.4.29'
 make[1]: Leaving directory '/build/ccid-1.4.29'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fpf4wwqqmf3fcj1qfbby9p4gv252ms04-ccid-1.4.29
-shrinking /nix/store/fpf4wwqqmf3fcj1qfbby9p4gv252ms04-ccid-1.4.29/pcsc/drivers/ifd-ccid.bundle/Contents/Linux/libccid.so
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/fpf4wwqqmf3fcj1qfbby9p4gv252ms04-ccid-1.4.29
-checking for references to /build in /nix/store/fpf4wwqqmf3fcj1qfbby9p4gv252ms04-ccid-1.4.29...
-/nix/store/fpf4wwqqmf3fcj1qfbby9p4gv252ms04-ccid-1.4.29
+shrinking RPATHs of ELF executables and libraries in /nix/store/1idr0fdbl5cpyvh0sv8pl8ny826lnj4k-ccid-1.4.29
+shrinking /nix/store/1idr0fdbl5cpyvh0sv8pl8ny826lnj4k-ccid-1.4.29/pcsc/drivers/ifd-ccid.bundle/Contents/Linux/libccid.so
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/1idr0fdbl5cpyvh0sv8pl8ny826lnj4k-ccid-1.4.29
+checking for references to /build in /nix/store/1idr0fdbl5cpyvh0sv8pl8ny826lnj4k-ccid-1.4.29...
+/nix/store/1idr0fdbl5cpyvh0sv8pl8ny826lnj4k-ccid-1.4.29
 ```
