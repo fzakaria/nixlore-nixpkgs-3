@@ -1,31 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cddlib: 0.94i -> 0.94j
-Date: Sun, 05 Aug 2018 15:43:34 +0000
-Message-ID: <44508.c410528609@nixpkgs.nixlore.dev>
-In-Reply-To: <44508@nixpkgs.nixlore.dev>
-References: <44508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Make python{2,3} version explicit
+Date: Sun, 05 Aug 2018 15:43:59 +0000
+Message-ID: <44446.rc207740536@nixpkgs.nixlore.dev>
+In-Reply-To: <44446.patch.1ba3d8b7d178@nixpkgs.nixlore.dev>
+References: <44446@nixpkgs.nixlore.dev> <44446.patch.1ba3d8b7d178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44508#issuecomment-410528609
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446#discussion_r207740536
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44508&attempt_id=d2b62e75-0221-4a1a-a005-c24ef96cad76)
+> diff --git a/pkgs/servers/mail/mailman/default.nix b/pkgs/servers/mail/mailman/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, fetchurl, python, pythonPackages }:
+> +{ stdenv, fetchurl, python2, python2Packages }:
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: sage
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+This should better only be `python2` and instead of `python2Packages` we can then use `python2.pkgs`.
