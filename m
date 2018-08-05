@@ -1,36 +1,39 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <francygazz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pybitmessage: 0.6.2 -> 0.6.3.2
-Date: Sun, 05 Aug 2018 16:36:08 +0000
-Message-ID: <44510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pybitmessage: 0.6.2 -> 0.6.3.2
+Date: Sun, 05 Aug 2018 16:36:09 +0000
+Message-ID: <44510.patch.28fe9047eff7@nixpkgs.nixlore.dev>
+In-Reply-To: <44510@nixpkgs.nixlore.dev>
+References: <44510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44510/commits/28fe9047eff74f96d38263476d7eed468fc1810c
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes a RCE vulnerability
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/pybitmessage/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-/cc @jgillich
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44510
-base-commit: 08c82ad24cfa5f9105981731b8ed9e9fbd2bdf37
+diff --git a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
+index 654c343caa8b..d2e1ad0d9bb3 100644
+--- a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
+@@ -3,13 +3,13 @@
+ pythonPackages.buildPythonApplication rec {
+   name = "pybitmessage-${version}";
+ 
+-  version = "0.6.2";
++  version = "0.6.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "bitmessage";
+     repo = "PyBitmessage";
+-    rev = "v${version}";
+-    sha256 = "04sgns9qczzw2152gqdr6bjyy4fmgs26cz8n3qck94l0j51rxhz8";
++    rev = version;
++    sha256 = "1lmhbpwsqh1v93krlqqhafw2pc3y0qp8zby186yllbph6s8kdp35";
+   };
+ 
+   propagatedBuildInputs = with pythonPackages; [ msgpack-python pyqt4 numpy pyopencl ] ++ [ openssl ];
