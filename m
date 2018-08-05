@@ -1,10 +1,12 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haproxy: 1.8.9 -> 1.8.13
-Date: Sun, 05 Aug 2018 06:57:06 +0000
-Message-ID: <44487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haproxy: 1.8.9 -> 1.8.13
+Date: Sun, 05 Aug 2018 06:57:07 +0000
+Message-ID: <44487.patch.68ac3ff46dda@nixpkgs.nixlore.dev>
+In-Reply-To: <44487@nixpkgs.nixlore.dev>
+References: <44487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44487/commits/68ac3ff46dda28847049f76f59b96945d9e2b9a5
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -55,26 +57,48 @@ changelog (only MAJOR/MEDIUM):
     - BUG/MAJOR: ssl: OpenSSL context is stored in non-reserved memory slot
     - BUG/MEDIUM: fd: Don't modify the update_mask in fd_dodelete().
     - BUG/MEDIUM: threads: Use the sync point to check active jobs and exit
-
-###### Motivation for this change
-
-New stable upstream version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/haproxy/default.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44487
-base-commit: 221583478973b4de74f14d1063a314aac337daaa
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index 1690d3fcc3e3..aa19fdb04de9 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -1,6 +1,6 @@
+ { useLua ? !stdenv.isDarwin
+ , usePcre ? true
+-, stdenv, fetchurl, fetchpatch
++, stdenv, fetchurl
+ , openssl, zlib, lua5_3 ? null, pcre ? null
+ }:
+ 
+@@ -9,26 +9,14 @@ assert usePcre -> pcre != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "haproxy";
+-  version = "1.8.9";
++  version = "1.8.13";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://www.haproxy.org/download/${stdenv.lib.versions.majorMinor version}/src/${name}.tar.gz";
+-    sha256 = "00miblgwll3mycsgmp3gd3cn4lwsagxzgjxk5i6csnyqgj97fss3";
++    sha256 = "2bf5dafbb5f1530c0e67ab63666565de948591f8e0ee2a1d3c84c45e738220f1";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2018-11469.patch";
+-      url = "https://git.haproxy.org/?p=haproxy-1.8.git;a=patch;h=17514045e5d934dede62116216c1b016fe23dd06";
+-      sha256 = "0hzcvghg8qz45n3mrcgsjgvrvicvbvm52cc4hs5jbk1yb50qvls7";
+-    })
+-  ] ++ stdenv.lib.optional stdenv.isDarwin (fetchpatch {
+-    name = "fix-darwin-no-threads-build.patch";
+-    url = "https://git.haproxy.org/?p=haproxy-1.8.git;a=patch;h=fbf09c441a4e72c4a690bc7ef25d3374767fe5c5;hp=3157ef219c493f3b01192f1b809a086a5b119a1e";
+-    sha256 = "16ckzb160anf7xih7mmqy59pfz8sdywmyblxnr7lz9xix3jwk55r";
+-  });
+-
+   buildInputs = [ openssl zlib ]
+     ++ stdenv.lib.optional useLua lua5_3
+     ++ stdenv.lib.optional usePcre pcre;
