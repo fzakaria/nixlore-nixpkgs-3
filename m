@@ -1,15 +1,15 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsgi: fix php plugin build
-Date: Sun, 05 Aug 2018 12:42:13 +0000
-Message-ID: <33420.c410517752@nixpkgs.nixlore.dev>
-In-Reply-To: <33420@nixpkgs.nixlore.dev>
-References: <33420@nixpkgs.nixlore.dev>
+Subject: Re: XDG_DATA_DIRS reinitalized to an incomplete value by zshenv
+Date: Sun, 05 Aug 2018 19:09:45 +0000
+Message-ID: <33219.c410541009@nixpkgs.nixlore.dev>
+In-Reply-To: <33219@nixpkgs.nixlore.dev>
+References: <33219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33420#issuecomment-410517752
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33219#issuecomment-410541009
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up on the "failed to connect to the database" error after mysqlnd is now the default (#44117): The solution is to set the host to 127.0.0.1 instead of localhost. This is apparently a Symfony (the php framework) issue because other applications like gogs work fine.
+Was really confused for a while there, as I could not figure out where these extra entries was set in the NixOS modules. After grepping for the entries in the nix store it became clear that they're set by  the particular terminal wrapper that launched the shell, and is therefor in no way intended. You can see this by running eg. tilix and gnome-terminal, comparing the resulting `XDG_DATA_DIRS`.
