@@ -1,34 +1,34 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php: 5.6.36 -> 5.6.37, 7.0.30 -> 7.0.31
-Date: Sun, 05 Aug 2018 21:49:44 +0000
-Message-ID: <44525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php70: 7.0.30 -> 7.0.31
+Date: Sun, 05 Aug 2018 21:49:45 +0000
+Message-ID: <44525.patch.c07ee1a482a6@nixpkgs.nixlore.dev>
+In-Reply-To: <44525@nixpkgs.nixlore.dev>
+References: <44525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44525/commits/c07ee1a482a6eea8a22878a73c6b413bb50e0947
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-These versions are not in master, but we should still keep stable patched with security fixes :smile:
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changelog: https://secure.php.net/ChangeLog-7.php#7.0.31
 ---
-cc @globin
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44525
-base-commit: beb373895be4288eab73cc96b9ca55e7bfc549aa
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 404e64b01d86..616da6a8ec1e 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -343,8 +343,8 @@ in {
+   };
+ 
+   php70 = generic {
+-    version = "7.0.30";
+-    sha256 = "0l0bhnlgxmfl7mrdykmxfl53simxsksdcnbg5ymqz6r31i03hgr1";
++    version = "7.0.31";
++    sha256 = "14bb230qip62cn7k6hvgr18kxj76zvl735fkg6hpkrnnrqzdg2vy";
+   };
+ 
+   php71 = generic {
