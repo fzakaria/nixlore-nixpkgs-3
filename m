@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use LLVM 6 with llvm-hs, don't run tests on Darwin.
-Date: Sun, 05 Aug 2018 14:19:10 +0000
-Message-ID: <44468.c410523286@nixpkgs.nixlore.dev>
-In-Reply-To: <44468@nixpkgs.nixlore.dev>
-References: <44468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxipng: 1.0.1 -> 2.1.0
+Date: Sun, 05 Aug 2018 14:19:47 +0000
+Message-ID: <44488.c410523320@nixpkgs.nixlore.dev>
+In-Reply-To: <44488@nixpkgs.nixlore.dev>
+References: <44488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44468#issuecomment-410523286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44488#issuecomment-410523320
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44468&attempt_id=00c9e70b-1ce0-4adf-8522-bf6231ccded1)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44488&attempt_id=4f8ff217-2ccd-48f4-835e-ef1aa7fea99e)
 
-Attempted: haskellPackages.llvm-hs
+Attempted: oxipng
 
 Partial log (click to expand)
 ```
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5zdkwbayrnp85cnif9cpya92yzh65ilv-llvm-hs-6.3.0/lib
-patching script interpreter paths in /nix/store/5zdkwbayrnp85cnif9cpya92yzh65ilv-llvm-hs-6.3.0
-checking for references to /build in /nix/store/5zdkwbayrnp85cnif9cpya92yzh65ilv-llvm-hs-6.3.0...
-wrong ELF type
-shrinking RPATHs of ELF executables and libraries in /nix/store/wxr8r9rkwd6jdzccpxxgjdpnq2a27ppl-llvm-hs-6.3.0-doc
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/wxr8r9rkwd6jdzccpxxgjdpnq2a27ppl-llvm-hs-6.3.0-doc
-checking for references to /build in /nix/store/wxr8r9rkwd6jdzccpxxgjdpnq2a27ppl-llvm-hs-6.3.0-doc...
-/nix/store/5zdkwbayrnp85cnif9cpya92yzh65ilv-llvm-hs-6.3.0
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+installing
+post-installation fixup
+strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/blq4db8k0h13sd9lwxgi247abx990kq5-oxipng-2.1.0/bin
+patching script interpreter paths in /nix/store/blq4db8k0h13sd9lwxgi247abx990kq5-oxipng-2.1.0
+/nix/store/blq4db8k0h13sd9lwxgi247abx990kq5-oxipng-2.1.0
 ```
