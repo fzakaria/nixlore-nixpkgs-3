@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Hylafaxplus
-Date: Sun, 05 Aug 2018 14:45:43 +0000
-Message-ID: <44496.rc207738937@nixpkgs.nixlore.dev>
-In-Reply-To: <44496.patch.12fa95f2d696@nixpkgs.nixlore.dev>
-References: <44496@nixpkgs.nixlore.dev> <44496.patch.12fa95f2d696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use LLVM 6 with llvm-hs, don't run tests on Darwin.
+Date: Sun, 05 Aug 2018 14:45:51 +0000
+Message-ID: <44468.r143413741@nixpkgs.nixlore.dev>
+In-Reply-To: <44468@nixpkgs.nixlore.dev>
+References: <44468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44496#discussion_r207738937
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44468#pullrequestreview-143413741
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hylafax/systemd.nix b/nixos/modules/services/networking/hylafax/systemd.nix
-> @@ -0,0 +1,263 @@
-> [...]
-> +    wantedBy = mkIf cfg.faxqclean.enable.spoolInit requires;
-> +    startAt = mkIf (cfg.faxqclean.enable.frequency!=null) cfg.faxqclean.enable.frequency;
-> +    serviceConfig.ExecStart = concatStringsSep " " [
-> +      ''${cfg.package}/spool/bin/faxqclean''
-> +      ''-q "${cfg.spoolAreaPath}"''
-> +      ''-v''
-> +      (optionalString (cfg.faxqclean.archiving!=false) ''-a'')
-> +      (optionalString (cfg.faxqclean.archiving==true)  ''-A'')
+Approved.
 
-see above
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
