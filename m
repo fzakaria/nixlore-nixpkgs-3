@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Investigate using upstream desktop session files
-Date: Sat, 04 Aug 2018 21:36:05 +0000
-Message-ID: <39871.c410479079@nixpkgs.nixlore.dev>
+Date: Sun, 05 Aug 2018 08:38:18 +0000
+Message-ID: <39871.c410505003@nixpkgs.nixlore.dev>
 In-Reply-To: <39871@nixpkgs.nixlore.dev>
 References: <39871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39871#issuecomment-410479079
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39871#issuecomment-410505003
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very good job! I opened a [merge request](https://gitlab.gnome.org/GNOME/gdm/merge_requests/27) with the `XDG_DATA_DIRS` patch against GDM as discussed. Can confirm it works even with the patch: https://github.com/jtojnar/nixpkgs/commits/gnome-upstream-wayland
+Ah, nice, that's much cleaner. I'll rebase and get rid of the `GDM_WAYLAND_DIR` stuff and open a PR. Guess it's still a work in progress since `sessionPath` isn't being loaded due to the `xsessionWrapper` not being run:
+- We could patch gdm to run the wrapper for wayland-sessions too, not super happy about it, but might be good as it makes gdm act more like sddm and lightdm.
+- Or we could move `sessionCommands` into `/etc/profile` checking for eg. `XDG_SESSION_TYPE`, but that seems really ugly.
+- Move more stuff into pam/systemd, which is probably best.
+
+I'm also thinking that it might be better to patch `gnome-session` to look for its own schema in the proper place, should be more robust.
