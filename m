@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logrotate: make mailutils overridable
-Date: Sun, 05 Aug 2018 20:15:49 +0000
-Message-ID: <44504.c410544953@nixpkgs.nixlore.dev>
-In-Reply-To: <44504@nixpkgs.nixlore.dev>
-References: <44504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nginx modules
+Date: Sun, 05 Aug 2018 20:16:35 +0000
+Message-ID: <44467.c410544997@nixpkgs.nixlore.dev>
+In-Reply-To: <44467@nixpkgs.nixlore.dev>
+References: <44467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44504#issuecomment-410544953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44467#issuecomment-410544997
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44504&attempt_id=ccffa6ec-72c0-4de7-8489-12a09a14f961)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44467&attempt_id=34e18b79-fa3e-4139-b0c1-a3cd908fd7e3)
 
-Attempted: logrotate
+Attempted: nginxModules.sts, nginxModules.stream-sts, nginxModules.sysguard, nginxModules.url, nginxModules.lua-upstream
 
 Partial log (click to expand)
 ```
-make[3]: *** [Makefile:1119: check-am] Error 2
-make[3]: Leaving directory '/build/mailutils-3.2/mail/tests'
-make[2]: *** [Makefile:1376: check-recursive] Error 1
-make[2]: Leaving directory '/build/mailutils-3.2/mail'
-make[1]: *** [Makefile:1165: check-recursive] Error 1
-make[1]: Leaving directory '/build/mailutils-3.2'
-make: *** [Makefile:1464: check] Error 2
-builder for '/nix/store/pzvy49xj6jd7qngn2gbvzz3ajf3zc9am-mailutils-3.2.drv' failed with exit code 2
-cannot build derivation '/nix/store/vdbbp00d2j6a94mqd8rrxpazybjmhs98-logrotate-3.14.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/vdbbp00d2j6a94mqd8rrxpazybjmhs98-logrotate-3.14.0.drv' failed
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   130    0   130    0     0    866      0 --:--:-- --:--:-- --:--:--   860
+100  343k  100  343k    0     0   834k      0 --:--:-- --:--:-- --:--:--  834k
+unpacking source archive /private/tmp/nix-build-source.drv-2/v0.1.1.tar.gz
+/nix/store/kvp7z9gcaf856nn51qsm1n8c023plih2-source
+/nix/store/dcvvzb3zp85i873c5d9pdlswi07qj7qr-source
+/nix/store/l0hqf3xkyd9dicxnsm11cgp0hn24g0hn-source
+/nix/store/h9x7nyw4kslwvk02ghvqm2qnb8id6p2c-source
+/nix/store/6712rs8rjxs8gs7aq89y396dcl058wmf-source
 ```
