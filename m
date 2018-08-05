@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Hylafaxplus
-Date: Sun, 05 Aug 2018 14:41:10 +0000
-Message-ID: <44496.rc207738777@nixpkgs.nixlore.dev>
+Date: Sun, 05 Aug 2018 14:41:38 +0000
+Message-ID: <44496.rc207738794@nixpkgs.nixlore.dev>
 In-Reply-To: <44496.patch.12fa95f2d696@nixpkgs.nixlore.dev>
 References: <44496@nixpkgs.nixlore.dev> <44496.patch.12fa95f2d696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44496#discussion_r207738777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44496#discussion_r207738794
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,364 @@
 > [...]
 > +    '';
-> +    faxcron.enable.frequency = mkOption {
+> +    faxqclean.enable.frequency = mkOption {
 > +      type = nullOr str1;
 > +      default = null;
 > +      example = "daily";
