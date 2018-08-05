@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antibody: 3.5.1 -> 3.6.1
-Date: Sun, 05 Aug 2018 14:17:03 +0000
-Message-ID: <44481.c410523148@nixpkgs.nixlore.dev>
-In-Reply-To: <44481@nixpkgs.nixlore.dev>
-References: <44481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxipng: 1.0.1 -> 2.1.0
+Date: Sun, 05 Aug 2018 14:17:21 +0000
+Message-ID: <44488.c410523159@nixpkgs.nixlore.dev>
+In-Reply-To: <44488@nixpkgs.nixlore.dev>
+References: <44488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44481#issuecomment-410523148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44488#issuecomment-410523159
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44481&attempt_id=4c7a4752-3f32-40b1-a45d-5feb1de6a5e6)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44488&attempt_id=b27a0283-ac3a-443f-b732-d9f1da522423)
 
-Attempted: antibody
+The following builds were skipped because they don't evaluate on aarch64-linux: oxipng
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin
-shrinking /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin/bin/antibody
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin/bin
-patching script interpreter paths in /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin
-checking for references to /build in /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin...
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-/nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
