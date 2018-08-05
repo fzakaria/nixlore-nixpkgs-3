@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-assistant: 0.74.2 -> 0.75.1
-Date: Sun, 05 Aug 2018 11:48:56 +0000
-Message-ID: <44500.c410514895@nixpkgs.nixlore.dev>
+Date: Sun, 05 Aug 2018 11:50:26 +0000
+Message-ID: <44500.c410514969@nixpkgs.nixlore.dev>
 In-Reply-To: <44500@nixpkgs.nixlore.dev>
 References: <44500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44500#issuecomment-410514895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44500#issuecomment-410514969
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44500&attempt_id=61db07f2-df12-40e3-908f-1ad845ddb6d3)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44500&attempt_id=bc4c1cdd-1b89-4c3c-9a70-5245fc596467)
 
 Attempted: home-assistant
 
@@ -26,6 +26,6 @@ tests/components/test_shell_command.py ........                          [ 81%]
 tests/components/test_system_log.py ................                     [ 89%]
 tests/components/test_websocket_api.py .....................             [100%]
 
-========================== 197 passed in 7.01 seconds ==========================
-/nix/store/ay9zxvypbh2vfbbv550k17kr44rbc966-homeassistant-0.75.1
+========================= 197 passed in 26.19 seconds ==========================
+/nix/store/bfvjbkgnjjfni5vs2pi3w16dkardgk97-homeassistant-0.75.1
 ```
