@@ -1,18 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-lint: explicitly use python2Packages
-Date: Sun, 05 Aug 2018 19:49:11 +0000
-Message-ID: <44413.c410543379@nixpkgs.nixlore.dev>
-In-Reply-To: <44413@nixpkgs.nixlore.dev>
-References: <44413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logrotate: make mailutils overridable
+Date: Sun, 05 Aug 2018 19:51:51 +0000
+Message-ID: <44504.c410543529@nixpkgs.nixlore.dev>
+In-Reply-To: <44504@nixpkgs.nixlore.dev>
+References: <44504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44413#issuecomment-410543379
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44504#issuecomment-410543529
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Arch builds both ansible and ansible-lint with python3.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44504&attempt_id=0c3fcabb-5e70-450f-8f4d-078496f012fc)
 
-Arch ships ansible 2.6, which has not even been released according to https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html#id13 but is nevertheless available on PyPI.
-As mentioned in the PR linked to above, we ship 2.4 and 2.5 with 2.4 officially not supporting Python 3.
+Attempted: logrotate
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/j8syawq62vyn38kd2pzjpc64br5j35k0-logrotate-3.14.0
+shrinking /nix/store/j8syawq62vyn38kd2pzjpc64br5j35k0-logrotate-3.14.0/sbin/logrotate
+gzipping man pages under /nix/store/j8syawq62vyn38kd2pzjpc64br5j35k0-logrotate-3.14.0/share/man/
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/j8syawq62vyn38kd2pzjpc64br5j35k0-logrotate-3.14.0/sbin 
+patching script interpreter paths in /nix/store/j8syawq62vyn38kd2pzjpc64br5j35k0-logrotate-3.14.0
+checking for references to /tmp/nix-build-logrotate-3.14.0.drv-0 in /nix/store/j8syawq62vyn38kd2pzjpc64br5j35k0-logrotate-3.14.0...
+moving /nix/store/j8syawq62vyn38kd2pzjpc64br5j35k0-logrotate-3.14.0/sbin/* to /nix/store/j8syawq62vyn38kd2pzjpc64br5j35k0-logrotate-3.14.0/bin
+/nix/store/j8syawq62vyn38kd2pzjpc64br5j35k0-logrotate-3.14.0
+```
