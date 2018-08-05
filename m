@@ -1,31 +1,29 @@
-From: "jpathy" <15735913+jpathy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] disable format-security
-Date: Sun, 05 Aug 2018 12:40:52 +0000
-Message-ID: <44502.patch.dbd7eabb48fd@nixpkgs.nixlore.dev>
-In-Reply-To: <44502@nixpkgs.nixlore.dev>
-References: <44502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Make python{2,3} version explicit
+Date: Sun, 05 Aug 2018 12:51:35 +0000
+Message-ID: <44446.rc207735454@nixpkgs.nixlore.dev>
+In-Reply-To: <44446.rc207705676@nixpkgs.nixlore.dev>
+References: <44446@nixpkgs.nixlore.dev> <44446.rc207705676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44502/commits/dbd7eabb48fdd31cb00c3dde58b2c8c7e4c6668f
-X-GitHub-Login: jpathy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446#discussion_r207735454
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/python-modules/robotsuite/default.nix b/pkgs/development/python-modules/robotsuite/default.nix
+> @@ -10,7 +15,13 @@ buildPythonPackage rec {
+>    };
+>  
+>    buildInputs = [ unittest2 ];
+> -  propagatedBuildInputs = [ robotframework lxml ];
+> +  propagatedBuildInputs = [ robotframework lxml ]
+> +    ++ stdenv.lib.optional isPy3k robotframework-python3;
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index f19704660ccc..fcc653e08f41 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -79,6 +79,8 @@ stdenv.mkDerivation rec {
-     chmod u+w .
-   '';
- 
-+  hardeningDisable = [ "format" ];
-+  
-   buildPhase = ''
-     cd $builddir
-     $src/mach build
+Ah, I see. Then we should simply patch `robotsuite`'s `setup.py`:
+```
+postPatch = ''
+  substituteInPlace setup.py \
+    --replace robotframework-python3 robotframework
+'';
