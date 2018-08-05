@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solargraph: 0.23.3 -> 0.23.6
-Date: Sun, 05 Aug 2018 14:16:58 +0000
-Message-ID: <44480.c410523144@nixpkgs.nixlore.dev>
-In-Reply-To: <44480@nixpkgs.nixlore.dev>
-References: <44480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antibody: 3.5.1 -> 3.6.1
+Date: Sun, 05 Aug 2018 14:17:03 +0000
+Message-ID: <44481.c410523148@nixpkgs.nixlore.dev>
+In-Reply-To: <44481@nixpkgs.nixlore.dev>
+References: <44481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44480#issuecomment-410523144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44481#issuecomment-410523148
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44480&attempt_id=d82cd973-d96c-4e2e-a411-06cd387b06e6)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44481&attempt_id=4c7a4752-3f32-40b1-a45d-5feb1de6a5e6)
 
-Attempted: solargraph
+Attempted: antibody
 
 Partial log (click to expand)
 ```
+installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sx62jwf3m9da1a0fcz7kdkycrp3qy46c-ruby2.4.4-solargraph-0.23.6
-patching script interpreter paths in /nix/store/sx62jwf3m9da1a0fcz7kdkycrp3qy46c-ruby2.4.4-solargraph-0.23.6
-/nix/store/sx62jwf3m9da1a0fcz7kdkycrp3qy46c-ruby2.4.4-solargraph-0.23.6/lib/ruby/gems/2.4.0/gems/solargraph-0.23.6/bin/solargraph-runtime: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/qzixvnzdq18g3jmc9yb1jk25bc9z8q91-ruby-2.4.4/bin/ruby"
-/nix/store/sx62jwf3m9da1a0fcz7kdkycrp3qy46c-ruby2.4.4-solargraph-0.23.6/lib/ruby/gems/2.4.0/gems/solargraph-0.23.6/bin/solargraph: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/qzixvnzdq18g3jmc9yb1jk25bc9z8q91-ruby-2.4.4/bin/ruby"
-checking for references to /build in /nix/store/sx62jwf3m9da1a0fcz7kdkycrp3qy46c-ruby2.4.4-solargraph-0.23.6...
-building '/nix/store/6janj1smxxkkik2rnvadcvhwj1r031jn-solargraph-0.23.6.drv'...
-created 83 symlinks in user environment
-building '/nix/store/ab159gcwvmrfcz2hfmadzaaadbsiaj86-solargraph-0.23.6.drv'...
-/nix/store/kpwr3rzb8qzg1pkxqp63vzwl34a2k9i0-solargraph-0.23.6
+shrinking RPATHs of ELF executables and libraries in /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin
+shrinking /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin/bin/antibody
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin/bin
+patching script interpreter paths in /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin
+checking for references to /build in /nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin...
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+/nix/store/y0ymljkr7z9lz13cmh8j2l2kl1afd89i-antibody-3.6.1-bin
 ```
