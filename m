@@ -1,29 +1,31 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add gnome wayland support
-Date: Sun, 05 Aug 2018 11:48:04 +0000
-Message-ID: <44497.rc207733562@nixpkgs.nixlore.dev>
-In-Reply-To: <44497.rc207732820@nixpkgs.nixlore.dev>
-References: <44497@nixpkgs.nixlore.dev> <44497.rc207732820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 0.74.2 -> 0.75.1
+Date: Sun, 05 Aug 2018 11:48:56 +0000
+Message-ID: <44500.c410514895@nixpkgs.nixlore.dev>
+In-Reply-To: <44500@nixpkgs.nixlore.dev>
+References: <44500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44497#discussion_r207733562
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44500#issuecomment-410514895
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/gnome-session/fix-paths.patch b/pkgs/desktops/gnome-3/core/gnome-session/fix-paths.patch
-> @@ -20,3 +36,42 @@
-> [...]
-> +--- a/gnome-session/gsm-manager.c
-> ++++ b/gnome-session/gsm-manager.c
-> +@@ -3192,7 +3192,9 @@ gsm_manager_init (GsmManager *manager)
-> + 
-> +         manager->priv = GSM_MANAGER_GET_PRIVATE (manager);
-> + 
-> +-        manager->priv->settings = g_settings_new (GSM_MANAGER_SCHEMA);
-> ++        GSettingsSchemaSource *schema_source = g_settings_schema_source_new_from_directory("@gschemasCompiled@", NULL, FALSE, NULL);
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44500&attempt_id=61db07f2-df12-40e3-908f-1ad845ddb6d3)
 
-Tried freeing right after `manager->priv->settings` is assigned, and that seemed to work. Though I can see that you've waited to free until the settings object is freed in the gpaste patch, so I'm not entirely sure if it actually works.
+Attempted: home-assistant
 
-If `settings` hold a reference to the `schema` and `schema_source` I'm guessing it will correctly free it when destroyed?
+Partial log (click to expand)
+```
+tests/components/test_init.py ................                           [ 71%]
+tests/components/test_introduction.py .                                  [ 71%]
+tests/components/test_logger.py ......                                   [ 74%]
+tests/components/test_script.py .....                                    [ 77%]
+tests/components/test_shell_command.py ........                          [ 81%]
+tests/components/test_system_log.py ................                     [ 89%]
+tests/components/test_websocket_api.py .....................             [100%]
+
+========================== 197 passed in 7.01 seconds ==========================
+/nix/store/ay9zxvypbh2vfbbv550k17kr44rbc966-homeassistant-0.75.1
+```
