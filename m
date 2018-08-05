@@ -1,44 +1,31 @@
-From: "Richard Marko" <srk@48.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logrotate: make mailutils overridable
-Date: Sun, 05 Aug 2018 13:04:19 +0000
-Message-ID: <44504.patch.7f30c7250a67@nixpkgs.nixlore.dev>
-In-Reply-To: <44504@nixpkgs.nixlore.dev>
-References: <44504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: don't override pari
+Date: Sun, 05 Aug 2018 13:04:57 +0000
+Message-ID: <44501.c410519015@nixpkgs.nixlore.dev>
+In-Reply-To: <44501@nixpkgs.nixlore.dev>
+References: <44501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44504/commits/7f30c7250a678611c2f3fac00b47b1d7cacceedc
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44501#issuecomment-410519015
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/logrotate/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44501&attempt_id=302be8e3-0861-4557-bb38-8d24c8087d81)
 
-diff --git a/pkgs/tools/system/logrotate/default.nix b/pkgs/tools/system/logrotate/default.nix
-index 75e25bcc6730..75f609684406 100644
---- a/pkgs/tools/system/logrotate/default.nix
-+++ b/pkgs/tools/system/logrotate/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchFromGitHub, mailutils, gzip, popt, autoreconfHook }:
-+{ stdenv, fetchFromGitHub, gzip, popt, autoreconfHook
-+, mailutils ? null
-+}:
- 
- stdenv.mkDerivation rec {
-   name = "logrotate-${version}";
-@@ -14,8 +16,11 @@ stdenv.mkDerivation rec {
-   # Logrotate wants to access the 'mail' program; to be done.
-   patchPhase = ''
-     sed -i -e 's,[a-z/]\+gzip,${gzip}/bin/gzip,' \
--           -e 's,[a-z/]\+gunzip,${gzip}/bin/gunzip,' \
--           -e 's,[a-z/]\+mail,${mailutils}/bin/mail,' configure.ac
-+           -e 's,[a-z/]\+gunzip,${gzip}/bin/gunzip,' configure.ac
-+
-+    ${stdenv.lib.optionalString (mailutils != null) ''
-+    sed -i -e 's,[a-z/]\+mail,${mailutils}/bin/mail,' configure.ac
-+    ''}
-   '';
- 
-   autoreconfPhase = ''
+Attempted: sage
+
+Partial log (click to expand)
+```
+configuring
+building
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/w1yw5i94j45vv122m81c7nghzpv2x42v-sage-wrapper-8.3
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w1yw5i94j45vv122m81c7nghzpv2x42v-sage-wrapper-8.3/bin
+patching script interpreter paths in /nix/store/w1yw5i94j45vv122m81c7nghzpv2x42v-sage-wrapper-8.3
+checking for references to /build in /nix/store/w1yw5i94j45vv122m81c7nghzpv2x42v-sage-wrapper-8.3...
+/nix/store/w1yw5i94j45vv122m81c7nghzpv2x42v-sage-wrapper-8.3
+```
