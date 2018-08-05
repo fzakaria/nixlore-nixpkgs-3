@@ -1,33 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] Staging next
-Date: Sun, 05 Aug 2018 18:44:16 +0000
-Message-ID: <44447.c410539485@nixpkgs.nixlore.dev>
-In-Reply-To: <44447@nixpkgs.nixlore.dev>
-References: <44447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cddlib: 0.94i -> 0.94j
+Date: Sun, 05 Aug 2018 18:51:22 +0000
+Message-ID: <44508.c410539879@nixpkgs.nixlore.dev>
+In-Reply-To: <44508@nixpkgs.nixlore.dev>
+References: <44508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-410539485
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44508#issuecomment-410539879
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44447&attempt_id=7af35acc-1705-4995-83c6-e2cf7699c967)
-
-Attempted: darwin.objc4, file, glib, libuv
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: hydra, mesa_drivers, paprefs, pulseaudio, wxGTK30
-
-Partial log (click to expand)
-```
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-/nix/store/zbzli5qxrsycnmq62ncw40l0m8bxjjwq-objc4-osx-10.11.6
-/nix/store/6jyza5jbwwyh4rk7r0kzxdd5p7jb4wsz-file-5.34
-/nix/store/i02v4z9m5nfwvq1kqvk5qlbhmyhrfwy2-glib-2.56.0
-/nix/store/knvgv3823pn0k4rlwa52zz9i023l4831-libuv-1.21.0
-```
+CC @7c6f434c
