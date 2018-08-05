@@ -1,24 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amdgpu driver with newest kernel has no display at all
-Date: Sun, 05 Aug 2018 21:15:27 +0000
-Message-ID: <44183.c410548551@nixpkgs.nixlore.dev>
-In-Reply-To: <44183@nixpkgs.nixlore.dev>
-References: <44183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] citrix_receiver: allow custom certs and hooks for the installation
+Date: Sun, 05 Aug 2018 21:16:45 +0000
+Message-ID: <44522.c410548647@nixpkgs.nixlore.dev>
+In-Reply-To: <44522@nixpkgs.nixlore.dev>
+References: <44522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183#issuecomment-410548551
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44522#issuecomment-410548647
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Chiiruno you should be able to use the current mesa just by deleting your cache.  To be clear, that's:
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44522&attempt_id=00d69d69-9380-4526-9bdc-8c65ebcb21f0)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: citrix_receiver
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
 
 ```
-sudo rm -rf /root/.cache/mesa_shader_cache
-rm -rf ~/.cache/mesa_shader_cache
-```
-
-The problem is, you may have to do it whenever you switch to a new version of mesa, even if you just want to go back from 18.1 to your previously working system config with 18.0.  Fixing the cache logic would essentially clear the cache automatically when switching versions.
-
-For anyone hitting this problem, I'd suggest just deleting the cache and moving to 18.1.  Hopefully by time there's another breaking update, we'll have a fix in place.
