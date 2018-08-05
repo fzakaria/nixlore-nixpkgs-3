@@ -1,10 +1,12 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haproxy: use getaddrinfo() on Linux
-Date: Sun, 05 Aug 2018 07:04:55 +0000
-Message-ID: <44489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haproxy: use getaddrinfo() on Linux
+Date: Sun, 05 Aug 2018 07:04:56 +0000
+Message-ID: <44489.patch.ca48aa8c5aac@nixpkgs.nixlore.dev>
+In-Reply-To: <44489@nixpkgs.nixlore.dev>
+References: <44489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44489/commits/ca48aa8c5aac2f6bbde5a54c6200a1d710e5b1c8
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,26 +30,21 @@ As per project's README:
 Without this option, it is not possible for HAProxy to solve IPv6-only
 names. This option is enabled in Debian builds without any notable
 adverse effect.
-
-###### Motivation for this change
-
-Make HAProxy able to use DNS features with IPv6-only hosts.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/haproxy/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44489
-base-commit: 221583478973b4de74f14d1063a314aac337daaa
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index 1690d3fcc3e3..587ccad4a673 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -51,7 +51,8 @@ stdenv.mkDerivation rec {
+     "USE_LUA=yes"
+     "LUA_LIB=${lua5_3}/lib"
+     "LUA_INC=${lua5_3}/include"
+-  ] ++ stdenv.lib.optional stdenv.isDarwin "CC=cc";
++  ] ++ stdenv.lib.optional stdenv.isDarwin "CC=cc"
++    ++ stdenv.lib.optional stdenv.isLinux "USE_GETADDRINFO=1";
+ 
+   meta = {
+     description = "Reliable, high performance TCP/HTTP load balancer";
