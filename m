@@ -1,32 +1,52 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxipng: 1.0.1 -> 2.1.0
-Date: Sun, 05 Aug 2018 07:02:47 +0000
-Message-ID: <44488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxipng: 1.0.1 -> 2.1.0
+Date: Sun, 05 Aug 2018 07:02:48 +0000
+Message-ID: <44488.patch.a5b2c907d860@nixpkgs.nixlore.dev>
+In-Reply-To: <44488@nixpkgs.nixlore.dev>
+References: <44488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44488/commits/a5b2c907d86073e907666d88c0054e668dc4c636
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Version 2.1.0](https://github.com/shssoichiro/oxipng/blob/master/CHANGELOG.md#version-210)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/oxipng/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44488
-base-commit: ad377b4cba422e3574dc535581f0aab33049ab3d
+diff --git a/pkgs/tools/graphics/oxipng/default.nix b/pkgs/tools/graphics/oxipng/default.nix
+index 21d86f4c44b6..4c565e91a4de 100644
+--- a/pkgs/tools/graphics/oxipng/default.nix
++++ b/pkgs/tools/graphics/oxipng/default.nix
+@@ -1,22 +1,26 @@
+ { stdenv, fetchFromGitHub, rustPlatform }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  version = "1.0.1";
++  version = "2.1.0";
+   name = "oxipng-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "shssoichiro";
+     repo = "oxipng";
+     rev = "v${version}";
+-    sha256 = "0w39f0dhq9cxk25vy0wh8vicxyckvj1vmglx5va4550i3q0hsrws";
++    sha256 = "13rzkfb025y4i9dj66fgc74whgs90gyw861dccsj16cpfl6kh5z0";
+   };
+ 
+-  cargoSha256 = "00nbx6n73yl4ax05pqkmim1vhy0pymgz5la1cc4y18gjbjjj9w4h";
++  cargoSha256 = "0l6ad8rnifd5hkv6x2cr0frdddsfwm1xd1v56imlglsjkgz56cva";
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/shssoichiro/oxipng;
+     description = "A lossless PNG compression optimizer";
+     license = licenses.mit;
++    maintainers = with maintainers; [ dywedir ];
+     platforms = platforms.all;
++
++    # macro is_arm_feature_detected! is unstable
++    broken = stdenv.isAarch64;
+   };
+ }
