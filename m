@@ -1,41 +1,31 @@
 From: "Francesco Gazzetta" <francygazz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pybitmessage: specify python version 2
-Date: Sun, 05 Aug 2018 16:36:10 +0000
-Message-ID: <44510.patch.3bddc8517122@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pybitmessage: use `pname` instead of `name`
+Date: Sun, 05 Aug 2018 16:36:11 +0000
+Message-ID: <44510.patch.26e939e22cba@nixpkgs.nixlore.dev>
 In-Reply-To: <44510@nixpkgs.nixlore.dev>
 References: <44510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44510/commits/3bddc85171223c2fcd6989d6344b3e330cb61c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44510/commits/26e939e22cba4885c2edbb66d33d24d30177175b
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pybitmessage does not support python3 yet
 ---
- .../networking/instant-messengers/pybitmessage/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/pybitmessage/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
-index d2e1ad0d9bb3..586b3006c266 100644
+index 586b3006c266..3f6b23d70a05 100644
 --- a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, pythonPackages, openssl }:
-+{ stdenv, fetchFromGitHub, python2Packages, openssl }:
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, python2Packages, openssl }:
  
--pythonPackages.buildPythonApplication rec {
-+python2Packages.buildPythonApplication rec {
-   name = "pybitmessage-${version}";
+ python2Packages.buildPythonApplication rec {
+-  name = "pybitmessage-${version}";
++  pname = "pybitmessage";
  
    version = "0.6.3.2";
-@@ -12,7 +12,7 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "1lmhbpwsqh1v93krlqqhafw2pc3y0qp8zby186yllbph6s8kdp35";
-   };
  
--  propagatedBuildInputs = with pythonPackages; [ msgpack-python pyqt4 numpy pyopencl ] ++ [ openssl ];
-+  propagatedBuildInputs = with python2Packages; [ msgpack-python pyqt4 numpy pyopencl ] ++ [ openssl ];
- 
-   preConfigure = ''
-     # Remove interaction and misleading output
