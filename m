@@ -1,28 +1,31 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to show configs from `nested.clone` in the grub menu
-Date: Sun, 05 Aug 2018 10:03:56 +0000
-Message-ID: <44495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.1.8 -> 0.2.0
+Date: Sun, 05 Aug 2018 10:04:58 +0000
+Message-ID: <44494.c410509121@nixpkgs.nixlore.dev>
+In-Reply-To: <44494@nixpkgs.nixlore.dev>
+References: <44494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44495
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44494#issuecomment-410509121
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44494&attempt_id=d395db28-3cc4-4150-b9e4-dc5809ef28ed)
 
-I need to switch the proxy configuration of my system based on the network I am on. For this purpose, I have a defined a cloned configuration with the proxy set. When I need to switch, I use
+Attempted: mdbook
 
->   $ sudo /run/current-system/fine-tune/child-1/bin/switch-to-configuration test
+Partial log (click to expand)
+```
 
-to switch to the configuration with proxy enabled.
-
-Is there a way to select the configuration to use on boot through grub rather than using the command line after booting ? PR #23458 talks about using profiles to add entries to grub menu but it seems to require a separate nixos-rebuild with the required profile.
-
-On a side note, the documentation on `config.nested.clone` and `config.nested.children` is very sparse. The below link from the mailing list is the only one I found with an example.
-
-[1] [Nix-dev] nixos-rebuild without Internet - <https://nixos.org/nix-dev/2017-June/023965.html>
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44495
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/bjzs43916rdnnsg0875yk4m5qlz8m79p-mdbook-0.2.0
+shrinking /nix/store/bjzs43916rdnnsg0875yk4m5qlz8m79p-mdbook-0.2.0/bin/mdbook
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bjzs43916rdnnsg0875yk4m5qlz8m79p-mdbook-0.2.0/bin
+patching script interpreter paths in /nix/store/bjzs43916rdnnsg0875yk4m5qlz8m79p-mdbook-0.2.0
+checking for references to /build in /nix/store/bjzs43916rdnnsg0875yk4m5qlz8m79p-mdbook-0.2.0...
+/nix/store/bjzs43916rdnnsg0875yk4m5qlz8m79p-mdbook-0.2.0
+```
