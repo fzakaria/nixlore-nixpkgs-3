@@ -1,17 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] Use `meta.tests` to link from packages to the tests that test them
-Date: Sun, 05 Aug 2018 09:22:50 +0000
-Message-ID: <44439.c410507126@nixpkgs.nixlore.dev>
-In-Reply-To: <44439@nixpkgs.nixlore.dev>
-References: <44439@nixpkgs.nixlore.dev>
+Subject: Re: Collision in python packages due to test caches
+Date: Sun, 05 Aug 2018 09:25:32 +0000
+Message-ID: <44479.c410507253@nixpkgs.nixlore.dev>
+In-Reply-To: <44479@nixpkgs.nixlore.dev>
+References: <44479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44439#issuecomment-410507126
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44479#issuecomment-410507253
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think all the points that were requiring fixing are now fixed :)
-
-@Profpatsch I have re-used the pre-existing `timeout` meta value for test timeouts, and put `needsVMSupport` in `meta` (from the idea that it may be useful for non-test derivations too). That said, the way I used of enforcing these two attributes are present in test derivations is currently pretty ugly… but until your `types-simple` gets merged I'm not sure it's possible to do much better :/
+Seems like it is still happening. Reopening https://github.com/NixOS/nixpkgs/issues/40273 instead.
