@@ -1,46 +1,31 @@
-From: "x80486" <x80486@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash-completion package doesn't work on (non-NixOS) Linuxes
-Date: Sun, 05 Aug 2018 16:47:46 +0000
-Message-ID: <44434.c410532565@nixpkgs.nixlore.dev>
-In-Reply-To: <44434@nixpkgs.nixlore.dev>
-References: <44434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cddlib: 0.94i -> 0.94j
+Date: Sun, 05 Aug 2018 16:51:57 +0000
+Message-ID: <44508.c410532789@nixpkgs.nixlore.dev>
+In-Reply-To: <44508@nixpkgs.nixlore.dev>
+References: <44508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44434#issuecomment-410532565
-X-GitHub-Login: x80486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44508#issuecomment-410532789
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did try adding `~/.nix-profile/share` to `XDG_DATA_DIRS` before posting, but that doesn't quite work.
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44508&attempt_id=6d7fc4c8-d342-44d6-b7eb-b5a6cfebd7bd)
 
-```shell
-[gorre@uplink kotlin-grpc]$ echo $XDG_DATA_DIRS
-/home/gorre/.nix-profile/share/:/home/gorre/.local/share/flatpak/exports/share/:/var/lib/flatpak/exports/share/:/usr/local/share/:/usr/share/
+Attempted: sage
+
+Partial log (click to expand)
 ```
-
-This is an excerpt of my `.bashrc`:
-
-```shell
-# Nix Package Manager
-if [ -e $HOME/.nix-profile/etc/profile.d/nix.sh ]; then source $HOME/.nix-profile/etc/profile.d/nix.sh; fi
-# Completions
-if [ -e $HOME/.nix-profile/etc/profile.d/bash_completion.sh ]; then source $HOME/.nix-profile/etc/profile.d/bash_completion.sh; fi
-if [ -e $HOME/.nix-profile/etc/bash_completion.d/git-completion.bash ]; then source $HOME/.nix-profile/etc/bash_completion.d/git-completion.bash; fi
-if [ -e $HOME/.nix-profile/share/bash-completion/completions/gradle ]; then source $HOME/.nix-profile/share/bash-completion/completions/gradle; fi
-#export XDG_DATA_DIRS="$HOME/.nix-profile/share/:$XDG_DATA_DIRS"
+    [774 tests, 475.67 s]
+----------------------------------------------------------------------
+sage -t --long /nix/store/qxvr1y5pf5v1qlby7zwwmi69y6h28p90-sage-src-8.3/src/doc/en/thematic_tutorials/geometry/polyhedra_tutorial.rst  # 3 doctests failed
+----------------------------------------------------------------------
+Total time for all tests: 2520.6 seconds
+    cpu time: 15799.6 seconds
+    cumulative wall time: 18699.6 seconds
+builder for '/nix/store/pda5b9wippazqbs67lacc18h2ghk6hp6-sage-8.3.drv' failed with exit code 1
+cannot build derivation '/nix/store/85yxas14pkrj4ashsxm9bcxyfp9q9112-sage-wrapper-8.3.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/85yxas14pkrj4ashsxm9bcxyfp9q9112-sage-wrapper-8.3.drv' failed
 ```
-
-In that way it works as it should be – with `export XDG_DATA_DIRS` or not.
-
-On the other hand (which is what I was expecting to work as such), if I do this:
-
-```shell
-# Nix Package Manager
-if [ -e $HOME/.nix-profile/etc/profile.d/nix.sh ]; then source $HOME/.nix-profile/etc/profile.d/nix.sh; fi
-# Completions
-#if [ -e $HOME/.nix-profile/etc/profile.d/bash_completion.sh ]; then source $HOME/.nix-profile/etc/profile.d/bash_completion.sh; fi
-export XDG_DATA_DIRS="$HOME/.nix-profile/share/:$XDG_DATA_DIRS"
-```
-
-...nothing works. All the completion scripts inside `$HOME/.nix-profile/share/` are not applied – even if I uncomment the line with `bash_completion.sh`.
