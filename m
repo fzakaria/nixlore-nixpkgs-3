@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biber: cleanup
-Date: Sun, 05 Aug 2018 19:59:12 +0000
-Message-ID: <44519.c410543938@nixpkgs.nixlore.dev>
-In-Reply-To: <44519@nixpkgs.nixlore.dev>
-References: <44519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Palemoon: 27.9.2 -> 27.9.4
+Date: Sun, 05 Aug 2018 19:59:33 +0000
+Message-ID: <44502.c410543964@nixpkgs.nixlore.dev>
+In-Reply-To: <44502@nixpkgs.nixlore.dev>
+References: <44502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44519#issuecomment-410543938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44502#issuecomment-410543964
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44519&attempt_id=42b1ee40-c0af-41cd-8b9e-885f8c234ae9)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44502&attempt_id=8449ac65-2f33-4c78-88a7-b05e9c10ee2b)
 
-Attempted: biber
+Attempted: palemoon
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/kd3yhd0lzyrw2qh4jjnk3yqpkwmqlhsj-perl-LWP-Protocol-https-6.07' from 'https://cache.nixos.org'...
-copying path '/nix/store/5chrfxnppdfzif5c1jd9x16wv11347fp-perl-List-AllUtils-0.14' from 'https://cache.nixos.org'...
-copying path '/nix/store/mxr2qwpmm4dsxm5zs5x3fqj0476bi42r-perl-namespace-autoclean-0.28' from 'https://cache.nixos.org'...
-copying path '/nix/store/ndk2m7iqa0k78pxnpchgnpa2i8z3p0nx-perl-DateTime-Locale-1.22' from 'https://cache.nixos.org'...
-copying path '/nix/store/znfyy9acjacpyfixnbmgdhjn26p4z7cw-perl-DateTime-TimeZone-2.19' from 'https://cache.nixos.org'...
-copying path '/nix/store/a6zd3jcpsaikp05qrhlc3c5xipf5nsv5-perl-DateTime-1.49' from 'https://cache.nixos.org'...
-copying path '/nix/store/84anrxy8vdsganygfdjvkv9bvkk3wqgx-perl-DateTime-Format-Strptime-1.75' from 'https://cache.nixos.org'...
-copying path '/nix/store/aazj9i910v6mdp3566jfc1446ir7y2zh-perl-DateTime-Format-Builder-0.81' from 'https://cache.nixos.org'...
-copying path '/nix/store/k3hrdchfy7ih54gxak8q4lr396mi6y9f-perl-biber-2.7' from 'https://cache.nixos.org'...
-/nix/store/k3hrdchfy7ih54gxak8q4lr396mi6y9f-perl-biber-2.7
+checking for references to /build in /nix/store/f4xla6mzanahsz4l4q2vpl817jia0wbz-texlive-bin-2017-doc...
+cannot build derivation '/nix/store/wb0lm3njhm5171wjp5ms73c5vp1gbjpc-texlive-core-big.bin-2017.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/dxr9k2w9x45fwqcl5ywyrh0ipnir6fxg-texlive-combined-2017.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/nfw63dwazmfdkf8d372x7p5mh138m86l-dblatex-0.3.10.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/nkqjgrc1n006y6kba5d0xspc0r0cwxqy-gtk-doc-1.28.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/jwvnbpfgyhkkdmrvx1bhnsm870v55hxq-gdk-pixbuf-2.36.12.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/gfkx402mx4slqihg6aj6fddpm223vn4s-gtk+-2.24.32.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/f12pzxr8q93rz2qlxqnvh2h9zzqjwkcz-libnotify-0.7.7.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/l42sbh4yzqrplis08wdlgyvb7hrz0kkw-palemoon-27.9.4.drv': 8 dependencies couldn't be built
+error: build of '/nix/store/l42sbh4yzqrplis08wdlgyvb7hrz0kkw-palemoon-27.9.4.drv' failed
 ```
