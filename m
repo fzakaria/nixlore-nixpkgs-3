@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiv2: bugfix updates
-Date: Sun, 05 Aug 2018 18:37:31 +0000
-Message-ID: <44466.c410539133@nixpkgs.nixlore.dev>
-In-Reply-To: <44466@nixpkgs.nixlore.dev>
-References: <44466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Staging next
+Date: Sun, 05 Aug 2018 18:44:16 +0000
+Message-ID: <44447.c410539485@nixpkgs.nixlore.dev>
+In-Reply-To: <44447@nixpkgs.nixlore.dev>
+References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44466#issuecomment-410539133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-410539485
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44466&attempt_id=bf247486-2fec-48ce-aacc-06bae1bdc2d5)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44447&attempt_id=7af35acc-1705-4995-83c6-e2cf7699c967)
 
-Attempted: exiv2
+Attempted: darwin.objc4, file, glib, libuv
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: hydra, mesa_drivers, paprefs, pulseaudio, wxGTK30
 
 Partial log (click to expand)
 ```
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wr9bifs9p3chc84b1f6vmdpr10avanxz-exiv2-0.26.2018.06.09/lib  /nix/store/wr9bifs9p3chc84b1f6vmdpr10avanxz-exiv2-0.26.2018.06.09/bin
-patching script interpreter paths in /nix/store/wr9bifs9p3chc84b1f6vmdpr10avanxz-exiv2-0.26.2018.06.09
-checking for references to /build in /nix/store/wr9bifs9p3chc84b1f6vmdpr10avanxz-exiv2-0.26.2018.06.09...
-shrinking RPATHs of ELF executables and libraries in /nix/store/fzv7la79b7yly74c87j9fgf57879ayn7-exiv2-0.26.2018.06.09-dev
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fzv7la79b7yly74c87j9fgf57879ayn7-exiv2-0.26.2018.06.09-dev/lib
-patching script interpreter paths in /nix/store/fzv7la79b7yly74c87j9fgf57879ayn7-exiv2-0.26.2018.06.09-dev
-checking for references to /build in /nix/store/fzv7la79b7yly74c87j9fgf57879ayn7-exiv2-0.26.2018.06.09-dev...
-/nix/store/wr9bifs9p3chc84b1f6vmdpr10avanxz-exiv2-0.26.2018.06.09
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+/nix/store/zbzli5qxrsycnmq62ncw40l0m8bxjjwq-objc4-osx-10.11.6
+/nix/store/6jyza5jbwwyh4rk7r0kzxdd5p7jb4wsz-file-5.34
+/nix/store/i02v4z9m5nfwvq1kqvk5qlbhmyhrfwy2-glib-2.56.0
+/nix/store/knvgv3823pn0k4rlwa52zz9i023l4831-libuv-1.21.0
 ```
