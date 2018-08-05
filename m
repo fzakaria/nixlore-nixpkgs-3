@@ -1,36 +1,34 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireguard: 0.0.20180708 -> 0.0.20180802
-Date: Sun, 05 Aug 2018 07:10:40 +0000
-Message-ID: <44490.patch.b6395142c7ec@nixpkgs.nixlore.dev>
-In-Reply-To: <44490@nixpkgs.nixlore.dev>
-References: <44490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins: add fzf-tmux-url to the list of plugins
+Date: Sun, 05 Aug 2018 07:14:57 +0000
+Message-ID: <44491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44490/commits/b6395142c7ec64f867e40571fc9d9edf4d361a44
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44491
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-index 24a19b8de9db..d2b124bf1a18 100644
---- a/pkgs/tools/networking/wireguard-tools/default.nix
-+++ b/pkgs/tools/networking/wireguard-tools/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "wireguard-tools-${version}";
--  version = "0.0.20180708";
-+  version = "0.0.20180802";
- 
-   src = fetchzip {
-     url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "04c3vynr7rfmnnw7gccbap9xcfi89ma09lq66c4bzjzxny1n2wdz";
-+    sha256 = "1bz9hk3h57r160hxzwa942xkczhgrpwni9sr7gswrkfv3n0as3fa";
-   };
- 
-   sourceRoot = "source/src/tools";
+Pretty nice Tmux plugin that I use: https://github.com/wfxr/tmux-fzf-url
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44491
+base-commit: 9ac7ec7fc77b015c49ef4698b78ce0c068b7dabf
