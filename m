@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 18.06.02 -> 18.08
-Date: Sun, 05 Aug 2018 14:57:00 +0000
-Message-ID: <44463.c410525655@nixpkgs.nixlore.dev>
-In-Reply-To: <44463@nixpkgs.nixlore.dev>
-References: <44463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: use getaddrinfo() on Linux
+Date: Sun, 05 Aug 2018 15:00:15 +0000
+Message-ID: <44489.c410525875@nixpkgs.nixlore.dev>
+In-Reply-To: <44489@nixpkgs.nixlore.dev>
+References: <44489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44463#issuecomment-410525655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44489#issuecomment-410525875
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44463&attempt_id=0e3056e2-67c2-457e-b31f-c47497f9630b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44489&attempt_id=22e5be4d-63bf-452c-953a-9731ec65207b)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: shotcut
+Attempted: haproxy
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+moving /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13/doc to /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13/share/doc
+shrinking RPATHs of ELF executables and libraries in /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13
+shrinking /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13/sbin/haproxy
+gzipping man pages under /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13/share/man/
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13/sbin
+patching script interpreter paths in /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13
+checking for references to /build in /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13...
+moving /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13/sbin/* to /nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13/bin
+/nix/store/svlpk3pmaazc0524hi1ymqxxi9diyib4-haproxy-1.8.13
 ```
