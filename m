@@ -1,42 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antibody: 3.5.1 -> 3.6.1
-Date: Sun, 05 Aug 2018 01:55:28 +0000
-Message-ID: <44481.patch.ea77f2a7d288@nixpkgs.nixlore.dev>
-In-Reply-To: <44481@nixpkgs.nixlore.dev>
-References: <44481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
+Date: Sun, 05 Aug 2018 03:29:38 +0000
+Message-ID: <44292.rc207724456@nixpkgs.nixlore.dev>
+In-Reply-To: <44292.patch.9321785bab48@nixpkgs.nixlore.dev>
+References: <44292@nixpkgs.nixlore.dev> <44292.patch.9321785bab48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44481/commits/ea77f2a7d28812fd29c83eaef7433279e885eed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#discussion_r207724456
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/antibody/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
+> @@ -1,52 +1,42 @@
+> [...]
+> 
+> -    SHA=$(curl --silent $URL | sha256sum | awk '{ print $1 }')
+> +    # Quietly but delicately curl down the file, blowing up at the first sign of trouble.
+> +    curl --silent --show-error --fail -X GET -o "$EXTTMP/$N.zip" "$URL"
+> +    # Unpack the file we need (no need to unpack everything)
+> +    unzip -qd "$EXTTMP/$N" "$EXTTMP/$N.zip" "extension/package.json"
+> +    # Pull out the version
+> +    VER=$(jq -r '.version' < "$EXTTMP/$N/extension/package.json")
 
-diff --git a/pkgs/shells/zsh/antibody/default.nix b/pkgs/shells/zsh/antibody/default.nix
-index 98ca9ce8f999..60304531bfbe 100644
---- a/pkgs/shells/zsh/antibody/default.nix
-+++ b/pkgs/shells/zsh/antibody/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoPackage rec {
-   name = "antibody-${version}";
--  version = "3.5.1";
-+  version = "3.6.1";
-   rev = "v${version}";
--  
-+
-   goPackagePath = "github.com/getantibody/antibody";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner  = "getantibody";
-     repo   = "antibody";
--    sha256 = "0bqq59vnnm80jiqlhn7wfyzj96nkv8k9zp8i4sgcj8gvk1zq2lbc";
-+    sha256 = "1xlaf3440hs1ffa23ja0fc185sj0rxjv0808ib8li3rq2qfkd0k8";
-   };
- 
-   goDeps = ./deps.nix;
+:fireworks: Yay!
