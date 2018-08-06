@@ -1,22 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/activation: Identifies the snippet that failed
-Date: Mon, 06 Aug 2018 01:26:05 +0000
-Message-ID: <44526.c410564721@nixpkgs.nixlore.dev>
+Date: Mon, 06 Aug 2018 01:53:01 +0000
+Message-ID: <44526.c410567512@nixpkgs.nixlore.dev>
 In-Reply-To: <44526@nixpkgs.nixlore.dev>
 References: <44526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44526#issuecomment-410564721
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44526#issuecomment-410567512
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternate suggestion for the output-to-snippet mapping: Prepend the snippet name to every message:
+> Prepend the snippet name to every message
 
-```
-activating the configuration...
-[etc] setting up /etc...
-[foophase] Hello there
-setting up tmpfiles
-```
+Unless I'm mistaken, this is *hard* to do right within bash. One of the issue is the way stdin and stderr will be interleaved, without guarantee about there being a newline! Though I must say, it would look fine if it was implemented that way.
