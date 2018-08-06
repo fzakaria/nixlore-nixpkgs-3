@@ -1,19 +1,34 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "tgharib" <tgharib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: fix darwin build on hydra
-Date: Mon, 06 Aug 2018 03:21:18 +0000
-Message-ID: <44181.c410578137@nixpkgs.nixlore.dev>
-In-Reply-To: <44181@nixpkgs.nixlore.dev>
-References: <44181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xtrigger: init at v0.002
+Date: Mon, 06 Aug 2018 03:27:47 +0000
+Message-ID: <44532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44181#issuecomment-410578137
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44532
+X-GitHub-Login: tgharib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch Added comments.
+###### Motivation for this change
 
-> Ah, I mean some test that runs a simple build with bazel to check if it actually runs, not just builds.
+Added xtrigger window-monitor to nixpkgs.
 
-We already do that by building and running the example tests: https://github.com/NixOS/nixpkgs/blob/4c45016c29ef79afde4e0b34adb94495cc1ca292/pkgs/development/tools/build-managers/bazel/default.nix#L142
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44532
+base-commit: 4c45016c29ef79afde4e0b34adb94495cc1ca292
