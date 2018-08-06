@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: 8.1 -> 8.1.1
-Date: Mon, 06 Aug 2018 19:06:20 +0000
-Message-ID: <44564.c410818946@nixpkgs.nixlore.dev>
-In-Reply-To: <44564@nixpkgs.nixlore.dev>
-References: <44564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/certmgr: init
+Date: Mon, 06 Aug 2018 19:07:15 +0000
+Message-ID: <44556.rc207997868@nixpkgs.nixlore.dev>
+In-Reply-To: <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
+References: <44556@nixpkgs.nixlore.dev> <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44564#issuecomment-410818946
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r207997868
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44564&attempt_id=8ad2f9cb-e2e7-41d7-be81-e92daca4a5a1)
+> diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +              O = "Example Organization";
+> +              C = "USA";
+> +            };
+> +          };
+> +        };
+> +      }
+> +      '';
+> +      type = with types; (attrsOf (submodule ({ ... }: {
 
-Attempted: gdb
+Can be just
+```nix
+type = with types; attrsOf (submodule {
+```
 
-Partial log (click to expand)
-```
-shrinking /nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1/bin/gdbserver
-shrinking /nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1/bin/gdb
-shrinking /nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1/lib/libinproctrace.so
-gzipping man pages under /nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1/share/man/
-strip is /nix/store/c28vjca15lhdf3ir9skykv2d95fhqjxl-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1/lib  /nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1/bin
-patching script interpreter paths in /nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1
-/nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1/bin/gcore: interpreter directive changed from "/bin/sh" to "/nix/store/p65fmkm7r8m1vrjfdlbfz57fycvfr6si-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1...
-/nix/store/1685s57w50yl6wlszw26n76qp0f7hxrz-gdb-8.1.1
-```
+And therefore remove 2 parens at the end of this section.
+
+And it might work well to use `attrsOf (either path (submodule {` here instead, this would be able to replace `impSpecs` (so this should probably be renamed to just `specs` then).
