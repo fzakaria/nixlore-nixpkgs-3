@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document policy on `config` options
-Date: Fri, 20 Jul 2018 07:30:55 +0000
-Message-ID: <12596.closed.1532071855@nixpkgs.nixlore.dev>
-In-Reply-To: <12596@nixpkgs.nixlore.dev>
-References: <12596@nixpkgs.nixlore.dev>
+Subject: Re: Gnome mouse settings dont affect trackpad speed
+Date: Mon, 06 Aug 2018 23:10:45 +0000
+Message-ID: <12758.c410881212@nixpkgs.nixlore.dev>
+In-Reply-To: <12758@nixpkgs.nixlore.dev>
+References: <12758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12596
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12758#issuecomment-410881212
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems to work now. Possibly thanks to libinput being used.
