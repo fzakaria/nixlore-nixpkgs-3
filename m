@@ -1,20 +1,19 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Investigate using upstream desktop session files
-Date: Sun, 05 Aug 2018 08:38:18 +0000
-Message-ID: <39871.c410505003@nixpkgs.nixlore.dev>
+Date: Mon, 06 Aug 2018 09:58:57 +0000
+Message-ID: <39871.c410655127@nixpkgs.nixlore.dev>
 In-Reply-To: <39871@nixpkgs.nixlore.dev>
 References: <39871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39871#issuecomment-410505003
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39871#issuecomment-410655127
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, nice, that's much cleaner. I'll rebase and get rid of the `GDM_WAYLAND_DIR` stuff and open a PR. Guess it's still a work in progress since `sessionPath` isn't being loaded due to the `xsessionWrapper` not being run:
-- We could patch gdm to run the wrapper for wayland-sessions too, not super happy about it, but might be good as it makes gdm act more like sddm and lightdm.
-- Or we could move `sessionCommands` into `/etc/profile` checking for eg. `XDG_SESSION_TYPE`, but that seems really ugly.
-- Move more stuff into pam/systemd, which is probably best.
+I would not call the `xsessionWrapper` particularly elegant solution either. I would like to use the `Xsession` provided by GDM in the end.
 
-I'm also thinking that it might be better to patch `gnome-session` to look for its own schema in the proper place, should be more robust.
+I guess upstream does not really a way to run different commands per session other than switching on `XDG_CURRENT_DESKTOP` environment variable.
+
+For what is worth, `sessionPath` might actually make sense outside of `GNOME` (e.g. for elementary), so moving it to `/etc/profile` should work. As for `sessionCommands`, I would just add a comment it is not supported for sessions created from `extraSessionFilePackages`.
