@@ -1,56 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "borisbabic" <borisbabic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asana: 0.7.0 -> 0.7.1
-Date: Mon, 06 Aug 2018 17:48:28 +0000
-Message-ID: <44561.patch.ca8e16717591@nixpkgs.nixlore.dev>
-In-Reply-To: <44561@nixpkgs.nixlore.dev>
-References: <44561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.browser-cookie3: init at 0.6.4
+Date: Mon, 06 Aug 2018 17:49:44 +0000
+Message-ID: <44562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44561/commits/ca8e1671759119d7d852ad325d2a93d043fe0f11
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44562
+X-GitHub-Login: borisbabic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixed the package build from
-https://hydra.nixos.org/build/78900949.
+###### Motivation for this change
+Add package
 
-`requests_oauthlib` seems to work fine at version 1.0 with `asana`, so
-rather than creating our own override for `asana` it's fine to use 1.0
-and patch `setup.py`.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/asana/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
-index 2fbe4932beda..19140925595b 100644
---- a/pkgs/development/python-modules/asana/default.nix
-+++ b/pkgs/development/python-modules/asana/default.nix
-@@ -4,22 +4,21 @@
- 
- buildPythonPackage rec {
-   pname = "asana";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "asana";
-     repo = "python-asana";
-     rev = "v${version}";
--    sha256 = "0786y3wxqxxhsb0kkpx4bfzif3dhvv3dmm6vnq58iyj94862kpxf";
-+    sha256 = "0vmpy4j1n54gkkg0l8bhw0xf4yby5kqzxnsv07cjc2w38snj5vy1";
-   };
- 
-   checkInputs = [ pytest responses ];
-   propagatedBuildInputs = [ requests requests_oauthlib six ];
- 
--  patchPhase = ''
--    echo > requirements.txt
--    sed -i "s/requests~=2.9.1/requests >=2.9.1/" setup.py
--    sed -i "s/requests_oauthlib~=0.6.1/requests_oauthlib >=0.6.1/" setup.py
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "requests_oauthlib >= 0.8.0, == 0.8.*" "requests_oauthlib>=0.8.0<2.0"
-   '';
- 
-   checkPhase = ''
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44562
+base-commit: a85d324503d8212cc4ead5f72613664585f85522
