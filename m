@@ -1,10 +1,12 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Fixes mentions of mention-bot.
-Date: Mon, 06 Aug 2018 00:23:56 +0000
-Message-ID: <44528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Fixes mentions of mention-bot.
+Date: Mon, 06 Aug 2018 00:23:57 +0000
+Message-ID: <44528.patch.e97112bdc3ed@nixpkgs.nixlore.dev>
+In-Reply-To: <44528@nixpkgs.nixlore.dev>
+References: <44528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44528/commits/e97112bdc3ed8c740d1dee60fbf6288bebfc7a1e
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +16,35 @@ Its last mention was on 2017-09-25. Close to a year.
 
 The CODEOWNERS feature of github, though, fills in the gap in a more
 appropriate manner (IMHO).
-
-*I have let `make` auto-format only the parts I changed*
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- ⬜ Tested execution of all binary files (usually in `./result/bin/`)
-- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/reviewing-contributions.xml | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44528
-base-commit: 9748d7c60ba4fd94a5be3d2c5783608e65baea95
+diff --git a/doc/reviewing-contributions.xml b/doc/reviewing-contributions.xml
+index 673ff92d2c8a..88bb1efdfd3c 100644
+--- a/doc/reviewing-contributions.xml
++++ b/doc/reviewing-contributions.xml
+@@ -103,8 +103,9 @@
+     <itemizedlist>
+      <listitem>
+       <para>
+-       mention-bot usually notifies GitHub users based on the submitted changes,
+-       but it can happen that it misses some of the package maintainers.
++       <link xlink:href="https://help.github.com/articles/about-codeowners/">CODEOWNERS</link>
++       will make GitHub notify users based on the submitted changes, but it can
++       happen that it misses some of the package maintainers.
+       </para>
+      </listitem>
+     </itemizedlist>
+@@ -376,8 +377,9 @@ $ nix-shell -p nox --run "nox-review -k pr PRNUMBER"
+     <itemizedlist>
+      <listitem>
+       <para>
+-       Mention-bot notify GitHub users based on the submitted changes, but it
+-       can happen that it miss some of the package maintainers.
++       <link xlink:href="https://help.github.com/articles/about-codeowners/">CODEOWNERS</link>
++       will make GitHub notify users based on the submitted changes, but it can
++       happen that it misses some of the package maintainers.
+       </para>
+      </listitem>
+     </itemizedlist>
