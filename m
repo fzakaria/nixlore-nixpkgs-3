@@ -1,55 +1,83 @@
 From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_testing_bcachefs: 4.15.2018.04.14 -> 4.16.2018.08.03
-Date: Mon, 06 Aug 2018 03:42:40 +0000
-Message-ID: <44533.patch.d043a30d62ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bcachefs-tools: 2018-04-10 -> 2018-07-21
+Date: Mon, 06 Aug 2018 03:42:41 +0000
+Message-ID: <44533.patch.2d82b2625f56@nixpkgs.nixlore.dev>
 In-Reply-To: <44533@nixpkgs.nixlore.dev>
 References: <44533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44533/commits/d043a30d62ad60bc7a1eb3d0f750a5b9c2d98936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44533/commits/2d82b2625f56f7794c3aff53f774bcbe9354b7a9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/kernel/linux-testing-bcachefs.nix   | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ .../filesystems/bcachefs-tools/Makefile.patch | 13 ------------
+ .../filesystems/bcachefs-tools/default.nix    | 21 +++++++++++--------
+ 2 files changed, 12 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 1366a11b573c..1fb9866f4e95 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,22 +1,21 @@
- { stdenv, buildPackages, hostPlatform, fetchgit, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch b/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
+deleted file mode 100644
+index 812f9954cf20..000000000000
+--- a/pkgs/tools/filesystems/bcachefs-tools/Makefile.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Makefile b/Makefile
+-index af7a206..553ac70 100644
+---- a/Makefile
+-+++ b/Makefile
+-@@ -47,7 +47,7 @@ ifeq ($(PREFIX),/usr)
+- 	INITRAMFS_DIR=$(PREFIX)/share/initramfs-tools
+- else
+- 	ROOT_SBINDIR=$(PREFIX)/sbin
+--	INITRAMFS_DIR=/etc/initramfs-tools
+-+	INITRAMFS_DIR=$(PREFIX)/etc/initramfs-tools
+- endif
+- 
+- .PHONY: all
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index 1fafe7412d87..b919d5808756 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -1,27 +1,30 @@
+-{ stdenv, fetchgit, pkgconfig, attr, libuuid, libscrypt, libsodium
+-, keyutils, liburcu, zlib, libaio, zstd }:
++{ stdenv, fetchgit, pkgconfig, attr, libuuid, libscrypt, libsodium, keyutils
++, liburcu, zlib, libaio, zstd, lz4 }:
  
- buildLinux (args // rec {
--  version = "4.15.2018.04.14";
--  modDirVersion = "4.15.0";
--  extraMeta.branch = "master";
--  extraMeta.maintainers = [ stdenv.lib.maintainers.davidak stdenv.lib.maintainers.chiiruno ];
-+  version = "4.16.2018.08.03";
-+  modDirVersion = "4.16.0";
+ stdenv.mkDerivation rec {
+-  name = "bcachefs-tools-unstable-2018-04-10";
++  name = "bcachefs-tools-unstable-2018-07-21";
  
    src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs.git";
--    rev = "3b7c824e9330a640312fce1b04537c684c1d602c";
--    sha256 = "1l5ib28qkhrxggn6zj9b2839543anbxk2ip75yizgzlv9vr5m4pk";
-+    rev = "e7a00a52b57336c04d1043c6fa0a67a7c8301cfb";
-+    sha256 = "1a0kvpazvvh0rfb9hkyr4zw55ndh060j95fvhf2aaaj9qyc7p7wp";
+     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
+-    rev = "c598d91dcb0c7e95abdacb2711898ae14ab52ca1";
+-    sha256 = "1mglw6p1145nryn8babkg2hj778kqa0vrzjbdp9kxjlyb3fksmff";
++    rev = "cecf7e05e151499a3e96dc05f97f37c14162e94b";
++    sha256 = "18vmyrjwza1iv0apkykbqsnnic5lrqlwfsrj85pgrpwzii36i8i0";
    };
  
--  extraConfig = ''
--    BCACHEFS_FS m
--  '';
-+  extraConfig = "BCACHEFS_FS m";
+   enableParallelBuilding = true;
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ attr libuuid libscrypt libsodium keyutils liburcu zlib libaio zstd ];
+-  patches = [ ./Makefile.patch ];
+-
++  buildInputs = [ attr libuuid libscrypt libsodium keyutils liburcu zlib libaio zstd lz4 ];
+   installFlags = [ "PREFIX=$(out)" ];
++  
++  preInstall = ''
++    sed -i \
++      "s,INITRAMFS_DIR=/etc/initramfs-tools,INITRAMFS_DIR=$out/etc/initramfs-tools,g" Makefile
++  '';
  
--  # Should the testing kernels ever be built on Hydra?
--  extraMeta.hydraPlatforms = [];
-+  extraMeta = {
-+    branch = "master";
-+    hydraPlatforms = []; # Should the testing kernels ever be built on Hydra?
-+    maintainers = with stdenv.lib.maintainers; [ davidak chiiruno ];
-+  };
- 
- } // (args.argsOverride or {}))
+   meta = with stdenv.lib; {
+     description = "Tool for managing bcachefs filesystems";
+     homepage = https://bcachefs.org/;
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ davidak chiiruno];
++    maintainers = with maintainers; [ davidak chiiruno ];
+     platforms = platforms.linux;
+   };
+ }
