@@ -1,26 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] check-meta.nix: implement `config.permittedUnfreePackages`
-Date: Mon, 06 Aug 2018 15:21:15 +0000
-Message-ID: <44518.c410745587@nixpkgs.nixlore.dev>
-In-Reply-To: <44518@nixpkgs.nixlore.dev>
-References: <44518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] eureka-editor: Init at 1.21
+Date: Mon, 06 Aug 2018 15:21:58 +0000
+Message-ID: <44171.c410745848@nixpkgs.nixlore.dev>
+In-Reply-To: <44171@nixpkgs.nixlore.dev>
+References: <44171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44518#issuecomment-410745587
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44171#issuecomment-410745848
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can do this via allowUnfreePredicate right now:
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44171&attempt_id=74bfe5f2-33b3-4cfd-96b0-9570ee0a9d59)
 
+Attempted: eureka-editor
+
+Partial log (click to expand)
 ```
-let permittedUnfreePackages = [ ... ];
-in {
-  allowUnfreePredicate = pkg: builtins.elem pkg permittedUnfreePackages;
-}
+typedef struct Sector  *SPtr;
+        ^~~~~~
+        class
+src/main.cc:55:10: fatal error: 'OSXCalls.h' file not found
+#include "OSXCalls.h"
+         ^~~~~~~~~~~~
+5 warnings and 1 error generated.
+make: *** [Makefile:120: obj_linux/main.o] Error 1
+builder for '/nix/store/5b36601j7jra216spzlcbz89zrl9j6qr-eureka-editor-1.21.drv' failed with exit code 2
+error: build of '/nix/store/5b36601j7jra216spzlcbz89zrl9j6qr-eureka-editor-1.21.drv' failed
 ```
-
-I dunno if it's worth doing here. I guess for consistency with insecure packages it does make sense.
-
-I also still have open https://github.com/NixOS/nixpkgs/pull/43672 to try to standardize these config options a bit. I still haven't figured out how to fix the eval error yet though.
