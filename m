@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir: 1.7.0 -> 1.7.2
-Date: Mon, 06 Aug 2018 20:46:22 +0000
-Message-ID: <44534.c410847624@nixpkgs.nixlore.dev>
-In-Reply-To: <44534@nixpkgs.nixlore.dev>
-References: <44534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscrabble: init at unstable-2019-03-11
+Date: Mon, 06 Aug 2018 20:52:18 +0000
+Message-ID: <44505.rc208025655@nixpkgs.nixlore.dev>
+In-Reply-To: <44505.rc207748391@nixpkgs.nixlore.dev>
+References: <44505@nixpkgs.nixlore.dev> <44505.rc207748391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44534#issuecomment-410847624
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44505#discussion_r208025655
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44534&attempt_id=ad9e066c-0423-4dd4-bffc-3ba0f7177b97)
+> diff --git a/pkgs/games/gscrabble/default.nix b/pkgs/games/gscrabble/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  makeWrapperArgs = "--prefix PYTHONPATH : $out/share/GScrabble/modules";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A crossword puzzle game";
+> +    homepage = https://github.com/RaaH/gscrabble/;
+> +    license = licenses.gpl2;
+> +    platforms = platforms.linux;
+> +    maintainers = [ maintainers.ciil ];
 
-Attempted: elixir
-
-Partial log (click to expand)
-```
- CXX    aarch64-unknown-linux-gnu/wxe_impl.o
- CXX    aarch64-unknown-linux-gnu/wxe_helpers.o
- CXX    aarch64-unknown-linux-gnu/wxe_callback_impl.o
- CXX    aarch64-unknown-linux-gnu/wxe_return.o
- CXX    aarch64-unknown-linux-gnu/wxe_gl.o
- CXX    aarch64-unknown-linux-gnu/wxe_funcs.o
-building of '/nix/store/k93s0zpgkzvdviwa9g0457sg148jjl9y-erlang-19.3.6.6.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/cdfvqp3hlbh5g4pzh5wzrr2vc1cs9gp0-rebar-2.5.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/dby33r0yd6p63fxlp0w3s2kr25y7shcj-elixir-1.6.5.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/dby33r0yd6p63fxlp0w3s2kr25y7shcj-elixir-1.6.5.drv' failed
-```
+yes it's a wip i had already fix that in my tree since yesterday. The question was about to restore the gnome-icon-theme-symbolic , and yes it's a copy paste from the gshogi. I should admit a lot of suggestion here, and i've to split the theme in another bug to have answer about revert of this. Thanks for review.
