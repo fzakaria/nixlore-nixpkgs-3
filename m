@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: dont inconditionnally include glibc
-Date: Mon, 06 Aug 2018 09:24:16 +0000
-Message-ID: <44538.c410645462@nixpkgs.nixlore.dev>
-In-Reply-To: <44538@nixpkgs.nixlore.dev>
-References: <44538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Make python{2,3} version explicit
+Date: Mon, 06 Aug 2018 09:33:56 +0000
+Message-ID: <44446.c410648101@nixpkgs.nixlore.dev>
+In-Reply-To: <44446@nixpkgs.nixlore.dev>
+References: <44446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44538#issuecomment-410645462
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44446#issuecomment-410648101
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems to be it. Swapping the default to true at https://github.com/NixOS/nixpkgs/blob/6820e2f0dd16104961d6fc7e8e38846807159c4e/pkgs/development/libraries/glibc/common.nix#L30 fixes it (still compiling though)
+@dotlambda Ok, I removed the bluez commit.
