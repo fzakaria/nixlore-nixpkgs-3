@@ -1,21 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
-Date: Mon, 06 Aug 2018 04:16:15 +0000
-Message-ID: <44292.r143448171@nixpkgs.nixlore.dev>
-In-Reply-To: <44292@nixpkgs.nixlore.dev>
-References: <44292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tengine: init init at v2.2.2
+Date: Mon, 06 Aug 2018 06:16:08 +0000
+Message-ID: <44146.rc207782628@nixpkgs.nixlore.dev>
+In-Reply-To: <44146.rc207749510@nixpkgs.nixlore.dev>
+References: <44146@nixpkgs.nixlore.dev> <44146.rc207749510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#pullrequestreview-143448171
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44146#discussion_r207782628
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/http/tengine/default.nix b/pkgs/servers/http/tengine/default.nix
+> @@ -0,0 +1,82 @@
+> +{ stdenv, fetchurl, openssl, zlib, pcre, libxml2, libxslt
+> +, gd, geoip
+> +, withDebug ? false
+> +, withMail ? false
+> +, withIPv6 ? false
 
-This all seems nice to me, thanks for writing this :+1: 
-
-Can you use `git rebase -i` and squash the commits into the first one and change the commit message to something like "vscode-extensions: blah"?
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Ok, fixed.
