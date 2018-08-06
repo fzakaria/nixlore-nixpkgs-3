@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AgdaStdlib: 0.15 -> 0.16
-Date: Mon, 06 Aug 2018 15:08:33 +0000
-Message-ID: <44550.c410741252@nixpkgs.nixlore.dev>
-In-Reply-To: <44550@nixpkgs.nixlore.dev>
-References: <44550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimagekit: init at 20180727
+Date: Mon, 06 Aug 2018 15:14:57 +0000
+Message-ID: <44520.c410743501@nixpkgs.nixlore.dev>
+In-Reply-To: <44520@nixpkgs.nixlore.dev>
+References: <44520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44550#issuecomment-410741252
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44520#issuecomment-410743501
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44550&attempt_id=23b5f5ac-144b-41c5-b74c-373932f417ed)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: AgdaStdlib, categories, pretty
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Thanks! I will definitely make use of this in nix-bundle.
