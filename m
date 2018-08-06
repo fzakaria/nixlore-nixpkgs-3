@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] AgdaStdlib: 0.15 -> 0.16
-Date: Mon, 06 Aug 2018 15:07:12 +0000
-Message-ID: <44550.c410740787@nixpkgs.nixlore.dev>
+Date: Mon, 06 Aug 2018 15:08:33 +0000
+Message-ID: <44550.c410741252@nixpkgs.nixlore.dev>
 In-Reply-To: <44550@nixpkgs.nixlore.dev>
 References: <44550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44550#issuecomment-410740787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44550#issuecomment-410741252
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44550&attempt_id=1cac4b06-be7f-4c03-81ff-182b84e12bf7)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44550&attempt_id=23b5f5ac-144b-41c5-b74c-373932f417ed)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: AgdaStdlib, categories, pretty
+The following builds were skipped because they don't evaluate on aarch64-linux: AgdaStdlib, categories, pretty
 
 Partial log (click to expand)
 ```
