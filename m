@@ -1,38 +1,46 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add gnome wayland support
-Date: Mon, 06 Aug 2018 12:54:42 +0000
-Message-ID: <44497.c410698079@nixpkgs.nixlore.dev>
-In-Reply-To: <44497@nixpkgs.nixlore.dev>
-References: <44497@nixpkgs.nixlore.dev>
+Subject: Re: depending on derivation (built with Meson): derivation not added to PKG_CONFIG_PATH; derivation's own PKG_CONFIG_PATH not inherited
+Date: Mon, 06 Aug 2018 13:18:40 +0000
+Message-ID: <44515.c410704855@nixpkgs.nixlore.dev>
+In-Reply-To: <44515@nixpkgs.nixlore.dev>
+References: <44515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44497#issuecomment-410698079
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44515#issuecomment-410704855
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any idea how to get the `graphical-session.target` running?
+Thanks.
+propagatedBuildInputs does not seem to work as expected.
 
-Not sure. These might be relevant:
+1. implemented in nonlibc [here](https://github.com/siriobalmelli/nonlibc/blob/a69f9cc54ed2e0f2f9ce6ba4f92a324a5704f6ca/default.nix#L39)
 
-* https://gitlab.gnome.org/GNOME/gdm/issues/396
-* https://gitlab.gnome.org/GNOME/rygel/issues/106
+1. added to propagatedBuildInputs in xdpacket [here](https://github.com/siriobalmelli/xdpacket/blob/6181432e84b0a29b7337acb1baa545e5c5993bc6/default.nix#L46)
 
-The following presentation looks extra interesting.
+## results
 
-https://lists.freedesktop.org/archives/systemd-devel/2018-June/040952.html
+1. from a `nix-shell -I ~` in xdpacket:
 
-> True, there's not really any reason to switch on XDG_CURRENT_SESSION, users probably want functional software if they happen to currently run something else than Gnome.
+```bash
+[nix-shell:~/xdpacket]$ pkg-config --modversion nonlibc
+0.2.4
 
-For GNOME Flashback and Elementary, I have changed it to https://github.com/jtojnar/nixpkgs/commit/b5b2d8d92ec95c30068457108421ac5f31c841c1 but removal of the condition might make sense too.
+[nix-shell:~/xdpacket]$ pkg-config --modversion liburcu
+Package liburcu was not found in the pkg-config search path.
+Perhaps you should add the directory containing `liburcu.pc'
+to the PKG_CONFIG_PATH environment variable
+No package 'liburcu' found
 
-> I'm not opposed to that. It should be noted that `sessionCommands` are currently sourced for X sessions from extraSessionFilePackages, due to the `xsessionWrapper`.
+[nix-shell:~/xdpacket]$
+```
 
-Right. I would actually expect most of the things in the `xsessionWrapper` to be in the `xsession` instead. After all, upstream sessions should be launching most of these themselves, there should only be the Xorg things, see `${gnome3.gdm}/etc/gdm/Xsession`.
+1. from a `nix-shell` in nonlibc:
 
-> So people might end up «upgrading» to wayland without any warning which could be jarring.
+```bash
+[nix-shell:~/nonlibc]$ pkg-config --modversion liburcu
+0.10.1
 
-I would not worry about that. If the Wayland session fails to start for some reason, `gnome-xorg` will be selected automatically.
-
-Actually, I am not sure GDM even respects default DE nixos option. I think it uses the user’s last selected one.
+[nix-shell:~/nonlibc]$ 
+```
