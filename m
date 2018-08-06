@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimNox: drop
-Date: Mon, 06 Aug 2018 19:58:11 +0000
-Message-ID: <44569.c410834094@nixpkgs.nixlore.dev>
-In-Reply-To: <44569@nixpkgs.nixlore.dev>
-References: <44569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/certmgr: init
+Date: Mon, 06 Aug 2018 19:58:36 +0000
+Message-ID: <44556.rc208011113@nixpkgs.nixlore.dev>
+In-Reply-To: <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
+References: <44556@nixpkgs.nixlore.dev> <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44569#issuecomment-410834094
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r208011113
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44569&attempt_id=94f349de-2c36-4d57-a40f-1bdc2323a80e)
+> diff --git a/nixos/tests/certmgr.nix b/nixos/tests/certmgr.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +              L = "San Francisco";
+> +              O = "Example, LLC";
+> +              ST = "CA";
+> +            }
+> +          ];
+> +        };
+> +        service = "nginx";
+> +      };
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: ezquake
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+This whole file could need a big nice `let in` at the start to declare everything and make the code much more readable, so many brackets right now!
