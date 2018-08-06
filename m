@@ -1,19 +1,29 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Fix gi vte haskell pkg
-Date: Mon, 06 Aug 2018 08:35:45 +0000
-Message-ID: <44529.c410631469@nixpkgs.nixlore.dev>
-In-Reply-To: <44529@nixpkgs.nixlore.dev>
-References: <44529@nixpkgs.nixlore.dev>
+Subject: Plasma5 Present windows feature is broken
+Date: Mon, 06 Aug 2018 08:45:17 +0000
+Message-ID: <44542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44529#issuecomment-410631469
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44542
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @peti, thanks for taking a look at this PR.
+## Issue description
+The Present Windows feature does not work at all (the shortcuts (Control-F9, Control-F10) do not result in any visible action). 
 
-I did see the note at the top of `hackage-packages.nix`, but I didn't see any instructions on how to change the contents of the `hackage-packages.nix` file.  I'm guessing that I need to edit some other file that is used to generate the `hackage-packages.nix`.  I need to make sure the `gi-vte` package uses the `vte` system library from Gnome 3.
+### Steps to reproduce
+I'd expect just installing Plasma5, since I didn't do anything special.
 
-However, I couldn't figure out which file I actually need to edit.  Could you point me in the right direction?  Or even link me to some documentation that explains the process of editing the Haskell stuff?
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.55, NixOS, 18.03.git.d0c868e (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44542
