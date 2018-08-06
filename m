@@ -1,98 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python-language-server: add providers option
-Date: Mon, 06 Aug 2018 19:15:00 +0000
-Message-ID: <44567.patch.5b2ff6954495@nixpkgs.nixlore.dev>
-In-Reply-To: <44567@nixpkgs.nixlore.dev>
-References: <44567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 8.1 -> 8.1.1
+Date: Mon, 06 Aug 2018 19:15:22 +0000
+Message-ID: <44564.c410821710@nixpkgs.nixlore.dev>
+In-Reply-To: <44564@nixpkgs.nixlore.dev>
+References: <44564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44567/commits/5b2ff695449519ed6bb31736d8a48ab132f6a0d9
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44564#issuecomment-410821710
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding all of the extra dependencies isn't always desirable and
-overriding a bunch of inputs is a bit cumbersome and brittle.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44564&attempt_id=1cfb73c5-04d5-48a8-b255-f71691896447)
 
-eg.
+Attempted: gdb
 
-python-language-server.override { providers = ["rope"]; }
----
- .../python-language-server/default.nix        | 41 +++++++++++++------
- 1 file changed, 28 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
-index a25424f7f220..800c9eba2abb 100644
---- a/pkgs/development/python-modules/python-language-server/default.nix
-+++ b/pkgs/development/python-modules/python-language-server/default.nix
-@@ -1,18 +1,23 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, isPy27
-+{ stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder, isPy27
- , configparser, futures, future, jedi, pluggy
- , pytest, mock, pytestcov, coverage
--# The following packages are optional and
--# can be overwritten with null as your liking.
--# This also requires to disable tests.
--, rope ? null
-+, # Allow building a limited set of providers, e.g. ["pycodestyle"].
-+  providers ? ["*"]
-+  # The following packages are optional and
-+  # can be overwritten with null as your liking.
-+, autopep8 ? null
- , mccabe ? null
--, pyflakes ? null
- , pycodestyle ? null
--, autopep8 ? null
--, yapf ? null
- , pydocstyle ? null
-+, pyflakes ? null
-+, rope ? null
-+, yapf ? null
- }:
- 
-+let
-+  withProvider = p: builtins.elem "*" providers || builtins.elem p providers;
-+in
-+
- buildPythonPackage rec {
-   pname = "python-language-server";
-   version = "0.19.0";
-@@ -24,22 +29,32 @@ buildPythonPackage rec {
-     sha256 = "0glnhnjmsnnh1vs73n9dglknfkhcgp03nkjbpz0phh1jlqrkrwm6";
-   };
- 
-+  # The tests require all the providers, disable otherwise.
-+  doCheck = providers == ["*"];
-+
-   checkInputs = [
-     pytest mock pytestcov coverage
-     # rope is technically a dependency, but we don't add it by default since we
-     # already have jedi, which is the preferred option
-     rope
-   ];
-+
-   checkPhase = ''
-     HOME=$TEMPDIR pytest
-   '';
- 
--  propagatedBuildInputs = [
--    jedi pluggy mccabe pyflakes pycodestyle yapf pydocstyle future autopep8
--  ] ++ lib.optional (isPy27) [ configparser ]
--    ++ lib.optional (pythonOlder "3.2") [ futures ];
-+  propagatedBuildInputs = [ jedi pluggy future ]
-+    ++ stdenv.lib.optional (withProvider "autopep8") autopep8
-+    ++ stdenv.lib.optional (withProvider "mccabe") mccabe
-+    ++ stdenv.lib.optional (withProvider "pycodestyle") pycodestyle
-+    ++ stdenv.lib.optional (withProvider "pydocstyle") pydocstyle
-+    ++ stdenv.lib.optional (withProvider "pyflakes") pyflakes
-+    ++ stdenv.lib.optional (withProvider "rope") rope
-+    ++ stdenv.lib.optional (withProvider "yapf") yapf
-+    ++ stdenv.lib.optional isPy27 configparser
-+    ++ stdenv.lib.optional (pythonOlder "3.2") futures;
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     homepage = https://github.com/palantir/python-language-server;
-     description = "An implementation of the Language Server Protocol for Python";
-     license = licenses.mit;
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/3h8803967yshhwa4ldhj6w2cgwimcz2q-libtool-2.4.6.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/q4rsxgjqhn90l9zprxafwf2yrb3gwc93-hook.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/p2pmxx6zlkm293dlivk87syjywq6a4my-flex-2.6.4.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/gprs3gk48pmrdk7rmmrpvy69wyhqmbac-bootstrap_cmds-dev-tools-7.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/lwmg4isvqp696jm54axqdgv5s87nd6gp-xnu-osx-10.11.6.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/nhwqhlkmsxmc6incn6p6gpmrc9rpmrin-IOKit-osx-10.11.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/wxdqr9k1f1a5kkgbjnrn9af5b20fziq3-configd-osx-10.8.5.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/0klxzf67dqb0a6c65b2wp39zr4v4qa69-python-2.7.15.drv': 15 dependencies couldn't be built
+cannot build derivation '/nix/store/nkcsdbjp6pxw46zmyqcfbd6xki64skmf-gdb-8.1.1.drv': 13 dependencies couldn't be built
+error: build of '/nix/store/nkcsdbjp6pxw46zmyqcfbd6xki64skmf-gdb-8.1.1.drv' failed
+```
