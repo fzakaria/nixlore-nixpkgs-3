@@ -1,31 +1,15 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] always compile libc withLinuxHeader
-Date: Mon, 06 Aug 2018 07:08:06 +0000
-Message-ID: <44538.patch.3019726851de@nixpkgs.nixlore.dev>
-In-Reply-To: <44538@nixpkgs.nixlore.dev>
-References: <44538@nixpkgs.nixlore.dev>
+Subject: Re: tensorflow-tensorboard doesn't build with Python 3
+Date: Mon, 06 Aug 2018 07:11:45 +0000
+Message-ID: <44535.c410610385@nixpkgs.nixlore.dev>
+In-Reply-To: <44535@nixpkgs.nixlore.dev>
+References: <44535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44538/commits/3019726851de2881a6e424ca338caff115328c53
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44535#issuecomment-410610385
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glibc/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 8b4a213aae05..64d15d5191c8 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -27,7 +27,7 @@
- }:
- 
- { name
--, withLinuxHeaders ? false
-+, withLinuxHeaders ? true
- , profilingLibraries ? false
- , installLocales ? false
- , withGd ? false
+See https://github.com/NixOS/nixpkgs/issues/39588. However, you might want to try it with #42783 applied.
