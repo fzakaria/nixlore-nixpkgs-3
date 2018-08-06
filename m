@@ -1,22 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir: 1.7.0 -> 1.7.2
-Date: Mon, 06 Aug 2018 17:03:16 +0000
-Message-ID: <44534.c410778257@nixpkgs.nixlore.dev>
-In-Reply-To: <44534@nixpkgs.nixlore.dev>
-References: <44534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscrabble: init at unstable-2019-03-11
+Date: Mon, 06 Aug 2018 17:14:18 +0000
+Message-ID: <44505.rc207966095@nixpkgs.nixlore.dev>
+In-Reply-To: <44505.rc207748391@nixpkgs.nixlore.dev>
+References: <44505@nixpkgs.nixlore.dev> <44505.rc207748391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44534#issuecomment-410778257
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44505#discussion_r207966095
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44534&attempt_id=7f87b06b-25e0-4f32-8ff6-5aa1c182309d)
+> diff --git a/pkgs/games/gscrabble/default.nix b/pkgs/games/gscrabble/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  makeWrapperArgs = "--prefix PYTHONPATH : $out/share/GScrabble/modules";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A crossword puzzle game";
+> +    homepage = https://github.com/RaaH/gscrabble/;
+> +    license = licenses.gpl2;
+> +    platforms = platforms.linux;
+> +    maintainers = [ maintainers.ciil ];
 
-Attempted: beam.packages.erlang.elixir_1_7
-
-Partial log (click to expand)
-```
-/nix/store/ldbk6dmsg6z7qcxn8hni1vr34skbfjnq-elixir-1.7.2
-```
+Anyway, are you willing to maintain this?
