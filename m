@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Hylafaxplus
-Date: Mon, 06 Aug 2018 10:23:08 +0000
-Message-ID: <44496.rc207842199@nixpkgs.nixlore.dev>
-In-Reply-To: <44496.rc207738709@nixpkgs.nixlore.dev>
-References: <44496@nixpkgs.nixlore.dev> <44496.rc207738709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Staging next
+Date: Mon, 06 Aug 2018 10:24:19 +0000
+Message-ID: <44447.c410662680@nixpkgs.nixlore.dev>
+In-Reply-To: <44447@nixpkgs.nixlore.dev>
+References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44496#discussion_r207842199
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-410662680
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hylafax/options.nix b/nixos/modules/services/networking/hylafax/options.nix
-> @@ -0,0 +1,364 @@
-> [...]
-> +      example = "00";
-> +      description =
-> +        ''International prefix for server and all modems.'';
-> +    };
-> +
-> +    package = mkOption {
-> +      type = package;
-> +      default = pkgs.hylafaxplus;
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44447&attempt_id=2ee7b9c6-a452-4a25-bb25-c07e4ff36363)
 
-I would add it, when there are other alternatives to hylafaxplus available in nixpkgs. Otherwise overriding the package with an overlay should be sufficient.
+Attempted: darwin.objc4, file, glib, libuv
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: hydra, mesa_drivers, paprefs, pulseaudio, wxGTK30
+
+Partial log (click to expand)
+```
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+/nix/store/zbzli5qxrsycnmq62ncw40l0m8bxjjwq-objc4-osx-10.11.6
+/nix/store/6jyza5jbwwyh4rk7r0kzxdd5p7jb4wsz-file-5.34
+/nix/store/i02v4z9m5nfwvq1kqvk5qlbhmyhrfwy2-glib-2.56.0
+/nix/store/knvgv3823pn0k4rlwa52zz9i023l4831-libuv-1.21.0
+```
