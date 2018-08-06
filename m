@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cli-helpers: init at 1.0.2
-Date: Mon, 06 Aug 2018 23:07:38 +0000
-Message-ID: <44578.c410880643@nixpkgs.nixlore.dev>
-In-Reply-To: <44578@nixpkgs.nixlore.dev>
-References: <44578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gwyddion, ripser: fix derivation name
+Date: Mon, 06 Aug 2018 23:08:37 +0000
+Message-ID: <44577.c410880807@nixpkgs.nixlore.dev>
+In-Reply-To: <44577@nixpkgs.nixlore.dev>
+References: <44577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44578#issuecomment-410880643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44577#issuecomment-410880807
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44578&attempt_id=7e81ae3a-0a5a-4aad-9f7d-28b340b1d536)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44577&attempt_id=d1534546-4dbc-4692-920c-07c352ed2f16)
 
-Attempted: python36Packages.cli-helpers, python27Packages.cli-helpers
+Attempted: gwyddion, ripser
 
 Partial log (click to expand)
 ```
-reading manifest template 'MANIFEST.in'
-writing manifest file 'cli_helpers.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/s60y6x15c2j6azb89bbh14x5hgjmn5sr-python3.6-cli_helpers-1.0.2
-/nix/store/vy0c0iaz6bhqhzmwbqw5k1spnipxn65a-python2.7-cli_helpers-1.0.2
+building
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0
+shrinking /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0/bin/ripser
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0/bin
+patching script interpreter paths in /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0
+checking for references to /build in /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0...
+error: build of '/nix/store/v33g415cxy0nz6z1na0348wlklj9nxag-gwyddion-2.48.drv' failed
 ```
