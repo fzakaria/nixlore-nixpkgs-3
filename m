@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] duktape: 2.2.1 -> 2.3.0
-Date: Mon, 06 Aug 2018 11:47:33 +0000
-Message-ID: <44551.c410681667@nixpkgs.nixlore.dev>
+Date: Mon, 06 Aug 2018 11:48:35 +0000
+Message-ID: <44551.c410681899@nixpkgs.nixlore.dev>
 In-Reply-To: <44551@nixpkgs.nixlore.dev>
 References: <44551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44551#issuecomment-410681667
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44551#issuecomment-410681899
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build duktape
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44551&attempt_id=d22790ee-f1c5-4282-8800-cd170615189c)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: duktape
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
