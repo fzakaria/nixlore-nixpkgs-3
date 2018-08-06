@@ -1,15 +1,21 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 238 -> 239
-Date: Mon, 06 Aug 2018 09:03:11 +0000
-Message-ID: <44451.merged.1533546191@nixpkgs.nixlore.dev>
-In-Reply-To: <44451@nixpkgs.nixlore.dev>
-References: <44451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] emacs: make a number of melpa packages work again
+Date: Mon, 06 Aug 2018 09:05:35 +0000
+Message-ID: <44543.r143507678@nixpkgs.nixlore.dev>
+In-Reply-To: <44543@nixpkgs.nixlore.dev>
+References: <44543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44451
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44543#pullrequestreview-143507678
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 05daf390b3a2d391d8990cb647e2ab3ab6487cf3.
+Approved.
+
+:+1: 
+
+Any chance you could add a fix for https://github.com/NixOS/nixpkgs/issues/44539, too?
+
+Reviewed-by: peti <peti@users.noreply.github.com>
