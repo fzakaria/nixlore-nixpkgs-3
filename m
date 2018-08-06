@@ -1,17 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: propagate man and info to propagated-build-inputs
-Date: Mon, 06 Aug 2018 16:18:31 +0000
-Message-ID: <44516.c410764649@nixpkgs.nixlore.dev>
-In-Reply-To: <44516@nixpkgs.nixlore.dev>
-References: <44516@nixpkgs.nixlore.dev>
+Subject: Re: depending on derivation (built with Meson): derivation not added to PKG_CONFIG_PATH; derivation's own PKG_CONFIG_PATH not inherited
+Date: Mon, 06 Aug 2018 16:18:33 +0000
+Message-ID: <44515.c410764659@nixpkgs.nixlore.dev>
+In-Reply-To: <44515@nixpkgs.nixlore.dev>
+References: <44515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44516#issuecomment-410764649
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44515#issuecomment-410764659
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry. I might has improperly tested that. (Worse, I have some dejavu as if I made the same mistake before.)
+oh, I see.
 
-In a post`-strictDeps` world, it would actually make sense to make `propagatedBuildInputs`do that, but there's nothing wrong with the symlink thing so let's just do that.
+I'm unfamiliar with 'sandbox' ... until now I have been assuming that if it builds using `nix-build` or inside a `nix-shell --pure` (both building and testing cleanly on my machine - for output from another machine, see [travis build](https://travis-ci.org/siriobalmelli/nonlibc)) then things are kosher.
+
+Unfortunately, no mentions of 'sandbox' in `man nix-build` or `man nix-shell` or `nix --help | grep sandbox` ... while the [nixos manual](https://nixos.org/nixos/manual/index.html) only uses the term once in the context of `nixos-rebuild` which does not apply here.
+
+... how do I replicate "sandbox" on my system so I can test that it will build there?
+Is there an indication of when are things built "sandboxed" and when are they build "normally" (aka: Travis or any machine I have with Nix installed)?
+
+re: `patchShebangs` ... I see it mentioned [here](https://nixos.wiki/wiki/Nixpkgs/Create_and_debug_packages) ... am I expected to explicitly run it on any script that the build will call, in this case `util/test_fnvsum.py`?
