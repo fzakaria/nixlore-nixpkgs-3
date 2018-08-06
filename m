@@ -1,39 +1,16 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] sage: 8.4.rc1 -> 8.4
-Date: Mon, 06 Aug 2018 00:02:31 +0000
-Message-ID: <44527.patch.7ca1c31dfa56@nixpkgs.nixlore.dev>
-In-Reply-To: <44527@nixpkgs.nixlore.dev>
-References: <44527@nixpkgs.nixlore.dev>
+Subject: Re: depending on derivation (built with Meson): derivation not added to PKG_CONFIG_PATH; derivation's own PKG_CONFIG_PATH not inherited
+Date: Mon, 06 Aug 2018 00:14:01 +0000
+Message-ID: <44515.c410558754@nixpkgs.nixlore.dev>
+In-Reply-To: <44515@nixpkgs.nixlore.dev>
+References: <44515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44527/commits/7ca1c31dfa561bf72444e5863ab35367839c2c9c
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44515#issuecomment-410558754
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/sage/sage-src.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index e5311a436a07..f217a7a0caed 100644
---- a/pkgs/applications/science/math/sage/sage-src.nix
-+++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -3,14 +3,14 @@
- , fetchpatch
- }:
- stdenv.mkDerivation rec {
--  version = "8.4.rc1";
-+  version = "8.4";
-   name = "sage-src-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "sagemath";
-     repo = "sage";
-     rev = version;
--    sha256 = "00sbz1bnqncjahs7pk82pqakr0bybin27i7ajhhvyx4a7k523635";
-+    sha256 = "0gips1hagiz9m7s21bg5as8hrrm2x5k47h1bsq0pc46iplfwmv2d";
-   };
- 
-   nixPatches = [
+4. If `liba` is needed to use `libb`, you can add `liba` to `propagatedBuildInputs` of  `libb`.
+5. The setup hooks tent to be undocumented since their source code is short and quite readable. See the [meson](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/meson/setup-hook.sh) and [ninja](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/ninja/setup-hook.sh) ones.
