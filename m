@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.browser-cookie3: init at 0.6.4
-Date: Mon, 06 Aug 2018 20:01:42 +0000
-Message-ID: <44562.c410835145@nixpkgs.nixlore.dev>
-In-Reply-To: <44562@nixpkgs.nixlore.dev>
-References: <44562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asana: 0.7.0 -> 0.7.1
+Date: Mon, 06 Aug 2018 20:01:54 +0000
+Message-ID: <44561.c410835202@nixpkgs.nixlore.dev>
+In-Reply-To: <44561@nixpkgs.nixlore.dev>
+References: <44561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44562#issuecomment-410835145
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44561#issuecomment-410835202
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44562&attempt_id=9f3b8c5d-dadc-4ee7-a7b4-1f61a25f8115)
-
-Attempted: python3.pkgs.browser-cookie3
-
-Partial log (click to expand)
-```
-writing top-level names to browser_cookie3.egg-info/top_level.txt
-reading manifest file 'browser_cookie3.egg-info/SOURCES.txt'
-writing manifest file 'browser_cookie3.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/n29hkk4p242s23y9lssy3c3id03gqxjb-python3.6-browser-cookie3-0.6.4
-```
+@dotlambda isn't `>=0.8.0<2.0` equal to my constraint (`1.*`) in case of `requests_oauthlib`?
