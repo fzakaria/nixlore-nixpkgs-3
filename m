@@ -1,24 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pdns-recursor (api|dns).address is a string instead of a list
-Date: Mon, 06 Aug 2018 15:40:11 +0000
-Message-ID: <44557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: symlink propagated docs
+Date: Mon, 06 Aug 2018 15:42:57 +0000
+Message-ID: <44558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44557
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44558
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When looking at the options defined in the [pdns-recursor module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/pdns-recursor.nix#L30), I noticed that dns.address and api.address are strings, whereas dns.allowFrom is a list.
+###### Motivation for this change
 
-So, in order to listen on multiple interfaces, a string like "1.1.1.1, 1.1.1.2, 1.1.1.3" would need to be specified, which is quite inelegant.
+This sidesteps the original problem of #43547 as suggested by @Infinisil in https://github.com/NixOS/nixpkgs/issues/43547#issuecomment-405701974 and @dezgeg in https://github.com/NixOS/nixpkgs/pull/44516#issuecomment-410670228.
 
-This is obviously a very minor bug, but fixing it requires some backwards compatibility and deprecation warning stuff, which I do not know how to implement, otherwise I would have just submitted a pull-request.
+###### Things done
 
-### Steps to reproduce
-Deploy pdns-recursor, notice this inconsistency.
+- [X] stdenv-linux builds.
+
+###### Things not done
+
+- Please try building stdenv on darwin.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44557
+GitHub: https://github.com/NixOS/nixpkgs/pull/44558
+base-commit: 05daf390b3a2d391d8990cb647e2ab3ab6487cf3
