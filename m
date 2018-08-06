@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: symlink propagated docs
-Date: Mon, 06 Aug 2018 18:24:51 +0000
-Message-ID: <44558.c410804976@nixpkgs.nixlore.dev>
-In-Reply-To: <44558@nixpkgs.nixlore.dev>
-References: <44558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 8.1 -> 8.1.1
+Date: Mon, 06 Aug 2018 18:29:34 +0000
+Message-ID: <44564.c410806441@nixpkgs.nixlore.dev>
+In-Reply-To: <44564@nixpkgs.nixlore.dev>
+References: <44564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44558#issuecomment-410804976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44564#issuecomment-410806441
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44558&attempt_id=be71a30c-4c94-4b48-99a2-1157b7cfb6eb)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44564&attempt_id=eb7c1aef-4459-434d-a2da-3b30fd71fe1f)
 
-Attempted: stdenv
+Attempted: gdb
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/2z3038xm0kz0r1ssav33fv4hbv0pq7ng-findutils-4.6.0/bin/find
-gzipping man pages under /nix/store/2z3038xm0kz0r1ssav33fv4hbv0pq7ng-findutils-4.6.0/share/man/
-strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2z3038xm0kz0r1ssav33fv4hbv0pq7ng-findutils-4.6.0/libexec  /nix/store/2z3038xm0kz0r1ssav33fv4hbv0pq7ng-findutils-4.6.0/bin
-checking for references to /build in /nix/store/2z3038xm0kz0r1ssav33fv4hbv0pq7ng-findutils-4.6.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/lsmsjzyh6vkxh5afgdcfan0xrchva1k1-findutils-4.6.0-info
-strip is /nix/store/gfgczbs0cy0blibb0acv39cayq7qbplg-bootstrap-tools/bin/strip
-checking for references to /build in /nix/store/lsmsjzyh6vkxh5afgdcfan0xrchva1k1-findutils-4.6.0-info...
-building '/nix/store/2zh785n8svknm2vh18qqr5j8hc2w5xky-stdenv-linux.drv'...
-/nix/store/n4rqswr3wxybl1blym288nvi6f2j7hhm-stdenv-linux
+shrinking /nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1/bin/gdbserver
+shrinking /nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1/bin/gdb
+shrinking /nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1/lib/libinproctrace.so
+gzipping man pages under /nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1/share/man/
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1/lib  /nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1/bin
+patching script interpreter paths in /nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1
+/nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1/bin/gcore: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1...
+/nix/store/gg6d9pm3bzrcsxjjrr0v4s2py7xsz2js-gdb-8.1.1
 ```
