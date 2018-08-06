@@ -1,31 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/certmgr: init
-Date: Mon, 06 Aug 2018 19:36:18 +0000
-Message-ID: <44556.rc208005331@nixpkgs.nixlore.dev>
-In-Reply-To: <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
-References: <44556@nixpkgs.nixlore.dev> <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asana: 0.7.0 -> 0.7.1
+Date: Mon, 06 Aug 2018 19:37:53 +0000
+Message-ID: <44561.rc208005731@nixpkgs.nixlore.dev>
+In-Reply-To: <44561.patch.ca8e16717591@nixpkgs.nixlore.dev>
+References: <44561@nixpkgs.nixlore.dev> <44561.patch.ca8e16717591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r208005331
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44561#discussion_r208005731
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
-> @@ -0,0 +1,210 @@
+> diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
+> @@ -4,22 +4,23 @@
 > [...]
-> +            type = nullOr str;
-> +            default = null;
-> +            description = "The service on which to perform &lt;action> after fetching.";
-> +          };
-> +
-> +          action = mkOption {
-> +            type = str;
-> +            default = "nop";
+>    };
+>  
+>    checkInputs = [ pytest responses ];
+>    propagatedBuildInputs = [ requests requests_oauthlib six ];
+>  
+> -  patchPhase = ''
+> +  postPatch = ''
+>      echo > requirements.txt
 
-From their docs:
-
-> action: this is optional, and may be one of "restart", "reload", or "nop".
-
-So an enum would be nice here.
+Is this line still needed?
