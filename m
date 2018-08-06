@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gwyddion, ripser: fix derivation name
-Date: Mon, 06 Aug 2018 23:08:37 +0000
-Message-ID: <44577.c410880807@nixpkgs.nixlore.dev>
-In-Reply-To: <44577@nixpkgs.nixlore.dev>
-References: <44577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update bitwig studio to 2.3.5
+Date: Mon, 06 Aug 2018 23:11:17 +0000
+Message-ID: <44579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44577#issuecomment-410880807
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44579
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44577&attempt_id=d1534546-4dbc-4692-920c-07c352ed2f16)
+###### Motivation for this change
 
-Attempted: gwyddion, ripser
+Update bitwig to latest release.
 
-Partial log (click to expand)
-```
-building
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0
-shrinking /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0/bin/ripser
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0/bin
-patching script interpreter paths in /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0
-checking for references to /build in /nix/store/8j5h7vrva63jzkv4v7j55fyp15izcvnz-ripser-1.0...
-error: build of '/nix/store/v33g415cxy0nz6z1na0348wlklj9nxag-gwyddion-2.48.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44579
+base-commit: 1d60b5c99a6b169126eb197f1c0a1c77f65f863e
