@@ -1,27 +1,21 @@
 From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/61] Overhaul PostgreSQL packaging, native extensions, and NixOS support
-Date: Mon, 06 Aug 2018 18:19:39 +0000
-Message-ID: <38698.rc207984955@nixpkgs.nixlore.dev>
-In-Reply-To: <38698.patch.9a88df84997d@nixpkgs.nixlore.dev>
-References: <38698@nixpkgs.nixlore.dev> <38698.patch.9a88df84997d@nixpkgs.nixlore.dev>
+Date: Mon, 06 Aug 2018 18:46:04 +0000
+Message-ID: <38698.rc207992265@nixpkgs.nixlore.dev>
+In-Reply-To: <38698.patch.0b7377a873c6@nixpkgs.nixlore.dev>
+References: <38698@nixpkgs.nixlore.dev> <38698.patch.0b7377a873c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698#discussion_r207984955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698#discussion_r207992265
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.xml b/nixos/modules/services/databases/postgresql.xml
-> @@ -59,19 +100,123 @@ alice=>
-> [...]
-> +[nix-shell:~]$ sudo mv /var/lib/postgresql/* ...
-> +</programlisting>
-> +</para>
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_journal.nix b/pkgs/servers/sql/postgresql/ext/pg_journal.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig, postgresql, systemd, openssl }:
 > +
-> +<para>Finally, upgrade your <literal>configuration.nix</literal> to point the
-> +<xref linkend="opt-services.postgresql.packages"/> option to point to the new
-> +version of PostgreSQL; for example, <literal>postgresql10Packages</literal>.
-> +Then start the new servce using <command>nixos-rebuild switch</command>. Note
+> +# # To enable on NixOS:
 
-Spelling: service.
+Let's remove this since you've added such comprehensive documentation to the manual.
