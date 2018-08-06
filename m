@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mankyKitty" <mankyKitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd service: order before network target
-Date: Mon, 06 Aug 2018 23:00:51 +0000
-Message-ID: <44524.r143789107@nixpkgs.nixlore.dev>
-In-Reply-To: <44524@nixpkgs.nixlore.dev>
-References: <44524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
+Date: Mon, 06 Aug 2018 23:09:10 +0000
+Message-ID: <44292.c410880921@nixpkgs.nixlore.dev>
+In-Reply-To: <44292@nixpkgs.nixlore.dev>
+References: <44292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44524#pullrequestreview-143789107
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#issuecomment-410880921
+X-GitHub-Login: mankyKitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Rebase applied, thanks for the help everyone. :+1:
