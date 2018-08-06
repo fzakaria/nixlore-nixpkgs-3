@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross jobs failing on Hydra
-Date: Wed, 01 Aug 2018 19:05:01 +0000
-Message-ID: <42407.c409687183@nixpkgs.nixlore.dev>
-In-Reply-To: <42407@nixpkgs.nixlore.dev>
-References: <42407@nixpkgs.nixlore.dev>
+Subject: Re: Nautilus segfaults with deja-dup installed
+Date: Mon, 06 Aug 2018 22:37:14 +0000
+Message-ID: <42176.closed.1533595034@nixpkgs.nixlore.dev>
+In-Reply-To: <42176@nixpkgs.nixlore.dev>
+References: <42176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42407#issuecomment-409687183
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42176
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the LLVM issue in f3fc04bfd2cc3889236d7b31e8555a319f0a74d5.
+Closed.
