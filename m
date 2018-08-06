@@ -1,34 +1,35 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] emacs-insert-shebang: fix compilation
-Date: Mon, 06 Aug 2018 08:57:27 +0000
-Message-ID: <44543.patch.fe6313da305b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] emacs-magit-gitflow: git was missing
+Date: Mon, 06 Aug 2018 08:57:28 +0000
+Message-ID: <44543.patch.667938468ba3@nixpkgs.nixlore.dev>
 In-Reply-To: <44543@nixpkgs.nixlore.dev>
 References: <44543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44543/commits/fe6313da305b47a8984336c3d7faa16b3d097589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44543/commits/667938468ba3060be6afbcc6e946c9cc89c6522e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/emacs-modes/melpa-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/editors/emacs-modes/melpa-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index d91e985da2b7..0800bff12c54 100644
+index 0800bff12c54..409b52fa0627 100644
 --- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
 +++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -115,6 +115,11 @@ self:
-       # upstream issue: missing file header
-       initsplit = super.initsplit;
+@@ -143,6 +143,12 @@ self:
+             (attrs.nativeBuildInputs or []) ++ [ external.git ];
+         });
  
-+      # tries to write a log file to $HOME
-+      insert-shebang = super.insert-shebang.overrideAttrs (attrs: {
-+        HOME = "/tmp";
++      magit-gitflow = super.magit-gitflow.overrideAttrs (attrs: {
++        # searches for Git at build time
++        nativeBuildInputs =
++          (attrs.nativeBuildInputs or []) ++ [ external.git ];
 +      });
 +
-       # Expects bash to be at /bin/bash
-       ivy-rtags = markBroken super.ivy-rtags;
+       # missing OCaml
+       merlin = markBroken super.merlin;
  
