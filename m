@@ -1,27 +1,17 @@
-From: "ciil" <ciil@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscrabble: init at unstable-2019-03-11
-Date: Mon, 06 Aug 2018 19:09:29 +0000
-Message-ID: <44505.rc207998420@nixpkgs.nixlore.dev>
-In-Reply-To: <44505.rc207748391@nixpkgs.nixlore.dev>
-References: <44505@nixpkgs.nixlore.dev> <44505.rc207748391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: simplify a bit using shadowing
+Date: Mon, 06 Aug 2018 19:12:55 +0000
+Message-ID: <44517.r143723964@nixpkgs.nixlore.dev>
+In-Reply-To: <44517@nixpkgs.nixlore.dev>
+References: <44517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44505#discussion_r207998420
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44517#pullrequestreview-143723964
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gscrabble/default.nix b/pkgs/games/gscrabble/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  makeWrapperArgs = "--prefix PYTHONPATH : $out/share/GScrabble/modules";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A crossword puzzle game";
-> +    homepage = https://github.com/RaaH/gscrabble/;
-> +    license = licenses.gpl2;
-> +    platforms = platforms.linux;
-> +    maintainers = [ maintainers.ciil ];
+Approved.
 
-No, I'd like to ask @bignaux to please remove me from the maintainers list.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
