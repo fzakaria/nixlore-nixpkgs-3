@@ -1,27 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: Script to generate Nix for "latest" version of all installed vscode extensions
-Date: Mon, 06 Aug 2018 10:45:27 +0000
-Message-ID: <44292.rc207847980@nixpkgs.nixlore.dev>
-In-Reply-To: <44292.rc207847445@nixpkgs.nixlore.dev>
-References: <44292@nixpkgs.nixlore.dev> <44292.rc207847445@nixpkgs.nixlore.dev>
+Subject: blueman-applet missing icons
+Date: Mon, 06 Aug 2018 10:48:47 +0000
+Message-ID: <44548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44292#discussion_r207847980
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44548
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
-> @@ -0,0 +1,67 @@
-> [...]
-> +    rm -Rf "$TDIR/vscode_exts_*"
-> +}
-> +
-> +function get_vsixpkg() {
-> +    N="$1.$2"
-> +
-> +    # Create a tempdir for the extension download
-> +    EXTTMP=$(mktemp -d -t vscode_exts_XXXXXXXX)
+## Issue description
 
-Just saw `clean_up`. Both ways work. Also the local trap is more precise.
+the `blueman-applet` GUI from the `blueman` package only shows half of the icons correctly, the rest is shown as `missing icon`:
+![broken icons]( https://paste.krebsco.de/TWvUnh2u/+inline )
+
+### Steps to reproduce
+install via `configuration.nix`
+```nix
+environment.systemPackages = [ pkgs.blueman ]
+```
+start via:
+```console
+$ blueman-applet
+```
+
+
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.16.17, stockholm/NixOS, 18.08.git.makefu-simple-vm-5830-g54990bce-dirty@x/18.03.git.14946ec (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1pre6148_a4aac7f`
+ - channels(root): `""`
+ - nixpkgs: `/var/src/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44548
