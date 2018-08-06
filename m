@@ -1,36 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] emacs: make a number of melpa packages work again
-Date: Mon, 06 Aug 2018 08:57:23 +0000
-Message-ID: <44543@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] emacs-cmake: upstream is OK again
+Date: Mon, 06 Aug 2018 08:57:24 +0000
+Message-ID: <44543.patch.d172d404e95d@nixpkgs.nixlore.dev>
+In-Reply-To: <44543@nixpkgs.nixlore.dev>
+References: <44543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44543/commits/d172d404e95d6f5e3baa5de04b9ffb5cca9cf9c1
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #44539
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs-modes/melpa-packages.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-Cc: @chaoflow @lovek323 @peti @the-kenny @jwiegley
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44543
-base-commit: 6820e2f0dd16104961d6fc7e8e38846807159c4e
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index 56b17a865df8..b4ae85943914 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -52,10 +52,6 @@ self:
+       # part of a larger package
+       caml = dontConfigure super.caml;
+ 
+-      # part of a larger package
+-      # upstream issue: missing package version
+-      cmake-mode = markBroken (dontConfigure super.cmake-mode);
+-
+       # Expects bash to be at /bin/bash
+       company-rtags = markBroken super.company-rtags;
+ 
