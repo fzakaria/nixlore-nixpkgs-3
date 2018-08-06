@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tex-gyre: remove unused displayName argument
-Date: Mon, 06 Aug 2018 19:21:07 +0000
-Message-ID: <44513.c410823406@nixpkgs.nixlore.dev>
-In-Reply-To: <44513@nixpkgs.nixlore.dev>
-References: <44513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fire: init at 0.1.3
+Date: Mon, 06 Aug 2018 19:33:35 +0000
+Message-ID: <44493.merged.1533584015@nixpkgs.nixlore.dev>
+In-Reply-To: <44493@nixpkgs.nixlore.dev>
+References: <44493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44513#issuecomment-410823406
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44493
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, `tex-gyre-math` uses `displayName` attributes for `meta.longDescription`, but apparently only for `displayName` attributes defined _in its own_ file, so this PR should be OK.
+Merged into master as 040bbfab60881d08efe29544556df3e0e6145fef.
