@@ -1,49 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_testing_bcachefs: 4.15.2018.04.14 -> 4.15.2018.08.03
-Date: Mon, 06 Aug 2018 03:42:39 +0000
-Message-ID: <44533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_testing_bcachefs: 4.15.2018.04.14 -> 4.16.2018.08.03
+Date: Mon, 06 Aug 2018 03:42:40 +0000
+Message-ID: <44533.patch.d043a30d62ad@nixpkgs.nixlore.dev>
+In-Reply-To: <44533@nixpkgs.nixlore.dev>
+References: <44533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44533/commits/d043a30d62ad60bc7a1eb3d0f750a5b9c2d98936
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump, as requested by @Mic92 .
-While `bcachefs-tools` compiles, fine, there's a problem with the kernel module that I'm not sure how to fix.
-```
-make: Entering directory '/build/bcachefs-e7a00a5'
-make[1]: Entering directory '/build/bcachefs-e7a00a5/build'
-  HOSTCC  scripts/basic/fixdep
-  GEN     ./Makefile
-  HOSTCC  scripts/kconfig/conf.o
-  YACC    scripts/kconfig/zconf.tab.c
-/bin/sh: bison: not found
-make[2]: *** [scripts/Makefile.lib:217: scripts/kconfig/zconf.tab.c] Error 127
-make[1]: *** [/build/bcachefs-e7a00a5/Makefile:514: defconfig] Error 2
-make[1]: Leaving directory '/build/bcachefs-e7a00a5/build'
-make: *** [Makefile:146: sub-make] Error 2
-make: Leaving directory '/build/bcachefs-e7a00a5'
-```
-I also did a bit of a restructure.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../linux/kernel/linux-testing-bcachefs.nix   | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44533
-base-commit: 0da086860847d5379132fb07ad75da51dae15d81
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index 1366a11b573c..1fb9866f4e95 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,22 +1,21 @@
+ { stdenv, buildPackages, hostPlatform, fetchgit, perl, buildLinux, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.15.2018.04.14";
+-  modDirVersion = "4.15.0";
+-  extraMeta.branch = "master";
+-  extraMeta.maintainers = [ stdenv.lib.maintainers.davidak stdenv.lib.maintainers.chiiruno ];
++  version = "4.16.2018.08.03";
++  modDirVersion = "4.16.0";
+ 
+   src = fetchgit {
+     url = "https://evilpiepirate.org/git/bcachefs.git";
+-    rev = "3b7c824e9330a640312fce1b04537c684c1d602c";
+-    sha256 = "1l5ib28qkhrxggn6zj9b2839543anbxk2ip75yizgzlv9vr5m4pk";
++    rev = "e7a00a52b57336c04d1043c6fa0a67a7c8301cfb";
++    sha256 = "1a0kvpazvvh0rfb9hkyr4zw55ndh060j95fvhf2aaaj9qyc7p7wp";
+   };
+ 
+-  extraConfig = ''
+-    BCACHEFS_FS m
+-  '';
++  extraConfig = "BCACHEFS_FS m";
+ 
+-  # Should the testing kernels ever be built on Hydra?
+-  extraMeta.hydraPlatforms = [];
++  extraMeta = {
++    branch = "master";
++    hydraPlatforms = []; # Should the testing kernels ever be built on Hydra?
++    maintainers = with stdenv.lib.maintainers; [ davidak chiiruno ];
++  };
+ 
+ } // (args.argsOverride or {}))
