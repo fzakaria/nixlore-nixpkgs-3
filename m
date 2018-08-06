@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: 8.1 -> 8.1.1
-Date: Mon, 06 Aug 2018 21:21:36 +0000
-Message-ID: <44564.c410856931@nixpkgs.nixlore.dev>
-In-Reply-To: <44564@nixpkgs.nixlore.dev>
-References: <44564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate-screensaver: 1.20.1 -> 1.21.0
+Date: Mon, 06 Aug 2018 21:47:31 +0000
+Message-ID: <44572.c410863364@nixpkgs.nixlore.dev>
+In-Reply-To: <44572@nixpkgs.nixlore.dev>
+References: <44572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44564#issuecomment-410856931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44572#issuecomment-410863364
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44564&attempt_id=8951c218-0f88-4382-8f18-47574ae39431)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44572&attempt_id=b5507304-321f-494c-b764-ea97b9f892b4)
 
-Attempted: gdb
+Attempted: mate.mate-screensaver
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1/bin/gdbserver
-shrinking /nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1/bin/gdb
-shrinking /nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1/bin/run
-gzipping man pages under /nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1/share/man/
-strip is /nix/store/9j0pcdyfj2lmp9p4532h9n8wzrj1ms8p-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1/lib  /nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1/bin
-patching script interpreter paths in /nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1
-/nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1/bin/gcore: interpreter directive changed from "/bin/sh" to "/nix/store/cwdmzfgwa2263m5zpqhxlnyllgi6yzbx-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1...
-/nix/store/h2h91xqyfg6wrpbbzf3i30iiizmw6zzy-gdb-8.1.1
+    Finished release [optimized] target(s) in 363.82 secs
+Assembling stage1 compiler (aarch64-unknown-linux-gnu)
+Building stage1 std artifacts (aarch64-unknown-linux-gnu -> aarch64-unknown-linux-gnu)
+building of '/nix/store/nzxz2hn6ssvanp1v6ayprfbprlvx1sf3-rustc-1.27.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/746np0zvbhpa2sr6vkkkpnwsgb9dxdga-cargo-1.27.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/q28r339dz25l1mmw8rfbkz1ldcczwzmj-librsvg-2.42.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/y3j81m2w0m8ziyz6c0an81icgrxfxh31-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/3v6q3qylgh51cd3nd4i6v8drzms0g241-mate-desktop-1.21.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/sg5q9xp0jwfs82vwrnnqqyi46szq8knf-mate-screensaver-1.21.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/sg5q9xp0jwfs82vwrnnqqyi46szq8knf-mate-screensaver-1.21.0.drv' failed
 ```
