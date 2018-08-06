@@ -1,15 +1,36 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: depending on derivation (built with Meson): derivation not added to PKG_CONFIG_PATH; derivation's own PKG_CONFIG_PATH not inherited
-Date: Sun, 05 Aug 2018 23:58:57 +0000
-Message-ID: <44515.closed.1533513537@nixpkgs.nixlore.dev>
-In-Reply-To: <44515@nixpkgs.nixlore.dev>
-References: <44515@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] sage: 8.3 -> 8.4
+Date: Mon, 06 Aug 2018 00:02:14 +0000
+Message-ID: <44527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44515
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44527
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+There ain't no rest for the wicked, sage updates don't grow on trees...
+
+Shortly after the 8.3 update, the first 8.4 beta is already [released](https://groups.google.com/forum/#!topic/sage-release/QQs7aJ5KCNk).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44527
+base-commit: 13b2903169f18ac98ed737effb36dabc48051978
