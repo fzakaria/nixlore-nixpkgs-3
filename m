@@ -1,64 +1,31 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mycli: 1.6.0 -> 1.17.0
-Date: Mon, 06 Aug 2018 20:00:27 +0000
-Message-ID: <44571.patch.e9cb147a3791@nixpkgs.nixlore.dev>
-In-Reply-To: <44571@nixpkgs.nixlore.dev>
-References: <44571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.browser-cookie3: init at 0.6.4
+Date: Mon, 06 Aug 2018 20:01:42 +0000
+Message-ID: <44562.c410835145@nixpkgs.nixlore.dev>
+In-Reply-To: <44562@nixpkgs.nixlore.dev>
+References: <44562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571/commits/e9cb147a3791c847958f89a11d03e64a9c7fd77d
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44562#issuecomment-410835145
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/mycli/default.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44562&attempt_id=9f3b8c5d-dadc-4ee7-a7b4-1f61a25f8115)
 
-diff --git a/pkgs/tools/admin/mycli/default.nix b/pkgs/tools/admin/mycli/default.nix
-index 1a85bf21b224..d01dca459591 100644
---- a/pkgs/tools/admin/mycli/default.nix
-+++ b/pkgs/tools/admin/mycli/default.nix
-@@ -1,28 +1,31 @@
- { lib
--, python
-+, python3
-+, glibcLocales
- }:
- 
--with python.pkgs;
-+with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "mycli";
--  version = "1.6.0";
-+  version = "1.17.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0qg4b62kizyb16kk0cvpk70bfs3gg4q4hj2b15nnc7a3gqqfp67j";
-+    sha256 = "11d3ssjifms6bid77jk06zl5wl3srihijmv5kggxa0w2l59y8h9m";
-   };
- 
-   propagatedBuildInputs = [
--    pymysql configobj sqlparse prompt_toolkit pygments click pycrypto
-+    pymysql configobj sqlparse prompt_toolkit pygments click pycrypto cli-helpers
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py --replace "==" ">="
--  '';
-+  checkInputs = [ pytest mock glibcLocales ];
-+
-+  checkPhase = ''
-+    export HOME=.
-+    export LC_ALL="en_US.UTF-8"
- 
--  # No tests in archive. Newer versions do include tests
--  doCheck = false;
-+    py.test
-+  '';
- 
-   meta = {
-     inherit version;
+Attempted: python3.pkgs.browser-cookie3
+
+Partial log (click to expand)
+```
+writing top-level names to browser_cookie3.egg-info/top_level.txt
+reading manifest file 'browser_cookie3.egg-info/SOURCES.txt'
+writing manifest file 'browser_cookie3.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/n29hkk4p242s23y9lssy3c3id03gqxjb-python3.6-browser-cookie3-0.6.4
+```
