@@ -1,71 +1,37 @@
-From: "IQubic" <IQubic@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tensorflow-tensorboard doesn't build with Python 3
-Date: Mon, 06 Aug 2018 06:27:26 +0000
-Message-ID: <44535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] crispy-doom: init at 5.2
+Date: Mon, 06 Aug 2018 06:30:10 +0000
+Message-ID: <44536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44535
-X-GitHub-Login: IQubic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44536
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I'm trying to do some python development with tensorflow and tensorflow-tensorboard. I created the following shell.nix to create the right development environment.
+###### Motivation for this change
+Crispy doom is enhanced version of chocolate doom (which in turn is a sourceport of doom). Some of it's features are optionally doubling the original resolution from 320x200 to 640x400, removing or raising static limits set by the original game, and adding compatibility for the "Doom Classic" WADs shipped with the "Doom 3: BFG Edition", especially the "No Rest For The Living" episode shipped in the NERVE.WAD file.
 
-```
-with import (fetchTarball {
-  url = https://github.com/nixos/nixpkgs-channels/archive/nixpkgs-unstable.tar.gz;
-}) {};
-mkShell {
-  buildInputs =
-    [(python3.withPackages (ps: with ps; [
-      tensorflow
-      tensorflow-tensorboard
-    ]))];
-}
-```
+Nixos already has chocolate doom so the port was pretty straight-forward from that. Some people would probably enjoy the features of this sourceport, the more the merrier IMO.
 
-Calling nix-shell doesn't work because tensorflow-tensorboard is currently broken.
-Here's the log, made with `nix-shell --show-trace`:
+Also, there is a comment remaining from chocolate-doom that hydra darwin times out, I don't know if this is still true but I left the comment because this package is similar to chocolate doom so it's probably true. Someone might want to re-test this.
 
-```
-error: while evaluating the attribute 'buildInputs' of the derivation 'nix-shell' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/stdenv/generic/make-derivation.nix:175:11:
-while evaluating the attribute 'passAsFile' of the derivation 'python3-3.6.6-env' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/stdenv/generic/make-derivation.nix:175:11:
-while evaluating 'requiredPythonModules' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:96:27, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/development/interpreters/python/wrapper.nix:12:13:
-while evaluating 'unique' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/lib/lists.nix:539:12, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:98:6:
-while evaluating 'requiredPythonModules' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:96:27, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:114:33:
-while evaluating 'unique' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/lib/lists.nix:539:12, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:98:6:
-while evaluating 'requiredPythonModules' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:96:27, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:114:33:
-while evaluating 'unique' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/lib/lists.nix:539:12, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:98:6:
-while evaluating 'hasPythonModule' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:93:21, called from undefined position:
-while evaluating 'getOutput' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/lib/attrsets.nix:451:23, called from undefined position:
-while evaluating anonymous function at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/stdenv/generic/make-derivation.nix:129:17, called from undefined position:
-while evaluating 'overridePythonAttrs' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:46:31, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:1242:24:
-while evaluating 'makeOverridablePythonPackage' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:40:37, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:46:40:
-while evaluating 'makeOverridable' at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/lib/customisation.nix:67:24, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/top-level/python-packages.nix:42:12:
-while evaluating anonymous function at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/development/interpreters/python/build-python-package.nix:27:1, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/lib/customisation.nix:69:12:
-while evaluating anonymous function at /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/development/interpreters/python/mk-python-derivation.nix:15:1, called from /nix/store/aj6yhbfyrc7l930rr4f7r50zk99b58b4-source/pkgs/development/interpreters/python/build-python-package.nix:44:4:
-html5lib-0.9999999 not supported for interpreter python3.6m
-```
+###### Things done
 
-### Steps to reproduce
-See above.
-
-## Technical details
-I'm using NixOS 18.09 if that matters. I doubt it does because nix sandboxes are supposed to be reproducible on all systems with nix.
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.59, NixOS, 18.03.133029.d0c868ec17c (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03.133029.d0c868ec17c, nixos-unstable-18.09pre147850.2428f5dda13"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44535
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44536
+base-commit: 4c45016c29ef79afde4e0b34adb94495cc1ca292
