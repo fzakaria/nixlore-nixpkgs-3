@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Fix gi vte haskell pkg
-Date: Mon, 06 Aug 2018 15:42:39 +0000
-Message-ID: <44529.r143650316@nixpkgs.nixlore.dev>
-In-Reply-To: <44529@nixpkgs.nixlore.dev>
-References: <44529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: propagate man and info to propagated-build-inputs
+Date: Mon, 06 Aug 2018 15:43:23 +0000
+Message-ID: <44516.c410753151@nixpkgs.nixlore.dev>
+In-Reply-To: <44516@nixpkgs.nixlore.dev>
+References: <44516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44529#pullrequestreview-143650316
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44516#issuecomment-410753151
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+See #44558.
