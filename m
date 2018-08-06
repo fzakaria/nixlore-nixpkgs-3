@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] elixir: 1.7.0 -> 1.7.2
-Date: Mon, 06 Aug 2018 09:15:29 +0000
-Message-ID: <44534.c410642929@nixpkgs.nixlore.dev>
+Date: Mon, 06 Aug 2018 09:19:17 +0000
+Message-ID: <44534.c410643990@nixpkgs.nixlore.dev>
 In-Reply-To: <44534@nixpkgs.nixlore.dev>
 References: <44534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44534#issuecomment-410642929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44534#issuecomment-410643990
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44534&attempt_id=680531fc-5d7b-4f17-bbae-84cfb39fb248)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44534&attempt_id=8764e9a3-c29a-4ce7-9229-5ee9330ac3da)
 
 Attempted: elixir
 
 Partial log (click to expand)
 ```
-date=`date +"%B %e, %Y"`; \
-specs_file=`pwd`/../specs/specs_glu.xml; \
-xsltproc --output "../man3/glu.3" --stringparam company "Ericsson AB" --stringparam docgen "/build/source/bootstrap/lib/erl_docgen" --stringparam gendate "$date" --stringparam appname "wx" --stringparam appver "1.8" --stringparam specs_file "$specs_file" --xinclude -path /build/source/bootstrap/lib/erl_docgen/priv/dtd  -path /build/source/bootstrap/lib/erl_docgen/priv/dtd_man_entities /build/source/bootstrap/lib/erl_docgen/priv/xsl/db_man.xsl glu.xml
-date=`date +"%B %e, %Y"`; \
-specs_file=`pwd`/../specs/specs_gl.xml; \
-xsltproc --output "../man3/gl.3" --stringparam company "Ericsson AB" --stringparam docgen "/build/source/bootstrap/lib/erl_docgen" --stringparam gendate "$date" --stringparam appname "wx" --stringparam appver "1.8" --stringparam specs_file "$specs_file" --xinclude -path /build/source/bootstrap/lib/erl_docgen/priv/dtd  -path /build/source/bootstrap/lib/erl_docgen/priv/dtd_man_entities /build/source/bootstrap/lib/erl_docgen/priv/xsl/db_man.xsl gl.xml
-building of '/nix/store/k93s0zpgkzvdviwa9g0457sg148jjl9y-erlang-19.3.6.6.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/cdfvqp3hlbh5g4pzh5wzrr2vc1cs9gp0-rebar-2.5.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/dby33r0yd6p63fxlp0w3s2kr25y7shcj-elixir-1.6.5.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/dby33r0yd6p63fxlp0w3s2kr25y7shcj-elixir-1.6.5.drv' failed
+cannot build derivation '/nix/store/nkqjgrc1n006y6kba5d0xspc0r0cwxqy-gtk-doc-1.28.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/jwvnbpfgyhkkdmrvx1bhnsm870v55hxq-gdk-pixbuf-2.36.12.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/m1max5j44w5lx1hmrqwyypkig7wacqnf-polkit-0.113.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/5mrgp317wp5jxhxy6ghfdzbvvv7jlyms-gconf-3.2.6.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/gfkx402mx4slqihg6aj6fddpm223vn4s-gtk+-2.24.32.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/0w3xmmzzszxfrdk1fjvrx9b16qbhmg8y-wxwidgets-3.0.3.1.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/17gar7134qcl6kvsfk9iqzcbm80hxhf7-erlang-19.3.6.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/hiwag40mzb9r76p07pyb3vhzwlnxhy86-rebar-2.5.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7a15whk5s5xln74biqk4551lpmal0sb4-elixir-1.6.5.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/7a15whk5s5xln74biqk4551lpmal0sb4-elixir-1.6.5.drv' failed
 ```
