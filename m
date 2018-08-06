@@ -1,52 +1,41 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Fix gi vte haskell pkg
-Date: Mon, 06 Aug 2018 01:55:44 +0000
-Message-ID: <44529@nixpkgs.nixlore.dev>
+Subject: Re: bash-completion package doesn't work on (non-NixOS) Linuxes
+Date: Mon, 06 Aug 2018 02:12:15 +0000
+Message-ID: <44434.c410569810@nixpkgs.nixlore.dev>
+In-Reply-To: <44434@nixpkgs.nixlore.dev>
+References: <44434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44529
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44434#issuecomment-410569810
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+I installed `nix-bash-completions-0.6.6`; modified my [`.bashrc`](https://gist.github.com/x80486/a910f96a734ac2d0b52f017b8d93b913) shell script as:
 
-The [gi-vte](https://hackage.haskell.org/package/gi-vte) Haskell package does not compile in master:
+```shell
+# Nix Package Manager
+if [ -e $HOME/.nix-profile/etc/profile.d/nix.sh ]; then source $HOME/.nix-profile/etc/profile.d/nix.sh; fi
+if [ -e $HOME/.nix-profile/etc/profile.d/bash_completion.sh ]; then source $HOME/.nix-profile/etc/profile.d/bash_completion.sh; fi
+export XDG_DATA_DIRS="$HOME/.nix-profile/share/:$XDG_DATA_DIRS"
+```
 
-https://hydra.nixos.org/job/nixpkgs/haskell-updates/haskellPackages.gi-vte.x86_64-linux
+...started a completely new shell, and now things work! It's funny because I've tried it previously and I usually keep track of all changes to (try to) revert things later on to a previous (known) state...but right now I don't know what changed. In any case, I would say everything should be fine, except for Gradle:
 
-gi-vte depends on the gi-gtk Haskell package, as well as the VTE system library.  The gi-gtk Haskell packge depends on the GTK system library.  Currently, gi-gtk is being compiled against the GTK system library from Gnome 3.  However, gi-vte is being compiled against the VTE system library from Gnome 2.
+```shell
+[gorre@uplink completions]$ pwd
+/home/gorre/.nix-profile/share/bash-completion/completions
+[gorre@uplink ~]$ echo $XDG_DATA_DIRS
+/home/gorre/.nix-profile/share/:/home/gorre/.local/share/flatpak/exports/share/:/var/lib/flatpak/exports/share/:/usr/local/share/:/usr/share/
+[gorre@uplink completions]$ ll | grep gradle
+lrwxrwxrwx 1 gorre 108 Dec 31  1969 gradle -> /nix/store/7ylhrp638k8rfa7ry3k9mnr22rlyv9pa-gradle-completion-1.3.1/share/bash-completion/completions/gradle
+[gorre@uplink completions]$ type _gradle
+bash: type: _gradle: not found
+```
 
-This PR does the following three things:
-
-1. Change the gi-vte package to depend the VTE system library from Gnome 3 in `hackage-packages.nix`.
-
-2. Add a dependency on the GTK system library for gi-vte.  I'm not sure exactly why this is necessary, but gi-vte wouldn't build without it.
-
-3. Remove the gi-vte package from `dont-distribute-packages` in `configuration-hackage2nix.yaml`.
-
-Eventually, I'd like to add a new Haskell [package](https://hackage.haskell.org/package/termonad) to nixpkgs that depends on gi-vte, so I would like gi-vte to be compiling in master.  I'd like to get this in before the 18.09 release.
-
-However, I think the `hackage-packages.nix` file (and maybe even the `configuration-hackge2nix.yaml`) is being auto-generated, so please let me know if there is some other file I should actually be editing.  Also, for my future reference, is there an explanation somewhere of how the Haskell-related nixpkg files work?  Like, which files I should edit and send PRs to?
-
-Pinging the nixpkgs Haskell maintainers: @peti @ryantm @basvandijk (please let me know if it is not appropriate to do this)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (**there are currently no packages that depend on gi-vte**)
-- [ ] Tested execution of all binary files (usually in `./result/bin/`) (**there are no binary files produced by gi-vte**)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+Something I don't fully understand is: from where `bash_completion.sh` is reading/sourcing the completions' list? I'm saying that because when I saw that Gradle wasn't working I thought that it was reading those from `/usr/share/bash-completion/completions/`; so I backup and deleted the content of that sub-directory, but still, everything works. I also commented out `export XDG_DATA_DIRS="$HOME/.nix-profile/share/:$XDG_DATA_DIRS"`...and still, `wget`, `grep`, `nix-env`, etc., behaves as expected.
 
 ---
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44529
-base-commit: 6769f944306a314c31b5f6a7c278c9d5ab4ae4c8
+Also, looks like for Git, it's necessary to source manually: `$HOME/.nix-profile/etc/bash_completion.d/git-completion.bash`.
