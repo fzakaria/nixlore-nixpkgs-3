@@ -1,34 +1,53 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/terraria: Wait for daemon to stop
-Date: Tue, 07 Aug 2018 17:58:48 +0000
-Message-ID: <44631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/terraria: Wait for daemon to stop
+Date: Tue, 07 Aug 2018 17:58:49 +0000
+Message-ID: <44631.patch.943786eccf39@nixpkgs.nixlore.dev>
+In-Reply-To: <44631@nixpkgs.nixlore.dev>
+References: <44631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44631/commits/943786eccf393f9539e00104f65271c88baf83fe
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-systemd wasn't waiting for the daemon to exit (because it's asynchronous) and hence killed it without saving the world first.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/games/terraria.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44631
-base-commit: f0d6e22b7f0d89f4474abd41b917a18cec128529
+diff --git a/nixos/modules/services/games/terraria.nix b/nixos/modules/services/games/terraria.nix
+index ddf17599296a..31f8edca20ce 100644
+--- a/nixos/modules/services/games/terraria.nix
++++ b/nixos/modules/services/games/terraria.nix
+@@ -18,6 +18,16 @@ let
+     (boolFlag "secure" cfg.secure)
+     (boolFlag "noupnp" cfg.noUPnP)
+   ];
++  stopScript = pkgs.writeScript "terraria-stop" ''
++    #!${pkgs.runtimeShell}
++
++    if ! [ -d "/proc/$1" ]; then
++      exit 0
++    fi
++
++    ${getBin pkgs.tmux}/bin/tmux -S /var/lib/terraria/terraria.sock send-keys Enter exit Enter
++    ${getBin pkgs.coreutils}/bin/tail --pid="$1" -f /dev/null
++  '';
+ in
+ {
+   options = {
+@@ -124,10 +134,10 @@ in
+ 
+       serviceConfig = {
+         User    = "terraria";
+-        Type = "oneshot";
+-        RemainAfterExit = true;
++        Type = "forking";
++        GuessMainPID = true;
+         ExecStart = "${getBin pkgs.tmux}/bin/tmux -S /var/lib/terraria/terraria.sock new -d ${pkgs.terraria-server}/bin/TerrariaServer ${concatStringsSep " " flags}";
+-        ExecStop = "${getBin pkgs.tmux}/bin/tmux -S /var/lib/terraria/terraria.sock send-keys Enter \"exit\" Enter";
++        ExecStop = "${stopScript} $MAINPID";
+       };
+ 
+       postStart = ''
