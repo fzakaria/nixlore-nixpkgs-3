@@ -1,12 +1,12 @@
 From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Minor cross nixos fixes
-Date: Tue, 07 Aug 2018 15:18:06 +0000
-Message-ID: <44621.rc208273514@nixpkgs.nixlore.dev>
-In-Reply-To: <44621@nixpkgs.nixlore.dev>
-References: <44621@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 15:18:36 +0000
+Message-ID: <44621.rc208273716@nixpkgs.nixlore.dev>
+In-Reply-To: <44621.rc208273514@nixpkgs.nixlore.dev>
+References: <44621@nixpkgs.nixlore.dev> <44621.rc208273514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r208273514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r208273716
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedBuildInputs = [ zlib libffi gettext libiconv ];
 > +  propagatedNativeBuildInputs = [ gettext ];
 
-I think this commit needs to go to staging.
+Also `gettext` can be removed from `nativeBuildInputs` now.
