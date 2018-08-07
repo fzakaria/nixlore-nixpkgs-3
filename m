@@ -1,96 +1,43 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pymysql: 0.6.6 -> 0.9.2; move to python-modules.
-Date: Tue, 07 Aug 2018 00:01:12 +0000
-Message-ID: <44582.patch.5cd393ed9fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <44582@nixpkgs.nixlore.dev>
-References: <44582@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] WIP: treewide: Always prefix compilers
+Date: Tue, 07 Aug 2018 00:02:31 +0000
+Message-ID: <44583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44582/commits/5cd393ed9fd1bbb632283bcca3571347d1538560
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pymysql/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 ++-----------
- 2 files changed, 33 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pymysql/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pymysql/default.nix b/pkgs/development/python-modules/pymysql/default.nix
-new file mode 100644
-index 000000000000..00d65759a2ea
---- /dev/null
-+++ b/pkgs/development/python-modules/pymysql/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, python
-+, cryptography
-+, unittest2
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "PyMySQL";
-+  version = "0.9.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0gvi63f1zq1bbd30x28kqyx351hal1yc323ckp0mihainb5n1iwy";
-+  };
-+
-+  propagatedBuildInputs = [ cryptography ];
-+
-+  buildInputs = [ unittest2 ];
-+
-+  # Wants to connect to MySQL
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Pure Python MySQL Client";
-+    homepage = https://github.com/PyMySQL/PyMySQL;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.fridh maintainers.kalbasit ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 13cf481a16f4..e0e9888061db 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -352,6 +352,8 @@ in {
- 
-   plantuml = callPackage ../tools/misc/plantuml { };
- 
-+  pymysql = callPackage ../development/python-modules/pymysql { };
-+
-   Pmw = callPackage ../development/python-modules/Pmw { };
- 
-   py_stringmatching = callPackage ../development/python-modules/py_stringmatching { };
-@@ -8095,25 +8097,6 @@ in {
-     };
-   };
- 
--  pymysql = buildPythonPackage rec {
--    name = "pymysql-${version}";
--    version = "0.6.6";
--    src = pkgs.fetchgit {
--      url = https://github.com/PyMySQL/PyMySQL.git;
--      rev = "refs/tags/pymysql-${version}";
--      sha256 = "0kpw11rxpyyhs9b139hxhbnx9n5kzjjw10wgwvhnf9m3mv7j4n71";
--    };
--
--    buildInputs = with self; [ unittest2 ];
--
--    checkPhase = ''
--      ${python.interpreter} runtests.py
--    '';
--
--    # Wants to connect to MySQL
--    doCheck = false;
--  };
--
-   pymysqlsa = self.buildPythonPackage rec {
-     name = "pymysqlsa-${version}";
-     version = "1.0";
+The goal is to bring the native and cross code paths closer together by always prefixing compilers. This makes it easier to catch programs that hard-code `gcc` or `clang`.
+
+This also includes:
+
+  - Two patches to help with darwin -> linux cross compilation; since they're fine patches and the same override-`gcc` fix is needed.
+  - Making the wrapper env vars define `CC`, `LD`, and friends use full paths instead of names, generally good for robustness.
+
+The whole thing I plan to merge after 18.09, but maybe those 2 bits can go in first.
+
+Fixes #21471
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44583
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
