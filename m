@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quakespasm: 0.92.1 -> 0.93.1
-Date: Tue, 07 Aug 2018 05:45:21 +0000
-Message-ID: <44591.c410940282@nixpkgs.nixlore.dev>
-In-Reply-To: <44591@nixpkgs.nixlore.dev>
-References: <44591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkquake: 0.97.3 -> 1.00.0
+Date: Tue, 07 Aug 2018 05:45:31 +0000
+Message-ID: <44592.c410940308@nixpkgs.nixlore.dev>
+In-Reply-To: <44592@nixpkgs.nixlore.dev>
+References: <44592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44591#issuecomment-410940282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44592#issuecomment-410940308
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44591&attempt_id=538fe4b8-725f-41aa-9472-f0d24afe913f)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44592&attempt_id=18a43e72-b89d-4608-acc1-3c0a2b290be3)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: quakespasm
+The following builds were skipped because they don't evaluate on x86_64-darwin: vkquake
 
 Partial log (click to expand)
 ```
