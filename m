@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Palemoon: 27.9.2 -> 27.9.4
-Date: Tue, 07 Aug 2018 14:08:59 +0000
-Message-ID: <44502.c411069436@nixpkgs.nixlore.dev>
-In-Reply-To: <44502@nixpkgs.nixlore.dev>
-References: <44502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: propagate man and info to propagated-build-inputs
+Date: Tue, 07 Aug 2018 15:07:27 +0000
+Message-ID: <44516.c411090302@nixpkgs.nixlore.dev>
+In-Reply-To: <44516@nixpkgs.nixlore.dev>
+References: <44516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44502#issuecomment-411069436
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44516#issuecomment-411090302
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44502&attempt_id=557dd241-08b3-4b83-af68-30187974bc6b)
+> But if it's not, then I feel like `propagated-user-env-packages` makes more sense there semantically 
 
-Attempted: palemoon
+I agree, I also thought `propagated-user-env-packages` would work. But I guess it's only looked in the main output and not in `man` or the others.
 
-Partial log (click to expand)
-```
-29:53.98 pkgdata: cd ../lib/ && rm -f libicudata.so && ln -s libicudata.so.58.2 libicudata.so
-29:53.99 Note: rebuild with "/nix/store/34x9zwhm2c4s1n8rklsgxc878czxnf26-gnumake-4.2.1/bin/make VERBOSE=1 all-local" to show all compiler parameters.
-29:54.01 make[3]: *** [/build/palemoon-src/config/recurse.mk:37: compile] Error 2
-29:54.01 make[2]: *** [/build/palemoon-src/config/rules.mk:541: default] Error 2
-29:54.01 make[1]: *** [/build/palemoon-src/client.mk:399: realbuild] Error 2
-29:54.01 make: *** [client.mk:171: build] Error 2
-29:54.01 147 compiler warnings present.
-29:54.13 Notification center failed: Install the python dbus module to get a notification when the build finishes.
-builder for '/nix/store/jxni18icrjw5r72flaa593w5y8i3bndj-palemoon-27.9.4.drv' failed with exit code 2
-error: build of '/nix/store/jxni18icrjw5r72flaa593w5y8i3bndj-palemoon-27.9.4.drv' failed
-```
+> In a post-strictDeps world, it would actually make sense to make propagatedBuildInputsdo that, but there's nothing wrong with the symlink thing so let's just do that.
+
+Why? propagatedBuildInputs are only intended for building stuff that depends on the package. In multiple-outputs packages they aren't even visible at runtime, because the `propagated-build-inputs` file only exists in the `dev` output. Of course this strictDeps thing will never, ever be going to happen for native compilation so it's a moot point, but anyway...
