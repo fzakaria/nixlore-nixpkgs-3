@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reason: 3.0.4 -> 3.3.2
-Date: Tue, 07 Aug 2018 07:01:32 +0000
-Message-ID: <44593.c410954908@nixpkgs.nixlore.dev>
-In-Reply-To: <44593@nixpkgs.nixlore.dev>
-References: <44593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mycli: 1.6.0 -> 1.17.0
+Date: Tue, 07 Aug 2018 07:02:10 +0000
+Message-ID: <44571.rc208118708@nixpkgs.nixlore.dev>
+In-Reply-To: <44571.rc208115816@nixpkgs.nixlore.dev>
+References: <44571@nixpkgs.nixlore.dev> <44571.rc208115816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44593#issuecomment-410954908
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#discussion_r208118708
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44593&attempt_id=306b09be-5dba-42a7-8f05-53d6a9568eab)
+> diff --git a/pkgs/tools/admin/mycli/default.nix b/pkgs/tools/admin/mycli/default.nix
+> @@ -1,28 +1,31 @@
+> [...]
+> +
+> +  checkInputs = with pythonPackages; [ pytest mock ];
+>  
+> -  # No tests in archive. Newer versions do include tests
+> -  doCheck = false;
+> +  preCheck = ''
+> +    echo '[main]' > /tmp/myclirc
+> +    echo 'log_file = /tmp/mycli.test.log' >> /tmp/myclirc
 
-Attempted: reason
-
-Partial log (click to expand)
-```
-make[3]: *** [../OCamlMakefile:792: byte-code-library] Error 2
-make[3]: Leaving directory '/build/opam-1.2.2/src_ext'
-make[2]: *** [../OCamlMakefile:1227: subproj_extlib] Error 2
-make[2]: Leaving directory '/build/opam-1.2.2/src_ext'
-make[1]: *** [Makefile:39: build] Error 2
-make[1]: Leaving directory '/build/opam-1.2.2/src_ext'
-make: *** [Makefile:29: lib-ext] Error 2
-builder for '/nix/store/95i4rfv9a05pr1867apgqx9jzvljls2d-opam-1.2.2.drv' failed with exit code 2
-cannot build derivation '/nix/store/b8wr53yiqmrswf6y51bvgxr40nv4p21f-ocaml-reason-3.3.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/b8wr53yiqmrswf6y51bvgxr40nv4p21f-ocaml-reason-3.3.2.drv' failed
-```
+This worked! Thanks for the tip.
