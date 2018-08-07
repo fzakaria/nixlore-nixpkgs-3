@@ -1,13 +1,13 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell: re-enable aarch64, disable parallel builds on that arch.
-Date: Tue, 07 Aug 2018 18:16:34 +0000
-Message-ID: <44482.rc208333868@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 18:43:53 +0000
+Message-ID: <44482.rc208343115@nixpkgs.nixlore.dev>
 In-Reply-To: <44482.rc208330108@nixpkgs.nixlore.dev>
 References: <44482@nixpkgs.nixlore.dev> <44482.rc208330108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44482#discussion_r208333868
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44482#discussion_r208343115
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # https://ghc.haskell.org/trac/ghc/ticket/15449
 > +  enableParallelBuilding = !buildPlatform.isAarch64;
 
-`buildPlatform` sounds correct since according the ticket the problem happens when _running_ multithreaded Haskell code on aarch64.
+Ah ok- I read the codegen part and thought it was talking about the target.
