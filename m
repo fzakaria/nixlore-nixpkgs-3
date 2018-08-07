@@ -1,36 +1,37 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Darwin caffe
-Date: Tue, 07 Aug 2018 14:40:58 +0000
-Message-ID: <44616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] darwin-frameworks: expose more of Accelerate
+Date: Tue, 07 Aug 2018 14:40:59 +0000
+Message-ID: <44616.patch.895c07307628@nixpkgs.nixlore.dev>
+In-Reply-To: <44616@nixpkgs.nixlore.dev>
+References: <44616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44616/commits/895c073076284c1e9e0afda8189c4260fa0798ab
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compile `caffe` on macOS. In the process I added a postInstallCheck to improve the chances that the package is working properly and made some more features configurable.
-
-I had to poke bigger holes in the Darwin sandbox in the process.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+the sub-frameworks are not reacheable without that extension
 ---
+ pkgs/os-specific/darwin/apple-sdk/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44616
-base-commit: 291018b34e6712037db5c07cd735ca6cccf936fc
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index c23a2148143a..a92a9a62989c 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -201,6 +201,13 @@ in rec {
+   };
+ 
+   overrides = super: {
++    Accelerate = stdenv.lib.overrideDerivation super.Accelerate (drv: {
++      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps ++ [
++        "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework"
++        "/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework"
++      ];
++    });
++
+     AppKit = stdenv.lib.overrideDerivation super.AppKit (drv: {
+       __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps ++ [
+         "/System/Library/PrivateFrameworks/"
