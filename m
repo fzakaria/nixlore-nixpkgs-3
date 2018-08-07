@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arb: 2.13.0 -> 2.14.0
-Date: Tue, 07 Aug 2018 11:10:13 +0000
-Message-ID: <44600.c411020613@nixpkgs.nixlore.dev>
-In-Reply-To: <44600@nixpkgs.nixlore.dev>
-References: <44600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 52.9.1 -> 60.0
+Date: Tue, 07 Aug 2018 11:16:41 +0000
+Message-ID: <44603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44600#issuecomment-411020613
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44603
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44600&attempt_id=43e05b96-e976-4435-aea6-19f433466fea)
+###### Motivation for this change
 
-Attempted: arb
+- various improvements and fixes
 
-Partial log (click to expand)
-```
-u_asymp....PASS
-ei_series....PASS
-chebyshev_t....PASS
-pfq_series_direct....PASS
-pfq_sum_rs....PASS
-0f1....PASS
-fresnel....PASS
-erfc....PASS
-building of '/nix/store/577cq1bbg2wp206fx8hipi0pkr03mf42-arb-2.14.0.drv' timed out after 3600 seconds
-error: build of '/nix/store/577cq1bbg2wp206fx8hipi0pkr03mf42-arb-2.14.0.drv' failed
-```
+https://www.thunderbird.net/en-US/thunderbird/60.0/releasenotes/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44603
+base-commit: 83a18e14d9132e0255c589b2acee62fff022c00c
