@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunity: do not use alias in dependencies
-Date: Tue, 07 Aug 2018 14:58:51 +0000
-Message-ID: <44617.c411087148@nixpkgs.nixlore.dev>
-In-Reply-To: <44617@nixpkgs.nixlore.dev>
-References: <44617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Perl packages
+Date: Tue, 07 Aug 2018 14:58:55 +0000
+Message-ID: <44619.c411087171@nixpkgs.nixlore.dev>
+In-Reply-To: <44619@nixpkgs.nixlore.dev>
+References: <44619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44617#issuecomment-411087148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44619#issuecomment-411087171
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44617&attempt_id=a0e4a442-07ad-43ee-ae89-e3c055ea0887)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44619&attempt_id=76012e9d-6633-4a8e-a8bc-830ef72ac3af)
 
-Attempted: libunity
+Attempted: perlPackages.FilesysDiskUsage, perlPackages.RESTClient
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/0hxximh609spyksfn7yhrwv7bc3lmkbi-libunity-7.1.4/lib/libunity.so.9.0.2
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0hxximh609spyksfn7yhrwv7bc3lmkbi-libunity-7.1.4/lib  /nix/store/0hxximh609spyksfn7yhrwv7bc3lmkbi-libunity-7.1.4/bin
-patching script interpreter paths in /nix/store/0hxximh609spyksfn7yhrwv7bc3lmkbi-libunity-7.1.4
-checking for references to /build in /nix/store/0hxximh609spyksfn7yhrwv7bc3lmkbi-libunity-7.1.4...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hm9qi71qgd1xg1idxlf50a26rg9gr4gp-libunity-7.1.4-dev
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hm9qi71qgd1xg1idxlf50a26rg9gr4gp-libunity-7.1.4-dev/lib
-patching script interpreter paths in /nix/store/hm9qi71qgd1xg1idxlf50a26rg9gr4gp-libunity-7.1.4-dev
-checking for references to /build in /nix/store/hm9qi71qgd1xg1idxlf50a26rg9gr4gp-libunity-7.1.4-dev...
+stripping (with command strip and flags -S) in /nix/store/8hjrfahyn3r8687yhfbsy4yisbid94p8-perl-REST-Client-273/lib
+patching script interpreter paths in /nix/store/8hjrfahyn3r8687yhfbsy4yisbid94p8-perl-REST-Client-273
+checking for references to /build in /nix/store/8hjrfahyn3r8687yhfbsy4yisbid94p8-perl-REST-Client-273...
+shrinking RPATHs of ELF executables and libraries in /nix/store/diw631c0g575d62mcxdh0bvdlbmjh343-perl-REST-Client-273-devdoc
+gzipping man pages under /nix/store/diw631c0g575d62mcxdh0bvdlbmjh343-perl-REST-Client-273-devdoc/share/man/
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/diw631c0g575d62mcxdh0bvdlbmjh343-perl-REST-Client-273-devdoc
+checking for references to /build in /nix/store/diw631c0g575d62mcxdh0bvdlbmjh343-perl-REST-Client-273-devdoc...
+/nix/store/4mi307cs72d7hy8fyw4dwbr515h35bi2-perl-Filesys-DiskUsage-0.11
+/nix/store/8hjrfahyn3r8687yhfbsy4yisbid94p8-perl-REST-Client-273
 ```
