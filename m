@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate using upstream desktop session files
-Date: Mon, 06 Aug 2018 09:58:57 +0000
-Message-ID: <39871.c410655127@nixpkgs.nixlore.dev>
-In-Reply-To: <39871@nixpkgs.nixlore.dev>
-References: <39871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP fwupd: 1.0.5 -> 1.1.0
+Date: Tue, 07 Aug 2018 18:22:16 +0000
+Message-ID: <39792.c411153892@nixpkgs.nixlore.dev>
+In-Reply-To: <39792@nixpkgs.nixlore.dev>
+References: <39792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39871#issuecomment-410655127
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39792#issuecomment-411153892
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would not call the `xsessionWrapper` particularly elegant solution either. I would like to use the `Xsession` provided by GDM in the end.
+Looks like 1.1.0 is out, for what it's worth: https://github.com/hughsie/fwupd/blob/1.1.0/NEWS
 
-I guess upstream does not really a way to run different commands per session other than switching on `XDG_CURRENT_DESKTOP` environment variable.
-
-For what is worth, `sessionPath` might actually make sense outside of `GNOME` (e.g. for elementary), so moving it to `/etc/profile` should work. As for `sessionCommands`, I would just add a comment it is not supported for sessions created from `extraSessionFilePackages`.
+Anyone know the status re:NixOS+fwupd? Is it expected to work if /boot is writable to the right groups/users?
