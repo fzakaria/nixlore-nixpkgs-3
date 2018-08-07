@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzdoom: g3.4.1 -> g3.5.0
-Date: Tue, 07 Aug 2018 19:25:44 +0000
-Message-ID: <44590.c411172955@nixpkgs.nixlore.dev>
-In-Reply-To: <44590@nixpkgs.nixlore.dev>
-References: <44590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] animbar: init at 1.2
+Date: Tue, 07 Aug 2018 19:26:33 +0000
+Message-ID: <44608.rc208356549@nixpkgs.nixlore.dev>
+In-Reply-To: <44608.patch.94cfada461af@nixpkgs.nixlore.dev>
+References: <44608@nixpkgs.nixlore.dev> <44608.patch.94cfada461af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44590#issuecomment-411172955
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44608#discussion_r208356549
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44590&attempt_id=f9a6159e-b65b-48b9-aad7-be67f4d1c7a7)
+> diff --git a/pkgs/applications/graphics/animbar/default.nix b/pkgs/applications/graphics/animbar/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "mirror://sourceforge/${pname}/${name}.tar.bz2";
+> +    sha256 = "0836nwcpyfdrapyj3hbg3wh149ihc26pc78h01adpc7c0r7d9pr9";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake  ];
+> +
+> +  buildInputs = [ qt4 file ];
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: gzdoom
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Have you tried to build this with qt5? We are trying to get rid of qt4 in nixpkgs, see #33248 .
