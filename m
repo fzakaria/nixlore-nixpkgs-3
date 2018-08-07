@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-1: Remove last reference of now-removed stdenv.isCross
-Date: Tue, 07 Aug 2018 00:10:51 +0000
-Message-ID: <44576.merged.1533600651@nixpkgs.nixlore.dev>
-In-Reply-To: <44576@nixpkgs.nixlore.dev>
-References: <44576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-language-server: 0.18.0 -> 0.19.0
+Date: Tue, 07 Aug 2018 00:11:30 +0000
+Message-ID: <44567.c410891625@nixpkgs.nixlore.dev>
+In-Reply-To: <44567@nixpkgs.nixlore.dev>
+References: <44567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44576
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44567#issuecomment-410891625
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 643e8d57f92357e5f2deb4a4993606918b9d51ac.
+@GrahamcOfBorg build python-language-server
