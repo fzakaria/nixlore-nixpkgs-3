@@ -1,20 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mycli: 1.6.0 -> 1.17.0
-Date: Tue, 07 Aug 2018 06:49:56 +0000
-Message-ID: <44571.rc208116156@nixpkgs.nixlore.dev>
-In-Reply-To: <44571.patch.e9cb147a3791@nixpkgs.nixlore.dev>
-References: <44571@nixpkgs.nixlore.dev> <44571.patch.e9cb147a3791@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 06:51:21 +0000
+Message-ID: <44571.r143859159@nixpkgs.nixlore.dev>
+In-Reply-To: <44571@nixpkgs.nixlore.dev>
+References: <44571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#discussion_r208116156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#pullrequestreview-143859159
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/mycli/default.nix b/pkgs/tools/admin/mycli/default.nix
-> @@ -1,28 +1,31 @@
->  { lib
->  , python
-
-If mycli is compatible with python3, please replace this by `python3`. Otherwise, by `python2`.
+Changes requested.
