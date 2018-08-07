@@ -1,43 +1,60 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] WIP: treewide: Always prefix compilers
-Date: Tue, 07 Aug 2018 00:02:31 +0000
-Message-ID: <44583@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] stdenv: Make `configurePlatforms` control env vars instead
+Date: Tue, 07 Aug 2018 00:02:32 +0000
+Message-ID: <44583.patch.64235cc19e68@nixpkgs.nixlore.dev>
+In-Reply-To: <44583@nixpkgs.nixlore.dev>
+References: <44583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583/commits/64235cc19e685565146c64a3375dcc0366f3949f
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The goal is to bring the native and cross code paths closer together by always prefixing compilers. This makes it easier to catch programs that hard-code `gcc` or `clang`.
-
-This also includes:
-
-  - Two patches to help with darwin -> linux cross compilation; since they're fine patches and the same override-`gcc` fix is needed.
-  - Making the wrapper env vars define `CC`, `LD`, and friends use full paths instead of names, generally good for robustness.
-
-The whole thing I plan to merge after 18.09, but maybe those 2 bits can go in first.
-
-Fixes #21471
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Then we don't run the risk of stomping over non-autotools.
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44583
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 48ee68f4c00c..2466c1736f58 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -45,9 +45,9 @@ rec {
+       # Including it then would cause needless mass rebuilds.
+       #
+       # TODO(@Ericson2314): Make [ "build" "host" ] always the default.
+-      configurePlatforms ? lib.optionals
++      configurePlatforms ? [ "build" ] ++ lib.optional
+         (stdenv.hostPlatform != stdenv.buildPlatform)
+-        [ "build" "host" ]
++        "host"
+ 
+     # TODO(@Ericson2314): Make unconditional / resolve #33599
+     # Check phase
+@@ -203,14 +203,16 @@ rec {
+           propagatedBuildInputs       = lib.elemAt (lib.elemAt propagatedDependencies 1) 1;
+           depsTargetTargetPropagated  = lib.elemAt (lib.elemAt propagatedDependencies 2) 0;
+ 
+-          # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
+-          configureFlags = let inherit (lib) optional elem; in
+-            (/**/ if lib.isString configureFlags then [configureFlags]
+-             else if configureFlags == null      then []
+-             else                                     configureFlags)
+-            ++ optional (elem "build"  configurePlatforms) "--build=${stdenv.buildPlatform.config}"
+-            ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
+-            ++ optional (elem "target" configurePlatforms) "--target=${stdenv.targetPlatform.config}";
++          configureFlags = assert lib.isList configureFlags; configureFlags;
++
++          # We use autoconf-style env vars not `--{build,host,arget}` configure
++          # flags to avoid interfering with packages that don't accept those.
++        } // lib.optionalAttrs (lib.elem "build" configurePlatforms) {
++          build_alias = stdenv.buildPlatform.config;
++        } // lib.optionalAttrs (lib.elem "host" configurePlatforms) {
++          host_alias = stdenv.hostPlatform.config;
++        } // lib.optionalAttrs (lib.elem "target" configurePlatforms) {
++          target_alias = stdenv.targetPlatform.config;
+ 
+         } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != []) {
+           NIX_HARDENING_ENABLE = enabledHardeningOptions;
