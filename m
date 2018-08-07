@@ -1,38 +1,31 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] silver-searcher: 2.1.0 -> 2.2.0
-Date: Tue, 07 Aug 2018 13:16:13 +0000
-Message-ID: <44613.patch.b90abd6ae134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silver-searcher: 2.1.0 -> 2.2.0
+Date: Tue, 07 Aug 2018 13:32:50 +0000
+Message-ID: <44613.c411057179@nixpkgs.nixlore.dev>
 In-Reply-To: <44613@nixpkgs.nixlore.dev>
 References: <44613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44613/commits/b90abd6ae134491829f4e60a5d8a0e36072221a9
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44613#issuecomment-411057179
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/silver-searcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44613&attempt_id=2b6c6917-314b-45aa-8e5c-7d77ab9cb850)
 
-diff --git a/pkgs/tools/text/silver-searcher/default.nix b/pkgs/tools/text/silver-searcher/default.nix
-index fe890c2916d0..b49305409024 100644
---- a/pkgs/tools/text/silver-searcher/default.nix
-+++ b/pkgs/tools/text/silver-searcher/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "silver-searcher-${version}";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "ggreer";
-     repo = "the_silver_searcher";
-     rev = "${version}";
--    sha256 = "0wcw4kyivb10m9b173183jrj46a0gisd35yqxi1mr9hw5l5dhkpa";
-+    sha256 = "0cyazh7a66pgcabijd27xnk1alhsccywivv6yihw378dqxb22i1p";
-   };
- 
-   patches = [ ./bash-completion.patch ];
+Attempted: silver-searcher
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/v2fvkf5d7zzj06c97acnwldg4k6kgvgp-silver-searcher-2.2.0
+shrinking /nix/store/v2fvkf5d7zzj06c97acnwldg4k6kgvgp-silver-searcher-2.2.0/bin/ag
+gzipping man pages under /nix/store/v2fvkf5d7zzj06c97acnwldg4k6kgvgp-silver-searcher-2.2.0/share/man/
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/v2fvkf5d7zzj06c97acnwldg4k6kgvgp-silver-searcher-2.2.0/bin
+patching script interpreter paths in /nix/store/v2fvkf5d7zzj06c97acnwldg4k6kgvgp-silver-searcher-2.2.0
+checking for references to /build in /nix/store/v2fvkf5d7zzj06c97acnwldg4k6kgvgp-silver-searcher-2.2.0...
+/nix/store/v2fvkf5d7zzj06c97acnwldg4k6kgvgp-silver-searcher-2.2.0
+```
