@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Support building putty for windows
-Date: Tue, 07 Aug 2018 18:36:40 +0000
-Message-ID: <44632.c411158173@nixpkgs.nixlore.dev>
-In-Reply-To: <44632@nixpkgs.nixlore.dev>
-References: <44632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [rdy]iproute: allow to load ebpf programs
+Date: Tue, 07 Aug 2018 18:39:35 +0000
+Message-ID: <44598.c411159057@nixpkgs.nixlore.dev>
+In-Reply-To: <44598@nixpkgs.nixlore.dev>
+References: <44598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44632#issuecomment-411158173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44598#issuecomment-411159057
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44632&attempt_id=0e803f0b-4275-49b8-babe-9bef07d38ad1)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44598&attempt_id=ef6e6fc3-5af0-44c1-89eb-dc8680940880)
 
-Attempted: putty
+Attempted: iproute
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/767rqz9lqcriyl53k6j5q4gi6amqnc1y-putty-0.70/bin/puttygen
-shrinking /nix/store/767rqz9lqcriyl53k6j5q4gi6amqnc1y-putty-0.70/bin/psftp
-shrinking /nix/store/767rqz9lqcriyl53k6j5q4gi6amqnc1y-putty-0.70/bin/pscp
-shrinking /nix/store/767rqz9lqcriyl53k6j5q4gi6amqnc1y-putty-0.70/bin/plink
-gzipping man pages under /nix/store/767rqz9lqcriyl53k6j5q4gi6amqnc1y-putty-0.70/share/man/
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/767rqz9lqcriyl53k6j5q4gi6amqnc1y-putty-0.70/bin
-patching script interpreter paths in /nix/store/767rqz9lqcriyl53k6j5q4gi6amqnc1y-putty-0.70
-checking for references to /build in /nix/store/767rqz9lqcriyl53k6j5q4gi6amqnc1y-putty-0.70...
-/nix/store/767rqz9lqcriyl53k6j5q4gi6amqnc1y-putty-0.70
+shrinking /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0/sbin/tc
+shrinking /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0/sbin/rtmon
+shrinking /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0/sbin/ip
+gzipping man pages under /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0/share/man/
+strip is /nix/store/k8p81w07kmi2rx1fms516kd28h058wk6-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0/lib  /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0/sbin
+patching script interpreter paths in /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0
+checking for references to /build in /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0...
+moving /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0/sbin/* to /nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0/bin
+/nix/store/j4nms43ykr7pncx1dyg2im9nwd50cl4h-iproute2-4.17.0
 ```
