@@ -1,37 +1,25 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra evals of nixpkgs:trunk take over 5 hours
-Date: Tue, 07 Aug 2018 08:57:29 +0000
-Message-ID: <44574.c410985573@nixpkgs.nixlore.dev>
-In-Reply-To: <44574@nixpkgs.nixlore.dev>
-References: <44574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/certmgr: init
+Date: Tue, 07 Aug 2018 09:02:40 +0000
+Message-ID: <44556.c410987072@nixpkgs.nixlore.dev>
+In-Reply-To: <44556@nixpkgs.nixlore.dev>
+References: <44556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44574#issuecomment-410985573
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#issuecomment-410987072
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A quick local test with `maintainers/scripts/test-eval-release.sh` shows no change between last fast eval 1471874 and first slow eval 1472026:
+@Infinisil Let me start with the general question about acme. I like acme and Let's Encrypt very much myself, and I use it everywhere I can. I can think of only one (maybe two) scenarios where using acme is not possible.
 
-```
-$ git rev-parse HEAD
-65c43b44684506b629fd4effeeca59412344eea6
+1) When you don't have access to the internet at all, or you just don't have any means of responding to acme challenges.
 
-$ time maintainers/scripts/test-eval-release.sh
-...
-real    1m41.965s
-user    2m14.220s
-sys     0m4.032s
+2) When you need x509 certificates with non-DNS names in the subject section.
 
-$ git rev-parse HEAD
-89a89ddfb3665561a3410420634ada773dfea691
+It's no secret that I plan to use cfssl and certmgr for a refactoring of the Kubernetes module. The Kubernetes PKI-setup in particular, requires certificates with rolenames like `system:controller-manager` and `system:scheduler` stamped in the certificate subject section, common name (CN) field. As far as I know, this is not something you can request with Let's Encrypt? 
 
-$ time maintainers/scripts/test-eval-release.sh
-...
-real    1m45.396s
-user    2m15.783s
-sys     0m3.974s
-```
+.. and even if you could change the default system role names to something like `controller-manager.kubernetes.domain.org`, you would not be able to use Kubernetes without opening your cluster to the internet. IMHO, cluster-components should be able to communicate via TLS without depending on external services.
 
-Edit: note that `test-eval-release.sh` sets `--eval-only`
+All that said; I really wish products like cfssl or Vault PKI had support for the acme protocol. That though, would also require a change of the NixOS acme module, AFAIK? It's hardcoded for Let's Encrypt as issuer :).
