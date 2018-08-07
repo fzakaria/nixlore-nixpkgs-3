@@ -1,30 +1,29 @@
 From: "Drakonis" <khronosforce@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] fix spacing
-Date: Tue, 07 Aug 2018 05:23:02 +0000
-Message-ID: <44589.patch.271bd02f1ad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Update browser.nix
+Date: Tue, 07 Aug 2018 05:23:03 +0000
+Message-ID: <44589.patch.9d43324021a1@nixpkgs.nixlore.dev>
 In-Reply-To: <44589@nixpkgs.nixlore.dev>
 References: <44589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44589/commits/271bd02f1ad7e4adb9fb2b73263964895e181060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44589/commits/9d43324021a1bed3d36dabaddf554ddebdd76e4e
 X-GitHub-Login: Drakonis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 1 +
+ pkgs/applications/networking/sync/rclone/browser.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 072e3dc5ea10..61e0d141232d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18129,6 +18129,7 @@ with pkgs;
+diff --git a/pkgs/applications/networking/sync/rclone/browser.nix b/pkgs/applications/networking/sync/rclone/browser.nix
+index 8c93c1f6e93b..0ab6145749e6 100644
+--- a/pkgs/applications/networking/sync/rclone/browser.nix
++++ b/pkgs/applications/networking/sync/rclone/browser.nix
+@@ -17,5 +17,6 @@ stdenv.mkDerivation rec {
+     homepage = https://github.com/mmozeiko/RcloneBrowser;
+     license = licenses.unlicense;
+     platforms = platforms.linux;
++    maintainers = [];
    };
- 
-   rclone = callPackage ../applications/networking/sync/rclone { };
-+
-   rclone-browser = callPackage ../applications/networking/sync/rclone/browser.nix { };
-   
-   rcs = callPackage ../applications/version-management/rcs { };
+ }
