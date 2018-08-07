@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mycli: 1.6.0 -> 1.17.0
-Date: Tue, 07 Aug 2018 08:16:38 +0000
-Message-ID: <44571.c410974023@nixpkgs.nixlore.dev>
-In-Reply-To: <44571@nixpkgs.nixlore.dev>
-References: <44571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duply: 1.9.2 -> 2.1
+Date: Tue, 07 Aug 2018 08:18:50 +0000
+Message-ID: <44596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#issuecomment-410974023
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44596
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44571&attempt_id=f8db63a0-a7a9-4e66-b076-0341fbc74b9e)
+###### Motivation for this change
 
-Attempted: mycli
+###### Things done
 
-Partial log (click to expand)
-```
-test/test_naive_completion.py ....                                       [ 61%]
-test/test_parseutils.py .............X.........                          [ 72%]
-test/test_prompt_utils.py .                                              [ 72%]
-test/test_smart_completion_public_schema_only.py ......................  [ 82%]
-test/test_special_iocommands.py ......s...sssss                          [ 88%]
-test/test_sqlexecute.py ssssssssssssssssssssssss                         [ 99%]
-test/test_tabular_output.py s                                            [100%]
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-========= 187 passed, 59 skipped, 1 xfailed, 1 xpassed in 6.24 seconds =========
-/nix/store/wjzgr8ffjvkyvx02mm1hi708ngy906hh-mycli-1.17.0
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44596
+base-commit: 746aae0e5581e9a26ea7d8feb423fb213a80a187
