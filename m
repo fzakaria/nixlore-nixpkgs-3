@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] Use `meta.tests` to link from packages to the tests that test them
-Date: Tue, 07 Aug 2018 01:09:50 +0000
-Message-ID: <44439.c410900244@nixpkgs.nixlore.dev>
-In-Reply-To: <44439@nixpkgs.nixlore.dev>
-References: <44439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Fix gi vte haskell pkg
+Date: Tue, 07 Aug 2018 01:15:02 +0000
+Message-ID: <44529.rc208072760@nixpkgs.nixlore.dev>
+In-Reply-To: <44529.rc207938512@nixpkgs.nixlore.dev>
+References: <44529@nixpkgs.nixlore.dev> <44529.rc207938512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44439#issuecomment-410900244
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44529#discussion_r208072760
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44439&attempt_id=eb1173b6-c323-4652-8c0f-624fb926bc26)
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -150,6 +150,7 @@ self: super: builtins.intersectAttrs super {
+>  
+>    # Add necessary reference to gtk3 package
+>    gi-dbusmenugtk3 = addPkgconfigDepend super.gi-dbusmenugtk3 pkgs.gtk3;
+> +  gi-vte = addPkgconfigDepend (super.gi-vte.override { vte = pkgs.gnome3.vte; }) pkgs.gnome3.gtk;
 
-Attempted: dovecot, opensmtpd
+@jtojnar I'm not super familiar with how `cabal2nix` works internally, but I'm wondering if that wouldn't actually solve the problem.
 
-Partial log (click to expand)
+It looks like `cabal2nix` correctly figures out that the `vte-2.91` library should be pulled in as `gnome2.vte`.  The problem is that it should actually be `gnome3.vte`.
+
+Looking around the `cabal2nix` code base, it appears that where I actually want to change is the [`resolveInNixpkgs`](https://github.com/NixOS/cabal2nix/blob/332046536e5175165924046e381d16cf0d8cf551/src/Distribution/Nixpkgs/Haskell/FromCabal.hs#L137-L141) function:
+
+https://github.com/NixOS/cabal2nix/blob/332046536e5175165924046e381d16cf0d8cf551/src/Distribution/Nixpkgs/Haskell/FromCabal.hs#L137-L141
+
+I think I should add a line here with a special case for `vte`:
+
+```haskell
+| i == "vte"                       = binding # (i, path # ["pkgs","gnome3","vte"])
 ```
-shrinking /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1/bin/doveadm
-gzipping man pages under /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1/share/man/
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1/lib  /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1/libexec  /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1/bin  /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1/sbin
-patching script interpreter paths in /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1
-/nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1/libexec/dovecot/decode2text.sh: interpreter directive changed from "/bin/sh" to "/nix/store/6vqgi9d49smsbr2qxra52yhipg0yxf9f-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1...
-moving /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1/sbin/* to /nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1/bin
-/nix/store/z17hyaagddgxlpncxmqk6a70hn2kh27d-dovecot-2.3.2.1
-/nix/store/vi9n4cszz9rqfmf3p5c8chvqv2pviywb-opensmtpd-6.0.3p1
+
+How does this sound?
 ```
