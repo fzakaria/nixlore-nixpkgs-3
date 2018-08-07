@@ -1,33 +1,37 @@
-From: "Drakonis" <Drakonis@users.noreply.github.com>
+From: "Unknown" <khronosforce@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quakespasm: 0.92.1 -> 0.93.1
-Date: Tue, 07 Aug 2018 05:24:45 +0000
-Message-ID: <44591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quakespasm: 0.92.1 -> 0.93.1
+Date: Tue, 07 Aug 2018 05:24:46 +0000
+Message-ID: <44591.patch.012203ecee04@nixpkgs.nixlore.dev>
+In-Reply-To: <44591@nixpkgs.nixlore.dev>
+References: <44591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44591/commits/012203ecee0482af40375552fc91e1d3e0b84f93
 X-GitHub-Login: Drakonis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update to latest version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/quakespasm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44591
-base-commit: 593fdd6933aa1e693804e411ed388fbe8fbcd52b
+diff --git a/pkgs/games/quakespasm/default.nix b/pkgs/games/quakespasm/default.nix
+index 45c3deef172f..f61b0e237925 100644
+--- a/pkgs/games/quakespasm/default.nix
++++ b/pkgs/games/quakespasm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, SDL, fetchurl, gzip, libvorbis, libmad }:
+ stdenv.mkDerivation rec {
+   name = "quakespasm-${version}";
+-  majorVersion = "0.92";
++  majorVersion = "0.93";
+   version = "${majorVersion}.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/quakespasm/quakespasm-${version}.tgz";
+-    sha256 = "0vhycjg97sn4cd85ph6qz68rplzrm4apijdkrlj9mycnqjv5l100";
++    sha256 = "1bimv18f6rzhyjz78yvw2vqr5n0kdqbcqmq7cb3m951xgsxfcgpd";
+   };
+ 
+   sourceRoot = "${name}/Quake";
