@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: 1.1.1 -> 1.1.2
-Date: Tue, 07 Aug 2018 14:08:18 +0000
-Message-ID: <44609.c411069224@nixpkgs.nixlore.dev>
-In-Reply-To: <44609@nixpkgs.nixlore.dev>
-References: <44609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Cassandra version bumps
+Date: Tue, 07 Aug 2018 14:27:08 +0000
+Message-ID: <44615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44609#issuecomment-411069224
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44615
+X-GitHub-Login: fuzzy-id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44609&attempt_id=d7fa11ea-6c67-4651-9f43-de977669a35f)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: dwm-status
+New Cassandra versions available.
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+Executed tests from #31410 for all versions.
+---
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44615
+base-commit: 90e1bccdaff0b24501d6a7e9d9b09574ee335870
