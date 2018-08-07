@@ -1,19 +1,15 @@
-From: "tinkyholloway" <tinkyholloway@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sudo must be owned by uid 0 and have the setuid bit set
-Date: Wed, 01 Aug 2018 02:05:39 +0000
-Message-ID: <22914.c409424958@nixpkgs.nixlore.dev>
-In-Reply-To: <22914@nixpkgs.nixlore.dev>
-References: <22914@nixpkgs.nixlore.dev>
+Subject: Re: Installer tests fail with random errors
+Date: Tue, 07 Aug 2018 13:55:07 +0000
+Message-ID: <23020.c411064584@nixpkgs.nixlore.dev>
+In-Reply-To: <23020@nixpkgs.nixlore.dev>
+References: <23020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22914#issuecomment-409424958
-X-GitHub-Login: tinkyholloway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23020#issuecomment-411064584
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I upgraded from 17.03 to 18.03 and I have this problem.
-
-> The idea of the symlink fix is just to make `/var/setuid-wrappers` a symlink to `/run/wrappers/bin`
-
-This did not help.
+They are in since v4.15: https://github.com/torvalds/linux/commit/d18bee424b129aa4755268feeeb1ee16cbde6afa and backported to older stables.
