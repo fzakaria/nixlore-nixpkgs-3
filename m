@@ -1,15 +1,15 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: 1.1.1 -> 1.1.2
-Date: Tue, 07 Aug 2018 15:14:32 +0000
-Message-ID: <44609.c411092871@nixpkgs.nixlore.dev>
-In-Reply-To: <44609@nixpkgs.nixlore.dev>
-References: <44609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunity: do not use alias in dependencies
+Date: Tue, 07 Aug 2018 15:14:34 +0000
+Message-ID: <44617.merged.1533654874@nixpkgs.nixlore.dev>
+In-Reply-To: <44617@nixpkgs.nixlore.dev>
+References: <44617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44609#issuecomment-411092871
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44617
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its running in a timeout because of rebuilding LLVM. Thats the reason why I didn't build it locally.. But I will build it locally to ensure it does build correctly
+Merged into master as 9e727bfc727e310628163149cbf57f0f9345bc78.
