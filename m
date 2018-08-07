@@ -1,30 +1,38 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] silver-searcher: 2.1.0 -> 2.2.0
-Date: Tue, 07 Aug 2018 13:16:12 +0000
-Message-ID: <44613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] silver-searcher: 2.1.0 -> 2.2.0
+Date: Tue, 07 Aug 2018 13:16:13 +0000
+Message-ID: <44613.patch.b90abd6ae134@nixpkgs.nixlore.dev>
+In-Reply-To: <44613@nixpkgs.nixlore.dev>
+References: <44613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44613/commits/b90abd6ae134491829f4e60a5d8a0e36072221a9
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/silver-searcher/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44613
-base-commit: e1da32d88787ba773733ff00286aeb4c2c2daf04
+diff --git a/pkgs/tools/text/silver-searcher/default.nix b/pkgs/tools/text/silver-searcher/default.nix
+index fe890c2916d0..b49305409024 100644
+--- a/pkgs/tools/text/silver-searcher/default.nix
++++ b/pkgs/tools/text/silver-searcher/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "silver-searcher-${version}";
+-  version = "2.1.0";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ggreer";
+     repo = "the_silver_searcher";
+     rev = "${version}";
+-    sha256 = "0wcw4kyivb10m9b173183jrj46a0gisd35yqxi1mr9hw5l5dhkpa";
++    sha256 = "0cyazh7a66pgcabijd27xnk1alhsccywivv6yihw378dqxb22i1p";
+   };
+ 
+   patches = [ ./bash-completion.patch ];
