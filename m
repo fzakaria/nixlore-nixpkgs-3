@@ -1,23 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minor cross nixos fixes
-Date: Tue, 07 Aug 2018 15:18:36 +0000
-Message-ID: <44621.rc208273716@nixpkgs.nixlore.dev>
-In-Reply-To: <44621.rc208273514@nixpkgs.nixlore.dev>
-References: <44621@nixpkgs.nixlore.dev> <44621.rc208273514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwm-status: 1.1.1 -> 1.1.2
+Date: Tue, 07 Aug 2018 15:19:56 +0000
+Message-ID: <44609.c411094713@nixpkgs.nixlore.dev>
+In-Reply-To: <44609@nixpkgs.nixlore.dev>
+References: <44609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r208273716
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44609#issuecomment-411094713
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-> @@ -71,7 +71,9 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ pkgconfig perl python gettext ];
->  
-> -  propagatedBuildInputs = [ zlib libffi gettext libiconv ];
-> +  propagatedNativeBuildInputs = [ gettext ];
-
-Also `gettext` can be removed from `nativeBuildInputs` now.
+These timeouts have been frequent since yesterday. Let's just wait until tomorrow -  a bunch of aborted hydra rebuilds have just been restarted, and things are going to improve.
