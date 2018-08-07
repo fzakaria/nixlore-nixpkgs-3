@@ -1,43 +1,29 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Removing myself as maintainer from python packages.
-Date: Tue, 07 Aug 2018 20:48:01 +0000
-Message-ID: <44637.patch.5ee3758b64e3@nixpkgs.nixlore.dev>
-In-Reply-To: <44637@nixpkgs.nixlore.dev>
-References: <44637@nixpkgs.nixlore.dev>
+Subject: Re: GVim built against GTK 3 can't find icons
+Date: Tue, 07 Aug 2018 20:50:28 +0000
+Message-ID: <44580.c411197963@nixpkgs.nixlore.dev>
+In-Reply-To: <44580@nixpkgs.nixlore.dev>
+References: <44580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44637/commits/5ee3758b64e370f99e7a926e11ff89ce4fad9d24
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44580#issuecomment-411197963
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dask-jobqueue/default.nix | 1 -
- pkgs/development/python-modules/docrep/default.nix        | 1 -
- 2 files changed, 2 deletions(-)
+> however, for me, opening this file-chooser dialogue produces many of the following warnings:
 
-diff --git a/pkgs/development/python-modules/dask-jobqueue/default.nix b/pkgs/development/python-modules/dask-jobqueue/default.nix
-index 0431b151fb11..e101894fd643 100644
---- a/pkgs/development/python-modules/dask-jobqueue/default.nix
-+++ b/pkgs/development/python-modules/dask-jobqueue/default.nix
-@@ -30,6 +30,5 @@ buildPythonPackage rec {
-     description = "Easy deployment of Dask Distributed on job queuing systems such as PBS, Slurm, or SGE.*";
-     homepage = https://github.com/dask/dask-jobqueue;
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ costrouc ];
-   };
- }
-\ No newline at end of file
-diff --git a/pkgs/development/python-modules/docrep/default.nix b/pkgs/development/python-modules/docrep/default.nix
-index 38322b9d98ab..3fdbc6299771 100644
---- a/pkgs/development/python-modules/docrep/default.nix
-+++ b/pkgs/development/python-modules/docrep/default.nix
-@@ -28,6 +28,5 @@ buildPythonPackage rec {
-     description = "Python package for docstring repetition";
-     homepage = https://github.com/Chilipp/docrep;
-     license = lib.licenses.gpl2;
--    maintainers = with lib.maintainers; [ costrouc ];
-   };
- }
-\ No newline at end of file
+Yes, adding `gnome3.dconf` to `services.dbus.packages` is another thing you need to do if you build your DE yourself.
+
+> Should the NixOS manual suggest, as it currently does not, installing such an icon theme if one doesn't install a desktop environment?
+
+I was contemplating a section on creating custom DEs. In addition to icons and dconf, it could suggest things like polkit, udisks or other things you will see in a [full DE](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/desktop-managers/gnome3.nix). Or maybe this could go to wiki – if I recall correctly, some of the errors from above are already listed there.
+
+> Even with the `adwaita-icon-theme` installed, opening GVim's find/replace dialogue produces the following warning, which I suppose indicates some further GNOME package I'm missing:
+
+Yup, that would be `librsvg` `gdk_pixbuf` loader. You could fix it like this:
+
+https://github.com/NixOS/nixpkgs/blob/5e21b90616152f8fd7c95df75ad22d634e8733c6/nixos/modules/services/x11/desktop-managers/xfce.nix#L109
+
+Though I would expect `wrapGAppsHook` to take care of that.
