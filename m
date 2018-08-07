@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.plasma5: Make activationscript use absolute path to
-Date: Tue, 07 Aug 2018 09:57:44 +0000
-Message-ID: <44544.c411002917@nixpkgs.nixlore.dev>
-In-Reply-To: <44544@nixpkgs.nixlore.dev>
-References: <44544@nixpkgs.nixlore.dev>
+Subject: Re: depending on derivation (built with Meson): derivation not added to PKG_CONFIG_PATH; derivation's own PKG_CONFIG_PATH not inherited
+Date: Tue, 07 Aug 2018 10:15:38 +0000
+Message-ID: <44515.c411007528@nixpkgs.nixlore.dev>
+In-Reply-To: <44515@nixpkgs.nixlore.dev>
+References: <44515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44544#issuecomment-411002917
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44515#issuecomment-411007528
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44544&attempt_id=eb4b0814-0103-40ab-b8fa-5d8d2add8ae3)
+... except not quite - for example all of [these meson attributes are being set](https://github.com/NixOS/nixpkgs/blob/23fd014bf1d41e9f064c49a9ca93c1f5f7112252/pkgs/development/tools/build-managers/meson/setup-hook.sh#L14) "under the hood".
 
-Attempted: tests.plasma5
+I am approaching it from a standpoint of:
+- The project must build and install cleanly with *just* Meson; Nix must be orthogonal to this
+- A Meson-only build and a Nix build should give very similar results in terms of final file placement, etc.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/37sjk73dkj64y52rs5yv3jxwqrc6da6v-system-units.drv': 3 dependencies couldn't be built
-Checking that all programs called by absolute paths in udev rules exist... OK
-cannot build derivation '/nix/store/lshrzdjh6mr2dhyylhlf91cqqvmkr09p-etc.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/pfgar7xs2s8qy8wx1wyz396bx337saqb-nixos-system-machine-18.09.git.7d79b7d.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/38f54d77v4i9xdsxipv9i9fjym8vx6qb-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/ky8djsnh115aykh4wza11917567ryk7l-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/0x8vd2i884dia7jaa08ijwkg148jxzh5-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/klgpclyfaifcfab12bjd8si350jh8cfx-nixos-test-driver-plasma5.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/m750f9a6r08aj47912lb1xw25n07ss0a-vm-test-run-plasma5.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/m750f9a6r08aj47912lb1xw25n07ss0a-vm-test-run-plasma5.drv' failed
-```
+I don't remember the exact issue why the 'meson' package didn't build for me out-of-the-box, but my takeaway from reading [setup-hook.sh](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/meson/setup-hook.sh#L14) was "probably easier to simply declare my build steps directly".
+
+52+ lines of BASH -> 11 lines directly in the Nix derivation.
+#win 
+
+I'm certain that as I get more familiar with Nix I'll realize the error of my ways (and better understand the interaction between variables in nix and what is actually run in BASH when hooks are executed, where/when environment variables like `@cc@` are constructed, etc) and move to the `meson` package.
+
+I think part of the trouble is that, being a new and very fast-growing project, Nix itself requires some experience with internals - there is no single-source-of-truth like [the GCC manual](https://gcc.gnu.org/onlinedocs/gcc-8.2.0/gcc.pdf) or the glibc man pages. Nix has *lots* of documentation (and some of the most helpful people I've met in OpenSource ... seriously, the amount of work you've done to help me resolve this is really appreciated - beer owed when we cross paths at a conference sometime), but the structure or "con-ops" is hard to glimpse coming from the outside.
+
+From my part I'll keep trying to grok Nix as I integrate it with all my projects, hoping I can also start contributing and helping to improve the learning curve for newcomers.
