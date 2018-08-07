@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arb: 2.13.0 -> 2.14.0
-Date: Tue, 07 Aug 2018 10:10:19 +0000
-Message-ID: <44600.c411006248@nixpkgs.nixlore.dev>
-In-Reply-To: <44600@nixpkgs.nixlore.dev>
-References: <44600@nixpkgs.nixlore.dev>
+Subject: Re: journalctl advertises options it doesn't implement
+Date: Tue, 07 Aug 2018 10:17:12 +0000
+Message-ID: <44595.c411007915@nixpkgs.nixlore.dev>
+In-Reply-To: <44595@nixpkgs.nixlore.dev>
+References: <44595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44600#issuecomment-411006248
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44595#issuecomment-411007915
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44600&attempt_id=85e96475-cf6e-4999-b772-19f527fa2426)
+There are different use cases for different implementations of `--help`. My main concern is how it works by default on a released version of NixOS, which has been addressed here.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: arb
+I would probably have the --help display (this feature is not implemented on this version of the software use --<flag> to enable it when compiling, which in the case of NixOS would display a nix expression to enable it).
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Conclusion, I am closing this.
