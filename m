@@ -1,22 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Darwin caffe
-Date: Tue, 07 Aug 2018 15:55:02 +0000
-Message-ID: <44616.c411107191@nixpkgs.nixlore.dev>
-In-Reply-To: <44616@nixpkgs.nixlore.dev>
-References: <44616@nixpkgs.nixlore.dev>
+Subject: Re: nginx module: listen directive
+Date: Tue, 07 Aug 2018 15:55:41 +0000
+Message-ID: <44623.c411107451@nixpkgs.nixlore.dev>
+In-Reply-To: <44623@nixpkgs.nixlore.dev>
+References: <44623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44616#issuecomment-411107191
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44623#issuecomment-411107451
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44616&attempt_id=bc3258c7-ef7a-4876-8a8d-6b4ac8190462)
+Technically, this is even undocumented behavior. 
 
-Attempted: caffe
+Nginx documentation only specifies that it is possible to configure `listen 443;`, but not what its semantics are. 
 
-Partial log (click to expand)
-```
-/nix/store/ksaqp5yvqp0ybabwza5lsriab0lkzzvq-caffe-1.0-bin
-```
+https://nginx.org/en/docs/http/ngx_http_core_module.html#listen
