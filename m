@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mycli: 1.6.0 -> 1.17.0
-Date: Tue, 07 Aug 2018 06:52:53 +0000
-Message-ID: <44571.c410952977@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 06:54:51 +0000
+Message-ID: <44571.c410953391@nixpkgs.nixlore.dev>
 In-Reply-To: <44571@nixpkgs.nixlore.dev>
 References: <44571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#issuecomment-410952977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#issuecomment-410953391
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44571&attempt_id=9ab5e8b3-a687-434b-be89-bd2e4da903b5)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44571&attempt_id=980f0381-6bd9-4303-8b3d-573c25fd6bf2)
 
 Attempted: mycli
 
@@ -26,6 +26,6 @@ test/test_special_iocommands.py ......s...sssss                          [ 88%]
 test/test_sqlexecute.py ssssssssssssssssssssssss                         [ 99%]
 test/test_tabular_output.py s                                            [100%]
 
-========= 187 passed, 59 skipped, 1 xfailed, 1 xpassed in 5.53 seconds =========
-/nix/store/dwg6jmyl8xp0fxq9ai909cfw4j61jyj0-mycli-1.17.0
+======== 187 passed, 59 skipped, 1 xfailed, 1 xpassed in 34.64 seconds =========
+/nix/store/b7gig4m3vngywdd0mmhyxaarxjz1nb65-mycli-1.17.0
 ```
