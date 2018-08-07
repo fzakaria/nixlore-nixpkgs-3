@@ -1,32 +1,39 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megatools: v2017-10-26 -> v1.10.2
-Date: Tue, 07 Aug 2018 08:29:59 +0000
-Message-ID: <44597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megatools: v2017-10-26 -> v1.10.2
+Date: Tue, 07 Aug 2018 08:30:00 +0000
+Message-ID: <44597.patch.a8fac4432756@nixpkgs.nixlore.dev>
+In-Reply-To: <44597@nixpkgs.nixlore.dev>
+References: <44597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44597/commits/a8fac4432756d425b3de95defe2227a12ee30590
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/megatools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44597
-base-commit: 4fbae5c3011e67964c08431424c44c17a4c8115c
+diff --git a/pkgs/tools/networking/megatools/default.nix b/pkgs/tools/networking/megatools/default.nix
+index e2d4880250c2..c995eea7b14d 100644
+--- a/pkgs/tools/networking/megatools/default.nix
++++ b/pkgs/tools/networking/megatools/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "megatools-${version}";
+-  version = "2017-10-26";
++  version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "megous";
+     repo = "megatools";
+-    rev = "35dfba3262f620b4701ec1975293463957e20f26";
+-    sha256 = "0xphgv78j731rmhxic4fwzdr7vq5px921qifrw1y40b93nhy4d5n";
++    rev = "${version}";
++    sha256 = "001hw8j36ld03wwaphq3xdaazf2dpl36h84k8xmk524x8vlia8lk";
+   };
+ 
+   nativeBuildInputs = [
