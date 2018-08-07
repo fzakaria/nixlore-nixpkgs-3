@@ -2,14 +2,14 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.cli-helpers: init at 1.0.2
 Date: Tue, 07 Aug 2018 06:36:40 +0000
-Message-ID: <44578.c410949626@nixpkgs.nixlore.dev>
+Message-ID: <44578.closed.1533623800@nixpkgs.nixlore.dev>
 In-Reply-To: <44578@nixpkgs.nixlore.dev>
 References: <44578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44578#issuecomment-410949626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44578
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-included in #44571
+Closed without merging.
