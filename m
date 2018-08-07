@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mycli: 1.6.0 -> 1.17.0
-Date: Tue, 07 Aug 2018 06:58:26 +0000
-Message-ID: <44571.rc208117925@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 06:59:30 +0000
+Message-ID: <44571.rc208118123@nixpkgs.nixlore.dev>
 In-Reply-To: <44571.rc208115816@nixpkgs.nixlore.dev>
 References: <44571@nixpkgs.nixlore.dev> <44571.rc208115816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#discussion_r208117925
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#discussion_r208118123
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    echo '[main]' > /tmp/myclirc
 > +    echo 'log_file = /tmp/mycli.test.log' >> /tmp/myclirc
 
-How about setting something like `HOME=.`?
+I'll try that!
