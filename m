@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] New dask-jobqueue 0.3.0, docrep 0.2.3. Updated distributed 1.15.1 -> 1.22.1
-Date: Tue, 07 Aug 2018 21:47:23 +0000
-Message-ID: <44637.rc208396338@nixpkgs.nixlore.dev>
-In-Reply-To: <44637.patch.a4fb47b2d3f2@nixpkgs.nixlore.dev>
-References: <44637@nixpkgs.nixlore.dev> <44637.patch.a4fb47b2d3f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_receiver: document installation pitfalls and `extraCerts`
+Date: Tue, 07 Aug 2018 21:47:37 +0000
+Message-ID: <44635.c411213589@nixpkgs.nixlore.dev>
+In-Reply-To: <44635@nixpkgs.nixlore.dev>
+References: <44635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44637#discussion_r208396338
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44635#issuecomment-411213589
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1979,17 +1983,17 @@ in {
->    distributed = buildPythonPackage rec {
-
-This expression needs to be moved to `pkgs/development/python-modules/distributed/default.nix`.
+built locally, LGTM.
