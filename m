@@ -1,24 +1,45 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-install: This software may cause boot or other problems in the future. Please ask its authors not to store data in the boot track
-Date: Tue, 07 Aug 2018 03:59:50 +0000
-Message-ID: <44587@nixpkgs.nixlore.dev>
+Subject: caffe: make it build-able on OS X
+Date: Tue, 07 Aug 2018 04:33:33 +0000
+Message-ID: <44588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44587
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44588
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-I'm not sure if it's a grub problem or with nixos-install. I installed NixOS today using the latest minimal iso.
+Currently `caffe` derivation has:
 
-I followed [the manual](https://nixos.org/nixos/manual/index.html#sec-installation). 8G swap partition...
+```
+platforms = platforms.linux;
+```
 
-BIOS (not UEFI).
+https://github.com/nixos/nixpkgs/blob/master/pkgs/applications/science/math/caffe/default.nix#L91
 
-![image](https://user-images.githubusercontent.com/24027/43753558-65353636-99d4-11e8-93a7-61ceab779c42.png)
+But apparently it can be built on OS X:
+
+http://caffe.berkeleyvision.org/install_osx.html
+
+Would it be possible to adjust the code so OS X is supported?
+
+### Steps to reproduce
+
+Trying to build `caffe` on a Mac, I guess.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.54, NixOS, 18.09pre145679.dae9cf6106d (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1pre6148_a4aac7f`
+ - channels(root): `"nixos-18.09pre145679.dae9cf6106d"`
+warning: Nix search path entry '/home/mark/.nix-defexpr/channels' does not exist, ignoring
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44587
+GitHub: https://github.com/NixOS/nixpkgs/issues/44588
