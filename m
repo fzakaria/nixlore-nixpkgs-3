@@ -1,25 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: depending on derivation (built with Meson): derivation not added to PKG_CONFIG_PATH; derivation's own PKG_CONFIG_PATH not inherited
-Date: Tue, 07 Aug 2018 10:29:24 +0000
-Message-ID: <44515.c411011399@nixpkgs.nixlore.dev>
-In-Reply-To: <44515@nixpkgs.nixlore.dev>
-References: <44515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magit-annex: provide `external.git`
+Date: Tue, 07 Aug 2018 10:46:11 +0000
+Message-ID: <44552.rc208182653@nixpkgs.nixlore.dev>
+In-Reply-To: <44552.rc208129735@nixpkgs.nixlore.dev>
+References: <44552@nixpkgs.nixlore.dev> <44552.rc208129735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44515#issuecomment-411011399
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44552#discussion_r208182653
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This line replaces `@var@`s with environment variables in setup hooks:
+> diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+> @@ -22,6 +22,10 @@ self:
+>  
+>      super = imported;
+>  
+> +    addBuildDepends = pkg: xs: pkg.overrideAttrs (attrs: {
 
-https://github.com/NixOS/nixpkgs/blob/8bd8c09f98ece814185a0e9b0285ac3c5e51d062/pkgs/stdenv/generic/setup.sh#L1138
+Well, personally, I feel like using named abstraction is a better alternative than coding by cut-and-paste---and there are four instances of that cut-and-paste in the file at present.
 
-----
-
-https://github.com/NixOS/nixpkgs/blob/8bd8c09f98ece814185a0e9b0285ac3c5e51d062/pkgs/development/tools/build-managers/meson/setup-hook.sh#L14-L21 is just used for [multiple outputs](https://nixos.org/nixpkgs/manual/#chap-multiple-output). It is a no-op when not using that.
-
----
-
-`-Dauto_features=disabled` is currently a no-op. I will make it configurable when we update to meson which supports it.
+But if people don't think there's value, then, ehh, whatever.
