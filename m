@@ -1,25 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minor cross nixos fixes
-Date: Tue, 07 Aug 2018 15:23:17 +0000
-Message-ID: <44621.rc208275660@nixpkgs.nixlore.dev>
-In-Reply-To: <44621.rc208273514@nixpkgs.nixlore.dev>
-References: <44621@nixpkgs.nixlore.dev> <44621.rc208273514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] WIP: treewide: Always prefix compilers
+Date: Tue, 07 Aug 2018 15:26:22 +0000
+Message-ID: <44583.rc208276896@nixpkgs.nixlore.dev>
+In-Reply-To: <44583.patch.b22851023a4a@nixpkgs.nixlore.dev>
+References: <44583@nixpkgs.nixlore.dev> <44583.patch.b22851023a4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r208275660
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583#discussion_r208276896
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-> @@ -71,7 +71,9 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ pkgconfig perl python gettext ];
->  
-> -  propagatedBuildInputs = [ zlib libffi gettext libiconv ];
-> +  propagatedNativeBuildInputs = [ gettext ];
+> diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+> @@ -23,16 +23,35 @@ let
+> [...]
+> +      # `$(..)` expanded by make alone
+> +      "HOSTCC:=$(BUILD_CC)"
+> +      "HOSTCXX:=$(BUILD_CXX)"
+> +    ];
+> +
+> +    # Skip clean on darwin, case-sensitivity issues.
+> +    buildPhase = lib.optionalString (!buildPlatform.isDarwin) ''
+> +      make mrproper $makeFlags
 
-Yea, I'll point this whole PR at staging; it's in no hurry to reach master.
-
-Why can `gettext` be removed?
+Can you use buildFlags & checkFlags here instead?
