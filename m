@@ -1,23 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minor cross nixos fixes
-Date: Tue, 07 Aug 2018 15:21:50 +0000
-Message-ID: <44621.rc208275049@nixpkgs.nixlore.dev>
-In-Reply-To: <44621.rc208272759@nixpkgs.nixlore.dev>
-References: <44621@nixpkgs.nixlore.dev> <44621.rc208272759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] WIP: treewide: Always prefix compilers
+Date: Tue, 07 Aug 2018 15:22:19 +0000
+Message-ID: <44583.c411095565@nixpkgs.nixlore.dev>
+In-Reply-To: <44583@nixpkgs.nixlore.dev>
+References: <44583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r208275049
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583#issuecomment-411095565
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-> @@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
->    # Unpack the debian package
->    unpackCmd = ''
->      if ! [[ "$curSrc" =~ \.deb$ ]]; then return 1; fi
-> -    ar -xf "$curSrc"
-> +    $AR -xf "$curSrc"
-
-Yea, just rebased and dropped this.
+NAK for removing unprefixed `gcc`, `clang` from native compilation. `stdenv` stands for "standard environment", and that's what it should stay, standard.
