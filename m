@@ -1,26 +1,63 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos: initrd/luks: allow to reuse passphrases, cleanup
-Date: Tue, 07 Aug 2018 22:40:40 +0000
-Message-ID: <29441.c411225817@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 23:09:53 +0000
+Message-ID: <29441.c411231316@nixpkgs.nixlore.dev>
 In-Reply-To: <29441@nixpkgs.nixlore.dev>
 References: <29441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441#issuecomment-411225817
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441#issuecomment-411231316
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aww, I hate to be the bearer of bad news:
+Sorry for that merge! I didn't see this PR until @samueldr told me about it.
 
- * https://github.com/NixOS/nixpkgs/pull/41425
- * https://github.com/NixOS/nixpkgs/pull/44639
-
-Two PRs were merged (one fixing an issue in the other :/) today, and the first one added a feature.
-
-I don't think the merge will be too hard. Tell me if you won't or can't merge.
-
-I was about to merge this to master since seemingly nobody will be able to test the Yubikey support (tried getting in touch with a possible user, they didn't reply).
-
-Once updated, I'll do one last build+test to confirm everything's in working order and merge.
+Here's a patch for the feature in master, adapted to this PR:
+```diff
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index f44ff0bd3cc..27c1f891f48 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -91,7 +91,7 @@ let
+     umount /crypt-ramfs 2>/dev/null
+   '';
+ 
+-  openCommand = name': { name, device, header, keyFile, keyFileSize, allowDiscards, yubikey, fallbackToPassword, ... }: assert name' == name;
++  openCommand = name': { name, device, header, keyFile, keyFileSize, keyFileOffset, allowDiscards, yubikey, fallbackToPassword, ... }: assert name' == name;
+   let
+     csopen   = "cryptsetup luksOpen ${device} ${name} ${optionalString allowDiscards "--allow-discards"} ${optionalString (header != null) "--header=${header}"}";
+     cschange = "cryptsetup luksChangeKey ${device} ${optionalString (header != null) "--header=${header}"}";
+@@ -155,7 +155,9 @@ let
+     open_normally() {
+         ${if (keyFile != null) then ''
+         if wait_target "key file" ${keyFile}; then
+-            ${csopen} --key-file=${keyFile} ${optionalString (keyFileSize != null) "--keyfile-size=${toString keyFileSize}"}
++            ${csopen} --key-file=${keyFile} \
++              ${optionalString (keyFileSize != null) "--keyfile-size=${toString keyFileSize}"} \
++              ${optionalString (keyFileOffset != null) "--keyfile-offset=${toString keyFileOffset}"}
+         else
+             ${if fallbackToPassword then "echo" else "die"} "${keyFile} is unavailable"
+             echo " - failing back to interactive password prompt"
+@@ -417,6 +419,19 @@ in
+             '';
+           };
+ 
++          keyFileOffset = mkOption {
++            default = null;
++            example = 4096;
++            type = types.nullOr types.int;
++            description = ''
++              The offset of the key file. Use this in combination with
++              <literal>keyFileSize</literal> to use part of a file as key file
++              (often the case if a raw device or partition is used as a key file).
++              If not specified, the key begins at the first byte of
++              <literal>keyFile</literal>.
++            '';
++          };
++
+           # FIXME: get rid of this option.
+           preLVM = mkOption {
+             default = true;
+```
