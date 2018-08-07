@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Darwin caffe
-Date: Tue, 07 Aug 2018 15:43:30 +0000
-Message-ID: <44616.c411103241@nixpkgs.nixlore.dev>
-In-Reply-To: <44616@nixpkgs.nixlore.dev>
-References: <44616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Minor cross nixos fixes
+Date: Tue, 07 Aug 2018 15:44:12 +0000
+Message-ID: <44621.rc208283516@nixpkgs.nixlore.dev>
+In-Reply-To: <44621.rc208273203@nixpkgs.nixlore.dev>
+References: <44621@nixpkgs.nixlore.dev> <44621.rc208273203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44616#issuecomment-411103241
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r208283516
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44616&attempt_id=f9174acc-c5f3-42e9-a08b-c8373e7a0000)
+> diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
+> @@ -9,13 +9,13 @@
+>  }:
+>  
+>  let
+> -  sdClosureInfo = pkgs.closureInfo { rootPaths = storePaths; };
+> +  sdClosureInfo = pkgs.buildPackages.closureInfo { rootPaths = storePaths; };
 
-Attempted: caffe
+Ah oops, I was supposed to put the comment on the `nativeBuildInputs = with pkgs.buildPackages; ...` line. 
 
-Partial log (click to expand)
-```
-/nix/store/578j47qdx858xikv4iipi2ahwqw03a02-caffe-1.0/lib/libcaffe.1.0.0.dylib: fixing dylib
-/nix/store/578j47qdx858xikv4iipi2ahwqw03a02-caffe-1.0/lib/libcaffe.1.0.0.dylib: fixing dylib
-/nix/store/578j47qdx858xikv4iipi2ahwqw03a02-caffe-1.0/lib/libcaffe.1.0.0.dylib: fixing dylib
-/nix/store/578j47qdx858xikv4iipi2ahwqw03a02-caffe-1.0/lib/libcaffe.1.0.0.dylib: fixing dylib
-/nix/store/578j47qdx858xikv4iipi2ahwqw03a02-caffe-1.0/lib/libcaffe.1.0.0.dylib: fixing dylib
-/nix/store/578j47qdx858xikv4iipi2ahwqw03a02-caffe-1.0/lib/libcaffe.1.0.0.dylib: fixing dylib
-/nix/store/578j47qdx858xikv4iipi2ahwqw03a02-caffe-1.0/lib/libcaffe.1.0.0.dylib: fixing dylib
-/nix/store/578j47qdx858xikv4iipi2ahwqw03a02-caffe-1.0/lib/libcaffe.1.0.0.dylib: fixing dylib
-/nix/store/578j47qdx858xikv4iipi2ahwqw03a02-caffe-1.0/lib/libcaffe.1.0.0.dylib: fixing dylib
-/nix/store/qgj5spaqi0mahw28h9fnj95cx39gfkmi-caffe-1.0-bin
-```
+But in general, this `buildPackages.` thing is bad since it breaks overriding inputs (like in `callPackage ./foo { bar = baz; };`) so it would need a replacement one day.
