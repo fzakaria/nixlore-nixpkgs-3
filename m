@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra evals of nixpkgs:trunk take over 5 hours
-Date: Tue, 07 Aug 2018 07:22:46 +0000
-Message-ID: <44574.c410960012@nixpkgs.nixlore.dev>
-In-Reply-To: <44574@nixpkgs.nixlore.dev>
-References: <44574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkquake: 0.97.3 -> 1.00.0
+Date: Tue, 07 Aug 2018 07:23:08 +0000
+Message-ID: <44592.merged.1533626588@nixpkgs.nixlore.dev>
+In-Reply-To: <44592@nixpkgs.nixlore.dev>
+References: <44592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44574#issuecomment-410960012
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44592
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could try to find some command with noticeable resource increase (like `nix-instantiate -A somePackage --dry-run`) and bisect with that.
+Merged into master as 40ff15faa43ac98ca14fb0b0b13e1623db4ec3e5.
