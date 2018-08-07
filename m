@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] update bitwig studio to 2.3.5
-Date: Tue, 07 Aug 2018 05:46:05 +0000
-Message-ID: <44579.c410940391@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 05:46:25 +0000
+Message-ID: <44579.c410940460@nixpkgs.nixlore.dev>
 In-Reply-To: <44579@nixpkgs.nixlore.dev>
 References: <44579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44579#issuecomment-410940391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44579#issuecomment-410940460
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44579&attempt_id=13a9bdbf-5e56-41d5-b102-7df38585db19)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44579&attempt_id=9d440a9d-fa14-4fa8-83f2-d2a1105ab3cc)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: bitwig-studio
+The following builds were skipped because they don't evaluate on aarch64-linux: bitwig-studio
 
 Partial log (click to expand)
 ```
