@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mycli: 1.6.0 -> 1.17.0
-Date: Tue, 07 Aug 2018 07:12:42 +0000
-Message-ID: <44571.rc208121049@nixpkgs.nixlore.dev>
-In-Reply-To: <44571.patch.16cfc2a602ca@nixpkgs.nixlore.dev>
-References: <44571@nixpkgs.nixlore.dev> <44571.patch.16cfc2a602ca@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 07:14:19 +0000
+Message-ID: <44571.rc208121405@nixpkgs.nixlore.dev>
+In-Reply-To: <44571.rc208121049@nixpkgs.nixlore.dev>
+References: <44571@nixpkgs.nixlore.dev> <44571.rc208121049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#discussion_r208121049
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44571#discussion_r208121405
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    maintainers = [ maintainers.fridh maintainers.kalbasit ];
 
-Why did you add fridh?
+I ran `git blame` and tracked down the first commit to him, should I remove him?
