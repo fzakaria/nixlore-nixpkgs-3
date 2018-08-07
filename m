@@ -1,40 +1,26 @@
-From: "Thomas Kerber" <t.kerber@ed.ac.uk>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libunity: do not use alias in dependencies
-Date: Tue, 07 Aug 2018 14:46:38 +0000
-Message-ID: <44617.patch.280f737953fb@nixpkgs.nixlore.dev>
-In-Reply-To: <44617@nixpkgs.nixlore.dev>
-References: <44617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] triton: init at 6.1.2
+Date: Tue, 07 Aug 2018 14:49:46 +0000
+Message-ID: <44618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44617/commits/280f737953fbc3603bcc8485382e42902f9ebcaf
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44618
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes broken nixpkgs.tarball hydra build.
-See #44299
----
- pkgs/development/libraries/libunity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/libraries/libunity/default.nix b/pkgs/development/libraries/libunity/default.nix
-index 3d3764e9258b..f9f0b2b65551 100644
---- a/pkgs/development/libraries/libunity/default.nix
-+++ b/pkgs/development/libraries/libunity/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, automake, autoconf, libtool
--, glib, vala, dee, gobjectIntrospection, libdbusmenu-glib
-+, glib, vala, dee, gobjectIntrospection, libdbusmenu
- , gtk3, intltool, gnome-common, python3, icu }:
- 
- stdenv.mkDerivation rec {
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     gtk3
-   ];
- 
--  propagatedBuildInputs = [ dee libdbusmenu-glib ];
-+  propagatedBuildInputs = [ dee libdbusmenu ];
- 
-   preConfigure = "NOCONFIGURE=1 ./autogen.sh";
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44618
+base-commit: 31e11bdd60fd164bc7f52c0a4f59024382a58851
