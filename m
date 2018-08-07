@@ -1,41 +1,69 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] beam-packages: default erlangR19 -> erlangR20
-Date: Tue, 07 Aug 2018 21:29:28 +0000
-Message-ID: <44640.patch.c6a7bf0bc24e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cuter: use erlangR19 and cleanp expression
+Date: Tue, 07 Aug 2018 21:29:29 +0000
+Message-ID: <44640.patch.85fdbf61230b@nixpkgs.nixlore.dev>
 In-Reply-To: <44640@nixpkgs.nixlore.dev>
 References: <44640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44640/commits/c6a7bf0bc24e9e89d41d83de1a0eb51cf609449f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44640/commits/85fdbf61230ba2ab2bf8429c823d2d7cf0d5ed46
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It fails to build using R20 and there's no new release available.
 ---
- pkgs/top-level/beam-packages.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/tools/erlang/cuter/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix                 |  3 ++-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index da5fed4be4b9..85bdc59e6dbd 100644
---- a/pkgs/top-level/beam-packages.nix
-+++ b/pkgs/top-level/beam-packages.nix
-@@ -6,12 +6,12 @@ rec {
-   # Each
-   interpreters = rec {
+diff --git a/pkgs/development/tools/erlang/cuter/default.nix b/pkgs/development/tools/erlang/cuter/default.nix
+index a89861faebbc..af58762f80eb 100644
+--- a/pkgs/development/tools/erlang/cuter/default.nix
++++ b/pkgs/development/tools/erlang/cuter/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, autoreconfHook, which, writeText, makeWrapper, fetchFromGitHub, erlang
+-, beamPackages, z3, python27 }:
++, beamPackages, z3, python }:
  
--    # R19 is the default version.
--    erlang = erlangR19; # The main switch to change default Erlang version.
--    erlang_odbc = erlangR19_odbc;
--    erlang_javac = erlangR19_javac;
--    erlang_odbc_javac = erlangR19_odbc_javac;
--    erlang_nox = erlangR19_nox;
-+    # R20 is the default version.
-+    erlang = erlangR20; # The main switch to change default Erlang version.
-+    erlang_odbc = erlangR20_odbc;
-+    erlang_javac = erlangR20_javac;
-+    erlang_odbc_javac = erlangR20_odbc_javac;
-+    erlang_nox = erlangR20_nox;
+ stdenv.mkDerivation rec {
+   name = "cuter-${version}";
+@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
+     addToSearchPath ERL_LIBS "$1/lib/erlang/lib/"
+   '';
  
-     # These are standard Erlang versions, using the generic builder.
-     erlangR18 = lib.callErlang ../development/interpreters/erlang/R18.nix {
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = with beamPackages; [ python27.pkgs.setuptools erlang z3.python python27 makeWrapper which ];
++  nativeBuildInputs = [ autoreconfHook makeWrapper which ];
++  buildInputs = [ python python.pkgs.setuptools z3.python erlang ];
+ 
+   buildFlags = "PWD=$(out)/lib/erlang/lib/cuter-${version} cuter_target";
+   configurePhase = ''
+@@ -31,8 +31,8 @@ stdenv.mkDerivation rec {
+     cp -r * "$out/lib/erlang/lib/cuter-${version}"
+     cp cuter "$out/bin/cuter"
+     wrapProgram $out/bin/cuter \
+-      --prefix PATH : "${python27}/bin" \
+-      --suffix PYTHONPATH : "${z3}/lib/python2.7/site-packages" \
++      --prefix PATH : "${python}/bin" \
++      --suffix PYTHONPATH : "${z3}/${python.sitePackages}" \
+       --suffix ERL_LIBS : "$out/lib/erlang/lib"
+   '';
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b28c3ad52f1..7d252bf44b29 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7309,9 +7309,10 @@ with pkgs;
+   inherit (beam.packages.erlang)
+     rebar rebar3-open rebar3
+     hexRegistrySnapshot fetchHex beamPackages
+-    hex2nix cuter;
++    hex2nix;
+ 
+   inherit (beam.packages.erlangR18) relxExe;
++  inherit (beam.packages.erlangR19) cuter;
+ 
+   groovy = callPackage ../development/interpreters/groovy { };
+ 
