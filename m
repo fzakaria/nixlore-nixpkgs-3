@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-rss-plugin-tumblr-gdpr: Init at 1.2
-Date: Tue, 07 Aug 2018 19:33:26 +0000
-Message-ID: <44620.c411175116@nixpkgs.nixlore.dev>
-In-Reply-To: <44620@nixpkgs.nixlore.dev>
-References: <44620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/terraria: Wait for daemon to stop
+Date: Tue, 07 Aug 2018 19:34:52 +0000
+Message-ID: <44631.c411175573@nixpkgs.nixlore.dev>
+In-Reply-To: <44631@nixpkgs.nixlore.dev>
+References: <44631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44620#issuecomment-411175116
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44631#issuecomment-411175573
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44620&attempt_id=43bd1e55-d650-46f6-a6cb-ef39f03b46c5)
-
-Attempted: tt-rss-plugin-tumblr-gdpr
-
-Partial log (click to expand)
-```
-patching sources
-configuring
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/i9rmpp2bc2gzqpav1mh6iq6n58bnlr2x-tt-rss-plugin-tumblr-gdpr-1.2
-/nix/store/i9rmpp2bc2gzqpav1mh6iq6n58bnlr2x-tt-rss-plugin-tumblr-gdpr-1.2
-```
+cc @joachifm
