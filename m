@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.plasma5: Make activationscript use absolute path to
-Date: Tue, 07 Aug 2018 06:24:18 +0000
-Message-ID: <44544.c410947172@nixpkgs.nixlore.dev>
-In-Reply-To: <44544@nixpkgs.nixlore.dev>
-References: <44544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Staging next
+Date: Tue, 07 Aug 2018 06:57:27 +0000
+Message-ID: <44447.c410953951@nixpkgs.nixlore.dev>
+In-Reply-To: <44447@nixpkgs.nixlore.dev>
+References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44544#issuecomment-410947172
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-410953951
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test plasma5
+Yeah, that one is large, though it has < 5k according to Borg (across all three platforms), so it's probably not the only one.  I agree it's tiring, because of delaying Hydra by days.  I had assumed that those red labels from Borg would be enough for people to notice.
