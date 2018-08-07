@@ -1,27 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Darwin caffe
-Date: Tue, 07 Aug 2018 16:53:44 +0000
-Message-ID: <44616.rc208306791@nixpkgs.nixlore.dev>
-In-Reply-To: <44616.patch.fc3e4c3ff451@nixpkgs.nixlore.dev>
-References: <44616@nixpkgs.nixlore.dev> <44616.patch.fc3e4c3ff451@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 17:00:17 +0000
+Message-ID: <44616.c411128583@nixpkgs.nixlore.dev>
+In-Reply-To: <44616@nixpkgs.nixlore.dev>
+References: <44616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44616#discussion_r208306791
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44616#issuecomment-411128583
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
-> @@ -1,27 +1,50 @@
-> [...]
-> +
-> +  test_model_weights = fetchurl {
-> +    url = "http://dl.caffe.berkeleyvision.org/bvlc_reference_caffenet.caffemodel";
-> +    sha256 = "472d4a06035497b180636d8a82667129960371375bd10fcb6df5c6c7631f25e0";
-> +  };
-> +
-> +  # work around /usr/lib having different lib names than the framework
-> +  macblas = runCommand "macblas" {
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44616&attempt_id=1e02be06-326e-4e8b-96c9-b064ed8effb5)
 
-I'd move this to darwin-packages.nix instead of hiding it here.
+Attempted: caffe
+
+Partial log (click to expand)
+```
+I0807 17:00:01.170207  3314 caffe.cpp:313] Batch 44, prob = 0.000963745
+I0807 17:00:01.170222  3314 caffe.cpp:313] Batch 44, prob = 0.000970502
+I0807 17:00:01.170238  3314 caffe.cpp:313] Batch 44, prob = 0.00119094
+I0807 17:00:01.170254  3314 caffe.cpp:313] Batch 44, prob = 0.000934112
+I0807 17:00:01.170269  3314 caffe.cpp:313] Batch 44, prob = 0.00100334
+I0807 17:00:01.170285  3314 caffe.cpp:313] Batch 44, prob = 0.0010535
+I0807 17:00:01.170300  3314 caffe.cpp:313] Batch 44, prob = 0.00113937
+I0807 17:00:01.170331  3314 caffe.cpp:313] Batch 44, prob = 0.000961296
+building of '/nix/store/ravx02bz7n26z2a75kzg7bk2r9vds9df-caffe-1.0.drv' timed out after 3600 seconds
+error: build of '/nix/store/ravx02bz7n26z2a75kzg7bk2r9vds9df-caffe-1.0.drv' failed
+```
