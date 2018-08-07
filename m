@@ -1,21 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] New dask-jobqueue 0.3.0, docrep 0.2.3. Updated distributed 1.15.1 -> 1.22.1
-Date: Tue, 07 Aug 2018 21:48:11 +0000
-Message-ID: <44637.rc208396507@nixpkgs.nixlore.dev>
-In-Reply-To: <44637.patch.a4fb47b2d3f2@nixpkgs.nixlore.dev>
-References: <44637@nixpkgs.nixlore.dev> <44637.patch.a4fb47b2d3f2@nixpkgs.nixlore.dev>
+Date: Tue, 07 Aug 2018 21:48:44 +0000
+Message-ID: <44637.r144197956@nixpkgs.nixlore.dev>
+In-Reply-To: <44637@nixpkgs.nixlore.dev>
+References: <44637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44637#discussion_r208396507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44637#pullrequestreview-144197956
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1979,17 +1983,17 @@ in {
->    distributed = buildPythonPackage rec {
->  
->      name = "distributed-${version}";
-
-Please specify `pname = "distributed"` instead.
+Changes requested.
