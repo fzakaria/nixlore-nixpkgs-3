@@ -1,16 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx module: listen directive
-Date: Tue, 07 Aug 2018 17:26:27 +0000
-Message-ID: <44623.c411136599@nixpkgs.nixlore.dev>
-In-Reply-To: <44623@nixpkgs.nixlore.dev>
-References: <44623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/certmgr: init
+Date: Tue, 07 Aug 2018 17:26:46 +0000
+Message-ID: <44556.rc208317279@nixpkgs.nixlore.dev>
+In-Reply-To: <44556.rc207997868@nixpkgs.nixlore.dev>
+References: <44556@nixpkgs.nixlore.dev> <44556.rc207997868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44623#issuecomment-411136599
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r208317279
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any advantage of having `listen 443` instead of `listen *:443`?
-The only thing we might want to change in `vhost-options.nix` is setting `addr` to `*` by default, but we'll have to check whether that's compatible with Apache.
+> diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +              O = "Example Organization";
+> +              C = "USA";
+> +            };
+> +          };
+> +        };
+> +      }
+> +      '';
+> +      type = with types; (attrsOf (submodule ({ ... }: {
+
+Combined `impSpecs` and `declSpecs` in https://github.com/NixOS/nixpkgs/pull/44556/commits/e77155cbf3eafde44bc923e6f19b0e974a86c8f2
