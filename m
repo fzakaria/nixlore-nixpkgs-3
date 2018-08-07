@@ -1,31 +1,25 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osquery: do not rebuild at each nixpkgs commit
-Date: Tue, 07 Aug 2018 00:47:12 +0000
-Message-ID: <44585.patch.a85fedab2ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <44585@nixpkgs.nixlore.dev>
-References: <44585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] WIP: treewide: Always prefix compilers
+Date: Tue, 07 Aug 2018 02:00:50 +0000
+Message-ID: <44583.rc208078527@nixpkgs.nixlore.dev>
+In-Reply-To: <44583.rc208066075@nixpkgs.nixlore.dev>
+References: <44583@nixpkgs.nixlore.dev> <44583.rc208066075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44585/commits/a85fedab2ea2303cb34c7c44823c53523f508130
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583#discussion_r208078527
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/osquery/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/paxctl/default.nix b/pkgs/os-specific/linux/paxctl/default.nix
+> @@ -10,7 +10,9 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    preBuild = ''
+> -    sed "s|--owner 0 --group 0||g" -i Makefile
+> +    sed -i Makefile \
+> +      -e 's|--owner 0 --group 0||g' \
+> +      -e '/CC:=gcc/d'
 
-diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
-index 5b2be75e452f..6cdaec10868f 100644
---- a/pkgs/tools/system/osquery/default.nix
-+++ b/pkgs/tools/system/osquery/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   # this is what `osquery --help` will show as the version.
-   OSQUERY_BUILD_VERSION = version;
--  OSQUERY_PLATFORM = "nixos;${stdenv.lib.version}";
-+  OSQUERY_PLATFORM = "NixOS;";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
+No I don't. But it's part of bootstrapping; that's why I fixed it.
