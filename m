@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Darwin caffe
-Date: Tue, 07 Aug 2018 15:46:15 +0000
-Message-ID: <44616.c411104169@nixpkgs.nixlore.dev>
-In-Reply-To: <44616@nixpkgs.nixlore.dev>
-References: <44616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Minor cross nixos fixes
+Date: Tue, 07 Aug 2018 15:52:16 +0000
+Message-ID: <44621.rc208286859@nixpkgs.nixlore.dev>
+In-Reply-To: <44621.rc208273203@nixpkgs.nixlore.dev>
+References: <44621@nixpkgs.nixlore.dev> <44621.rc208273203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44616#issuecomment-411104169
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r208286859
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44616&attempt_id=e87300cf-d06a-4657-b1d6-9e6bb4efe8bf)
+> diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
+> @@ -9,13 +9,13 @@
+>  }:
+>  
+>  let
+> -  sdClosureInfo = pkgs.closureInfo { rootPaths = storePaths; };
+> +  sdClosureInfo = pkgs.buildPackages.closureInfo { rootPaths = storePaths; };
 
-Attempted: caffe
-
-Partial log (click to expand)
-```
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/r72a55iw7i9npmzkvhwff7n7kx833yg5-caffe-1.0-bin/bin
-patching script interpreter paths in /nix/store/r72a55iw7i9npmzkvhwff7n7kx833yg5-caffe-1.0-bin
-checking for references to /build in /nix/store/r72a55iw7i9npmzkvhwff7n7kx833yg5-caffe-1.0-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/rmyyd9pcbchbyd7wi2nwfgmxqmiy1b81-caffe-1.0
-shrinking /nix/store/rmyyd9pcbchbyd7wi2nwfgmxqmiy1b81-caffe-1.0/lib/libcaffe.so.1.0.0
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rmyyd9pcbchbyd7wi2nwfgmxqmiy1b81-caffe-1.0/lib
-patching script interpreter paths in /nix/store/rmyyd9pcbchbyd7wi2nwfgmxqmiy1b81-caffe-1.0
-checking for references to /build in /nix/store/rmyyd9pcbchbyd7wi2nwfgmxqmiy1b81-caffe-1.0...
-```
+@dezgeg Ah, so I should take these inputs in the file's argument list and list them under `nativeBuildInputs` rather than maintaining the `with pkgs;` that was used before, right? TBH, I'm fairly confident I didn't need to add `.buildPackages` here....
