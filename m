@@ -1,41 +1,29 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] at-spi2-core: fix darwin dylib install_name
-Date: Tue, 07 Aug 2018 17:47:32 +0000
-Message-ID: <44630.patch.abe2ab1581f7@nixpkgs.nixlore.dev>
-In-Reply-To: <44630@nixpkgs.nixlore.dev>
-References: <44630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/certmgr: init
+Date: Tue, 07 Aug 2018 17:47:51 +0000
+Message-ID: <44556.rc208324202@nixpkgs.nixlore.dev>
+In-Reply-To: <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
+References: <44556@nixpkgs.nixlore.dev> <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44630/commits/abe2ab1581f79561f099a2a48d46fe5dd507cfef
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r208324202
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/at-spi2-core/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +              C = "USA";
+> +            };
+> +          };
+> +        };
+> +        otherCert = "/var/certmgr/specs/other-cert.json";
+> +      }
+> +      '';
+> +      type = with types; attrsOf (either (submodule ({ ... }: {
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 9bbde08023ba..d9251c2bdc5d 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -11,6 +11,7 @@
- , libX11
- , libXtst # at-spi2-core can be build without X support, but due it is a client-side library, GUI-less usage is a very rare case
- , libXi
-+, fixDarwinDylibNames
- 
- , gnome3 # To pass updateScript
- }:
-@@ -27,7 +28,9 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
--  nativeBuildInputs = [ meson ninja pkgconfig gobjectIntrospection ];
-+  nativeBuildInputs = [ meson ninja pkgconfig gobjectIntrospection ]
-+    # Fixup rpaths because of meson, remove with meson-0.47
-+    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-   buildInputs = [ dbus glib libX11 libXtst libXi ];
- 
-   doCheck = false; # fails with "AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?"
+The `{ ... }:` here is still unnecessary, can drop another pair of `()` then.
+
+Is there a problem with having the `path` type in front of the submodule as originally recommended? I'd rather not go scrolling down many lines to find the other part of the `either`. So I suggest using `either path (submodule { ...` as previously mentioned.
