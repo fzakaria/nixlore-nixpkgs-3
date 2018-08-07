@@ -1,29 +1,33 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: add the selectorFunction type
-Date: Tue, 07 Aug 2018 22:49:08 +0000
-Message-ID: <44601.c411227482@nixpkgs.nixlore.dev>
-In-Reply-To: <44601@nixpkgs.nixlore.dev>
-References: <44601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update: latte-dock 0.7.5 -> 0.8.0
+Date: Tue, 07 Aug 2018 22:52:08 +0000
+Message-ID: <44644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44601#issuecomment-411227482
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44644
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij is right that this is a special case of (one sensible?) function instance for Monoid, that is “a function which takes some `a` and returns an `m` that is a Monoid and can be merged”:
+###### Motivation for this change
+Bringing the new version of latte-dock to nixos
 
-```
-default :: Monoid m => a -> m
-default = const default
-merge :: Monoid m => (a -> m) -> (a -> m) -> (a -> m)
-merge f g x = merge (f x) (g x)
-```
+###### Things done
 
-In our case `a -> m` is `Attrs a -> List a`, which specializes the above definition in two dimensions: 1) the input can only be an attribute set and 2) the output list can only contain the same elements as the input set.
-We could think of a lot more generalizations of `a -> m`; by definition `a` can be of any typy and `m` can be any of type that exists in `types.nix`, because they all implement `merge` and `default` and are therefore Monoids by construction.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-You can easily achieve that generality in your definition as well, by giving `selectorFunction` an argument type `t` that specifies the output type and then copying how e.g. `coercedTo` defines their `merge` function (combining the arguments with `t.merge` instead of `concatMap`).
+---
 
-Update: lol, @nbp closes this PR as being too confusing for potential users while I’m proposing to make it more general first.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44644
+base-commit: 80bf2e36417a0be67c38a526b7463e380b5076ff
