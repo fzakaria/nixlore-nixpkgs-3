@@ -1,40 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libgit2_0_27: 0.27.3 -> 0.27.4 (security)
-Date: Tue, 07 Aug 2018 16:18:53 +0000
-Message-ID: <44625.patch.cc02890b41b9@nixpkgs.nixlore.dev>
-In-Reply-To: <44625@nixpkgs.nixlore.dev>
-References: <44625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqldeveloper: 17.4.1.054.0712 -> 18.2.0.183.1748
+Date: Tue, 07 Aug 2018 16:18:56 +0000
+Message-ID: <44624.c411115416@nixpkgs.nixlore.dev>
+In-Reply-To: <44624@nixpkgs.nixlore.dev>
+References: <44624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44625/commits/cc02890b41b93f7cfbacc514c9f52508cfa8c1e5
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44624#issuecomment-411115416
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libgit2/libgit2/releases/tag/v0.27.4
----
- pkgs/development/libraries/git2/0.27.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44624&attempt_id=3e1b8192-3548-4178-a699-dbd0d60763b3)
 
-diff --git a/pkgs/development/libraries/git2/0.27.nix b/pkgs/development/libraries/git2/0.27.nix
-index 8d9ff3cfe43c..bafd6be37df6 100644
---- a/pkgs/development/libraries/git2/0.27.nix
-+++ b/pkgs/development/libraries/git2/0.27.nix
-@@ -4,14 +4,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.27.3";
-+  version = "0.27.4";
-   name = "libgit2-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "libgit2";
-     repo = "libgit2";
-     rev = "v${version}";
--    sha256 = "044dzwgl8zf1i1mk2g1z07hzxz46gma9sh63x09hswhw8j6zqx61";
-+    sha256 = "1cmc8ldhpyp62pswb7dmjjya3ng0ssaggcsxs1labvp6xyxjvp6s";
-   };
- 
-   cmakeFlags = [ "-DTHREADSAFE=ON" ];
+The following builds were skipped because they don't evaluate on x86_64-linux: sqldeveloper
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
