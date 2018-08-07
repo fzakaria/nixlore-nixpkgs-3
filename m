@@ -1,12 +1,12 @@
 From: "Daniel Poelzleithner" <poelzleithner@b1-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add perl Filesys::DiskUsage module
-Date: Tue, 07 Aug 2018 14:53:35 +0000
-Message-ID: <44619.patch.f1453e288539@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] add perl module REST::Client
+Date: Tue, 07 Aug 2018 14:53:36 +0000
+Message-ID: <44619.patch.9f452aaf41cc@nixpkgs.nixlore.dev>
 In-Reply-To: <44619@nixpkgs.nixlore.dev>
 References: <44619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44619/commits/f1453e288539640a3081347b0ceacde675f9766d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44619/commits/9f452aaf41cc727b0f052bfacbb5bc9fd4a80789
 X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,26 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dcc17cd71242..5adb2c1e7226 100644
+index 5adb2c1e7226..d65401e9b702 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6076,6 +6076,19 @@ let self = _self // overrides; _self = with self; {
-     buildInputs = [ TestSharedFork ];
+@@ -13087,6 +13087,19 @@ let self = _self // overrides; _self = with self; {
+     };
    };
  
-+  FilesysDiskUsage = buildPerlPackage rec {
-+    name = "Filesys-DiskUsage-0.11";
++  RESTClient = buildPerlPackage rec {
++    name = "REST-Client-273";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MA/MANWAR/${name}.tar.gz";
-+      sha256 = "e69237c035e18a6ed69e36e058d7b3491d54a803a308f756e62a8e7f48b2a281";
++      url = "mirror://cpan/authors/id/K/KK/KKANE/${name}.tar.gz";
++      sha256 = "a8652a2214308faff2c68be5ce64c904dcccc5e86be7f32376c1590869d01844";
 +    };
-+    buildInputs = [ TestWarn ];
++    propagatedBuildInputs = [ LWP LWPProtocolhttps URI ];
 +    meta = {
-+      description = "Estimate file space usage (similar to `du`)";
++      description = "A simple client for interacting with RESTful http/https resources";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   FileSlurp = buildPerlPackage {
-     name = "File-Slurp-9999.19";
-     # WARNING: check on next update if deprecation warning is gone
+   RESTUtils = buildPerlModule {
+     name = "REST-Utils-0.6";
+     src = fetchurl {
