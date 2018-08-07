@@ -1,24 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-language-server: 0.18.0 -> 0.19.0
-Date: Tue, 07 Aug 2018 00:12:22 +0000
-Message-ID: <44567.c410891782@nixpkgs.nixlore.dev>
-In-Reply-To: <44567@nixpkgs.nixlore.dev>
-References: <44567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-review: 0.3.0 -> 0.4.0
+Date: Tue, 07 Aug 2018 00:15:13 +0000
+Message-ID: <44584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44567#issuecomment-410891782
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44584
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44567&attempt_id=d1cc1de4-45b1-4ef3-8db0-3e47b54cf724)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: python-language-server
+- add option to build pull request branch instead of merge.
 
-Partial log (click to expand)
-```
-Cannot nix-instantiate `python-language-server' because:
-error: attribute 'python-language-server' in selection path 'python-language-server' not found
+###### Things done
 
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44584
+base-commit: 00991101a04eebed0b68881d76b95f82e7fdf011
