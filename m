@@ -2,19 +2,19 @@ From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] citrix_receiver: document installation pitfalls and `extraCerts`
 Date: Tue, 07 Aug 2018 20:07:14 +0000
-Message-ID: <44635.c411184917@nixpkgs.nixlore.dev>
+Message-ID: <44635.c411184922@nixpkgs.nixlore.dev>
 In-Reply-To: <44635@nixpkgs.nixlore.dev>
 References: <44635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44635#issuecomment-411184917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44635#issuecomment-411184922
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44635&attempt_id=1f4c2947-1b43-4bda-bda8-30d41988a983)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44635&attempt_id=0737de1e-f4ec-460f-8297-06aac901ed0d)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: citrix_receiver
+The following builds were skipped because they don't evaluate on x86_64-linux: citrix_receiver
 
 Partial log (click to expand)
 ```
