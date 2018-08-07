@@ -1,40 +1,27 @@
-From: "Unknown" <khronosforce@gmail.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vkquake: 0.97.3 -> 1.00.0
-Date: Tue, 07 Aug 2018 05:24:54 +0000
-Message-ID: <44592.patch.353091da79ba@nixpkgs.nixlore.dev>
-In-Reply-To: <44592@nixpkgs.nixlore.dev>
-References: <44592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudstack-image: initial import
+Date: Tue, 07 Aug 2018 05:29:15 +0000
+Message-ID: <44573.rc208102466@nixpkgs.nixlore.dev>
+In-Reply-To: <44573.rc208060410@nixpkgs.nixlore.dev>
+References: <44573@nixpkgs.nixlore.dev> <44573.rc208060410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44592/commits/353091da79ba436bf4fa0a515b36eb7a70f321cb
-X-GitHub-Login: Drakonis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44573#discussion_r208102466
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/quakespasm/vulkan.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix b/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +{
+> +  imports =
+> +    [ ../../../modules/virtualisation/cloudstack-config.nix ];
+> +
+> +  system.build.cloudstackImage = import ../../../lib/make-disk-image.nix {
+> +    inherit lib config;
+> +    pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
 
-diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
-index d53977448f63..2cf09e2ec938 100644
---- a/pkgs/games/quakespasm/vulkan.nix
-+++ b/pkgs/games/quakespasm/vulkan.nix
-@@ -1,14 +1,14 @@
- { stdenv, SDL2, fetchFromGitHub, makeWrapper, gzip, libvorbis, libmad, vulkan-loader }:
- stdenv.mkDerivation rec {
-   name = "vkquake-${version}";
--  majorVersion = "0.97";
--  version = "${majorVersion}.3";
-+  majorVersion = "1.00";
-+  version = "${majorVersion}.0";
- 
-   src = fetchFromGitHub {
-     owner = "Novum";
-     repo = "vkQuake";
-     rev = version;
--    sha256 = "11z9k5aw9ip7ggmgjdnaq4g45pxqiy0xhd4jqqmgzpmfdbjk4x13";
-+    sha256 = "1h7ac5bh6h6cpvkx5bvp17lv5m24hmdykcdppkivblikpxhml70s";
-   };
- 
-   sourceRoot = "source/Quake";
+I copied this (comment included) from the `nova-image.nix` in `../openstack`. This was introduced in PR #23168 without much details about this point. It may have been stolen from `ec2/amazon-image.nix`. For EC2, this has been introduced in https://github.com/NixOS/nixpkgs/commit/0d3738cdcc48bd32a7eae9b914440b67c8db252e.
