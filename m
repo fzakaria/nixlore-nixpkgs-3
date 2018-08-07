@@ -1,187 +1,69 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] gcc: Always prefix derivation name
-Date: Tue, 07 Aug 2018 00:02:36 +0000
-Message-ID: <44583.patch.c7f5d465511d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] cc-wrapper: Use libexec to avoid polluting the path
+Date: Tue, 07 Aug 2018 00:02:37 +0000
+Message-ID: <44583.patch.4bf6b076c481@nixpkgs.nixlore.dev>
 In-Reply-To: <44583@nixpkgs.nixlore.dev>
 References: <44583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583/commits/c7f5d465511d3f17af8e004baa8f372053c4b62a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583/commits/4bf6b076c481915f68388c608428c244398e2418
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's confusing when the linker and assembler appear to come from
+cc-wrapper rather than bintools-wrapper.
 ---
- pkgs/development/compilers/gcc/4.8/default.nix      | 6 +++---
- pkgs/development/compilers/gcc/4.9/default.nix      | 6 +++---
- pkgs/development/compilers/gcc/5/default.nix        | 6 +++---
- pkgs/development/compilers/gcc/6/default.nix        | 6 +++---
- pkgs/development/compilers/gcc/7/default.nix        | 6 +++---
- pkgs/development/compilers/gcc/8/default.nix        | 6 +++---
- pkgs/development/compilers/gcc/snapshot/default.nix | 4 ++--
- 7 files changed, 20 insertions(+), 20 deletions(-)
+ pkgs/build-support/cc-wrapper/add-flags.sh |  2 +-
+ pkgs/build-support/cc-wrapper/default.nix  | 21 ++++++++++++++-------
+ 2 files changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index cbdade8f7bfb..7609c0512cbc 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -150,8 +150,8 @@ let version = "4.8.5";
-           "--enable-nls"
-           "--disable-decimal-float" # No final libdecnumber (it may work only in 386)
-         ]));
--    stageNameAddon = if crossStageStatic then "-stage-static" else "-stage-final";
--    crossNameAddon = if targetPlatform != hostPlatform then "${targetPlatform.config}${stageNameAddon}-" else "";
-+    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
-+    crossNameAddon = stdenv.lib.optionalString (targetPlatform != hostPlatform) "${stageNameAddon}-";
+diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
+index 9762894607ac..f7b62da4e26f 100644
+--- a/pkgs/build-support/cc-wrapper/add-flags.sh
++++ b/pkgs/build-support/cc-wrapper/add-flags.sh
+@@ -26,7 +26,7 @@ for var in "${var_templates_bool[@]}"; do
+ done
  
-     bootstrap = targetPlatform == hostPlatform;
+ # `-B@out@/bin' forces cc to use ld-wrapper.sh when calling ld.
+-NIX_@infixSalt@_CFLAGS_COMPILE="-B@out@/bin/ $NIX_@infixSalt@_CFLAGS_COMPILE"
++NIX_@infixSalt@_CFLAGS_COMPILE="-B@out@/libexec/ $NIX_@infixSalt@_CFLAGS_COMPILE"
  
-@@ -161,7 +161,7 @@ in
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
+ # Export and assign separately in order that a failing $(..) will fail
+ # the script.
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 3037557a61f5..deb74a532c59 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -134,16 +134,23 @@ stdenv.mkDerivation {
+       ccPath="${cc}/bin"
+     '')
  
- stdenv.mkDerivation ({
--  name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  name = targetPlatform.config + "-" + crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
++    # Additionally switch back to the old prefix so the C compiler picks it up with -B
+     + ''
+-      # Create symlinks to everything in the bintools wrapper.
+-      for bbin in $bintools/bin/*; do
+-        mkdir -p "$out/bin"
+-        ln -s "$bbin" "$out/bin/$(basename $bbin)"
++      mkdir -p "$out/libexec"
++      for prog in ${bintools.bintools or "/nonexistent"}/bin/${bintools.bintools.inPrefix or ""}{as,ld}; do
++        prog_suffix=$(basename $prog ${optionalString (bintools.bintools.inPrefix or "" != "") "| sed 's/${bintools.bintools.inPrefix}/${inPrefix}/'"})
++        ln -s "$prog" "$out/libexec/$prog_suffix"
+       done
++      for prog in $bintools/bin/*; do
++        prog_suffix=$(basename $prog | sed 's/${targetPrefix}/${inPrefix}/')
++        ln -fs "$prog" "$out/libexec/$prog_suffix"
++      done
++    ''
  
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 707bc67c9671..82e4e838928f 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -158,8 +158,8 @@ let version = "4.9.4";
-           "--enable-nls"
-           "--disable-decimal-float" # No final libdecnumber (it may work only in 386)
-         ]));
--    stageNameAddon = if crossStageStatic then "-stage-static" else "-stage-final";
--    crossNameAddon = if targetPlatform != hostPlatform then "${targetPlatform.config}${stageNameAddon}-" else "";
-+    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
-+    crossNameAddon = lib.optionalString (targetPlatform != hostPlatform) "${stageNameAddon}-";
- 
-     bootstrap = targetPlatform == hostPlatform;
- 
-@@ -169,7 +169,7 @@ in
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
- stdenv.mkDerivation ({
--  name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  name = targetPlatform.config + "-" + crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
- 
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
-index bafe3f762903..932e8565b967 100644
---- a/pkgs/development/compilers/gcc/5/default.nix
-+++ b/pkgs/development/compilers/gcc/5/default.nix
-@@ -144,8 +144,8 @@ let version = "5.5.0";
-           "--enable-nls"
-           "--disable-decimal-float" # No final libdecnumber (it may work only in 386)
-         ]));
--    stageNameAddon = if crossStageStatic then "-stage-static" else "-stage-final";
--    crossNameAddon = if targetPlatform != hostPlatform then "${targetPlatform.config}${stageNameAddon}-" else "";
-+    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
-+    crossNameAddon = stdenv.lib.optionalString (targetPlatform != hostPlatform) "${stageNameAddon}-";
- 
-     bootstrap = targetPlatform == hostPlatform;
- 
-@@ -155,7 +155,7 @@ in
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
- stdenv.mkDerivation ({
--  name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  name = targetPlatform.config + "-" + crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
- 
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index b6797c291652..9ecb006c4814 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -147,8 +147,8 @@ let version = "6.4.0";
-           "--enable-nls"
-           "--disable-decimal-float" # No final libdecnumber (it may work only in 386)
-         ]));
--    stageNameAddon = if crossStageStatic then "-stage-static" else "-stage-final";
--    crossNameAddon = if targetPlatform != hostPlatform then "${targetPlatform.config}${stageNameAddon}-" else "";
-+    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
-+    crossNameAddon = stdenv.lib.optionalString (targetPlatform != hostPlatform) "${stageNameAddon}-";
- 
-     bootstrap = targetPlatform == hostPlatform;
- 
-@@ -158,7 +158,7 @@ in
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
- stdenv.mkDerivation ({
--  name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  name = targetPlatform.config + "-" + crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
- 
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index c9b8a221c990..2a54038ab5c3 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -118,15 +118,15 @@ let version = "7.3.0";
-           "--enable-nls"
-           "--disable-decimal-float" # No final libdecnumber (it may work only in 386)
-         ]));
--    stageNameAddon = if crossStageStatic then "-stage-static" else "-stage-final";
--    crossNameAddon = if targetPlatform != hostPlatform then "${targetPlatform.config}${stageNameAddon}-" else "";
-+    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
-+    crossNameAddon = stdenv.lib.optionalString (targetPlatform != hostPlatform) "${stageNameAddon}-";
- 
-     bootstrap = targetPlatform == hostPlatform;
- 
- in
- 
- stdenv.mkDerivation ({
--  name = crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
-+  name = targetPlatform.config + "-" + crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
- 
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 260900672abd..067c20297cd1 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -113,15 +113,15 @@ let version = "8.2.0";
-           "--enable-nls"
-           "--disable-decimal-float" # No final libdecnumber (it may work only in 386)
-         ]));
--    stageNameAddon = if crossStageStatic then "-stage-static" else "-stage-final";
--    crossNameAddon = if targetPlatform != hostPlatform then "-${targetPlatform.config}" + stageNameAddon else "";
-+    stageNameAddon = if crossStageStatic then "stage-static" else "stage-final";
-+    crossNameAddon = stdenv.lib.optionalString (targetPlatform != hostPlatform) "${stageNameAddon}-";
- 
-     bootstrap = targetPlatform == hostPlatform;
- 
- in
- 
- stdenv.mkDerivation ({
--  name = "${name}${if stripped then "" else "-debug"}-${version}" + crossNameAddon;
-+  name = targetPlatform.config + "-" + crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
- 
-   builder = ../builder.sh;
- 
-diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
-index ac474b2970b8..2b504e6e557e 100644
---- a/pkgs/development/compilers/gcc/snapshot/default.nix
-+++ b/pkgs/development/compilers/gcc/snapshot/default.nix
-@@ -107,14 +107,14 @@ let version = "7-20170409";
-           "--disable-decimal-float" # No final libdecnumber (it may work only in 386)
-         ]));
-     stageNameAddon = if crossStageStatic then "-stage-static" else "-stage-final";
--    crossNameAddon = if targetPlatform != hostPlatform then "-${targetPlatform.config}" + stageNameAddon else "";
-+    crossNameAddon = stdenv.lib.optionalString (targetPlatform != hostPlatform) "${stageNameAddon}-";
- 
-     bootstrap = targetPlatform == hostPlatform;
- 
- in
- 
- stdenv.mkDerivation ({
--  name = "${name}${if stripped then "" else "-debug"}-${version}" + crossNameAddon;
-+  name = targetPlatform.config + "-" + crossNameAddon + "${name}${if stripped then "" else "-debug"}-${version}";
- 
-   builder = ../builder.sh;
+-      # We export environment variables pointing to the wrapped nonstandard
+-      # cmds, lest some lousy configure script use those to guess compiler
+-      # version.
++    # We export environment variables pointing to the wrapped nonstandard
++    # cmds, lest some lousy configure script use those to guess compiler
++    # version.
++    + ''
+       export named_cc=${targetPrefix}cc
+       export named_cxx=${targetPrefix}c++
  
