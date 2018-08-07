@@ -1,33 +1,34 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/certmgr: init
-Date: Tue, 07 Aug 2018 18:04:16 +0000
-Message-ID: <44556.rc208329836@nixpkgs.nixlore.dev>
-In-Reply-To: <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
-References: <44556@nixpkgs.nixlore.dev> <44556.patch.004e7fb6fd11@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Support building putty for windows
+Date: Tue, 07 Aug 2018 18:20:49 +0000
+Message-ID: <44632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r208329836
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44632
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +
-> +  specs = mapAttrsToList
-> +    (n: v:
-> +      let
-> +        name = n + ".json";
-> +        path = if isAttrs v then pkgs.writeText name (builtins.toJSON v) else v;
-> +      in
-> +        { inherit name; inherit path; })
+###### Motivation for this change
 
-Could also use this which looks a bit cleaner imo:
-```nix
-specs = mapAttrsToList (n: v: rec {
-  name = n + ".json";
-  path = if isAttrs v then pkgs.writeText name (builtins.toJSON v) else v;
-}) cfg.specs;
-```
+Uses the mingw makefile in putty to build for Windows targets.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44632
+base-commit: b05fb31476f6ebc9319d9d93557ea714d0735e32
