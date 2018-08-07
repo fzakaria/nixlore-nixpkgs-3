@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunity: do not use alias in dependencies
-Date: Tue, 07 Aug 2018 14:56:46 +0000
-Message-ID: <44617.c411086432@nixpkgs.nixlore.dev>
-In-Reply-To: <44617@nixpkgs.nixlore.dev>
-References: <44617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Darwin caffe
+Date: Tue, 07 Aug 2018 14:58:14 +0000
+Message-ID: <44616.rc208265449@nixpkgs.nixlore.dev>
+In-Reply-To: <44616.rc208262712@nixpkgs.nixlore.dev>
+References: <44616@nixpkgs.nixlore.dev> <44616.rc208262712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44617#issuecomment-411086432
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44616#discussion_r208265449
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build libunity
+> diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
+> @@ -1,27 +1,50 @@
+> [...]
+> +  };
+> +
+> +  # work around /usr/lib having different lib names than the framework
+> +  macblas = runCommand "macblas" {
+> +    propagatedBuildInputs = [ Accelerate ];
+> +  } ''
+> +    mkdir -p $out/lib
+> +    ln -s /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib $out/lib/libblas.dylib
+
+How do you solve an empty `${Accelerate}/Library/Frameworks/Accelerate.framework/Versions/A` ?
