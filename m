@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgit2: 0.26.0 -> 0.26.6, 0.27.3 -> 0.27.4
-Date: Tue, 07 Aug 2018 18:56:59 +0000
-Message-ID: <44625.c411164454@nixpkgs.nixlore.dev>
-In-Reply-To: <44625@nixpkgs.nixlore.dev>
-References: <44625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cloud-init: order after network-online.target
+Date: Tue, 07 Aug 2018 19:04:24 +0000
+Message-ID: <44633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44625#issuecomment-411164454
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44633
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44625&attempt_id=1bf01536-7b85-4aa0-9e2f-dc0cc1603127)
+###### Motivation for this change
 
-Attempted: libgit2, libgit2_0_27
+Some modules of cloud-init can cope with a network not immediately
+available (notably, the EC2 module), but some others won't retry if
+network is not available (notably, the Cloudstack module).
+network.target doesn't give much guarantee about the network
+availability. Applications not able to start without a fully
+configured network should be ordered after network-online.target.
 
-Partial log (click to expand)
-```
-checking for ncursesw/ncurses.h... yes
-checking ncursesw/term.h usability... yes
-checking ncursesw/term.h presence... yes
-checking for ncursesw/term.h... yes
-configure: error: wide-char support enabled, but non-wide ncurses selects
-builder for '/nix/store/bdlljg87swl1mrmrj3cyjnzzq7xilmz2-util-linux-2.32.1.drv' failed with exit code 1
-cannot build derivation '/nix/store/srjdk2c62hjaw1h40sjvqchpz63mv4kn-http-parser-2.8.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/3m2x6b9aq48n6rwikrwv2w4vy667ckfv-libgit2-0.26.6.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/z8sxwfn3vcrdl9y7l7hgy7z6g7h58syn-libgit2-0.27.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/3m2x6b9aq48n6rwikrwv2w4vy667ckfv-libgit2-0.26.6.drv', '/nix/store/z8sxwfn3vcrdl9y7l7hgy7z6g7h58syn-libgit2-0.27.4.drv' failed
-```
+Also see #44573 and #44524.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (booted on a Cloudstack platform)
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44633
+base-commit: 57a429d0dc3ca3d74685ea78bb188b7f7cf6762d
