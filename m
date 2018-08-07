@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunity: do not use alias in dependencies
-Date: Tue, 07 Aug 2018 15:17:13 +0000
-Message-ID: <44617.c411093769@nixpkgs.nixlore.dev>
-In-Reply-To: <44617@nixpkgs.nixlore.dev>
-References: <44617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Minor cross nixos fixes
+Date: Tue, 07 Aug 2018 15:17:19 +0000
+Message-ID: <44621.rc208273203@nixpkgs.nixlore.dev>
+In-Reply-To: <44621.patch.01e5e189b1f1@nixpkgs.nixlore.dev>
+References: <44621@nixpkgs.nixlore.dev> <44621.patch.01e5e189b1f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44617#issuecomment-411093769
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r208273203
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44617&attempt_id=9f5d9ef2-80fd-4a05-af43-235f1b20bda6)
+> diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
+> @@ -9,13 +9,13 @@
+>  }:
+>  
+>  let
+> -  sdClosureInfo = pkgs.closureInfo { rootPaths = storePaths; };
+> +  sdClosureInfo = pkgs.buildPackages.closureInfo { rootPaths = storePaths; };
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: libunity
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+This one really needs a proper solution rather sprinkling this `buildPackages.` in random places and being inconsistent with rest of Nixpkgs.
