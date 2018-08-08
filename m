@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilv: 0.24.2 -> 0.24.4
-Date: Wed, 08 Aug 2018 19:44:33 +0000
-Message-ID: <44743.c411528668@nixpkgs.nixlore.dev>
-In-Reply-To: <44743@nixpkgs.nixlore.dev>
-References: <44743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbedtls: 2.11.0 -> 2.12.0
+Date: Wed, 08 Aug 2018 19:44:41 +0000
+Message-ID: <44741.c411528710@nixpkgs.nixlore.dev>
+In-Reply-To: <44741@nixpkgs.nixlore.dev>
+References: <44741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44743#issuecomment-411528668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44741#issuecomment-411528710
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44743&attempt_id=e85dc1a1-db94-4233-9e4f-4b8bb8ad3dc4)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44741&attempt_id=b8299659-a5d4-4d92-9c5b-f5d3aca2e34d)
 
-Attempted: lilv
+Attempted: mbedtls
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/68fhlj6wh2wvjirxggscaxll0ld9lx0g-texlive-core-big.bin-2017.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/rizzn2iig5imq74m3sir88ycvwbl5ppq-texlive-combined-2017.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/0xzc9y5b2y8sq4glg2ds6b70sf556hp1-dblatex-0.3.10.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/f5afd87yxpmdg083kzhgq1nq7g4yj97s-gtk-doc-1.28.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/0fwfkv6rjp5zw6chq4pwa95lkmjvnm9v-gdk-pixbuf-2.36.12.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/lf8dvkkjyk2l86d3g1scxfqdg1fzgqq0-gtk+-2.24.32.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/l314zd6l9m8wly3rcap7yr24wf3hcd3c-lv2-1.14.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/vvhfrdkjq6fci0gj3spgaakwqpzv2mvj-sratom-0.6.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/4xkmy8681x4hl22cwg4lxghxr6rr9xz5-lilv-0.24.4.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/4xkmy8681x4hl22cwg4lxghxr6rr9xz5-lilv-0.24.4.drv' failed
+shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/bin/crypt_and_hash
+shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/bin/aescrypt2
+shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/lib/libmbedcrypto.so.2.12.0
+shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/lib/libmbedx509.so.2.12.0
+shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/lib/libmbedtls.so.2.12.0
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/lib  /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/bin
+patching script interpreter paths in /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0
+checking for references to /build in /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0...
+/nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0
 ```
