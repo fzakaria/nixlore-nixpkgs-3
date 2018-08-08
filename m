@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zgrannan" <zgrannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] radare2: 2.7.0 -> 2.8.0, radare2-cutter: 1.6 -> 1.7, refactor
-Date: Wed, 08 Aug 2018 01:10:48 +0000
-Message-ID: <44650.c411251474@nixpkgs.nixlore.dev>
-In-Reply-To: <44650@nixpkgs.nixlore.dev>
-References: <44650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] skypeforlinux: Add GSettings schemas
+Date: Wed, 08 Aug 2018 01:12:25 +0000
+Message-ID: <44652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44650#issuecomment-411251474
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44652
+X-GitHub-Login: zgrannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44650&attempt_id=78db4123-de4d-4836-823c-acdeb6855495)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: radare2
+Attempting to upload an attachment in Skype causes it to crash, with the error:
 
-Partial log (click to expand)
-```
+`No GSettings schemas are installed on the system`
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+These changes should resolve that issue.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44652
+base-commit: ad664942690b04e06f4f0518a8530b78d32db7de
