@@ -1,31 +1,69 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Warbo" <Warbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qstopmotion: 2.3.2 -> 2.4.0
-Date: Tue, 07 Aug 2018 23:57:12 +0000
-Message-ID: <44642.c411239691@nixpkgs.nixlore.dev>
-In-Reply-To: <44642@nixpkgs.nixlore.dev>
-References: <44642@nixpkgs.nixlore.dev>
+Subject: `PYTHONHOME` propagates to subprocesses, breaking Python scripts written against different versions
+Date: Wed, 08 Aug 2018 00:40:40 +0000
+Message-ID: <44648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44642#issuecomment-411239691
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44648
+X-GitHub-Login: Warbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44642&attempt_id=9d25bb60-8ae1-4607-94d6-acd837ab72e2)
+## Issue description
 
-Attempted: qstopmotion
+If we use `python3.withPackages`, the resulting `bin/python3` executable is a wrapper script, which sets the `PYTHONHOME` environment variable. The bare `python3` derivation isn't wrapped like that. If one Python script invokes another, e.g. using Python's `subprocess` module, that env var can affect the behaviour of the subprocess's interpreter.
 
-Partial log (click to expand)
+### Steps to reproduce
+
+The following example builds a Python script "parent", which invokes another Python script "child", sends `hello world` to its stdin and prints its stdout and stderr. The "child" script just echoes stdin to stdout, so the resulting script should echo `hello world`.
+
+Both scripts hard-code their shebang, but this also happens if we use `makeWrapper ... --prefix PATH : ...`. The "parent" uses `python35.withPackages` (so its `PATH` contains a `python3` binary with the `PYTHONHOME` wrapper), whilst "child" uses `python34` without `withPackages` (so its `python3` binary is not wrapped):
 ```
-[73/80] Building CXX object CMakeFiles/qstopmotion.dir/src/technical/grabber/imagegrabberfacade.cpp.o
-[74/80] Building CXX object CMakeFiles/qstopmotion.dir/src/frontends/qtfrontend/preferences/projectwidget.cpp.o
-[75/80] Building CXX object CMakeFiles/qstopmotion.dir/src/technical/grabber/video4linux2/v4l2grabber.cpp.o
-[76/80] Building CXX object CMakeFiles/qstopmotion.dir/src/domain/animation/animationproject.cpp.o
-[77/80] Building CXX object CMakeFiles/qstopmotion.dir/src/domain/animation/scene.cpp.o
-[78/80] Building CXX object CMakeFiles/qstopmotion.dir/src/frontends/qtfrontend/dialogs/cameracontrollerdialog.cpp.o
-[79/80] Building CXX object CMakeFiles/qstopmotion.dir/src/frontends/qtfrontend/qtfrontend.cpp.o
-ninja: build stopped: subcommand failed.
-builder for '/nix/store/h8jn3a3xjh6dfcwwrryd34fnhmmw6q58-qstopmotion-2.4.0.drv' failed with exit code 1
-error: build of '/nix/store/h8jn3a3xjh6dfcwwrryd34fnhmmw6q58-qstopmotion-2.4.0.drv' failed
+with import <nixpkgs> {};
+with rec {
+  child = writeScript "child.py" ''
+    #!${python34}/bin/python3
+    import sys
+    print(sys.stdin.read())
+  '';
+
+  parent = writeScript "parent.py" ''
+    #!${python35.withPackages (p: [])}/bin/python3
+    from subprocess import Popen, PIPE
+    p = Popen(["${child}"], stdin=PIPE, stdout=PIPE, stderr=PIPE)
+    (stdo, stde) = p.communicate(b"hello world")
+    print(stdo + stde)
+  '';
+};
+parent
 ```
+I've tested this on NixOS 18.03. Running `nix-build` on this file should build the "parent" script. Running this script gives this error:
+```
+$ F=$(nix-build python.nix) && "$F"
+these derivations will be built:
+  /nix/store/z985l0qbh9xwk2dmdv0a6j6vlgqiprf2-child.py.drv
+  /nix/store/198rfwg2z3qgmx55fhbiwqrz71d1pda2-parent.py.drv
+building '/nix/store/z985l0qbh9xwk2dmdv0a6j6vlgqiprf2-child.py.drv'...
+building '/nix/store/198rfwg2z3qgmx55fhbiwqrz71d1pda2-parent.py.drv'...
+b"Fatal Python error: Py_Initialize: Unable to get the locale encoding\nImportError: No module named 'encodings'\n\nCurrent thread 0xb70d3480 (most recent call first):\n"
+```
+This is due to the `PYTHONHOME` variable of the "parent" script, which uses Python 3.5, being propagated to the "child" script which is using Python 3.4. This prevents the Python 3.4 interpreter from finding its built-in modules/packages, in this case 'encodings'.
+
+Whilst this minimal example is rather useless, this cropped up for me in a project which uses many small scripts, in a mixture of languages. For robustness, I've been using `makeWrapper` to "bake in" their dependencies, and I ended up with a bunch of these `Py_Initialize` errors.
+
+## Technical details
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"i686-linux"`
+ - host os: `Linux 4.9.52, NixOS, 18.03.132803.2f06e04b74e (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.132803.2f06e04b74e"`
+ - channels(chris): `"nixos-17.09.2875.c2b668ee726"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44648
