@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nwjs: 0.23.6 -> 0.32.0
-Date: Wed, 08 Aug 2018 18:01:53 +0000
-Message-ID: <44738.c411497829@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 18:02:11 +0000
+Message-ID: <44738.c411497921@nixpkgs.nixlore.dev>
 In-Reply-To: <44738@nixpkgs.nixlore.dev>
 References: <44738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44738#issuecomment-411497829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44738#issuecomment-411497921
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44738&attempt_id=2dead7cb-4a90-4e4e-82cb-2550ed3d105d)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44738&attempt_id=a0d9ecad-62f6-44a9-90f5-713770128cbf)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: nwjs
+The following builds were skipped because they don't evaluate on x86_64-darwin: nwjs
 
 Partial log (click to expand)
 ```
