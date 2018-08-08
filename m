@@ -1,15 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.singledispatch: move expression
-Date: Wed, 08 Aug 2018 20:35:47 +0000
-Message-ID: <44654.merged.1533760547@nixpkgs.nixlore.dev>
-In-Reply-To: <44654@nixpkgs.nixlore.dev>
-References: <44654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
+Date: Wed, 08 Aug 2018 20:38:26 +0000
+Message-ID: <44657.rc208727233@nixpkgs.nixlore.dev>
+In-Reply-To: <44657.patch.3a56e314b85a@nixpkgs.nixlore.dev>
+References: <44657@nixpkgs.nixlore.dev> <44657.patch.3a56e314b85a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208727233
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74f0282d656715a08c792c01d7d947e3baca58b2.
+> diff --git a/pkgs/development/python-modules/python-lz4/default.nix b/pkgs/development/python-modules/python-lz4/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "python-lz4";
+> +    repo = "${pname}";
+> +    rev = "v${version}";
+> +    sha256 = "1vjfplj37jcw1mf8l810dv76dx0raia3ylgyfy7sfsb3g17brjq6";
+> +  };
+> +
+> +  buildInputs = [ setuptools_scm pkgconfig ];
+
+I think `pytestrunner` is missing here.
