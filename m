@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serd: 0.28.0 -> 0.30.0
-Date: Wed, 08 Aug 2018 13:42:19 +0000
-Message-ID: <44687.c411409604@nixpkgs.nixlore.dev>
-In-Reply-To: <44687@nixpkgs.nixlore.dev>
-References: <44687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sratom: 0.6.0 -> 0.6.2
+Date: Wed, 08 Aug 2018 13:42:27 +0000
+Message-ID: <44695.c411409657@nixpkgs.nixlore.dev>
+In-Reply-To: <44695@nixpkgs.nixlore.dev>
+References: <44695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44687#issuecomment-411409604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44695#issuecomment-411409657
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44687&attempt_id=005f68bc-80c5-411c-b6c5-f11ff636ea7c)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44695&attempt_id=990aa347-44e9-4e24-9866-5b67fda12ff2)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: serd
+The following builds were skipped because they don't evaluate on x86_64-darwin: sratom
 
 Partial log (click to expand)
 ```
