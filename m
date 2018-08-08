@@ -1,56 +1,50 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/41] gnome2.at_spi: drop
-Date: Wed, 08 Aug 2018 08:45:30 +0000
-Message-ID: <44689.patch.d76754fe803a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/41] gnome2.gnome_vfs_monikers: drop
+Date: Wed, 08 Aug 2018 08:45:31 +0000
+Message-ID: <44689.patch.6b2a175c5e00@nixpkgs.nixlore.dev>
 In-Reply-To: <44689@nixpkgs.nixlore.dev>
 References: <44689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/d76754fe803a32568c6a9e4a0e13d7bfad335432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/6b2a175c5e00224fda6ba509067a440d810d7b50
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-2/default.nix               |  2 --
- .../gnome-2/platform/at-spi/default.nix         | 17 -----------------
- 2 files changed, 19 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-2/platform/at-spi/default.nix
+ pkgs/desktops/gnome-2/default.nix                     |  2 --
+ .../gnome-2/platform/gnome-vfs-monikers/default.nix   | 11 -----------
+ 2 files changed, 13 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome-2/platform/gnome-vfs-monikers/default.nix
 
 diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index 2f7427c1415a..46fda1639385 100644
+index 46fda1639385..7e54b946c46c 100644
 --- a/pkgs/desktops/gnome-2/default.nix
 +++ b/pkgs/desktops/gnome-2/default.nix
-@@ -65,8 +65,6 @@ let overridden = set // overrides; set = with overridden; {
+@@ -55,8 +55,6 @@ let overridden = set // overrides; set = with overridden; {
  
-   libbonoboui = callPackage ./platform/libbonoboui { };
+   gnome_vfs = callPackage ./platform/gnome-vfs { };
  
--  at_spi = callPackage ./platform/at-spi { };
+-  gnome_vfs_monikers = callPackage ./platform/gnome-vfs-monikers { };
 -
-   gtkhtml = callPackage ./platform/gtkhtml { };
+   libgnome = callPackage ./platform/libgnome { };
  
-   gtkhtml4 = callPackage ./platform/gtkhtml/4.x.nix { };
-diff --git a/pkgs/desktops/gnome-2/platform/at-spi/default.nix b/pkgs/desktops/gnome-2/platform/at-spi/default.nix
+   libgnomeui = callPackage ./platform/libgnomeui { };
+diff --git a/pkgs/desktops/gnome-2/platform/gnome-vfs-monikers/default.nix b/pkgs/desktops/gnome-2/platform/gnome-vfs-monikers/default.nix
 deleted file mode 100644
-index 9bcc9ab6cabe..000000000000
---- a/pkgs/desktops/gnome-2/platform/at-spi/default.nix
+index 5ae126df331c..000000000000
+--- a/pkgs/desktops/gnome-2/platform/gnome-vfs-monikers/default.nix
 +++ /dev/null
-@@ -1,17 +0,0 @@
--{ stdenv, fetchurl, python, pkgconfig, popt, atk, gtk, libX11, libICE, libXtst, libXi
--, intltool, libbonobo, ORBit2, GConf, dbus-glib }:
+@@ -1,11 +0,0 @@
+-{stdenv, fetchurl, pkgconfig, glib, intltool, gnome_vfs, libbonobo}:
 -
 -stdenv.mkDerivation {
--  name = "at-spi-1.32.0";
--
+-  name = "gnome-vfs-monikers-2.15.3";
 -  src = fetchurl {
--    url = mirror://gnome/sources/at-spi/1.32/at-spi-1.32.0.tar.bz2;
--    sha256 = "0fbh0afzw1gm4r2w68b8l0vhnia1qyzdl407vyxfw4v4fkm1v16c";
+-    url = mirror://gnome/sources/gnome-vfs-monikers/2.15/gnome-vfs-monikers-2.15.3.tar.bz2;
+-    sha256 = "0gpgk5vwhgqfhrd8pf1314kh7sv3jfqll2xbdbrs5s5sxy3v7b15";
 -  };
--
--  hardeningDisable = [ "format" ];
--
 -  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ python popt atk gtk libX11 libICE libXtst libXi
--                  intltool libbonobo ORBit2 GConf dbus-glib ];
+-  buildInputs = [ glib intltool gnome_vfs libbonobo ];
 -}
