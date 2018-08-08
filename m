@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils and gcc manpages hidden by wrappers
-Date: Wed, 08 Aug 2018 16:41:02 +0000
-Message-ID: <43547.c411472499@nixpkgs.nixlore.dev>
-In-Reply-To: <43547@nixpkgs.nixlore.dev>
-References: <43547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin: fix Libsystem compatibility for macOS 10.14
+Date: Wed, 08 Aug 2018 20:38:10 +0000
+Message-ID: <43140.c411544197@nixpkgs.nixlore.dev>
+In-Reply-To: <43140@nixpkgs.nixlore.dev>
+References: <43140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43547#issuecomment-411472499
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43140#issuecomment-411544197
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think #44558 actually fixes this. At least I can see both `man` and `info` for both `gcc` and `ld` in a minimal NixOS VM.
+@GrahamcOfBorg build stdenv
