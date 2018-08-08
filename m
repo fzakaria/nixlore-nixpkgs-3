@@ -1,40 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] texinfo: move procps to checkInputs
-Date: Wed, 08 Aug 2018 17:55:42 +0000
-Message-ID: <44739.patch.25b426f68167@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] volume_key: disable tests
+Date: Wed, 08 Aug 2018 17:55:43 +0000
+Message-ID: <44739.patch.8144bf605977@nixpkgs.nixlore.dev>
 In-Reply-To: <44739@nixpkgs.nixlore.dev>
 References: <44739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739/commits/25b426f681671ba5047d83dc0d7b00ca65f4a134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739/commits/8144bf60597707dffa7ed6df9d744c26924e134f
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/texinfo/common.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/volume-key/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-index 12534297ff3d..101298cd3052 100644
---- a/pkgs/development/tools/misc/texinfo/common.nix
-+++ b/pkgs/development/tools/misc/texinfo/common.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/volume-key/default.nix b/pkgs/development/libraries/volume-key/default.nix
+index a8515975c353..b91c091c6c6f 100644
+--- a/pkgs/development/libraries/volume-key/default.nix
++++ b/pkgs/development/libraries/volume-key/default.nix
+@@ -24,6 +24,8 @@ in stdenv.mkDerivation rec {
+     "pythondir=$(py)/${python3.sitePackages}"
+   ];
  
-   buildInputs = [ xz.bin ]
-     ++ optionals stdenv.isSunOS [ libiconv gawk ]
--    ++ optionals interactive [ ncurses procps ];
-+    ++ optional interactive ncurses;
- 
-   configureFlags = [ "PERL=${buildPackages.perl}/bin/perl" ]
-     ++ stdenv.lib.optional stdenv.isSunOS "AWK=${gawk}/bin/awk";
-@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
-     installTargets="install install-tex";
-   '';
- 
-+  checkInputs = [ procps ];
++  doCheck = false; # fails 1 out of 1 tests, needs `certutil`
 +
-   doCheck = interactive
-     && !stdenv.isDarwin
-     && !stdenv.isSunOS; # flaky
+   meta = with stdenv.lib; {
+     description = "A library for manipulating storage volume encryption keys and storing them separately from volumes to handle forgotten passphrases, and the associated command-line tool";
+     homepage = https://pagure.io/volume_key/;
