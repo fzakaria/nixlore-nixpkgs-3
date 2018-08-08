@@ -1,12 +1,12 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.singledispatch: move expression
-Date: Wed, 08 Aug 2018 06:08:45 +0000
-Message-ID: <44654.c411296618@nixpkgs.nixlore.dev>
-In-Reply-To: <44654@nixpkgs.nixlore.dev>
-References: <44654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sortedcontainers: 1.5.7 -> 2.0.4
+Date: Wed, 08 Aug 2018 06:08:54 +0000
+Message-ID: <44653.c411296691@nixpkgs.nixlore.dev>
+In-Reply-To: <44653@nixpkgs.nixlore.dev>
+References: <44653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44654#issuecomment-411296618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44653#issuecomment-411296691
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
