@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Support building putty for windows
-Date: Wed, 08 Aug 2018 15:03:20 +0000
-Message-ID: <44632.c411438354@nixpkgs.nixlore.dev>
-In-Reply-To: <44632@nixpkgs.nixlore.dev>
-References: <44632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsampler: 0.5.1 -> 0.5.2
+Date: Wed, 08 Aug 2018 15:41:50 +0000
+Message-ID: <44707.merged.1533742910@nixpkgs.nixlore.dev>
+In-Reply-To: <44707@nixpkgs.nixlore.dev>
+References: <44707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44632#issuecomment-411438354
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44707
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha... well putty is still free software! I want to get to the point where all of the Windows apps I use can be built from Nix expressions.
+Merged into master as d6b3318b938b66005ee94f984469905a9fbb8cd8.
