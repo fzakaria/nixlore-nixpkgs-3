@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: enable working, fix fixable, disable broken tests
-Date: Wed, 08 Aug 2018 18:12:17 +0000
-Message-ID: <44739.c411501009@nixpkgs.nixlore.dev>
-In-Reply-To: <44739@nixpkgs.nixlore.dev>
-References: <44739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkcs11helper: 1.24 -> 1.25
+Date: Wed, 08 Aug 2018 18:24:30 +0000
+Message-ID: <44727.c411504722@nixpkgs.nixlore.dev>
+In-Reply-To: <44727@nixpkgs.nixlore.dev>
+References: <44727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739#issuecomment-411501009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44727#issuecomment-411504722
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44739&attempt_id=021cbb7d-3577-4831-ab22-7b63308e1831)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44727&attempt_id=29e1bf90-7959-4e88-8049-d3e242eafc58)
 
-Attempted: flex, jdupes, libbytesize, libndctl, pango, pmount, qt5.qtwebkit, texinfo, volume_key
+Attempted: pkcs11helper
 
 Partial log (click to expand)
 ```
-tar: binutils-2.30/bfd/coff-tic80.c: Cannot write: No space left on device
-tar: binutils-2.30/bfd/coff-tic54x.c: Cannot write: No space left on device
-tar: binutils-2.30/bfd/elf32-nios2.c: Cannot write: No space left on device
-tar: binutils-2.30/bfd/pei-sh.c: Cannot write: No space left on device
-tar: binutils-2.30/bfd/elf32-mt.c: Cannot write: No space left on device
-tar: binutils-2.30/bfd/cpu-fr30.c: Cannot write: No space left on device
-tar: binutils-2.30/bfd/cpu-m88k.c: Cannot write: No space left on device
-error (ignored): aborting transaction: SQL logic error (in '/nix/var/nix/db/db.sqlite')
-error (ignored): error while flushing bzip2 file
-error: writing to file: No space left on device
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/s9zs7i8lgp2pwx5q3pkl1fvy1kfhrbd7-pkcs11-helper-1.25
+shrinking /nix/store/s9zs7i8lgp2pwx5q3pkl1fvy1kfhrbd7-pkcs11-helper-1.25/lib/libpkcs11-helper.so.1.0.0
+gzipping man pages under /nix/store/s9zs7i8lgp2pwx5q3pkl1fvy1kfhrbd7-pkcs11-helper-1.25/share/man/
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s9zs7i8lgp2pwx5q3pkl1fvy1kfhrbd7-pkcs11-helper-1.25/lib
+patching script interpreter paths in /nix/store/s9zs7i8lgp2pwx5q3pkl1fvy1kfhrbd7-pkcs11-helper-1.25
+checking for references to /build in /nix/store/s9zs7i8lgp2pwx5q3pkl1fvy1kfhrbd7-pkcs11-helper-1.25...
 ```
