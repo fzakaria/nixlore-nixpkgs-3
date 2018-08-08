@@ -1,70 +1,142 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pythonPackages.pytest-repeat: init at 0.6.0
-Date: Wed, 08 Aug 2018 02:27:12 +0000
-Message-ID: <44657.patch.7b920172dbd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
+Date: Wed, 08 Aug 2018 02:27:13 +0000
+Message-ID: <44657.patch.4f70170f8ab2@nixpkgs.nixlore.dev>
 In-Reply-To: <44657@nixpkgs.nixlore.dev>
 References: <44657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657/commits/7b920172dbd64f27e34568605a4894981158c65e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657/commits/4f70170f8ab2b97f371f018e89e157219d22dcb6
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - compatible with 2.7, 3+
- - all tests pass and running
----
- .../python-modules/pytest-repeat/default.nix  | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-repeat/default.nix
+The github repository was downloaded instead of the pypi repository
+for testing (needed `conftest.py`). Major work was done on the
+underlying dependencies to make distributed work on python 2.7,
+3+. Note that the test **do** take a significant amount of time (10-15
+minutes).
 
-diff --git a/pkgs/development/python-modules/pytest-repeat/default.nix b/pkgs/development/python-modules/pytest-repeat/default.nix
+ - moved to `python-modules`
+ - compatible with 2.7, 3+
+ - all tests pass (previously tests were not run)
+---
+ .../python-modules/distributed/default.nix    | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 30 +---------
+ 2 files changed, 61 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/distributed/default.nix
+
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
 new file mode 100644
-index 000000000000..eca14c8289a9
+index 000000000000..d909a6993a04
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-repeat/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, setuptools_scm
++, fetchFromGitHub
 +, pytest
++, pytest-repeat
++, pytest-faulthandler
++, pytest-timeout
++, mock
++, joblib
++, click
++, cloudpickle
++, dask
++, msgpack
++, psutil
++, six
++, sortedcontainers
++, tblib
++, toolz
++, tornado
++, zict
++, pyyaml
++, pythonOlder
++, futures
++, singledispatch
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-repeat";
-+  version = "0.6.0";
++  pname = "distributed";
++  version = "1.22.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "84aba2fcca5dc2f32ae626a01708f469f17b3384ec3d1f507698077f274909d6";
++  # get full repository need conftest.py to run tests
++  src = fetchFromGitHub {
++    owner = "dask";
++    repo = pname;
++    rev = version;
++    sha256 = "0xvx55rhbhlyys3kjndihwq6y6260qzy9mr3miclh5qddaiw2d5z";
 +  };
 +
-+  buildInputs = [ setuptools_scm pytest ];
++  checkInputs = [ pytest pytest-repeat pytest-faulthandler pytest-timeout mock joblib ];
++  propagatedBuildInputs = [
++      click cloudpickle dask msgpack psutil six
++      sortedcontainers tblib toolz tornado zict pyyaml
++  ] ++ lib.optional (pythonOlder "3.2") [ futures ]
++    ++ lib.optional (pythonOlder "3.4") [ singledispatch ];
 +
++  # tests take about 10-15 minutes
++  # ignore 5 cli tests out of 1000 total tests that fail due to subprocesses
++  # these tests are not critical to the library (only the cli)
 +  checkPhase = ''
-+    py.test
++    py.test distributed -m "not avoid-travis" -r s --timeout-method=thread --timeout=0 --durations=20 --ignore="distributed/cli/tests"
 +  '';
 +
 +  meta = {
-+    description = "Pytest plugin for repeating tests";
-+    homepage = https://github.com/pytest-dev/pytest-repeat;
-+    maintainers = with lib.maintainers; [ costrouc ];
-+    license = lib.licenses.mpl20;
++    description = "Distributed computation in Python.";
++    homepage = http://distributed.readthedocs.io/en/latest/;
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ teh costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 26b31958c32f..fb86b350cc7f 100644
+index fb86b350cc7f..114e41b30dec 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1913,6 +1913,8 @@ in {
+@@ -272,6 +272,8 @@ in {
  
-   pytest-raisesregexp = callPackage ../development/python-modules/pytest-raisesregexp { };
+   distorm3 = callPackage ../development/python-modules/distorm3 { };
  
-+  pytest-repeat = callPackage ../development/python-modules/pytest-repeat { };
++  distributed = callPackage ../development/python-modules/distributed { };
 +
-   pytestrunner = callPackage ../development/python-modules/pytestrunner { };
+   dogtail = callPackage ../development/python-modules/dogtail { };
  
-   pytestquickcheck = callPackage ../development/python-modules/pytest-quickcheck { };
+   diff-match-patch = callPackage ../development/python-modules/diff-match-patch { };
+@@ -1982,34 +1984,6 @@ in {
+ 
+   zict = callPackage ../development/python-modules/zict { };
+ 
+-  distributed = buildPythonPackage rec {
+-
+-    name = "distributed-${version}";
+-    version = "1.15.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/d/distributed/${name}.tar.gz";
+-      sha256 = "037a07sdf2ch1d360nqwqz3b4ld8msydng7mw4i5s902v7xr05l6";
+-    };
+-
+-    buildInputs = with self; [ pytest docutils ];
+-    propagatedBuildInputs = with self; [
+-      dask six boto3 s3fs tblib locket msgpack-python click cloudpickle tornado
+-      psutil botocore zict lz4 sortedcollections sortedcontainers
+-    ] ++ (if !isPy3k then [ singledispatch ] else []);
+-
+-    # py.test not picking up local config file, even when running
+-    # manually: E ValueError: no option named '--runslow'
+-    doCheck = false;
+-
+-    meta = {
+-      description = "Distributed computation in Python.";
+-      homepage = "http://distributed.readthedocs.io/en/latest/";
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ teh ];
+-    };
+-  };
+-
+   digital-ocean = callPackage ../development/python-modules/digitalocean { };
+ 
+   leather = callPackage ../development/python-modules/leather { };
