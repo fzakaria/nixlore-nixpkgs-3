@@ -1,34 +1,59 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.tiddlywiki: init at 5.1.17
-Date: Wed, 08 Aug 2018 09:40:42 +0000
-Message-ID: <44699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.tiddlywiki: init at 5.1.17
+Date: Wed, 08 Aug 2018 09:40:43 +0000
+Message-ID: <44699.patch.cbfdce4d7b94@nixpkgs.nixlore.dev>
+In-Reply-To: <44699@nixpkgs.nixlore.dev>
+References: <44699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44699/commits/cbfdce4d7b94f4fe3c840f45327032433a46ba7b
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Not present in Nixpkgs. Well known, mature application.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../node-packages/node-packages-v6.json         |  1 +
+ .../node-packages/node-packages-v6.nix          | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44699
-base-commit: 6342ab656cc26526961622d3dd88100138b93fbb
+diff --git a/pkgs/development/node-packages/node-packages-v6.json b/pkgs/development/node-packages/node-packages-v6.json
+index dd8d0818703c..e9cd4f9bc1a7 100644
+--- a/pkgs/development/node-packages/node-packages-v6.json
++++ b/pkgs/development/node-packages/node-packages-v6.json
+@@ -104,6 +104,7 @@
+ , "stylus"
+ , "svgo"
+ , "tern"
++, "tiddlywiki"
+ , "titanium"
+ , "typescript"
+ , "typings"
+diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
+index 6dae8dd70131..7dd48d37dad7 100644
+--- a/pkgs/development/node-packages/node-packages-v6.nix
++++ b/pkgs/development/node-packages/node-packages-v6.nix
+@@ -46763,6 +46763,23 @@ in
+     production = true;
+     bypassCache = false;
+   };
++  tiddlywiki = nodeEnv.buildNodePackage {
++    name = "tiddlywiki";
++    packageName = "tiddlywiki";
++    version = "5.1.17";
++    src = fetchurl {
++      url = "https://registry.npmjs.org/tiddlywiki/-/tiddlywiki-5.1.17.tgz";
++      sha1 = "bd3311146ba67fb4beee9933dd2e6d55e92665ed";
++    };
++    buildInputs = globalBuildInputs;
++    meta = {
++      description = "a non-linear personal web notebook";
++      homepage = "https://github.com/Jermolene/TiddlyWiki5#readme";
++      license = "BSD";
++    };
++    production = true;
++    bypassCache = false;
++  };
+   titanium = nodeEnv.buildNodePackage {
+     name = "titanium";
+     packageName = "titanium";
