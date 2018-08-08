@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opendht: 1.7.2 -> 1.7.4
-Date: Wed, 08 Aug 2018 21:26:10 +0000
-Message-ID: <44732.merged.1533763570@nixpkgs.nixlore.dev>
-In-Reply-To: <44732@nixpkgs.nixlore.dev>
-References: <44732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 1.2.51 -> 1.2.60
+Date: Wed, 08 Aug 2018 21:28:17 +0000
+Message-ID: <44766.c411558387@nixpkgs.nixlore.dev>
+In-Reply-To: <44766@nixpkgs.nixlore.dev>
+References: <44766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44732
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44766#issuecomment-411558387
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 876ec636501a0998634b626881affcf12a6129a7.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44766&attempt_id=54e5c86b-0673-4c0b-a57f-59a95d1ada4d)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: kotlin
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
