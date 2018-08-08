@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tengine: init init at v2.2.2
-Date: Wed, 08 Aug 2018 08:14:10 +0000
-Message-ID: <44146.c411325226@nixpkgs.nixlore.dev>
-In-Reply-To: <44146@nixpkgs.nixlore.dev>
-References: <44146@nixpkgs.nixlore.dev>
+Subject: Re: konsole: segfault
+Date: Wed, 08 Aug 2018 08:19:26 +0000
+Message-ID: <44388.c411326513@nixpkgs.nixlore.dev>
+In-Reply-To: <44388@nixpkgs.nixlore.dev>
+References: <44388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44146#issuecomment-411325226
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44388#issuecomment-411326513
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Works.
+Maybe you have time to report it upstream. It would be a little dumb for someone who can't even reproduce this to do it.
