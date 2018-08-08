@@ -1,63 +1,137 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/41] gnome2.gnome-desktop: drop
-Date: Wed, 08 Aug 2018 08:45:36 +0000
-Message-ID: <44689.patch.aebb64f59fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/41] antlr4_7.runtime.cpp: init at 4.7.1
+Date: Wed, 08 Aug 2018 08:45:37 +0000
+Message-ID: <44689.patch.f07203656b47@nixpkgs.nixlore.dev>
 In-Reply-To: <44689@nixpkgs.nixlore.dev>
 References: <44689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/aebb64f59fa288b1b6109344a616872510ef008c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/f07203656b47430cfcb3053658ce5b58b3afcc38
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-2/default.nix                |  3 ---
- .../gnome-2/desktop/gnome-desktop/default.nix    | 16 ----------------
- 2 files changed, 19 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-2/desktop/gnome-desktop/default.nix
+ pkgs/development/tools/parsing/antlr/4.7.nix | 108 +++++++++++++------
+ 1 file changed, 73 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index f12228a7991a..c41183f4b24f 100644
---- a/pkgs/desktops/gnome-2/default.nix
-+++ b/pkgs/desktops/gnome-2/default.nix
-@@ -9,7 +9,6 @@ let overridden = set // overrides; set = with overridden; {
-   gnomedocutils = self.gnome-doc-utils;
-   gnomeicontheme = self.gnome_icon_theme;
-   gnome_common = gnome-common;
--  gnome_desktop = gnome-desktop;
-   inherit rarian;
+diff --git a/pkgs/development/tools/parsing/antlr/4.7.nix b/pkgs/development/tools/parsing/antlr/4.7.nix
+index e097b5b3d5a5..463ea3199b2a 100644
+--- a/pkgs/development/tools/parsing/antlr/4.7.nix
++++ b/pkgs/development/tools/parsing/antlr/4.7.nix
+@@ -1,41 +1,79 @@
+-{stdenv, fetchurl, jre}:
++{ stdenv, fetchurl, jre
++, fetchFromGitHub, cmake, ninja, pkgconfig, libuuid, darwin }:
  
- #### PLATFORM
-@@ -80,8 +79,6 @@ let overridden = set // overrides; set = with overridden; {
-   # Removed from recent GNOME releases, but still required
-   scrollkeeper = callPackage ./desktop/scrollkeeper { };
- 
--  gnome-desktop = callPackage ./desktop/gnome-desktop { };
--
-   gtksourceview = callPackage ./desktop/gtksourceview { };
- 
-   gnome_icon_theme = callPackage ./desktop/gnome-icon-theme { };
-diff --git a/pkgs/desktops/gnome-2/desktop/gnome-desktop/default.nix b/pkgs/desktops/gnome-2/desktop/gnome-desktop/default.nix
-deleted file mode 100644
-index b99f23555d38..000000000000
---- a/pkgs/desktops/gnome-2/desktop/gnome-desktop/default.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, python, libxml2Python, libxslt, which, libX11, gtk
--, intltool, GConf, gnome-doc-utils}:
--
--stdenv.mkDerivation {
--  name = "gnome-desktop-2.32.1";
--
+-stdenv.mkDerivation rec {
+-  name = "antlr-${version}";
++let
+   version = "4.7.1";
 -  src = fetchurl {
--    url = mirror://gnome/sources/gnome-desktop/2.32/gnome-desktop-2.32.1.tar.bz2;
--    sha256 = "17bkng6ay37n3492lr9wpb49kms6gh554rn9gbjs27zygvvfrjsm";
--  };
+-    url ="https://www.antlr.org/download/antlr-${version}-complete.jar";
+-    sha256 = "1236gwnzchama92apb2swmklnypj01m7bdwwfvwvl8ym85scw7gl";
++  source = fetchFromGitHub {
++    owner = "antlr";
++    repo = "antlr4";
++    rev = version;
++    sha256 = "1xb4d9bd4hw406v85s64gg8gwcrrsrw171vhga1gz4xj6pzfwxz7";
+   };
+ 
+-  unpackPhase = "true";
+- 
+-  installPhase = ''
+-    mkdir -p "$out"/{share/java,bin}
+-    cp "$src" "$out/share/java/antlr-${version}-complete.jar"
 -
--  configureFlags = "--disable-scrollkeeper";
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ python libxml2Python libxslt which libX11 gtk
--                  intltool GConf gnome-doc-utils ];
+-    echo "#! ${stdenv.shell}" >> "$out/bin/antlr"
+-    echo "'${jre}/bin/java' -cp '$out/share/java/antlr-${version}-complete.jar:$CLASSPATH' -Xmx500M org.antlr.v4.Tool \"\$@\"" >> "$out/bin/antlr"
+-    
+-    echo "#! ${stdenv.shell}" >> "$out/bin/grun"
+-    echo "'${jre}/bin/java' -cp '$out/share/java/antlr-${version}-complete.jar:$CLASSPATH' org.antlr.v4.gui.TestRig \"\$@\"" >> "$out/bin/grun"
+-
+-    chmod a+x "$out/bin/antlr" "$out/bin/grun"
+-    ln -s "$out/bin/antlr"{,4}
+-  '';
+-
+-  inherit jre;
+-
+-  meta = with stdenv.lib; {
+-    description = "Powerful parser generator";
+-    longDescription = ''
+-      ANTLR (ANother Tool for Language Recognition) is a powerful parser
+-      generator for reading, processing, executing, or translating structured
+-      text or binary files. It's widely used to build languages, tools, and
+-      frameworks. From a grammar, ANTLR generates a parser that can build and
+-      walk parse trees.
++  runtime = {
++    cpp = stdenv.mkDerivation {
++      name = "antlr-runtime-cpp-${version}";
++      src = source;
++
++      outputs = [ "out" "dev" "doc" ];
++
++      nativeBuildInputs = [ cmake ninja pkgconfig ];
++      buildInputs = stdenv.lib.optional stdenv.isLinux libuuid
++        ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.CoreFoundation;
++
++      postUnpack = ''
++        export sourceRoot=$sourceRoot/runtime/Cpp
++      '';
++
++      meta = with stdenv.lib; {
++        description = "C++ target for ANTLR 4";
++        homepage = http://www.antlr.org/;
++        platforms = platforms.unix;
++      };
++    };
++  };
++
++  antlr = stdenv.mkDerivation {
++    name = "antlr-${version}";
++    src = fetchurl {
++      url ="https://www.antlr.org/download/antlr-${version}-complete.jar";
++      sha256 = "1236gwnzchama92apb2swmklnypj01m7bdwwfvwvl8ym85scw7gl";
++    };
++
++    unpackPhase = "true";
++
++    installPhase = ''
++      mkdir -p "$out"/{share/java,bin}
++      cp "$src" "$out/share/java/antlr-${version}-complete.jar"
++
++      echo "#! ${stdenv.shell}" >> "$out/bin/antlr"
++      echo "'${jre}/bin/java' -cp '$out/share/java/antlr-${version}-complete.jar:$CLASSPATH' -Xmx500M org.antlr.v4.Tool \"\$@\"" >> "$out/bin/antlr"
++
++      echo "#! ${stdenv.shell}" >> "$out/bin/grun"
++      echo "'${jre}/bin/java' -cp '$out/share/java/antlr-${version}-complete.jar:$CLASSPATH' org.antlr.v4.gui.TestRig \"\$@\"" >> "$out/bin/grun"
++
++      chmod a+x "$out/bin/antlr" "$out/bin/grun"
++      ln -s "$out/bin/antlr"{,4}
+     '';
+-    homepage = http://www.antlr.org/;
+-    platforms = platforms.unix;
++
++    inherit jre;
++
++    passthru = {
++      inherit runtime;
++      jarLocation = "${antlr}/share/java/antlr-${version}-complete.jar";
++    };
++
++    meta = with stdenv.lib; {
++      description = "Powerful parser generator";
++      longDescription = ''
++        ANTLR (ANother Tool for Language Recognition) is a powerful parser
++        generator for reading, processing, executing, or translating structured
++        text or binary files. It's widely used to build languages, tools, and
++        frameworks. From a grammar, ANTLR generates a parser that can build and
++        walk parse trees.
++      '';
++      homepage = http://www.antlr.org/;
++      platforms = platforms.unix;
++    };
+   };
 -}
++in antlr
