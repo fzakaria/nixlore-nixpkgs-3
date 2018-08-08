@@ -1,34 +1,33 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] jdupes: disable tests
-Date: Wed, 08 Aug 2018 17:55:35 +0000
-Message-ID: <44739.patch.4f3fd85e7258@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] libndctl: fix tests
+Date: Wed, 08 Aug 2018 17:55:36 +0000
+Message-ID: <44739.patch.9e24809d7167@nixpkgs.nixlore.dev>
 In-Reply-To: <44739@nixpkgs.nixlore.dev>
 References: <44739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739/commits/4f3fd85e7258b59e17c592dda7909ff6bbc30d96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739/commits/9e24809d716797d052afa26b5bb27fd4f351adc1
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/jdupes/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libndctl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/misc/jdupes/default.nix b/pkgs/tools/misc/jdupes/default.nix
-index acd58c9bcbd5..bf5e04a511f7 100644
---- a/pkgs/tools/misc/jdupes/default.nix
-+++ b/pkgs/tools/misc/jdupes/default.nix
-@@ -19,9 +19,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
+index 79439f822696..b53920f60b8b 100644
+--- a/pkgs/development/libraries/libndctl/default.nix
++++ b/pkgs/development/libraries/libndctl/default.nix
+@@ -31,6 +31,10 @@ in stdenv.mkDerivation rec {
+     })
+   ];
  
-   enableParallelBuilding = true;
- 
-+  doCheck = false; # broken Makefile, the above also removes tests
++  postPatch = ''
++    patchShebangs test
++  '';
 +
-   postInstall = ''
-     install -Dm644 -t $out/share/doc/jdupes CHANGES LICENSE README
--
-   '';
- 
-   meta = with stdenv.lib; {
+   preAutoreconf = ''
+     substituteInPlace configure.ac --replace "which" "${which}/bin/which"
+     substituteInPlace git-version --replace /bin/bash ${stdenv.shell}
