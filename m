@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] radare2: 2.7.0 -> 2.8.0, radare2-cutter: 1.6 -> 1.7, refactor
-Date: Wed, 08 Aug 2018 01:26:47 +0000
-Message-ID: <44650.c411253843@nixpkgs.nixlore.dev>
-In-Reply-To: <44650@nixpkgs.nixlore.dev>
-References: <44650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sortedcontainers: 1.5.7 -> 2.0.4
+Date: Wed, 08 Aug 2018 01:37:10 +0000
+Message-ID: <44653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44650#issuecomment-411253843
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44653
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44650&attempt_id=ec3daa70-bde9-4772-92c1-8cadefbc9fd8)
+###### Motivation for this change
 
-Attempted: radare2
+Moving sortedcontianers from top-level -> python-modules and updating
+to newest sortedcontianers release.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0/bin/rasm2
-shrinking /nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0/bin/r2agent
-shrinking /nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0/bin/rahash2
-gzipping man pages under /nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0/share/man/
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0/lib  /nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0/bin
-patching script interpreter paths in /nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0
-/nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0/bin/r2pm: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0...
-/nix/store/ixy8knlak75s0fb79clwix5z8b2yln2b-radare2-2.8.0
-```
+###### Things done
+
+pythonPackages.sortedcontainers: 1.5.7 -> 2.0.4
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44653
+base-commit: adba92b5ef37e2fb873c29a07d7760119c8701b7
