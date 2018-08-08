@@ -1,41 +1,31 @@
-From: "tinydylan" <tinydylan@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add Ansible 2.6
-Date: Wed, 08 Aug 2018 06:27:39 +0000
-Message-ID: <44674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.14.3 -> 1.14.4
+Date: Wed, 08 Aug 2018 06:28:39 +0000
+Message-ID: <44671.c411300321@nixpkgs.nixlore.dev>
+In-Reply-To: <44671@nixpkgs.nixlore.dev>
+References: <44671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44674
-X-GitHub-Login: tinydylan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44671#issuecomment-411300321
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Ansible 2.6 exists. Suggest adding nixpkgs.ansible_2_6
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44671&attempt_id=6505f901-4406-48c5-865c-cc1c1fc39154)
 
+Attempted: wesnoth
 
-### Steps to reproduce
-
-$ nix-env -qaP | grep ansible
-nixpkgs.ansible_2_4                                                      python2.7-ansible-2.4.4.0
-nixpkgs.ansible                                                          python2.7-ansible-2.5.2
-nixpkgs.ansible2                                                         python2.7-ansible-2.5.2
-nixpkgs.ansible_2_5                                                      python2.7-ansible-2.5.2
-nixpkgs.ansible-lint                                                     python2.7-ansible-lint-3.4.20
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.9-200.fc28.x86_64, Fedora, 28 (Twenty Eight)`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0`
- - channels(dylan): `"nixpkgs-18.09pre147700.03e47c388ac"`
- - nixpkgs: `/home/dylan/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44674
+Partial log (click to expand)
+```
+[ 97%] Building CXX object src/CMakeFiles/wesnoth-widgets.dir/gui/widgets/panel.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/wesnoth-widgets.dir/gui/widgets/password_box.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/wesnoth-widgets.dir/gui/widgets/progress_bar.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/wesnoth-widgets.dir/gui/widgets/repeating_button.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/wesnoth-widgets.dir/gui/widgets/scroll_label.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/wesnoth-widgets.dir/gui/widgets/scrollbar_panel.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/wesnoth-widgets.dir/gui/widgets/size_lock.cpp.o
+[ 98%] Building CXX object src/CMakeFiles/wesnoth-widgets.dir/gui/widgets/slider.cpp.o
+building of '/nix/store/zph1indwxg657cck8rbxjg9ipzfmhrf9-wesnoth-1.14.4.drv' timed out after 1800 seconds
+error: build of '/nix/store/zph1indwxg657cck8rbxjg9ipzfmhrf9-wesnoth-1.14.4.drv' failed
+```
