@@ -1,12 +1,12 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jupyterlab 0.32.1 -> 0.33.7
-Date: Wed, 08 Aug 2018 02:09:38 +0000
-Message-ID: <44638.c411260354@nixpkgs.nixlore.dev>
-In-Reply-To: <44638@nixpkgs.nixlore.dev>
-References: <44638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sortedcontainers: 1.5.7 -> 2.0.4
+Date: Wed, 08 Aug 2018 02:13:22 +0000
+Message-ID: <44653.c411260884@nixpkgs.nixlore.dev>
+In-Reply-To: <44653@nixpkgs.nixlore.dev>
+References: <44653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44638#issuecomment-411260354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44653#issuecomment-411260884
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
