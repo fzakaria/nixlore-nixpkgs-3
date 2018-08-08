@@ -1,15 +1,31 @@
-From: "tinydylan" <tinydylan@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Ansible 2.6
-Date: Wed, 08 Aug 2018 06:34:06 +0000
-Message-ID: <44674.closed.1533710046@nixpkgs.nixlore.dev>
-In-Reply-To: <44674@nixpkgs.nixlore.dev>
-References: <44674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible_2_6: init at 2.6.2
+Date: Wed, 08 Aug 2018 06:40:44 +0000
+Message-ID: <44673.c411302740@nixpkgs.nixlore.dev>
+In-Reply-To: <44673@nixpkgs.nixlore.dev>
+References: <44673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44674
-X-GitHub-Login: tinydylan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44673#issuecomment-411302740
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44673&attempt_id=def25072-4157-4966-93fe-64a849c98d94)
+
+Attempted: ansible_2_6
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible-config'...
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible-inventory'...
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible-pull'...
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible-connection'...
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible-console'...
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible-doc'...
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible-vault'...
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible-galaxy'...
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible-playbook'...
+wrapping `/nix/store/zhr3ab09xr9jizmv02fvj71cjvv2r50x-python2.7-ansible-2.6.2/bin/ansible'...
+```
