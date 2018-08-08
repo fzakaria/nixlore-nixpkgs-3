@@ -1,27 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "countoren" <countoren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/certmgr: init
-Date: Wed, 08 Aug 2018 12:11:45 +0000
-Message-ID: <44556.rc208556174@nixpkgs.nixlore.dev>
-In-Reply-To: <44556.rc208324202@nixpkgs.nixlore.dev>
-References: <44556@nixpkgs.nixlore.dev> <44556.rc208324202@nixpkgs.nixlore.dev>
+Subject: fetchurl throws implementation cannot deal with > 32-bit integers
+Date: Wed, 08 Aug 2018 12:16:25 +0000
+Message-ID: <44717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r208556174
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44717
+X-GitHub-Login: countoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +              C = "USA";
-> +            };
-> +          };
-> +        };
-> +        otherCert = "/var/certmgr/specs/other-cert.json";
-> +      }
-> +      '';
-> +      type = with types; attrsOf (either (submodule ({ ... }: {
+## Issue description
+fetch url returns : error: implementation cannot deal with > 32-bit integers
 
-Should the check for `path` really be `(builtins.tryEval (builtins.substring 0 1 (toString x) == "/")).value`? It feels icky to use `tryEval` here, but I certainly do expect `either` to not care about the order of its arguments, and `path` does break this as described.
+### Steps to reproduce
+
+in nixrepl after loading <nixpkgs>
+pkgs.fetchurl { url = "https://s3.amazonaws.com/spectacle/downloads/Spectacle+1.2.zip"; sha256 = "07szhx043ixym8n15n5xn9g5mjf1r8zi28hgdbpyf07vrfymc0z1"; }
+gives back:
+error: implementation cannot deal with > 32-bit integers
+
+my system is Darwin (macos 10.12.6)
+unstable nix channel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44717
