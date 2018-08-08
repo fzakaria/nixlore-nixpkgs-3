@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipmiutil: 3.1.1 -> 3.1.2
-Date: Wed, 08 Aug 2018 21:05:21 +0000
-Message-ID: <44761.c411552032@nixpkgs.nixlore.dev>
-In-Reply-To: <44761@nixpkgs.nixlore.dev>
-References: <44761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard-tools: 0.0.20180708 -> 0.0.20180802
+Date: Wed, 08 Aug 2018 21:05:40 +0000
+Message-ID: <44763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44761#issuecomment-411552032
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44763
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44761&attempt_id=fd22b0c1-4948-4c73-908a-15ff8f728709)
+###### Motivation for this change
 
-Attempted: ipmiutil
+Simple version bump.
 
-Partial log (click to expand)
-```
-/nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/share/ipmiutil/ipmiutil_evt: interpreter directive changed from " /bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-/nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/share/ipmiutil/ipmi_if.sh: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-/nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/share/ipmiutil/checksel: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-/nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/share/ipmiutil/ipmi_port: interpreter directive changed from " /bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-/nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/share/ipmiutil/ipmiutil.pre: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-/nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/share/ipmiutil/ipmiutil_asy: interpreter directive changed from " /bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2...
-moving /nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/sbin/* to /nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/bin
-moving /nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/lib64/* to /nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2/lib
-/nix/store/1y523p29m8gx3rf1jcxd69c0b0a33mmq-ipmiutil-3.1.2
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44763
+base-commit: c51043a1bde80d94cded6814995f2e05947f0909
