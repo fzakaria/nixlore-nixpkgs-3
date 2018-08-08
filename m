@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.2.2 -> 2.2.3
-Date: Wed, 08 Aug 2018 05:11:09 +0000
-Message-ID: <44669.c411287216@nixpkgs.nixlore.dev>
-In-Reply-To: <44669@nixpkgs.nixlore.dev>
-References: <44669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: 0.7.1 -> 0.8.0
+Date: Wed, 08 Aug 2018 05:12:36 +0000
+Message-ID: <44670.c411287411@nixpkgs.nixlore.dev>
+In-Reply-To: <44670@nixpkgs.nixlore.dev>
+References: <44670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44669#issuecomment-411287216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44670#issuecomment-411287411
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44669&attempt_id=0345a02f-a3eb-4ab9-ade5-30ccc0b8f16a)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44670&attempt_id=6b9d9b1a-6c05-48f7-b6dc-09a1879dd116)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: urh
+The following builds were skipped because they don't evaluate on x86_64-darwin: usbredir
 
 Partial log (click to expand)
 ```
