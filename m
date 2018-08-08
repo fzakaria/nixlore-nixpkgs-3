@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcslib: 5.18 -> 5.19.1
-Date: Wed, 08 Aug 2018 04:51:40 +0000
-Message-ID: <44668.c411284488@nixpkgs.nixlore.dev>
-In-Reply-To: <44668@nixpkgs.nixlore.dev>
-References: <44668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x42-plugins: 20180320 -> 20180803
+Date: Wed, 08 Aug 2018 04:53:52 +0000
+Message-ID: <44659.c411284775@nixpkgs.nixlore.dev>
+In-Reply-To: <44659@nixpkgs.nixlore.dev>
+References: <44659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44668#issuecomment-411284488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44659#issuecomment-411284775
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44668&attempt_id=1ef49beb-c929-482d-898c-2f6149de879c)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44659&attempt_id=5ba8eda4-3aec-482a-b990-e162cf85a4bd)
 
-Attempted: wcslib
+Attempted: x42-plugins
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2p8dwp0cb743ry0zzjviwfhs8xdm5d0q-wcslib-5.19.1
-shrinking /nix/store/2p8dwp0cb743ry0zzjviwfhs8xdm5d0q-wcslib-5.19.1/bin/fitshdr
-shrinking /nix/store/2p8dwp0cb743ry0zzjviwfhs8xdm5d0q-wcslib-5.19.1/lib/libwcs.so.5.19.1
-gzipping man pages under /nix/store/2p8dwp0cb743ry0zzjviwfhs8xdm5d0q-wcslib-5.19.1/share/man/
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2p8dwp0cb743ry0zzjviwfhs8xdm5d0q-wcslib-5.19.1/lib  /nix/store/2p8dwp0cb743ry0zzjviwfhs8xdm5d0q-wcslib-5.19.1/bin
-patching script interpreter paths in /nix/store/2p8dwp0cb743ry0zzjviwfhs8xdm5d0q-wcslib-5.19.1
-checking for references to /build in /nix/store/2p8dwp0cb743ry0zzjviwfhs8xdm5d0q-wcslib-5.19.1...
-/nix/store/2p8dwp0cb743ry0zzjviwfhs8xdm5d0q-wcslib-5.19.1
+  -o build/balance.so balance.c \
+  -shared -Wl,-Bstatic -Wl,-Bdynamic  -lm
+g++: error: unrecognized command line option '-msse'; did you mean '-fdse'?
+g++: error: unrecognized command line option '-msse2'
+g++: error: unrecognized command line option '-mfpmath=sse'
+make[1]: *** [Makefile:192: build/balance.so] Error 1
+make[1]: Leaving directory '/build/x42-plugins-20180803/balance.lv2'
+make: *** [Makefile:34: balance.lv2] Error 2
+builder for '/nix/store/871pf9rb7fc65gl2y2k2qzd1h6gjvfqp-x42-plugins-20180803.drv' failed with exit code 2
+error: build of '/nix/store/871pf9rb7fc65gl2y2k2qzd1h6gjvfqp-x42-plugins-20180803.drv' failed
 ```
