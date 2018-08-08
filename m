@@ -1,23 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mariadb: 10.2.17 -> 10.3.15
-Date: Wed, 08 Aug 2018 06:40:12 +0000
-Message-ID: <44343.rc208470591@nixpkgs.nixlore.dev>
-In-Reply-To: <44343.rc208422945@nixpkgs.nixlore.dev>
-References: <44343@nixpkgs.nixlore.dev> <44343.rc208422945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astroid: 0.11.1 -> 0.13
+Date: Wed, 08 Aug 2018 07:14:59 +0000
+Message-ID: <44226.c411310186@nixpkgs.nixlore.dev>
+In-Reply-To: <44226@nixpkgs.nixlore.dev>
+References: <44226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44343#discussion_r208470591
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44226#issuecomment-411310186
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-> @@ -224,7 +216,7 @@ galera = stdenv.mkDerivation rec {
->    version = "25.3.23";
->  
->    src = fetchurl {
-> -    url = "https://mirrors.nxthost.com/mariadb/mariadb-10.2.14/galera-${version}/src/galera-${version}.tar.gz";
-> +    url = "https://mirrors.nxthost.com/mariadb/mariadb-10.3.8/galera-${version}/src/galera-${version}.tar.gz";
+I've updated this PR to make `vim` optional at a build time (enabled by default).
 
-Working. Just changed the link to the current version MariaDB
+Also, the issue with composition feature is only happening in certain configurations, and is not Nixpkgs-specific. It's been acknowledged and is being worked on https://github.com/astroidmail/astroid/issues/532. It only affects some users.
