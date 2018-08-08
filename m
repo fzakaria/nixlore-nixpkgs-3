@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Wed, 08 Aug 2018 20:44:03 +0000
-Message-ID: <44657.c411545842@nixpkgs.nixlore.dev>
-In-Reply-To: <44657@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfst: 1.6.8 -> 1.6.9
+Date: Wed, 08 Aug 2018 20:44:12 +0000
+Message-ID: <44731.c411545886@nixpkgs.nixlore.dev>
+In-Reply-To: <44731@nixpkgs.nixlore.dev>
+References: <44731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#issuecomment-411545842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44731#issuecomment-411545886
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44657&attempt_id=67e4f6d8-bd19-48e8-bb53-59939dfd8481)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44731&attempt_id=df667399-d298-438e-8bd3-72e432722ea5)
 
-Attempted: python2.pkgs.distributed, python3.pkgs.distributed
+Attempted: openfst
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/rplfrxvynrzr52fvlh84n2alflm0n9i8-python2.7-pytest-timeout-1.3.1/lib
-patching script interpreter paths in /nix/store/rplfrxvynrzr52fvlh84n2alflm0n9i8-python2.7-pytest-timeout-1.3.1
-running install tests
-============================= test session starts ==============================
-platform darwin -- Python 2.7.15, pytest-3.6.3, py-1.5.4, pluggy-0.6.0
-rootdir: /private/tmp/nix-build-python2.7-pytest-timeout-1.3.1.drv-0/pytest-timeout-1.3.1, inifile: tox.ini
-plugins: timeout-1.3.1
-collected 35 items
-
-[31;1merror:[0m unexpected end-of-file
+/nix/store/6vqgi9d49smsbr2qxra52yhipg0yxf9f-bash-4.4-p23/bin/bash ../../libtool  --tag=CXX   --mode=link g++  -std=c++11   -o fstcompile fstcompile.o fstcompile-main.o ../script/libfstscript.la ../lib/libfst.la -lm -ldl
+libtool: link: g++ -std=c++11 -o .libs/fstcompile fstcompile.o fstcompile-main.o  ../script/.libs/libfstscript.so ../lib/.libs/libfst.so -lm -ldl -Wl,-rpath -Wl,/nix/store/wvgbba3fsgs3hqvcqpr438zpwf5w6nkg-openfst-1.6.9/lib
+g++ -DHAVE_CONFIG_H   -I./../include -I./../script  -fno-exceptions -funsigned-char  -std=c++11 -c -o fstcompose.o fstcompose.cc
+g++ -DHAVE_CONFIG_H   -I./../include -I./../script  -fno-exceptions -funsigned-char  -std=c++11 -c -o fstcompose-main.o fstcompose-main.cc
+/nix/store/6vqgi9d49smsbr2qxra52yhipg0yxf9f-bash-4.4-p23/bin/bash ../../libtool  --tag=CXX   --mode=link g++  -std=c++11   -o fstcompose fstcompose.o fstcompose-main.o ../script/libfstscript.la ../lib/libfst.la -lm -ldl
+libtool: link: g++ -std=c++11 -o .libs/fstcompose fstcompose.o fstcompose-main.o  ../script/.libs/libfstscript.so ../lib/.libs/libfst.so -lm -ldl -Wl,-rpath -Wl,/nix/store/wvgbba3fsgs3hqvcqpr438zpwf5w6nkg-openfst-1.6.9/lib
+g++ -DHAVE_CONFIG_H   -I./../include -I./../script  -fno-exceptions -funsigned-char  -std=c++11 -c -o fstconcat.o fstconcat.cc
+g++ -DHAVE_CONFIG_H   -I./../include -I./../script  -fno-exceptions -funsigned-char  -std=c++11 -c -o fstconcat-main.o fstconcat-main.cc
+building of '/nix/store/a6lzi04l4wp1cxjmiqqqpqfh06kqhn1f-openfst-1.6.9.drv' timed out after 3600 seconds
+error: build of '/nix/store/a6lzi04l4wp1cxjmiqqqpqfh06kqhn1f-openfst-1.6.9.drv' failed
 ```
