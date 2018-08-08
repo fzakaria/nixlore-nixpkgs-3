@@ -1,15 +1,31 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] solaar: add unreleased but supported master branch version
-Date: Wed, 08 Aug 2018 03:21:25 +0000
-Message-ID: <43991.c411271669@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 03:21:39 +0000
+Message-ID: <43991.c411271702@nixpkgs.nixlore.dev>
 In-Reply-To: <43991@nixpkgs.nixlore.dev>
 References: <43991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43991#issuecomment-411271669
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43991#issuecomment-411271702
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build solaar
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43991&attempt_id=7decee4c-a455-472d-9abf-80bb2da9ef27)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: solaar
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
