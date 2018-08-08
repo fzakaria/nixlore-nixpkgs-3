@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbytesize: 1.3 -> 1.4
-Date: Wed, 08 Aug 2018 20:52:37 +0000
-Message-ID: <44750.c411548342@nixpkgs.nixlore.dev>
-In-Reply-To: <44750@nixpkgs.nixlore.dev>
-References: <44750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.12.3 -> 1.12.4
+Date: Wed, 08 Aug 2018 20:53:31 +0000
+Message-ID: <44751.c411548620@nixpkgs.nixlore.dev>
+In-Reply-To: <44751@nixpkgs.nixlore.dev>
+References: <44751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44750#issuecomment-411548342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44751#issuecomment-411548620
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44750&attempt_id=0e45adae-06c0-4ade-a4aa-a42c55358789)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44751&attempt_id=4ef9a58a-7eab-4840-8ab9-434f398d5d8d)
 
-Attempted: libbytesize
+Attempted: liferea
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/vc409ahilsswx662lk3xp7yc5pdym6l4-libbytesize-1.4-dev
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vc409ahilsswx662lk3xp7yc5pdym6l4-libbytesize-1.4-dev/lib
-patching script interpreter paths in /nix/store/vc409ahilsswx662lk3xp7yc5pdym6l4-libbytesize-1.4-dev
-checking for references to /build in /nix/store/vc409ahilsswx662lk3xp7yc5pdym6l4-libbytesize-1.4-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/cmfdi6fkgx82whszwnr9mfay5n31zl64-libbytesize-1.4-devdoc
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/cmfdi6fkgx82whszwnr9mfay5n31zl64-libbytesize-1.4-devdoc
-checking for references to /build in /nix/store/cmfdi6fkgx82whszwnr9mfay5n31zl64-libbytesize-1.4-devdoc...
-/nix/store/801z8cr9j157nl2sw0dgwy1qgwcplw4k-libbytesize-1.4
+[2318/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/NetworkProcess/Downloads/PendingDownload.cpp.o
+[2319/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/NetworkProcess/NetworkConnectionToWebProcess.cpp.o
+[2320/3019] Building CXX object Source/WebKit/CMakeFiles/webkit2gtkinjectedbundle.dir/WebProcess/InjectedBundle/API/glib/WebKitInjectedBundleMain.cpp.o
+[2321/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/NetworkProcess/FileAPI/NetworkBlobRegistry.cpp.o
+[2322/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/NetworkProcess/NetworkSession.cpp.o
+[2323/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/NetworkProcess/NetworkDataTaskBlob.cpp.o
+[2324/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/NetworkProcess/NetworkLoad.cpp.o
+building of '/nix/store/yr3dns5bxm164l8yvwpkvkqrlmq0p43r-webkitgtk-2.20.4.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/d1348ly5iqzvv5jiga8ndsz9s7s63i5i-liferea-1.12.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/d1348ly5iqzvv5jiga8ndsz9s7s63i5i-liferea-1.12.4.drv' failed
 ```
