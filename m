@@ -1,17 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libx86emu: 1.14 -> 2.0
-Date: Wed, 08 Aug 2018 21:00:57 +0000
-Message-ID: <44757.r144606991@nixpkgs.nixlore.dev>
-In-Reply-To: <44757@nixpkgs.nixlore.dev>
-References: <44757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: 0.7.1 -> 0.8.0
+Date: Wed, 08 Aug 2018 21:03:34 +0000
+Message-ID: <44670.c411551554@nixpkgs.nixlore.dev>
+In-Reply-To: <44670@nixpkgs.nixlore.dev>
+References: <44670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44757#pullrequestreview-144606991
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44670#issuecomment-411551554
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+@GrahamcOfBorg  build spice-gtk
