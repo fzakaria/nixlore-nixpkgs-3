@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloaty: 2018-06-15 -> 1.0
-Date: Wed, 08 Aug 2018 12:03:04 +0000
-Message-ID: <44716.c411381665@nixpkgs.nixlore.dev>
-In-Reply-To: <44716@nixpkgs.nixlore.dev>
-References: <44716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] radare2: 2.7.0 -> 2.8.0, radare2-cutter: 1.6 -> 1.7, refactor
+Date: Wed, 08 Aug 2018 12:03:05 +0000
+Message-ID: <44650.c411381673@nixpkgs.nixlore.dev>
+In-Reply-To: <44650@nixpkgs.nixlore.dev>
+References: <44650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44716#issuecomment-411381665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44650#issuecomment-411381673
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44716&attempt_id=886ce42f-780f-45fa-bed7-99b312cf7972)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44650&attempt_id=745ab89c-f1f8-4dfb-905a-33f930a709ab)
 
-Attempted: bloaty
+Attempted: radare2-cutter
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: radare2
 
 Partial log (click to expand)
 ```
-Total Test time (real) =   1.36 sec
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fzhgdjz2rpwz5lhxidisy4kn8d5lvy0r-bloaty-1.0
-shrinking /nix/store/fzhgdjz2rpwz5lhxidisy4kn8d5lvy0r-bloaty-1.0/bin/bloaty
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fzhgdjz2rpwz5lhxidisy4kn8d5lvy0r-bloaty-1.0/lib  /nix/store/fzhgdjz2rpwz5lhxidisy4kn8d5lvy0r-bloaty-1.0/bin
-patching script interpreter paths in /nix/store/fzhgdjz2rpwz5lhxidisy4kn8d5lvy0r-bloaty-1.0
-checking for references to /build in /nix/store/fzhgdjz2rpwz5lhxidisy4kn8d5lvy0r-bloaty-1.0...
-/nix/store/fzhgdjz2rpwz5lhxidisy4kn8d5lvy0r-bloaty-1.0
+/nix/store/9nq2zkj8a44vqawv5xp8hjk4ll55xij3-radare2-for-cutter-1.6/lib/libr_fs.2.8.0-git.dylib: fixing dylib
+/nix/store/9nq2zkj8a44vqawv5xp8hjk4ll55xij3-radare2-for-cutter-1.6/lib/libr_core.2.8.0-git.dylib: fixing dylib
+/nix/store/9nq2zkj8a44vqawv5xp8hjk4ll55xij3-radare2-for-cutter-1.6/lib/libr_magic.2.8.0-git.dylib: fixing dylib
+/nix/store/9nq2zkj8a44vqawv5xp8hjk4ll55xij3-radare2-for-cutter-1.6/lib/libr_parse.2.8.0-git.dylib: fixing dylib
+/nix/store/9nq2zkj8a44vqawv5xp8hjk4ll55xij3-radare2-for-cutter-1.6/lib/libr_asm.2.8.0-git.dylib: fixing dylib
+/nix/store/9nq2zkj8a44vqawv5xp8hjk4ll55xij3-radare2-for-cutter-1.6/lib/libr_debug.2.8.0-git.dylib: fixing dylib
+/nix/store/9nq2zkj8a44vqawv5xp8hjk4ll55xij3-radare2-for-cutter-1.6/lib/libr_util.2.8.0-git.dylib: fixing dylib
+/nix/store/9nq2zkj8a44vqawv5xp8hjk4ll55xij3-radare2-for-cutter-1.6/lib/libr_bp.2.8.0-git.dylib: fixing dylib
+cannot build derivation '/nix/store/hncvk2b3xb8y22xliz6bzjvlwhjdg8rj-radare2-cutter-1.6.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/hncvk2b3xb8y22xliz6bzjvlwhjdg8rj-radare2-cutter-1.6.drv' failed
 ```
