@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwps: 0.4.9 -> 0.4.10
-Date: Wed, 08 Aug 2018 20:07:51 +0000
-Message-ID: <44749.c411535290@nixpkgs.nixlore.dev>
-In-Reply-To: <44749@nixpkgs.nixlore.dev>
-References: <44749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.singledispatch: move expression
+Date: Wed, 08 Aug 2018 20:07:56 +0000
+Message-ID: <44654.c411535314@nixpkgs.nixlore.dev>
+In-Reply-To: <44654@nixpkgs.nixlore.dev>
+References: <44654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44749#issuecomment-411535290
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44654#issuecomment-411535314
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44749&attempt_id=6cbe5759-e8fd-4380-825d-18cbcf621da6)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: libwps
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Commits have been squashed and appropriate commit message is given
