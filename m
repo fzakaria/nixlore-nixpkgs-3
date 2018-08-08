@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/41] gnome3.gnome-panel: init at 3.28.0
-Date: Wed, 08 Aug 2018 08:45:16 +0000
-Message-ID: <44689.patch.64b5e0773bbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/41] gnome3.gnome-flashback: init at 3.28.0
+Date: Wed, 08 Aug 2018 08:45:17 +0000
+Message-ID: <44689.patch.ea286b061064@nixpkgs.nixlore.dev>
 In-Reply-To: <44689@nixpkgs.nixlore.dev>
 References: <44689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/64b5e0773bbbc4044fdd98cf4cc8a933fb9f7fd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/ea286b06106423184da0f80fccefe6388b9a1021
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,105 +14,107 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/gnome-3/default.nix             |  2 +
- .../gnome-3/misc/gnome-panel/default.nix      | 92 +++++++++++++++++++
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
+ .../gnome-3/misc/gnome-flashback/default.nix  | 92 +++++++++++++++++++
+ .../misc/gnome-flashback/fix-paths.patch      | 30 ++++++
+ 3 files changed, 124 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/misc/gnome-flashback/fix-paths.patch
 
 diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index 9295c381c557..90a5b0531183 100644
+index 90a5b0531183..9c12e828c84d 100644
 --- a/pkgs/desktops/gnome-3/default.nix
 +++ b/pkgs/desktops/gnome-3/default.nix
 @@ -373,6 +373,8 @@ lib.makeScope pkgs.newScope (self: with self; {
  
    gexiv2 = callPackage ./misc/gexiv2 { };
  
-+  gnome-panel = callPackage ./misc/gnome-panel { };
++  gnome-flashback = callPackage ./misc/gnome-flashback { };
 +
-   gnome-tweaks = callPackage ./misc/gnome-tweaks { };
+   gnome-panel = callPackage ./misc/gnome-panel { };
  
-   gpaste = callPackage ./misc/gpaste { };
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
+   gnome-tweaks = callPackage ./misc/gnome-tweaks { };
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
 new file mode 100644
-index 000000000000..5c40b4c8f441
+index 000000000000..f3f2cf992571
 --- /dev/null
-+++ b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
 @@ -0,0 +1,92 @@
 +{ stdenv
-+, fetchurl
 +, autoreconfHook
++, fetchurl
 +, fetchpatch
-+, dconf
-+, evolution-data-server
-+, gdm
 +, gettext
 +, glib
++, gnome-bluetooth
 +, gnome-desktop
-+, gnome-menus
++, gnome-session
 +, gnome3
++, gsettings-desktop-schemas
 +, gtk
-+, itstool
-+, libgweather
-+, libsoup
-+, libwnck3
++, ibus
++, intltool
++, libcanberra-gtk3
++, libpulseaudio
++, libxkbfile
 +, libxml2
++, metacity
 +, pkgconfig
 +, polkit
-+, systemd
-+, wrapGAppsHook }:
++, substituteAll
++, upower
++, xkeyboard_config }:
 +
 +let
-+  pname = "gnome-panel";
++  pname = "gnome-flashback";
 +  version = "3.28.0";
 +in stdenv.mkDerivation rec {
 +  name = "${pname}-${version}";
 +
-+  outputs = [ "out" "dev" "man" ];
-+
 +  src = fetchurl {
 +    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
-+    sha256 = "1004cp9cxqpic9lsraqn5c1739acn4sn4ql3c1fja99hv22h1ziv";
++    sha256 = "1ra8bfwgwqw47zx2h1q999g7l4dnqh7sv02if3zk8pkw3sm769hg";
 +  };
 +
-+  patches = [
++  patches =[
++    (substituteAll {
++      src = ./fix-paths.patch;
++      inherit metacity;
++      gnomeSession = gnome-session;
++    })
++
 +    # https://github.com/NixOS/nixpkgs/issues/36468
-+    # https://gitlab.gnome.org/GNOME/gnome-panel/issues/6
++    # https://gitlab.gnome.org/GNOME/gnome-flashback/issues/3
 +    (fetchpatch {
-+      url = https://gitlab.gnome.org/GNOME/gnome-panel/commit/be26e170a10c297949a6d9f3cbc70b6caaf04b56.patch;
-+      sha256 = "10gxl9fwbv5j0s1lz7gkz6wqpda5wfzs49r5khbk1h05lv0hk4l4";
++      url = https://gitlab.gnome.org/GNOME/gnome-flashback/commit/eabd34f64adc43b8783920bd7a2177ce21f83fbc.patch;
++      sha256 = "116c5zy8cp7d06mrsn943q7vj166086jzrfzfqg7yli14pmf9w1a";
 +    })
 +  ];
 +
 +  nativeBuildInputs = [
 +    autoreconfHook
 +    gettext
-+    itstool
 +    libxml2
 +    pkgconfig
-+    wrapGAppsHook
 +  ];
 +
 +  buildInputs = [
-+    dconf
-+    evolution-data-server
-+    gdm
 +    glib
++    gnome-bluetooth
 +    gnome-desktop
-+    gnome-menus
++    gsettings-desktop-schemas
 +    gtk
-+    libgweather
-+    libsoup
-+    libwnck3
++    ibus
++    libcanberra-gtk3
++    libpulseaudio
++    libxkbfile
 +    polkit
-+    systemd
++    upower
++    xkeyboard_config
 +  ];
-+
-+  configureFlags = [
-+    "--enable-eds"
-+  ];
-+
-+  enableParallelBuilding = true;
 +
 +  doCheck = true;
++
++  enableParallelBuilding = true;
 +
 +  passthru = {
 +    updateScript = gnome3.updateScript {
@@ -122,10 +124,46 @@ index 000000000000..5c40b4c8f441
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Component of Gnome Flashback that provides panels and default applets for the desktop";
-+    homepage = https://wiki.gnome.org/Projects/GnomePanel;
-+    license = licenses.gpl2Plus;
++    description = "GNOME 2.x-like session for GNOME 3";
++    homepage = https://wiki.gnome.org/Projects/GnomeFlashback;
++    license = licenses.gpl2;
 +    maintainers = gnome3.maintainers;
 +    platforms = platforms.linux;
 +  };
 +}
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback/fix-paths.patch b/pkgs/desktops/gnome-3/misc/gnome-flashback/fix-paths.patch
+new file mode 100644
+index 000000000000..9d5add233d61
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/misc/gnome-flashback/fix-paths.patch
+@@ -0,0 +1,30 @@
++--- a/data/Makefile.am
+++++ b/data/Makefile.am
++@@ -22,7 +22,7 @@
++ 	             echo 'if [ -z $$XDG_CURRENT_DESKTOP ]; then' && \
++ 	             echo '  export XDG_CURRENT_DESKTOP="GNOME-Flashback:GNOME"' && \
++ 	             echo 'fi' && echo '' && \
++-	             echo 'exec gnome-session --session=gnome-flashback-compiz "$$@"') > $@
+++	             echo 'exec @gnomeSession@/bin/gnome-session --session=gnome-flashback-compiz "$$@"') > $@
++ 	$(AM_V_at) chmod a+x $@
++ 
++ gnome-flashback-metacity: Makefile
++@@ -30,7 +30,7 @@
++ 	             echo 'if [ -z $$XDG_CURRENT_DESKTOP ]; then' && \
++ 	             echo '  export XDG_CURRENT_DESKTOP="GNOME-Flashback:GNOME"' && \
++ 	             echo 'fi' && echo '' && \
++-	             echo 'exec gnome-session --session=gnome-flashback-metacity --disable-acceleration-check "$$@"') > $@
+++	             echo 'exec @gnomeSession@/bin/gnome-session --session=gnome-flashback-metacity --disable-acceleration-check "$$@"') > $@
++ 	$(AM_V_at) chmod a+x $@
++ 
++ CLEANFILES = \
++--- a/data/xsessions/gnome-flashback-metacity.desktop.in.in
+++++ b/data/xsessions/gnome-flashback-metacity.desktop.in.in
++@@ -2,6 +2,6 @@
++ Name=GNOME Flashback (Metacity)
++ Comment=This session logs you into GNOME Flashback with Metacity
++ Exec=@libexecdir@/gnome-flashback-metacity
++-TryExec=metacity
+++TryExec=@metacity@/bin/metacity
++ Type=Application
++ DesktopNames=GNOME-Flashback;GNOME;
