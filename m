@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sortedcontainers: 1.5.7 -> 2.0.4
-Date: Wed, 08 Aug 2018 06:08:54 +0000
-Message-ID: <44653.c411296691@nixpkgs.nixlore.dev>
-In-Reply-To: <44653@nixpkgs.nixlore.dev>
-References: <44653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Support building putty for windows
+Date: Wed, 08 Aug 2018 06:09:00 +0000
+Message-ID: <44632.c411296713@nixpkgs.nixlore.dev>
+In-Reply-To: <44632@nixpkgs.nixlore.dev>
+References: <44632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44653#issuecomment-411296691
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44632#issuecomment-411296713
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+At which point Microsoft will hire Nix people? :smirk:
