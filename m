@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: 0.11.1 -> 0.12.0
-Date: Wed, 08 Aug 2018 10:25:00 +0000
-Message-ID: <44702.c411359965@nixpkgs.nixlore.dev>
-In-Reply-To: <44702@nixpkgs.nixlore.dev>
-References: <44702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtkeychain: 0.8.0 -> 0.9.0
+Date: Wed, 08 Aug 2018 10:27:54 +0000
+Message-ID: <44703.c411360647@nixpkgs.nixlore.dev>
+In-Reply-To: <44703@nixpkgs.nixlore.dev>
+References: <44703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44702#issuecomment-411359965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44703#issuecomment-411360647
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44702&attempt_id=6f344e42-f610-47e7-b610-e694b49cad87)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44703&attempt_id=8dbcfa8a-9ab6-4810-91e8-f56b5106bc79)
 
-Attempted: qtile
+Attempted: libsForQt5.qtkeychain
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0
-/nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0/bin/dqtile-cmd: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/bash"
-/nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0/bin/iqshell: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0...
-wrapping `/nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0/bin/qshell'...
-wrapping `/nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0/bin/qtile-top'...
-wrapping `/nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0/bin/qtile-cmd'...
-wrapping `/nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0/bin/qtile-run'...
-wrapping `/nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0/bin/.qtile-wrapped'...
-/nix/store/mjqhdqz7xn8slszaphami7fwggj9k9hl-qtile-0.12.0
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/rm9d91bg7gllrnchdy0gbibrflrs5wig-qtkeychain-qt5-0.9.0
+shrinking /nix/store/rm9d91bg7gllrnchdy0gbibrflrs5wig-qtkeychain-qt5-0.9.0/lib/libqt5keychain.so.0.9.0
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rm9d91bg7gllrnchdy0gbibrflrs5wig-qtkeychain-qt5-0.9.0/lib
+patching script interpreter paths in /nix/store/rm9d91bg7gllrnchdy0gbibrflrs5wig-qtkeychain-qt5-0.9.0
+checking for references to /build in /nix/store/rm9d91bg7gllrnchdy0gbibrflrs5wig-qtkeychain-qt5-0.9.0...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/rm9d91bg7gllrnchdy0gbibrflrs5wig-qtkeychain-qt5-0.9.0
 ```
