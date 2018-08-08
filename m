@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zopfli: 1.0.1 -> 1.0.2
-Date: Wed, 08 Aug 2018 21:38:48 +0000
-Message-ID: <44769.c411561072@nixpkgs.nixlore.dev>
-In-Reply-To: <44769@nixpkgs.nixlore.dev>
-References: <44769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: 5.16.6 -> 6.0.2
+Date: Wed, 08 Aug 2018 21:39:14 +0000
+Message-ID: <44768.c411561173@nixpkgs.nixlore.dev>
+In-Reply-To: <44768@nixpkgs.nixlore.dev>
+References: <44768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44769#issuecomment-411561072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44768#issuecomment-411561173
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44769&attempt_id=4abf4cfc-1ca0-466f-9543-2c5bc96b8b0a)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44768&attempt_id=472625ee-a49d-48e0-846b-c2a79b2cd0cd)
 
-Attempted: zopfli
+The following builds were skipped because they don't evaluate on aarch64-linux: insomnia
 
 Partial log (click to expand)
 ```
-Scanning dependencies of target zopfli
-[ 95%] Building C object CMakeFiles/zopfli.dir/src/zopfli/zopfli_bin.c.o
-[100%] Linking C executable zopfli
-[100%] Built target zopfli
-installing
-post-installation fixup
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vypq57q8nhg7nn62d9jhj5ybylpbfqpa-zopfli-1.0.2/lib  /nix/store/vypq57q8nhg7nn62d9jhj5ybylpbfqpa-zopfli-1.0.2/bin
-patching script interpreter paths in /nix/store/vypq57q8nhg7nn62d9jhj5ybylpbfqpa-zopfli-1.0.2
-/nix/store/vypq57q8nhg7nn62d9jhj5ybylpbfqpa-zopfli-1.0.2
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
