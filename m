@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/trivial: add assertMsg and assertMsgOneOf
-Date: Wed, 08 Aug 2018 17:29:02 +0000
-Message-ID: <44136.c411487494@nixpkgs.nixlore.dev>
-In-Reply-To: <44136@nixpkgs.nixlore.dev>
-References: <44136@nixpkgs.nixlore.dev>
+Subject: Re: Non-idempotent behaviour when overriding a package
+Date: Wed, 08 Aug 2018 18:06:45 +0000
+Message-ID: <44309.c411499284@nixpkgs.nixlore.dev>
+In-Reply-To: <44309@nixpkgs.nixlore.dev>
+References: <44309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136#issuecomment-411487494
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44309#issuecomment-411499284
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra @zimbatm done.
+How did you do override?
