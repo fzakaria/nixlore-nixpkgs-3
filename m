@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webrtc-audio-processing: 0.3 -> 0.3.1
-Date: Wed, 08 Aug 2018 10:52:37 +0000
-Message-ID: <44680.c411366318@nixpkgs.nixlore.dev>
-In-Reply-To: <44680@nixpkgs.nixlore.dev>
-References: <44680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: 0.11 -> 0.99
+Date: Wed, 08 Aug 2018 10:53:41 +0000
+Message-ID: <44661.merged.1533725621@nixpkgs.nixlore.dev>
+In-Reply-To: <44661@nixpkgs.nixlore.dev>
+References: <44661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44680#issuecomment-411366318
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44661
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44680&attempt_id=c0906f4b-6566-4abb-98e4-c7910e4352bb)
-
-Attempted: webrtc-audio-processing
-
-Partial log (click to expand)
-```
-/nix/store/zwpizssdngqwan54s1ramkdp8aid49r0-webrtc-audio-processing-0.3.1
-```
+Merged into master as fe21e5f452400893da25894a44af0d758847959c.
