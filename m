@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tengine: init init at v2.2.2
-Date: Wed, 08 Aug 2018 08:45:37 +0000
-Message-ID: <44146.c411333493@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 08:45:49 +0000
+Message-ID: <44146.c411333537@nixpkgs.nixlore.dev>
 In-Reply-To: <44146@nixpkgs.nixlore.dev>
 References: <44146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44146#issuecomment-411333493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44146#issuecomment-411333537
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44146&attempt_id=72cda917-6739-49e8-b597-f94c4b57bc55)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44146&attempt_id=09d8c21f-6feb-4e70-959d-fb51fb2e4db8)
 
 Attempted: tengine
 
 Partial log (click to expand)
 ```
-test -f 'objs/ngx_auto_config.h' && cp 'objs/ngx_auto_config.h' '/nix/store/5chz7isvbhb5jd2nl9ilj31b80m0vh9d-tengine-2.2.2/include'
-make[1]: Leaving directory '/build/tengine-tengine-2.2.2'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5chz7isvbhb5jd2nl9ilj31b80m0vh9d-tengine-2.2.2
-shrinking /nix/store/5chz7isvbhb5jd2nl9ilj31b80m0vh9d-tengine-2.2.2/bin/nginx
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5chz7isvbhb5jd2nl9ilj31b80m0vh9d-tengine-2.2.2/bin
-patching script interpreter paths in /nix/store/5chz7isvbhb5jd2nl9ilj31b80m0vh9d-tengine-2.2.2
-/nix/store/5chz7isvbhb5jd2nl9ilj31b80m0vh9d-tengine-2.2.2/bin/dso_tool: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/5chz7isvbhb5jd2nl9ilj31b80m0vh9d-tengine-2.2.2...
+checking for TCP_INFO ... found
+checking for accept4() ... found
+checking for kqueue AIO support ... not found
+checking for Linux AIO support ... not found
+
+./configure: no supported file AIO was found
+Currently file AIO is supported on FreeBSD 4.3+ and Linux 2.6.22+ only
+
+builder for '/nix/store/5mv5k0hk08ppiz2izhci05yz8iz42f41-tengine-2.2.2.drv' failed with exit code 1
+error: build of '/nix/store/5mv5k0hk08ppiz2izhci05yz8iz42f41-tengine-2.2.2.drv' failed
 ```
