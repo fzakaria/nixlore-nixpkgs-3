@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncserver compilation failed
-Date: Tue, 07 Aug 2018 08:47:58 +0000
-Message-ID: <38830.c410982721@nixpkgs.nixlore.dev>
-In-Reply-To: <38830@nixpkgs.nixlore.dev>
-References: <38830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patchutils: fix and 0.3.3 -> 0.3.4
+Date: Wed, 08 Aug 2018 02:54:46 +0000
+Message-ID: <38618.c411267493@nixpkgs.nixlore.dev>
+In-Reply-To: <38618@nixpkgs.nixlore.dev>
+References: <38618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38830#issuecomment-410982721
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38618#issuecomment-411267493
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates?
+Any updates here? #25154 was closed without (imo) proper resolution.
