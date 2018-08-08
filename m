@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Danylo Hlynskyi" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysrim: init at 0.5.8
+Subject: [PATCH 1/1] teamviewer service: fix PID file warning
 Date: Wed, 08 Aug 2018 21:07:13 +0000
-Message-ID: <44756.c411552581@nixpkgs.nixlore.dev>
-In-Reply-To: <44756@nixpkgs.nixlore.dev>
-References: <44756@nixpkgs.nixlore.dev>
+Message-ID: <44764.patch.bc059a1111f4@nixpkgs.nixlore.dev>
+In-Reply-To: <44764@nixpkgs.nixlore.dev>
+References: <44764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44756#issuecomment-411552581
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44764/commits/bc059a1111f49e370840535d4b2161e8ccbffe7d
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44756&attempt_id=ecd82527-da13-4940-8d82-6c5366493124)
+Teamviewer startup script doesn't support changing of PIDFile, it manages it's PIDFile in `/var/run/teamviewerd.pid`. This confuses systemd (services claims to be started but it haven't created `/run/teamviewerd.pid`). Systemd fixes this on it's own by creating second PID file in `/run/teamviewerd.pid`.
 
-Attempted: python2.pkgs.pysrim, python3.pkgs.pysrim
+If someone wants to patch teamviewer startup scripts instead - we warned, it's a mess not worth bothering...
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/90dphw34r4k0j8hdifrhj4gqsq4d7pw1-python2.7-pysrim-0.5.8/lib
-patching script interpreter paths in /nix/store/90dphw34r4k0j8hdifrhj4gqsq4d7pw1-python2.7-pysrim-0.5.8
-Successfully installed pysrim-0.5.8
-/private/tmp/nix-build-python3.6-pysrim-0.5.8.drv-0/pysrim-0.5.8
-post-installation fixup
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/asykibvji0f6z1hh4h00f00nn5qdsxxa-python3.6-pysrim-0.5.8/lib
-patching script interpreter paths in /nix/store/asykibvji0f6z1hh4h00f00nn5qdsxxa-python3.6-pysrim-0.5.8
-/nix/store/90dphw34r4k0j8hdifrhj4gqsq4d7pw1-python2.7-pysrim-0.5.8
-/nix/store/asykibvji0f6z1hh4h00f00nn5qdsxxa-python3.6-pysrim-0.5.8
-```
+Fixes https://github.com/NixOS/nixpkgs/issues/44307
+---
+ nixos/modules/services/monitoring/teamviewer.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/teamviewer.nix b/nixos/modules/services/monitoring/teamviewer.nix
+index dd98ecab828d..98977cbed123 100644
+--- a/nixos/modules/services/monitoring/teamviewer.nix
++++ b/nixos/modules/services/monitoring/teamviewer.nix
+@@ -33,8 +33,8 @@ in
+ 
+       serviceConfig = {
+         Type = "forking";
+-        ExecStart = "${pkgs.teamviewer}/bin/teamviewerd -d";
+-        PIDFile = "/run/teamviewerd.pid";
++        ExecStart = "${pkgs.teamviewer}/bin/teamviewerd daemon start";
++        GuessMainPID = true;
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+         Restart = "on-abort";
+         StartLimitInterval = "60";
