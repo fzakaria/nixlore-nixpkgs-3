@@ -1,97 +1,89 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] pythonPackages.lammps-cython: init at 0.5.7
-Date: Wed, 08 Aug 2018 20:04:04 +0000
-Message-ID: <44752.patch.dc552ab32e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] pythonPackages.dftfit: init at 0.4.11
+Date: Wed, 08 Aug 2018 20:04:05 +0000
+Message-ID: <44752.patch.058e22e0a3bd@nixpkgs.nixlore.dev>
 In-Reply-To: <44752@nixpkgs.nixlore.dev>
 References: <44752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44752/commits/dc552ab32e5cf266d3a4592323fbe7196169a1ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44752/commits/058e22e0a3bd3bda79ab6bba6421b8d134907ab6
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ - tests require lfs download so not run
  - python 3+
- - all tests pass
- - fetchurl since project based in gitlab and to run tests
+ - fetchpypi since fetchurl is large download
 ---
- .../python-modules/lammps-cython/default.nix  | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/lammps-cython/default.nix
+ .../python-modules/dftfit/default.nix         | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dftfit/default.nix
 
-diff --git a/pkgs/development/python-modules/lammps-cython/default.nix b/pkgs/development/python-modules/lammps-cython/default.nix
+diff --git a/pkgs/development/python-modules/dftfit/default.nix b/pkgs/development/python-modules/dftfit/default.nix
 new file mode 100644
-index 000000000000..501e4adc21d6
+index 000000000000..711f4ac1e0ec
 --- /dev/null
-+++ b/pkgs/development/python-modules/lammps-cython/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/dftfit/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
-+, fetchurl
++, fetchPypi
 +, buildPythonPackage
-+, lammps-mpi
-+, mpi
-+, mpi4py
-+, numpy
-+, cython
 +, pymatgen
-+, ase
++, marshmallow
++, pyyaml
++, pygmo
++, pandas
++, scipy
++, numpy
++, scikitlearn
++, lammps-cython
++, pymatgen-lammps
 +, pytestrunner
 +, pytest
 +, pytestcov
++, pytest-benchmark
 +, isPy3k
 +, openssh
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lammps-cython";
-+  version = "0.5.7";
++  pname = "dftfit";
++  version = "0.4.11";
 +  disabled = (!isPy3k);
 +
-+  src = fetchurl {
-+     url = "https://gitlab.com/costrouc/${pname}/-/archive/v${version}/${pname}-v${version}.tar.gz";
-+     sha256 = "1wj9scmjdl00af13b5ihfccrjpikrdgkzd88ialam1nkxvxi42bl";
++  src = fetchPypi {
++     inherit pname version;
++     sha256 = "c6e36a793f9f94746bb8a04fb8316404aeacfa918704de07b15e1b4b8b62242d";
 +  };
 +
-+  buildInputs = [ cython pytestrunner ];
-+  checkInputs = [ pytest pytestcov openssh ];
-+  propagatedBuildInputs = [ mpi4py pymatgen ase numpy ];
++  buildInputs = [ pytestrunner ];
++  checkInputs = [ pytest pytestcov pytest-benchmark openssh ];
++  propagatedBuildInputs = [ pymatgen marshmallow pyyaml pygmo
++                            pandas scipy numpy scikitlearn
++                            lammps-cython pymatgen-lammps ];
 +
-+  preBuild = ''
-+    echo "Creating lammps.cfg file..."
-+    cat << EOF > lammps.cfg
-+    [lammps]
-+    lammps_include_dir = ${lammps-mpi}/include
-+    lammps_library_dir = ${lammps-mpi}/lib
-+    lammps_library = lammps_mpi
-+
-+    [mpi]
-+    mpi_include_dir = ${mpi}/include
-+    mpi_library_dir = ${mpi}/lib
-+    mpi_library     = mpi
-+    EOF
-+  '';
++  # tests require git lfs download. and is quite large so skip tests
++  doCheck = false;
 +
 +  meta = {
-+    description = "Pythonic Wrapper to LAMMPS using cython";
-+    homepage = https://gitlab.com/costrouc/lammps-cython;
++    description = "Ab-Initio Molecular Dynamics Potential Development";
++    homepage = https://gitlab.com/costrouc/dftfit;
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a74d0bc8579a..f1499b5d42a5 100644
+index f1499b5d42a5..8240e7b95578 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -308,6 +308,10 @@ in {
+@@ -264,6 +264,8 @@ in {
+     dbus = pkgs.dbus;
+   };
  
-   jira = callPackage ../development/python-modules/jira { };
- 
-+  lammps-cython = callPackage ../development/python-modules/lammps-cython {
-+    mpi = pkgs.openmpi;
-+  };
++  dftfit = callPackage ../development/python-modules/dftfit { };
 +
-   lmtpd = callPackage ../development/python-modules/lmtpd { };
+   discid = callPackage ../development/python-modules/discid { };
  
-   logster = callPackage ../development/python-modules/logster { };
+   discordpy = callPackage ../development/python-modules/discordpy { };
