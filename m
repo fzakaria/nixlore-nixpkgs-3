@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Wed, 08 Aug 2018 08:39:00 +0000
-Message-ID: <44657.rc208500520@nixpkgs.nixlore.dev>
-In-Reply-To: <44657.patch.027b9beb5839@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev> <44657.patch.027b9beb5839@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 08:39:19 +0000
+Message-ID: <44657.rc208500631@nixpkgs.nixlore.dev>
+In-Reply-To: <44657.rc208500520@nixpkgs.nixlore.dev>
+References: <44657@nixpkgs.nixlore.dev> <44657.rc208500520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208500520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208500631
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # manually: E ValueError: no option named '--runslow'
 > +  doCheck = false;
 
-Maybe you need to add pytest-repeat or pytest-faulthandler to checkInputs.
+See https://github.com/dask/distributed/blob/master/continuous_integration/travis/install.sh#L57
