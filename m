@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.docrep: init at 0.2.3
-Date: Wed, 08 Aug 2018 08:34:16 +0000
-Message-ID: <44665.c411330486@nixpkgs.nixlore.dev>
-In-Reply-To: <44665@nixpkgs.nixlore.dev>
-References: <44665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/certmgr: init
+Date: Wed, 08 Aug 2018 08:34:44 +0000
+Message-ID: <44556.rc208499331@nixpkgs.nixlore.dev>
+In-Reply-To: <44556.rc208339179@nixpkgs.nixlore.dev>
+References: <44556@nixpkgs.nixlore.dev> <44556.rc208339179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44665#issuecomment-411330486
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r208499331
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44665&attempt_id=464f4365-4ec8-4131-9520-5ca33d241aff)
+> diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +      '';
+> +    };
+> +
+> +  };
+> +
+> +  config = {
+> +    assertions = with lib; singleton {
+> +      assertion = !any (hasAttrByPath [ "authority" "auth_key" ]) (mapAttrsToList (_: value: value) cfg.specs);
 
-Attempted: python2.pkgs.docrep, python3.pkgs.docrep
-
-Partial log (click to expand)
-```
-Successfully installed docrep-0.2.3
-/build/docrep-0.2.3
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qsz0hh16iy9lbbr9235w3nzxa380wxik-python2.7-docrep-0.2.3
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qsz0hh16iy9lbbr9235w3nzxa380wxik-python2.7-docrep-0.2.3/lib
-patching script interpreter paths in /nix/store/qsz0hh16iy9lbbr9235w3nzxa380wxik-python2.7-docrep-0.2.3
-checking for references to /build in /nix/store/qsz0hh16iy9lbbr9235w3nzxa380wxik-python2.7-docrep-0.2.3...
-/nix/store/qsz0hh16iy9lbbr9235w3nzxa380wxik-python2.7-docrep-0.2.3
-/nix/store/67gsv6vkg2x0m07589h4hqh9pmh0amki-python3.6-docrep-0.2.3
-```
+Fixed in https://github.com/NixOS/nixpkgs/pull/44556/commits/9082a6152a3bc2c27942908b529b05ab10efd224 .. And I added an extra assertion to check if the list of specs is empty.
