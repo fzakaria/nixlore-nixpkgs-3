@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libytnef: 1.9.2 -> 1.9.3
-Date: Wed, 08 Aug 2018 04:00:55 +0000
-Message-ID: <44662.c411277244@nixpkgs.nixlore.dev>
-In-Reply-To: <44662@nixpkgs.nixlore.dev>
-References: <44662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.docrep: init at 0.2.3
+Date: Wed, 08 Aug 2018 04:02:57 +0000
+Message-ID: <44665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44662#issuecomment-411277244
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44665
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44662&attempt_id=50b93fe2-c137-4950-8b2d-8166d745b420)
+###### Motivation for this change
 
-Attempted: libytnef
+docrep is dependency for package that I would like to build `dask-jobqueue`.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/v95xd65nhl33kkisw9yc0xnjkjyi872m-libytnef-1.9.3
-shrinking /nix/store/v95xd65nhl33kkisw9yc0xnjkjyi872m-libytnef-1.9.3/bin/ytnefprint
-shrinking /nix/store/v95xd65nhl33kkisw9yc0xnjkjyi872m-libytnef-1.9.3/bin/ytnef
-shrinking /nix/store/v95xd65nhl33kkisw9yc0xnjkjyi872m-libytnef-1.9.3/lib/libytnef.so.0.0.0
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v95xd65nhl33kkisw9yc0xnjkjyi872m-libytnef-1.9.3/lib  /nix/store/v95xd65nhl33kkisw9yc0xnjkjyi872m-libytnef-1.9.3/bin
-patching script interpreter paths in /nix/store/v95xd65nhl33kkisw9yc0xnjkjyi872m-libytnef-1.9.3
-checking for references to /build in /nix/store/v95xd65nhl33kkisw9yc0xnjkjyi872m-libytnef-1.9.3...
-/nix/store/v95xd65nhl33kkisw9yc0xnjkjyi872m-libytnef-1.9.3
-```
+###### Things done
+
+pythonPackages.docrep: init at 0.2.3
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44665
+base-commit: b55c02e878b7b0677cd3f7ca3d041c07f8b58051
