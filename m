@@ -1,27 +1,25 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: enable working, fix fixable, disable broken tests
-Date: Wed, 08 Aug 2018 19:37:26 +0000
-Message-ID: <44739.c411526534@nixpkgs.nixlore.dev>
-In-Reply-To: <44739@nixpkgs.nixlore.dev>
-References: <44739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpc-qt: 18.03 -> 18.08
+Date: Wed, 08 Aug 2018 19:37:55 +0000
+Message-ID: <44746.c411526676@nixpkgs.nixlore.dev>
+In-Reply-To: <44746@nixpkgs.nixlore.dev>
+References: <44746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739#issuecomment-411526534
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44746#issuecomment-411526676
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44746&attempt_id=3b0df75d-4a2c-430b-8ab4-dd674c3c10b0)
 
-Ok. Thanks! (I have ~100 patches more if this, though. =/)
+The following builds were skipped because they don't evaluate on x86_64-linux: mpc-qt
 
-@volth
+Partial log (click to expand)
+```
+Cannot nix-instantiate `mpc-qt' because:
+GC Warning: Failed to expand heap by 10737418240 bytes
+Can't start up: not enough memory
 
-These changes are for stdenv built with `config.doCheckByDefault = true` set. Which is not recommended ATM as A LOT of stuff will fail to build. In ~5-10 more PRs on the topic it should become usable by the general public. :)
-
-@matthewbauer
-
-> Do you know what commands are needed from procps?
-
-No, I didn't investigate. Does it make a difference? `procps` is `unixtools` on non-linux already anyway.
+```
