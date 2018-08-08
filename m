@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skim: 0.5.0 -> 0.5.1
-Date: Wed, 08 Aug 2018 09:58:15 +0000
-Message-ID: <44700.c411353156@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 10:01:32 +0000
+Message-ID: <44700.c411354056@nixpkgs.nixlore.dev>
 In-Reply-To: <44700@nixpkgs.nixlore.dev>
 References: <44700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44700#issuecomment-411353156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44700#issuecomment-411354056
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44700&attempt_id=2bab066a-3b46-4a04-bf61-2f1af7ff322a)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44700&attempt_id=b5f5fee5-715d-4449-a500-7e11ccc3cfb1)
 
 Attempted: skim
 
 Partial log (click to expand)
 ```
-'+fp' is not a recognized feature for this target (ignoring feature)
-'+fp' is not a recognized feature for this target (ignoring feature)
-LLVM ERROR: IO failure on output stream: No space left on device
-error: Could not compile `bootstrap`.
 
-To learn more, run the command again with --verbose.
-failed to run: /nix/store/sc1kbb2p9dcd9h5ba5j7p7rrw8afr7q8-rustc-bootstrap-1.26.2/bin/cargo build --manifest-path /build/rustc-1.27.0-src/src/bootstrap/Cargo.toml --frozen
-Build completed unsuccessfully in 0:02:23
-make: *** [Makefile:28: all] Error 1
-error: unexpected end-of-file
+installing
+post-installation fixup
+strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6ksq9r34j1535y4r1ja2w68azak9xsfi-skim-0.5.1/bin
+patching script interpreter paths in /nix/store/6ksq9r34j1535y4r1ja2w68azak9xsfi-skim-0.5.1
+/nix/store/6ksq9r34j1535y4r1ja2w68azak9xsfi-skim-0.5.1/bin/sk-tmux: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/qb76s7s3p6pnsi7082sjfc7rb64f3s6a-bash-4.4-p23/bin/bash"
+strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/v16x04nd6fdmfhqqyjs88ij1yv0gcg5f-skim-0.5.1-vim
+/nix/store/6ksq9r34j1535y4r1ja2w68azak9xsfi-skim-0.5.1
 ```
