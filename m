@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Wed, 08 Aug 2018 08:39:19 +0000
-Message-ID: <44657.rc208500631@nixpkgs.nixlore.dev>
-In-Reply-To: <44657.rc208500520@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev> <44657.rc208500520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.webkitgtk: 2.20.3 -> 2.20.4
+Date: Wed, 08 Aug 2018 08:39:37 +0000
+Message-ID: <44678.c411331850@nixpkgs.nixlore.dev>
+In-Reply-To: <44678@nixpkgs.nixlore.dev>
+References: <44678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208500631
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44678#issuecomment-411331850
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  checkPhase = ''
-> +    py.test distributed
-> +  '';
-> +
-> +  # py.test not picking up local config file, even when running
-> +  # manually: E ValueError: no option named '--runslow'
-> +  doCheck = false;
+The `postConfigure` can be removed now, 2.20.4 fixed the issue: https://webkitgtk.org/2018/08/06/webkitgtk2.20.4-released.html
 
-See https://github.com/dask/distributed/blob/master/continuous_integration/travis/install.sh#L57
+cc @ryantm is it easy to make small mods to these PRs, or should I create a new one?
