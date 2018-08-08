@@ -1,173 +1,78 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libinfinity: modernize expression
-Date: Wed, 08 Aug 2018 01:05:12 +0000
-Message-ID: <44651.patch.4ce95e453b13@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_gobby5:_0.5.0_=E2=86=92_unstable-2018-04-03?=
+Date: Wed, 08 Aug 2018 01:05:13 +0000
+Message-ID: <44651.patch.59a2753e9e0e@nixpkgs.nixlore.dev>
 In-Reply-To: <44651@nixpkgs.nixlore.dev>
 References: <44651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44651/commits/4ce95e453b13f3a53ec4c788278d95a88330b701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44651/commits/59a2753e9e0ed17ae57f6270e155167263c8390b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Use multiple outputs to reduce the number of rebuilds necessary.
-* Fix build with GTK+ support
+fix build
 ---
- nixos/modules/services/editors/infinoted.nix  |  8 +-
- .../libraries/libinfinity/default.nix         | 91 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  4 +-
- 3 files changed, 51 insertions(+), 52 deletions(-)
+ pkgs/applications/editors/gobby/default.nix | 28 +++++++++------------
+ pkgs/top-level/all-packages.nix             |  4 +--
+ 2 files changed, 13 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/services/editors/infinoted.nix b/nixos/modules/services/editors/infinoted.nix
-index bba21caca85d..9cc8d421270e 100644
---- a/nixos/modules/services/editors/infinoted.nix
-+++ b/nixos/modules/services/editors/infinoted.nix
-@@ -10,8 +10,8 @@ in {
+diff --git a/pkgs/applications/editors/gobby/default.nix b/pkgs/applications/editors/gobby/default.nix
+index de1e5e4c64bc..e59def88de55 100644
+--- a/pkgs/applications/editors/gobby/default.nix
++++ b/pkgs/applications/editors/gobby/default.nix
+@@ -1,26 +1,22 @@
+ { avahiSupport ? false # build support for Avahi in libinfinity
+-, gnomeSupport ? false # build support for Gnome(gnome-vfs)
+-, stdenv, fetchurl, pkgconfig
+-, gtkmm2, gsasl, gtksourceview, libxmlxx, libinfinity, intltool
+-, gnome_vfs ? null}:
++, stdenv, fetchurl, fetchFromGitHub, autoconf, automake, pkgconfig, wrapGAppsHook
++, gtkmm3, gsasl, gtksourceview3, libxmlxx, libinfinity, intltool, itstool, gnome3 }:
  
-     package = mkOption {
-       type = types.package;
--      default = pkgs.libinfinity.override { daemon = true; };
--      defaultText = "pkgs.libinfinity.override { daemon = true; }";
-+      default = pkgs.libinfinity;
-+      defaultText = "pkgs.libinfinity";
-       description = ''
-         Package providing infinoted
-       '';
-@@ -119,7 +119,7 @@ in {
-     users.groups = optional (cfg.group == "infinoted")
-       { name = "infinoted";
-       };
+ let
+   libinf = libinfinity.override { gtkWidgets = true; inherit avahiSupport; };
 -  
-+
-     systemd.services.infinoted =
-       { description = "Gobby Dedicated Server";
- 
-@@ -129,7 +129,7 @@ in {
-         serviceConfig = {
-           Type = "simple";
-           Restart = "always";
--          ExecStart = "${cfg.package}/bin/infinoted-${versions.majorMinor cfg.package.version} --config-file=/var/lib/infinoted/infinoted.conf";
-+          ExecStart = "${cfg.package.infinoted} --config-file=/var/lib/infinoted/infinoted.conf";
-           User = cfg.user;
-           Group = cfg.group;
-           PermissionsStartOnly = true;
-diff --git a/pkgs/development/libraries/libinfinity/default.nix b/pkgs/development/libraries/libinfinity/default.nix
-index 208e01110625..78c0fd6fb26c 100644
---- a/pkgs/development/libraries/libinfinity/default.nix
-+++ b/pkgs/development/libraries/libinfinity/default.nix
-@@ -1,52 +1,53 @@
- { gtkWidgets ? false # build GTK widgets for libinfinity
--, daemon ? false # build infinote daemon
--, documentation ? false # build documentation
- , avahiSupport ? false # build support for Avahi in libinfinity
- , stdenv, fetchurl, pkgconfig, glib, libxml2, gnutls, gsasl
--, gtk2 ? null, gtkdoc ? null, avahi ? null, libdaemon ? null, libidn, gss
-+, gobjectIntrospection
-+, gtk3 ? null, gtk-doc, docbook_xsl, docbook_xml_dtd_412, avahi ? null, libdaemon, libidn, gss
- , libintl }:
- 
--let
--  edf = flag: feature: (if flag then "--with-" else "--without-") + feature;
--  optional = cond: elem: assert cond -> elem != null; if cond then [elem] else [];
+ in stdenv.mkDerivation rec {
 -
--in stdenv.mkDerivation rec {
--
--  name = "libinfinity-${version}";
--  version = "0.7.1";
+-  name = "gobby-0.5.0";
 -  src = fetchurl {
--    url = "http://releases.0x539.de/libinfinity/${name}.tar.gz";
--    sha256 = "1jw2fhrcbpyz99bij07iyhy9ffyqdn87vl8cb1qz897y3f2f0vk2";
--  };
-+assert avahiSupport -> avahi != null;
-+assert gtkWidgets -> gtk3 != null;
+-    url = "http://releases.0x539.de/gobby/${name}.tar.gz";
+-    sha256 = "165x0r668ma5blziisvbr8qig3jw9hf7i6w8r7wwvz3wsac3bswc";
++  name = "gobby-unstable-2018-04-03";
++  src = fetchFromGitHub {
++    owner = "gobby";
++    repo = "gobby";
++    rev = "ea4df27c9b6b885434797b0071ce198b23f9f63b";
++    sha256 = "0q7lq64yn16lxvj4jphs8y9194h0xppj8k7y9x8b276krraak2az";
+   };
  
 -  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ glib libxml2 gsasl libidn gss libintl ]
--    ++ optional gtkWidgets gtk2
--    ++ optional documentation gtkdoc
--    ++ optional avahiSupport avahi
--    ++ optional daemon libdaemon;
--
--  propagatedBuildInputs = [ gnutls ];
--
+-  buildInputs = [ gtkmm2 gsasl gtksourceview libxmlxx libinf intltool ]
+-    ++ stdenv.lib.optional gnomeSupport gnome_vfs;
+-  
 -  configureFlags = ''
--    ${if documentation then "--enable-gtk-doc" else "--disable-gtk-doc"}
--    ${edf gtkWidgets "inftextgtk"}
--    ${edf gtkWidgets "infgtk"}
--    ${edf daemon "infinoted"}
--    ${edf daemon "libdaemon"}
--    ${edf avahiSupport "avahi"}
 -  '';
--
--  passthru = {
--    inherit version;
--  };
--
--  meta = {
--    homepage = http://gobby.0x539.de/;
--    description = "An implementation of the Infinote protocol written in GObject-based C";
--    license = stdenv.lib.licenses.lgpl2Plus;
--    maintainers = [ stdenv.lib.maintainers.phreedom ];
--    platforms = with stdenv.lib.platforms; linux ++ darwin;
-+let
-+  mkFlag = flag: feature: (if flag then "--with-" else "--without-") + feature;
++  nativeBuildInputs = [ autoconf automake pkgconfig intltool itstool gnome3.yelp-tools wrapGAppsHook ];
++  buildInputs = [ gtkmm3 gsasl gtksourceview3 libxmlxx libinf ];
 +
-+  self = stdenv.mkDerivation rec {
-+    name = "libinfinity-${version}";
-+    version = "0.7.1";
-+    src = fetchurl {
-+      url = "http://releases.0x539.de/libinfinity/${name}.tar.gz";
-+      sha256 = "1jw2fhrcbpyz99bij07iyhy9ffyqdn87vl8cb1qz897y3f2f0vk2";
-+    };
-+
-+    outputs = [ "bin" "out" "dev" "man" "devdoc" ];
-+
-+    nativeBuildInputs = [ pkgconfig gtk-doc docbook_xsl docbook_xml_dtd_412 gobjectIntrospection ];
-+    buildInputs = [ glib libxml2 gsasl libidn gss libintl libdaemon ]
-+      ++ stdenv.lib.optional gtkWidgets gtk3
-+      ++ stdenv.lib.optional avahiSupport avahi;
-+
-+    propagatedBuildInputs = [ gnutls ];
-+
-+    configureFlags = [
-+      "--enable-gtk-doc"
-+      "--enable-introspection"
-+      (mkFlag gtkWidgets "inftextgtk")
-+      (mkFlag gtkWidgets "infgtk")
-+      "--with-infinoted"
-+      "--with-libdaemon"
-+      (mkFlag avahiSupport "avahi")
-+    ];
-+
-+    passthru = {
-+      infinoted = "${self.bin}/bin/infinoted-${stdenv.lib.versions.majorMinor version}";
-+    };
-+
-+    meta = {
-+      homepage = http://gobby.0x539.de/;
-+      description = "An implementation of the Infinote protocol written in GObject-based C";
-+      license = stdenv.lib.licenses.lgpl2Plus;
-+      maintainers = [ stdenv.lib.maintainers.phreedom ];
-+      platforms = with stdenv.lib.platforms; linux ++ darwin;
-+    };
-   };
--
--}
-+in self
++  preConfigure = "./autogen.sh";
+ 
+   meta = with stdenv.lib; {
+     homepage = http://gobby.0x539.de/;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1623c1262d66..55a69af840ff 100644
+index 55a69af840ff..c3dee5d37da5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10471,9 +10471,7 @@ with pkgs;
+@@ -16499,9 +16499,7 @@ with pkgs;
  
-   libiec61883 = callPackage ../development/libraries/libiec61883 { };
+   gocr = callPackage ../applications/graphics/gocr { };
  
--  libinfinity = callPackage ../development/libraries/libinfinity {
--    inherit (gnome2) gtkdoc;
+-  gobby5 = callPackage ../applications/editors/gobby {
+-    inherit (gnome2) gtksourceview;
 -  };
-+  libinfinity = callPackage ../development/libraries/libinfinity { };
++  gobby5 = callPackage ../applications/editors/gobby { };
  
-   libinput = callPackage ../development/libraries/libinput {
-     graphviz = graphviz-nox;
+   gphoto2 = callPackage ../applications/misc/gphoto2 { };
+ 
