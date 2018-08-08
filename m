@@ -1,75 +1,84 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] pythonPackages.pytest-faulthandler: init at 1.5.0
-Date: Wed, 08 Aug 2018 02:27:09 +0000
-Message-ID: <44657.patch.5704642a3f8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] pythonPackages.python-lz4: init at 2.1.0
+Date: Wed, 08 Aug 2018 02:27:10 +0000
+Message-ID: <44657.patch.3a56e314b85a@nixpkgs.nixlore.dev>
 In-Reply-To: <44657@nixpkgs.nixlore.dev>
 References: <44657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657/commits/5704642a3f8dd29ef6e280de69171186ca327b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657/commits/3a56e314b85a7bec2d19fb156713562e5ae3a7b1
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - compatible with 2.7 and 3+
- - all test pass.
----
- .../pytest-faulthandler/default.nix           | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-faulthandler/default.nix
+Fetching from github repository instead of pypi so that all tests can
+be run.
 
-diff --git a/pkgs/development/python-modules/pytest-faulthandler/default.nix b/pkgs/development/python-modules/pytest-faulthandler/default.nix
+ - compatible with 2.7, 3+
+ - all tests pass
+---
+ .../python-modules/python-lz4/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-lz4/default.nix
+
+diff --git a/pkgs/development/python-modules/python-lz4/default.nix b/pkgs/development/python-modules/python-lz4/default.nix
 new file mode 100644
-index 000000000000..852de1fd49cd
+index 000000000000..a0fe6666d849
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-faulthandler/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/python-lz4/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, setuptools_scm
++, fetchFromGitHub
++, pytestrunner
 +, pytest
-+, pytest-mock
-+, pythonOlder
-+, faulthandler
++, psutil
++, setuptools_scm
++, pkgconfig
++, isPy3k
++, future
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-faulthandler";
-+  version = "1.5.0";
++  pname = "python-lz4";
++  version = "2.1.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "bf8634c3fd6309ef786ec03b913a5366163fdb094ebcfdebc35626400d790e0d";
++  # get full repository inorder to run tests
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1vjfplj37jcw1mf8l810dv76dx0raia3ylgyfy7sfsb3g17brjq6";
 +  };
 +
-+  buildInputs = [ setuptools_scm pytest ];
-+  checkInputs = [ pytest-mock ];
-+  propagatedBuildInputs = lib.optional (pythonOlder "3.0") faulthandler;
++  buildInputs = [ setuptools_scm pkgconfig pytestrunner ];
++  checkInputs = [ pytest psutil ];
++  propagatedBuildInputs = lib.optionals (!isPy3k) [ future ];
 +
-+  checkPhase = ''
-+    py.test
++  # give a hint to setuptools_scm on package version
++  preBuild = ''
++    export SETUPTOOLS_SCM_PRETEND_VERSION="v${version}"
 +  '';
 +
 +  meta = {
-+    description = "Py.test plugin that activates the fault handler module for tests";
-+    homepage = https://github.com/pytest-dev/pytest-faulthandler;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ costrouc ];
++     description = "LZ4 Bindings for Python";
++     homepage = https://github.com/python-lz4/python-lz4;
++     license = lib.licenses.bsd0;
++     maintainers = with lib.maintainers; [ costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb58f67c5970..267d283cbb90 100644
+index 267d283cbb90..26b31958c32f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1885,6 +1885,8 @@ in {
+@@ -461,6 +461,8 @@ in {
  
-   pytest-django = callPackage ../development/python-modules/pytest-django { };
+   python-hosts = callPackage ../development/python-modules/python-hosts { };
  
-+  pytest-faulthandler = callPackage ../development/python-modules/pytest-faulthandler { };
++  python-lz4 = callPackage ../development/python-modules/python-lz4 { };
 +
-   pytest-fixture-config = callPackage ../development/python-modules/pytest-fixture-config { };
+   python3-openid = callPackage ../development/python-modules/python3-openid { };
  
-   pytest-forked = callPackage ../development/python-modules/pytest-forked { };
+   python-periphery = callPackage ../development/python-modules/python-periphery { };
