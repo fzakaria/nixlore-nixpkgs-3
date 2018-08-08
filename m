@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: enable working, fix fixable, disable broken tests
-Date: Wed, 08 Aug 2018 20:46:46 +0000
-Message-ID: <44739.c411546598@nixpkgs.nixlore.dev>
-In-Reply-To: <44739@nixpkgs.nixlore.dev>
-References: <44739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lftp: 4.8.3 -> 4.8.4
+Date: Wed, 08 Aug 2018 20:47:33 +0000
+Message-ID: <44754.c411546845@nixpkgs.nixlore.dev>
+In-Reply-To: <44754@nixpkgs.nixlore.dev>
+References: <44754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739#issuecomment-411546598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44754#issuecomment-411546845
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44739&attempt_id=3cd86130-16b4-4efe-9d24-1e543ac97f4d)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44754&attempt_id=e720e99f-f83f-4ea7-ae41-271a7d013c22)
 
-Attempted: flex, jdupes, libbytesize, libndctl, pango, pmount, qt5.qtwebkit, texinfo, volume_key
+Attempted: lftp
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev
-strip is /nix/store/mfb9sfjif6nzka0p3mzs442xcx4338jx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev/lib
-patching script interpreter paths in /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev
-checking for references to /build in /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev...
-postPatchMkspecs
-Moving /nix/store/gsz2bbsvwdzmgwmjacdm8wicbfp19n80-qtwebkit-5.212-alpha-01-26-2018/mkspecs to /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev/mkspecs
-rmdir: failed to remove '/nix/store/gsz2bbsvwdzmgwmjacdm8wicbfp19n80-qtwebkit-5.212-alpha-01-26-2018': Directory not empty
-postPatchMkspecs
-error: build of '/nix/store/2mkyah5d0jjggpkgw5in7gws5is1k1ka-libndctl-61.2.drv', '/nix/store/p2c8h3hzxklzci2a9wz61l7agbk98rjr-pmount-0.9.23.drv', '/nix/store/vmvd10s1fz2hi99rsaxy8z6dk8pg4jdl-volume_key-0.3.11.drv' failed
+post-installation fixup
+gzipping man pages under /nix/store/r3iicrkaw9li49n1rjarkgp1zxacps4y-lftp-4.8.4/share/man/
+strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r3iicrkaw9li49n1rjarkgp1zxacps4y-lftp-4.8.4/lib  /nix/store/r3iicrkaw9li49n1rjarkgp1zxacps4y-lftp-4.8.4/bin
+patching script interpreter paths in /nix/store/r3iicrkaw9li49n1rjarkgp1zxacps4y-lftp-4.8.4
+/nix/store/r3iicrkaw9li49n1rjarkgp1zxacps4y-lftp-4.8.4/bin/lftpget: interpreter directive changed from "/bin/sh" to "/nix/store/qb76s7s3p6pnsi7082sjfc7rb64f3s6a-bash-4.4-p23/bin/sh"
+/nix/store/r3iicrkaw9li49n1rjarkgp1zxacps4y-lftp-4.8.4/share/lftp/import-ncftp: interpreter directive changed from "/bin/sh" to "/nix/store/qb76s7s3p6pnsi7082sjfc7rb64f3s6a-bash-4.4-p23/bin/sh"
+/nix/store/r3iicrkaw9li49n1rjarkgp1zxacps4y-lftp-4.8.4/share/lftp/import-netscape: interpreter directive changed from "/bin/sh" to "/nix/store/qb76s7s3p6pnsi7082sjfc7rb64f3s6a-bash-4.4-p23/bin/sh"
+/nix/store/r3iicrkaw9li49n1rjarkgp1zxacps4y-lftp-4.8.4/share/lftp/xdg-move: interpreter directive changed from "/bin/bash" to "/nix/store/qb76s7s3p6pnsi7082sjfc7rb64f3s6a-bash-4.4-p23/bin/bash"
+/nix/store/r3iicrkaw9li49n1rjarkgp1zxacps4y-lftp-4.8.4
 ```
