@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible_2_6: init at 2.6.2
-Date: Wed, 08 Aug 2018 06:58:34 +0000
-Message-ID: <44673.c411306510@nixpkgs.nixlore.dev>
-In-Reply-To: <44673@nixpkgs.nixlore.dev>
-References: <44673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nwjs: 0.23.6 -> 0.32.1
+Date: Wed, 08 Aug 2018 07:01:20 +0000
+Message-ID: <44676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44673#issuecomment-411306510
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44676
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44673&attempt_id=f494ac39-b7bc-4c9f-8193-c5cb1f817923)
+###### Motivation for this change
 
-Attempted: ansible_2_6
+New version
 
-Partial log (click to expand)
-```
-wrapping `/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2/bin/ansible-config'...
-wrapping `/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2/bin/ansible-connection'...
-wrapping `/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2/bin/ansible-console'...
-wrapping `/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2/bin/ansible-doc'...
-wrapping `/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2/bin/ansible-galaxy'...
-wrapping `/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2/bin/ansible-inventory'...
-wrapping `/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2/bin/ansible-playbook'...
-wrapping `/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2/bin/ansible-pull'...
-wrapping `/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2/bin/ansible-vault'...
-/nix/store/yk0y6j0nf4jnr6ry4cy9bhwlm0id9rby-python2.7-ansible-2.6.2
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (tested `gitter` compilation and its execution)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44676
+base-commit: 1d4ee0a2efc3f51028031a2350050d17a6ec8917
