@@ -1,17 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] firefox, firefox-bin: 59.0.2 -> 59.0.3, firefox-esr: 2.7.3esr -> 52.7.4esr
-Date: Thu, 02 Aug 2018 19:17:07 +0000
-Message-ID: <40006.c410037800@nixpkgs.nixlore.dev>
-In-Reply-To: <40006@nixpkgs.nixlore.dev>
-References: <40006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ckb/ckb-next: 0.2.9 -> 0.3.2, and cleanup
+Date: Wed, 08 Aug 2018 03:22:47 +0000
+Message-ID: <40043.rc208445939@nixpkgs.nixlore.dev>
+In-Reply-To: <40043.patch.81178785c95e@nixpkgs.nixlore.dev>
+References: <40043@nixpkgs.nixlore.dev> <40043.patch.81178785c95e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40006#issuecomment-410037800
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40043#discussion_r208445939
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I brought it back on 18.03.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1768,7 +1768,8 @@ with pkgs;
+>  
+>    checkbashisms = callPackage ../development/tools/misc/checkbashisms { };
+>  
+> -  ckb = libsForQt5.callPackage ../tools/misc/ckb { };
+> +  ckb-next = libsForQt5.callPackage ../tools/misc/ckb-next { };
+> +  ckb = ckb-next; # alias retained for backwards compatibility
 
-ATM I'm not even certain it was intentional to remove it on master either, but intuitively if one wants ESR, one probably wants to switch the major version by hand (and thus avoid the default-esr names).
+Please move the alias to `pkgs/top-level/aliases.nix`.
+
+(A bunch of aliases are marked as `TODO: move to aliases.nix` in this file.)
