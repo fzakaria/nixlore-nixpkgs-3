@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rt: 4.4.2 -> 4.4.3
-Date: Wed, 08 Aug 2018 08:27:11 +0000
-Message-ID: <44685.c411328582@nixpkgs.nixlore.dev>
-In-Reply-To: <44685@nixpkgs.nixlore.dev>
-References: <44685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.6.4 -> 8.6.5
+Date: Wed, 08 Aug 2018 08:27:12 +0000
+Message-ID: <44683.c411328587@nixpkgs.nixlore.dev>
+In-Reply-To: <44683@nixpkgs.nixlore.dev>
+References: <44683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44685#issuecomment-411328582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44683#issuecomment-411328587
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44685&attempt_id=9be21f1e-0ca6-4c06-8901-24a202a02daa)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44683&attempt_id=2f0e03fc-9df1-4f95-8693-693418469f35)
 
-Attempted: rt
+Attempted: vips
 
 Partial log (click to expand)
 ```
-  Failed tests:  2-3
-  Non-zero exit status: 2
-Files=15, Tests=145, 49 wallclock secs ( 0.36 usr  0.36 sys + 11.27 cusr 28.33 csys = 40.32 CPU)
-Result: FAIL
-Failed 1/15 test programs. 2/145 subtests failed.
-make: *** [Makefile:784: test_dynamic] Error 255
-builder for '/nix/store/jmxfppciy30kg4n5qjj36jpgjs3yrvia-perl-Starlet-0.31.drv' failed with exit code 2
-cannot build derivation '/nix/store/63js6iivc2v8vc69a029bw6fx7m4bgr7-rt-perl-deps.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/kvxx47lkmggjy9dnvgmnll4p3xdbhn81-rt-4.4.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/kvxx47lkmggjy9dnvgmnll4p3xdbhn81-rt-4.4.3.drv' failed
+patching script interpreter paths in /nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5
+/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/batch_rubber_sheet: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/vipsprofile: interpreter directive changed from "/usr/bin/python2" to "/nix/store/7sbvn0wgv7hsnxpss1jba723kx5nz6d4-python-2.7.15/bin/python2"
+/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/batch_crop: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/batch_image_convert: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/shrink_width: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/vips-8.6: interpreter directive changed from "/bin/bash" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/bash"
+/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/light_correct: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5...
+/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5
 ```
