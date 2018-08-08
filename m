@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] New dask-jobqueue 0.3.0, docrep 0.2.3. Updated distributed 1.15.1 -> 1.22.1
-Date: Wed, 08 Aug 2018 05:07:20 +0000
-Message-ID: <44637.c411286721@nixpkgs.nixlore.dev>
-In-Reply-To: <44637@nixpkgs.nixlore.dev>
-References: <44637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urh: 2.2.2 -> 2.2.3
+Date: Wed, 08 Aug 2018 05:11:09 +0000
+Message-ID: <44669.c411287216@nixpkgs.nixlore.dev>
+In-Reply-To: <44669@nixpkgs.nixlore.dev>
+References: <44669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44637#issuecomment-411286721
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44669#issuecomment-411287216
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@costrouc don't, just create separate commits in a single PR.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44669&attempt_id=0345a02f-a3eb-4ab9-ade5-30ccc0b8f16a)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: urh
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
