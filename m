@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jimtcl: 0.77 -> 0.78
-Date: Wed, 08 Aug 2018 21:15:56 +0000
-Message-ID: <44762.c411555041@nixpkgs.nixlore.dev>
-In-Reply-To: <44762@nixpkgs.nixlore.dev>
-References: <44762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: 5.1.0 -> 5.1.1
+Date: Wed, 08 Aug 2018 21:16:10 +0000
+Message-ID: <44730.c411555114@nixpkgs.nixlore.dev>
+In-Reply-To: <44730@nixpkgs.nixlore.dev>
+References: <44730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44762#issuecomment-411555041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44730#issuecomment-411555114
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44762&attempt_id=1cc4eca6-55de-4c69-ba6d-b4aeb263fa64)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44730&attempt_id=8f6a8834-6c7a-4397-925c-a38b252b19fd)
 
-Attempted: jimtcl
+Attempted: pacman
 
 Partial log (click to expand)
 ```
-mkdir -p /nix/store/gh858dwsxqbrbc3zs3mq2fd46phz4s67-jimtcl-0.78/lib/pkgconfig
-cp jimtcl.pc /nix/store/gh858dwsxqbrbc3zs3mq2fd46phz4s67-jimtcl-0.78/lib/pkgconfig
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/gh858dwsxqbrbc3zs3mq2fd46phz4s67-jimtcl-0.78
-shrinking /nix/store/gh858dwsxqbrbc3zs3mq2fd46phz4s67-jimtcl-0.78/bin/jimsh
+shrinking /nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1/bin/pacman-conf
+shrinking /nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1/bin/testpkg
+shrinking /nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1/bin/pacman
 strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gh858dwsxqbrbc3zs3mq2fd46phz4s67-jimtcl-0.78/lib  /nix/store/gh858dwsxqbrbc3zs3mq2fd46phz4s67-jimtcl-0.78/bin
-patching script interpreter paths in /nix/store/gh858dwsxqbrbc3zs3mq2fd46phz4s67-jimtcl-0.78
-checking for references to /build in /nix/store/gh858dwsxqbrbc3zs3mq2fd46phz4s67-jimtcl-0.78...
-/nix/store/gh858dwsxqbrbc3zs3mq2fd46phz4s67-jimtcl-0.78
+stripping (with command strip and flags -S) in /nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1/lib  /nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1/bin
+patching script interpreter paths in /nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1
+/nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1/share/makepkg/lint_config.sh: interpreter directive changed from "/usr/bin/bash" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/bash"
+/nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1/bin/makepkg-template: interpreter directive changed from "/usr/bin/perl" to "/nix/store/9wd0qq24kqkn0jrz1kzh293k5p869im9-perl-5.24.4/bin/perl"
+checking for references to /build in /nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1...
+/nix/store/msrb3qx4xwaqyjk2jvdg4vfjx5pjym3h-pacman-5.1.1
 ```
