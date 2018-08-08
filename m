@@ -1,22 +1,31 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] New dask-jobqueue 0.3.0, docrep 0.2.3. Updated distributed 1.15.1 -> 1.22.1
-Date: Wed, 08 Aug 2018 05:25:22 +0000
-Message-ID: <44637.c411289155@nixpkgs.nixlore.dev>
-In-Reply-To: <44637@nixpkgs.nixlore.dev>
-References: <44637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-viewer: 6.0 -> 7.0
+Date: Wed, 08 Aug 2018 05:28:13 +0000
+Message-ID: <44666.c411289601@nixpkgs.nixlore.dev>
+In-Reply-To: <44666@nixpkgs.nixlore.dev>
+References: <44666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44637#issuecomment-411289155
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44666#issuecomment-411289601
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I have already done this sorry. Glad to learn that this is the way. Definitely will just do separate commits in the future because that is much much easier.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44666&attempt_id=c7828608-c376-4ae1-99e2-74452e780c0e)
 
-See these:
+Attempted: virt-viewer
 
- - [x] #44665
- - [ ] #44657
-- [ ] #44654
-- [ ] #44653
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/48xl1ixhz9gjhi6p0d2ipl9q1927g4qz-virt-viewer-7.0
+shrinking /nix/store/48xl1ixhz9gjhi6p0d2ipl9q1927g4qz-virt-viewer-7.0/bin/.virt-viewer-wrapped
+shrinking /nix/store/48xl1ixhz9gjhi6p0d2ipl9q1927g4qz-virt-viewer-7.0/bin/.remote-viewer-wrapped
+gzipping man pages under /nix/store/48xl1ixhz9gjhi6p0d2ipl9q1927g4qz-virt-viewer-7.0/share/man/
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/48xl1ixhz9gjhi6p0d2ipl9q1927g4qz-virt-viewer-7.0/bin
+patching script interpreter paths in /nix/store/48xl1ixhz9gjhi6p0d2ipl9q1927g4qz-virt-viewer-7.0
+checking for references to /build in /nix/store/48xl1ixhz9gjhi6p0d2ipl9q1927g4qz-virt-viewer-7.0...
+/nix/store/48xl1ixhz9gjhi6p0d2ipl9q1927g4qz-virt-viewer-7.0
+```
