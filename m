@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerstat: 0.02.17 -> 0.02.18
-Date: Wed, 08 Aug 2018 18:31:31 +0000
-Message-ID: <44728.c411506959@nixpkgs.nixlore.dev>
-In-Reply-To: <44728@nixpkgs.nixlore.dev>
-References: <44728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-xmpp: create proper runtime environment
+Date: Wed, 08 Aug 2018 18:34:06 +0000
+Message-ID: <44729.c411507849@nixpkgs.nixlore.dev>
+In-Reply-To: <44729@nixpkgs.nixlore.dev>
+References: <44729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44728#issuecomment-411506959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44729#issuecomment-411507849
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44728&attempt_id=3867dfa8-b2c3-4cb0-b079-b819b7de01ed)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44729&attempt_id=34661f87-4724-41c7-b5e2-0924ab6a9191)
 
-Attempted: powerstat
+Attempted: weechat-xmpp
 
 Partial log (click to expand)
 ```
-cp powerstat.8.gz /nix/store/fnljhd5aci710xgp016bwcskiqdqf8dl-powerstat-0.02.18/usr/share/man/man8
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fnljhd5aci710xgp016bwcskiqdqf8dl-powerstat-0.02.18
-shrinking /nix/store/fnljhd5aci710xgp016bwcskiqdqf8dl-powerstat-0.02.18/bin/powerstat
-gzipping man pages under /nix/store/fnljhd5aci710xgp016bwcskiqdqf8dl-powerstat-0.02.18/share/man/
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fnljhd5aci710xgp016bwcskiqdqf8dl-powerstat-0.02.18/bin
-patching script interpreter paths in /nix/store/fnljhd5aci710xgp016bwcskiqdqf8dl-powerstat-0.02.18
-checking for references to /build in /nix/store/fnljhd5aci710xgp016bwcskiqdqf8dl-powerstat-0.02.18...
-/nix/store/fnljhd5aci710xgp016bwcskiqdqf8dl-powerstat-0.02.18
+shrinking RPATHs of ELF executables and libraries in /nix/store/sw9py481fphszp1kjdxj7azy5y4wkk6h-weechat-jabber-2017-08-30
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/sw9py481fphszp1kjdxj7azy5y4wkk6h-weechat-jabber-2017-08-30
+checking for references to /build in /nix/store/sw9py481fphszp1kjdxj7azy5y4wkk6h-weechat-jabber-2017-08-30...
+/nix/store/sw9py481fphszp1kjdxj7azy5y4wkk6h-weechat-jabber-2017-08-30
 ```
