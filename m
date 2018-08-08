@@ -1,31 +1,37 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] radare2: update.py should be formatted with black now
-Date: Wed, 08 Aug 2018 00:57:09 +0000
-Message-ID: <44650.patch.36d8beb426a1@nixpkgs.nixlore.dev>
-In-Reply-To: <44650@nixpkgs.nixlore.dev>
-References: <44650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gobby5: fix build
+Date: Wed, 08 Aug 2018 01:05:11 +0000
+Message-ID: <44651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44650/commits/36d8beb426a1f4113c5e94b42012a1b284236a26
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44651
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/radare2/update.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Had to update it to unstable in order to be able to build with the current `libinfinity`.
 
-diff --git a/pkgs/development/tools/analysis/radare2/update.py b/pkgs/development/tools/analysis/radare2/update.py
-index ac1eb63401b9..fae6a52a3920 100755
---- a/pkgs/development/tools/analysis/radare2/update.py
-+++ b/pkgs/development/tools/analysis/radare2/update.py
-@@ -2,7 +2,7 @@
- #!nix-shell -p nix -p python3 -p git -i python
- # USAGE - just run the script: ./update.py
- # When editing this file, make also sure it passes the mypy typecheck
--# and is formatted with yapf.
-+# and is formatted with black.
- import fileinput
- import json
- import re
+I also had to switch `libinfinity` to `gtk3`, since `gtk2` support was removed. While at it, I modernized the package a bit.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Phreedom (maintainer)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44651
+base-commit: b55c02e878b7b0677cd3f7ca3d041c07f8b58051
