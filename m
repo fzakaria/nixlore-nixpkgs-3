@@ -1,36 +1,31 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireguard-tools: 0.0.20180708 -> 0.0.20180802
-Date: Wed, 08 Aug 2018 21:05:41 +0000
-Message-ID: <44763.patch.894b030d455e@nixpkgs.nixlore.dev>
-In-Reply-To: <44763@nixpkgs.nixlore.dev>
-References: <44763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: 0.7.1 -> 0.8.0
+Date: Wed, 08 Aug 2018 21:06:15 +0000
+Message-ID: <44670.c411552308@nixpkgs.nixlore.dev>
+In-Reply-To: <44670@nixpkgs.nixlore.dev>
+References: <44670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44763/commits/894b030d455e9586f60c56a8206c1eef3a32e086
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44670#issuecomment-411552308
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44670&attempt_id=a4b733f9-9fc9-4f43-bb41-2cc0ce5cfd6a)
 
-diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-index 24a19b8de9db..d2b124bf1a18 100644
---- a/pkgs/tools/networking/wireguard-tools/default.nix
-+++ b/pkgs/tools/networking/wireguard-tools/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "wireguard-tools-${version}";
--  version = "0.0.20180708";
-+  version = "0.0.20180802";
- 
-   src = fetchzip {
-     url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "04c3vynr7rfmnnw7gccbap9xcfi89ma09lq66c4bzjzxny1n2wdz";
-+    sha256 = "1bz9hk3h57r160hxzwa942xkczhgrpwni9sr7gswrkfv3n0as3fa";
-   };
- 
-   sourceRoot = "source/src/tools";
+Attempted: spice-gtk
+
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/k62vdkpxqpc2bzq99fwvksnd9mhwawd2-spice-gtk-0.34/share/man/
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/k62vdkpxqpc2bzq99fwvksnd9mhwawd2-spice-gtk-0.34/lib  /nix/store/k62vdkpxqpc2bzq99fwvksnd9mhwawd2-spice-gtk-0.34/bin
+patching script interpreter paths in /nix/store/k62vdkpxqpc2bzq99fwvksnd9mhwawd2-spice-gtk-0.34
+checking for references to /build in /nix/store/k62vdkpxqpc2bzq99fwvksnd9mhwawd2-spice-gtk-0.34...
+shrinking RPATHs of ELF executables and libraries in /nix/store/rrn253avkga90h1k8qabmcryn3sx6xxl-spice-gtk-0.34-dev
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rrn253avkga90h1k8qabmcryn3sx6xxl-spice-gtk-0.34-dev/lib
+patching script interpreter paths in /nix/store/rrn253avkga90h1k8qabmcryn3sx6xxl-spice-gtk-0.34-dev
+checking for references to /build in /nix/store/rrn253avkga90h1k8qabmcryn3sx6xxl-spice-gtk-0.34-dev...
+```
