@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oprofile: 1.2.0 -> 1.3.0
-Date: Wed, 08 Aug 2018 18:45:52 +0000
-Message-ID: <44733.c411511434@nixpkgs.nixlore.dev>
-In-Reply-To: <44733@nixpkgs.nixlore.dev>
-References: <44733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: 1.7.2 -> 1.7.4
+Date: Wed, 08 Aug 2018 18:46:15 +0000
+Message-ID: <44732.c411511564@nixpkgs.nixlore.dev>
+In-Reply-To: <44732@nixpkgs.nixlore.dev>
+References: <44732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44733#issuecomment-411511434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44732#issuecomment-411511564
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44733&attempt_id=42225541-de6d-4243-bf8f-1afcb1c4fc90)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44732&attempt_id=00505e4e-6349-418a-a6a7-3f11bcc0e7ec)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: oprofile
+The following builds were skipped because they don't evaluate on x86_64-darwin: opendht
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `oprofile' because:
-GC Warning: Failed to expand heap by 10737418240 bytes
-Can't start up: not enough memory
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
 
 ```
