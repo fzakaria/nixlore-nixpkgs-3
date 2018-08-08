@@ -1,124 +1,102 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/41] networkmanager-vpnc: clean up
-Date: Wed, 08 Aug 2018 08:45:47 +0000
-Message-ID: <44689.patch.7f175f2ad770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_36/41]_networkmanager-l2tp:_1.2.8_=E2=86=92_1.2.10?=
+Date: Wed, 08 Aug 2018 08:45:48 +0000
+Message-ID: <44689.patch.3fa8a478e321@nixpkgs.nixlore.dev>
 In-Reply-To: <44689@nixpkgs.nixlore.dev>
 References: <44689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/7f175f2ad770f66d9ca91781fb121b917a7b4a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/3fa8a478e32198ee6b8fef8c98034c9f83246294
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../network-manager/vpnc/default.nix          | 37 +++++++++----------
- .../network-manager/vpnc/fix-paths.patch      | 31 ++++++++++++++++
- 2 files changed, 48 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/tools/networking/network-manager/vpnc/fix-paths.patch
+ .../network-manager/l2tp/default.nix          | 38 +++++++++----------
+ .../network-manager/l2tp/fix-paths.patch      | 20 ++++++++++
+ 2 files changed, 37 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/tools/networking/network-manager/l2tp/fix-paths.patch
 
-diff --git a/pkgs/tools/networking/network-manager/vpnc/default.nix b/pkgs/tools/networking/network-manager/vpnc/default.nix
-index 577e04f6648d..d2b3a345d495 100644
---- a/pkgs/tools/networking/network-manager/vpnc/default.nix
-+++ b/pkgs/tools/networking/network-manager/vpnc/default.nix
-@@ -1,35 +1,32 @@
--{ stdenv, fetchurl, vpnc, intltool, pkgconfig, networkmanager, libsecret
--, withGnome ? true, gnome3, procps, kmod, file }:
-+{ stdenv, fetchurl, substituteAll, vpnc, intltool, pkgconfig, networkmanager, libsecret
-+, withGnome ? true, gnome3, kmod, file }:
- let
--  pname   = "NetworkManager-vpnc";
-+  pname = "NetworkManager-vpnc";
-   version = "1.2.6";
- in stdenv.mkDerivation rec {
--  name    = "${pname}${if withGnome then "-gnome" else ""}-${version}";
-+  name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
+diff --git a/pkgs/tools/networking/network-manager/l2tp/default.nix b/pkgs/tools/networking/network-manager/l2tp/default.nix
+index 54670ff1bce7..d48d2e910f50 100644
+--- a/pkgs/tools/networking/network-manager/l2tp/default.nix
++++ b/pkgs/tools/networking/network-manager/l2tp/default.nix
+@@ -1,34 +1,30 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, libtool, intltool, pkgconfig
++{ stdenv, substituteAll, fetchFromGitHub, autoreconfHook, libtool, intltool, pkgconfig
+ , networkmanager, ppp, xl2tpd, strongswan, libsecret
+ , withGnome ? true, gnome3, networkmanagerapplet }:
  
-   src = fetchurl {
--    url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "1js5lwcsqws4klgypfxl4ikmakv7v7xgddij1fj6b0y0qicx0kyy";
+ stdenv.mkDerivation rec {
+-  name    = "${pname}${if withGnome then "-gnome" else ""}-${version}";
+-  pname   = "NetworkManager-l2tp";
+-  version = "1.2.8";
++  name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
++  pname = "NetworkManager-l2tp";
++  version = "1.2.10";
+ 
+   src = fetchFromGitHub {
+-    owner  = "nm-l2tp";
+-    repo   = "network-manager-l2tp";
+-    rev    = "${version}";
+-    sha256 = "110157dpamgr7r5kb8aidi0a2ap9z2m52bff94fb4nhxacz69yv8";
++    owner = "nm-l2tp";
++    repo = "network-manager-l2tp";
++    rev = "${version}";
++    sha256 = "1vm004nj2n5abpywr7ji6r28scf7xs45zw4rqrm8jn7mysf96h0x";
    };
  
--  buildInputs = [ vpnc networkmanager libsecret ]
--    ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome-keyring
--                                        gnome3.networkmanagerapplet ];
+-  buildInputs = [ networkmanager ppp libsecret ]
+-    ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome-keyring networkmanagerapplet ];
+-
+-  nativeBuildInputs = [ autoreconfHook libtool intltool pkgconfig ];
+-
+-  postPatch = ''
+-    sed -i -e 's%"\(/usr/sbin\|/usr/pkg/sbin\|/usr/local/sbin\)/[^"]*",%%g' ./src/nm-l2tp-service.c
 +  patches = [
 +    (substituteAll {
 +      src = ./fix-paths.patch;
-+      inherit vpnc kmod;
++      inherit strongswan xl2tpd;
 +    })
 +  ];
-+
-+  buildInputs = [ vpnc networkmanager ]
-+    ++ stdenv.lib.optionals withGnome [ gnome3.gtk libsecret gnome3.networkmanagerapplet ];
  
-   nativeBuildInputs = [ intltool pkgconfig file ];
+-    substituteInPlace ./Makefile.am \
+-      --replace '$(sysconfdir)/dbus-1/system.d' "$out/etc/dbus-1/system.d"
++  buildInputs = [ networkmanager ppp ]
++    ++ stdenv.lib.optionals withGnome [ gnome3.gtk libsecret networkmanagerapplet ];
  
-   configureFlags = [
--    "${if withGnome then "--with-gnome --with-gtkver=3" else "--without-gnome"}"
--    "--disable-static"
-+    "--with-gnome=${if withGnome then "yes" else "no"}"
-   ];
- 
--  preConfigure = ''
--     substituteInPlace "configure" \
--       --replace "/sbin/sysctl" "${procps}/bin/sysctl"
--     substituteInPlace "src/nm-vpnc-service.c" \
--       --replace "/sbin/vpnc" "${vpnc}/bin/vpnc" \
--       --replace "/sbin/modprobe" "${kmod}/bin/modprobe"
+-    substituteInPlace ./src/nm-l2tp-service.c \
+-      --replace /sbin/ipsec  ${strongswan}/bin/ipsec \
+-      --replace /sbin/xl2tpd ${xl2tpd}/bin/xl2tpd
 -  '';
--
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
-@@ -37,9 +34,9 @@ in stdenv.mkDerivation rec {
-     };
-   };
++  nativeBuildInputs = [ autoreconfHook libtool intltool pkgconfig ];
  
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "NetworkManager's VPNC plugin";
-     inherit (networkmanager.meta) maintainers platforms;
-+    license = licenses.gpl2Plus;
-   };
- }
--
-diff --git a/pkgs/tools/networking/network-manager/vpnc/fix-paths.patch b/pkgs/tools/networking/network-manager/vpnc/fix-paths.patch
+   preConfigure = ''
+     intltoolize -f
+diff --git a/pkgs/tools/networking/network-manager/l2tp/fix-paths.patch b/pkgs/tools/networking/network-manager/l2tp/fix-paths.patch
 new file mode 100644
-index 000000000000..98238ac01f76
+index 000000000000..0a068ee800c6
 --- /dev/null
-+++ b/pkgs/tools/networking/network-manager/vpnc/fix-paths.patch
-@@ -0,0 +1,31 @@
-+--- a/properties/nm-vpnc-editor-plugin.c
-++++ b/properties/nm-vpnc-editor-plugin.c
-+@@ -161,7 +161,7 @@
-+ 	GError *error = NULL;
-+ 
-+ 	const char *decrypt_possible_paths[] = {
-+-		"/usr/lib/vpnc/cisco-decrypt",
-++		"@vpnc@/bin/cisco-decrypt",
-+ 		"/usr/bin/cisco-decrypt",
-+ 		NULL
-+ 	};
-+--- a/src/nm-vpnc-service.c
-++++ b/src/nm-vpnc-service.c
-+@@ -610,7 +610,7 @@
-+ find_vpnc (void)
++++ b/pkgs/tools/networking/network-manager/l2tp/fix-paths.patch
+@@ -0,0 +1,20 @@
++--- a/src/nm-l2tp-service.c
+++++ b/src/nm-l2tp-service.c
++@@ -480,7 +480,7 @@
 + {
-+ 	static const char *vpnc_paths[] = {
-+-		"/usr/sbin/vpnc",
-++		"@vpnc@/bin/vpnc",
-+ 		"/sbin/vpnc",
-+ 		"/usr/local/sbin/vpnc",
-+ 		NULL
-+@@ -1308,7 +1308,7 @@
-+ 	_LOGD ("   vpnc interactive mode is %s", interactive_available ? "enabled" : "disabled");
-+ 	_LOGD ("   uses%s --bus-name \"%s\"", bus_name_free ? "" : " default", bus_name);
-+ 
-+-	if (system ("/sbin/modprobe tun") == -1)
-++	if (system ("@kmod@/bin/modprobe tun") == -1)
-+ 		exit (EXIT_FAILURE);
-+ 
-+ 	plugin = nm_vpnc_plugin_new (bus_name);
++ 	static const char *ipsec_binary_paths[] =
++ 		{
++-			"/sbin/ipsec",
+++			"@strongswan@/bin/ipsec",
++ 			"/usr/sbin/ipsec",
++ 			"/usr/local/sbin/ipsec",
++ 			"/sbin/strongswan",
++@@ -505,7 +505,7 @@
++ {
++ 	static const char *l2tp_binary_paths[] =
++ 		{
++-			"/sbin/xl2tpd",
+++			"@xl2tpd@/bin/xl2tpd",
++ 			"/usr/sbin/xl2tpd",
++ 			"/usr/local/sbin/xl2tpd",
++ 			NULL
