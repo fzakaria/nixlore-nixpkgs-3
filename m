@@ -1,17 +1,17 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroid: 0.11.1 -> 0.13
-Date: Wed, 08 Aug 2018 07:14:59 +0000
-Message-ID: <44226.c411310186@nixpkgs.nixlore.dev>
-In-Reply-To: <44226@nixpkgs.nixlore.dev>
-References: <44226@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5 Present windows feature is broken
+Date: Wed, 08 Aug 2018 07:16:10 +0000
+Message-ID: <44542.c411310445@nixpkgs.nixlore.dev>
+In-Reply-To: <44542@nixpkgs.nixlore.dev>
+References: <44542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44226#issuecomment-411310186
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44542#issuecomment-411310445
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated this PR to make `vim` optional at a build time (enabled by default).
+No, the hotcorner doesn't work (which is the feature I actually wanted to use and normally use quite a lot).
 
-Also, the issue with composition feature is only happening in certain configurations, and is not Nixpkgs-specific. It's been acknowledged and is being worked on https://github.com/astroidmail/astroid/issues/532. It only affects some users.
+Please report a version when reporting "it works".
