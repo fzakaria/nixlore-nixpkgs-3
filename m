@@ -1,49 +1,106 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] material science packages (init and update): lammps, python - ase, pymatgen-lammps, lammps-cython, dftfit
-Date: Wed, 08 Aug 2018 20:03:53 +0000
-Message-ID: <44752@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] lammps: 16Feb16 -> patch_2Aug2018
+Date: Wed, 08 Aug 2018 20:03:54 +0000
+Message-ID: <44752.patch.9745611ed646@nixpkgs.nixlore.dev>
+In-Reply-To: <44752@nixpkgs.nixlore.dev>
+References: <44752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44752/commits/9745611ed6464998f56b6fb25fdf7216b29a38c2
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Major changes and update to lammps build
 
-I wanted to be able to do all my research using `nix` for the package management on hpc clusters. To do this I need to package `dftfit` which has many dependencies. With this work my package is now available.
-
-###### Things done
-
- - lammps: 16Feb16 -> patch_2Aug2018
- - pythonPackages.ase: init at 3.16.2
- - pythonPackages.pymatgen-lammps: init at 0.4.5
- - pythonPackages.lammps-cython: init at 0.5.7
- - pythonPackages.dftfit: init at 0.4.11
- - pythonPackages.pygmo: init at 2.8
- - pagmo: init at 2.8
- - pythonPackages.pathlib: refactor move to `python-modules`
- - pythonPackages.docutils: refactor move to `python-modules`
- - pythonPackages.pytest-benchmark: init at 3.1.1
- - pythonPackages.statistics: init at 1.0.3.5
- - pythonPackages.py-cpuinfo: init at 4.0.0
-
-All packages pass with sandbox and work with python 2.7, 3+ if compatible. Every attempt was made to make all tests run and pass. But each package was checked to make sure that it worked.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ - using fetchFromGitHub to get source instead of lammps mirror
+ - configurable lammps packages included and includes for compilation
+ - cleaner build script
+ - preserving the executable, shared library names, and include headers
 ---
+ .../molecular-dynamics/lammps/default.nix     | 45 +++++++++++++------
+ 1 file changed, 32 insertions(+), 13 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44752
-base-commit: eed3f083b6b8363a3da8fae3a84f8f1dd87d4bd1
+diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
+index 9a89b88d7a52..03e37ad9d935 100644
+--- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
+@@ -1,25 +1,37 @@
+-{ stdenv, writeText, fetchurl,
+-  libpng, fftw,
+-  mpiSupport ? false, mpi ? null
++{ lib
++, bash
++, stdenv
++, writeText
++, fetchFromGitHub
++, libpng
++, gzip
++, fftw
++, openblas
++, mpiSupport ? false, mpi ? null
+ }:
+ 
+ assert mpiSupport -> mpi != null;
+ 
+ stdenv.mkDerivation rec {
+   # LAMMPS has weird versioning converted to ISO 8601 format
+-  version = "2016-02-16";
++  version = "patch_2Aug2018";
+   name = "lammps-${version}";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/lammps/lammps-16Feb16.tar.gz";
+-    sha256 = "1yzfbkxma3xa1288rnn66h4w0smbmjkwq1fx1y60pjiw0prmk105";
++  lammps_packages = "asphere body class2 colloid compress coreshell dipole granular kspace manybody mc misc molecule opt peri qeq replica rigid shock snap srd user-reaxc";
++  lammps_includes = "-DLAMMPS_EXCEPTIONS -DLAMMPS_GZIP -DLAMMPS_MEMALIGN=64";
++
++  src = fetchFromGitHub {
++    owner = "lammps";
++    repo = "lammps";
++    rev = "${version}";
++    sha256 = "1ph9pr7s11wgmspmnhxa55bh1pq2cyl8iimfi62lbpbpl9pr1ilc";
+   };
+ 
+   passthru = {
+     inherit mpi;
+   };
+ 
+-  buildInputs = [ fftw libpng ]
++  buildInputs = [ fftw libpng openblas gzip bash ]
+   ++ (stdenv.lib.optionals mpiSupport [ mpi ]);
+ 
+   # Must do manual build due to LAMMPS requiring a seperate build for
+@@ -27,13 +39,19 @@ stdenv.mkDerivation rec {
+   builder = writeText "builder.sh" ''
+     source $stdenv/setup
+ 
+-    tar xzf $src
+-    cd lammps-*/src
+-    make mode=exe ${if mpiSupport then "mpi" else "serial"} SHELL=$SHELL LMP_INC="-DLAMMPS_GZIP -DLAMMPS_PNG" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
+-    make mode=shlib ${if mpiSupport then "mpi" else "serial"} SHELL=$SHELL LMP_INC="-DLAMMPS_GZIP -DLAMMPS_PNG" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
++    mkdir lammps
++    cp -r $src/lib $src/src lammps
++    chmod -R 755 lammps/src/
++    cd lammps/src
++    for pack in ${lammps_packages}; do make "yes-$pack" SHELL=$SHELL; done
++    make mode=exe ${if mpiSupport then "mpi" else "serial"} SHELL=$SHELL LMP_INC="${lammps_includes}" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
++    make mode=shlib ${if mpiSupport then "mpi" else "serial"} SHELL=$SHELL LMP_INC="${lammps_includes}" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
+ 
+     mkdir -p $out/bin
+-    cp -v lmp_* $out/bin/lammps
++    cp -v lmp_* $out/bin/
++
++    mkdir -p $out/include
++    cp -v *.h $out/include/
+ 
+     mkdir -p $out/lib
+     cp -v liblammps* $out/lib/
+@@ -51,5 +69,6 @@ stdenv.mkDerivation rec {
+     homepage = http://lammps.sandia.gov;
+     license = stdenv.lib.licenses.gpl2;
+     platforms = stdenv.lib.platforms.linux;
++    maintainers = with lib.maintainers; [ costrouc ];
+   };
+ }
