@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-linuxbrowser: 0.4.0 -> 0.5.0
-Date: Wed, 08 Aug 2018 23:20:59 +0000
-Message-ID: <44734.c411584784@nixpkgs.nixlore.dev>
-In-Reply-To: <44734@nixpkgs.nixlore.dev>
-References: <44734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qhull: 2012.1 -> 2016.1
+Date: Wed, 08 Aug 2018 23:23:43 +0000
+Message-ID: <44773.c411585321@nixpkgs.nixlore.dev>
+In-Reply-To: <44773@nixpkgs.nixlore.dev>
+References: <44773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44734#issuecomment-411584784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44773#issuecomment-411585321
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44734&attempt_id=17a27235-b2bf-40ba-af03-afd8f8425c05)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44773&attempt_id=0242d45e-0484-451e-a03f-75c7f50caef1)
 
-Attempted: obs-linuxbrowser
+Attempted: qhull
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/dvlnjz7kdicfvvw18yvqf0y44a03cb3r-qtsvg-5.11.1-bin
-checking for references to /build in /nix/store/dvlnjz7kdicfvvw18yvqf0y44a03cb3r-qtsvg-5.11.1-bin...
-postPatchMkspecs
-fixQtModulePaths: Fixing module paths in `/nix/store/nljjsxad9n5lfcjwzd01hj5zs9sn4szp-qtsvg-5.11.1-dev/mkspecs/modules/qt_lib_svg_private.pri'...
-fixQtModulePaths: Fixing module paths in `/nix/store/nljjsxad9n5lfcjwzd01hj5zs9sn4szp-qtsvg-5.11.1-dev/mkspecs/modules/qt_lib_svg.pri'...
-postPatchMkspecs
-cannot build derivation '/nix/store/i0s1i2dk4jcknwcj78pp7lw8sgdq295k-vlc-3.0.3.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/fzfhrvhs0fyfn8wy20srnipl7m4rclil-obs-studio-21.1.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/05ai5ak28zfp67nshyxhv4lqddjs5f7q-obs-linuxbrowser-0.5.0.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/05ai5ak28zfp67nshyxhv4lqddjs5f7q-obs-linuxbrowser-0.5.0.drv' failed
+shrinking /nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1/bin/qhull
+shrinking /nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1/lib/libqhull_p.so.7.2.0
+shrinking /nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1/lib/libqhull.so.7.2.0
+shrinking /nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1/lib/libqhull_r.so.7.2.0
+gzipping man pages under /nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1/share/man/
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1/lib  /nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1/bin
+patching script interpreter paths in /nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1
+checking for references to /build in /nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1...
+/nix/store/86bv8qh4a3hc7gxsj4qjb5apfxyrj8nl-qhull-2016.1
 ```
