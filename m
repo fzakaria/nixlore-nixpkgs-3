@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.6.4 -> 8.6.5
-Date: Wed, 08 Aug 2018 08:27:12 +0000
-Message-ID: <44683.c411328587@nixpkgs.nixlore.dev>
-In-Reply-To: <44683@nixpkgs.nixlore.dev>
-References: <44683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rt: 4.4.2 -> 4.4.3
+Date: Wed, 08 Aug 2018 08:27:16 +0000
+Message-ID: <44685.c411328607@nixpkgs.nixlore.dev>
+In-Reply-To: <44685@nixpkgs.nixlore.dev>
+References: <44685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44683#issuecomment-411328587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44685#issuecomment-411328607
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44683&attempt_id=2f0e03fc-9df1-4f95-8693-693418469f35)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44685&attempt_id=269a1c41-3c56-4be0-8717-5420247fbe30)
 
-Attempted: vips
+Attempted: rt
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5
-/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/batch_rubber_sheet: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/vipsprofile: interpreter directive changed from "/usr/bin/python2" to "/nix/store/7sbvn0wgv7hsnxpss1jba723kx5nz6d4-python-2.7.15/bin/python2"
-/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/batch_crop: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/batch_image_convert: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/shrink_width: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/vips-8.6: interpreter directive changed from "/bin/bash" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/bash"
-/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5/bin/light_correct: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5...
-/nix/store/m7jrhayk90gbag13fksb9r2kk463hzg7-vips-8.6.5
+ 'make initialize-database'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3/lib  /nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3/bin  /nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3/sbin
+patching script interpreter paths in /nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3
+/nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3/etc/upgrade/upgrade-mysql-schema.pl: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/9wd0qq24kqkn0jrz1kzh293k5p869im9-perl-5.24.4/bin/perl"
+checking for references to /build in /nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3...
+moving /nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3/sbin/* to /nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3/bin
+/nix/store/w9bl19x0jsnmr9asch8ykm8hy1lasp73-rt-4.4.3
 ```
