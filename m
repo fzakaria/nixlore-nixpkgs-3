@@ -1,17 +1,36 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: simplify a bit using shadowing
-Date: Wed, 08 Aug 2018 20:47:02 +0000
-Message-ID: <44517.c411546677@nixpkgs.nixlore.dev>
-In-Reply-To: <44517@nixpkgs.nixlore.dev>
-References: <44517@nixpkgs.nixlore.dev>
+Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
+Date: Wed, 08 Aug 2018 20:50:58 +0000
+Message-ID: <44307.c411547852@nixpkgs.nixlore.dev>
+In-Reply-To: <44307@nixpkgs.nixlore.dev>
+References: <44307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44517#issuecomment-411546677
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-411547852
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Alright, I've looked into teamviewer source package.
 
-Ah, I see, I don't have commit access, though, so "merge myself" can't happen and, unless specified otherwise, I build all the things I PR on top of "notchb" branch of SLNOS ("Nixpkgs/NixOS That Could Have Been", i.e. mostly Nixpkgs-NixOS-compatible SLNOS) before rebasing/picking to nixpkgs, so I expect them to be working as-is most of the time (things do get out of sync sometimes, though, but then there's OfBorg for the rescue), but being explicit about expectations wouldn't hurt, I agree. I'll try to come up with some way to document those starting from the next PR.
+in file `./opt/teamviewer/tv_bin/script/tvw_config` I found following unconditional declaration:
+```
+TV_PIDFILE='/var/run/teamviewerd.pid'
+```
+Then, in file `./opt/teamviewer/tv_bin/script/tvw_exec` 
+```
+function IsDaemonRunning()
+{
+  (
+    #; Check if daemon is running - ignore for non-installed (TAR / TAR_QS)
+    isInstalledTV || return 1
+
+    exec &> /dev/null
+    ps --no-heading -p $(cat "$TV_PIDFILE") | grep teamviewerd
+  )
+}
+```
+So I think internal teamviewer startup scripts don't support changing PIDFile.
+
+My next guess is to use [GuessMainPID=true](https://www.freedesktop.org/software/systemd/man/systemd.service.html#GuessMainPID=) instead of PIDFile.
