@@ -1,104 +1,77 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/41] networkmanager-openconnect: clean up
-Date: Wed, 08 Aug 2018 08:45:51 +0000
-Message-ID: <44689.patch.87cf73bd1a9c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_40/41]_networkmanager=5Fstrongswan:_1.4.3_=E2=86=92_1.4.?= =?utf-8?q?4?=
+Date: Wed, 08 Aug 2018 08:45:52 +0000
+Message-ID: <44689.patch.86254f07b835@nixpkgs.nixlore.dev>
 In-Reply-To: <44689@nixpkgs.nixlore.dev>
 References: <44689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/87cf73bd1a9c713278a5247168d76ad94b32d1a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/86254f07b835cdcbe08100ae7de09fc81ff8ca68
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../network-manager/openconnect/default.nix   | 29 +++++++++----------
- .../openconnect/fix-paths.patch               | 20 +++++++++++++
- 2 files changed, 34 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/tools/networking/network-manager/openconnect/fix-paths.patch
+ .../networking/network-manager/strongswan.nix | 35 +++++++++----------
+ 1 file changed, 16 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/tools/networking/network-manager/openconnect/default.nix b/pkgs/tools/networking/network-manager/openconnect/default.nix
-index ad15723dd331..23d4c816a20d 100644
---- a/pkgs/tools/networking/network-manager/openconnect/default.nix
-+++ b/pkgs/tools/networking/network-manager/openconnect/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, openconnect, intltool, pkgconfig, networkmanager, libsecret
--, withGnome ? true, gnome3, sysctl, kmod }:
-+{ stdenv, fetchurl, substituteAll, openconnect, intltool, pkgconfig, networkmanager, libsecret
-+, withGnome ? true, gnome3, kmod }:
+diff --git a/pkgs/tools/networking/network-manager/strongswan.nix b/pkgs/tools/networking/network-manager/strongswan.nix
+index fb3ba2bbdf5a..fc10fc6364c9 100644
+--- a/pkgs/tools/networking/network-manager/strongswan.nix
++++ b/pkgs/tools/networking/network-manager/strongswan.nix
+@@ -1,38 +1,35 @@
+-{ stdenv, fetchurl, intltool, pkgconfig, networkmanager, strongswanNM, sysctl
+-, gnome3, libgnome-keyring, libsecret }:
++{ stdenv, fetchurl, intltool, pkgconfig, networkmanager, strongswanNM
++, gnome3, libsecret }:
  
- let
-   pname   = "NetworkManager-openconnect";
-@@ -12,24 +12,22 @@ in stdenv.mkDerivation rec {
-     sha256 = "15j98wwspv6mcmy91w30as5qc1bzsnhlk060xhjy4qrvd37y0xx1";
+ stdenv.mkDerivation rec {
+-  name    = "${pname}-${version}";
+-  pname   = "NetworkManager-strongswan";
+-  version = "1.4.3";
++  name = "${pname}-${version}";
++  pname = "NetworkManager-strongswan";
++  version = "1.4.4";
+ 
+   src = fetchurl {
+-    url    = "https://download.strongswan.org/NetworkManager/${name}.tar.bz2";
+-    sha256 = "0jzl52wmh2q2djb1s546kxliy7s6akhi5bx6rp2ppjfk3wbi2a2l";
++    url = "https://download.strongswan.org/NetworkManager/${name}.tar.bz2";
++    sha256 = "1xhj5cipwbihf0cna8lpicpz7cd8fgkagpmg0xvj6pshymm5jbcd";
    };
  
--  buildInputs = [ openconnect networkmanager libsecret ]
--    ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome-keyring ];
-+  patches = [
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      inherit kmod openconnect;
-+    })
-+  ];
-+
-+  buildInputs = [ openconnect networkmanager ]
-+    ++ stdenv.lib.optionals withGnome [ gnome3.gtk libsecret ];
+-  postPatch = ''
+-    sed -i "s,nm_plugindir=.*,nm_plugindir=$out/lib/NetworkManager," "configure"
+-    sed -i "s,nm_libexecdir=.*,nm_libexecdir=$out/libexec," "configure"
+-  '';
+-
+   buildInputs = [ networkmanager strongswanNM libsecret ]
+-      ++ (with gnome3; [ gtk libgnome-keyring networkmanagerapplet ]);
++    ++ (with gnome3; [ gtk networkmanagerapplet ]);
  
    nativeBuildInputs = [ intltool pkgconfig ];
  
-   configureFlags = [
--    "${if withGnome then "--with-gnome --with-gtkver=3" else "--without-gnome"}"
--    "--disable-static"
-+    "--with-gnome=${if withGnome then "yes" else "no"}"
-   ];
+   # Fixes deprecation errors with networkmanager 1.10.2
+   NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
  
 -  preConfigure = ''
 -     substituteInPlace "configure" \
 -       --replace "/sbin/sysctl" "${sysctl}/bin/sysctl"
--     substituteInPlace "src/nm-openconnect-service.c" \
--       --replace "/usr/sbin/openconnect" "${openconnect}/bin/openconnect" \
--       --replace "/sbin/modprobe" "${kmod}/bin/modprobe"
 -  '';
--
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
-@@ -37,8 +35,9 @@ in stdenv.mkDerivation rec {
-     };
-   };
++  configureFlags = [
++    "--with-charon=${strongswanNM}/libexec/ipsec/charon-nm"
++    "--with-nm-libexecdir=$(out)/libexec"
++    "--with-nm-plugindir=$(out)/lib/NetworkManager"
++  ];
+ 
+-  configureFlags = [ "--with-charon=${strongswanNM}/libexec/ipsec/charon-nm" ];
++  PKG_CONFIG_LIBNM_VPNSERVICEDIR = "$(out)/lib/NetworkManager/VPN";
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     description = "NetworkManager's OpenConnect plugin";
-     inherit (networkmanager.meta) maintainers platforms;
+     description = "NetworkManager's strongswan plugin";
+     inherit (networkmanager.meta) platforms;
 +    license = licenses.gpl2Plus;
    };
  }
-diff --git a/pkgs/tools/networking/network-manager/openconnect/fix-paths.patch b/pkgs/tools/networking/network-manager/openconnect/fix-paths.patch
-new file mode 100644
-index 000000000000..9b342f5bd08b
---- /dev/null
-+++ b/pkgs/tools/networking/network-manager/openconnect/fix-paths.patch
-@@ -0,0 +1,20 @@
-+--- a/src/nm-openconnect-service.c
-++++ b/src/nm-openconnect-service.c
-+@@ -60,7 +60,7 @@
-+ 
-+ static const char *openconnect_binary_paths[] =
-+ {
-+-	"/usr/bin/openconnect",
-++	"@openconnect@/bin/openconnect",
-+ 	"/usr/sbin/openconnect",
-+ 	"/usr/local/bin/openconnect",
-+ 	"/usr/local/sbin/openconnect",
-+@@ -734,7 +734,7 @@
-+ 
-+ 	_LOGD ("nm-openconnect-service (version " DIST_VERSION ") starting...");
-+ 
-+-	if (system ("/sbin/modprobe tun") == -1)
-++	if (system ("@kmod@/bin/modprobe tun") == -1)
-+ 		exit (EXIT_FAILURE);
-+ 
-+ 	if (bus_name)
