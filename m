@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelp: 1.2.16 -> 1.2.17
-Date: Wed, 08 Aug 2018 20:44:16 +0000
-Message-ID: <44753.c411545907@nixpkgs.nixlore.dev>
-In-Reply-To: <44753@nixpkgs.nixlore.dev>
-References: <44753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
+Date: Wed, 08 Aug 2018 20:44:23 +0000
+Message-ID: <44657.rc208729275@nixpkgs.nixlore.dev>
+In-Reply-To: <44657.rc208721554@nixpkgs.nixlore.dev>
+References: <44657@nixpkgs.nixlore.dev> <44657.rc208721554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44753#issuecomment-411545907
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208729275
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44753&attempt_id=7ca16c7b-e797-4f51-904e-a48a20a722e8)
+> diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
+> @@ -9,10 +9,16 @@ buildPythonPackage rec {
+>    pname = "pytest-timeout";
+>    version = "1.3.1";
+>  
+> +  # remove patch after version 1.3.1
+> +  # assuming they fix installation on python 2.7 and 3.6
+> +  # they have encoding issue
+> +  patches = [ ./0001-open-encoding.patch ];
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: librelp
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+So, `import io` and `io.open()` don't work?
