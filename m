@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sundials: 3.1.1 -> 3.1.2
-Date: Wed, 08 Aug 2018 07:56:49 +0000
-Message-ID: <44679.c411320628@nixpkgs.nixlore.dev>
-In-Reply-To: <44679@nixpkgs.nixlore.dev>
-References: <44679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webrtc-audio-processing: 0.3 -> 0.3.1
+Date: Wed, 08 Aug 2018 07:59:38 +0000
+Message-ID: <44680.c411321408@nixpkgs.nixlore.dev>
+In-Reply-To: <44680@nixpkgs.nixlore.dev>
+References: <44680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44679#issuecomment-411320628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44680#issuecomment-411321408
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44679&attempt_id=aedcb798-64ca-4a05-b65b-3051dd744b8a)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44680&attempt_id=44e9aa88-af41-4a76-8b28-d8c9427313b3)
 
-Attempted: sundials
+Attempted: webrtc-audio-processing
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/5c8x12hi36s6im8gwybly973jfgpayrv-sundials-3.1.2/share/examples/sunlinsol/pcg/serial/test_sunlinsol.h
--- Installing: /nix/store/5c8x12hi36s6im8gwybly973jfgpayrv-sundials-3.1.2/share/examples/sunlinsol/pcg/serial/test_sunlinsol.c
--- Installing: /nix/store/5c8x12hi36s6im8gwybly973jfgpayrv-sundials-3.1.2/share/examples/sunlinsol/pcg/serial/sundials_linearsolver.c
--- Installing: /nix/store/5c8x12hi36s6im8gwybly973jfgpayrv-sundials-3.1.2/share/examples/sunlinsol/pcg/serial/sundials_nvector.c
--- Installing: /nix/store/5c8x12hi36s6im8gwybly973jfgpayrv-sundials-3.1.2/share/examples/sunlinsol/pcg/serial/CMakeLists.txt
--- Installing: /nix/store/5c8x12hi36s6im8gwybly973jfgpayrv-sundials-3.1.2/share/examples/sunlinsol/pcg/serial/Makefile
-post-installation fixup
-strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5c8x12hi36s6im8gwybly973jfgpayrv-sundials-3.1.2/lib
-patching script interpreter paths in /nix/store/5c8x12hi36s6im8gwybly973jfgpayrv-sundials-3.1.2
+#include <ApplicationServices/ApplicationServices.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [Makefile:629: source/libsystem_wrappers_la-event.lo] Error 1
+make[2]: Leaving directory '/private/tmp/nix-build-webrtc-audio-processing-0.3.1.drv-0/webrtc-audio-processing-0.3.1/webrtc/system_wrappers'
+make[1]: *** [Makefile:460: all-recursive] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-webrtc-audio-processing-0.3.1.drv-0/webrtc-audio-processing-0.3.1/webrtc'
+make: *** [Makefile:493: all-recursive] Error 1
+builder for '/nix/store/i7pbhjn04vas6h8mfjjn49p25y6w0g1z-webrtc-audio-processing-0.3.1.drv' failed with exit code 2
+error: build of '/nix/store/i7pbhjn04vas6h8mfjjn49p25y6w0g1z-webrtc-audio-processing-0.3.1.drv' failed
 ```
