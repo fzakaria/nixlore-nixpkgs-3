@@ -1,67 +1,73 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] pythonPackages.statistics: init at 1.0.3.5
-Date: Wed, 08 Aug 2018 20:03:56 +0000
-Message-ID: <44752.patch.6e9d37713a86@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] pythonPackages.pytest-benchmark: init at 3.1.1
+Date: Wed, 08 Aug 2018 20:03:57 +0000
+Message-ID: <44752.patch.eb6e37675361@nixpkgs.nixlore.dev>
 In-Reply-To: <44752@nixpkgs.nixlore.dev>
 References: <44752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44752/commits/6e9d37713a867946d299491d241ce16a815dd539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44752/commits/eb6e376753619cb1fcb57e3ef2075e836ec9dd3e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - package does not come with tests
+ - fetchFromGitHub to get all tests
+ - all tests pass
+ - python 2.7, 3+
 ---
- .../python-modules/statistics/default.nix     | 27 +++++++++++++++++++
+ .../pytest-benchmark/default.nix              | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/statistics/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-benchmark/default.nix
 
-diff --git a/pkgs/development/python-modules/statistics/default.nix b/pkgs/development/python-modules/statistics/default.nix
+diff --git a/pkgs/development/python-modules/pytest-benchmark/default.nix b/pkgs/development/python-modules/pytest-benchmark/default.nix
 new file mode 100644
-index 000000000000..4380e592ff56
+index 000000000000..0f3475f715d0
 --- /dev/null
-+++ b/pkgs/development/python-modules/statistics/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/pytest-benchmark/default.nix
+@@ -0,0 +1,31 @@
 +{ lib
-+, fetchPypi
 +, buildPythonPackage
-+, docutils
++, fetchFromGitHub
++, pytestrunner
++, pytest
++, py-cpuinfo
++, pythonOlder
++, pathlib
++, statistics
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "statistics";
-+  version = "1.0.3.5";
++  pname = "pytest-benchmark";
++  version = "3.1.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "2dc379b80b07bf2ddd5488cad06b2b9531da4dd31edb04dc9ec0dc226486c138";
++  src = fetchFromGitHub {
++    owner = "ionelmc";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1ch079dlc6c9ag74dh4dg6plkmh0h8kn78ari3fgadc75bald71m";
 +  };
 +
-+  propagatedBuildInputs = [ docutils ];
-+
-+  # statistics package does not have any tests
-+  doCheck = false;
++  propagatedBuildInputs = [ pytest py-cpuinfo ] ++ lib.optional (pythonOlder "3.4") [ pathlib statistics ];
 +
 +  meta = {
-+    description = "A Python 2.* port of 3.4 Statistics Module";
-+    homepage = https://github.com/digitalemagine/py-statistics;
-+    license = lib.licenses.asl20;
++    description = "Py.test fixture for benchmarking code";
++    homepage = https://github.com/ionelmc/pytest-benchmark;
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c28a824ae348..fdf3e91cbb9a 100644
+index fdf3e91cbb9a..c2a1237e4e97 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -509,6 +509,8 @@ in {
+@@ -1844,6 +1844,8 @@ in {
  
-   spglib = callPackage ../development/python-modules/spglib { };
+   pytest-aiohttp = callPackage ../development/python-modules/pytest-aiohttp { };
  
-+  statistics = callPackage ../development/python-modules/statistics { };
++  pytest-benchmark = callPackage ../development/python-modules/pytest-benchmark { };
 +
-   sumo = callPackage ../development/python-modules/sumo { };
+   pytestcache = callPackage ../development/python-modules/pytestcache { };
  
-   supervise_api = callPackage ../development/python-modules/supervise_api { };
+   pytest-catchlog = callPackage ../development/python-modules/pytest-catchlog { };
