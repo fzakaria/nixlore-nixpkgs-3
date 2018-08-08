@@ -1,20 +1,31 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: warning: name collision in input Nix expressions, skipping ~/.nix-defexpr/channels_root/nixpkgs'
-Date: Wed, 08 Aug 2018 18:07:29 +0000
-Message-ID: <44721.c411499506@nixpkgs.nixlore.dev>
-In-Reply-To: <44721@nixpkgs.nixlore.dev>
-References: <44721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: enable working, fix fixable, disable broken tests
+Date: Wed, 08 Aug 2018 18:12:17 +0000
+Message-ID: <44739.c411501009@nixpkgs.nixlore.dev>
+In-Reply-To: <44739@nixpkgs.nixlore.dev>
+References: <44739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44721#issuecomment-411499506
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739#issuecomment-411501009
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm no expert on nix without nixos, but you may find these useful:
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44739&attempt_id=021cbb7d-3577-4831-ab22-7b63308e1831)
 
-1. [hydra](https://hydra.nixos.org/eval/1472554?filter=clang&compare=1472516&full=#tabs-still-succeed), where you can find the latest builds
-2. [nixpkgs](https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/compilers/llvm), where you can see that there is no clang 7 in nixpkgs atm. feel free to add it.
-3. you seem to be on `unstable` already, as your channel's version is`nixpkgs-18.09-pre`
-4. the users are probably `nixbldXXX`, which are the nix build users. they are just used for isolated, non-root builds.
+Attempted: flex, jdupes, libbytesize, libndctl, pango, pmount, qt5.qtwebkit, texinfo, volume_key
+
+Partial log (click to expand)
+```
+tar: binutils-2.30/bfd/coff-tic80.c: Cannot write: No space left on device
+tar: binutils-2.30/bfd/coff-tic54x.c: Cannot write: No space left on device
+tar: binutils-2.30/bfd/elf32-nios2.c: Cannot write: No space left on device
+tar: binutils-2.30/bfd/pei-sh.c: Cannot write: No space left on device
+tar: binutils-2.30/bfd/elf32-mt.c: Cannot write: No space left on device
+tar: binutils-2.30/bfd/cpu-fr30.c: Cannot write: No space left on device
+tar: binutils-2.30/bfd/cpu-m88k.c: Cannot write: No space left on device
+error (ignored): aborting transaction: SQL logic error (in '/nix/var/nix/db/db.sqlite')
+error (ignored): error while flushing bzip2 file
+error: writing to file: No space left on device
+```
