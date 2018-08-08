@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cquery: 2018-05-01 -> 2018-08-08
-Date: Wed, 08 Aug 2018 22:58:31 +0000
-Message-ID: <44726.c411580172@nixpkgs.nixlore.dev>
-In-Reply-To: <44726@nixpkgs.nixlore.dev>
-References: <44726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qhull: 2012.1 -> 2016.1
+Date: Wed, 08 Aug 2018 23:10:00 +0000
+Message-ID: <44773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44726#issuecomment-411580172
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44773
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44726&attempt_id=355b8c49-f05f-447d-a284-e6a9a1b893ee)
+###### Motivation for this change
 
-Attempted: cquery
+This release was not announced in [Announce.txt](https://github.com/qhull/qhull/blob/master/Announce.txt), but it is a slight improvement over the last announced release 2015.2. qhull repo does not have tags, here is the referenced commit: https://github.com/qhull/qhull/commit/5bbc75608c817b50383a0c24c3977cc09d0bbfde
 
-Partial log (click to expand)
-```
-one
-Enasdfd of search list.
-asdfasdf
-[doctest] doctest version is "1.2.7"
-[doctest] run with "--help" for options
-===============================================================================
-[doctest] test cases:     69 |     69 passed |      0 failed |      0 skipped
-[doctest] assertions:    430 |    430 passed |      0 failed |
-[doctest] Status: SUCCESS!
-/nix/store/bvv5z50cqpmd4z8l21xpzd1z1v2ppbv5-cquery-2018-08-08
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44773
+base-commit: 970d5ef198cdbc92ba0aba2c92eedc7d72efe4d7
