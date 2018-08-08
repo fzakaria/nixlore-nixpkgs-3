@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "tinydylan" <tinydylan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zookeeper: 3.4.12 -> 3.4.13
-Date: Wed, 08 Aug 2018 06:33:24 +0000
-Message-ID: <44660.merged.1533710004@nixpkgs.nixlore.dev>
-In-Reply-To: <44660@nixpkgs.nixlore.dev>
-References: <44660@nixpkgs.nixlore.dev>
+Subject: Re: Add Ansible 2.6
+Date: Wed, 08 Aug 2018 06:34:06 +0000
+Message-ID: <44674.closed.1533710046@nixpkgs.nixlore.dev>
+In-Reply-To: <44674@nixpkgs.nixlore.dev>
+References: <44674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44660
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44674
+X-GitHub-Login: tinydylan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d4ee0a2efc3f51028031a2350050d17a6ec8917.
+Closed.
