@@ -1,151 +1,139 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/41] networkmanager-l2tp: move to a subdirectory
-Date: Wed, 08 Aug 2018 08:45:43 +0000
-Message-ID: <44689.patch.3fb05d10d003@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/41] networkmanager-iodine: move to a subdirectory
+Date: Wed, 08 Aug 2018 08:45:44 +0000
+Message-ID: <44689.patch.1f6f4e69d1bc@nixpkgs.nixlore.dev>
 In-Reply-To: <44689@nixpkgs.nixlore.dev>
 References: <44689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/3fb05d10d00360c7698228dc31d4188cf04c344a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/1f6f4e69d1bc2a8ebe2b25736d9eb111d52d3580
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/networking/network-manager/l2tp.nix | 52 -------------------
- .../network-manager/l2tp/default.nix          | 52 +++++++++++++++++++
+ .../networking/network-manager/iodine.nix     | 46 -------------------
+ .../network-manager/iodine/default.nix        | 46 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 53 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/tools/networking/network-manager/l2tp.nix
- create mode 100644 pkgs/tools/networking/network-manager/l2tp/default.nix
+ 3 files changed, 47 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/tools/networking/network-manager/iodine.nix
+ create mode 100644 pkgs/tools/networking/network-manager/iodine/default.nix
 
-diff --git a/pkgs/tools/networking/network-manager/l2tp.nix b/pkgs/tools/networking/network-manager/l2tp.nix
+diff --git a/pkgs/tools/networking/network-manager/iodine.nix b/pkgs/tools/networking/network-manager/iodine.nix
 deleted file mode 100644
-index 54670ff1bce7..000000000000
---- a/pkgs/tools/networking/network-manager/l2tp.nix
+index cbc0e6e6d2d1..000000000000
+--- a/pkgs/tools/networking/network-manager/iodine.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, libtool, intltool, pkgconfig
--, networkmanager, ppp, xl2tpd, strongswan, libsecret
--, withGnome ? true, gnome3, networkmanagerapplet }:
+@@ -1,46 +0,0 @@
+-{ stdenv, fetchurl, iodine, intltool, pkgconfig, networkmanager, libsecret
+-, withGnome ? true, gnome3 }:
 -
--stdenv.mkDerivation rec {
+-let
+-  pname   = "NetworkManager-iodine";
+-  version = "1.2.0";
+-in stdenv.mkDerivation rec {
 -  name    = "${pname}${if withGnome then "-gnome" else ""}-${version}";
--  pname   = "NetworkManager-l2tp";
--  version = "1.2.8";
 -
--  src = fetchFromGitHub {
--    owner  = "nm-l2tp";
--    repo   = "network-manager-l2tp";
--    rev    = "${version}";
--    sha256 = "110157dpamgr7r5kb8aidi0a2ap9z2m52bff94fb4nhxacz69yv8";
+-  src = fetchurl {
+-    url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0njdigakidji6mfmbsp8lfi8wl88z1dk8cljbva2w0xazyddbwyh";
 -  };
 -
--  buildInputs = [ networkmanager ppp libsecret ]
--    ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome-keyring networkmanagerapplet ];
+-  buildInputs = [ iodine networkmanager libsecret ]
+-    ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome-keyring
+-                                        gnome3.networkmanagerapplet ];
 -
--  nativeBuildInputs = [ autoreconfHook libtool intltool pkgconfig ];
+-  nativeBuildInputs = [ intltool pkgconfig ];
 -
--  postPatch = ''
--    sed -i -e 's%"\(/usr/sbin\|/usr/pkg/sbin\|/usr/local/sbin\)/[^"]*",%%g' ./src/nm-l2tp-service.c
--
--    substituteInPlace ./Makefile.am \
--      --replace '$(sysconfdir)/dbus-1/system.d' "$out/etc/dbus-1/system.d"
--
--    substituteInPlace ./src/nm-l2tp-service.c \
--      --replace /sbin/ipsec  ${strongswan}/bin/ipsec \
--      --replace /sbin/xl2tpd ${xl2tpd}/bin/xl2tpd
--  '';
--
--  preConfigure = ''
--    intltoolize -f
--  '';
+-  # Fixes deprecation errors with networkmanager 1.10.2
+-  NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
 -
 -  configureFlags = [
--    "--with-gnome=${if withGnome then "yes" else "no"}"
--    "--localstatedir=/var"
--    "--sysconfdir=$(out)/etc"
+-    "${if withGnome then "--with-gnome" else "--without-gnome"}"
+-    "--disable-static"
+-    "--localstatedir=/" # needed for the management socket under /run/NetworkManager
 -  ];
 -
--  enableParallelBuilding = true;
+-  preConfigure = ''
+-     substituteInPlace "src/nm-iodine-service.c" \
+-       --replace "/usr/bin/iodine" "${iodine}/bin/iodine"
+-  '';
 -
--  meta = with stdenv.lib; {
--    description = "L2TP plugin for NetworkManager";
--    inherit (networkmanager.meta) platforms;
--    homepage = https://github.com/nm-l2tp/network-manager-l2tp;
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ abbradar obadz ];
+-  passthru = {
+-    updateScript = gnome3.updateScript {
+-      packageName = pname;
+-      attrPath = "networkmanager-iodine";
+-    };
+-  };
+-
+-  meta = {
+-    description = "NetworkManager's iodine plugin";
+-    inherit (networkmanager.meta) maintainers platforms;
 -  };
 -}
-diff --git a/pkgs/tools/networking/network-manager/l2tp/default.nix b/pkgs/tools/networking/network-manager/l2tp/default.nix
+diff --git a/pkgs/tools/networking/network-manager/iodine/default.nix b/pkgs/tools/networking/network-manager/iodine/default.nix
 new file mode 100644
-index 000000000000..54670ff1bce7
+index 000000000000..cbc0e6e6d2d1
 --- /dev/null
-+++ b/pkgs/tools/networking/network-manager/l2tp/default.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, libtool, intltool, pkgconfig
-+, networkmanager, ppp, xl2tpd, strongswan, libsecret
-+, withGnome ? true, gnome3, networkmanagerapplet }:
++++ b/pkgs/tools/networking/network-manager/iodine/default.nix
+@@ -0,0 +1,46 @@
++{ stdenv, fetchurl, iodine, intltool, pkgconfig, networkmanager, libsecret
++, withGnome ? true, gnome3 }:
 +
-+stdenv.mkDerivation rec {
++let
++  pname   = "NetworkManager-iodine";
++  version = "1.2.0";
++in stdenv.mkDerivation rec {
 +  name    = "${pname}${if withGnome then "-gnome" else ""}-${version}";
-+  pname   = "NetworkManager-l2tp";
-+  version = "1.2.8";
 +
-+  src = fetchFromGitHub {
-+    owner  = "nm-l2tp";
-+    repo   = "network-manager-l2tp";
-+    rev    = "${version}";
-+    sha256 = "110157dpamgr7r5kb8aidi0a2ap9z2m52bff94fb4nhxacz69yv8";
++  src = fetchurl {
++    url    = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "0njdigakidji6mfmbsp8lfi8wl88z1dk8cljbva2w0xazyddbwyh";
 +  };
 +
-+  buildInputs = [ networkmanager ppp libsecret ]
-+    ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome-keyring networkmanagerapplet ];
++  buildInputs = [ iodine networkmanager libsecret ]
++    ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome-keyring
++                                        gnome3.networkmanagerapplet ];
 +
-+  nativeBuildInputs = [ autoreconfHook libtool intltool pkgconfig ];
++  nativeBuildInputs = [ intltool pkgconfig ];
 +
-+  postPatch = ''
-+    sed -i -e 's%"\(/usr/sbin\|/usr/pkg/sbin\|/usr/local/sbin\)/[^"]*",%%g' ./src/nm-l2tp-service.c
-+
-+    substituteInPlace ./Makefile.am \
-+      --replace '$(sysconfdir)/dbus-1/system.d' "$out/etc/dbus-1/system.d"
-+
-+    substituteInPlace ./src/nm-l2tp-service.c \
-+      --replace /sbin/ipsec  ${strongswan}/bin/ipsec \
-+      --replace /sbin/xl2tpd ${xl2tpd}/bin/xl2tpd
-+  '';
-+
-+  preConfigure = ''
-+    intltoolize -f
-+  '';
++  # Fixes deprecation errors with networkmanager 1.10.2
++  NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
 +
 +  configureFlags = [
-+    "--with-gnome=${if withGnome then "yes" else "no"}"
-+    "--localstatedir=/var"
-+    "--sysconfdir=$(out)/etc"
++    "${if withGnome then "--with-gnome" else "--without-gnome"}"
++    "--disable-static"
++    "--localstatedir=/" # needed for the management socket under /run/NetworkManager
 +  ];
 +
-+  enableParallelBuilding = true;
++  preConfigure = ''
++     substituteInPlace "src/nm-iodine-service.c" \
++       --replace "/usr/bin/iodine" "${iodine}/bin/iodine"
++  '';
 +
-+  meta = with stdenv.lib; {
-+    description = "L2TP plugin for NetworkManager";
-+    inherit (networkmanager.meta) platforms;
-+    homepage = https://github.com/nm-l2tp/network-manager-l2tp;
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ abbradar obadz ];
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++      attrPath = "networkmanager-iodine";
++    };
++  };
++
++  meta = {
++    description = "NetworkManager's iodine plugin";
++    inherit (networkmanager.meta) maintainers platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce6ba919a5a7..b045cbad3208 100644
+index b045cbad3208..33fb43f1b439 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4130,7 +4130,7 @@ with pkgs;
+@@ -4126,7 +4126,7 @@ with pkgs;
+ 
+   networkmanager = callPackage ../tools/networking/network-manager { };
+ 
+-  networkmanager-iodine = callPackage ../tools/networking/network-manager/iodine.nix { };
++  networkmanager-iodine = callPackage ../tools/networking/network-manager/iodine { };
  
    networkmanager-openvpn = callPackage ../tools/networking/network-manager/openvpn { };
- 
--  networkmanager-l2tp = callPackage ../tools/networking/network-manager/l2tp.nix { };
-+  networkmanager-l2tp = callPackage ../tools/networking/network-manager/l2tp { };
- 
-   networkmanager-vpnc = callPackage ../tools/networking/network-manager/vpnc { };
  
