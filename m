@@ -1,36 +1,22 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamviewerd.service: Can't open PID file /run/teamviewerd.pid (yet?) after start: No such file or directory
-Date: Wed, 08 Aug 2018 20:50:58 +0000
-Message-ID: <44307.c411547852@nixpkgs.nixlore.dev>
-In-Reply-To: <44307@nixpkgs.nixlore.dev>
-References: <44307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Restic fixes: pruning, process substitution
+Date: Wed, 08 Aug 2018 21:04:51 +0000
+Message-ID: <44203.rc208735470@nixpkgs.nixlore.dev>
+In-Reply-To: <44203.rc207862084@nixpkgs.nixlore.dev>
+References: <44203@nixpkgs.nixlore.dev> <44203.rc207862084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44307#issuecomment-411547852
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44203#discussion_r208735470
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I've looked into teamviewer source package.
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -121,6 +149,29 @@ with lib;
+>            extraOptions = concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
+>            connectTo = elemAt (splitString ":" backup.repository) 1;
+>            resticCmd = "${pkgs.restic}/bin/restic${extraOptions}";
+> +          filesFromTmpFile = "/tmp/restic-backup-${name}-files";
 
-in file `./opt/teamviewer/tv_bin/script/tvw_config` I found following unconditional declaration:
-```
-TV_PIDFILE='/var/run/teamviewerd.pid'
-```
-Then, in file `./opt/teamviewer/tv_bin/script/tvw_exec` 
-```
-function IsDaemonRunning()
-{
-  (
-    #; Check if daemon is running - ignore for non-installed (TAR / TAR_QS)
-    isInstalledTV || return 1
-
-    exec &> /dev/null
-    ps --no-heading -p $(cat "$TV_PIDFILE") | grep teamviewerd
-  )
-}
-```
-So I think internal teamviewer startup scripts don't support changing PIDFile.
-
-My next guess is to use [GuessMainPID=true](https://www.freedesktop.org/software/systemd/man/systemd.service.html#GuessMainPID=) instead of PIDFile.
+They are not mutual exclusive, but RuntimeDirectory has the advantage that root can at least without tricks access those. PrivateTmp is more meant for applications that we cannot not teach to use a different directory, while for RuntimeDirectory, each daemon gets its own path to use.
