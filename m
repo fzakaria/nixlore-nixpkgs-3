@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsd: 4.1.22 -> 4.1.23
-Date: Wed, 08 Aug 2018 19:04:38 +0000
-Message-ID: <44737.c411517351@nixpkgs.nixlore.dev>
-In-Reply-To: <44737@nixpkgs.nixlore.dev>
-References: <44737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: 5.1.0 -> 5.1.1
+Date: Wed, 08 Aug 2018 19:04:39 +0000
+Message-ID: <44730.c411517355@nixpkgs.nixlore.dev>
+In-Reply-To: <44730@nixpkgs.nixlore.dev>
+References: <44730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44737#issuecomment-411517351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44730#issuecomment-411517355
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44737&attempt_id=09a95171-de01-41fb-9199-c9751e0a53c6)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44730&attempt_id=983dd6c2-ab0d-491a-9e09-614f56bfeb21)
 
-Attempted: nsd
+Attempted: pacman
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/7dvq2phf5520wgn2xqq0hbpq2d5iq82d-findutils-4.6.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/k15ac8wk8h7r30y6g6z5j6rahc28aanm-perl-5.24.4' from 'https://cache.nixos.org'...
-acquiring/releasing lock: Resource deadlock avoided
-acquiring/releasing lock: Resource deadlock avoided
-acquiring/releasing lock: Resource deadlock avoided
-cannot build derivation '/nix/store/lx7vk2kmckh3mll5ykz6lmbxpmd7aqrl-nsd-4.1.23.tar.gz.drv': 2 dependencies couldn't be built
+copying path '/nix/store/zklcj51146l40w24chclmzp5z9gpqmf6-openssl-1.0.2o-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/fg2b72lzchlwjjh4nj8c9apakcrmp55q-openssl-1.0.2o-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/iypadsikcd2bxmgyg402cr4mybdkk8cc-curl-7.61.0-dev' from 'https://cache.nixos.org'...
+cannot build derivation '/nix/store/ckx0kf8dcn6bg3hziv0a5gmjfy3chlnz-pacman-5.1.1.tar.gz.drv': 1 dependencies couldn't be built
 copying path '/nix/store/lg1xj4w90yfaj696f15kanlfgd6ks9v2-binutils-wrapper-2.30' from 'https://cache.nixos.org'...
 copying path '/nix/store/fsskx0fm0ycmvp1wl2lhq4hghykkhi0q-gcc-wrapper-7.3.0' from 'https://cache.nixos.org'...
-cannot build derivation '/nix/store/4m67mdwqiw0p0nbwv2jqyjlrsn17dqpk-nsd-4.1.23.drv': 4 dependencies couldn't be built
-error: build of '/nix/store/4m67mdwqiw0p0nbwv2jqyjlrsn17dqpk-nsd-4.1.23.drv' failed
+copying path '/nix/store/jri0qzh5f41my6sda8vpj2brn37pjnza-libtool-2.4.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/w4h54y45wpwvhidp1nc2fzwv5mhnp5a1-hook' from 'https://cache.nixos.org'...
+cannot build derivation '/nix/store/nwsfz8l387lh2pz8vzigzhmjjk96yic6-pacman-5.1.1.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/nwsfz8l387lh2pz8vzigzhmjjk96yic6-pacman-5.1.1.drv' failed
 ```
