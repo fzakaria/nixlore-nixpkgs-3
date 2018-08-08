@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/ohMyZsh: allow multiple derivations in `ZSH_CUSTOM`
-Date: Tue, 07 Aug 2018 23:14:11 +0000
-Message-ID: <43282.r144218286@nixpkgs.nixlore.dev>
-In-Reply-To: <43282@nixpkgs.nixlore.dev>
-References: <43282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: improve unit script drv naming
+Date: Wed, 08 Aug 2018 10:51:38 +0000
+Message-ID: <43534.c411366097@nixpkgs.nixlore.dev>
+In-Reply-To: <43534@nixpkgs.nixlore.dev>
+References: <43534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43282#pullrequestreview-144218286
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43534#issuecomment-411366097
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+@GrahamcOfBorg test gocd-server openldap firewall opensmtpd munin taskserver boot peerflix flannel initrd-network
