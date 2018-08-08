@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] solaar: add unreleased but supported master branch version
-Date: Wed, 08 Aug 2018 03:21:39 +0000
-Message-ID: <43991.c411271702@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 03:22:24 +0000
+Message-ID: <43991.c411271816@nixpkgs.nixlore.dev>
 In-Reply-To: <43991@nixpkgs.nixlore.dev>
 References: <43991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43991#issuecomment-411271702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43991#issuecomment-411271816
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43991&attempt_id=7decee4c-a455-472d-9abf-80bb2da9ef27)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43991&attempt_id=7f707068-7396-45d1-a3d8-689cbbc623d1)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: solaar
+Attempted: solaar
 
 Partial log (click to expand)
 ```
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*' under directory 'share/locale'
+writing manifest file 'lib/solaar.egg-info/SOURCES.txt'
+running build_ext
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+OK
+/nix/store/svjjfvq6a55nvgl8glxmdhy82di9iims-solaar-unstable-2018-02-02
 ```
