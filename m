@@ -1,15 +1,104 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "stefano-m" <stefano-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qsampler: 0.5.1 -> 0.5.2
-Date: Wed, 08 Aug 2018 15:41:50 +0000
-Message-ID: <44707.merged.1533742910@nixpkgs.nixlore.dev>
-In-Reply-To: <44707@nixpkgs.nixlore.dev>
-References: <44707@nixpkgs.nixlore.dev>
+Subject: Fix Security Vulnerability: Unauthenticated EAPOL-Key decryption in wpa_supplicant (CVE-2018-14526)
+Date: Wed, 08 Aug 2018 15:51:14 +0000
+Message-ID: <44724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44707
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44724
+X-GitHub-Login: stefano-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6b3318b938b66005ee94f984469905a9fbb8cd8.
+## Issue description
+
+Reference: http://seclists.org/oss-sec/2018/q3/84
+
+Published: August 8, 2018
+Identifiers:
+- CVE-2018-14526
+Latest version available from: https://w1.fi/security/2018-1/
+
+Vulnerability
+
+A vulnerability was found in how wpa_supplicant processes EAPOL-Key
+frames. It is possible for an attacker to modify the frame in a way that
+makes wpa_supplicant decrypt the Key Data field without requiring a
+valid MIC value in the frame, i.e., without the frame being
+authenticated. This has a potential issue in the case where WPA2/RSN
+style of EAPOL-Key construction is used with TKIP negotiated as the
+pairwise cipher. It should be noted that WPA2 is not supposed to be used
+with TKIP as the pairwise cipher. Instead, CCMP is expected to be used
+and with that pairwise cipher, this vulnerability is not applicable in
+practice.
+
+When TKIP is negotiated as the pairwise cipher, the EAPOL-Key Key Data
+field is encrypted using RC4. This vulnerability allows unauthenticated
+EAPOL-Key frames to be processed and due to the RC4 design, this makes
+it possible for an attacker to modify the plaintext version of the Key
+Data field with bitwise XOR operations without knowing the contents.
+This can be used to cause a denial of service attack by modifying
+GTK/IGTK on the station (without the attacker learning any of the keys)
+which would prevent the station from accepting received group-addressed
+frames. Furthermore, this might be abused by making wpa_supplicant act
+as a decryption oracle to try to recover some of the Key Data payload
+(GTK/IGTK) to get knowledge of the group encryption keys.
+
+Full recovery of the group encryption keys requires multiple attempts
+(128 connection attempts per octet) and each attempt results in
+disconnection due to a failure to complete the 4-way handshake. These
+failures can result in the AP/network getting disabled temporarily or
+even permanently (requiring user action to re-enable) which may make it
+impractical to perform the attack to recover the keys before the AP has
+already changes the group keys. By default, wpa_supplicant is enforcing
+at minimum a ten second wait time between each failed connection
+attempt, i.e., over 20 minutes waiting to recover each octet while
+hostapd AP implementation uses 10 minute default for GTK rekeying when
+using TKIP. With such timing behavior, practical attack would need large
+number of impacted stations to be trying to connect to the same AP to be
+able to recover sufficient information from the GTK to be able to
+determine the key before it gets changed.
+
+
+Vulnerable versions/configurations
+
+All wpa_supplicant versions.
+
+Acknowledgments
+
+Thanks to Mathy Vanhoef of the imec-DistriNet research group of KU
+Leuven for discovering and reporting this issue.
+
+Possible mitigation steps
+
+- Remove TKIP as an allowed pairwise cipher in RSN/WPA2 networks. This
+  can be done also on the AP side.
+
+- Merge the following commits to wpa_supplicant and rebuild:
+
+  WPA: Ignore unauthenticated encrypted EAPOL-Key data
+
+  This patch is available from https://w1.fi/security/2018-1/
+
+- Update to wpa_supplicant v2.7 or newer, once available
+
+
+## Technical details
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.14.59, NixOS, 18.03.133029.d0c868ec17c (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.133029.d0c868ec17c"`
+ - channels(user): `"nixos-18.03.133029.d0c868ec17c, unstable-18.09pre147772.d1ae60cbad7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+Cc [NixOS Security Team](https://nixos.org/nixos/security.html)
+- @fpletz 
+- @grahamc 
+- @domenkozar 
+- @rbvermaa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44724
