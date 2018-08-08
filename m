@@ -1,27 +1,27 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/certmgr: init
-Date: Wed, 08 Aug 2018 08:36:50 +0000
-Message-ID: <44556.rc208499925@nixpkgs.nixlore.dev>
-In-Reply-To: <44556.rc208324202@nixpkgs.nixlore.dev>
-References: <44556@nixpkgs.nixlore.dev> <44556.rc208324202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
+Date: Wed, 08 Aug 2018 08:39:00 +0000
+Message-ID: <44657.rc208500520@nixpkgs.nixlore.dev>
+In-Reply-To: <44657.patch.027b9beb5839@nixpkgs.nixlore.dev>
+References: <44657@nixpkgs.nixlore.dev> <44657.patch.027b9beb5839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r208499925
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208500520
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
-> @@ -0,0 +1,200 @@
+> diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +              C = "USA";
-> +            };
-> +          };
-> +        };
-> +        otherCert = "/var/certmgr/specs/other-cert.json";
-> +      }
-> +      '';
-> +      type = with types; attrsOf (either (submodule ({ ... }: {
+> +
+> +  checkPhase = ''
+> +    py.test distributed
+> +  '';
+> +
+> +  # py.test not picking up local config file, even when running
+> +  # manually: E ValueError: no option named '--runslow'
+> +  doCheck = false;
 
-`{ ... }` removed in https://github.com/NixOS/nixpkgs/pull/44556/commits/9082a6152a3bc2c27942908b529b05ab10efd224
+Maybe you need to add pytest-repeat or pytest-faulthandler to checkInputs.
