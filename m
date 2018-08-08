@@ -1,21 +1,31 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Wed, 08 Aug 2018 19:52:53 +0000
-Message-ID: <44657.c411531026@nixpkgs.nixlore.dev>
-In-Reply-To: <44657@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdp: 1.0.12 -> 1.0.13
+Date: Wed, 08 Aug 2018 19:53:22 +0000
+Message-ID: <44747.c411531149@nixpkgs.nixlore.dev>
+In-Reply-To: <44747@nixpkgs.nixlore.dev>
+References: <44747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#issuecomment-411531026
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44747#issuecomment-411531149
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I would really like to thank you for how detailed you have been in your code reviews. I have learned a lot on how to properly package with nix and several git techniques I didn't know how to do (squash, reset --soft, etc.) really helped me with learning how to create good looking commits.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44747&attempt_id=2b3dd81d-7804-4e11-bbe9-c864eacd6972)
 
-There are a lot of packages updated in the following commit. It was necessary in order to make all the tests run and ensure that it also worked on python 2.7. Looks like 2.7 was neglected in some of the packages that I have refactored along with tests.
+Attempted: mdp
 
-Some questions I have about style.
-  - is the goal to eventually move all packages out of `pkgs/top-level/python-packages.nix` -> `pkgs/development/python-modules/...`?
-  - pypi archives most of the time do not have all the tests and setup. Is it good form to use the github repository instead? At least here we can run all the tests
+Partial log (click to expand)
+```
+install -m 644 mdp.1 /nix/store/1k0347n227bfrfhdq2k6f714hxcdsw0z-mdp-1.0.13/share/man/man1/mdp.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/1k0347n227bfrfhdq2k6f714hxcdsw0z-mdp-1.0.13
+shrinking /nix/store/1k0347n227bfrfhdq2k6f714hxcdsw0z-mdp-1.0.13/bin/mdp
+gzipping man pages under /nix/store/1k0347n227bfrfhdq2k6f714hxcdsw0z-mdp-1.0.13/share/man/
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1k0347n227bfrfhdq2k6f714hxcdsw0z-mdp-1.0.13/bin
+patching script interpreter paths in /nix/store/1k0347n227bfrfhdq2k6f714hxcdsw0z-mdp-1.0.13
+checking for references to /build in /nix/store/1k0347n227bfrfhdq2k6f714hxcdsw0z-mdp-1.0.13...
+/nix/store/1k0347n227bfrfhdq2k6f714hxcdsw0z-mdp-1.0.13
+```
