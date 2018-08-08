@@ -1,90 +1,73 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] pythonPackages.pygmo: init at 2.8
-Date: Wed, 08 Aug 2018 20:04:02 +0000
-Message-ID: <44752.patch.ff27546351e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] pythonPackages.pymatgen-lammps: init at 0.4.5
+Date: Wed, 08 Aug 2018 20:04:03 +0000
+Message-ID: <44752.patch.fb40e6265733@nixpkgs.nixlore.dev>
 In-Reply-To: <44752@nixpkgs.nixlore.dev>
 References: <44752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44752/commits/ff27546351e00f62dd21d0334a0df2279160d084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44752/commits/fb40e62657337f254dcf28157765d86cb60e2183
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - python 2.7, 3+
- - skipping tests becuase none are easy to run (require some parallel workers)
- - fetchFromgitHub so that running tests in future is possible
+ - all tests pass
+ - python 3+
+ - fetchurl since package is on gitlab
 ---
- .../python-modules/pygmo/default.nix          | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygmo/default.nix
+ .../pymatgen-lammps/default.nix               | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymatgen-lammps/default.nix
 
-diff --git a/pkgs/development/python-modules/pygmo/default.nix b/pkgs/development/python-modules/pygmo/default.nix
+diff --git a/pkgs/development/python-modules/pymatgen-lammps/default.nix b/pkgs/development/python-modules/pymatgen-lammps/default.nix
 new file mode 100644
-index 000000000000..2500121dc9e6
+index 000000000000..dbe9107c7c83
 --- /dev/null
-+++ b/pkgs/development/python-modules/pygmo/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/pymatgen-lammps/default.nix
+@@ -0,0 +1,31 @@
 +{ lib
-+, fetchFromGitHub
++, fetchurl
 +, buildPythonPackage
-+, cmake
-+, eigen
-+, nlopt
-+, ipopt
-+, boost
-+, pagmo2
-+, numpy
-+, cloudpickle
-+, ipyparallel
-+, numba
++, pymatgen
++, lammps
++, pytestrunner
++, pytest
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pygmo";
-+  version = "2.8";
++  pname = "pymatgen-lammps";
++  version = "0.4.5";
++  disabled = (!isPy3k);
 +
-+  src = fetchFromGitHub {
-+     owner = "esa";
-+     repo = "pagmo2";
-+     rev = "v${version}";
-+     sha256 = "1xwxamcn3fkwr62jn6bkanrwy0cvsksf75hfwx4fvl56awnbz41z";
++  src = fetchurl {
++     url = "https://gitlab.com/costrouc/${pname}/-/archive/v${version}/${pname}-v${version}.tar.gz";
++     sha256 = "0shldl8is3195jmji7dr3zsh1bzxlahaqrmpr28niks7nnfj80fx";
 +  };
 +
-+  buildInputs = [ cmake eigen nlopt ipopt boost pagmo2 ];
-+  propagatedBuildInputs = [ numpy cloudpickle ipyparallel numba ];
-+
-+  preBuild = ''
-+    cp -v -r $src/* .
-+    cmake -DCMAKE_INSTALL_PREFIX=$out -DPAGMO_BUILD_TESTS=no -DCMAKE_SYSTEM_NAME=Linux -DPagmo_DIR=${pagmo2} -DPAGMO_BUILD_PYGMO=yes -DPAGMO_BUILD_PAGMO=no -DPAGMO_WITH_EIGEN3=yes -DPAGMO_WITH_NLOPT=yes -DNLOPT_LIBRARY=${nlopt}/lib/libnlopt_cxx.so -DPAGMO_WITH_IPOPT=yes -DIPOPT=${ipopt}
-+
-+    make install
-+    mv $out/lib/python*/site-packages/pygmo wheel
-+    cd wheel
-+  '';
-+
-+  # dont do tests
-+  doCheck = false;
++  buildInputs = [ pytestrunner ];
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ pymatgen ];
 +
 +  meta = {
-+    description = "Parallel optimisation for Python";
-+    homepage = https://esa.github.io/pagmo2/;
-+    license = lib.licenses.gpl3Plus;
++    description = "A LAMMPS wrapper using pymatgen";
++    homepage = https://gitlab.com/costrouc/pymatgen-lammps;
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d48741ce8a49..8399005534f5 100644
+index 8399005534f5..a74d0bc8579a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -408,6 +408,8 @@ in {
+@@ -439,6 +439,8 @@ in {
  
-   pygame_sdl2 = callPackage ../development/python-modules/pygame_sdl2 { };
+   pymatgen = callPackage ../development/python-modules/pymatgen { };
  
-+  pygmo = callPackage ../development/python-modules/pygmo { };
++  pymatgen-lammps = callPackage ../development/python-modules/pymatgen-lammps { };
 +
-   pygobject2 = callPackage ../development/python-modules/pygobject { };
+   pynisher = callPackage ../development/python-modules/pynisher { };
  
-   pygobject3 = callPackage ../development/python-modules/pygobject/3.nix { };
+   pyparser = callPackage ../development/python-modules/pyparser { };
