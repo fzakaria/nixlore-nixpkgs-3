@@ -1,38 +1,31 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [DO NOT MERGE] teamviewer service: fix PID file warning
-Date: Wed, 08 Aug 2018 21:07:12 +0000
-Message-ID: <44764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysrim: init at 0.5.8
+Date: Wed, 08 Aug 2018 21:07:13 +0000
+Message-ID: <44756.c411552581@nixpkgs.nixlore.dev>
+In-Reply-To: <44756@nixpkgs.nixlore.dev>
+References: <44756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44764
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44756#issuecomment-411552581
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Teamviewer startup script doesn't support changing of PIDFile, it manages it's PIDFile in `/var/run/teamviewerd.pid`. This confuses systemd (services claims to be started but it haven't created `/run/teamviewerd.pid`). Systemd fixes this on it's own by creating second PID file in `/run/teamviewerd.pid`.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44756&attempt_id=ecd82527-da13-4940-8d82-6c5366493124)
 
-If someone wants to patch teamviewer startup scripts instead - we warned, it's a mess not worth bothering...
+Attempted: python2.pkgs.pysrim, python3.pkgs.pysrim
 
-Fixes https://github.com/NixOS/nixpkgs/issues/44307
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44764
-base-commit: c51043a1bde80d94cded6814995f2e05947f0909
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/90dphw34r4k0j8hdifrhj4gqsq4d7pw1-python2.7-pysrim-0.5.8/lib
+patching script interpreter paths in /nix/store/90dphw34r4k0j8hdifrhj4gqsq4d7pw1-python2.7-pysrim-0.5.8
+Successfully installed pysrim-0.5.8
+/private/tmp/nix-build-python3.6-pysrim-0.5.8.drv-0/pysrim-0.5.8
+post-installation fixup
+strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/asykibvji0f6z1hh4h00f00nn5qdsxxa-python3.6-pysrim-0.5.8/lib
+patching script interpreter paths in /nix/store/asykibvji0f6z1hh4h00f00nn5qdsxxa-python3.6-pysrim-0.5.8
+/nix/store/90dphw34r4k0j8hdifrhj4gqsq4d7pw1-python2.7-pysrim-0.5.8
+/nix/store/asykibvji0f6z1hh4h00f00nn5qdsxxa-python3.6-pysrim-0.5.8
+```
