@@ -1,27 +1,19 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Wed, 08 Aug 2018 21:39:42 +0000
-Message-ID: <44657.rc208745034@nixpkgs.nixlore.dev>
-In-Reply-To: <44657.rc208727233@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev> <44657.rc208727233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lsyncd: 2.2.2 -> 2.2.3
+Date: Wed, 08 Aug 2018 21:40:09 +0000
+Message-ID: <44770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208745034
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44770
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-lz4/default.nix b/pkgs/development/python-modules/python-lz4/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "python-lz4";
-> +    repo = "${pname}";
-> +    rev = "v${version}";
-> +    sha256 = "1vjfplj37jcw1mf8l810dv76dx0raia3ylgyfy7sfsb3g17brjq6";
-> +  };
-> +
-> +  buildInputs = [ setuptools_scm pkgconfig ];
+lsyncd has been updated to 2.2.3 since last March. It introduced a problem with CMake not being able to find lua.
+That was fixed in this PR https://github.com/axkibe/lsyncd/pull/500, which has been merged, but not yet released to a stable version.
+That's why a patch was introduced in this PR.
 
-Thank you for showing `--option sandbox true` yes I can reproduce the issue.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44770
+base-commit: 2fdb6dc18c14eb235d4b09a79bdfc866f47b26a6
