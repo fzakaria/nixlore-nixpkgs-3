@@ -1,8 +1,8 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.jupyterlab 0.32.1 -> 0.33.7
-Date: Wed, 08 Aug 2018 01:51:58 +0000
-Message-ID: <44638.closed.1533693118@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 01:52:11 +0000
+Message-ID: <44638.reopened.1533693131@nixpkgs.nixlore.dev>
 In-Reply-To: <44638@nixpkgs.nixlore.dev>
 References: <44638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
