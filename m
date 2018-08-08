@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sratom: 0.6.0 -> 0.6.2
-Date: Wed, 08 Aug 2018 09:31:09 +0000
-Message-ID: <44695.c411345888@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 09:31:46 +0000
+Message-ID: <44695.c411346047@nixpkgs.nixlore.dev>
 In-Reply-To: <44695@nixpkgs.nixlore.dev>
 References: <44695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44695#issuecomment-411345888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44695#issuecomment-411346047
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44695&attempt_id=04399d3e-be6e-4b05-ab96-77f0313f8b22)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44695&attempt_id=109382c3-9b4a-44d3-82ac-98545f84eb69)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: sratom
+Attempted: sratom
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+Build commands will be stored in build/compile_commands.json
+'install' finished successfully (0.022s)
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/m7lkazi63kn3wqi8h2bvgxwz9qwvn5zb-sratom-0.6.2
+shrinking /nix/store/m7lkazi63kn3wqi8h2bvgxwz9qwvn5zb-sratom-0.6.2/lib/libsratom-0.so.0.6.2
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/m7lkazi63kn3wqi8h2bvgxwz9qwvn5zb-sratom-0.6.2/lib
+patching script interpreter paths in /nix/store/m7lkazi63kn3wqi8h2bvgxwz9qwvn5zb-sratom-0.6.2
+checking for references to /build in /nix/store/m7lkazi63kn3wqi8h2bvgxwz9qwvn5zb-sratom-0.6.2...
+/nix/store/m7lkazi63kn3wqi8h2bvgxwz9qwvn5zb-sratom-0.6.2
 ```
