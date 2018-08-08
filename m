@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos: initrd/luks: allow to reuse passphrases, cleanup
-Date: Wed, 08 Aug 2018 16:42:49 +0000
-Message-ID: <29441.c411473062@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 17:16:27 +0000
+Message-ID: <29441.c411483503@nixpkgs.nixlore.dev>
 In-Reply-To: <29441@nixpkgs.nixlore.dev>
 References: <29441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441#issuecomment-411473062
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441#issuecomment-411483503
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built, tested. It works.
+I confirm, built overnight on top of master and worked.
