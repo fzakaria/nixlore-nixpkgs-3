@@ -1,61 +1,75 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.pytest-timeout: refactor add python 2.7 compatibiliy
-Date: Wed, 08 Aug 2018 02:27:08 +0000
-Message-ID: <44657.patch.7e192a55e7f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.pytest-faulthandler: init at 1.5.0
+Date: Wed, 08 Aug 2018 02:27:09 +0000
+Message-ID: <44657.patch.5704642a3f8d@nixpkgs.nixlore.dev>
 In-Reply-To: <44657@nixpkgs.nixlore.dev>
 References: <44657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657/commits/7e192a55e7f1da45830bda0911128cad5e3f7804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657/commits/5704642a3f8dd29ef6e280de69171186ca327b6a
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In version 1.3.1 of `pytest-timeout` (latest) the setup.py file is not
-compatible with python 2.7 and 3+ due to how `open` is called. A patch
-has been added that can be removed once a fix and new relase is given.
+ - compatible with 2.7 and 3+
+ - all test pass.
 ---
- .../python-modules/pytest-timeout/default.nix       | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ .../pytest-faulthandler/default.nix           | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-faulthandler/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
-index 012226de0532..45e9a4b9e477 100644
---- a/pkgs/development/python-modules/pytest-timeout/default.nix
-+++ b/pkgs/development/python-modules/pytest-timeout/default.nix
-@@ -1,5 +1,6 @@
- { buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , lib
- , pexpect
- , pytest
-@@ -9,10 +10,20 @@ buildPythonPackage rec {
-   pname = "pytest-timeout";
-   version = "1.3.1";
+diff --git a/pkgs/development/python-modules/pytest-faulthandler/default.nix b/pkgs/development/python-modules/pytest-faulthandler/default.nix
+new file mode 100644
+index 000000000000..852de1fd49cd
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-faulthandler/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools_scm
++, pytest
++, pytest-mock
++, pythonOlder
++, faulthandler
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-faulthandler";
++  version = "1.5.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "bf8634c3fd6309ef786ec03b913a5366163fdb094ebcfdebc35626400d790e0d";
++  };
++
++  buildInputs = [ setuptools_scm pytest ];
++  checkInputs = [ pytest-mock ];
++  propagatedBuildInputs = lib.optional (pythonOlder "3.0") faulthandler;
++
++  checkPhase = ''
++    py.test
++  '';
++
++  meta = {
++    description = "Py.test plugin that activates the fault handler module for tests";
++    homepage = https://github.com/pytest-dev/pytest-faulthandler;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eb58f67c5970..267d283cbb90 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1885,6 +1885,8 @@ in {
  
-+  # remove after version 1.3.1
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-installation-27-3-with-encoding-issue.patch";
-+      url = "https://bitbucket.org/pytest-dev/pytest-timeout/commits/9de81d3fc57a71a36d418d4aa181c241a7c5350f/raw";
-+      sha256 = "0g081j6iyc9825f63ssmmi40rkcgk4p9vvhy9g0lqd0gc6xzwa2p";
-+    })
-+  ];
+   pytest-django = callPackage ../development/python-modules/pytest-django { };
+ 
++  pytest-faulthandler = callPackage ../development/python-modules/pytest-faulthandler { };
 +
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "4b261bec5782b603c98b4bb803484bc96bf1cdcb5480dae0999d21c7e0423a23";
-   };
-+
-   buildInputs = [ pytest ];
-   checkInputs = [ pytest pexpect ];
-   checkPhase = ''pytest -ra'';
-@@ -21,6 +32,6 @@ buildPythonPackage rec {
-     description = "py.test plugin to abort hanging tests";
-     homepage = https://bitbucket.org/pytest-dev/pytest-timeout/;
-     license = licenses.mit;
--    maintainers = with maintainers; [ makefu ];
-+    maintainers = with maintainers; [ makefu costrouc ];
-   };
- }
+   pytest-fixture-config = callPackage ../development/python-modules/pytest-fixture-config { };
+ 
+   pytest-forked = callPackage ../development/python-modules/pytest-forked { };
