@@ -1,81 +1,31 @@
-From: "Jonathan Mettes" <jonathan@jmettes.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncview: init at 2.1.8
-Date: Wed, 08 Aug 2018 23:38:10 +0000
-Message-ID: <44778.patch.a12a748d8c3f@nixpkgs.nixlore.dev>
-In-Reply-To: <44778@nixpkgs.nixlore.dev>
-References: <44778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.hangul: 1.5.0 -> 1.5.1
+Date: Wed, 08 Aug 2018 23:45:09 +0000
+Message-ID: <44771.c411589520@nixpkgs.nixlore.dev>
+In-Reply-To: <44771@nixpkgs.nixlore.dev>
+References: <44771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44778/commits/a12a748d8c3f3c223b4d045936fe64bfc5421581
-X-GitHub-Login: jmettes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44771#issuecomment-411589520
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix   |  5 +++++
- pkgs/tools/X11/ncview/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 3 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/X11/ncview/default.nix
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44771&attempt_id=b16c6ac3-22b9-46fc-a945-0e6f1106ea36)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8a5b2cede46f..01d2e3b62b7d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1842,6 +1842,11 @@
-     github = "jluttine";
-     name = "Jaakko Luttinen";
-   };
-+  jmettes = {
-+    email = "jonathan@jmettes.com";
-+    github = "jmettes";
-+    name = "Jonathan Mettes";
-+  };
-   Jo = {
-     email = "0x4A6F@shackspace.de";
-     name = "Joachim Ernst";
-diff --git a/pkgs/tools/X11/ncview/default.nix b/pkgs/tools/X11/ncview/default.nix
-new file mode 100644
-index 000000000000..e4ba08a6ff36
---- /dev/null
-+++ b/pkgs/tools/X11/ncview/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchurl
-+, netcdf, x11, xorg, udunits, expat
-+}:
-+
-+let
-+  pname = "ncview";
-+  version = "2.1.8";
-+
-+in stdenv.mkDerivation {
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    url    = "ftp://cirrus.ucsd.edu/pub/ncview/ncview-2.1.8.tar.gz";
-+    sha256 = "1gliziyxil2fcz85hj6z0jq33avrxdcjs74d500lhxwvgd8drfp8";
-+  };
-+
-+  buildInputs = [ netcdf x11 xorg.libXaw udunits expat ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Visual browser for netCDF format files";
-+    homepage    = "http://meteora.ucsd.edu/~pierce/ncview_home_page.html";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ jmettes ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1340020d5b9c..dc8a82f5cd50 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17648,6 +17648,8 @@ with pkgs;
- 
-   ncdc = callPackage ../applications/networking/p2p/ncdc { };
- 
-+  ncview = callPackage ../tools/X11/ncview { } ;
-+
-   ne = callPackage ../applications/editors/ne { };
- 
-   nedit = callPackage ../applications/editors/nedit { };
+Attempted: ibus-engines.hangul
+
+Partial log (click to expand)
+```
+-- Performing Test CXX_SUPPORTS_WERROR_DATE_TIME - Success
+-- Performing Test CXX_SUPPORTS_WERROR_UNGUARDED_AVAILABILITY_NEW
+-- Performing Test CXX_SUPPORTS_WERROR_UNGUARDED_AVAILABILITY_NEW - Failed
+building of '/nix/store/nzxz2hn6ssvanp1v6ayprfbprlvx1sf3-rustc-1.27.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/746np0zvbhpa2sr6vkkkpnwsgb9dxdga-cargo-1.27.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/q28r339dz25l1mmw8rfbkz1ldcczwzmj-librsvg-2.42.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/y3j81m2w0m8ziyz6c0an81icgrxfxh31-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/6a6ziwhs1mpmqc3v4wijrxrjzyksnjh6-ibus-1.5.17.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/nkzxc9sx2cbhwhvqxcwyqpdrjkphaq2f-ibus-hangul-1.5.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/nkzxc9sx2cbhwhvqxcwyqpdrjkphaq2f-ibus-hangul-1.5.1.drv' failed
+```
