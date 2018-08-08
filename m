@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupdate: 10 -> 12
-Date: Wed, 08 Aug 2018 11:57:47 +0000
-Message-ID: <44710.c411380426@nixpkgs.nixlore.dev>
-In-Reply-To: <44710@nixpkgs.nixlore.dev>
-References: <44710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polygraph: 4.11.0 -> 4.12.0
+Date: Wed, 08 Aug 2018 11:57:59 +0000
+Message-ID: <44712.c411380466@nixpkgs.nixlore.dev>
+In-Reply-To: <44712@nixpkgs.nixlore.dev>
+References: <44712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44710#issuecomment-411380426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44712#issuecomment-411380466
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44710&attempt_id=bd5b741c-7f81-42db-8b6c-7899c2468ca3)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44712&attempt_id=801ba22b-a427-4526-b18a-0c3836220b07)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: fwupdate
+The following builds were skipped because they don't evaluate on x86_64-darwin: polygraph
 
 Partial log (click to expand)
 ```
