@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: 2.11.0 -> 2.12.0
-Date: Wed, 08 Aug 2018 19:44:41 +0000
-Message-ID: <44741.c411528710@nixpkgs.nixlore.dev>
-In-Reply-To: <44741@nixpkgs.nixlore.dev>
-References: <44741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdp: 1.0.12 -> 1.0.13
+Date: Wed, 08 Aug 2018 19:46:39 +0000
+Message-ID: <44747.c411529284@nixpkgs.nixlore.dev>
+In-Reply-To: <44747@nixpkgs.nixlore.dev>
+References: <44747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44741#issuecomment-411528710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44747#issuecomment-411529284
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44741&attempt_id=b8299659-a5d4-4d92-9c5b-f5d3aca2e34d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44747&attempt_id=76352207-3763-4eec-94ac-a48f88fb80e1)
 
-Attempted: mbedtls
+Attempted: mdp
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/bin/crypt_and_hash
-shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/bin/aescrypt2
-shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/lib/libmbedcrypto.so.2.12.0
-shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/lib/libmbedx509.so.2.12.0
-shrinking /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/lib/libmbedtls.so.2.12.0
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/lib  /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0/bin
-patching script interpreter paths in /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0
-checking for references to /build in /nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0...
-/nix/store/b9hb5skcb3yh437l1mhaaxc7x8rqwfkm-mbedtls-2.12.0
+install -m 644 mdp.1 /nix/store/8z8hgiwnavd342x3gy86vmr2q074lxmd-mdp-1.0.13/share/man/man1/mdp.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8z8hgiwnavd342x3gy86vmr2q074lxmd-mdp-1.0.13
+shrinking /nix/store/8z8hgiwnavd342x3gy86vmr2q074lxmd-mdp-1.0.13/bin/mdp
+gzipping man pages under /nix/store/8z8hgiwnavd342x3gy86vmr2q074lxmd-mdp-1.0.13/share/man/
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8z8hgiwnavd342x3gy86vmr2q074lxmd-mdp-1.0.13/bin
+patching script interpreter paths in /nix/store/8z8hgiwnavd342x3gy86vmr2q074lxmd-mdp-1.0.13
+checking for references to /build in /nix/store/8z8hgiwnavd342x3gy86vmr2q074lxmd-mdp-1.0.13...
+/nix/store/8z8hgiwnavd342x3gy86vmr2q074lxmd-mdp-1.0.13
 ```
