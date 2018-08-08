@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsixel: 1.8.1 -> 1.8.2
-Date: Wed, 08 Aug 2018 20:56:49 +0000
-Message-ID: <44758.c411549643@nixpkgs.nixlore.dev>
-In-Reply-To: <44758@nixpkgs.nixlore.dev>
-References: <44758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysrim: init at 0.5.8
+Date: Wed, 08 Aug 2018 20:58:38 +0000
+Message-ID: <44756.c411550161@nixpkgs.nixlore.dev>
+In-Reply-To: <44756@nixpkgs.nixlore.dev>
+References: <44756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44758#issuecomment-411549643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44756#issuecomment-411550161
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44758&attempt_id=1f04c2e9-66ee-431e-9b20-954d6225a34c)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44756&attempt_id=71483237-f55b-491c-96bd-357069d4172b)
 
-Attempted: libsixel
+Attempted: python2.pkgs.pysrim, python3.pkgs.pysrim
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2/bin/sixel2png
-shrinking /nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2/bin/img2sixel
-shrinking /nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2/lib/libsixel.so.1.0.6
-/nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2
-gzipping man pages under /nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2/share/man/
-strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2/lib  /nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2/bin
-patching script interpreter paths in /nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2
-/nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2/bin/libsixel-config: interpreter directive changed from "/bin/sh" to "/nix/store/dkh7l9a4sx7zqh8riqbj3z21sz25p8xy-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/mdna7m8vhir1cdv6lq8hvyvra9ipvlf1-libsixel-1.8.2...
+    return self.obtain(req, installer)
+  File "/nix/store/vb2s9qiv4l9gr2q152sn6kfy30gx10kx-python3.6-bootstrapped-pip-18.0/lib/python3.6/site-packages/pkg_resources/__init__.py", line 1068, in obtain
+    return installer(requirement)
+  File "/nix/store/vb2s9qiv4l9gr2q152sn6kfy30gx10kx-python3.6-bootstrapped-pip-18.0/lib/python3.6/site-packages/setuptools/dist.py", line 581, in fetch_build_egg
+    return cmd.easy_install(req)
+  File "/nix/store/vb2s9qiv4l9gr2q152sn6kfy30gx10kx-python3.6-bootstrapped-pip-18.0/lib/python3.6/site-packages/setuptools/command/easy_install.py", line 670, in easy_install
+    raise DistutilsError(msg)
+distutils.errors.DistutilsError: Could not find suitable distribution for Requirement.parse('pytest-runner')
+builder for '/nix/store/jirxxs8w5df0c5239zlxzpns5jw5g0dr-python3.6-pysrim-0.5.8.drv' failed with exit code 1
+error: build of '/nix/store/g8dxa982laklbaw7rxi62paqizhhnril-python2.7-pysrim-0.5.8.drv', '/nix/store/jirxxs8w5df0c5239zlxzpns5jw5g0dr-python3.6-pysrim-0.5.8.drv' failed
 ```
