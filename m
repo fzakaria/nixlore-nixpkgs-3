@@ -1,15 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx module: listen directive
-Date: Wed, 08 Aug 2018 07:11:52 +0000
-Message-ID: <44623.c411309482@nixpkgs.nixlore.dev>
-In-Reply-To: <44623@nixpkgs.nixlore.dev>
-References: <44623@nixpkgs.nixlore.dev>
+Subject: Re: Package request: scuttlebot
+Date: Wed, 08 Aug 2018 07:12:12 +0000
+Message-ID: <44647.c411309552@nixpkgs.nixlore.dev>
+In-Reply-To: <44647@nixpkgs.nixlore.dev>
+References: <44647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44623#issuecomment-411309482
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44647#issuecomment-411309552
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I think they mean the same. In fact `listen *:443` has the advantage of it being documented.
+see #43661
