@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-media: 1.20.1 -> 1.21.0
-Date: Wed, 08 Aug 2018 19:36:18 +0000
-Message-ID: <44745.c411526220@nixpkgs.nixlore.dev>
-In-Reply-To: <44745@nixpkgs.nixlore.dev>
-References: <44745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: enable working, fix fixable, disable broken tests
+Date: Wed, 08 Aug 2018 19:37:26 +0000
+Message-ID: <44739.c411526534@nixpkgs.nixlore.dev>
+In-Reply-To: <44739@nixpkgs.nixlore.dev>
+References: <44739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44745#issuecomment-411526220
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739#issuecomment-411526534
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44745&attempt_id=a0914bda-0def-490d-ad6b-510ad6c517ec)
+@7c6f434c
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mate.mate-media
+Ok. Thanks! (I have ~100 patches more if this, though. =/)
 
-Partial log (click to expand)
-```
+@volth
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+These changes are for stdenv built with `config.doCheckByDefault = true` set. Which is not recommended ATM as A LOT of stuff will fail to build. In ~5-10 more PRs on the topic it should become usable by the general public. :)
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+@matthewbauer
 
+> Do you know what commands are needed from procps?
 
-```
+No, I didn't investigate. Does it make a difference? `procps` is `unixtools` on non-linux already anyway.
