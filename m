@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtkeychain: 0.8.0 -> 0.9.0
-Date: Wed, 08 Aug 2018 21:24:13 +0000
-Message-ID: <44703.c411557299@nixpkgs.nixlore.dev>
-In-Reply-To: <44703@nixpkgs.nixlore.dev>
-References: <44703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: 1.7.2 -> 1.7.4
+Date: Wed, 08 Aug 2018 21:24:20 +0000
+Message-ID: <44732.c411557333@nixpkgs.nixlore.dev>
+In-Reply-To: <44732@nixpkgs.nixlore.dev>
+References: <44732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44703#issuecomment-411557299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44732#issuecomment-411557333
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44703&attempt_id=13a51062-0b41-4b87-8190-534c92aac08c)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44732&attempt_id=da38a3e3-31b2-4544-ab75-b3a524d64813)
 
-Attempted: libsForQt5.qtkeychain
+The following builds were skipped because they don't evaluate on x86_64-darwin: opendht
 
 Partial log (click to expand)
 ```
-/nix/store/524y36gbnj99r1awx8iqb74hmmgkhq56-qtkeychain-qt5-0.9.0/lib/libqt5keychain.0.9.0.dylib: fixing dylib
-/nix/store/524y36gbnj99r1awx8iqb74hmmgkhq56-qtkeychain-qt5-0.9.0/lib/libqt5keychain.0.9.0.dylib: fixing dylib
-/nix/store/524y36gbnj99r1awx8iqb74hmmgkhq56-qtkeychain-qt5-0.9.0/lib/libqt5keychain.0.9.0.dylib: fixing dylib
-/nix/store/524y36gbnj99r1awx8iqb74hmmgkhq56-qtkeychain-qt5-0.9.0/lib/libqt5keychain.0.9.0.dylib: fixing dylib
-/nix/store/524y36gbnj99r1awx8iqb74hmmgkhq56-qtkeychain-qt5-0.9.0/lib/libqt5keychain.0.9.0.dylib: fixing dylib
-/nix/store/524y36gbnj99r1awx8iqb74hmmgkhq56-qtkeychain-qt5-0.9.0/lib/libqt5keychain.0.9.0.dylib: fixing dylib
-/nix/store/524y36gbnj99r1awx8iqb74hmmgkhq56-qtkeychain-qt5-0.9.0/lib/libqt5keychain.0.9.0.dylib: fixing dylib
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/524y36gbnj99r1awx8iqb74hmmgkhq56-qtkeychain-qt5-0.9.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
