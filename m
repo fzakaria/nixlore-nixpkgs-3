@@ -1,33 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: 0.9.1 -> 0.9.2
-Date: Wed, 08 Aug 2018 09:04:28 +0000
-Message-ID: <44692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: 0.9.1 -> 0.9.2
+Date: Wed, 08 Aug 2018 09:04:29 +0000
+Message-ID: <44692.patch.823374dbab55@nixpkgs.nixlore.dev>
+In-Reply-To: <44692@nixpkgs.nixlore.dev>
+References: <44692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44692/commits/823374dbab55c0fcd525fb8113a79dbaa8a3cd1c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/restic/restic/releases/tag/v0.9.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/restic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44692
-base-commit: 90e72bb7697e19e215ecb845e43c03705ea1a20c
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index a7f90b3b3037..feb7b4802630 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "restic-${version}";
+-  version = "0.9.1";
++  version = "0.9.2";
+ 
+   goPackagePath = "github.com/restic/restic";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "restic";
+     repo = "restic";
+     rev = "v${version}";
+-    sha256 = "116dc86fjmflmk0n2nywvv2f6z1jig3czqxz0cx0z77n8rmj9npv";
++    sha256 = "0kl8yk636i3y7f2kd43pydjh4pv7hhq09p5k54jlysnrbf2kjb4h";
+   };
+ 
+   buildPhase = ''
