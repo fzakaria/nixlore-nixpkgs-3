@@ -1,27 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Wed, 08 Aug 2018 20:23:09 +0000
-Message-ID: <44657.rc208722417@nixpkgs.nixlore.dev>
-In-Reply-To: <44657.patch.3a56e314b85a@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev> <44657.patch.3a56e314b85a@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 20:23:23 +0000
+Message-ID: <44657.c411539813@nixpkgs.nixlore.dev>
+In-Reply-To: <44657@nixpkgs.nixlore.dev>
+References: <44657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208722417
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#issuecomment-411539813
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-lz4/default.nix b/pkgs/development/python-modules/python-lz4/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    repo = "${pname}";
-> +    rev = "v${version}";
-> +    sha256 = "1vjfplj37jcw1mf8l810dv76dx0raia3ylgyfy7sfsb3g17brjq6";
-> +  };
-> +
-> +  buildInputs = [ setuptools_scm pkgconfig ];
-> +  checkInputs = [ pytest psutil ];
-> +  propagatedBuildInputs = [] ++ lib.optional (pythonOlder "3.0") future;
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44657&attempt_id=7a39afed-e48f-4a7d-8498-5286c0a1de1a)
 
-`propagatedBuildInputs = lib.optionals (!isPy3k) future;`
+The following builds were skipped because they don't evaluate on x86_64-linux: python2.pkgs.pytest-timeout, python3.pkgs.pytest-timeout, python2.pkgs.pytest-faulthandler, python3.pkgs.pytest-faulthandler
+
+Partial log (click to expand)
+```
+Can't start up: not enough memory
+
+Cannot nix-instantiate `python2.pkgs.pytest-faulthandler' because:
+GC Warning: Failed to expand heap by 10737418240 bytes
+Can't start up: not enough memory
+
+Cannot nix-instantiate `python3.pkgs.pytest-faulthandler' because:
+GC Warning: Failed to expand heap by 10737418240 bytes
+Can't start up: not enough memory
+
+```
