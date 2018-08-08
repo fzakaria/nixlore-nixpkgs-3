@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-desktop-portal: 0.11 -> 0.99
-Date: Wed, 08 Aug 2018 10:54:12 +0000
-Message-ID: <44663.c411366663@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 10:54:18 +0000
+Message-ID: <44663.merged.1533725658@nixpkgs.nixlore.dev>
 In-Reply-To: <44663@nixpkgs.nixlore.dev>
 References: <44663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44663#issuecomment-411366663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44663
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test passes locally.
+Merged into master as d0f6e59c746375e8b5f1f0918c1e567d292ba0da.
