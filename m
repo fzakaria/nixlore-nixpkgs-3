@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: 1.2.30.1 -> 1.2.31.2
-Date: Wed, 08 Aug 2018 09:31:53 +0000
-Message-ID: <44694.c411346076@nixpkgs.nixlore.dev>
-In-Reply-To: <44694@nixpkgs.nixlore.dev>
-References: <44694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.tiddlywiki: init at 5.1.17
+Date: Wed, 08 Aug 2018 09:40:42 +0000
+Message-ID: <44699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44694#issuecomment-411346076
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44699
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44694&attempt_id=4e7c1c09-f316-4b70-ba7d-70c8e7aca3b8)
+###### Motivation for this change
 
-Attempted: remmina
+Not present in Nixpkgs. Well known, mature application.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/yhlk62i0ilcymv4w3n4yf9jb75wz9aja-libnice-0.1.14/bin/stund
-shrinking /nix/store/yhlk62i0ilcymv4w3n4yf9jb75wz9aja-libnice-0.1.14/bin/stunbdc
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yhlk62i0ilcymv4w3n4yf9jb75wz9aja-libnice-0.1.14/lib  /nix/store/yhlk62i0ilcymv4w3n4yf9jb75wz9aja-libnice-0.1.14/bin
-patching script interpreter paths in /nix/store/yhlk62i0ilcymv4w3n4yf9jb75wz9aja-libnice-0.1.14
-checking for references to /build in /nix/store/yhlk62i0ilcymv4w3n4yf9jb75wz9aja-libnice-0.1.14...
-cannot build derivation '/nix/store/y54vxm03q84kjpxpk2k0mc6ch6dv5ih7-gst-plugins-bad-1.14.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/mcmp1crngycvg9z0452hmp5g1p66hyr7-webkitgtk-2.20.3.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/94mvcdz59qp9vbdlhgr9hw6cggpkania-remmina-1.2.31.2.drv': 4 dependencies couldn't be built
-error: build of '/nix/store/94mvcdz59qp9vbdlhgr9hw6cggpkania-remmina-1.2.31.2.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44699
+base-commit: 6342ab656cc26526961622d3dd88100138b93fbb
