@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: enable working, fix fixable, disable broken tests
-Date: Wed, 08 Aug 2018 18:02:59 +0000
-Message-ID: <44739.r144539658@nixpkgs.nixlore.dev>
-In-Reply-To: <44739@nixpkgs.nixlore.dev>
-References: <44739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: 1.7.2 -> 1.7.4
+Date: Wed, 08 Aug 2018 18:03:00 +0000
+Message-ID: <44732.c411498164@nixpkgs.nixlore.dev>
+In-Reply-To: <44732@nixpkgs.nixlore.dev>
+References: <44732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739#pullrequestreview-144539658
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44732#issuecomment-411498164
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I want to wait a bit in case there is some feedback… please ping me in a few days if nobody reacts.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+@GrahamcOfBorg eval
