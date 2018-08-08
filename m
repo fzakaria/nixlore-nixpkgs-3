@@ -1,25 +1,31 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Wed, 08 Aug 2018 20:45:30 +0000
-Message-ID: <44657.rc208729635@nixpkgs.nixlore.dev>
-In-Reply-To: <44657.rc208721554@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev> <44657.rc208721554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: enable working, fix fixable, disable broken tests
+Date: Wed, 08 Aug 2018 20:46:46 +0000
+Message-ID: <44739.c411546598@nixpkgs.nixlore.dev>
+In-Reply-To: <44739@nixpkgs.nixlore.dev>
+References: <44739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208729635
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44739#issuecomment-411546598
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
-> @@ -9,10 +9,16 @@ buildPythonPackage rec {
->    pname = "pytest-timeout";
->    version = "1.3.1";
->  
-> +  # remove patch after version 1.3.1
-> +  # assuming they fix installation on python 2.7 and 3.6
-> +  # they have encoding issue
-> +  patches = [ ./0001-open-encoding.patch ];
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44739&attempt_id=3cd86130-16b4-4efe-9d24-1e543ac97f4d)
 
-Turns out that I was not including `io` in `open` yes that patch works I will add this. Very cool to see that you can do patches with urls. Thanks!
+Attempted: flex, jdupes, libbytesize, libndctl, pango, pmount, qt5.qtwebkit, texinfo, volume_key
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev
+strip is /nix/store/mfb9sfjif6nzka0p3mzs442xcx4338jx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev/lib
+patching script interpreter paths in /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev
+checking for references to /build in /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev...
+postPatchMkspecs
+Moving /nix/store/gsz2bbsvwdzmgwmjacdm8wicbfp19n80-qtwebkit-5.212-alpha-01-26-2018/mkspecs to /nix/store/mha0f4x87dw9h872a2xsgm6c0sca7j9y-qtwebkit-5.212-alpha-01-26-2018-dev/mkspecs
+rmdir: failed to remove '/nix/store/gsz2bbsvwdzmgwmjacdm8wicbfp19n80-qtwebkit-5.212-alpha-01-26-2018': Directory not empty
+postPatchMkspecs
+error: build of '/nix/store/2mkyah5d0jjggpkgw5in7gws5is1k1ka-libndctl-61.2.drv', '/nix/store/p2c8h3hzxklzci2a9wz61l7agbk98rjr-pmount-0.9.23.drv', '/nix/store/vmvd10s1fz2hi99rsaxy8z6dk8pg4jdl-volume_key-0.3.11.drv' failed
+```
