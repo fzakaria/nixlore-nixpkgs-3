@@ -1,34 +1,36 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireguard-tools: 0.0.20180708 -> 0.0.20180802
-Date: Wed, 08 Aug 2018 21:05:40 +0000
-Message-ID: <44763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireguard-tools: 0.0.20180708 -> 0.0.20180802
+Date: Wed, 08 Aug 2018 21:05:41 +0000
+Message-ID: <44763.patch.894b030d455e@nixpkgs.nixlore.dev>
+In-Reply-To: <44763@nixpkgs.nixlore.dev>
+References: <44763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44763/commits/894b030d455e9586f60c56a8206c1eef3a32e086
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Simple version bump.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44763
-base-commit: c51043a1bde80d94cded6814995f2e05947f0909
+diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+index 24a19b8de9db..d2b124bf1a18 100644
+--- a/pkgs/tools/networking/wireguard-tools/default.nix
++++ b/pkgs/tools/networking/wireguard-tools/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "wireguard-tools-${version}";
+-  version = "0.0.20180708";
++  version = "0.0.20180802";
+ 
+   src = fetchzip {
+     url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "04c3vynr7rfmnnw7gccbap9xcfi89ma09lq66c4bzjzxny1n2wdz";
++    sha256 = "1bz9hk3h57r160hxzwa942xkczhgrpwni9sr7gswrkfv3n0as3fa";
+   };
+ 
+   sourceRoot = "source/src/tools";
