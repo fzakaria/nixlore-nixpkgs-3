@@ -1,27 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {cc,bintools}-wrapper, ghc, libgcc: Define wrapper env vars as full paths
-Date: Wed, 08 Aug 2018 22:04:10 +0000
-Message-ID: <44767.rc208750974@nixpkgs.nixlore.dev>
-In-Reply-To: <44767.rc208749889@nixpkgs.nixlore.dev>
-References: <44767@nixpkgs.nixlore.dev> <44767.rc208749889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbredir: 0.7.1 -> 0.8.0
+Date: Wed, 08 Aug 2018 22:04:24 +0000
+Message-ID: <44670.c411567877@nixpkgs.nixlore.dev>
+In-Reply-To: <44670@nixpkgs.nixlore.dev>
+References: <44670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44767#discussion_r208750974
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44670#issuecomment-411567877
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-> @@ -134,16 +134,16 @@ stdenv.mkDerivation rec {
-> [...]
->      # GHC is a bit confused on its cross terminology, as these would normally be
->      # the *host* tools.
-> -    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
-> -    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
-> +    export CC="$CC_FOR_TARGET"
-> +    export CXX="$CXX_FOR_TARGET"
->      # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
->      export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${stdenv.lib.optionalString targetPlatform.isAarch32 ".gold"}"
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44670&attempt_id=05ab1d0b-840b-47fb-b29f-eb51f58ba36b)
 
-Because we are forcing gold to be used
+Attempted: spice-gtk
+
+Partial log (click to expand)
+```
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p8mmhxrhsb9c1k9ymcww4ik92sfvmg0z-spice-gtk-0.34/lib  /nix/store/p8mmhxrhsb9c1k9ymcww4ik92sfvmg0z-spice-gtk-0.34/bin
+patching script interpreter paths in /nix/store/p8mmhxrhsb9c1k9ymcww4ik92sfvmg0z-spice-gtk-0.34
+checking for references to /build in /nix/store/p8mmhxrhsb9c1k9ymcww4ik92sfvmg0z-spice-gtk-0.34...
+shrinking RPATHs of ELF executables and libraries in /nix/store/k3g3n2sqnvd5w58ss6qfmrwp2l6iaqik-spice-gtk-0.34-dev
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/k3g3n2sqnvd5w58ss6qfmrwp2l6iaqik-spice-gtk-0.34-dev/lib
+patching script interpreter paths in /nix/store/k3g3n2sqnvd5w58ss6qfmrwp2l6iaqik-spice-gtk-0.34-dev
+checking for references to /build in /nix/store/k3g3n2sqnvd5w58ss6qfmrwp2l6iaqik-spice-gtk-0.34-dev...
+/nix/store/p8mmhxrhsb9c1k9ymcww4ik92sfvmg0z-spice-gtk-0.34
+```
