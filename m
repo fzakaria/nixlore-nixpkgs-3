@@ -1,66 +1,74 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/41] gnome2.gnome-settings-daemon: drop
-Date: Wed, 08 Aug 2018 08:45:19 +0000
-Message-ID: <44689.patch.d293fca58a8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/41] xmonad_log_applet_gnome2: drop
+Date: Wed, 08 Aug 2018 08:45:20 +0000
+Message-ID: <44689.patch.200434a695c7@nixpkgs.nixlore.dev>
 In-Reply-To: <44689@nixpkgs.nixlore.dev>
 References: <44689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/d293fca58a8f01836758af04406ec1ff0a6d9ec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44689/commits/200434a695c7f9608330713caad45e23465946b2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-2/default.nix             |  3 ---
- .../desktop/gnome-settings-daemon/default.nix | 19 -------------------
- 2 files changed, 22 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-2/desktop/gnome-settings-daemon/default.nix
+ .../window-managers/xmonad/log-applet/default.nix     |  5 ++---
+ pkgs/top-level/all-packages.nix                       | 11 -----------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index e85be7587182..56e9c33c0d1d 100644
---- a/pkgs/desktops/gnome-2/default.nix
-+++ b/pkgs/desktops/gnome-2/default.nix
-@@ -12,7 +12,6 @@ let overridden = set // overrides; set = with overridden; {
-   gnome_common = gnome-common;
-   gnome_keyring = gnome-keyring;
-   gnome_desktop = gnome-desktop;
--  gnome_settings_daemon = gnome-settings-daemon;
-   inherit rarian;
+diff --git a/pkgs/applications/window-managers/xmonad/log-applet/default.nix b/pkgs/applications/window-managers/xmonad/log-applet/default.nix
+index f2acf03958b6..94c23e8a6824 100644
+--- a/pkgs/applications/window-managers/xmonad/log-applet/default.nix
++++ b/pkgs/applications/window-managers/xmonad/log-applet/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, glib, dbus-glib
+ , desktopSupport
+-, gtk2, gnome2_panel, GConf2
++, gtk2
+ , libxfce4util, xfce4-panel
+ }:
  
- #### PLATFORM
-@@ -103,8 +102,6 @@ let overridden = set // overrides; set = with overridden; {
+-assert desktopSupport == "gnome2" || desktopSupport == "gnome3" || desktopSupport == "xfce4";
++assert desktopSupport == "gnome3" || desktopSupport == "xfce4";
  
-   gnome_panel = callPackage ./desktop/gnome-panel { };
+ stdenv.mkDerivation rec {
+   version = "2.1.0";
+@@ -20,7 +20,6 @@ stdenv.mkDerivation rec {
  
--  gnome-settings-daemon = callPackage ./desktop/gnome-settings-daemon { };
--
-   gtksourceview = callPackage ./desktop/gtksourceview { };
+   buildInputs =  with stdenv.lib;
+                  [ glib dbus-glib ]
+-              ++ optionals (desktopSupport == "gnome2") [ gtk2 gnome2_panel GConf2 ]
+               # TODO: no idea where to find libpanelapplet-4.0
+               ++ optionals (desktopSupport == "gnome3") [ ]
+               ++ optionals (desktopSupport == "xfce4") [ gtk2 libxfce4util xfce4-panel ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0af63a048656..ea1b022b95eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19283,25 +19283,14 @@ with pkgs;
+     packages = self: [];
+   };
  
-   gnome_icon_theme = callPackage ./desktop/gnome-icon-theme { };
-diff --git a/pkgs/desktops/gnome-2/desktop/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-2/desktop/gnome-settings-daemon/default.nix
-deleted file mode 100644
-index 9712ce64841f..000000000000
---- a/pkgs/desktops/gnome-2/desktop/gnome-settings-daemon/default.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, dbus-glib, libxklavier, gtk
--, intltool, GConf, gnome-desktop, libglade, libgnomekbd, polkit, libpulseaudio
--, libSM }:
--
--stdenv.mkDerivation {
--  name = "gnome-settings-daemon-2.32.1";
--
--  src = fetchurl {
--    url = mirror://gnome/sources/gnome-settings-daemon/2.32/gnome-settings-daemon-2.32.1.tar.bz2;
--    sha256 = "11jyn10w2p2a76pjrkd0pjl1w406df821p053awklvmdqgzb6x00";
+-  xmonad_log_applet_gnome2 = xmonad_log_applet.override {
+-    desktopSupport = "gnome2";
+-    inherit (xfce) libxfce4util xfce4-panel;
+-    gnome2_panel = gnome2.gnome_panel;
+-    GConf2 = gnome2.GConf;
 -  };
 -
--  buildInputs =
--    [ dbus-glib libxklavier gtk GConf gnome-desktop libglade libgnomekbd polkit
--      libpulseaudio libSM
--    ];
--
--  nativeBuildInputs = [ pkgconfig intltool ];
--}
+   xmonad_log_applet = callPackage ../applications/window-managers/xmonad/log-applet {
+     desktopSupport = "gnome3";
+     inherit (xfce) libxfce4util xfce4-panel;
+-    gnome2_panel = gnome2.gnome_panel;
+-    GConf2 = gnome2.GConf;
+   };
+ 
+   xmonad_log_applet_xfce = xmonad_log_applet.override {
+     desktopSupport = "xfce4";
+     inherit (xfce) libxfce4util xfce4-panel;
+-    gnome2_panel = gnome2.gnome_panel;
+-    GConf2 = gnome2.GConf;
+   };
+ 
+   xmpp-client = callPackage ../applications/networking/instant-messengers/xmpp-client { };
