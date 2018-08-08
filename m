@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpc-qt: 18.03 -> 18.08
-Date: Wed, 08 Aug 2018 21:31:40 +0000
-Message-ID: <44746.c411559234@nixpkgs.nixlore.dev>
+Date: Wed, 08 Aug 2018 21:32:08 +0000
+Message-ID: <44746.c411559347@nixpkgs.nixlore.dev>
 In-Reply-To: <44746@nixpkgs.nixlore.dev>
 References: <44746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44746#issuecomment-411559234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44746#issuecomment-411559347
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44746&attempt_id=aabffde4-5670-431f-b8b3-f3b9ba299e28)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44746&attempt_id=5aad8481-b968-4181-a967-92ea5de364b5)
 
 Attempted: mpc-qt
 
 Partial log (click to expand)
 ```
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xyc0f4xi7ahvph9yxkxxmcc3ycv5c7as-dconf-0.28.0-dev/lib
-patching script interpreter paths in /nix/store/xyc0f4xi7ahvph9yxkxxmcc3ycv5c7as-dconf-0.28.0-dev
-checking for references to /build in /nix/store/xyc0f4xi7ahvph9yxkxxmcc3ycv5c7as-dconf-0.28.0-dev...
-cannot build derivation '/nix/store/qwrv9gdzbs2mmi3rzzyh02wpsxlsdl3j-qtbase-5.11.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pyk687ndfz5m7483n58wz1k1lsih0r21-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/1fdhzvm1188f2sckjhwwiw6kiwm3ppi7-qttools-5.11.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/hp03vzqlrmav340l4bhw0a59cq40qvbq-qtx11extras-5.11.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/wj0jx2gp3h6jgp6i18rv6cia7qqhvkky-mpc-qt-18.08.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/wj0jx2gp3h6jgp6i18rv6cia7qqhvkky-mpc-qt-18.08.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/a64wgmsy1wxm9sk54ajl20bk8ginrfly-mpc-qt-18.08
+shrinking /nix/store/a64wgmsy1wxm9sk54ajl20bk8ginrfly-mpc-qt-18.08/bin/mpc-qt
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a64wgmsy1wxm9sk54ajl20bk8ginrfly-mpc-qt-18.08/bin
+patching script interpreter paths in /nix/store/a64wgmsy1wxm9sk54ajl20bk8ginrfly-mpc-qt-18.08
+checking for references to /build in /nix/store/a64wgmsy1wxm9sk54ajl20bk8ginrfly-mpc-qt-18.08...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/a64wgmsy1wxm9sk54ajl20bk8ginrfly-mpc-qt-18.08
 ```
