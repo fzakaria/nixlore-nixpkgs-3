@@ -1,24 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] redshift/geoclue/localtime: progress in fixing agent confusion
-Date: Thu, 09 Aug 2018 16:08:07 +0000
-Message-ID: <44820.rc208989515@nixpkgs.nixlore.dev>
-In-Reply-To: <44820.rc208985135@nixpkgs.nixlore.dev>
-References: <44820@nixpkgs.nixlore.dev> <44820.rc208985135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fribidi: 1.0.4 -> 1.0.5
+Date: Thu, 09 Aug 2018 16:13:04 +0000
+Message-ID: <44782.c411812871@nixpkgs.nixlore.dev>
+In-Reply-To: <44782@nixpkgs.nixlore.dev>
+References: <44782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820#discussion_r208989515
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44782#issuecomment-411812871
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/geoclue/default.nix b/pkgs/development/libraries/geoclue/default.nix
-> @@ -1,24 +1,29 @@
->  { fetchurl, stdenv, intltool, pkgconfig, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, json-glib, libsoup, libnotify, gdk_pixbuf
->  , modemmanager, avahi, glib-networking, wrapGAppsHook, gobjectIntrospection
-> -, withDemoAgent ? false
-> +# doc build currently seems to be broken
-> +, enableDocs ? false
-> +, withDemoAgent ? true
-
-Okay, fine with me.
+changelog: https://github.com/fribidi/fribidi/releases
