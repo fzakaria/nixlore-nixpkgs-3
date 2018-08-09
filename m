@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: patch wrong st-0.7 terminfo
-Date: Thu, 09 Aug 2018 08:57:31 +0000
-Message-ID: <44811.c411687652@nixpkgs.nixlore.dev>
-In-Reply-To: <44811@nixpkgs.nixlore.dev>
-References: <44811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase-gui: 2.3.0 -> 2.5.0
+Date: Thu, 09 Aug 2018 09:00:31 +0000
+Message-ID: <44705.merged.1533805231@nixpkgs.nixlore.dev>
+In-Reply-To: <44705@nixpkgs.nixlore.dev>
+References: <44705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44811#issuecomment-411687652
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44705
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Then please leave a short comment that the patch can be removed with the next upgrade.
+Merged into master as ca79107a7951b3fb7512ffd4639aea0056593b7e.
