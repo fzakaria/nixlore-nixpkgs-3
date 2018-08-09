@@ -1,37 +1,22 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yi: fix build
-Date: Thu, 09 Aug 2018 18:21:03 +0000
-Message-ID: <44830.patch.7f12361e62b6@nixpkgs.nixlore.dev>
-In-Reply-To: <44830@nixpkgs.nixlore.dev>
-References: <44830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre: fetch from HTTPS instead of FTP
+Date: Thu, 09 Aug 2018 18:21:06 +0000
+Message-ID: <44828.c411850945@nixpkgs.nixlore.dev>
+In-Reply-To: <44828@nixpkgs.nixlore.dev>
+References: <44828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44830/commits/7f12361e62b6d3905373e0800686068a8c322b38
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44828#issuecomment-411850945
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44828&attempt_id=e5fda21e-cbe2-402a-87c1-bab30493c27c)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5adef91f420a..f29b83c8ff92 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1114,10 +1114,13 @@ self: super: {
-   # needed because of testing-feat >=0.4.0.2 && <1.1
-   language-ecmascript = doJailbreak super.language-ecmascript;
- 
--  # sexpr is old, broken and has no issue-tracker. Let's fix it the best we can. 
-+  # sexpr is old, broken and has no issue-tracker. Let's fix it the best we can.
-   sexpr =
-     appendPatch (overrideCabal super.sexpr (drv: {
-       isExecutable = false;
-       libraryHaskellDepends = drv.libraryHaskellDepends ++ [self.QuickCheck];
-     })) ./patches/sexpr-0.2.1.patch;
-+
-+  # Can be removed once yi-language >= 0.18 is in the LTS
-+  yi-core = super.yi-core.override { yi-language = self.yi-language_0_18_0; };
- }
+Attempted: pcre
+
+Partial log (click to expand)
+```
+/nix/store/9icp05wxlsp8y4jhc959zxffyq2f1nx4-pcre-8.42-bin
+```
