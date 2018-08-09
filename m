@@ -1,57 +1,38 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] vala: make tests run, but disable
-Date: Thu, 09 Aug 2018 17:40:50 +0000
-Message-ID: <44825.patch.4715cfe59fc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] glog: make tests run, but disable
+Date: Thu, 09 Aug 2018 17:40:51 +0000
+Message-ID: <44825.patch.880c9b5185dd@nixpkgs.nixlore.dev>
 In-Reply-To: <44825@nixpkgs.nixlore.dev>
 References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/4715cfe59fc4e8109b670ed6b0dcecae85a1dc77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/880c9b5185dd9501bf63c391d0e3a22eb1ad42bb
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/vala/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/glog/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index f3dc24870272..510688ef4164 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
+diff --git a/pkgs/development/libraries/glog/default.nix b/pkgs/development/libraries/glog/default.nix
+index 93e94fc8c42b..b030eab7c3ad 100644
+--- a/pkgs/development/libraries/glog/default.nix
++++ b/pkgs/development/libraries/glog/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, pkgconfig, flex, bison, libxslt, autoconf, graphviz
-+{ stdenv, lib, fetchurl, pkgconfig, flex, bison, libxslt, autoconf, automake, graphviz
- , glib, libiconv, libintl, libtool, expat
- }:
+-{ stdenv, fetchFromGitHub, autoreconfHook }:
++{ stdenv, fetchFromGitHub, autoreconfHook, perl }:
  
-@@ -7,13 +7,18 @@ let
-   let
-     atLeast = lib.versionAtLeast "${major}.${minor}";
-   in stdenv.mkDerivation rec {
--    name = "vala-${major}.${minor}";
-+    name = "vala-${version}";
-+    version = "${major}.${minor}";
+ stdenv.mkDerivation rec {
+   name = "glog-${version}";
+@@ -13,6 +13,9 @@ stdenv.mkDerivation rec {
  
-     src = fetchurl {
-       url = "mirror://gnome/sources/vala/${major}/${name}.tar.xz";
-       inherit sha256;
-     };
+   nativeBuildInputs = [ autoreconfHook ];
  
-+    postPatch = ''
-+      patchShebangs tests
-+    '';
++  checkInputs = [ perl ];
++  doCheck = false; # fails with "Mangled symbols (28 out of 380) found in demangle.dm"
 +
-     outputs = [ "out" "devdoc" ];
- 
-     nativeBuildInputs = [
-@@ -26,6 +31,8 @@ let
-     ] ++ lib.optional (atLeast "0.38") graphviz
-       ++ extraBuildInputs;
- 
-+    doCheck = false; # fails, requires dbus daemon
-+
-     meta = with stdenv.lib; {
-       description = "Compiler for GObject type system";
-       homepage = https://wiki.gnome.org/Projects/Vala;
+   meta = with stdenv.lib; {
+     homepage = https://github.com/google/glog;
+     license = licenses.bsd3;
