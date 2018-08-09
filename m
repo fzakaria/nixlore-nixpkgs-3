@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: Put config builder into pkgs
-Date: Thu, 09 Aug 2018 22:18:41 +0000
-Message-ID: <44322.closed.1533853121@nixpkgs.nixlore.dev>
-In-Reply-To: <44322@nixpkgs.nixlore.dev>
-References: <44322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: re-enable aarch64, disable parallel builds on that arch.
+Date: Thu, 09 Aug 2018 22:27:44 +0000
+Message-ID: <44482.c411918060@nixpkgs.nixlore.dev>
+In-Reply-To: <44482@nixpkgs.nixlore.dev>
+References: <44482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44322
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44482#issuecomment-411918060
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ok sorry i misunderstood
