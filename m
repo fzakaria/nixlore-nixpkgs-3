@@ -1,39 +1,32 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nvidia_x11: 390.67 -> 390.77
-Date: Thu, 09 Aug 2018 16:24:35 +0000
-Message-ID: <44822.patch.a77a1190d30b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "Merge #45509: nvidia_x11*: mark broken on 4.18"
+Date: Thu, 09 Aug 2018 16:24:36 +0000
+Message-ID: <44822.patch.77d49ae9a322@nixpkgs.nixlore.dev>
 In-Reply-To: <44822@nixpkgs.nixlore.dev>
 References: <44822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44822/commits/a77a1190d30b8453e43dd61ee560b89a9dac48b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44822/commits/77d49ae9a322e18683f5b6cbfc7b18c681eed8e8
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit d5e2f91ec8411b3ca981698d53b12982c93533c5, reversing
+changes made to a850a140fbe57e68041806b5a36cb1319e96f21e.
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 6fcb28a985c8..16bab9979d03 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -17,11 +17,11 @@ in
- rec {
-   # Policy: use the highest stable version as the default (on our master).
-   stable = generic {
--    version = "390.67";
--    sha256_32bit = "01c8fa80njyyr39c1pyf7ssmfq65ci8mapbs94fd6gnhwc7gfjkg";
--    sha256_64bit = "0np6xj93fali2hss8xsdlmy5ykjgn4hx6mzjr8dpbdi0fhdcmwkd";
--    settingsSha256 = "1wk4587czysnbj5yxijmv3bldcffzwp4yvfx133apsr31dqca0s7";
--    persistencedSha256 = "1zia1r97lyj6fbmvsw4hv5qfcj84x3sz971m4430d8qyks2c4sdw";
-+    version = "390.77";
-+    sha256_32bit = "1yd313ghh2qbn07d5wbkshfwgkm4mh49vcqkydds3b3xk0mx4i8l";
-+    sha256_64bit = "10kjccrkdn360035lh985cadhwy6lk9xrw3wlmww2wqfaa25f775";
-+    settingsSha256 = "1wvxldpjkrx0ldjm5l6ycm6paxpcw89h0n6hfkznfkahkq7fwxdj";
-+    persistencedSha256 = "1gklmc0v17m018cwpdlzwdyd45y4sjvjhj8a3l44baygix5zn30f";
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index eeb5a3588e3f..0ededc08050d 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -84,7 +84,6 @@ let
+       platforms = [ "i686-linux" "x86_64-linux" ];
+       maintainers = [ maintainers.vcunat ];
+       priority = 4; # resolves collision with xorg-server's "lib/xorg/modules/extensions/libglx.so"
+-      broken = stdenv.lib.versionAtLeast kernel.version "4.18";
+     };
    };
  
-   beta = stable; # not enough interest to maintain beta ATM
