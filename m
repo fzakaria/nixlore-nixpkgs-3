@@ -1,43 +1,53 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] redshift/geoclue/localtime: progress in fixing agent confusion
-Date: Thu, 09 Aug 2018 15:09:45 +0000
-Message-ID: <44820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] redshift: install desktop files, and use absolute paths in them to avoid confusing geoclue agent
+Date: Thu, 09 Aug 2018 15:09:46 +0000
+Message-ID: <44820.patch.a1762065c369@nixpkgs.nixlore.dev>
+In-Reply-To: <44820@nixpkgs.nixlore.dev>
+References: <44820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820/commits/a1762065c3696530789109d37781dedb0400e140
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Partially fixes https://github.com/NixOS/nixpkgs/issues/44725.
-
-`geoclue` recently started requiring an authorization agent in order for clients to get data. For example, they provide a demo agent that asks the user via a notification if they want to allow the application access to their location.
-
-DEs are supposed to provide their own agent, but only GNOME does so. However, we can use the demo agent provided by geoclue. AFAICT, this needs to run as a user service, because it is associated with the user who makes the requests.
-
-This makes `redshift` work again (albeit with an annoying notification prompt), after a bit more wrangling because the agent also expects a valid `.desktop` file and appears to check that the executable exists.
-
-However, I couldn't make `localtime` work, because it runs as a *system* service, and there isn't an agent for it's UID. I think the thing to do would be to make it run as a user service, but my preliminary hacking was not enough to make this work.
-
-cc @garbas  @yegortimoshenko  as maintainers of relevant packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/redshift.nix     | 3 +++
+ pkgs/applications/misc/redshift/default.nix | 9 +++++++++
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44820
-base-commit: e27d1b802c013777eccbf3ef6862e8c6bb4840aa
+diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+index 30d853841ea4..b7dd7debcb63 100644
+--- a/nixos/modules/services/x11/redshift.nix
++++ b/nixos/modules/services/x11/redshift.nix
+@@ -116,6 +116,9 @@ in {
+       }
+     ];
+ 
++    # needed so that .desktop files are installed, which geoclue cares about
++    environment.systemPackages = [ cfg.package ];
++
+     services.geoclue2.enable = mkIf (cfg.provider == "geoclue2") true;
+ 
+     systemd.user.services.redshift = 
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+index c6d3d6e1a9d5..b8c49cb02a69 100644
+--- a/pkgs/applications/misc/redshift/default.nix
++++ b/pkgs/applications/misc/redshift/default.nix
+@@ -61,6 +61,15 @@ stdenv.mkDerivation rec {
+ 
+   postFixup = "wrapPythonPrograms";
+ 
++  # the geoclue agent may inspect these paths and expect them to be
++  # valid without having the correct $PATH set
++  postInstall = ''
++    substituteInPlace $out/share/applications/redshift.desktop \
++      --replace 'Exec=redshift' "Exec=$out/bin/redshift"
++    substituteInPlace $out/share/applications/redshift.desktop \
++      --replace 'Exec=redshift-gtk' "Exec=$out/bin/redshift-gtk"
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
