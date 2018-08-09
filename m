@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yi: fix build
-Date: Thu, 09 Aug 2018 20:59:10 +0000
-Message-ID: <44830.c411895059@nixpkgs.nixlore.dev>
-In-Reply-To: <44830@nixpkgs.nixlore.dev>
-References: <44830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: patch wrong st-0.7 terminfo
+Date: Thu, 09 Aug 2018 20:59:12 +0000
+Message-ID: <44811.c411895072@nixpkgs.nixlore.dev>
+In-Reply-To: <44811@nixpkgs.nixlore.dev>
+References: <44811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44830#issuecomment-411895059
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44811#issuecomment-411895072
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44830&attempt_id=02744481-a336-4cb6-a623-8c8ed46eb552)
-
-Attempted: yi
-
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/q311d1mklzrr7zzax5jl97bxc2m0dwxn-yi-0.18.0/bin
-patching script interpreter paths in /nix/store/q311d1mklzrr7zzax5jl97bxc2m0dwxn-yi-0.18.0
-checking for references to /build in /nix/store/q311d1mklzrr7zzax5jl97bxc2m0dwxn-yi-0.18.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/0zfib5fdgz8zm9hlppsxcikdr6hsbv1n-yi-0.18.0-doc
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/0zfib5fdgz8zm9hlppsxcikdr6hsbv1n-yi-0.18.0-doc
-checking for references to /build in /nix/store/0zfib5fdgz8zm9hlppsxcikdr6hsbv1n-yi-0.18.0-doc...
-building '/nix/store/i16539nmy7pz9w2b6w5mjnb5mgywpv35-ghc-8.4.3-with-packages.drv'...
-building '/nix/store/09lq6gqldbghfzk6z0fh3rp263a0z045-yi-custom-0.0.0.1.drv'...
-/nix/store/z30k5565aid37p6lfyl77zk3bb3v3hc5-yi-custom-0.0.0.1
-```
+@dtzWill Regarding the fixed terminfo that ships with st. That doesn't change anything for me, as tmux only reads the terminfo database from ncurses-6.1. I did some `strace -f -ff -o tmux.strace tmux` inside st, starting neovim which leads to an immediate crash for me (with nixpkg-unstable on debian8). Afterwards inspecting the straces, I see that it sometimes reads the terminfo database of ncurses 6.1 in `~/.nix-profile` and sometimes directly in the nix store, but never the fixed terminfo from st.
