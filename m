@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: 1.12.8 -> 1.12.10
-Date: Thu, 09 Aug 2018 09:15:54 +0000
-Message-ID: <44789.c411693041@nixpkgs.nixlore.dev>
-In-Reply-To: <44789@nixpkgs.nixlore.dev>
-References: <44789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim_configurable: Add `wrapGAppsHook` for GTK 3
+Date: Thu, 09 Aug 2018 09:16:17 +0000
+Message-ID: <44645.c411693157@nixpkgs.nixlore.dev>
+In-Reply-To: <44645@nixpkgs.nixlore.dev>
+References: <44645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44789#issuecomment-411693041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44645#issuecomment-411693157
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44789&attempt_id=93cd1292-b0cf-497a-97e1-95a2dfbe5de8)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44645&attempt_id=2b814ffb-2b5f-4879-9d1e-420e60de9f03)
 
-Attempted: dbus
+Attempted: vim_configurable
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/39kv0y7r9w2d5qgy339fvbxqdnmrvy87-IOKit-osx-10.11.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/r553g5gxs33zqcrgrb9q47vkpzwpb48a-configd-osx-10.8.5.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/1cqfilyx6v39csqab43sp4pwg1fd3c1p-python-2.7.15.drv': 15 dependencies couldn't be built
-cannot build derivation '/nix/store/lsqagxvmawdd8kvga4langyr52bn16ym-libxml2-2.9.8.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/p2ir0217l79f36v5yszzpan5zx8z58v2-xcb-proto-1.12.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/4dl0yv9s0v9ncln5jw065w914fi4cybb-libxslt-1.1.32.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/y2z7wbpq47ls9kgb0lsjrqrkd9bpi8p5-libxcb-1.12.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/hai5v7m0fz07gpq85c4nmnql65dbb617-libX11-1.6.5.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/4w232lb399mxa6imphpbx19kndib31kp-dbus-1.12.10.drv': 7 dependencies couldn't be built
-error: build of '/nix/store/4w232lb399mxa6imphpbx19kndib31kp-dbus-1.12.10.drv' failed
+In file included from /nix/store/6w9yw7gqbfv5jd7r252k1r40wn3c9qsm-apple-framework-AppKit/Library/Frameworks/AppKit.framework/Headers/AppKit.h:203:
+/nix/store/6w9yw7gqbfv5jd7r252k1r40wn3c9qsm-apple-framework-AppKit/Library/Frameworks/AppKit.framework/Headers/NSPathComponentCell.h:42:27: warning: 'copy' attribute on property 'image' does not match the property inherited from 'NSCell' [-Wproperty-attribute-mismatch]
+@property (copy) NSImage *image;
+                          ^
+6 warnings and 11 errors generated.
+make[1]: *** [Makefile:3260: objects/os_macosx.o] Error 1
+make[1]: Leaving directory '/private/tmp/nix-build-vim_configurable-8.1.0146.drv-0/source/src'
+make: *** [Makefile:29: first] Error 2
+builder for '/nix/store/zblwf48z9l0pvdkh5blxmr8h6bx0a4j7-vim_configurable-8.1.0146.drv' failed with exit code 2
+error: build of '/nix/store/zblwf48z9l0pvdkh5blxmr8h6bx0a4j7-vim_configurable-8.1.0146.drv' failed
 ```
