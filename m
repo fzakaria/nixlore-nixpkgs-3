@@ -1,27 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/certmgr: init
-Date: Thu, 09 Aug 2018 12:00:15 +0000
-Message-ID: <44556.rc208902322@nixpkgs.nixlore.dev>
-In-Reply-To: <44556.rc208324202@nixpkgs.nixlore.dev>
-References: <44556@nixpkgs.nixlore.dev> <44556.rc208324202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: patch wrong st-0.7 terminfo
+Date: Thu, 09 Aug 2018 12:02:51 +0000
+Message-ID: <44811.c411733849@nixpkgs.nixlore.dev>
+In-Reply-To: <44811@nixpkgs.nixlore.dev>
+References: <44811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#discussion_r208902322
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44811#issuecomment-411733849
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +              C = "USA";
-> +            };
-> +          };
-> +        };
-> +        otherCert = "/var/certmgr/specs/other-cert.json";
-> +      }
-> +      '';
-> +      type = with types; attrsOf (either (submodule ({ ... }: {
-
-Disregard my comment here, it was pointed out to me that it's complete nonsense, since string coercion errors aren't catchable with tryEval.
+Hmm well regarding the original issue, doesn't latest st ships a fixed terminfo? If so this might only be fixing things when using st and ssh'ing to a box with ncurses 6.1 but not at installed?
