@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutelyst: 2.4.1 -> 2.5.1
-Date: Thu, 09 Aug 2018 03:42:55 +0000
-Message-ID: <44790.c411627161@nixpkgs.nixlore.dev>
-In-Reply-To: <44790@nixpkgs.nixlore.dev>
-References: <44790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 2.3.11 -> 2.3.12
+Date: Thu, 09 Aug 2018 03:44:22 +0000
+Message-ID: <44807.c411627349@nixpkgs.nixlore.dev>
+In-Reply-To: <44807@nixpkgs.nixlore.dev>
+References: <44807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44790#issuecomment-411627161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44807#issuecomment-411627349
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44790&attempt_id=4c43102e-cd40-4d8f-849e-2ef58008aa09)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44807&attempt_id=f7a2828e-d190-41f9-b04d-de8f91ad2f16)
 
-Attempted: cutelyst
+Attempted: bear
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/k77kw66kijnraw31vkxb05i6j7bnwp39-cutelyst-2.5.1/lib/libCutelyst2Qt5ViewGrantlee.so.2.5.1
-shrinking /nix/store/k77kw66kijnraw31vkxb05i6j7bnwp39-cutelyst-2.5.1/lib/libCutelyst2Qt5Session.so.2.5.1
-shrinking /nix/store/k77kw66kijnraw31vkxb05i6j7bnwp39-cutelyst-2.5.1/lib/libCutelyst2Qt5.so.2.5.1
-gzipping man pages under /nix/store/k77kw66kijnraw31vkxb05i6j7bnwp39-cutelyst-2.5.1/share/man/
-strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k77kw66kijnraw31vkxb05i6j7bnwp39-cutelyst-2.5.1/lib  /nix/store/k77kw66kijnraw31vkxb05i6j7bnwp39-cutelyst-2.5.1/bin
-patching script interpreter paths in /nix/store/k77kw66kijnraw31vkxb05i6j7bnwp39-cutelyst-2.5.1
-checking for references to /build in /nix/store/k77kw66kijnraw31vkxb05i6j7bnwp39-cutelyst-2.5.1...
-postPatchMkspecs
-/nix/store/k77kw66kijnraw31vkxb05i6j7bnwp39-cutelyst-2.5.1
+-- Installing: /nix/store/3ywlxn7awblaaj8gklrqj6i17ycyc4kn-bear-2.3.12/lib/bear/libear.dylib
+-- Installing: /nix/store/3ywlxn7awblaaj8gklrqj6i17ycyc4kn-bear-2.3.12/bin/bear
+-- Installing: /nix/store/3ywlxn7awblaaj8gklrqj6i17ycyc4kn-bear-2.3.12/share/man/man1/bear.1
+post-installation fixup
+gzipping man pages under /nix/store/3ywlxn7awblaaj8gklrqj6i17ycyc4kn-bear-2.3.12/share/man/
+strip is /nix/store/qfxcr8c4fg7lkybrny9n2sb77bmippdx-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3ywlxn7awblaaj8gklrqj6i17ycyc4kn-bear-2.3.12/lib  /nix/store/3ywlxn7awblaaj8gklrqj6i17ycyc4kn-bear-2.3.12/bin
+patching script interpreter paths in /nix/store/3ywlxn7awblaaj8gklrqj6i17ycyc4kn-bear-2.3.12
+/nix/store/3ywlxn7awblaaj8gklrqj6i17ycyc4kn-bear-2.3.12/bin/bear: interpreter directive changed from "/usr/bin/env python" to "/nix/store/x808ih1lb5bkzk4w1wj054hpa0xyx4cj-python-2.7.15/bin/python"
+/nix/store/3ywlxn7awblaaj8gklrqj6i17ycyc4kn-bear-2.3.12
 ```
