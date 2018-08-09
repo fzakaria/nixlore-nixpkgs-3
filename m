@@ -1,17 +1,15 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: re-enable aarch64, disable parallel builds on that arch.
-Date: Thu, 09 Aug 2018 21:10:08 +0000
-Message-ID: <44482.c411898208@nixpkgs.nixlore.dev>
-In-Reply-To: <44482@nixpkgs.nixlore.dev>
-References: <44482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: Put config builder into pkgs
+Date: Thu, 09 Aug 2018 22:18:41 +0000
+Message-ID: <44322.c411916157@nixpkgs.nixlore.dev>
+In-Reply-To: <44322@nixpkgs.nixlore.dev>
+References: <44322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44482#issuecomment-411898208
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44322#issuecomment-411916157
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer Maybe I didn't explain myself clearly. What I am proposing is to create a new jobset, one that no other jobsets are dependent on, that builds `haskellPackages` on `aarch64`. If no other jobs are dependent on it, and it only consumes a couple of cores (because of the limited parallelism of `aarch64` Haskell jobs), then it should not adversely affect other jobsets, no?
-
-*edit* Additionally, this new jobset could be made lower priority, run less often, etc.
+@edolstra Good point, that works for pretty much anything from NixOS. It is a bit more cumbersome, but oen doesn't need to generate such a nix config everyday anyways.
