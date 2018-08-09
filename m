@@ -1,45 +1,34 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mruby: init at 1.4.1
-Date: Thu, 09 Aug 2018 23:23:14 +0000
-Message-ID: <44840.c411928586@nixpkgs.nixlore.dev>
-In-Reply-To: <44840@nixpkgs.nixlore.dev>
-References: <44840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lcalc: Add darwin support
+Date: Thu, 09 Aug 2018 23:23:29 +0000
+Message-ID: <44850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44840#issuecomment-411928586
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44850
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Thanks for your contribution.
+###### Motivation for this change
 
-I personally was interested in the past into looking at `mruby`. Looks like you had more free time than me.
+Add darwin support for `lcalc`
 
-Looked at the Linux building issue and [fixed it in my branch here](https://github.com/NixOS/nixpkgs/compare/b132491921e74eabde1a9597fafbaaf34199dff3...samueldr:PR44840). This also adds the tests, disabling a test that fails on Linux.
+###### Things done
 
-Feel free to rebase/squash into your commits. If you ever intend to not maintain the package, you can ping me in a PR removing yourself from maintaining it.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-If you feel fine with the changes, I can also push this directly to your branch, which will trigger a new build, and then merge if everything's fine. Just ask.
+---
 
-For the record, if one needs to trace the build:
-
-```diff
-diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
-index b7213671f76..e68547151b1 100644
---- a/pkgs/development/compilers/mruby/default.nix
-+++ b/pkgs/development/compilers/mruby/default.nix
-@@ -23,6 +23,11 @@ stdenv.mkDerivation rec {
-     unset LD
-   '';
- 
-+  # To get a verbose build, directly use `minirake` instead of `make`.
-+  buildPhase = ''
-+    ruby ./minirake --trace
-+  '';
-+
-   installPhase = ''
-     mkdir $out
-     cp -R build/host/{bin,lib} $out
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44850
+base-commit: 67b9a11fb1103909f6b85170faab9aab2bccd9cd
