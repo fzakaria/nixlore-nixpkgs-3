@@ -1,30 +1,36 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] zlib: add license
-Date: Thu, 09 Aug 2018 09:20:45 +0000
-Message-ID: <44813.patch.2ff7660178b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] zip: add license
+Date: Thu, 09 Aug 2018 09:20:46 +0000
+Message-ID: <44813.patch.0aed6cc5724c@nixpkgs.nixlore.dev>
 In-Reply-To: <44813@nixpkgs.nixlore.dev>
 References: <44813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44813/commits/2ff7660178b1331c5cfbfd8b247f3f1278fa8e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44813/commits/0aed6cc5724c18598ac965189dfb0ae2547a202c
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zlib/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/archivers/zip/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index b8537896d791..fa6b8fb13b5a 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -74,6 +74,7 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/tools/archivers/zip/default.nix b/pkgs/tools/archivers/zip/default.nix
+index 9e05043d4b02..20d85405bbac 100644
+--- a/pkgs/tools/archivers/zip/default.nix
++++ b/pkgs/tools/archivers/zip/default.nix
+@@ -27,10 +27,11 @@ stdenv.mkDerivation {
+   buildInputs = stdenv.lib.optional enableNLS libnatspec
+     ++ stdenv.lib.optional stdenv.isCygwin libiconv;
  
-   meta = with stdenv.lib; {
-+    homepage = https://zlib.net;
-     description = "Lossless data-compression library";
-     license = licenses.zlib;
-     platforms = platforms.all;
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Compressor/archiver for creating and modifying zipfiles";
+     homepage = http://www.info-zip.org;
+-    platforms = stdenv.lib.platforms.all;
++    license = licenses.bsdOriginal;
++    platforms = platforms.all;
+     maintainers = [ ];
+   };
+ }
