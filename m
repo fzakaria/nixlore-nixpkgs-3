@@ -1,31 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] pango: disable tests
-Date: Thu, 09 Aug 2018 17:41:18 +0000
-Message-ID: <44825.patch.1949a71003d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] pmount: disable tests
+Date: Thu, 09 Aug 2018 17:41:19 +0000
+Message-ID: <44825.patch.8e1a0b59fda9@nixpkgs.nixlore.dev>
 In-Reply-To: <44825@nixpkgs.nixlore.dev>
 References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/1949a71003d784d372d100919d51b08c36c3152b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/8e1a0b59fda94aecb2782ff8a733f202c3f119bb
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pango/default.nix | 2 ++
+ pkgs/os-specific/linux/pmount/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index a9a8c5c2563e..28f8a221700d 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/pmount/default.nix b/pkgs/os-specific/linux/pmount/default.nix
+index ea34075210df..f0f706157ed1 100644
+--- a/pkgs/os-specific/linux/pmount/default.nix
++++ b/pkgs/os-specific/linux/pmount/default.nix
+@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace ./src/Makefile --replace '-o root -g root -m 4755 ' '-m 755 '
+   '';
  
-   configureFlags = optional stdenv.isDarwin "--without-x";
- 
-+  doCheck = false; # fails 1 out of 12 tests with "Fontconfig error: Cannot load default config file"
++  doCheck = false; # fails 1 out of 1 tests with "Error: could not open fstab-type file: No such file or directory"
 +
-   meta = with stdenv.lib; {
-     description = "A library for laying out and rendering of text, with an emphasis on internationalization";
- 
+   meta = {
+     homepage = http://pmount.alioth.debian.org/;
+     description = "Mount removable devices as normal user";
