@@ -1,82 +1,32 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtrack: 2018.1.41051 -> 2018.2.44329
-Date: Thu, 09 Aug 2018 16:46:46 +0000
-Message-ID: <44823.patch.369cc995d197@nixpkgs.nixlore.dev>
-In-Reply-To: <44823@nixpkgs.nixlore.dev>
-References: <44823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prometheus-node-exporter: work around prometheus/node_exporter#870
+Date: Thu, 09 Aug 2018 16:49:54 +0000
+Message-ID: <44824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44823/commits/369cc995d19762fdbc116d0dd70b3c7bdda60026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44824
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/youtrack.nix |  4 ++--
- pkgs/servers/jetbrains/youtrack.nix          | 17 +++++++++--------
- 2 files changed, 11 insertions(+), 10 deletions(-)
+See: https://github.com/prometheus/node_exporter/issues/870
 
-diff --git a/nixos/modules/services/web-apps/youtrack.nix b/nixos/modules/services/web-apps/youtrack.nix
-index 8c675c642005..6ad38028a641 100644
---- a/nixos/modules/services/web-apps/youtrack.nix
-+++ b/nixos/modules/services/web-apps/youtrack.nix
-@@ -118,14 +118,14 @@ in
- 
-     systemd.services.youtrack = {
-       environment.HOME = cfg.statePath;
--      environment.YOUTRACK_JVM_OPTS = "-Xmx${cfg.maxMemory} -XX:MaxMetaspaceSize=${cfg.maxMetaspaceSize} ${cfg.jvmOpts} ${extraAttr}";
-+      environment.YOUTRACK_JVM_OPTS = "${extraAttr}";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
-         Type = "simple";
-         User = "youtrack";
-         Group = "youtrack";
--        ExecStart = ''${cfg.package}/bin/youtrack ${cfg.address}:${toString cfg.port}'';
-+        ExecStart = ''${cfg.package}/bin/youtrack --J-Xmx${cfg.maxMemory} --J-XX:MaxMetaspaceSize=${cfg.maxMetaspaceSize} ${cfg.jvmOpts} ${cfg.address}:${toString cfg.port}'';
-       };
-     };
- 
-diff --git a/pkgs/servers/jetbrains/youtrack.nix b/pkgs/servers/jetbrains/youtrack.nix
-index 7e368bf295b6..0518a78f9d6b 100644
---- a/pkgs/servers/jetbrains/youtrack.nix
-+++ b/pkgs/servers/jetbrains/youtrack.nix
-@@ -1,28 +1,29 @@
--{ stdenv, fetchurl, makeWrapper, jre }:
-+{ stdenv, fetchurl, makeWrapper, jre, gawk }:
- 
- stdenv.mkDerivation rec {
-   name = "youtrack-${version}";
--  version = "2018.1.41051";
-+  version = "2018.2.44329";
- 
-   jar = fetchurl {
-     url = "https://download.jetbrains.com/charisma/${name}.jar";
--    sha256 = "1sznay3lbyb2i977103hzh61rw1bpkdv0raffbir68apmvv1r0rb";
-+    sha256 = "1fnnpyikr1x443vxy6f7vlv550sbahpps8awyn13jpg7kpgfm7lk";
-   };
- 
-   buildInputs = [ makeWrapper ];
- 
--  unpackPhase = "true";
-+  unpackPhase = ":";
- 
-   installPhase = ''
-     runHook preInstall
--    makeWrapper ${jre}/bin/java $out/bin/youtrack --add-flags "\$YOUTRACK_JVM_OPTS -jar $jar"
-+    makeWrapper ${jre}/bin/java $out/bin/youtrack \
-+      --add-flags "\$YOUTRACK_JVM_OPTS -jar $jar" \
-+      --prefix PATH : "${stdenv.lib.makeBinPath [ gawk ]}" \
-+      --set JRE_HOME ${jre}
-     runHook postInstall
-   '';
- 
-   meta = with stdenv.lib; {
--    description = ''
--      Issue Tracking and Project Management Tool for Developers
--    '';
-+    description = "Issue tracking and project management tool for developers";
-     maintainers = with maintainers; [ yorickvp ];
-     # https://www.jetbrains.com/youtrack/buy/license.html
-     license = licenses.unfree;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44824
+base-commit: 368169366fa5d9a88870c5dc34c52d79a75735c7
