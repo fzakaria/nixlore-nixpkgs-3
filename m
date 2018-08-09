@@ -1,42 +1,57 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] flex_2_5_35: make tests run, but disable
-Date: Thu, 09 Aug 2018 17:40:49 +0000
-Message-ID: <44825.patch.65b4ff488b35@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] vala: make tests run, but disable
+Date: Thu, 09 Aug 2018 17:40:50 +0000
+Message-ID: <44825.patch.4715cfe59fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <44825@nixpkgs.nixlore.dev>
 References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/65b4ff488b350376347422f94db9dbec1d713ea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/4715cfe59fc4e8109b670ed6b0dcecae85a1dc77
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/flex/2.5.35.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/compilers/vala/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/flex/2.5.35.nix b/pkgs/development/tools/parsing/flex/2.5.35.nix
-index 1062a361413c..1fdad9b62272 100644
---- a/pkgs/development/tools/parsing/flex/2.5.35.nix
-+++ b/pkgs/development/tools/parsing/flex/2.5.35.nix
-@@ -8,6 +8,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0wh06nix8bd4w1aq4k2fbbkdq5i30a9lxz3xczf3ff28yy0kfwzm";
-   };
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index f3dc24870272..510688ef4164 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, pkgconfig, flex, bison, libxslt, autoconf, graphviz
++{ stdenv, lib, fetchurl, pkgconfig, flex, bison, libxslt, autoconf, automake, graphviz
+ , glib, libiconv, libintl, libtool, expat
+ }:
  
-+  postPatch = ''
-+    patchShebangs tests
-+  '';
+@@ -7,13 +7,18 @@ let
+   let
+     atLeast = lib.versionAtLeast "${major}.${minor}";
+   in stdenv.mkDerivation rec {
+-    name = "vala-${major}.${minor}";
++    name = "vala-${version}";
++    version = "${major}.${minor}";
+ 
+     src = fetchurl {
+       url = "mirror://gnome/sources/vala/${major}/${name}.tar.xz";
+       inherit sha256;
+     };
+ 
++    postPatch = ''
++      patchShebangs tests
++    '';
 +
-   nativeBuildInputs = [ flex bison texinfo help2man autoreconfHook ];
+     outputs = [ "out" "devdoc" ];
  
-   propagatedBuildInputs = [ m4 ];
-@@ -17,6 +21,8 @@ stdenv.mkDerivation rec {
-     "ac_cv_func_realloc_0_nonnull=yes"
-   ];
+     nativeBuildInputs = [
+@@ -26,6 +31,8 @@ let
+     ] ++ lib.optional (atLeast "0.38") graphviz
+       ++ extraBuildInputs;
  
-+  doCheck = false; # fails 2 out of 46 tests
++    doCheck = false; # fails, requires dbus daemon
 +
-   meta = {
-     branch = "2.5.35";
-     homepage = http://flex.sourceforge.net/;
+     meta = with stdenv.lib; {
+       description = "Compiler for GObject type system";
+       homepage = https://wiki.gnome.org/Projects/Vala;
