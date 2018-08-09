@@ -1,17 +1,31 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 2.6.8 -> 2.7.0
-Date: Thu, 09 Aug 2018 16:58:17 +0000
-Message-ID: <44765.r144934194@nixpkgs.nixlore.dev>
-In-Reply-To: <44765@nixpkgs.nixlore.dev>
-References: <44765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-node-exporter: work around prometheus/node_exporter#870
+Date: Thu, 09 Aug 2018 17:01:38 +0000
+Message-ID: <44824.c411827529@nixpkgs.nixlore.dev>
+In-Reply-To: <44824@nixpkgs.nixlore.dev>
+References: <44824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44765#pullrequestreview-144934194
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44824#issuecomment-411827529
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44824&attempt_id=ccb4291a-4bf5-41f2-9583-d3bc79282ebf)
 
-@vcunat  says "I know about this, but I believe we would better wait for a bit for 2.7.1. Otherwise we would need to keep 2.6.8 for knot-resolver or some even more complex hacks."
+Attempted: prometheus-node-exporter
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/i40fvv7nam4dszrixvdyjg3pvsf1q6xb-node_exporter-0.16.0-bin
+shrinking /nix/store/i40fvv7nam4dszrixvdyjg3pvsf1q6xb-node_exporter-0.16.0-bin/bin/node_exporter
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i40fvv7nam4dszrixvdyjg3pvsf1q6xb-node_exporter-0.16.0-bin/bin
+patching script interpreter paths in /nix/store/i40fvv7nam4dszrixvdyjg3pvsf1q6xb-node_exporter-0.16.0-bin
+checking for references to /build in /nix/store/i40fvv7nam4dszrixvdyjg3pvsf1q6xb-node_exporter-0.16.0-bin...
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+/nix/store/i40fvv7nam4dszrixvdyjg3pvsf1q6xb-node_exporter-0.16.0-bin
+```
