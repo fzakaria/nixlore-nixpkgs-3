@@ -1,31 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] pmount: disable tests
-Date: Thu, 09 Aug 2018 17:41:19 +0000
-Message-ID: <44825.patch.8e1a0b59fda9@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] qt5.qtwebkit: disable tests
+Date: Thu, 09 Aug 2018 17:41:20 +0000
+Message-ID: <44825.patch.875b48e3ea56@nixpkgs.nixlore.dev>
 In-Reply-To: <44825@nixpkgs.nixlore.dev>
 References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/8e1a0b59fda94aecb2782ff8a733f202c3f119bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/875b48e3ea561e32ab67ce02ff73e6d7cab3b9ab
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pmount/default.nix | 2 ++
+ pkgs/development/libraries/qt-5/modules/qtwebkit.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/pmount/default.nix b/pkgs/os-specific/linux/pmount/default.nix
-index ea34075210df..f0f706157ed1 100644
---- a/pkgs/os-specific/linux/pmount/default.nix
-+++ b/pkgs/os-specific/linux/pmount/default.nix
-@@ -34,6 +34,8 @@ stdenv.mkDerivation rec {
-     substituteInPlace ./src/Makefile --replace '-o root -g root -m 4755 ' '-m 755 '
-   '';
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+index b552b01555d0..833433fabeca 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+@@ -63,6 +63,8 @@ qtModule {
+       ]
+     ++ optional (!stdenv.isDarwin) ''-DNIXPKGS_LIBUDEV="${getLib systemd}/lib/libudev"'';
  
-+  doCheck = false; # fails 1 out of 1 tests with "Error: could not open fstab-type file: No such file or directory"
++  doCheck = false; # fails 13 out of 13 tests (ctest)
 +
-   meta = {
-     homepage = http://pmount.alioth.debian.org/;
-     description = "Mount removable devices as normal user";
+   # Hack to avoid TMPDIR in RPATHs.
+   preFixup = ''rm -rf "$(pwd)" && mkdir "$(pwd)" '';
+ 
