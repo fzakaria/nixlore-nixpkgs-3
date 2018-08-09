@@ -1,13 +1,13 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] redshift/geoclue/localtime: progress in fixing agent confusion
-Date: Thu, 09 Aug 2018 15:59:24 +0000
-Message-ID: <44820.rc208986523@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 16:02:31 +0000
+Message-ID: <44820.rc208987605@nixpkgs.nixlore.dev>
 In-Reply-To: <44820.rc208985135@nixpkgs.nixlore.dev>
 References: <44820@nixpkgs.nixlore.dev> <44820.rc208985135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820#discussion_r208986523
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820#discussion_r208987605
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +, enableDocs ? false
 > +, withDemoAgent ? true
 
-I can do that, but then we'll build it twice. As is presumably libraries can just depend on `geoclue2.dev`, so I don' think this should affect closure size?
+`geoclue2.dev` is only used for build, the library is still in out. Maybe we could split `lib` to a separate output. Though building such a small program twice should not really matter.
