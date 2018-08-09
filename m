@@ -1,37 +1,43 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] wdiff: use checkInputs, fix tests
-Date: Thu, 09 Aug 2018 17:40:47 +0000
-Message-ID: <44825.patch.8aeec440822e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] recutils: use checkInputs, fix tests, also fix build
+Date: Thu, 09 Aug 2018 17:40:48 +0000
+Message-ID: <44825.patch.3f843e0de600@nixpkgs.nixlore.dev>
 In-Reply-To: <44825@nixpkgs.nixlore.dev>
 References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/8aeec440822e5d16468c0758980cd0297ff06438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/3f843e0de600e4d81fbbeaeba0755cebbdee77c9
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/wdiff/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/recutils/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/text/wdiff/default.nix b/pkgs/tools/text/wdiff/default.nix
-index f4edc02b9fae..df2ef2150691 100644
---- a/pkgs/tools/text/wdiff/default.nix
-+++ b/pkgs/tools/text/wdiff/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, texinfo }:
-+{ stdenv, fetchurl, texinfo, which }:
+diff --git a/pkgs/tools/misc/recutils/default.nix b/pkgs/tools/misc/recutils/default.nix
+index a1fa7dee0836..3dd3baed0996 100644
+--- a/pkgs/tools/misc/recutils/default.nix
++++ b/pkgs/tools/misc/recutils/default.nix
+@@ -8,14 +8,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0cdwa4094x3yx7vn98xykvnlp9rngvd58d19vs3vh5hrvggccg93";
+   };
  
- stdenv.mkDerivation rec {
-   name = "wdiff-1.2.2";
-@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
+-  doCheck = true;
+-
+   hardeningDisable = [ "format" ];
  
-   buildInputs = [ texinfo ];
- 
-+  checkInputs = [ which ];
+-  buildInputs = [ curl emacs ] ++ (stdenv.lib.optionals doCheck [ check bc ]);
++  buildInputs = [ curl emacs ];
 +
++  checkInputs = [ check bc ];
++  doCheck = true;
+ 
++  # one file fails to compile with emacs 26
+   postInstall = ''
+-    ${emacs}/bin/emacs -Q -batch -f batch-byte-compile $out/share/emacs/site-lisp/*.el #*/
++    ${emacs}/bin/emacs -Q -batch -f batch-byte-compile $out/share/emacs/site-lisp/*.el || true
+   '';
+ 
    meta = {
-     homepage = http://www.gnu.org/software/wdiff/;
-     description = "Comparing files on a word by word basis";
