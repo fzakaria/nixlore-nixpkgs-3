@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelp: 1.2.16 -> 1.2.17
-Date: Thu, 09 Aug 2018 18:08:46 +0000
-Message-ID: <44753.c411847174@nixpkgs.nixlore.dev>
-In-Reply-To: <44753@nixpkgs.nixlore.dev>
-References: <44753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.313 -> 0.314
+Date: Thu, 09 Aug 2018 18:09:21 +0000
+Message-ID: <44826.c411847347@nixpkgs.nixlore.dev>
+In-Reply-To: <44826@nixpkgs.nixlore.dev>
+References: <44826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44753#issuecomment-411847174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44826#issuecomment-411847347
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44753&attempt_id=b1d1b260-94fb-4e56-a26f-6ba08abd5c1b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44826&attempt_id=baea665e-af64-435b-aec9-7adb872c2b81)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rsyslog
+Attempted: hwdata
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+done
+mkdir -p -m 755 /nix/store/f6zxqq0z14zjdl09p7zv492pmw400aj4-hwdata-0.314/lib/modprobe.d
+install -m 644 -T blacklist.conf /nix/store/f6zxqq0z14zjdl09p7zv492pmw400aj4-hwdata-0.314/lib/modprobe.d/dist-blacklist.conf
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/f6zxqq0z14zjdl09p7zv492pmw400aj4-hwdata-0.314
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f6zxqq0z14zjdl09p7zv492pmw400aj4-hwdata-0.314/lib 
+patching script interpreter paths in /nix/store/f6zxqq0z14zjdl09p7zv492pmw400aj4-hwdata-0.314
+checking for references to /tmp/nix-build-hwdata-0.314.drv-0 in /nix/store/f6zxqq0z14zjdl09p7zv492pmw400aj4-hwdata-0.314...
+/nix/store/f6zxqq0z14zjdl09p7zv492pmw400aj4-hwdata-0.314
 ```
