@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] youtrack: 2018.1.41051 -> 2018.2.42284
-Date: Thu, 09 Aug 2018 17:03:42 +0000
-Message-ID: <44823.c411828173@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 17:03:56 +0000
+Message-ID: <44823.c411828253@nixpkgs.nixlore.dev>
 In-Reply-To: <44823@nixpkgs.nixlore.dev>
 References: <44823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44823#issuecomment-411828173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44823#issuecomment-411828253
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44823&attempt_id=091ce087-9bb7-4b61-babd-a4809d6a2aaf)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44823&attempt_id=4e800f14-2572-4744-a376-5559c27b732a)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: youtrack
+The following builds were skipped because they don't evaluate on x86_64-darwin: youtrack
 
 Partial log (click to expand)
 ```
