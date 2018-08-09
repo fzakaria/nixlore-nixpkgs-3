@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goa: fix and clean
-Date: Thu, 09 Aug 2018 22:36:49 +0000
-Message-ID: <44846.c411919926@nixpkgs.nixlore.dev>
-In-Reply-To: <44846@nixpkgs.nixlore.dev>
-References: <44846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault: make package configurable
+Date: Thu, 09 Aug 2018 22:37:18 +0000
+Message-ID: <44848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44846#issuecomment-411919926
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44848
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44846&attempt_id=8fe2ab33-b7c8-4bee-b6d4-c2b341b0117d)
+###### Motivation for this change
 
-Attempted: goa
+###### Things done
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wppafyqq2ijdv8bnjdgk2fnl4s7pmrq8-goa-1.0.0-bin
-shrinking /nix/store/wppafyqq2ijdv8bnjdgk2fnl4s7pmrq8-goa-1.0.0-bin/bin/goagen
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wppafyqq2ijdv8bnjdgk2fnl4s7pmrq8-goa-1.0.0-bin/bin
-patching script interpreter paths in /nix/store/wppafyqq2ijdv8bnjdgk2fnl4s7pmrq8-goa-1.0.0-bin
-checking for references to /build in /nix/store/wppafyqq2ijdv8bnjdgk2fnl4s7pmrq8-goa-1.0.0-bin...
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-/nix/store/wppafyqq2ijdv8bnjdgk2fnl4s7pmrq8-goa-1.0.0-bin
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44848
+base-commit: 38b2e88d872de8fd7ca58131f2e442a9df30fb38
