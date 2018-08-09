@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Thu, 09 Aug 2018 15:00:56 +0000
-Message-ID: <44657.rc208964330@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 15:02:30 +0000
+Message-ID: <44657.rc208964994@nixpkgs.nixlore.dev>
 In-Reply-To: <44657.rc208723887@nixpkgs.nixlore.dev>
 References: <44657@nixpkgs.nixlore.dev> <44657.rc208723887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208964330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208964994
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  checkPhase = ''
 > +    py.test distributed -m "not avoid-travis" -r s --timeout-method=thread --timeout=300 --durations=20 --ignore="distributed/cli/tests"
 
-From https://bitbucket.org/pytest-dev/pytest-timeout/:
-
-> Setting a timeout to 0 seconds disables the timeout, so if you have a global timeout set you can still disable the timeout by using the mark.
-
-However, I'd prefer to just get rid of `pytest-timeout` if that's possible. Otherwise, just set `--timeout=0`.
+Btw you should also try leaving out the other options if possible, especially `--durations` sounds like something we'd want to avoid. Hydra is usually under heavy load, so tests will run slower than usual.
