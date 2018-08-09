@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zhou13" <zhou13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot-worker: 1.2.0 -> 1.3.0
-Date: Thu, 09 Aug 2018 03:56:06 +0000
-Message-ID: <44809.c411628897@nixpkgs.nixlore.dev>
-In-Reply-To: <44809@nixpkgs.nixlore.dev>
-References: <44809@nixpkgs.nixlore.dev>
+Subject: packageOverrides cannot override findutils.
+Date: Thu, 09 Aug 2018 04:23:27 +0000
+Message-ID: <44810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44809#issuecomment-411628897
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44810
+X-GitHub-Login: zhou13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44809&attempt_id=dd1f8b02-45ac-44fe-89ee-0f1fe61f37b3)
+## Issue description
 
-Attempted: buildbot-worker
+`make test` in findutils does not pass on my rootless installation of nix.  So I need to override it to set `doCheck = false`.
 
-Partial log (click to expand)
-```
-===============================================================================
-[SKIPPED]
-not a win32 platform
+### Steps to reproduce
 
-buildbot_worker.test.unit.test_runprocess.TestRunProcess.testPipeString
--------------------------------------------------------------------------------
-Ran 238 tests in 14.631s
+1. Run `nix-env --dry-run -iA nixpkgs.findutils`. I get `/nix/store/bmagxzxiqida1ymfzfcjglipavvy00bx-findutils-4.6.0-info`
 
-PASSED (skips=1, successes=237)
-/nix/store/7058dr8p9dkwnqgl5iq2lw3xhhfk9c4w-buildbot-worker-1.3.0
-```
+2.  Put the following into `.config/nixpkgs/config.nix`:
+````
+{
+  allowUnfree = true;
+
+  packageOverrides = pkgs: {
+    findutils = pkgs.findutils.overrideAttrs(oldAttrs: {
+      doCheck = false;
+    });
+  };
+}
+````
+
+3.  Run `nix-env --dry-run -iA nixpkgs.findutils`.  I still get  `/nix/store/bmagxzxiqida1ymfzfcjglipavvy00bx-findutils-4.6.0-info`.  The hash does not change, which means that `packageOverrides` does not work for findutils.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44810
