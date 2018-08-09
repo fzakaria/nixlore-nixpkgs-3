@@ -1,36 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wrk: Segmentation fault
-Date: Thu, 09 Aug 2018 18:02:33 +0000
-Message-ID: <44827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] masterpdfeditor: 4.3.89 -> 5.1.00
+Date: Thu, 09 Aug 2018 18:03:00 +0000
+Message-ID: <44821.c411845467@nixpkgs.nixlore.dev>
+In-Reply-To: <44821@nixpkgs.nixlore.dev>
+References: <44821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44827
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44821#issuecomment-411845467
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-wrk crashes with Segmentation fault when startet with more than 1 thread (on dual core system).
-
-### Steps to reproduce
-
-1. nix run nixpkgs.wrk
-2. wrk -c 100 -d 30s -t 4 https://codeberg.org/
-Running 30s test @ https://codeberg.org/
-  4 threads and 100 connections
-Segmentation fault
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.51, NixOS, 18.03.132768.94d80eb7247 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03.132768.94d80eb7247"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44827
+unfree package, build checked locally, runs fine here.
