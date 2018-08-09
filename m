@@ -1,30 +1,38 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] subversion: use checkInputs, make tests run, but them keep disabled
-Date: Thu, 09 Aug 2018 17:41:12 +0000
-Message-ID: <44825.patch.cec9b2635b57@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] libseccomp: make tests run, but dependency cycle
+Date: Thu, 09 Aug 2018 17:41:13 +0000
+Message-ID: <44825.patch.0b67d69c1310@nixpkgs.nixlore.dev>
 In-Reply-To: <44825@nixpkgs.nixlore.dev>
 References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/cec9b2635b57de7d2ca1e8c07acb3ee797a37159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/0b67d69c1310bba545ed1f520461805862c11b25
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/subversion/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/libseccomp/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index 981f25f00f84..0a61dc38c64a 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -91,6 +91,7 @@ let
+diff --git a/pkgs/development/libraries/libseccomp/default.nix b/pkgs/development/libraries/libseccomp/default.nix
+index e0c77a0cf357..c8d9e21366df 100644
+--- a/pkgs/development/libraries/libseccomp/default.nix
++++ b/pkgs/development/libraries/libseccomp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, getopt, makeWrapper }:
++{ stdenv, fetchurl, getopt, makeWrapper, utillinux }:
  
-     enableParallelBuilding = true;
+ stdenv.mkDerivation rec {
+   name = "libseccomp-${version}";
+@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
+     patchShebangs .
+   '';
  
-+    checkInputs = [ python ];
-     doCheck = false; # fails 10 out of ~2300 tests
++  checkInputs = [ utillinux ];
++  doCheck = false; # dependency cycle
++
+   # Hack to ensure that patchelf --shrink-rpath get rids of a $TMPDIR reference.
+   preFixup = "rm -rfv src";
  
-     meta = with stdenv.lib; {
