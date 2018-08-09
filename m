@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimNox is outdated (from 2012), update or drop
-Date: Tue, 07 Aug 2018 00:26:48 +0000
-Message-ID: <40876.closed.1533601608@nixpkgs.nixlore.dev>
-In-Reply-To: <40876@nixpkgs.nixlore.dev>
-References: <40876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: 2017 -> 2017-final
+Date: Thu, 09 Aug 2018 09:02:51 +0000
+Message-ID: <40826.c411689278@nixpkgs.nixlore.dev>
+In-Reply-To: <40826@nixpkgs.nixlore.dev>
+References: <40826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40876
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40826#issuecomment-411689278
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+will merge in a day unless someone objects
