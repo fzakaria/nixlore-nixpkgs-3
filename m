@@ -1,161 +1,57 @@
 From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/zeronet: init
-Date: Thu, 09 Aug 2018 20:59:04 +0000
-Message-ID: <44842.patch.9151f6960659@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zeronet: Adjust for service
+Date: Thu, 09 Aug 2018 20:59:05 +0000
+Message-ID: <44842.patch.41f46f7e7ce5@nixpkgs.nixlore.dev>
 In-Reply-To: <44842@nixpkgs.nixlore.dev>
 References: <44842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44842/commits/9151f6960659e3b485785883305904b2275c45c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44842/commits/41f46f7e7ce53f4a339f4a28f8605ee441b04ea2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix                    |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/networking/zeronet.nix | 102 ++++++++++++++++++
- 3 files changed, 105 insertions(+)
- create mode 100644 nixos/modules/services/networking/zeronet.nix
+ pkgs/applications/networking/p2p/zeronet/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 0928e368d80f..8292cdc995e0 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -328,6 +328,7 @@
-       qemu-libvirtd = 301;
-       # kvm = 302; # unused
-       # render = 303; # unused
-+      zeronet = 304;
+diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
+index 8a8d1b33ca73..33acd103d8b4 100644
+--- a/pkgs/applications/networking/p2p/zeronet/default.nix
++++ b/pkgs/applications/networking/p2p/zeronet/default.nix
+@@ -3,6 +3,7 @@
+ python2Packages.buildPythonApplication rec {
+   pname = "zeronet";
+   version = "0.6.2";
++  format = "other";
  
-       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+   src = fetchFromGitHub {
+     owner = "HelloZeroNet";
+@@ -12,9 +13,6 @@ python2Packages.buildPythonApplication rec {
+   };
  
-@@ -616,6 +617,7 @@
-       qemu-libvirtd = 301;
-       kvm = 302; # default udev rules from systemd requires these
-       render = 303; # default udev rules from systemd requires these
-+      zeronet = 304;
+   propagatedBuildInputs = with python2Packages; [ msgpack gevent ];
+-
+-  format = "other";
+-
+   buildPhase = "${python2Packages.python.interpreter} -O -m compileall .";
  
-       # When adding a gid, make sure it doesn't match an existing
-       # uid. Users and groups with the same name should have equal
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 12944857af4e..0dd6b5a5cba8 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -615,6 +615,7 @@
-   ./services/networking/xl2tpd.nix
-   ./services/networking/xrdp.nix
-   ./services/networking/zerobin.nix
-+  ./services/networking/zeronet.nix
-   ./services/networking/zerotierone.nix
-   ./services/networking/znc.nix
-   ./services/printing/cupsd.nix
-diff --git a/nixos/modules/services/networking/zeronet.nix b/nixos/modules/services/networking/zeronet.nix
-new file mode 100644
-index 000000000000..2377cb2c8f11
---- /dev/null
-+++ b/nixos/modules/services/networking/zeronet.nix
-@@ -0,0 +1,102 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.services.zeronet;
-+
-+  zConfFile = pkgs.writeTextFile {
-+    name = "zeronet.conf";
-+    
-+    text = ''
-+      [global]
-+      data_dir = ${cfg.dataDir}
-+      log_dir = ${cfg.logDir}
-+    '' + lib.optionalString (cfg.port != null) ''
-+      ui_port = ${toString cfg.port}
-+    '' + cfg.extraConfig;
-+  };
-+in with lib; {
-+  options.services.zeronet = {
-+    enable = mkEnableOption "zeronet";
-+
-+    dataDir = mkOption {
-+      type = types.path;
-+      default = "/var/lib/zeronet";
-+      example = "/home/okina/zeronet";
-+      description = "Path to the zeronet data directory.";
-+    };
-+
-+    logDir = mkOption {
-+      type = types.path;
-+      default = "/var/log/zeronet";
-+      example = "/home/okina/zeronet/log";
-+      description = "Path to the zeronet log directory.";
-+    };
-+
-+    port = mkOption {
-+      type = types.nullOr types.int;
-+      default = null;
-+      example = 15441;
-+      description = "Optional zeronet port.";
-+    };
-+
-+    tor = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Use TOR for all zeronet traffic.";
-+    };
-+
-+    extraConfig = mkOption {
-+      type = types.lines;
-+      default = "";
-+
-+      description = ''
-+        Extra configuration. Contents will be added verbatim to the
-+        configuration file at the end.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    services.tor = mkIf cfg.tor {
-+      enable = true;
-+      controlPort = 9051;
-+      extraConfig = "CookieAuthentication 1";
-+    };
-+    
-+    systemd.services.zeronet = {
-+      description = "zeronet";
-+      after = [ "network.target" (optionalString cfg.tor "tor.service") ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      preStart = ''
-+        # Ensure folder exists or create it and permissions are correct
-+        mkdir -p ${escapeShellArg cfg.dataDir} ${escapeShellArg cfg.logDir}
-+        chmod 750 ${escapeShellArg cfg.dataDir} ${escapeShellArg cfg.logDir}
-+        chown zeronet:zeronet ${escapeShellArg cfg.dataDir} ${escapeShellArg cfg.logDir}
-+      '';
-+
-+      serviceConfig = {
-+        PermissionsStartOnly = true;
-+        PrivateTmp = "yes";
-+        User = "zeronet";
-+        Group = "zeronet";
-+        ExecStart = "${pkgs.zeronet}/bin/zeronet --config_file ${zConfFile}";
-+      };
-+    };
-+
-+    users = {
-+      groups.zeronet.gid = config.ids.gids.zeronet;
-+
-+      users.zeronet = {
-+        description = "zeronet service user";
-+        home = cfg.dataDir;
-+        createHome = true;
-+        group = "zeronet";
-+        extraGroups = mkIf cfg.tor [ "tor" ];
-+        uid = config.ids.uids.zeronet;
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with maintainers; [ chiiruno ];
-+}
+   installPhase = ''
+@@ -22,14 +20,10 @@ python2Packages.buildPythonApplication rec {
+     cp -r plugins src tools *.py $out/share/
+   '';
+ 
+-  # Wrap the main executable and set the log and data dir to something out of
+-  # the store
+   postFixup = ''
+     makeWrapper "$out/share/zeronet.py" "$out/bin/zeronet" \
+-        --set PYTHONPATH "$PYTHONPATH" \
+-        --set PATH ${python2Packages.python}/bin \
+-        --add-flags "--log_dir \$HOME/.local/share/zeronet/logs" \
+-        --add-flags "--data_dir \$HOME/.local/share/zeronet"
++      --set PYTHONPATH "$PYTHONPATH" \
++      --set PATH ${python2Packages.python}/bin
+   '';
+ 
+   meta = with stdenv.lib; {
