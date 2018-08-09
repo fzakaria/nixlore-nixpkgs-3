@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5: 5.13.2 -> 5.13.4
-Date: Thu, 09 Aug 2018 21:48:00 +0000
-Message-ID: <44643.c411908420@nixpkgs.nixlore.dev>
-In-Reply-To: <44643@nixpkgs.nixlore.dev>
-References: <44643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentimestamps-client: fix build
+Date: Thu, 09 Aug 2018 21:48:50 +0000
+Message-ID: <44844.c411908626@nixpkgs.nixlore.dev>
+In-Reply-To: <44844@nixpkgs.nixlore.dev>
+References: <44844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44643#issuecomment-411908420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44844#issuecomment-411908626
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44643&attempt_id=a0e79b95-354d-42c3-ac07-3de6ce85a345)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44844&attempt_id=6bcc938f-8049-4325-a064-320faaae4575)
 
-Attempted: plasma-desktop, sddm-kcm
+Attempted: opentimestamps-client
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/hcr4dzfax84k44zss94qadq9n3hb4g1z-plasma-desktop-5.13.4/lib/libkdeinit5_kaccess.so
-shrinking /nix/store/hcr4dzfax84k44zss94qadq9n3hb4g1z-plasma-desktop-5.13.4/lib/libkfontinstui.so.5.13.4
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hcr4dzfax84k44zss94qadq9n3hb4g1z-plasma-desktop-5.13.4/lib  /nix/store/hcr4dzfax84k44zss94qadq9n3hb4g1z-plasma-desktop-5.13.4/bin 
-patching script interpreter paths in /nix/store/hcr4dzfax84k44zss94qadq9n3hb4g1z-plasma-desktop-5.13.4
-/nix/store/hcr4dzfax84k44zss94qadq9n3hb4g1z-plasma-desktop-5.13.4/bin/krdb: interpreter directive changed from " /bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
-/nix/store/hcr4dzfax84k44zss94qadq9n3hb4g1z-plasma-desktop-5.13.4/lib/libexec/fontinst_x11: interpreter directive changed from "/bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
-checking for references to /tmp/nix-build-plasma-desktop-5.13.4.drv-0 in /nix/store/hcr4dzfax84k44zss94qadq9n3hb4g1z-plasma-desktop-5.13.4...
-postPatchMkspecs
-postPatchMkspecs
+reading manifest file 'opentimestamps_client.egg-info/SOURCES.txt'
+writing manifest file 'opentimestamps_client.egg-info/SOURCES.txt'
+running build_ext
+test_hash_signed_commit (otsclient.tests.test_git.TestGit) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+OK
+/nix/store/kvsv3r32xvqj03ynq1vxpqn2hld0vn9h-opentimestamps-client-0.6.0
 ```
