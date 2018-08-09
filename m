@@ -1,32 +1,37 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yi: fix build
-Date: Thu, 09 Aug 2018 18:21:02 +0000
-Message-ID: <44830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yi: fix build
+Date: Thu, 09 Aug 2018 18:21:03 +0000
+Message-ID: <44830.patch.7f12361e62b6@nixpkgs.nixlore.dev>
+In-Reply-To: <44830@nixpkgs.nixlore.dev>
+References: <44830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44830/commits/7f12361e62b6d3905373e0800686068a8c322b38
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have no idea why this needs to be fixed like this, and I have left a blank comment because of that, please don't merge until that's cleared up. It's weird for only `yi-language` to be in the wrong version, because there are like 10 `yi-*` packages that each work with each other.
-
-Ping @ryantm @domenkozar
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44830
-base-commit: 3babbaaa47825a98152adfec7baab4bf860a3159
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 5adef91f420a..f29b83c8ff92 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1114,10 +1114,13 @@ self: super: {
+   # needed because of testing-feat >=0.4.0.2 && <1.1
+   language-ecmascript = doJailbreak super.language-ecmascript;
+ 
+-  # sexpr is old, broken and has no issue-tracker. Let's fix it the best we can. 
++  # sexpr is old, broken and has no issue-tracker. Let's fix it the best we can.
+   sexpr =
+     appendPatch (overrideCabal super.sexpr (drv: {
+       isExecutable = false;
+       libraryHaskellDepends = drv.libraryHaskellDepends ++ [self.QuickCheck];
+     })) ./patches/sexpr-0.2.1.patch;
++
++  # Can be removed once yi-language >= 0.18 is in the LTS
++  yi-core = super.yi-core.override { yi-language = self.yi-language_0_18_0; };
+ }
