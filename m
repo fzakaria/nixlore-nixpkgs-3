@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `PYTHONHOME` propagates to subprocesses, breaking Python scripts written against different versions
-Date: Thu, 09 Aug 2018 17:06:31 +0000
-Message-ID: <44648.closed.1533834391@nixpkgs.nixlore.dev>
-In-Reply-To: <44648@nixpkgs.nixlore.dev>
-References: <44648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redshift/geoclue/localtime: progress in fixing agent confusion
+Date: Thu, 09 Aug 2018 17:09:58 +0000
+Message-ID: <44820.c411830093@nixpkgs.nixlore.dev>
+In-Reply-To: <44820@nixpkgs.nixlore.dev>
+References: <44820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44648
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820#issuecomment-411830093
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm not sure I know what the issue is - do you think there's something missing in the release tarball?
