@@ -1,57 +1,97 @@
 From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] geoclue: 2.4.10 -> 2.4.12
-Date: Thu, 09 Aug 2018 15:09:47 +0000
-Message-ID: <44820.patch.284fc9b4496a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] geoclue2 service: add option to run demo agent
+Date: Thu, 09 Aug 2018 15:09:48 +0000
+Message-ID: <44820.patch.316669327c6c@nixpkgs.nixlore.dev>
 In-Reply-To: <44820@nixpkgs.nixlore.dev>
 References: <44820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820/commits/284fc9b4496aa2032ac1bb82a2556a3055084398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820/commits/316669327c6cb0e85dc522f0b7af55db33474553
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/geoclue/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ nixos/modules/services/desktops/geoclue2.nix  | 39 +++++++++++++++----
+ .../services/x11/desktop-managers/gnome3.nix  |  2 +
+ 2 files changed, 34 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/geoclue/default.nix b/pkgs/development/libraries/geoclue/default.nix
-index 2588d7f3d547..8417719b7063 100644
---- a/pkgs/development/libraries/geoclue/default.nix
-+++ b/pkgs/development/libraries/geoclue/default.nix
-@@ -7,17 +7,19 @@ with stdenv.lib;
+diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+index c5a000d5c6a7..dafb0af20756 100644
+--- a/nixos/modules/services/desktops/geoclue2.nix
++++ b/nixos/modules/services/desktops/geoclue2.nix
+@@ -4,6 +4,10 @@
  
- stdenv.mkDerivation rec {
-   name = "geoclue-${version}";
--  version = "2.4.10";
-+  version = "2.4.12";
+ with lib;
  
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/geoclue/releases/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0h4n8jf7w457sglfdhghkyf8n4v4a5jrx8dgdy5zn35nbscx24l4";
-+    sha256 = "1jnad1f3rf8h05sz1lc172jnqdhqdpz76ff6m7i5ss3s0znf5l05";
++let
++  # the demo agent isn't built by default, but we need it here
++  package = pkgs.geoclue2.override { withDemoAgent = config.services.geoclue2.enableDemoAgent; };
++in
+ {
+ 
+   ###### interface
+@@ -21,21 +25,42 @@ with lib;
+         '';
+       };
+ 
++      enableDemoAgent = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to use the GeoClue demo agent. This should be
++          overridden by desktop environments that provide their own
++          agent.
++        '';
++      };
++
+     };
+ 
    };
  
-   outputs = [ "out" "dev" "devdoc" ];
  
-   nativeBuildInputs = [
--    pkgconfig intltool gtk-doc docbook_xsl docbook_xml_dtd_412 wrapGAppsHook gobjectIntrospection
-+    pkgconfig intltool wrapGAppsHook gobjectIntrospection
-+    # devdoc
-+    gtk-doc docbook_xsl docbook_xml_dtd_412 
-   ];
- 
-   buildInputs = [
-@@ -41,11 +43,6 @@ stdenv.mkDerivation rec {
-     "--disable-nmea-source"
-   ];
- 
--  # https://gitlab.freedesktop.org/geoclue/geoclue/issues/73
--  postInstall = ''
--    sed -i $dev/lib/pkgconfig/libgeoclue-2.0.pc -e "s|includedir=.*|includedir=$dev/include|"
--  '';
+   ###### implementation
 -
-   meta = with stdenv.lib; {
-     description = "Geolocation framework and some data providers";
-     homepage = https://gitlab.freedesktop.org/geoclue/geoclue/wikis/home;
+   config = mkIf config.services.geoclue2.enable {
+ 
+-    environment.systemPackages = [ pkgs.geoclue2 ];
+-
+-    services.dbus.packages = [ pkgs.geoclue2 ];
+-
+-    systemd.packages = [ pkgs.geoclue2 ];
+-
++    environment.systemPackages = [ package ];
++
++    services.dbus.packages = [ package ];
++
++    systemd.packages = [ package ];
++  
++    # this needs to run as a user service, since it's associated with the
++    # user who is making the requests
++    systemd.user.services = mkIf config.services.geoclue2.enableDemoAgent { 
++      "geoclue-agent" = {
++        description = "Geoclue agent";
++        script = "${package}/libexec/geoclue-2.0/demos/agent";
++        # this should really be `partOf = [ "geoclue.service" ]`, but
++        # we can't be part of a system service, and the agent should
++        # be okay with the main service coming and going
++        wantedBy = [ "default.target" ];
++      };
++    };
+   };
+ 
+ }
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 9fb8f44b2421..e000e34cafc4 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -93,6 +93,8 @@ in {
+     services.udisks2.enable = true;
+     services.accounts-daemon.enable = true;
+     services.geoclue2.enable = mkDefault true;
++    # GNOME should have its own geoclue agent
++    services.geoclue2.enableDemoAgent = false;
+     services.dleyna-renderer.enable = mkDefault true;
+     services.dleyna-server.enable = mkDefault true;
+     services.gnome3.at-spi2-core.enable = true;
