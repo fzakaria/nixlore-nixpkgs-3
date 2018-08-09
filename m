@@ -1,15 +1,31 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palp: Add darwin support
-Date: Thu, 09 Aug 2018 18:57:36 +0000
-Message-ID: <44829.c411861471@nixpkgs.nixlore.dev>
-In-Reply-To: <44829@nixpkgs.nixlore.dev>
-References: <44829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtrack: 2018.1.41051 -> 2018.2.42284
+Date: Thu, 09 Aug 2018 19:01:27 +0000
+Message-ID: <44823.c411862596@nixpkgs.nixlore.dev>
+In-Reply-To: <44823@nixpkgs.nixlore.dev>
+References: <44823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44829#issuecomment-411861471
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44823#issuecomment-411862596
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used `substituteInPlace`, but one thing I still don't understand is why there is another makefile called `Makefile` that already has `cc=CC`, but also has other changes that make it not produce all the files that `installPhase` expects.
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44823&attempt_id=fe44dd64-dc99-4b68-bd7d-e9b657b293ff)
+
+The following builds were skipped because they don't evaluate on x86_64-linux: youtrack
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
