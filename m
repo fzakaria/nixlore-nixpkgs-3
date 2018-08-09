@@ -1,41 +1,31 @@
-From: "clojurians-org" <clojurians-org@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kafka java.net.UnknownHostException:
-Date: Thu, 09 Aug 2018 02:31:32 +0000
-Message-ID: <44798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avrbinutils: 2.30 -> 2.31.1
+Date: Thu, 09 Aug 2018 02:32:28 +0000
+Message-ID: <44795.c411617235@nixpkgs.nixlore.dev>
+In-Reply-To: <44795@nixpkgs.nixlore.dev>
+References: <44795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44798
-X-GitHub-Login: clojurians-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44795#issuecomment-411617235
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when i run kafka-console-consumer or kafka-server-start, it report the error sometimes.
-i want to change the /etc/hosts to add the mapping to localhost, but the file is readonly.
-```bash
-[larluo@larluo-nixos:~/my-env]$ hostname
-larluo-nixos
-java.net.UnknownHostException: larluo-nixos: larluo-nixos: System error
-        at java.net.InetAddress.getLocalHost(InetAddress.java:1505)
-        at kafka.server.KafkaServer$$anonfun$5.apply(KafkaServer.scala:397)
-        at kafka.server.KafkaServer$$anonfun$5.apply(KafkaServer.scala:395)
-        at scala.collection.TraversableLike$$anonfun$map$1.apply(TraversableLike.scala:234)
-        at scala.collection.TraversableLike$$anonfun$map$1.apply(TraversableLike.scala:234)
-        at scala.collection.mutable.ResizableArray$class.foreach(ResizableArray.scala:59)
-        at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:48)
-        at scala.collection.TraversableLike$class.map(TraversableLike.scala:234)
-        at scala.collection.AbstractTraversable.map(Traversable.scala:104)
-        at kafka.server.KafkaServer.createBrokerInfo(KafkaServer.scala:395)
-        at kafka.server.KafkaServer.startup(KafkaServer.scala:256)
-        at io.confluent.support.metrics.SupportedServerStartable.startup(SupportedServerStartable.java:117)
-        at io.confluent.support.metrics.SupportedKafka.main(SupportedKafka.java:66)
-Caused by: java.net.UnknownHostException: larluo-nixos: System error
-        at java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
-        at java.net.InetAddress$2.lookupAllHostAddr(InetAddress.java:928)
-        at java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1323)
-        at java.net.InetAddress.getLocalHost(InetAddress.java:1500)
-        ... 12 more
-```
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44795&attempt_id=b11d02ca-9f69-483c-ab23-1684783354b8)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44798
+Attempted: avrbinutils
+
+Partial log (click to expand)
+```
+shrinking /nix/store/gmrllviflz7sl341yipl048rwqaavx9a-avr-binutils-2.31.1/bin/avr-strings
+shrinking /nix/store/gmrllviflz7sl341yipl048rwqaavx9a-avr-binutils-2.31.1/bin/avr-gprof
+shrinking /nix/store/gmrllviflz7sl341yipl048rwqaavx9a-avr-binutils-2.31.1/bin/avr-objdump
+shrinking /nix/store/gmrllviflz7sl341yipl048rwqaavx9a-avr-binutils-2.31.1/bin/avr-ar
+shrinking /nix/store/gmrllviflz7sl341yipl048rwqaavx9a-avr-binutils-2.31.1/bin/avr-ranlib
+gzipping man pages under /nix/store/gmrllviflz7sl341yipl048rwqaavx9a-avr-binutils-2.31.1/share/man/
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gmrllviflz7sl341yipl048rwqaavx9a-avr-binutils-2.31.1/bin
+patching script interpreter paths in /nix/store/gmrllviflz7sl341yipl048rwqaavx9a-avr-binutils-2.31.1
+checking for references to /build in /nix/store/gmrllviflz7sl341yipl048rwqaavx9a-avr-binutils-2.31.1...
+```
