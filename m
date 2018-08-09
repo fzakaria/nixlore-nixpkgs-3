@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra: 2017-11-21 -> 2018-08-07
-Date: Thu, 09 Aug 2018 21:08:16 +0000
-Message-ID: <44841.c411897669@nixpkgs.nixlore.dev>
-In-Reply-To: <44841@nixpkgs.nixlore.dev>
-References: <44841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] img2pdf init at 0.3.1
+Date: Thu, 09 Aug 2018 21:12:35 +0000
+Message-ID: <44833.c411898863@nixpkgs.nixlore.dev>
+In-Reply-To: <44833@nixpkgs.nixlore.dev>
+References: <44833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44841#issuecomment-411897669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44833#issuecomment-411898863
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44841&attempt_id=41b89d60-0f75-4e0b-bf5d-5155f97300c1)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44833&attempt_id=a96b71f4-757d-4662-a463-2bfe1a05d20b)
 
-Attempted: hydra, nix1
+Attempted: img2pdf
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/x21viqrphphy918r96kf2x5p81mgv8ic-hydra-2018-08-07
-shrinking /nix/store/x21viqrphphy918r96kf2x5p81mgv8ic-hydra-2018-08-07/bin/hydra-queue-runner
-shrinking /nix/store/x21viqrphphy918r96kf2x5p81mgv8ic-hydra-2018-08-07/bin/hydra-eval-jobs
-shrinking /nix/store/x21viqrphphy918r96kf2x5p81mgv8ic-hydra-2018-08-07/bin/hydra-evaluator
-patching script interpreter paths in /nix/store/x21viqrphphy918r96kf2x5p81mgv8ic-hydra-2018-08-07
-checking for references to /build in /nix/store/x21viqrphphy918r96kf2x5p81mgv8ic-hydra-2018-08-07...
-finalPhase
-build time elapsed:  0m0.684s 0m0.654s 1m36.858s 0m9.504s
+/nix/store/wf8l2w2m3rp5k1hd8y4rs0yqz8j77799-img2pdf-0.3.1
 ```
