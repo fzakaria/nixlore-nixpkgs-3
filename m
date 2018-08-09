@@ -1,34 +1,31 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sysvtools: fix build
-Date: Thu, 09 Aug 2018 19:35:13 +0000
-Message-ID: <44834.patch.da746730a893@nixpkgs.nixlore.dev>
-In-Reply-To: <44834@nixpkgs.nixlore.dev>
-References: <44834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palp: Add darwin support
+Date: Thu, 09 Aug 2018 19:37:13 +0000
+Message-ID: <44829.c411872387@nixpkgs.nixlore.dev>
+In-Reply-To: <44829@nixpkgs.nixlore.dev>
+References: <44829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44834/commits/da746730a893db3bc0da7f0c67510642d1fe786c
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44829#issuecomment-411872387
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mountpoint from utillinux is now preferred
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44829&attempt_id=833d7212-1a31-48f0-a668-fbc11db0be41)
 
-See http://git.savannah.nongnu.org/cgit/sysvinit.git/commit/?id=3cb95c83714161a18f140814eece9345aebb42c0
----
- pkgs/os-specific/linux/sysvinit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Attempted: palp
 
-diff --git a/pkgs/os-specific/linux/sysvinit/default.nix b/pkgs/os-specific/linux/sysvinit/default.nix
-index b516cfe65edd..e03d293b0e3f 100644
---- a/pkgs/os-specific/linux/sysvinit/default.nix
-+++ b/pkgs/os-specific/linux/sysvinit/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
-       rm -rf $out/include
-       rm -rf $out/share/man/man5
-       rm $(for i in $out/share/man/man8/*; do echo $i; done | grep -v 'pidof\|killall5')
--      rm $out/bin/{mountpoint,wall} $out/share/man/man1/{mountpoint.1,wall.1}
-+      rm $out/bin/wall $out/share/man/man1/wall.1
-     '';
- 
-   meta = {
+Partial log (click to expand)
+```
+shrinking /nix/store/qkwxwkjv2g5vxygrmc6kzcl82zgz4v31-palp-6d-2.1/bin/mori-6d.x
+shrinking /nix/store/qkwxwkjv2g5vxygrmc6kzcl82zgz4v31-palp-6d-2.1/bin/nef-6d.x
+shrinking /nix/store/qkwxwkjv2g5vxygrmc6kzcl82zgz4v31-palp-6d-2.1/bin/cws-6d.x
+shrinking /nix/store/qkwxwkjv2g5vxygrmc6kzcl82zgz4v31-palp-6d-2.1/bin/class-6d.x
+shrinking /nix/store/qkwxwkjv2g5vxygrmc6kzcl82zgz4v31-palp-6d-2.1/bin/poly-6d.x
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qkwxwkjv2g5vxygrmc6kzcl82zgz4v31-palp-6d-2.1/bin
+patching script interpreter paths in /nix/store/qkwxwkjv2g5vxygrmc6kzcl82zgz4v31-palp-6d-2.1
+checking for references to /build in /nix/store/qkwxwkjv2g5vxygrmc6kzcl82zgz4v31-palp-6d-2.1...
+/nix/store/qkwxwkjv2g5vxygrmc6kzcl82zgz4v31-palp-6d-2.1
+```
