@@ -1,34 +1,41 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palp: Add darwin support
-Date: Thu, 09 Aug 2018 18:17:13 +0000
-Message-ID: <44829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palp: Add darwin support
+Date: Thu, 09 Aug 2018 18:17:14 +0000
+Message-ID: <44829.patch.a98862b80fd5@nixpkgs.nixlore.dev>
+In-Reply-To: <44829@nixpkgs.nixlore.dev>
+References: <44829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44829/commits/a98862b80fd5572c596c9d59b8e551a5bda4a6f4
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the ability to build `palp` on darwin.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/palp/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44829
-base-commit: 86e62fcd49a659567a0f90a93c17b65e10f8a6ec
+diff --git a/pkgs/applications/science/math/palp/default.nix b/pkgs/applications/science/math/palp/default.nix
+index 4c7df4412e4f..e9fd21b46d8a 100644
+--- a/pkgs/applications/science/math/palp/default.nix
++++ b/pkgs/applications/science/math/palp/default.nix
+@@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
+     "strictoverflow" # causes runtime failure (tested in checkPhase)
+   ];
+ 
++  patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace GNUmakefile --replace gcc cc
++  '';
++
+   preBuild = ''
+       echo Building PALP optimized for ${dim} dimensions
+       sed -i "s/^#define[^a-zA-Z]*POLY_Dmax.*/#define POLY_Dmax ${dim}/" Global.h
+@@ -77,6 +81,6 @@ stdenv.mkDerivation rec {
+     # the right license.
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ timokau ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
