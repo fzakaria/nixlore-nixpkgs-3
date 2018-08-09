@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] QmidiNet: 0.5.1 -> 0.5.2
-Date: Thu, 09 Aug 2018 19:08:43 +0000
-Message-ID: <44708.c411864590@nixpkgs.nixlore.dev>
-In-Reply-To: <44708@nixpkgs.nixlore.dev>
-References: <44708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-viewer: 6.0 -> 7.0
+Date: Thu, 09 Aug 2018 19:11:52 +0000
+Message-ID: <44666.r144985793@nixpkgs.nixlore.dev>
+In-Reply-To: <44666@nixpkgs.nixlore.dev>
+References: <44666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44708#issuecomment-411864590
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44666#pullrequestreview-144985793
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44708&attempt_id=c12bc0f0-2b6c-4536-b076-af7dc477e99f)
+Approved.
 
-Attempted: qmidinet
-
-Partial log (click to expand)
-```
-g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qfilesystemiterator_unix.o ../../corelib/io/qfilesystemiterator_unix.cpp
-g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qfilesystemengine_unix.o ../../corelib/io/qfilesystemengine_unix.cpp
-g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qcore_unix.o ../../corelib/kernel/qcore_unix.cpp
-g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qxml.o ../../xml/sax/qxml.cpp
-g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qdom.o ../../xml/dom/qdom.cpp
-building of '/nix/store/41plhhnqghyx8f787j3y0bsih4qmz3n4-qtbase-5.11.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/64f08isvhvrv0wbbw0ais5qhxlislj8n-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/ynllc4yzpx936i971l6rp31kfmgacb8c-qttools-5.11.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/84vw8hd94nv6jk6w82p1gmrzszyvzl4v-qmidinet-0.5.2.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/84vw8hd94nv6jk6w82p1gmrzszyvzl4v-qmidinet-0.5.2.drv' failed
-```
+Reviewed-by: xeji <xeji@users.noreply.github.com>
