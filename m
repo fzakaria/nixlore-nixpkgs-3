@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] skypeforlinux: Add GSettings schemas
-Date: Thu, 09 Aug 2018 10:23:43 +0000
-Message-ID: <44652.c411711517@nixpkgs.nixlore.dev>
-In-Reply-To: <44652@nixpkgs.nixlore.dev>
-References: <44652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: patch wrong st-0.7 terminfo
+Date: Thu, 09 Aug 2018 10:27:28 +0000
+Message-ID: <44811.r144779366@nixpkgs.nixlore.dev>
+In-Reply-To: <44811@nixpkgs.nixlore.dev>
+References: <44811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44652#issuecomment-411711517
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44811#pullrequestreview-144779366
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I wanted to do 2. for a long time but never got to i `wrap-gapps-hook`.
+Approved.
 
-You can still run `wrapProgram $somefile "̈́''${gappsWrapperArgs[@]}"` in `postFixup` manually, the `gappsWrapperArgs` array will be populated by then.
-
-Alternately, you can move the symlink creation to `installPhase`, which I think is the right thing to do anyway.
+Reviewed-by: xeji <xeji@users.noreply.github.com>
