@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: Add `wrapGAppsHook` for GTK 3
-Date: Thu, 09 Aug 2018 09:16:17 +0000
-Message-ID: <44645.c411693157@nixpkgs.nixlore.dev>
-In-Reply-To: <44645@nixpkgs.nixlore.dev>
-References: <44645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add licenses: libzip, minizip, bzip2, zip
+Date: Thu, 09 Aug 2018 09:20:43 +0000
+Message-ID: <44813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44645#issuecomment-411693157
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44813
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44645&attempt_id=2b814ffb-2b5f-4879-9d1e-420e60de9f03)
+###### Motivation for this change
+Add missing licenses to 'zip' topic packages (see https://github.com/NixOS/nixpkgs/issues/43716)
 
-Attempted: vim_configurable
+###### Things done
 
-Partial log (click to expand)
-```
-In file included from /nix/store/6w9yw7gqbfv5jd7r252k1r40wn3c9qsm-apple-framework-AppKit/Library/Frameworks/AppKit.framework/Headers/AppKit.h:203:
-/nix/store/6w9yw7gqbfv5jd7r252k1r40wn3c9qsm-apple-framework-AppKit/Library/Frameworks/AppKit.framework/Headers/NSPathComponentCell.h:42:27: warning: 'copy' attribute on property 'image' does not match the property inherited from 'NSCell' [-Wproperty-attribute-mismatch]
-@property (copy) NSImage *image;
-                          ^
-6 warnings and 11 errors generated.
-make[1]: *** [Makefile:3260: objects/os_macosx.o] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-vim_configurable-8.1.0146.drv-0/source/src'
-make: *** [Makefile:29: first] Error 2
-builder for '/nix/store/zblwf48z9l0pvdkh5blxmr8h6bx0a4j7-vim_configurable-8.1.0146.drv' failed with exit code 2
-error: build of '/nix/store/zblwf48z9l0pvdkh5blxmr8h6bx0a4j7-vim_configurable-8.1.0146.drv' failed
-```
+- Add licenses
+- Update homepage where applicable
+- Remove `bzip2` homepage (seems to be gone: http://bzip.org/)
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44813
+base-commit: 6b486cf9472dd2e7f967ff5a9878648bc2175626
