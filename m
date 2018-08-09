@@ -1,47 +1,37 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] pass: convert check to installcheck, fix tests
-Date: Thu, 09 Aug 2018 17:40:46 +0000
-Message-ID: <44825.patch.c2d335fb0762@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] wdiff: use checkInputs, fix tests
+Date: Thu, 09 Aug 2018 17:40:47 +0000
+Message-ID: <44825.patch.8aeec440822e@nixpkgs.nixlore.dev>
 In-Reply-To: <44825@nixpkgs.nixlore.dev>
 References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/c2d335fb07621c94e56614c69be91940ad31f69a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/8aeec440822e5d16468c0758980cd0297ff06438
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pass/default.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/tools/text/wdiff/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index 007414d68a5e..e7a3d2e0759b 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -87,6 +87,24 @@ let
-         --prefix PATH : "$out/bin:${wrapperPath}"
-     '';
+diff --git a/pkgs/tools/text/wdiff/default.nix b/pkgs/tools/text/wdiff/default.nix
+index f4edc02b9fae..df2ef2150691 100644
+--- a/pkgs/tools/text/wdiff/default.nix
++++ b/pkgs/tools/text/wdiff/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, texinfo }:
++{ stdenv, fetchurl, texinfo, which }:
  
-+    # Turn "check" into "installcheck", since we want to test our pass,
-+    # not the one before the fixup.
-+    postPatch = ''
-+      patchShebangs tests
+ stdenv.mkDerivation rec {
+   name = "wdiff-1.2.2";
+@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ texinfo ];
+ 
++  checkInputs = [ which ];
 +
-+      # the turning
-+      sed -i -e 's@^PASS=.*''$@PASS=$out/bin/pass@' \
-+             -e 's@^GPGS=.*''$@GPG=${gnupg}/bin/gpg2@' \
-+             -e '/which gpg/ d' \
-+        tests/setup.sh
-+    '';
-+
-+    doCheck = false;
-+
-+    doInstallCheck = true;
-+    installCheckInputs = [ git ];
-+    installCheckTarget = "test";
-+
-     passthru = {
-       extensions = passExtensions;
-     } // extraPassthru;
+   meta = {
+     homepage = http://www.gnu.org/software/wdiff/;
+     description = "Comparing files on a word by word basis";
