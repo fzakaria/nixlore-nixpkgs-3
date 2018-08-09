@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mruby: init at 1.4.1
-Date: Thu, 09 Aug 2018 21:20:09 +0000
-Message-ID: <44840.c411901212@nixpkgs.nixlore.dev>
-In-Reply-To: <44840@nixpkgs.nixlore.dev>
-References: <44840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remake: fix build with glibc2.27
+Date: Thu, 09 Aug 2018 21:20:27 +0000
+Message-ID: <44838.merged.1533849627@nixpkgs.nixlore.dev>
+In-Reply-To: <44838@nixpkgs.nixlore.dev>
+References: <44838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44840#issuecomment-411901212
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44838
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mruby
+Merged into master as faf28215662555fcffcf97602af155f624eeff5a.
