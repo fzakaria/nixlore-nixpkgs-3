@@ -1,32 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subversion: default to subversion_1_10
-Date: Thu, 09 Aug 2018 02:55:49 +0000
-Message-ID: <44800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subversion: default to subversion_1_10
+Date: Thu, 09 Aug 2018 02:55:50 +0000
+Message-ID: <44800.patch.3d84267a8046@nixpkgs.nixlore.dev>
+In-Reply-To: <44800@nixpkgs.nixlore.dev>
+References: <44800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44800/commits/3d84267a8046955369fb2d107c70758a40c6b162
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1.10.2 has been released with minor bugfixes: 1.10 series seems stable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/44800
-base-commit: 42eca7ca2debc8eadc21a25011b55171b2db730f
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0af63a048656..ecf9c69812f5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18498,7 +18498,7 @@ with pkgs;
+     })
+     subversion18 subversion19 subversion_1_10;
+ 
+-  subversion = pkgs.subversion19;
++  subversion = subversion_1_10;
+ 
+   subversionClient = appendToName "client" (pkgs.subversion.override {
+     bdbSupport = false;
