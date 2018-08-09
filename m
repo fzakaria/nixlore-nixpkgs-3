@@ -1,33 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Fix gi vte haskell pkg
-Date: Thu, 09 Aug 2018 03:21:36 +0000
-Message-ID: <44529.c411624086@nixpkgs.nixlore.dev>
-In-Reply-To: <44529@nixpkgs.nixlore.dev>
-References: <44529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] Staging next
+Date: Thu, 09 Aug 2018 07:01:49 +0000
+Message-ID: <44447.c411658002@nixpkgs.nixlore.dev>
+In-Reply-To: <44447@nixpkgs.nixlore.dev>
+References: <44447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44529#issuecomment-411624086
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-411658002
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I discussed this with the maintainer of gi-vte:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44447&attempt_id=d05008be-6be4-4762-b35c-5f243e92ed2b)
 
-https://github.com/haskell-gi/haskell-gi/issues/183
+Attempted: darwin.objc4, file, glib, libuv
 
-He suggested that it is actually *incorrect* that depending on `vte` does not make the GTK development files visible in the environment.  Other Gnome packages appear to work like this (for example, [gtk-sourceview](https://github.com/NixOS/nixpkgs/blob/42eca7ca2debc8eadc21a25011b55171b2db730f/pkgs/development/libraries/gtksourceview/3.x.nix#L15-L20)), and their corresponding `gi-*` haskell packages compile correctly (for example, gi-gtksource).
+The following builds were skipped because they don't evaluate on x86_64-darwin: hydra, mesa_drivers, paprefs, pulseaudio, wxGTK30
 
-I went digging to figure out the difference between the `vte` package an `gtk-sourceview`.  It turns out that `gtk-sourceview` adds `gtk` to its `propagatedBuildInputs`, while `vte` does not.  I sent a [PR](https://github.com/NixOS/nixpkgs/pull/44803) fixing this.
+Partial log (click to expand)
+```
 
-In order to get `gi-vte` compiling correctly with Nix, the following three things need to be done:
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
-1.  Merge in the PR that adds `gtk` to the `propagatedBuildInputs` of `vte`:
 
-    https://github.com/NixOS/nixpkgs/pull/44803
-
-2.  Fix up cabal2nix as discussed [above](https://github.com/NixOS/nixpkgs/pull/44529#discussion_r208072760).  (~~I haven't yet sent a PR to do this.~~ I created a PR for this: https://github.com/NixOS/cabal2nix/pull/368)
-
-3.  Merge in this PR.  This PR removes `gi-vte` from `dont-distribute-packages` in `configuration-hackage2nix.yaml`.
-
-    (Originally this PR also changed `pkgs/development/haskell-modules/configuration-nix.nix` to add some special overrides for `gi-vte`, but with the two other changes above, this should not be needed.)
+/nix/store/zbzli5qxrsycnmq62ncw40l0m8bxjjwq-objc4-osx-10.11.6
+/nix/store/6jyza5jbwwyh4rk7r0kzxdd5p7jb4wsz-file-5.34
+/nix/store/i02v4z9m5nfwvq1kqvk5qlbhmyhrfwy2-glib-2.56.0
+/nix/store/knvgv3823pn0k4rlwa52zz9i023l4831-libuv-1.21.0
+```
