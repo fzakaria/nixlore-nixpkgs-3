@@ -1,31 +1,31 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vte: Change comment to talk about vte-2.91.pc file instead of .gir file.
-Date: Thu, 09 Aug 2018 03:03:46 +0000
-Message-ID: <44803.patch.05c0c3f05c8b@nixpkgs.nixlore.dev>
-In-Reply-To: <44803@nixpkgs.nixlore.dev>
-References: <44803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadvisor: 0.29.1 -> 0.30.2
+Date: Thu, 09 Aug 2018 03:06:36 +0000
+Message-ID: <44797.c411621914@nixpkgs.nixlore.dev>
+In-Reply-To: <44797@nixpkgs.nixlore.dev>
+References: <44797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44803/commits/05c0c3f05c8b784c0d09aeba22761cb4bd560349
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44797#issuecomment-411621914
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/vte/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44797&attempt_id=0e04ce88-c470-4bd5-a243-1aad624c2d96)
 
-diff --git a/pkgs/desktops/gnome-3/core/vte/default.nix b/pkgs/desktops/gnome-3/core/vte/default.nix
-index f3ac7539a812..47a2c2f19d3b 100644
---- a/pkgs/desktops/gnome-3/core/vte/default.nix
-+++ b/pkgs/desktops/gnome-3/core/vte/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ gnome3.glib gnome3.gtk3 ncurses ];
- 
-   propagatedBuildInputs = [
--    # Needed because Vte-2.91.gir depends on Gtk-3.0.gir
-+    # Required by vte-2.91.pc.
-     gnome3.gtk3
-     gnutls
-     pcre2
+Attempted: cadvisor
+
+Partial log (click to expand)
+```
+github.com/google/cadvisor
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/lajql6qwph7z49c0xgwhqkcp2fcpx262-cadvisor-0.30.2
+shrinking /nix/store/lajql6qwph7z49c0xgwhqkcp2fcpx262-cadvisor-0.30.2/bin/cadvisor
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lajql6qwph7z49c0xgwhqkcp2fcpx262-cadvisor-0.30.2/bin
+patching script interpreter paths in /nix/store/lajql6qwph7z49c0xgwhqkcp2fcpx262-cadvisor-0.30.2
+checking for references to /build in /nix/store/lajql6qwph7z49c0xgwhqkcp2fcpx262-cadvisor-0.30.2...
+/nix/store/lajql6qwph7z49c0xgwhqkcp2fcpx262-cadvisor-0.30.2
+```
