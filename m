@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sad: fix build
-Date: Thu, 09 Aug 2018 20:33:34 +0000
-Message-ID: <44837.c411887823@nixpkgs.nixlore.dev>
-In-Reply-To: <44837@nixpkgs.nixlore.dev>
-References: <44837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-node-exporter: work around prometheus/node_exporter#870
+Date: Thu, 09 Aug 2018 20:33:58 +0000
+Message-ID: <44824.rc209069555@nixpkgs.nixlore.dev>
+In-Reply-To: <44824.patch.c2839a8e1f83@nixpkgs.nixlore.dev>
+References: <44824@nixpkgs.nixlore.dev> <44824.patch.c2839a8e1f83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44837#issuecomment-411887823
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44824#discussion_r209069555
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44837&attempt_id=6f373030-f924-4c25-be20-069a976759e2)
+> diff --git a/pkgs/servers/monitoring/prometheus/node-exporter.nix b/pkgs/servers/monitoring/prometheus/node-exporter.nix
+> @@ -1,6 +1,6 @@
+> -{ stdenv, buildGoPackage, fetchFromGitHub }:
+> +{ stdenv, buildGo19Package, fetchFromGitHub }:
+>  
+> -buildGoPackage rec {
+> +buildGo19Package rec {
 
-The following builds were skipped because they don't evaluate on aarch64-linux: sad
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Can you please add a comment with a reference to the upstream bug ?
