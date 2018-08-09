@@ -1,67 +1,39 @@
-From: "Nick Novitski" <nick@expo.io>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mruby: init at 1.4.1
-Date: Thu, 09 Aug 2018 20:34:15 +0000
-Message-ID: <44840.patch.c26a6db0f831@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mruby: Fixes build on Linux
+Date: Thu, 09 Aug 2018 20:34:16 +0000
+Message-ID: <44840.patch.f84715501453@nixpkgs.nixlore.dev>
 In-Reply-To: <44840@nixpkgs.nixlore.dev>
 References: <44840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44840/commits/c26a6db0f83102c4cae8b40860670ee51648417a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44840/commits/f84715501453f17a481a918e45b33ad426d0be14
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I'm not sure of the semantics of `gcc` vs. `ld` for linking, but it
+makes the difference between working and:
+
+```
+/nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/ld: warning: cannot find entry symbol _start; defaulting to 0000000000401100
+```
 ---
- pkgs/development/compilers/mruby/default.nix | 28 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/compilers/mruby/default.nix
+ pkgs/development/compilers/mruby/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
-new file mode 100644
-index 000000000000..cf93d7783836
---- /dev/null
+index cf93d7783836..be3064884793 100644
+--- a/pkgs/development/compilers/mruby/default.nix
 +++ b/pkgs/development/compilers/mruby/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, ruby, bison, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  name = "mruby-${version}";
-+  version = "1.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner   = "mruby";
-+    repo    = "mruby";
-+    rev     = version;
-+    sha256  = "0pw72acbqgs4n1qa297nnja23v9hxz9g7190yfx9kwm7mgbllmww";
-+  };
-+
-+  nativeBuildInputs = [ ruby bison ];
-+
-+  installPhase = ''
-+    mkdir $out
-+    cp -R build/host/{bin,lib} $out
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "An embeddable implementation of the Ruby language";
-+    homepage = https://mruby.org;
-+    maintainers = [ maintainers.nicknovitski ];
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fca205f120d8..a9d2223ceadd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7638,6 +7638,8 @@ with pkgs;
+@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
  
-   ruby = ruby_2_4;
+   nativeBuildInputs = [ ruby bison ];
  
-+  mruby = callPackage ../development/compilers/mruby { };
++  # Necessary so it uses `gcc` instead of `ld` for linking.
++  # https://github.com/mruby/mruby/blob/35be8b252495d92ca811d76996f03c470ee33380/tasks/toolchains/gcc.rake#L25
++  preBuild = if stdenv.isLinux then "unset LD" else null;
 +
-   scsh = callPackage ../development/interpreters/scsh { };
- 
-   scheme48 = callPackage ../development/interpreters/scheme48 { };
+   installPhase = ''
+     mkdir $out
+     cp -R build/host/{bin,lib} $out
