@@ -1,57 +1,31 @@
-From: "Okina Matara" <okinan@chiru.no>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zeronet: Adjust for service
-Date: Thu, 09 Aug 2018 20:59:05 +0000
-Message-ID: <44842.patch.41f46f7e7ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <44842@nixpkgs.nixlore.dev>
-References: <44842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yi: fix build
+Date: Thu, 09 Aug 2018 20:59:10 +0000
+Message-ID: <44830.c411895059@nixpkgs.nixlore.dev>
+In-Reply-To: <44830@nixpkgs.nixlore.dev>
+References: <44830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44842/commits/41f46f7e7ce53f4a339f4a28f8605ee441b04ea2
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44830#issuecomment-411895059
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/zeronet/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44830&attempt_id=02744481-a336-4cb6-a623-8c8ed46eb552)
 
-diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
-index 8a8d1b33ca73..33acd103d8b4 100644
---- a/pkgs/applications/networking/p2p/zeronet/default.nix
-+++ b/pkgs/applications/networking/p2p/zeronet/default.nix
-@@ -3,6 +3,7 @@
- python2Packages.buildPythonApplication rec {
-   pname = "zeronet";
-   version = "0.6.2";
-+  format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "HelloZeroNet";
-@@ -12,9 +13,6 @@ python2Packages.buildPythonApplication rec {
-   };
- 
-   propagatedBuildInputs = with python2Packages; [ msgpack gevent ];
--
--  format = "other";
--
-   buildPhase = "${python2Packages.python.interpreter} -O -m compileall .";
- 
-   installPhase = ''
-@@ -22,14 +20,10 @@ python2Packages.buildPythonApplication rec {
-     cp -r plugins src tools *.py $out/share/
-   '';
- 
--  # Wrap the main executable and set the log and data dir to something out of
--  # the store
-   postFixup = ''
-     makeWrapper "$out/share/zeronet.py" "$out/bin/zeronet" \
--        --set PYTHONPATH "$PYTHONPATH" \
--        --set PATH ${python2Packages.python}/bin \
--        --add-flags "--log_dir \$HOME/.local/share/zeronet/logs" \
--        --add-flags "--data_dir \$HOME/.local/share/zeronet"
-+      --set PYTHONPATH "$PYTHONPATH" \
-+      --set PATH ${python2Packages.python}/bin
-   '';
- 
-   meta = with stdenv.lib; {
+Attempted: yi
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/q311d1mklzrr7zzax5jl97bxc2m0dwxn-yi-0.18.0/bin
+patching script interpreter paths in /nix/store/q311d1mklzrr7zzax5jl97bxc2m0dwxn-yi-0.18.0
+checking for references to /build in /nix/store/q311d1mklzrr7zzax5jl97bxc2m0dwxn-yi-0.18.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/0zfib5fdgz8zm9hlppsxcikdr6hsbv1n-yi-0.18.0-doc
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/0zfib5fdgz8zm9hlppsxcikdr6hsbv1n-yi-0.18.0-doc
+checking for references to /build in /nix/store/0zfib5fdgz8zm9hlppsxcikdr6hsbv1n-yi-0.18.0-doc...
+building '/nix/store/i16539nmy7pz9w2b6w5mjnb5mgywpv35-ghc-8.4.3-with-packages.drv'...
+building '/nix/store/09lq6gqldbghfzk6z0fh3rp263a0z045-yi-custom-0.0.0.1.drv'...
+/nix/store/z30k5565aid37p6lfyl77zk3bb3v3hc5-yi-custom-0.0.0.1
+```
