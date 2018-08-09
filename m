@@ -1,15 +1,19 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] futhark: init at 0.6.2
-Date: Thu, 09 Aug 2018 22:18:38 +0000
-Message-ID: <43865.c411916148@nixpkgs.nixlore.dev>
-In-Reply-To: <43865@nixpkgs.nixlore.dev>
-References: <43865@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 22:20:27 +0000
+Message-ID: <43865.rc209096802@nixpkgs.nixlore.dev>
+In-Reply-To: <43865.patch.0c25079958ac@nixpkgs.nixlore.dev>
+References: <43865@nixpkgs.nixlore.dev> <43865.patch.0c25079958ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43865#issuecomment-411916148
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43865#discussion_r209096802
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where is the description?
+> diff --git a/pkgs/development/compilers/futhark/unwrapped.nix b/pkgs/development/compilers/futhark/unwrapped.nix
+> @@ -0,0 +1,55 @@
+> +# Generated using `cabal2nix --hpack .`, then replace src
+
+@mpickering Here
