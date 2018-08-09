@@ -1,38 +1,45 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] graphite2: make tests run, but disable
-Date: Thu, 09 Aug 2018 17:40:55 +0000
-Message-ID: <44825.patch.9b95dd8e3c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] elfutils: make tests run, but disable. A bit spooky!
+Date: Thu, 09 Aug 2018 17:40:56 +0000
+Message-ID: <44825.patch.7e4c44222de9@nixpkgs.nixlore.dev>
 In-Reply-To: <44825@nixpkgs.nixlore.dev>
 References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/9b95dd8e3c1142f2072c13b38b292b170ab6340e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/7e4c44222de928ce3a203149fa107bf2692ae095
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/silgraphite/graphite2.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/elfutils/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
-index 30a99415981b..dc3f4a118f6d 100644
---- a/pkgs/development/libraries/silgraphite/graphite2.nix
-+++ b/pkgs/development/libraries/silgraphite/graphite2.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, freetype, cmake }:
-+{ stdenv, fetchurl, pkgconfig, freetype, cmake, python }:
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index e067c0a669be..85adf73ed2ac 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -10,7 +10,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1zq0l12k64hrbjmdjc4llrad96c25i427hpma1id9nk87w9qqvdp";
+   };
  
- stdenv.mkDerivation rec {
-   version = "1.3.6";
-@@ -15,6 +15,9 @@ stdenv.mkDerivation rec {
+-  patches = ./debug-info-from-env.patch;
++  patches = [ ./debug-info-from-env.patch ];
++
++  postPatch = ''
++    patchShebangs tests
++  '';
  
-   patches = stdenv.lib.optionals stdenv.isDarwin [ ./macosx.patch ];
+   hardeningDisable = [ "format" ];
  
-+  checkInputs = [ python ];
-+  doCheck = false; # fails, probably missing something
+@@ -63,6 +67,9 @@ stdenv.mkDerivation rec {
+     cp version.h $out/include
+   '';
+ 
++  doCheck = false; # fails 3 out of 174 tests
++  doInstallCheck = false; # fails 70 out of 174 tests
 +
    meta = {
-     description = "An advanced font engine";
-     maintainers = [ stdenv.lib.maintainers.raskin ];
+     homepage = https://sourceware.org/elfutils/;
+     description = "A set of utilities to handle ELF objects";
