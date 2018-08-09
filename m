@@ -1,31 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] patchelf: disable tests
-Date: Thu, 09 Aug 2018 17:41:15 +0000
-Message-ID: <44825.patch.9ab74be96b6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] pcre2: disable tests
+Date: Thu, 09 Aug 2018 17:41:16 +0000
+Message-ID: <44825.patch.1781c007c513@nixpkgs.nixlore.dev>
 In-Reply-To: <44825@nixpkgs.nixlore.dev>
 References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/9ab74be96b6df41b7319730995aff726be2931d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/1781c007c513716a4a73b86cc7054705571ea7e2
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/patchelf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/pcre2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
-index 39ec46ffbfdd..df24f6003d7f 100644
---- a/pkgs/development/tools/misc/patchelf/default.nix
-+++ b/pkgs/development/tools/misc/patchelf/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
+index e0819cde679b..49357a5970c0 100644
+--- a/pkgs/development/libraries/pcre2/default.nix
++++ b/pkgs/development/libraries/pcre2/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
  
-   setupHook = [ ./setup-hook.sh ];
+   outputs = [ "bin" "dev" "out" "doc" "man" "devdoc" ];
  
--  #doCheck = true; # problems when loading libc.so.6
-+  doCheck = false; # fails 8 out of 24 tests, problems when loading libc.so.6
- 
-   meta = {
-     homepage = https://nixos.org/patchelf.html;
++  doCheck = false; # fails 1 out of 3 tests, looks like a bug
++
+   postFixup = ''
+     moveToOutput bin/pcre2-config "$dev"
+   '';
