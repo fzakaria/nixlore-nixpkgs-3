@@ -1,23 +1,24 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minor cross nixos fixes
-Date: Thu, 09 Aug 2018 16:16:49 +0000
-Message-ID: <44621.rc208992378@nixpkgs.nixlore.dev>
-In-Reply-To: <44621.patch.6db253a06f53@nixpkgs.nixlore.dev>
-References: <44621@nixpkgs.nixlore.dev> <44621.patch.6db253a06f53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redshift/geoclue/localtime: progress in fixing agent confusion
+Date: Thu, 09 Aug 2018 16:20:48 +0000
+Message-ID: <44820.rc208993629@nixpkgs.nixlore.dev>
+In-Reply-To: <44820.patch.316669327c6c@nixpkgs.nixlore.dev>
+References: <44820@nixpkgs.nixlore.dev> <44820.patch.316669327c6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r208992378
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820#discussion_r208993629
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
-> @@ -97,7 +96,7 @@ in
->      system.build.sdImage = pkgs.stdenv.mkDerivation {
->        name = config.sdImage.imageName;
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -4,6 +4,10 @@
 >  
-> -      buildInputs = with pkgs; [ dosfstools e2fsprogs mtools libfaketime utillinux ];
-> +      nativeBuildInputs = with pkgs.buildPackages; [ dosfstools e2fsprogs mtools libfaketime utillinux ];
+>  with lib;
+>  
+> +let
+> +  # the demo agent isn't built by default, but we need it here
+> +  package = pkgs.geoclue2.override { withDemoAgent = true; };
 
-@dezgeg Actually, this `buildPackages` was necessary; not sure why. This isn't a `callPackage` expression, but I thought that using `pkgs.foo` in `nativeBuildInputs` would be the same as `pkgs.buildPackages.foo`. Yet, with the former you get the cross version.
+Can it be set to `config.services.geoclue2.enableDemoAgent`?
