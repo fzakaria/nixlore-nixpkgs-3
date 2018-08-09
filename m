@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] phrasendrescher: 1.0 -> 1.2.2b
-Date: Thu, 09 Aug 2018 03:23:13 +0000
-Message-ID: <36661.c411624285@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 03:23:17 +0000
+Message-ID: <36661.c411624301@nixpkgs.nixlore.dev>
 In-Reply-To: <36661@nixpkgs.nixlore.dev>
 References: <36661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36661#issuecomment-411624285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36661#issuecomment-411624301
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36661&attempt_id=b38ae70a-1581-450f-aecf-e8bd8ad78afd)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36661&attempt_id=d007c87a-c233-4267-b4d2-4dec47c0f8b0)
 
 Attempted: phrasendrescher
 
 Partial log (click to expand)
 ```
-checking whether stripping libraries is possible... yes
-checking if libtool supports shared libraries... yes
-checking whether to build shared libraries... yes
-checking whether to build static libraries... no
-checking for ANSI C header files... (cached) yes
-checking for libssh2_userauth_list in -lssh2... yes
-checking for SSL_library_init in -lcrypto... no
-configure: error: "Error! You need to have libcrypto installed"
-builder for '/nix/store/cgdqk4imrfwaimmhbzv1zcsblfap2nja-phrasendrescher-1.2.2b.drv' failed with exit code 1
-error: build of '/nix/store/cgdqk4imrfwaimmhbzv1zcsblfap2nja-phrasendrescher-1.2.2b.drv' failed
+shrinking /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b/lib/phrasendrescher/pkey.pd
+shrinking /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b/lib/phrasendrescher/enc-file.pd
+shrinking /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b/lib/phrasendrescher/mssql.pd
+shrinking /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b/lib/phrasendrescher/ssh.pd
+shrinking /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b/lib/phrasendrescher/http-raw.pd
+gzipping man pages under /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b/share/man/
+strip is /nix/store/1hi76hr87bd1y1q1qjk0lv8nmcjip1c8-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b/lib  /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b/bin
+patching script interpreter paths in /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b
+checking for references to /build in /nix/store/ilmsv9hcdhli00r7ca9k3411f58fbm45-phrasendrescher-1.2.2b...
 ```
