@@ -1,31 +1,31 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subversion: default to subversion_1_10
-Date: Thu, 09 Aug 2018 02:55:50 +0000
-Message-ID: <44800.patch.3d84267a8046@nixpkgs.nixlore.dev>
-In-Reply-To: <44800@nixpkgs.nixlore.dev>
-References: <44800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadvisor: 0.29.1 -> 0.30.2
+Date: Thu, 09 Aug 2018 02:56:03 +0000
+Message-ID: <44797.c411620438@nixpkgs.nixlore.dev>
+In-Reply-To: <44797@nixpkgs.nixlore.dev>
+References: <44797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44800/commits/3d84267a8046955369fb2d107c70758a40c6b162
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44797#issuecomment-411620438
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44797&attempt_id=60141a54-d062-41ac-8d09-5511517624fb)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0af63a048656..ecf9c69812f5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18498,7 +18498,7 @@ with pkgs;
-     })
-     subversion18 subversion19 subversion_1_10;
- 
--  subversion = pkgs.subversion19;
-+  subversion = subversion_1_10;
- 
-   subversionClient = appendToName "client" (pkgs.subversion.override {
-     bdbSupport = false;
+Attempted: cadvisor
+
+Partial log (click to expand)
+```
+github.com/google/cadvisor
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/l0b4plknmlyc4iwxx4gd90122v17qfqv-cadvisor-0.30.2
+shrinking /nix/store/l0b4plknmlyc4iwxx4gd90122v17qfqv-cadvisor-0.30.2/bin/cadvisor
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/l0b4plknmlyc4iwxx4gd90122v17qfqv-cadvisor-0.30.2/bin
+patching script interpreter paths in /nix/store/l0b4plknmlyc4iwxx4gd90122v17qfqv-cadvisor-0.30.2
+checking for references to /build in /nix/store/l0b4plknmlyc4iwxx4gd90122v17qfqv-cadvisor-0.30.2...
+/nix/store/l0b4plknmlyc4iwxx4gd90122v17qfqv-cadvisor-0.30.2
+```
