@@ -1,15 +1,17 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] callCabal2nix: Passthru deriver
-Date: Thu, 09 Aug 2018 20:04:46 +0000
-Message-ID: <44356.c411880109@nixpkgs.nixlore.dev>
-In-Reply-To: <44356@nixpkgs.nixlore.dev>
-References: <44356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: re-enable aarch64, disable parallel builds on that arch.
+Date: Thu, 09 Aug 2018 20:32:31 +0000
+Message-ID: <44482.c411887537@nixpkgs.nixlore.dev>
+In-Reply-To: <44482@nixpkgs.nixlore.dev>
+References: <44482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44356#issuecomment-411880109
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44482#issuecomment-411887537
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also like `cabal2nixOutput` but I don't want to bikeshed this too much so I'm fine with `cabal2nixDeriver`.
+> Also, one advantage of the fix is that it will only consume 1 build core, so it shouldn't too adversely impact other aarch64 jobs.
+
+I mean that will make the problem worse. We build everything so we have to wait for those 1 core jobs to finish for a release. But it may be worth doing anyway just because it is such a pain to build GHC.
