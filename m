@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: 2.44 -> 2.46
-Date: Thu, 09 Aug 2018 05:13:10 +0000
-Message-ID: <44806.merged.1533791590@nixpkgs.nixlore.dev>
-In-Reply-To: <44806@nixpkgs.nixlore.dev>
-References: <44806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion: default to subversion_1_10
+Date: Thu, 09 Aug 2018 05:16:06 +0000
+Message-ID: <44800.rc208808401@nixpkgs.nixlore.dev>
+In-Reply-To: <44800.patch.3d84267a8046@nixpkgs.nixlore.dev>
+References: <44800@nixpkgs.nixlore.dev> <44800.patch.3d84267a8046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44806
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44800#discussion_r208808401
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4a4550500194818c3f2cee1ac23d84f79e2f2ed.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18498,7 +18498,7 @@ with pkgs;
+>      })
+>      subversion18 subversion19 subversion_1_10;
+>  
+> -  subversion = pkgs.subversion19;
+
+Looking at the changelog it also seems that `subversion19` is not an LTS release, so we probably want to remove it before the next release.
