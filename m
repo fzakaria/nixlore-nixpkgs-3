@@ -1,15 +1,25 @@
-From: "ljli" <ljli@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: doc: add example on haskellPackages overlay
-Date: Thu, 09 Aug 2018 13:19:34 +0000
-Message-ID: <44718.c411754501@nixpkgs.nixlore.dev>
-In-Reply-To: <44718@nixpkgs.nixlore.dev>
-References: <44718@nixpkgs.nixlore.dev>
+Subject: Re: Redshift, localtime can't talk to geoclue
+Date: Thu, 09 Aug 2018 13:30:19 +0000
+Message-ID: <44725.c411757683@nixpkgs.nixlore.dev>
+In-Reply-To: <44725@nixpkgs.nixlore.dev>
+References: <44725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44718#issuecomment-411754501
-X-GitHub-Login: ljli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44725#issuecomment-411757683
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jailbreaking a package means disregarding all versions bounds on the dependencies if you know or hope it will work anyway. I assume you are trying to build ```cabal-helper``` < 0.8.1 and because of the jailbreak ```Cabal``` >= 2.2 is used which doesn't have the ```Distribution.PackageDescription.Parse``` module anymore. I think there is a newer version for ```cabal-helper``` with support for the newest ```Cabal```, so updating would be an option.
+Here's what I've tried so far:
+- Updating geoclue to 2.4.11.
+- Adding a service that runs the geoclue demo agent.
+
+Neither of these seem to have helped at all. The agent just sits there saying 
+```
+Aug 09 14:29:28 clipper geoclue-agent-start[18778]: Geolocation service not in use
+```
+regardless, and everything still fails :(
+
+I am using KDE, possibly there should be a location services agent associated with that, but I'm not sure where to find that.
