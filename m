@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-okta: init at 0.19.0
-Date: Thu, 09 Aug 2018 14:49:37 +0000
-Message-ID: <44819.c411784690@nixpkgs.nixlore.dev>
-In-Reply-To: <44819@nixpkgs.nixlore.dev>
-References: <44819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librealsense: 2.13.0 -> 2.14.1
+Date: Thu, 09 Aug 2018 14:50:34 +0000
+Message-ID: <44755.c411785028@nixpkgs.nixlore.dev>
+In-Reply-To: <44755@nixpkgs.nixlore.dev>
+References: <44755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44819#issuecomment-411784690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44755#issuecomment-411785028
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44819&attempt_id=0c136622-0333-4518-b1d2-9292c3f78d2c)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44755&attempt_id=097ca219-0b6c-4661-adaa-0e5f49482115)
 
-Attempted: aws-okta
+The following builds were skipped because they don't evaluate on aarch64-linux: librealsense
 
 Partial log (click to expand)
 ```
-find: '/nix/store/1fhqwwahc2iz9025kvnmrwdnh8gkqdm4-aws-okta-0.19.0': No such file or directory
-find: '/nix/store/1fhqwwahc2iz9025kvnmrwdnh8gkqdm4-aws-okta-0.19.0': No such file or directory
-find: '/nix/store/1fhqwwahc2iz9025kvnmrwdnh8gkqdm4-aws-okta-0.19.0': No such file or directory
-find: '/nix/store/1fhqwwahc2iz9025kvnmrwdnh8gkqdm4-aws-okta-0.19.0': No such file or directory
-find: '/nix/store/1fhqwwahc2iz9025kvnmrwdnh8gkqdm4-aws-okta-0.19.0': No such file or directory
-find: '/nix/store/1fhqwwahc2iz9025kvnmrwdnh8gkqdm4-aws-okta-0.19.0': No such file or directory
-find: '/nix/store/1fhqwwahc2iz9025kvnmrwdnh8gkqdm4-aws-okta-0.19.0': No such file or directory
-find: '/nix/store/1fhqwwahc2iz9025kvnmrwdnh8gkqdm4-aws-okta-0.19.0': No such file or directory
-find: '/nix/store/1fhqwwahc2iz9025kvnmrwdnh8gkqdm4-aws-okta-0.19.0': No such file or directory
-/nix/store/1y6zp6jnaiy8d03ncfaqva5366np70h0-aws-okta-0.19.0-bin
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
