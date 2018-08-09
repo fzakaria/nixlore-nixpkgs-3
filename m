@@ -1,19 +1,17 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Thu, 09 Aug 2018 14:09:57 +0000
-Message-ID: <40399.c411771114@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 14:25:59 +0000
+Message-ID: <40399.c411776446@nixpkgs.nixlore.dev>
 In-Reply-To: <40399@nixpkgs.nixlore.dev>
 References: <40399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-411771114
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-411776446
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes I made in my branch now cover most of the functionality we're interested in. As for the logging changes and what @FRidh pointed out, those should probably be amended into the `init` commits instead of added on at the end.
+Hello @tazjin - thanks for helping. I have made the fixes for logging, merge conflict, and wrapProgram locally, but wasn't able to get to testing it. I can push those tomorrow when I get a little time.
 
-@rvl: Do you have some time for the last remaining bits on this, or would you prefer if I opened a separate PR from my branch (of course keeping all your original commits)?
-
-@coretemp @domenkozar Is one of you available for a quick review of my changes?
+I have given you write access to my nixpkgs fork so that you can push to the branch. However it might be easier if we merge this basic version without all the bells and whistles, then add the fully extensible checks/configuration in a new PR.
