@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joker: 0.9.4 -> 0.9.5
-Date: Thu, 09 Aug 2018 05:39:28 +0000
-Message-ID: <44776.c411642788@nixpkgs.nixlore.dev>
-In-Reply-To: <44776@nixpkgs.nixlore.dev>
-References: <44776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update: latte-dock 0.7.5 -> 0.8.0
+Date: Thu, 09 Aug 2018 05:43:35 +0000
+Message-ID: <44644.c411643440@nixpkgs.nixlore.dev>
+In-Reply-To: <44644@nixpkgs.nixlore.dev>
+References: <44644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44776#issuecomment-411642788
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44644#issuecomment-411643440
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44776&attempt_id=de66ce09-e864-45c9-b4c6-8f28892602f2)
-
-Attempted: joker
-
-Partial log (click to expand)
-```
-find: '/nix/store/qsls0r9w45dcvy70fzyvbrjbp8lj5wcp-joker-0.9.5': No such file or directory
-find: '/nix/store/qsls0r9w45dcvy70fzyvbrjbp8lj5wcp-joker-0.9.5': No such file or directory
-find: '/nix/store/qsls0r9w45dcvy70fzyvbrjbp8lj5wcp-joker-0.9.5': No such file or directory
-find: '/nix/store/qsls0r9w45dcvy70fzyvbrjbp8lj5wcp-joker-0.9.5': No such file or directory
-find: '/nix/store/qsls0r9w45dcvy70fzyvbrjbp8lj5wcp-joker-0.9.5': No such file or directory
-find: '/nix/store/qsls0r9w45dcvy70fzyvbrjbp8lj5wcp-joker-0.9.5': No such file or directory
-find: '/nix/store/qsls0r9w45dcvy70fzyvbrjbp8lj5wcp-joker-0.9.5': No such file or directory
-find: '/nix/store/qsls0r9w45dcvy70fzyvbrjbp8lj5wcp-joker-0.9.5': No such file or directory
-find: '/nix/store/qsls0r9w45dcvy70fzyvbrjbp8lj5wcp-joker-0.9.5': No such file or directory
-/nix/store/vvirdfr5przxiyidb4cfgxpxf72j6pd0-joker-0.9.5-bin
-```
+@GrahamcOfBorg build latte-dock
