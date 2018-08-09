@@ -1,27 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Thu, 09 Aug 2018 15:02:30 +0000
-Message-ID: <44657.rc208964994@nixpkgs.nixlore.dev>
-In-Reply-To: <44657.rc208723887@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev> <44657.rc208723887@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 15:04:11 +0000
+Message-ID: <44657.c411789926@nixpkgs.nixlore.dev>
+In-Reply-To: <44657@nixpkgs.nixlore.dev>
+References: <44657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r208964994
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#issuecomment-411789926
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  ] ++ lib.optional (pythonOlder "3.2") futures
-> +    ++ lib.optional (pythonOlder "3.4") singledispatch;
-> +
-> +  # tests take about 10-15 minutes
-> +  # ignore 5 cli tests out of 1000 total tests that fail due to subprocesses
-> +  # these tests are not critical to the library (only the cli)
-> +  checkPhase = ''
-> +    py.test distributed -m "not avoid-travis" -r s --timeout-method=thread --timeout=300 --durations=20 --ignore="distributed/cli/tests"
+I have made all of the requested changes.
 
-Btw you should also try leaving out the other options if possible, especially `--durations` sounds like something we'd want to avoid. Hydra is usually under heavy load, so tests will run slower than usual.
+The one change I have not made is 
+
+> Do you know if there's a way to set the timeout to infinity?
+
+This is because I am just copying the tests that were run on travis ci.
+
+Otherwise all done and thanks for the help! I have ran all builds with `--option sandbox true`
