@@ -1,53 +1,57 @@
 From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] redshift: install desktop files, and use absolute paths in them to avoid confusing geoclue agent
-Date: Thu, 09 Aug 2018 15:09:46 +0000
-Message-ID: <44820.patch.a1762065c369@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] geoclue: 2.4.10 -> 2.4.12
+Date: Thu, 09 Aug 2018 15:09:47 +0000
+Message-ID: <44820.patch.284fc9b4496a@nixpkgs.nixlore.dev>
 In-Reply-To: <44820@nixpkgs.nixlore.dev>
 References: <44820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820/commits/a1762065c3696530789109d37781dedb0400e140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820/commits/284fc9b4496aa2032ac1bb82a2556a3055084398
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/redshift.nix     | 3 +++
- pkgs/applications/misc/redshift/default.nix | 9 +++++++++
- 2 files changed, 12 insertions(+)
+ pkgs/development/libraries/geoclue/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-index 30d853841ea4..b7dd7debcb63 100644
---- a/nixos/modules/services/x11/redshift.nix
-+++ b/nixos/modules/services/x11/redshift.nix
-@@ -116,6 +116,9 @@ in {
-       }
-     ];
+diff --git a/pkgs/development/libraries/geoclue/default.nix b/pkgs/development/libraries/geoclue/default.nix
+index 2588d7f3d547..8417719b7063 100644
+--- a/pkgs/development/libraries/geoclue/default.nix
++++ b/pkgs/development/libraries/geoclue/default.nix
+@@ -7,17 +7,19 @@ with stdenv.lib;
  
-+    # needed so that .desktop files are installed, which geoclue cares about
-+    environment.systemPackages = [ cfg.package ];
-+
-     services.geoclue2.enable = mkIf (cfg.provider == "geoclue2") true;
+ stdenv.mkDerivation rec {
+   name = "geoclue-${version}";
+-  version = "2.4.10";
++  version = "2.4.12";
  
-     systemd.user.services.redshift = 
-diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
-index c6d3d6e1a9d5..b8c49cb02a69 100644
---- a/pkgs/applications/misc/redshift/default.nix
-+++ b/pkgs/applications/misc/redshift/default.nix
-@@ -61,6 +61,15 @@ stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/geoclue/releases/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0h4n8jf7w457sglfdhghkyf8n4v4a5jrx8dgdy5zn35nbscx24l4";
++    sha256 = "1jnad1f3rf8h05sz1lc172jnqdhqdpz76ff6m7i5ss3s0znf5l05";
+   };
  
-   postFixup = "wrapPythonPrograms";
+   outputs = [ "out" "dev" "devdoc" ];
  
-+  # the geoclue agent may inspect these paths and expect them to be
-+  # valid without having the correct $PATH set
-+  postInstall = ''
-+    substituteInPlace $out/share/applications/redshift.desktop \
-+      --replace 'Exec=redshift' "Exec=$out/bin/redshift"
-+    substituteInPlace $out/share/applications/redshift.desktop \
-+      --replace 'Exec=redshift-gtk' "Exec=$out/bin/redshift-gtk"
-+  '';
-+
-   enableParallelBuilding = true;
+   nativeBuildInputs = [
+-    pkgconfig intltool gtk-doc docbook_xsl docbook_xml_dtd_412 wrapGAppsHook gobjectIntrospection
++    pkgconfig intltool wrapGAppsHook gobjectIntrospection
++    # devdoc
++    gtk-doc docbook_xsl docbook_xml_dtd_412 
+   ];
  
+   buildInputs = [
+@@ -41,11 +43,6 @@ stdenv.mkDerivation rec {
+     "--disable-nmea-source"
+   ];
+ 
+-  # https://gitlab.freedesktop.org/geoclue/geoclue/issues/73
+-  postInstall = ''
+-    sed -i $dev/lib/pkgconfig/libgeoclue-2.0.pc -e "s|includedir=.*|includedir=$dev/include|"
+-  '';
+-
    meta = with stdenv.lib; {
+     description = "Geolocation framework and some data providers";
+     homepage = https://gitlab.freedesktop.org/geoclue/geoclue/wikis/home;
