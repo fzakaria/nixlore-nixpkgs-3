@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2018.07.10 -> 2018.08.04
-Date: Thu, 09 Aug 2018 15:04:47 +0000
-Message-ID: <44817.c411790119@nixpkgs.nixlore.dev>
-In-Reply-To: <44817@nixpkgs.nixlore.dev>
-References: <44817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] redshift/geoclue/localtime: progress in fixing agent confusion
+Date: Thu, 09 Aug 2018 15:09:45 +0000
+Message-ID: <44820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44817#issuecomment-411790119
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44817&attempt_id=65bc9fae-551a-44bf-bca4-7816e4de58d7)
+###### Motivation for this change
+Partially fixes https://github.com/NixOS/nixpkgs/issues/44725.
 
-Attempted: python2.pkgs.youtube-dl, python3.pkgs.youtube-dl
+`geoclue` recently started requiring an authorization agent in order for clients to get data. For example, they provide a demo agent that asks the user via a notification if they want to allow the application access to their location.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z0xaa0vrvblp7cqv220r7sl392sy877g-python2.7-youtube-dl-2018.08.04
-gzipping man pages under /nix/store/z0xaa0vrvblp7cqv220r7sl392sy877g-python2.7-youtube-dl-2018.08.04/share/man/
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z0xaa0vrvblp7cqv220r7sl392sy877g-python2.7-youtube-dl-2018.08.04/lib  /nix/store/z0xaa0vrvblp7cqv220r7sl392sy877g-python2.7-youtube-dl-2018.08.04/bin
-patching script interpreter paths in /nix/store/z0xaa0vrvblp7cqv220r7sl392sy877g-python2.7-youtube-dl-2018.08.04
-checking for references to /build in /nix/store/z0xaa0vrvblp7cqv220r7sl392sy877g-python2.7-youtube-dl-2018.08.04...
-wrapping `/nix/store/z0xaa0vrvblp7cqv220r7sl392sy877g-python2.7-youtube-dl-2018.08.04/bin/youtube-dl'...
-/nix/store/z0xaa0vrvblp7cqv220r7sl392sy877g-python2.7-youtube-dl-2018.08.04
-/nix/store/gawg84jw633jhvzb0fj0xjvsbwgnl9i0-python3.6-youtube-dl-2018.08.04
-```
+DEs are supposed to provide their own agent, but only GNOME does so. However, we can use the demo agent provided by geoclue. AFAICT, this needs to run as a user service, because it is associated with the user who makes the requests.
+
+This makes `redshift` work again (albeit with an annoying notification prompt), after a bit more wrangling because the agent also expects a valid `.desktop` file and appears to check that the executable exists.
+
+However, I couldn't make `localtime` work, because it runs as a *system* service, and there isn't an agent for it's UID. I think the thing to do would be to make it run as a user service, but my preliminary hacking was not enough to make this work.
+
+cc @garbas  @yegortimoshenko  as maintainers of relevant packages.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44820
+base-commit: e27d1b802c013777eccbf3ef6862e8c6bb4840aa
