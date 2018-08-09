@@ -1,27 +1,36 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] masterpdfeditor: 4.3.89 -> 5.1.00
-Date: Thu, 09 Aug 2018 18:02:26 +0000
-Message-ID: <44821.rc209025447@nixpkgs.nixlore.dev>
-In-Reply-To: <44821.rc209018953@nixpkgs.nixlore.dev>
-References: <44821@nixpkgs.nixlore.dev> <44821.rc209018953@nixpkgs.nixlore.dev>
+Subject: wrk: Segmentation fault
+Date: Thu, 09 Aug 2018 18:02:33 +0000
+Message-ID: <44827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44821#discussion_r209025447
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44827
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/masterpdfeditor/default.nix b/pkgs/applications/misc/masterpdfeditor/default.nix
-> @@ -1,32 +1,32 @@
-> [...]
-> -    sha256 = "0k5bzlhqglskiiq86nmy18mnh5bf2w3mr9cq3pibrwn5pisxnxxc";
-> +    sha256 = "1s2zhx9xr1ny5s8hmlb99v3z1v26vmx87iixk8cdgndz046p9bg9";
->    };
->  
->    nativeBuildInputs = [ autoPatchelfHook ];
->  
-> -  buildInputs = [ sane-backends qtbase qtsvg ];
-> +  buildInputs = [ nss qtbase qtsvg sane-backends stdenv.cc.cc ];
+## Issue description
 
-Fine then, let's keep it as is.
+wrk crashes with Segmentation fault when startet with more than 1 thread (on dual core system).
+
+### Steps to reproduce
+
+1. nix run nixpkgs.wrk
+2. wrk -c 100 -d 30s -t 4 https://codeberg.org/
+Running 30s test @ https://codeberg.org/
+  4 threads and 100 connections
+Segmentation fault
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.51, NixOS, 18.03.132768.94d80eb7247 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.132768.94d80eb7247"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44827
