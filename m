@@ -1,33 +1,77 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "AveryLychee" <AveryLychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] Staging next
-Date: Thu, 09 Aug 2018 09:25:31 +0000
-Message-ID: <44447.c411695817@nixpkgs.nixlore.dev>
-In-Reply-To: <44447@nixpkgs.nixlore.dev>
-References: <44447@nixpkgs.nixlore.dev>
+Subject: Re: treesheets segfaults when built from source, but not when installed from cache
+Date: Thu, 09 Aug 2018 09:58:58 +0000
+Message-ID: <44259.c411704925@nixpkgs.nixlore.dev>
+In-Reply-To: <44259@nixpkgs.nixlore.dev>
+References: <44259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44447#issuecomment-411695817
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44259#issuecomment-411704925
+X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44447&attempt_id=573157f5-9b6a-405d-93d4-770de49942f9)
+It gets stranger. So I downloaded the latest version of the treesheets source code from git, then put a default.nix file in the directory:
+```nix
+with import <nixpkgs> {};
+stdenv.mkDerivation rec {
+  name    = "treesheets-${version}";
+  version = "2018-07-20";
 
-Attempted: file, glib, libuv, mesa_drivers, paprefs, pulseaudio, wxGTK30
+  src = fetchFromGitHub {
+    owner  = "aardappel";
+    repo   = "treesheets";
+    rev    = "52aa49ef12430ecb33535bcaabcdd2119801e734";
+    sha256 = "02q3fyh6a3c8cfkp2j13qpca486nj0f080xrx4hdzczrzmhqhhmm";
+  };
 
-The following builds were skipped because they don't evaluate on aarch64-linux: darwin.objc4, hydra
+  buildInputs = [ wxGTK31 makeWrapper ];
 
-Partial log (click to expand)
+  preConfigure = "cd src";
+
+  postInstall = ''
+    mkdir "$out/share" -p
+    cp -av ../TS "$out/share/libexec"
+
+    mkdir "$out/bin" -p
+    makeWrapper "$out/share/libexec/treesheets" "$out/bin/treesheets"
+
+    mkdir "$out/share/doc" -p
+
+    for f in readme.html docs examples
+    do
+      mv -v "$out/share/libexec/$f" "$out/share/doc"
+      ln -sv "$out/share/doc/$f" "$out/share/libexec/$f"
+    done
+
+    mkdir "$out/share/applications" -p
+    mv -v "$out/share/libexec/treesheets.desktop" "$out/share/applications"
+    substituteInPlace "$out/share/applications/treesheets.desktop" \
+      --replace "Icon=images/treesheets.svg" "Icon=$out/share/libexec/images/treesheets.svg"
+  '';
+
+  meta = with stdenv.lib; {
+    description = "Free Form Data Organizer";
+
+    longDescription = ''
+      The ultimate replacement for spreadsheets, mind mappers, outliners,
+      PIMs, text editors and small databases.
+
+      Suitable for any kind of data organization, such as Todo lists,
+      calendars, project management, brainstorming, organizing ideas,
+      planning, requirements gathering, presentation of information, etc.
+    '';
+
+    homepage    = http://strlen.com/treesheets/;
+    maintainers = with maintainers; [ obadz ];
+    platforms   = platforms.linux;
+    license     = licenses.zlib;
+  };
+}
 ```
-/nix/store/fadz5yjl4h2scw9zpgy6wpc0vhnv88x7-pulseaudio-12.2/bin/start-pulseaudio-x11: interpreter directive changed from "/bin/sh" to "/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/sh"
-/nix/store/fadz5yjl4h2scw9zpgy6wpc0vhnv88x7-pulseaudio-12.2/bin/esdcompat: interpreter directive changed from "/bin/sh" to "/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/fadz5yjl4h2scw9zpgy6wpc0vhnv88x7-pulseaudio-12.2...
-shrinking RPATHs of ELF executables and libraries in /nix/store/qnmrl8dfmiywpz3hsllikk331jn0vb89-pulseaudio-12.2-dev
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qnmrl8dfmiywpz3hsllikk331jn0vb89-pulseaudio-12.2-dev/lib
-patching script interpreter paths in /nix/store/qnmrl8dfmiywpz3hsllikk331jn0vb89-pulseaudio-12.2-dev
-checking for references to /build in /nix/store/qnmrl8dfmiywpz3hsllikk331jn0vb89-pulseaudio-12.2-dev...
-cannot build derivation '/nix/store/vidj4ls9cfl42s4kqj9b23wyx5pmn5v0-paprefs-1.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/vidj4ls9cfl42s4kqj9b23wyx5pmn5v0-paprefs-1.0.drv' failed
-```
+then, if I type `nix-build` and then `./result/bin/treesheets`, the program runs as expected.
+
+But if I take the very same file and put it into the nixpkgs repository (which was up to date with master as of 1 week ago), the resulting executable segfaults.
+
+(side note: in order to put this file into the nixpkgs repository, you need to set `wxGTK` to `wxGTK31`, which requires an edit to `all-packages.nix`)
