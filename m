@@ -1,17 +1,22 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: patch wrong st-0.7 terminfo
-Date: Thu, 09 Aug 2018 15:47:40 +0000
-Message-ID: <44811.c411804641@nixpkgs.nixlore.dev>
-In-Reply-To: <44811@nixpkgs.nixlore.dev>
-References: <44811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redshift/geoclue/localtime: progress in fixing agent confusion
+Date: Thu, 09 Aug 2018 15:52:25 +0000
+Message-ID: <44820.rc208984026@nixpkgs.nixlore.dev>
+In-Reply-To: <44820.patch.284fc9b4496a@nixpkgs.nixlore.dev>
+References: <44820@nixpkgs.nixlore.dev> <44820.patch.284fc9b4496a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44811#issuecomment-411804641
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820#discussion_r208984026
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You lost me. So you suggest to update ncurses to some weekly unreleased version?
+> diff --git a/pkgs/development/libraries/geoclue/default.nix b/pkgs/development/libraries/geoclue/default.nix
+> @@ -1,24 +1,29 @@
+>  { fetchurl, stdenv, intltool, pkgconfig, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, json-glib, libsoup, libnotify, gdk_pixbuf
+>  , modemmanager, avahi, glib-networking, wrapGAppsHook, gobjectIntrospection
+> -, withDemoAgent ? false
+> +# doc build currently seems to be broken
 
-Shipping terminfo db separately should be good in my opinion. Shouldn't it be a runtime dependency only always? Why should it be needed for building?
+Could you provide more details? The docs build for me.
