@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] librealsense: 2.13.0 -> 2.14.1
-Date: Thu, 09 Aug 2018 14:50:34 +0000
-Message-ID: <44755.c411785028@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 14:53:08 +0000
+Message-ID: <44755.c411785952@nixpkgs.nixlore.dev>
 In-Reply-To: <44755@nixpkgs.nixlore.dev>
 References: <44755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44755#issuecomment-411785028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44755#issuecomment-411785952
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44755&attempt_id=097ca219-0b6c-4661-adaa-0e5f49482115)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44755&attempt_id=7ddb3003-3746-44e2-aaff-5a950963ad8a)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: librealsense
+Attempted: librealsense
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+ldconfig: Can't create temporary cache file /nix/store/2qgjpsn1zkf0clvrrjympwf6ar2dx83r-glibc-2.27/etc/ld.so.cache~: Permission denied
+-- Installing: /nix/store/2yhz75v8ylrggfvka3sdgsszg3s965rb-librealsense-2.14.1/lib/librealsense-file.a
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/2yhz75v8ylrggfvka3sdgsszg3s965rb-librealsense-2.14.1
+shrinking /nix/store/2yhz75v8ylrggfvka3sdgsszg3s965rb-librealsense-2.14.1/lib/librealsense2.so.2.14.1
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2yhz75v8ylrggfvka3sdgsszg3s965rb-librealsense-2.14.1/lib
+patching script interpreter paths in /nix/store/2yhz75v8ylrggfvka3sdgsszg3s965rb-librealsense-2.14.1
+checking for references to /build in /nix/store/2yhz75v8ylrggfvka3sdgsszg3s965rb-librealsense-2.14.1...
+/nix/store/2yhz75v8ylrggfvka3sdgsszg3s965rb-librealsense-2.14.1
 ```
