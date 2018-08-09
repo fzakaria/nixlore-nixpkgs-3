@@ -1,31 +1,27 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] volume_key: disable tests
-Date: Thu, 09 Aug 2018 17:41:21 +0000
-Message-ID: <44825.patch.1e837c96c377@nixpkgs.nixlore.dev>
-In-Reply-To: <44825@nixpkgs.nixlore.dev>
-References: <44825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] masterpdfeditor: 4.3.89 -> 5.1.00
+Date: Thu, 09 Aug 2018 17:42:44 +0000
+Message-ID: <44821.rc209018953@nixpkgs.nixlore.dev>
+In-Reply-To: <44821.patch.02fffd4007bc@nixpkgs.nixlore.dev>
+References: <44821@nixpkgs.nixlore.dev> <44821.patch.02fffd4007bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825/commits/1e837c96c377e0cf2ed16eec754aa2b8e996ec95
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44821#discussion_r209018953
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/volume-key/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/misc/masterpdfeditor/default.nix b/pkgs/applications/misc/masterpdfeditor/default.nix
+> @@ -1,32 +1,32 @@
+> [...]
+> -    sha256 = "0k5bzlhqglskiiq86nmy18mnh5bf2w3mr9cq3pibrwn5pisxnxxc";
+> +    sha256 = "1s2zhx9xr1ny5s8hmlb99v3z1v26vmx87iixk8cdgndz046p9bg9";
+>    };
+>  
+>    nativeBuildInputs = [ autoPatchelfHook ];
+>  
+> -  buildInputs = [ sane-backends qtbase qtsvg ];
+> +  buildInputs = [ nss qtbase qtsvg sane-backends stdenv.cc.cc ];
 
-diff --git a/pkgs/development/libraries/volume-key/default.nix b/pkgs/development/libraries/volume-key/default.nix
-index a8515975c353..b91c091c6c6f 100644
---- a/pkgs/development/libraries/volume-key/default.nix
-+++ b/pkgs/development/libraries/volume-key/default.nix
-@@ -24,6 +24,8 @@ in stdenv.mkDerivation rec {
-     "pythondir=$(py)/${python3.sitePackages}"
-   ];
- 
-+  doCheck = false; # fails 1 out of 1 tests, needs `certutil`
-+
-   meta = with stdenv.lib; {
-     description = "A library for manipulating storage volume encryption keys and storing them separately from volumes to handle forgotten passphrases, and the associated command-line tool";
-     homepage = https://pagure.io/volume_key/;
+Why is `stdenv.cc.cc` needed? The package seems to build without it.
