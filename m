@@ -1,17 +1,17 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Thu, 09 Aug 2018 14:25:59 +0000
-Message-ID: <40399.c411776446@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 14:30:55 +0000
+Message-ID: <40399.c411778155@nixpkgs.nixlore.dev>
 In-Reply-To: <40399@nixpkgs.nixlore.dev>
 References: <40399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-411776446
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-411778155
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @tazjin - thanks for helping. I have made the fixes for logging, merge conflict, and wrapProgram locally, but wasn't able to get to testing it. I can push those tomorrow when I get a little time.
+@rvl Thank you! :tada: If you don't mind, I can make those same changes and force-push a rebased version onto your branch.
 
-I have given you write access to my nixpkgs fork so that you can push to the branch. However it might be easier if we merge this basic version without all the bells and whistles, then add the fully extensible checks/configuration in a new PR.
+I actually think the "bells and whistles" are slightly more straightforward than a version with specific handling for some things. Do you see a disadvantage in including the changes? That way we don't break the module's interface in `master` so much (it *is* unstable, but still :wink:)
