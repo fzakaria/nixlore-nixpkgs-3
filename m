@@ -1,45 +1,31 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] added Authen::ModAuthPubTkt perl package from cpan
-Date: Thu, 09 Aug 2018 00:31:11 +0000
-Message-ID: <44785.patch.b0b4dfb8d4c0@nixpkgs.nixlore.dev>
-In-Reply-To: <44785@nixpkgs.nixlore.dev>
-References: <44785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 8.1 -> 8.1.1
+Date: Thu, 09 Aug 2018 00:34:33 +0000
+Message-ID: <44780.c411598642@nixpkgs.nixlore.dev>
+In-Reply-To: <44780@nixpkgs.nixlore.dev>
+References: <44780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44785/commits/b0b4dfb8d4c0e2015fb85efe5002a1e1aa114a16
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44780#issuecomment-411598642
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44780&attempt_id=aca66323-0b8c-4932-b21a-597e911ff63c)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index be3e9b60f347..b38af80b8261 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -578,6 +578,22 @@ let self = _self // overrides; _self = with self; {
-     };
-   };
- 
-+  AuthenModAuthPubTkt = buildPerlPackage rec {
-+    name = "Authen-ModAuthPubTkt-0.1.1";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/A/AG/AGORDON/${name}.tar.gz";
-+      sha256 = "7996e1a42c51216003ccf03c4b5250286b4c55684257971851f5ece9161dc7dd";
-+    };
-+    propagatedBuildInputs = [ pkgs.openssl IPCRun3 ];
-+    patchPhase = ''
-+      sed -i 's|my $openssl_bin = "openssl";|my $openssl_bin = "${pkgs.openssl}/bin/openssl";|' lib/Authen/ModAuthPubTkt.pm
-+    '';
-+    meta = {
-+      description = "Generate Tickets (Signed HTTP Cookies) for mod_auth_pubtkt protected websites";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   AuthenPassphrase = buildPerlModule rec {
-     name = "Authen-Passphrase-0.008";
-     src = fetchurl {
+Attempted: gdb
+
+Partial log (click to expand)
+```
+shrinking /nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1/bin/gdbserver
+shrinking /nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1/bin/gdb
+shrinking /nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1/bin/run
+gzipping man pages under /nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1/share/man/
+strip is /nix/store/zrs21zqcchgyabjf4xfimncdq16njizc-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1/lib  /nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1/bin
+patching script interpreter paths in /nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1
+/nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1/bin/gcore: interpreter directive changed from "/bin/sh" to "/nix/store/6vqgi9d49smsbr2qxra52yhipg0yxf9f-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1...
+/nix/store/5dq7gm8k2bcfvapmvda7l47i2wi3kacc-gdb-8.1.1
+```
