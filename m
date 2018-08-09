@@ -1,17 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] callCabal2nix: Passthru deriver
-Date: Thu, 09 Aug 2018 19:59:19 +0000
-Message-ID: <44356.c411878407@nixpkgs.nixlore.dev>
-In-Reply-To: <44356@nixpkgs.nixlore.dev>
-References: <44356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add missing licenses
+Date: Thu, 09 Aug 2018 20:03:06 +0000
+Message-ID: <44358.c411879698@nixpkgs.nixlore.dev>
+In-Reply-To: <44358@nixpkgs.nixlore.dev>
+References: <44358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44356#issuecomment-411878407
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44358#issuecomment-411879698
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh you're right of course. I got confused by my own example above.
-
-Then I agree `cabal2nixDeriver` is a good name.
+How about merging some parts to prevent merge conflicts?
