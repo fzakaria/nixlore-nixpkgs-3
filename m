@@ -1,65 +1,31 @@
-From: "Izorkin" <Izorkin@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: add path to bin utilites
-Date: Thu, 09 Aug 2018 19:57:03 +0000
-Message-ID: <44836.patch.4e8e95fabf49@nixpkgs.nixlore.dev>
-In-Reply-To: <44836@nixpkgs.nixlore.dev>
-References: <44836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: fix build w/ncurses, which is ncursesw
+Date: Thu, 09 Aug 2018 19:58:14 +0000
+Message-ID: <44719.c411878132@nixpkgs.nixlore.dev>
+In-Reply-To: <44719@nixpkgs.nixlore.dev>
+References: <44719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44836/commits/4e8e95fabf49dbf585e80b94fcc23e11fa44c019
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44719#issuecomment-411878132
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/qemu/default.nix           |  6 +++--
- .../virtualization/qemu/fix-qemu-ga.patch     | 22 +++++++++++++++++++
- 2 files changed, 26 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/virtualization/qemu/fix-qemu-ga.patch
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44719&attempt_id=368dc7f1-2b5c-41e6-a658-022e16140ac4)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 742c2fb03f7c..aae1e7e6b691 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -71,8 +71,10 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "ga" ];
- 
--  patches = [ ./no-etc-install.patch ]
--    ++ optional nixosTestRunner ./force-uid0-on-9p.patch
-+  patches = [
-+    ./no-etc-install.patch
-+    ./fix-qemu-ga.patch
-+  ] ++ optional nixosTestRunner ./force-uid0-on-9p.patch
-     ++ optional pulseSupport ./fix-hda-recording.patch
-     ++ optionals stdenv.hostPlatform.isMusl [
-     (fetchpatch {
-diff --git a/pkgs/applications/virtualization/qemu/fix-qemu-ga.patch b/pkgs/applications/virtualization/qemu/fix-qemu-ga.patch
-new file mode 100644
-index 000000000000..c2f051e2b944
---- /dev/null
-+++ b/pkgs/applications/virtualization/qemu/fix-qemu-ga.patch
-@@ -0,0 +1,22 @@
-+diff --git a/qga/commands-posix.c b/qga/commands-posix.c
-+index 0dc219d..9d020d3 100644
-+--- a/qga/commands-posix.c
-++++ b/qga/commands-posix.c
-+@@ -102,6 +102,8 @@ void qmp_guest_shutdown(bool has_mode, const char *mode, Error **errp)
-+         reopen_fd_to_null(1);
-+         reopen_fd_to_null(2);
-+
-++        execle("/run/current-system/sw/bin/shutdown", "shutdown", "-h", shutdown_flag, "+0",
-++               "hypervisor initiated shutdown", (char*)NULL, environ);
-+         execle("/sbin/shutdown", "shutdown", "-h", shutdown_flag, "+0",
-+                "hypervisor initiated shutdown", (char*)NULL, environ);
-+         _exit(EXIT_FAILURE);
-+@@ -189,6 +191,8 @@ void qmp_guest_set_time(bool has_time, int64_t time_ns, Error **errp)
-+
-+         /* Use '/sbin/hwclock -w' to set RTC from the system time,
-+          * or '/sbin/hwclock -s' to set the system time from RTC. */
-++        execle("/run/current-system/sw/bin/hwclock", "hwclock", has_time ? "-w" : "-s",
-++               NULL, environ);
-+         execle("/sbin/hwclock", "hwclock", has_time ? "-w" : "-s",
-+                NULL, environ);
-+         _exit(EXIT_FAILURE);
+Attempted: utillinux
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/b1f4rmillf2z5mqclq1b503l30mmpzr3-hexdump-1003.1-2008.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/5j91cbxf32m3j7rx7xxfx7fv28zqbsbh-script-1003.1-2008.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/p3vxwf8pn3i5wqhy3a4vjq9a5c4jjv21-whereis-1003.1-2008.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/rds0bpjjlpfq7y0ksb9r8j6n6nz9818g-write-1003.1-2008.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/3fm5d4mqbi5ylpy56v1765b5p9ibp7pq-fdisk-1003.1-2008.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/8zrd30w11fchypxrwpphnj0mpinx71jl-fsck-1003.1-2008.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/hpmw0v1b8x9n97jfsjpagqphi2cby4jz-mount-1003.1-2008.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/1r94im4fl8zb18lg472qzym86h1s0l4n-umount-1003.1-2008.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/xrsmhk3l09q3v4xrzwqzy4l19q6fz0zm-utillinux-1003.1-2008.drv': 13 dependencies couldn't be built
+error: build of '/nix/store/xrsmhk3l09q3v4xrzwqzy4l19q6fz0zm-utillinux-1003.1-2008.drv' failed
+```
