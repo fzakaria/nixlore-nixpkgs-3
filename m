@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] img2pdf init at 0.3.1
-Date: Thu, 09 Aug 2018 19:08:31 +0000
-Message-ID: <44833.c411864553@nixpkgs.nixlore.dev>
-In-Reply-To: <44833@nixpkgs.nixlore.dev>
-References: <44833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] QmidiNet: 0.5.1 -> 0.5.2
+Date: Thu, 09 Aug 2018 19:08:43 +0000
+Message-ID: <44708.c411864590@nixpkgs.nixlore.dev>
+In-Reply-To: <44708@nixpkgs.nixlore.dev>
+References: <44708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44833#issuecomment-411864553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44708#issuecomment-411864590
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44833&attempt_id=8da99886-dfed-4879-abff-4f2ef662f881)
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44708&attempt_id=c12bc0f0-2b6c-4536-b076-af7dc477e99f)
 
-Attempted: img2pdf, pdftk
+Attempted: qmidinet
 
 Partial log (click to expand)
 ```
-Successfully installed img2pdf-0.3.1
-/build/img2pdf-0.3.1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wf8l2w2m3rp5k1hd8y4rs0yqz8j77799-img2pdf-0.3.1
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wf8l2w2m3rp5k1hd8y4rs0yqz8j77799-img2pdf-0.3.1/lib  /nix/store/wf8l2w2m3rp5k1hd8y4rs0yqz8j77799-img2pdf-0.3.1/bin
-patching script interpreter paths in /nix/store/wf8l2w2m3rp5k1hd8y4rs0yqz8j77799-img2pdf-0.3.1
-checking for references to /build in /nix/store/wf8l2w2m3rp5k1hd8y4rs0yqz8j77799-img2pdf-0.3.1...
-wrapping `/nix/store/wf8l2w2m3rp5k1hd8y4rs0yqz8j77799-img2pdf-0.3.1/bin/img2pdf'...
-error: build of '/nix/store/a22cq7xh60i5y99j62krx22xd2w0llgg-pdftk-2.02.drv' failed
+g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qfilesystemiterator_unix.o ../../corelib/io/qfilesystemiterator_unix.cpp
+g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qfilesystemengine_unix.o ../../corelib/io/qfilesystemengine_unix.cpp
+g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qcore_unix.o ../../corelib/kernel/qcore_unix.cpp
+g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qxml.o ../../xml/sax/qxml.cpp
+g++ -c -pipe -ffunction-sections -O2 -fPIC -std=c++1z -fvisibility=hidden -fvisibility-inlines-hidden -fno-exceptions -Wall -W -Wvla -Wdate-time -Wshift-overflow=2 -Wduplicated-cond -Wno-stringop-overflow -D_REENTRANT -DQT_VERSION_STR='"5.11.1"' -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=11 -DQT_VERSION_PATCH=1 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x050000 -DQT_NO_EXCEPTIONS -D_LARGEFILE64_SOURCE -D_LARGEFILE_SOURCE -DQT_NO_DEBUG -I. -I../../../include -I../../../include/QtCore -I../../../include/QtCore/5.11.1 -I../../../include/QtCore/5.11.1/QtCore -I../../../include/QtXml -I../../../include/QtXml/5.11.1 -I../../../include/QtXml/5.11.1/QtXml -I../../../mkspecs/linux-g++ -o .obj/qdom.o ../../xml/dom/qdom.cpp
+building of '/nix/store/41plhhnqghyx8f787j3y0bsih4qmz3n4-qtbase-5.11.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/64f08isvhvrv0wbbw0ais5qhxlislj8n-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ynllc4yzpx936i971l6rp31kfmgacb8c-qttools-5.11.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/84vw8hd94nv6jk6w82p1gmrzszyvzl4v-qmidinet-0.5.2.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/84vw8hd94nv6jk6w82p1gmrzszyvzl4v-qmidinet-0.5.2.drv' failed
 ```
