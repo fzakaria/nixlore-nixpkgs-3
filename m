@@ -1,15 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: symlink propagated docs
-Date: Thu, 09 Aug 2018 14:18:02 +0000
-Message-ID: <44558.c411773845@nixpkgs.nixlore.dev>
-In-Reply-To: <44558@nixpkgs.nixlore.dev>
-References: <44558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add gtk3 as propagatedBuildInput to vte
+Date: Thu, 09 Aug 2018 14:19:42 +0000
+Message-ID: <44803.rc208947490@nixpkgs.nixlore.dev>
+In-Reply-To: <44803.rc208872407@nixpkgs.nixlore.dev>
+References: <44803@nixpkgs.nixlore.dev> <44803.rc208872407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44558#issuecomment-411773845
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44803#discussion_r208947490
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to be able to do `nix-shell -p stdemv.cc.man` and have that work too. That preludes propagated user env packages.
+> diff --git a/pkgs/desktops/gnome-3/core/vte/default.nix b/pkgs/desktops/gnome-3/core/vte/default.nix
+> @@ -19,7 +19,12 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ gobjectIntrospection intltool pkgconfig vala gperf libxml2 ];
+>    buildInputs = [ gnome3.glib gnome3.gtk3 ncurses ];
+>  
+> -  propagatedBuildInputs = [ gnutls pcre2 ];
+> +  propagatedBuildInputs = [
+> +    # Needed because Vte-2.91.gir depends on Gtk-3.0.gir
+
+@jtojnar Okay, this sounds good.  I'll update this PR.
