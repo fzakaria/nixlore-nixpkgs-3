@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sad: fix build
-Date: Thu, 09 Aug 2018 20:22:26 +0000
-Message-ID: <44837.c411884841@nixpkgs.nixlore.dev>
+Date: Thu, 09 Aug 2018 20:22:39 +0000
+Message-ID: <44837.c411884899@nixpkgs.nixlore.dev>
 In-Reply-To: <44837@nixpkgs.nixlore.dev>
 References: <44837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44837#issuecomment-411884841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44837#issuecomment-411884899
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44837&attempt_id=cf0d2f47-25eb-4850-9c85-f9877c718cc0)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44837&attempt_id=ac9c1042-77e2-46a6-bd08-3944e9ef6704)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: sad
+The following builds were skipped because they don't evaluate on x86_64-darwin: sad
 
 Partial log (click to expand)
 ```
