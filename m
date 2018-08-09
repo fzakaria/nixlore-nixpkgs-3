@@ -1,12 +1,12 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] jetbrains.pycharm-professional: 2018.2 -> 2018.2.1
-Date: Thu, 09 Aug 2018 14:37:18 +0000
-Message-ID: <44818.patch.23831c50bfa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] jetbrains.webstorm: 2018.2 -> 2018.2.1
+Date: Thu, 09 Aug 2018 14:37:19 +0000
+Message-ID: <44818.patch.b1dc1f95b7a7@nixpkgs.nixlore.dev>
 In-Reply-To: <44818@nixpkgs.nixlore.dev>
 References: <44818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44818/commits/23831c50bfa0bb018db9183004fd99715c85eabc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44818/commits/b1dc1f95b7a706885ae431f62fed208adbcd6e73
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 07cd9e63d512..7ed1229aa72d 100644
+index 7ed1229aa72d..354d2f0fa191 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -340,12 +340,12 @@ in
+@@ -379,12 +379,12 @@ in
  
-   pycharm-professional = buildPycharm rec {
-     name = "pycharm-professional-${version}";
+   webstorm = buildWebStorm rec {
+     name = "webstorm-${version}";
 -    version = "2018.2"; /* updated by script */
 +    version = "2018.2.1"; /* updated by script */
-     description = "PyCharm Professional Edition";
+     description = "Professional IDE for Web and JavaScript development";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/python/${name}.tar.gz";
--      sha256 = "0azjrbxpwank09i7riflbkgrgm23f0q6hgisca6d14ldcbr933aj"; /* updated by script */
-+      sha256 = "1h4f9l577w2ps0y79x79yhpbrsv3j5nwr1lr1890phmp6zri6wyf"; /* updated by script */
+       url = "https://download.jetbrains.com/webstorm/WebStorm-${version}.tar.gz";
+-      sha256 = "024schngx26ik8cvmkijfzzmpkajckl2dbyz31ajnmixpn07pwi6"; /* updated by script */
++      sha256 = "1jbzkp13qn4n58kbcsszm2gfnywjma2yvn48g0vi14v7x6zihhxd"; /* updated by script */
      };
-     wmClass = "jetbrains-pycharm";
-     update-channel = "PyCharm Release";
+     wmClass = "jetbrains-webstorm";
+     update-channel = "WebStorm Release";
