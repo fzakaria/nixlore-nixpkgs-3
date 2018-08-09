@@ -1,30 +1,37 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] zlib,minizip: add license, update meta data
-Date: Thu, 09 Aug 2018 09:20:47 +0000
-Message-ID: <44813.patch.33818a2627bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] bzip2: update license
+Date: Thu, 09 Aug 2018 09:20:48 +0000
+Message-ID: <44813.patch.3bc155dfd040@nixpkgs.nixlore.dev>
 In-Reply-To: <44813@nixpkgs.nixlore.dev>
 References: <44813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44813/commits/33818a2627bfd783ca273ced1b8a81a6d3994fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44813/commits/3bc155dfd040a26163076aea37cbc6c602ff0f02
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/minizip/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/compression/bzip2/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/minizip/default.nix b/pkgs/development/libraries/minizip/default.nix
-index d9bac46230ac..c88a978574a7 100644
---- a/pkgs/development/libraries/minizip/default.nix
-+++ b/pkgs/development/libraries/minizip/default.nix
-@@ -10,6 +10,7 @@ stdenv.mkDerivation {
-   sourceRoot = "zlib-${zlib.version}/contrib/minizip";
+diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+index 0d2e63c7d59d..4b127417ca8d 100644
+--- a/pkgs/tools/compression/bzip2/default.nix
++++ b/pkgs/tools/compression/bzip2/default.nix
+@@ -35,11 +35,10 @@ stdenv.mkDerivation rec {
+   configureFlags =
+     stdenv.lib.optionals linkStatic [ "--enable-static" "--disable-shared" ];
  
-   meta = {
-+    inherit (zlib.meta) license homepage;
-     platforms = stdenv.lib.platforms.unix;
+-  meta = {
+-    homepage = http://www.bzip.org;
++  meta = with stdenv.lib; {
+     description = "High-quality data compression program";
+-
+-    platforms = stdenv.lib.platforms.all;
++    license = licenses.bsdOriginal;
++    platforms = platforms.all;
+     maintainers = [];
    };
  }
