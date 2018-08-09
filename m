@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librealsense: 2.13.0 -> 2.14.1
-Date: Thu, 09 Aug 2018 14:57:39 +0000
-Message-ID: <44755.c411787603@nixpkgs.nixlore.dev>
-In-Reply-To: <44755@nixpkgs.nixlore.dev>
-References: <44755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2018.07.10 -> 2018.08.04
+Date: Thu, 09 Aug 2018 14:58:55 +0000
+Message-ID: <44817.c411788050@nixpkgs.nixlore.dev>
+In-Reply-To: <44817@nixpkgs.nixlore.dev>
+References: <44817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44755#issuecomment-411787603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44817#issuecomment-411788050
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44755&attempt_id=9b91a482-5d3b-4d04-a43e-36a381312dce)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44817&attempt_id=2a9f9031-d9cb-4565-8035-b0f4a7f1549f)
 
-Attempted: librealsense
+Attempted: python2.pkgs.youtube-dl, python3.pkgs.youtube-dl
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/47jz3z1cziavyzi9w1l3qnsn9hbf8i9b-librealsense-2.14.1/lib/cmake/realsense2/realsense2Config.cmake
--- Installing: /nix/store/47jz3z1cziavyzi9w1l3qnsn9hbf8i9b-librealsense-2.14.1/lib/cmake/realsense2/realsense2ConfigVersion.cmake
--- Installing: /nix/store/47jz3z1cziavyzi9w1l3qnsn9hbf8i9b-librealsense-2.14.1/lib/pkgconfig/realsense2.pc
--- Installing: /nix/store/47jz3z1cziavyzi9w1l3qnsn9hbf8i9b-librealsense-2.14.1/lib/librealsense-file.a
+Successfully installed youtube-dl-2018.8.4
+/build/youtube-dl
 post-installation fixup
-strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/47jz3z1cziavyzi9w1l3qnsn9hbf8i9b-librealsense-2.14.1/lib
-patching script interpreter paths in /nix/store/47jz3z1cziavyzi9w1l3qnsn9hbf8i9b-librealsense-2.14.1
-/nix/store/47jz3z1cziavyzi9w1l3qnsn9hbf8i9b-librealsense-2.14.1/lib/librealsense2.2.14.1.dylib: fixing dylib
-/nix/store/47jz3z1cziavyzi9w1l3qnsn9hbf8i9b-librealsense-2.14.1
+shrinking RPATHs of ELF executables and libraries in /nix/store/80ckj2d98slci2ifj5r2n3i9hkagwrys-python3.6-youtube-dl-2018.08.04
+gzipping man pages under /nix/store/80ckj2d98slci2ifj5r2n3i9hkagwrys-python3.6-youtube-dl-2018.08.04/share/man/
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/80ckj2d98slci2ifj5r2n3i9hkagwrys-python3.6-youtube-dl-2018.08.04/lib  /nix/store/80ckj2d98slci2ifj5r2n3i9hkagwrys-python3.6-youtube-dl-2018.08.04/bin
+patching script interpreter paths in /nix/store/80ckj2d98slci2ifj5r2n3i9hkagwrys-python3.6-youtube-dl-2018.08.04
+checking for references to /build in /nix/store/80ckj2d98slci2ifj5r2n3i9hkagwrys-python3.6-youtube-dl-2018.08.04...
+wrapping `/nix/store/80ckj2d98slci2ifj5r2n3i9hkagwrys-python3.6-youtube-dl-2018.08.04/bin/youtube-dl'...
 ```
