@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GNOME keeps suspending on unstable
-Date: Mon, 06 Aug 2018 15:32:26 +0000
-Message-ID: <42053.c410749473@nixpkgs.nixlore.dev>
+Date: Fri, 10 Aug 2018 16:34:12 +0000
+Message-ID: <42053.c412136841@nixpkgs.nixlore.dev>
 In-Reply-To: <42053@nixpkgs.nixlore.dev>
 References: <42053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42053#issuecomment-410749473
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42053#issuecomment-412136841
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched my machine to 558c032e53141f0f53536f0f2a5ac4741ba024b9, which includes #43992, but it made no difference. GDM still suspends my desktop after ~20 minutes when no-one is logged in.
+Hmm, maybe GDM filters the `NIXOS_GSETTINGS_OVERRIDE` variable, try updating the patch that also adds `GDM_SESSIONS_DIR` variable. Or maybe the overrides are broken – we had some issues on Elementary desktop that I was not able to debug. We should probably work on the dconf module.
