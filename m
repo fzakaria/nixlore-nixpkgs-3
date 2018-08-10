@@ -1,15 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: disable tests
-Date: Fri, 10 Aug 2018 22:10:12 +0000
-Message-ID: <44864.c412219594@nixpkgs.nixlore.dev>
-In-Reply-To: <44864@nixpkgs.nixlore.dev>
-References: <44864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mruby: init at 1.4.1
+Date: Fri, 10 Aug 2018 22:26:05 +0000
+Message-ID: <44840.c412222330@nixpkgs.nixlore.dev>
+In-Reply-To: <44840@nixpkgs.nixlore.dev>
+References: <44840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44864#issuecomment-412219594
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44840#issuecomment-412222330
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's not helpful. Tests in Nixpkgs are disabled due to failure, breakage, etc. all the time, [search for `"doCheck = false;"`](https://github.com/NixOS/nixpkgs/search?p=1&q=%22doCheck+%3D+false%3B%22&unscoped_q=%22doCheck+%3D+false%3B%22). At the moment, package is broken and people running Prometheus 2 can't rebuild systems anymore.
+@xeji Sorry, I was pushing possible fixes in order to easily have the expressions available to a linux build environment, but none of them ended up working
+
+@samueldr Thank you!  Feel free to push those changes, and make yourself a maintainer too; I don't mind the responsibility, but I also don't think of myself as an expert.
