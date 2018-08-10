@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libinotify-kqueue: init at 20180201
-Date: Fri, 10 Aug 2018 09:42:20 +0000
-Message-ID: <44852.c412033378@nixpkgs.nixlore.dev>
+Date: Fri, 10 Aug 2018 09:43:26 +0000
+Message-ID: <44852.c412033654@nixpkgs.nixlore.dev>
 In-Reply-To: <44852@nixpkgs.nixlore.dev>
 References: <44852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44852#issuecomment-412033378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44852#issuecomment-412033654
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44852&attempt_id=6d3d1d87-ac7d-412b-a703-564e66a8aa1e)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44852&attempt_id=e1c650e0-f4f9-4091-8d5b-768841149341)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: libinotify-kqueue
+The following builds were skipped because they don't evaluate on aarch64-linux: libinotify-kqueue
 
 Partial log (click to expand)
 ```
