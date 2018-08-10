@@ -1,15 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/certmgr: init
-Date: Fri, 10 Aug 2018 11:33:01 +0000
-Message-ID: <44556.c412056535@nixpkgs.nixlore.dev>
-In-Reply-To: <44556@nixpkgs.nixlore.dev>
-References: <44556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gutenberg: 0.4.0 -> 0.4.1
+Date: Fri, 10 Aug 2018 12:11:08 +0000
+Message-ID: <44868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44556#issuecomment-412056535
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44868
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran both tests locally, both successfully. Thanks for the PR! I'll merge in a bit.
+[0.4.1 (2018-08-06)](https://github.com/Keats/gutenberg/blob/master/CHANGELOG.md#041-2018-08-06)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44868
+base-commit: a9c48a0ad332f2738801f77ae2d9326b9520f227
