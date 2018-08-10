@@ -1,40 +1,44 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] pythonPackages.cassandra-driver: use checkInputs
-Date: Fri, 10 Aug 2018 11:16:56 +0000
-Message-ID: <44867.patch.a23183154838@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] feh: use checkInputs, fix tests
+Date: Fri, 10 Aug 2018 11:16:57 +0000
+Message-ID: <44867.patch.17c660f54647@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/a23183154838a60a23fdfa7f1e6ce6eb2e5ab17a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/17c660f54647874b91b16860917ddc301743dfef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/feh/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6fc3a140eb81..46a1324aab5e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1377,7 +1377,7 @@ in {
-       sha256 = "1aqmy3psn12lxgp659d0zsxkirxzy5lnbnzxf9xjq1a93s3qm704";
-     };
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index 91d5d2f14678..f10916bcd631 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -15,8 +15,7 @@ stdenv.mkDerivation rec {
  
--    buildInputs = with self; [ pkgs.libev cython ] ++ optionals doCheck [ scales eventlet twisted mock gevent nose pytz pyyaml sure ];
-+    buildInputs = with self; [ pkgs.libev cython ];
+   outputs = [ "out" "man" "doc" ];
  
-     propagatedBuildInputs = with self; [ futures six ];
+-  nativeBuildInputs = [ makeWrapper xorg.libXt ]
+-    ++ optionals doCheck [ perlPackages.TestCommand perlPackages.TestHarness ];
++  nativeBuildInputs = [ makeWrapper xorg.libXt ];
  
-@@ -1390,6 +1390,8 @@ in {
-       ${python.interpreter} setup.py eventlet_nosetests
-     '';
+   buildInputs = [ xorg.libX11 xorg.libXinerama imlib2 libjpeg libpng curl libexif ];
  
-+    checkInputs = [ scales eventlet twisted mock gevent nose pytz pyyaml sure ];
-+
-     # Could not get tests running
-     doCheck = false;
+@@ -36,8 +35,9 @@ stdenv.mkDerivation rec {
+     install -D -m 644 man/*.1 $out/share/man/man1
+   '';
  
+-  checkPhase = ''
+-    PERL5LIB="${perlPackages.TestCommand}/lib/perl5/site_perl" make test
++  checkInputs = [ perlPackages.TestCommand perlPackages.TestHarness ];
++  preCheck = ''
++    export PERL5LIB="${perlPackages.TestCommand}/lib/perl5/site_perl"
+   '';
+ 
+   doCheck = true;
