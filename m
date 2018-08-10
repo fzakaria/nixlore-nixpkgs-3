@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] polybar: update and add libnl support
-Date: Fri, 10 Aug 2018 10:51:34 +0000
-Message-ID: <44861.c412048581@nixpkgs.nixlore.dev>
+Date: Fri, 10 Aug 2018 10:53:52 +0000
+Message-ID: <44861.c412048992@nixpkgs.nixlore.dev>
 In-Reply-To: <44861@nixpkgs.nixlore.dev>
 References: <44861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44861#issuecomment-412048581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44861#issuecomment-412048992
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44861&attempt_id=4fcfa4ed-e0e3-4475-98a1-f7623271ad16)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44861&attempt_id=b06c49cf-8c0f-4fa2-9c97-e707b060624d)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: polybar
+Attempted: polybar
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/kgm4jii9kc5sjwvcw4nzzicp0ajky0q2-polybar-3.2.1
+shrinking /nix/store/kgm4jii9kc5sjwvcw4nzzicp0ajky0q2-polybar-3.2.1/bin/polybar-msg
+shrinking /nix/store/kgm4jii9kc5sjwvcw4nzzicp0ajky0q2-polybar-3.2.1/bin/polybar
+gzipping man pages under /nix/store/kgm4jii9kc5sjwvcw4nzzicp0ajky0q2-polybar-3.2.1/share/man/
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kgm4jii9kc5sjwvcw4nzzicp0ajky0q2-polybar-3.2.1/bin 
+patching script interpreter paths in /nix/store/kgm4jii9kc5sjwvcw4nzzicp0ajky0q2-polybar-3.2.1
+checking for references to /tmp/nix-build-polybar-3.2.1.drv-0 in /nix/store/kgm4jii9kc5sjwvcw4nzzicp0ajky0q2-polybar-3.2.1...
+/nix/store/kgm4jii9kc5sjwvcw4nzzicp0ajky0q2-polybar-3.2.1
 ```
