@@ -1,33 +1,33 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] gptfdisk: fix tests
-Date: Fri, 10 Aug 2018 11:16:31 +0000
-Message-ID: <44867.patch.17104e82cffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] xmlto: fix tests
+Date: Fri, 10 Aug 2018 11:16:32 +0000
+Message-ID: <44867.patch.b9aa37f5ecac@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/17104e82cffdabbbae5ebe19529626d04811a1a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/b9aa37f5ecacdbd11bc16216c6fd7e87676bc14c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/gptfdisk/default.nix | 4 +++-
+ pkgs/tools/typesetting/xmlto/default.nix | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/system/gptfdisk/default.nix b/pkgs/tools/system/gptfdisk/default.nix
-index 4a3c895c3b93..25d60ffca5dc 100644
---- a/pkgs/tools/system/gptfdisk/default.nix
-+++ b/pkgs/tools/system/gptfdisk/default.nix
-@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "13d7gff4prl1nsdknjigmb7bbqhn79165n01v4y9mwbnd0d3jqxn";
+diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
+index 939615f5797c..400a26f84fd2 100644
+--- a/pkgs/tools/typesetting/xmlto/default.nix
++++ b/pkgs/tools/typesetting/xmlto/default.nix
+@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0xhj8b2pwp4vhl9y16v3dpxpsakkflfamr191mprzsspg4xdyc0i";
    };
  
--  patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
+-  patchPhase = ''
 +  postPatch = ''
-+    patchShebangs gdisk_test.sh
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-     substituteInPlace Makefile.mac --replace \
-       "-mmacosx-version-min=10.4" "-mmacosx-version-min=10.6"
-     substituteInPlace Makefile.mac --replace \
++    patchShebangs xmlif/test/run-test
++
+     substituteInPlace "xmlto.in" \
+       --replace "/bin/bash" "${bash}/bin/bash"
+     substituteInPlace "xmlto.in" \
