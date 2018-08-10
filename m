@@ -1,41 +1,40 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] libgit2: 0.26.0 -> 0.26.6 (security, fixes)
-Date: Fri, 10 Aug 2018 11:15:48 +0000
-Message-ID: <44867.patch.8c78eee4a15d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] libgit2_0_27: 0.27.3 -> 0.27.4 (security)
+Date: Fri, 10 Aug 2018 11:15:49 +0000
+Message-ID: <44867.patch.cc02890b41b9@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/8c78eee4a15d0a47d2f9dc16044285cc244c1e57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/cc02890b41b93f7cfbacc514c9f52508cfa8c1e5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't know that there's a reason to keep the patch level
-fixed at 0, optimistically bumping to latest (6).
+https://github.com/libgit2/libgit2/releases/tag/v0.27.4
 ---
- pkgs/development/libraries/git2/default.nix | 4 ++--
+ pkgs/development/libraries/git2/0.27.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/git2/default.nix b/pkgs/development/libraries/git2/default.nix
-index 2da1a9ba2a64..48d595137b3d 100644
---- a/pkgs/development/libraries/git2/default.nix
-+++ b/pkgs/development/libraries/git2/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/libraries/git2/0.27.nix b/pkgs/development/libraries/git2/0.27.nix
+index 8d9ff3cfe43c..bafd6be37df6 100644
+--- a/pkgs/development/libraries/git2/0.27.nix
++++ b/pkgs/development/libraries/git2/0.27.nix
+@@ -4,14 +4,14 @@
+ }:
  
- stdenv.mkDerivation (rec {
+ stdenv.mkDerivation rec {
+-  version = "0.27.3";
++  version = "0.27.4";
    name = "libgit2-${version}";
--  version = "0.26.0";
-+  version = "0.26.6";
-   # keep the version in sync with pythonPackages.pygit2 and gnome3.libgit2-glib
  
    src = fetchFromGitHub {
      owner = "libgit2";
      repo = "libgit2";
      rev = "v${version}";
--    sha256 = "0zrrmfkfhd2xb4879z5khjb6xsdklrm01f1lscrs2ks68v25fk78";
-+    sha256 = "17pjvprmdrx4h6bb1hhc98w9qi6ki7yl57f090n9kbhswxqfs7s3";
+-    sha256 = "044dzwgl8zf1i1mk2g1z07hzxz46gma9sh63x09hswhw8j6zqx61";
++    sha256 = "1cmc8ldhpyp62pswb7dmjjya3ng0ssaggcsxs1labvp6xyxjvp6s";
    };
  
    cmakeFlags = [ "-DTHREADSAFE=ON" ];
