@@ -1,168 +1,54 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Eric Wolf" <ericwolf42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] ghc-*: Tool env vars no longer need to be made full paths
-Date: Fri, 10 Aug 2018 11:15:52 +0000
-Message-ID: <44867.patch.30ea1bfd2212@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] ncurses: patch wrong st-0.7 terminfo
+Date: Fri, 10 Aug 2018 11:15:53 +0000
+Message-ID: <44867.patch.4df268d237cf@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/30ea1bfd221277735e1e19ab916e96709759bd51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/4df268d237cf9e07c3e0e7c251515669a7919a4e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.0.2.nix | 19 ++++++++++---------
- pkgs/development/compilers/ghc/8.2.2.nix | 16 ++++++++--------
- pkgs/development/compilers/ghc/8.4.3.nix | 16 ++++++++--------
- pkgs/development/compilers/ghc/8.6.1.nix | 16 ++++++++--------
- pkgs/development/compilers/ghc/head.nix  | 16 ++++++++--------
- 5 files changed, 42 insertions(+), 41 deletions(-)
+ pkgs/development/libraries/ncurses/default.nix  |  4 +++-
+ pkgs/development/libraries/ncurses/st-0.7.patch | 13 +++++++++++++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/ncurses/st-0.7.patch
 
-diff --git a/pkgs/development/compilers/ghc/8.0.2.nix b/pkgs/development/compilers/ghc/8.0.2.nix
-index ddd9c27589ac..fdbe4cf902ff 100644
---- a/pkgs/development/compilers/ghc/8.0.2.nix
-+++ b/pkgs/development/compilers/ghc/8.0.2.nix
-@@ -102,15 +102,16 @@ stdenv.mkDerivation rec {
-     done
-     # GHC is a bit confused on its cross terminology, as these would normally be
-     # the *host* tools.
--    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
--    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
--    export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld"
--    export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
--    export AR="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ar"
--    export NM="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}nm"
--    export RANLIB="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ranlib"
--    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
--    export STRIP="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}strip"
-+    export CC="$CC_FOR_TARGET"
-+    export CXX="$CXX_FOR_TARGET"
-+    # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
-+    export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${stdenv.lib.optionalString targetPlatform.isAarch32 ".gold"}"
-+    export AS="$AS_FOR_TARGET"
-+    export AR="$AR_FOR_TARGET"
-+    export NM="$NM_FOR_TARGET"
-+    export RANLIB="$RANLIB_FOR_TARGET"
-+    export READELF="$READELF_FOR_TARGET"
-+    export STRIP="$STRIP_FOR_TARGET"
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 0cb69f937564..861b387a993a 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -21,7 +21,9 @@ stdenv.mkDerivation rec {
+     sha256 = "05qdmbmrrn88ii9f66rkcmcyzp1kb1ymkx7g040lfkd1nkp7w1da";
+   };
  
-     echo -n "${buildMK}" > mk/build.mk
-     sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
-diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-index 79c910e5fd21..6ff1a2483720 100644
---- a/pkgs/development/compilers/ghc/8.2.2.nix
-+++ b/pkgs/development/compilers/ghc/8.2.2.nix
-@@ -134,16 +134,16 @@ stdenv.mkDerivation rec {
-     done
-     # GHC is a bit confused on its cross terminology, as these would normally be
-     # the *host* tools.
--    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
--    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
-+    export CC="$CC_FOR_TARGET"
-+    export CXX="$CXX_FOR_TARGET"
-     # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
-     export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${stdenv.lib.optionalString targetPlatform.isAarch32 ".gold"}"
--    export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
--    export AR="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ar"
--    export NM="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}nm"
--    export RANLIB="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ranlib"
--    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
--    export STRIP="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}strip"
-+    export AS="$AS_FOR_TARGET"
-+    export AR="$AR_FOR_TARGET"
-+    export NM="$NM_FOR_TARGET"
-+    export RANLIB="$RANLIB_FOR_TARGET"
-+    export READELF="$READELF_FOR_TARGET"
-+    export STRIP="$STRIP_FOR_TARGET"
+-  patches = lib.optional (!stdenv.cc.isClang) ./clang.patch;
++  # The patch st-0.7.patch needs to be removed, if ncurses is upgraded in the future.
++  # It is necessary for the 6.1 version of ncurses.
++  patches = [ ./st-0.7.patch ] ++ lib.optional (!stdenv.cc.isClang) ./clang.patch;
  
-     echo -n "${buildMK}" > mk/build.mk
-     sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
-diff --git a/pkgs/development/compilers/ghc/8.4.3.nix b/pkgs/development/compilers/ghc/8.4.3.nix
-index 7be209aa5fac..d09806cf50b3 100644
---- a/pkgs/development/compilers/ghc/8.4.3.nix
-+++ b/pkgs/development/compilers/ghc/8.4.3.nix
-@@ -106,16 +106,16 @@ stdenv.mkDerivation (rec {
-     done
-     # GHC is a bit confused on its cross terminology, as these would normally be
-     # the *host* tools.
--    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
--    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
-+    export CC="$CC_FOR_TARGET"
-+    export CXX="$CXX_FOR_TARGET"
-     # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
-     export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${stdenv.lib.optionalString targetPlatform.isAarch32 ".gold"}"
--    export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
--    export AR="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ar"
--    export NM="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}nm"
--    export RANLIB="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ranlib"
--    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
--    export STRIP="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}strip"
-+    export AS="$AS_FOR_TARGET"
-+    export AR="$AR_FOR_TARGET"
-+    export NM="$NM_FOR_TARGET"
-+    export RANLIB="$RANLIB_FOR_TARGET"
-+    export READELF="$READELF_FOR_TARGET"
-+    export STRIP="$STRIP_FOR_TARGET"
- 
-     echo -n "${buildMK}" > mk/build.mk
-     sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
-diff --git a/pkgs/development/compilers/ghc/8.6.1.nix b/pkgs/development/compilers/ghc/8.6.1.nix
-index 8f0e52152170..f7b32f04e13b 100644
---- a/pkgs/development/compilers/ghc/8.6.1.nix
-+++ b/pkgs/development/compilers/ghc/8.6.1.nix
-@@ -98,16 +98,16 @@ stdenv.mkDerivation (rec {
-     done
-     # GHC is a bit confused on its cross terminology, as these would normally be
-     # the *host* tools.
--    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
--    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
-+    export CC="$CC_FOR_TARGET"
-+    export CXX="$CXX_FOR_TARGET"
-     # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
-     export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${stdenv.lib.optionalString targetPlatform.isAarch32 ".gold"}"
--    export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
--    export AR="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ar"
--    export NM="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}nm"
--    export RANLIB="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ranlib"
--    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
--    export STRIP="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}strip"
-+    export AS="$AS_FOR_TARGET"
-+    export AR="$AR_FOR_TARGET"
-+    export NM="$NM_FOR_TARGET"
-+    export RANLIB="$RANLIB_FOR_TARGET"
-+    export READELF="$READELF_FOR_TARGET"
-+    export STRIP="$STRIP_FOR_TARGET"
- 
-     echo -n "${buildMK}" > mk/build.mk
-     sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 2824ce669ee6..b0b6ed3bab09 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -100,16 +100,16 @@ stdenv.mkDerivation rec {
-     done
-     # GHC is a bit confused on its cross terminology, as these would normally be
-     # the *host* tools.
--    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
--    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
-+    export CC="$CC_FOR_TARGET"
-+    export CXX="$CXX_FOR_TARGET"
-     # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
-     export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${stdenv.lib.optionalString targetPlatform.isAarch32 ".gold"}"
--    export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
--    export AR="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ar"
--    export NM="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}nm"
--    export RANLIB="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ranlib"
--    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
--    export STRIP="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}strip"
-+    export AS="$AS_FOR_TARGET"
-+    export AR="$AR_FOR_TARGET"
-+    export NM="$NM_FOR_TARGET"
-+    export RANLIB="$RANLIB_FOR_TARGET"
-+    export READELF="$READELF_FOR_TARGET"
-+    export STRIP="$STRIP_FOR_TARGET"
- 
-     echo -n "${buildMK}" > mk/build.mk
-     echo ${version} >VERSION
+   outputs = [ "out" "dev" "man" ];
+   setOutputFlags = false; # some aren't supported
+diff --git a/pkgs/development/libraries/ncurses/st-0.7.patch b/pkgs/development/libraries/ncurses/st-0.7.patch
+new file mode 100644
+index 000000000000..956f9b68d68f
+--- /dev/null
++++ b/pkgs/development/libraries/ncurses/st-0.7.patch
+@@ -0,0 +1,13 @@
++diff --git a/misc/terminfo.src b/misc/terminfo.src
++index 84f4810..ac300a7 100644
++--- a/misc/terminfo.src
+++++ b/misc/terminfo.src
++@@ -6260,7 +6260,7 @@ st-0.7|simpleterm 0.7,
++ 	     %=%t3%e%p1%d%;m,
++ 	sgr=%?%p9%t\E(0%e\E(B%;\E[0%?%p6%t;1%;%?%p2%t;4%;%?%p1%p3%|
++ 	    %t;7%;%?%p4%t;5%;%?%p5%t;2%;%?%p7%t;8%;m,
++-	Ss=\E]52;%p1%s;%p2%s\007, kDN3=\E[1;3B, kDN5=\E[1;5B,
+++	Ms=\E]52;%p1%s;%p2%s\007, kDN3=\E[1;3B, kDN5=\E[1;5B,
++ 	kLFT3=\E[1;3D, kLFT5=\E[1;5D, kNXT3=\E[6;3~,
++ 	kNXT5=\E[6;5~, kPRV3=\E[5;3~, kPRV5=\E[5;5~,
++ 	kRIT3=\E[1;3C, kRIT5=\E[1;5C, kUP3=\E[1;3A, kUP5=\E[1;5A,
