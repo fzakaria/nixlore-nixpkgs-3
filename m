@@ -1,32 +1,31 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/hocker-fetchdocker: fix evaluation
-Date: Fri, 10 Aug 2018 12:36:49 +0000
-Message-ID: <44870.patch.0d13dc3654f8@nixpkgs.nixlore.dev>
-In-Reply-To: <44870@nixpkgs.nixlore.dev>
-References: <44870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepass-keeagent: 0.8.1 -> 0.10.1
+Date: Fri, 10 Aug 2018 12:36:57 +0000
+Message-ID: <44855.c412069551@nixpkgs.nixlore.dev>
+In-Reply-To: <44855@nixpkgs.nixlore.dev>
+References: <44855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44870/commits/0d13dc3654f8b276fa0dc0977b68cf7ccbe09082
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44855#issuecomment-412069551
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it still does not build
----
- pkgs/build-support/fetchdocker/credentials.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44855&attempt_id=90a69ee9-18ed-41b2-963e-892abb57d9a1)
 
-diff --git a/pkgs/build-support/fetchdocker/credentials.nix b/pkgs/build-support/fetchdocker/credentials.nix
-index 001693501ccb..6d084d3c77ed 100644
---- a/pkgs/build-support/fetchdocker/credentials.nix
-+++ b/pkgs/build-support/fetchdocker/credentials.nix
-@@ -32,7 +32,7 @@
- let
-   pathParts =
-    (builtins.filter
--    ({prefix}: "DOCKER_CREDENTIALS" == prefix)
-+    ({prefix, path}: "DOCKER_CREDENTIALS" == prefix)
-     builtins.nixPath);
- in
-   if (pathParts != []) then (builtins.head pathParts).path else ""
+Attempted: keepass-keeagent
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/s501z1pjgcqvqqhj7vgib4l8pvb07fih-keeagent-0.10.1
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s501z1pjgcqvqqhj7vgib4l8pvb07fih-keeagent-0.10.1/lib
+patching script interpreter paths in /nix/store/s501z1pjgcqvqqhj7vgib4l8pvb07fih-keeagent-0.10.1
+checking for references to /build in /nix/store/s501z1pjgcqvqqhj7vgib4l8pvb07fih-keeagent-0.10.1...
+building '/nix/store/bdq7kw1b8w0grn9c2pxxym91162v3w42-keeagent-0.10.1.drv'...
+created 62 symlinks in user environment
+/nix/store/q12g1dgvx2dd90grfrj7r81j1bchywy8-keeagent-0.10.1
+```
