@@ -1,38 +1,33 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] netcdf: fix most tests
-Date: Fri, 10 Aug 2018 11:16:16 +0000
-Message-ID: <44867.patch.dc3d45500a4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] libndctl: fix tests
+Date: Fri, 10 Aug 2018 11:16:17 +0000
+Message-ID: <44867.patch.917e3aeeb4a8@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/dc3d45500a4a7f0ce91e65a8873a8b5264d0df20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/917e3aeeb4a80107379233b695a5ababea5d841a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/netcdf/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/libraries/libndctl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/netcdf/default.nix b/pkgs/development/libraries/netcdf/default.nix
-index 8446a91cceca..7d0e934d911c 100644
---- a/pkgs/development/libraries/netcdf/default.nix
-+++ b/pkgs/development/libraries/netcdf/default.nix
-@@ -16,6 +16,15 @@ in stdenv.mkDerivation rec {
-     sha256 = "0hi61cdihwwvz5jz1l7yq712j7ca1cj4bhr8x0x7c2vlb1s9biw9";
-   };
+diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
+index 79439f822696..b53920f60b8b 100644
+--- a/pkgs/development/libraries/libndctl/default.nix
++++ b/pkgs/development/libraries/libndctl/default.nix
+@@ -31,6 +31,10 @@ in stdenv.mkDerivation rec {
+     })
+   ];
  
 +  postPatch = ''
-+    patchShebangs .
-+
-+    # this test requires the net
-+    for a in ncdap_test/Makefile.am ncdap_test/Makefile.in; do
-+      substituteInPlace $a --replace testurl.sh " "
-+    done
++    patchShebangs test
 +  '';
 +
-   nativeBuildInputs = [ m4 ];
-   buildInputs = [ hdf5 curl mpi ];
- 
+   preAutoreconf = ''
+     substituteInPlace configure.ac --replace "which" "${which}/bin/which"
+     substituteInPlace git-version --replace /bin/bash ${stdenv.shell}
