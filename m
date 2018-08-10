@@ -1,15 +1,20 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-okta: init at 0.19.0
-Date: Fri, 10 Aug 2018 07:27:48 +0000
-Message-ID: <44819.c411999994@nixpkgs.nixlore.dev>
-In-Reply-To: <44819@nixpkgs.nixlore.dev>
-References: <44819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Gambit and Gerbil
+Date: Fri, 10 Aug 2018 07:30:20 +0000
+Message-ID: <44847.rc209167832@nixpkgs.nixlore.dev>
+In-Reply-To: <44847@nixpkgs.nixlore.dev>
+References: <44847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44819#issuecomment-411999994
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44847#discussion_r209167832
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imalsogreg I don't think we should fork it. We can always nuke the vendor directory during the build. Trying to find someone with the know-how on when and when not to unvendor. :)
+> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, git, openssl, autoconf, pkgs, makeStaticLibraries, version, SRC }:
+> +{ stdenv, git, openssl, autoconf, pkgs, makeStaticLibraries, version, SRC, git-version }:
+
+The `git-version` argument isn't used anywhere. Why did you add it?
