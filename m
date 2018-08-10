@@ -1,44 +1,73 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] bintools-wrapper: Define env vars with full path
-Date: Fri, 10 Aug 2018 11:15:50 +0000
-Message-ID: <44867.patch.044a73bbe686@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] libgcc: Tool env vars no longer need to be made full paths
+Date: Fri, 10 Aug 2018 11:15:51 +0000
+Message-ID: <44867.patch.5a2ef9b51366@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/044a73bbe68673136b654bc99f412ac116f11ca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/5a2ef9b51366128852ec8affcf6a207e572c0b2b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/setup-hook.sh | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../libraries/gcc/libgcc/default.nix          | 31 +++----------------
+ 1 file changed, 4 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-index f65b792485a0..2cf606cce7c9 100644
---- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-@@ -59,11 +59,11 @@ for cmd in \
-     ar as ld nm objcopy objdump readelf ranlib strip strings size windres
- do
-     if
--        PATH=$_PATH type -p "@targetPrefix@${cmd}" > /dev/null
-+        cmd_path=$(PATH=$_PATH command -v "@targetPrefix@${cmd}")
-     then
-         upper_case="$(echo "$cmd" | tr "[:lower:]" "[:upper:]")"
--        export "${role_pre}${upper_case}=@targetPrefix@${cmd}";
--        export "${upper_case}${role_post}=@targetPrefix@${cmd}";
-+        export "${role_pre}${upper_case}=${cmd_path}";
-+        export "${upper_case}${role_post}=${cmd_path}";
-     fi
- done
+diff --git a/pkgs/development/libraries/gcc/libgcc/default.nix b/pkgs/development/libraries/gcc/libgcc/default.nix
+index 0a29ab6927f7..ef605d8702fa 100644
+--- a/pkgs/development/libraries/gcc/libgcc/default.nix
++++ b/pkgs/development/libraries/gcc/libgcc/default.nix
+@@ -46,22 +46,16 @@ stdenvNoLibs.mkDerivation rec {
+     mkdir -p "$buildRoot/gcc"
+     cd "$buildRoot/gcc"
+     (
+-      export AS_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$AS_FOR_BUILD
+-      export CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CC_FOR_BUILD
+-      export CPP_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CPP_FOR_BUILD
+-      export CXX_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CXX_FOR_BUILD
+-      export LD_FOR_BUILD=${buildPackages.stdenv.cc.bintools}/bin/$LD_FOR_BUILD
+-
+       export AS=$AS_FOR_BUILD
+       export CC=$CC_FOR_BUILD
+       export CPP=$CPP_FOR_BUILD
+       export CXX=$CXX_FOR_BUILD
+       export LD=$LD_FOR_BUILD
  
-@@ -72,5 +72,5 @@ done
- export NIX_HARDENING_ENABLE
+-      export AS_FOR_TARGET=${stdenvNoLibs.cc}/bin/$AS
+-      export CC_FOR_TARGET=${stdenvNoLibs.cc}/bin/$CC
+-      export CPP_FOR_TARGET=${stdenvNoLibs.cc}/bin/$CPP
+-      export LD_FOR_TARGET=${stdenvNoLibs.cc.bintools}/bin/$LD
++      export AS_FOR_TARGET=$AS
++      export CC_FOR_TARGET=$CC
++      export CPP_FOR_TARGET=$CPP
++      export LD_FOR_TARGET=$LD
  
- # No local scope in sourced file
--unset -v role_pre role_post cmd upper_case
-+unset -v role_pre role_post cmd cmd_path upper_case
- set +u
+       export NIX_BUILD_CFLAGS_COMPILE+=' -DGENERATOR_FILE=1'
+ 
+@@ -87,23 +81,6 @@ stdenvNoLibs.mkDerivation rec {
+     cd "$buildRoot/gcc/${hostPlatform.config}/libgcc"
+     configureScript=$sourceRoot/configure
+     chmod +x "$configureScript"
+-
+-    export AS_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$AS_FOR_BUILD
+-    export CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CC_FOR_BUILD
+-    export CPP_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CPP_FOR_BUILD
+-    export CXX_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CXX_FOR_BUILD
+-    export LD_FOR_BUILD=${buildPackages.stdenv.cc.bintools}/bin/$LD_FOR_BUILD
+-
+-    export AS=${stdenvNoLibs.cc}/bin/$AS
+-    export CC=${stdenvNoLibs.cc}/bin/$CC
+-    export CPP=${stdenvNoLibs.cc}/bin/$CPP
+-    export CXX=${stdenvNoLibs.cc}/bin/$CXX
+-    export LD=${stdenvNoLibs.cc.bintools}/bin/$LD
+-
+-    export AS_FOR_TARGET=${stdenvNoLibs.cc}/bin/$AS_FOR_TARGET
+-    export CC_FOR_TARGET=${stdenvNoLibs.cc}/bin/$CC_FOR_TARGET
+-    export CPP_FOR_TARGET=${stdenvNoLibs.cc}/bin/$CPP_FOR_TARGET
+-    export LD_FOR_TARGET=${stdenvNoLibs.cc.bintools}/bin/$LD_FOR_TARGET
+   '';
+ 
+   gccConfigureFlags = [
