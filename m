@@ -1,31 +1,60 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: make package configurable
-Date: Fri, 10 Aug 2018 00:01:10 +0000
-Message-ID: <44848.c411934705@nixpkgs.nixlore.dev>
-In-Reply-To: <44848@nixpkgs.nixlore.dev>
-References: <44848@nixpkgs.nixlore.dev>
+Subject: Re: wrk: Segmentation fault
+Date: Fri, 10 Aug 2018 00:05:31 +0000
+Message-ID: <44827.c411935402@nixpkgs.nixlore.dev>
+In-Reply-To: <44827@nixpkgs.nixlore.dev>
+References: <44827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44848#issuecomment-411934705
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44827#issuecomment-411935402
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44848&attempt_id=7e98abde-e2c7-49ef-abd3-22e422fbe3bd)
-
-Attempted: tests.vault
-
-Partial log (click to expand)
+Cannot reproduce:
+```bash
+$ wrk -c 100 -d 30s -t 4 https://codeberg.org
+Running 30s test @ https://codeberg.org
+  4 threads and 100 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   464.99ms  155.40ms   1.01s    64.78%
+    Req/Sec    23.04     13.26    80.00     75.27%
+  2498 requests in 30.01s, 24.99MB read
+  Socket errors: connect 0, read 0, write 0, timeout 5
+Requests/sec:     83.24
+Transfer/sec:    852.67KB
 ```
-cannot build derivation '/nix/store/flai5fzm9xxgdngb2g0vv6cb5jxnrh9s-etc.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/q6glqxqrkmyk6jmy5mp00c0jj5p3xz9q-stage-1-init.sh.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/jin80y97524arw8k2vk12inwfscywl6y-initrd.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/k100h7wvd0ydr447slkpq08pcx8ja8ch-nixos-system-machine-18.09.git.572f948.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/7g8qy1wkyrf5c6b98i4nv5lqhb2h7z61-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bd7sx190q1nlhwamywd0139v1wfli7vm-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/rrqyz4jndyvyygs9hx27vxp8fn90pb0i-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/1123w4xmpff2zw8rgx4s3za1xmfjvlns-nixos-test-driver-vault.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/1qiqiyx6372hcmvqn0b81n9g5dh3wxg6-vm-test-run-vault.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1qiqiyx6372hcmvqn0b81n9g5dh3wxg6-vm-test-run-vault.drv' failed
+
+Using latest master version, `lscpu`:
 ```
+Architecture:        x86_64
+CPU op-mode(s):      32-bit, 64-bit
+Byte Order:          Little Endian
+CPU(s):              8
+On-line CPU(s) list: 0-7
+Thread(s) per core:  2
+Core(s) per socket:  4
+Socket(s):           1
+NUMA node(s):        1
+Vendor ID:           GenuineIntel
+CPU family:          6
+Model:               60
+Model name:          Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz
+Stepping:            3
+CPU MHz:             1779.230
+CPU max MHz:         4600.0000
+CPU min MHz:         800.0000
+BogoMIPS:            8000.30
+Virtualization:      VT-x
+L1d cache:           32K
+L1i cache:           32K
+L2 cache:            256K
+L3 cache:            8192K
+NUMA node0 CPU(s):   0-7
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm abm cpuid_fault epb invpcid_single pti tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm xsaveopt dtherm ida arat pln pts
+```
+
+`Linux paul 4.14.54 #1-NixOS SMP Sun Jul 8 13:30:53 UTC 2018 x86_64 GNU/Linux`
+
+Maybe post `lscpu` as well? Also, an strace of the command might be helpful.
