@@ -1,26 +1,23 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Minor cross nixos fixes
-Date: Fri, 10 Aug 2018 03:50:13 +0000
-Message-ID: <44621.rc209138542@nixpkgs.nixlore.dev>
-In-Reply-To: <44621.rc209024906@nixpkgs.nixlore.dev>
-References: <44621@nixpkgs.nixlore.dev> <44621.rc209024906@nixpkgs.nixlore.dev>
+Date: Fri, 10 Aug 2018 03:56:54 +0000
+Message-ID: <44621.rc209139133@nixpkgs.nixlore.dev>
+In-Reply-To: <44621.rc208992378@nixpkgs.nixlore.dev>
+References: <44621@nixpkgs.nixlore.dev> <44621.rc208992378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r209138542
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621#discussion_r209139133
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-> @@ -69,9 +69,11 @@ stdenv.mkDerivation rec {
->    buildInputs = [ libelf setupHook pcre ]
->      ++ optionals stdenv.isLinux [ utillinuxMinimal ]; # for libmount
+> diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
+> @@ -97,7 +96,7 @@ in
+>      system.build.sdImage = pkgs.stdenv.mkDerivation {
+>        name = config.sdImage.imageName;
 >  
-> -  nativeBuildInputs = [ pkgconfig perl python gettext ];
-> +  nativeBuildInputs = [ pkgconfig perl python ];
->  
-> -  propagatedBuildInputs = [ zlib libffi gettext libiconv ];
-> +  propagatedNativeBuildInputs = [ gettext ];
+> -      buildInputs = with pkgs; [ dosfstools e2fsprogs mtools libfaketime utillinux ];
+> +      nativeBuildInputs = with pkgs.buildPackages; [ dosfstools e2fsprogs mtools libfaketime utillinux ];
 
-Hmm, yeah, if `gettext` comes with a tool that is used at build-time (I presume it's to parse all the source code of the project to find all the original translations of the strings), then that binary needs to be moved to the `dev` output. (The cross `stdenv` stille needs to be fixed to include such tools in `PATH`, though).
+@dezgeg `callPackage` can take a function instead of a file. But I'm not sure that's any more elegant than just being explicit...
