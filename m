@@ -1,48 +1,35 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] gnome3.gnome-keyring: use checkInputs
-Date: Fri, 10 Aug 2018 11:16:38 +0000
-Message-ID: <44867.patch.411ef0e0f91b@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] cmdstan: use checkInputs
+Date: Fri, 10 Aug 2018 11:16:39 +0000
+Message-ID: <44867.patch.98d487e1fa27@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/411ef0e0f91bf11cbf6188cb589580da917f1236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/98d487e1fa27c67954fe4c4629e10fb805b22e80
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-keyring/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/cmdstan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-index 39108141c93c..acb32bc174ca 100644
---- a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-@@ -22,14 +22,11 @@ stdenv.mkDerivation rec {
-     pango gcr gdk_pixbuf atk p11-kit
-   ];
+diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
+index 3f25041f1753..2b2ae896a6d3 100644
+--- a/pkgs/development/compilers/cmdstan/default.nix
++++ b/pkgs/development/compilers/cmdstan/default.nix
+@@ -10,10 +10,10 @@ stdenv.mkDerivation rec {
  
--  # In 3.20.1, tests do not support Python 3
--  checkInputs = [ dbus python2 ];
--
-   propagatedBuildInputs = [ glib libtasn1 libxslt ];
- 
-   nativeBuildInputs = [
-     pkgconfig intltool docbook_xsl docbook_xml_dtd_42 wrapGAppsHook
--  ] ++ stdenv.lib.optionals doCheck checkInputs;
-+  ];
- 
-   configureFlags = [
-     "--with-pkcs11-config=$$out/etc/pkcs11/" # installation directories
-@@ -41,6 +38,9 @@ stdenv.mkDerivation rec {
-   '';
+   buildFlags = "build";
+   enableParallelBuilding = true;
+-  nativeBuildInputs = stdenv.lib.optional doCheck python;
  
    doCheck = true;
-+  # In 3.20.1, tests do not support Python 3
-+  checkInputs = [ dbus python2 ];
-+
-   checkPhase = ''
-     export HOME=$(mktemp -d)
-     dbus-run-session \
+-  checkPhase = "python ./runCmdStanTests.py src/test/interface";  # see #5368
++  checkInputs = [ python ];
++  checkPhase = "python ./runCmdStanTests.py src/test/interface"; # see #5368
+ 
+   installPhase = ''
+     mkdir -p $out/opt $out/bin
