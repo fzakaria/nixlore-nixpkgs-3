@@ -1,50 +1,36 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nix-info: use checkInputs
-Date: Fri, 10 Aug 2018 11:16:52 +0000
-Message-ID: <44867.patch.ff4b82c966c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] pythonPackages.dbus-python: use checkInputs
+Date: Fri, 10 Aug 2018 11:16:53 +0000
+Message-ID: <44867.patch.ac832c796bcb@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/ff4b82c966c0f9f145efea6659ff7a850f68d514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/ac832c796bcb67afb3217fe3b282297411c54036
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/nix/info/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/dbus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/nix/info/default.nix b/pkgs/tools/nix/info/default.nix
-index cfdef4dd5613..898026a62902 100644
---- a/pkgs/tools/nix/info/default.nix
-+++ b/pkgs/tools/nix/info/default.nix
-@@ -1,15 +1,12 @@
--{ stdenv, lib, coreutils, findutils, gnugrep, darwin, shellcheck
--, doCheck ? false # Avoid having GHC in the build-time closure of all NixOS configuratinos
-+{ stdenv, lib, coreutils, findutils, gnugrep, darwin
-+# Avoid having GHC in the build-time closure of all NixOS configurations
-+, doCheck ? false, shellcheck
- }:
+diff --git a/pkgs/development/python-modules/dbus/default.nix b/pkgs/development/python-modules/dbus/default.nix
+index 8f3f331fd509..13465f1af2c8 100644
+--- a/pkgs/development/python-modules/dbus/default.nix
++++ b/pkgs/development/python-modules/dbus/default.nix
+@@ -15,12 +15,12 @@ if isPyPy then throw "dbus-python not supported for interpreter ${python.executa
  
- stdenv.mkDerivation {
-   name = "nix-info";
-   src = ./info.sh;
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ dbus dbus-glib ]
+-    ++ lib.optionals doCheck [ dbus.out pygobject3 ]
+     # My guess why it's sometimes trying to -lncurses.
+     # It seems not to retain the dependency anyway.
+     ++ lib.optional (! python ? modules) ncurses;
  
--  nativeBuildInputs = lib.optionals doCheck [
--    shellcheck
--  ];
--
-   path = lib.makeBinPath ([
-     coreutils findutils gnugrep
-   ] ++ (if stdenv.isDarwin then [ darwin.DarwinTools ] else []));
-@@ -29,6 +26,8 @@ stdenv.mkDerivation {
-   '';
+   doCheck = true;
++  checkInputs = [ dbus.out pygobject3 ];
  
-   inherit doCheck;
-+  checkInputs = [ shellcheck ];
-+
-   checkPhase = ''
-     shellcheck ./nix-info
-   '';
+   meta = {
+     description = "Python DBus bindings";
