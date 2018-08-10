@@ -1,45 +1,40 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] pythonPackages.nixpart: use checkInputs
-Date: Fri, 10 Aug 2018 11:16:55 +0000
-Message-ID: <44867.patch.fd056d838e63@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] pythonPackages.cassandra-driver: use checkInputs
+Date: Fri, 10 Aug 2018 11:16:56 +0000
+Message-ID: <44867.patch.a23183154838@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/fd056d838e635fa7d7730297b11587e6722c8cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/a23183154838a60a23fdfa7f1e6ce6eb2e5ab17a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/nixpart/0.4/parted.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/nixpart/0.4/parted.nix b/pkgs/tools/filesystems/nixpart/0.4/parted.nix
-index 3f43fdc0c395..f356727e64bb 100644
---- a/pkgs/tools/filesystems/nixpart/0.4/parted.nix
-+++ b/pkgs/tools/filesystems/nixpart/0.4/parted.nix
-@@ -13,8 +13,7 @@ stdenv.mkDerivation rec {
-     ++ stdenv.lib.optional (readline != null) readline
-     ++ stdenv.lib.optional (gettext != null) gettext
-     ++ stdenv.lib.optional (lvm2 != null) lvm2
--    ++ stdenv.lib.optional (hurd != null) hurd
--    ++ stdenv.lib.optional doCheck check;
-+    ++ stdenv.lib.optional (hurd != null) hurd;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6fc3a140eb81..46a1324aab5e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1377,7 +1377,7 @@ in {
+       sha256 = "1aqmy3psn12lxgp659d0zsxkirxzy5lnbnzxf9xjq1a93s3qm704";
+     };
  
-   configureFlags =
-        (if (readline != null)
-@@ -24,11 +23,7 @@ stdenv.mkDerivation rec {
-     ++ stdenv.lib.optional enableStatic "--enable-static";
+-    buildInputs = with self; [ pkgs.libev cython ] ++ optionals doCheck [ scales eventlet twisted mock gevent nose pytz pyyaml sure ];
++    buildInputs = with self; [ pkgs.libev cython ];
  
-   doCheck = true;
--
--  preCheck =
--    stdenv.lib.optionalString doCheck
--      # The `t0400-loop-clobber-infloop.sh' test wants `mkswap'.
--      "export PATH=\"${utillinux}/sbin:$PATH\"";
-+  checkInputs = [ check utillinux ];
+     propagatedBuildInputs = with self; [ futures six ];
  
-   meta = {
-     description = "Create, destroy, resize, check, and copy partitions";
+@@ -1390,6 +1390,8 @@ in {
+       ${python.interpreter} setup.py eventlet_nosetests
+     '';
+ 
++    checkInputs = [ scales eventlet twisted mock gevent nose pytz pyyaml sure ];
++
+     # Could not get tests running
+     doCheck = false;
+ 
